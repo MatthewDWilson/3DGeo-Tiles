@@ -30,9 +30,10 @@
   - Windows 11 Enterprise 26300; ASUS ROG STRIX B550-F GAMING WIFI II (BIOS 3405)
   - Ryzen 9 5950X 16C/32T, 47.9 GB RAM, RTX 5070, C: 1.6 TB free
   - The SSH session is elevated (local admin)
-  - WSL and VirtualMachinePlatform features are disabled
+  - WSL and VirtualMachinePlatform features were disabled at survey time (enabled later the same day; see Log)
   - No Docker, Node, pixi or Claude Code installed
   - Network: direct, no proxy; all required hosts return HTTP 200 with clean TLS
 
 ## Log
 - 2026-12-08 — The plan was reviewed and written; external facts verified (plan Appendix B). Repository initialised from the planning laptop with the plan, the original design, the Nemotron review, the AOI and the research spikes.
+- 2026-12-08 — Enabled the Windows features `Microsoft-Windows-Subsystem-Linux` and `VirtualMachinePlatform` on the build machine over SSH (DISM, no reboot). They take effect at the next reboot. Still waiting on the BIOS SVM setting (dev issue 1; human visit planned for 2026-12-09).
