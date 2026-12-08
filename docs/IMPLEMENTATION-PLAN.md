@@ -231,7 +231,10 @@ Steps marked **[human]** need physical presence or a personal login. Every other
     - `LINZ_BASEMAPS_API_KEY=...`, optional, for preview only.
 
     Builds must succeed without either key. `.env` is git-ignored. Code checks only *whether* a key is set.
-16. **[agent]** Run the implementation sessions on the build machine, inside WSL, in `tmux` (`tmux new -s impl`, then `claude`). They then survive SSH disconnects and do not depend on the planning laptop.
+16. **[agent]** Run the implementation sessions on the build machine, inside WSL, in `tmux` (`tmux new -s impl`, then `claude --permission-mode auto`). They then survive SSH disconnects and do not depend on the planning laptop.
+    - **Permissions (decided by the human 2026-12-09):** use Claude Code **auto mode**, together with the project allowlist and deny rules in `.claude/settings.json`. The deny rules cover `.env`, the AOI, force-push and `gh auth`.
+    - Do not use `--dangerously-skip-permissions`.
+    - If auto mode blocks an action, do not work around it: record it under **Blocked** in `docs/STATUS.md` and open a `needs-human` issue.
 
 **M0 exit.** In a WSL shell reached over SSH, all of these must pass:
 - `docker run --rm hello-world`

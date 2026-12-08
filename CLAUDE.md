@@ -7,6 +7,7 @@
 
 ## Where things run
 - The build machine is Windows 11 with **WSL2 Ubuntu 24.04**. All development, builds and tests run **inside WSL**, in `~/src/3dgeo-tiles`. Never work from `/mnt/c`, `/mnt/d` or OneDrive paths.
+- Sessions run in Claude Code **auto mode** (`claude --permission-mode auto`) with the allow and deny rules in `.claude/settings.json`. If auto mode blocks an action, do not work around it: record it under **Blocked** and open a `needs-human` issue.
 - Run long work inside `tmux`. Runtime data goes under `$THREEDGEO_DATA_DIR` (default `~/3dgeo-data`), outside the repository.
 - Environment: `pixi` (conda-forge) and `pixi.lock`. Node tools are pinned in `tools/node/package.json`.
 
