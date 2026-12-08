@@ -1,13 +1,13 @@
 # Status
 
-**Current milestone:** M0 — machine bootstrap (blocked on BIOS; see below)
-**Last updated:** 2026-12-08 (planning session)
+**Current milestone:** M0 — machine bootstrap (waiting on one Windows reboot; see below)
+**Last updated:** 2026-12-09 (planning session)
 
 ## Milestones
 
 | Milestone | State | Review checkpoint |
 |---|---|---|
-| M0 Machine bootstrap | Blocked: BIOS SVM disabled | R1 (with M1) |
+| M0 Machine bootstrap | In progress: needs a Windows reboot before Ubuntu can be registered | R1 (with M1) |
 | M1 Scaffold, environment, CI | Not started | R1 |
 | M2 Walking skeleton (Cesium) | Not started | R2 |
 | M3 Sources, acquisition, lock, fixtures | Not started | |
@@ -22,7 +22,7 @@
 | M12 EDDIE v5 plugin | Not started | R5 |
 
 ## Blocked
-- **BIOS virtualisation (human, physical).** The build machine `the development workstation` reports "Virtualization Enabled In Firmware: No". WSL2 cannot run until **SVM Mode** is enabled in the ASUS BIOS (Advanced → CPU Configuration → SVM Mode → Enabled).
+- **Windows reboot.** After the WSL package was installed, Windows reports a pending reboot (CBS `RebootPending`), and `wsl --install -d Ubuntu-24.04` won't register the distribution until the machine restarts. An interactive RDP session was active at the time, so the agent did not reboot without asking.
 
 ## Facts recorded
 - `aoi.geojson` sha256: `4044bccaaf63341336fece6c66781c6259a28299635f7e54a6f87d49271ac2ef`
@@ -37,3 +37,7 @@
 ## Log
 - 2026-12-08 — The plan was reviewed and written; external facts verified (plan Appendix B). Repository initialised from the planning laptop with the plan, the original design, the Nemotron review, the AOI and the research spikes.
 - 2026-12-08 — Enabled the Windows features `Microsoft-Windows-Subsystem-Linux` and `VirtualMachinePlatform` on the build machine over SSH (DISM, no reboot). They take effect at the next reboot. Still waiting on the BIOS SVM setting (dev issue 1; human visit planned for 2026-12-09).
+- 2026-12-09 — SVM was enabled in the BIOS (human). The hypervisor is present and the machine booted at 08:25.
+- 2026-12-09 — The inbox `wsl.exe` stub won't install over SSH (it just prints "not installed"). Installed the WSL **3.0.5** MSI from github.com/microsoft/WSL instead (sha256 `2313EFC5…25EAA`, Authenticode Valid, Microsoft Corporation). Kernel 6.18.58.1-1.
+- 2026-12-09 — Wrote `C:\Users\xxx\.wslconfig` (memory=36GB, processors=24, swap=16GB) and set the WSL default version to 2. Power plan: AC standby and hibernate set to 0 (never).
+- 2026-12-09 — `wsl --install -d Ubuntu-24.04 --no-launch --web-download` re-ran DISM for VirtualMachinePlatform and reported "Changes will not be effective until the system is rebooted". No distribution was registered. Waiting for one reboot.
