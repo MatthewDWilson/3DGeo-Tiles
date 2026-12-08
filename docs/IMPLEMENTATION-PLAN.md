@@ -181,6 +181,13 @@ Over SSH, run PowerShell as `powershell -NoProfile -EncodedCommand <base64 UTF-1
 
 ### 4.3 Bootstrap (M0)
 
+> **As run on 2026-12-09.**
+> - Over SSH, the inbox `wsl.exe` stub only prints "not installed". Install the signed MSI from `github.com/microsoft/WSL/releases` (3.0.5) with `msiexec /qn` instead.
+> - Even after the BIOS reboot, a second reboot was needed before `wsl --install -d Ubuntu-24.04 --no-launch --web-download` would register the distribution.
+> - The keep-alive in step 7 is the scheduled task `3DGeo-WSL-KeepAlive` (S4U, triggered at startup and at logon, running `wsl.exe --exec /bin/sleep infinity`). It does not depend on anyone logging on.
+>
+> See `docs/STATUS.md`.
+
 Steps marked **[human]** need physical presence or a personal login. Every other step is done by the agent over SSH, using the elevated session.
 
 1. **[human, physical]** Reboot into the BIOS (press Del at POST). Go to Advanced Mode → Advanced → CPU Configuration → **SVM Mode = Enabled**. Save and exit (F10).

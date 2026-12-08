@@ -1,13 +1,13 @@
 # Status
 
-**Current milestone:** M0 — machine bootstrap (waiting on one Windows reboot; see below)
+**Current milestone:** M0 — machine bootstrap (agent steps done; three human steps remain)
 **Last updated:** 2026-12-09 (planning session)
 
 ## Milestones
 
 | Milestone | State | Review checkpoint |
 |---|---|---|
-| M0 Machine bootstrap | In progress: needs a Windows reboot before Ubuntu can be registered | R1 (with M1) |
+| M0 Machine bootstrap | In progress: waiting on human steps (PAT, Claude login, `.env`) | R1 (with M1) |
 | M1 Scaffold, environment, CI | Not started | R1 |
 | M2 Walking skeleton (Cesium) | Not started | R2 |
 | M3 Sources, acquisition, lock, fixtures | Not started | |
@@ -22,7 +22,10 @@
 | M12 EDDIE v5 plugin | Not started | R5 |
 
 ## Blocked
-- **Windows reboot.** After the WSL package was installed, Windows reports a pending reboot (CBS `RebootPending`), and `wsl --install -d Ubuntu-24.04` won't register the distribution until the machine restarts. An interactive RDP session was active at the time, so the agent did not reboot without asking.
+- **Human M0 steps (plan §4.3 steps 12, 13, 15):**
+  1. A fine-grained PAT scoped to this repository, given to `gh auth login --with-token` in WSL. The repository can't be cloned on the build machine until this is done.
+  2. Complete the Claude Code login in WSL. Claude Code is already installed.
+  3. Create `~/src/3dgeo-tiles/.env` with the LINZ key (after the clone).
 
 ## Facts recorded
 - `aoi.geojson` sha256: `4044bccaaf63341336fece6c66781c6259a28299635f7e54a6f87d49271ac2ef`
@@ -41,3 +44,20 @@
 - 2026-12-09 — The inbox `wsl.exe` stub won't install over SSH (it just prints "not installed"). Installed the WSL **3.0.5** MSI from github.com/microsoft/WSL instead (sha256 `2313EFC5…25EAA`, Authenticode Valid, Microsoft Corporation). Kernel 6.18.58.1-1.
 - 2026-12-09 — Wrote `C:\Users\xxx\.wslconfig` (memory=36GB, processors=24, swap=16GB) and set the WSL default version to 2. Power plan: AC standby and hibernate set to 0 (never).
 - 2026-12-09 — `wsl --install -d Ubuntu-24.04 --no-launch --web-download` re-ran DISM for VirtualMachinePlatform and reported "Changes will not be effective until the system is rebooted". No distribution was registered. Waiting for one reboot.
+- 2026-12-09 — Rebooted remotely, with the user's agreement, and the machine was back in about 2 minutes. Ubuntu-24.04 installed (WSL 2). Root bootstrap:
+  - user `xxx` with passwordless sudo
+  - `/etc/wsl.conf` (`systemd=true`, `default=xxx`)
+  - `apt upgrade` plus build-essential, git, curl, unzip, jq, tmux, ca-certificates and gh
+  - Docker Engine 29.10.1 from Docker's apt repository, with `xxx` in the `docker` group
+
+  User bootstrap: pixi 0.86.0, Claude Code 2.1.339 (native installer, `~/.local/bin` on PATH) and the global git identity (Matt Wilson / noreply). Scripts kept in `~/bootstrap/`.
+- 2026-12-09 — Created the Windows scheduled task `3DGeo-WSL-KeepAlive`: at startup and at logon, S4U, it runs `wsl.exe -d Ubuntu-24.04 --exec /bin/sleep infinity`, so the VM stays up with no one logged in. A `tmux` session started over SSH survived the disconnect for over 100 s.
+- 2026-12-09 — Agent-side M0 checks, in WSL over SSH:
+  - `whoami` xxx; PID 1 systemd; `sudo -n` ok
+  - `docker run --rm hello-world` ok, without sudo
+  - `pixi --version` 0.86.0; `claude --version` 2.1.339; gh 2.45.0; git 2.43.0
+  - `nproc` 24; `free -g` total 35; `df -h ~` 1007G with 953G free
+  - Ubuntu 24.04.5 LTS, kernel 6.18.58.1-microsoft-standard-WSL2
+  - `nvidia-smi`: RTX 5070, driver 610.88, 12 GB
+
+  Still to do: `gh auth status`, `gh repo view`, the clone and the `.env` check. All are waiting on the human steps.
