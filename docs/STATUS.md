@@ -8,7 +8,7 @@
 | Milestone | State | Review checkpoint |
 |---|---|---|
 | M0 Machine bootstrap | Done 2026-12-09 | R1 (with M1) |
-| M1 Scaffold, environment, CI | Done 2026-12-09 (dev issue 2, tag `m1-done`) | R1: awaiting approval |
+| M1 Scaffold, environment, CI | Done 2026-12-09 (dev issue 2, tag `m1-done`) | R1: awaiting approval (dev issue 3) |
 | M2 Walking skeleton (Cesium) | Not started | R2 |
 | M3 Sources, acquisition, lock, fixtures | Not started | |
 | M4 Prepare + canonical features | Not started | |
@@ -25,7 +25,7 @@
 - Nothing.
 
 ## M1 results (2026-12-09)
-- **PR:** dev issue 2, squash-merged as `912d25f`, tagged `m1-done`. CI on the PR head: https://github.com/MatthewDWilson/3DGeo-Tiles/actions/runs/48165214017 (green). CI on main after merge: https://github.com/MatthewDWilson/3DGeo-Tiles/actions/runs/48165654550.
+- **PR:** dev issue 2, squash-merged as `912d25f`, tagged `m1-done`. CI on the PR head: https://github.com/MatthewDWilson/3DGeo-Tiles/actions/runs/48165214017 (green). CI on main (`ffcfd60`, the merge plus this STATUS update; the run for `912d25f` alone was cancelled by the concurrency group when this commit was pushed): https://github.com/MatthewDWilson/3DGeo-Tiles/actions/runs/48165819643 (green).
 - **Tests:** 39 passed locally (37 unit, 2 integration) in about 6 s; the same in CI. Lint: ruff clean, mypy strict clean (8 source files).
 - **`pixi run doctor` on the build machine:** exit 0. 11 OK, 0 failed, 1 pending:
   - python 3.12.16; GDAL 3.13.3 (GTiff/COG/Parquet/WEBP/GPKG/JPEG drivers; LERC/WEBP/JPEG codecs); PDAL 2.10.2 / python-pdal 3.5.5; PROJ 9.9.0 / pyproj 3.8.0, network off
@@ -92,4 +92,4 @@
     - Overture: the STAC `latest` is `2026-11-18.0`; the S3 buildings listing and the Azure mirror both return 200.
     - PROJ: the `cdn.proj.org` geoid grid returns 200 at 5.2 MB.
   - Claude Code 2.1.339: `claude auth status` shows loggedIn true (claude.ai).
-- 2026-12-09 — **M1 done.** Branch `m01-scaffold`, dev issue 2 (squash-merged, `912d25f`, tag `m1-done`). Delivered: pixi environment and lock; core package `three_dgeo_tiles` with `crs` (geoid guard), `doctor`, `validator`, `secrets`, `logging` and a Typer CLI skeleton; pinned Node tools; GitHub Actions CI with a cached geoid grid; Dependabot for Actions; ADRs 0001–0010; CLAUDE.md reconciled with plan §8. M1 GitHub milestone closed; R1 review-checkpoint issue opened. **Not starting M2 until R1 is approved.**
+- 2026-12-09 — **M1 done.** Branch `m01-scaffold`, dev issue 2 (squash-merged, `912d25f`, tag `m1-done`). Delivered: pixi environment and lock; core package `three_dgeo_tiles` with `crs` (geoid guard), `doctor`, `validator`, `secrets`, `logging` and a Typer CLI skeleton; pinned Node tools; GitHub Actions CI with a cached geoid grid; Dependabot for Actions; ADRs 0001–0010; CLAUDE.md reconciled with plan §8. M1 GitHub milestone closed; R1 review-checkpoint dev issue 3 opened. **Not starting M2 until R1 is approved.**
