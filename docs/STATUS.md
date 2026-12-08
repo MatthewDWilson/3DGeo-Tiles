@@ -1,14 +1,14 @@
 # Status
 
-**Current milestone:** M1 — scaffold, environment, CI (M0 complete 2026-12-09)
-**Last updated:** 2026-12-09 (planning session)
+**Current milestone:** R1 review checkpoint (M0 + M1 complete 2026-12-09). Waiting for human approval before M2.
+**Last updated:** 2026-12-09 (M1 implementation session)
 
 ## Milestones
 
 | Milestone | State | Review checkpoint |
 |---|---|---|
 | M0 Machine bootstrap | Done 2026-12-09 | R1 (with M1) |
-| M1 Scaffold, environment, CI | Not started | R1 |
+| M1 Scaffold, environment, CI | Done 2026-12-09 (dev issue 2, tag `m1-done`) | R1: awaiting approval |
 | M2 Walking skeleton (Cesium) | Not started | R2 |
 | M3 Sources, acquisition, lock, fixtures | Not started | |
 | M4 Prepare + canonical features | Not started | |
@@ -24,6 +24,19 @@
 ## Blocked
 - Nothing.
 
+## M1 results (2026-12-09)
+- **PR:** dev issue 2, squash-merged as `912d25f`, tagged `m1-done`. CI on the PR head: https://github.com/MatthewDWilson/3DGeo-Tiles/actions/runs/48165214017 (green). CI on main after merge: https://github.com/MatthewDWilson/3DGeo-Tiles/actions/runs/48165654550.
+- **Tests:** 39 passed locally (37 unit, 2 integration) in about 6 s; the same in CI. Lint: ruff clean, mypy strict clean (8 source files).
+- **`pixi run doctor` on the build machine:** exit 0. 11 OK, 0 failed, 1 pending:
+  - python 3.12.16; GDAL 3.13.3 (GTiff/COG/Parquet/WEBP/GPKG/JPEG drivers; LERC/WEBP/JPEG codecs); PDAL 2.10.2 / python-pdal 3.5.5; PROJ 9.9.0 / pyproj 3.8.0, network off
+  - geoid: `nz_linz_nzgeoid2016.tif` in `~/3dgeo-data/proj`, h − H at the AOI centre = 12.168 m
+  - node v22.23.5; 3d-tiles-validator 0.6.1, @gltf-transform/cli 4.5.1; Docker Engine 29.10.1
+  - **roofer: PENDING** (installed in M6; `doctor.ROOFER_REQUIRED` flips then)
+  - licence (no triangle/py3dtiles/gltfpack); disk 1% used, 1020 GB free; optional LINZ keys both set (presence only)
+- **Anchor** (AOI centroid, H = 0): NZTM x 1571859.47, y 5196641.98; lon 172.652590, lat −43.382565; h = 12.168 m.
+- **Resolved versions:** shapely 2.2.0, pymartini 0.6.0, pydelatin 0.4.0, mapbox_earcut 2.1.0, trimesh 5.2.2, fast-simplification 0.2.0, pygltflib 1.16.5, rasterio 1.5.2, geopandas 1.2.1, pyarrow 25.0.1, duckdb 2.0.1, numpy 2.5.5, manifold3d 3.5.5 (pypi), cjio 0.10.1 (pypi). `.pixi` is 1.9 GB; `tools/node/node_modules` is 300 MB.
+- **Milestone-exit routine:** validator smoke on the reference spike tileset and GLB gave 0 errors. Playwright and screenshots do not apply until M2.
+
 ## Facts recorded
 - `aoi.geojson` sha256: `4044bccaaf63341336fece6c66781c6259a28299635f7e54a6f87d49271ac2ef`
 - **Build machine survey (2026-12-08):**
@@ -33,6 +46,15 @@
   - WSL and VirtualMachinePlatform features were disabled at survey time (enabled later the same day; see Log)
   - No Docker, Node, pixi or Claude Code installed
   - Network: direct, no proxy; all required hosts return HTTP 200 with clean TLS
+
+## Verified external behaviour (spikes)
+- **2026-12-09, conda-forge linux-64:** pdal 2.10.2, python-pdal 3.5.5, pymartini 0.6.0, pydelatin 0.4.0, mapbox_earcut 2.1.0, fast-simplification 0.2.0, pygltflib 1.16.5 and gdal 3.13.3 are all available. An unconstrained solve picks mapbox_earcut 1.0.0, so `pixi.toml` pins `2.1.*`.
+- **2026-12-09, npm:** 3d-tiles-validator 0.6.1 is `latest`; @gltf-transform/cli 4.5.1 exists. Validator flags `--tilesetFile`, `--tileContentFile`, `--reportFile` confirmed from `--help`.
+- **2026-12-09, validator exit code:** 0.6.1 **exits 0 even with errors** (a broken tileset gave `numErrors: 3`, exit 0). Always use `3dgeo-tiles validate` / `run_validator`, which read the report (ADR 0008).
+- **2026-12-09, geoid:** without the grid PROJ 9.9.0 silently uses a ballpark vertical transform (h − H = 0). `projsync --file nz_linz_nzgeoid2016.tif --target-dir ~/3dgeo-data/proj` fetched it (5,232,082 bytes, sha256 `b986261d778e30b52b7d9ae24280c704c280c13bb02e51f3dca65fa862d1f027`); then `vgridshift` gives 12.168 m. PROJ 9.9.0 knows the compound CRS as EPSG:11460 (ADR 0009).
+- **2026-12-09, `prefix-dev/setup-pixi` v0.11.3:** inputs `pixi-version`, `locked`, `cache`, `cache-write` confirmed from its `action.yml`. `actions/checkout@v7` and `actions/cache@v6` tags exist.
+- **2026-12-09, gh 2.45 (Ubuntu package):** `gh pr edit` and `gh pr checks` fail (Projects-classic GraphQL deprecation; the PAT lacks the checks scope). Workaround: `gh api -X PATCH repos/…/pulls/N -F body=@file` and `gh run list/view`.
+- **2026-12-09, hosted runner:** ubuntu-latest's root disk is about 84% used by the image, so CI runs `doctor --skip disk`.
 
 ## Log
 - 2026-12-08 — The plan was reviewed and written; external facts verified (plan Appendix B). Repository initialised from the planning laptop with the plan, the original design, the Nemotron review, the AOI and the research spikes.
@@ -70,3 +92,4 @@
     - Overture: the STAC `latest` is `2026-11-18.0`; the S3 buildings listing and the Azure mirror both return 200.
     - PROJ: the `cdn.proj.org` geoid grid returns 200 at 5.2 MB.
   - Claude Code 2.1.339: `claude auth status` shows loggedIn true (claude.ai).
+- 2026-12-09 — **M1 done.** Branch `m01-scaffold`, dev issue 2 (squash-merged, `912d25f`, tag `m1-done`). Delivered: pixi environment and lock; core package `three_dgeo_tiles` with `crs` (geoid guard), `doctor`, `validator`, `secrets`, `logging` and a Typer CLI skeleton; pinned Node tools; GitHub Actions CI with a cached geoid grid; Dependabot for Actions; ADRs 0001–0010; CLAUDE.md reconciled with plan §8. M1 GitHub milestone closed; R1 review-checkpoint issue opened. **Not starting M2 until R1 is approved.**
