@@ -1,0 +1,217 @@
+"""Coordinate pipeline (plan §5.1).
+
+Processing CRS is NZTM2000 (EPSG:2193) + NZVD2016 height (EPSG:7839). Output
+vertices are local ENU metres about a shared anchor, written to glTF as
+``(E, U, -N)``; each layer's root ``transform`` is the ENU->ECEF matrix at the
+anchor.
+
+The geoid guard is mandatory: without ``nz_linz_nzgeoid2016.tif`` PROJ silently
+falls back to a *ballpark* vertical transform (h == H), sinking the whole scene
+by about 12 m. :func:`assert_geoid_available` fails hard in that case.
+"""
+
+from __future__ import annotations
+
+import json
+import warnings
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+import numpy.typing as npt
+import pyproj
+from pyproj.transformer import Transformer, TransformerGroup
+
+from three_dgeo_tiles.config import proj_grid_dir
+
+NZTM = "EPSG:2193"
+NZVD2016 = "EPSG:7839"  # NOT 7893 (plan C1)
+PROCESSING_CRS = f"{NZTM}+7839"
+WGS84_3D = "EPSG:4979"
+ECEF = "EPSG:4978"
+CRS84 = "OGC:CRS84"
+
+GEOID_GRID = "nz_linz_nzgeoid2016.tif"
+#: Expected NZVD2016 -> ellipsoid separation in the Kaiapoi AOI (plan C2, §5.1).
+GEOID_SEPARATION_RANGE = (11.9, 12.5)
+#: A point near the centre of the POC AOI (NZTM metres), used when no anchor is given.
+DEFAULT_CHECK_POINT = (1571856.0, 5196643.5)
+
+FloatArray = npt.NDArray[np.float64]
+
+
+class GeoidGridError(RuntimeError):
+    """The NZGeoid2016 grid is missing, or PROJ would not use it."""
+
+
+def register_grid_dir(grid_dir: Path | None = None) -> Path:
+    """Add our PROJ grid directory to PROJ's search path (idempotent)."""
+    grid_dir = (grid_dir or proj_grid_dir()).expanduser().resolve()
+    current = pyproj.datadir.get_data_dir().split(":")
+    if str(grid_dir) not in current:
+        pyproj.datadir.append_data_dir(str(grid_dir))
+    return grid_dir
+
+
+def vertical_transformer(grid_dir: Path | None = None) -> Transformer:
+    """Return the verified grid-based ``2193+7839 -> 4979`` transformer.
+
+    Raises :class:`GeoidGridError` if the best operation is unavailable or the
+    chosen pipeline does not apply ``nz_linz_nzgeoid2016.tif``.
+    """
+    if pyproj.network.is_network_enabled():  # type: ignore[attr-defined]
+        raise GeoidGridError(
+            "PROJ network access is enabled; builds must not fetch grids at run time. "
+            "Set PROJ_NETWORK=OFF."
+        )
+    path = register_grid_dir(grid_dir)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)  # we raise our own, clearer error
+        group = TransformerGroup(PROCESSING_CRS, WGS84_3D, always_xy=True)
+    missing = sorted(
+        {g.short_name for op in group.unavailable_operations for g in op.grids if not g.available}
+    )
+    if not group.best_available or not group.transformers:
+        raise GeoidGridError(
+            f"Geoid grid not available to PROJ (missing: {', '.join(missing) or 'unknown'}). "
+            f"Searched {path}. Run `pixi run fetch-geoid`."
+        )
+    transformer = group.transformers[0]
+    definition = transformer.definition
+    if GEOID_GRID not in definition or "vgridshift" not in definition:
+        raise GeoidGridError(
+            f"Chosen transform does not apply {GEOID_GRID}: {transformer.description}"
+        )
+    return transformer
+
+
+def assert_geoid_available(
+    grid_dir: Path | None = None, check_point: tuple[float, float] | None = None
+) -> float:
+    """Geoid guard (plan §5.1). Returns the measured separation h - H in metres."""
+    transformer = vertical_transformer(grid_dir)
+    x, y = check_point or DEFAULT_CHECK_POINT
+    _lon, _lat, h = transformer.transform(x, y, 0.0, errcheck=True)
+    lo, hi = GEOID_SEPARATION_RANGE
+    if not (lo <= h <= hi):
+        raise GeoidGridError(f"Geoid separation {h:.3f} m at {x},{y} is outside [{lo}, {hi}]")
+    return float(h)
+
+
+@dataclass(frozen=True)
+class Anchor:
+    """The shared ENU origin: AOI centroid at H = 0 m NZVD2016."""
+
+    x: float
+    y: float
+    H: float
+    lon: float
+    lat: float
+    h: float
+    ecef: tuple[float, float, float]
+
+    @property
+    def rotation(self) -> FloatArray:
+        """3x3 matrix whose rows are the E, N, U unit vectors in ECEF."""
+        return enu_rotation(self.lon, self.lat)
+
+
+def enu_rotation(lon_deg: float, lat_deg: float) -> FloatArray:
+    lon, lat = np.radians(lon_deg), np.radians(lat_deg)
+    sl, cl, sp, cp = np.sin(lon), np.cos(lon), np.sin(lat), np.cos(lat)
+    return np.array(
+        [
+            [-sl, cl, 0.0],
+            [-sp * cl, -sp * sl, cp],
+            [cp * cl, cp * sl, sp],
+        ]
+    )
+
+
+_GEODETIC_TO_ECEF = Transformer.from_crs(WGS84_3D, ECEF, always_xy=True)
+
+
+def geodetic_to_ecef(lon: npt.ArrayLike, lat: npt.ArrayLike, h: npt.ArrayLike) -> FloatArray:
+    x, y, z = _GEODETIC_TO_ECEF.transform(lon, lat, h, errcheck=True)
+    return np.stack([np.asarray(x), np.asarray(y), np.asarray(z)], axis=-1).astype(np.float64)
+
+
+def ecef_to_geodetic(xyz: npt.ArrayLike) -> FloatArray:
+    p = np.asarray(xyz, dtype=np.float64)
+    lon, lat, h = _GEODETIC_TO_ECEF.transform(
+        p[..., 0], p[..., 1], p[..., 2], direction="INVERSE", errcheck=True
+    )
+    return np.stack([np.asarray(lon), np.asarray(lat), np.asarray(h)], axis=-1)
+
+
+def make_anchor(x: float, y: float, transformer: Transformer, H: float = 0.0) -> Anchor:
+    lon, lat, h = transformer.transform(x, y, H, errcheck=True)
+    e = geodetic_to_ecef(lon, lat, h)
+    return Anchor(
+        x, y, H, float(lon), float(lat), float(h), (float(e[0]), float(e[1]), float(e[2]))
+    )
+
+
+def aoi_centroid_nztm(aoi_path: Path) -> tuple[float, float]:
+    """Centroid of the AOI polygon (CRS84 GeoJSON) in NZTM metres."""
+    import shapely
+    from shapely.geometry import shape
+
+    doc = json.loads(aoi_path.read_text(encoding="utf-8"))
+    geom = doc
+    if doc.get("type") == "FeatureCollection":
+        geom = doc["features"][0]["geometry"]
+    elif doc.get("type") == "Feature":
+        geom = doc["geometry"]
+    to_nztm = Transformer.from_crs(CRS84, NZTM, always_xy=True)
+    poly = shapely.transform(
+        shape(geom), lambda xy: np.column_stack(to_nztm.transform(xy[:, 0], xy[:, 1]))
+    )
+    c = poly.centroid
+    return float(c.x), float(c.y)
+
+
+def anchor_from_aoi(aoi_path: Path, transformer: Transformer | None = None) -> Anchor:
+    transformer = transformer or vertical_transformer()
+    x, y = aoi_centroid_nztm(aoi_path)
+    return make_anchor(x, y, transformer)
+
+
+def enu_to_ecef_matrix(anchor: Anchor) -> list[float]:
+    """Column-major 4x4 ENU->ECEF matrix for a tileset ``root.transform``."""
+    r = anchor.rotation  # rows E, N, U
+    x, y, z = anchor.ecef
+    return [*r[0], 0.0, *r[1], 0.0, *r[2], 0.0, x, y, z, 1.0]
+
+
+def ecef_to_enu(xyz: npt.ArrayLike, anchor: Anchor) -> FloatArray:
+    d = np.asarray(xyz, dtype=np.float64) - np.asarray(anchor.ecef)
+    out: FloatArray = d @ anchor.rotation.T
+    return out
+
+
+def enu_to_ecef(enu: npt.ArrayLike, anchor: Anchor) -> FloatArray:
+    out: FloatArray = np.asarray(enu, dtype=np.float64) @ anchor.rotation + np.asarray(anchor.ecef)
+    return out
+
+
+def nztm_to_enu(
+    xyz: npt.ArrayLike, anchor: Anchor, transformer: Transformer | None = None
+) -> FloatArray:
+    """(x, y, H) in EPSG:2193+7839 -> local ENU metres about ``anchor``."""
+    transformer = transformer or vertical_transformer()
+    p = np.asarray(xyz, dtype=np.float64)
+    lon, lat, h = transformer.transform(p[..., 0], p[..., 1], p[..., 2], errcheck=True)
+    return ecef_to_enu(geodetic_to_ecef(lon, lat, h), anchor)
+
+
+def enu_to_gltf(enu: npt.ArrayLike) -> npt.NDArray[np.float32]:
+    """ENU (z-up) -> glTF (y-up): ``(E, N, U) -> (E, U, -N)`` as float32."""
+    p = np.asarray(enu, dtype=np.float64)
+    return np.stack([p[..., 0], p[..., 2], -p[..., 1]], axis=-1).astype(np.float32)
+
+
+def gltf_to_enu(gltf: npt.ArrayLike) -> FloatArray:
+    """Inverse of :func:`enu_to_gltf`; equals the y-up -> z-up rotation 3D Tiles clients apply."""
+    p = np.asarray(gltf, dtype=np.float64)
+    return np.stack([p[..., 0], -p[..., 2], p[..., 1]], axis=-1)

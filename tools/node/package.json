@@ -1,0 +1,13 @@
+{
+  "name": "3dgeo-tiles-node-tools",
+  "private": true,
+  "description": "Pinned Node tools for 3DGeo-Tiles: 3D Tiles validator (M1+) and glTF Transform (M10).",
+  "license": "AGPL-3.0-or-later",
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "dependencies": {
+    "3d-tiles-validator": "0.6.1",
+    "@gltf-transform/cli": "4.5.1"
+  }
+}

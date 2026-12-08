@@ -1,0 +1,275 @@
+"""Environment checks for ``3dgeo-tiles doctor`` (plan M1).
+
+Each check returns a :class:`CheckResult`. ``FAIL`` makes the command exit
+non-zero. ``PENDING`` marks a tool that a *later* milestone installs (roofer,
+M6): it is reported but does not fail the run until that milestone flips its
+``required`` flag.
+"""
+
+from __future__ import annotations
+
+import enum
+import importlib.metadata as md
+import json
+import shutil
+import subprocess
+import sys
+from collections.abc import Callable
+from dataclasses import asdict, dataclass
+from pathlib import Path
+
+from three_dgeo_tiles import __version__
+from three_dgeo_tiles.config import data_dir, proj_grid_dir, repo_root
+from three_dgeo_tiles.secrets import KNOWN_SECRET_VARS, is_set
+
+#: Pinned expectations (plan Appendix A, pixi.toml, tools/node/package.json).
+MIN_GDAL = (3, 10)
+PDAL_SERIES = (2, 10)
+NODE_MAJOR = 22
+NODE_TOOLS = {"3d-tiles-validator": "0.6.1", "@gltf-transform/cli": "4.5.1"}
+#: roofer becomes required at M6 (plan §6.6). Flip to True in that milestone.
+ROOFER_REQUIRED = False
+DISK_LIMIT = 0.80  # plan §8.4
+
+
+class Status(enum.StrEnum):
+    OK = "ok"
+    WARN = "warn"
+    PENDING = "pending"
+    FAIL = "fail"
+
+
+@dataclass
+class CheckResult:
+    name: str
+    status: Status
+    detail: str
+
+
+def _run(cmd: list[str], timeout: float = 30) -> tuple[int, str]:
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, check=False)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return 127, str(exc)
+    return proc.returncode, (proc.stdout + proc.stderr).strip()
+
+
+def _ver(text: str) -> tuple[int, ...]:
+    parts: list[int] = []
+    for piece in text.strip().lstrip("v").split("."):
+        digits = "".join(ch for ch in piece if ch.isdigit())
+        if not digits:
+            break
+        parts.append(int(digits))
+    return tuple(parts)
+
+
+def check_python() -> CheckResult:
+    v = sys.version_info
+    ok = (v.major, v.minor) == (3, 12)
+    return CheckResult(
+        "python",
+        Status.OK if ok else Status.FAIL,
+        f"{v.major}.{v.minor}.{v.micro}; three_dgeo_tiles {__version__}",
+    )
+
+
+def check_gdal() -> CheckResult:
+    from osgeo import gdal
+
+    version = gdal.__version__
+    problems: list[str] = []
+    if _ver(version)[:2] < MIN_GDAL:
+        problems.append(f"GDAL {version} < {MIN_GDAL}")
+    for drv in ("GTiff", "COG", "Parquet", "WEBP", "GPKG", "JPEG"):
+        if gdal.GetDriverByName(drv) is None:
+            problems.append(f"driver {drv} missing")
+    gtiff = gdal.GetDriverByName("GTiff")
+    options = (gtiff.GetMetadataItem("DMD_CREATIONOPTIONLIST") or "") if gtiff else ""
+    for codec in ("LERC", "WEBP", "JPEG"):
+        if codec not in options:
+            problems.append(f"GTiff codec {codec} missing")
+    detail = f"GDAL {version}; drivers GTiff/COG/Parquet/WEBP/GPKG/JPEG; codecs LERC/WEBP/JPEG"
+    return CheckResult(
+        "gdal", Status.FAIL if problems else Status.OK, "; ".join(problems) or detail
+    )
+
+
+def check_pdal() -> CheckResult:
+    try:
+        import pdal
+    except ImportError as exc:
+        return CheckResult("pdal", Status.FAIL, f"python-pdal import failed: {exc}")
+    code, out = _run(["pdal", "--version"])
+    lib = ""
+    for token in out.split():
+        if token[:1].isdigit():
+            lib = token
+            break
+    if code != 0 or _ver(lib)[:2] != PDAL_SERIES:
+        return CheckResult("pdal", Status.FAIL, f"pdal CLI {lib or 'not found'} (need 2.10.x)")
+    return CheckResult("pdal", Status.OK, f"PDAL {lib}; python-pdal {pdal.__version__}")
+
+
+def check_proj() -> CheckResult:
+    import pyproj
+
+    if pyproj.network.is_network_enabled():  # type: ignore[attr-defined]
+        return CheckResult("proj", Status.FAIL, "PROJ network enabled; set PROJ_NETWORK=OFF")
+    return CheckResult(
+        "proj",
+        Status.OK,
+        f"PROJ {pyproj.proj_version_str}; pyproj {pyproj.__version__}; network off",
+    )
+
+
+def check_geoid() -> CheckResult:
+    from three_dgeo_tiles import crs
+
+    try:
+        sep = crs.assert_geoid_available()
+    except crs.GeoidGridError as exc:
+        return CheckResult("geoid", Status.FAIL, str(exc))
+    return CheckResult(
+        "geoid",
+        Status.OK,
+        f"{crs.GEOID_GRID} in {proj_grid_dir()}; h-H at AOI centre = {sep:.3f} m",
+    )
+
+
+def check_node() -> CheckResult:
+    node = shutil.which("node")
+    if not node:
+        return CheckResult("node", Status.FAIL, "node not on PATH (run inside `pixi run`)")
+    _, out = _run([node, "--version"])
+    if _ver(out)[:1] != (NODE_MAJOR,):
+        return CheckResult("node", Status.FAIL, f"node {out}, need {NODE_MAJOR}.x")
+    return CheckResult("node", Status.OK, f"node {out}")
+
+
+def check_node_tools() -> CheckResult:
+    root = repo_root()
+    if root is None:
+        return CheckResult("node-tools", Status.WARN, "not running from a checkout")
+    modules = root / "tools" / "node" / "node_modules"
+    found: list[str] = []
+    problems: list[str] = []
+    for name, want in NODE_TOOLS.items():
+        pkg = modules / name / "package.json"
+        if not pkg.is_file():
+            problems.append(f"{name} not installed")
+            continue
+        have = json.loads(pkg.read_text(encoding="utf-8")).get("version")
+        (found if have == want else problems).append(f"{name}@{have}")
+    if problems:
+        return CheckResult(
+            "node-tools", Status.FAIL, "; ".join(problems) + " (run `pixi run node-install`)"
+        )
+    return CheckResult("node-tools", Status.OK, ", ".join(found))
+
+
+def check_roofer() -> CheckResult:
+    root = repo_root()
+    candidates = [shutil.which("roofer")]
+    if root is not None:
+        candidates.append(str(root / "tools" / "bin" / "roofer"))
+    for cand in candidates:
+        if cand and Path(cand).is_file():
+            code, out = _run([cand, "--version"])
+            if code == 0:
+                return CheckResult("roofer", Status.OK, f"{cand}: {out.splitlines()[0]}")
+    status = Status.FAIL if ROOFER_REQUIRED else Status.PENDING
+    return CheckResult("roofer", status, "not installed (expected: installed in M6, plan §6.6)")
+
+
+def check_docker() -> CheckResult:
+    if not shutil.which("docker"):
+        return CheckResult("docker", Status.FAIL, "docker CLI not found")
+    code, out = _run(["docker", "version", "--format", "{{.Server.Version}}"])
+    if code != 0:
+        return CheckResult("docker", Status.FAIL, f"docker daemon not reachable: {out[:200]}")
+    return CheckResult("docker", Status.OK, f"Docker Engine {out}")
+
+
+def check_forbidden_packages() -> CheckResult:
+    """C16: the ``triangle`` package must never be installed."""
+    present = []
+    for name in ("triangle", "gltfpack", "py3dtiles"):
+        try:
+            md.version(name)
+            present.append(name)
+        except md.PackageNotFoundError:
+            pass
+    if present:
+        return CheckResult("licence", Status.FAIL, f"forbidden packages installed: {present}")
+    return CheckResult("licence", Status.OK, "triangle, py3dtiles, gltfpack absent")
+
+
+def check_disk() -> CheckResult:
+    path = data_dir()
+    probe = path if path.exists() else Path.home()
+    usage = shutil.disk_usage(probe)
+    frac = usage.used / usage.total
+    detail = f"{probe}: {frac:.0%} used, {usage.free / 1e9:.0f} GB free"
+    return CheckResult("disk", Status.FAIL if frac > DISK_LIMIT else Status.OK, detail)
+
+
+def check_secrets() -> CheckResult:
+    """Optional keys: report presence only (never values). Never fails."""
+    flags = [f"{name}={'set' if is_set(name) else 'unset'}" for name in KNOWN_SECRET_VARS[:2]]
+    return CheckResult("keys", Status.OK, "optional; " + ", ".join(flags))
+
+
+#: Check name (as reported) -> check function, in display order.
+CHECKS: dict[str, Callable[[], CheckResult]] = {
+    "python": check_python,
+    "gdal": check_gdal,
+    "pdal": check_pdal,
+    "proj": check_proj,
+    "geoid": check_geoid,
+    "node": check_node,
+    "node-tools": check_node_tools,
+    "docker": check_docker,
+    "roofer": check_roofer,
+    "licence": check_forbidden_packages,
+    "disk": check_disk,
+    "keys": check_secrets,
+}
+
+
+def run_checks(skip: set[str] | None = None) -> list[CheckResult]:
+    unknown = (skip or set()) - set(CHECKS)
+    if unknown:
+        raise ValueError(f"unknown checks: {sorted(unknown)}")
+    results = []
+    for name, check in CHECKS.items():
+        if skip and name in skip:
+            continue
+        try:
+            results.append(check())
+        except Exception as exc:  # a broken check must not hide the others
+            results.append(CheckResult(name, Status.FAIL, f"check crashed: {exc!r}"))
+    return results
+
+
+def failed(results: list[CheckResult]) -> bool:
+    return any(r.status is Status.FAIL for r in results)
+
+
+def as_json(results: list[CheckResult]) -> str:
+    return json.dumps([asdict(r) for r in results], indent=2)
+
+
+def fetch_geoid(target: Path | None = None) -> Path:
+    """Download the NZGeoid2016 grid with ``projsync`` (explicit, network)."""
+    from three_dgeo_tiles import crs
+
+    target = (target or proj_grid_dir()).expanduser()
+    target.mkdir(parents=True, exist_ok=True)
+    projsync = shutil.which("projsync")
+    if not projsync:
+        raise RuntimeError("projsync not found (run inside `pixi run`)")
+    subprocess.run(
+        [projsync, "--file", crs.GEOID_GRID, "--target-dir", str(target), "--quiet"], check=True
+    )
+    return target / crs.GEOID_GRID

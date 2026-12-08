@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # No secrets in CI: builds and tests must pass with no keys set (CLAUDE.md).
+  THREEDGEO_DATA_DIR: ${{ github.workspace }}/../3dgeo-data
+  PROJ_NETWORK: "OFF"
+
+jobs:
+  test:
+    name: lint + tests (ubuntu-latest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.86.0
+          locked: true
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+
+      - name: Cache PROJ geoid grid
+        id: geoid-cache
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.THREEDGEO_DATA_DIR }}/proj
+          key: proj-nz_linz_nzgeoid2016-v1
+
+      - name: Fetch geoid grid (cache miss only)
+        if: steps.geoid-cache.outputs.cache-hit != 'true'
+        run: pixi run fetch-geoid
+
+      - name: Cache npm downloads
+        uses: actions/cache@v6
+        with:
+          path: ~/.npm
+          key: npm-${{ hashFiles('tools/node/package-lock.json') }}
+
+      - name: Install pinned Node tools
+        run: pixi run node-install
+
+      - name: Lint (ruff + mypy)
+        run: pixi run lint
+
+      - name: Unit tests
+        run: pixi run test
+
+      - name: Integration tests (validator smoke)
+        run: pixi run test-integration
+
+      - name: Doctor
+        # The disk rule (<= 80 %) is about the WSL build volume; hosted runner
+        # images ship about 84 % full, so that one check is skipped here.
+        run: pixi run doctor --skip disk

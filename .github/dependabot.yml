@@ -1,0 +1,10 @@
+# Dependabot for GitHub Actions only (plan M1). Python/conda and Node pins are
+# upgraded deliberately in their own PRs with a validator + determinism re-run.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci

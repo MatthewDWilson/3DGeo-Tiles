@@ -1,0 +1,28 @@
+# Pipeline parameters (plan §5.2, §5.3, §5.8, §6). Starting values; consumed from M4.
+# Changing a stage's section changes that stage's fingerprint.
+aoi_id: kaiapoi-poc
+halo_m: 50
+
+budgets:            # plan §5.8; exceeding one by more than 2x is a blocker
+  wall_time_h: 2
+  peak_rss_gb: 16
+  working_disk_gb: 30
+  product_size_gb: 1.5
+  single_glb_mb: 8
+  terrain_l3_glb_mb: 12
+
+terrain:
+  grid_nodes: 257
+  martini_max_error_m: {0: 4.0, 1: 1.5, 2: 0.5, 3: 0.15}
+  texture_px: {0: 1024, 1: 1024, 2: 1024, 3: 2048}
+  qa: {rmse_m: 0.15, p95_m: 0.35}
+
+geometric_error:    # plan §5.3 root/level values (terrain is measured)
+  root_tileset: 1000
+  buildings: {root: 60, L1: 4.0, L3: 0.0}
+  transport: {root: 30, L2: 0.0}
+  water: {root: 60, L2: 0.0}
+  vegetation: {root: 40, L3: 0.0}
+
+buildings:
+  qa: {lod22_share_min: 0.80, lod22_share_warn: 0.70, roof_dsm_median_abs_m: 0.5, min_area_m2: 30}

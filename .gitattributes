@@ -15,3 +15,6 @@ aoi.geojson -text
 *.parquet binary
 *.gpkg binary
 *.zip  binary
+
+# pixi lock file: generated; never hand-merge
+pixi.lock merge=binary linguist-language=YAML linguist-generated=true

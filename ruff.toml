@@ -1,0 +1,19 @@
+target-version = "py312"
+line-length = 100
+extend-exclude = ["reference/spikes", "tools/node/node_modules", ".pixi"]
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "T20", "PTH", "N"]
+ignore = [
+    "N802",   # allow e.g. test names with CRS codes
+    "N806",   # math-style capitals (H for orthometric height)
+    "N803",
+    "N815",
+    "RUF001", "RUF002", "RUF003",  # unicode in docs (en dashes, minus signs)
+]
+
+[lint.per-file-ignores]
+"packages/core/tests/**" = ["T20"]
+
+[lint.isort]
+known-first-party = ["three_dgeo_tiles"]

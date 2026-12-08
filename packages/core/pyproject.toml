@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "3dgeo-tiles"
+version = "0.1.0.dev0"
+description = "Open, reproducible pipeline that builds OGC 3D Tiles 1.1 from open geospatial data"
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+requires-python = ">=3.12"
+authors = [{ name = "Matt Wilson" }]
+# Runtime dependencies come from conda-forge via pixi (plan D4); they are not
+# repeated here so pip never tries to build GDAL/PDAL from source.
+dependencies = []
+
+[project.scripts]
+3dgeo-tiles = "three_dgeo_tiles.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/three_dgeo_tiles"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "-m", "not network"]
+markers = [
+    "network: needs internet access; opt-in with `-m network`, never run in CI",
+    "node: needs the pinned Node tools (`pixi run node-install`)",
+    "docker: needs a reachable Docker daemon",
+]
+filterwarnings = ["error::pytest.PytestUnraisableExceptionWarning"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["osgeo.*", "pdal.*", "pyproj.*", "shapely.*", "pygltflib.*"]
+ignore_missing_imports = true

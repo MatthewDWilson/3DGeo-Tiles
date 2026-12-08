@@ -11,42 +11,64 @@
 - Run long work inside `tmux`. Runtime data goes under `$THREEDGEO_DATA_DIR` (default `~/3dgeo-data`), outside the repository.
 - Environment: `pixi` (conda-forge) and `pixi.lock`. Node tools are pinned in `tools/node/package.json`.
 
-## Working rules (summary of plan §8; the plan has the full version)
+## Working rules (plan §8, copied in M1; the plan is authoritative if they ever differ)
+
+### Engineering (§8.1)
+1. Write tests with the code. Unit tests use synthetic data, integration tests use `packages/core/tests/fixtures/kaiapoi_small`, and network tests are marked `@pytest.mark.network`, are opt-in (`-m network`) and never run in CI.
+2. Every stage is a pure function of its inputs plus config, implemented in `three_dgeo_tiles/<stage>/`. No module imports EDDIE, Flask, Celery or FastAPI except `api/` and the plugin package.
+3. Python style: ruff (lint + format), type hints on public functions, pydantic v2 models for config, the lock, requests and manifests, structured logging via structlog with redaction on, and **no `print`**.
+4. Determinism: sort before writing, no wall-clock values or timestamps inside content files, seeds as in plan §5.10.
+5. Never commit data, build outputs, keys or large binaries. Fixtures have a 15 MB total budget, enforced by a test.
+6. Pin tool versions (`pixi.lock`, `tools/node/package-lock.json`, the roofer checksum). Upgrades go in their own PR with a validator and determinism re-run.
+7. Licence: AGPL-3.0-or-later. Never add the `triangle` package. Do not use gltfpack, trimesh GLB export or py3dtiles for output tiles (plan §2.1, C13–C16).
+
+### Git and GitHub (§8.2, §7)
 1. Work milestone by milestone (plan §7). Do not start a milestone before the previous one meets its **Exit** criteria.
-2. **Review checkpoints:** stop and open a GitHub issue labelled `review-checkpoint`, then wait for human approval, after:
+2. Use one branch per milestone (`m05-terrain`) and small commits with clear messages. Open a PR whose description lists every exit criterion with evidence (numbers, screenshot paths, CI run link) and the session's attribution lines. Assign it to the milestone.
+3. You may merge your own PR (squash) once CI is green and every exit criterion is evidenced. Then tag the merge commit `m<N>-done` (e.g. `m1-done`) and close the GitHub milestone.
+4. **Review checkpoints:** stop starting new milestones, open a GitHub issue labelled `review-checkpoint` (summary, screenshots, numbers), and wait for human approval after:
    - **R1:** M0+M1
-   - **R2:** M2
+   - **R2:** M2 (also confirm the viewpoints)
    - **R3:** M6
-   - **R4:** M9
+   - **R4:** M9 (POC sign-off by the human)
    - **R5:** M12
-3. Use one branch per milestone (`m05-terrain`). Open a PR with exit-criteria evidence. You may merge your own PR once CI is green and every exit criterion is evidenced.
-4. Write tests with the code. Unit tests use synthetic data, integration tests use `packages/core/tests/fixtures/kaiapoi_small`, and network tests are opt-in (`-m network`) and never run in CI.
-5. **Verify external behaviour with a spike before relying on it.** This covers CLI flags, file layouts and release names. The plan marks known-uncertain items **[verify]**.
-6. At every milestone exit:
+
+   While waiting, only documentation or test hardening within the finished milestone is allowed.
+5. After M9, PRs touching the core output contract (plan §5.4–5.6) wait for human approval.
+6. Never force-push `main`, rewrite published history, or delete branches other than merged feature branches.
+
+### Verification (§8.3)
+1. **Verify external behaviour with a spike before relying on it.** This covers CLI flags, file layouts and release names. The plan marks known-uncertain items **[verify]**. Record the result in `docs/STATUS.md` (and an ADR if it changes a decision).
+2. At every milestone exit:
    1. Run the full test suite.
-   2. Run the 3D Tiles validator (0 errors).
+   2. Run the 3D Tiles validator (0 errors) through `pixi run 3dgeo-tiles validate` (the raw validator CLI exits 0 even on errors).
    3. Run the Playwright viewer tests.
-   4. **Open and inspect the screenshots.**
+   4. **Open and inspect the screenshots**, and describe what you see.
    5. Record measured numbers in `docs/STATUS.md`.
 
-   Do not relax a QA threshold without an ADR giving the evidence.
-7. Determinism: sort before writing, no timestamps inside content files, seeds as in plan §5.10.
-8. Licence: AGPL-3.0-or-later. Never add the `triangle` package. Do not use gltfpack, trimesh GLB export or py3dtiles for output tiles (plan §2.1, C13–C16).
+   Report failures honestly. Do not relax a QA threshold without an ADR giving the evidence.
+
+## Commands
+- `pixi run doctor`: environment check (roofer shows `PENDING` until M6).
+- `pixi run fetch-geoid`: one-off download of the NZGeoid2016 grid to `$THREEDGEO_DATA_DIR/proj`.
+- `pixi run node-install`: install the pinned Node tools.
+- `pixi run lint`, `pixi run test`, `pixi run test-integration`, `pixi run test-all`; `pixi run test-network` is opt-in.
+- `pixi run 3dgeo-tiles validate <tileset.json>`: validator, fails on any error.
 
 ## Secrets
 - Keys live only in `.env` (git-ignored, mode 600), created by the human.
 - **Never `cat`, `grep`, print, log, copy or summarise the contents of `.env` or any key file.** Code and checks may test only whether a variable is set.
-- Never put keys into commits, issues, PR text, logs, manifests, cache keys, URLs that get saved, or chat.
+- Never put keys into commits, issues, PR text, `docs/STATUS.md`, logs, manifests, cache keys, URLs that get saved, or chat.
 - Builds must succeed with no keys set.
 
 ## Stop and ask the human (plan §8.4)
 Stop and ask when any of these happens:
 - An action needs Windows admin rights, a reboot, new credentials or paid services.
 - A source in plan §3 is unavailable, has changed licence, or no longer covers the AOI.
-- A licence question arises.
-- A QA threshold still fails after two documented attempts.
+- A licence question arises: a new dependency that is not AGPL-compatible, or redistribution of data beyond the fixtures.
+- A QA threshold cannot be met after reasonable investigation (two documented attempts).
 - A change is needed to the output contract (plan §5.4–5.6) after M9, or to the scope.
-- Disk use exceeds 80%.
+- Disk use exceeds 80% of the WSL volume, or a single build exceeds 3× its budget (plan §5.8).
 - A destructive operation is needed outside `work/`, `build/` or the data cache.
 
 To ask, write the question under **Blocked** in `docs/STATUS.md`, open an issue labelled `needs-human`, and continue with independent work.
