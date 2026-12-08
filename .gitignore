@@ -1,0 +1,40 @@
+# --- Secrets: never commit ---
+.env
+.env.*
+!.env.example
+keys.json
+*.key
+config/sources/user.yml
+
+# --- Runtime data and outputs (live outside the repo or here, never committed) ---
+data/
+work/
+build/
+*.laz
+*.las
+*.tif
+*.tiff
+!packages/core/tests/fixtures/**/*.laz
+!packages/core/tests/fixtures/**/*.tif
+
+# --- Environments and tools ---
+.pixi/
+node_modules/
+tools/bin/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+test-results/
+playwright-report/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp

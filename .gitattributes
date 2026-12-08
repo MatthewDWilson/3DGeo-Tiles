@@ -1,0 +1,17 @@
+# Normalise text to LF: the code runs on Linux (WSL2) even when edited on Windows.
+* text=auto eol=lf
+
+# The POC AOI must be preserved byte-for-byte (sha256 recorded in docs/STATUS.md).
+aoi.geojson -text
+
+# Binary formats
+*.png  binary
+*.jpg  binary
+*.glb  binary
+*.laz  binary
+*.las  binary
+*.tif  binary
+*.tiff binary
+*.parquet binary
+*.gpkg binary
+*.zip  binary
