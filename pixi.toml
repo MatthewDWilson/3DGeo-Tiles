@@ -48,6 +48,7 @@ pillow = "*"
 structlog = "*"
 psutil = "*"
 # Dev
+respx = "*"              # mocked httpx in tests (M3)
 pytest = "*"
 pytest-xdist = "*"
 ruff = "*"

@@ -1,0 +1,164 @@
+"""Source descriptors and profiles (plan §5.7).
+
+- ``config/sources/defaults.yml``: one descriptor per source id (plan §3).
+- ``config/sources/profiles/<name>.yml``: which sources a build uses, plus overrides.
+- ``config/sources/user.yml`` (git-ignored, optional): local overrides, e.g. a
+  ``local_file`` replacement for offline work. Merged last.
+
+A descriptor never holds a credential, only the *name* of the environment variable
+that does (``credential_env``).
+"""
+
+from __future__ import annotations
+
+import copy
+from pathlib import Path
+from typing import Any, Literal
+
+import yaml
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from three_dgeo_tiles.config import repo_root
+
+AdapterName = Literal["http_bulk_tiles", "stac_static", "overture", "lds_wfs", "local_file"]
+Role = Literal[
+    "lidar",
+    "dem",
+    "dsm",
+    "imagery",
+    "buildings",
+    "transport",
+    "water",
+    "geoid",
+    "building_outlines",
+]
+
+
+class CredentialSpec(BaseModel):
+    """How to inject a key at request time. The value is read from ``env`` only."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    env: str
+    query_param: str | None = None
+    header: str | None = None
+
+    @model_validator(mode="after")
+    def _one_place(self) -> CredentialSpec:
+        if (self.query_param is None) == (self.header is None):
+            raise ValueError("credential needs exactly one of query_param or header")
+        return self
+
+
+class SourceDescriptor(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    id: str
+    adapter: AdapterName
+    role: Role
+    title: str
+    licence: str
+    attribution: str
+    crs: str | None = None
+    vertical_crs: str | None = None
+    required: bool = True
+    credential: CredentialSpec | None = None
+    params: dict[str, Any] = Field(default_factory=dict)
+
+
+class Profile(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    id: str
+    description: str = ""
+    aoi_id: str
+    halo_m: float = 50.0
+    sources: list[str]
+    #: Per-source overrides, deep-merged onto the default descriptor.
+    overrides: dict[str, dict[str, Any]] = Field(default_factory=dict)
+
+
+class SourceConfigError(ValueError):
+    pass
+
+
+def _deep_merge(base: dict[str, Any], over: dict[str, Any]) -> dict[str, Any]:
+    out = copy.deepcopy(base)
+    for k, v in over.items():
+        if isinstance(v, dict) and isinstance(out.get(k), dict):
+            out[k] = _deep_merge(out[k], v)
+        else:
+            out[k] = copy.deepcopy(v)
+    return out
+
+
+def _read_yaml(path: Path) -> Any:
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def default_sources_path() -> Path:
+    root = repo_root()
+    if root is None:
+        raise SourceConfigError("not running from a checkout; pass explicit config paths")
+    return root / "config" / "sources" / "defaults.yml"
+
+
+def load_descriptors(path: Path | None = None) -> dict[str, dict[str, Any]]:
+    doc = _read_yaml(path or default_sources_path())
+    out: dict[str, dict[str, Any]] = {}
+    for raw in doc["sources"]:
+        if raw["id"] in out:
+            raise SourceConfigError(f"duplicate source id {raw['id']}")
+        out[raw["id"]] = raw
+    return out
+
+
+def resolve_profile(
+    profile_path: Path,
+    defaults_path: Path | None = None,
+    user_path: Path | None = None,
+) -> tuple[Profile, list[SourceDescriptor]]:
+    """Profile plus the fully merged descriptors it selects (defaults <- profile <- user)."""
+    profile = Profile.model_validate(_read_yaml(profile_path))
+    raw = load_descriptors(defaults_path)
+    if user_path is None:
+        root = repo_root()
+        candidate = root / "config" / "sources" / "user.yml" if root else None
+        user_path = candidate if candidate is not None and candidate.is_file() else None
+    user_over: dict[str, dict[str, Any]] = {}
+    if user_path is not None and user_path.is_file():
+        user_over = (_read_yaml(user_path) or {}).get("overrides", {}) or {}
+    descs = []
+    for sid in profile.sources:
+        if sid not in raw:
+            raise SourceConfigError(f"profile {profile.id} names unknown source {sid}")
+        merged = _deep_merge(raw[sid], profile.overrides.get(sid, {}))
+        user = user_over.get(sid, {})
+        if "adapter" in user and user["adapter"] != merged["adapter"]:
+            merged["params"] = {}  # an adapter swap (e.g. to local_file) replaces params
+        merged = _deep_merge(merged, user)
+        descs.append(SourceDescriptor.model_validate(merged))
+    unknown = (set(profile.overrides) | set(user_over)) - set(profile.sources)
+    if unknown:
+        raise SourceConfigError(f"overrides for sources not in the profile: {sorted(unknown)}")
+    return profile, descs
+
+
+class SourcesFile(BaseModel):
+    """``defaults.yml``: the list of source descriptors."""
+
+    model_config = ConfigDict(extra="forbid")
+    sources: list[SourceDescriptor]
+
+
+def sources_json_schema() -> dict[str, Any]:
+    """JSON Schema for ``defaults.yml`` (descriptors) and profiles, for editors and CI."""
+    schema: dict[str, Any] = {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://github.com/MatthewDWilson/3DGeo-Tiles/config/sources/schema.json",
+        "title": "3dgeo-tiles source configuration",
+        "oneOf": [{"$ref": "#/$defs/SourcesFile"}, {"$ref": "#/$defs/Profile"}],
+        "$defs": {},
+    }
+    for model in (SourcesFile, Profile):
+        sub = model.model_json_schema(ref_template="#/$defs/{model}")
+        schema["$defs"].update(sub.pop("$defs", {}))
+        schema["$defs"][model.__name__] = sub
+    return schema

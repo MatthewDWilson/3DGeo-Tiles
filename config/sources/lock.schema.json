@@ -1,0 +1,241 @@
+{
+  "$defs": {
+    "LockEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter": {
+          "title": "Adapter",
+          "type": "string"
+        },
+        "assets": {
+          "items": {
+            "$ref": "#/$defs/LockedAsset"
+          },
+          "title": "Assets",
+          "type": "array"
+        },
+        "attribution": {
+          "title": "Attribution",
+          "type": "string"
+        },
+        "coverage": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coverage"
+        },
+        "crs": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Crs"
+        },
+        "licence": {
+          "title": "Licence",
+          "type": "string"
+        },
+        "query": {
+          "additionalProperties": true,
+          "title": "Query",
+          "type": "object"
+        },
+        "retrieved_at": {
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "version": {
+          "additionalProperties": true,
+          "title": "Version",
+          "type": "object"
+        },
+        "vertical_crs": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vertical Crs"
+        }
+      },
+      "required": [
+        "source_id",
+        "adapter",
+        "role",
+        "version",
+        "licence",
+        "attribution",
+        "retrieved_at",
+        "assets"
+      ],
+      "title": "LockEntry",
+      "type": "object"
+    },
+    "LockedAsset": {
+      "additionalProperties": false,
+      "properties": {
+        "checksum_source": {
+          "default": "none",
+          "enum": [
+            "download",
+            "stac_file_checksum",
+            "local_file",
+            "none"
+          ],
+          "title": "Checksum Source",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        },
+        "role": {
+          "default": "data",
+          "enum": [
+            "data",
+            "index",
+            "metadata"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size"
+        },
+        "stac_file_checksum": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stac File Checksum"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "LockedAsset",
+      "type": "object"
+    }
+  },
+  "$id": "https://github.com/MatthewDWilson/3DGeo-Tiles/config/sources/lock.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "aoi_id": {
+      "title": "Aoi Id",
+      "type": "string"
+    },
+    "aoi_sha256": {
+      "title": "Aoi Sha256",
+      "type": "string"
+    },
+    "entries": {
+      "items": {
+        "$ref": "#/$defs/LockEntry"
+      },
+      "title": "Entries",
+      "type": "array"
+    },
+    "generator": {
+      "title": "Generator",
+      "type": "string"
+    },
+    "halo_m": {
+      "title": "Halo M",
+      "type": "number"
+    },
+    "lock_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Lock Version",
+      "type": "integer"
+    },
+    "profile": {
+      "title": "Profile",
+      "type": "string"
+    }
+  },
+  "required": [
+    "aoi_id",
+    "aoi_sha256",
+    "halo_m",
+    "profile",
+    "generator",
+    "entries"
+  ],
+  "title": "SourceLock",
+  "type": "object"
+}

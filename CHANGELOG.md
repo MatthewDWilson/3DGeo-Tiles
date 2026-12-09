@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### M3: sources, acquisition, lock, fixtures (2026-12-10, tag `m3-done`)
+- `config/sources`: plan §3 descriptors, `nz-poc` profile, user overrides, JSON Schemas generated from the models.
+- `sources`: adapters `http_bulk_tiles` (OpenTopography LAZ), `stac_static` (LINZ elevation and imagery, capture-area coverage gate), `overture` (DuckDB bbox extract of a pinned release), `local_file`; HTTP client with retries, 4 per host, Range resume, size and sha256 checks, request-time credentials; `source_lock.json` and `coverage.md`.
+- CLI: `sources check|resolve`, `acquire [--lock]`; a `--lock` rerun downloads nothing.
+- CLI output, `doctor` and logs show `$HOME` as `~`.
+- `docs/evidence/kaiapoi-sources.md` with a footprint–LiDAR overlay; fixtures `kaiapoi_small/` (real data, 1.95 MB, CC BY 4.0 + ODbL) and `synthetic/`.
+- ADR 0013.
+
 ### M2: walking skeleton (2026-12-09, tag `m2-done`)
 - `gltf`: GLB writer on pygltflib with `EXT_mesh_features` and `EXT_structural_metadata` (STRING/FLOAT32/UINT32/UINT8 columns, 8-byte aligned exact-length views, UINT16 feature ids with stride 4, optional unlit JPEG texture, deterministic).
 - `tiles`: NZTM quadtree grid, ENU boxes and root regions, layer tilesets with an explicit quadtree, root tileset with external layer tilesets.

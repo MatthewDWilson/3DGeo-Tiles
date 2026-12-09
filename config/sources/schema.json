@@ -1,0 +1,219 @@
+{
+  "$defs": {
+    "CredentialSpec": {
+      "additionalProperties": false,
+      "description": "How to inject a key at request time. The value is read from ``env`` only.",
+      "properties": {
+        "env": {
+          "title": "Env",
+          "type": "string"
+        },
+        "header": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Header"
+        },
+        "query_param": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Query Param"
+        }
+      },
+      "required": [
+        "env"
+      ],
+      "title": "CredentialSpec",
+      "type": "object"
+    },
+    "Profile": {
+      "additionalProperties": false,
+      "properties": {
+        "aoi_id": {
+          "title": "Aoi Id",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "halo_m": {
+          "default": 50.0,
+          "title": "Halo M",
+          "type": "number"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "overrides": {
+          "additionalProperties": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Overrides",
+          "type": "object"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "aoi_id",
+        "sources"
+      ],
+      "title": "Profile",
+      "type": "object"
+    },
+    "SourceDescriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter": {
+          "enum": [
+            "http_bulk_tiles",
+            "stac_static",
+            "overture",
+            "lds_wfs",
+            "local_file"
+          ],
+          "title": "Adapter",
+          "type": "string"
+        },
+        "attribution": {
+          "title": "Attribution",
+          "type": "string"
+        },
+        "credential": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CredentialSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "crs": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Crs"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "licence": {
+          "title": "Licence",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        },
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "role": {
+          "enum": [
+            "lidar",
+            "dem",
+            "dsm",
+            "imagery",
+            "buildings",
+            "transport",
+            "water",
+            "geoid",
+            "building_outlines"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "vertical_crs": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vertical Crs"
+        }
+      },
+      "required": [
+        "id",
+        "adapter",
+        "role",
+        "title",
+        "licence",
+        "attribution"
+      ],
+      "title": "SourceDescriptor",
+      "type": "object"
+    },
+    "SourcesFile": {
+      "additionalProperties": false,
+      "description": "``defaults.yml``: the list of source descriptors.",
+      "properties": {
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceDescriptor"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sources"
+      ],
+      "title": "SourcesFile",
+      "type": "object"
+    }
+  },
+  "$id": "https://github.com/MatthewDWilson/3DGeo-Tiles/config/sources/schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/SourcesFile"
+    },
+    {
+      "$ref": "#/$defs/Profile"
+    }
+  ],
+  "title": "3dgeo-tiles source configuration"
+}

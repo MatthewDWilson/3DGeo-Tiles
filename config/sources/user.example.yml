@@ -1,0 +1,11 @@
+# Copy to config/sources/user.yml (git-ignored) for machine-local overrides.
+# Merged last, on top of defaults.yml and the profile. Never put keys here.
+overrides:
+  # Offline: use files you already have instead of the network.
+  # Switching the adapter to local_file replaces the source's params.
+  # overture.buildings:
+  #   adapter: local_file
+  #   params:
+  #     paths: ["~/3dgeo-data/manual/overture_buildings_kaiapoi.parquet"]
+  #     version: "2026-11-18.0 (manual extract)"
+  {}

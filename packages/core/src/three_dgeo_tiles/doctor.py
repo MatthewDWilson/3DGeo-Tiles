@@ -8,6 +8,7 @@ M6): it is reported but does not fail the run until that milestone flips its
 
 from __future__ import annotations
 
+import dataclasses
 import enum
 import hashlib
 import importlib.metadata as md
@@ -21,6 +22,7 @@ from pathlib import Path
 
 from three_dgeo_tiles import __version__
 from three_dgeo_tiles.config import data_dir, proj_grid_dir, repo_root
+from three_dgeo_tiles.display import tilde
 from three_dgeo_tiles.secrets import KNOWN_SECRET_VARS, is_set
 
 #: Pinned expectations (plan Appendix A, pixi.toml, tools/node/package.json).
@@ -258,7 +260,8 @@ def run_checks(skip: set[str] | None = None) -> list[CheckResult]:
             results.append(check())
         except Exception as exc:  # a broken check must not hide the others
             results.append(CheckResult(name, Status.FAIL, f"check crashed: {exc!r}"))
-    return results
+    # Output is meant for pasting into issues: never show the expanded home dir.
+    return [dataclasses.replace(r, detail=tilde(r.detail)) for r in results]
 
 
 def failed(results: list[CheckResult]) -> bool:

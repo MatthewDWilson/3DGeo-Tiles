@@ -1,0 +1,18 @@
+# POC profile (plan §3, D5): Kaiapoi AOI, terrain + LOD2 buildings + roads + water + trees.
+id: nz-poc
+description: Kaiapoi POC; anonymous sources only (no keys needed)
+aoi_id: kaiapoi-poc
+halo_m: 50
+sources:
+  - opentopography.nz20_cant2
+  - linz.elevation.dem_1m
+  - linz.elevation.dsm_1m
+  - linz.imagery.waimakariri_2025_0.04m
+  - overture.buildings
+  - overture.transportation
+  - overture.water
+  - proj.nzgeoid2016
+overrides: {}
+# To pin an Overture release instead of "latest":
+#   overrides:
+#     overture.buildings: {params: {release: "2026-11-18.0"}}

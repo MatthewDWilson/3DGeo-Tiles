@@ -1,0 +1,45 @@
+{
+ "type": "FeatureCollection",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::2193"
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "b1",
+    "roof_hag": 6.0
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       1571006.0,
+       5197308.0
+      ],
+      [
+       1571012.0,
+       5197308.0
+      ],
+      [
+       1571012.0,
+       5197312.0
+      ],
+      [
+       1571006.0,
+       5197312.0
+      ],
+      [
+       1571006.0,
+       5197308.0
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

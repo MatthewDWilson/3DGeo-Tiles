@@ -1,0 +1,112 @@
+{
+ "crs": "EPSG:2193",
+ "files": {
+  "dem_1m.tif": {
+   "sha256": "2546312de48e2510175a7d1c3520867027b46b668384d030a7340fd32df372e0",
+   "size": 104020
+  },
+  "dsm_1m.tif": {
+   "sha256": "cb40e687f5c8606cc4d63a472ebc49d9cdaf7eafa01298ff1fa99d22daa96b67",
+   "size": 123364
+  },
+  "lidar.laz": {
+   "sha256": "d07ce1eff4d587046c7d9a313a60c90ad81a25634175dabf8becfd6ca83a1073",
+   "size": 1152440
+  },
+  "ortho_0.16m.tif": {
+   "sha256": "c80868b0264cbb890d8a889ed05ec9a15afafe773f9d6f99112c879f194aa6f9",
+   "size": 423882
+  },
+  "overture_buildings.parquet": {
+   "sha256": "54490cbeb35d7a4357170ba1fbc64599e783bf3de722bf4a244717c1b7ed99ae",
+   "size": 15424
+  },
+  "overture_segments.parquet": {
+   "sha256": "9b01cebef84987a12acf37e01912d201874cce635de29886c4fed0746c6e8ddc",
+   "size": 30883
+  },
+  "overture_water.parquet": {
+   "sha256": "ac47c37ab8f21fd14396c752893b2bee5c93d41f52df607ceef9d834f4852539",
+   "size": 115441
+  },
+  "window.geojson": {
+   "sha256": "7d19ceebb6e6d9d1bd0bc0f8c93fca9041d6c39bf1e25a059d7e8f94c7293244",
+   "size": 3178
+  }
+ },
+ "id": "kaiapoi-small",
+ "lidar": {
+  "points": 300218
+ },
+ "ortho": {
+  "items": [
+   "BW24_500_081034",
+   "BW24_500_081035",
+   "BW24_500_082034",
+   "BW24_500_082035"
+  ],
+  "resolution_m": 0.16
+ },
+ "overture_rows": {
+  "overture_buildings.parquet": 56,
+  "overture_segments.parquet": 15,
+  "overture_water.parquet": 5
+ },
+ "sources": {
+  "linz.elevation.dem_1m": {
+   "capture_end": "2025-03-19T11:00:00Z",
+   "capture_start": "2020-04-30T12:00:00Z",
+   "collection_id": "01HQRJG560KWTF0Q8YKRY1ER69",
+   "collection_title": "Canterbury LiDAR 1m DEM (2020-2025)",
+   "collection_url": "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/canterbury/canterbury_2020-2023/dem_1m/2193/collection.json",
+   "licensor": "Environment Canterbury"
+  },
+  "linz.elevation.dsm_1m": {
+   "capture_end": "2025-03-19T11:00:00Z",
+   "capture_start": "2020-04-30T12:00:00Z",
+   "collection_id": "01HQRJHF9AYZCGQEXM45GYH20X",
+   "collection_title": "Canterbury LiDAR 1m DSM (2020-2025)",
+   "collection_url": "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/canterbury/canterbury_2020-2023/dsm_1m/2193/collection.json",
+   "licensor": "Environment Canterbury"
+  },
+  "linz.imagery.waimakariri_2025_0.04m": {
+   "capture_end": "2025-02-16T11:00:00Z",
+   "capture_start": "2025-02-08T11:00:00Z",
+   "collection_id": "01JZ1E46S9GSYBBFB13QRDNNKT",
+   "collection_title": "Waimakariri 0.04m Urban Aerial Photos (2025)",
+   "collection_url": "https://nz-imagery.s3.ap-southeast-2.amazonaws.com/canterbury/waimakariri_2025_0.04m/rgb/2193/collection.json",
+   "licensor": "Waimakariri District Council"
+  },
+  "opentopography.nz20_cant2": {
+   "collection": "NZ20_Cant2",
+   "tile_index_sha256": "54ef32703ed90a257f35a5cbedf54367aae1b9e2d1a0f882a30a8ebff65120dc",
+   "tiles_in_aoi": 20,
+   "tiles_in_halo": 24
+  },
+  "overture.buildings": {
+   "release": "2026-11-18.0",
+   "schema_version": "2.0.0",
+   "theme": "buildings",
+   "type": "building"
+  },
+  "overture.transportation": {
+   "release": "2026-11-18.0",
+   "schema_version": "2.0.0",
+   "theme": "transportation",
+   "type": "segment"
+  },
+  "overture.water": {
+   "release": "2026-11-18.0",
+   "schema_version": "2.0.0",
+   "theme": "base",
+   "type": "water"
+  }
+ },
+ "vertical_crs": "EPSG:7839",
+ "window_nztm": [
+  1572110.0,
+  5196840.0,
+  1572310.0,
+  5197040.0
+ ]
+}

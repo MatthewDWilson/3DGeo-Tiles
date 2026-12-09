@@ -7,14 +7,15 @@ with code 2 and name the milestone, so scripts never mistake a stub for success.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 
 import typer
 
 from three_dgeo_tiles import __version__, doctor
 from three_dgeo_tiles.config import repo_root
+from three_dgeo_tiles.display import tilde
 from three_dgeo_tiles.logging import configure_logging
-from three_dgeo_tiles.secrets import load_dotenv
+from three_dgeo_tiles.secrets import load_dotenv, redact
 from three_dgeo_tiles.validator import run_validator
 
 app = typer.Typer(
@@ -29,14 +30,19 @@ app.add_typer(sources_app, name="sources")
 NOT_IMPLEMENTED = 2
 
 
+def _echo(message: object = "", *, err: bool = False) -> None:
+    """All CLI output goes through here: secrets redacted, $HOME shown as ``~``."""
+    typer.echo(tilde(redact(str(message))), err=err)
+
+
 def _not_yet(command: str, milestone: str) -> None:
-    typer.echo(f"`{command}` is not implemented yet (planned for {milestone}).", err=True)
+    _echo(f"`{command}` is not implemented yet (planned for {milestone}).", err=True)
     raise typer.Exit(NOT_IMPLEMENTED)
 
 
 def _version_callback(value: bool) -> None:
     if value:
-        typer.echo(f"3dgeo-tiles {__version__}")
+        _echo(f"3dgeo-tiles {__version__}")
         raise typer.Exit()
 
 
@@ -55,22 +61,96 @@ def main(
         load_dotenv(root / ".env")
 
 
+AoiOpt = Annotated[Path, typer.Option("--aoi", help="AOI GeoJSON (CRS84 polygon).")]
+ProfileOpt = Annotated[Path, typer.Option("--profile", help="Source profile YAML.")]
+OutOpt = Annotated[
+    Path | None,
+    typer.Option("--out", help="Output dir (default $THREEDGEO_DATA_DIR/work/<aoi_id>/resolve)."),
+]
+DEFAULT_AOI = Path("aoi.geojson")
+DEFAULT_PROFILE = Path("config/sources/profiles/nz-poc.yml")
+
+
+def _context(aoi_path: Path, profile_path: Path) -> tuple[Any, Any, Any]:
+    from three_dgeo_tiles.aoi import load_aoi
+    from three_dgeo_tiles.config import data_dir
+    from three_dgeo_tiles.sources.base import Context
+    from three_dgeo_tiles.sources.config import resolve_profile
+    from three_dgeo_tiles.sources.http import HttpClient
+
+    profile, descs = resolve_profile(profile_path)
+    aoi = load_aoi(aoi_path, profile.aoi_id)
+    ctx = Context(aoi, profile.halo_m, data_dir() / "sources", HttpClient())
+    return profile, descs, ctx
+
+
+def _out_dir(out: Path | None, aoi_id: str) -> Path:
+    from three_dgeo_tiles.config import data_dir
+
+    return out or data_dir() / "work" / aoi_id / "resolve"
+
+
 @sources_app.command("check")
-def sources_check() -> None:
-    """Check that configured sources are reachable and cover the AOI."""
-    _not_yet("sources check", "M3")
+def sources_check(aoi: AoiOpt = DEFAULT_AOI, profile: ProfileOpt = DEFAULT_PROFILE) -> None:
+    """Resolve every source and print its coverage of the AOI (writes nothing)."""
+    from three_dgeo_tiles.sources.registry import coverage_markdown, resolve_sources
+
+    prof, descs, ctx = _context(aoi, profile)
+    with ctx.http:
+        result = resolve_sources(prof, descs, ctx)
+    _echo(coverage_markdown(result))
 
 
 @sources_app.command("resolve")
-def sources_resolve() -> None:
-    """Resolve sources to concrete versions and write source_lock.json."""
-    _not_yet("sources resolve", "M3")
+def sources_resolve(
+    aoi: AoiOpt = DEFAULT_AOI, profile: ProfileOpt = DEFAULT_PROFILE, out: OutOpt = None
+) -> None:
+    """Resolve sources to concrete versions; write source_lock.json and coverage.md."""
+    from three_dgeo_tiles.sources.registry import resolve_sources, write_outputs
+
+    prof, descs, ctx = _context(aoi, profile)
+    with ctx.http:
+        result = resolve_sources(prof, descs, ctx)
+    lock_path, cov = write_outputs(result, _out_dir(out, prof.aoi_id))
+    _echo(f"{lock_path}\n{cov}")
 
 
 @app.command()
-def acquire() -> None:
-    """Download and cache source data for an AOI."""
-    _not_yet("acquire", "M3")
+def acquire(
+    aoi: AoiOpt = DEFAULT_AOI,
+    profile: ProfileOpt = DEFAULT_PROFILE,
+    lock: Annotated[
+        Path | None, typer.Option("--lock", help="Use this lock only; never re-resolve.")
+    ] = None,
+    out: OutOpt = None,
+) -> None:
+    """Download and verify source data for an AOI into the raw cache.
+
+    Without --lock: resolve, download, then write source_lock.json and coverage.md.
+    With --lock: fetch only what is missing from the cache, verifying every checksum.
+    """
+    from three_dgeo_tiles.sources.lock import SourceLock
+    from three_dgeo_tiles.sources.registry import (
+        ResolveResult,
+        acquire_sources,
+        resolve_sources,
+        write_outputs,
+    )
+
+    prof, descs, ctx = _context(aoi, profile)
+    by_id = {d.id: d for d in descs}
+    with ctx.http:
+        if lock is not None:
+            locked = SourceLock.read(lock)
+            done = acquire_sources(locked, by_id, ctx)
+            if done.dumps() != locked.dumps():
+                _echo("warning: the lock was incomplete; checksums were filled in", err=True)
+            _echo(f"acquire --lock: {len(ctx.downloads)} downloads")
+            return
+        result = resolve_sources(prof, descs, ctx)
+        result = ResolveResult(acquire_sources(result.lock, by_id, ctx), result.skipped)
+    lock_path, cov = write_outputs(result, _out_dir(out, prof.aoi_id))
+    _echo(f"{lock_path}\n{cov}\n{len(ctx.downloads)} downloads")
 
 
 @app.command()
@@ -114,7 +194,7 @@ def serve(
     if viewer_dir is None:
         raise typer.BadParameter("--viewer is required outside a checkout")
     server = make_server(product_dir, viewer_dir, host, port)
-    typer.echo(f"Serving {product_dir} at http://{host}:{port}/ (Ctrl-C to stop)")
+    _echo(f"Serving {product_dir} at http://{host}:{port}/ (Ctrl-C to stop)")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
@@ -131,7 +211,7 @@ def skeleton(
     """Build the M2 synthetic walking-skeleton product (20 boxes in the AOI)."""
     from three_dgeo_tiles.synthetic import build_skeleton
 
-    typer.echo(str(build_skeleton(aoi, output)))
+    _echo(str(build_skeleton(aoi, output)))
 
 
 @app.command()
@@ -158,9 +238,9 @@ def validate(
     try:
         result = run_validator(path, content=content, report=report)
     except FileNotFoundError as exc:
-        typer.echo(str(exc), err=True)
+        _echo(str(exc), err=True)
         raise typer.Exit(1) from exc
-    typer.echo(
+    _echo(
         f"{path}: {result['numErrors']} errors, {result['numWarnings']} warnings, "
         f"{result['numInfos']} infos"
     )
@@ -171,7 +251,7 @@ def validate(
 def fetch_geoid_cmd() -> None:
     """Download the NZGeoid2016 grid into the data dir (network; run once)."""
     path = doctor.fetch_geoid()
-    typer.echo(f"geoid grid: {path}")
+    _echo(f"geoid grid: {path}")
 
 
 @app.command("doctor")
@@ -187,14 +267,14 @@ def doctor_cmd(
     except ValueError as exc:
         raise typer.BadParameter(str(exc), param_hint="--skip") from exc
     if as_json:
-        typer.echo(doctor.as_json(results))
+        _echo(doctor.as_json(results))
     else:
         width = max(len(r.name) for r in results)
         for r in results:
-            typer.echo(f"[{r.status.value.upper():7}] {r.name:<{width}}  {r.detail}")
+            _echo(f"[{r.status.value.upper():7}] {r.name:<{width}}  {r.detail}")
         n_fail = sum(r.status is doctor.Status.FAIL for r in results)
         n_pend = sum(r.status is doctor.Status.PENDING for r in results)
-        typer.echo(f"\n{len(results)} checks: {n_fail} failed, {n_pend} pending (later milestone).")
+        _echo(f"\n{len(results)} checks: {n_fail} failed, {n_pend} pending (later milestone).")
     raise typer.Exit(1 if doctor.failed(results) else 0)
 
 

@@ -1,7 +1,7 @@
 # Status
 
-**Current milestone:** M2 (walking skeleton) complete; at the **R2** checkpoint, waiting for approval. M3 may proceed meanwhile (plan §7).
-**Last updated:** 2026-12-09 (M2 session)
+**Current milestone:** M2 and M3 complete. Waiting at the **R2** checkpoint (dev issue 6); M4 does not start until R2 is approved.
+**Last updated:** 2026-12-10 (M3 session)
 
 ## Milestones
 
@@ -10,7 +10,7 @@
 | M0 Machine bootstrap | Done 2026-12-09 | R1 (with M1) |
 | M1 Scaffold, environment, CI | Done 2026-12-09 (dev issue 2, tag `m1-done`) | R1: approved 2026-12-09 (dev issue 3) |
 | M2 Walking skeleton (Cesium) | Done 2026-12-09 (dev issue 5, tag `m2-done`) | R2: waiting |
-| M3 Sources, acquisition, lock, fixtures | Not started | |
+| M3 Sources, acquisition, lock, fixtures | Done 2026-12-10 (dev issue 7, tag `m3-done`) | |
 | M4 Prepare + canonical features | Not started | |
 | M5 Terrain | Not started | |
 | M6 Buildings LOD1 + LOD2 | Not started | R3 |
@@ -53,6 +53,24 @@
 - **Viewpoints:** 8 candidates (2 each residential, commercial, river, park) plus an overview, from Overture `2026-11-18.0` `places`/`base`. See `docs/evidence/m2/viewpoints.md`. To be confirmed at R2.
 - **Viewer access:** `serve` was checked inside WSL (200s, MIME, CORS, 206 ranges). **The Windows-side routes could not be verified from this session:** WSL interop fails (`UtilAcceptVsock: accept4 failed 110`, probably because WSL was started by the S4U keep-alive task), and the agent has no Windows SSH credentials. Windows sshd is reachable from WSL on :22. The human is asked to confirm both routes at R2; `viewer/README.md` documents a fallback (`--host 0.0.0.0` plus the WSL IP).
 
+## M3 results (2026-12-10)
+- **PR:** dev issue 7 (branch `m03-sources`).
+- **Sources and lock:** `config/sources/defaults.yml` (plan §3 descriptors), `profiles/nz-poc.yml`, `user.example.yml`, plus `schema.json` and `lock.schema.json` generated from the pydantic models (a test keeps them in sync). Adapters: `http_bulk_tiles`, `stac_static`, `overture`, `local_file`. CLI: `sources check|resolve`, `acquire [--lock]`. Decisions in ADR 0013.
+- **`acquire` from clean** (`--aoi aoi.geojson --profile config/sources/profiles/nz-poc.yml`): exit 0, 32 downloads. Raw cache: LiDAR 185.6 MB (24 tiles, AOI plus 50 m halo), DEM 70.8 MB and DSM 86.9 MB (2 items each), Overture 1.2 MB; imagery items recorded only (ADR 0013 §1). `coverage.md`: every source covers 100.00% of the AOI (OT tile index 99.997%, a seam in the index polygons).
+- **`acquire --lock` rerun: 0 downloads**, 1.0 s, every sha256 re-verified.
+- **Pinned versions:** OT `NZ20_Cant2` (tile index sha256 `54ef3270…`); DEM collection `01HQRJG560KWTF0Q8YKRY1ER69`, DSM `01HQRJHF9AYZCGQEXM45GYH20X` (capture 2020-04-30 to 2025-03-19); imagery `01JZ1E46S9GSYBBFB13QRDNNKT` (captured 2025-02-08 to 2025-02-16, 77 items in the AOI plus halo); Overture `2026-11-18.0`, schema 2.0.0.
+- **Evidence report:** `docs/evidence/kaiapoi-sources.md` (byte-identical on rerun), with overlay `docs/evidence/m3/alignment-overlay.png`:
+  - LiDAR in the AOI: 34.1 M points, **6.46 pts/m²** (ground 2.88, building 0.62); LAS 1.4 PDRF 6; all 24 tiles declare NZVD2016.
+  - Overture: 4,820 buildings in the AOI (95.5% OSM, 4.5% Esri). `height` is filled for 0.1%, `num_floors` 0.2%, `roof_shape` 0.0%. 1,204 segments, `width_rules` 0%. This confirms plan C8: heights from LiDAR, widths from class defaults.
+  - Water: polygons cover 3.6% of the AOI; the Kaiapoi River is mapped as polygons (127,697 m² in the AOI).
+  - **Footprint–LiDAR alignment:** class 6 is 93.4% inside the 1 m-buffered footprints. The best raster shift is within one 0.5 m cell of zero for both OSM and Esri, and 94.3% of footprint cells have a building point within 1 m. **Finding for M6:** 50.1% of class-1 points above 2 m HAG lie inside footprints that cover only 18.4% of the AOI, so many roof returns are unclassified (ADR 0013).
+  - **Overlay inspected:** a residential block in south-west Kaiapoi. The black Overture outlines enclose the red building points on every house with no visible offset; a few small outlines (sheds) hold no class-6 points.
+- **Fixtures:** `kaiapoi_small/` 1.95 MB (LAZ 300,218 points, 1.15 MB; 1 m DEM/DSM; 0.16 m ortho; Overture extracts; `ATTRIBUTION.md`; `fixture.json` with sha256s), byte-identical on rerun. **Ortho inspected:** the Kaiapoi River with willows along the west edge, a riverside reserve with a circular garden, the main road with a signal-controlled junction, and a residential block with trees and a pool. North is up and cars are clear at 0.16 m. Plus `synthetic/` (15 KB). Fixtures total 2.0 MB of the 15 MB budget.
+- **Tests:** 112 unit + integration (5.1 s), including 25 respx-mocked HTTP and adapter tests (retries, give-up, no retry on 4xx, Range resume, size/sha256 mismatch, coverage gap, missing key, expired Overture release, offline `local_file` with the network blocked) and a sentinel-key test.
+- **No secrets:** two LINZ keys are set in `.env` and were loaded during `acquire`. None of the secret values appears in the lock, logs, cache metadata or any tracked file (146 files scanned; only counts were printed).
+- **Milestone-exit routine (2026-12-10):** `pixi run test-all`: 112 unit + integration passed, **viewer 4/4 passed** (120 s). Validator on a fresh skeleton build: **0 errors, 0 warnings**, 1 info, with the same product hash as M2 (`c6d65452e43d90a0`). Screenshots inspected: the same as M2 (overview: all 20 boxes in the 4×5 lattice, upright, class colours; candidate views: lit roofs, darker walls, "All visible tiles loaded"). M3 does not change the viewer or tiles.
+- **Operator request:** `doctor`, every CLI command and all log lines now show paths under `$HOME` as `~` (`display.tilde`, `tests/unit/test_display.py`).
+
 ## Facts recorded
 - `aoi.geojson` sha256: `4044bccaaf63341336fece6c66781c6259a28299635f7e54a6f87d49271ac2ef`
 - **Build machine survey (2026-12-08):**
@@ -76,6 +94,11 @@
 - **2026-12-09, CesiumJS:** 1.148.1 is the jsDelivr `latest`; `Build/Cesium/Cesium.js`, `Widgets/widgets.css` and `Assets/Textures/NaturalEarthII` all return 200.
 - **2026-12-09, Overture water:** `base/water` covers the Kaiapoi River in the AOI (named polygons plus a 3.2 km centreline) and the Cam River / Ruataniwha (resolves plan §3 [verify]).
 - **2026-12-09, Python `http.server`:** ignores `Range`; `serve` implements single-range 206 itself (plan §5.9 [verify]).
+
+- **2026-12-09/10, OpenTopography `NZ20_Cant2`:** the bucket listing is S3 XML. `NZ20_Cant2_TileIndex.zip` (7,180,834 bytes) is a shapefile (EPSG:2193, "Measured 3D Polygon", 99,006 features; fields `file_name`, `num_points`, min/max x/y/z, URL). S3 ETags are dummy values; `Range` is supported. 20 tiles intersect the AOI (exactly the plan §3 names) and 24 the AOI plus 50 m halo (54.5 M points).
+- **2026-12-09, LINZ static STAC:** `file:checksum` is a multihash (`1220` + sha256 hex). The DEM collection has 1,273 item links, the asset key is `visual` with relative hrefs (`./X.tiff`), the capture area is the collection asset `capture_area` (`./capture-area.geojson`), and `providers` names the licensor (Environment Canterbury for elevation, Waimakariri District Council for imagery). Item ids follow NZTopo50 sheet tile names, verified for scales 10000, 1000 and 500.
+- **2026-12-10, imagery COGs:** 6000×9000 px RGBA, lossless WebP, overviews down to 1/32. `gdalwarp -of VRT` with several sources silently uses only the first; mosaic with `gdalbuildvrt` first (ADR 0013 §1).
+- **2026-12-09, Overture STAC:** `https://stac.overturemaps.org/catalog.json` has `latest` (`2026-11-18.0`); the release catalogue has `schema:version` 2.0.0. DuckDB needs `SET geometry_always_xy = true`; geometries are typed `GEOMETRY('OGC:CRS84')`.
 
 ## Log
 - 2026-12-08 — The plan was reviewed and written; external facts verified (plan Appendix B). Repository initialised from the planning laptop with the plan, the original design, the Nemotron review, the AOI and the research spikes.
@@ -123,3 +146,5 @@
 
   **R1 approved** by MatthewDWilson.
 - 2026-12-09 — **M2 done** (dev issue 5): GLB and tileset writers, synthetic skeleton product, `serve`, CesiumJS viewer, Playwright tests (also in CI), 8 viewpoint candidates. ADRs 0011–0012. R2 review-checkpoint issue opened; M3 may proceed while waiting, M4 waits for R2.
+- 2026-12-10 — The development workstation restarted twice (Windows Update) during M3. Each time the session was resumed by the watcher: git state and draft dev issue 7 checked, no long job had been interrupted, work continued. Merged `main` (5789a37: private-identifier and restart rules) into `m03-sources`.
+- 2026-12-10 — **M3 done** (dev issue 7): source registry, four adapters, lock, `acquire` (0 downloads on a `--lock` rerun), evidence report, `kaiapoi_small` and synthetic fixtures; CLI, doctor and logs show `$HOME` as `~` (operator request). ADR 0013. Still waiting at R2 (dev issue 6); M4 not started.

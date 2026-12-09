@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import logging
+import os
 import sys
 from collections.abc import MutableMapping
 from typing import Any
 
 import structlog
 
+from three_dgeo_tiles.display import tilde
 from three_dgeo_tiles.secrets import redact
 
 
@@ -17,9 +19,11 @@ def _redact_processor(
 ) -> MutableMapping[str, Any]:
     for key, value in list(event_dict.items()):
         if isinstance(value, str):
-            event_dict[key] = redact(value)
+            event_dict[key] = tilde(redact(value))
         elif isinstance(value, BaseException):
-            event_dict[key] = redact(repr(value))
+            event_dict[key] = tilde(redact(repr(value)))
+        elif isinstance(value, os.PathLike):
+            event_dict[key] = tilde(redact(os.fspath(value)))
     return event_dict
 
 

@@ -1,0 +1,142 @@
+# Source descriptors (plan §3, §5.7). Verified 2026-12-08/09. Never put credentials here:
+# a descriptor names the environment variable (credential.env) and nothing else.
+sources:
+  - id: opentopography.nz20_cant2
+    adapter: http_bulk_tiles
+    role: lidar
+    title: "Canterbury, New Zealand 2020-2025 LiDAR (NZ20_Cant2)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: >-
+      Environment Canterbury Regional Council, Waimakariri District Council, Hurunui District
+      Council, and Toitū Te Whenua LINZ (2025). Canterbury, New Zealand 2020-2025. Collected by
+      Aerial Surveys, distributed by OpenTopography and LINZ. https://doi.org/10.5069/G9Q23XF8.
+      Copyright in the underlying dataset from which this work has been derived is owned by
+      Environment Canterbury Regional Council.
+    params:
+      collection: NZ20_Cant2
+      index_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ20_Cant2/NZ20_Cant2_TileIndex.zip
+      base_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ20_Cant2/
+      name_field: file_name
+      # plan §3: the AOI itself (no halo) is covered by exactly these 20 tiles
+      expected_aoi_tiles: [
+        CL2_BW24_2020_1000_4015.laz, CL2_BW24_2020_1000_4016.laz, CL2_BW24_2020_1000_4017.laz,
+        CL2_BW24_2020_1000_4018.laz, CL2_BW24_2020_1000_4019.laz, CL2_BW24_2020_1000_4115.laz,
+        CL2_BW24_2020_1000_4116.laz, CL2_BW24_2020_1000_4117.laz, CL2_BW24_2020_1000_4118.laz,
+        CL2_BW24_2020_1000_4119.laz, CL2_BW24_2020_1000_4215.laz, CL2_BW24_2020_1000_4216.laz,
+        CL2_BW24_2020_1000_4217.laz, CL2_BW24_2020_1000_4218.laz, CL2_BW24_2020_1000_4219.laz,
+        CL2_BW24_2020_1000_4315.laz, CL2_BW24_2020_1000_4316.laz, CL2_BW24_2020_1000_4317.laz,
+        CL2_BW24_2020_1000_4318.laz, CL2_BW24_2020_1000_4319.laz]
+
+  - id: linz.elevation.dem_1m
+    adapter: stac_static
+    role: dem
+    title: "Canterbury LiDAR 1m DEM (2020-2025)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839   # not in the GeoTIFF keys (plan §3); assign explicitly
+    licence: CC-BY-4.0
+    attribution: "Canterbury LiDAR 1m DEM (2020-2025), Environment Canterbury (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/canterbury/canterbury_2020-2023/dem_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.elevation.dsm_1m
+    adapter: stac_static
+    role: dsm
+    title: "Canterbury LiDAR 1m DSM (2020-2025)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Canterbury LiDAR 1m DSM (2020-2025), Environment Canterbury (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    required: false   # QA only
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/canterbury/canterbury_2020-2023/dsm_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.imagery.waimakariri_2025_0.04m
+    adapter: stac_static
+    role: imagery
+    title: "Waimakariri 0.04m Urban Aerial Photos (2025)"
+    crs: EPSG:2193
+    licence: CC-BY-4.0
+    attribution: "Waimakariri 0.04m Urban Aerial Photos (2025), Waimakariri District Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-imagery.s3.ap-southeast-2.amazonaws.com/canterbury/waimakariri_2025_0.04m/rgb/2193/collection.json
+      sheet_scale: 500
+      asset_key: visual
+      # COG overviews are window-read in `prepare` (plan §3: ~350 MB read at 0.16 m),
+      # so acquire records items and STAC checksums but does not download them.
+      download: false
+      min_coverage: 0.99
+
+  - id: linz.imagery.waimakariri_2025_0.25m
+    adapter: stac_static
+    role: imagery
+    title: "Waimakariri 0.25m Rural Aerial Photos (2025), fallback"
+    crs: EPSG:2193
+    licence: CC-BY-4.0
+    attribution: "Waimakariri 0.25m Rural Aerial Photos (2025), Waimakariri District Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    required: false
+    params:
+      collection_url: https://nz-imagery.s3.ap-southeast-2.amazonaws.com/canterbury/waimakariri_2025_0.25m/rgb/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: false
+      min_coverage: 0.99
+
+  - id: overture.buildings
+    adapter: overture
+    role: buildings
+    title: "Overture Maps buildings/building"
+    crs: OGC:CRS84
+    licence: ODbL-1.0
+    attribution: "© OpenStreetMap contributors, Overture Maps Foundation (ODbL). Esri Community Maps contributors (CC BY 4.0) for Esri-sourced records."
+    params: {theme: buildings, type: building, release: latest}
+
+  - id: overture.transportation
+    adapter: overture
+    role: transport
+    title: "Overture Maps transportation/segment"
+    crs: OGC:CRS84
+    licence: ODbL-1.0
+    attribution: "© OpenStreetMap contributors, Overture Maps Foundation (ODbL); plus the per-record sources[] attributions"
+    params: {theme: transportation, type: segment, release: latest}
+
+  - id: overture.water
+    adapter: overture
+    role: water
+    title: "Overture Maps base/water"
+    crs: OGC:CRS84
+    licence: ODbL-1.0
+    attribution: "© OpenStreetMap contributors, Overture Maps Foundation (ODbL)"
+    params: {theme: base, type: water, release: latest}
+
+  - id: proj.nzgeoid2016
+    adapter: local_file
+    role: geoid
+    title: "NZGeoid2016 grid (PROJ-data nz_linz_nzgeoid2016.tif)"
+    licence: CC-BY-4.0
+    attribution: "NZGeoid2016, Toitū Te Whenua LINZ, CC BY 4.0, via PROJ-data"
+    params:
+      # ${THREEDGEO_PROJ_DIR} defaults to ${THREEDGEO_DATA_DIR}/proj; provisioned by `fetch-geoid`
+      paths: ["${PROJ_GRID_DIR}/nz_linz_nzgeoid2016.tif"]
+      version: nz_linz_nzgeoid2016
+
+  - id: linz.building_outlines
+    adapter: lds_wfs
+    role: building_outlines
+    title: "NZ Building Outlines (LDS layer 101290)"
+    crs: EPSG:2193
+    licence: CC-BY-4.0
+    attribution: "Land Information New Zealand via LINZ Data Service, CC BY 4.0"
+    required: false
+    # [verify] in M10: how LDS takes the key for WFS (the M0 check used it); adapter not built yet
+    credential: {env: LINZ_DATA_SERVICE_API_KEY, query_param: key}
+    params: {layer: 101290}

@@ -1,0 +1,134 @@
+"""Resolve and acquire every source of a profile (plan §6.1); coverage report.
+
+Optional sources (``required: false``) that fail to resolve, or need a key that
+is not set, are skipped with a warning; required ones fail the run.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from three_dgeo_tiles import __version__
+from three_dgeo_tiles.logging import get_logger
+from three_dgeo_tiles.secrets import redact
+from three_dgeo_tiles.sources.base import Adapter, Context
+from three_dgeo_tiles.sources.config import Profile, SourceDescriptor
+from three_dgeo_tiles.sources.http import MissingCredentialError
+from three_dgeo_tiles.sources.http_bulk_tiles import HttpBulkTiles
+from three_dgeo_tiles.sources.local_file import LocalFile
+from three_dgeo_tiles.sources.lock import LockEntry, SourceLock
+from three_dgeo_tiles.sources.overture import Overture
+from three_dgeo_tiles.sources.stac_static import StacStatic
+
+log = get_logger(__name__)
+
+ADAPTERS: dict[str, Adapter] = {
+    "http_bulk_tiles": HttpBulkTiles(),
+    "stac_static": StacStatic(),
+    "overture": Overture(),
+    "local_file": LocalFile(),
+}
+
+
+class SourceError(RuntimeError):
+    pass
+
+
+@dataclass
+class ResolveResult:
+    lock: SourceLock
+    skipped: dict[str, str] = field(default_factory=dict)  # source id -> reason
+
+
+def _adapter(desc: SourceDescriptor) -> Adapter:
+    if desc.adapter not in ADAPTERS:
+        raise SourceError(f"{desc.id}: adapter {desc.adapter!r} is not implemented yet")
+    return ADAPTERS[desc.adapter]
+
+
+def resolve_sources(profile: Profile, descs: list[SourceDescriptor], ctx: Context) -> ResolveResult:
+    entries: list[LockEntry] = []
+    skipped: dict[str, str] = {}
+    for desc in descs:
+        try:
+            if desc.credential is not None and not desc.required:
+                # Fail fast (and quietly) on a missing optional key.
+                from three_dgeo_tiles.secrets import is_set
+
+                if not is_set(desc.credential.env):
+                    raise MissingCredentialError(f"{desc.credential.env} is not set")
+            entry = _adapter(desc).resolve(desc, ctx)
+        except Exception as exc:
+            reason = redact(f"{type(exc).__name__}: {exc}")
+            if desc.required:
+                raise SourceError(f"{desc.id}: {reason}") from None
+            log.warning("optional source skipped", source=desc.id, reason=reason)
+            skipped[desc.id] = reason
+            continue
+        log.info("resolved", source=desc.id, assets=len(entry.assets), coverage=entry.coverage)
+        entries.append(entry)
+    lock = SourceLock(
+        aoi_id=ctx.aoi.aoi_id,
+        aoi_sha256=ctx.aoi.sha256,
+        halo_m=ctx.halo_m,
+        profile=profile.id,
+        generator=f"3dgeo-tiles {__version__}",
+        entries=entries,
+    )
+    return ResolveResult(lock, skipped)
+
+
+def acquire_sources(
+    lock: SourceLock, descs: Mapping[str, SourceDescriptor], ctx: Context
+) -> SourceLock:
+    """Make every locked asset present and verified. Never re-resolves."""
+    if lock.aoi_sha256 != ctx.aoi.sha256:
+        raise SourceError("the lock was made for a different AOI (sha256 mismatch)")
+    out = []
+    for entry in lock.entries:
+        desc = descs.get(entry.source_id)
+        if desc is None:
+            raise SourceError(f"lock names {entry.source_id}, which the profile does not define")
+        if desc.adapter != entry.adapter:
+            raise SourceError(f"{entry.source_id}: lock adapter {entry.adapter} != {desc.adapter}")
+        out.append(_adapter(desc).acquire(entry, desc, ctx))
+    return lock.model_copy(update={"entries": out})
+
+
+def coverage_markdown(result: ResolveResult) -> str:
+    lock = result.lock
+    lines = [
+        f"# Source coverage: {lock.aoi_id}",
+        "",
+        f"Profile `{lock.profile}`, halo {lock.halo_m:g} m. Coverage is the share of the AOI "
+        "polygon's area inside the source's footprint (tile index or STAC capture area); "
+        "`n/a` where the source publishes no footprint (Overture is global).",
+        "",
+        "| Source | Role | Version | Assets | Coverage |",
+        "|---|---|---|---|---|",
+    ]
+    for e in sorted(lock.entries, key=lambda e: e.source_id):
+        version = (
+            e.version.get("release")
+            or e.version.get("collection_id")
+            or e.version.get("collection")
+            or e.version.get("version")
+        )
+        data = [a for a in e.assets if a.role == "data"]
+        cov = "n/a" if e.coverage is None else f"{100 * e.coverage:.2f}%"
+        lines.append(f"| `{e.source_id}` | {e.role} | `{version}` | {len(data)} | {cov} |")
+    if result.skipped:
+        lines += ["", "Skipped optional sources:", ""]
+        lines += [f"- `{k}`: {v}" for k, v in sorted(result.skipped.items())]
+    return "\n".join(lines) + "\n"
+
+
+def write_outputs(result: ResolveResult, out_dir: Path) -> tuple[Path, Path]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    lock_path = out_dir / "source_lock.json"
+    result.lock.write(lock_path)
+    cov = out_dir / "coverage.md"
+    cov.write_text(coverage_markdown(result), encoding="utf-8")
+    return lock_path, cov
