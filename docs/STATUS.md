@@ -1,6 +1,6 @@
 # Status
 
-**Current milestone:** M6 (buildings), started 2026-12-10. Next checkpoint: R3 after M6.
+**Current milestone:** none. M6 is done; **waiting for R3 approval** (dev issue 11). M7 starts once R3 is approved.
 **Last updated:** 2026-12-10 (M6 session)
 
 ## Milestones
@@ -13,7 +13,7 @@
 | M3 Sources, acquisition, lock, fixtures | Done 2026-12-10 (dev issue 7, tag `m3-done`) | |
 | M4 Prepare + canonical features | Done 2026-12-10 (dev issue 8, tag `m4-done`) | |
 | M5 Terrain | Done 2026-12-10 (dev PR 9, tag `m5-done`) | |
-| M6 Buildings LOD1 + LOD2 | In progress (branch `m06-buildings`, dev PR 10) | R3 |
+| M6 Buildings LOD1 + LOD2 | Done 2026-12-10 (dev PR 10, tag `m6-done`) | R3: waiting (dev issue 11) |
 | M7 Transport + water | Not started | |
 | M8 Vegetation | Not started | |
 | M9 Style, companion, QA, POC acceptance | Not started | R4 (sign-off) |
@@ -54,7 +54,7 @@
 - **Viewer access:** `serve` was checked inside WSL (200s, MIME, CORS, 206 ranges). **The Windows-side routes could not be verified from this session:** WSL interop fails (`UtilAcceptVsock: accept4 failed 110`, probably because WSL was started by the S4U keep-alive task), and the agent has no Windows SSH credentials. Windows sshd is reachable from WSL on :22. The human is asked to confirm both routes at R2; `viewer/README.md` documents a fallback (`--host 0.0.0.0` plus the WSL IP). **R2 outcome:** the human confirmed `http://localhost:8080` works in a browser on the build machine; the SSH tunnel from another computer did not work, which the human accepted (not pursued).
 
 ## M6 results (2026-12-10)
-- **PR:** dev PR 10 (branch `m06-buildings`). Decisions and deviations: ADR 0016. Evidence: `docs/evidence/m6/buildings-views.jpg`.
+- **PR:** dev PR 10 (squash-merged `faef1b0`, tag `m6-done`). Decisions and deviations: ADR 0016. Evidence: `docs/evidence/m6/buildings-views.jpg`.
 - **roofer:** 1.0.0 release binary, sha256 verified, CLI verified (ADR 0016 items 1–3). Spike on 56 fixture buildings: 0.63 s, median 15 ms per building.
 - **Full-AOI build** (`buildings` and `tiles`; earlier stages cached):
   - **61 s** wall time; peak RSS 0.69 GB.
@@ -272,3 +272,9 @@
 - 2026-12-10 — Resumed at the operator's instruction; **M5 (terrain) started** on branch `m05-terrain`.
 - 2026-12-10 — **M5 done** (dev PR 9, squash-merged `3b429d6`, tag `m5-done`): terrain at four levels, full AOI in 16 s, LiDAR RMSE 0.060 m. ADR 0015.
 - 2026-12-10 — **M6 (buildings) started** on branch `m06-buildings`: roofer spike and pin (ADR 0016).
+- 2026-12-10 — **M6 done** (dev PR 10, squash-merged `faef1b0`, tag `m6-done`):
+  - roofer 1.0.0 is pinned.
+  - Buildings: LoD2.2 share 96.1%, roof vs DSM median 0.047 m, 0 base gaps over 0.3 m, validator 0 errors.
+  - ADR 0016.
+
+  **R3 review-checkpoint dev issue 11 opened.** Stopped; M7 waits for approval.
