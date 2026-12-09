@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### M4: prepare and canonical features (2026-12-10, tag `m4-done`)
+- `pipeline`: stage runner with §5.8 fingerprints, cached stage directories with `_stage.json`, resumable steps; `3dgeo-tiles build --aoi --lock [--until]`.
+- `prepare`: aligned 1 m DEM/DSM COGs tagged NZVD2016 with a nodata check; 0.16 m RGB ortho mosaic from COG overviews (bytes read logged); per-tile LiDAR crop, height above ground and reclassification of elevated class-1 points on footprints, with class histograms.
+- `features`: canonical GeoParquet for buildings, transport and water from Overture (EPSG:2193, schema-checked, stable `feature_id`s, repair and drops).
+- ADR 0014.
+
 ### M3: sources, acquisition, lock, fixtures (2026-12-10, tag `m3-done`)
 - `config/sources`: plan §3 descriptors, `nz-poc` profile, user overrides, JSON Schemas generated from the models.
 - `sources`: adapters `http_bulk_tiles` (OpenTopography LAZ), `stac_static` (LINZ elevation and imagery, capture-area coverage gate), `overture` (DuckDB bbox extract of a pinned release), `local_file`; HTTP client with retries, 4 per host, Range resume, size and sha256 checks, request-time credentials; `source_lock.json` and `coverage.md`.

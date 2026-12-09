@@ -1,6 +1,6 @@
 # Status
 
-**Current milestone:** M2 and M3 complete. Waiting at the **R2** checkpoint (dev issue 6); M4 does not start until R2 is approved.
+**Current milestone:** M4 complete. **Paused** for the repository migration (operator instruction, 2026-12-10); M5 starts when the operator says to resume. Next checkpoint: R3 after M6.
 **Last updated:** 2026-12-10 (M3 session)
 
 ## Milestones
@@ -9,9 +9,9 @@
 |---|---|---|
 | M0 Machine bootstrap | Done 2026-12-09 | R1 (with M1) |
 | M1 Scaffold, environment, CI | Done 2026-12-09 (dev issue 2, tag `m1-done`) | R1: approved 2026-12-09 (dev issue 3) |
-| M2 Walking skeleton (Cesium) | Done 2026-12-09 (dev issue 5, tag `m2-done`) | R2: waiting |
+| M2 Walking skeleton (Cesium) | Done 2026-12-09 (dev issue 5, tag `m2-done`) | R2: approved 2026-12-10 (dev issue 6) |
 | M3 Sources, acquisition, lock, fixtures | Done 2026-12-10 (dev issue 7, tag `m3-done`) | |
-| M4 Prepare + canonical features | Not started | |
+| M4 Prepare + canonical features | Done 2026-12-10 (dev issue 8, tag `m4-done`) | |
 | M5 Terrain | Not started | |
 | M6 Buildings LOD1 + LOD2 | Not started | R3 |
 | M7 Transport + water | Not started | |
@@ -50,8 +50,47 @@
   - The 8 candidate views: boxes upright with consistent flat shading (lit roofs, darker walls). No cracks, z-fighting, flipped faces or texture problems.
   - **Expected, not a defect:** with no terrain yet, the globe is the bare ellipsoid (h = 0). Box bases sit at h ≈ 17 m (H = 5 m + 12.17 m geoid), so they float about 17 m above the base map. Terrain arrives in M5.
   - Candidate views show at most one or two boxes, because the synthetic lattice does not follow real places.
-- **Viewpoints:** 8 candidates (2 each residential, commercial, river, park) plus an overview, from Overture `2026-11-18.0` `places`/`base`. See `docs/evidence/m2/viewpoints.md`. To be confirmed at R2.
-- **Viewer access:** `serve` was checked inside WSL (200s, MIME, CORS, 206 ranges). **The Windows-side routes could not be verified from this session:** WSL interop fails (`UtilAcceptVsock: accept4 failed 110`, probably because WSL was started by the S4U keep-alive task), and the agent has no Windows SSH credentials. Windows sshd is reachable from WSL on :22. The human is asked to confirm both routes at R2; `viewer/README.md` documents a fallback (`--host 0.0.0.0` plus the WSL IP).
+- **Viewpoints:** 8 candidates (2 each residential, commercial, river, park) plus an overview, from Overture `2026-11-18.0` `places`/`base`. See `docs/evidence/m2/viewpoints.md`. **Confirmed at R2** (dev issue 6).
+- **Viewer access:** `serve` was checked inside WSL (200s, MIME, CORS, 206 ranges). **The Windows-side routes could not be verified from this session:** WSL interop fails (`UtilAcceptVsock: accept4 failed 110`, probably because WSL was started by the S4U keep-alive task), and the agent has no Windows SSH credentials. Windows sshd is reachable from WSL on :22. The human is asked to confirm both routes at R2; `viewer/README.md` documents a fallback (`--host 0.0.0.0` plus the WSL IP). **R2 outcome:** the human confirmed `http://localhost:8080` works in a browser on the build machine; the SSH tunnel from another computer did not work, which the human accepted (not pursued).
+
+## M4 results (2026-12-10)
+- **PR:** dev issue 8 (branch `m04-prepare`). Decisions: ADR 0014.
+- **Stage runner (§5.8):**
+  - Stages are fingerprinted (upstream fingerprints, lock entries without `retrieved_at`, stage config, `ALGORITHM_VERSION`, AOI, grid) and cached in `work/<aoi>/<stage>/<fp16>/` with `_stage.json`.
+  - Work resumes per step from a deterministic `.partial-<fp16>` directory under a file lock.
+  - CLI: `3dgeo-tiles build --aoi --lock [--until] [--workers]`.
+- **Full-AOI run** (`build --until features`, 8 workers):
+  - Exit 0. **3 min 52 s** wall time (`prepare` 230 s, `features` 0.6 s); **peak RSS 3.2 GB**; working disk 343 MB. All far inside the §5.8 whole-pipeline budgets (2 h, 16 GB, 30 GB).
+  - **DEM/DSM:** 2,864 × 2,965 m grid aligned to whole metres (AOI + 50 m halo + 256 m pad). LZW float32 COGs tagged NZTM + NZVD2016 (read back as EPSG:11460). **Nodata 0.0% of the AOI** for both (limit 0.5%).
+  - **Ortho:** 14,725 × 15,350 px at 0.16 m (AOI + halo, aligned to 4 m), RGB JPEG COG of 87.8 MB, from 77 items. **98 MB downloaded** (GDAL network stats; the plan estimated about 350 MB), so only overview bytes were read.
+  - **LiDAR:** 24 tiles, 36,962,597 points after cropping to the AOI + halo; 5,036 buffered footprints; **1,289,402 points reclassified** to class 6 (rule: class ∈ {1, 6}, HAG > 2 m, inside footprints + 0.5 m).
+  - **Class histogram inside the AOI** (34,098,656 points; the "before" column matches the M3 evidence report exactly):
+
+    | Class | Before | After |
+    |---|---|---|
+    | 1 unclassified | 9,672,359 | 8,439,518 |
+    | 2 ground | 15,228,822 | 15,228,822 |
+    | 3 low vegetation | 2,794,940 | 2,794,940 |
+    | 4 medium vegetation | 2,066,543 | 2,066,543 |
+    | 5 high vegetation | 1,043,295 | 1,043,295 |
+    | 6 building | 3,268,891 | **4,501,732** (+37.7%) |
+    | 7 low noise | 209 | 209 |
+    | 9 water | 23,510 | 23,510 |
+    | 18 high noise | 87 | 87 |
+
+    Vegetation classes 3–5 are present, so vegetation does not need the §6.8 fallback.
+  - **Canonical features:** 5,034 buildings (2 dropped under 4 m², listed in `drops.json`), 1,192 transport segments and 30 water features (polygons and lines). All three files pass the schema checks.
+- **Exit routine (2026-12-10):**
+  - `pixi run test-all`: 131 passed, plus Playwright viewer tests 4/4.
+  - Validator on the walking-skeleton tileset (`3dgeo-tiles validate`): **0 errors**, 0 warnings, 1 info.
+  - Screenshots (`~/3dgeo-data/screens/m4/`, 11 files) inspected. `overview.png` shows the M2 synthetic boxes in a regular grid over green terrain, with the panel saying "All visible tiles loaded". `river-cam.png` shows a close grey box with shaded faces. They are the same as M2, as expected: M4 adds no tile output.
+- **Tests:** 107 unit and 24 integration tests. They cover:
+  - runner fingerprints, caching and resume;
+  - aligned bounds and nodata share;
+  - an overview-only mosaic over local HTTP (770 kB of a COG of about 20 MB);
+  - on the fixture: grid alignment and vertical tag, the nodata failure, histogram invariants, the reclassified LAZ, schema, Overture field mapping, repair and drops;
+  - two runs byte-identical;
+  - **a real SIGKILL during `prepare`, after which the rerun resumes only the unfinished steps.**
 
 ## M3 results (2026-12-10)
 - **PR:** dev issue 7 (branch `m03-sources`).
@@ -99,6 +138,9 @@
 - **2026-12-09, LINZ static STAC:** `file:checksum` is a multihash (`1220` + sha256 hex). The DEM collection has 1,273 item links, the asset key is `visual` with relative hrefs (`./X.tiff`), the capture area is the collection asset `capture_area` (`./capture-area.geojson`), and `providers` names the licensor (Environment Canterbury for elevation, Waimakariri District Council for imagery). Item ids follow NZTopo50 sheet tile names, verified for scales 10000, 1000 and 500.
 - **2026-12-10, imagery COGs:** 6000×9000 px RGBA, lossless WebP, overviews down to 1/32. `gdalwarp -of VRT` with several sources silently uses only the first; mosaic with `gdalbuildvrt` first (ADR 0013 §1).
 - **2026-12-09, Overture STAC:** `https://stac.overturemaps.org/catalog.json` has `latest` (`2026-11-18.0`); the release catalogue has `schema:version` 2.0.0. DuckDB needs `SET geometry_always_xy = true`; geometries are typed `GEOMETRY('OGC:CRS84')`.
+
+- **2026-12-10, GDAL 3.13 COG with `EPSG:2193+7839`:** writes a compound CRS that reads back as EPSG:11460 (`IsCompound`, vertical code 7839). `gdal.NetworkStatsGetAsSerializedJSON` is available (enable with `CPL_VSIL_NETWORK_STATS_ENABLED=YES`).
+- **2026-12-10, PDAL 2.10 `filters.overlay`:** the `where` option accepts `(Classification == 1 || Classification == 6) && HeightAboveGround > 2.0` (resolves plan §6.2 [verify]). `filters.ferry` keeps the original class for before/after histograms. FlatGeobuf works as the overlay datasource.
 
 ## Log
 - 2026-12-08 — The plan was reviewed and written; external facts verified (plan Appendix B). Repository initialised from the planning laptop with the plan, the original design, the Nemotron review, the AOI and the research spikes.
@@ -148,3 +190,5 @@
 - 2026-12-09 — **M2 done** (dev issue 5): GLB and tileset writers, synthetic skeleton product, `serve`, CesiumJS viewer, Playwright tests (also in CI), 8 viewpoint candidates. ADRs 0011–0012. R2 review-checkpoint issue opened; M3 may proceed while waiting, M4 waits for R2.
 - 2026-12-10 — The development workstation restarted twice (Windows Update) during M3. Each time the session was resumed by the watcher: git state and draft dev issue 7 checked, no long job had been interrupted, work continued. Merged `main` (5789a37: private-identifier and restart rules) into `m03-sources`.
 - 2026-12-10 — **M3 done** (dev issue 7): source registry, four adapters, lock, `acquire` (0 downloads on a `--lock` rerun), evidence report, `kaiapoi_small` and synthetic fixtures; CLI, doctor and logs show `$HOME` as `~` (operator request). ADR 0013. Still waiting at R2 (dev issue 6); M4 not started.
+- 2026-12-10 — **R2 approved** by MatthewDWilson (dev issue 6): viewpoints confirmed; localhost route works, SSH tunnel does not (accepted); LiDAR class histogram reported in the M3 evidence report (agreed). M4 started.
+- 2026-12-10 — **M4 done** (dev issue 8): stage runner, `prepare`, `features`; full AOI in 3 min 52 s. ADR 0014. Then **paused** at the operator's instruction for a repository migration to a cleaned history: M5 not started, no further pushes until told to resume.

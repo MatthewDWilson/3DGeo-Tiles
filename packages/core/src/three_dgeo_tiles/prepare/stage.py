@@ -1,0 +1,192 @@
+"""The ``prepare`` stage (plan §6.2): DEM/DSM, ortho mosaic, reclassified LiDAR."""
+
+from __future__ import annotations
+
+import json
+import multiprocessing
+from collections import Counter
+from collections.abc import Mapping, Sequence
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from pathlib import Path
+from typing import Any
+
+import geopandas as gpd
+import shapely
+
+from three_dgeo_tiles.features.overture import read_records
+from three_dgeo_tiles.logging import get_logger
+from three_dgeo_tiles.pipeline.runner import (
+    BuildContext,
+    StageError,
+    StageResult,
+    Workspace,
+    atomic_output,
+)
+from three_dgeo_tiles.prepare.gdalenv import data_sources
+from three_dgeo_tiles.prepare.lidar import reclassify_tile
+from three_dgeo_tiles.prepare.ortho import mosaic_ortho
+from three_dgeo_tiles.prepare.rasters import aligned_bounds, nodata_share, warp_elevation
+
+log = get_logger(__name__)
+
+
+class NodataError(StageError):
+    """An elevation raster has too much nodata inside the AOI (plan §6.2)."""
+
+
+def _sum_hist(results: Sequence[Mapping[str, Any]], key: str) -> dict[str, int]:
+    total: Counter[str] = Counter()
+    for r in results:
+        total.update(r.get(key, {}))
+    return dict(sorted(total.items(), key=lambda kv: int(kv[0])))
+
+
+class PrepareStage:
+    name = "prepare"
+    algorithm_version = "1"
+    upstream: tuple[str, ...] = ()
+    lock_roles: tuple[str, ...] = ("dem", "dsm", "imagery", "lidar", "buildings")
+    config_key = "prepare"
+
+    def run(
+        self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
+    ) -> dict[str, Any]:
+        cfg = ctx.config["prepare"]
+        halo = ctx.aoi.halo(ctx.halo_m)
+        out: dict[str, Any] = {}
+
+        # 1. DEM and DSM on the aligned grid; nodata check inside the AOI.
+        grid_bounds = aligned_bounds(halo.bounds, cfg["raster_pad_m"], cfg["dem_res_m"])
+        for role, name in (("dem", "dem_1m.tif"), ("dsm", "dsm_1m.tif")):
+            entry = ctx.entry_by_role(role, required=role == "dem")
+            if entry is None:
+                continue
+
+            def make_raster(entry: Any = entry, name: str = name) -> dict[str, Any]:
+                dest = ws.path / name
+                with atomic_output(dest) as tmp:
+                    warp_elevation(
+                        data_sources(entry, ctx.cache_root),
+                        tmp,
+                        grid_bounds,
+                        cfg["dem_res_m"],
+                    )
+                share = nodata_share(dest, ctx.aoi.nztm)
+                return {"file": name, "bounds": list(grid_bounds), "nodata_share_aoi": share}
+
+            res = ws.step(role, make_raster)
+            if res["nodata_share_aoi"] > cfg["nodata_max_share"]:
+                raise NodataError(
+                    f"{role}: nodata covers {res['nodata_share_aoi']:.2%} of the AOI "
+                    f"(limit {cfg['nodata_max_share']:.2%})"
+                )
+            out[role] = res
+
+        # 2. Ortho mosaic over the AOI + halo.
+        imagery = ctx.entry_by_role("imagery", required=False)
+        if imagery is not None:
+            oc = cfg["ortho"]
+            ortho_bounds = aligned_bounds(halo.bounds, 0.0, oc["align_m"])
+
+            def make_ortho() -> dict[str, Any]:
+                dest = ws.path / "ortho.tif"
+                with atomic_output(dest) as tmp:
+                    info = mosaic_ortho(
+                        data_sources(imagery, ctx.cache_root),
+                        tmp,
+                        ortho_bounds,
+                        res=oc["res_m"],
+                        resampling=oc["resampling"],
+                        quality=oc["jpeg_quality"],
+                    )
+                return {"file": "ortho.tif", "bounds": list(ortho_bounds), **info}
+
+            out["ortho"] = ws.step("ortho", make_ortho)
+
+        # 3. Buffered footprints for the reclassification overlay.
+        rc = cfg["reclass"]
+        buildings = ctx.entry_by_role("buildings")
+        assert buildings is not None
+
+        def make_footprints() -> dict[str, Any]:
+            path = ctx.cache_root / str(buildings.assets[0].path)
+            polys = []
+            for rec in read_records(path):
+                g = shapely.make_valid(rec["geometry"])
+                parts = [p for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon"]
+                if parts and halo.intersects(g):
+                    polys.append(shapely.MultiPolygon(parts).buffer(rc["buffer_m"]))
+            gdf = gpd.GeoDataFrame(
+                {"cls": [rc["to_class"]] * len(polys)}, geometry=polys, crs="EPSG:2193"
+            )
+            dest = ws.path / "footprints_buffered.fgb"
+            with atomic_output(dest) as tmp:
+                gdf.to_file(tmp, driver="FlatGeobuf", SPATIAL_INDEX="NO")
+            return {"file": dest.name, "count": len(polys)}
+
+        out["footprints"] = ws.step("footprints", make_footprints)
+
+        # 4. LiDAR tiles in parallel; each finished tile is a resumable step.
+        lidar = ctx.entry_by_role("lidar")
+        assert lidar is not None
+        (ws.path / "lidar").mkdir(exist_ok=True)
+        jobs: dict[str, dict[str, Any]] = {}
+        for src in data_sources(lidar, ctx.cache_root):
+            if src.startswith("/vsicurl/"):
+                raise StageError(f"LiDAR tile not in the cache (run acquire): {src}")
+            tile = Path(src).name
+            jobs[f"lidar/{tile}"] = {
+                "src": src,
+                "dest": str(ws.path / "lidar" / tile),
+                "crop_wkt": halo.wkt,
+                "aoi_wkt": ctx.aoi.nztm.wkt,
+                "dem": str(ws.path / out["dem"]["file"]),
+                "footprints": str(ws.path / out["footprints"]["file"]),
+                "reclass": rc,
+            }
+        results: dict[str, dict[str, Any]] = {}
+        todo = {}
+        for step, job in jobs.items():
+            prev = ws.done(step)
+            if prev is not None:
+                ws.steps[step] = {"resumed": True, "seconds": 0.0}
+                results[step] = prev
+            else:
+                todo[step] = job
+        if todo:
+            # forkserver, not fork: GDAL has threads running by now (fork could deadlock).
+            mp = multiprocessing.get_context("forkserver")
+            with ProcessPoolExecutor(min(ctx.workers, len(todo)), mp_context=mp) as ex:
+                futs = {ex.submit(reclassify_tile, job): step for step, job in todo.items()}
+                for fut in as_completed(futs):
+                    step = futs[fut]
+                    results[step] = fut.result()
+                    ws.record(step, results[step], 0.0)
+        tiles = [results[s] for s in sorted(results)]
+        hist = {
+            "before_aoi": _sum_hist(tiles, "before_aoi"),
+            "after_aoi": _sum_hist(tiles, "after_aoi"),
+            "before_all": _sum_hist(tiles, "before"),
+            "after_all": _sum_hist(tiles, "after"),
+            "reclassified": sum(t.get("reclassified", 0) for t in tiles),
+            "points": sum(t.get("points", 0) for t in tiles),
+            "points_in_aoi": sum(t.get("points_in_aoi", 0) for t in tiles),
+            "tiles": len(tiles),
+            "rule": {
+                "from_classes": rc["from_classes"],
+                "to_class": rc["to_class"],
+                "hag_min_m": rc["hag_min_m"],
+                "footprint_buffer_m": rc["buffer_m"],
+            },
+        }
+        (ws.path / "class_histogram.json").write_text(
+            json.dumps(hist, indent=1, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        out["lidar"] = {
+            "dir": "lidar",
+            "tiles": sorted(Path(j["dest"]).name for s, j in jobs.items() if results[s]["points"]),
+            "histogram": "class_histogram.json",
+            "points_in_aoi": hist["points_in_aoi"],
+            "reclassified": hist["reclassified"],
+        }
+        return out

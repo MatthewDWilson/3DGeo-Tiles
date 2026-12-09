@@ -166,7 +166,7 @@ def main() -> None:
         out.append(vp)
     doc = {
         "version": 1,
-        "status": "candidates for R2 (confirm, change or replace)",
+        "status": "confirmed at R2 (issue #6, 2026-12-10)",
         "height_reference": "ellipsoidal (WGS84), metres",
         "viewpoints": out,
     }

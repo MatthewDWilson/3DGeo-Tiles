@@ -31,6 +31,9 @@ on the Windows desktop while `serve` runs.
 
 ### From another computer (SSH tunnel)
 
+> **Status (R2, 2026-12-10):** this route did not work when tried at R2 and is not supported for
+> now. Use a browser on the development workstation itself (above).
+
 The build machine's SSH server is the Windows OpenSSH server. Forward a local port through it
 to the Windows `localhost`, which WSL2 then forwards into WSL:
 

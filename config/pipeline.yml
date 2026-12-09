@@ -26,3 +26,25 @@ geometric_error:    # plan §5.3 root/level values (terrain is measured)
 
 buildings:
   qa: {lod22_share_min: 0.80, lod22_share_warn: 0.70, roof_dsm_median_abs_m: 0.5, min_area_m2: 30}
+
+# Not fingerprinted: how a run executes, never what it produces.
+runtime:
+  workers: 8          # LiDAR tiles in parallel
+
+prepare:            # plan §6.2
+  raster_pad_m: 256   # DEM/DSM extent: AOI + halo + pad, aligned to integer metres
+  dem_res_m: 1.0
+  nodata_max_share: 0.005
+  ortho:
+    res_m: 0.16       # 4x overview of the 0.04 m source: only overview bytes are read
+    resampling: cubic
+    jpeg_quality: 85
+    align_m: 4.0      # extent aligned to 4 m, a whole number of 0.16 m pixels
+  reclass:            # Classification -> 6 where in {1, 6}, HAG > 2 m, inside footprints + 0.5 m
+    buffer_m: 0.5
+    hag_min_m: 2.0
+    from_classes: [1, 6]
+    to_class: 6
+
+features:           # plan §6.3
+  min_building_area_m2: 4.0

@@ -29,7 +29,7 @@ def test_help_lists_commands() -> None:
 
 @pytest.mark.parametrize(
     "args",
-    [["build"], ["qa"]],
+    [["qa"]],
 )
 def test_stubs_exit_2(args: list[str]) -> None:
     result = runner.invoke(app, args)

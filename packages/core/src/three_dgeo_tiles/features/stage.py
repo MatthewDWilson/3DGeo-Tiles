@@ -1,0 +1,214 @@
+"""The ``features`` stage (plan §6.3): canonical GeoParquet per class from Overture.
+
+Reproject to EPSG:2193, keep features intersecting the AOI + halo, repair with
+``shapely.make_valid`` keeping the parts of the class's geometry kind, drop buildings
+under ``min_building_area_m2``, and write ``buildings``, ``transport`` and ``water``
+GeoParquet sorted by ``feature_id`` (§5.5), plus ``drops.json``.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable, Mapping
+from typing import Any
+
+import geopandas as gpd
+import shapely
+from shapely.geometry.base import BaseGeometry
+
+from three_dgeo_tiles.features import overture as ov
+from three_dgeo_tiles.features.schema import SCHEMAS, arrow_schema, check_file
+from three_dgeo_tiles.pipeline.runner import (
+    BuildContext,
+    StageResult,
+    Workspace,
+    atomic_output,
+)
+
+POLY = ("Polygon",)
+LINE = ("LineString",)
+
+
+def keep_parts(geom: BaseGeometry, kinds: tuple[str, ...]) -> tuple[BaseGeometry | None, bool]:
+    """``make_valid`` and keep only parts of ``kinds``. Returns (geometry, repaired)."""
+    repaired = not geom.is_valid
+    g = shapely.make_valid(geom) if repaired else geom
+    parts: list[BaseGeometry] = []
+    stack = [g]
+    while stack:
+        cur = stack.pop()
+        if cur.geom_type in kinds:
+            if not cur.is_empty:
+                parts.append(cur)
+        elif hasattr(cur, "geoms"):
+            stack.extend(cur.geoms)
+    if not parts:
+        return None, repaired
+    if len(parts) == 1:
+        return parts[0], repaired
+    if kinds == POLY:
+        return shapely.MultiPolygon(parts), True
+    return shapely.MultiLineString(parts), True
+
+
+def _common(rec: dict[str, Any], prefix: str, ftype: str, release: str) -> dict[str, Any]:
+    return {
+        "feature_id": f"{prefix}:overture:{rec['id']}",
+        "feature_type": ftype,
+        "name": ov.primary_name(rec),
+        "class": rec.get("class"),
+        "subtype": rec.get("subtype"),
+        "source_provider": "overture",
+        "source_dataset": ov.primary_dataset(rec),
+        "source_record_id": rec["id"],
+        "source_release": release,
+        "source_properties": ov.source_properties(rec),
+        "licence_refs": json.dumps(ov.licences(rec)),
+    }
+
+
+def map_building(rec: dict[str, Any], release: str) -> dict[str, Any]:
+    return {
+        **_common(rec, "bldg", "building", release),
+        "height_m": rec.get("height"),
+        "min_height_m": rec.get("min_height"),
+        "num_floors": rec.get("num_floors"),
+        "roof_shape": rec.get("roof_shape"),
+        "roof_height_m": rec.get("roof_height"),
+        "has_parts": rec.get("has_parts"),
+        "is_underground": rec.get("is_underground"),
+    }
+
+
+def map_segment(rec: dict[str, Any], release: str) -> dict[str, Any]:
+    fl = ov.flags(rec.get("road_flags"))
+    level = ov.first_value(rec.get("level_rules"))
+    return {
+        **_common(rec, "road", rec.get("subtype") or "road", release),
+        "subclass": rec.get("subclass"),
+        "road_surface": ov.first_value(rec.get("road_surface")),
+        "width_m": ov.first_value(rec.get("width_rules")),
+        "is_bridge": "is_bridge" in fl,
+        "is_tunnel": "is_tunnel" in fl,
+        "level": level,
+    }
+
+
+def map_water(rec: dict[str, Any], release: str) -> dict[str, Any]:
+    return {
+        **_common(rec, "water", "water", release),
+        "is_intermittent": rec.get("is_intermittent"),
+        "is_salt": rec.get("is_salt"),
+    }
+
+
+CLASSES: dict[str, tuple[str, Callable[[dict[str, Any], str], dict[str, Any]]]] = {
+    "buildings": ("buildings", map_building),
+    "transport": ("transport", map_segment),
+    "water": ("water", map_water),
+}
+
+
+class FeaturesStage:
+    name = "features"
+    algorithm_version = "1"
+    upstream: tuple[str, ...] = ()
+    lock_roles: tuple[str, ...] = ("buildings", "transport", "water")
+    config_key = "features"
+
+    def run(
+        self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
+    ) -> dict[str, Any]:
+        cfg = ctx.config["features"]
+        halo = ctx.aoi.halo(ctx.halo_m)
+        shapely.prepare(halo)
+        out: dict[str, Any] = {}
+        drops: list[dict[str, Any]] = []
+        for kind, (role, mapper) in CLASSES.items():
+            entry = ctx.entry_by_role(role)
+            assert entry is not None
+            release = str(entry.version.get("release", ""))
+            rows = []
+            for rec in ov.read_records(ctx.cache_root / str(entry.assets[0].path)):
+                if not halo.intersects(rec["geometry"]):
+                    continue
+                row = mapper(rec, release)
+                geom = rec["geometry"]
+                if kind == "water":
+                    kinds = POLY if geom.geom_type.endswith("Polygon") else LINE
+                else:
+                    kinds = POLY if kind == "buildings" else LINE
+                fixed, repaired = keep_parts(geom, kinds)
+                if fixed is None:
+                    drops.append({"feature_id": row["feature_id"], "reason": "empty after repair"})
+                    continue
+                if kind == "buildings" and fixed.area < cfg["min_building_area_m2"]:
+                    drops.append(
+                        {"feature_id": row["feature_id"], "reason": "area below minimum",
+                         "area_m2": round(fixed.area, 3)}
+                    )  # fmt: skip
+                    continue
+                row["repaired"] = repaired
+                if kind == "buildings":
+                    row["area_m2"] = fixed.area
+                elif kind == "transport":
+                    row["length_m"] = fixed.length
+                else:
+                    poly = kinds == POLY
+                    row["geometry_kind"] = "polygon" if poly else "line"
+                    row["area_m2"] = fixed.area if poly else None
+                    row["length_m"] = None if poly else fixed.length
+                row["geometry"] = fixed
+                rows.append(row)
+            rows.sort(key=lambda r: r["feature_id"])
+            cols = [c for c in SCHEMAS[kind] if c != "geometry"]
+            gdf = gpd.GeoDataFrame(
+                {c: [r.get(c) for r in rows] for c in cols},
+                geometry=[r["geometry"] for r in rows],
+                crs="EPSG:2193",
+            )
+            table = _to_arrow(gdf, kind)
+            dest = ws.path / f"{kind}.parquet"
+            with atomic_output(dest) as tmp:
+                _write(table, tmp)
+            check_file(kind, str(dest))
+            out[kind] = {"file": dest.name, "count": len(rows), "release": release}
+        drops.sort(key=lambda d: d["feature_id"])
+        (ws.path / "drops.json").write_text(json.dumps(drops, indent=1) + "\n", encoding="utf-8")
+        out["drops"] = {"file": "drops.json", "count": len(drops)}
+        return out
+
+
+def _to_arrow(gdf: gpd.GeoDataFrame, kind: str) -> Any:
+    """GeoDataFrame -> Arrow table with the exact schema and GeoParquet metadata."""
+    import pyarrow as pa
+
+    tbl = pa.table(gdf.to_arrow(index=False, geometry_encoding="WKB"))
+    schema = arrow_schema(kind)
+    arrays = []
+    for f in schema:
+        col = tbl.column(f.name)
+        arrays.append(col.cast(f.type))
+    geo = _geo_metadata(gdf)
+    return pa.Table.from_arrays(arrays, schema=schema.with_metadata({b"geo": geo}))
+
+
+def _geo_metadata(gdf: gpd.GeoDataFrame) -> bytes:
+    """Minimal GeoParquet 1.1 metadata (deterministic; no library versions)."""
+    types = sorted(set(gdf.geom_type.dropna()))
+    projjson = gdf.crs.to_json_dict()
+    column: dict[str, Any] = {"encoding": "WKB", "geometry_types": types, "crs": projjson}
+    if len(gdf):
+        column["bbox"] = [float(v) for v in gdf.total_bounds]
+    doc = {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {"geometry": column},
+    }
+    return json.dumps(doc, sort_keys=True, separators=(",", ":")).encode()
+
+
+def _write(table: Any, path: Any) -> None:
+    import pyarrow.parquet as pq
+
+    pq.write_table(table, path, compression="zstd", write_statistics=True)

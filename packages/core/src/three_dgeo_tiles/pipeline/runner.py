@@ -1,0 +1,289 @@
+"""Stage runner (plan §5.8): fingerprints, cached and resumable stages, ``_stage.json``.
+
+A stage writes into ``work/<aoi_id>/<stage>/.partial-<fp16>/`` and the directory is
+renamed to ``<fp16>/`` when the stage succeeds. A stage whose ``<fp16>/_stage.json``
+holds the same fingerprint is skipped.
+
+Inside a stage, work is split into named *steps* (``Workspace.step``). Each finished
+step is recorded in ``_steps/<name>.json``, so after a crash or kill the rerun resumes
+the partial directory and redoes only unfinished steps. The partial directory name is
+deterministic (not ``.tmp-<uuid>``) so it can be resumed; an exclusive file lock per
+stage stops two runs sharing it (ADR 0014).
+"""
+
+from __future__ import annotations
+
+import fcntl
+import hashlib
+import json
+import os
+import resource
+import shutil
+import signal
+import time
+from collections.abc import Callable, Iterator, Mapping
+from contextlib import contextmanager
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Protocol
+
+import yaml
+
+from three_dgeo_tiles import __version__
+from three_dgeo_tiles.aoi import Aoi
+from three_dgeo_tiles.config import repo_root
+from three_dgeo_tiles.logging import get_logger
+from three_dgeo_tiles.sources.lock import LockEntry, SourceLock
+from three_dgeo_tiles.tiles.grid import Grid
+
+log = get_logger(__name__)
+
+#: Test hook: ``<stage>:<step>`` makes the process SIGKILL itself right after that
+#: step is recorded, to test restarts with a real kill.
+KILL_AFTER_ENV = "THREEDGEO_KILL_AFTER_STEP"
+
+
+class StageError(RuntimeError):
+    pass
+
+
+def canonical_json(obj: Any) -> str:
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False, default=str)
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def load_pipeline_config(path: Path | None = None) -> dict[str, Any]:
+    if path is None:
+        root = repo_root()
+        if root is None:
+            raise StageError("not running from a checkout; pass --config")
+        path = root / "config" / "pipeline.yml"
+    doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(doc, dict):
+        raise StageError(f"{path}: not a mapping")
+    return doc
+
+
+@dataclass(frozen=True)
+class BuildContext:
+    aoi: Aoi
+    halo_m: float
+    lock: SourceLock
+    cache_root: Path  # $THREEDGEO_DATA_DIR/sources
+    work_root: Path  # $THREEDGEO_DATA_DIR/work/<aoi_id>
+    config: Mapping[str, Any]
+    grid: Grid
+
+    @property
+    def workers(self) -> int:
+        n = int(self.config.get("runtime", {}).get("workers", 4))
+        return max(1, min(n, os.cpu_count() or 1))
+
+    def entry_by_role(self, role: str, *, required: bool = True) -> LockEntry | None:
+        found = [e for e in self.lock.entries if e.role == role]
+        if len(found) > 1:
+            raise StageError(f"lock has {len(found)} sources with role {role!r}; expected one")
+        if not found:
+            if required:
+                raise StageError(f"lock has no source with role {role!r}")
+            return None
+        return found[0]
+
+
+@dataclass
+class StageResult:
+    name: str
+    fp: str
+    dir: Path
+    outputs: dict[str, Any]
+    skipped: bool
+
+    @property
+    def fp16(self) -> str:
+        return self.fp[:16]
+
+
+class Workspace:
+    """The partial output directory of one stage run, with resumable steps."""
+
+    def __init__(self, stage: str, path: Path) -> None:
+        self.stage = stage
+        self.path = path
+        self.steps: dict[str, dict[str, Any]] = {}
+        (path / "_steps").mkdir(parents=True, exist_ok=True)
+
+    def _marker(self, name: str) -> Path:
+        return self.path / "_steps" / f"{name.replace('/', '__')}.json"
+
+    def done(self, name: str) -> dict[str, Any] | None:
+        m = self._marker(name)
+        if m.is_file():
+            result: dict[str, Any] = json.loads(m.read_text(encoding="utf-8"))
+            return result
+        return None
+
+    def record(self, name: str, result: Mapping[str, Any], seconds: float) -> None:
+        m = self._marker(name)
+        tmp = m.with_suffix(".tmp")
+        tmp.write_text(canonical_json(dict(result)), encoding="utf-8")
+        tmp.replace(m)
+        self.steps[name] = {"resumed": False, "seconds": round(seconds, 3)}
+        if os.environ.get(KILL_AFTER_ENV) == f"{self.stage}:{name}":
+            log.warning("test hook: killing the process", stage=self.stage, step=name)
+            os.kill(os.getpid(), signal.SIGKILL)
+
+    def step(self, name: str, fn: Callable[[], Mapping[str, Any]]) -> dict[str, Any]:
+        """Run ``fn`` unless the step already finished in an earlier (killed) run."""
+        prev = self.done(name)
+        if prev is not None:
+            self.steps[name] = {"resumed": True, "seconds": 0.0}
+            log.info("step already done", stage=self.stage, step=name)
+            return prev
+        t0 = time.monotonic()
+        result = dict(fn())
+        self.record(name, result, time.monotonic() - t0)
+        return result
+
+
+@contextmanager
+def atomic_output(dest: Path) -> Iterator[Path]:
+    """Yield a temporary path beside ``dest``; rename it onto ``dest`` on success."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_name(f".{dest.name}.tmp")
+    tmp.unlink(missing_ok=True)
+    try:
+        yield tmp
+        tmp.replace(dest)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+class Stage(Protocol):
+    name: str
+    algorithm_version: str
+    #: Upstream stage names whose fingerprints feed this one.
+    upstream: tuple[str, ...]
+    #: Lock roles whose entries feed this stage.
+    lock_roles: tuple[str, ...]
+    #: Key of this stage's section in ``pipeline.yml``.
+    config_key: str
+
+    def run(
+        self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
+    ) -> dict[str, Any]: ...
+
+
+def _lock_inputs(ctx: BuildContext, roles: tuple[str, ...]) -> list[dict[str, Any]]:
+    out = []
+    for e in sorted(ctx.lock.entries, key=lambda e: e.source_id):
+        if e.role in roles:
+            doc = e.model_dump(mode="json")
+            doc.pop("retrieved_at", None)  # re-resolving the same versions changes nothing
+            out.append(doc)
+    return out
+
+
+def fingerprint_inputs(
+    stage: Stage, ctx: BuildContext, upstream: Mapping[str, StageResult]
+) -> dict[str, Any]:
+    return {
+        "stage": stage.name,
+        "algorithm_version": stage.algorithm_version,
+        "upstream": {n: upstream[n].fp for n in stage.upstream},
+        "lock": _lock_inputs(ctx, stage.lock_roles),
+        "config": ctx.config.get(stage.config_key, {}),
+        "aoi": {"sha256": ctx.aoi.sha256, "halo_m": ctx.halo_m},
+        "grid": ctx.grid.fingerprint(),
+        "style": None,  # style-consuming stages arrive in M6+
+    }
+
+
+def fingerprint(inputs: Mapping[str, Any]) -> str:
+    return hashlib.sha256(canonical_json(dict(inputs)).encode()).hexdigest()
+
+
+def _peak_rss_mb() -> float:
+    own = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    kids = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+    return round(max(own, kids) / 1024, 1)  # Linux: KiB
+
+
+def _describe_files(root: Path) -> dict[str, dict[str, Any]]:
+    files = {}
+    for p in sorted(root.rglob("*")):
+        rel = p.relative_to(root).as_posix()
+        if p.is_file() and not rel.startswith("_steps/") and rel != "_stage.json":
+            files[rel] = {"sha256": sha256_file(p), "size": p.stat().st_size}
+    return files
+
+
+def run_stage(stage: Stage, ctx: BuildContext, upstream: Mapping[str, StageResult]) -> StageResult:
+    missing = [n for n in stage.upstream if n not in upstream]
+    if missing:
+        raise StageError(f"{stage.name}: upstream stages not run: {missing}")
+    inputs = fingerprint_inputs(stage, ctx, upstream)
+    fp = fingerprint(inputs)
+    root = ctx.work_root / stage.name
+    final = root / fp[:16]
+    meta_path = final / "_stage.json"
+    if meta_path.is_file():
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        if meta.get("fingerprint") == fp:
+            log.info("stage up to date", stage=stage.name, fp=fp[:16])
+            return StageResult(stage.name, fp, final, meta["outputs"], skipped=True)
+    root.mkdir(parents=True, exist_ok=True)
+    with (root / ".lock").open("w") as lockfile:
+        try:
+            fcntl.flock(lockfile, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise StageError(f"{stage.name}: another run holds {root / '.lock'}") from None
+        partial = root / f".partial-{fp[:16]}"
+        resumed = partial.is_dir()
+        ws = Workspace(stage.name, partial)
+        log.info("stage start", stage=stage.name, fp=fp[:16], resumed=resumed)
+        t0 = time.monotonic()
+        outputs = stage.run(ctx, upstream, ws)
+        seconds = time.monotonic() - t0
+        meta = {
+            "stage": stage.name,
+            "fingerprint": fp,
+            "generator": f"3dgeo-tiles {__version__}",
+            "inputs": inputs,
+            "resumed_from_partial": resumed,
+            "steps": dict(sorted(ws.steps.items())),
+            "seconds": round(seconds, 3),
+            "peak_rss_mb": _peak_rss_mb(),
+            "outputs": outputs,
+            "files": _describe_files(partial),
+        }
+        (partial / "_stage.json").write_text(
+            json.dumps(meta, indent=1, sort_keys=True, default=str) + "\n", encoding="utf-8"
+        )
+        if final.exists():
+            shutil.rmtree(final)  # an incomplete earlier result without _stage.json
+        partial.rename(final)
+    log.info("stage done", stage=stage.name, fp=fp[:16], seconds=round(seconds, 1))
+    return StageResult(stage.name, fp, final, outputs, skipped=False)
+
+
+@dataclass
+class Pipeline:
+    stages: list[Stage]
+    results: dict[str, StageResult] = field(default_factory=dict)
+
+    def run(self, ctx: BuildContext, until: str | None = None) -> dict[str, StageResult]:
+        names = [s.name for s in self.stages]
+        if until is not None and until not in names:
+            raise StageError(f"unknown stage {until!r}; known: {names}")
+        for stage in self.stages:
+            self.results[stage.name] = run_stage(stage, ctx, self.results)
+            if stage.name == until:
+                break
+        return self.results

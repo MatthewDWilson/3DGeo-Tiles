@@ -154,9 +154,32 @@ def acquire(
 
 
 @app.command()
-def build() -> None:
-    """Run the build pipeline for an AOI."""
-    _not_yet("build", "M4-M9")
+def build(
+    aoi: AoiOpt = DEFAULT_AOI,
+    lock: Annotated[
+        Path | None,
+        typer.Option(
+            "--lock", help="Source lock (default: work/<aoi_id>/resolve/source_lock.json)."
+        ),
+    ] = None,
+    config: Annotated[
+        Path | None, typer.Option("--config", help="Pipeline config (default config/pipeline.yml).")
+    ] = None,
+    until: Annotated[
+        str | None, typer.Option("--until", help="Stop after this stage (prepare, features).")
+    ] = None,
+    workers: Annotated[
+        int | None, typer.Option(help="Parallel workers (not fingerprinted).")
+    ] = None,
+) -> None:
+    """Run the pipeline stages from a source lock (M4: prepare, features)."""
+    from three_dgeo_tiles.pipeline.build import build_context, default_pipeline
+
+    ctx = build_context(aoi, lock, config, workers=workers)
+    results = default_pipeline().run(ctx, until=until)
+    for name, r in results.items():
+        state = "up to date" if r.skipped else "built"
+        _echo(f"{name:<10} {r.fp16}  {state}  {r.dir}")
 
 
 def resolve_product(path: Path) -> Path:

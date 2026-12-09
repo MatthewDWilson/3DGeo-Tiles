@@ -1,0 +1,150 @@
+"""Stage runner: fingerprints, caching, resumable steps (plan §5.8)."""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from pathlib import Path
+from typing import Any
+
+import pytest
+from sources_helpers import make_aoi
+
+from three_dgeo_tiles.pipeline.runner import (
+    BuildContext,
+    Pipeline,
+    StageError,
+    StageResult,
+    Workspace,
+    fingerprint,
+    fingerprint_inputs,
+    run_stage,
+)
+from three_dgeo_tiles.sources.lock import LockedAsset, LockEntry, SourceLock
+from three_dgeo_tiles.tiles.grid import Grid
+
+
+class Toy:
+    """A stage that counts how often each step really runs."""
+
+    def __init__(
+        self, name: str = "toy", upstream: tuple[str, ...] = (), fail_at: str = ""
+    ) -> None:
+        self.name = name
+        self.algorithm_version = "1"
+        self.upstream = upstream
+        self.lock_roles: tuple[str, ...] = ("dem",)
+        self.config_key = "toy"
+        self.calls: list[str] = []
+        self.fail_at = fail_at
+
+    def run(
+        self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
+    ) -> dict[str, Any]:
+        out = {}
+        for step in ("a", "b", "c"):
+
+            def work(step: str = step) -> dict[str, Any]:
+                if step == self.fail_at:
+                    raise RuntimeError(f"boom at {step}")
+                self.calls.append(step)
+                (ws.path / f"{step}.txt").write_text(step)
+                return {"file": f"{step}.txt"}
+
+            out[step] = ws.step(step, work)
+        return out
+
+
+def _ctx(tmp: Path, *, config: dict[str, Any] | None = None, version: str = "v1") -> BuildContext:
+    entry = LockEntry(
+        source_id="x.dem",
+        adapter="local_file",
+        role="dem",
+        version={"v": version},
+        licence="l",
+        attribution="a",
+        retrieved_at="2026-01-01T00:00:00Z",
+        assets=[LockedAsset(id="d")],
+    )
+    aoi = make_aoi(tmp)
+    lock = SourceLock(
+        aoi_id="t", aoi_sha256=aoi.sha256, halo_m=10, profile="p", generator="g", entries=[entry]
+    )
+    return BuildContext(
+        aoi=aoi,
+        halo_m=10,
+        lock=lock,
+        cache_root=tmp / "sources",
+        work_root=tmp / "work",
+        config=config or {"toy": {"k": 1}},
+        grid=Grid.load(),
+    )
+
+
+def test_fingerprint_inputs_and_sensitivity(tmp_path: Path) -> None:
+    stage = Toy()
+    base = fingerprint(fingerprint_inputs(stage, _ctx(tmp_path), {}))
+    assert base == fingerprint(fingerprint_inputs(stage, _ctx(tmp_path), {}))
+    assert base != fingerprint(
+        fingerprint_inputs(stage, _ctx(tmp_path, config={"toy": {"k": 2}}), {})
+    )
+    assert base != fingerprint(fingerprint_inputs(stage, _ctx(tmp_path, version="v2"), {}))
+    # sections of other stages and runtime options do not matter
+    other = {"toy": {"k": 1}, "other": {"z": 9}, "runtime": {"workers": 99}}
+    assert base == fingerprint(fingerprint_inputs(stage, _ctx(tmp_path, config=other), {}))
+    # retrieval time is not an input
+    ctx = _ctx(tmp_path)
+    e = ctx.lock.entries[0].model_copy(update={"retrieved_at": "2030-01-01T00:00:00Z"})
+    ctx2 = BuildContext(**{**ctx.__dict__, "lock": ctx.lock.model_copy(update={"entries": [e]})})
+    assert base == fingerprint(fingerprint_inputs(stage, ctx2, {}))
+    stage.algorithm_version = "2"
+    assert base != fingerprint(fingerprint_inputs(stage, _ctx(tmp_path), {}))
+
+
+def test_stage_cached_and_upstream_invalidation(tmp_path: Path) -> None:
+    ctx = _ctx(tmp_path)
+    a, b = Toy("a"), Toy("b", upstream=("a",))
+    res = Pipeline([a, b]).run(ctx)
+    assert not res["a"].skipped and not res["b"].skipped
+    assert (res["a"].dir / "_stage.json").is_file()
+    assert res["a"].dir.name == res["a"].fp16
+    a2, b2 = Toy("a"), Toy("b", upstream=("a",))
+    res2 = Pipeline([a2, b2]).run(ctx)
+    assert res2["a"].skipped and res2["b"].skipped
+    assert a2.calls == [] and b2.calls == []
+    # changing a's config changes a, and through the upstream fingerprint, b
+    ctx3 = _ctx(tmp_path, config={"toy": {"k": 5}})
+    res3 = Pipeline([Toy("a"), Toy("b", upstream=("a",))]).run(ctx3)
+    assert not res3["a"].skipped and not res3["b"].skipped
+    assert res3["b"].fp != res["b"].fp
+
+
+def test_failed_stage_resumes_only_unfinished_steps(tmp_path: Path) -> None:
+    ctx = _ctx(tmp_path)
+    first = Toy(fail_at="b")
+    with pytest.raises(RuntimeError, match="boom"):
+        run_stage(first, ctx, {})
+    assert first.calls == ["a"]
+    partials = list((ctx.work_root / "toy").glob(".partial-*"))
+    assert len(partials) == 1
+    second = Toy()
+    res = run_stage(second, ctx, {})
+    assert second.calls == ["b", "c"]  # "a" was not redone
+    import json
+
+    meta = json.loads((res.dir / "_stage.json").read_text())
+    assert meta["resumed_from_partial"] is True
+    assert meta["steps"]["a"]["resumed"] is True and meta["steps"]["b"]["resumed"] is False
+    assert set(meta["files"]) == {"a.txt", "b.txt", "c.txt"}
+    assert not list((ctx.work_root / "toy").glob(".partial-*"))
+
+
+def test_upstream_must_run_first(tmp_path: Path) -> None:
+    with pytest.raises(StageError, match="upstream"):
+        run_stage(Toy("b", upstream=("a",)), _ctx(tmp_path), {})
+
+
+def test_until_stops(tmp_path: Path) -> None:
+    res = Pipeline([Toy("a"), Toy("b")]).run(_ctx(tmp_path), until="a")
+    assert list(res) == ["a"]
+    with pytest.raises(StageError, match="unknown stage"):
+        Pipeline([Toy("a")]).run(_ctx(tmp_path), until="zzz")
