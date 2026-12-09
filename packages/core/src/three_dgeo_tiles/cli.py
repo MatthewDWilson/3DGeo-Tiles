@@ -166,13 +166,14 @@ def build(
         Path | None, typer.Option("--config", help="Pipeline config (default config/pipeline.yml).")
     ] = None,
     until: Annotated[
-        str | None, typer.Option("--until", help="Stop after this stage (prepare, features).")
+        str | None,
+        typer.Option("--until", help="Stop after this stage (prepare, features, terrain, tiles)."),
     ] = None,
     workers: Annotated[
         int | None, typer.Option(help="Parallel workers (not fingerprinted).")
     ] = None,
 ) -> None:
-    """Run the pipeline stages from a source lock (M4: prepare, features)."""
+    """Run the pipeline stages from a source lock (prepare, features, terrain, tiles)."""
     from three_dgeo_tiles.pipeline.build import build_context, default_pipeline
 
     ctx = build_context(aoi, lock, config, workers=workers)

@@ -15,11 +15,13 @@ from three_dgeo_tiles.pipeline.runner import (
 )
 from three_dgeo_tiles.prepare.stage import PrepareStage
 from three_dgeo_tiles.sources.lock import SourceLock
+from three_dgeo_tiles.terrain.stage import TerrainStage
 from three_dgeo_tiles.tiles.grid import Grid
+from three_dgeo_tiles.tiles.stage import TilesStage
 
 
 def default_pipeline() -> Pipeline:
-    return Pipeline([PrepareStage(), FeaturesStage()])
+    return Pipeline([PrepareStage(), FeaturesStage(), TerrainStage(), TilesStage()])
 
 
 def build_context(

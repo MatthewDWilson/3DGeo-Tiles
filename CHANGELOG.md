@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### M5: terrain (2026-12-10)
+- `terrain`: RTIN tiles at L0–L3 from the 1 m DEM: measured geometric error, exact AOI clip, outward skirts on cell edges, ortho texture, one feature per tile. QA against LiDAR ground points, plus an anchor height check.
+- `tiles`: product directory with the root tileset and the terrain layer.
+- `3dgeo-tiles build` now runs prepare, features, terrain and tiles.
+- Ortho-on-terrain alignment check (`terrain.align`) and `scripts/evidence_terrain.py`.
+- Viewer tests accept a real product (`THREEDGEO_VIEWER_PRODUCT`) and add a terrain anchor pick, a crack check and a guard against blank viewpoints.
+- Workers die with their parent. ADR 0015.
+
 ### M4: prepare and canonical features (2026-12-10, tag `m4-done`)
 - `pipeline`: stage runner with §5.8 fingerprints, cached stage directories with `_stage.json`, resumable steps; `3dgeo-tiles build --aoi --lock [--until]`.
 - `prepare`: aligned 1 m DEM/DSM COGs tagged NZVD2016 with a nodata check; 0.16 m RGB ortho mosaic from COG overviews (bytes read logged); per-tile LiDAR crop, height above ground and reclassification of elevated class-1 points on footprints, with class histograms.

@@ -41,11 +41,29 @@ def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
                 item.add_marker(skip)
 
 
+#: Point the viewer tests at a built product (e.g. the full-AOI ``tiles`` stage output);
+#: unset, they use the synthetic walking skeleton (CI).
+PRODUCT_ENV = "THREEDGEO_VIEWER_PRODUCT"
+
+
 @pytest.fixture(scope="session")
 def product(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    env = os.environ.get(PRODUCT_ENV)
+    if env:
+        path = Path(env).expanduser()
+        if not (path / "tileset.json").is_file():
+            raise FileNotFoundError(f"${PRODUCT_ENV}: no tileset.json in {path}")
+        return path
     from three_dgeo_tiles.synthetic import build_skeleton
 
     return build_skeleton(REPO / "aoi.geojson", tmp_path_factory.mktemp("build"))
+
+
+def product_layers(product: Path) -> list[str]:
+    import json
+
+    root = json.loads((product / "tileset.json").read_text(encoding="utf-8"))
+    return sorted(c["extras"]["layer"] for c in root["root"]["children"])
 
 
 @pytest.fixture(scope="session")

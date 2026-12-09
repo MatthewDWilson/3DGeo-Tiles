@@ -130,10 +130,18 @@ def layer_tileset(
     roots = _build_tree(contents)
     root_box = Box.union(n.subtree_box() for n in roots.values())
     root_error = spec.root_error
-    if root_error <= 0:  # measured layers: 2x the largest child error (plan §5.3)
-        root_error = 2 * max(
+    extras: dict[str, Any] = {"layer": spec.name}
+    if root_error <= 0:
+        # Measured layers (terrain). Plan §5.3 suggests 2x the largest L0 error, but the
+        # layer root has no content: a viewer stops refining at it once its screen-space
+        # error falls below the threshold, and then draws nothing (with 2x L0 = 12 m the
+        # terrain vanished beyond ~0.5 km). So the root always refines (ADR 0015); the
+        # 2x L0 value is kept for reference.
+        measured = 2 * max(
             c.geometric_error or 0.0 for cell, c in contents.items() if cell.level == 0
         )
+        extras["measured_root_error"] = round(measured, 4)
+        root_error = ROOT_GEOMETRIC_ERROR
     children = [_node_json(roots[c], spec, root_error, grid)[0] for c in sorted(roots)]
     return {
         "asset": {"version": TILES_VERSION, "extras": {"generator": _generator()}},
@@ -146,7 +154,7 @@ def layer_tileset(
             "refine": spec.refine,
             "children": children,
         },
-        "extras": {"layer": spec.name},
+        "extras": extras,
     }
 
 

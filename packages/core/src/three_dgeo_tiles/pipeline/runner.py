@@ -13,15 +13,19 @@ stage stops two runs sharing it (ADR 0014).
 
 from __future__ import annotations
 
+import ctypes
 import fcntl
 import hashlib
 import json
+import multiprocessing
 import os
 import resource
 import shutil
 import signal
+import sys
 import time
 from collections.abc import Callable, Iterator, Mapping
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -150,6 +154,53 @@ class Workspace:
         result = dict(fn())
         self.record(name, result, time.monotonic() - t0)
         return result
+
+    def parallel_steps(
+        self,
+        jobs: Mapping[str, Any],
+        fn: Callable[[Any], Mapping[str, Any]],
+        workers: int,
+    ) -> dict[str, dict[str, Any]]:
+        """Run ``fn(job)`` for every unfinished step in a process pool; record each.
+
+        ``fn`` must be a picklable module-level function. Workers are *spawned*
+        (forking after GDAL has started threads can deadlock) as direct children that
+        die with this process, so a killed build leaves no orphaned workers.
+        Returns the results keyed by step name, finished and resumed alike.
+        """
+        results: dict[str, dict[str, Any]] = {}
+        todo: dict[str, Any] = {}
+        for name, job in jobs.items():
+            prev = self.done(name)
+            if prev is not None:
+                self.steps[name] = {"resumed": True, "seconds": 0.0}
+                results[name] = prev
+            else:
+                todo[name] = job
+        if todo:
+            log.info("parallel steps", stage=self.stage, todo=len(todo), resumed=len(results))
+            mp = multiprocessing.get_context("spawn")
+            n = min(workers, len(todo))
+            with ProcessPoolExecutor(n, mp_context=mp, initializer=die_with_parent) as ex:
+                t0 = {name: time.monotonic() for name in todo}
+                futs = {ex.submit(fn, job): name for name, job in todo.items()}
+                for fut in as_completed(futs):
+                    name = futs[fut]
+                    results[name] = dict(fut.result())
+                    self.record(name, results[name], time.monotonic() - t0[name])
+        return results
+
+
+def die_with_parent() -> None:
+    """Worker initializer: on Linux, ask the kernel to SIGKILL this process when its
+    parent dies (``PR_SET_PDEATHSIG``); exit at once if the parent is already gone."""
+    if sys.platform != "linux":
+        return
+    libc = ctypes.CDLL(None, use_errno=True)
+    pr_set_pdeathsig = 1
+    libc.prctl(pr_set_pdeathsig, signal.SIGKILL, 0, 0, 0)
+    if os.getppid() == 1:
+        os._exit(1)
 
 
 @contextmanager

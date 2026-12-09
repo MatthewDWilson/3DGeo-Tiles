@@ -3,10 +3,8 @@
 from __future__ import annotations
 
 import json
-import multiprocessing
 from collections import Counter
 from collections.abc import Mapping, Sequence
-from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
@@ -144,24 +142,7 @@ class PrepareStage:
                 "footprints": str(ws.path / out["footprints"]["file"]),
                 "reclass": rc,
             }
-        results: dict[str, dict[str, Any]] = {}
-        todo = {}
-        for step, job in jobs.items():
-            prev = ws.done(step)
-            if prev is not None:
-                ws.steps[step] = {"resumed": True, "seconds": 0.0}
-                results[step] = prev
-            else:
-                todo[step] = job
-        if todo:
-            # forkserver, not fork: GDAL has threads running by now (fork could deadlock).
-            mp = multiprocessing.get_context("forkserver")
-            with ProcessPoolExecutor(min(ctx.workers, len(todo)), mp_context=mp) as ex:
-                futs = {ex.submit(reclassify_tile, job): step for step, job in todo.items()}
-                for fut in as_completed(futs):
-                    step = futs[fut]
-                    results[step] = fut.result()
-                    ws.record(step, results[step], 0.0)
+        results = ws.parallel_steps(jobs, reclassify_tile, ctx.workers)
         tiles = [results[s] for s in sorted(results)]
         hist = {
             "before_aoi": _sum_hist(tiles, "before_aoi"),

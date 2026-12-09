@@ -1,7 +1,7 @@
 # Status
 
-**Current milestone:** M4 complete. **Paused** for the repository migration (operator instruction, 2026-12-10); M5 starts when the operator says to resume. Next checkpoint: R3 after M6.
-**Last updated:** 2026-12-10 (M3 session)
+**Current milestone:** M5 (terrain), started 2026-12-10 after the repository migration. Next checkpoint: R3 after M6.
+**Last updated:** 2026-12-10 (M5 session)
 
 ## Milestones
 
@@ -12,7 +12,7 @@
 | M2 Walking skeleton (Cesium) | Done 2026-12-09 (dev issue 5, tag `m2-done`) | R2: approved 2026-12-10 (dev issue 6) |
 | M3 Sources, acquisition, lock, fixtures | Done 2026-12-10 (dev issue 7, tag `m3-done`) | |
 | M4 Prepare + canonical features | Done 2026-12-10 (dev issue 8, tag `m4-done`) | |
-| M5 Terrain | Not started | |
+| M5 Terrain | In progress (branch `m05-terrain`) | |
 | M6 Buildings LOD1 + LOD2 | Not started | R3 |
 | M7 Transport + water | Not started | |
 | M8 Vegetation | Not started | |
@@ -52,6 +52,39 @@
   - Candidate views show at most one or two boxes, because the synthetic lattice does not follow real places.
 - **Viewpoints:** 8 candidates (2 each residential, commercial, river, park) plus an overview, from Overture `2026-11-18.0` `places`/`base`. See `docs/evidence/m2/viewpoints.md`. **Confirmed at R2** (dev issue 6).
 - **Viewer access:** `serve` was checked inside WSL (200s, MIME, CORS, 206 ranges). **The Windows-side routes could not be verified from this session:** WSL interop fails (`UtilAcceptVsock: accept4 failed 110`, probably because WSL was started by the S4U keep-alive task), and the agent has no Windows SSH credentials. Windows sshd is reachable from WSL on :22. The human is asked to confirm both routes at R2; `viewer/README.md` documents a fallback (`--host 0.0.0.0` plus the WSL IP). **R2 outcome:** the human confirmed `http://localhost:8080` works in a browser on the build machine; the SSH tunnel from another computer did not work, which the human accepted (not pursued).
+
+## M5 results (2026-12-10)
+- **PR:** dev PR 9 (branch `m05-terrain`). Decisions and deviations: ADR 0015. Evidence: `docs/evidence/m5/terrain.md`, `road-alignment.jpg`.
+- **Stages:** `terrain` (§6.4) and `tiles` (product directory: root tileset, terrain layer, lock copy, attribution, manifest).
+- **Full-AOI build** (`3dgeo-tiles build`, with `prepare` and `features` cached):
+  - `terrain` and `tiles` took **16 s** wall time; peak RSS of the main process 0.28 GB.
+  - Product size: 96 MB.
+  - 148 terrain tiles: 6 at L0, 12 at L1, 30 at L2, 100 at L3. 434,735 triangles in total.
+  - Largest GLB: 1.33 MB (the L3 budget is 12 MB).
+  - **Measured geometric error (max / median):**
+    - L0: 6.13 / 3.61 m
+    - L1: 2.63 / 2.10 m
+    - L2: 1.01 / 0.80 m
+    - L3: 0.75 / 0.34 m
+
+    L3 sits above the plan's expected 0.15 m because L3 nodes on whole metres average four DEM pixels (ADR 0015 item 1).
+  - **Layer root geometric error:** 1000, so the root always refines. The 2× L0 value of 12.27 m left the overview blank (ADR 0015 item 3).
+- **Exit criteria:**
+  - **Validator:** 0 errors, 0 warnings, 1 info on the full product.
+  - **Terrain against LiDAR ground points** (15,228,822 class-2 points in the AOI, against the L3 meshes): **RMSE 0.060 m** (threshold 0.15 m), **P95 0.123 m** (threshold 0.35 m), bias −0.001 m, P99 0.173 m.
+  - **Ortho on terrain, 20 road points** (texture read back from the GLBs): UV fit residual 0.0005 texels. 19 of 20 points were measurable; the other is under tree shadow. Median |offset| **0.44 m**, all 19 within 2 m, maximum 1.81 m. PASS against the criterion in ADR 0015.
+  - **Cracks:** in the viewer crack test (globe hidden, magenta background, four oblique views from inside the AOI), **0 magenta pixels** below the horizon at every view.
+  - **Anchor height:** at the anchor (tile `nztm-q/3/6140/20299`) DEM H = 1.725 m and mesh H = 1.661 m. Geoid N = 12.168 m. Mesh ellipsoidal h = 13.829 m, so **h − DEM = 12.10 m**. The CesiumJS depth pick there agrees to within 0.3 m (viewer test).
+- **Exit routine:**
+  - `pixi run test-all`: 150 passed.
+  - Viewer tests on the full product: 4 passed, 2 building-only tests skipped.
+  - Viewer tests on the skeleton: 4 passed, 2 terrain-only tests skipped.
+  - Screenshots in `~/3dgeo-data/screens/m5/` (15 files), inspected:
+    - `overview`: the whole AOI textured and clipped exactly to the polygon. The river, the Kaiapoi town centre and the motorway along the north-west edge line up.
+    - `river-cam` and `park-domain`: oblique close views. The orthophoto sits on the terrain with no seams between tiles.
+    - `crack-*`: magenta only above the horizon, beyond the AOI.
+    - No floating or sunken terrain and no wrong hemisphere. Buildings and trees appear only as orthophoto texture until M6/M8.
+- **Robustness fix:** a SIGKILL during a stage used to leave orphaned `forkserver` workers holding the output pipes. Workers are now spawned with `PR_SET_PDEATHSIG` (ADR 0015 item 11), and the new terrain SIGKILL-resume test checks this.
 
 ## M4 results (2026-12-10)
 - **PR:** dev issue 8 (branch `m04-prepare`). Decisions: ADR 0014.
@@ -192,3 +225,5 @@
 - 2026-12-10 — **M3 done** (dev issue 7): source registry, four adapters, lock, `acquire` (0 downloads on a `--lock` rerun), evidence report, `kaiapoi_small` and synthetic fixtures; CLI, doctor and logs show `$HOME` as `~` (operator request). ADR 0013. Still waiting at R2 (dev issue 6); M4 not started.
 - 2026-12-10 — **R2 approved** by MatthewDWilson (dev issue 6): viewpoints confirmed; localhost route works, SSH tunnel does not (accepted); LiDAR class histogram reported in the M3 evidence report (agreed). M4 started.
 - 2026-12-10 — **M4 done** (dev issue 8): stage runner, `prepare`, `features`; full AOI in 3 min 52 s. ADR 0014. Then **paused** at the operator's instruction for a repository migration to a cleaned history: M5 not started, no further pushes until told to resume.
+- 2026-12-10: repository recreated with a cleaned history (private identifiers and emails removed); PR records in docs/history/pull-requests.md; commit hashes and CI run links before this date refer to the old history.
+- 2026-12-10 — Resumed at the operator's instruction; **M5 (terrain) started** on branch `m05-terrain`.

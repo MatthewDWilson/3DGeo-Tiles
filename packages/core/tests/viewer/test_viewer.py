@@ -31,7 +31,18 @@ N_PICKS = 5
 HEIGHT_TOL_M = 0.5
 
 
+def _layers(product: Path) -> list[str]:
+    root = json.loads((product / "tileset.json").read_text(encoding="utf-8"))
+    return sorted(c["extras"]["layer"] for c in root["root"]["children"])
+
+
+def _needs_layer(product: Path, layer: str) -> None:
+    if layer not in _layers(product):
+        pytest.skip(f"product has no {layer} layer")
+
+
 def _roof_targets(product: Path) -> list[dict[str, Any]]:
+    _needs_layer(product, "buildings")
     gdf = gpd.read_parquet(product / "metadata" / "features.parquet")
     gdf = gdf[gdf["feature_type"] == "building"].sort_values("feature_id")
     idx = np.linspace(0, len(gdf) - 1, N_PICKS).round().astype(int)
@@ -46,7 +57,7 @@ def _roof_targets(product: Path) -> list[dict[str, Any]]:
     return out
 
 
-def test_loads_without_errors(viewer: ViewerPage) -> None:
+def test_loads_without_errors(viewer: ViewerPage, product: Path) -> None:
     assert viewer.wait_tiles(), "tiles did not finish loading"
     assert viewer.page.evaluate("window.__test.errors") == []
     assert viewer.console_errors == []
@@ -54,7 +65,83 @@ def test_loads_without_errors(viewer: ViewerPage) -> None:
         "({n: window.__test.tileset.root.children.length,"
         " layers: [...document.querySelectorAll('#layers input')].map(i => i.dataset.layer)})"
     )
-    assert info == {"n": 1, "layers": ["buildings"]}
+    layers = _layers(product)
+    assert info["n"] == len(layers)
+    assert sorted(info["layers"]) == layers
+
+
+#: Terrain pick at the anchor vs. the expected ellipsoidal height (m).
+TERRAIN_HEIGHT_TOL_M = 0.3
+
+
+def test_terrain_height_at_anchor(viewer: ViewerPage, product: Path) -> None:
+    """Plan §7 M5: the terrain's ellipsoidal height at the anchor is the geoid
+    separation (about 12 m) plus the DEM height, as picked in CesiumJS."""
+    _needs_layer(product, "terrain")
+    check = json.loads((product / "layers/terrain/terrain_qa.json").read_text())["anchor_check"]
+    anchor = json.loads((product / "manifest.json").read_text())["anchor"]
+    expected = check["geoid_N_m"] + check["dem_H_m"]
+    assert 11.9 <= check["geoid_N_m"] <= 12.5
+    lon, lat = anchor["lon"], anchor["lat"]
+    viewer.page.evaluate(
+        "([lon, lat, h]) => window.__test.lookAt(lon, lat, h, 120, -70)", [lon, lat, expected]
+    )
+    assert viewer.wait_tiles()
+    r = viewer.page.evaluate(
+        "([lon, lat, h]) => window.__test.pick(lon, lat, h)", [lon, lat, expected]
+    )
+    assert r["properties"]["feature_id"].startswith("terrain:nztm-q/"), r
+    assert r["properties"]["feature_type"] == "terrain"
+    assert r["pickedHeight"] is not None
+    assert abs(r["pickedHeight"] - expected) < TERRAIN_HEIGHT_TOL_M, (r, check)
+
+
+#: Oblique views from inside the AOI: (heading deg, height above terrain m, pitch deg).
+CRACK_VIEWS = [(0, 60, -20), (120, 150, -25), (240, 40, -15), (300, 300, -30)]
+#: Share of magenta (background) pixels allowed in the lower part of the frame.
+CRACK_MAX_SHARE = 1e-4
+
+
+def test_no_cracks_at_oblique_views(
+    viewer: ViewerPage, product: Path, screenshot_dir: Path
+) -> None:
+    """Hide the globe and paint the background magenta: any magenta below the horizon
+    (the lower 35% of the frame looks at terrain inside the AOI) is a crack."""
+    _needs_layer(product, "terrain")
+    anchor = json.loads((product / "manifest.json").read_text())["anchor"]
+    viewer.page.evaluate(
+        """() => { const s = window.__test.viewer.scene;
+            window.__test._saved = [s.globe.show, s.backgroundColor, s.skyBox.show,
+                                    s.skyAtmosphere.show];
+            s.globe.show = false; s.backgroundColor = Cesium.Color.MAGENTA;
+            s.skyBox.show = false; s.skyAtmosphere.show = false; }"""
+    )
+    shares = {}
+    try:
+        for heading, height, pitch in CRACK_VIEWS:
+            vp = {
+                "id": f"crack-{heading}",
+                "lon": anchor["lon"],
+                "lat": anchor["lat"],
+                "height": anchor["h_ellipsoidal"] + height,
+                "heading": heading,
+                "pitch": pitch,
+            }
+            viewer.page.evaluate("(vp) => window.__test.setView(vp)", vp)
+            assert viewer.wait_tiles(), vp["id"]
+            viewer.page.wait_for_timeout(300)
+            png = viewer.page.screenshot(path=str(screenshot_dir / f"{vp['id']}.png"))
+            rgb = np.asarray(Image.open(io.BytesIO(png)).convert("RGB")).astype(int)
+            low = rgb[int(rgb.shape[0] * 0.65) :, 300:]  # skip the side panel
+            magenta = (low[..., 0] > 200) & (low[..., 1] < 70) & (low[..., 2] > 200)
+            shares[vp["id"]] = float(magenta.mean())
+    finally:
+        viewer.page.evaluate(
+            """() => { const s = window.__test.viewer.scene, v = window.__test._saved;
+                [s.globe.show, s.backgroundColor, s.skyBox.show, s.skyAtmosphere.show] = v; }"""
+        )
+    assert all(v <= CRACK_MAX_SHARE for v in shares.values()), shares
+    assert viewer.console_errors == []
 
 
 def test_pick_by_projection(viewer: ViewerPage, product: Path) -> None:
@@ -98,6 +185,10 @@ def test_screenshots(viewer: ViewerPage, screenshot_dir: Path) -> None:
         viewer.page.wait_for_timeout(500)
         png = viewer.page.screenshot(path=str(screenshot_dir / f"{vp['id']}.png"))
         assert not _is_blank(png), vp["id"]
+        # Something must be drawn at every viewpoint: a content-less layer root that
+        # stops refining draws nothing yet still reports "all tiles loaded" (M5).
+        selected = viewer.page.evaluate("window.__test.tileset.statistics.selected")
+        assert selected > 0, f"{vp['id']}: no tiles selected"
         taken.append(vp["id"])
     # Context views: the boxes are too small to see, so mark the AOI anchor.
     viewer.page.evaluate(

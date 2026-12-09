@@ -1,0 +1,402 @@
+"""The ``terrain`` stage (plan §6.4): textured, skirted RTIN tiles at L0-L3.
+
+Every grid cell intersecting the AOI, at every level, becomes one GLB with a single
+feature ``terrain:<tile id>``. Each cell is a resumable step run in a worker process.
+After the cells, the L3 meshes are checked against LiDAR ground points (class 2), an
+independent check of the vertical chain (thresholds in ``terrain.qa``).
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from collections.abc import Mapping
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pdal
+import rasterio
+import shapely
+from rasterio.features import geometry_mask
+from rasterio.windows import Window, from_bounds
+
+from three_dgeo_tiles.crs import Anchor, enu_to_gltf, make_anchor, nztm_to_enu, vertical_transformer
+from three_dgeo_tiles.gltf.metadata import build_property_table
+from three_dgeo_tiles.gltf.writer import MaterialSpec, PrimitiveSpec, write_glb
+from three_dgeo_tiles.logging import get_logger
+from three_dgeo_tiles.pipeline.runner import BuildContext, StageError, StageResult, Workspace
+from three_dgeo_tiles.prepare.rasters import NODATA
+from three_dgeo_tiles.terrain.mesh import (
+    Mesh,
+    MeshSampler,
+    add_skirts,
+    clip_to_polygon,
+    fill_nodata,
+    martini_mesh,
+    sample_nodes,
+    texcoords,
+)
+from three_dgeo_tiles.terrain.texture import cell_image, encode_jpeg
+from three_dgeo_tiles.tiles.bounds import Box
+from three_dgeo_tiles.tiles.grid import Cell
+from three_dgeo_tiles.tiles.tileset import (
+    LAYERS,
+    TileContent,
+    content_uri,
+    layer_tileset,
+    write_json,
+)
+
+log = get_logger(__name__)
+
+#: |residual| histogram for the LiDAR check: 1 mm bins up to this many metres.
+HIST_MAX_M = 5.0
+HIST_BINS = 5000
+#: Area acceptance of the exact clip (plan §6.4 step 3).
+AREA_TOL = 0.005
+
+TERRAIN_MATERIAL = MaterialSpec("terrain", unlit=True, textured=True)
+UNTEXTURED_MATERIAL = MaterialSpec("terrain", base_color=(0.6, 0.6, 0.55, 1.0), unlit=True)
+
+
+def anchor_for(ctx: BuildContext) -> Anchor:
+    """The shared anchor (plan §5.1): AOI centroid at H = 0 m NZVD2016."""
+    c = ctx.aoi.nztm.centroid
+    return make_anchor(float(c.x), float(c.y), vertical_transformer())
+
+
+def mesh_npz_path(stage_dir: Path, cell: Cell) -> Path:
+    return stage_dir / "_mesh" / f"{cell.path}.npz"
+
+
+def load_cell_mesh(path: Path) -> Mesh:
+    """The unclipped RTIN mesh of a cell (saved for QA and tests)."""
+    d = np.load(path)
+    c, r = d["cr"][:, 0].astype(np.int64), d["cr"][:, 1].astype(np.int64)
+    x0, y1, step = (float(v) for v in d["origin"])
+    xyz = np.column_stack([x0 + c * step, y1 - r * step, d["z"].astype(np.float64)])
+    return Mesh(xyz, d["tris"].astype(np.int64))
+
+
+def terrain_cell(job: dict[str, Any]) -> dict[str, Any]:
+    """Build one terrain tile. Runs in a worker process."""
+    bounds = tuple(job["bounds"])
+    x0, y0, x1, y1 = bounds
+    aoi = shapely.from_wkt(job["aoi_wkt"])
+    target = aoi.intersection(shapely.box(*bounds))
+    if target.area <= 0:
+        return {"empty": True}
+
+    # 1. Node grid, bilinear from the 1 m DEM (gaps filled from the nearest value).
+    with rasterio.open(job["dem"]) as ds:
+        res = float(ds.res[0])
+        win = from_bounds(x0 - 2 * res, y0 - 2 * res, x1 + 2 * res, y1 + 2 * res, ds.transform)
+        win = win.round_offsets().round_lengths()
+        dem = ds.read(1, window=win, boundless=True, fill_value=NODATA).astype(np.float32)
+        wt = ds.window_transform(win)
+    valid = (dem != NODATA) & np.isfinite(dem)
+    grid = sample_nodes(fill_nodata(dem, valid), wt.c, wt.f, res, bounds, job["n"])
+
+    # 2. RTIN mesh and its measured error against the DEM over AOI ∩ cell.
+    mesh, cr = martini_mesh(grid, job["max_error"])
+    inside = ~geometry_mask([target], out_shape=dem.shape, transform=wt, all_touched=False)
+    rows, cols = np.nonzero(inside & valid)
+    px, py = wt.c + (cols + 0.5) * res, wt.f - (rows + 0.5) * res
+    dev = np.abs(MeshSampler(mesh)(px, py) - dem[rows, cols])
+    measured = float(np.nanmax(dev)) if len(dev) else 0.0
+
+    # 3-4. Exact AOI clip, then skirts on the cell edges.
+    clipped = clip_to_polygon(mesh, aoi)
+    area, target_area = clipped.area_2d(), float(target.area)
+    depth = max(job["skirt_min_m"], 2.0 * measured)
+    final, skirt_edges = add_skirts(clipped, bounds, depth)
+
+    # 5-6. ENU/glTF positions, UVs and texture; one feature per tile.
+    enu = nztm_to_enu(final.xyz, Anchor(**job["anchor"]), vertical_transformer())
+    texture = None
+    if job["ortho"]:
+        rgb = cell_image(Path(job["ortho"]), bounds, job["texture_px"], aoi)
+        texture = encode_jpeg(rgb, job["jpeg_quality"])
+    spec = PrimitiveSpec(
+        positions=enu_to_gltf(enu),
+        indices=final.tris,
+        feature_ids=np.zeros(len(final.xyz), dtype=np.int64),
+        texcoords=texcoords(final.xyz[:, :2], bounds) if texture else None,
+        material=TERRAIN_MATERIAL if texture else UNTEXTURED_MATERIAL,
+        label="terrain",
+    )
+    size = write_glb(Path(job["glb"]), [spec], build_property_table([job["row"]]), texture=texture)
+
+    npz = Path(job["npz"])
+    npz.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(
+        npz,
+        cr=cr.reshape(-1, 2),
+        tris=mesh.tris.astype(np.uint32),
+        z=mesh.xyz[:, 2].astype(np.float32),
+        origin=np.array([grid.x0, grid.y1, grid.step]),
+    )
+    box = Box.from_points(enu)
+    return {
+        "empty": False,
+        "uri": job["uri"],
+        "box": [list(box.min), list(box.max)],
+        "measured_error_m": round(measured, 4),
+        "dev_p99_m": round(float(np.nanpercentile(dev, 99)), 4) if len(dev) else 0.0,
+        "martini_max_error_m": job["max_error"],
+        "skirt_depth_m": round(depth, 4),
+        "skirt_edges": skirt_edges,
+        "vertices": len(final.xyz),
+        "triangles": len(final.tris),
+        "area_m2": round(area, 3),
+        "target_area_m2": round(target_area, 3),
+        "glb_bytes": size,
+        "texture_bytes": len(texture) if texture else 0,
+    }
+
+
+def lidar_residuals(job: dict[str, Any]) -> dict[str, Any]:
+    """Residuals (mesh - point) of LiDAR ground points inside the AOI against the L3
+    meshes. Runs in a worker process; returns a |residual| histogram and sums."""
+    pipe = pdal.Pipeline(
+        json.dumps(
+            [
+                {"type": "readers.las", "filename": job["laz"]},
+                {"type": "filters.range", "limits": "Classification[2:2]"},
+            ]
+        )
+    )
+    pipe.execute()
+    a = pipe.arrays[0]
+    x, y, z = (a[k].astype(np.float64) for k in ("X", "Y", "Z"))
+    aoi = shapely.from_wkt(job["aoi_wkt"])
+    shapely.prepare(aoi)
+    keep = shapely.contains_xy(aoi, x, y)
+    x, y, z = x[keep], y[keep], z[keep]
+    size = job["cell_size"]
+    ix, iy = np.floor(x / size).astype(np.int64), np.floor(y / size).astype(np.int64)
+    hist = np.zeros(HIST_BINS + 1, dtype=np.int64)
+    per_cell: dict[str, list[float]] = {}
+    total = {"n": 0, "sum": 0.0, "sumsq": 0.0, "outside_mesh": 0}
+    for cx, cy in sorted(set(zip(ix.tolist(), iy.tolist(), strict=True))):
+        key = f"{job['level']}/{cx}_{cy}"
+        sel = (ix == cx) & (iy == cy)
+        npz = job["meshes"].get(key)
+        if npz is None:
+            total["outside_mesh"] += int(sel.sum())
+            continue
+        r = MeshSampler(load_cell_mesh(Path(npz)))(x[sel], y[sel]) - z[sel]
+        ok = np.isfinite(r)
+        total["outside_mesh"] += int((~ok).sum())
+        r = r[ok]
+        b = np.minimum((np.abs(r) / HIST_MAX_M * HIST_BINS).astype(np.int64), HIST_BINS)
+        hist += np.bincount(b, minlength=HIST_BINS + 1)
+        total["n"] += len(r)
+        total["sum"] += float(r.sum())
+        total["sumsq"] += float((r * r).sum())
+        per_cell[key] = [len(r), float(r.sum()), float((r * r).sum())]
+    return {**total, "hist": hist.tolist(), "per_cell": per_cell}
+
+
+def summarise_residuals(parts: list[Mapping[str, Any]]) -> dict[str, Any]:
+    hist = np.zeros(HIST_BINS + 1, dtype=np.int64)
+    n, s, ss, outside = 0, 0.0, 0.0, 0
+    cells: dict[str, list[float]] = {}
+    for p in parts:
+        hist += np.asarray(p["hist"], dtype=np.int64)
+        n, s, ss = n + p["n"], s + p["sum"], ss + p["sumsq"]
+        outside += p["outside_mesh"]
+        for k, v in p["per_cell"].items():
+            acc = cells.setdefault(k, [0, 0.0, 0.0])
+            for i in range(3):
+                acc[i] += v[i]
+    if n == 0:
+        raise StageError("no LiDAR ground points inside the AOI for the terrain check")
+    cum = np.cumsum(hist)
+
+    def quantile(q: float) -> float:
+        i = int(np.searchsorted(cum, q * n))
+        return (i + 1) * HIST_MAX_M / HIST_BINS  # upper bin edge: conservative
+
+    worst = sorted(
+        ((math.sqrt(v[2] / v[0]), k, int(v[0])) for k, v in cells.items() if v[0] >= 100),
+        reverse=True,
+    )[:5]
+    return {
+        "points": n,
+        "points_outside_mesh": outside,
+        "rmse_m": round(math.sqrt(ss / n), 4),
+        "bias_m": round(s / n, 4),
+        "p50_abs_m": round(quantile(0.50), 4),
+        "p95_abs_m": round(quantile(0.95), 4),
+        "p99_abs_m": round(quantile(0.99), 4),
+        "over_hist_max": int(hist[-1]),
+        "worst_cells_rmse": [{"tile": k, "rmse_m": round(r, 4), "points": c} for r, k, c in worst],
+    }
+
+
+def dem_at(dem: Path, x: float, y: float) -> float:
+    """Bilinear DEM height at one point."""
+    with rasterio.open(dem) as ds:
+        res = float(ds.res[0])
+        col = (x - ds.transform.c) / res - 0.5
+        row = (ds.transform.f - y) / res - 0.5
+        c0, r0 = math.floor(col), math.floor(row)
+        win = Window(c0, r0, 2, 2)
+        a = ds.read(1, window=win).astype(np.float64)
+    fc, fr = col - c0, row - r0
+    top = a[0, 0] * (1 - fc) + a[0, 1] * fc
+    bottom = a[1, 0] * (1 - fc) + a[1, 1] * fc
+    return float(top * (1 - fr) + bottom * fr)
+
+
+def anchor_check(stage_dir: Path, dem: Path, anchor: Anchor, ctx: BuildContext) -> dict[str, Any]:
+    """Terrain height at the anchor (plan §7 M5): ellipsoidal h of the L3 mesh there
+    should be the geoid separation (about 12 m) plus the DEM height."""
+    cell = ctx.grid.cell_at(ctx.grid.max_level, anchor.x, anchor.y)
+    npz = mesh_npz_path(stage_dir, cell)
+    if not npz.is_file():
+        return {"skipped": "anchor not inside an L3 terrain tile"}
+    mesh_h = float(MeshSampler(load_cell_mesh(npz))([anchor.x], [anchor.y])[0])
+    dem_h = dem_at(dem, anchor.x, anchor.y)
+    _, _, h = vertical_transformer().transform(anchor.x, anchor.y, mesh_h)
+    return {
+        "tile": ctx.grid.tile_id(cell),
+        "dem_H_m": round(dem_h, 4),
+        "mesh_H_m": round(mesh_h, 4),
+        "geoid_N_m": round(anchor.h, 4),
+        "mesh_h_ellipsoidal_m": round(float(h), 4),
+        "h_minus_dem_m": round(float(h) - dem_h, 4),
+    }
+
+
+def used_errors(measured: Mapping[Cell, float]) -> dict[Cell, float]:
+    """geometricError per tile: its measured error, raised where needed so that no
+    child exceeds its parent (3D Tiles requires parent >= child)."""
+    used = dict(measured)
+    for cell in sorted(measured, key=lambda c: -c.level):
+        if cell.level == 0:
+            continue
+        parent = cell.parent()
+        if parent in used and used[parent] < used[cell]:
+            used[parent] = used[cell]
+    return {c: round(v, 4) for c, v in used.items()}
+
+
+class TerrainStage:
+    name = "terrain"
+    algorithm_version = "1"
+    upstream: tuple[str, ...] = ("prepare",)
+    lock_roles: tuple[str, ...] = ()
+    config_key = "terrain"
+
+    def run(
+        self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
+    ) -> dict[str, Any]:
+        cfg = ctx.config["terrain"]
+        prep = upstream["prepare"]
+        dem = prep.dir / prep.outputs["dem"]["file"]
+        ortho = prep.dir / prep.outputs["ortho"]["file"] if "ortho" in prep.outputs else None
+        anchor = anchor_for(ctx)
+        dem_entry = ctx.entry_by_role("dem")
+        assert dem_entry is not None
+        aoi_wkt = ctx.aoi.nztm.wkt
+
+        jobs: dict[str, dict[str, Any]] = {}
+        cells: dict[str, Cell] = {}
+        for level in ctx.grid.iter_levels():
+            for cell in ctx.grid.cells_intersecting(level, ctx.aoi.nztm):
+                tile_id = ctx.grid.tile_id(cell)
+                step = f"cell/{cell.path}"
+                cells[step] = cell
+                jobs[step] = {
+                    "bounds": list(ctx.grid.bounds(cell)),
+                    "n": int(cfg["grid_nodes"]),
+                    "max_error": float(cfg["martini_max_error_m"][level]),
+                    "texture_px": int(cfg["texture_px"][level]),
+                    "jpeg_quality": int(cfg["jpeg_quality"]),
+                    "skirt_min_m": float(cfg["skirt_min_m"]),
+                    "dem": str(dem),
+                    "ortho": str(ortho) if ortho else "",
+                    "aoi_wkt": aoi_wkt,
+                    "anchor": anchor.__dict__,
+                    "uri": content_uri(cell),
+                    "glb": str(ws.path / content_uri(cell)),
+                    "npz": str(mesh_npz_path(ws.path, cell)),
+                    "row": {
+                        "feature_id": f"terrain:{tile_id}",
+                        "feature_type": "terrain",
+                        "source_provider": "linz",
+                        "source_record_id": dem_entry.source_id,
+                        "lod": "n/a",
+                        "reconstruction_method": "pymartini RTIN",
+                        "synthetic_appearance": 0,
+                    },
+                }
+        results = ws.parallel_steps(jobs, terrain_cell, ctx.workers)
+
+        tiles = {cells[s]: r for s, r in results.items() if not r["empty"]}
+        bad_area = {
+            ctx.grid.tile_id(c): (r["area_m2"], r["target_area_m2"])
+            for c, r in tiles.items()
+            if abs(r["area_m2"] - r["target_area_m2"]) > AREA_TOL * r["target_area_m2"]
+        }
+        if bad_area:
+            raise StageError(f"terrain clip area outside {AREA_TOL:.1%}: {bad_area}")
+        used = used_errors({c: r["measured_error_m"] for c, r in tiles.items()})
+        contents = {
+            c: TileContent(r["uri"], Box(tuple(r["box"][0]), tuple(r["box"][1])), used[c])
+            for c, r in tiles.items()
+        }
+        doc = layer_tileset(LAYERS["terrain"], contents, ctx.grid, anchor)
+        write_json(ws.path / "tileset.json", doc)
+
+        # QA: L3 meshes against LiDAR ground points (independent of the DEM).
+        lidar = prep.outputs.get("lidar")
+        qa: dict[str, Any] = {"thresholds": dict(cfg["qa"])}
+        qa["anchor_check"] = anchor_check(ws.path, dem, anchor, ctx)
+        if lidar:
+            leaf = ctx.grid.max_level
+            meshes = {c.path: str(mesh_npz_path(ws.path, c)) for c in tiles if c.level == leaf}
+            qjobs = {
+                f"qa/{name}": {
+                    "laz": str(prep.dir / lidar["dir"] / name),
+                    "aoi_wkt": aoi_wkt,
+                    "level": leaf,
+                    "cell_size": ctx.grid.cell_size(leaf),
+                    "meshes": meshes,
+                }
+                for name in lidar["tiles"]
+            }
+            parts = ws.parallel_steps(qjobs, lidar_residuals, ctx.workers)
+            qa["lidar_ground"] = summarise_residuals([parts[k] for k in sorted(parts)])
+            q = qa["lidar_ground"]
+            qa["pass"] = q["rmse_m"] <= cfg["qa"]["rmse_m"] and q["p95_abs_m"] <= cfg["qa"]["p95_m"]
+
+        per_level: dict[str, dict[str, Any]] = {}
+        for lv in sorted({c.level for c in tiles}):
+            rs = [(c, r) for c, r in tiles.items() if c.level == lv]
+            per_level[str(lv)] = {
+                "tiles": len(rs),
+                "measured_error_max_m": max(r["measured_error_m"] for _, r in rs),
+                "measured_error_median_m": float(np.median([r["measured_error_m"] for _, r in rs])),
+                "triangles": sum(r["triangles"] for _, r in rs),
+                "glb_bytes_max": max(r["glb_bytes"] for _, r in rs),
+                "glb_bytes_total": sum(r["glb_bytes"] for _, r in rs),
+            }
+        qa["levels"] = per_level
+        qa["anchor"] = {"nztm": [anchor.x, anchor.y], "h_ellipsoidal_at_H0": anchor.h}
+        write_json(ws.path / "terrain_qa.json", qa)
+        layer_box = Box.union(c.box for c in contents.values())
+        log.info("terrain done", tiles=len(tiles), **qa.get("lidar_ground", {}))
+        return {
+            "tileset": "tileset.json",
+            "tiles": len(tiles),
+            "box": [list(layer_box.min), list(layer_box.max)],
+            "root_error": doc["root"]["geometricError"],
+            "qa": "terrain_qa.json",
+            "lidar_rmse_m": qa.get("lidar_ground", {}).get("rmse_m"),
+            "lidar_p95_m": qa.get("lidar_ground", {}).get("p95_abs_m"),
+            "qa_pass": qa.get("pass"),
+        }
