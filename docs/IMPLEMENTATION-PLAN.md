@@ -186,6 +186,17 @@ Over SSH, run PowerShell as `powershell -NoProfile -EncodedCommand <base64 UTF-1
 > - Even after the BIOS reboot, a second reboot was needed before `wsl --install -d Ubuntu-24.04 --no-launch --web-download` would register the distribution.
 > - The keep-alive in step 7 is the scheduled task `3DGeo-WSL-KeepAlive` (S4U, triggered at startup and at logon, running `wsl.exe --exec /bin/sleep infinity`). It does not depend on anyone logging on.
 >
+> - **GitHub identity (2026-12-09):** the agent acts as the machine account `MatthewDWilson-agent`.
+>   - Access: collaborator with write access, no admin.
+>   - Token: classic, scopes `repo`, `workflow` and `read:org`. A fine-grained token cannot contribute to a personal repository where the account is only a collaborator.
+>   - gh 2.106 is installed from GitHub's apt repository.
+>   - Branch protection is unavailable (private repository on GitHub Free), so "CI green before merge" is enforced by rule (`CLAUDE.md`).
+> - **Watcher (2026-12-09):** systemd `3dgeo-watch.timer`, every 2 minutes, runs `~/bootstrap/watch-human.py`.
+>   - It polls for new comments, PR review comments and issues by `MatthewDWilson`.
+>   - It wakes the tmux `impl` Claude session with a one-line `[watcher]` pointer. It never copies comment text into the prompt.
+>   - If Claude isn't running, it starts `claude --permission-mode auto --continue`.
+>   - State and log: `~/.local/state/3dgeo-watch/`.
+>
 > See `docs/STATUS.md`.
 
 Steps marked **[human]** need physical presence or a personal login. Every other step is done by the agent over SSH, using the elevated session.
