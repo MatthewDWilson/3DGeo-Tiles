@@ -1,7 +1,7 @@
 # Status
 
-**Current milestone:** M1 complete; **R1 approved 2026-12-09** (dev issue 3). M2 (walking skeleton) is next.
-**Last updated:** 2026-12-09 (M1 implementation session)
+**Current milestone:** M2 (walking skeleton) complete; at the **R2** checkpoint, waiting for approval. M3 may proceed meanwhile (plan §7).
+**Last updated:** 2026-12-09 (M2 session)
 
 ## Milestones
 
@@ -9,7 +9,7 @@
 |---|---|---|
 | M0 Machine bootstrap | Done 2026-12-09 | R1 (with M1) |
 | M1 Scaffold, environment, CI | Done 2026-12-09 (dev issue 2, tag `m1-done`) | R1: approved 2026-12-09 (dev issue 3) |
-| M2 Walking skeleton (Cesium) | Not started | R2 |
+| M2 Walking skeleton (Cesium) | Done 2026-12-09 (dev issue 5, tag `m2-done`) | R2: waiting |
 | M3 Sources, acquisition, lock, fixtures | Not started | |
 | M4 Prepare + canonical features | Not started | |
 | M5 Terrain | Not started | |
@@ -37,6 +37,22 @@
 - **Resolved versions:** shapely 2.2.0, pymartini 0.6.0, pydelatin 0.4.0, mapbox_earcut 2.1.0, trimesh 5.2.2, fast-simplification 0.2.0, pygltflib 1.16.5, rasterio 1.5.2, geopandas 1.2.1, pyarrow 25.0.1, duckdb 2.0.1, numpy 2.5.5, manifold3d 3.5.5 (pypi), cjio 0.10.1 (pypi). `.pixi` is 1.9 GB; `tools/node/node_modules` is 300 MB.
 - **Milestone-exit routine:** validator smoke on the reference spike tileset and GLB gave 0 errors. Playwright and screenshots do not apply until M2.
 
+## M2 results (2026-12-09)
+- **PR:** dev issue 5 (branch `m02-walking-skeleton`).
+- **Product:** `pixi run skeleton` builds `build/kaiapoi-poc/c6d65452e43d90a0/` in 1.2 s (peak RSS 174 MB). It holds 20 synthetic boxes on a 4×5 lattice inside the AOI, with bases at H = 5 m NZVD2016 and heights 6–30 m. There are 26 GLBs (6 at L1, 20 at L3), 5.9–8.9 kB each; 223 kB in total. Two builds are byte-identical in every file.
+- **Validator** (`3dgeo-tiles validate`, reading `numErrors`): **0 errors, 0 warnings**, 1 info. The info is glTF-Validator not recognising the two metadata extensions and flagging property-table bufferViews as "may be unused"; the 3D Tiles validator checks the metadata itself.
+- **Tests:** 64 unit + integration passed (5.4 s). **Viewer (Playwright): 4/4 passed** in 195 s: tiles load with no console errors; 5/5 picks by projection return the right `feature_id`; depth-picked roof heights are within 4 cm of the expected ellipsoidal heights (tolerance 0.5 m); 11 screenshots; the layer toggle hides and restores features. Lint (ruff + mypy strict) is clean.
+- **Headless WebGL:** works at the first attempt with SwiftShader, so no plan §10 fallback is needed. About 1 launch in 3 stalls for 50–100 s on the first WebGL context (ADR 0012 §8); the tests allow for it.
+- **Screenshots inspected** (`docs/evidence/m2/`, 0.36 MB):
+  - `context-globe`: the AOI marker sits on the east coast of the South Island just north of Christchurch, which is correct for Kaiapoi. The right hemisphere.
+  - `context-region`: the marker on the coastal plain; the base map is blurry Natural Earth II at this scale.
+  - `overview`: all 20 boxes in a regular 4×5 lattice, upright, class colours (tan, blue, grey, mauve) distinguishable, no missing boxes.
+  - The 8 candidate views: boxes upright with consistent flat shading (lit roofs, darker walls). No cracks, z-fighting, flipped faces or texture problems.
+  - **Expected, not a defect:** with no terrain yet, the globe is the bare ellipsoid (h = 0). Box bases sit at h ≈ 17 m (H = 5 m + 12.17 m geoid), so they float about 17 m above the base map. Terrain arrives in M5.
+  - Candidate views show at most one or two boxes, because the synthetic lattice does not follow real places.
+- **Viewpoints:** 8 candidates (2 each residential, commercial, river, park) plus an overview, from Overture `2026-11-18.0` `places`/`base`. See `docs/evidence/m2/viewpoints.md`. To be confirmed at R2.
+- **Viewer access:** `serve` was checked inside WSL (200s, MIME, CORS, 206 ranges). **The Windows-side routes could not be verified from this session:** WSL interop fails (`UtilAcceptVsock: accept4 failed 110`, probably because WSL was started by the S4U keep-alive task), and the agent has no Windows SSH credentials. Windows sshd is reachable from WSL on :22. The human is asked to confirm both routes at R2; `viewer/README.md` documents a fallback (`--host 0.0.0.0` plus the WSL IP).
+
 ## Facts recorded
 - `aoi.geojson` sha256: `4044bccaaf63341336fece6c66781c6259a28299635f7e54a6f87d49271ac2ef`
 - **Build machine survey (2026-12-08):**
@@ -55,6 +71,11 @@
 - **2026-12-09, `prefix-dev/setup-pixi` v0.11.3:** inputs `pixi-version`, `locked`, `cache`, `cache-write` confirmed from its `action.yml`. `actions/checkout@v7` and `actions/cache@v6` tags exist.
 - **2026-12-09, gh 2.45 (Ubuntu package):** `gh pr edit` and `gh pr checks` failed (Projects-classic GraphQL deprecation; the PAT lacked the checks scope). Resolved: gh 2.106.1 from GitHub's apt repository, now acting as `MatthewDWilson-agent`.
 - **2026-12-09, hosted runner:** ubuntu-latest's root disk is about 84% used by the image, so CI runs `doctor --skip disk`.
+- **2026-12-09, schema id:** 3d-tiles-validator 0.6.1 rejects the plan's metadata schema id `3dgeo_tiles` (`STRING_PATTERN_MISMATCH`, ids must match `^[a-zA-Z_][a-zA-Z0-9_]*$`). Now `three_dgeo_tiles` (ADR 0011).
+- **2026-12-09, Playwright:** playwright 1.65.3 / pytest-playwright 0.10.0 (pixi lock); Chromium headless shell 159.0.8154.6, downloaded to `~/.cache/ms-playwright`; system libraries via `playwright install-deps chromium` (apt, sudo). WebGL2 renderer: ANGLE / SwiftShader (Vulkan 1.3).
+- **2026-12-09, CesiumJS:** 1.148.1 is the jsDelivr `latest`; `Build/Cesium/Cesium.js`, `Widgets/widgets.css` and `Assets/Textures/NaturalEarthII` all return 200.
+- **2026-12-09, Overture water:** `base/water` covers the Kaiapoi River in the AOI (named polygons plus a 3.2 km centreline) and the Cam River / Ruataniwha (resolves plan §3 [verify]).
+- **2026-12-09, Python `http.server`:** ignores `Range`; `serve` implements single-range 206 itself (plan §5.9 [verify]).
 
 ## Log
 - 2026-12-08 — The plan was reviewed and written; external facts verified (plan Appendix B). Repository initialised from the planning laptop with the plan, the original design, the Nemotron review, the AOI and the research spikes.
@@ -101,3 +122,4 @@
   5. CI required before merging to `main`: **branch protection and rulesets are unavailable** (private repository on GitHub Free; GitHub refuses them), so this is **enforced by rule** (CLAUDE.md): never merge a PR unless its latest CI run is green. No protection is configured.
 
   **R1 approved** by MatthewDWilson.
+- 2026-12-09 — **M2 done** (dev issue 5): GLB and tileset writers, synthetic skeleton product, `serve`, CesiumJS viewer, Playwright tests (also in CI), 8 viewpoint candidates. ADRs 0011–0012. R2 review-checkpoint issue opened; M3 may proceed while waiting, M4 waits for R2.

@@ -68,8 +68,10 @@ fmt = { cmd = "ruff format . && ruff check --fix .", description = "Auto-format 
 test = { cmd = "pytest packages/core/tests/unit -n auto", description = "Unit tests (synthetic data, no network)" }
 test-integration = { cmd = "pytest packages/core/tests/integration", description = "Integration tests on the kaiapoi_small fixture" }
 test-network = { cmd = "pytest packages/core/tests -m network", description = "Opt-in network tests (never in CI)" }
-test-viewer = { cmd = "pytest packages/core/tests/viewer", description = "Playwright viewer tests (M2+)" }
-test-all = { cmd = "pytest packages/core/tests -n auto", description = "Full test suite except network tests" }
+test-viewer = { cmd = "pytest packages/core/tests/viewer -v", description = "Playwright viewer tests (headless Chromium, CesiumJS from jsDelivr)" }
+playwright-install = { cmd = "python -m playwright install chromium", description = "Download the pinned Playwright Chromium (system libraries: `sudo python -m playwright install-deps chromium`)" }
+skeleton = { cmd = "3dgeo-tiles skeleton --aoi aoi.geojson --output build", description = "Build the M2 synthetic product into build/" }
+test-all = { cmd = "pytest packages/core/tests/unit packages/core/tests/integration -n auto && pytest packages/core/tests/viewer", description = "Full test suite except network tests" }
 doctor = { cmd = "3dgeo-tiles doctor", description = "Check the environment" }
 fetch-geoid = { cmd = "3dgeo-tiles fetch-geoid", description = "Download the NZGeoid2016 grid into the data dir" }
 node-install = { cmd = "npm ci --no-audit --no-fund", cwd = "tools/node", description = "Install pinned Node tools" }

@@ -79,10 +79,59 @@ def build() -> None:
     _not_yet("build", "M4-M9")
 
 
+def resolve_product(path: Path) -> Path:
+    """A product dir, or a ``build/<aoi_id>`` dir holding ``latest.json``."""
+    import json
+
+    if (path / "tileset.json").is_file():
+        return path
+    latest = path / "latest.json"
+    if latest.is_file():
+        name: str = json.loads(latest.read_text(encoding="utf-8"))["product"]
+        return path / name
+    raise typer.BadParameter(f"{path} is neither a product dir nor has latest.json")
+
+
 @app.command()
-def serve() -> None:
-    """Serve a product directory for the viewer."""
-    _not_yet("serve", "M2")
+def serve(
+    product: Annotated[
+        Path, typer.Argument(help="Product dir, or build/<aoi_id> (follows latest.json).")
+    ],
+    port: Annotated[int, typer.Option(help="TCP port.")] = 8080,
+    host: Annotated[
+        str, typer.Option(help="Bind address (localhost only by default).")
+    ] = "127.0.0.1",
+    viewer: Annotated[
+        Path | None, typer.Option(help="Viewer dir (default: <repo>/viewer).")
+    ] = None,
+) -> None:
+    """Serve a product and the CesiumJS viewer at http://<host>:<port>/."""
+    from three_dgeo_tiles.serve import make_server
+
+    product_dir = resolve_product(product)
+    root = repo_root()
+    viewer_dir = viewer or (root / "viewer" if root else None)
+    if viewer_dir is None:
+        raise typer.BadParameter("--viewer is required outside a checkout")
+    server = make_server(product_dir, viewer_dir, host, port)
+    typer.echo(f"Serving {product_dir} at http://{host}:{port}/ (Ctrl-C to stop)")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+
+
+@app.command()
+def skeleton(
+    aoi: Annotated[Path, typer.Option(help="AOI GeoJSON (CRS84 polygon).")] = Path("aoi.geojson"),
+    output: Annotated[Path, typer.Option(help="Output root.")] = Path("build"),
+) -> None:
+    """Build the M2 synthetic walking-skeleton product (20 boxes in the AOI)."""
+    from three_dgeo_tiles.synthetic import build_skeleton
+
+    typer.echo(str(build_skeleton(aoi, output)))
 
 
 @app.command()

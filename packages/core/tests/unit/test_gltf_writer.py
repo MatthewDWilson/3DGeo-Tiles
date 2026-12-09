@@ -1,0 +1,220 @@
+"""GLB writer (plan §5.4): column types, padding, alignment, determinism, validator."""
+
+from __future__ import annotations
+
+import io
+import json
+import math
+import struct
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pytest
+from PIL import Image
+
+from three_dgeo_tiles.crs import enu_to_gltf
+from three_dgeo_tiles.geometry import merge, prism
+from three_dgeo_tiles.gltf.metadata import (
+    FEATURE_COLUMNS,
+    PropertyTableError,
+    build_property_table,
+    feature_schema,
+)
+from three_dgeo_tiles.gltf.writer import GlbError, MaterialSpec, PrimitiveSpec, build_glb, write_glb
+from three_dgeo_tiles.validator import run_validator, validator_main
+
+ELEMENT_SIZE = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
+TYPE_WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
+
+
+def parse_glb(data: bytes) -> tuple[dict[str, Any], bytes]:
+    magic, version, length = struct.unpack_from("<4sII", data, 0)
+    assert magic == b"glTF" and version == 2 and length == len(data)
+    jlen, jtype = struct.unpack_from("<I4s", data, 12)
+    assert jtype == b"JSON"
+    doc = json.loads(data[20 : 20 + jlen])
+    off = 20 + jlen
+    blen, btype = struct.unpack_from("<I4s", data, off)
+    assert btype == b"BIN\x00"
+    return doc, data[off + 8 : off + 8 + blen]
+
+
+def boxes(n: int = 3) -> tuple[PrimitiveSpec, list[dict[str, Any]]]:
+    meshes, rows = [], []
+    for i in range(n):
+        x0 = 20.0 * i
+        ring = np.array([[x0, 0, 0], [x0 + 10, 0, 0], [x0 + 10, 8, 0], [x0, 8, 0]], float)
+        top = ring + np.array([0, 0, 5 + i])
+        meshes.append(prism(ring, top))
+        rows.append(
+            {
+                "feature_id": f"bldg:test:{i}",
+                "feature_type": "building",
+                "name": ["Bldg Ā", "", "Te Whare 🏠"][i % 3],
+                "class": "residential",
+                "height_m": 5.0 + i,
+                "height_confidence": math.nan if i == 1 else 0.5,
+                "lod": "LoD1",
+                "synthetic_appearance": i % 2,
+            }
+        )
+    mesh, owner = merge(meshes)
+    spec = PrimitiveSpec(
+        positions=enu_to_gltf(mesh.positions),
+        normals=enu_to_gltf(mesh.normals),
+        indices=mesh.indices,
+        feature_ids=owner,
+        material=MaterialSpec("building", roughness=0.8),
+        label="building",
+        colors=np.full((len(mesh), 4), 200, np.uint8),
+    )
+    return spec, rows
+
+
+def test_property_table_types_round_trip() -> None:
+    spec, rows = boxes()
+    table = build_property_table(rows)
+    doc, blob = parse_glb(build_glb([spec], table))
+    ext = doc["extensions"]["EXT_structural_metadata"]
+    assert ext["schema"] == feature_schema()
+    pt = ext["propertyTables"][0]
+    assert pt["count"] == 3 and pt["class"] == "feature"
+    views = doc["bufferViews"]
+
+    def view(i: int) -> bytes:
+        v = views[i]
+        return blob[v["byteOffset"] : v["byteOffset"] + v["byteLength"]]
+
+    def strings(name: str) -> list[str]:
+        p = pt["properties"][name]
+        offs = np.frombuffer(view(p["stringOffsets"]), "<u4")
+        vals = view(p["values"])
+        return [vals[offs[i] : offs[i + 1]].decode() for i in range(len(offs) - 1)]
+
+    assert strings("feature_id") == ["bldg:test:0", "bldg:test:1", "bldg:test:2"]
+    assert strings("name") == ["Bldg Ā", "", "Te Whare 🏠"]
+    h = np.frombuffer(view(pt["properties"]["height_m"]["values"]), "<f4")
+    assert h.tolist() == [5.0, 6.0, 7.0]
+    conf = np.frombuffer(view(pt["properties"]["height_confidence"]["values"]), "<f4")
+    assert math.isnan(conf[1]) and conf[0] == 0.5
+    syn = np.frombuffer(view(pt["properties"]["synthetic_appearance"]["values"]), "u1")
+    assert syn.tolist() == [0, 1, 0]
+    # all-empty STRING columns are omitted (a bufferView cannot be 0 bytes)
+    assert "style_profile" not in pt["properties"]
+    assert set(pt["properties"]) <= set(FEATURE_COLUMNS)
+
+
+def test_alignment_and_exact_view_lengths() -> None:
+    spec, rows = boxes()
+    doc, blob = parse_glb(build_glb([spec], build_property_table(rows)))
+    for v in doc["bufferViews"]:
+        assert v["byteOffset"] % 8 == 0
+    assert len(blob) % 4 == 0
+    for acc in doc["accessors"]:
+        v = doc["bufferViews"][acc["bufferView"]]
+        elem = ELEMENT_SIZE[acc["componentType"]] * TYPE_WIDTH[acc["type"]]
+        stride = v.get("byteStride", elem)
+        assert (
+            v["byteLength"] == stride * (acc["count"] - 1) + elem
+            or v["byteLength"] == stride * acc["count"]
+        )
+    fid = doc["accessors"][doc["meshes"][0]["primitives"][0]["attributes"]["_FEATURE_ID_0"]]
+    assert fid["componentType"] == 5123
+    assert doc["bufferViews"][fid["bufferView"]]["byteStride"] == 4
+    pos = doc["accessors"][0]
+    assert pos["min"] == pytest.approx(spec.positions.min(axis=0).tolist())
+    assert pos["max"] == pytest.approx(spec.positions.max(axis=0).tolist())
+    # metadata views are exactly count * size
+    pt = doc["extensions"]["EXT_structural_metadata"]["propertyTables"][0]
+    hv = doc["bufferViews"][pt["properties"]["height_m"]["values"]]
+    assert hv["byteLength"] == 3 * 4
+    so = doc["bufferViews"][pt["properties"]["feature_id"]["stringOffsets"]]
+    assert so["byteLength"] == 4 * 4
+
+
+def test_deterministic_and_generator() -> None:
+    spec, rows = boxes()
+    a = build_glb([spec], build_property_table(rows))
+    b = build_glb([spec], build_property_table(rows))
+    assert a == b
+    doc, _ = parse_glb(a)
+    assert doc["asset"]["generator"].startswith("3dgeo-tiles ")
+    assert doc["extensionsUsed"] == ["EXT_mesh_features", "EXT_structural_metadata"]
+
+
+def test_float_feature_ids_for_large_tables() -> None:
+    spec, _ = boxes(1)
+    rows = [{"feature_id": f"f{i}"} for i in range(70000)]
+    doc, _ = parse_glb(build_glb([spec], build_property_table(rows)))
+    fid = doc["accessors"][doc["meshes"][0]["primitives"][0]["attributes"]["_FEATURE_ID_0"]]
+    assert fid["componentType"] == 5126
+
+
+def test_rejects_bad_inputs() -> None:
+    spec, rows = boxes()
+    with pytest.raises(GlbError):
+        build_glb([spec], build_property_table(rows[:2]))  # ids 0..2 but 2 rows
+    with pytest.raises(PropertyTableError):
+        build_property_table([{"nope": 1}])
+    with pytest.raises(PropertyTableError):
+        build_property_table([{"synthetic_appearance": 300}])
+    with pytest.raises(GlbError):
+        build_glb([], None)
+
+
+def test_prism_normals_point_outward() -> None:
+    ring = np.array([[0, 0, 0], [4, 0, 0], [4, 3, 0], [0, 3, 0]], float)
+    m = prism(ring[::-1], ring[::-1] + np.array([0, 0, 2]))  # clockwise input is fixed up
+    centre = np.array([2, 1.5, 1.0])
+    tri = m.positions[m.indices.reshape(-1, 3)]
+    geo_n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    out = tri.mean(axis=1) - centre
+    assert (np.einsum("ij,ij->i", geo_n, out) > 0).all()
+    assert np.allclose(np.linalg.norm(m.normals, axis=1), 1)
+
+
+def _jpeg() -> bytes:
+    buf = io.BytesIO()
+    Image.new("RGB", (16, 16), (90, 140, 60)).save(buf, "JPEG", quality=85)
+    return buf.getvalue()
+
+
+def textured_square() -> PrimitiveSpec:
+    enu = np.array([[0, 0, 0], [10, 0, 0], [10, 10, 0], [0, 10, 0]], float)
+    return PrimitiveSpec(
+        positions=enu_to_gltf(enu),
+        indices=np.array([0, 1, 2, 0, 2, 3], np.uint32),
+        feature_ids=np.zeros(4, np.int64),
+        texcoords=np.array([[0, 1], [1, 1], [1, 0], [0, 0]], float),
+        material=MaterialSpec("terrain", unlit=True, textured=True),
+        label="terrain",
+    )
+
+
+def test_textured_unlit() -> None:
+    table = build_property_table([{"feature_id": "terrain:t", "feature_type": "terrain"}])
+    doc, _ = parse_glb(build_glb([textured_square()], table, texture=_jpeg()))
+    assert "KHR_materials_unlit" in doc["extensionsUsed"]
+    assert doc["images"][0]["mimeType"] == "image/jpeg"
+    assert doc["materials"][0]["pbrMetallicRoughness"]["baseColorTexture"]["index"] == 0
+    with pytest.raises(GlbError):
+        build_glb([textured_square()], table)
+
+
+needs_node = pytest.mark.skipif(validator_main() is None, reason="run `pixi run node-install`")
+
+
+@pytest.mark.node
+@needs_node
+def test_validator_zero_errors(tmp_path: Path) -> None:
+    spec, rows = boxes()
+    p1 = tmp_path / "boxes.glb"
+    write_glb(p1, [spec], build_property_table(rows))
+    rep = run_validator(p1, content=True)
+    assert rep["numErrors"] == 0, json.dumps(rep, indent=1)
+    p2 = tmp_path / "terrain.glb"
+    table = build_property_table([{"feature_id": "terrain:t", "feature_type": "terrain"}])
+    write_glb(p2, [textured_square()], table, texture=_jpeg())
+    rep = run_validator(p2, content=True)
+    assert rep["numErrors"] == 0, json.dumps(rep, indent=1)

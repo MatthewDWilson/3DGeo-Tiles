@@ -23,11 +23,12 @@ packages = ["src/three_dgeo_tiles"]
 [tool.pytest.ini_options]
 minversion = "8.0"
 testpaths = ["tests"]
-addopts = ["-ra", "--strict-markers", "-m", "not network"]
+addopts = ["-ra", "--strict-markers", "-m", "not network", "-p", "no:playwright"]
 markers = [
     "network: needs internet access; opt-in with `-m network`, never run in CI",
     "node: needs the pinned Node tools (`pixi run node-install`)",
     "docker: needs a reachable Docker daemon",
+    "viewer: headless Chromium + CesiumJS from jsDelivr (`pixi run test-viewer`)",
 ]
 filterwarnings = ["error::pytest.PytestUnraisableExceptionWarning"]
 
@@ -38,5 +39,5 @@ warn_unused_ignores = true
 mypy_path = "src"
 
 [[tool.mypy.overrides]]
-module = ["osgeo.*", "pdal.*", "pyproj.*", "shapely.*", "pygltflib.*"]
+module = ["osgeo.*", "pdal.*", "pyproj.*", "shapely.*", "pygltflib.*", "geopandas.*", "mapbox_earcut.*", "pyarrow.*", "duckdb.*"]
 ignore_missing_imports = true

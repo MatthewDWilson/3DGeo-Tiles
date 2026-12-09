@@ -66,3 +66,46 @@ jobs:
         # The disk rule (<= 80 %) is about the WSL build volume; hosted runner
         # images ship about 84 % full, so that one check is skipped here.
         run: pixi run doctor --skip disk
+
+  viewer:
+    name: viewer (Playwright + CesiumJS, headless)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.86.0
+          locked: true
+          cache: true
+          cache-write: false
+
+      - name: Cache PROJ geoid grid
+        id: geoid-cache
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.THREEDGEO_DATA_DIR }}/proj
+          key: proj-nz_linz_nzgeoid2016-v1
+
+      - name: Fetch geoid grid (cache miss only)
+        if: steps.geoid-cache.outputs.cache-hit != 'true'
+        run: pixi run fetch-geoid
+
+      - name: Install Chromium and its system libraries
+        run: |
+          pixi run playwright-install
+          sudo "$(pixi run which python)" -m playwright install-deps chromium
+
+      - name: Viewer tests
+        env:
+          THREEDGEO_SCREENSHOT_DIR: ${{ runner.temp }}/screenshots
+        run: pixi run test-viewer
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: viewer-screenshots
+          path: ${{ runner.temp }}/screenshots
+          if-no-files-found: ignore

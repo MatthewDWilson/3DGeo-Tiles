@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- 3DGeo-Tiles viewer (plan §5.9). CesiumJS from jsDelivr, pinned; no Cesium ion token. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3DGeo-Tiles viewer</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js"></script>
+</head>
+<body>
+  <div id="cesiumContainer"></div>
+  <aside id="panel">
+    <h1>3DGeo-Tiles</h1>
+    <section>
+      <h2>View</h2>
+      <select id="viewpoints" aria-label="Viewpoint"><option value="">Overview (fit product)</option></select>
+    </section>
+    <section>
+      <h2>Layers</h2>
+      <div id="layers"></div>
+    </section>
+    <section>
+      <h2>Feature</h2>
+      <div id="pick"><p class="hint">Click a feature to see its properties.</p></div>
+    </section>
+    <section>
+      <h2>Attribution</h2>
+      <div id="attribution"></div>
+    </section>
+    <p id="status" class="hint">Loading…</p>
+  </aside>
+  <script src="app.js"></script>
+</body>
+</html>

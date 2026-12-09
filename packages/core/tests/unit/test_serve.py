@@ -1,0 +1,73 @@
+"""Static server: MIME types, CORS, single-range 206, traversal (plan §5.9)."""
+
+from __future__ import annotations
+
+import threading
+import urllib.error
+import urllib.request
+from collections.abc import Iterator
+from email.message import Message
+from pathlib import Path
+
+import pytest
+
+from three_dgeo_tiles.serve import make_server
+
+
+@pytest.fixture
+def base(tmp_path: Path) -> Iterator[str]:
+    prod, view = tmp_path / "prod", tmp_path / "viewer"
+    (prod / "layers").mkdir(parents=True)
+    view.mkdir()
+    (prod / "tileset.json").write_text('{"asset": {"version": "1.1"}}')
+    (prod / "layers" / "a.glb").write_bytes(bytes(range(100)))
+    (view / "index.html").write_text("<html></html>")
+    (tmp_path / "secret.txt").write_text("nope")
+    srv = make_server(prod, view, port=0)
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    yield f"http://127.0.0.1:{srv.server_address[1]}"
+    srv.shutdown()
+    srv.server_close()
+
+
+def get(url: str, **headers: str) -> tuple[int, Message, bytes]:
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=5) as r:
+            return r.status, r.headers, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers, b""
+
+
+def test_routes_and_mime(base: str) -> None:
+    status, h, body = get(base + "/")
+    assert status == 200 and body == b"<html></html>"
+    status, h, _ = get(base + "/tiles/tileset.json")
+    assert status == 200 and h["Content-Type"] == "application/json"
+    assert h["Access-Control-Allow-Origin"] == "*"
+    status, h, body = get(base + "/tiles/layers/a.glb")
+    assert h["Content-Type"] == "model/gltf-binary" and len(body) == 100
+
+
+def test_ranges(base: str) -> None:
+    status, h, body = get(base + "/tiles/layers/a.glb", Range="bytes=10-19")
+    assert status == 206 and body == bytes(range(10, 20))
+    assert h["Content-Range"] == "bytes 10-19/100"
+    status, _, body = get(base + "/tiles/layers/a.glb", Range="bytes=90-")
+    assert status == 206 and body == bytes(range(90, 100))
+    status, _, body = get(base + "/tiles/layers/a.glb", Range="bytes=-5")
+    assert status == 206 and body == bytes(range(95, 100))
+    status, h, _ = get(base + "/tiles/layers/a.glb", Range="bytes=200-300")
+    assert status == 416 and h["Content-Range"] == "bytes */100"
+
+
+def test_no_traversal(base: str) -> None:
+    for path in ["/tiles/../secret.txt", "/tiles/%2e%2e/secret.txt", "/../secret.txt"]:
+        status, _, body = get(base + path)
+        assert body != b"nope" and status == 404, path
+
+
+def test_requires_tileset(tmp_path: Path) -> None:
+    with pytest.raises(FileNotFoundError):
+        make_server(tmp_path, tmp_path, port=0)

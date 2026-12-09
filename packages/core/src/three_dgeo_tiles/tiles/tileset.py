@@ -1,0 +1,206 @@
+"""tileset.json writers (plan §5.2–5.3, D10).
+
+- A **layer tileset** (``layers/<layer>/tileset.json``) has a content-less root that
+  carries the ENU->ECEF ``transform`` at the anchor, then an explicit quadtree of the
+  grid cells that hold content and their ancestors. Bounding volumes are ENU boxes
+  computed from the actual vertices of everything below each node.
+- The **root tileset** references each layer tileset as external content and uses
+  ``region`` volumes (which ignore transforms).
+
+Geometric error: a node with content gets its level's error from the layer spec. A
+content-less node inherits its parent's error, so it refines exactly when its
+parent would and never shows a gap.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import tempfile
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Literal
+
+from three_dgeo_tiles.crs import Anchor, enu_to_ecef_matrix
+from three_dgeo_tiles.gltf.metadata import tileset_schema
+from three_dgeo_tiles.tiles.bounds import Box, region_from_box
+from three_dgeo_tiles.tiles.grid import Cell, Grid
+
+TILES_VERSION = "1.1"
+ROOT_GEOMETRIC_ERROR = 1000.0
+
+
+@dataclass(frozen=True)
+class LayerSpec:
+    """Per-layer LOD rules (plan §5.3)."""
+
+    name: str
+    refine: Literal["ADD", "REPLACE"]
+    root_error: float
+    level_errors: Mapping[int, float]
+
+
+#: Starting values from plan §5.3 (tuned in M9).
+LAYERS: dict[str, LayerSpec] = {
+    "terrain": LayerSpec("terrain", "REPLACE", 0.0, {}),  # measured per tile (§5.3)
+    "buildings": LayerSpec("buildings", "REPLACE", 60.0, {1: 4.0, 3: 0.0}),
+    "transport": LayerSpec("transport", "ADD", 30.0, {2: 0.0}),
+    "water": LayerSpec("water", "ADD", 60.0, {2: 0.0}),
+    "vegetation": LayerSpec("vegetation", "ADD", 40.0, {3: 0.0}),
+}
+
+
+@dataclass(frozen=True)
+class TileContent:
+    """One written content file: URI relative to the layer tileset, and its ENU bounds."""
+
+    uri: str
+    box: Box
+    geometric_error: float | None = None  # overrides the level error (measured terrain)
+
+
+@dataclass
+class _Node:
+    cell: Cell
+    content: TileContent | None = None
+    children: dict[Cell, _Node] = field(default_factory=dict)
+
+    def subtree_box(self) -> Box:
+        boxes = [c.subtree_box() for c in self.children.values()]
+        if self.content is not None:
+            boxes.append(self.content.box)
+        return Box.union(boxes)
+
+
+def content_uri(cell: Cell) -> str:
+    return f"tiles/{cell.path}.glb"
+
+
+def _build_tree(contents: Mapping[Cell, TileContent]) -> dict[Cell, _Node]:
+    roots: dict[Cell, _Node] = {}
+    for cell in sorted(contents):
+        chain = [cell]
+        while chain[-1].level > 0:
+            chain.append(chain[-1].parent())
+        chain.reverse()
+        level = roots
+        node: _Node | None = None
+        for c in chain:
+            node = level.setdefault(c, _Node(c))
+            level = node.children
+        assert node is not None
+        node.content = contents[cell]
+    return roots
+
+
+def _node_json(
+    node: _Node, spec: LayerSpec, parent_error: float, grid: Grid
+) -> tuple[dict[str, Any], float]:
+    if node.content is not None:
+        err = node.content.geometric_error
+        if err is None:
+            if node.cell.level not in spec.level_errors:
+                raise ValueError(f"{spec.name}: no geometric error for level {node.cell.level}")
+            err = spec.level_errors[node.cell.level]
+    else:
+        err = parent_error
+    if err > parent_error:
+        raise ValueError(f"{spec.name} {node.cell}: geometricError {err} exceeds parent")
+    out: dict[str, Any] = {
+        "boundingVolume": {"box": node.subtree_box().to_3dtiles()},
+        "geometricError": err,
+    }
+    if node.content is not None:
+        out["content"] = {"uri": node.content.uri}
+    if node.children:
+        out["children"] = [
+            _node_json(node.children[c], spec, err, grid)[0] for c in sorted(node.children)
+        ]
+    out["extras"] = {"tile_id": grid.tile_id(node.cell)}
+    return out, err
+
+
+def layer_tileset(
+    spec: LayerSpec, contents: Mapping[Cell, TileContent], grid: Grid, anchor: Anchor
+) -> dict[str, Any]:
+    """Build a layer tileset dict. ``contents`` maps each content cell to its file."""
+    if not contents:
+        raise ValueError(f"{spec.name}: no content")
+    roots = _build_tree(contents)
+    root_box = Box.union(n.subtree_box() for n in roots.values())
+    root_error = spec.root_error
+    if root_error <= 0:  # measured layers: 2x the largest child error (plan §5.3)
+        root_error = 2 * max(
+            c.geometric_error or 0.0 for cell, c in contents.items() if cell.level == 0
+        )
+    children = [_node_json(roots[c], spec, root_error, grid)[0] for c in sorted(roots)]
+    return {
+        "asset": {"version": TILES_VERSION, "extras": {"generator": _generator()}},
+        "schema": tileset_schema(),
+        "geometricError": root_error,
+        "root": {
+            "transform": enu_to_ecef_matrix(anchor),
+            "boundingVolume": {"box": root_box.to_3dtiles()},
+            "geometricError": root_error,
+            "refine": spec.refine,
+            "children": children,
+        },
+        "extras": {"layer": spec.name},
+    }
+
+
+@dataclass(frozen=True)
+class LayerRef:
+    name: str
+    uri: str  # relative to the root tileset, e.g. layers/buildings/tileset.json
+    box: Box  # ENU bounds of the whole layer
+    geometric_error: float
+
+
+def root_tileset(layers: list[LayerRef], anchor: Anchor) -> dict[str, Any]:
+    """The product's root ``tileset.json`` referencing each layer as external content."""
+    if not layers:
+        raise ValueError("no layers")
+    children = []
+    for ref in sorted(layers, key=lambda r: r.name):
+        children.append(
+            {
+                "boundingVolume": {"region": region_from_box(ref.box, anchor)},
+                "geometricError": ref.geometric_error,
+                "content": {"uri": ref.uri},
+                "extras": {"layer": ref.name},
+            }
+        )
+    whole = Box.union(r.box for r in layers)
+    return {
+        "asset": {"version": TILES_VERSION, "extras": {"generator": _generator()}},
+        "schema": tileset_schema(),
+        "geometricError": ROOT_GEOMETRIC_ERROR,
+        "root": {
+            "boundingVolume": {"region": region_from_box(whole, anchor)},
+            "geometricError": ROOT_GEOMETRIC_ERROR,
+            "refine": "ADD",
+            "children": children,
+        },
+    }
+
+
+def _generator() -> str:
+    from three_dgeo_tiles import __version__
+
+    return f"3dgeo-tiles {__version__}"
+
+
+def write_json(path: Path, doc: dict[str, Any]) -> None:
+    """Write JSON deterministically and atomically (tmp + ``os.replace``)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(doc, indent=1, ensure_ascii=False, allow_nan=False) + "\n"
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".tmp-", suffix=".json")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        Path(tmp).replace(path)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise

@@ -1,1 +1,102 @@
-"""Playwright viewer tests start in M2 (plan §5.9)."""
+"""Playwright viewer fixtures (plan §5.9).
+
+One headless Chromium page is shared per module: creating a WebGL context under
+SwiftShader in WSL sometimes stalls for 50-100 s (docs/STATUS.md), so tests reuse
+the page instead of paying that per test.
+
+Screenshots go to ``$THREEDGEO_SCREENSHOT_DIR`` when set, else a pytest temp dir.
+"""
+
+from __future__ import annotations
+
+import os
+import shutil
+import threading
+from collections.abc import Iterator
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from three_dgeo_tiles.serve import make_server
+
+REPO = Path(__file__).resolve().parents[4]
+VIEWER = REPO / "viewer"
+CHROMIUM_ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+#: Generous: WebGL start-up can stall for ~100 s in WSL, and tiles must load (§5.9: 300 s).
+LOAD_TIMEOUT_MS = 300_000
+
+
+def _chromium_installed() -> bool:
+    cache = Path(os.environ.get("PLAYWRIGHT_BROWSERS_PATH", Path.home() / ".cache/ms-playwright"))
+    return any(cache.glob("chromium*"))
+
+
+def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
+    skip = pytest.mark.skip(reason="Chromium not installed: `pixi run playwright-install`")
+    for item in items:
+        if "viewer" in str(item.path):
+            item.add_marker(pytest.mark.viewer)
+            if not _chromium_installed():
+                item.add_marker(skip)
+
+
+@pytest.fixture(scope="session")
+def product(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    from three_dgeo_tiles.synthetic import build_skeleton
+
+    return build_skeleton(REPO / "aoi.geojson", tmp_path_factory.mktemp("build"))
+
+
+@pytest.fixture(scope="session")
+def base_url(product: Path) -> Iterator[str]:
+    srv = make_server(product, VIEWER, port=0)
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    yield f"http://127.0.0.1:{srv.server_address[1]}"
+    srv.shutdown()
+    srv.server_close()
+
+
+@pytest.fixture(scope="session")
+def screenshot_dir(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    env = os.environ.get("THREEDGEO_SCREENSHOT_DIR")
+    if env:
+        d = Path(env).expanduser()
+        if d.exists():
+            shutil.rmtree(d)
+        d.mkdir(parents=True)
+        return d
+    return tmp_path_factory.mktemp("screenshots")
+
+
+class ViewerPage:
+    """A loaded viewer page plus the console errors it has logged."""
+
+    def __init__(self, page: Any) -> None:
+        self.page = page
+        self.console_errors: list[str] = []
+        page.on("console", self._on_console)
+        page.on("pageerror", lambda e: self.console_errors.append(f"pageerror: {e}"))
+
+    def _on_console(self, msg: Any) -> None:
+        if msg.type == "error":
+            self.console_errors.append(msg.text)
+
+    def wait_tiles(self, timeout_ms: int = LOAD_TIMEOUT_MS) -> bool:
+        return bool(self.page.evaluate(f"window.__test.waitForTiles({timeout_ms})"))
+
+
+@pytest.fixture(scope="module")
+def viewer(base_url: str) -> Iterator[ViewerPage]:
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(args=CHROMIUM_ARGS)
+        page = browser.new_page(viewport={"width": 1280, "height": 800})
+        page.set_default_timeout(LOAD_TIMEOUT_MS)
+        vp = ViewerPage(page)
+        page.goto(f"{base_url}/?test=1", wait_until="domcontentloaded")
+        page.wait_for_function("window.__test && window.__test.ready")
+        yield vp
+        browser.close()

@@ -1,0 +1,183 @@
+{
+ "version": 1,
+ "status": "candidates for R2 (confirm, change or replace)",
+ "height_reference": "ellipsoidal (WGS84), metres",
+ "viewpoints": [
+  {
+   "id": "overview",
+   "name": "Overview from the south",
+   "type": "overview",
+   "lon": 172.6526,
+   "lat": -43.400527,
+   "height": 1688.4,
+   "heading": 0,
+   "pitch": -40,
+   "target": {
+    "lon": 172.6526,
+    "lat": -43.3826,
+    "h": 17.17
+   },
+   "note": "Whole AOI"
+  },
+  {
+   "id": "res-mansfield",
+   "name": "Mansfield Drive (south-west)",
+   "type": "residential",
+   "lon": 172.646735,
+   "lat": -43.392023,
+   "height": 275.3,
+   "heading": 30,
+   "pitch": -35,
+   "target": {
+    "lon": 172.64901,
+    "lat": -43.38915,
+    "h": 17.16
+   },
+   "note": "Largest residential land_use polygon in the AOI (12.8 ha)",
+   "source": {
+    "overture_release": "2026-11-18.0",
+    "overture_id": "95fe1dd9-3185-31f2-b3f1-f899d6ae9500"
+   }
+  },
+  {
+   "id": "res-forrest",
+   "name": "Forrest Lane (north-east)",
+   "type": "residential",
+   "lon": 172.666384,
+   "lat": -43.371017,
+   "height": 275.3,
+   "heading": 210,
+   "pitch": -35,
+   "target": {
+    "lon": 172.66411,
+    "lat": -43.37389,
+    "h": 17.17
+   },
+   "note": "Residential land_use north of the river (6.9 ha)",
+   "source": {
+    "overture_release": "2026-11-18.0",
+    "overture_id": "94d53784-7993-3989-a1ea-ea3f18c145fc"
+   }
+  },
+  {
+   "id": "com-williams",
+   "name": "Williams Street town centre",
+   "type": "commercial",
+   "lon": 172.657442,
+   "lat": -43.385297,
+   "height": 102.7,
+   "heading": 340,
+   "pitch": -20,
+   "target": {
+    "lon": 172.65645,
+    "lat": -43.38331,
+    "h": 17.16
+   },
+   "note": "Retail land_use; 74 Overture places within 150 m (densest in the AOI)",
+   "source": {
+    "overture_release": "2026-11-18.0",
+    "overture_id": "894a2262-75ab-3418-bd77-b32715d1fbff"
+   }
+  },
+  {
+   "id": "com-hakarau",
+   "name": "Hakarau Road shops (north)",
+   "type": "commercial",
+   "lon": 172.64863,
+   "lat": -43.379648,
+   "height": 275.3,
+   "heading": 0,
+   "pitch": -35,
+   "target": {
+    "lon": 172.64863,
+    "lat": -43.37633,
+    "h": 17.19
+   },
+   "note": "Largest retail land_use polygon (7.5 ha); 8 places within 150 m",
+   "source": {
+    "overture_release": "2026-11-18.0",
+    "overture_id": "a7f621a5-7ccc-3444-8a35-e9c2cc3fe8c5"
+   }
+  },
+  {
+   "id": "river-raven-quay",
+   "name": "Kaiapoi River at Raven Quay",
+   "type": "river",
+   "lon": 172.653337,
+   "lat": -43.379425,
+   "height": 217.2,
+   "heading": 135,
+   "pitch": -30,
+   "target": {
+    "lon": 172.65636,
+    "lat": -43.38163,
+    "h": 17.17
+   },
+   "note": "Kaiapoi River centreline (3.2 km in the AOI) at the town centre, looking downstream",
+   "source": {
+    "overture_release": "2026-11-18.0",
+    "overture_id": "103fdfc4-1b01-3e92-a9c0-ceaf7987cd81"
+   }
+  },
+  {
+   "id": "river-cam",
+   "name": "Cam River / Ruataniwha confluence",
+   "type": "river",
+   "lon": 172.656867,
+   "lat": -43.376454,
+   "height": 217.2,
+   "heading": 250,
+   "pitch": -30,
+   "target": {
+    "lon": 172.65285,
+    "lat": -43.37752,
+    "h": 17.18
+   },
+   "note": "Where the Cam River joins the Kaiapoi River, near Smith Street",
+   "source": {
+    "overture_release": "2026-11-18.0",
+    "overture_id": "6e47e9ec-c86a-372b-8c6c-c216ac35eeca"
+   }
+  },
+  {
+   "id": "park-norman-kirk",
+   "name": "Norman Kirk Park",
+   "type": "park",
+   "lon": 172.66894,
+   "lat": -43.385529,
+   "height": 275.3,
+   "heading": 300,
+   "pitch": -35,
+   "target": {
+    "lon": 172.665,
+    "lat": -43.38387,
+    "h": 17.15
+   },
+   "note": "Largest park in the AOI (11.9 ha)",
+   "source": {
+    "overture_release": "2026-11-18.0",
+    "overture_id": "6112bbdd-deec-3222-895b-e0aeb96560b4"
+   }
+  },
+  {
+   "id": "park-domain",
+   "name": "Kaiapoi Domain",
+   "type": "park",
+   "lon": 172.65851,
+   "lat": -43.370852,
+   "height": 275.3,
+   "heading": 180,
+   "pitch": -35,
+   "target": {
+    "lon": 172.65851,
+    "lat": -43.37417,
+    "h": 17.18
+   },
+   "note": "Park (5.6 ha) beside Kaiapoi Park, north of the river",
+   "source": {
+    "overture_release": "2026-11-18.0",
+    "overture_id": "efb22cb8-e52c-3f30-9349-4c5a67e6cd09"
+   }
+  }
+ ]
+}
