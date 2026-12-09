@@ -168,7 +168,7 @@ Notes:
 
 | Item | Value |
 |---|---|
-| Host | `<development-workstation>`, reached by `ssh xxx@<development-workstation>` (key authentication, user `xxx`) |
+| Host | The development workstation (host name kept off GitHub), reached by `ssh xxx@<development-workstation>` with key authentication. `xxx` stands for the human's university user ID. |
 | OS | Windows 11 Enterprise, build 26300. The OpenSSH default shell is `cmd`. The SSH session is **elevated (local admin)**. |
 | Hardware | Custom PC: ASUS ROG STRIX B550-F GAMING WIFI II (AMI BIOS 3405, 2023-12-13), **AMD Ryzen 9 5950X (16C/32T)**, **48 GB RAM**, **NVIDIA RTX 5070**, C: has 1.6 TB free |
 | Virtualisation | **Disabled in firmware** (`systeminfo`: "Virtualization Enabled In Firmware: No"). AMD **SVM Mode** must be enabled in the BIOS. This is a **blocker for WSL2**, it needs physical access, and the board has no remote BIOS management. |
@@ -204,7 +204,7 @@ Steps marked **[human]** need physical presence or a personal login. Every other
 1. **[human, physical]** Reboot into the BIOS (press Del at POST). Go to Advanced Mode → Advanced → CPU Configuration → **SVM Mode = Enabled**. Save and exit (F10).
 2. **[agent]** Run `dism /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart` and `dism /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart`. Then run `wsl --install --no-distribution` and `wsl --update`, and reboot remotely with `shutdown /r /t 5`. Steps 1 and 2 can share a single reboot if the human is present.
 3. **[agent]** Verify that `systeminfo` shows virtualisation enabled and that `wsl --status` shows default version 2.
-4. **[agent]** Run `wsl --install -d Ubuntu-24.04 --no-launch`. Create the Linux user `xxx` non-interactively (`wsl -d Ubuntu-24.04 -u root -- useradd -m -s /bin/bash -G sudo xxx`) with passwordless sudo, and set it as the default user in `/etc/wsl.conf`.
+4. **[agent]** Run `wsl --install -d Ubuntu-24.04 --no-launch`. Create the Linux user `xxx` (the human's university user ID) non-interactively (`wsl -d Ubuntu-24.04 -u root -- useradd -m -s /bin/bash -G sudo xxx`) with passwordless sudo, and set it as the default user in `/etc/wsl.conf`.
 5. **[agent]** Write `C:\Users\xxx\.wslconfig`, then run `wsl --shutdown`:
    ```ini
    [wsl2]

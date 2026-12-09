@@ -8,6 +8,10 @@
 ## Where things run
 - The build machine is Windows 11 with **WSL2 Ubuntu 24.04**. All development, builds and tests run **inside WSL**, in `~/src/3dgeo-tiles`. Never work from `/mnt/c`, `/mnt/d` or OneDrive paths.
 - Sessions run in Claude Code **auto mode** (`claude --permission-mode auto`) with the allow and deny rules in `.claude/settings.json`. If auto mode blocks an action, do not work around it: record it under **Blocked** and open a `needs-human` issue.
+- **Restarts:** Windows Update can restart the workstation without warning. Push work-in-progress often. After a restart, the watcher resumes this session (`claude --continue`) with a `[watcher] restarted` message. When you get it:
+  - Check `git status` and the draft PR.
+  - Re-run any long job that was interrupted.
+  - Carry on where you were.
 - Run long work inside `tmux`. Runtime data goes under `$THREEDGEO_DATA_DIR` (default `~/3dgeo-data`), outside the repository.
 - Environment: `pixi` (conda-forge) and `pixi.lock`. Node tools are pinned in `tools/node/package.json`.
 
@@ -78,6 +82,16 @@
 - **Never `cat`, `grep`, print, log, copy or summarise the contents of `.env` or any key file.** Code and checks may test only whether a variable is set.
 - Never put keys into commits, issues, PR text, `docs/STATUS.md`, logs, manifests, cache keys, URLs that get saved, or chat.
 - Builds must succeed with no keys set.
+
+## Private identifiers (keep off GitHub)
+Do not publish the workstation's host name or domain, or the human's university user ID. The user ID is also the Linux and Windows user name here (`$USER`).
+- **Where this applies:** commits, file contents, issue and PR text, comments, screenshots and logs pasted into any of them.
+- **What to write instead:**
+  - Call the machine **"the development workstation"**. In commands, write `<development-workstation>`.
+  - Write the user ID as **`xxx`**, for example `ssh xxx@<development-workstation>`.
+  - Write home paths as `~` or `$HOME`, never expanded, and Windows profile paths as `C:\Users\xxx`.
+- **Pasted output:** tool output such as `doctor` must print paths under `$HOME` as `~`, so that it is safe to paste. Check any output for expanded paths before you paste it.
+- **Guards:** a git pre-commit hook and a Claude Code hook on the workstation block commits and `gh` posts that contain these identifiers. If one blocks you, rewrite the text. Never bypass a guard (`--no-verify` or similar), and never put the literal identifiers into the repository, not even in a test or a pattern list.
 
 ## Stop and ask the human (plan §8.4)
 Stop and ask when any of these happens:
