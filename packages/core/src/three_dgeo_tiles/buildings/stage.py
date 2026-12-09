@@ -1,0 +1,676 @@
+"""The ``buildings`` stage (plan §6.5, §6.6): LoD2.2 by roofer with fallbacks.
+
+Ownership (§5.2): a building belongs to the L3 cell containing its footprint's
+``representative_point()``, and is built only if that point lies inside the AOI.
+
+Each batch (the buildings of one L2 cell) is a resumable step run in a worker:
+
+1. roofer on the batch (LoD 1.2 and 2.2);
+2. the LOD1 baseline heights (§6.5) from class-6 points, the DEM and the DSM;
+3. the roof colour from the ortho;
+4. the fallback chain per building: roofer LoD2.2 if valid, else roofer LoD1.2, else
+   our LOD1 extrusion, recording ``reconstruction_method`` and ``fallback_reason``;
+   roofer's floor is snapped to our DEM-based ground so buildings meet the terrain;
+5. QA samples: LoD2.2 roof against DSM cells, and the base gap against the L3 terrain.
+
+Then L3 tiles get each building's chosen geometry and L1 tiles a LoD1.2 block of every
+building owned by their L3 descendants (REPLACE refinement, §5.3).
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from collections.abc import Mapping
+from pathlib import Path
+from typing import Any
+
+import geopandas as gpd
+import numpy as np
+import numpy.typing as npt
+import pandas as pd
+import pdal
+import pyarrow as pa
+import pyarrow.parquet as pq
+import rasterio
+import shapely
+from shapely.geometry.base import BaseGeometry
+
+from three_dgeo_tiles.buildings import colour
+from three_dgeo_tiles.buildings.cityjson import (
+    ROOF,
+    CityJSONError,
+    Feature,
+    TriMesh,
+    mesh_lod,
+    read_cityjsonseq,
+)
+from three_dgeo_tiles.buildings.lod1 import Heights, extrude, lod1_heights, raster_cells
+from three_dgeo_tiles.buildings.roofer import (
+    ROOFER_VERSION,
+    laz_bounds,
+    laz_for,
+    roofer_path,
+    roofer_version,
+    run_batch,
+)
+from three_dgeo_tiles.crs import Anchor, enu_to_gltf, nztm_to_enu, vertical_transformer
+from three_dgeo_tiles.features.stage import geo_metadata
+from three_dgeo_tiles.gltf.metadata import build_property_table
+from three_dgeo_tiles.gltf.writer import MaterialSpec, PrimitiveSpec, write_glb
+from three_dgeo_tiles.logging import get_logger
+from three_dgeo_tiles.pipeline.runner import BuildContext, StageError, StageResult, Workspace
+from three_dgeo_tiles.terrain.mesh import MeshSampler
+from three_dgeo_tiles.terrain.stage import anchor_for, load_cell_mesh, mesh_npz_path
+from three_dgeo_tiles.tiles.bounds import Box
+from three_dgeo_tiles.tiles.grid import Cell
+from three_dgeo_tiles.tiles.tileset import (
+    LAYERS,
+    TileContent,
+    content_uri,
+    layer_tileset,
+    write_json,
+)
+
+log = get_logger(__name__)
+FloatArray = npt.NDArray[np.float64]
+
+KIND_CODE = {ROOF: 0}  # anything else is wall
+#: roofer attributes that vary between identical runs (timings): never stored.
+VOLATILE = frozenset({"rf_t_run"})
+MATERIAL = MaterialSpec("buildings", roughness=0.85)
+#: roofer's floor ring is flat (at rf_h_ground, mm-rounded): its lowest vertices.
+SNAP_TOL_M = 0.01
+#: A LoD2.2 model is rejected if it reaches this far above its ground or below it.
+MAX_HEIGHT_M = 150.0
+MIN_BELOW_GROUND_M = 5.0
+#: Base-gap samples along the footprint outline (m).
+GAP_STEP_M = 1.0
+#: The wall base reaches this far below the lowest terrain along the outline.
+BASE_BELOW_TERRAIN_M = 0.1
+
+
+# ---------------------------------------------------------------- geometry helpers
+
+
+def snap_ground(mesh: TriMesh, ground: float) -> TriMesh:
+    """Move the floor ring (roofer's lowest vertices, at its ``h_ground``) to ``ground``."""
+    xyz = mesh.xyz.copy()
+    floor = xyz[:, 2] < xyz[:, 2].min() + SNAP_TOL_M
+    xyz[floor, 2] = ground
+    return TriMesh(xyz, mesh.tris, mesh.kind)
+
+
+def roof_height_at(mesh: TriMesh, x: FloatArray, y: FloatArray) -> FloatArray:
+    """Highest roof-triangle height above each (x, y); NaN where no roof covers it."""
+    roof = mesh.tris[mesh.kind == ROOF]
+    out = np.full(len(x), np.nan)
+    if not len(roof):
+        return out
+    p = mesh.xyz[roof]
+    a, b, c = p[:, 0], p[:, 1], p[:, 2]
+    det = (b[:, 1] - c[:, 1]) * (a[:, 0] - c[:, 0]) + (c[:, 0] - b[:, 0]) * (a[:, 1] - c[:, 1])
+    ok = np.abs(det) > 1e-12
+    a, b, c, det = a[ok], b[ok], c[ok], det[ok]
+    for i in range(0, len(x), 2048):
+        xs, ys = x[i : i + 2048, None], y[i : i + 2048, None]
+        l1 = ((b[:, 1] - c[:, 1]) * (xs - c[:, 0]) + (c[:, 0] - b[:, 0]) * (ys - c[:, 1])) / det
+        l2 = ((c[:, 1] - a[:, 1]) * (xs - c[:, 0]) + (a[:, 0] - c[:, 0]) * (ys - c[:, 1])) / det
+        l3 = 1 - l1 - l2
+        inside = (l1 >= -1e-9) & (l2 >= -1e-9) & (l3 >= -1e-9)
+        z = l1 * a[:, 2] + l2 * b[:, 2] + l3 * c[:, 2]
+        z = np.where(inside, z, -np.inf)
+        best = z.max(axis=1)
+        out[i : i + 2048] = np.where(np.isfinite(best), best, np.nan)
+    return out
+
+
+def outline_samples(footprint: BaseGeometry, step: float = GAP_STEP_M) -> FloatArray:
+    pts = []
+    for poly in getattr(footprint, "geoms", [footprint]):
+        ring = poly.exterior
+        n = max(4, math.ceil(ring.length / step))
+        d = np.linspace(0, ring.length, n, endpoint=False)
+        pts.append(np.array([[p.x, p.y] for p in (ring.interpolate(v) for v in d)]))
+    out: FloatArray = np.concatenate(pts)
+    return out
+
+
+def validate_lod22(mesh: TriMesh, ground: float) -> str | None:
+    """None if the snapped LoD2.2 mesh is plausible, else the reason."""
+    if not np.any(mesh.kind == ROOF):
+        return "no roof surfaces"
+    if not np.isfinite(mesh.xyz).all():
+        return "non-finite vertices"
+    top, bottom = float(mesh.xyz[:, 2].max()), float(mesh.xyz[:, 2].min())
+    if top > ground + MAX_HEIGHT_M:
+        return f"roof {top - ground:.1f} m above ground"
+    if bottom < ground - MIN_BELOW_GROUND_M:
+        return f"geometry {ground - bottom:.1f} m below ground"
+    return None
+
+
+# ---------------------------------------------------------------- batch worker
+
+
+def _pack(meshes: list[tuple[TriMesh, tuple[int, int, int, int]]]) -> dict[str, Any]:
+    """Concatenate per-building meshes for an .npz."""
+    xyz, tris, kind, vstart, tstart, rgba = [], [], [], [0], [0], []
+    for m, roof in meshes:
+        xyz.append(m.xyz)
+        tris.append(m.tris)
+        kind.append(np.array([KIND_CODE.get(k, 1) for k in m.kind], dtype=np.uint8))
+        vstart.append(vstart[-1] + len(m.xyz))
+        tstart.append(tstart[-1] + len(m.tris))
+        rgba.append(roof)
+    return {
+        "xyz": np.concatenate(xyz) if xyz else np.zeros((0, 3)),
+        "tris": np.concatenate(tris).astype(np.int32) if tris else np.zeros((0, 3), np.int32),
+        "kind": np.concatenate(kind) if kind else np.zeros(0, np.uint8),
+        "vstart": np.asarray(vstart, dtype=np.int64),
+        "tstart": np.asarray(tstart, dtype=np.int64),
+        "roof_rgba": np.asarray(rgba, dtype=np.uint8).reshape(-1, 4),
+    }
+
+
+def _unpack(d: Mapping[str, Any], i: int) -> tuple[TriMesh, tuple[int, ...]]:
+    v0, v1 = int(d["vstart"][i]), int(d["vstart"][i + 1])
+    t0, t1 = int(d["tstart"][i]), int(d["tstart"][i + 1])
+    kind = np.where(d["kind"][t0:t1] == 0, ROOF, "WallSurface")
+    mesh = TriMesh(np.asarray(d["xyz"][v0:v1]), np.asarray(d["tris"][t0:t1], dtype=np.int64), kind)
+    return mesh, tuple(int(v) for v in d["roof_rgba"][i])
+
+
+def _class6_by_building(laz: list[str], polys: dict[str, BaseGeometry]) -> dict[str, FloatArray]:
+    if not polys:
+        return {}
+    ids = list(polys)
+    geoms = [polys[i] for i in ids]
+    x0, y0, x1, y1 = shapely.total_bounds(geoms)
+    tree = shapely.STRtree(geoms)
+    zs: dict[str, list[FloatArray]] = {}
+    for path in laz:
+        pipe = pdal.Pipeline(
+            json.dumps(
+                [
+                    {"type": "readers.las", "filename": path},
+                    {"type": "filters.range", "limits": "Classification[6:6]"},
+                    {"type": "filters.crop", "bounds": f"([{x0},{x1}],[{y0},{y1}])"},
+                ]
+            )
+        )
+        if not pipe.execute():
+            continue
+        a = pipe.arrays[0]
+        pi, fi = tree.query(shapely.points(a["X"], a["Y"]), predicate="within")
+        z = a["Z"].astype(np.float64)
+        for f in np.unique(fi):
+            zs.setdefault(ids[int(f)], []).append(z[pi[fi == f]])
+    return {k: np.concatenate(v) for k, v in zs.items()}
+
+
+def process_batch(job: dict[str, Any]) -> dict[str, Any]:
+    """One L2-cell batch (runs in a worker process). See the module docstring."""
+    batch_dir = Path(job["dir"])
+    roofer_out = run_batch(
+        {
+            "dir": str(batch_dir / "roofer"),
+            "footprints": {b["feature_id"]: b["wkb"] for b in job["buildings"]},
+            "laz": job["laz"],
+            "jobs": 1,
+            "roofer": job["roofer"],
+        }
+    )
+    features: dict[str, Feature] = {}
+    if roofer_out["cityjsonseq"]:
+        _, it = read_cityjsonseq(batch_dir / roofer_out["cityjsonseq"])
+        features = {f.feature_id: f for f in it}
+
+    polys = {b["feature_id"]: shapely.from_wkb(bytes.fromhex(b["wkb"])) for b in job["buildings"]}
+    class6 = _class6_by_building(job["laz"], polys)
+    dem = rasterio.open(job["dem"])
+    dsm = rasterio.open(job["dsm"]) if job["dsm"] else None
+    ortho = rasterio.open(job["ortho"]) if job["ortho"] else None
+    terrain_cache: dict[str, MeshSampler] = {}
+
+    def terrain_at(xy: FloatArray) -> FloatArray:
+        out = np.full(len(xy), np.nan)
+        size = job["l3_size"]
+        cx, cy = np.floor(xy[:, 0] / size).astype(int), np.floor(xy[:, 1] / size).astype(int)
+        for key in set(zip(cx.tolist(), cy.tolist(), strict=True)):
+            path = job["terrain_meshes"].get(f"{key[0]}_{key[1]}")
+            if path is None:
+                continue
+            if path not in terrain_cache:
+                terrain_cache[path] = MeshSampler(load_cell_mesh(Path(path)))
+            sel = (cx == key[0]) & (cy == key[1])
+            out[sel] = terrain_cache[path](xy[sel, 0], xy[sel, 1])
+        return out
+
+    records = []
+    l3_meshes: list[tuple[TriMesh, tuple[int, int, int, int]]] = []
+    l1_meshes: list[tuple[TriMesh, tuple[int, int, int, int]]] = []
+    roof_dsm_diffs: list[float] = []
+    for b in job["buildings"]:
+        fid = b["feature_id"]
+        fp = polys[fid]
+        h: Heights = lod1_heights(
+            fp, dem, dsm, class6.get(fid, np.zeros(0)), b["height_m"], b["num_floors"]
+        )
+        rgba, n_px = colour.roof_colour(ortho, fp) if ortho else (colour.ROOF_FALLBACK_RGBA, 0)
+        feat = features.get(fid)
+        attrs = feat.attributes if feat else {}
+        # Wall base: our DEM ground, lowered to meet the rendered (L3) terrain wherever
+        # it dips below along the outline, so sloping sites show no gap (ADR 0016).
+        outline = outline_samples(fp)
+        terr = terrain_at(outline)
+        base = h.ground
+        if np.isfinite(terr).any():
+            base = min(base, float(np.nanmin(terr)) - BASE_BELOW_TERRAIN_M)
+        lod1_block = extrude(fp, base, h.roof)
+        reason = ""
+        chosen: TriMesh | None = None
+        block: TriMesh | None = None
+        lod, method, source, conf = "LoD1", "lod1 extrusion (P70)", h.source, h.confidence
+        if feat is None:
+            reason = "not in roofer output"
+        elif not attrs.get("rf_success", False):
+            reason = "roofer success=false"
+        elif attrs.get("rf_extrusion_mode") != "standard":
+            reason = f"roofer extrusion_mode={attrs.get('rf_extrusion_mode')}"
+        else:
+            try:
+                block = snap_ground(mesh_lod(feat, "1.2"), base)
+            except CityJSONError as e:
+                reason = f"LoD1.2: {e}"
+            try:
+                m22 = snap_ground(mesh_lod(feat, "2.2"), base)
+                bad = validate_lod22(m22, base)
+                if bad is None:
+                    chosen = m22
+                    lod, method = "LoD2.2", f"roofer {ROOFER_VERSION} LoD2.2"
+                else:
+                    reason = f"LoD2.2 rejected: {bad}"
+            except CityJSONError as e:
+                reason = f"LoD2.2: {e}"
+            if chosen is None and block is not None:
+                chosen = block
+                lod, method = "LoD1.2", f"roofer {ROOFER_VERSION} LoD1.2"
+            if chosen is not None:
+                source = "lidar_roofer"
+                rmse = attrs.get(f"rf_rmse_lod{lod[3:].replace('.', '')}")
+                conf = 0.9 if rmse is not None and rmse < 0.5 else 0.7
+        if chosen is None:
+            chosen = lod1_block
+        if block is None:
+            block = lod1_block
+
+        roof_top = (
+            float(chosen.xyz[chosen.tris[chosen.kind == ROOF]][..., 2].max())
+            if np.any(chosen.kind == ROOF)
+            else h.roof
+        )
+        rp = fp.representative_point()
+        at_rp = roof_height_at(chosen, np.array([rp.x]), np.array([rp.y]))[0]
+        # QA: LoD2.2 roof vs DSM cells inside the footprint shrunk by 0.5 m.
+        dsm_med = None
+        if lod == "LoD2.2" and dsm is not None:
+            inner = fp.buffer(-0.5)
+            if not inner.is_empty:
+                cells = raster_cells(dsm, inner)
+                if len(cells):
+                    rz = roof_height_at(chosen, cells[:, 0], cells[:, 1])
+                    ok = np.isfinite(rz)
+                    if ok.any():
+                        d = np.abs(rz[ok] - cells[ok, 2])
+                        roof_dsm_diffs.extend(d.tolist())
+                        dsm_med = float(np.median(d))
+        # Measured on the geometry written, not on ``base``: > 0 means it floats.
+        gap = float(chosen.xyz[:, 2].min()) - terr
+        gap_max = float(np.nanmax(gap)) if np.isfinite(gap).any() else None
+        records.append(
+            {
+                "feature_id": fid,
+                "lod": lod,
+                "reconstruction_method": method,
+                "height_source": source,
+                "height_confidence": conf,
+                "fallback_reason": reason,
+                "ground_elev_m": round(h.ground, 3),
+                "base_elev_m": round(base, 3),
+                "roof_elev_max_m": round(roof_top, 3),
+                "roof_elev_at_point_m": round(float(at_rp), 3) if np.isfinite(at_rp) else None,
+                "height_m": round(roof_top - h.ground, 3),
+                "lod1_source": h.source,
+                "lod1_points": h.n_points,
+                "roof_rgba": list(rgba),
+                "roof_colour_observed": rgba != colour.ROOF_FALLBACK_RGBA
+                or n_px >= colour.MIN_PIXELS,
+                "roof_pixels": n_px,
+                "roof_dsm_median_abs_m": None if dsm_med is None else round(dsm_med, 4),
+                "base_gap_max_m": None if gap_max is None else round(gap_max, 4),
+                "roofer": {
+                    k: v for k, v in attrs.items() if k.startswith("rf_") and k not in VOLATILE
+                },
+            }
+        )
+        l3_meshes.append((chosen, rgba))
+        l1_meshes.append((block, rgba))
+    dem.close()
+    for ds in (dsm, ortho):
+        if ds is not None:
+            ds.close()
+    np.savez_compressed(batch_dir / "l3.npz", **_pack(l3_meshes))
+    np.savez_compressed(batch_dir / "l1.npz", **_pack(l1_meshes))
+    diffs = np.asarray(roof_dsm_diffs)
+    (batch_dir / "roof_dsm_abs.npy").write_bytes(diffs.astype(np.float32).tobytes())
+    return {"roofer": roofer_out, "records": records}
+
+
+# ---------------------------------------------------------------- tiles
+
+
+def _tile_glb(
+    path: Path,
+    items: list[tuple[dict[str, Any], TriMesh, tuple[int, ...]]],
+    anchor: Anchor,
+    transformer: Any,
+) -> tuple[Box, int]:
+    """Flat-shaded GLB of ``items`` (record, mesh, roof RGBA), sorted by feature_id."""
+    items = sorted(items, key=lambda t: t[0]["feature_id"])
+    pos, nrm, col, fids = [], [], [], []
+    for i, (_, mesh, roof) in enumerate(items):
+        enu = nztm_to_enu(mesh.xyz, anchor, transformer)
+        p = enu[mesh.tris]  # (k, 3, 3)
+        n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+        length = np.linalg.norm(n, axis=1, keepdims=True)
+        n = np.where(length > 0, n / np.where(length > 0, length, 1), [0.0, 0.0, 1.0])
+        rgba = np.where(
+            (mesh.kind == ROOF)[:, None], np.asarray(roof), np.asarray(colour.FACADE_RGBA)
+        )
+        pos.append(p.reshape(-1, 3))
+        nrm.append(np.repeat(n, 3, axis=0))
+        col.append(np.repeat(rgba, 3, axis=0).astype(np.uint8))
+        fids.append(np.full(3 * len(mesh.tris), i, dtype=np.int64))
+    enu_all = np.concatenate(pos)
+    spec = PrimitiveSpec(
+        positions=enu_to_gltf(enu_all),
+        normals=enu_to_gltf(np.concatenate(nrm)),
+        indices=np.arange(len(enu_all), dtype=np.int64).reshape(-1, 3),
+        feature_ids=np.concatenate(fids),
+        colors=np.concatenate(col),
+        material=MATERIAL,
+        label="buildings",
+    )
+    rows = [_property_row(r) for r, _, _ in items]
+    size = write_glb(path, [spec], build_property_table(rows))
+    return Box.from_points(enu_all), size
+
+
+PROPERTY_KEYS = (
+    "feature_id",
+    "feature_type",
+    "name",
+    "class",
+    "source_provider",
+    "source_record_id",
+    "height_m",
+    "height_confidence",
+    "height_source",
+    "lod",
+    "reconstruction_method",
+    "synthetic_appearance",
+)
+
+
+def _property_row(r: Mapping[str, Any]) -> dict[str, Any]:
+    return {k: r[k] for k in PROPERTY_KEYS if r.get(k) is not None}
+
+
+# ---------------------------------------------------------------- stage
+
+
+def _str_or_none(v: Any) -> str | None:
+    """Parquet nulls arrive from pandas as NaN/None; never write them as "nan"."""
+    return None if v is None or (isinstance(v, float) and math.isnan(v)) else str(v)
+
+
+class BuildingsStage:
+    name = "buildings"
+    algorithm_version = "1"
+    upstream: tuple[str, ...] = ("prepare", "features", "terrain")
+    lock_roles: tuple[str, ...] = ()
+    config_key = "buildings"
+
+    def run(
+        self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
+    ) -> dict[str, Any]:
+        cfg = ctx.config["buildings"]
+        if cfg.get("roofer_version") != ROOFER_VERSION:
+            raise StageError(f"config buildings.roofer_version must be {ROOFER_VERSION}")
+        roofer = roofer_path()
+        found = roofer_version(roofer)
+        if found != ROOFER_VERSION:
+            raise StageError(f"roofer {found} installed; {ROOFER_VERSION} is pinned (ADR 0016)")
+        prep, feats, terr = upstream["prepare"], upstream["features"], upstream["terrain"]
+        grid, aoi = ctx.grid, ctx.aoi.nztm
+        leaf = grid.max_level
+        shapely.prepare(aoi)
+
+        gdf = gpd.read_parquet(feats.dir / feats.outputs["buildings"]["file"])
+        owned: dict[Cell, list[dict[str, Any]]] = {}
+        base_rows: dict[str, dict[str, Any]] = {}
+        for _, row in gdf.sort_values("feature_id").iterrows():
+            if row.get("is_underground") is True:
+                continue
+            rp = row.geometry.representative_point()
+            if not aoi.contains(rp):
+                continue
+            cell = grid.cell_at(leaf, rp.x, rp.y)
+            fid = row["feature_id"]
+            hm = row["height_m"]
+            nf = row["num_floors"]
+            owned.setdefault(cell.ancestor(2), []).append(
+                {
+                    "feature_id": fid,
+                    "wkb": shapely.to_wkb(row.geometry, hex=True),
+                    "height_m": None if pd.isna(hm) else float(hm),
+                    "num_floors": None if pd.isna(nf) else int(nf),
+                    "l3": [cell.ix, cell.iy],
+                }
+            )
+            base_rows[fid] = {
+                "feature_id": fid,
+                "feature_type": "building",
+                "name": _str_or_none(row["name"]),
+                "class": _str_or_none(row["class"]),
+                "source_provider": _str_or_none(row["source_provider"]),
+                "source_record_id": _str_or_none(row["source_record_id"]),
+                "source_release": _str_or_none(row["source_release"]),
+                "source_properties": _str_or_none(row["source_properties"]),
+                "licence_refs": _str_or_none(row["licence_refs"]),
+                "synthetic_appearance": 1,
+                "area_m2": float(row.geometry.area),
+                "geometry": row.geometry,
+                "l3": cell,
+            }
+        if not owned:
+            raise StageError("no buildings owned inside the AOI")
+
+        lidar = prep.outputs["lidar"]
+        laz_tiles = {
+            str(prep.dir / lidar["dir"] / n): list(laz_bounds(prep.dir / lidar["dir"] / n))
+            for n in lidar["tiles"]
+        }
+        terrain_meshes = {
+            f"{c.ix}_{c.iy}": str(mesh_npz_path(terr.dir, c))
+            for c in (
+                Cell(leaf, *map(int, p.stem.split("_")))
+                for p in (terr.dir / "_mesh" / str(leaf)).glob("*.npz")
+            )
+        }
+        jobs: dict[str, dict[str, Any]] = {}
+        for l2 in sorted(owned):
+            bl = owned[l2]
+            geoms = shapely.from_wkb([bytes.fromhex(b["wkb"]) for b in bl])
+            jobs[f"batch/{l2.ix}_{l2.iy}"] = {
+                "dir": str(ws.path / "_batches" / f"{l2.ix}_{l2.iy}"),
+                "buildings": bl,
+                "laz": laz_for(tuple(shapely.total_bounds(geoms)), laz_tiles),
+                "roofer": str(roofer),
+                "dem": str(prep.dir / prep.outputs["dem"]["file"]),
+                "dsm": str(prep.dir / prep.outputs["dsm"]["file"]) if "dsm" in prep.outputs else "",
+                "ortho": str(prep.dir / prep.outputs["ortho"]["file"])
+                if "ortho" in prep.outputs
+                else "",
+                "terrain_meshes": terrain_meshes,
+                "l3_size": grid.cell_size(leaf),
+            }
+        # One roofer thread per batch, batches in parallel. roofer 1.0.0 is not
+        # bit-reproducible even single-threaded: roofs differ by <= 1 mm between
+        # identical runs (ADR 0016), so building GLBs are compared within tolerance.
+        results = ws.parallel_steps(jobs, process_batch, ctx.workers)
+
+        # Gather records and meshes per tile.
+        anchor = anchor_for(ctx)
+        transformer = vertical_transformer()
+        by_l3: dict[Cell, list[tuple[dict[str, Any], TriMesh, tuple[int, ...]]]] = {}
+        by_l1: dict[Cell, list[tuple[dict[str, Any], TriMesh, tuple[int, ...]]]] = {}
+        records: list[dict[str, Any]] = []
+        roofer_seconds = 0.0
+        diffs: list[FloatArray] = []
+        for step in sorted(results):
+            res = results[step]
+            bdir = Path(jobs[step]["dir"])
+            roofer_seconds += res["roofer"]["seconds"]
+            l3 = dict(np.load(bdir / "l3.npz"))
+            l1 = dict(np.load(bdir / "l1.npz"))
+            diffs.append(np.frombuffer((bdir / "roof_dsm_abs.npy").read_bytes(), dtype=np.float32))
+            for i, rec in enumerate(res["records"]):
+                row = {**base_rows[rec["feature_id"]], **rec}
+                l3cell: Cell = row["l3"]
+                m3, roof = _unpack(l3, i)
+                m1, _ = _unpack(l1, i)
+                by_l3.setdefault(l3cell, []).append((row, m3, roof))
+                block_row = {**row, "lod": "LoD1.2" if rec["lod"] != "LoD1" else "LoD1"}
+                by_l1.setdefault(l3cell.ancestor(1), []).append((block_row, m1, roof))
+                records.append(row)
+
+        contents: dict[Cell, TileContent] = {}
+        sizes: dict[str, int] = {}
+        for tiles in (by_l1, by_l3):
+            for cell in sorted(tiles):
+                uri = content_uri(cell)
+                box, size = _tile_glb(ws.path / uri, tiles[cell], anchor, transformer)
+                contents[cell] = TileContent(uri, box)
+                sizes[uri] = size
+        doc = layer_tileset(LAYERS["buildings"], contents, grid, anchor)
+        write_json(ws.path / "tileset.json", doc)
+
+        self._write_companion(ws.path / "_companion.parquet", records, grid)
+        qa = self._qa(records, np.concatenate(diffs) if diffs else np.zeros(0), cfg, sizes)
+        qa["roofer"] = {
+            "version": ROOFER_VERSION,
+            "sha256": cfg["roofer_sha256"],
+            "seconds": round(roofer_seconds, 1),
+            "batches": len(jobs),
+            "hung_at_exit": sum(bool(r["roofer"].get("hung_at_exit")) for r in results.values()),
+        }
+        write_json(ws.path / "buildings_qa.json", qa)
+        layer_box = Box.union(c.box for c in contents.values())
+        log.info("buildings done", buildings=len(records), **qa["summary"])
+        return {
+            "tileset": "tileset.json",
+            "box": [list(layer_box.min), list(layer_box.max)],
+            "root_error": doc["root"]["geometricError"],
+            "companion": "_companion.parquet",
+            "qa": "buildings_qa.json",
+            "buildings": len(records),
+            **qa["summary"],
+        }
+
+    @staticmethod
+    def _qa(
+        records: list[dict[str, Any]],
+        diffs: FloatArray,
+        cfg: Mapping[str, Any],
+        sizes: Mapping[str, int],
+    ) -> dict[str, Any]:
+        q = cfg["qa"]
+        big = [r for r in records if r["area_m2"] > q["min_area_m2"]]
+        lod22 = sum(r["lod"] == "LoD2.2" for r in big)
+        share = lod22 / len(big) if big else 0.0
+        gaps = np.array([r["base_gap_max_m"] for r in records if r["base_gap_max_m"] is not None])
+        by_lod: dict[str, int] = {}
+        reasons: dict[str, int] = {}
+        for r in records:
+            by_lod[r["lod"]] = by_lod.get(r["lod"], 0) + 1
+            if r["fallback_reason"]:
+                key = r["fallback_reason"].split(":")[0]
+                reasons[key] = reasons.get(key, 0) + 1
+        med = float(np.median(diffs)) if len(diffs) else None
+        status = (
+            "pass"
+            if share >= q["lod22_share_min"]
+            else ("warn" if share >= q["lod22_share_warn"] else "blocker")
+        )
+        observed = sum(bool(r["roof_colour_observed"]) for r in records)
+        return {
+            "summary": {
+                "lod22_share_over_min_area": round(share, 4),
+                "lod22_status": status,
+                "roof_dsm_median_abs_m": None if med is None else round(med, 4),
+                "roof_dsm_pass": med is not None and med <= q["roof_dsm_median_abs_m"],
+                "base_gap_over_0_3m": int((gaps > 0.3).sum()),
+                "base_gap_p95_m": round(float(np.percentile(gaps, 95)), 4) if len(gaps) else None,
+            },
+            "buildings": len(records),
+            "buildings_over_min_area": len(big),
+            "by_lod": dict(sorted(by_lod.items())),
+            "fallback_reasons": dict(sorted(reasons.items())),
+            "height_source": {
+                s: sum(r["height_source"] == s for r in records)
+                for s in sorted({r["height_source"] for r in records})
+            },
+            "roof_dsm_samples": len(diffs),
+            "roof_dsm_p90_abs_m": round(float(np.percentile(diffs, 90)), 4) if len(diffs) else None,
+            "base_gap_max_m": round(float(gaps.max()), 4) if len(gaps) else None,
+            "roof_colour_observed": observed,
+            "tiles": len(sizes),
+            "glb_bytes_max": max(sizes.values()) if sizes else 0,
+            "glb_bytes_total": sum(sizes.values()),
+            "thresholds": dict(q),
+        }
+
+    @staticmethod
+    def _write_companion(path: Path, records: list[dict[str, Any]], grid: Any) -> None:
+        rows = []
+        for r in sorted(records, key=lambda r: r["feature_id"]):
+            cell: Cell = r["l3"]
+            rows.append(
+                {
+                    **{k: r.get(k) for k in PROPERTY_KEYS},
+                    "geometry": r["geometry"],
+                    "tile_ids": [grid.tile_id(cell.ancestor(1)), grid.tile_id(cell)],
+                    "ground_elev_m": r["ground_elev_m"],
+                    "base_elev_m": r["base_elev_m"],
+                    "roof_elev_max_m": r["roof_elev_max_m"],
+                    "roof_elev_at_point_m": r["roof_elev_at_point_m"],
+                    "vertical_datum": "EPSG:7839",
+                    "source_release": r["source_release"],
+                    "source_properties": r["source_properties"],
+                    "licence_refs": r["licence_refs"],
+                    "reconstruction_params": json.dumps(r["roofer"], sort_keys=True),
+                    "algorithm_version": BuildingsStage.algorithm_version,
+                    "fallback_reason": r["fallback_reason"],
+                    "roof_colour": "#{:02x}{:02x}{:02x}".format(*r["roof_rgba"][:3]),
+                    "roof_colour_observed": bool(r["roof_colour_observed"]),
+                    "roof_dsm_median_abs_m": r["roof_dsm_median_abs_m"],
+                    "base_gap_max_m": r["base_gap_max_m"],
+                    "area_m2": r["area_m2"],
+                }
+            )
+        gdf = gpd.GeoDataFrame(rows, geometry="geometry", crs="EPSG:2193")
+        table = pa.table(gdf.to_arrow(index=False, geometry_encoding="WKB"))
+        table = table.replace_schema_metadata({b"geo": geo_metadata(gdf)})
+        pq.write_table(table, path, compression="zstd")

@@ -1,19 +1,24 @@
 """The ``tiles`` stage (plan §5.6, §5.8): assemble the product directory.
 
 Collects each mesh stage's layer (its ``tileset.json`` and ``tiles/``), writes the root
-``tileset.json`` referencing them, a copy of the lock, attribution and a manifest. The
-companion layer, the QA report and the atomic publish with ``latest.json`` follow in M9;
+``tileset.json`` referencing them, the companion layer (``metadata/features.parquet``,
+merged from each layer's ``_companion.parquet``), a copy of the lock, attribution and a
+manifest. The QA report and the atomic publish with ``latest.json`` follow in M9;
 until then the product lives in this stage's work directory.
 """
 
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import shutil
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
+
+import pyarrow as pa
+import pyarrow.parquet as pq
 
 from three_dgeo_tiles import __version__
 from three_dgeo_tiles.gltf.metadata import SCHEMA_ID, SCHEMA_VERSION
@@ -25,6 +30,7 @@ from three_dgeo_tiles.tiles.tileset import LayerRef, root_tileset, write_json
 #: Mesh stages that produce a layer, in product order, with the lock roles they draw on.
 LAYER_SOURCES: dict[str, tuple[str, ...]] = {
     "terrain": ("dem", "imagery", "geoid"),
+    "buildings": ("buildings", "lidar", "dem", "dsm", "imagery", "geoid"),
 }
 
 
@@ -42,6 +48,24 @@ def _link_tree(src: Path, dest: Path) -> None:
             os.link(path, target)
         except OSError:
             shutil.copyfile(path, target)
+
+
+def write_companion(parts: list[Path], dest: Path) -> None:
+    """Concatenate the layers' companion GeoParquet files (plan §5.6), one row per
+    ``feature_id``, sorted."""
+    tables = [pq.read_table(p) for p in parts]
+    meta = dict(tables[0].schema.metadata or {})
+    if len(tables) > 1:  # the per-layer bbox no longer covers every row
+        geo = json.loads(meta[b"geo"])
+        geo["columns"]["geometry"].pop("bbox", None)
+        meta[b"geo"] = json.dumps(geo, sort_keys=True).encode()
+    table = pa.concat_tables(tables, promote_options="default")
+    ids = table.column("feature_id").to_pylist()
+    if len(set(ids)) != len(ids):
+        raise ValueError("companion layer: duplicate feature_id")
+    table = table.take(pa.array(sorted(range(len(ids)), key=ids.__getitem__)))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    pq.write_table(table.replace_schema_metadata(meta), dest, compression="zstd")
 
 
 def _sha256(path: Path) -> str:
@@ -97,6 +121,13 @@ class TilesStage:
             )
             roles.update(layer_roles)
         write_json(ws.path / "tileset.json", root_tileset(refs, anchor))
+        companions = [
+            upstream[layer].dir / upstream[layer].outputs["companion"]
+            for layer in LAYER_SOURCES
+            if "companion" in upstream[layer].outputs
+        ]
+        if companions:
+            write_companion(companions, ws.path / "metadata" / "features.parquet")
         ctx.lock.write(ws.path / "source_lock.json")
         attr = attribution(ctx, roles)
         write_json(ws.path / "attribution.json", attr)

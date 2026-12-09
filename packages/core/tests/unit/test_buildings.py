@@ -1,0 +1,424 @@
+"""Buildings stage units on synthetic data (plan §6.5, §6.6)."""
+
+from __future__ import annotations
+
+import json
+import stat
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pytest
+import rasterio
+import shapely
+from rasterio.transform import from_origin
+
+from three_dgeo_tiles.buildings import colour
+from three_dgeo_tiles.buildings.cityjson import (
+    GROUND,
+    ROOF,
+    WALL,
+    CityJSONError,
+    Transform,
+    TriMesh,
+    mesh_lod,
+    newell_normal,
+    parse_feature,
+    read_cityjsonseq,
+    triangulate_surface,
+)
+from three_dgeo_tiles.buildings.lod1 import extrude, lod1_heights, raster_values
+from three_dgeo_tiles.buildings.roofer import RooferError, laz_for, run_batch
+from three_dgeo_tiles.buildings.stage import (
+    roof_height_at,
+    snap_ground,
+    validate_lod22,
+)
+
+X0, Y0 = 1_572_000.0, 5_196_000.0
+
+
+def tri_normals(m: TriMesh) -> np.ndarray:
+    p = m.xyz[m.tris]
+    n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    return n / np.linalg.norm(n, axis=1, keepdims=True)
+
+
+def tri_area(m: TriMesh, mask: np.ndarray | None = None) -> float:
+    p = m.xyz[m.tris if mask is None else m.tris[mask]]
+    return float(np.linalg.norm(np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]), axis=1).sum() / 2)
+
+
+# ------------------------------------------------------------------ CityJSON
+
+
+def box_feature(fid: str = "bldg:test:1", h0: float = 2.0, h1: float = 8.0) -> dict[str, Any]:
+    """A 10 x 6 m box as roofer writes it: integer vertices, one BuildingPart with a
+    LoD 2.2 Solid (ground, 4 walls, roof); outward-facing rings."""
+    s = 1000  # scale 0.001
+    xy = [(0, 0), (10, 0), (10, 6), (0, 6)]
+    verts = [[x * s, y * s, int(h0 * s)] for x, y in xy] + [
+        [x * s, y * s, int(h1 * s)] for x, y in xy
+    ]
+    ground = [[3, 2, 1, 0]]  # faces down
+    roof = [[4, 5, 6, 7]]  # faces up
+    walls = [[[i, (i + 1) % 4, 4 + (i + 1) % 4, 4 + i]] for i in range(4)]
+    return {
+        "type": "CityJSONFeature",
+        "id": fid,
+        "CityObjects": {
+            fid: {
+                "type": "Building",
+                "attributes": {"rf_success": True, "rf_h_ground": h0},
+                "children": [f"{fid}-0"],
+                "geometry": [{"type": "MultiSurface", "lod": "0", "boundaries": [[[0, 1, 2, 3]]]}],
+            },
+            f"{fid}-0": {
+                "type": "BuildingPart",
+                "parents": [fid],
+                "geometry": [
+                    {
+                        "type": "Solid",
+                        "lod": "2.2",
+                        "boundaries": [[ground, roof, *walls]],
+                        "semantics": {
+                            "surfaces": [{"type": GROUND}, {"type": ROOF}, {"type": WALL}],
+                            "values": [[0, 1, 2, 2, 2, 2]],
+                        },
+                    }
+                ],
+            },
+        },
+        "vertices": verts,
+    }
+
+
+TF = Transform(np.array([0.001, 0.001, 0.001]), np.array([X0, Y0, 0.0]))
+
+
+def test_parse_feature_applies_transform_and_keeps_semantics() -> None:
+    f = parse_feature(box_feature(), TF)
+    assert f.feature_id == "bldg:test:1"
+    assert f.attributes["rf_success"] is True
+    np.testing.assert_allclose(f.vertices[2], [X0 + 10, Y0 + 6, 2.0])
+    assert sorted(f.surfaces) == ["0", "2.2"]
+    assert [k for k, _ in f.surfaces["2.2"]] == [GROUND, ROOF, WALL, WALL, WALL, WALL]
+
+
+def test_mesh_lod_drops_ground_and_faces_outward() -> None:
+    m = mesh_lod(parse_feature(box_feature(), TF), "2.2")
+    assert set(m.kind) == {ROOF, WALL}
+    assert tri_area(m, m.kind == ROOF) == pytest.approx(60.0)
+    assert tri_area(m, m.kind == WALL) == pytest.approx(32 * 6.0)
+    n = tri_normals(m)
+    assert np.all(n[m.kind == ROOF][:, 2] > 0.99)
+    centre = np.array([X0 + 5, Y0 + 3, 5.0])
+    c = m.xyz[m.tris].mean(axis=1)
+    assert np.all(np.einsum("ij,ij->i", n, c - centre) > 0)  # convex box: outward
+
+
+def test_mesh_lod_missing_lod_raises() -> None:
+    with pytest.raises(CityJSONError, match=r"no LoD 1\.2"):
+        mesh_lod(parse_feature(box_feature(), TF), "1.2")
+
+
+def test_triangulate_surface_with_hole_keeps_area_and_winding() -> None:
+    # A sloped 10 x 10 roof plane with a 2 x 2 hole, wound CCW seen from above.
+    def z(x: float) -> float:
+        return 5 + 0.5 * x
+
+    ext = np.array([[0, 0, z(0)], [10, 0, z(10)], [10, 10, z(10)], [0, 10, z(0)]], float)
+    hole = np.array([[4, 4, z(4)], [4, 6, z(4)], [6, 6, z(6)], [6, 4, z(6)]], float)
+    v, t = triangulate_surface([ext, hole])
+    m = TriMesh(v, t, np.array([ROOF] * len(t)))
+    slope = np.hypot(1, 0.5)
+    assert tri_area(m) == pytest.approx((100 - 4) * slope)
+    n = tri_normals(m)
+    np.testing.assert_allclose(n, np.tile(newell_normal(ext), (len(n), 1)), atol=1e-9)
+    assert np.all(n[:, 2] > 0)
+
+
+def test_degenerate_surface_raises() -> None:
+    line = np.array([[0, 0, 0], [1, 0, 0], [2, 0, 0]], float)
+    with pytest.raises(CityJSONError, match="degenerate"):
+        triangulate_surface([line])
+
+
+def test_zero_area_surface_is_skipped() -> None:
+    doc = box_feature()
+    part = doc["CityObjects"]["bldg:test:1-0"]["geometry"][0]
+    part["boundaries"][0].append([[4, 5, 4]])  # a collapsed wall (repeated vertex)
+    part["semantics"]["values"][0].append(2)
+    m = mesh_lod(parse_feature(doc, TF), "2.2")
+    assert tri_area(m, m.kind == WALL) == pytest.approx(32 * 6.0)
+
+
+def test_read_cityjsonseq(tmp_path: Path) -> None:
+    header = {
+        "type": "CityJSON",
+        "version": "2.0",
+        "transform": {"scale": [0.001] * 3, "translate": [X0, Y0, 0.0]},
+        "CityObjects": {},
+        "vertices": [],
+    }
+    path = tmp_path / "x.city.jsonl"
+    lines = [header, box_feature("bldg:test:b"), box_feature("bldg:test:a")]
+    path.write_text("\n".join(json.dumps(d) for d in lines) + "\n", encoding="utf-8")
+    h, feats = read_cityjsonseq(path)
+    assert h["version"] == "2.0"
+    assert [f.feature_id for f in feats] == ["bldg:test:b", "bldg:test:a"]
+    bad = tmp_path / "bad.city.jsonl"
+    bad.write_text(json.dumps(box_feature()) + "\n", encoding="utf-8")
+    with pytest.raises(CityJSONError, match="header"):
+        read_cityjsonseq(bad)
+
+
+# ------------------------------------------------------------------ LOD1
+
+
+L_SHAPE = shapely.Polygon(
+    [
+        (X0, Y0),
+        (X0 + 20, Y0),
+        (X0 + 20, Y0 + 8),
+        (X0 + 8, Y0 + 8),
+        (X0 + 8, Y0 + 20),
+        (X0, Y0 + 20),
+    ],
+    holes=[[(X0 + 2, Y0 + 2), (X0 + 2, Y0 + 4), (X0 + 4, Y0 + 4), (X0 + 4, Y0 + 2)]],
+)
+
+
+@pytest.mark.parametrize("geom", [L_SHAPE, L_SHAPE.reverse()])
+def test_extrude_areas_and_orientation(geom: shapely.Polygon) -> None:
+    m = extrude(geom, 3.0, 9.0)
+    roof = m.kind == ROOF
+    assert tri_area(m, roof) == pytest.approx(L_SHAPE.area)
+    assert tri_area(m, ~roof) == pytest.approx(L_SHAPE.length * 6.0)
+    n = tri_normals(m)
+    assert np.all(n[roof][:, 2] > 0.999)
+    assert np.allclose(n[~roof][:, 2], 0, atol=1e-9)
+    # Walls face away from the footprint: a point just outside along the normal is
+    # outside the polygon (exterior walls) or inside the hole (hole walls).
+    c = m.xyz[m.tris[~roof]].mean(axis=1)
+    probe = c[:, :2] + 0.05 * n[~roof][:, :2]
+    assert not np.any(shapely.contains_xy(L_SHAPE, probe[:, 0], probe[:, 1]))
+
+
+def test_extrude_never_inverts() -> None:
+    m = extrude(L_SHAPE, 5.0, 4.0)
+    assert m.xyz[:, 2].max() == pytest.approx(5.5)
+
+
+@pytest.fixture
+def rasters(tmp_path: Path) -> tuple[Any, Any]:
+    """1 m DEM at 2.0 m (one low cell at 1.0) and DSM at 2.0 + 7.0 over the footprint."""
+    t = from_origin(X0 - 20, Y0 + 40, 1.0, 1.0)
+    dem = np.full((80, 80), 2.0, np.float32)
+    dem[40, 20] = 1.0
+    dsm = dem.copy()
+    dsm[20:40, 20:40] = 9.0
+    paths = []
+    for name, arr in (("dem", dem), ("dsm", dsm)):
+        p = tmp_path / f"{name}.tif"
+        with rasterio.open(
+            p,
+            "w",
+            driver="GTiff",
+            width=80,
+            height=80,
+            count=1,
+            dtype="float32",
+            crs="EPSG:2193",
+            transform=t,
+            nodata=-9999,
+        ) as ds:
+            ds.write(arr, 1)
+        paths.append(p)
+    return rasterio.open(paths[0]), rasterio.open(paths[1])
+
+
+SQUARE = shapely.box(X0, Y0, X0 + 20, Y0 + 20)
+
+
+def test_raster_values_cell_centres(rasters: tuple[Any, Any]) -> None:
+    dem, _ = rasters
+    assert len(raster_values(dem, SQUARE)) == 400
+    assert len(raster_values(dem, SQUARE.buffer(1.0, join_style="mitre"))) == 22 * 22
+
+
+def test_lod1_height_chain(rasters: tuple[Any, Any]) -> None:
+    dem, dsm = rasters
+    z = np.linspace(8.0, 10.0, 11)
+    h = lod1_heights(SQUARE, dem, dsm, z, 4.0, 2)
+    assert h.source == "lidar_percentile"
+    assert h.roof == pytest.approx(np.percentile(z, 70))
+    assert h.ground == pytest.approx(2.0 - 0.1)  # P10 ignores the one low cell
+    h = lod1_heights(SQUARE, dem, dsm, z[:9], 4.0, 2)
+    assert (h.source, h.roof) == ("dsm", pytest.approx(9.0))
+    h = lod1_heights(SQUARE, dem, None, z[:9], 4.0, 2)
+    assert (h.source, h.roof) == ("overture", pytest.approx(1.9 + 4.0))
+    h = lod1_heights(SQUARE, dem, None, np.zeros(0), None, 2)
+    assert (h.source, h.roof) == ("overture", pytest.approx(1.9 + 6.0))
+    h = lod1_heights(SQUARE, dem, None, np.zeros(0), None, None)
+    assert (h.source, h.roof, h.confidence) == ("default", pytest.approx(1.9 + 6.0), 0.2)
+
+
+# ------------------------------------------------------------------ roof colour
+
+
+def _ortho(tmp_path: Path, rgb: np.ndarray) -> Any:
+    p = tmp_path / "ortho.tif"
+    t = from_origin(X0 - 10, Y0 + 30, 0.25, 0.25)
+    with rasterio.open(
+        p,
+        "w",
+        driver="GTiff",
+        width=rgb.shape[2],
+        height=rgb.shape[1],
+        count=3,
+        dtype="uint8",
+        crs="EPSG:2193",
+        transform=t,
+    ) as ds:
+        ds.write(rgb)
+    return rasterio.open(p)
+
+
+def test_roof_colour_median_ignores_shadow(tmp_path: Path) -> None:
+    rgb = np.zeros((3, 200, 200), np.uint8)
+    rgb[:, :, :] = np.array([180, 40, 30], np.uint8)[:, None, None]  # red roof
+    rgb[:, 40:120, 40:80] = 5  # a dark shadow over 40 % of the roof
+    with _ortho(tmp_path, rgb) as ds:
+        rgba, n = colour.roof_colour(ds, SQUARE)
+    assert rgba == (180, 40, 30, 255)
+    assert n >= colour.MIN_PIXELS
+
+
+def test_roof_colour_falls_back(tmp_path: Path) -> None:
+    rgb = np.full((3, 200, 200), 3, np.uint8)  # all shadow
+    with _ortho(tmp_path, rgb) as ds:
+        assert colour.roof_colour(ds, SQUARE) == (colour.ROOF_FALLBACK_RGBA, 0)
+        tiny = shapely.box(X0, Y0, X0 + 1.5, Y0 + 1.5)  # empty after shrinking by 1 m
+        assert colour.roof_colour(ds, tiny) == (colour.ROOF_FALLBACK_RGBA, 0)
+
+
+# ------------------------------------------------------------------ fallback helpers
+
+
+def _box_mesh(h0: float = 2.0, h1: float = 8.0) -> TriMesh:
+    return mesh_lod(parse_feature(box_feature(h0=h0, h1=h1), TF), "2.2")
+
+
+def test_snap_ground_moves_only_floor_vertices() -> None:
+    m = snap_ground(_box_mesh(), 1.25)
+    assert sorted(set(np.round(m.xyz[:, 2], 3))) == [1.25, 8.0]
+    m = snap_ground(_box_mesh(), 3.0)  # raising works too (roofer's floor is lower)
+    assert sorted(set(np.round(m.xyz[:, 2], 3))) == [3.0, 8.0]
+
+
+def test_validate_lod22() -> None:
+    assert validate_lod22(_box_mesh(), 2.0) is None
+    assert "above ground" in str(validate_lod22(_box_mesh(2.0, 400.0), 2.0))
+    assert "below ground" in str(validate_lod22(_box_mesh(-10.0, 8.0), 2.0))
+    walls = _box_mesh()
+    walls = TriMesh(walls.xyz, walls.tris[walls.kind == WALL], walls.kind[walls.kind == WALL])
+    assert validate_lod22(walls, 2.0) == "no roof surfaces"
+
+
+def test_roof_height_at_sloped_roof() -> None:
+    # A shed roof from 4 m (x = 0) to 8 m (x = 10) over a 10 x 10 square.
+    xyz = np.array([[X0, Y0, 4], [X0 + 10, Y0, 8], [X0 + 10, Y0 + 10, 8], [X0, Y0 + 10, 4]], float)
+    m = TriMesh(xyz, np.array([[0, 1, 2], [0, 2, 3]]), np.array([ROOF, ROOF]))
+    z = roof_height_at(m, np.array([X0 + 2.5, X0 + 7.5, X0 + 20]), np.array([Y0 + 5] * 3))
+    np.testing.assert_allclose(z[:2], [5.0, 7.0])
+    assert np.isnan(z[2])
+
+
+def test_laz_for_selects_overlapping_tiles() -> None:
+    tiles = {
+        "a.laz": [X0, Y0, X0 + 100, Y0 + 100],
+        "b.laz": [X0 + 115, Y0, X0 + 200, Y0 + 100],  # within the 20 m margin
+        "c.laz": [X0 + 150, Y0, X0 + 250, Y0 + 100],
+    }
+    assert laz_for((X0 + 10, Y0 + 10, X0 + 99, Y0 + 50), tiles) == ["a.laz", "b.laz"]
+
+
+def test_run_batch_reports_roofer_failure(tmp_path: Path) -> None:
+    fake = tmp_path / "roofer"
+    fake.write_text("#!/bin/sh\necho boom >&2\nexit 3\n", encoding="utf-8")
+    fake.chmod(fake.stat().st_mode | stat.S_IXUSR)
+    job = {
+        "dir": str(tmp_path / "batch"),
+        "footprints": {"bldg:test:1": shapely.to_wkb(SQUARE, hex=True)},
+        "laz": [],
+        "jobs": 1,
+        "roofer": str(fake),
+    }
+    with pytest.raises(RooferError, match="exited 3"):
+        run_batch(job)
+    assert "boom" in (tmp_path / "batch" / "roofer.log").read_text(encoding="utf-8")
+
+
+def test_triangulate_non_convex_roof_surface() -> None:
+    """A U-shaped roof plane tilted about both axes: area kept, every triangle wound
+    like the ring, and every triangle inside the U (none bridging the notch)."""
+
+    def z(x: float, y: float) -> float:
+        return 6 + 0.3 * x - 0.2 * y
+
+    u = [(0, 0), (12, 0), (12, 10), (8, 10), (8, 4), (4, 4), (4, 10), (0, 10)]
+    ring = np.array([(x, y, z(x, y)) for x, y in u], float)
+    v, t = triangulate_surface([ring])
+    m = TriMesh(v, t, np.array([ROOF] * len(t)))
+    flat = shapely.Polygon(u)
+    stretch = np.linalg.norm([-0.3, 0.2, 1.0])  # area scale of the tilted plane
+    assert tri_area(m) == pytest.approx(flat.area * stretch)
+    assert np.all(tri_normals(m) @ newell_normal(ring) > 0.999)
+    centroids = v[t].mean(axis=1)
+    assert shapely.contains_xy(flat, centroids[:, 0], centroids[:, 1]).all()
+
+
+def _fake_roofer(tmp_path: Path, features: int, wrote: int, finish: bool) -> dict[str, Any]:
+    """A stand-in roofer that writes ``features`` features, logs "wrote ``wrote``"
+    (if ``finish``) and then never exits, like roofer 1.0.0's rare exit deadlock."""
+    fake = tmp_path / "roofer"
+    lines = ['{"type": "CityJSON"}'] + ['{"type": "CityJSONFeature"}'] * features
+    body = "\\n".join(lines)
+    msg = f"echo '[serializer] Finished serialization: wrote {wrote} buildings in 1 tiles'"
+    fake.write_text(
+        "#!/bin/sh\n"
+        "for last; do true; done\n"
+        'mkdir -p "$last"\n'
+        f"printf '{body}\\n' > \"$last/t.city.jsonl\"\n"
+        + (msg + "\n" if finish else "")
+        + "exec sleep 60\n",
+        encoding="utf-8",
+    )
+    fake.chmod(fake.stat().st_mode | stat.S_IXUSR)
+    return {
+        "dir": str(tmp_path / "batch"),
+        "footprints": {"bldg:test:1": shapely.to_wkb(SQUARE, hex=True)},
+        "laz": [],
+        "jobs": 1,
+        "roofer": str(fake),
+        "exit_grace_s": 0.5,
+        "timeout_s": 5,
+    }
+
+
+def test_run_batch_survives_exit_hang_after_complete_output(tmp_path: Path) -> None:
+    res = run_batch(_fake_roofer(tmp_path, features=1, wrote=1, finish=True))
+    assert res["hung_at_exit"] is True
+    assert res["cityjsonseq"] == "batch/out/t.city.jsonl"
+
+
+def test_run_batch_rejects_incomplete_output_after_hang(tmp_path: Path) -> None:
+    with pytest.raises(RooferError, match="0 of 1"):
+        run_batch(_fake_roofer(tmp_path, features=0, wrote=1, finish=True))
+
+
+def test_run_batch_times_out(tmp_path: Path) -> None:
+    job = {**_fake_roofer(tmp_path, features=1, wrote=1, finish=False), "timeout_s": 1.5}
+    with pytest.raises(RooferError, match="timed out"):
+        run_batch(job)

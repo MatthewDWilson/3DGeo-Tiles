@@ -16,6 +16,7 @@ import json
 import shutil
 import subprocess
 import sys
+import tempfile
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -30,8 +31,8 @@ MIN_GDAL = (3, 10)
 PDAL_SERIES = (2, 10)
 NODE_MAJOR = 22
 NODE_TOOLS = {"3d-tiles-validator": "0.6.1", "@gltf-transform/cli": "4.5.1"}
-#: roofer becomes required at M6 (plan §6.6). Flip to True in that milestone.
-ROOFER_REQUIRED = False
+#: roofer is required from M6 (plan §6.6, ADR 0016): scripts/install_roofer.sh.
+ROOFER_REQUIRED = True
 DISK_LIMIT = 0.80  # plan §8.4
 
 
@@ -50,8 +51,12 @@ class CheckResult:
 
 
 def _run(cmd: list[str], timeout: float = 30) -> tuple[int, str]:
+    # A scratch working directory: some tools (roofer) drop log files into it.
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, check=False)
+        with tempfile.TemporaryDirectory(prefix="3dgeo-doctor-") as cwd:
+            proc = subprocess.run(
+                cmd, capture_output=True, text=True, timeout=timeout, check=False, cwd=cwd
+            )
     except (OSError, subprocess.TimeoutExpired) as exc:
         return 127, str(exc)
     return proc.returncode, (proc.stdout + proc.stderr).strip()
@@ -179,18 +184,29 @@ def check_node_tools() -> CheckResult:
     return CheckResult("node-tools", Status.OK, ", ".join(found))
 
 
+#: The pinned roofer release (ADR 0016); kept equal to buildings.roofer.ROOFER_VERSION.
+ROOFER_PINNED = "1.0.0"
+
+
 def check_roofer() -> CheckResult:
     root = repo_root()
-    candidates = [shutil.which("roofer")]
+    candidates: list[str | None] = []
     if root is not None:
         candidates.append(str(root / "tools" / "bin" / "roofer"))
+    candidates.append(shutil.which("roofer"))
     for cand in candidates:
         if cand and Path(cand).is_file():
             code, out = _run([cand, "--version"])
             if code == 0:
-                return CheckResult("roofer", Status.OK, f"{cand}: {out.splitlines()[0]}")
+                first = out.splitlines()[0] if out else ""
+                shown = cand
+                if ROOFER_PINNED not in first.split():
+                    return CheckResult(
+                        "roofer", Status.FAIL, f"{shown}: {first} (pinned {ROOFER_PINNED})"
+                    )
+                return CheckResult("roofer", Status.OK, f"{shown}: {first}")
     status = Status.FAIL if ROOFER_REQUIRED else Status.PENDING
-    return CheckResult("roofer", status, "not installed (expected: installed in M6, plan §6.6)")
+    return CheckResult("roofer", status, "not installed: run scripts/install_roofer.sh")
 
 
 def check_docker() -> CheckResult:

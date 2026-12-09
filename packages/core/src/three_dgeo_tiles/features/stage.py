@@ -189,11 +189,11 @@ def _to_arrow(gdf: gpd.GeoDataFrame, kind: str) -> Any:
     for f in schema:
         col = tbl.column(f.name)
         arrays.append(col.cast(f.type))
-    geo = _geo_metadata(gdf)
+    geo = geo_metadata(gdf)
     return pa.Table.from_arrays(arrays, schema=schema.with_metadata({b"geo": geo}))
 
 
-def _geo_metadata(gdf: gpd.GeoDataFrame) -> bytes:
+def geo_metadata(gdf: gpd.GeoDataFrame) -> bytes:
     """Minimal GeoParquet 1.1 metadata (deterministic; no library versions)."""
     types = sorted(set(gdf.geom_type.dropna()))
     projjson = gdf.crs.to_json_dict()

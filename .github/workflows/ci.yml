@@ -53,6 +53,16 @@ jobs:
       - name: Install pinned Node tools
         run: pixi run node-install
 
+      - name: Cache roofer release
+        id: roofer-cache
+        uses: actions/cache@v6
+        with:
+          path: tools/roofer-v1.0.0
+          key: roofer-${{ hashFiles('scripts/install_roofer.sh') }}
+
+      - name: Install pinned roofer (ADR 0016)
+        run: scripts/install_roofer.sh
+
       - name: Lint (ruff + mypy)
         run: pixi run lint
 

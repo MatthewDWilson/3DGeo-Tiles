@@ -96,29 +96,37 @@ def _build_tree(contents: Mapping[Cell, TileContent]) -> dict[Cell, _Node]:
 
 def _node_json(
     node: _Node, spec: LayerSpec, parent_error: float, grid: Grid
-) -> tuple[dict[str, Any], float]:
-    if node.content is not None:
-        err = node.content.geometric_error
-        if err is None:
-            if node.cell.level not in spec.level_errors:
-                raise ValueError(f"{spec.name}: no geometric error for level {node.cell.level}")
-            err = spec.level_errors[node.cell.level]
-    else:
-        err = parent_error
+) -> list[dict[str, Any]]:
+    """JSON for ``node``'s subtree. A content-less node is replaced by its children
+    (ADR 0016): a viewer that stops refining at an empty node draws nothing there.
+    With buildings (content at L1 and L3 only) the empty L2 node's own screen-space
+    error could fall below the threshold just as its L1 parent's rose above it,
+    leaving a hole in the view."""
+    if node.content is None:
+        return [
+            j
+            for c in sorted(node.children)
+            for j in _node_json(node.children[c], spec, parent_error, grid)
+        ]
+    err = node.content.geometric_error
+    if err is None:
+        if node.cell.level not in spec.level_errors:
+            raise ValueError(f"{spec.name}: no geometric error for level {node.cell.level}")
+        err = spec.level_errors[node.cell.level]
     if err > parent_error:
         raise ValueError(f"{spec.name} {node.cell}: geometricError {err} exceeds parent")
     out: dict[str, Any] = {
         "boundingVolume": {"box": node.subtree_box().to_3dtiles()},
         "geometricError": err,
+        "content": {"uri": node.content.uri},
     }
-    if node.content is not None:
-        out["content"] = {"uri": node.content.uri}
-    if node.children:
-        out["children"] = [
-            _node_json(node.children[c], spec, err, grid)[0] for c in sorted(node.children)
-        ]
+    children = [
+        j for c in sorted(node.children) for j in _node_json(node.children[c], spec, err, grid)
+    ]
+    if children:
+        out["children"] = children
     out["extras"] = {"tile_id": grid.tile_id(node.cell)}
-    return out, err
+    return [out]
 
 
 def layer_tileset(
@@ -142,7 +150,7 @@ def layer_tileset(
         )
         extras["measured_root_error"] = round(measured, 4)
         root_error = ROOT_GEOMETRIC_ERROR
-    children = [_node_json(roots[c], spec, root_error, grid)[0] for c in sorted(roots)]
+    children = [j for c in sorted(roots) for j in _node_json(roots[c], spec, root_error, grid)]
     return {
         "asset": {"version": TILES_VERSION, "extras": {"generator": _generator()}},
         "schema": tileset_schema(),

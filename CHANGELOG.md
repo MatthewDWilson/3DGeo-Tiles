@@ -2,7 +2,23 @@
 
 ## Unreleased
 
-### M5: terrain (2026-12-10)
+### M6: buildings LOD1 + LOD2 with roofer (2026-12-10)
+- roofer 1.0.0 pinned as a sha256-verified release binary (`scripts/install_roofer.sh`, `pixi run install-roofer`). CI installs it, and `doctor` requires it at the pinned version.
+- `buildings` stage:
+  - LOD1 baseline (§6.5);
+  - roofer batches per L2 cell;
+  - CityJSONSeq converter (Newell plane, earcut, semantics);
+  - fallback chain LoD2.2 → LoD1.2 → LOD1;
+  - roof colour from the ortho;
+  - wall base meets the L3 terrain;
+  - QA for the LoD2.2 share, roof vs DSM and base gap.
+- Buildings layer: L1 LoD1.2 blocks and L3 LoD2.2, REPLACE refinement.
+- Product companion layer `metadata/features.parquet` (§5.6).
+- GLB reader exposes feature IDs, vertex colours and the property table.
+- Viewer tests: building picks check LOD and roof height; base close-up screenshots.
+- ADR 0016.
+
+### M5: terrain (2026-12-10, tag `m5-done`)
 - `terrain`: RTIN tiles at L0–L3 from the 1 m DEM: measured geometric error, exact AOI clip, outward skirts on cell edges, ortho texture, one feature per tile. QA against LiDAR ground points, plus an anchor height check.
 - `tiles`: product directory with the root tileset and the terrain layer.
 - `3dgeo-tiles build` now runs prepare, features, terrain and tiles.

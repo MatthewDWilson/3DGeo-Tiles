@@ -1,4 +1,6 @@
-"""terrain and tiles stages on the kaiapoi_small fixture (plan §6.4, §7 M5)."""
+"""terrain and tiles stages on the kaiapoi_small fixture (plan §6.4, §7 M5).
+
+The pipeline now includes buildings (M6), so roofer must be installed."""
 
 from __future__ import annotations
 
@@ -54,12 +56,15 @@ def test_product_layout(built: dict[str, Any]) -> None:
     d = built["res"]["tiles"].dir
     root = json.loads((d / "tileset.json").read_text())
     assert [c["content"]["uri"] for c in root["root"]["children"]] == [
-        "layers/terrain/tileset.json"
+        "layers/buildings/tileset.json",
+        "layers/terrain/tileset.json",
     ]
     for name in ("source_lock.json", "attribution.json", "ATTRIBUTION.md", "manifest.json"):
         assert (d / name).is_file(), name
     manifest = json.loads((d / "manifest.json").read_text())
-    glbs = sorted(k for k in manifest["files"] if k.endswith(".glb"))
+    glbs = sorted(
+        k for k in manifest["files"] if k.startswith("layers/terrain/") and k.endswith(".glb")
+    )
     assert glbs == [f"layers/terrain/tiles/{lv}/{c}.glb" for lv, c in (
         (0, "767_2537"), (1, "1535_5075"), (2, "3070_10150"), (3, "6141_20300"))]  # fmt: skip
     attr = json.loads((d / "attribution.json").read_text())
@@ -170,10 +175,22 @@ def test_terrain_deterministic(built: dict[str, Any], tmp_path: Path) -> None:
     assert again["tiles"].fp == built["res"]["tiles"].fp
     files_a = json.loads((a / "manifest.json").read_text())["files"]
     files_b = json.loads((b / "manifest.json").read_text())["files"]
-    glbs = [k for k in files_a if k.endswith(".glb")]
+    assert sorted(files_a) == sorted(files_b)
+    glbs = [k for k in files_a if k.startswith("layers/terrain/") and k.endswith(".glb")]
     assert glbs and all(files_a[k] == files_b[k] for k in glbs)
     assert _sha(a / "tileset.json") == _sha(b / "tileset.json")
     assert _sha(a / "layers/terrain/tileset.json") == _sha(b / "layers/terrain/tileset.json")
+    # Buildings: roofer 1.0.0 is not bit-reproducible (ADR 0016). Plan §7: identical
+    # feature sets, geometry within 1 mm (heights are stored to the mm, hence 2 mm).
+    import geopandas as gpd
+
+    ca = gpd.read_parquet(a / "metadata" / "features.parquet")
+    cb = gpd.read_parquet(b / "metadata" / "features.parquet")
+    assert ca["feature_id"].tolist() == cb["feature_id"].tolist()
+    for col in ("lod", "height_source", "reconstruction_method", "fallback_reason"):
+        assert ca[col].tolist() == cb[col].tolist(), col
+    for col in ("ground_elev_m", "base_elev_m", "roof_elev_max_m", "height_m"):
+        assert np.allclose(ca[col], cb[col], atol=0.002, rtol=0), col
 
 
 def test_kill_during_terrain_then_resume(tmp_path: Path) -> None:

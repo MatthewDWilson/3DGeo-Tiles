@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from three_dgeo_tiles.aoi import load_aoi
+from three_dgeo_tiles.buildings.stage import BuildingsStage
 from three_dgeo_tiles.config import data_dir
 from three_dgeo_tiles.features.stage import FeaturesStage
 from three_dgeo_tiles.pipeline.runner import (
@@ -21,7 +22,9 @@ from three_dgeo_tiles.tiles.stage import TilesStage
 
 
 def default_pipeline() -> Pipeline:
-    return Pipeline([PrepareStage(), FeaturesStage(), TerrainStage(), TilesStage()])
+    return Pipeline(
+        [PrepareStage(), FeaturesStage(), TerrainStage(), BuildingsStage(), TilesStage()]
+    )
 
 
 def build_context(

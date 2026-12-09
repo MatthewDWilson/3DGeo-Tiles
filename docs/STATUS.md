@@ -1,7 +1,7 @@
 # Status
 
-**Current milestone:** M5 (terrain), started 2026-12-10 after the repository migration. Next checkpoint: R3 after M6.
-**Last updated:** 2026-12-10 (M5 session)
+**Current milestone:** M6 (buildings), started 2026-12-10. Next checkpoint: R3 after M6.
+**Last updated:** 2026-12-10 (M6 session)
 
 ## Milestones
 
@@ -12,8 +12,8 @@
 | M2 Walking skeleton (Cesium) | Done 2026-12-09 (dev issue 5, tag `m2-done`) | R2: approved 2026-12-10 (dev issue 6) |
 | M3 Sources, acquisition, lock, fixtures | Done 2026-12-10 (dev issue 7, tag `m3-done`) | |
 | M4 Prepare + canonical features | Done 2026-12-10 (dev issue 8, tag `m4-done`) | |
-| M5 Terrain | In progress (branch `m05-terrain`) | |
-| M6 Buildings LOD1 + LOD2 | Not started | R3 |
+| M5 Terrain | Done 2026-12-10 (dev PR 9, tag `m5-done`) | |
+| M6 Buildings LOD1 + LOD2 | In progress (branch `m06-buildings`, dev PR 10) | R3 |
 | M7 Transport + water | Not started | |
 | M8 Vegetation | Not started | |
 | M9 Style, companion, QA, POC acceptance | Not started | R4 (sign-off) |
@@ -52,6 +52,48 @@
   - Candidate views show at most one or two boxes, because the synthetic lattice does not follow real places.
 - **Viewpoints:** 8 candidates (2 each residential, commercial, river, park) plus an overview, from Overture `2026-11-18.0` `places`/`base`. See `docs/evidence/m2/viewpoints.md`. **Confirmed at R2** (dev issue 6).
 - **Viewer access:** `serve` was checked inside WSL (200s, MIME, CORS, 206 ranges). **The Windows-side routes could not be verified from this session:** WSL interop fails (`UtilAcceptVsock: accept4 failed 110`, probably because WSL was started by the S4U keep-alive task), and the agent has no Windows SSH credentials. Windows sshd is reachable from WSL on :22. The human is asked to confirm both routes at R2; `viewer/README.md` documents a fallback (`--host 0.0.0.0` plus the WSL IP). **R2 outcome:** the human confirmed `http://localhost:8080` works in a browser on the build machine; the SSH tunnel from another computer did not work, which the human accepted (not pursued).
+
+## M6 results (2026-12-10)
+- **PR:** dev PR 10 (branch `m06-buildings`). Decisions and deviations: ADR 0016. Evidence: `docs/evidence/m6/buildings-views.jpg`.
+- **roofer:** 1.0.0 release binary, sha256 verified, CLI verified (ADR 0016 items 1–3). Spike on 56 fixture buildings: 0.63 s, median 15 ms per building.
+- **Full-AOI build** (`buildings` and `tiles`; earlier stages cached):
+  - **61 s** wall time; peak RSS 0.69 GB.
+  - 4,785 buildings in 27 batches; roofer time summed over batches 195 s; 0 exit hangs.
+  - Product: 141 MB. Buildings: 96 tiles (11 at L1, 85 at L3), 45.8 MB in total, largest GLB 4.9 MB (the per-GLB budget is 8 MB).
+- **Exit criteria:**
+  - **§6.6 QA thresholds:**
+    - **LoD2.2 share for buildings over 30 m²: 96.1%** (threshold 80%).
+    - **Roof vs DSM: median |Δ| 0.047 m** (threshold 0.5 m), P90 0.235 m, from 560,017 DSM cells inside the LoD2.2 footprints.
+    - LiDAR density inside footprints: median 6.2 pts/m² (`rf_pt_density`).
+  - **Overall LOD:**
+    - LoD2.2: 4,407 buildings.
+    - roofer LoD1.2: 1.
+    - Our LOD1: 377. Of these, 338 were skipped by roofer for insufficient points (median area 23.5 m²), 8 were `lod11_fallback`, 31 were `standard` but had no geometry, and 1 failed the area check. Their heights come from class-6 P70 (112) or the DSM (265).
+  - **Base gap:**
+    - **0 buildings over 0.3 m**; the maximum, measured on the written geometry against the L3 terrain, is −0.10 m.
+    - The wall base was lowered to meet the terrain on 416 sloping sites, by up to 0.58 m (ADR 0016 item 8). Before that fix, 10 buildings floated 0.30–0.48 m.
+    - The fixture test reads the gap back from the GLBs alone.
+    - The `base-*` screenshots show the 4 most-lowered buildings, from two directions each: walls meet the ground, with no visible gap.
+  - **Picks:**
+    - All 5 sampled buildings return `height_source=lidar_roofer`, `lod=LoD2.2`, matching the companion. Depth-picked roof heights are within 0.5 m.
+    - Across the AOI, 4,408 of 4,785 buildings (92%) are `lidar_roofer`.
+  - **Validator:** 0 errors, 0 warnings, 2 infos on the full product.
+- **Exit routine:**
+  - `pixi run test-all`: 184 passed.
+  - Viewer tests on the full product: 7 passed.
+  - Viewer tests on the skeleton: 4 passed, 3 skipped (layers or columns it does not have).
+  - Screenshots in `~/3dgeo-data/screens/m6/` (23 files), inspected:
+    - `overview`, `res-*`, `com-*`, `river-*`, `park-*`: LoD2.2 houses with pitched roofs. Roof colours are mostly greys, with some reds, blues and pinks taken from the ortho. Facades are a provisional grey-beige (style comes in M9).
+    - Buildings stand on the textured terrain with no floating or sunken blocks, and line up with their footprints in the ortho.
+    - `crack-*`: magenta only above the horizon.
+- **Found and fixed during the exit routine:**
+  - **Hole in the buildings layer:** at the Kaiapoi Domain viewpoint one L1 buildings tile's subtree vanished, because CesiumJS stopped refining at an empty L2 node. Content-less nodes below a layer root are now collapsed (ADR 0016 item 13).
+  - **roofer exit hang:** roofer once deadlocked on exit after writing its output. The runner now kills it after a 30 s grace period and accepts only complete output (ADR 0016 item 12).
+- **Determinism:**
+  - roofer 1.0.0 is not bit-reproducible (ADR 0016 item 7).
+  - Over two clean full-AOI builds, ground and base heights are identical, 1 of 4,785 buildings changed LOD, and 7 roof heights differ by more than 2 mm (at most 0.14 m).
+  - The fixture test compares buildings within tolerance and terrain byte for byte.
+- **Open question for R3:** 121 footprints with no building in the LiDAR are kept as flat LOD1 blocks under 0.5 m tall (ADR 0016 item 14).
 
 ## M5 results (2026-12-10)
 - **PR:** dev PR 9 (branch `m05-terrain`). Decisions and deviations: ADR 0015. Evidence: `docs/evidence/m5/terrain.md`, `road-alignment.jpg`.
@@ -173,6 +215,7 @@
 - **2026-12-09, Overture STAC:** `https://stac.overturemaps.org/catalog.json` has `latest` (`2026-11-18.0`); the release catalogue has `schema:version` 2.0.0. DuckDB needs `SET geometry_always_xy = true`; geometries are typed `GEOMETRY('OGC:CRS84')`.
 
 - **2026-12-10, GDAL 3.13 COG with `EPSG:2193+7839`:** writes a compound CRS that reads back as EPSG:11460 (`IsCompound`, vertical code 7839). `gdal.NetworkStatsGetAsSerializedJSON` is available (enable with `CPL_VSIL_NETWORK_STATS_ENABLED=YES`).
+- **2026-12-10, roofer 1.0.0 (ADR 0016):** release `v1.0.0` Linux tarball sha256 `85834b28…a1` equals GitHub's asset digest; `bin/roofer` ships without the execute bit. Docker Hub `3dgi/roofer` has no `v1.0.0` tag (only `develop` and `v1.1.0-beta.*`). CLI verified from `--help-all`: `roofer [options] <pointcloud>... <polygons> <outdir>`, `--lod12/--lod13/--lod22`, `--id-attribute`, `--bld-class` 6, `--grnd-class` 2, `-j`. Output: CityJSONSeq 2.0, `Building` + `BuildingPart` with LoD 1.2/2.2 Solids and semantics; attributes prefixed `rf_`. Writes `roofer.log.json` into its working directory. **Not bit-reproducible**, even with `-j 1`: roofs differ by ≤ 1 mm on the fixture, and over the AOI 1 of 4,785 buildings changed LOD.
 - **2026-12-10, PDAL 2.10 `filters.overlay`:** the `where` option accepts `(Classification == 1 || Classification == 6) && HeightAboveGround > 2.0` (resolves plan §6.2 [verify]). `filters.ferry` keeps the original class for before/after histograms. FlatGeobuf works as the overlay datasource.
 
 ## Log
@@ -227,3 +270,5 @@
 - 2026-12-10 — **M4 done** (dev issue 8): stage runner, `prepare`, `features`; full AOI in 3 min 52 s. ADR 0014. Then **paused** at the operator's instruction for a repository migration to a cleaned history: M5 not started, no further pushes until told to resume.
 - 2026-12-10: repository recreated with a cleaned history (private identifiers and emails removed); PR records in docs/history/pull-requests.md; commit hashes and CI run links before this date refer to the old history.
 - 2026-12-10 — Resumed at the operator's instruction; **M5 (terrain) started** on branch `m05-terrain`.
+- 2026-12-10 — **M5 done** (dev PR 9, squash-merged `3b429d6`, tag `m5-done`): terrain at four levels, full AOI in 16 s, LiDAR RMSE 0.060 m. ADR 0015.
+- 2026-12-10 — **M6 (buildings) started** on branch `m06-buildings`: roofer spike and pin (ADR 0016).

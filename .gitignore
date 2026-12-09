@@ -21,6 +21,7 @@ build/
 .pixi/
 node_modules/
 tools/bin/
+tools/roofer-*/
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -38,3 +39,4 @@ playwright-report/
 .DS_Store
 Thumbs.db
 *.swp
+roofer.log.json

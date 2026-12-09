@@ -1,0 +1,135 @@
+# ADR 0016: M6 buildings: roofer pin, verified CLI, fallbacks and deviations
+
+- **Status:** Accepted (2026-12-10, M6)
+- **Plan:** D6, D7, §5.4, §5.6, §6.5, §6.6, §7 M6
+
+## Decisions
+
+1. **roofer 1.0.0 is pinned as a release binary.**
+   - **Release:** `v1.0.0` (2026-04-20), the latest non-beta release on 2026-12-10. Newer releases are betas (`v1.1.0-beta.1`, `v1.1.0-beta.2`).
+   - **Asset:** `roofer-linux-x86_64-v1.0.0.tar.gz`, sha256 `85834b289467b0e583e2b9c59a725c97ef39dc03c0c0a12417a8a0666e1aa0a1`. This equals GitHub's published asset digest and is checked by `scripts/install_roofer.sh` (`pixi run install-roofer`).
+   - **Layout:** the tarball holds `bin/roofer` (a dynamically linked x86-64 ELF) and `share/{gdal,proj}` data. It extracts to `tools/roofer-v1.0.0/`, linked as `tools/bin/roofer`. Both paths are git-ignored, so nothing is redistributed.
+   - **Licence:** GPL-3.0. roofer runs as a separate program via subprocess (plan D2).
+   - **Quirk:** the tarball ships `bin/roofer` **without the execute bit**, so the installer sets mode 0755.
+   - **Docker fallback is not used.** Docker Hub `3dgi/roofer` has tags only for `develop` and `v1.1.0-beta.*`, with no `v1.0.0` tag, so it cannot provide the pinned version. The binary download works in CI: GitHub Actions caches `tools/roofer-v1.0.0`.
+   - **Checks:** `doctor` now requires roofer and fails on any version other than 1.0.0. The buildings stage also refuses any other version.
+
+2. **Verified CLI (`roofer --help-all`, 1.0.0).** This settles the plan's **[verify]** items.
+   - **Usage:** `roofer [options] <pointcloud-path>... <polygon-source> <output-directory>`, matching the plan's sketch.
+   - **We pass:**
+     - `--lod12 --lod22 --no-lod13` (default: LoD2.2 only);
+     - `--id-attribute feature_id`;
+     - `--bld-class 6 --grnd-class 2` (the defaults; stated explicitly);
+     - `-j 1` (see 7);
+     - the batch's LAZ tiles, `footprints.gpkg` and the output directory.
+   - **Other relevant options:**
+     - `--h-terrain-strategy` (default `buffer_tile`: P5 of points in a 4 m buffer);
+     - `--clip-terrain` (default on: clips footprint parts where ground points are found);
+     - `--lod11-fallback-area` (69 000 m²);
+     - `--lod11-fallback-time`;
+     - `--cj-scale` (default 0.001);
+     - `--attribute-rename`;
+     - `--srs`, `--box`, `--filter`.
+   - **No seed option.** No option controls randomness.
+   - **Output:** one `<tile>.city.jsonl` (CityJSONSeq 2.0) per output tile.
+     - Line 1 is the header with `transform`. Its `metadata.referenceDate` is the run date, so the header is never copied anywhere.
+     - Each feature is a `Building` with id = `feature_id`. It carries an LoD 0 footprint `MultiSurface` and one child `BuildingPart` with `Solid`s at LoD 1.2 and 2.2. Each Solid has semantics `GroundSurface`, `WallSurface` and `RoofSurface`.
+   - **roofer writes `roofer.log.json` into its working directory,** even for `--version`. It therefore runs with `cwd` set to the batch directory, and `doctor` uses a temp directory.
+3. **Attribute names (verified from real output; §6.6 step 4.5).**
+   - **All carry the prefix `rf_`:**
+     - status: `success`, `extrusion_mode` (`standard` | `lod11_fallback` | `skip`), `pointcloud_unusable`, `force_lod11`;
+     - roof: `roof_type`, `roof_planes`, `ridgelines`, `is_glass_roof`;
+     - heights: `h_ground`, `h_roof_{min,50p,70p,max,ridge}`, `h_pc_98p`;
+     - point cloud: `pt_density`, `nodata_frac`, `nodata_r`, `pc_select`, `pc_source`, `pc_year`;
+     - quality: `rmse_lod{12,13,22}`, `volume_lod{12,13,22}`, `val3dity_lod{12,13,22}`;
+     - timing: `t_run`.
+   - **Companion layer:** all of these except `rf_t_run` (a timing; see 7) go into the column `reconstruction_params` as JSON.
+4. **Spike timing (§6.6 step 1).**
+   - **Fixture:** 56 fixture buildings at about 8.4 pts/m² median density. With `-j 4` the run took 0.63 s wall time, with `rf_t_run` median 15 ms and max 71 ms.
+     - 52 got LoD2.2.
+     - 4 were skipped with `pointcloud_unusable`.
+   - **Full AOI:** 4 785 buildings in 27 batches took 59–61 s for the stage at 8 workers. roofer time summed over batches was 194 s.
+5. **Batches and inputs.**
+   - **Batches:** one batch per L2 cell (27 in the AOI) holds the buildings owned by its L3 descendants. Ownership follows §5.2: the footprint's `representative_point()` must be inside the AOI. Overture `is_underground` buildings are skipped.
+   - **Inputs:** the batch's LAZ tiles are the reclassified tiles from `prepare` whose bounds overlap the batch extent grown by 20 m. The footprints GeoPackage is in EPSG:2193, so every input shares one CRS.
+6. **The fallback chain (§6.6 step 5), exactly as implemented.**
+   - **Our LOD1 baseline (§6.5)** is used when:
+     - the building is missing from the output;
+     - `rf_success` is false;
+     - `rf_extrusion_mode` is not `standard` (this covers roofer's own `lod11_fallback` and `skip`).
+   - **roofer LoD2.2** is used if it converts and passes the checks:
+     - it has at least one roof surface;
+     - all vertices are finite;
+     - the top is at most 150 m above the base;
+     - nothing reaches more than 5 m below the base.
+   - **Otherwise roofer LoD1.2,** and failing that **our LOD1.**
+   - **Records:** `fallback_reason` holds the first failure; `lod` is `LoD2.2`, `LoD1.2` or `LoD1`; `reconstruction_method` is `roofer 1.0.0 LoD2.2`, `roofer 1.0.0 LoD1.2` or `lod1 extrusion (P70)`. `height_source` is `lidar_roofer` for roofer geometry, else the §6.5 source.
+   - **L1 tiles** carry roofer's LoD1.2 block where there is one, else our LOD1 block.
+   - **Zero-area surfaces are skipped, not fatal.** A collapsed roofer surface adds nothing to the mesh. Before this change, 33 buildings in the AOI lost LoD2.2 to one such surface.
+   - **The converter's own check:** each surface's earcut triangles must reproduce the surface's Newell area within 1%. Otherwise the LoD is rejected (non-planar or self-intersecting rings).
+7. **roofer 1.0.0 is not bit-reproducible, and buildings are compared within tolerance (plan §7 allows this).**
+   - **What varies:**
+     - with `-j 4`, two runs on the same inputs differ;
+     - with `-j 1` they differ too: three runs on the fixture batch gave three different outputs;
+     - vertex order differs for many buildings; for a few, the vertex count differs by 1–7.
+   - **Fixture:** roof heights on a 0.5 m grid differ by at most 1 mm, and volumes by under 0.1%.
+   - **Full AOI (two clean builds):**
+     - ground and base heights are identical;
+     - 1 of 4 785 buildings changed LOD (LoD1 ↔ LoD2.2, on the converter's area check);
+     - 7 roof heights differ by more than 2 mm, at most 0.14 m;
+     - the LoD2.2 share was 96.11% and 96.13%.
+   - **Response:**
+     - **Threads:** roofer runs single-threaded per batch (`-j 1`), with batches in parallel. That does not make it reproducible, but it cannot depend on a runtime setting. Its speed is no worse: 60 s against 130 s for 2 batches × `-j 4`.
+     - **Timings:** `rf_t_run` is not stored.
+     - **Tests:** the fixture determinism test stays byte-exact for terrain, the root and the layer tilesets. For buildings it requires the same feature IDs, LODs, height sources and fallback reasons, and heights within 2 mm (mm-rounded storage plus 1 mm).
+8. **Ground, base and the base-gap QA (deviation from §6.6 step 4.4).**
+   - **Ground:** `ground_elev_m` stays as §6.5 defines it: P10 of DEM cells within the footprint buffered by 1 m, minus 0.1 m.
+   - **The problem:** snapping roofer's floor to that ground alone left 10 AOI buildings on slopes floating 0.30–0.48 m above the terrain along part of their outline.
+   - **The fix:** the wall base (`base_elev_m`, a new companion column) is `min(ground, lowest L3 terrain-mesh height along the outline − 0.1 m)`. The outline is sampled every 1 m. roofer's floor ring is its lowest vertices (within 1 cm), and they move to the base.
+     - 416 buildings were lowered by more than 0.1 m; the largest drop is 0.58 m.
+   - **The QA metric:** base minus L3 terrain, measured on the **geometry written**. It gives 0 buildings over 0.3 m and a maximum of −0.10 m.
+   - **An independent integration test** reads the gap back from the GLBs alone: building floor vertices against the terrain GLB surface.
+   - **Not measured at L1.** L1 blocks are not compared with L1 terrain, because that level is only seen from far away.
+9. **Roof versus DSM QA (§6.6 step 7).**
+   - **Samples:** DSM cell centres inside the footprint shrunk by 0.5 m, LoD2.2 buildings only, compared with the highest roof triangle above each cell.
+   - **Results:** the pooled median |Δ| is 0.047 m (P90 0.235 m, 560 k samples), against the 0.5 m threshold. The per-building median is in the companion as `roof_dsm_median_abs_m`.
+   - **The LoD2.2 share** counts buildings with footprints over 30 m²: 96.1% (3 953 of 4 112), against the 80% threshold.
+   - **Low density did not hurt.** The plan expected the AOI's density of about 5.6 pts/m² might; inside footprints roofer measured a median of 6.2 pts/m² (`rf_pt_density`, AOI).
+10. **Heights, confidence and colour.**
+    - **Confidence:** plan §6.5 fixes only `default` = 0.2. We use:
+      - `lidar_roofer`: 0.9 when the chosen LoD's `rf_rmse` is below 0.5 m, else 0.7;
+      - `lidar_percentile`: 0.8;
+      - `dsm`: 0.6;
+      - `overture`: 0.4.
+    - **Roof colour:** the median sRGB of ortho pixels inside the footprint shrunk by 1 m, ignoring pixels with Rec. 709 luminance below 0.12 (computed on sRGB values). With fewer than 30 pixels it falls back to the provisional style roof colour (`#787674`). 4 773 of 4 785 roofs are observed.
+    - **Facades:** a provisional `#ded6c6` until the style profile (§5.10, M9). All buildings are `synthetic_appearance = 1`, because facades are inferred.
+    - **GLBs:** flat-shaded, with per-triangle vertices carrying vertex colours (`COLOR_0`) and normals. Material: roughness 0.85, not double-sided.
+11. **The companion layer starts here (§5.6).**
+    - **How it is built:** each layer stage writes `_companion.parquet`. The `tiles` stage merges them, sorted by `feature_id`, into `metadata/features.parquet`. That file is GeoParquet 1.1, EPSG:2193, with deterministic metadata.
+    - **Columns:** every property-table column and the §5.6 columns. Added are `base_elev_m`, `roof_elev_at_point_m` (the roof height at the representative point, used by the viewer pick test), `roof_colour`, `roof_colour_observed`, `roof_dsm_median_abs_m`, `base_gap_max_m` and `area_m2`.
+    - **Not yet included:** terrain features, `style_seed` and `style_choices`, which come in M9.
+    - **The viewer's pick test now checks the LOD.** Each pick's `lod` must equal the companion's, and most picks must be `lidar_roofer` LoD2.2. The anchor-height pick hides buildings first, because a building stands on the anchor.
+
+12. **roofer sometimes deadlocks on exit after writing everything.**
+    - **Observed once** in about 100 single-threaded runs, during the test suite with 12 parallel pytest workers. roofer had written a complete CityJSONSeq file and then sat for 10 minutes with 5 threads in `futex` waits at 0% CPU.
+    - **The runner now streams roofer's output.** After roofer logs `Finished serialization: wrote N buildings`, it gets 30 s to exit. After that it is killed, and the output is accepted only if the file holds exactly N features; otherwise the batch fails.
+    - **Records:** the batch result has `hung_at_exit`, and `buildings_qa.json` counts them under `roofer.hung_at_exit`.
+    - **Hard limit:** a batch that runs past 300 s + 2 s per building fails with an error.
+
+13. **Layer tilesets have no content-less nodes below the root (deviation from §5.3's explicit quadtree).**
+    - **Found in the viewer:** the buildings layer has content at L1 and L3 only. At the Kaiapoi Domain viewpoint, tile `1/1535_5075` reached screen-space error 16.01, just past the threshold of 16, so CesiumJS refined it. Its empty L2 children also had geometric error 4.0 but box centres farther from the camera, so their screen-space error fell below 16. CesiumJS stopped at those empty nodes, and every building in that tile vanished.
+    - **The same failure as M5,** where an empty layer root stopped refinement (ADR 0015 item 3).
+    - **The fix:** the tileset builder now replaces every content-less node below the layer root by its children. So an L1 tile's children are its L3 tiles, and in a layer with content at one level only, those tiles hang directly from the root.
+    - **Unchanged:** bounding volumes still nest, `extras.tile_id` stays on every content tile, and terrain (content at every level) is byte-identical. The unit test asserts that no empty node exists below the root.
+14. **Footprints with no building get flat LOD1 blocks (open question for R3).**
+    - **What happens:** 121 buildings in the AOI end up under 0.5 m tall. All are LOD1 with heights from the DSM: roofer skipped them and they have fewer than 10 class-6 points. They look like Overture footprints with nothing standing on them in the 2020–2025 LiDAR, for example demolished houses near the Kaiapoi Domain. They render as flat grey patches.
+    - **Not addressed yet:** the plan gives no rule. Options are to drop them, mark them `not observed`, or keep them as they are. The question goes to the human at R3; nothing is changed until then.
+
+## Consequences
+
+- **Rebuilding buildings can change a few buildings slightly** (decision 7). Plan §7 M10's determinism check must use the tolerance comparison for buildings.
+- **Fallbacks in the AOI:**
+  - 338 buildings were skipped by roofer for insufficient points (`pointcloud_unusable`), mostly sheds (median 23.5 m²);
+  - 8 were `lod11_fallback`;
+  - 31 were standard but had no geometry.
+  - All of these use our LOD1, with heights from class-6 P70 (112) or the DSM (265).

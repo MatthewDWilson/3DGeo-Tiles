@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import numpy.typing as npt
@@ -19,6 +20,8 @@ class GlbPrimitive:
     indices: npt.NDArray[np.int64]  # (k, 3)
     texcoords: npt.NDArray[np.float32] | None
     image: bytes | None
+    feature_ids: npt.NDArray[np.int64] | None = None  # per vertex
+    colors: npt.NDArray[np.uint8] | None = None  # per vertex RGBA
 
 
 def _accessor(g: GLTF2, blob: bytes, index: int) -> npt.NDArray[np.generic]:
@@ -49,5 +52,39 @@ def read_glb(path: Path) -> list[GlbPrimitive]:
             uv = None
             if prim.attributes.TEXCOORD_0 is not None:
                 uv = _accessor(g, blob, prim.attributes.TEXCOORD_0).astype(np.float32)
-            out.append(GlbPrimitive(pos, idx, uv, image))
+            fid = getattr(prim.attributes, "_FEATURE_ID_0", None)
+            fids = None if fid is None else _accessor(g, blob, fid).astype(np.int64)
+            col = None
+            if prim.attributes.COLOR_0 is not None:
+                col = _accessor(g, blob, prim.attributes.COLOR_0).astype(np.uint8)
+            out.append(GlbPrimitive(pos, idx, uv, image, fids, col))
+    return out
+
+
+def read_property_table(path: Path) -> dict[str, list[Any]]:
+    """Columns of the GLB's first EXT_structural_metadata property table (STRING,
+    FLOAT32, UINT32 and UINT8 properties)."""
+    g = GLTF2.load_binary(str(path))
+    blob = g.binary_blob()
+    ext = (g.extensions or {}).get("EXT_structural_metadata")
+    if not ext or not ext.get("propertyTables"):
+        return {}
+    props = ext["schema"]["classes"]
+    table = ext["propertyTables"][0]
+    cls = props[table["class"]]["properties"]
+
+    def view(i: int) -> bytes:
+        v = g.bufferViews[i]
+        return bytes(blob[(v.byteOffset or 0) : (v.byteOffset or 0) + v.byteLength])
+
+    out: dict[str, list[Any]] = {}
+    for name, p in table["properties"].items():
+        ptype = cls[name].get("componentType") or cls[name]["type"]
+        if ptype == "STRING":
+            offs = np.frombuffer(view(p["stringOffsets"]), "<u4")
+            vals = view(p["values"])
+            out[name] = [vals[offs[i] : offs[i + 1]].decode() for i in range(len(offs) - 1)]
+        else:
+            dtype = {"FLOAT32": "<f4", "UINT32": "<u4", "UINT8": "u1"}[ptype]
+            out[name] = np.frombuffer(view(p["values"]), dtype)[: table["count"]].tolist()
     return out

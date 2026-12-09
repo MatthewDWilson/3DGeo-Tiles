@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import pytest
 from typer.testing import CliRunner
@@ -43,12 +44,29 @@ def test_ver_parse() -> None:
     assert doctor._ver("") == ()
 
 
-def test_roofer_pending_until_m6(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_roofer_required_from_m6(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(doctor.shutil, "which", lambda _name: None)
     monkeypatch.setattr(doctor, "repo_root", lambda: None)
-    assert doctor.check_roofer().status is doctor.Status.PENDING
-    monkeypatch.setattr(doctor, "ROOFER_REQUIRED", True)
     assert doctor.check_roofer().status is doctor.Status.FAIL
+    monkeypatch.setattr(doctor, "ROOFER_REQUIRED", False)
+    assert doctor.check_roofer().status is doctor.Status.PENDING
+
+
+def test_roofer_version_must_match_pin(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    fake = tmp_path / "roofer"
+    fake.write_text("")
+    monkeypatch.setattr(doctor, "repo_root", lambda: None)
+    monkeypatch.setattr(doctor.shutil, "which", lambda _name: str(fake))
+    monkeypatch.setattr(doctor, "_run", lambda _cmd: (0, "roofer 1.1.0-beta.2 (abc)\n"))
+    assert doctor.check_roofer().status is doctor.Status.FAIL
+    monkeypatch.setattr(doctor, "_run", lambda _cmd: (0, "roofer 1.0.0 (bb2a85a)\n"))
+    assert doctor.check_roofer().status is doctor.Status.OK
+
+
+def test_roofer_pin_matches_stage() -> None:
+    from three_dgeo_tiles.buildings.roofer import ROOFER_VERSION
+
+    assert doctor.ROOFER_PINNED == ROOFER_VERSION
 
 
 def test_pending_does_not_fail() -> None:

@@ -119,9 +119,12 @@ def test_layer_tileset_structure(grid: Grid, anchor: Anchor) -> None:
     for n in nodes:  # child errors never exceed the parent's
         for c in n.get("children", []):
             assert c["geometricError"] <= n["geometricError"]
-    # every non-root node is an ancestor of content: L0..L3 chains only
-    for n in nodes[1:]:
-        assert "content" in n or n.get("children")
+    # Below the layer root every node has content: empty L0 and L2 nodes are collapsed,
+    # because a viewer stops refining at an empty node and draws nothing (ADR 0016).
+    assert all("content" in n for n in nodes[1:])
+    for l1 in root["children"]:
+        assert l1["content"]["uri"].startswith("tiles/1/")
+        assert [c["content"]["uri"][:8] for c in l1["children"]] == ["tiles/3/"]
 
 
 def test_layer_tileset_rejects_unknown_level(grid: Grid, anchor: Anchor) -> None:

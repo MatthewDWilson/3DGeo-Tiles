@@ -45,15 +45,29 @@ def _roof_targets(product: Path) -> list[dict[str, Any]]:
     _needs_layer(product, "buildings")
     gdf = gpd.read_parquet(product / "metadata" / "features.parquet")
     gdf = gdf[gdf["feature_type"] == "building"].sort_values("feature_id")
+    # LoD2.2 roofs slope: aim at the representative point, whose roof height is
+    # recorded (M6); the skeleton's flat boxes only record the maximum.
+    at_point = "roof_elev_at_point_m" in gdf.columns
+    if at_point:
+        gdf = gdf[gdf["roof_elev_at_point_m"].notna()]
     idx = np.linspace(0, len(gdf) - 1, N_PICKS).round().astype(int)
     vt = vertical_transformer()
     to_geo = Transformer.from_crs(NZTM, "EPSG:4326", always_xy=True)
     out = []
     for _, row in gdf.iloc[idx].iterrows():
-        c = row.geometry.centroid
-        _, _, h = vt.transform(c.x, c.y, row["roof_elev_max_m"])
+        c = row.geometry.representative_point() if at_point else row.geometry.centroid
+        roof = row["roof_elev_at_point_m"] if at_point else row["roof_elev_max_m"]
+        _, _, h = vt.transform(c.x, c.y, roof)
         lon, lat = to_geo.transform(c.x, c.y)
-        out.append({"feature_id": row["feature_id"], "lon": lon, "lat": lat, "h": h})
+        out.append(
+            {
+                "feature_id": row["feature_id"],
+                "lon": lon,
+                "lat": lat,
+                "h": h,
+                "lod": row.get("lod"),
+            }
+        )
     return out
 
 
@@ -83,13 +97,22 @@ def test_terrain_height_at_anchor(viewer: ViewerPage, product: Path) -> None:
     expected = check["geoid_N_m"] + check["dem_H_m"]
     assert 11.9 <= check["geoid_N_m"] <= 12.5
     lon, lat = anchor["lon"], anchor["lat"]
-    viewer.page.evaluate(
-        "([lon, lat, h]) => window.__test.lookAt(lon, lat, h, 120, -70)", [lon, lat, expected]
-    )
-    assert viewer.wait_tiles()
-    r = viewer.page.evaluate(
-        "([lon, lat, h]) => window.__test.pick(lon, lat, h)", [lon, lat, expected]
-    )
+    toggle = "#layers input[data-layer='buildings']"
+    hide = "buildings" in _layers(product)  # a building may stand on the anchor (M6)
+    if hide:
+        viewer.page.click(toggle)
+    try:
+        viewer.page.evaluate(
+            "([lon, lat, h]) => window.__test.lookAt(lon, lat, h, 120, -70)",
+            [lon, lat, expected],
+        )
+        assert viewer.wait_tiles()
+        r = viewer.page.evaluate(
+            "([lon, lat, h]) => window.__test.pick(lon, lat, h)", [lon, lat, expected]
+        )
+    finally:
+        if hide:
+            viewer.page.click(toggle)  # the page is shared by the module's tests
     assert r["properties"]["feature_id"].startswith("terrain:nztm-q/"), r
     assert r["properties"]["feature_type"] == "terrain"
     assert r["pickedHeight"] is not None
@@ -162,6 +185,18 @@ def test_pick_by_projection(viewer: ViewerPage, product: Path) -> None:
         assert r["properties"]["feature_type"] == "building"
         if r["pickedHeight"] is not None:
             assert abs(r["pickedHeight"] - t["h"]) < HEIGHT_TOL_M, (t, r)
+    if (product / "layers" / "buildings" / "buildings_qa.json").exists():
+        # A reconstructed product (M6 exit): the picked LOD is the companion's, and
+        # most picks are roofer LoD2.2.
+        for t, r in results:
+            assert r["properties"].get("lod") == t["lod"], (t, r["properties"])
+            assert r["properties"].get("name") != "nan", r["properties"]
+        lod22 = [
+            r["properties"].get("lod") == "LoD2.2"
+            and r["properties"].get("height_source") == "lidar_roofer"
+            for _, r in results
+        ]
+        assert sum(lod22) > len(lod22) / 2, [r["properties"] for _, r in results]
     assert viewer.console_errors == []
 
 
@@ -192,14 +227,14 @@ def test_screenshots(viewer: ViewerPage, screenshot_dir: Path) -> None:
         taken.append(vp["id"])
     # Context views: the boxes are too small to see, so mark the AOI anchor.
     viewer.page.evaluate(
-        """() => window.__test.viewer.entities.add({
+        """() => { window.__test.viewer.entities.add({
             position: Cesium.Cartesian3.fromDegrees(172.65259, -43.38257, 20),
             point: {pixelSize: 10, color: Cesium.Color.RED,
                     outlineColor: Cesium.Color.WHITE, outlineWidth: 2},
             label: {text: 'Kaiapoi AOI', font: '16px sans-serif', pixelOffset:
                     new Cesium.Cartesian2(0, -22), fillColor: Cesium.Color.WHITE,
                     outlineColor: Cesium.Color.BLACK, outlineWidth: 3,
-                    style: Cesium.LabelStyle.FILL_AND_OUTLINE}})"""
+                    style: Cesium.LabelStyle.FILL_AND_OUTLINE}}); }"""
     )
     for vp in CONTEXT_VIEWS:
         viewer.page.evaluate("(vp) => window.__test.setView(vp)", {**vp, "heading": 0})
@@ -228,5 +263,45 @@ def test_layer_toggle_hides_features(viewer: ViewerPage, product: Path, layer: s
     shown = viewer.page.evaluate(
         "([lon, lat, h]) => window.__test.pick(lon, lat, h)", [t["lon"], t["lat"], t["h"]]
     )
-    assert hidden["properties"] is None
+    # Hidden buildings: the pick goes through to the terrain (or nothing).
+    assert (hidden["properties"] or {}).get("feature_type") != "building", hidden
     assert shown["properties"]["feature_id"] == t["feature_id"]
+
+
+N_BASE_CLOSEUPS = 4
+
+
+def test_building_base_closeups(viewer: ViewerPage, product: Path, screenshot_dir: Path) -> None:
+    """M6 exit: buildings sit on the terrain. Screenshots of the buildings on the
+    steepest sites (where the wall base was lowered furthest to meet the terrain), seen
+    from low, oblique angles; reviewed by eye, with the base-gap QA metric alongside."""
+    _needs_layer(product, "buildings")
+    gdf = gpd.read_parquet(product / "metadata" / "features.parquet")
+    if "base_elev_m" not in gdf.columns:
+        pytest.skip("product has no reconstructed buildings (base_elev_m)")
+    gdf = gdf.assign(drop=gdf["ground_elev_m"] - gdf["base_elev_m"])
+    gdf = gdf.sort_values(["drop", "feature_id"], ascending=[False, True]).head(N_BASE_CLOSEUPS)
+    vt = vertical_transformer()
+    to_geo = Transformer.from_crs(NZTM, "EPSG:4326", always_xy=True)
+    for k, (_, row) in enumerate(gdf.iterrows()):
+        c = row.geometry.representative_point()
+        _, _, h = vt.transform(c.x, c.y, row["base_elev_m"])
+        lon, lat = to_geo.transform(c.x, c.y)
+        size = max(20.0, 2.5 * float(np.sqrt(row.geometry.area)))
+        for heading in (0, 180):
+            viewer.page.evaluate(
+                """([lon, lat, h, range, heading]) => {
+                    const t = Cesium.Cartesian3.fromDegrees(lon, lat, h);
+                    const cam = window.__test.viewer.camera;
+                    cam.lookAt(t, new Cesium.HeadingPitchRange(
+                        Cesium.Math.toRadians(heading), Cesium.Math.toRadians(-12), range));
+                    cam.lookAtTransform(Cesium.Matrix4.IDENTITY);
+                    window.__test.tilesLoaded = false;
+                }""",
+                [lon, lat, h, size, heading],
+            )
+            assert viewer.wait_tiles()
+            viewer.page.wait_for_timeout(300)
+            png = viewer.page.screenshot(path=str(screenshot_dir / f"base-{k}-{heading}.png"))
+            assert not _is_blank(png)
+    assert viewer.console_errors == []
