@@ -1,6 +1,6 @@
 # Status
 
-**Current milestone:** R1 review checkpoint (M0 + M1 complete 2026-12-09). Waiting for human approval before M2.
+**Current milestone:** M1 complete; **R1 approved 2026-12-09** (dev issue 3). M2 (walking skeleton) is next.
 **Last updated:** 2026-12-09 (M1 implementation session)
 
 ## Milestones
@@ -8,7 +8,7 @@
 | Milestone | State | Review checkpoint |
 |---|---|---|
 | M0 Machine bootstrap | Done 2026-12-09 | R1 (with M1) |
-| M1 Scaffold, environment, CI | Done 2026-12-09 (dev issue 2, tag `m1-done`) | R1: awaiting approval (dev issue 3) |
+| M1 Scaffold, environment, CI | Done 2026-12-09 (dev issue 2, tag `m1-done`) | R1: approved 2026-12-09 (dev issue 3) |
 | M2 Walking skeleton (Cesium) | Not started | R2 |
 | M3 Sources, acquisition, lock, fixtures | Not started | |
 | M4 Prepare + canonical features | Not started | |
@@ -53,7 +53,7 @@
 - **2026-12-09, validator exit code:** 0.6.1 **exits 0 even with errors** (a broken tileset gave `numErrors: 3`, exit 0). Always use `3dgeo-tiles validate` / `run_validator`, which read the report (ADR 0008).
 - **2026-12-09, geoid:** without the grid PROJ 9.9.0 silently uses a ballpark vertical transform (h − H = 0). `projsync --file nz_linz_nzgeoid2016.tif --target-dir ~/3dgeo-data/proj` fetched it (5,232,082 bytes, sha256 `b986261d778e30b52b7d9ae24280c704c280c13bb02e51f3dca65fa862d1f027`); then `vgridshift` gives 12.168 m. PROJ 9.9.0 knows the compound CRS as EPSG:11460 (ADR 0009).
 - **2026-12-09, `prefix-dev/setup-pixi` v0.11.3:** inputs `pixi-version`, `locked`, `cache`, `cache-write` confirmed from its `action.yml`. `actions/checkout@v7` and `actions/cache@v6` tags exist.
-- **2026-12-09, gh 2.45 (Ubuntu package):** `gh pr edit` and `gh pr checks` fail (Projects-classic GraphQL deprecation; the PAT lacks the checks scope). Workaround: `gh api -X PATCH repos/…/pulls/N -F body=@file` and `gh run list/view`.
+- **2026-12-09, gh 2.45 (Ubuntu package):** `gh pr edit` and `gh pr checks` failed (Projects-classic GraphQL deprecation; the PAT lacked the checks scope). Resolved: gh 2.106.1 from GitHub's apt repository, now acting as `MatthewDWilson-agent`.
 - **2026-12-09, hosted runner:** ubuntu-latest's root disk is about 84% used by the image, so CI runs `doctor --skip disk`.
 
 ## Log
@@ -93,3 +93,11 @@
     - PROJ: the `cdn.proj.org` geoid grid returns 200 at 5.2 MB.
   - Claude Code 2.1.339: `claude auth status` shows loggedIn true (claude.ai).
 - 2026-12-09 — **M1 done.** Branch `m01-scaffold`, dev issue 2 (squash-merged, `912d25f`, tag `m1-done`). Delivered: pixi environment and lock; core package `three_dgeo_tiles` with `crs` (geoid guard), `doctor`, `validator`, `secrets`, `logging` and a Typer CLI skeleton; pinned Node tools; GitHub Actions CI with a cached geoid grid; Dependabot for Actions; ADRs 0001–0010; CLAUDE.md reconciled with plan §8. M1 GitHub milestone closed; R1 review-checkpoint dev issue 3 opened. **Not starting M2 until R1 is approved.**
+- 2026-12-09 — **R1 decisions (dev issue 3, MatthewDWilson):**
+  1. CLI loading `.env`: accepted.
+  2. CI fetching the geoid grid on a cold cache: accepted.
+  3. Grid checksum: a **warning, not a failure**. `doctor` now reports `WARN` if the grid's sha256 differs from `crs.GEOID_GRID_SHA256`; the h − H check still gates.
+  4. gh upgraded to 2.106.1 (setup session). The agent now acts as `MatthewDWilson-agent`.
+  5. CI required before merging to `main`: **branch protection and rulesets are unavailable** (private repository on GitHub Free; GitHub refuses them), so this is **enforced by rule** (CLAUDE.md): never merge a PR unless its latest CI run is green. No protection is configured.
+
+  **R1 approved** by MatthewDWilson.

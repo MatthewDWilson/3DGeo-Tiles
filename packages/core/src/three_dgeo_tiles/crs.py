@@ -32,6 +32,9 @@ ECEF = "EPSG:4978"
 CRS84 = "OGC:CRS84"
 
 GEOID_GRID = "nz_linz_nzgeoid2016.tif"
+#: sha256 of the grid fetched on 2026-12-09 (5,232,082 bytes). A mismatch is only a
+#: warning (R1 decision): PROJ-data may republish the grid; the separation check gates.
+GEOID_GRID_SHA256 = "b986261d778e30b52b7d9ae24280c704c280c13bb02e51f3dca65fa862d1f027"
 #: Expected NZVD2016 -> ellipsoid separation in the Kaiapoi AOI (plan C2, §5.1).
 GEOID_SEPARATION_RANGE = (11.9, 12.5)
 #: A point near the centre of the POC AOI (NZTM metres), used when no anchor is given.

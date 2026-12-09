@@ -9,6 +9,7 @@ M6): it is reported but does not fail the run until that milestone flips its
 from __future__ import annotations
 
 import enum
+import hashlib
 import importlib.metadata as md
 import json
 import shutil
@@ -130,11 +131,19 @@ def check_geoid() -> CheckResult:
         sep = crs.assert_geoid_available()
     except crs.GeoidGridError as exc:
         return CheckResult("geoid", Status.FAIL, str(exc))
-    return CheckResult(
-        "geoid",
-        Status.OK,
-        f"{crs.GEOID_GRID} in {proj_grid_dir()}; h-H at AOI centre = {sep:.3f} m",
-    )
+    detail = f"{crs.GEOID_GRID} in {proj_grid_dir()}; h-H at AOI centre = {sep:.3f} m"
+    grid = proj_grid_dir() / crs.GEOID_GRID
+    if grid.is_file():
+        digest = hashlib.sha256(grid.read_bytes()).hexdigest()
+        if digest != crs.GEOID_GRID_SHA256:
+            # Warning only (R1, issue #3): the separation check above is the safeguard.
+            return CheckResult(
+                "geoid",
+                Status.WARN,
+                f"{detail}; sha256 {digest[:12]}… differs from recorded "
+                f"{crs.GEOID_GRID_SHA256[:12]}… (grid republished?)",
+            )
+    return CheckResult("geoid", Status.OK, detail)
 
 
 def check_node() -> CheckResult:

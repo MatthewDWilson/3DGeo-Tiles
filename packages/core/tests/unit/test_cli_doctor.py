@@ -111,3 +111,14 @@ def test_doctor_json(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_doctor_rejects_unknown_skip() -> None:
     result = runner.invoke(app, ["doctor", "--skip", "nonsense"])
     assert result.exit_code == 2
+
+
+def test_geoid_checksum_mismatch_is_warning_only(monkeypatch: pytest.MonkeyPatch) -> None:
+    from three_dgeo_tiles import crs
+
+    assert doctor.check_geoid().status is doctor.Status.OK
+    monkeypatch.setattr(crs, "GEOID_GRID_SHA256", "0" * 64)
+    result = doctor.check_geoid()
+    assert result.status is doctor.Status.WARN
+    assert "differs from recorded" in result.detail
+    assert not doctor.failed([result])
