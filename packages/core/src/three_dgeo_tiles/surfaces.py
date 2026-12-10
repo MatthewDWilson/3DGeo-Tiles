@@ -271,12 +271,14 @@ def surface_height_at(
 
 @dataclass(frozen=True)
 class FeatureMesh:
-    """One feature's piece in one tile: NZTM ``xyz`` and CCW ``tris``, with a colour."""
+    """One feature's piece in one tile: NZTM ``xyz`` and CCW ``tris``, with a colour
+    (or, if ``vertex_rgba`` is given, one colour per vertex)."""
 
     row: Mapping[str, Any]
     xyz: FloatArray
     tris: IndexArray
     rgba: tuple[int, int, int, int]
+    vertex_rgba: npt.NDArray[np.uint8] | None = None
 
 
 def _vertex_normals(p: FloatArray, tris: IndexArray) -> FloatArray:
@@ -323,7 +325,11 @@ def surface_glb(
                 if level_normals
                 else _vertex_normals(enu, it.tris)
             )
-            col.append(np.tile(np.asarray(it.rgba, dtype=np.uint8), (len(enu), 1)))
+            col.append(
+                it.vertex_rgba.astype(np.uint8)
+                if it.vertex_rgba is not None
+                else np.tile(np.asarray(it.rgba, dtype=np.uint8), (len(enu), 1))
+            )
             ids.append(np.full(len(enu), i, dtype=np.int64))
             idx.append(it.tris + offset)
             offset += len(enu)

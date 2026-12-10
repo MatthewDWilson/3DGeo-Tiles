@@ -1,0 +1,465 @@
+"""The ``vegetation`` stage (plan §6.8): trees and canopy patches at L3.
+
+1. Vegetation points (classes 3-5) are extracted per LAZ tile (resumable steps).
+2. Per L2 cell, with a margin for context (resumable steps): height above ground from
+   the DEM, a 0.5 m CHM (max per cell), Gaussian smoothing (sigma 1 cell), tree tops
+   with a height-dependent window, watershed crowns where the CHM is above 2 m.
+   Crowns of at least 4 m² are trees; other vegetation regions of at least 10 m² are
+   canopy patches. A tree belongs to the L3 cell containing its trunk, and is kept
+   only if the trunk lies in the AOI (§5.2). Patches are clipped to the AOI and cut
+   along L3 cells.
+3. Each tree gets a code-generated archetype and colours chosen with the §5.10
+   deterministic seed, is placed on the rendered terrain, and becomes one feature
+   (``_FEATURE_ID_0``) in its L3 tile's merged mesh.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from collections.abc import Mapping
+from pathlib import Path
+from typing import Any
+
+import geopandas as gpd
+import numpy as np
+import numpy.typing as npt
+import pdal
+import pyarrow as pa
+import pyarrow.parquet as pq
+import shapely
+from shapely.geometry.base import BaseGeometry
+
+from three_dgeo_tiles.buildings.roofer import laz_bounds
+from three_dgeo_tiles.crs import vertical_transformer
+from three_dgeo_tiles.features.stage import geo_metadata
+from three_dgeo_tiles.gltf.writer import MaterialSpec
+from three_dgeo_tiles.logging import get_logger
+from three_dgeo_tiles.pipeline.runner import BuildContext, StageError, StageResult, Workspace
+from three_dgeo_tiles.surfaces import (
+    DemSampler,
+    FeatureMesh,
+    TerrainSampler,
+    hex_rgba,
+    interior_samples,
+    polygonal,
+    split_by_cells,
+    surface_glb,
+)
+from three_dgeo_tiles.terrain.stage import anchor_for
+from three_dgeo_tiles.tiles.bounds import Box
+from three_dgeo_tiles.tiles.grid import Cell
+from three_dgeo_tiles.tiles.tileset import (
+    LAYERS,
+    TileContent,
+    content_uri,
+    layer_tileset,
+    write_json,
+)
+from three_dgeo_tiles.transport.stage import terrain_meshes
+from three_dgeo_tiles.vegetation import archetypes as arch
+from three_dgeo_tiles.vegetation.chm import (
+    build_chm,
+    canopy_patches,
+    crowns,
+    smooth,
+    tree_tops,
+)
+
+log = get_logger(__name__)
+FloatArray = npt.NDArray[np.float64]
+
+BATCH_LEVEL = 2
+CONFIDENCE = 0.8  # LiDAR-derived height (§6.5 lidar_percentile)
+
+PROPERTY_KEYS = (
+    "feature_id",
+    "feature_type",
+    "class",
+    "source_provider",
+    "source_record_id",
+    "height_m",
+    "height_confidence",
+    "height_source",
+    "lod",
+    "reconstruction_method",
+    "synthetic_appearance",
+)
+
+
+def style_seed(feature_id: str, style: Mapping[str, Any]) -> int:
+    """Plan §5.10: ``int(sha256(f"{id}|{profile}@{version}|{global_seed}")[:16], 16)``."""
+    key = f"{feature_id}|{style['profile']}@{style['version']}|{style['global_seed']}"
+    return int(hashlib.sha256(key.encode()).hexdigest()[:16], 16)
+
+
+def style_rng(feature_id: str, style: Mapping[str, Any]) -> np.random.Generator:
+    """Plan §5.10: the per-feature generator."""
+    return np.random.Generator(np.random.PCG64(style_seed(feature_id, style)))
+
+
+def tree_id(lidar_source: str, x: float, y: float) -> str:
+    """§5.5: ``tree:<lidar source id>:<E>_<N>`` with E and N rounded to 0.5 m."""
+    return f"tree:{lidar_source}:{round(x * 2) / 2:.1f}_{round(y * 2) / 2:.1f}"
+
+
+def vegetation_points(job: dict[str, Any]) -> dict[str, Any]:
+    """Vegetation-class points of one LAZ tile within ``bounds`` (worker), as .npy."""
+    x0, y0, x1, y1 = job["bounds"]
+    lo, hi = min(job["classes"]), max(job["classes"])
+    pipe = pdal.Pipeline(
+        json.dumps(
+            [
+                {"type": "readers.las", "filename": job["laz"]},
+                {"type": "filters.range", "limits": f"Classification[{lo}:{hi}]"},
+                {"type": "filters.crop", "bounds": f"([{x0},{x1}],[{y0},{y1}])"},
+            ]
+        )
+    )
+    n = pipe.execute()
+    a = pipe.arrays[0] if n else None
+    if a is not None and len(a):
+        keep = np.isin(a["Classification"], job["classes"])
+        xyz = np.column_stack([a["X"], a["Y"], a["Z"]])[keep].astype(np.float64)
+    else:
+        xyz = np.zeros((0, 3))
+    out = Path(job["out"])
+    out.parent.mkdir(parents=True, exist_ok=True)
+    np.save(out, xyz)
+    return {"points": len(xyz)}
+
+
+def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
+    """One L2 cell (worker): CHM, trees and patches owned by the cell."""
+    cx0, cy0, cx1, cy1 = job["cell"]
+    m = float(job["margin_m"])
+    res = float(job["res"])
+    wx0, wy0, wx1, wy1 = cx0 - m, cy0 - m, cx1 + m, cy1 + m
+    parts = []
+    for path, (bx0, by0, bx1, by1) in job["points"]:
+        if bx1 < wx0 or bx0 > wx1 or by1 < wy0 or by0 > wy1:
+            continue
+        p = np.load(path)
+        sel = (p[:, 0] >= wx0) & (p[:, 0] < wx1) & (p[:, 1] >= wy0) & (p[:, 1] < wy1)
+        parts.append(p[sel])
+    pts = np.concatenate(parts) if parts else np.zeros((0, 3))
+    dem = DemSampler(job["dem"], (wx0, wy0, wx1, wy1))
+    hag = pts.copy()
+    if len(pts):
+        hag[:, 2] = pts[:, 2] - dem(pts[:, 0], pts[:, 1])
+    width = round((wx1 - wx0) / res)
+    height = round((wy1 - wy0) / res)
+    raw = build_chm(hag, wx0, wy1, width, height, res)
+    sm = smooth(raw)
+    tops = tree_tops(sm)
+    trees, labels = crowns(raw, sm, tops)
+
+    aoi = shapely.from_wkb(bytes.fromhex(job["aoi"]))
+    core = shapely.box(cx0, cy0, cx1, cy1)
+    shapely.prepare(aoi)
+    terrain = TerrainSampler(job["terrain_meshes"], job["leaf_size"])
+    sink = float(job["trunk_sink_m"])
+    out_trees = []
+    tree_labels = np.zeros(len(tops) + 1, dtype=bool)
+    label_of = {(int(r), int(c)): k + 1 for k, (r, c) in enumerate(tops)}
+    for t in trees:
+        tree_labels[label_of[(t.row, t.col)]] = True
+        if not (cx0 <= t.x < cx1 and cy0 <= t.y < cy1) or not shapely.contains_xy(aoi, t.x, t.y):
+            continue
+        ground = float(dem(np.array([t.x]), np.array([t.y]))[0])
+        terr = float(terrain(np.array([t.x]), np.array([t.y]))[0])
+        base = (min(ground, terr) if np.isfinite(terr) else ground) - sink
+        out_trees.append(
+            {
+                "x": t.x,
+                "y": t.y,
+                "height": round(t.height, 3),
+                "crown_area": round(t.crown_area, 3),
+                "crown_radius": round(t.crown_radius, 3),
+                "ground": round(ground, 3),
+                "base": round(base, 3),
+                "top": round(ground + t.height, 3),
+            }
+        )
+    in_tree = tree_labels[labels]
+    patches = []
+    region = polygonal(shapely.intersection(core, aoi))
+    for p in canopy_patches(raw, sm, in_tree):
+        clipped = polygonal(shapely.intersection(p.polygon, region))
+        if clipped.is_empty:
+            continue
+        samples = interior_samples(clipped, 1.0)
+        bnd = shapely.get_coordinates(shapely.segmentize(clipped.boundary, 1.0))
+        xy = np.vstack([samples, bnd]) if len(samples) else bnd
+        t_z = terrain(xy[:, 0], xy[:, 1])
+        d_z = dem(xy[:, 0], xy[:, 1])
+        ground = float(np.median(d_z))
+        low = float(np.nanmin(np.fmin(t_z, d_z)))
+        patches.append(
+            {
+                "wkb": shapely.to_wkb(clipped, hex=True),
+                "height": round(p.height, 3),
+                "ground": round(ground, 3),
+                "base": round(low - sink, 3),
+                "top": round(ground + p.height, 3),
+            }
+        )
+    return {
+        "points": len(pts),
+        "tops": len(tops),
+        "crowns_too_small": len(tops) - len(trees),
+        "chm_cells_over_2m": int((sm.z > 2).sum()),
+        "trees": out_trees,
+        "patches": patches,
+    }
+
+
+class VegetationStage:
+    name = "vegetation"
+    algorithm_version = "1"
+    upstream: tuple[str, ...] = ("prepare", "terrain")
+    lock_roles: tuple[str, ...] = ()
+    config_key = "vegetation"
+
+    def run(
+        self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
+    ) -> dict[str, Any]:
+        cfg = ctx.config["vegetation"]
+        prep, terr = upstream["prepare"], upstream["terrain"]
+        grid, aoi = ctx.grid, ctx.aoi.nztm
+        lidar_src = next((e.source_id for e in ctx.lock.entries if e.role == "lidar"), None)
+        if lidar_src is None:
+            raise StageError("the lock has no lidar source")
+        lidar = prep.outputs["lidar"]
+        margin = float(cfg["margin_m"])
+        ax0, ay0, ax1, ay1 = aoi.bounds
+        bounds = [ax0 - margin, ay0 - margin, ax1 + margin, ay1 + margin]
+        pjobs: dict[str, dict[str, Any]] = {}
+        for n in sorted(lidar["tiles"]):
+            laz = prep.dir / lidar["dir"] / n
+            pjobs[f"points/{Path(n).stem}"] = {
+                "laz": str(laz),
+                "bounds": bounds,
+                "classes": list(cfg["classes"]),
+                "out": str(ws.path / "_points" / f"{Path(n).stem}.npy"),
+                "laz_bounds": list(laz_bounds(laz)),
+            }
+        ws.parallel_steps(pjobs, vegetation_points, ctx.workers)
+        point_files = [(j["out"], j["laz_bounds"]) for j in pjobs.values()]
+
+        leaf = grid.max_level
+        meshes = terrain_meshes(terr.dir, leaf)
+        aoi_hex = shapely.to_wkb(aoi, hex=True)
+        cjobs: dict[str, dict[str, Any]] = {}
+        for cell in grid.cells_intersecting(BATCH_LEVEL, aoi):
+            cjobs[f"cell/{cell.ix}_{cell.iy}"] = {
+                "cell": list(grid.bounds(cell)),
+                "margin_m": margin,
+                "res": float(cfg["chm_res_m"]),
+                "points": point_files,
+                "dem": str(prep.dir / prep.outputs["dem"]["file"]),
+                "terrain_meshes": meshes,
+                "leaf_size": grid.cell_size(leaf),
+                "aoi": aoi_hex,
+                "trunk_sink_m": float(cfg["trunk_sink_m"]),
+            }
+        results = ws.parallel_steps(cjobs, vegetation_cell, ctx.workers)
+
+        style = cfg["style"]
+        trunk_rgba = np.asarray(hex_rgba(cfg["trunk_colour"]), dtype=np.uint8)
+        palette = [hex_rgba(c) for c in cfg["crown_palette"]]
+        canopy_rgba = hex_rgba(cfg["canopy_colour"])
+        by_l3: dict[Cell, list[FeatureMesh]] = {}
+        companion: list[dict[str, Any]] = []
+        tree_heights = []
+        archetype_counts: dict[str, int] = {}
+        for step in sorted(results):
+            for t in results[step]["trees"]:
+                fid = tree_id(lidar_src, t["x"], t["y"])
+                rng = style_rng(fid, style)
+                kind = arch.choose(rng, t["height"], cfg["archetype_weights"])
+                crown = palette[int(rng.integers(len(palette)))]
+                detail = "high" if t["height"] >= arch.HIGH_DETAIL_MIN_M else "low"
+                mesh = arch.place(
+                    kind, detail, t["x"], t["y"], t["base"], t["top"], t["crown_radius"]
+                )
+                colours = np.where(
+                    (mesh.part == arch.TRUNK)[:, None],
+                    trunk_rgba,
+                    np.asarray(crown, dtype=np.uint8),
+                ).astype(np.uint8)
+                cell = grid.cell_at(leaf, t["x"], t["y"])
+                row = {
+                    "feature_id": fid,
+                    "feature_type": "tree",
+                    "class": kind,
+                    "source_provider": lidar_src,
+                    "source_record_id": "",
+                    "height_m": t["height"],
+                    "height_confidence": CONFIDENCE,
+                    "height_source": "lidar_percentile",
+                    "lod": "n/a",
+                    "reconstruction_method": (
+                        f"CHM peak + watershed crown; archetype {kind} ({detail})"
+                    ),
+                    "synthetic_appearance": 1,
+                }
+                by_l3.setdefault(cell, []).append(
+                    FeatureMesh(row, mesh.xyz, mesh.tris, crown, vertex_rgba=colours)
+                )
+                archetype_counts[kind] = archetype_counts.get(kind, 0) + 1
+                tree_heights.append(t["height"])
+                companion.append(
+                    {
+                        **row,
+                        "geometry": shapely.Point(t["x"], t["y"]),
+                        "tile_ids": [grid.tile_id(cell)],
+                        "ground_elev_m": t["ground"],
+                        "base_elev_m": t["base"],
+                        "top_elev_m": t["top"],
+                        "surface_elev_at_point_m": t["top"],
+                        "crown_radius_m": t["crown_radius"],
+                        "crown_area_m2": t["crown_area"],
+                        "area_m2": t["crown_area"],
+                        "style_seed": str(style_seed(fid, style)),
+                        "style_choices": json.dumps(
+                            {
+                                "archetype": kind,
+                                "detail": detail,
+                                "crown_colour": "#{:02x}{:02x}{:02x}".format(*crown[:3]),
+                            },
+                            sort_keys=True,
+                        ),
+                    }
+                )
+
+        # Canopy patches: cut along L3 cells, numbered per cell by centroid (§5.5).
+        pieces: dict[Cell, list[tuple[BaseGeometry, Mapping[str, Any]]]] = {}
+        for step in sorted(results):
+            for p in results[step]["patches"]:
+                geom = shapely.from_wkb(bytes.fromhex(p["wkb"]))
+                for cell, piece in split_by_cells(geom, grid, leaf).items():
+                    pieces.setdefault(cell, []).append((piece, p))
+        patch_area = 0.0
+        n_patches = 0
+        for cell in sorted(pieces):
+            items = sorted(
+                pieces[cell], key=lambda t: (round(t[0].centroid.x, 3), round(t[0].centroid.y, 3))
+            )
+            for n, (geom, p) in enumerate(items):
+                fid = f"canopy:{lidar_src}:{grid.tile_id(cell)}:{n}"
+                mesh = arch.canopy_mesh(geom, p["base"], p["top"])
+                if not len(mesh.tris):
+                    continue
+                row = {
+                    "feature_id": fid,
+                    "feature_type": "canopy",
+                    "class": "canopy_patch",
+                    "source_provider": lidar_src,
+                    "source_record_id": "",
+                    "height_m": p["height"],
+                    "height_confidence": CONFIDENCE,
+                    "height_source": "lidar_percentile",
+                    "lod": "n/a",
+                    "reconstruction_method": "CHM region outside crowns, P90 height, rounded",
+                    "synthetic_appearance": 1,
+                }
+                by_l3.setdefault(cell, []).append(
+                    FeatureMesh(row, mesh.xyz, mesh.tris, canopy_rgba)
+                )
+                patch_area += geom.area
+                n_patches += 1
+                companion.append(
+                    {
+                        **row,
+                        "geometry": geom,
+                        "tile_ids": [grid.tile_id(cell)],
+                        "ground_elev_m": p["ground"],
+                        "base_elev_m": p["base"],
+                        "top_elev_m": p["top"],
+                        "area_m2": round(float(geom.area), 3),
+                    }
+                )
+        if not by_l3:
+            raise StageError("no vegetation inside the AOI")
+
+        anchor = anchor_for(ctx)
+        transformer = vertical_transformer()
+        material = MaterialSpec("vegetation", roughness=float(cfg["roughness"]))
+        contents: dict[Cell, TileContent] = {}
+        sizes: dict[str, int] = {}
+        for cell in sorted(by_l3):
+            uri = content_uri(cell)
+            box, size = surface_glb(
+                ws.path / uri,
+                by_l3[cell],
+                anchor,
+                transformer,
+                material,
+                "vegetation",
+                PROPERTY_KEYS,
+            )
+            contents[cell] = TileContent(uri, box)
+            sizes[uri] = size
+        doc = layer_tileset(LAYERS["vegetation"], contents, grid, anchor)
+        write_json(ws.path / "tileset.json", doc)
+
+        for c in companion:
+            c["vertical_datum"] = "EPSG:7839"
+            c["licence_refs"] = lidar_src
+            c["algorithm_version"] = self.algorithm_version
+            c["reconstruction_params"] = json.dumps(
+                {"chm_res_m": cfg["chm_res_m"], "classes": list(cfg["classes"])}, sort_keys=True
+            )
+            c["fallback_reason"] = ""
+        companion.sort(key=lambda c: c["feature_id"])
+        ids = [c["feature_id"] for c in companion]
+        if len(set(ids)) != len(ids):
+            raise StageError("duplicate vegetation feature ids")
+        self._write_companion(ws.path / "_companion.parquet", companion)
+
+        h = np.asarray(tree_heights)
+        summary = {
+            "trees": len(tree_heights),
+            "canopy_patches": n_patches,
+            "canopy_patch_area_m2": round(patch_area, 1),
+            "tree_height_median_m": round(float(np.median(h)), 2) if len(h) else None,
+            "tree_height_p95_m": round(float(np.percentile(h, 95)), 2) if len(h) else None,
+            "tree_height_max_m": round(float(h.max()), 2) if len(h) else None,
+        }
+        crown_area = sum(c["crown_area_m2"] for c in companion if c["feature_type"] == "tree")
+        qa = {
+            "summary": summary,
+            "vegetation_points": sum(r["points"] for r in results.values()),
+            "tops_detected": sum(r["tops"] for r in results.values()),
+            "crowns_below_4m2": sum(r["crowns_too_small"] for r in results.values()),
+            "tree_crown_area_m2": round(crown_area, 1),
+            "archetypes": dict(sorted(archetype_counts.items())),
+            "height_bands": {
+                "3-6": int(((h >= 3) & (h < 6)).sum()),
+                "6-15": int(((h >= 6) & (h < 15)).sum()),
+                ">=15": int((h >= 15).sum()),
+            },
+            "aoi_area_m2": round(float(aoi.area), 1),
+            "tiles": len(sizes),
+            "glb_bytes_max": max(sizes.values()) if sizes else 0,
+            "glb_bytes_total": sum(sizes.values()),
+        }
+        write_json(ws.path / "vegetation_qa.json", qa)
+        layer_box = Box.union(c.box for c in contents.values())
+        log.info("vegetation done", **summary)
+        return {
+            "tileset": "tileset.json",
+            "box": [list(layer_box.min), list(layer_box.max)],
+            "root_error": doc["root"]["geometricError"],
+            "companion": "_companion.parquet",
+            "qa": "vegetation_qa.json",
+            **summary,
+        }
+
+    @staticmethod
+    def _write_companion(path: Path, rows: list[dict[str, Any]]) -> None:
+        gdf = gpd.GeoDataFrame(rows, geometry="geometry", crs="EPSG:2193")
+        table = pa.table(gdf.to_arrow(index=False, geometry_encoding="WKB"))
+        table = table.replace_schema_metadata({b"geo": geo_metadata(gdf)})
+        pq.write_table(table, path, compression="zstd")

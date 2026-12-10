@@ -171,7 +171,7 @@ def build(
             "--until",
             help=(
                 "Stop after this stage (prepare, features, terrain, buildings, transport, "
-                "water, tiles)."
+                "water, vegetation, tiles)."
             ),
         ),
     ] = None,

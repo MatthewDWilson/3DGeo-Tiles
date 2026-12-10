@@ -59,6 +59,7 @@ def test_product_layout(built: dict[str, Any]) -> None:
         "layers/buildings/tileset.json",
         "layers/terrain/tileset.json",
         "layers/transport/tileset.json",
+        "layers/vegetation/tileset.json",
         "layers/water/tileset.json",
     ]
     for name in ("source_lock.json", "attribution.json", "ATTRIBUTION.md", "manifest.json"):
@@ -179,7 +180,7 @@ def test_terrain_deterministic(built: dict[str, Any], tmp_path: Path) -> None:
     files_b = json.loads((b / "manifest.json").read_text())["files"]
     assert sorted(files_a) == sorted(files_b)
     # Plan §7 M10: every non-roofer layer is byte-identical.
-    for layer in ("terrain", "transport", "water"):
+    for layer in ("terrain", "transport", "water", "vegetation"):
         glbs = [k for k in files_a if k.startswith(f"layers/{layer}/") and k.endswith(".glb")]
         assert glbs and all(files_a[k] == files_b[k] for k in glbs), layer
         rel = f"layers/{layer}/tileset.json"

@@ -1,4 +1,5 @@
-"""transport and water stages on the kaiapoi_small fixture (plan §6.7, §7 M7)."""
+"""transport, water and vegetation stages on the kaiapoi_small fixture (plan §6.7, §6.8,
+§7 M7, M8)."""
 
 from __future__ import annotations
 
@@ -39,6 +40,7 @@ def built(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
         "product": res["tiles"].dir,
         "tqa": json.loads((res["transport"].dir / "transport_qa.json").read_text()),
         "wqa": json.loads((res["water"].dir / "water_qa.json").read_text()),
+        "vqa": json.loads((res["vegetation"].dir / "vegetation_qa.json").read_text()),
         "companion": comp,
     }
 
@@ -75,13 +77,13 @@ def test_water_qa(built: dict[str, Any]) -> None:
     assert "lines_uncovered_by_polygons" in q["gaps"]
 
 
-@pytest.mark.parametrize("layer", ["transport", "water"])
+@pytest.mark.parametrize("layer", ["transport", "water", "vegetation"])
 def test_tile_ids_and_properties_match_companion(built: dict[str, Any], layer: str) -> None:
     """§5.5: a feature cut by tile edges repeats its id; the companion lists its tiles."""
     product = built["product"]
-    prefix = "road:" if layer == "transport" else "water:"
+    prefixes = {"transport": ("road:",), "water": ("water:",), "vegetation": ("tree:", "canopy:")}
     comp = built["companion"]
-    comp = comp[comp["feature_id"].str.startswith(prefix)].set_index("feature_id")
+    comp = comp[comp["feature_id"].str.startswith(prefixes[layer])].set_index("feature_id")
     seen: dict[str, set[str]] = {}
     for glb in _glbs(product, layer):
         table = read_property_table(glb)
@@ -93,7 +95,7 @@ def test_tile_ids_and_properties_match_companion(built: dict[str, Any], layer: s
             seen.setdefault(fid, set()).add(_tile_id(product, layer, glb))
             row = comp.loc[fid]
             assert table["lod"][k] == "n/a"
-            assert (table["name"][k] or None) == _opt(row["name"])
+            assert (table.get("name", [None] * (k + 1))[k] or None) == _opt(row.get("name"))
             assert table["class"][k] == row["class"]
     assert set(seen) == set(comp.index)
     for fid, tiles in seen.items():
@@ -123,3 +125,24 @@ def test_roads_drape_above_dem(built: dict[str, Any]) -> None:
             if k.startswith("xyz") and len(a[k]):
                 xyz = a[k]
                 assert (xyz[:, 2] - dem(xyz[:, 0], xyz[:, 1]) >= 0.15 - 1e-6).all()
+
+
+def test_vegetation_qa_and_ids(built: dict[str, Any]) -> None:
+    """§6.8 step 6 and §5.5: counts and patch area reported; ids deterministic and unique."""
+    q = built["vqa"]["summary"]
+    assert q["trees"] > 20  # the fixture has the riverside willows and street trees
+    assert q["canopy_patches"] >= 0 and q["canopy_patch_area_m2"] >= 0
+    assert 3.0 <= q["tree_height_median_m"] <= 40.0
+    comp = built["companion"]
+    veg = comp[comp["feature_type"].isin(["tree", "canopy"])]
+    assert veg["feature_id"].is_unique
+    trees = veg[veg["feature_type"] == "tree"]
+    aoi = built["ctx"].aoi.nztm
+    assert trees.geometry.within(aoi).all()  # owned by the trunk point (§5.2)
+    lidar = next(e.source_id for e in built["ctx"].lock.entries if e.role == "lidar")
+    for fid, pt in zip(trees["feature_id"], trees.geometry, strict=True):
+        e, n = fid.rsplit(":", 1)[1].split("_")
+        assert fid.startswith(f"tree:{lidar}:")
+        assert abs(float(e) - pt.x) <= 0.25 and abs(float(n) - pt.y) <= 0.25
+    assert (trees["base_elev_m"] < trees["ground_elev_m"]).all()  # trunks start below ground
+    assert np.allclose(trees["top_elev_m"] - trees["ground_elev_m"], trees["height_m"], atol=0.002)

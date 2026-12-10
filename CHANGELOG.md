@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### M8: vegetation (2026-12-10)
+- **`vegetation` stage** (§6.8):
+  - Classes 3–5 to a 0.5 m CHM, Gaussian-smoothed.
+  - Tree tops with a height-dependent window; watershed crowns.
+  - Trees with crowns of 4 m² or more; canopy patches of 10 m² or more at their P90 height, rounded.
+- **Archetypes generated in code:** round broadleaf, conifer and columnar, at two detail levels. Choices and colours use the §5.10 seed.
+- **Layer `vegetation`** at L3 with ADD refinement: trees merged per tile, one `_FEATURE_ID_0` per tree.
+- **Companion rows:** trunk points and patch polygons.
+- **Tests:** synthetic recall ≥ 0.9, deterministic IDs, archetype meshes, fixture checks; viewer tree picks and close-ups.
+- ADR 0018.
+
 ### M7: transport and water (2026-12-10)
 - **`transport` stage** (§6.7): road and path surfaces at L2, with ADD refinement.
   - Flat-cap buffers by class width, made non-overlapping by (class priority, feature_id).

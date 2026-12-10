@@ -33,6 +33,7 @@ LAYER_SOURCES: dict[str, tuple[str, ...]] = {
     "buildings": ("buildings", "lidar", "dem", "dsm", "imagery", "geoid"),
     "transport": ("transport", "dem", "geoid"),
     "water": ("water", "lidar", "dem", "geoid"),
+    "vegetation": ("lidar", "dem", "geoid"),
 }
 
 

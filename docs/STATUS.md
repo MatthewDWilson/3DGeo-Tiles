@@ -1,6 +1,6 @@
 # Status
 
-**Current milestone:** M7 (transport and water), started 2026-12-10. Next checkpoint: R4 after M9.
+**Current milestone:** M8 (vegetation), started 2026-12-10. Next checkpoint: R4 after M9.
 **Last updated:** 2026-12-10 (M6 session)
 
 ## Milestones
@@ -14,8 +14,8 @@
 | M4 Prepare + canonical features | Done 2026-12-10 (dev issue 8, tag `m4-done`) | |
 | M5 Terrain | Done 2026-12-10 (dev PR 9, tag `m5-done`) | |
 | M6 Buildings LOD1 + LOD2 | Done 2026-12-10 (dev PR 10, tag `m6-done`) | R3: approved (dev issue 11; follow-up dev PR 12) |
-| M7 Transport + water | In progress (branch `m07-transport-water`, dev PR 13) | |
-| M8 Vegetation | Not started | |
+| M7 Transport + water | Done 2026-12-10 (dev PR 13, tag `m7-done`) | |
+| M8 Vegetation | In progress (branch `m08-vegetation`, dev PR 14) | |
 | M9 Style, companion, QA, POC acceptance | Not started | R4 (sign-off) |
 | M10 Quality and scale | Not started | |
 | M11 Standalone API | Not started | |
@@ -53,8 +53,48 @@
 - **Viewpoints:** 8 candidates (2 each residential, commercial, river, park) plus an overview, from Overture `2026-11-18.0` `places`/`base`. See `docs/evidence/m2/viewpoints.md`. **Confirmed at R2** (dev issue 6).
 - **Viewer access:** `serve` was checked inside WSL (200s, MIME, CORS, 206 ranges). **The Windows-side routes could not be verified from this session:** WSL interop fails (`UtilAcceptVsock: accept4 failed 110`, probably because WSL was started by the S4U keep-alive task), and the agent has no Windows SSH credentials. Windows sshd is reachable from WSL on :22. The human is asked to confirm both routes at R2; `viewer/README.md` documents a fallback (`--host 0.0.0.0` plus the WSL IP). **R2 outcome:** the human confirmed `http://localhost:8080` works in a browser on the build machine; the SSH tunnel from another computer did not work, which the human accepted (not pursued).
 
+## M8 results (2026-12-10)
+- **PR:** dev PR 14 (branch `m08-vegetation`). Decisions: ADR 0018. Evidence: `docs/evidence/m8/vegetation-views.jpg`.
+- **Full-AOI build:**
+  - `vegetation` stage: **9.2 s** (points cached after the first run), peak RSS 0.45 GB.
+  - Product 196 MB, five layers. Validator: **0 errors**, 0 warnings, 5 infos.
+- **Counts reported** (`vegetation_qa.json`):
+  - **Input:** 6,753,406 vegetation points (classes 3–5, AOI plus a 15 m margin).
+  - **Trees: 16,956.**
+    - 19,983 tops were detected across the batches, counting margins twice; 519 had crowns under 4 m².
+    - Heights: median 7.46 m, P95 18.44 m, max 37.43 m. By band: 5,777 at 3–6 m, 9,013 at 6–15 m, 2,166 at 15 m or more.
+    - Crown area 498,932 m², 9.4% of the AOI.
+    - Archetypes: 10,550 round broadleaf, 3,721 conifer, 2,685 columnar.
+  - **Canopy patches: 300, total area 4,233.5 m².** Most vegetation forms tree crowns; patches are hedges and low shrubbery.
+  - **Tiles:** 98 L3 tiles; largest GLB 2.5 MB, total 35.7 MB.
+  - **Tallest trees:** 34–37 m, with crowns of 50–480 m² (gum and pine stands). Only 6 objects over 20 m have crowns under 8 m², so misclassified poles are negligible.
+- **Exit criteria:**
+  - **Trees render at plausible positions and heights** (screenshots reviewed):
+    - `tree-0`: a field-edge row of mixed conifers and broadleaf trees standing on the ground, trunks visible.
+    - `tree-1`: street and garden trees between houses.
+    - `tree-2`: tall columnar riverside trees, seen from inside one crown.
+    - `tree-3`: trees at the AOI edge.
+    - `park-domain`: the Kaiapoi Domain woodland, 3D trees exactly where the ortho shows tree cover.
+    - `res-mansfield`, `com-williams`, `river-raven-quay`: garden trees, river-bank rows.
+    - No floating or sunken trees. Colours are one green family (style comes in M9).
+  - **Trees are pickable:** the viewer test picks 3 trees of 8 m or more top-down, and each returns its `feature_id` with `feature_type=tree`.
+  - **Count and patch area reported:** above, and in QA.
+- **Tests:**
+  - Synthetic CHM: recall ≥ 0.9 with at most 10% extra tops.
+  - Deterministic IDs and §5.10 seeds; closed, outward-facing archetypes.
+  - Fixture: unique IDs, trunks in the AOI, tile IDs matching the companion.
+  - Vegetation GLBs are byte-identical across clean builds.
+- **Exit routine:**
+  - `pixi run test-all`: 223 passed.
+  - Viewer tests on the skeleton: 4 passed, 8 skipped (no reconstructed layers).
+  - Viewer tests on the full product: **12 passed** (16 min, up from 9.5 min because of the 98 vegetation tiles).
+  - Screenshots in `~/3dgeo-data/screens/m8/` (37 files), inspected as above.
+- **Open, for R4 or the backlog:**
+  - Crown colour variety and archetype look are style work for M9.
+  - Tree positions follow the 2020–2025 LiDAR, so changes since then show against the 2025 ortho.
+
 ## M7 results (2026-12-10)
-- **PR:** dev PR 13 (branch `m07-transport-water`). Decisions and deviations: ADR 0017. Evidence: `docs/evidence/m7/transport-water-views.jpg`.
+- **PR:** dev PR 13 (squash-merged `0ed5ba3`, tag `m7-done`). Decisions and deviations: ADR 0017. Evidence: `docs/evidence/m7/transport-water-views.jpg`.
 - **Full-AOI build:**
   - Clean rebuild of `transport`, `water` and `tiles` (earlier stages cached): **17.5 s**; peak RSS 0.69 GB. The stages took 9.3 s, 6.2 s and 0.4 s.
   - The rebuild reproduced the previous fingerprints exactly.
@@ -360,3 +400,7 @@
   - Roads are draped against the rendered terrain, so no z-fighting.
   - Water never sits under the terrain.
   - Validator 0 errors; tests 205 passed; viewer 10 passed.
+- 2026-12-10 — **M7 done** (dev PR 13, squash-merged `0ed5ba3`, tag `m7-done`, CI run 48494327316 green). **M8 started.**
+- 2026-12-10 — **M8 exit routine run:**
+  - `vegetation` stage: 16,956 trees and 300 canopy patches (4,234 m²); ADR 0018.
+  - Validator 0 errors; tests 223 passed; viewer 12 passed.

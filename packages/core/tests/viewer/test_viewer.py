@@ -410,3 +410,78 @@ def test_street_level_closeups(viewer: ViewerPage, product: Path, screenshot_dir
             png = viewer.page.screenshot(path=str(screenshot_dir / f"{kind}-{k}-{heading}.png"))
             assert not _is_blank(png)
     assert viewer.console_errors == []
+
+
+N_TREE_PICKS = 3
+
+
+def _tree_targets(product: Path, n: int, min_height: float = 8.0) -> list[dict[str, Any]]:
+    _needs_layer(product, "vegetation")
+    gdf = gpd.read_parquet(product / "metadata" / "features.parquet")
+    trees = gdf[(gdf["feature_type"] == "tree") & (gdf["height_m"] >= min_height)]
+    trees = trees.sort_values("feature_id")
+    trees = trees.iloc[np.linspace(0, len(trees) - 1, n).round().astype(int)]
+    vt = vertical_transformer()
+    to_geo = Transformer.from_crs(NZTM, "EPSG:4326", always_xy=True)
+    out = []
+    for _, row in trees.iterrows():
+        p = row.geometry
+        _, _, top = vt.transform(p.x, p.y, row["top_elev_m"])
+        _, _, ground = vt.transform(p.x, p.y, row["ground_elev_m"])
+        lon, lat = to_geo.transform(p.x, p.y)
+        out.append(
+            {
+                "feature_id": row["feature_id"],
+                "lon": lon,
+                "lat": lat,
+                "h": top,
+                "ground": ground,
+                "height": float(row["height_m"]),
+                "radius": float(row["crown_radius_m"]),
+            }
+        )
+    return out
+
+
+def test_pick_trees(viewer: ViewerPage, product: Path) -> None:
+    """M8 exit: trees are pickable (per-instance _FEATURE_ID_0)."""
+    for t in _tree_targets(product, N_TREE_PICKS):
+        viewer.page.evaluate(
+            "([lon, lat, h]) => window.__test.lookAt(lon, lat, h, 80, -89)",
+            [t["lon"], t["lat"], t["h"]],
+        )
+        assert viewer.wait_tiles()
+        # Aim just below the crown top, inside the crown seen from above.
+        h = t["h"] - 0.5
+        r = viewer.page.evaluate(
+            "([lon, lat, h]) => window.__test.pick(lon, lat, h)", [t["lon"], t["lat"], h]
+        )
+        props = r.get("properties") or {}
+        assert props.get("feature_id") == t["feature_id"], (t, r)
+        assert props.get("feature_type") == "tree"
+    assert viewer.console_errors == []
+
+
+def test_tree_closeups(viewer: ViewerPage, product: Path, screenshot_dir: Path) -> None:
+    """M8 exit: trees at plausible positions and heights. Low oblique views of trees
+    of different heights, reviewed by eye against the ortho and the buildings."""
+    targets = _tree_targets(product, 4, min_height=5.0)
+    for k, t in enumerate(targets):
+        mid = (t["ground"] + t["h"]) / 2
+        rng = max(25.0, 3.0 * t["height"])
+        viewer.page.evaluate(
+            """([lon, lat, h, range]) => {
+                const tgt = Cesium.Cartesian3.fromDegrees(lon, lat, h);
+                const cam = window.__test.viewer.camera;
+                cam.lookAt(tgt, new Cesium.HeadingPitchRange(
+                    Cesium.Math.toRadians(20), Cesium.Math.toRadians(-12), range));
+                cam.lookAtTransform(Cesium.Matrix4.IDENTITY);
+                window.__test.tilesLoaded = false;
+            }""",
+            [t["lon"], t["lat"], mid, rng],
+        )
+        assert viewer.wait_tiles()
+        viewer.page.wait_for_timeout(300)
+        png = viewer.page.screenshot(path=str(screenshot_dir / f"tree-{k}.png"))
+        assert not _is_blank(png)
+    assert viewer.console_errors == []

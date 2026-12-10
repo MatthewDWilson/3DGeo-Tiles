@@ -20,6 +20,7 @@ from three_dgeo_tiles.terrain.stage import TerrainStage
 from three_dgeo_tiles.tiles.grid import Grid
 from three_dgeo_tiles.tiles.stage import TilesStage
 from three_dgeo_tiles.transport.stage import TransportStage
+from three_dgeo_tiles.vegetation.stage import VegetationStage
 from three_dgeo_tiles.water.stage import WaterStage
 
 
@@ -32,6 +33,7 @@ def default_pipeline() -> Pipeline:
             BuildingsStage(),
             TransportStage(),
             WaterStage(),
+            VegetationStage(),
             TilesStage(),
         ]
     )

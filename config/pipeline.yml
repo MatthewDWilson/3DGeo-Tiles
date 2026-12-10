@@ -64,6 +64,21 @@ water:              # plan §6.7; colour and alpha are style keys until M9
   roughness: 0.2
   gap_line_buffer_m: 3.0  # a water line counts as covered when within this of a polygon
 
+vegetation:         # plan §6.8; archetype weights and colours are style keys until M9
+  classes: [3, 4, 5]      # present in the AOI, so no class-1 fallback
+  chm_res_m: 0.5
+  margin_m: 15            # CHM context around each L2 cell
+  trunk_sink_m: 0.3       # trunk base below the rendered terrain
+  archetype_weights:      # by height band: upper bound (m) -> weights
+    "6": {round_broadleaf: 0.7, columnar: 0.2, conifer: 0.1}
+    "15": {round_broadleaf: 0.6, conifer: 0.25, columnar: 0.15}
+    "inf": {round_broadleaf: 0.5, conifer: 0.4, columnar: 0.1}
+  crown_palette: ["#4a6b3a", "#557a3f", "#3f5e34", "#62803f", "#4d6e45"]
+  trunk_colour: "#5b4636"
+  canopy_colour: "#4f6f3d"
+  roughness: 0.9
+  style: {profile: default, version: 0.0.0, global_seed: 0}  # §5.10 seed inputs until M9
+
 # Not fingerprinted: how a run executes, never what it produces.
 runtime:
   workers: 8          # LiDAR tiles in parallel
