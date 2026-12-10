@@ -1,6 +1,6 @@
 # Status
 
-**Current milestone:** M9 (style, companion, QA, POC acceptance), started 2026-12-10. Waiting at **R4** (POC sign-off) once dev PR 15 merges.
+**Current milestone:** none. M9 is done; waiting at **R4** (POC sign-off, dev issue 16). Only documentation and test hardening within M9 until then.
 **Last updated:** 2026-12-10 (M9 session)
 
 ## Milestones
@@ -16,7 +16,7 @@
 | M6 Buildings LOD1 + LOD2 | Done 2026-12-10 (dev PR 10, tag `m6-done`) | R3: approved (dev issue 11; follow-up dev PR 12) |
 | M7 Transport + water | Done 2026-12-10 (dev PR 13, tag `m7-done`) | |
 | M8 Vegetation | Done 2026-12-10 (dev PR 14, tag `m8-done`) | |
-| M9 Style, companion, QA, POC acceptance | In progress (branch `m09-style-qa`, dev PR 15) | R4 (sign-off) |
+| M9 Style, companion, QA, POC acceptance | Done 2026-12-10 (dev PR 15, tag `m9-done`) | R4: waiting (dev issue 16) |
 | M10 Quality and scale | Not started | |
 | M11 Standalone API | Not started | |
 | M12 EDDIE v5 plugin | Not started | R5 |
@@ -460,3 +460,4 @@
   - Style, companion, QA report and publish work done.
   - Two clean POC runs give the same product, `2dc5db84fc596a27`, with QA PASS.
   - POC-REPORT written.
+- 2026-12-10 — **M9 merged** (dev PR 15, tag `m9-done`). R4 review-checkpoint opened (dev issue 16).
