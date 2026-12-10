@@ -414,6 +414,53 @@ def test_street_level_closeups(viewer: ViewerPage, product: Path, screenshot_dir
     assert viewer.console_errors == []
 
 
+N_BRIDGE_VIEWS = 3
+
+
+def test_bridge_closeups(viewer: ViewerPage, product: Path, screenshot_dir: Path) -> None:
+    """M10 bridges (ADR 0020): side views of the highest decks, from both sides and
+    slightly below deck level, so the deck top, skirt and the road joining each end
+    are visible. Reviewed by eye with the transport QA ``bridges`` block."""
+    _needs_layer(product, "transport")
+    gdf = gpd.read_parquet(product / "metadata" / "features.parquet")
+    if "deck_parts" not in gdf.columns:
+        pytest.skip("product has no bridge decks (deck_parts)")
+    parts = [
+        {**p, "feature_id": fid}
+        for fid, raw in zip(gdf["feature_id"], gdf["deck_parts"], strict=True)
+        if isinstance(raw, str)
+        for p in json.loads(raw)
+        if p["length_m"] >= 15
+    ]
+    if not parts:
+        pytest.skip("no deck of 15 m or more")
+    parts.sort(key=lambda p: (-p["height_max_m"], p["feature_id"]))
+    vt = vertical_transformer()
+    to_geo = Transformer.from_crs(NZTM, "EPSG:4326", always_xy=True)
+    for k, p in enumerate(parts[:N_BRIDGE_VIEWS]):
+        x, y, z = p["mid"]
+        _, _, h = vt.transform(x, y, z)
+        lon, lat = to_geo.transform(x, y)
+        rng = max(40.0, 1.2 * p["length_m"])
+        for side in (90, 270):
+            viewer.page.evaluate(
+                """([lon, lat, h, range, heading]) => {
+                    const t = Cesium.Cartesian3.fromDegrees(lon, lat, h);
+                    const cam = window.__test.viewer.camera;
+                    cam.lookAt(t, new Cesium.HeadingPitchRange(
+                        Cesium.Math.toRadians(heading), Cesium.Math.toRadians(-8), range));
+                    cam.lookAtTransform(Cesium.Matrix4.IDENTITY);
+                    window.__test.tilesLoaded = false;
+                }""",
+                [lon, lat, h, rng, (p["bearing_deg"] + side) % 360],
+            )
+            assert viewer.wait_tiles()
+            viewer.page.wait_for_timeout(300)
+            png = viewer.page.screenshot(path=str(screenshot_dir / f"bridge-{k}-{side}.png"))
+            assert not _is_blank(png)
+    assert viewer.console_errors == []
+
+
 N_TREE_PICKS = 3
 
 

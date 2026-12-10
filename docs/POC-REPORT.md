@@ -104,6 +104,7 @@ To repeat a build exactly, pass `--lock <source_lock.json>` to both commands. Ev
 
 ## Known limitations
 1. **Bridges and tunnels:** non-ground road levels (bridges, tunnels) are skipped, so there are no bridge decks (ADR 0017).
+   - **Correction (M10, ADR 0020):** this understated the gap. Overture puts `level` and `is_bridge` on a *range* of a segment, and M7 skipped the whole segment. So 33 road segments were missing in full, not only their bridge spans; Revells Road, for example, is 2.7 km with a 14 m bridge. M10 builds them again, with bridge decks.
 2. **Water against the terrain:** where the terrain rises above the water level (35% of the area, mostly DEM-P5 polygons), the water surface follows the terrain 0.05 m above it (ADR 0017).
 3. **Unlevelled water:** 7 of 10 water levels come from DEM P5 because the polygons hold fewer than 20 LiDAR class-9 points.
 4. **Generated appearance:** facades, tree crowns and fallback roofs come from the style profile and are flagged `synthetic_appearance = 1`. The default profile is generic; a Canterbury profile would need the evidence sample from design §16.5.

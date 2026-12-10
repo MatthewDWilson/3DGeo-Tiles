@@ -39,6 +39,16 @@ transport:          # plan §6.7 roads; widths and colours come from the style p
   steiner_m: 3.0          # interior Steiner grid (step 5)
   drape_offset_m: 0.15    # Z = bilinear DEM + offset (step 6)
   skip_subtypes: [rail, water]
+  # Bridge decks (ADR 0020): profile from the LiDAR DSM along Overture level/is_bridge ranges.
+  bridges:
+    station_m: 2.0           # profile station spacing along the centreline
+    sample_half_width_m: 1.5 # DSM samples across the deck (at most a quarter of the width)
+    median_window: 5         # rolling median over this many stations
+    end_pin_m: 1.0           # a deck end this close to the DEM is joined to the ground
+    max_extend_m: 15.0       # a higher end is moved up to this far to the abutment
+    max_grade: 0.08          # deck slope limit: removes what the DSM sees above the deck
+    thickness_m: 1.0         # skirt and underside depth below the deck top
+    ground_cut_below_m: 2.0  # ground roads are cut under deck parts lower than this
   priority: [motorway, trunk, primary, secondary, tertiary, residential, living_street,
              unclassified, unknown, service, track, cycleway, pedestrian, footway, path, steps]
 

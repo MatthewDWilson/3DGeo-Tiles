@@ -6,7 +6,9 @@ in :mod:`three_dgeo_tiles.features.stage` and is tested against the fixture (§6
 
 from __future__ import annotations
 
+import itertools
 import json
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
@@ -74,6 +76,39 @@ def flags(rules: Any) -> set[str]:
     out: set[str] = set()
     for r in rules or []:
         out.update(r.get("values") or [])
+    return out
+
+
+def linear_ranges(level_rules: Any, road_flags: Any) -> list[dict[str, Any]]:
+    """Partition [0, 1] of a segment into ranges of constant level and flags.
+
+    Overture puts ``level`` and flags such as ``is_bridge`` on a fraction of a segment
+    (``between`` = [start, end] as fractions of its length; null = the whole segment).
+    Returns ``[{"from", "to", "level", "flags"}]`` sorted, covering [0, 1], with equal
+    neighbours merged. Level defaults to 0 and flags to none.
+    """
+
+    def span(rule: Mapping[str, Any]) -> tuple[float, float]:
+        b = rule.get("between")
+        return (0.0, 1.0) if not b else (float(b[0]), float(b[1]))
+
+    cuts = {0.0, 1.0}
+    lv = [(span(r), int(r["value"])) for r in level_rules or [] if r.get("value") is not None]
+    fl = [(span(r), sorted(r.get("values") or [])) for r in road_flags or []]
+    for (a, b), _ in [*lv, *fl]:
+        cuts.update((min(max(a, 0.0), 1.0), min(max(b, 0.0), 1.0)))
+    edges = sorted(cuts)
+    out: list[dict[str, Any]] = []
+    for a, b in itertools.pairwise(edges):
+        if b - a <= 1e-12:
+            continue
+        m = (a + b) / 2
+        level = next((v for (s, e), v in lv if s <= m <= e), 0)
+        flags = sorted({f for (s, e), vs in fl if s <= m <= e for f in vs})
+        if out and out[-1]["level"] == level and out[-1]["flags"] == flags:
+            out[-1]["to"] = b
+        else:
+            out.append({"from": a, "to": b, "level": level, "flags": flags})
     return out
 
 

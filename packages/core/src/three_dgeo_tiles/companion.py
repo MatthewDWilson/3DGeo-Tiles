@@ -76,6 +76,30 @@ FIELDS: dict[str, tuple[str, str, str]] = {
     # roads
     "width_m": ("float64", "road", "Carriageway width used for the buffer (style)."),
     "road_surface": ("string", "road", "Source surface tag (paved, unpaved, ...)."),
+    "structure": (
+        "string",
+        "road",
+        "'bridge' when part of the segment is built as a bridge deck, else empty.",
+    ),
+    "deck_length_m": ("float64", "road", "Length of the segment's bridge-deck parts (m)."),
+    "deck_height_max_m": (
+        "float64",
+        "road",
+        "Highest deck point above the DEM (m), from the LiDAR DSM profile.",
+    ),
+    "deck_profile_source": (
+        "string",
+        "road",
+        "dsm_median (profile measured on the LiDAR DSM) or fallback (no DSM: flat deck).",
+    ),
+    "deck_parts": (
+        "string",
+        "road",
+        "JSON list of bridge-deck parts: from/to (fractions of the segment), length_m, "
+        "height_max_m, mid [x, y, z NZVD2016], bearing_deg, source, grade_clipped_share, "
+        "end_step_m (deck end above the DEM), extended_m (ends moved to the abutments).",
+    ),
+    "tunnel_skipped_m": ("float64", "road", "Length of tunnel parts not built (m)."),
     # water
     "water_level_m": ("float64", "water", "Water level (NZVD2016)."),
     "level_source": ("string", "water", "lidar_class9_median or dem_p5."),

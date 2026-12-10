@@ -1,11 +1,14 @@
 """The ``transport`` stage (plan §6.7): draped road and path surfaces at L2.
 
-1. Segments are clipped to the AOI plus halo. Segments with a non-zero ``level`` or
-   flagged as bridge or tunnel, and non-road subtypes (rail, water), are skipped and
-   listed in QA (bridges and tunnels are backlog).
-2. Each segment is buffered by half its class width with flat caps.
-3. Overlaps are removed deterministically: segments are placed in order of (class
-   priority, feature_id) and each loses the union of those placed before it.
+1. Segments are clipped to the AOI plus halo. Non-road subtypes (rail, water) are
+   skipped and listed in QA. Each segment is split along its Overture level and flag
+   ranges into ground, bridge-deck and tunnel parts (``bridges``, ADR 0020); tunnel
+   parts are skipped.
+2. Each part is buffered by half its class width with flat caps.
+3. Overlaps are removed deterministically, separately for ground parts and for decks:
+   parts are placed in order of (class priority, feature_id) and each loses the union
+   of those placed before it. Ground parts are also cut where a deck is less than
+   ``ground_cut_below_m`` above the DEM (deck ends).
 4. The surfaces are clipped to the AOI and cut along L2 cells; a feature cut into
    several pieces repeats its ``feature_id`` in every tile (§5.5).
 5. Per L2 cell (a resumable worker step): boundary densified to 2 m, constrained
@@ -49,6 +52,7 @@ from three_dgeo_tiles.surfaces import (
     hex_rgba,
     interior_samples,
     non_overlapping,
+    polygonal,
     split_by_cells,
     surface_glb,
     surface_height_at,
@@ -63,6 +67,20 @@ from three_dgeo_tiles.tiles.tileset import (
     content_uri,
     layer_tileset,
     write_json,
+)
+from three_dgeo_tiles.transport.bridges import (
+    DECK,
+    GROUND,
+    TUNNEL,
+    DeckProfile,
+    Part,
+    RasterProbe,
+    deck_profile,
+    extend_decks,
+    low_zone,
+    profile_sampler,
+    skirt,
+    split_parts,
 )
 
 log = get_logger(__name__)
@@ -110,6 +128,7 @@ def style_config(cfg: Mapping[str, Any], style: Style) -> dict[str, Any]:
         "default_colour": road["default"]["colour"],
         "unpaved_colour": road["unpaved"]["colour"],
         "roughness": road["default"]["roughness"],
+        "structure_colour": road.get("bridge_structure", {}).get("colour", "#9c9a93"),
         "style_profile": style.ref,
     }
 
@@ -128,16 +147,10 @@ def colour_for(row: Mapping[str, Any], cfg: Mapping[str, Any]) -> tuple[int, int
 
 
 def skip_reason(row: Mapping[str, Any], cfg: Mapping[str, Any]) -> str | None:
-    """Why a segment is not draped (None: it is)."""
+    """Why a whole segment is not built (None: it is). Levels, bridges and tunnels are
+    handled per range by :func:`split_parts`."""
     if row.get("subtype") in cfg["skip_subtypes"]:
         return f"subtype {row.get('subtype')}"
-    level = row.get("level")
-    if level is not None and not pd.isna(level) and int(level) != 0:
-        return f"level {int(level)}"
-    if row.get("is_bridge") is True:
-        return "bridge"
-    if row.get("is_tunnel") is True:
-        return "tunnel"
     return None
 
 
@@ -149,17 +162,24 @@ def priority_key(row: Mapping[str, Any], cfg: Mapping[str, Any]) -> tuple[int, s
 
 
 def road_surfaces(
-    rows: list[dict[str, Any]], cfg: Mapping[str, Any], halo: BaseGeometry
+    rows: list[dict[str, Any]],
+    cfg: Mapping[str, Any],
+    halo: BaseGeometry,
+    key: Callable[[dict[str, Any]], str] | None = None,
 ) -> list[tuple[str, BaseGeometry]]:
-    """Plan §6.7 steps 1-3: clip, flat-cap buffer, deterministic non-overlap."""
+    """Plan §6.7 steps 1-3: clip, flat-cap buffer, deterministic non-overlap.
+
+    ``key`` names each surface (default: the ``feature_id``); rows may carry their
+    line in ``geometry`` (the whole segment or one part of it).
+    """
     shapely.prepare(halo)
     items = []
-    for row in sorted(rows, key=lambda r: priority_key(r, cfg)):
+    for row in sorted(rows, key=lambda r: (*priority_key(r, cfg), key(r) if key else "")):
         line = shapely.intersection(row["geometry"], halo)
         if line.is_empty:
             continue
         poly = shapely.buffer(line, width_for(row, cfg) / 2, cap_style="flat", join_style="round")
-        items.append((str(row["feature_id"]), poly))
+        items.append((key(row) if key else str(row["feature_id"]), poly))
     return non_overlapping(items)
 
 
@@ -225,8 +245,20 @@ def transport_cell(job: dict[str, Any]) -> dict[str, Any]:
     arrays: dict[str, Any] = {}
     clearance: list[Any] = []
     stats = []
+    decks = job.get("decks", {})
     for i, (fid, geom) in enumerate(pieces):
-        xyz, tris = drape(geom, dem, terrain, cfg)
+        deck = decks.get(str(i))
+        if deck is None:
+            xyz, tris = drape(geom, dem, terrain, cfg)
+        else:
+            top = profile_sampler(
+                deck["line"], deck["stations"], deck["z"], float(cfg["drape_offset_m"])
+            )
+            xyz, tris = drape(geom, top, terrain, cfg)
+            outline = shapely.from_wkb(bytes.fromhex(deck["outline"]))
+            sxyz, stris = skirt(xyz, tris, outline, float(cfg["bridges"]["thickness_m"]))
+            arrays[f"sxyz{i}"] = sxyz
+            arrays[f"stris{i}"] = stris
         arrays[f"xyz{i}"] = xyz
         arrays[f"tris{i}"] = tris
         pts = interior_samples(geom, CLEARANCE_STEP_M)
@@ -251,7 +283,7 @@ def transport_cell(job: dict[str, Any]) -> dict[str, Any]:
 
 class TransportStage:
     name = "transport"
-    algorithm_version = "3"  # 2: drape against rendered terrain (ADR 0017); 3: style profile
+    algorithm_version = "4"  # 2: drape vs rendered terrain (ADR 0017); 3: style; 4: bridges
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "transport"
@@ -266,19 +298,81 @@ class TransportStage:
         gdf = gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"])
         rows: dict[str, dict[str, Any]] = {}
         skipped: dict[str, str] = {}
-        for rec in gdf.sort_values("feature_id").to_dict("records"):
+        tunnel_m: dict[str, float] = {}
+        ground_rows: list[dict[str, Any]] = []
+        deck_rows: list[dict[str, Any]] = []
+        recs = gdf.sort_values("feature_id").to_dict("records")
+        split = {r["feature_id"]: split_parts(r) for r in recs if skip_reason(r, cfg) is None}
+        extend = self._deck_extender(
+            [r for r in recs if any(p.kind == DECK for p in split.get(r["feature_id"], []))],
+            cfg,
+            prep,
+        )
+        for rec in recs:
+            fid = rec["feature_id"]
             reason = skip_reason(rec, cfg)
             if reason is not None:
-                skipped[rec["feature_id"]] = reason
+                skipped[fid] = reason
                 continue
-            rows[rec["feature_id"]] = rec
-        surfaces = road_surfaces(list(rows.values()), cfg, ctx.aoi.halo(ctx.halo_m))
+            parts = extend(rec, split[fid])
+            for p in parts:
+                if p.kind == TUNNEL:
+                    tunnel_m[fid] = tunnel_m.get(fid, 0.0) + float(p.line.length)
+            ground = [p for p in parts if p.kind == GROUND]
+            decks = [p for p in parts if p.kind == DECK]
+            if not ground and not decks:
+                skipped[fid] = "tunnel"
+                continue
+            rows[fid] = rec
+            if len(parts) == 1 and ground:
+                ground_rows.append(rec)  # the whole segment, unchanged
+            elif ground:
+                line = shapely.MultiLineString([p.line for p in ground])
+                ground_rows.append({**rec, "geometry": line})
+            for k, p in enumerate(decks):
+                deck_rows.append(
+                    {
+                        **rec,
+                        "geometry": p.line,
+                        "_deck": f"{fid}#{k}",
+                        "_range": (p.start, p.end),
+                        "_extended": p.extended_m,
+                    }
+                )
 
-        by_cell: dict[Cell, list[tuple[str, BaseGeometry]]] = {}
+        halo = ctx.aoi.halo(ctx.halo_m)
+        bcfg = cfg["bridges"]
+        profiles = self._profiles(deck_rows, cfg, prep)
+        deck_surfaces = road_surfaces(deck_rows, cfg, halo, key=lambda r: r["_deck"])
+        deck_info = {r["_deck"]: r for r in deck_rows}
+        low = shapely.union_all(
+            [
+                low_zone(
+                    r["geometry"],
+                    profiles[r["_deck"]],
+                    width_for(r, cfg),
+                    float(bcfg["ground_cut_below_m"]),
+                )
+                for r in deck_rows
+            ]
+        )
+        surfaces: list[tuple[str, BaseGeometry, str | None]] = []
+        for fid, g in road_surfaces(ground_rows, cfg, halo):
+            if not low.is_empty:
+                g = polygonal(shapely.difference(g, low))
+            if not g.is_empty:
+                surfaces.append((fid, g, None))
+        for key, g in deck_surfaces:
+            surfaces.append((str(deck_info[key]["feature_id"]), g, key))
+
+        by_cell: dict[Cell, list[tuple[str, BaseGeometry, str | None]]] = {}
         placed: dict[str, list[tuple[Cell, BaseGeometry]]] = {}
-        for fid, geom in surfaces:
+        outlines: dict[str, BaseGeometry] = {}
+        for fid, geom, deck in surfaces:
+            if deck is not None:
+                outlines[deck] = polygonal(shapely.intersection(geom, aoi))
             for cell, piece in split_by_cells(geom, grid, LEVEL, within=aoi).items():
-                by_cell.setdefault(cell, []).append((fid, piece))
+                by_cell.setdefault(cell, []).append((fid, piece, deck))
                 placed.setdefault(fid, []).append((cell, piece))
         if not by_cell:
             raise StageError("no road surfaces inside the AOI")
@@ -288,12 +382,19 @@ class TransportStage:
         jobs: dict[str, dict[str, Any]] = {}
         for cell in sorted(by_cell):
             stem = f"{cell.ix}_{cell.iy}"
+            cell_items = sorted(by_cell[cell], key=lambda t: (t[0], t[2] or ""))
             jobs[f"cell/{stem}"] = {
                 "cfg": dict(cfg),
-                "pieces": [
-                    (fid, shapely.to_wkb(g, hex=True))
-                    for fid, g in sorted(by_cell[cell], key=lambda t: t[0])
-                ],
+                "pieces": [(fid, shapely.to_wkb(g, hex=True)) for fid, g, _ in cell_items],
+                "decks": {
+                    str(i): {
+                        "line": shapely.to_wkb(deck_info[d]["geometry"], hex=True),
+                        **profiles[d].to_json(),
+                        "outline": shapely.to_wkb(outlines[d], hex=True),
+                    }
+                    for i, (_, _, d) in enumerate(cell_items)
+                    if d is not None
+                },
                 "dem": str(prep.dir / prep.outputs["dem"]["file"]),
                 "terrain_meshes": meshes,
                 "leaf_size": grid.cell_size(leaf),
@@ -305,6 +406,8 @@ class TransportStage:
         anchor = anchor_for(ctx)
         transformer = vertical_transformer()
         material = MaterialSpec("transport", roughness=float(cfg["roughness"]))
+        structure_rgba = hex_rgba(cfg["structure_colour"])
+        deck_fids = {str(r["feature_id"]) for r in deck_rows}
         contents: dict[Cell, TileContent] = {}
         sizes: dict[str, int] = {}
         surface_at_point: dict[str, float] = {}
@@ -332,9 +435,12 @@ class TransportStage:
                     z = surface_height_at(xyz, tris, np.array([rp.x]), np.array([rp.y]))[0]
                     if np.isfinite(z):
                         surface_at_point[fid] = float(z)
-                items.append(
-                    FeatureMesh(self._row(rows[fid], cfg), xyz, tris, colour_for(rows[fid], cfg))
-                )
+                row = self._row(rows[fid], cfg, fid in deck_fids)
+                items.append(FeatureMesh(row, xyz, tris, colour_for(rows[fid], cfg)))
+                if f"stris{i}" in arr.files and len(arr[f"stris{i}"]):
+                    items.append(
+                        FeatureMesh(row, arr[f"sxyz{i}"], arr[f"stris{i}"], structure_rgba)
+                    )
             if not items:
                 continue
             uri = content_uri(cell)
@@ -346,10 +452,33 @@ class TransportStage:
         doc = layer_tileset(LAYERS["transport"], contents, grid, anchor)
         write_json(ws.path / "tileset.json", doc)
 
-        companion = self._companion(rows, placed, rep_points, surface_at_point, cfg, grid)
+        bridges = self._bridges(deck_rows, profiles, deck_surfaces, placed, cfg)
+        companion = self._companion(
+            rows, placed, rep_points, surface_at_point, cfg, grid, bridges, tunnel_m
+        )
         self._write_companion(ws.path / "_companion.parquet", companion)
         d = np.concatenate(clearance) if clearance else np.zeros(0)
-        qa = self._qa(gdf, rows, skipped, surfaces, placed, companion, d, sizes)
+        kinds: dict[str, list[BaseGeometry]] = {"ground": [], "deck": []}
+        for items_ in by_cell.values():
+            for _, piece, deck in items_:
+                kinds["ground" if deck is None else "deck"].append(piece)
+        qa = self._qa(
+            gdf, rows, skipped, [(f, g) for f, g, _ in surfaces], placed, companion, d, sizes,
+            kinds,
+        )  # fmt: skip
+        qa["bridges"] = {
+            "decks": len(deck_rows),
+            "decks_placed": sum(1 for b in bridges.values() for _ in b["decks"]),
+            "features_with_deck": len(bridges),
+            "deck_length_m": round(sum(b["deck_length_m"] for b in bridges.values()), 1),
+            "fallback_decks": sorted(
+                k for b in bridges.values() for k in b["decks"] if profiles[k].source == "fallback"
+            ),
+            "max_height_m": round(max((b["deck_height_max_m"] for b in bridges.values()),
+                                      default=0.0), 2),
+            "tunnel_parts_skipped_m": round(sum(tunnel_m.values()), 1),
+        }  # fmt: skip
+        qa["summary"]["bridge_decks"] = qa["bridges"]["decks_placed"]
         write_json(ws.path / "transport_qa.json", qa)
         layer_box = Box.union(c.box for c in contents.values())
         log.info("transport done", **qa["summary"])
@@ -363,7 +492,7 @@ class TransportStage:
         }
 
     @staticmethod
-    def _row(rec: Mapping[str, Any], cfg: Mapping[str, Any]) -> dict[str, Any]:
+    def _row(rec: Mapping[str, Any], cfg: Mapping[str, Any], deck: bool = False) -> dict[str, Any]:
         def s(v: Any) -> str | None:
             return None if v is None or (isinstance(v, float) and np.isnan(v)) else str(v)
 
@@ -375,10 +504,116 @@ class TransportStage:
             "source_provider": s(rec.get("source_provider")),
             "source_record_id": s(rec.get("source_record_id")),
             "lod": "n/a",
-            "reconstruction_method": f"draped on DEM + {cfg['drape_offset_m']} m",
+            "reconstruction_method": f"draped on DEM + {cfg['drape_offset_m']} m"
+            + ("; bridge deck on LiDAR DSM profile" if deck else ""),
             "synthetic_appearance": 1,
             "style_profile": cfg.get("style_profile"),
         }
+
+    @staticmethod
+    def _samplers(
+        lines: list[BaseGeometry], prep: StageResult
+    ) -> tuple[Callable[[Any, Any], Any], Callable[[Any, Any], Any]]:
+        """(DSM probe, DEM sampler) over the bounds of ``lines``."""
+        bounds = tuple(shapely.total_bounds(lines))
+        dem = DemSampler(prep.dir / prep.outputs["dem"]["file"], bounds)
+        dsm_out = prep.outputs.get("dsm")
+        if dsm_out:
+            return RasterProbe(prep.dir / dsm_out["file"], bounds), dem
+
+        def nodsm(x: Any, y: Any) -> Any:
+            return np.full(len(x), np.nan)
+
+        return nodsm, dem
+
+    @staticmethod
+    def _deck_extender(
+        recs: list[dict[str, Any]], cfg: Mapping[str, Any], prep: StageResult
+    ) -> Callable[[Mapping[str, Any], list[Part]], list[Part]]:
+        """``(rec, parts) -> parts`` with deck ends moved to the abutments."""
+        if not recs:
+            return lambda rec, parts: parts
+        dsm, dem = TransportStage._samplers([r["geometry"] for r in recs], prep)
+        bcfg = cfg["bridges"]
+
+        def run(rec: Mapping[str, Any], parts: list[Part]) -> list[Part]:
+            def ends(p: Part) -> tuple[float, float, float, float]:
+                pr = deck_profile(p.line, width_for(rec, cfg), dsm, dem, bcfg)
+                return float(pr.z[0]), float(pr.z[-1]), *pr.end_step_m
+
+            return extend_decks(rec["geometry"], parts, ends, dem, bcfg)
+
+        return run
+
+    @staticmethod
+    def _profiles(
+        deck_rows: list[dict[str, Any]], cfg: Mapping[str, Any], prep: StageResult
+    ) -> dict[str, DeckProfile]:
+        """Deck profile of every bridge part, from the prepared DSM and DEM."""
+        if not deck_rows:
+            return {}
+        dsm, dem = TransportStage._samplers([r["geometry"] for r in deck_rows], prep)
+        return {
+            r["_deck"]: deck_profile(r["geometry"], width_for(r, cfg), dsm, dem, cfg["bridges"])
+            for r in deck_rows
+        }
+
+    @staticmethod
+    def _bridges(
+        deck_rows: list[dict[str, Any]],
+        profiles: Mapping[str, DeckProfile],
+        deck_surfaces: list[tuple[str, BaseGeometry]],
+        placed: Mapping[str, list[tuple[Cell, BaseGeometry]]],
+        cfg: Mapping[str, Any],
+    ) -> dict[str, dict[str, Any]]:
+        """Per feature: its placed decks (key, length, max height above the DEM)."""
+        kept = {k for k, _ in deck_surfaces}
+        out: dict[str, dict[str, Any]] = {}
+        for r in deck_rows:
+            key, fid = r["_deck"], str(r["feature_id"])
+            if key not in kept or fid not in placed:
+                continue
+            p = profiles[key]
+            b = out.setdefault(
+                fid,
+                {
+                    "decks": [],
+                    "parts": [],
+                    "deck_length_m": 0.0,
+                    "deck_height_max_m": 0.0,
+                    "sources": [],
+                },
+            )
+            line = r["geometry"]
+            half = float(line.length) / 2
+            mid = line.interpolate(half)
+            a = line.interpolate(max(half - 1.0, 0.0))
+            c = line.interpolate(min(half + 1.0, float(line.length)))
+            b["decks"].append(key)
+            b["parts"].append(
+                {
+                    "from": round(float(r["_range"][0]), 6),
+                    "to": round(float(r["_range"][1]), 6),
+                    "length_m": round(float(line.length), 2),
+                    "height_max_m": round(p.max_height_m, 2),
+                    "mid": [
+                        round(mid.x, 2),
+                        round(mid.y, 2),
+                        round(float(np.interp(half, p.stations, p.z)), 2),
+                    ],
+                    "bearing_deg": round(
+                        float(np.degrees(np.arctan2(c.x - a.x, c.y - a.y)) % 360), 1
+                    ),
+                    "source": p.source,
+                    "grade_clipped_share": p.grade_clipped_share,
+                    "end_step_m": list(p.end_step_m),
+                    "extended_m": list(r["_extended"]),
+                }
+            )
+            b["deck_length_m"] += float(r["geometry"].length)
+            b["deck_height_max_m"] = max(b["deck_height_max_m"], p.max_height_m)
+            b["sources"].append(p.source)
+        return out
 
     @staticmethod
     def _companion(
@@ -388,16 +623,22 @@ class TransportStage:
         surface_at_point: Mapping[str, float],
         cfg: Mapping[str, Any],
         grid: Any,
+        bridges: Mapping[str, Mapping[str, Any]] | None = None,
+        tunnel_m: Mapping[str, float] | None = None,
     ) -> list[dict[str, Any]]:
+        bridges = bridges or {}
+        tunnel_m = tunnel_m or {}
+        bcfg = cfg.get("bridges", {})
         out = []
         for fid in sorted(placed):
             rec = rows[fid]
+            br = bridges.get(fid)
             parts = placed[fid]
             geom = shapely.union_all([g for _, g in parts])
             z = surface_at_point.get(fid)
             out.append(
                 {
-                    **TransportStage._row(rec, cfg),
+                    **TransportStage._row(rec, cfg, br is not None),
                     "geometry": geom,
                     "tile_ids": sorted({grid.tile_id(c) for c, _ in parts}),
                     "surface_elev_at_point_m": None if z is None else round(z, 3),
@@ -411,6 +652,7 @@ class TransportStage:
                             "drape_offset_m": cfg["drape_offset_m"],
                             "segment_m": cfg["segment_m"],
                             "steiner_m": cfg["steiner_m"],
+                            **({"bridges": dict(bcfg)} if br is not None else {}),
                         },
                         sort_keys=True,
                     ),
@@ -429,6 +671,12 @@ class TransportStage:
                     "road_surface": rec.get("road_surface"),
                     "width_m": width_for(rec, cfg),
                     "area_m2": round(float(geom.area), 3),
+                    "structure": "bridge" if br is not None else "",
+                    "deck_length_m": round(br["deck_length_m"], 2) if br else None,
+                    "deck_height_max_m": round(br["deck_height_max_m"], 2) if br else None,
+                    "deck_profile_source": ",".join(sorted(set(br["sources"]))) if br else None,
+                    "deck_parts": json.dumps(br["parts"], sort_keys=True) if br else None,
+                    "tunnel_skipped_m": round(tunnel_m[fid], 2) if fid in tunnel_m else None,
                 }
             )
         return out
@@ -450,10 +698,26 @@ class TransportStage:
         companion: list[dict[str, Any]],
         d: Any,
         sizes: Mapping[str, int],
+        kinds: Mapping[str, list[BaseGeometry]] | None = None,
     ) -> dict[str, Any]:
+        """``overlap_rel`` is measured within ground parts and within decks (a deck over
+        a road it crosses is intended); ``deck_over_ground_m2`` reports that area."""
         pieces = [g for parts in placed.values() for _, g in parts]
+        kinds = kinds or {"ground": pieces, "deck": []}
         area_sum = float(sum(g.area for g in pieces))
-        area_union = float(shapely.union_all(pieces).area) if pieces else 0.0
+
+        def overlap(ps: list[BaseGeometry]) -> tuple[float, float]:
+            tot = float(sum(g.area for g in ps))
+            return tot, float(shapely.union_all(ps).area) if ps else 0.0
+
+        gs, gu = overlap(kinds["ground"])
+        ds, du = overlap(kinds["deck"])
+        area_union = gu + du
+        deck_over = (
+            float(shapely.intersection(shapely.union_all(kinds["ground"]),
+                                       shapely.union_all(kinds["deck"])).area)
+            if kinds["deck"] and kinds["ground"] else 0.0
+        )  # fmt: skip
         reasons: dict[str, int] = {}
         for r in skipped.values():
             reasons[r] = reasons.get(r, 0) + 1
@@ -463,7 +727,8 @@ class TransportStage:
             "roads": len(companion),
             "named": named,
             "area_m2": round(area_sum, 1),
-            "overlap_rel": round((area_sum - area_union) / area_union, 8) if area_union else 0.0,
+            "overlap_rel": (round((gs + ds - area_union) / area_union, 8) if area_union else 0.0),
+            "deck_over_ground_m2": round(deck_over, 1),
             "clearance_min_m": round(float(d.min()), 4) if n else None,
             "clearance_p01_m": round(float(np.percentile(d, 1)), 4) if n else None,
             "clearance_low_share": round(float((d < CLEARANCE_MIN_M).sum() / n), 6) if n else None,

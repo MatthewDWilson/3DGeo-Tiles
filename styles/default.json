@@ -1,6 +1,6 @@
 {
   "id": "default",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "scope": "global",
   "provisional": false,
   "description": "Generic default profile (plan §5.10): neutral, plausible materials with no regional claims. Measured values (roof colours sampled from the orthophoto, heights from LiDAR) always take precedence; this profile fills only what is not observed.",
@@ -64,7 +64,8 @@
       "residential": 7, "living_street": 6, "unclassified": 6, "service": 4, "cycleway": 2,
       "footway": 1.8, "path": 1.8, "pedestrian": 1.8, "steps": 1.5, "track": 3
     },
-    "default_width_m": 4.0
+    "default_width_m": 4.0,
+    "bridge_structure": {"colour": "#9c9a93", "roughness": 0.9}
   },
   "tree": {
     "archetype_weights": {

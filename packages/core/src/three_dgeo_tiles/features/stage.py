@@ -91,6 +91,11 @@ def map_segment(rec: dict[str, Any], release: str) -> dict[str, Any]:
         "is_bridge": "is_bridge" in fl,
         "is_tunnel": "is_tunnel" in fl,
         "level": level,
+        "linear_ranges": json.dumps(
+            ov.linear_ranges(rec.get("level_rules"), rec.get("road_flags")),
+            sort_keys=True,
+            separators=(",", ":"),
+        ),
     }
 
 
@@ -111,7 +116,7 @@ CLASSES: dict[str, tuple[str, Callable[[dict[str, Any], str], dict[str, Any]]]] 
 
 class FeaturesStage:
     name = "features"
-    algorithm_version = "1"
+    algorithm_version = "2"  # 2: transport ``linear_ranges`` (M10 bridges)
     upstream: tuple[str, ...] = ()
     lock_roles: tuple[str, ...] = ("buildings", "transport", "water")
     config_key = "features"

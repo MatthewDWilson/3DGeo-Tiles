@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### M10.1: bridges (2026-12-11)
+- **Fix:** road segments with an Overture level or bridge *range* are no longer dropped whole. The features stage writes `linear_ranges`, and transport cuts segments into ground, deck and tunnel parts.
+- **Bridge decks:**
+  - the profile comes from the LiDAR DSM, with a grade limit; ends are pinned to the DEM or extended to the abutment;
+  - each deck has a skirt and underside;
+  - deck and ground overlap are handled separately.
+- **Records:** companion `structure`, `deck_*`, `deck_parts` and `tunnel_skipped_m`; transport QA `bridges`.
+- **Style:** `default@1.1.0` with `road.bridge_structure`.
+- **Tests and decisions:** viewer `test_bridge_closeups`; ADR 0020.
+
 ### M9: style, companion, QA report, POC acceptance (2026-12-10)
 - **Style profile** (`styles/schema.json`, `styles/default.json`, §5.10):
   - validated, with deterministic per-feature seeds;

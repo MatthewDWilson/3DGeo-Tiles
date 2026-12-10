@@ -45,6 +45,7 @@ SCHEMAS: dict[str, dict[str, pa.DataType]] = {
         "is_bridge": pa.bool_(),
         "is_tunnel": pa.bool_(),
         "level": pa.int32(),
+        "linear_ranges": pa.string(),
         "length_m": pa.float64(),
     },
     "water": {

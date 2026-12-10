@@ -1,7 +1,18 @@
 # Status
 
-**Current milestone:** none. M9 is done; waiting at **R4** (POC sign-off, dev issue 16). Only documentation and test hardening within M9 until then.
-**Last updated:** 2026-12-10 (M9 session)
+**Current milestone:** M10 Quality and scale. R4 approved 2026-12-10 (dev issue 16). One PR per item, in the human's order (ADR 0020):
+1. bridges (dev PR 18);
+2. vegetation texture;
+3. building and roof facades;
+4. water lines as channels;
+5. railway;
+6. Giro3D check;
+7. compression;
+8. Canterbury style;
+9. larger AOI (Christchurch, then Auckland).
+
+After that, a plan for a European application. The human approved amending §5.4 for JPEG base-colour textures on lit layers (dev issue 16); this goes into the item-2 PR.
+**Last updated:** 2026-12-11 (M10 session)
 
 ## Milestones
 
@@ -16,8 +27,8 @@
 | M6 Buildings LOD1 + LOD2 | Done 2026-12-10 (dev PR 10, tag `m6-done`) | R3: approved (dev issue 11; follow-up dev PR 12) |
 | M7 Transport + water | Done 2026-12-10 (dev PR 13, tag `m7-done`) | |
 | M8 Vegetation | Done 2026-12-10 (dev PR 14, tag `m8-done`) | |
-| M9 Style, companion, QA, POC acceptance | Done 2026-12-10 (dev PR 15, tag `m9-done`) | R4: waiting (dev issue 16) |
-| M10 Quality and scale | Not started | |
+| M9 Style, companion, QA, POC acceptance | Done 2026-12-10 (dev PR 15, tag `m9-done`) | R4: approved 2026-12-10 (dev issue 16) |
+| M10 Quality and scale | In progress: item 1 bridges (dev PR 18) | |
 | M11 Standalone API | Not started | |
 | M12 EDDIE v5 plugin | Not started | R5 |
 
@@ -52,6 +63,31 @@
   - Candidate views show at most one or two boxes, because the synthetic lattice does not follow real places.
 - **Viewpoints:** 8 candidates (2 each residential, commercial, river, park) plus an overview, from Overture `2026-11-18.0` `places`/`base`. See `docs/evidence/m2/viewpoints.md`. **Confirmed at R2** (dev issue 6).
 - **Viewer access:** `serve` was checked inside WSL (200s, MIME, CORS, 206 ranges). **The Windows-side routes could not be verified from this session:** WSL interop fails (`UtilAcceptVsock: accept4 failed 110`, probably because WSL was started by the S4U keep-alive task), and the agent has no Windows SSH credentials. Windows sshd is reachable from WSL on :22. The human is asked to confirm both routes at R2; `viewer/README.md` documents a fallback (`--host 0.0.0.0` plus the WSL IP). **R2 outcome:** the human confirmed `http://localhost:8080` works in a browser on the build machine; the SSH tunnel from another computer did not work, which the human accepted (not pursued).
+
+## M10 results (in progress)
+
+### Item 1: bridges (dev PR 18, ADR 0020)
+- **Pre-existing M7 defect, fixed.**
+  - **Cause:** Overture `level` and `is_bridge` apply to *ranges* of a segment, but M7 skipped the whole segment.
+  - **Effect:** 33 road segments were missing in full.
+  - **Fix:** segments are now cut along `linear_ranges` (features stage v2).
+- **Decks:**
+  - **Profile:** the point cloud has no class 17, so heights come from the LiDAR DSM (cross-section median every 2 m, rolling median), with an 8% grade envelope that removes structures seen above the deck.
+  - **Ends:** an end within 1 m of the DEM is pinned to it; a higher end is extended up to 15 m to the abutment.
+  - **Geometry:** a 1 m skirt and underside in the style's `bridge_structure` colour.
+- **POC, R4 → now:**
+  - **Roads:** 1087 → 1119 features, 577,248 → 614,348 m².
+  - **Decks:** 24 placed, 1,355 m in total, highest 10.6 m. No fallback decks.
+  - **Deck ends:** 10 of 11 high ends extended by 1–10 m. One end keeps a 4.7 m step (Kaiapoi to Pinacres path), recorded.
+  - **Unchanged:** overlap 0.0; clearance min 0.048 m, P01 0.15 m.
+  - **Sizes:** transport GLBs 16.7 → 18.1 MB; product 206.2 → 207.6 MB.
+  - **QA:** validator 0 errors, 0 warnings; QA PASS.
+- **Screenshots:** `docs/evidence/m10/bridges/`. The decks span the Kaiapoi River (motorway, Williams Street, Smith Street), and the overpass crosses the motorway, which continues beneath. The decks meet the draped roads at the abutments.
+- **Style:** `default@1.1.0`, which adds `road.bridge_structure`.
+- **Checks:**
+  - **Determinism:** after deleting and rebuilding transport, all 29 transport GLBs are byte-identical.
+  - **Tests:** `test-all` 256 passed (skeleton viewer 4 passed, 9 skipped).
+  - **Viewer tests on the full product:** 13 passed in 17 min 45 s, including the new `test_bridge_closeups`, whose screenshots I inspected.
 
 ## M9 results (2026-12-10)
 - **Product:** `2dc5db84fc596a27`, the same from two clean data dirs and from the main data dir. Report: `docs/POC-REPORT.md`; decisions: ADR 0019; QA: `docs/evidence/m9/qa-report.md`.

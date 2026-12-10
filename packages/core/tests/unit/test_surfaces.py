@@ -90,9 +90,9 @@ def test_flat_caps_and_halo_clip() -> None:
 
 def test_skip_rules_and_width() -> None:
     assert skip_reason({"subtype": "rail"}, CFG) == "subtype rail"
-    assert skip_reason({"subtype": "road", "level": 1}, CFG) == "level 1"
-    assert skip_reason({"subtype": "road", "level": -1}, CFG) == "level -1"
-    assert skip_reason({"subtype": "road", "is_bridge": True}, CFG) == "bridge"
+    # Levels, bridges and tunnels are split per range (test_bridges.py), not skipped.
+    assert skip_reason({"subtype": "road", "level": 1}, CFG) is None
+    assert skip_reason({"subtype": "road", "is_bridge": True}, CFG) is None
     assert skip_reason({"subtype": "road", "level": 0}, CFG) is None
     assert skip_reason({"subtype": "road", "level": float("nan")}, CFG) is None
     assert width_for({"class": "primary"}, CFG) == 12

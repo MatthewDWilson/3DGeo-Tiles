@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import shutil
+from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -27,8 +28,16 @@ ENTRIES: dict[str, tuple[str, str, dict[str, Any]]] = {
 }
 
 
-def fixture_lock(cache_root: Path, halo_m: float = 50.0) -> SourceLock:
-    """Copy the fixture files into ``cache_root`` and lock them as local assets."""
+def fixture_lock(
+    cache_root: Path,
+    halo_m: float = 50.0,
+    mutate: Mapping[str, Callable[[Path], None]] | None = None,
+) -> SourceLock:
+    """Copy the fixture files into ``cache_root`` and lock them as local assets.
+
+    ``mutate`` maps a role to a function that edits the copied file in place before it
+    is hashed (synthetic variants of the fixture, e.g. a bridge range on a road).
+    """
     cache_root.mkdir(parents=True, exist_ok=True)
     aoi = load_aoi(FIX / "window.geojson", "kaiapoi-small")
     entries = []
@@ -36,6 +45,8 @@ def fixture_lock(cache_root: Path, halo_m: float = 50.0) -> SourceLock:
         dest = cache_root / role / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(FIX / name, dest)
+        if mutate and role in mutate:
+            mutate[role](dest)
         entries.append(
             LockEntry(
                 source_id=sid,
@@ -66,9 +77,14 @@ def fixture_lock(cache_root: Path, halo_m: float = 50.0) -> SourceLock:
     )
 
 
-def fixture_context(tmp: Path, *, workers: int = 2) -> BuildContext:
+def fixture_context(
+    tmp: Path,
+    *,
+    workers: int = 2,
+    mutate: Mapping[str, Callable[[Path], None]] | None = None,
+) -> BuildContext:
     cache = tmp / "sources"
-    lock = fixture_lock(cache)
+    lock = fixture_lock(cache, mutate=mutate)
     config = load_pipeline_config()
     config = {**config, "runtime": {"workers": workers}}
     return BuildContext(
