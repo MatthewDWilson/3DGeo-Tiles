@@ -89,6 +89,18 @@ After that, a plan for a European application. The human approved amending §5.4
   - **Tests:** `test-all` 256 passed (skeleton viewer 4 passed, 9 skipped).
   - **Viewer tests on the full product:** 13 passed in 17 min 45 s, including the new `test_bridge_closeups`, whose screenshots I inspected.
 
+### Items 2 and 3: vegetation and building textures (dev PR 19, dev PR 20)
+Both wait for the human's approval (§5.4 amendment); their results are recorded on those branches.
+
+### Item 4: water lines as narrow channels (dev PR 21, ADR 0023)
+- **What:** each water line is buffered to its class width (`water.channel_width_m`: stream 3 m, drain 2 m, ditch 1.5 m…), gives way to the polygons and to earlier channels, and is draped on the terrain + 0.05 m (`level_source = dem_drape`).
+- **POC:**
+  - 14 channels (2,374 m²) added to the 10 polygons; gap lines 14 (1,057.5 m) → 0;
+  - water GLBs 3.19 → 3.29 MB (15 tiles); validator 0 errors;
+  - after a clean rebuild of water, all 15 water GLBs are byte-identical.
+- **Tests:** `test-all` 258 passed (skeleton viewer 4 passed, 9 skipped); viewer on the full product 13 passed.
+- **Screenshots:** `docs/evidence/m10/water/before-after.jpg`, inspected: the channels follow the drains in the ortho, without gaps.
+
 ## M9 results (2026-12-10)
 - **Product:** `2dc5db84fc596a27`, the same from two clean data dirs and from the main data dir. Report: `docs/POC-REPORT.md`; decisions: ADR 0019; QA: `docs/evidence/m9/qa-report.md`.
 - **Style profile:**

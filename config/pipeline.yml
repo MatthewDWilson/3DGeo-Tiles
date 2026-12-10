@@ -57,7 +57,9 @@ water:              # plan §6.7; colour, alpha and roughness come from the styl
   surface_offset_m: 0.05
   segment_m: 2.0         # vertex spacing where the surface follows the terrain (ADR 0017)
   steiner_m: 3.0
-  gap_line_buffer_m: 3.0  # a water line counts as covered when within this of a polygon
+  gap_line_buffer_m: 3.0  # a water line counts as covered when within this of a surface
+  # Water lines become channels this wide (m), by Overture class (ADR 0023).
+  channel_width_m: {stream: 3.0, river: 8.0, canal: 6.0, drain: 2.0, ditch: 1.5, default: 2.0}
 
 vegetation:         # plan §6.8; archetypes, colours and seeds come from the style profile
   classes: [3, 4, 5]      # present in the AOI, so no class-1 fallback

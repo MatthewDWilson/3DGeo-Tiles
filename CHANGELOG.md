@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### M10.4: water channels (2026-12-11)
+- **Channels:** water lines become narrow channels, buffered by class width (`water.channel_width_m`) and draped on the terrain.
+- **Companion:** `level_source = dem_drape`.
+- **QA:** `channels` and `channel_area_m2`.
+- ADR 0023.
+
 ### M10.1: bridges (2026-12-11)
 - **Fix:** road segments with an Overture level or bridge *range* are no longer dropped whole. The features stage writes `linear_ranges`, and transport cuts segments into ground, deck and tunnel parts.
 - **Bridge decks:**

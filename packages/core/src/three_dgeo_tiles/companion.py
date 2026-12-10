@@ -102,7 +102,11 @@ FIELDS: dict[str, tuple[str, str, str]] = {
     "tunnel_skipped_m": ("float64", "road", "Length of tunnel parts not built (m)."),
     # water
     "water_level_m": ("float64", "water", "Water level (NZVD2016)."),
-    "level_source": ("string", "water", "lidar_class9_median or dem_p5."),
+    "level_source": (
+        "string",
+        "water",
+        "lidar_class9_median, dem_p5, or dem_drape (a channel from a water line, ADR 0023).",
+    ),
     "class9_points": ("int64", "water", "LiDAR class-9 points inside the polygon."),
     "confidence_level": ("float64", "water", "0–1 confidence in the water level."),
     "terrain_above_share": ("float64", "water", "Share of the surface where terrain > level."),

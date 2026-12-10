@@ -70,7 +70,14 @@ def test_transport_qa(built: dict[str, Any]) -> None:
 def test_water_qa(built: dict[str, Any]) -> None:
     q = built["wqa"]
     assert q["summary"]["water_polygons"] >= 1
-    assert {p["level_source"] for p in q["polygons"]} <= {"lidar_class9_median", "dem_p5"}
+    sources = {"lidar_class9_median", "dem_p5", "dem_drape"}
+    assert {p["level_source"] for p in q["polygons"]} <= sources
+    # Polygons and channels (ADR 0023) never overlap.
+    comp = built["companion"]
+    water = comp[comp["feature_id"].str.startswith("water:")].geometry.to_list()
+    for i, a in enumerate(water):
+        for b in water[i + 1 :]:
+            assert a.intersection(b).area < 1e-6
     for p in q["polygons"]:
         if p["level_source"] == "lidar_class9_median":
             assert p["class9_points"] >= built["ctx"].config["water"]["min_class9_points"]

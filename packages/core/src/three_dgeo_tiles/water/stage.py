@@ -1,8 +1,10 @@
 """The ``water`` stage (plan §6.7): flat, alpha-blended water surfaces at L2.
 
 - Overture water **polygons** are clipped to the AOI and made non-overlapping (in
-  ``feature_id`` order). Water lines (streams, ditches, drains) are not meshed; those
-  not covered by a polygon are recorded as gaps.
+  ``feature_id`` order). Water **lines** (streams, ditches, drains) become narrow
+  channels (ADR 0023): each line is buffered to its class width from the config and
+  loses whatever polygons or earlier channels already cover, so channels join the
+  polygons they flow into. Channels are draped on the terrain (``dem_drape``).
 - Level per polygon: the median Z of LiDAR class-9 (water) points inside it; with
   fewer than ``min_class9_points``, the DEM P5 inside it, with a lower confidence.
 - Mesh: flat at level + 0.05 m, cut along L2 cells; the feature ID repeats in every
@@ -45,6 +47,7 @@ from three_dgeo_tiles.pipeline.runner import (
     style_of,
 )
 from three_dgeo_tiles.surfaces import (
+    DemSampler,
     FeatureMesh,
     TerrainSampler,
     hex_rgba,
@@ -72,7 +75,37 @@ FloatArray = npt.NDArray[np.float64]
 LEVEL = 2
 #: Terrain-vs-water sample spacing (m).
 SAMPLE_STEP_M = 1.0
-CONFIDENCE = {"lidar_class9_median": 0.8, "dem_p5": 0.4}
+CONFIDENCE = {"lidar_class9_median": 0.8, "dem_p5": 0.4, "dem_drape": 0.3}
+#: Channel pieces smaller than this are dropped (slivers left by the polygons).
+MIN_CHANNEL_AREA_M2 = 2.0
+
+
+def channel_width(cls: Any, widths: Mapping[str, float]) -> float:
+    """The channel width (m) of a water line of class ``cls`` (else ``default``)."""
+    key = cls if isinstance(cls, str) and cls in widths else "default"
+    return float(widths[key])
+
+
+def channels(
+    recs: Mapping[str, Mapping[str, Any]], aoi: BaseGeometry, widths: Mapping[str, float]
+) -> list[tuple[str, BaseGeometry]]:
+    """(feature_id, polygon) of every water line in the AOI, buffered to its class
+    width with flat ends, in ``feature_id`` order (not yet made non-overlapping)."""
+    out = []
+    for fid in sorted(recs):
+        g = recs[fid]["geometry"]
+        if g.geom_type not in ("LineString", "MultiLineString"):
+            continue
+        inside = shapely.intersection(g, aoi)
+        if inside.is_empty or inside.length == 0:
+            continue
+        w = channel_width(recs[fid].get("class"), widths)
+        poly = shapely.intersection(inside.buffer(w / 2, cap_style="flat", join_style="round"), aoi)
+        poly = polygonal(poly)
+        if not poly.is_empty:
+            out.append((fid, poly))
+    return out
+
 
 PROPERTY_KEYS = (
     "feature_id",
@@ -141,7 +174,8 @@ def water_level(
 
 class WaterStage:
     name = "water"
-    algorithm_version = "4"  # 2: never under the terrain; 3: level normals (ADR 0017); 4: style
+    # 2: never under the terrain; 3: level normals (ADR 0017); 4: style; 5: channels
+    algorithm_version = "5"
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "water"
@@ -163,7 +197,18 @@ class WaterStage:
                 g = polygonal(shapely.intersection(r["geometry"], aoi))
                 if not g.is_empty:
                     polys.append((fid, g))
-        surfaces = non_overlapping(polys)
+        n_polys = len(non_overlapping(polys))
+        widths = ctx.config["water"]["channel_width_m"]
+        lines = channels(recs, aoi, widths)
+        placed = non_overlapping(polys + lines)
+        surfaces = [
+            (fid, g)
+            for fid, g in placed
+            if recs[fid]["geometry"].geom_type in ("Polygon", "MultiPolygon")
+            or g.area >= MIN_CHANNEL_AREA_M2
+        ]
+        is_channel = {fid for fid, _ in lines}
+        assert sum(fid not in is_channel for fid, _ in surfaces) == n_polys
 
         # Class-9 points over the AOI, one resumable step per LAZ tile.
         lidar = prep.outputs["lidar"]
@@ -199,40 +244,59 @@ class WaterStage:
         by_cell: dict[Cell, list[FeatureMesh]] = {}
         companion = []
         coverage = []
-        with rasterio.open(prep.dir / prep.outputs["dem"]["file"]) as dem:
+        dem_path = prep.dir / prep.outputs["dem"]["file"]
+        dem_bilinear = DemSampler(dem_path, tuple(aoi.bounds)) if lines else None
+        with rasterio.open(dem_path) as dem:
             for fid, geom in surfaces:
                 rec = recs[fid]
-                level, source, n9 = water_level(geom, c9, dem, int(cfg["min_class9_points"]))
-                z = level + off
-                row = self._row(rec, level, source, cfg["style_profile"])
+                channel = fid in is_channel
+                if channel:
+                    assert dem_bilinear is not None
+                    level, source, n9 = float("nan"), "dem_drape", 0
+                    flat = dem_bilinear
+                else:
+                    level, source, n9 = water_level(geom, c9, dem, int(cfg["min_class9_points"]))
+                    flat = _constant(level)
+                width = channel_width(rec.get("class"), widths) if channel else None
+                row = self._row(rec, level, source, cfg["style_profile"], width)
                 pieces = split_by_cells(geom, grid, LEVEL)
-                flat = _constant(level)
+                zs = []
                 draped_v = total_v = 0
                 for cell, piece in pieces.items():
                     xyz, tris = drape(piece, flat, terrain, drape_cfg)
                     if not len(tris):
                         continue
                     total_v += len(xyz)
-                    draped_v += int((xyz[:, 2] > z + 1e-3).sum())
+                    zs.append(xyz[:, 2])
+                    if not channel:
+                        draped_v += int((xyz[:, 2] > level + off + 1e-3).sum())
                     by_cell.setdefault(cell, []).append(FeatureMesh(row, xyz, tris, rgba))
+                if channel:
+                    # A channel's "level" is the median of its draped surface.
+                    level = float(np.median(np.concatenate(zs))) - off if zs else float("nan")
+                    draped_v = total_v
+                z = level + off
                 pts = interior_samples(geom, SAMPLE_STEP_M)
                 t = terrain(pts[:, 0], pts[:, 1]) if len(pts) else np.zeros(0)
                 t = t[np.isfinite(t)]
                 hidden = float((t > z).mean()) if len(t) else None
                 near = float((np.abs(t - z) < off).mean()) if len(t) else None
-                coverage.append((fid, len(t), hidden, near))
+                if not channel:  # draped channels sit at the offset by construction
+                    coverage.append((fid, len(t), hidden, near))
                 rp = geom.representative_point()
                 companion.append(
                     {
                         **row,
                         "geometry": geom,
                         "tile_ids": sorted(grid.tile_id(c) for c in pieces),
-                        "surface_elev_at_point_m": round(z, 3),
+                        "surface_elev_at_point_m": None if channel else round(z, 3),
                         "water_level_m": round(level, 3),
                         "level_source": source,
                         "class9_points": n9,
                         "confidence_level": CONFIDENCE[source],
-                        "terrain_above_share": None if hidden is None else round(hidden, 4),
+                        "terrain_above_share": None
+                        if hidden is None or channel  # a single level means nothing here
+                        else round(hidden, 4),
                         "draped_vertex_share": round(draped_v / total_v, 4) if total_v else None,
                         "is_intermittent": rec.get("is_intermittent"),
                         "vertical_datum": "EPSG:7839",
@@ -240,7 +304,9 @@ class WaterStage:
                         "source_properties": rec.get("source_properties"),
                         "licence_refs": rec.get("licence_refs"),
                         "reconstruction_params": json.dumps(
-                            {
+                            {"surface_offset_m": off, "channel_width_m": width}
+                            if channel
+                            else {
                                 "surface_offset_m": off,
                                 "min_class9_points": cfg["min_class9_points"],
                             },
@@ -251,7 +317,7 @@ class WaterStage:
                             {"colour": cfg["colour"], "alpha": cfg["alpha"]}, sort_keys=True
                         ),
                         "fallback_reason": ""
-                        if source == "lidar_class9_median"
+                        if source in ("lidar_class9_median", "dem_drape")
                         else f"{n9} class-9 points (< {cfg['min_class9_points']})",
                         "subtype": rec.get("subtype"),
                         "area_m2": round(float(geom.area), 3),
@@ -298,7 +364,13 @@ class WaterStage:
         }
 
     @staticmethod
-    def _row(rec: Mapping[str, Any], level: float, source: str, style_ref: str) -> dict[str, Any]:
+    def _row(
+        rec: Mapping[str, Any],
+        level: float,
+        source: str,
+        style_ref: str,
+        width: float | None = None,
+    ) -> dict[str, Any]:
         def s(v: Any) -> str | None:
             return None if v is None or (isinstance(v, float) and np.isnan(v)) else str(v)
 
@@ -312,7 +384,11 @@ class WaterStage:
             "height_m": None,
             "height_confidence": CONFIDENCE[source],
             "lod": "n/a",
-            "reconstruction_method": f"flat at {source.replace('_', ' ')} level + 0.05 m",
+            "reconstruction_method": (
+                f"channel {width:g} m wide from the water line, draped on the terrain + 0.05 m"
+                if width is not None
+                else f"flat at {source.replace('_', ' ')} level + 0.05 m"
+            ),
             "synthetic_appearance": 1,
             "style_profile": style_ref,
         }
@@ -375,7 +451,11 @@ class WaterStage:
         )
         gap_lines = [x for x in lines if x["uncovered_m"] > 0]
         summary = {
-            "water_polygons": len(companion),
+            "water_polygons": sum(c["level_source"] != "dem_drape" for c in companion),
+            "channels": by_source.get("dem_drape", 0),
+            "channel_area_m2": round(
+                sum(c["area_m2"] for c in companion if c["level_source"] == "dem_drape"), 1
+            ),
             "area_m2": round(float(water.area), 1),
             "level_lidar": by_source.get("lidar_class9_median", 0),
             "level_dem_fallback": by_source.get("dem_p5", 0),
@@ -408,7 +488,7 @@ class WaterStage:
             "class9_points_in_aoi": len(c9),
             "class9_outside_polygons": int(outside.sum()),
             "gaps": {
-                "lines_not_meshed": len(lines),
+                "lines_in_aoi": len(lines),
                 "lines_uncovered_by_polygons": sorted(gap_lines, key=lambda x: -x["uncovered_m"]),
             },
             "tiles": len(sizes),
