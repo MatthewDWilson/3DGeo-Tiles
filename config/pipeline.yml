@@ -29,6 +29,9 @@ geometric_error:    # plan §5.3 root/level values (terrain is measured)
 buildings:          # plan §6.5, §6.6; roofer pinned in ADR 0016
   roofer_version: 1.0.0
   roofer_sha256: 85834b289467b0e583e2b9c59a725c97ef39dc03c0c0a12417a8a0666e1aa0a1
+  # Footprints with no building in the LiDAR (LOD1 from the DSM, under max_height_m tall):
+  # drop them from the product, or keep them with height_source=not_observed (ADR 0016 item 14).
+  unobserved: {mode: drop, max_height_m: 1.0}
   qa: {lod22_share_min: 0.80, lod22_share_warn: 0.70, roof_dsm_median_abs_m: 0.5, min_area_m2: 30}
 
 # Not fingerprinted: how a run executes, never what it produces.

@@ -20,7 +20,7 @@ import numpy as np
 
 #: Plan §5.4 says `3dgeo_tiles`, but metadata ids must match ^[a-zA-Z_][a-zA-Z0-9_]*$ (ADR 0011).
 SCHEMA_ID = "three_dgeo_tiles"
-SCHEMA_VERSION = "1.0.0"
+SCHEMA_VERSION = "1.1.0"  # 1.1.0: height_source not_observed (ADR 0016)
 CLASS_NAME = "feature"
 
 PropertyType = Literal["STRING", "FLOAT32", "UINT32", "UINT8"]
@@ -43,7 +43,15 @@ FEATURE_COLUMNS: dict[str, PropertyType] = {
     "style_profile": "STRING",
 }
 
-HEIGHT_SOURCES = ("lidar_roofer", "lidar_percentile", "dsm", "overture", "osm", "default")
+HEIGHT_SOURCES = (
+    "lidar_roofer",
+    "lidar_percentile",
+    "dsm",
+    "overture",
+    "osm",
+    "default",
+    "not_observed",
+)
 LODS = ("LoD2.2", "LoD1.2", "LoD1", "n/a")
 
 _DESCRIPTIONS = {

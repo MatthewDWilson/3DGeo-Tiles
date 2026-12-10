@@ -121,9 +121,15 @@
     - **The same failure as M5,** where an empty layer root stopped refinement (ADR 0015 item 3).
     - **The fix:** the tileset builder now replaces every content-less node below the layer root by its children. So an L1 tile's children are its L3 tiles, and in a layer with content at one level only, those tiles hang directly from the root.
     - **Unchanged:** bounding volumes still nest, `extras.tile_id` stays on every content tile, and terrain (content at every level) is byte-identical. The unit test asserts that no empty node exists below the root.
-14. **Footprints with no building get flat LOD1 blocks (open question for R3).**
-    - **What happens:** 121 buildings in the AOI end up under 0.5 m tall. All are LOD1 with heights from the DSM: roofer skipped them and they have fewer than 10 class-6 points. They look like Overture footprints with nothing standing on them in the 2020–2025 LiDAR, for example demolished houses near the Kaiapoi Domain. They render as flat grey patches.
-    - **Not addressed yet:** the plan gives no rule. Options are to drop them, mark them `not observed`, or keep them as they are. The question goes to the human at R3; nothing is changed until then.
+    - **Accepted at R3 as a known limitation (dev issue 11).** The collapse works around how CesiumJS treats empty tiles, not a defect in the data. It can be revisited later: the human wants to check how Giro3D handles a tree with empty intermediate nodes before deciding whether the strict quadtree should come back.
+14. **Footprints with no building in the LiDAR are dropped by default (decided at R3, dev issue 11).**
+    - **What happens:** 121 Overture footprints in the AOI have nothing standing on them in the 2020–2025 LiDAR. roofer skips them, they have fewer than 10 class-6 points, and the DSM inside them is under 0.5 m above the ground. Some are demolished houses near the Kaiapoi Domain; others may be new builds since the LiDAR was captured. Kept as they were, they rendered as flat grey patches.
+    - **Rule:** a building is *unobserved* when it is LOD1, its height comes from the DSM, and that height is under `buildings.unobserved.max_height_m` (default 1.0 m). Buildings with roofer output, class-6 points, or no DSM coverage never count.
+    - **User-configurable** through `buildings.unobserved.mode` in `config/pipeline.yml`:
+      - `drop` (default): left out of the tiles and the companion layer.
+      - `flag`: kept as flat LOD1 blocks with `height_source=not_observed`, and `reconstruction_method` prefixed `not_observed: `.
+    - **Either way,** `buildings_qa.json` → `unobserved` lists every affected `feature_id`, with the mode and the count.
+    - **Output contract (pre-M9, §5.4):** `not_observed` is a new `height_source` value, so the metadata schema version goes from 1.0.0 to 1.1.0.
 
 ## Consequences
 

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import json
 from pathlib import Path
 from typing import Any
@@ -45,6 +46,42 @@ def built(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
         "product": res["tiles"].dir,
         "companion": gpd.read_parquet(res["tiles"].dir / "metadata" / "features.parquet"),
     }
+
+
+def test_unobserved_footprints_dropped_and_listed(built: dict[str, Any]) -> None:
+    """ADR 0016 item 14, default mode ``drop``: listed in QA, absent from the product."""
+    qa = built["qa"]["unobserved"]
+    cfg = built["ctx"].config["buildings"]["unobserved"]
+    assert qa["mode"] == cfg["mode"] == "drop"
+    assert qa["count"] == len(qa["feature_ids"])
+    comp = built["companion"]
+    assert not set(qa["feature_ids"]) & set(comp["feature_id"])
+    assert (comp["height_source"] != "not_observed").all()
+    flat = comp[(comp["lod"] == "LoD1") & (comp["height_source"] == "dsm")]
+    assert ((flat["roof_elev_max_m"] - flat["ground_elev_m"]) >= cfg["max_height_m"] - 0.002).all()
+
+
+def test_unobserved_footprints_flagged(
+    built: dict[str, Any], tmp_path_factory: pytest.TempPathFactory
+) -> None:
+    """Mode ``flag``: the same footprints stay, with height_source=not_observed."""
+    dropped = built["qa"]["unobserved"]["feature_ids"]
+    assert dropped, "the fixture has a footprint with no building in the LiDAR"
+    ctx = built["ctx"]
+    b_cfg = {**ctx.config["buildings"], "unobserved": {"mode": "flag", "max_height_m": 1.0}}
+    flag_ctx = dataclasses.replace(
+        ctx,
+        config={**ctx.config, "buildings": b_cfg},
+        work_root=tmp_path_factory.mktemp("flag") / "work",
+    )
+    res = default_pipeline().run(flag_ctx, until="buildings")["buildings"]
+    qa = json.loads((res.dir / "buildings_qa.json").read_text())
+    assert qa["unobserved"]["feature_ids"] == dropped
+    assert qa["buildings"] == built["qa"]["buildings"] + len(dropped)
+    comp = gpd.read_parquet(res.dir / "_companion.parquet")
+    flagged = comp[comp["height_source"] == "not_observed"]
+    assert sorted(flagged["feature_id"]) == dropped
+    assert flagged["reconstruction_method"].str.startswith("not_observed: ").all()
 
 
 def _tiles(product: Path, level: int) -> list[Path]:

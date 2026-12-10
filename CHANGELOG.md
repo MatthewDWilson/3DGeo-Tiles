@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### M6 follow-up after R3 (2026-12-10)
+- Footprints with no building in the LiDAR (LOD1, DSM height under 1 m) are now dropped by default, and each one is listed in the buildings QA. Setting `buildings.unobserved.mode: flag` keeps them with `height_source=not_observed` instead (ADR 0016 item 14).
+- Metadata schema 1.1.0: `height_source` gains `not_observed`.
+- ADR 0016 item 13: the empty-node collapse is recorded as an accepted limitation to revisit, with a check of Giro3D first.
+
 ### M6: buildings LOD1 + LOD2 with roofer (2026-12-10)
 - roofer 1.0.0 pinned as a sha256-verified release binary (`scripts/install_roofer.sh`, `pixi run install-roofer`). CI installs it, and `doctor` requires it at the pinned version.
 - `buildings` stage:

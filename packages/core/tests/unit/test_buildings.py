@@ -422,3 +422,17 @@ def test_run_batch_times_out(tmp_path: Path) -> None:
     job = {**_fake_roofer(tmp_path, features=1, wrote=1, finish=False), "timeout_s": 1.5}
     with pytest.raises(RooferError, match="timed out"):
         run_batch(job)
+
+
+def test_is_unobserved_only_flat_dsm_lod1() -> None:
+    """ADR 0016 item 14: only LOD1 blocks with a DSM height under the limit."""
+    from three_dgeo_tiles.buildings.stage import is_unobserved
+
+    base = {"lod": "LoD1", "lod1_source": "dsm", "lod1_height_m": 0.3}
+    assert is_unobserved(base, 1.0)
+    assert not is_unobserved({**base, "lod1_height_m": 1.0}, 1.0)
+    assert not is_unobserved({**base, "lod1_height_m": 2.5}, 1.0)
+    assert not is_unobserved({**base, "lod": "LoD2.2"}, 1.0)
+    assert not is_unobserved({**base, "lod": "LoD1.2"}, 1.0)
+    for src in ("lidar_percentile", "overture", "default"):
+        assert not is_unobserved({**base, "lod1_source": src}, 1.0)

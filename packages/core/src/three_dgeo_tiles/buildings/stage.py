@@ -153,6 +153,22 @@ def validate_lod22(mesh: TriMesh, ground: float) -> str | None:
 # ---------------------------------------------------------------- batch worker
 
 
+UNOBSERVED_MODES = ("drop", "flag")
+
+
+def is_unobserved(rec: Mapping[str, Any], max_height_m: float) -> bool:
+    """A footprint with no building in the LiDAR (ADR 0016 item 14).
+
+    roofer produced nothing, there are too few class-6 points for a percentile
+    height, and the DSM inside the footprint stands less than ``max_height_m``
+    above the ground: the building is demolished, not yet built at capture time,
+    or never existed.
+    """
+    return bool(
+        rec["lod"] == "LoD1" and rec["lod1_source"] == "dsm" and rec["lod1_height_m"] < max_height_m
+    )
+
+
 def _pack(meshes: list[tuple[TriMesh, tuple[int, int, int, int]]]) -> dict[str, Any]:
     """Concatenate per-building meshes for an .npz."""
     xyz, tris, kind, vstart, tstart, rgba = [], [], [], [0], [0], []
@@ -342,6 +358,7 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
                 "roof_elev_at_point_m": round(float(at_rp), 3) if np.isfinite(at_rp) else None,
                 "height_m": round(roof_top - h.ground, 3),
                 "lod1_source": h.source,
+                "lod1_height_m": round(h.roof - h.ground, 3),
                 "lod1_points": h.n_points,
                 "roof_rgba": list(rgba),
                 "roof_colour_observed": rgba != colour.ROOF_FALLBACK_RGBA
@@ -448,6 +465,9 @@ class BuildingsStage:
         cfg = ctx.config["buildings"]
         if cfg.get("roofer_version") != ROOFER_VERSION:
             raise StageError(f"config buildings.roofer_version must be {ROOFER_VERSION}")
+        unobs = cfg["unobserved"]
+        if unobs["mode"] not in UNOBSERVED_MODES:
+            raise StageError(f"buildings.unobserved.mode must be one of {UNOBSERVED_MODES}")
         roofer = roofer_path()
         found = roofer_version(roofer)
         if found != ROOFER_VERSION:
@@ -537,6 +557,7 @@ class BuildingsStage:
         by_l3: dict[Cell, list[tuple[dict[str, Any], TriMesh, tuple[int, ...]]]] = {}
         by_l1: dict[Cell, list[tuple[dict[str, Any], TriMesh, tuple[int, ...]]]] = {}
         records: list[dict[str, Any]] = []
+        unobserved: list[str] = []
         roofer_seconds = 0.0
         diffs: list[FloatArray] = []
         for step in sorted(results):
@@ -548,6 +569,12 @@ class BuildingsStage:
             diffs.append(np.frombuffer((bdir / "roof_dsm_abs.npy").read_bytes(), dtype=np.float32))
             for i, rec in enumerate(res["records"]):
                 row = {**base_rows[rec["feature_id"]], **rec}
+                if is_unobserved(row, unobs["max_height_m"]):
+                    unobserved.append(row["feature_id"])
+                    if unobs["mode"] == "drop":
+                        continue
+                    row["height_source"] = "not_observed"
+                    row["reconstruction_method"] = "not_observed: " + row["reconstruction_method"]
                 l3cell: Cell = row["l3"]
                 m3, roof = _unpack(l3, i)
                 m1, _ = _unpack(l1, i)
@@ -569,6 +596,12 @@ class BuildingsStage:
 
         self._write_companion(ws.path / "_companion.parquet", records, grid)
         qa = self._qa(records, np.concatenate(diffs) if diffs else np.zeros(0), cfg, sizes)
+        qa["unobserved"] = {
+            **unobs,
+            "count": len(unobserved),
+            "action": "dropped" if unobs["mode"] == "drop" else "kept, height_source=not_observed",
+            "feature_ids": sorted(unobserved),
+        }
         qa["roofer"] = {
             "version": ROOFER_VERSION,
             "sha256": cfg["roofer_sha256"],
@@ -586,6 +619,7 @@ class BuildingsStage:
             "companion": "_companion.parquet",
             "qa": "buildings_qa.json",
             "buildings": len(records),
+            "unobserved": len(unobserved),
             **qa["summary"],
         }
 

@@ -1,6 +1,6 @@
 # Status
 
-**Current milestone:** none. M6 is done; **waiting for R3 approval** (dev issue 11). M7 starts once R3 is approved.
+**Current milestone:** none. M6 is done. R3 (dev issue 11): the human answered both questions; the requested follow-up is dev PR 12. M7 waits for explicit R3 approval.
 **Last updated:** 2026-12-10 (M6 session)
 
 ## Milestones
@@ -13,7 +13,7 @@
 | M3 Sources, acquisition, lock, fixtures | Done 2026-12-10 (dev issue 7, tag `m3-done`) | |
 | M4 Prepare + canonical features | Done 2026-12-10 (dev issue 8, tag `m4-done`) | |
 | M5 Terrain | Done 2026-12-10 (dev PR 9, tag `m5-done`) | |
-| M6 Buildings LOD1 + LOD2 | Done 2026-12-10 (dev PR 10, tag `m6-done`) | R3: waiting (dev issue 11) |
+| M6 Buildings LOD1 + LOD2 | Done 2026-12-10 (dev PR 10, tag `m6-done`) | R3: answered, follow-up dev PR 12 (dev issue 11) |
 | M7 Transport + water | Not started | |
 | M8 Vegetation | Not started | |
 | M9 Style, companion, QA, POC acceptance | Not started | R4 (sign-off) |
@@ -94,6 +94,27 @@
   - Over two clean full-AOI builds, ground and base heights are identical, 1 of 4,785 buildings changed LOD, and 7 roof heights differ by more than 2 mm (at most 0.14 m).
   - The fixture test compares buildings within tolerance and terrain byte for byte.
 - **Open question for R3:** 121 footprints with no building in the LiDAR are kept as flat LOD1 blocks under 0.5 m tall (ADR 0016 item 14).
+
+## R3 follow-up (2026-12-10, dev PR 12)
+- **The human's answers on dev issue 11:**
+  - Drop footprints with no building in the LiDAR by default, behind a user-configurable flag that can keep and flag them instead.
+  - Deviations 1–3 are accepted. The wall base drop is expected, since buildings are level and sit on foundations.
+  - The empty-node collapse is to be documented as a limitation to revisit, with a check of Giro3D first.
+- **Done:**
+  - Added `buildings.unobserved: {mode: drop | flag, max_height_m: 1.0}`. An unobserved building is LOD1 with a DSM height under 1 m.
+  - With `flag`, such buildings stay in the product with `height_source=not_observed`; metadata schema 1.1.0 adds that value.
+  - Recorded both decisions in ADR 0016 items 13 and 14.
+- **Full-AOI build** with the default `drop`:
+  - Wall time 61 s; peak RSS 0.66 GB.
+  - **138 footprints dropped** and listed in `buildings_qa.json` → `unobserved`. The 1 m limit catches 17 more than the 121 under 0.5 m.
+  - 4,647 buildings remain.
+  - **LoD2.2 share 98.1%.** It rose from 96.1% partly because the dropped footprints no longer count in the denominator.
+  - Roof vs DSM median 0.047 m; 0 base gaps over 0.3 m; validator 0 errors.
+- **Tests:**
+  - `test-all`: 187 passed.
+  - Viewer tests on the full product: 7 passed.
+  - The fixture contains one unobserved footprint, and both modes are tested against it.
+- **Evidence:** `docs/evidence/m6/unobserved-domain-before-after.jpg`, a crop of the Kaiapoi Domain view (`~/3dgeo-data/screens/m6-r3/park-domain.png`). Nine flat grey patches on the cleared lot south of the Domain are gone; the real buildings beside them are unchanged.
 
 ## M5 results (2026-12-10)
 - **PR:** dev PR 9 (branch `m05-terrain`). Decisions and deviations: ADR 0015. Evidence: `docs/evidence/m5/terrain.md`, `road-alignment.jpg`.
