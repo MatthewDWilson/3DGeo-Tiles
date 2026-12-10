@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+### M7: transport and water (2026-12-10)
+- **`transport` stage** (§6.7): road and path surfaces at L2, with ADD refinement.
+  - Flat-cap buffers by class width, made non-overlapping by (class priority, feature_id).
+  - Constrained Delaunay triangulation with a 3 m Steiner grid.
+  - Draped at max(DEM, rendered L3 terrain) + 0.15 m.
+  - Segments with a non-zero level, bridges, tunnels and rail are skipped and listed in QA.
+- **`water` stage** (§6.7): Overture water polygons clipped to the AOI, at L2.
+  - The level is the class-9 median, falling back to the DEM P5.
+  - The surface is max(level, terrain) + 0.05 m, with level normals and alpha blending.
+  - QA records gaps: water lines and class-9 points.
+- **Shared `surfaces` module:** non-overlap, exact cell split, Steiner-grid triangulation, windowed DEM sampler, L3 terrain sampler, surface GLB writer.
+- **Companion rows** for roads and water, one per feature, with `tile_ids`. Feature IDs repeat across tile splits.
+- **Viewer tests:** road and water picks; street-level and river close-ups.
+- ADR 0017.
+
 ### M6 follow-up after R3 (2026-12-10)
 - Footprints with no building in the LiDAR (LOD1, DSM height under 1 m) are now dropped by default, and each one is listed in the buildings QA. Setting `buildings.unobserved.mode: flag` keeps them with `height_source=not_observed` instead (ADR 0016 item 14).
 - Metadata schema 1.1.0: `height_source` gains `not_observed`.

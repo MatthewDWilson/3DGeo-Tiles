@@ -34,6 +34,12 @@ pytestmark = pytest.mark.skipif(not _have_roofer(), reason="run `pixi run instal
 needs_node = pytest.mark.skipif(validator_main() is None, reason="run `pixi run node-install`")
 
 
+def _buildings_only(comp: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+    """The product companion holds every layer; these tests look at buildings."""
+    out = comp[comp["feature_type"] == "building"]
+    return out.dropna(axis=1, how="all").reset_index(drop=True)
+
+
 @pytest.fixture(scope="module")
 def built(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
     ctx = fixture_context(tmp_path_factory.mktemp("buildings"))
@@ -44,7 +50,9 @@ def built(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
         "res": res,
         "qa": json.loads((b.dir / "buildings_qa.json").read_text()),
         "product": res["tiles"].dir,
-        "companion": gpd.read_parquet(res["tiles"].dir / "metadata" / "features.parquet"),
+        "companion": _buildings_only(
+            gpd.read_parquet(res["tiles"].dir / "metadata" / "features.parquet")
+        ),
     }
 
 

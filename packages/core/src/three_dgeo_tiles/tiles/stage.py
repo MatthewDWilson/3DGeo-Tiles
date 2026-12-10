@@ -31,6 +31,8 @@ from three_dgeo_tiles.tiles.tileset import LayerRef, root_tileset, write_json
 LAYER_SOURCES: dict[str, tuple[str, ...]] = {
     "terrain": ("dem", "imagery", "geoid"),
     "buildings": ("buildings", "lidar", "dem", "dsm", "imagery", "geoid"),
+    "transport": ("transport", "dem", "geoid"),
+    "water": ("water", "lidar", "dem", "geoid"),
 }
 
 

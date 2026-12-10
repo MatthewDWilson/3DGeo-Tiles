@@ -169,7 +169,10 @@ def build(
         str | None,
         typer.Option(
             "--until",
-            help="Stop after this stage (prepare, features, terrain, buildings, tiles).",
+            help=(
+                "Stop after this stage (prepare, features, terrain, buildings, transport, "
+                "water, tiles)."
+            ),
         ),
     ] = None,
     workers: Annotated[

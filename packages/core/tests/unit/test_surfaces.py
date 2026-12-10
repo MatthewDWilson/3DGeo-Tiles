@@ -1,0 +1,223 @@
+"""Transport and water surfaces (plan §6.7, §7 M7): non-overlap, drape, tile splits,
+water level fallback."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pytest
+import rasterio
+import shapely
+from rasterio.transform import from_origin
+
+from three_dgeo_tiles.surfaces import (
+    DemSampler,
+    hex_rgba,
+    non_overlapping,
+    split_by_cells,
+    surface_height_at,
+    triangulate,
+)
+from three_dgeo_tiles.tiles.grid import Grid
+from three_dgeo_tiles.transport.stage import (
+    drape,
+    priority_key,
+    road_surfaces,
+    skip_reason,
+    width_for,
+)
+from three_dgeo_tiles.water.stage import water_level
+
+CFG: dict[str, Any] = {
+    "segment_m": 2.0,
+    "steiner_m": 3.0,
+    "drape_offset_m": 0.15,
+    "skip_subtypes": ["rail", "water"],
+    "priority": ["primary", "residential", "footway"],
+    "width_by_class": {"primary": 12, "residential": 7, "footway": 1.8},
+    "default_width_m": 4.0,
+}
+
+
+def _road(fid: str, cls: str, coords: list[tuple[float, float]], **kw: Any) -> dict[str, Any]:
+    return {"feature_id": fid, "class": cls, "geometry": shapely.LineString(coords), **kw}
+
+
+def _grid_of_roads() -> list[dict[str, Any]]:
+    """A street grid: primaries, residentials and footways crossing each other."""
+    rows = []
+    for k, x in enumerate(range(0, 200, 40)):
+        cls = ("primary", "residential", "footway")[k % 3]
+        rows.append(_road(f"road:t:v{k}", cls, [(x, -10), (x + 15, 210)]))
+    for k, y in enumerate(range(0, 200, 35)):
+        cls = ("residential", "footway", "primary")[k % 3]
+        rows.append(_road(f"road:t:h{k}", cls, [(-10, y), (90, y + 20), (210, y)]))
+    return rows
+
+
+def test_non_overlap_invariant() -> None:
+    """Plan §7 M7: the union area equals the sum of the areas within 0.1%."""
+    halo = shapely.box(-50, -50, 250, 250)
+    surfaces = road_surfaces(_grid_of_roads(), CFG, halo)
+    total = sum(g.area for _, g in surfaces)
+    union = shapely.union_all([g for _, g in surfaces]).area
+    assert len(surfaces) == len(_grid_of_roads())
+    assert abs(total - union) / union < 1e-3
+    # Raw buffers overlap heavily, so the check is not vacuous.
+    raw = [shapely.buffer(r["geometry"], 3.0, cap_style="flat") for r in _grid_of_roads()]
+    assert sum(g.area for g in raw) > 1.05 * shapely.union_all(raw).area
+
+
+def test_non_overlap_priority_and_determinism() -> None:
+    """Higher priority keeps the crossing; the result depends only on the order."""
+    primary = _road("road:t:b", "primary", [(0, 50), (100, 50)])
+    footway = _road("road:t:a", "footway", [(50, 0), (50, 100)])
+    s1 = dict(road_surfaces([primary, footway], CFG, shapely.box(-10, -10, 110, 110)))
+    s2 = dict(road_surfaces([footway, primary], CFG, shapely.box(-10, -10, 110, 110)))
+    assert s1["road:t:b"].area == pytest.approx(100 * 12, rel=1e-6)
+    assert s1["road:t:a"].area == pytest.approx((100 - 12) * 1.8, rel=1e-6)
+    assert {k: g.wkb for k, g in s1.items()} == {k: g.wkb for k, g in s2.items()}
+    assert priority_key(primary, CFG) < priority_key(footway, CFG)
+
+
+def test_flat_caps_and_halo_clip() -> None:
+    road = _road("road:t:x", "residential", [(-100, 0), (100, 0)])
+    ((_fid, g),) = road_surfaces([road], CFG, shapely.box(-50, -50, 50, 50))
+    assert g.bounds == pytest.approx((-50, -3.5, 50, 3.5))  # clipped, flat, 7 m wide
+
+
+def test_skip_rules_and_width() -> None:
+    assert skip_reason({"subtype": "rail"}, CFG) == "subtype rail"
+    assert skip_reason({"subtype": "road", "level": 1}, CFG) == "level 1"
+    assert skip_reason({"subtype": "road", "level": -1}, CFG) == "level -1"
+    assert skip_reason({"subtype": "road", "is_bridge": True}, CFG) == "bridge"
+    assert skip_reason({"subtype": "road", "level": 0}, CFG) is None
+    assert skip_reason({"subtype": "road", "level": float("nan")}, CFG) is None
+    assert width_for({"class": "primary"}, CFG) == 12
+    assert width_for({"class": "nope"}, CFG) == 4.0
+    assert width_for({"class": "primary", "width_m": 9.5}, CFG) == 9.5
+
+
+def test_triangulation_covers_polygon_with_steiner_grid() -> None:
+    poly = shapely.Polygon(
+        [(0.3, 0.2), (20.1, 0.4), (19.7, 7.9), (0.5, 8.3)], [[(5, 3), (8, 3), (8, 5), (5, 5)]]
+    )
+    s = triangulate(poly, segment_m=2.0, steiner_m=3.0)
+    assert s.area == pytest.approx(poly.area, rel=1e-9)
+    p = s.xy[s.tris]
+    cross = (p[:, 1, 0] - p[:, 0, 0]) * (p[:, 2, 1] - p[:, 0, 1]) - (p[:, 1, 1] - p[:, 0, 1]) * (
+        p[:, 2, 0] - p[:, 0, 0]
+    )
+    assert (cross > 0).all()  # counter-clockwise: normals up
+    edges = np.linalg.norm(p - np.roll(p, 1, axis=1), axis=2)
+    assert edges.max() <= 3 * np.sqrt(2) + 1e-9  # no triangle spans a grid square
+    assert len(np.unique(np.round(s.xy, 3), axis=0)) == len(s.xy)  # vertices re-indexed
+    inside_nodes = [
+        (x, y) for x in range(3, 20, 3) for y in (3, 6) if not (5 <= x <= 8 and 3 <= y <= 5)
+    ]
+    for node in inside_nodes:
+        assert np.min(np.hypot(*(s.xy - node).T)) < 1e-6, node
+
+
+def test_drape_offset_on_plain_dem() -> None:
+    """Z = DEM + 0.15 where the rendered terrain equals the DEM."""
+
+    def dem(x: Any, y: Any) -> Any:
+        return 10 + 0.05 * np.asarray(x) - 0.02 * np.asarray(y)
+
+    poly = shapely.box(0, 0, 30, 6)
+    xyz, tris = drape(poly, dem, dem, CFG)
+    assert np.allclose(xyz[:, 2], dem(xyz[:, 0], xyz[:, 1]) + 0.15)
+    # A plane is linear, so the road is exactly 0.15 m above it everywhere inside.
+    pts = np.random.default_rng(0).uniform([0, 0], [30, 6], (500, 2))
+    road = surface_height_at(xyz, tris, pts[:, 0], pts[:, 1])
+    assert np.allclose(road - dem(pts[:, 0], pts[:, 1]), 0.15)
+
+
+def test_drape_lifts_over_rendered_terrain_bumps() -> None:
+    """ADR 0017: where the rendered terrain rises above the DEM, the road rises too."""
+
+    def dem(x: Any, y: Any) -> Any:
+        return np.zeros(len(np.asarray(x)))
+
+    def terrain(x: Any, y: Any) -> Any:  # a 0.3 m ridge across the road at x = 10.5
+        return np.maximum(0, 0.3 - 0.3 * np.abs(np.asarray(x) - 10.5))
+
+    poly = shapely.box(0, 0, 21, 6)
+    xyz, tris = drape(poly, dem, terrain, CFG)
+    pts = np.column_stack([np.linspace(0.1, 20.9, 400), np.full(400, 3.1)])
+    clear = surface_height_at(xyz, tris, pts[:, 0], pts[:, 1]) - terrain(pts[:, 0], pts[:, 1])
+    assert clear.min() > 0.05
+    assert xyz[:, 2].min() == pytest.approx(0.15)  # untouched away from the ridge
+
+
+def test_ids_repeat_across_tile_splits() -> None:
+    """§5.5: a surface crossing L2 cells is cut exactly, each piece keeping its id."""
+    grid = Grid.load()
+    size = grid.cell_size(2)
+    x0 = 3000 * size
+    road = shapely.box(x0 - 30, 10 * size + 5, x0 + 40, 10 * size + 12)
+    pieces = split_by_cells(road, grid, 2)
+    assert len(pieces) == 2
+    assert sum(g.area for g in pieces.values()) == pytest.approx(road.area)
+    for cell, g in pieces.items():
+        assert grid.polygon(cell).buffer(1e-6).covers(g)
+    within = split_by_cells(road, grid, 2, within=shapely.box(x0 - 30, 0, x0 - 10, 1e8))
+    assert len(within) == 1 and next(iter(within.values())).area == pytest.approx(20 * 7)
+
+
+def test_non_overlapping_drops_fully_covered() -> None:
+    out = non_overlapping([("a", shapely.box(0, 0, 10, 10)), ("b", shapely.box(2, 2, 5, 5))])
+    assert [k for k, _ in out] == ["a"]
+
+
+@pytest.fixture
+def dem_tif(tmp_path: Path) -> Path:
+    path = tmp_path / "dem.tif"
+    z = np.arange(100, dtype=np.float32).reshape(10, 10)  # 0..99, one value per cell
+    with rasterio.open(
+        path,
+        "w",
+        driver="GTiff",
+        width=10,
+        height=10,
+        count=1,
+        dtype="float32",
+        crs="EPSG:2193",
+        transform=from_origin(0, 10, 1, 1),
+        nodata=-9999,
+    ) as ds:
+        ds.write(z, 1)
+    return path
+
+
+def test_water_level_class9_median_and_dem_fallback(dem_tif: Path) -> None:
+    poly = shapely.box(0, 0, 10, 10)
+    rng = np.random.default_rng(1)
+    pts = np.column_stack([rng.uniform(0, 10, (25, 2)), np.linspace(1.0, 2.0, 25)])
+    with rasterio.open(dem_tif) as dem:
+        level, source, n = water_level(poly, pts, dem, 20)
+        assert (source, n) == ("lidar_class9_median", 25)
+        assert level == pytest.approx(1.5)
+        level, source, n = water_level(poly, pts[:19], dem, 20)
+        assert (source, n) == ("dem_p5", 19)
+        assert level == pytest.approx(np.percentile(np.arange(100), 5))
+        level, source, n = water_level(poly, np.zeros((0, 3)), dem, 20)
+        assert (source, n) == ("dem_p5", 0)
+
+
+def test_dem_sampler_bilinear_and_window(dem_tif: Path) -> None:
+    full, part = DemSampler(dem_tif), DemSampler(dem_tif, (2, 2, 6, 6))
+    # Pixel centres hold their values; halfway between two columns is their mean.
+    assert full(np.array([0.5]), np.array([9.5]))[0] == pytest.approx(0)
+    assert full(np.array([1.0]), np.array([9.5]))[0] == pytest.approx(0.5)
+    x, y = np.random.default_rng(2).uniform(2, 6, (2, 50))
+    assert np.allclose(full(x, y), part(x, y))
+
+
+def test_hex_rgba() -> None:
+    assert hex_rgba("#3d5f73", 0.85) == (0x3D, 0x5F, 0x73, 217)
+    with pytest.raises(ValueError):
+        hex_rgba("#abc")

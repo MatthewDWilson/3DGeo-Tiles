@@ -247,6 +247,57 @@ def test_screenshots(viewer: ViewerPage, screenshot_dir: Path) -> None:
     assert viewer.console_errors == []
 
 
+N_ROAD_PICKS = 3
+
+
+def _surface_targets(product: Path, layer: str) -> list[dict[str, Any]]:
+    """Plan §5.9: 3 named roads, or the largest water surface, from the companion."""
+    _needs_layer(product, layer)
+    gdf = gpd.read_parquet(product / "metadata" / "features.parquet")
+    gdf = gdf[gdf["feature_id"].str.startswith("road:" if layer == "transport" else "water:")]
+    gdf = gdf[gdf["surface_elev_at_point_m"].notna()].sort_values("feature_id")
+    if layer == "transport":
+        gdf = gdf[gdf["name"].notna() & (gdf["area_m2"] > 200)]
+        gdf = gdf.iloc[np.linspace(0, len(gdf) - 1, N_ROAD_PICKS).round().astype(int)]
+    else:
+        gdf = gdf.sort_values("area_m2", ascending=False).iloc[:1]
+    vt = vertical_transformer()
+    to_geo = Transformer.from_crs(NZTM, "EPSG:4326", always_xy=True)
+    out = []
+    for _, row in gdf.iterrows():
+        c = row.geometry.representative_point()
+        _, _, h = vt.transform(c.x, c.y, row["surface_elev_at_point_m"])
+        lon, lat = to_geo.transform(c.x, c.y)
+        out.append(
+            {"feature_id": row["feature_id"], "name": row["name"], "lon": lon, "lat": lat, "h": h}
+        )
+    return out
+
+
+@pytest.mark.parametrize("layer", ["transport", "water"])
+def test_pick_roads_and_water(viewer: ViewerPage, product: Path, layer: str) -> None:
+    """M7 exit: roads (with their names) and water are visible and pickable."""
+    targets = _surface_targets(product, layer)
+    assert targets
+    for t in targets:
+        # Straight down from 120 m, so no building or bank hides the surface.
+        viewer.page.evaluate(
+            "([lon, lat, h]) => window.__test.lookAt(lon, lat, h, 120, -89)",
+            [t["lon"], t["lat"], t["h"]],
+        )
+        assert viewer.wait_tiles()
+        r = viewer.page.evaluate(
+            "([lon, lat, h]) => window.__test.pick(lon, lat, h)", [t["lon"], t["lat"], t["h"]]
+        )
+        props = r.get("properties") or {}
+        assert props.get("feature_id") == t["feature_id"], (t, r)
+        if layer == "transport":
+            assert props.get("name") == t["name"], (t, props)
+            if r["pickedHeight"] is not None:
+                assert abs(r["pickedHeight"] - t["h"]) < HEIGHT_TOL_M, (t, r)
+    assert viewer.console_errors == []
+
+
 @pytest.mark.parametrize("layer", ["buildings"])
 def test_layer_toggle_hides_features(viewer: ViewerPage, product: Path, layer: str) -> None:
     t = _roof_targets(product)[0]
@@ -303,5 +354,59 @@ def test_building_base_closeups(viewer: ViewerPage, product: Path, screenshot_di
             assert viewer.wait_tiles()
             viewer.page.wait_for_timeout(300)
             png = viewer.page.screenshot(path=str(screenshot_dir / f"base-{k}-{heading}.png"))
+            assert not _is_blank(png)
+    assert viewer.console_errors == []
+
+
+N_STREET_VIEWS = 4
+STREET_CLASSES = ("primary", "secondary", "tertiary", "residential")
+
+
+def test_street_level_closeups(viewer: ViewerPage, product: Path, screenshot_dir: Path) -> None:
+    """M7 exit: no z-fighting between roads (or water) and the L3 terrain. Low views
+    (camera about 5 m up) along the largest named roads and over the largest water
+    surface; reviewed by eye, with the clearance QA metric alongside."""
+    _needs_layer(product, "transport")
+    gdf = gpd.read_parquet(product / "metadata" / "features.parquet")
+    roads = gdf[
+        gdf["feature_id"].str.startswith("road:")
+        & gdf["name"].notna()
+        & gdf["surface_elev_at_point_m"].notna()
+    ]
+    roads = roads.sort_values(["area_m2", "feature_id"], ascending=[False, True])
+    # The largest named road of each town class (the motorway would fill every slot).
+    picks = []
+    for cls in STREET_CLASSES:
+        of_class = roads[roads["class"] == cls]
+        if len(of_class):
+            picks.append(("street", of_class.iloc[0]))
+    for _, r in roads.iterrows():
+        if len(picks) >= N_STREET_VIEWS:
+            break
+        if not any(r["feature_id"] == p["feature_id"] for _, p in picks):
+            picks.append(("street", r))
+    water = gdf[gdf["feature_id"].str.startswith("water:")].sort_values("area_m2", ascending=False)
+    picks += [("water", r) for _, r in water.head(1).iterrows()]
+    vt = vertical_transformer()
+    to_geo = Transformer.from_crs(NZTM, "EPSG:4326", always_xy=True)
+    for k, (kind, row) in enumerate(picks):
+        c = row.geometry.representative_point()
+        _, _, h = vt.transform(c.x, c.y, row["surface_elev_at_point_m"])
+        lon, lat = to_geo.transform(c.x, c.y)
+        for heading in (0, 90):
+            viewer.page.evaluate(
+                """([lon, lat, h, heading]) => {
+                    const t = Cesium.Cartesian3.fromDegrees(lon, lat, h);
+                    const cam = window.__test.viewer.camera;
+                    cam.lookAt(t, new Cesium.HeadingPitchRange(
+                        Cesium.Math.toRadians(heading), Cesium.Math.toRadians(-10), 30));
+                    cam.lookAtTransform(Cesium.Matrix4.IDENTITY);
+                    window.__test.tilesLoaded = false;
+                }""",
+                [lon, lat, h, heading],
+            )
+            assert viewer.wait_tiles()
+            viewer.page.wait_for_timeout(300)
+            png = viewer.page.screenshot(path=str(screenshot_dir / f"{kind}-{k}-{heading}.png"))
             assert not _is_blank(png)
     assert viewer.console_errors == []

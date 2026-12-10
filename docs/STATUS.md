@@ -1,6 +1,6 @@
 # Status
 
-**Current milestone:** none. M6 is done. R3 (dev issue 11): the human answered both questions; the requested follow-up is dev PR 12. M7 waits for explicit R3 approval.
+**Current milestone:** M7 (transport and water), started 2026-12-10. Next checkpoint: R4 after M9.
 **Last updated:** 2026-12-10 (M6 session)
 
 ## Milestones
@@ -13,8 +13,8 @@
 | M3 Sources, acquisition, lock, fixtures | Done 2026-12-10 (dev issue 7, tag `m3-done`) | |
 | M4 Prepare + canonical features | Done 2026-12-10 (dev issue 8, tag `m4-done`) | |
 | M5 Terrain | Done 2026-12-10 (dev PR 9, tag `m5-done`) | |
-| M6 Buildings LOD1 + LOD2 | Done 2026-12-10 (dev PR 10, tag `m6-done`) | R3: answered, follow-up dev PR 12 (dev issue 11) |
-| M7 Transport + water | Not started | |
+| M6 Buildings LOD1 + LOD2 | Done 2026-12-10 (dev PR 10, tag `m6-done`) | R3: approved (dev issue 11; follow-up dev PR 12) |
+| M7 Transport + water | In progress (branch `m07-transport-water`, dev PR 13) | |
 | M8 Vegetation | Not started | |
 | M9 Style, companion, QA, POC acceptance | Not started | R4 (sign-off) |
 | M10 Quality and scale | Not started | |
@@ -52,6 +52,55 @@
   - Candidate views show at most one or two boxes, because the synthetic lattice does not follow real places.
 - **Viewpoints:** 8 candidates (2 each residential, commercial, river, park) plus an overview, from Overture `2026-11-18.0` `places`/`base`. See `docs/evidence/m2/viewpoints.md`. **Confirmed at R2** (dev issue 6).
 - **Viewer access:** `serve` was checked inside WSL (200s, MIME, CORS, 206 ranges). **The Windows-side routes could not be verified from this session:** WSL interop fails (`UtilAcceptVsock: accept4 failed 110`, probably because WSL was started by the S4U keep-alive task), and the agent has no Windows SSH credentials. Windows sshd is reachable from WSL on :22. The human is asked to confirm both routes at R2; `viewer/README.md` documents a fallback (`--host 0.0.0.0` plus the WSL IP). **R2 outcome:** the human confirmed `http://localhost:8080` works in a browser on the build machine; the SSH tunnel from another computer did not work, which the human accepted (not pursued).
+
+## M7 results (2026-12-10)
+- **PR:** dev PR 13 (branch `m07-transport-water`). Decisions and deviations: ADR 0017. Evidence: `docs/evidence/m7/transport-water-views.jpg`.
+- **Full-AOI build:**
+  - Clean rebuild of `transport`, `water` and `tiles` (earlier stages cached): **17.5 s**; peak RSS 0.69 GB. The stages took 9.3 s, 6.2 s and 0.4 s.
+  - The rebuild reproduced the previous fingerprints exactly.
+  - Product 161 MB, four layers. Validator: **0 errors**, 0 warnings, 4 infos.
+- **Transport** (`transport_qa.json`):
+  - **Segments:** 1,192 in total, 1,158 draped.
+  - **Skipped (34):** 30 at level 1 and 3 at level −1 (bridges and underpasses), plus 1 rail segment.
+  - **Result:**
+    - **1,087 road surfaces**, 408 of them named; 8 swallowed whole by higher-priority roads, 63 lying wholly in the halo.
+    - 577,248 m² in 1,424 pieces across 29 L2 tiles. The largest GLB is 1.2 MB, the total 16.7 MB.
+  - **Non-overlap:** the union area equals the sum of the areas (`overlap_rel` 0.0).
+  - **Clearance against the rendered L3 terrain** (2,308,739 samples on a 0.5 m grid): **minimum 0.048 m**, P01 0.150 m, 0 samples below 0.05 m. With the plan's DEM-only drape, 2.5% of samples were below 0.05 m, with a minimum of −0.16 m. That was fixed (ADR 0017 item 1).
+- **Water** (`water_qa.json`):
+  - **10 polygons**, 191,252 m², 14 L2 tiles.
+  - **Levels:**
+    - From the class-9 median: the three Kaiapoi River polygons (10,670, 6,156 and 5,854 points; levels −0.22, −0.37 and −0.19 m).
+    - From the DEM P5 fallback: the remaining 7 (Cam River, an unnamed river, 4 intermittent basins, a pool), none of which has any class-9 points.
+  - **Terrain above the flat level:** 35% of the area, which is why the surface follows the terrain there (ADR 0017 item 3).
+  - **Gaps:**
+    - 18 water lines are not meshed. 14 of them are not covered by a polygon, totalling 1,057 m of unnamed drains, ditches and streams.
+    - 332 of 23,510 class-9 points (1.4%) are more than 3 m from any water polygon.
+- **Exit criteria:**
+  - **Roads visible and pickable, with names:**
+    - The viewer test picks 3 named roads top-down, and each returns its `feature_id` and `name`, with the depth-picked height within 0.5 m.
+    - Roads show in every town view.
+  - **No z-fighting at street level:** the clearance QA above, plus 8 screenshots at about 5 m eye height of the largest primary, secondary, tertiary and residential roads (`street-*`). Road edges are crisp against the ortho, with no flicker or striping.
+  - **Water present where Overture provides it, gaps recorded:** all 10 polygons are rendered and fully visible. The Kaiapoi River is flat; the largest water surface picks with its `feature_id`. Gaps are listed in `water_qa.json`.
+- **Exit routine:**
+  - `pixi run test-all`: 205 passed.
+  - Viewer tests on the skeleton: 4 passed, 6 skipped (no transport or water layers).
+  - Viewer tests on the full product: **10 passed**.
+  - Screenshots in `~/3dgeo-data/screens/m7/` (33 files), inspected:
+    - `com-williams`, `res-mansfield`, `park-norman-kirk`: dark grey road network (roundabout, curved residential streets, park paths) aligned with the ortho and the buildings.
+    - `river-raven-quay`: flat blue-grey Kaiapoi River between its banks.
+    - `river-cam`:
+      - The Cam River surface follows its banks. A sun glint on part of it is a style matter for M9 (roughness).
+      - Before level normals, this surface looked faceted.
+    - `street-*`: street level, no z-fighting.
+    - `water-4-*`: a low view over the river, flat and evenly shaded.
+    - `overview`: roads and water are correctly absent at that range (root geometric errors of 30 m and 60 m).
+    - Roads stop at the rivers where bridge segments are skipped.
+- **Determinism:** two clean fixture builds give byte-identical transport and water GLBs and tilesets (tested). Buildings stay within tolerance (ADR 0016).
+- **Open, for R4 or the backlog:**
+  - Bridges and underpasses are not modelled (34 segments).
+  - Intermittent basins render as water.
+  - Water colour and glint, and road colours, are style work for M9.
 
 ## M6 results (2026-12-10)
 - **PR:** dev PR 10 (squash-merged `faef1b0`, tag `m6-done`). Decisions and deviations: ADR 0016. Evidence: `docs/evidence/m6/buildings-views.jpg`.
@@ -299,3 +348,15 @@
   - ADR 0016.
 
   **R3 review-checkpoint dev issue 11 opened.** Stopped; M7 waits for approval.
+- 2026-12-10 — **R3 follow-up merged:** dev PR 12 (`f2e85d2`). Footprints with no building in the LiDAR are dropped by default (`buildings.unobserved`), and 138 were dropped in the AOI.
+- 2026-12-10 — **R3 approved** by MatthewDWilson (dev issue 11). The answers were:
+  - drop unobserved footprints by default, with a flag mode;
+  - deviations 1–3 accepted;
+  - the empty-node collapse documented as a limitation to revisit with Giro3D.
+
+  **M7 started.**
+- 2026-12-10 — **M7 exit routine run:**
+  - `transport` and `water` stages; ADR 0017.
+  - Roads are draped against the rendered terrain, so no z-fighting.
+  - Water never sits under the terrain.
+  - Validator 0 errors; tests 205 passed; viewer 10 passed.

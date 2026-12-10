@@ -1,0 +1,403 @@
+"""The ``water`` stage (plan §6.7): flat, alpha-blended water surfaces at L2.
+
+- Overture water **polygons** are clipped to the AOI and made non-overlapping (in
+  ``feature_id`` order). Water lines (streams, ditches, drains) are not meshed; those
+  not covered by a polygon are recorded as gaps.
+- Level per polygon: the median Z of LiDAR class-9 (water) points inside it; with
+  fewer than ``min_class9_points``, the DEM P5 inside it, with a lower confidence.
+- Mesh: flat at level + 0.05 m, cut along L2 cells; the feature ID repeats in every
+  tile it reaches. Where the rendered terrain stands above the level (banks inside the
+  polygon, or a DEM interpolated over the water) the surface follows the terrain at
+  + 0.05 m instead of vanishing under it: Z = max(level, L3 terrain) + 0.05 m on a
+  3 m vertex grid, with the transport lift pass (ADR 0017).
+- QA: how much of each surface the rendered terrain covers (water hidden) or comes
+  within 0.05 m of (z-fighting risk), class-9 points outside every polygon, and the
+  water lines with no polygon.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Mapping
+from pathlib import Path
+from typing import Any
+
+import geopandas as gpd
+import numpy as np
+import numpy.typing as npt
+import pdal
+import pyarrow as pa
+import pyarrow.parquet as pq
+import rasterio
+import shapely
+from shapely.geometry.base import BaseGeometry
+
+from three_dgeo_tiles.buildings.lod1 import raster_values
+from three_dgeo_tiles.crs import vertical_transformer
+from three_dgeo_tiles.features.stage import geo_metadata
+from three_dgeo_tiles.gltf.writer import MaterialSpec
+from three_dgeo_tiles.logging import get_logger
+from three_dgeo_tiles.pipeline.runner import BuildContext, StageError, StageResult, Workspace
+from three_dgeo_tiles.surfaces import (
+    FeatureMesh,
+    TerrainSampler,
+    hex_rgba,
+    interior_samples,
+    non_overlapping,
+    polygonal,
+    split_by_cells,
+    surface_glb,
+)
+from three_dgeo_tiles.terrain.stage import anchor_for
+from three_dgeo_tiles.tiles.bounds import Box
+from three_dgeo_tiles.tiles.grid import Cell
+from three_dgeo_tiles.tiles.tileset import (
+    LAYERS,
+    TileContent,
+    content_uri,
+    layer_tileset,
+    write_json,
+)
+from three_dgeo_tiles.transport.stage import drape, terrain_meshes
+
+log = get_logger(__name__)
+FloatArray = npt.NDArray[np.float64]
+
+LEVEL = 2
+#: Terrain-vs-water sample spacing (m).
+SAMPLE_STEP_M = 1.0
+CONFIDENCE = {"lidar_class9_median": 0.8, "dem_p5": 0.4}
+
+PROPERTY_KEYS = (
+    "feature_id",
+    "feature_type",
+    "name",
+    "class",
+    "source_provider",
+    "source_record_id",
+    "height_m",
+    "height_confidence",
+    "lod",
+    "reconstruction_method",
+    "synthetic_appearance",
+)
+
+
+def _constant(level: float) -> Any:
+    def f(x: Any, y: Any) -> FloatArray:
+        return np.full(len(np.asarray(x)), level, dtype=np.float64)
+
+    return f
+
+
+def class9_points(job: dict[str, Any]) -> dict[str, Any]:
+    """Class-9 (water) points of one LAZ tile inside ``bounds`` (worker), as .npy."""
+    x0, y0, x1, y1 = job["bounds"]
+    pipe = pdal.Pipeline(
+        json.dumps(
+            [
+                {"type": "readers.las", "filename": job["laz"]},
+                {"type": "filters.range", "limits": "Classification[9:9]"},
+                {"type": "filters.crop", "bounds": f"([{x0},{x1}],[{y0},{y1}])"},
+            ]
+        )
+    )
+    n = pipe.execute()
+    a = pipe.arrays[0] if n else None
+    xyz = (
+        np.column_stack([a["X"], a["Y"], a["Z"]]).astype(np.float64)
+        if a is not None and len(a)
+        else np.zeros((0, 3))
+    )
+    out = Path(job["out"])
+    out.parent.mkdir(parents=True, exist_ok=True)
+    np.save(out, xyz)
+    return {"points": len(xyz)}
+
+
+def water_level(
+    poly: BaseGeometry, pts: FloatArray, dem: Any, min_points: int
+) -> tuple[float, str, int]:
+    """(level, source, n class-9 points): class-9 median, else the DEM P5 (§6.7)."""
+    n = 0
+    if len(pts):
+        shapely.prepare(poly)
+        inside = shapely.contains_xy(poly, pts[:, 0], pts[:, 1])
+        n = int(inside.sum())
+        if n >= min_points:
+            return float(np.median(pts[inside, 2])), "lidar_class9_median", n
+    vals = raster_values(dem, poly)
+    if not len(vals):
+        raise StageError("water polygon has neither class-9 points nor DEM cells")
+    return float(np.percentile(vals, 5)), "dem_p5", n
+
+
+class WaterStage:
+    name = "water"
+    algorithm_version = "3"  # 2: never under the rendered terrain; 3: level normals (ADR 0017)
+    upstream: tuple[str, ...] = ("prepare", "features", "terrain")
+    lock_roles: tuple[str, ...] = ()
+    config_key = "water"
+
+    def run(
+        self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
+    ) -> dict[str, Any]:
+        cfg = ctx.config["water"]
+        prep, feats, terr = upstream["prepare"], upstream["features"], upstream["terrain"]
+        grid, aoi = ctx.grid, ctx.aoi.nztm
+        gdf = gpd.read_parquet(feats.dir / feats.outputs["water"]["file"])
+        recs = {r["feature_id"]: r for r in gdf.sort_values("feature_id").to_dict("records")}
+        shapely.prepare(aoi)
+        polys = []
+        for fid, r in recs.items():
+            if r["geometry"].geom_type in ("Polygon", "MultiPolygon"):
+                g = polygonal(shapely.intersection(r["geometry"], aoi))
+                if not g.is_empty:
+                    polys.append((fid, g))
+        surfaces = non_overlapping(polys)
+
+        # Class-9 points over the AOI, one resumable step per LAZ tile.
+        lidar = prep.outputs["lidar"]
+        bounds = list(aoi.bounds)
+        jobs: dict[str, dict[str, Any]] = {
+            f"class9/{Path(n).stem}": {
+                "laz": str(prep.dir / lidar["dir"] / n),
+                "bounds": bounds,
+                "out": str(ws.path / "_class9" / f"{Path(n).stem}.npy"),
+            }
+            for n in sorted(lidar["tiles"])
+        }
+        ws.parallel_steps(jobs, class9_points, ctx.workers)
+        parts = [np.load(j["out"]) for j in jobs.values()]
+        c9 = np.concatenate(parts) if parts else np.zeros((0, 3))
+        c9 = c9[shapely.contains_xy(aoi, c9[:, 0], c9[:, 1])] if len(c9) else c9
+
+        anchor = anchor_for(ctx)
+        transformer = vertical_transformer()
+        terrain = TerrainSampler(
+            terrain_meshes(terr.dir, grid.max_level), grid.cell_size(grid.max_level)
+        )
+        rgba = hex_rgba(cfg["colour"], float(cfg["alpha"]))
+        material = MaterialSpec(
+            "water", roughness=float(cfg["roughness"]), alpha_blend=True, double_sided=False
+        )
+        off = float(cfg["surface_offset_m"])
+        drape_cfg = {
+            "drape_offset_m": off,
+            "segment_m": cfg["segment_m"],
+            "steiner_m": cfg["steiner_m"],
+        }
+        by_cell: dict[Cell, list[FeatureMesh]] = {}
+        companion = []
+        coverage = []
+        with rasterio.open(prep.dir / prep.outputs["dem"]["file"]) as dem:
+            for fid, geom in surfaces:
+                rec = recs[fid]
+                level, source, n9 = water_level(geom, c9, dem, int(cfg["min_class9_points"]))
+                z = level + off
+                row = self._row(rec, level, source)
+                pieces = split_by_cells(geom, grid, LEVEL)
+                flat = _constant(level)
+                draped_v = total_v = 0
+                for cell, piece in pieces.items():
+                    xyz, tris = drape(piece, flat, terrain, drape_cfg)
+                    if not len(tris):
+                        continue
+                    total_v += len(xyz)
+                    draped_v += int((xyz[:, 2] > z + 1e-3).sum())
+                    by_cell.setdefault(cell, []).append(FeatureMesh(row, xyz, tris, rgba))
+                pts = interior_samples(geom, SAMPLE_STEP_M)
+                t = terrain(pts[:, 0], pts[:, 1]) if len(pts) else np.zeros(0)
+                t = t[np.isfinite(t)]
+                hidden = float((t > z).mean()) if len(t) else None
+                near = float((np.abs(t - z) < off).mean()) if len(t) else None
+                coverage.append((fid, len(t), hidden, near))
+                rp = geom.representative_point()
+                companion.append(
+                    {
+                        **row,
+                        "geometry": geom,
+                        "tile_ids": sorted(grid.tile_id(c) for c in pieces),
+                        "surface_elev_at_point_m": round(z, 3),
+                        "water_level_m": round(level, 3),
+                        "level_source": source,
+                        "class9_points": n9,
+                        "confidence_level": CONFIDENCE[source],
+                        "terrain_above_share": None if hidden is None else round(hidden, 4),
+                        "draped_vertex_share": round(draped_v / total_v, 4) if total_v else None,
+                        "is_intermittent": rec.get("is_intermittent"),
+                        "vertical_datum": "EPSG:7839",
+                        "source_release": rec.get("source_release"),
+                        "source_properties": rec.get("source_properties"),
+                        "licence_refs": rec.get("licence_refs"),
+                        "reconstruction_params": json.dumps(
+                            {
+                                "surface_offset_m": off,
+                                "min_class9_points": cfg["min_class9_points"],
+                            },
+                            sort_keys=True,
+                        ),
+                        "algorithm_version": self.algorithm_version,
+                        "fallback_reason": ""
+                        if source == "lidar_class9_median"
+                        else f"{n9} class-9 points (< {cfg['min_class9_points']})",
+                        "subtype": rec.get("subtype"),
+                        "area_m2": round(float(geom.area), 3),
+                        "rep_x": rp.x,
+                        "rep_y": rp.y,
+                    }
+                )
+        if not by_cell:
+            raise StageError("no water surfaces inside the AOI")
+
+        contents: dict[Cell, TileContent] = {}
+        sizes: dict[str, int] = {}
+        for cell in sorted(by_cell):
+            uri = content_uri(cell)
+            box, size = surface_glb(
+                ws.path / uri,
+                by_cell[cell],
+                anchor,
+                transformer,
+                material,
+                "water",
+                PROPERTY_KEYS,
+                level_normals=True,
+            )
+            contents[cell] = TileContent(uri, box)
+            sizes[uri] = size
+        doc = layer_tileset(LAYERS["water"], contents, grid, anchor)
+        write_json(ws.path / "tileset.json", doc)
+        for c in companion:
+            del c["rep_x"], c["rep_y"]
+        self._write_companion(ws.path / "_companion.parquet", companion)
+
+        qa = self._qa(recs, surfaces, companion, coverage, c9, aoi, cfg, sizes)
+        write_json(ws.path / "water_qa.json", qa)
+        layer_box = Box.union(c.box for c in contents.values())
+        log.info("water done", **qa["summary"])
+        return {
+            "tileset": "tileset.json",
+            "box": [list(layer_box.min), list(layer_box.max)],
+            "root_error": doc["root"]["geometricError"],
+            "companion": "_companion.parquet",
+            "qa": "water_qa.json",
+            **qa["summary"],
+        }
+
+    @staticmethod
+    def _row(rec: Mapping[str, Any], level: float, source: str) -> dict[str, Any]:
+        def s(v: Any) -> str | None:
+            return None if v is None or (isinstance(v, float) and np.isnan(v)) else str(v)
+
+        return {
+            "feature_id": rec["feature_id"],
+            "feature_type": "water",
+            "name": s(rec.get("name")),
+            "class": s(rec.get("class")),
+            "source_provider": s(rec.get("source_provider")),
+            "source_record_id": s(rec.get("source_record_id")),
+            "height_m": None,
+            "height_confidence": CONFIDENCE[source],
+            "lod": "n/a",
+            "reconstruction_method": f"flat at {source.replace('_', ' ')} level + 0.05 m",
+            "synthetic_appearance": 1,
+        }
+
+    @staticmethod
+    def _write_companion(path: Path, rows: list[dict[str, Any]]) -> None:
+        gdf = gpd.GeoDataFrame(rows, geometry="geometry", crs="EPSG:2193")
+        table = pa.table(gdf.to_arrow(index=False, geometry_encoding="WKB"))
+        table = table.replace_schema_metadata({b"geo": geo_metadata(gdf)})
+        pq.write_table(table, path, compression="zstd")
+
+    @staticmethod
+    def _qa(
+        recs: Mapping[str, Mapping[str, Any]],
+        surfaces: list[tuple[str, BaseGeometry]],
+        companion: list[dict[str, Any]],
+        coverage: list[tuple[str, int, float | None, float | None]],
+        c9: FloatArray,
+        aoi: BaseGeometry,
+        cfg: Mapping[str, Any],
+        sizes: Mapping[str, int],
+    ) -> dict[str, Any]:
+        water = shapely.union_all([g for _, g in surfaces]) if surfaces else shapely.Polygon()
+        buf = water.buffer(float(cfg["gap_line_buffer_m"]))
+        shapely.prepare(buf)
+        outside = (
+            ~shapely.contains_xy(buf, c9[:, 0], c9[:, 1]) if len(c9) else np.zeros(0, dtype=bool)
+        )
+        lines: list[dict[str, Any]] = []
+        for fid, r in recs.items():
+            g = r["geometry"]
+            if g.geom_type not in ("LineString", "MultiLineString"):
+                continue
+            inside = shapely.intersection(g, aoi)
+            if inside.is_empty:
+                continue
+            gap = shapely.difference(inside, buf)
+            lines.append(
+                {
+                    "feature_id": fid,
+                    "class": r.get("class"),
+                    "name": r.get("name") if isinstance(r.get("name"), str) else None,
+                    "length_m": round(float(inside.length), 1),
+                    "uncovered_m": round(float(gap.length), 1),
+                }
+            )
+        by_source: dict[str, int] = {}
+        for c in companion:
+            by_source[c["level_source"]] = by_source.get(c["level_source"], 0) + 1
+        n_samples = sum(n for _, n, _, _ in coverage)
+        hidden = (
+            sum(n * h for _, n, h, _ in coverage if h is not None) / n_samples
+            if n_samples
+            else None
+        )
+        near = (
+            sum(n * x for _, n, _, x in coverage if x is not None) / n_samples
+            if n_samples
+            else None
+        )
+        gap_lines = [x for x in lines if x["uncovered_m"] > 0]
+        summary = {
+            "water_polygons": len(companion),
+            "area_m2": round(float(water.area), 1),
+            "level_lidar": by_source.get("lidar_class9_median", 0),
+            "level_dem_fallback": by_source.get("dem_p5", 0),
+            "terrain_above_share": None if hidden is None else round(hidden, 4),
+            "terrain_within_offset_share": None if near is None else round(near, 4),
+            "class9_outside_share": round(float(outside.mean()), 4) if len(c9) else None,
+            "gap_lines": len(gap_lines),
+            "gap_line_length_m": round(sum(x["uncovered_m"] for x in gap_lines), 1),
+        }
+        return {
+            "summary": summary,
+            "polygons": [
+                {
+                    k: c[k]
+                    for k in (
+                        "feature_id",
+                        "name",
+                        "class",
+                        "area_m2",
+                        "water_level_m",
+                        "level_source",
+                        "class9_points",
+                        "terrain_above_share",
+                        "draped_vertex_share",
+                        "is_intermittent",
+                    )
+                }
+                for c in companion
+            ],
+            "class9_points_in_aoi": len(c9),
+            "class9_outside_polygons": int(outside.sum()),
+            "gaps": {
+                "lines_not_meshed": len(lines),
+                "lines_uncovered_by_polygons": sorted(gap_lines, key=lambda x: -x["uncovered_m"]),
+            },
+            "tiles": len(sizes),
+            "glb_bytes_max": max(sizes.values()) if sizes else 0,
+        }

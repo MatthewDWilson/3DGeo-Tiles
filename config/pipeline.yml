@@ -34,6 +34,36 @@ buildings:          # plan §6.5, §6.6; roofer pinned in ADR 0016
   unobserved: {mode: drop, max_height_m: 1.0}
   qa: {lod22_share_min: 0.80, lod22_share_warn: 0.70, roof_dsm_median_abs_m: 0.5, min_area_m2: 30}
 
+transport:          # plan §6.7 roads; widths are the §5.10 defaults until the style profile (M9)
+  segment_m: 2.0          # boundary densification (step 4)
+  steiner_m: 3.0          # interior Steiner grid (step 5)
+  drape_offset_m: 0.15    # Z = bilinear DEM + offset (step 6)
+  skip_subtypes: [rail, water]
+  priority: [motorway, trunk, primary, secondary, tertiary, residential, living_street,
+             unclassified, unknown, service, track, cycleway, pedestrian, footway, path, steps]
+  width_by_class: {motorway: 14, trunk: 12, primary: 12, secondary: 10, tertiary: 8,
+                   residential: 7, living_street: 6, unclassified: 6, service: 4, cycleway: 2,
+                   footway: 1.8, path: 1.8, pedestrian: 1.8, steps: 1.5, track: 3}
+  default_width_m: 4.0
+  colour_by_class: {motorway: "#4f5052", trunk: "#4f5052", primary: "#545557",
+                    secondary: "#56575a", tertiary: "#5a5b5d", residential: "#5e5f61",
+                    living_street: "#6a6a6a", unclassified: "#5e5f61", service: "#666769",
+                    track: "#8a7b62", cycleway: "#6f6a68", pedestrian: "#9a958c",
+                    footway: "#9a958c", path: "#8f8676", steps: "#9a958c"}
+  unpaved_colour: "#8a7b62"   # road_surface unpaved | gravel | dirt
+  default_colour: "#5e5f61"
+  roughness: 0.95
+
+water:              # plan §6.7; colour and alpha are style keys until M9
+  min_class9_points: 20
+  surface_offset_m: 0.05
+  segment_m: 2.0         # vertex spacing where the surface follows the terrain (ADR 0017)
+  steiner_m: 3.0
+  colour: "#3d5f73"
+  alpha: 0.85
+  roughness: 0.2
+  gap_line_buffer_m: 3.0  # a water line counts as covered when within this of a polygon
+
 # Not fingerprinted: how a run executes, never what it produces.
 runtime:
   workers: 8          # LiDAR tiles in parallel

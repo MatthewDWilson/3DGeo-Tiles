@@ -58,6 +58,8 @@ def test_product_layout(built: dict[str, Any]) -> None:
     assert [c["content"]["uri"] for c in root["root"]["children"]] == [
         "layers/buildings/tileset.json",
         "layers/terrain/tileset.json",
+        "layers/transport/tileset.json",
+        "layers/water/tileset.json",
     ]
     for name in ("source_lock.json", "attribution.json", "ATTRIBUTION.md", "manifest.json"):
         assert (d / name).is_file(), name
@@ -176,10 +178,13 @@ def test_terrain_deterministic(built: dict[str, Any], tmp_path: Path) -> None:
     files_a = json.loads((a / "manifest.json").read_text())["files"]
     files_b = json.loads((b / "manifest.json").read_text())["files"]
     assert sorted(files_a) == sorted(files_b)
-    glbs = [k for k in files_a if k.startswith("layers/terrain/") and k.endswith(".glb")]
-    assert glbs and all(files_a[k] == files_b[k] for k in glbs)
+    # Plan §7 M10: every non-roofer layer is byte-identical.
+    for layer in ("terrain", "transport", "water"):
+        glbs = [k for k in files_a if k.startswith(f"layers/{layer}/") and k.endswith(".glb")]
+        assert glbs and all(files_a[k] == files_b[k] for k in glbs), layer
+        rel = f"layers/{layer}/tileset.json"
+        assert _sha(a / rel) == _sha(b / rel), layer
     assert _sha(a / "tileset.json") == _sha(b / "tileset.json")
-    assert _sha(a / "layers/terrain/tileset.json") == _sha(b / "layers/terrain/tileset.json")
     # Buildings: roofer 1.0.0 is not bit-reproducible (ADR 0016). Plan §7: identical
     # feature sets, geometry within 1 mm (heights are stored to the mm, hence 2 mm).
     import geopandas as gpd
@@ -187,6 +192,7 @@ def test_terrain_deterministic(built: dict[str, Any], tmp_path: Path) -> None:
     ca = gpd.read_parquet(a / "metadata" / "features.parquet")
     cb = gpd.read_parquet(b / "metadata" / "features.parquet")
     assert ca["feature_id"].tolist() == cb["feature_id"].tolist()
+    ca, cb = ca[ca["feature_type"] == "building"], cb[cb["feature_type"] == "building"]
     for col in ("lod", "height_source", "reconstruction_method", "fallback_reason"):
         assert ca[col].tolist() == cb[col].tolist(), col
     for col in ("ground_elev_m", "base_elev_m", "roof_elev_max_m", "height_m"):
