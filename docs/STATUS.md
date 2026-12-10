@@ -101,6 +101,14 @@ Both wait for the human's approval (§5.4 amendment); their results are recorded
 - **Tests:** `test-all` 258 passed (skeleton viewer 4 passed, 9 skipped); viewer on the full product 13 passed.
 - **Screenshots:** `docs/evidence/m10/water/before-after.jpg`, inspected: the channels follow the drains in the ortho, without gaps.
 
+### Item 6: Giro3D empty-node check (dev PR 23, ADR 0025)
+- **Method:** Giro3D 3.0.0 traverses with 3d-tiles-renderer 0.5.3. A headless sweep of 164 camera positions (4 headings, 100–420 m) at error targets 16 and 8 compared the collapsed buildings tree with a strict one (27 empty L2 nodes, error 4.0 like their L1 parent). A Giro3D browser load at the Kaiapoi Domain viewpoint matched (9 L3 tiles, 34,188 triangles each).
+- **Results:**
+  - **Strict tree:** 0 differences at both targets. The library never stops at a node whose error equals its parent's (3DTilesRendererJS#1304).
+  - **Control** (empty nodes with half the error): 102 of 164 positions lose up to 9 L3 tiles, which is the CesiumJS failure.
+- **Decision:** keep the collapse; it works in both viewers.
+- **Notes for a future Giro3D viewer:** pass an absolute tileset URL; buildings disappear beyond about 3 km by design (root error 60).
+
 ## M9 results (2026-12-10)
 - **Product:** `2dc5db84fc596a27`, the same from two clean data dirs and from the main data dir. Report: `docs/POC-REPORT.md`; decisions: ADR 0019; QA: `docs/evidence/m9/qa-report.md`.
 - **Style profile:**

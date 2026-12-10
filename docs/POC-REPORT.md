@@ -109,7 +109,7 @@ To repeat a build exactly, pass `--lock <source_lock.json>` to both commands. Ev
 3. **Unlevelled water:** 7 of 10 water levels come from DEM P5 because the polygons hold fewer than 20 LiDAR class-9 points.
 4. **Generated appearance:** facades, tree crowns and fallback roofs come from the style profile and are flagged `synthetic_appearance = 1`. The default profile is generic; a Canterbury profile would need the evidence sample from design §16.5.
 5. **Capture dates:** tree positions and heights reflect the LiDAR capture (2020–2025), while the imagery is from 2025. Felled or planted trees will mismatch.
-6. **Building tiles:** empty intermediate nodes are collapsed, so there is no geometricError refinement between L1 and L3. This is a CesiumJS workaround; Giro3D is to be checked (ADR 0016 item 13, accepted at R3).
+6. **Building tiles:** empty intermediate nodes are collapsed, so there is no geometricError refinement between L1 and L3. This is a CesiumJS workaround (ADR 0016 item 13, accepted at R3). *M10 update:* Giro3D renders both the collapsed and the strict tree correctly, so the collapse is kept (ADR 0025).
 7. **Building reproducibility:** buildings are not bit-reproducible (roofer 1.0.0); compare them within tolerance.
 8. **Water lines:** water lines (drains and ditches) are not meshed; only polygons are.
 
@@ -117,6 +117,6 @@ To repeat a build exactly, pass `--lock <source_lock.json>` to both commands. Ev
 1. **Bridges:** decks from Overture `level = 1` segments, using the LiDAR deck surface.
 2. **Water lines:** narrow channel surfaces from water lines plus the class-9 points outside polygons (1.4%).
 3. **Regional style:** a Canterbury style profile with an evidence sample and a held-out visual comparison (design §16.5).
-4. **Building LOD:** check the empty-node behaviour in Giro3D and decide whether to restore the strict quadtree.
+4. **Building LOD:** ~~check the empty-node behaviour in Giro3D~~ done in M10 (ADR 0025): the collapse stays.
 5. **Scale test:** a second, larger AOI to check the budgets at scale.
 6. **Geometry size:** meshopt or Draco compression in our own GLB writer (not gltfpack, plan C13–C16), with a validator and viewer check, to shrink the product (206 MB).

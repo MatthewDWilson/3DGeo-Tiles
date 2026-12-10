@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### M10.6: Giro3D empty-node check (2026-12-11)
+- Giro3D (3d-tiles-renderer) renders the strict building tree correctly; the collapse is kept (ADR 0025).
+- Reproduction scripts are in `tools/spikes/giro3d-empty-nodes/`.
+
 ### M10.4: water channels (2026-12-11)
 - **Channels:** water lines become narrow channels, buffered by class width (`water.channel_width_m`) and draped on the terrain.
 - **Companion:** `level_source = dem_drape`.
