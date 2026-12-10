@@ -59,7 +59,15 @@ from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.gltf.metadata import build_property_table
 from three_dgeo_tiles.gltf.writer import MaterialSpec, PrimitiveSpec, write_glb
 from three_dgeo_tiles.logging import get_logger
-from three_dgeo_tiles.pipeline.runner import BuildContext, StageError, StageResult, Workspace
+from three_dgeo_tiles.pipeline.runner import (
+    BuildContext,
+    StageError,
+    StageResult,
+    Workspace,
+    style_of,
+)
+from three_dgeo_tiles.style import Style, pick_colour
+from three_dgeo_tiles.surfaces import hex_rgba
 from three_dgeo_tiles.terrain.mesh import MeshSampler
 from three_dgeo_tiles.terrain.stage import anchor_for, load_cell_mesh, mesh_npz_path
 from three_dgeo_tiles.tiles.bounds import Box
@@ -79,6 +87,46 @@ KIND_CODE = {ROOF: 0}  # anything else is wall
 #: roofer attributes that vary between identical runs (timings): never stored.
 VOLATILE = frozenset({"rf_t_run"})
 MATERIAL = MaterialSpec("buildings", roughness=0.85)
+#: Overture ``subtype``/``class`` -> facade palette group (§5.10); anything else: other.
+FACADE_GROUPS = {
+    "residential": "residential",
+    "house": "residential",
+    "terrace": "residential",
+    "detached": "residential",
+    "apartments": "residential",
+    "commercial": "commercial",
+    "retail": "commercial",
+    "office": "commercial",
+    "industrial": "industrial",
+    "warehouse": "industrial",
+}
+
+
+def facade_group(subtype: str | None, cls: str | None) -> str:
+    for v in (subtype, cls):
+        if v in FACADE_GROUPS:
+            return FACADE_GROUPS[v]
+    return "other"
+
+
+def appearance(
+    style: Style, feature_id: str, group: str, roof_rgba: tuple[int, ...], roof_observed: bool
+) -> tuple[tuple[int, int, int, int], tuple[int, int, int, int], dict[str, Any]]:
+    """Facade colour from the style; the roof keeps its ortho colour when observed,
+    else a fallback from the style (§5.10 measured-first rule). Returns (facade, roof,
+    style_choices)."""
+    b = style.section("building")
+    rng = style.rng(feature_id)
+    facade = pick_colour(rng, b["facade_palette"][group])
+    choices: dict[str, Any] = {"facade_group": group, "facade_colour": facade}
+    roof = tuple(int(v) for v in roof_rgba)
+    if not roof_observed:
+        fallback = pick_colour(rng, b["roof_fallback_palette"])
+        roof = hex_rgba(fallback)
+        choices["roof_fallback_colour"] = fallback
+    return hex_rgba(facade), roof, choices  # type: ignore[return-value]
+
+
 #: roofer's floor ring is flat (at rf_h_ground, mm-rounded): its lowest vertices.
 SNAP_TOL_M = 0.01
 #: A LoD2.2 model is rejected if it reaches this far above its ground or below it.
@@ -227,6 +275,7 @@ def _class6_by_building(laz: list[str], polys: dict[str, BaseGeometry]) -> dict[
 
 def process_batch(job: dict[str, Any]) -> dict[str, Any]:
     """One L2-cell batch (runs in a worker process). See the module docstring."""
+    style = Style(job["style"], "")
     batch_dir = Path(job["dir"])
     roofer_out = run_batch(
         {
@@ -274,6 +323,8 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
             fp, dem, dsm, class6.get(fid, np.zeros(0)), b["height_m"], b["num_floors"]
         )
         rgba, n_px = colour.roof_colour(ortho, fp) if ortho else (colour.ROOF_FALLBACK_RGBA, 0)
+        roof_observed = n_px >= colour.MIN_PIXELS
+        facade_rgba, rgba, choices = appearance(style, fid, b["group"], rgba, roof_observed)
         feat = features.get(fid)
         attrs = feat.attributes if feat else {}
         # Wall base: our DEM ground, lowered to meet the rendered (L3) terrain wherever
@@ -361,8 +412,11 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
                 "lod1_height_m": round(h.roof - h.ground, 3),
                 "lod1_points": h.n_points,
                 "roof_rgba": list(rgba),
-                "roof_colour_observed": rgba != colour.ROOF_FALLBACK_RGBA
-                or n_px >= colour.MIN_PIXELS,
+                "facade_rgba": list(facade_rgba),
+                "roof_colour_observed": roof_observed,
+                "style_profile": style.ref,
+                "style_seed": str(style.seed(fid)),
+                "style_choices": json.dumps(choices, sort_keys=True),
                 "roof_pixels": n_px,
                 "roof_dsm_median_abs_m": None if dsm_med is None else round(dsm_med, 4),
                 "base_gap_max_m": None if gap_max is None else round(gap_max, 4),
@@ -392,18 +446,21 @@ def _tile_glb(
     items: list[tuple[dict[str, Any], TriMesh, tuple[int, ...]]],
     anchor: Anchor,
     transformer: Any,
+    material: MaterialSpec = MATERIAL,
 ) -> tuple[Box, int]:
     """Flat-shaded GLB of ``items`` (record, mesh, roof RGBA), sorted by feature_id."""
     items = sorted(items, key=lambda t: t[0]["feature_id"])
     pos, nrm, col, fids = [], [], [], []
-    for i, (_, mesh, roof) in enumerate(items):
+    for i, (row, mesh, roof) in enumerate(items):
         enu = nztm_to_enu(mesh.xyz, anchor, transformer)
         p = enu[mesh.tris]  # (k, 3, 3)
         n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
         length = np.linalg.norm(n, axis=1, keepdims=True)
         n = np.where(length > 0, n / np.where(length > 0, length, 1), [0.0, 0.0, 1.0])
         rgba = np.where(
-            (mesh.kind == ROOF)[:, None], np.asarray(roof), np.asarray(colour.FACADE_RGBA)
+            (mesh.kind == ROOF)[:, None],
+            np.asarray(roof),
+            np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA),
         )
         pos.append(p.reshape(-1, 3))
         nrm.append(np.repeat(n, 3, axis=0))
@@ -416,7 +473,7 @@ def _tile_glb(
         indices=np.arange(len(enu_all), dtype=np.int64).reshape(-1, 3),
         feature_ids=np.concatenate(fids),
         colors=np.concatenate(col),
-        material=MATERIAL,
+        material=material,
         label="buildings",
     )
     rows = [_property_row(r) for r, _, _ in items]
@@ -437,6 +494,7 @@ PROPERTY_KEYS = (
     "lod",
     "reconstruction_method",
     "synthetic_appearance",
+    "style_profile",
 )
 
 
@@ -454,15 +512,17 @@ def _str_or_none(v: Any) -> str | None:
 
 class BuildingsStage:
     name = "buildings"
-    algorithm_version = "1"
+    algorithm_version = "2"  # 2: style profile (§5.10)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "buildings"
+    consumes_style = True
 
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
     ) -> dict[str, Any]:
         cfg = ctx.config["buildings"]
+        style = style_of(ctx)
         if cfg.get("roofer_version") != ROOFER_VERSION:
             raise StageError(f"config buildings.roofer_version must be {ROOFER_VERSION}")
         unobs = cfg["unobserved"]
@@ -497,6 +557,9 @@ class BuildingsStage:
                     "height_m": None if pd.isna(hm) else float(hm),
                     "num_floors": None if pd.isna(nf) else int(nf),
                     "l3": [cell.ix, cell.iy],
+                    "group": facade_group(
+                        _str_or_none(row.get("subtype")), _str_or_none(row["class"])
+                    ),
                 }
             )
             base_rows[fid] = {
@@ -538,6 +601,7 @@ class BuildingsStage:
                 "buildings": bl,
                 "laz": laz_for(tuple(shapely.total_bounds(geoms)), laz_tiles),
                 "roofer": str(roofer),
+                "style": dict(style.doc),
                 "dem": str(prep.dir / prep.outputs["dem"]["file"]),
                 "dsm": str(prep.dir / prep.outputs["dsm"]["file"]) if "dsm" in prep.outputs else "",
                 "ortho": str(prep.dir / prep.outputs["ortho"]["file"])
@@ -585,10 +649,13 @@ class BuildingsStage:
 
         contents: dict[Cell, TileContent] = {}
         sizes: dict[str, int] = {}
+        material = MaterialSpec(
+            "buildings", roughness=float(style.section("building")["facade_roughness"])
+        )
         for tiles in (by_l1, by_l3):
             for cell in sorted(tiles):
                 uri = content_uri(cell)
-                box, size = _tile_glb(ws.path / uri, tiles[cell], anchor, transformer)
+                box, size = _tile_glb(ws.path / uri, tiles[cell], anchor, transformer, material)
                 contents[cell] = TileContent(uri, box)
                 sizes[uri] = size
         doc = layer_tileset(LAYERS["buildings"], contents, grid, anchor)
@@ -699,6 +766,8 @@ class BuildingsStage:
                     "fallback_reason": r["fallback_reason"],
                     "roof_colour": "#{:02x}{:02x}{:02x}".format(*r["roof_rgba"][:3]),
                     "roof_colour_observed": bool(r["roof_colour_observed"]),
+                    "style_seed": r["style_seed"],
+                    "style_choices": r["style_choices"],
                     "roof_dsm_median_abs_m": r["roof_dsm_median_abs_m"],
                     "base_gap_max_m": r["base_gap_max_m"],
                     "area_m2": r["area_m2"],

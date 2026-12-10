@@ -34,7 +34,14 @@ from three_dgeo_tiles.crs import vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.gltf.writer import MaterialSpec
 from three_dgeo_tiles.logging import get_logger
-from three_dgeo_tiles.pipeline.runner import BuildContext, StageError, StageResult, Workspace
+from three_dgeo_tiles.pipeline.runner import (
+    BuildContext,
+    StageError,
+    StageResult,
+    Workspace,
+    style_of,
+)
+from three_dgeo_tiles.style import Style
 from three_dgeo_tiles.surfaces import (
     DemSampler,
     FeatureMesh,
@@ -79,6 +86,7 @@ PROPERTY_KEYS = (
     "lod",
     "reconstruction_method",
     "synthetic_appearance",
+    "style_profile",
 )
 
 
@@ -89,6 +97,21 @@ def terrain_meshes(terrain_dir: Path, leaf: int) -> dict[str, str]:
         ix, iy = map(int, p.stem.split("_"))
         out[f"{ix}_{iy}"] = str(mesh_npz_path(terrain_dir, Cell(leaf, ix, iy)))
     return out
+
+
+def style_config(cfg: Mapping[str, Any], style: Style) -> dict[str, Any]:
+    """The stage config with the style's ``road`` section merged in (§5.10)."""
+    road = style.section("road")
+    return {
+        **cfg,
+        "width_by_class": dict(road["width_by_class"]),
+        "default_width_m": road["default_width_m"],
+        "colour_by_class": {k: v["colour"] for k, v in road["surface_by_class"].items()},
+        "default_colour": road["default"]["colour"],
+        "unpaved_colour": road["unpaved"]["colour"],
+        "roughness": road["default"]["roughness"],
+        "style_profile": style.ref,
+    }
 
 
 def width_for(row: Mapping[str, Any], cfg: Mapping[str, Any]) -> float:
@@ -228,15 +251,16 @@ def transport_cell(job: dict[str, Any]) -> dict[str, Any]:
 
 class TransportStage:
     name = "transport"
-    algorithm_version = "2"  # 2: drape against the rendered terrain (ADR 0017)
+    algorithm_version = "3"  # 2: drape against rendered terrain (ADR 0017); 3: style profile
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "transport"
+    consumes_style = True
 
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
     ) -> dict[str, Any]:
-        cfg = ctx.config["transport"]
+        cfg = style_config(ctx.config["transport"], style_of(ctx))
         prep, feats, terr = upstream["prepare"], upstream["features"], upstream["terrain"]
         grid, aoi = ctx.grid, ctx.aoi.nztm
         gdf = gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"])
@@ -353,6 +377,7 @@ class TransportStage:
             "lod": "n/a",
             "reconstruction_method": f"draped on DEM + {cfg['drape_offset_m']} m",
             "synthetic_appearance": 1,
+            "style_profile": cfg.get("style_profile"),
         }
 
     @staticmethod
@@ -390,6 +415,15 @@ class TransportStage:
                         sort_keys=True,
                     ),
                     "algorithm_version": TransportStage.algorithm_version,
+                    "style_choices": json.dumps(
+                        {
+                            "surface_colour": "#{:02x}{:02x}{:02x}".format(
+                                *colour_for(rec, cfg)[:3]
+                            ),
+                            "width_m": width_for(rec, cfg),
+                        },
+                        sort_keys=True,
+                    ),
                     "fallback_reason": "",
                     "subtype": rec.get("subtype"),
                     "road_surface": rec.get("road_surface"),

@@ -27,17 +27,10 @@ app = typer.Typer(
 sources_app = typer.Typer(help="Inspect and resolve data sources.", no_args_is_help=True)
 app.add_typer(sources_app, name="sources")
 
-NOT_IMPLEMENTED = 2
-
 
 def _echo(message: object = "", *, err: bool = False) -> None:
     """All CLI output goes through here: secrets redacted, $HOME shown as ``~``."""
     typer.echo(tilde(redact(str(message))), err=err)
-
-
-def _not_yet(command: str, milestone: str) -> None:
-    _echo(f"`{command}` is not implemented yet (planned for {milestone}).", err=True)
-    raise typer.Exit(NOT_IMPLEMENTED)
 
 
 def _version_callback(value: bool) -> None:
@@ -156,12 +149,22 @@ def acquire(
 @app.command()
 def build(
     aoi: AoiOpt = DEFAULT_AOI,
+    profile: Annotated[
+        Path | None,
+        typer.Option("--profile", help="Source profile; must match the one the lock records."),
+    ] = None,
     lock: Annotated[
         Path | None,
         typer.Option(
             "--lock", help="Source lock (default: work/<aoi_id>/resolve/source_lock.json)."
         ),
     ] = None,
+    style: Annotated[
+        Path | None, typer.Option("--style", help="Style profile (default styles/default.json).")
+    ] = None,
+    output: Annotated[
+        Path, typer.Option("--output", help="Publish root: <output>/<aoi_id>/<fp16>/.")
+    ] = Path("build"),
     config: Annotated[
         Path | None, typer.Option("--config", help="Pipeline config (default config/pipeline.yml).")
     ] = None,
@@ -171,22 +174,61 @@ def build(
             "--until",
             help=(
                 "Stop after this stage (prepare, features, terrain, buildings, transport, "
-                "water, vegetation, tiles)."
+                "water, vegetation, tiles); nothing is published."
             ),
         ),
     ] = None,
+    gpkg: Annotated[
+        bool, typer.Option("--gpkg", help="Also write metadata/features.gpkg.")
+    ] = False,
+    validate: Annotated[
+        bool, typer.Option(help="Run the 3D Tiles validator before publishing.")
+    ] = True,
     workers: Annotated[
         int | None, typer.Option(help="Parallel workers (not fingerprinted).")
     ] = None,
 ) -> None:
-    """Run the pipeline stages from a source lock (prepare to tiles)."""
-    from three_dgeo_tiles.pipeline.build import build_context, default_pipeline
+    """Run the pipeline from a source lock, then QA and publish (latest.json)."""
+    import dataclasses
+    import time
 
-    ctx = build_context(aoi, lock, config, workers=workers)
+    from three_dgeo_tiles.pipeline.build import build_context, default_pipeline
+    from three_dgeo_tiles.publish import PublishError, publish
+
+    t0 = time.monotonic()
+    ctx = build_context(aoi, lock, config, workers=workers, style_path=style)
+    if profile is not None:
+        from three_dgeo_tiles.sources.config import Profile, _read_yaml
+
+        prof = Profile.model_validate(_read_yaml(profile))
+        if prof.id != ctx.lock.profile:
+            raise typer.BadParameter(
+                f"--profile {prof.id!r} does not match the lock's profile {ctx.lock.profile!r}"
+            )
+    if gpkg:
+        tiles_cfg = {**ctx.config.get("tiles", {}), "gpkg": True}
+        ctx = dataclasses.replace(ctx, config={**ctx.config, "tiles": tiles_cfg})
     results = default_pipeline().run(ctx, until=until)
     for name, r in results.items():
         state = "up to date" if r.skipped else "built"
-        _echo(f"{name:<10} {r.fp16}  {state}  {r.dir}")
+        _echo(f"{name:<10} {r.fp16}  {state}  {_home(r.dir)}")
+    if "tiles" not in results:
+        return
+    try:
+        product, report = publish(
+            ctx, results, output, wall_seconds=time.monotonic() - t0, validate=validate
+        )
+    except PublishError as exc:
+        _echo(f"publish blocked: {exc}", err=True)
+        raise typer.Exit(1) from exc
+    _echo(f"published {_home(product)} (QA {report['status']}); latest.json updated")
+
+
+def _home(p: Path) -> str:
+    """A path with $HOME written as ``~``, safe to paste."""
+    s = str(p)
+    home = str(Path.home())
+    return "~" + s[len(home) :] if s.startswith(home) else s
 
 
 def resolve_product(path: Path) -> Path:
@@ -245,9 +287,42 @@ def skeleton(
 
 
 @app.command()
-def qa() -> None:
-    """Write the QA report for a product."""
-    _not_yet("qa", "M9")
+def qa(
+    product: Annotated[
+        Path, typer.Argument(help="Product dir, or build/<aoi_id> (follows latest.json).")
+    ],
+    aoi: Annotated[
+        Path | None, typer.Option(help="AOI GeoJSON for the terrain area check.")
+    ] = DEFAULT_AOI,
+    validate: Annotated[bool, typer.Option(help="Re-run the 3D Tiles validator.")] = False,
+) -> None:
+    """(Re)write qa/qa-report.json and qa/qa-report.md for a published product."""
+    import json
+
+    from three_dgeo_tiles.aoi import load_aoi
+    from three_dgeo_tiles.publish import run_validation
+    from three_dgeo_tiles.qa import build_report, write_report
+
+    product_dir = resolve_product(product)
+    manifest = json.loads((product_dir / "manifest.json").read_text(encoding="utf-8"))
+    aoi_nztm = None
+    if aoi is not None and aoi.is_file():
+        a = load_aoi(aoi, manifest["aoi_id"])
+        if a.sha256 == manifest["aoi_sha256"]:
+            aoi_nztm = a.nztm
+        else:
+            _echo("warning: AOI does not match the product; area check skipped", err=True)
+    if validate:
+        run_validation(product_dir)
+    report = build_report(product_dir, aoi_nztm=aoi_nztm)
+    previous = product_dir / "qa" / "qa-report.json"
+    if previous.is_file():  # keep the build-time runtime numbers
+        old = json.loads(previous.read_text(encoding="utf-8"))
+        report["runtime"]["build_wall_seconds"] = old["runtime"].get("build_wall_seconds")
+    report["product"]["product_fp16"] = product_dir.name
+    _json, md = write_report(product_dir, report)
+    _echo(f"{_home(md)}: {report['status']}")
+    raise typer.Exit(1 if report["blockers"] else 0)
 
 
 @app.command()

@@ -21,8 +21,9 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from three_dgeo_tiles import __version__
+from three_dgeo_tiles.companion import fields_markdown, write_gpkg
 from three_dgeo_tiles.gltf.metadata import SCHEMA_ID, SCHEMA_VERSION
-from three_dgeo_tiles.pipeline.runner import BuildContext, StageResult, Workspace
+from three_dgeo_tiles.pipeline.runner import BuildContext, StageResult, Workspace, style_of
 from three_dgeo_tiles.terrain.stage import anchor_for
 from three_dgeo_tiles.tiles.bounds import Box
 from three_dgeo_tiles.tiles.tileset import LayerRef, root_tileset, write_json
@@ -104,10 +105,11 @@ def attribution_md(doc: Mapping[str, Any]) -> str:
 
 class TilesStage:
     name = "tiles"
-    algorithm_version = "1"
+    algorithm_version = "2"  # 2: FIELDS.md, optional GPKG, style profile
     upstream: tuple[str, ...] = tuple(LAYER_SOURCES)
     lock_roles: tuple[str, ...] = ()
     config_key = "tiles"
+    consumes_style = True  # copies the resolved profile into the product (§5.6)
 
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
@@ -130,8 +132,14 @@ class TilesStage:
             if "companion" in upstream[layer].outputs
         ]
         if companions:
-            write_companion(companions, ws.path / "metadata" / "features.parquet")
+            parquet = ws.path / "metadata" / "features.parquet"
+            write_companion(companions, parquet)
+            (ws.path / "metadata" / "FIELDS.md").write_text(fields_markdown(), encoding="utf-8")
+            if ctx.config.get("tiles", {}).get("gpkg", False):
+                write_gpkg(parquet, ws.path / "metadata" / "features.gpkg")
         ctx.lock.write(ws.path / "source_lock.json")
+        style = style_of(ctx)
+        write_json(ws.path / "style_profile.json", dict(style.doc))
         attr = attribution(ctx, roles)
         write_json(ws.path / "attribution.json", attr)
         (ws.path / "ATTRIBUTION.md").write_text(attribution_md(attr), encoding="utf-8")
@@ -146,6 +154,7 @@ class TilesStage:
             "aoi_sha256": ctx.aoi.sha256,
             "generator": f"3dgeo-tiles {__version__}",
             "schema": f"{SCHEMA_ID}@{SCHEMA_VERSION}",
+            "style_profile": {"ref": style.ref, "sha256": style.sha256},
             "grid": {"id": ctx.grid.config.id, "sha256": ctx.grid.fingerprint()},
             "anchor": {
                 "nztm": [anchor.x, anchor.y],

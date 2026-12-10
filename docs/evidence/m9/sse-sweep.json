@@ -1,0 +1,122 @@
+[
+ {
+  "sse": 8.0,
+  "view": "overview",
+  "ok": true,
+  "load_s": 4.6,
+  "selected": 147,
+  "loaded": 147,
+  "geom_mb": 64.8,
+  "tex_mb": 33.6
+ },
+ {
+  "sse": 8.0,
+  "view": "res-mansfield",
+  "ok": true,
+  "load_s": 1.6,
+  "selected": 50,
+  "loaded": 86,
+  "geom_mb": 38.6,
+  "tex_mb": 83.9
+ },
+ {
+  "sse": 8.0,
+  "view": "com-williams",
+  "ok": true,
+  "load_s": 3.4,
+  "selected": 75,
+  "loaded": 112,
+  "geom_mb": 57,
+  "tex_mb": 145.4
+ },
+ {
+  "sse": 16.0,
+  "view": "overview",
+  "ok": true,
+  "load_s": 1.7,
+  "selected": 91,
+  "loaded": 91,
+  "geom_mb": 38.6,
+  "tex_mb": 33.6
+ },
+ {
+  "sse": 16.0,
+  "view": "res-mansfield",
+  "ok": true,
+  "load_s": 1.4,
+  "selected": 34,
+  "loaded": 46,
+  "geom_mb": 23.9,
+  "tex_mb": 50.3
+ },
+ {
+  "sse": 16.0,
+  "view": "com-williams",
+  "ok": true,
+  "load_s": 1.8,
+  "selected": 62,
+  "loaded": 77,
+  "geom_mb": 42,
+  "tex_mb": 55.9
+ },
+ {
+  "sse": 24.0,
+  "view": "overview",
+  "ok": true,
+  "load_s": 1.4,
+  "selected": 24,
+  "loaded": 24,
+  "geom_mb": 16.6,
+  "tex_mb": 33.6
+ },
+ {
+  "sse": 24.0,
+  "view": "res-mansfield",
+  "ok": true,
+  "load_s": 1.1,
+  "selected": 32,
+  "loaded": 32,
+  "geom_mb": 20.1,
+  "tex_mb": 16.8
+ },
+ {
+  "sse": 24.0,
+  "view": "com-williams",
+  "ok": true,
+  "load_s": 1.5,
+  "selected": 60,
+  "loaded": 75,
+  "geom_mb": 41.8,
+  "tex_mb": 55.9
+ },
+ {
+  "sse": 32.0,
+  "view": "overview",
+  "ok": true,
+  "load_s": 1.4,
+  "selected": 17,
+  "loaded": 17,
+  "geom_mb": 14.8,
+  "tex_mb": 33.6
+ },
+ {
+  "sse": 32.0,
+  "view": "res-mansfield",
+  "ok": true,
+  "load_s": 1.4,
+  "selected": 32,
+  "loaded": 32,
+  "geom_mb": 20.1,
+  "tex_mb": 16.8
+ },
+ {
+  "sse": 32.0,
+  "view": "com-williams",
+  "ok": true,
+  "load_s": 1.4,
+  "selected": 54,
+  "loaded": 65,
+  "geom_mb": 38.1,
+  "tex_mb": 33.6
+ }
+]

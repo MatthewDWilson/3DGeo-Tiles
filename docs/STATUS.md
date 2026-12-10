@@ -1,7 +1,7 @@
 # Status
 
-**Current milestone:** M8 (vegetation), started 2026-12-10. Next checkpoint: R4 after M9.
-**Last updated:** 2026-12-10 (M6 session)
+**Current milestone:** M9 (style, companion, QA, POC acceptance), started 2026-12-10. Waiting at **R4** (POC sign-off) once dev PR 15 merges.
+**Last updated:** 2026-12-10 (M9 session)
 
 ## Milestones
 
@@ -15,8 +15,8 @@
 | M5 Terrain | Done 2026-12-10 (dev PR 9, tag `m5-done`) | |
 | M6 Buildings LOD1 + LOD2 | Done 2026-12-10 (dev PR 10, tag `m6-done`) | R3: approved (dev issue 11; follow-up dev PR 12) |
 | M7 Transport + water | Done 2026-12-10 (dev PR 13, tag `m7-done`) | |
-| M8 Vegetation | In progress (branch `m08-vegetation`, dev PR 14) | |
-| M9 Style, companion, QA, POC acceptance | Not started | R4 (sign-off) |
+| M8 Vegetation | Done 2026-12-10 (dev PR 14, tag `m8-done`) | |
+| M9 Style, companion, QA, POC acceptance | In progress (branch `m09-style-qa`, dev PR 15) | R4 (sign-off) |
 | M10 Quality and scale | Not started | |
 | M11 Standalone API | Not started | |
 | M12 EDDIE v5 plugin | Not started | R5 |
@@ -52,6 +52,58 @@
   - Candidate views show at most one or two boxes, because the synthetic lattice does not follow real places.
 - **Viewpoints:** 8 candidates (2 each residential, commercial, river, park) plus an overview, from Overture `2026-11-18.0` `places`/`base`. See `docs/evidence/m2/viewpoints.md`. **Confirmed at R2** (dev issue 6).
 - **Viewer access:** `serve` was checked inside WSL (200s, MIME, CORS, 206 ranges). **The Windows-side routes could not be verified from this session:** WSL interop fails (`UtilAcceptVsock: accept4 failed 110`, probably because WSL was started by the S4U keep-alive task), and the agent has no Windows SSH credentials. Windows sshd is reachable from WSL on :22. The human is asked to confirm both routes at R2; `viewer/README.md` documents a fallback (`--host 0.0.0.0` plus the WSL IP). **R2 outcome:** the human confirmed `http://localhost:8080` works in a browser on the build machine; the SSH tunnel from another computer did not work, which the human accepted (not pursued).
+
+## M9 results (2026-12-10)
+- **Product:** `2dc5db84fc596a27`, the same from two clean data dirs and from the main data dir. Report: `docs/POC-REPORT.md`; decisions: ADR 0019; QA: `docs/evidence/m9/qa-report.md`.
+- **Style profile:**
+  - `styles/schema.json` and `styles/default.json` (`default@1.0.0`) are validated: schema plus weight rules, and an `inf` fallback band.
+  - §5.10 seeds use PCG64.
+  - Every generated feature carries `style_profile`; buildings and trees also carry `style_seed` and `style_choices`.
+  - Roof colours stay observed wherever the orthophoto sees the roof (99.8%).
+- **Style fingerprints:** on the fixture, a new profile re-ran exactly buildings, transport, water, vegetation and tiles. On the full AOI those stages take 1.6 min.
+- **Companion layer:**
+  - 23,000 rows and 47 columns, all documented in `metadata/FIELDS.md`; optional GPKG with `--gpkg`.
+  - Join: 23,000 IDs in tiles equal 23,000 in the companion, both ways. 0 `tile_ids` mismatches; terrain excluded.
+- **QA report** (`qa/qa-report.{json,md}`; `3dgeo-tiles qa <product>`): status **PASS**, no blockers.
+  - Validator: 0 errors, 0 warnings, 5 infos.
+  - 6 tilesets and 383 GLBs: every URI resolves and every GLB parses.
+  - Attribution covers 8 of 8 sources.
+  - Terrain plan area against the AOI: 0.079% at every level (limit 0.5%).
+  - Anchor vertical check: 0.064 m.
+  - Terrain RMSE 0.060 m and P95 0.123 m.
+  - LoD2.2 share 98.1%; median |roof − DSM| 0.048 m.
+  - Roads: overlap 0, and 0 clearance samples low.
+- **Budgets (§5.8):**
+  - wall time 5 min 37 s (limit 2 h);
+  - peak RSS 3.3 GB (16 GB);
+  - working disk 0.97 GB (30 GB);
+  - product 206 MB (1.5 GB);
+  - largest GLB 4.9 MB (8 MB); largest terrain leaf 1.3 MB (12 MB).
+- **Publish:**
+  - Products go to `build/<aoi>/<fp16>/`.
+  - `latest.json` is replaced only when QA has no blockers. Tested: a blocked build keeps the previous pointer, and its product stays for inspection.
+- **Clean machine and lock repeatability:**
+  - Run 1 in a fresh data dir: `fetch-geoid`, then `acquire` with no lock (95 s), then `build` (347 s). QA PASS.
+  - Run 2 in a fresh data dir: `acquire --lock` with run 1's lock (80 s), then `build --lock` (342 s). The same product fingerprint.
+- **Determinism (run 1 against run 2):**
+  - Byte-identical: every terrain, transport, water and vegetation GLB (289), and every tileset.
+  - Buildings: the same IDs in all 94 GLBs, but 28 GLBs differ in vertex count (roofer, ADR 0016 item 7).
+  - Ground and base heights are identical.
+  - 1 of 4,647 buildings changed LoD (LoD1 ↔ LoD2.2); 8 roof heights differ by more than 2 mm, at most 0.215 m.
+  - LoD2.2 share: 98.14% and 98.11%.
+- **LOD tuning:**
+  - SSE 8, 16, 24 and 32 were compared at 3 viewpoints (`docs/evidence/m9/sse-sweep.jpg`).
+  - SSE 16 is kept:
+    - SSE 8 costs 1.5–2.6× the texture memory at street views, for little gain;
+    - at SSE 24 and above, roads and trees drop out of the overview, and the Mansfield terrain blurs.
+  - The §5.3 geometric errors are kept (ADR 0019 item 7).
+- **Found and fixed during the exit routine:**
+  - Since M8 the building base close-ups had targeted canopy patches: vegetation rows also have `base_elev_m`. The viewer test now picks buildings only.
+  - Re-run: all four most-lowered buildings meet the ground with no gap.
+- **Exit routine:**
+  - `pixi run test-all`: **242 passed**; skeleton viewer 4 passed, 8 skipped. The obsolete `qa` stub test was replaced by a `qa` CLI test.
+  - Viewer on the full product: **12 passed** (15 min 53 s).
+  - 37 screenshots inspected: aerial views aligned to the photo; roads draped; matte water; trees with trunks; light-grey facades from the default profile; base close-ups as above.
 
 ## M8 results (2026-12-10)
 - **PR:** dev PR 14 (branch `m08-vegetation`). Decisions: ADR 0018. Evidence: `docs/evidence/m8/vegetation-views.jpg`.
@@ -404,3 +456,7 @@
 - 2026-12-10 — **M8 exit routine run:**
   - `vegetation` stage: 16,956 trees and 300 canopy patches (4,234 m²); ADR 0018.
   - Validator 0 errors; tests 223 passed; viewer 12 passed.
+- 2026-12-10 — **M9:**
+  - Style, companion, QA report and publish work done.
+  - Two clean POC runs give the same product, `2dc5db84fc596a27`, with QA PASS.
+  - POC-REPORT written.

@@ -16,6 +16,7 @@ from three_dgeo_tiles.pipeline.runner import (
 )
 from three_dgeo_tiles.prepare.stage import PrepareStage
 from three_dgeo_tiles.sources.lock import SourceLock
+from three_dgeo_tiles.style import load_style
 from three_dgeo_tiles.terrain.stage import TerrainStage
 from three_dgeo_tiles.tiles.grid import Grid
 from three_dgeo_tiles.tiles.stage import TilesStage
@@ -47,6 +48,7 @@ def build_context(
     workers: int | None = None,
     cache_root: Path | None = None,
     work_root: Path | None = None,
+    style_path: Path | None = None,
 ) -> BuildContext:
     config = load_pipeline_config(config_path)
     if workers is not None:
@@ -65,4 +67,5 @@ def build_context(
         work_root=work_root or data_dir() / "work" / lock.aoi_id,
         config=config,
         grid=Grid.load(),
+        style=load_style(style_path, country="NZ"),
     )

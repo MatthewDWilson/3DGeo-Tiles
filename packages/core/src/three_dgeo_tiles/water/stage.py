@@ -37,7 +37,13 @@ from three_dgeo_tiles.crs import vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.gltf.writer import MaterialSpec
 from three_dgeo_tiles.logging import get_logger
-from three_dgeo_tiles.pipeline.runner import BuildContext, StageError, StageResult, Workspace
+from three_dgeo_tiles.pipeline.runner import (
+    BuildContext,
+    StageError,
+    StageResult,
+    Workspace,
+    style_of,
+)
 from three_dgeo_tiles.surfaces import (
     FeatureMesh,
     TerrainSampler,
@@ -80,6 +86,7 @@ PROPERTY_KEYS = (
     "lod",
     "reconstruction_method",
     "synthetic_appearance",
+    "style_profile",
 )
 
 
@@ -134,15 +141,17 @@ def water_level(
 
 class WaterStage:
     name = "water"
-    algorithm_version = "3"  # 2: never under the rendered terrain; 3: level normals (ADR 0017)
+    algorithm_version = "4"  # 2: never under the terrain; 3: level normals (ADR 0017); 4: style
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "water"
+    consumes_style = True
 
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
     ) -> dict[str, Any]:
-        cfg = ctx.config["water"]
+        style = style_of(ctx)
+        cfg = {**ctx.config["water"], **style.section("water"), "style_profile": style.ref}
         prep, feats, terr = upstream["prepare"], upstream["features"], upstream["terrain"]
         grid, aoi = ctx.grid, ctx.aoi.nztm
         gdf = gpd.read_parquet(feats.dir / feats.outputs["water"]["file"])
@@ -195,7 +204,7 @@ class WaterStage:
                 rec = recs[fid]
                 level, source, n9 = water_level(geom, c9, dem, int(cfg["min_class9_points"]))
                 z = level + off
-                row = self._row(rec, level, source)
+                row = self._row(rec, level, source, cfg["style_profile"])
                 pieces = split_by_cells(geom, grid, LEVEL)
                 flat = _constant(level)
                 draped_v = total_v = 0
@@ -238,6 +247,9 @@ class WaterStage:
                             sort_keys=True,
                         ),
                         "algorithm_version": self.algorithm_version,
+                        "style_choices": json.dumps(
+                            {"colour": cfg["colour"], "alpha": cfg["alpha"]}, sort_keys=True
+                        ),
                         "fallback_reason": ""
                         if source == "lidar_class9_median"
                         else f"{n9} class-9 points (< {cfg['min_class9_points']})",
@@ -286,7 +298,7 @@ class WaterStage:
         }
 
     @staticmethod
-    def _row(rec: Mapping[str, Any], level: float, source: str) -> dict[str, Any]:
+    def _row(rec: Mapping[str, Any], level: float, source: str, style_ref: str) -> dict[str, Any]:
         def s(v: Any) -> str | None:
             return None if v is None or (isinstance(v, float) and np.isnan(v)) else str(v)
 
@@ -302,6 +314,7 @@ class WaterStage:
             "lod": "n/a",
             "reconstruction_method": f"flat at {source.replace('_', ' ')} level + 0.05 m",
             "synthetic_appearance": 1,
+            "style_profile": style_ref,
         }
 
     @staticmethod

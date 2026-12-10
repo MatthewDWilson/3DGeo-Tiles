@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 import shapely
 
+from three_dgeo_tiles.style import load_style
 from three_dgeo_tiles.vegetation import archetypes as arch
 from three_dgeo_tiles.vegetation.chm import (
     Raster,
@@ -16,7 +17,7 @@ from three_dgeo_tiles.vegetation.chm import (
     smooth,
     tree_tops,
 )
-from three_dgeo_tiles.vegetation.stage import style_rng, style_seed, tree_id
+from three_dgeo_tiles.vegetation.stage import tree_id
 
 RES = 0.5
 
@@ -114,11 +115,12 @@ def test_tree_ids_are_deterministic() -> None:
 def test_style_seed_follows_plan_5_10() -> None:
     import hashlib
 
-    style = {"profile": "default", "version": "0.0.0", "global_seed": 0}
+    style = load_style()
     fid = "tree:ot.x:1.0_2.0"
-    want = int(hashlib.sha256(f"{fid}|default@0.0.0|0".encode()).hexdigest()[:16], 16)
-    assert style_seed(fid, style) == want
-    a, b = style_rng(fid, style), style_rng(fid, style)
+    key = f"{fid}|{style.id}@{style.version}|{style.doc['global_seed']}"
+    want = int(hashlib.sha256(key.encode()).hexdigest()[:16], 16)
+    assert style.seed(fid) == want
+    a, b = style.rng(fid), style.rng(fid)
     assert a.integers(1 << 30) == b.integers(1 << 30)
 
 

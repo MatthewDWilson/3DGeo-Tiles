@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+### M9: style, companion, QA report, POC acceptance (2026-12-10)
+- **Style profile** (`styles/schema.json`, `styles/default.json`, §5.10):
+  - validated, with deterministic per-feature seeds;
+  - wired through buildings (facades and roof fallback), roads, water and trees;
+  - `style_profile` on every generated feature;
+  - only the stages that use the style re-run when it changes.
+- **Companion layer:** `metadata/FIELDS.md` field dictionary, optional `--gpkg`, and a product-wide 1:1 join and integrity check.
+- **QA report** (`qa/qa-report.json`, `.md`; `3dgeo-tiles qa`):
+  - design §16.5/§18.5 metrics, §6 thresholds and the terrain area against the AOI;
+  - §5.8 budgets and attribution;
+  - the validator summary.
+- **Atomic publish:** `build/<aoi>/<fp16>/` plus `latest.json`, moved only when QA has no blockers.
+- **`build` options:** `--profile`, `--style`, `--output`, `--gpkg`, `--no-validate`.
+- **Viewer:** `?sse=`; SSE stays 16 after a screenshot sweep.
+- `docs/POC-REPORT.md`, ADR 0019.
+
 ### M8: vegetation (2026-12-10)
 - **`vegetation` stage** (§6.8):
   - Classes 3–5 to a 0.5 m CHM, Gaussian-smoothed.

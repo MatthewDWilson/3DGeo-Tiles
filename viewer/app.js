@@ -10,6 +10,8 @@
   const params = new URLSearchParams(window.location.search);
   const TEST = params.get("test") === "1";
   const tilesetUrl = params.get("tileset") || "tiles/tileset.json";
+  // maximumScreenSpaceError, tuned in M9 from screenshots (docs/decisions/0019).
+  const SSE = 16;
   const baseUrl = new URL(tilesetUrl, window.location.href);
 
   // Layer (external tileset) -> feature_type values it contains (plan §5.5).
@@ -238,6 +240,9 @@
       test.errors.push(`tileset load failed: ${e}`);
       return;
     }
+    // ?sse=<n> overrides maximumScreenSpaceError (M9 tuning; the default is SSE).
+    const sse = Number(params.get("sse"));
+    tileset.maximumScreenSpaceError = sse > 0 ? sse : SSE;
     test.tileset = tileset;
     scene.primitives.add(tileset);
     tileset.tileFailed.addEventListener((err) => {

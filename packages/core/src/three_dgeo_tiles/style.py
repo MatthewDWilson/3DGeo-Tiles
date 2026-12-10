@@ -1,0 +1,143 @@
+"""Style profiles (plan §5.10): data-only JSON, validated, with deterministic choices.
+
+- :func:`load_style` validates against ``styles/schema.json`` (JSON Schema 2020-12) and
+  then checks what a schema cannot: weights sum to something positive (and are
+  normalised to 1 within 1e-6), every group has a fallback.
+- :meth:`Style.rng` is the per-feature generator:
+  ``seed = int(sha256(f"{feature_id}|{id}@{version}|{global_seed}")[:16], 16)``.
+- :attr:`Style.sha256` is the hash of the canonical JSON; style-consuming stages put it
+  in their fingerprint (§5.8), so changing the style re-runs only them.
+- Scope is advisory: a profile whose scope excludes the AOI logs a warning only.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import jsonschema
+import numpy as np
+
+from three_dgeo_tiles.config import repo_root
+from three_dgeo_tiles.logging import get_logger
+
+log = get_logger(__name__)
+
+WEIGHT_TOL = 1e-6
+
+
+class StyleError(ValueError):
+    pass
+
+
+def default_style_path() -> Path:
+    root = repo_root()
+    if root is None:
+        raise StyleError("not running from a checkout; pass --style")
+    return root / "styles" / "default.json"
+
+
+def _schema_path(style_path: Path) -> Path:
+    for cand in (style_path.parent / "schema.json", default_style_path().parent / "schema.json"):
+        if cand.is_file():
+            return cand
+    raise StyleError("styles/schema.json not found")
+
+
+def canonical(doc: Any) -> str:
+    return json.dumps(doc, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def _normalise(weights: Sequence[float], where: str) -> list[float]:
+    w = np.asarray(weights, dtype=np.float64)
+    total = float(w.sum())
+    if not np.isfinite(total) or total <= 0:
+        raise StyleError(f"{where}: weights must not all be zero")
+    out: list[float] = [float(v) for v in w / total]
+    if abs(sum(out) - 1.0) > WEIGHT_TOL:  # pragma: no cover - float sanity
+        raise StyleError(f"{where}: weights do not normalise")
+    return out
+
+
+@dataclass(frozen=True)
+class Style:
+    doc: Mapping[str, Any]
+    path: str
+
+    @property
+    def id(self) -> str:
+        return str(self.doc["id"])
+
+    @property
+    def version(self) -> str:
+        return str(self.doc["version"])
+
+    @property
+    def ref(self) -> str:
+        """``<id>@<version>``, the ``style_profile`` property (§5.4)."""
+        return f"{self.id}@{self.version}"
+
+    @property
+    def sha256(self) -> str:
+        return hashlib.sha256(canonical(self.doc).encode()).hexdigest()
+
+    def seed(self, feature_id: str) -> int:
+        key = f"{feature_id}|{self.ref}|{self.doc['global_seed']}"
+        return int(hashlib.sha256(key.encode()).hexdigest()[:16], 16)
+
+    def rng(self, feature_id: str) -> np.random.Generator:
+        return np.random.Generator(np.random.PCG64(self.seed(feature_id)))
+
+    def section(self, name: str) -> Mapping[str, Any]:
+        sec: Mapping[str, Any] = self.doc[name]
+        return sec
+
+
+def pick_colour(rng: np.random.Generator, palette: Sequence[Mapping[str, Any]]) -> str:
+    """A weighted choice from ``[{colour, weight}]`` (weights already validated)."""
+    w = _normalise([p["weight"] for p in palette], "palette")
+    return str(palette[int(rng.choice(len(palette), p=w))]["colour"])
+
+
+def pick_weighted(rng: np.random.Generator, weights: Mapping[str, float]) -> str:
+    keys = sorted(weights)
+    w = _normalise([weights[k] for k in keys], "weights")
+    return keys[int(rng.choice(len(keys), p=w))]
+
+
+def validate_style(doc: Mapping[str, Any], schema: Mapping[str, Any]) -> None:
+    """Schema plus the §5.10 rules the schema cannot express. Raises StyleError."""
+    try:
+        jsonschema.Draft202012Validator(schema).validate(doc)
+    except jsonschema.ValidationError as e:
+        loc = "/".join(str(p) for p in e.absolute_path) or "<root>"
+        raise StyleError(f"{loc}: {e.message}") from None
+    b = doc["building"]
+    for group, palette in b["facade_palette"].items():
+        _normalise([p["weight"] for p in palette], f"building.facade_palette.{group}")
+    _normalise([p["weight"] for p in b["roof_fallback_palette"]], "building.roof_fallback_palette")
+    _normalise([p["weight"] for p in doc["tree"]["crown_palette"]], "tree.crown_palette")
+    bands = doc["tree"]["archetype_weights"]
+    if "inf" not in bands:
+        raise StyleError("tree.archetype_weights: needs an 'inf' band (the fallback)")
+    for band, w in bands.items():
+        _normalise(list(w.values()), f"tree.archetype_weights.{band}")
+
+
+def load_style(path: Path | None = None, *, country: str | None = None) -> Style:
+    """Load and validate a style profile (default: ``styles/default.json``)."""
+    path = path or default_style_path()
+    try:
+        doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        raise StyleError(f"{path}: {e}") from None
+    schema = json.loads(_schema_path(Path(path)).read_text(encoding="utf-8"))
+    validate_style(doc, schema)
+    scope = doc["scope"]
+    if country and scope != "global" and country not in scope:
+        log.warning("style scope excludes the AOI (advisory)", style=doc["id"], scope=scope)
+    return Style(doc, str(path))

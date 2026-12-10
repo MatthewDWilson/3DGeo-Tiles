@@ -28,14 +28,10 @@ def test_help_lists_commands() -> None:
     assert "check" in sub.output and "resolve" in sub.output
 
 
-@pytest.mark.parametrize(
-    "args",
-    [["qa"]],
-)
-def test_stubs_exit_2(args: list[str]) -> None:
-    result = runner.invoke(app, args)
+def test_qa_rejects_non_product(tmp_path: Path) -> None:
+    result = runner.invoke(app, ["qa", str(tmp_path)])
     assert result.exit_code == 2
-    assert "not implemented yet" in result.output
+    assert "neither a product dir" in result.output
 
 
 def test_ver_parse() -> None:

@@ -330,6 +330,8 @@ def test_building_base_closeups(viewer: ViewerPage, product: Path, screenshot_di
     gdf = gpd.read_parquet(product / "metadata" / "features.parquet")
     if "base_elev_m" not in gdf.columns:
         pytest.skip("product has no reconstructed buildings (base_elev_m)")
+    # Buildings only: trees and canopy patches also have a base below the ground (M8).
+    gdf = gdf[gdf["feature_type"] == "building"]
     gdf = gdf.assign(drop=gdf["ground_elev_m"] - gdf["base_elev_m"])
     gdf = gdf.sort_values(["drop", "feature_id"], ascending=[False, True]).head(N_BASE_CLOSEUPS)
     vt = vertical_transformer()

@@ -30,6 +30,17 @@ No API keys are needed. Optional keys go in `.env` (see `.env.example`).
   - A companion GeoParquet feature layer
   - A CesiumJS viewer with feature picking
 
+Build the POC (needs `pixi install`, `fetch-geoid`, `node-install` and `install-roofer` first):
+```bash
+pixi run 3dgeo-tiles acquire --aoi aoi.geojson --profile config/sources/profiles/nz-poc.yml
+pixi run 3dgeo-tiles build --aoi aoi.geojson --profile config/sources/profiles/nz-poc.yml \
+    --style styles/default.json --output build/
+pixi run 3dgeo-tiles serve build/kaiapoi-poc     # follows latest.json; open http://127.0.0.1:8080/
+```
+- `build` writes the immutable product to `build/<aoi_id>/<fp16>/` with its QA report in `qa/qa-report.md`.
+- It moves `build/<aoi_id>/latest.json` to the new product only when QA has no blockers.
+- To repeat a build exactly, pass `--lock <source_lock.json>` to both `acquire` and `build`. `3dgeo-tiles qa <product>` re-creates the QA report.
+
 ## Repository layout
 See `docs/IMPLEMENTATION-PLAN.md` §9. Folders that later milestones fill contain a one-line README.
 

@@ -1,0 +1,116 @@
+# QA report: kaiapoi-poc
+
+- **Status: PASS**
+- Product `2dc5db84fc596a27`, 3dgeo-tiles 0.1.0.dev0, schema `three_dgeo_tiles@1.1.0`, style `default@1.0.0`
+- Validator: 0 errors, 0 warnings, 5 infos
+- Attribution: 8 sources attributed; missing: none
+- Integrity: 6 tilesets, 383 GLBs, 0 missing URIs, 0 unreadable GLBs
+- Join: 23,000 feature IDs in tiles, 23,000 in the companion; 0 not in the companion, 0 not in tiles, 0 tile_ids mismatches
+
+## Thresholds
+
+| Check | Value | Limit | Status | Source |
+|---|---|---|---|---|
+| L3 mesh vs LiDAR ground RMSE (m) | 0.0598 | <= 0.15 | pass | §6.4 |
+| L3 mesh vs LiDAR ground P95 |dz| (m) | 0.123 | <= 0.35 | pass | §6.4 |
+| |(h − H_dem) − N| at the anchor (m) | 0.064 | <= 0.15 | pass | §5.1 vertical chain |
+| L0 terrain plan area vs AOI (rel.) | 0.00079 | <= 0.005 | pass | §6.4 step 3 (exact AOI clip) |
+| L1 terrain plan area vs AOI (rel.) | 0.00079 | <= 0.005 | pass | §6.4 step 3 (exact AOI clip) |
+| L2 terrain plan area vs AOI (rel.) | 0.00079 | <= 0.005 | pass | §6.4 step 3 (exact AOI clip) |
+| L3 terrain plan area vs AOI (rel.) | 0.00079 | <= 0.005 | pass | §6.4 step 3 (exact AOI clip) |
+| Share of buildings > 30 m² with LoD2.2 | 0.9814 | >= 0.8 | pass | §6.6 |
+| Median |LoD2.2 roof − DSM| (m) | 0.0475 | <= 0.5 | pass | §6.6 |
+| Road surface overlap (rel. area) | 0 | <= 0 | pass | §6.7 step 3 |
+| Share of road samples < 0.05 m above terrain | 0 | <= 0 | pass | ADR 0017 |
+| Build wall time (s) | 335.9 | <= 7,200 | pass | §5.8 |
+| Peak RSS (MB) | 3,254 | <= 16,384 | pass | §5.8 |
+| Working disk for this build (bytes) | – | <= 30,000,000,000 | info | §5.8 |
+| Product size (bytes) | 206,195,219 | <= 1,500,000,000 | pass | §5.8 |
+| Largest GLB, non-terrain-leaf (bytes) | 4,883,152 | <= 8,388,608 | pass | §5.8 |
+| Largest textured terrain leaf GLB (bytes) | 1,334,664 | <= 12,582,912 | pass | §5.8 |
+
+## Features
+
+Total: 23,000
+
+- building: 4,647
+- canopy: 300
+- road: 1,087
+- tree: 16,956
+- water: 10
+
+**Buildings:**
+- Height observed (LiDAR/DSM): 100.0%; inferred: 0.0% ({'dsm': 127, 'lidar_percentile': 112, 'lidar_roofer': 4408})
+- Roofs reconstructed from LiDAR (LoD2.2): 94.8%; fallback: 5.2% ({'LoD1': 239, 'LoD1.2': 1, 'LoD2.2': 4407})
+- Roof colour observed in the orthophoto: 0.9983
+
+**Vegetation:**
+- Representation: {'individual_tree': 16956, 'canopy_patch': 300}; archetypes {'columnar': 2751, 'conifer': 3675, 'round_broadleaf': 10530}
+- Canopy patch area: 4,234 m²
+
+**Fallbacks:** 247 features
+- roofer extrusion_mode=skip: 200
+- LoD2.2: no LoD 2.2 geometry: 31
+- roofer extrusion_mode=lod11_fallback: 8
+- 0 class-9 points (< 20): 7
+- LoD2.2: surface area 0.025 != 0.025: 1
+
+**Missing attributes (null share):**
+
+| Type | name | class | height_m | source_record_id | source_release | source_properties |
+|---|---|---|---|---|---|---|
+| building | 0.9935 | 0.9963 | 0 | 0 | 0 | 0 |
+| canopy | 1 | 0 | 0 | 0 | 1 | 1 |
+| road | 0.6247 | 0 | 1 | 0 | 0 | 0 |
+| tree | 1 | 0 | 0 | 0 | 1 | 1 |
+| water | 0.6 | 0 | 1 | 0 | 0 | 0 |
+
+Invalid companion geometries: 0; missing source roles: none; empty layers: none
+
+## Output
+
+Product: 206.2 MB, 383 GLBs.
+
+| Layer | Tiles | By level | GLB total MB | GLB max MB | GLB P95 MB |
+|---|---|---|---|---|---|
+| buildings | 94 | {'1': 11, '3': 83} | 45.4 | 4.88 | 1.26 |
+| terrain | 148 | {'0': 6, '1': 12, '2': 30, '3': 100} | 99.3 | 1.33 | 1.16 |
+| transport | 29 | {'2': 29} | 16.7 | 1.21 | 1.10 |
+| vegetation | 98 | {'3': 98} | 36.0 | 2.48 | 0.72 |
+| water | 14 | {'2': 14} | 3.2 | 0.44 | 0.43 |
+
+## Runtime
+
+Build wall time: 336.6 s; sum of stage times when built: 335.9 s; peak RSS: 3,254 MB.
+
+| Stage | Fingerprint | Seconds | Peak RSS so far (MB) |
+|---|---|---|---|
+| prepare | `0c4b3bda48109f95` | 234.3 | 3,254 |
+| features | `3b493453220192e0` | 0.552 | 3,254 |
+| terrain | `d1c2289ba43cbddd` | 14.45 | 3,254 |
+| buildings | `86997f38be8e364e` | 57.63 | 3,254 |
+| transport | `948da19fa2e4c357` | 9.18 | 3,254 |
+| water | `9c01fee08bfcca21` | 6.151 | 3,254 |
+| vegetation | `fd2f49361e21ad48` | 13.13 | 3,254 |
+| tiles | `2dc5db84fc596a27` | 0.493 | 3,254 |
+
+## Sources
+
+| Source | Role | Assets | MB | Licence |
+|---|---|---|---|---|
+| linz.elevation.dem_1m | dem | 3 | 70.8 | CC-BY-4.0 |
+| linz.elevation.dsm_1m | dsm | 3 | 86.9 | CC-BY-4.0 |
+| linz.imagery.waimakariri_2025_0.04m | imagery | 78 | remote | CC-BY-4.0 |
+| opentopography.nz20_cant2 | lidar | 25 | 185.6 | CC-BY-4.0 |
+| overture.buildings | buildings | 1 | 0.8 | ODbL-1.0 |
+| overture.transportation | transport | 1 | 0.3 | ODbL-1.0 |
+| overture.water | water | 1 | 0.1 | ODbL-1.0 |
+| proj.nzgeoid2016 | geoid | 1 | 5.2 | CC-BY-4.0 |
+
+## Known limitations
+
+- Bridges, tunnels and other non-ground road levels are skipped (ADR 0017).
+- Water surfaces follow the terrain where it rises above the water level (ADR 0017).
+- Tree positions and heights reflect the LiDAR capture date, not the imagery date.
+- Facade and fallback roof colours are generated by the style profile, not observed.
+- Building geometricError is not refined between L1 and L3 (ADR 0016 item 13).

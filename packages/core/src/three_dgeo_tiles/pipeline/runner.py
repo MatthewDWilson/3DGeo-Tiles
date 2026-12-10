@@ -38,6 +38,7 @@ from three_dgeo_tiles.aoi import Aoi
 from three_dgeo_tiles.config import repo_root
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.sources.lock import LockEntry, SourceLock
+from three_dgeo_tiles.style import Style, load_style
 from three_dgeo_tiles.tiles.grid import Grid
 
 log = get_logger(__name__)
@@ -84,6 +85,7 @@ class BuildContext:
     work_root: Path  # $THREEDGEO_DATA_DIR/work/<aoi_id>
     config: Mapping[str, Any]
     grid: Grid
+    style: Style | None = None  # None: styles/default.json
 
     @property
     def workers(self) -> int:
@@ -252,8 +254,14 @@ def fingerprint_inputs(
         "config": ctx.config.get(stage.config_key, {}),
         "aoi": {"sha256": ctx.aoi.sha256, "halo_m": ctx.halo_m},
         "grid": ctx.grid.fingerprint(),
-        "style": None,  # style-consuming stages arrive in M6+
+        # §5.8: the style profile hash, only for stages that consume style.
+        "style": style_of(ctx).sha256 if getattr(stage, "consumes_style", False) else None,
     }
+
+
+def style_of(ctx: BuildContext) -> Style:
+    """The build's style profile (the default profile when none was given)."""
+    return ctx.style if ctx.style is not None else load_style()
 
 
 def fingerprint(inputs: Mapping[str, Any]) -> str:

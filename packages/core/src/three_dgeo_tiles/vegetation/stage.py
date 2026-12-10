@@ -15,7 +15,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 from collections.abc import Mapping
 from pathlib import Path
@@ -35,7 +34,14 @@ from three_dgeo_tiles.crs import vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.gltf.writer import MaterialSpec
 from three_dgeo_tiles.logging import get_logger
-from three_dgeo_tiles.pipeline.runner import BuildContext, StageError, StageResult, Workspace
+from three_dgeo_tiles.pipeline.runner import (
+    BuildContext,
+    StageError,
+    StageResult,
+    Workspace,
+    style_of,
+)
+from three_dgeo_tiles.style import pick_colour
 from three_dgeo_tiles.surfaces import (
     DemSampler,
     FeatureMesh,
@@ -84,18 +90,8 @@ PROPERTY_KEYS = (
     "lod",
     "reconstruction_method",
     "synthetic_appearance",
+    "style_profile",
 )
-
-
-def style_seed(feature_id: str, style: Mapping[str, Any]) -> int:
-    """Plan §5.10: ``int(sha256(f"{id}|{profile}@{version}|{global_seed}")[:16], 16)``."""
-    key = f"{feature_id}|{style['profile']}@{style['version']}|{style['global_seed']}"
-    return int(hashlib.sha256(key.encode()).hexdigest()[:16], 16)
-
-
-def style_rng(feature_id: str, style: Mapping[str, Any]) -> np.random.Generator:
-    """Plan §5.10: the per-feature generator."""
-    return np.random.Generator(np.random.PCG64(style_seed(feature_id, style)))
 
 
 def tree_id(lidar_source: str, x: float, y: float) -> str:
@@ -216,10 +212,11 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
 
 class VegetationStage:
     name = "vegetation"
-    algorithm_version = "1"
+    algorithm_version = "2"  # 2: style profile (§5.10)
     upstream: tuple[str, ...] = ("prepare", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "vegetation"
+    consumes_style = True
 
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
@@ -265,10 +262,10 @@ class VegetationStage:
             }
         results = ws.parallel_steps(cjobs, vegetation_cell, ctx.workers)
 
-        style = cfg["style"]
-        trunk_rgba = np.asarray(hex_rgba(cfg["trunk_colour"]), dtype=np.uint8)
-        palette = [hex_rgba(c) for c in cfg["crown_palette"]]
-        canopy_rgba = hex_rgba(cfg["canopy_colour"])
+        style = style_of(ctx)
+        tree_style = style.section("tree")
+        trunk_rgba = np.asarray(hex_rgba(tree_style["trunk_colour"]), dtype=np.uint8)
+        canopy_rgba = hex_rgba(tree_style["canopy_colour"])
         by_l3: dict[Cell, list[FeatureMesh]] = {}
         companion: list[dict[str, Any]] = []
         tree_heights = []
@@ -276,9 +273,10 @@ class VegetationStage:
         for step in sorted(results):
             for t in results[step]["trees"]:
                 fid = tree_id(lidar_src, t["x"], t["y"])
-                rng = style_rng(fid, style)
-                kind = arch.choose(rng, t["height"], cfg["archetype_weights"])
-                crown = palette[int(rng.integers(len(palette)))]
+                rng = style.rng(fid)
+                kind = arch.choose(rng, t["height"], tree_style["archetype_weights"])
+                crown_hex = pick_colour(rng, tree_style["crown_palette"])
+                crown = hex_rgba(crown_hex)
                 detail = "high" if t["height"] >= arch.HIGH_DETAIL_MIN_M else "low"
                 mesh = arch.place(
                     kind, detail, t["x"], t["y"], t["base"], t["top"], t["crown_radius"]
@@ -303,6 +301,7 @@ class VegetationStage:
                         f"CHM peak + watershed crown; archetype {kind} ({detail})"
                     ),
                     "synthetic_appearance": 1,
+                    "style_profile": style.ref,
                 }
                 by_l3.setdefault(cell, []).append(
                     FeatureMesh(row, mesh.xyz, mesh.tris, crown, vertex_rgba=colours)
@@ -321,12 +320,12 @@ class VegetationStage:
                         "crown_radius_m": t["crown_radius"],
                         "crown_area_m2": t["crown_area"],
                         "area_m2": t["crown_area"],
-                        "style_seed": str(style_seed(fid, style)),
+                        "style_seed": str(style.seed(fid)),
                         "style_choices": json.dumps(
                             {
                                 "archetype": kind,
                                 "detail": detail,
-                                "crown_colour": "#{:02x}{:02x}{:02x}".format(*crown[:3]),
+                                "crown_colour": crown_hex,
                             },
                             sort_keys=True,
                         ),
@@ -363,6 +362,7 @@ class VegetationStage:
                     "lod": "n/a",
                     "reconstruction_method": "CHM region outside crowns, P90 height, rounded",
                     "synthetic_appearance": 1,
+                    "style_profile": style.ref,
                 }
                 by_l3.setdefault(cell, []).append(
                     FeatureMesh(row, mesh.xyz, mesh.tris, canopy_rgba)
@@ -385,7 +385,7 @@ class VegetationStage:
 
         anchor = anchor_for(ctx)
         transformer = vertical_transformer()
-        material = MaterialSpec("vegetation", roughness=float(cfg["roughness"]))
+        material = MaterialSpec("vegetation", roughness=float(tree_style["roughness"]))
         contents: dict[Cell, TileContent] = {}
         sizes: dict[str, int] = {}
         for cell in sorted(by_l3):

@@ -1,0 +1,88 @@
+{
+  "id": "default",
+  "version": "1.0.0",
+  "scope": "global",
+  "provisional": false,
+  "description": "Generic default profile (plan §5.10): neutral, plausible materials with no regional claims. Measured values (roof colours sampled from the orthophoto, heights from LiDAR) always take precedence; this profile fills only what is not observed.",
+  "global_seed": 0,
+  "building": {
+    "facade_palette": {
+      "residential": [
+        {"colour": "#e4ded2", "weight": 0.3},
+        {"colour": "#d8d2c4", "weight": 0.25},
+        {"colour": "#c9c3b6", "weight": 0.2},
+        {"colour": "#b9b2a6", "weight": 0.15},
+        {"colour": "#a89f92", "weight": 0.1}
+      ],
+      "commercial": [
+        {"colour": "#cfcdc8", "weight": 0.4},
+        {"colour": "#b8b6b1", "weight": 0.35},
+        {"colour": "#a3a19c", "weight": 0.25}
+      ],
+      "industrial": [
+        {"colour": "#b4b8bb", "weight": 0.5},
+        {"colour": "#9da2a6", "weight": 0.3},
+        {"colour": "#c2bfb7", "weight": 0.2}
+      ],
+      "other": [
+        {"colour": "#ded6c6", "weight": 0.35},
+        {"colour": "#cfc8ba", "weight": 0.3},
+        {"colour": "#bdb7ab", "weight": 0.2},
+        {"colour": "#aaa49a", "weight": 0.15}
+      ]
+    },
+    "roof_fallback_palette": [
+      {"colour": "#78767a", "weight": 0.5},
+      {"colour": "#5f5d60", "weight": 0.3},
+      {"colour": "#8a6a5a", "weight": 0.2}
+    ],
+    "roof_roughness": 0.8,
+    "facade_roughness": 0.9
+  },
+  "road": {
+    "surface_by_class": {
+      "motorway": {"colour": "#4f5052", "roughness": 0.95},
+      "trunk": {"colour": "#4f5052", "roughness": 0.95},
+      "primary": {"colour": "#545557", "roughness": 0.95},
+      "secondary": {"colour": "#56575a", "roughness": 0.95},
+      "tertiary": {"colour": "#5a5b5d", "roughness": 0.95},
+      "residential": {"colour": "#5e5f61", "roughness": 0.95},
+      "living_street": {"colour": "#6a6a6a", "roughness": 0.95},
+      "unclassified": {"colour": "#5e5f61", "roughness": 0.95},
+      "service": {"colour": "#666769", "roughness": 0.95},
+      "track": {"colour": "#8a7b62", "roughness": 0.95},
+      "cycleway": {"colour": "#6f6a68", "roughness": 0.95},
+      "pedestrian": {"colour": "#9a958c", "roughness": 0.95},
+      "footway": {"colour": "#9a958c", "roughness": 0.95},
+      "path": {"colour": "#8f8676", "roughness": 0.95},
+      "steps": {"colour": "#9a958c", "roughness": 0.95}
+    },
+    "default": {"colour": "#5e5f61", "roughness": 0.95},
+    "unpaved": {"colour": "#8a7b62", "roughness": 0.95},
+    "width_by_class": {
+      "motorway": 14, "trunk": 12, "primary": 12, "secondary": 10, "tertiary": 8,
+      "residential": 7, "living_street": 6, "unclassified": 6, "service": 4, "cycleway": 2,
+      "footway": 1.8, "path": 1.8, "pedestrian": 1.8, "steps": 1.5, "track": 3
+    },
+    "default_width_m": 4.0
+  },
+  "tree": {
+    "archetype_weights": {
+      "6": {"round_broadleaf": 0.7, "columnar": 0.2, "conifer": 0.1},
+      "15": {"round_broadleaf": 0.6, "conifer": 0.25, "columnar": 0.15},
+      "inf": {"round_broadleaf": 0.5, "conifer": 0.4, "columnar": 0.1}
+    },
+    "crown_palette": [
+      {"colour": "#4a6b3a", "weight": 0.25},
+      {"colour": "#557a3f", "weight": 0.2},
+      {"colour": "#3f5e34", "weight": 0.2},
+      {"colour": "#62803f", "weight": 0.15},
+      {"colour": "#4d6e45", "weight": 0.1},
+      {"colour": "#6b7f45", "weight": 0.1}
+    ],
+    "trunk_colour": "#5b4636",
+    "canopy_colour": "#4f6f3d",
+    "roughness": 0.9
+  },
+  "water": {"colour": "#3d5f73", "alpha": 0.85, "roughness": 0.35}
+}

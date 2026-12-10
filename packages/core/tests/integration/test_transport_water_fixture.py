@@ -146,3 +146,111 @@ def test_vegetation_qa_and_ids(built: dict[str, Any]) -> None:
         assert abs(float(e) - pt.x) <= 0.25 and abs(float(n) - pt.y) <= 0.25
     assert (trees["base_elev_m"] < trees["ground_elev_m"]).all()  # trunks start below ground
     assert np.allclose(trees["top_elev_m"] - trees["ground_elev_m"], trees["height_m"], atol=0.002)
+
+
+def test_style_change_reruns_only_style_stages(built: dict[str, Any], tmp_path: Path) -> None:
+    """§7 M9: a new style profile re-runs only the style-consuming stages (fingerprints),
+    the product records it, and its seeds change the tree choices."""
+    import dataclasses
+
+    from three_dgeo_tiles.style import default_style_path, load_style
+
+    doc = json.loads(default_style_path().read_text(encoding="utf-8"))
+    doc["id"], doc["global_seed"] = "test-variant", 7
+    (tmp_path / "schema.json").write_bytes(
+        (default_style_path().parent / "schema.json").read_bytes()
+    )
+    (tmp_path / "variant.json").write_text(json.dumps(doc))
+    style = load_style(tmp_path / "variant.json")
+    ctx = dataclasses.replace(built["ctx"], style=style)
+    res = default_pipeline().run(ctx)
+    rebuilt = {n for n, r in res.items() if not r.skipped}
+    assert rebuilt == {"buildings", "transport", "water", "vegetation", "tiles"}
+    for name in ("prepare", "features", "terrain"):
+        assert res[name].fp == built["res"][name].fp
+    manifest = json.loads((res["tiles"].dir / "manifest.json").read_text())
+    assert manifest["style_profile"] == {"ref": "test-variant@1.0.0", "sha256": style.sha256}
+    comp = gpd.read_parquet(res["tiles"].dir / "metadata" / "features.parquet")
+    for ftype in ("building", "road", "water", "tree"):
+        sub = comp[comp["feature_type"] == ftype]
+        if len(sub):
+            assert set(sub["style_profile"]) == {"test-variant@1.0.0"}, ftype
+    old = built["companion"].set_index("feature_id")
+    trees = comp[comp["feature_type"] == "tree"].set_index("feature_id")
+    assert set(trees.index) <= set(old.index)  # measured geometry and IDs do not change
+    assert (trees["style_seed"] != old.loc[trees.index, "style_seed"]).all()
+
+
+def _validator() -> bool:
+    from three_dgeo_tiles.validator import validator_main
+
+    return validator_main() is not None
+
+
+def test_publish_writes_product_qa_and_pointer(built: dict[str, Any], tmp_path: Path) -> None:
+    """§5.6 layout, QA report, FIELDS.md, 1:1 join, and latest.json (§7 M9)."""
+    from three_dgeo_tiles.companion import check_product
+    from three_dgeo_tiles.publish import publish, read_latest
+
+    out = tmp_path / "build"
+    product, report = publish(built["ctx"], built["res"], out, validate=_validator())
+    assert product == out / "kaiapoi-small" / built["res"]["tiles"].fp[:16]
+    assert read_latest(out / "kaiapoi-small") == product.name
+    for rel in (
+        "tileset.json",
+        "manifest.json",
+        "source_lock.json",
+        "style_profile.json",
+        "ATTRIBUTION.md",
+        "attribution.json",
+        "metadata/features.parquet",
+        "metadata/FIELDS.md",
+        "qa/qa-report.json",
+        "qa/qa-report.md",
+        "qa/stages.json",
+        "qa/stages/terrain_qa.json",
+        "qa/stages/buildings_qa.json",
+    ):
+        assert (product / rel).is_file(), rel
+    assert not list(out.glob("kaiapoi-small/.staging-*"))
+    check = check_product(product)
+    assert check.ok and check.companion_ids == len(check.glb_ids) > 0
+    assert check.undocumented_fields == []
+    assert report["status"] == "pass", report["blockers"]
+    ids = {t["id"] for t in report["thresholds"]}
+    assert {"terrain.rmse", "terrain.p95", "buildings.lod22_share", "roads.overlap"} <= ids
+    assert any(i.startswith("terrain.area.L") for i in ids)
+    assert set(report["runtime"]["stages"]) == set(built["res"])
+    if _validator():
+        assert report["validator"]["errors"] == 0
+        assert str(Path.home()) not in (product / "qa" / "validator-report.json").read_text()
+    md = (product / "qa" / "qa-report.md").read_text()
+    assert "## Thresholds" in md and "## Known limitations" in md
+
+
+def test_failed_publish_keeps_previous_pointer(
+    built: dict[str, Any], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A build with QA blockers is written for inspection but never becomes latest."""
+    import three_dgeo_tiles.qa.report as qa_report
+    from three_dgeo_tiles.companion import check_product
+    from three_dgeo_tiles.publish import PublishError, publish, read_latest
+    from three_dgeo_tiles.tiles.tileset import write_json
+
+    out = tmp_path / "build"
+    aoi_dir = out / "kaiapoi-small"
+    aoi_dir.mkdir(parents=True)
+    write_json(aoi_dir / "latest.json", {"aoi_id": "kaiapoi-small", "product": "previous"})
+
+    def broken(product: Path) -> Any:
+        c = check_product(product)
+        c.missing_uris.append("layers/buildings/tiles/3/0_0.glb")
+        return c
+
+    monkeypatch.setattr(qa_report, "check_product", broken)
+    with pytest.raises(PublishError) as exc:
+        publish(built["ctx"], built["res"], out, validate=False)
+    assert read_latest(aoi_dir) == "previous"
+    assert exc.value.product is not None
+    failed = json.loads((exc.value.product / "qa" / "qa-report.json").read_text())
+    assert failed["status"] == "fail" and failed["blockers"]
