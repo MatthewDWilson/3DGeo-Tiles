@@ -7,6 +7,7 @@
   "additionalProperties": false,
   "required": ["id", "version", "scope", "provisional", "description", "global_seed", "building", "road", "tree", "water"],
   "$defs": {
+    "facade_pattern": {"description": "punched: windows in a wall; glazed: ribbon glazing between spandrels; cladding: ribbed metal with a high window strip (ADR 0029).", "enum": ["punched", "glazed", "cladding"]},
     "hex": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
     "unit": {"type": "number", "minimum": 0, "maximum": 1},
     "weightedColours": {
@@ -70,7 +71,25 @@
             "bay_m": {"type": "number", "exclusiveMinimum": 0},
             "storey_m": {"type": "number", "exclusiveMinimum": 0},
             "window": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 0.9},
-            "contrast": {"$ref": "#/$defs/unit"}
+            "contrast": {"$ref": "#/$defs/unit"},
+            "pattern": {"$ref": "#/$defs/facade_pattern"},
+            "by_group": {
+              "description": "Per facade group (residential, commercial, industrial, other; ADR 0029): a texture of its own, replacing the keys given. Groups not listed use the texture above.",
+              "type": "object",
+              "propertyNames": {"enum": ["residential", "commercial", "industrial", "other"]},
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "seed": {"type": "integer", "minimum": 0},
+                  "bay_m": {"type": "number", "exclusiveMinimum": 0},
+                  "storey_m": {"type": "number", "exclusiveMinimum": 0},
+                  "window": {"type": "number", "minimum": 0, "exclusiveMaximum": 0.9},
+                  "contrast": {"$ref": "#/$defs/unit"},
+                  "pattern": {"$ref": "#/$defs/facade_pattern"}
+                }
+              }
+            }
           }
         }
       }

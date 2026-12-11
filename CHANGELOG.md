@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### M10.3b: facades by building class (2026-12-11)
+- **Patterns:** `textures.facade` gains `pattern`: punched (unchanged), glazed and cladding.
+- **Style:** `building.facade_texture.by_group`; `default@1.4.0` sets commercial to glazed and industrial to cladding.
+- **Buildings:** one wall material per facade group used in a tile.
+- ADR 0029.
+
 ### M10.8: provisional Canterbury style profile (2026-12-11)
 - **Command:** `3dgeo-tiles style-calibrate` (`three_dgeo_tiles.stylecal`). It measures roof, road, crown and water colours from the ortho, with a held-out split, and writes a contact sheet.
 - **Schema:** the style schema gains an optional `evidence` block.

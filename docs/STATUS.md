@@ -116,6 +116,12 @@ After that, a plan for a European application. The human approved amending §5.4
 - **Screenshots:** `docs/evidence/m10/buildings/before-after.jpg`, inspected. Roofs show real materials, ridges and solar panels; walls show storeys of windows.
 - **Limitation:** every building class shares one facade texture; per-class facades were requested on dev PR 20 and follow in their own PR.
 
+### Item 3b: facades by building class (ADR 0029; asked for on dev PR 20)
+- **What:** facades now differ by class. Commercial buildings are glazed, industrial ones have cladding, and the rest keep punched windows. Set by `building.facade_texture.by_group` (`default@1.4.0`).
+- **POC:** only 8 of 4,647 buildings have a mapped class (commercial 2, residential 6). Buildings 74.85 → 74.87 MB (measured before compression, dev PR 24, was merged); validator 0 errors; QA pass.
+- **Screenshot:** `docs/evidence/m10/facades/before-after.jpg`, inspected: the riverbank commercial building shows ribbon glazing.
+- **Next:** industrial cladding gets its first real test in Christchurch (dev PR 27).
+
 ### Item 7: compression in our GLB writer (dev PR 24, ADR 0026; option B with a fallback to A, approved by the human on 2026-12-11)
 - **What:** a `gltf` section in `pipeline.yml`.
   - `quantize`: `KHR_mesh_quantization` (SHORT positions with a node scale and offset, BYTE normals). Terrain keeps FLOAT positions to hold the 0.01 px UV alignment.

@@ -22,7 +22,7 @@ from __future__ import annotations
 import json
 import math
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -451,16 +451,63 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
 
 
 @dataclass(frozen=True)
+class WallTexture:
+    """A facade texture: u along each wall in bays of ``bay_m``, v up in storeys of
+    ``storey_m``."""
+
+    material: MaterialSpec
+    bay_m: float
+    storey_m: float
+
+
+@dataclass(frozen=True)
 class Texturing:
-    """Textures of an L3 building tile (ADR 0022): the shared facade texture (u along
-    each wall in bays of ``bay_m``, v up in storeys of ``storey_m``) and the tile's
-    roof atlas."""
+    """Textures of an L3 building tile (ADR 0022): the shared facade texture, per-group
+    facade textures (ADR 0029; ``groups``, keyed by facade group) and the tile's roof
+    atlas."""
 
     walls: MaterialSpec
     roofs: MaterialSpec
     bay_m: float
     storey_m: float
     atlas: atlas_mod.Atlas
+    groups: Mapping[str, WallTexture] = field(default_factory=dict)
+
+    def wall_for(self, group: str | None) -> tuple[str, WallTexture]:
+        """(primitive key, texture) of a building's walls."""
+        if group is not None and group in self.groups:
+            return f"walls-{group}", self.groups[group]
+        return "walls", WallTexture(self.walls, self.bay_m, self.storey_m)
+
+
+def facade_group_of(row: Mapping[str, Any]) -> str | None:
+    """The facade group recorded in a building's ``style_choices``."""
+    sc = row.get("style_choices")
+    if not sc:
+        return None
+    group = (json.loads(sc) if isinstance(sc, str) else sc).get("facade_group")
+    return None if group is None else str(group)
+
+
+def wall_textures(
+    ft: Mapping[str, Any], roughness: float
+) -> tuple[WallTexture, dict[str, WallTexture]]:
+    """The shared facade texture and the per-group ones (``by_group``, ADR 0029)."""
+
+    def make(name: str, p: Mapping[str, Any]) -> WallTexture:
+        tex = textures.facade(
+            int(p["seed"]), window=float(p["window"]), contrast=float(p["contrast"]),
+            **({"pattern": str(p["pattern"])} if p.get("pattern", "punched") != "punched" else {}),
+        )  # fmt: skip
+        mat = MaterialSpec(name, roughness=roughness, texture=TextureSpec(tex, repeat=True))
+        return WallTexture(mat, float(p["bay_m"]), float(p["storey_m"]))
+
+    base = {k: v for k, v in ft.items() if k != "by_group"}
+    groups = {
+        g: make(f"buildings-walls-{g}", {**base, **over})
+        for g, over in sorted((ft.get("by_group") or {}).items())
+    }
+    return make("buildings-walls", base), groups
 
 
 def _wall_uv(tri_xyz: FloatArray, base: float, bay_m: float, storey_m: float) -> FloatArray:
@@ -533,9 +580,9 @@ def _textured_tile_glb(
     tx: Texturing,
     encoding: GltfEncoding | None = None,
 ) -> tuple[Box, int]:
+    keys = ["walls", *(f"walls-{g}" for g in sorted(tx.groups)), "roofs"]
     parts: dict[str, dict[str, list[Any]]] = {
-        "walls": {"pos": [], "nrm": [], "col": [], "fid": [], "uv": []},
-        "roofs": {"pos": [], "nrm": [], "col": [], "fid": [], "uv": []},
+        k: {"pos": [], "nrm": [], "col": [], "fid": [], "uv": []} for k in keys
     }
     for i, (row, mesh, roof) in enumerate(items):
         fid = str(row["feature_id"])
@@ -549,7 +596,8 @@ def _textured_tile_glb(
         q = local[mesh.tris]
         is_roof = mesh.kind == ROOF
         observed = bool(row.get("roof_colour_observed")) and fid in tx.atlas.placements
-        for name, sel in (("walls", ~is_roof), ("roofs", is_roof)):
+        wall_key, wall = tx.wall_for(facade_group_of(row))
+        for name, sel in ((wall_key, ~is_roof), ("roofs", is_roof)):
             if not sel.any():
                 continue
             k = int(sel.sum())
@@ -557,9 +605,9 @@ def _textured_tile_glb(
             d["pos"].append(p[sel].reshape(-1, 3))
             d["nrm"].append(np.repeat(n[sel], 3, axis=0))
             d["fid"].append(np.full(3 * k, i, dtype=np.int64))
-            if name == "walls":
+            if name != "roofs":
                 rgba = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA)
-                uv = _wall_uv(q[sel], float(mesh.xyz[:, 2].min()), tx.bay_m, tx.storey_m)
+                uv = _wall_uv(q[sel], float(mesh.xyz[:, 2].min()), wall.bay_m, wall.storey_m)
                 d["uv"].append(uv.reshape(-1, 2))
             else:
                 rgba = np.asarray(tx.atlas.images[fid].ceiling if observed else roof)
@@ -568,7 +616,10 @@ def _textured_tile_glb(
             d["col"].append(np.tile(rgba.astype(np.uint8), (3 * k, 1)))
     specs = []
     boxes = []
-    for name, mat in (("walls", tx.walls), ("roofs", tx.roofs)):
+    mats = {"walls": tx.walls, "roofs": tx.roofs}
+    mats.update({f"walls-{g}": w.material for g, w in tx.groups.items()})
+    for name in keys:
+        mat = mats[name]
         d = parts[name]
         if not d["pos"]:
             continue
@@ -790,21 +841,13 @@ class BuildingsStage:
                 {"tile": grid.tile_id(cell), "roofs": len(at.placements), "width": at.width,
                  "height": at.height, "scale": scale, "jpeg_bytes": len(at.jpeg)}
             )  # fmt: skip
-            walls = MaterialSpec(
-                "buildings-walls",
-                roughness=float(bstyle["facade_roughness"]),
-                texture=TextureSpec(
-                    textures.facade(int(ft["seed"]), window=float(ft["window"]),
-                                    contrast=float(ft["contrast"])),
-                    repeat=True,
-                ),
-            )  # fmt: skip
+            wall, groups = wall_textures(ft, float(bstyle["facade_roughness"]))
             roofs_mat = MaterialSpec(
                 "buildings-roofs",
                 roughness=float(bstyle["roof_roughness"]),
                 texture=TextureSpec(at.jpeg, repeat=False),
             )
-            return Texturing(walls, roofs_mat, float(ft["bay_m"]), float(ft["storey_m"]), at)
+            return Texturing(wall.material, roofs_mat, wall.bay_m, wall.storey_m, at, groups)
 
         for tiles in (by_l1, by_l3):
             for cell in sorted(tiles):

@@ -52,15 +52,34 @@ def foliage(seed: int = 0, size: int = 256, contrast: float = 0.45) -> bytes:
     return _jpeg(rgb)
 
 
+#: Facade patterns (per building class, ADR 0029).
+FACADE_PATTERNS = ("punched", "glazed", "cladding")
+
+
 @cache
-def facade(seed: int = 0, size: int = 256, window: float = 0.38, contrast: float = 0.5) -> bytes:
+def facade(
+    seed: int = 0,
+    size: int = 256,
+    window: float = 0.38,
+    contrast: float = 0.5,
+    pattern: str = "punched",
+) -> bytes:
     """One facade bay by one storey, repeated over walls in metres (u: bay, v: storey).
+
+    ``pattern`` (ADR 0029): ``punched`` (below; houses and the fallback), ``glazed``
+    (:func:`_glazed`, commercial) or ``cladding`` (:func:`_cladding`, industrial).
 
     A near-white wall with faint render noise, and one window: a darker pane
     (brightness ``1 - contrast``, slightly cool) with a light frame and a sill, its
     width ``window`` of the bay plus margins, from 0.30 to 0.80 of the storey. Rows are
     image top to bottom, so v = 0 (the floor of a storey) is the bottom row.
     """
+    if pattern == "glazed":
+        return _jpeg(_glazed(seed, size, window, contrast))
+    if pattern == "cladding":
+        return _jpeg(_cladding(seed, size, window, contrast))
+    if pattern != "punched":
+        raise ValueError(f"unknown facade pattern {pattern!r}")
     rng = np.random.Generator(np.random.PCG64(seed))
     render = 0.96 + 0.04 * _field(rng, size, size / 64)
     rgb = np.stack([render, render, render], axis=-1)
@@ -79,3 +98,57 @@ def facade(seed: int = 0, size: int = 256, window: float = 0.38, contrast: float
     for c, k in enumerate((0.95, 1.0, 1.08)):  # a slightly cool pane
         rgb[..., c] = np.where(pane, np.minimum(glass * k, 1.0), rgb[..., c])
     return _jpeg(rgb)
+
+
+def _uv(size: int) -> tuple[npt.NDArray[np.float64], npt.NDArray[np.float64]]:
+    """(v, u) grids in [0, 1); v = 0 at the bottom row."""
+    v = (size - 1 - np.arange(size))[:, None] / size
+    u = np.arange(size)[None, :] / size
+    return np.broadcast_to(v, (size, size)), np.broadcast_to(u, (size, size))
+
+
+def _cool_glass(rgb: npt.NDArray[np.float64], pane: npt.NDArray[np.bool_],
+                glass: npt.NDArray[np.float64]) -> None:  # fmt: skip
+    for c, k in enumerate((0.95, 1.0, 1.08)):
+        rgb[..., c] = np.where(pane, np.minimum(glass * k, 1.0), rgb[..., c])
+
+
+def _glazed(seed: int, size: int, window: float, contrast: float) -> npt.NDArray[np.float64]:
+    """Commercial: a continuous band of glazing ``window`` of the storey high, centred
+    a little above mid-storey, between light spandrel panels, with mullions at the bay
+    edges and mid-bay and a transom line."""
+    rng = np.random.Generator(np.random.PCG64(seed))
+    v, u = _uv(size)
+    panel = 0.94 + 0.03 * _field(rng, size, size / 48)
+    rgb = np.stack([panel, panel, panel], axis=-1)
+    lo = 0.55 - window / 2
+    hi = lo + window
+    band = (v >= lo) & (v <= hi)
+    mull = 0.018
+    frame = band & ((np.abs(u - 0.5) < mull) | (u < mull) | (u > 1 - mull))
+    frame |= band & (np.abs(v - (lo + 0.78 * window)) < mull)
+    sky = 0.12 * (v - lo) / max(window, 1e-6)  # reflections: lighter towards the top
+    glass = 1.0 - contrast * (0.9 + 0.1 * _field(rng, size, size / 12)) + sky
+    _cool_glass(rgb, band & ~frame, glass)
+    rgb[frame] = 0.86
+    rgb[(v >= lo - 0.02) & (v < lo)] = 0.82  # sill line
+    return rgb
+
+
+def _cladding(seed: int, size: int, window: float, contrast: float) -> npt.NDArray[np.float64]:
+    """Industrial: profiled metal cladding with vertical ribs (8 per bay), a darker
+    base course, and a high strip of small windows ``window`` of the bay wide in total
+    (none when ``window`` is 0)."""
+    rng = np.random.Generator(np.random.PCG64(seed))
+    v, u = _uv(size)
+    rib = 0.5 + 0.5 * np.cos(2 * np.pi * 8 * u)
+    lum = 1.0 - 0.35 * contrast * rib**4 - 0.02 * _field(rng, size, size / 64)
+    lum = np.where(v < 0.06, lum * 0.82, lum)  # base course
+    rgb = np.stack([lum, lum, lum], axis=-1)
+    if window > 0:
+        k = 4  # windows per bay
+        cell = (u * k) % 1.0
+        half = window / 2
+        pane = (v >= 0.80) & (v <= 0.90) & (np.abs(cell - 0.5) <= half)
+        _cool_glass(rgb, pane, np.full_like(lum, 1.0 - contrast))
+    return rgb

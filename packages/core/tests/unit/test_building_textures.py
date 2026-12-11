@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 
 import numpy as np
+import pytest
 import rasterio
 import shapely
 from PIL import Image
@@ -79,3 +80,43 @@ def test_facade_texture_deterministic_and_bright():
     assert img.mean() > 0.75 and img.min() < 0.6  # light wall, darker window
     # Bottom rows (floor of the storey) are wall, not window.
     assert img[-20:].mean() > 0.9
+
+
+def test_facade_patterns_differ_and_tile() -> None:
+    """ADR 0029: glazed (commercial) and cladding (industrial) facades."""
+    imgs = {
+        p: np.asarray(Image.open(io.BytesIO(textures.facade(window=0.5, pattern=p))).convert("L"),
+                      dtype=float) / 255
+        for p in textures.FACADE_PATTERNS
+    }  # fmt: skip
+    assert len({im.tobytes() for im in imgs.values()}) == 3
+    glazed, cladding = imgs["glazed"], imgs["cladding"]
+    assert glazed.mean() < imgs["punched"].mean()  # more glass
+    # cladding: vertical ribs, so columns vary much more than rows (below the windows)
+    body = cladding[60:-20]  # between the window strip (top) and the base course
+    assert body.mean(axis=0).std() > 5 * body.mean(axis=1).std()
+    for im in imgs.values():  # seamless enough to repeat: edges match within JPEG noise
+        assert np.abs(im[:, 0] - im[:, -1]).mean() < 0.05
+    with pytest.raises(ValueError, match="pattern"):
+        textures.facade(pattern="brick")
+
+
+def test_wall_textures_by_group() -> None:
+    from three_dgeo_tiles.buildings.stage import Texturing, facade_group_of, wall_textures
+
+    ind_cfg = {"pattern": "cladding", "bay_m": 6.0, "storey_m": 6.0}
+    ft = {"seed": 0, "bay_m": 3.0, "storey_m": 3.0, "window": 0.38, "contrast": 0.5,
+          "by_group": {"industrial": ind_cfg}}  # fmt: skip
+    base, groups = wall_textures(ft, 0.9)
+    assert base.material.name == "buildings-walls" and base.bay_m == 3.0
+    assert base.material.texture is not None
+    assert base.material.texture.data == textures.facade()  # unchanged default texture
+    ind = groups["industrial"]
+    assert ind.material.name == "buildings-walls-industrial" and ind.storey_m == 6.0
+    assert ind.material.texture is not None
+    assert ind.material.texture.data == textures.facade(window=0.38, pattern="cladding")
+    tx = Texturing(base.material, base.material, 3.0, 3.0, None, groups)  # type: ignore[arg-type]
+    assert tx.wall_for("industrial")[0] == "walls-industrial"
+    assert tx.wall_for("residential")[0] == "walls" and tx.wall_for(None)[1].bay_m == 3.0
+    assert facade_group_of({"style_choices": '{"facade_group": "commercial"}'}) == "commercial"
+    assert facade_group_of({}) is None
