@@ -95,7 +95,12 @@ def test_terrain_height_at_anchor(viewer: ViewerPage, product: Path) -> None:
     check = json.loads((product / "layers/terrain/terrain_qa.json").read_text())["anchor_check"]
     anchor = json.loads((product / "manifest.json").read_text())["anchor"]
     expected = check["geoid_N_m"] + check["dem_H_m"]
-    assert 11.9 <= check["geoid_N_m"] <= 12.5
+    # The anchor's separation from an independent PROJ lookup (about 12 m at Kaiapoi,
+    # 34 m in Auckland), not a fixed range.
+    from three_dgeo_tiles.crs import vertical_transformer
+
+    x, y = anchor["nztm"]
+    assert abs(vertical_transformer().transform(x, y, 0.0)[2] - check["geoid_N_m"]) < 0.01
     lon, lat = anchor["lon"], anchor["lat"]
     toggle = "#layers input[data-layer='buildings']"
     hide = "buildings" in _layers(product)  # a building may stand on the anchor (M6)
@@ -132,6 +137,10 @@ def test_no_cracks_at_oblique_views(
     (the lower 35% of the frame looks at terrain inside the AOI) is a crack."""
     _needs_layer(product, "terrain")
     anchor = json.loads((product / "manifest.json").read_text())["anchor"]
+    check = json.loads((product / "layers/terrain/terrain_qa.json").read_text())["anchor_check"]
+    # Heights are above the ground at the anchor; the anchor itself is at H = 0, which
+    # is underground wherever the land is not near sea level (e.g. Auckland).
+    ground = check["geoid_N_m"] + check["dem_H_m"]
     viewer.page.evaluate(
         """() => { const s = window.__test.viewer.scene;
             window.__test._saved = [s.globe.show, s.backgroundColor, s.skyBox.show,
@@ -146,7 +155,7 @@ def test_no_cracks_at_oblique_views(
                 "id": f"crack-{heading}",
                 "lon": anchor["lon"],
                 "lat": anchor["lat"],
-                "height": anchor["h_ellipsoidal"] + height,
+                "height": ground + height,
                 "heading": heading,
                 "pitch": pitch,
             }
@@ -205,14 +214,24 @@ def _is_blank(png: bytes) -> bool:
     return float(arr.std()) < 2.0
 
 
+#: Offsets from the AOI mark (the POC values: Kaiapoi at 172.65259, -43.38257).
+KAIAPOI_ANCHOR = {"lon": 172.65259, "lat": -43.38257}
 CONTEXT_VIEWS = [
-    {"id": "context-globe", "lon": 172.65, "lat": -43.9, "height": 2_500_000, "pitch": -90},
-    {"id": "context-region", "lon": 172.65, "lat": -43.50, "height": 45_000, "pitch": -60},
+    {"id": "context-globe", "dlon": -0.0026, "dlat": -0.5174, "height": 2_500_000, "pitch": -90},
+    {"id": "context-region", "dlon": -0.0026, "dlat": -0.1174, "height": 45_000, "pitch": -60},
 ]
 
 
-def test_screenshots(viewer: ViewerPage, screenshot_dir: Path) -> None:
-    doc = json.loads((REPO / "viewer" / "viewpoints.json").read_text(encoding="utf-8"))
+def _viewpoints(product: Path) -> dict[str, Any]:
+    """The viewer's choice: viewpoints/<aoi_id>.json if present, else the POC's."""
+    manifest = json.loads((product / "manifest.json").read_text(encoding="utf-8"))
+    per_aoi = REPO / "viewer" / "viewpoints" / f"{manifest.get('aoi_id')}.json"
+    path = per_aoi if per_aoi.is_file() else REPO / "viewer" / "viewpoints.json"
+    return dict(json.loads(path.read_text(encoding="utf-8")))
+
+
+def test_screenshots(viewer: ViewerPage, product: Path, screenshot_dir: Path) -> None:
+    doc = _viewpoints(product)
     taken = []
     for vp in doc["viewpoints"]:
         viewer.page.evaluate("(vp) => window.__test.setView(vp)", vp)
@@ -225,19 +244,24 @@ def test_screenshots(viewer: ViewerPage, screenshot_dir: Path) -> None:
         selected = viewer.page.evaluate("window.__test.tileset.statistics.selected")
         assert selected > 0, f"{vp['id']}: no tiles selected"
         taken.append(vp["id"])
-    # Context views: the boxes are too small to see, so mark the AOI anchor.
+    # Context views: the boxes are too small to see, so mark the AOI (its overview
+    # target; Kaiapoi's anchor for the POC viewpoints).
+    t = doc["viewpoints"][0]["target"] if doc.get("aoi_id") else KAIAPOI_ANCHOR
+    label = doc.get("aoi_id") or "Kaiapoi AOI"
     viewer.page.evaluate(
-        """() => { window.__test.viewer.entities.add({
-            position: Cesium.Cartesian3.fromDegrees(172.65259, -43.38257, 20),
+        """([lon, lat, label]) => { window.__test.viewer.entities.add({
+            position: Cesium.Cartesian3.fromDegrees(lon, lat, 20),
             point: {pixelSize: 10, color: Cesium.Color.RED,
                     outlineColor: Cesium.Color.WHITE, outlineWidth: 2},
-            label: {text: 'Kaiapoi AOI', font: '16px sans-serif', pixelOffset:
+            label: {text: label, font: '16px sans-serif', pixelOffset:
                     new Cesium.Cartesian2(0, -22), fillColor: Cesium.Color.WHITE,
                     outlineColor: Cesium.Color.BLACK, outlineWidth: 3,
-                    style: Cesium.LabelStyle.FILL_AND_OUTLINE}}); }"""
+                    style: Cesium.LabelStyle.FILL_AND_OUTLINE}}); }""",
+        [t["lon"], t["lat"], label],
     )
     for vp in CONTEXT_VIEWS:
-        viewer.page.evaluate("(vp) => window.__test.setView(vp)", {**vp, "heading": 0})
+        at = {"lon": t["lon"] + vp["dlon"], "lat": t["lat"] + vp["dlat"]}
+        viewer.page.evaluate("(vp) => window.__test.setView(vp)", {**vp, **at, "heading": 0})
         assert viewer.wait_tiles(), vp["id"]
         viewer.page.wait_for_timeout(1500)  # base imagery
         png = viewer.page.screenshot(path=str(screenshot_dir / f"{vp['id']}.png"))

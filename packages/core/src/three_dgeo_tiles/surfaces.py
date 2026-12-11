@@ -28,10 +28,13 @@ from shapely.geometry.base import BaseGeometry
 from three_dgeo_tiles.crs import Anchor, enu_to_gltf, nztm_to_enu
 from three_dgeo_tiles.gltf.metadata import build_property_table
 from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec, PrimitiveSpec, write_glb
+from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.terrain.mesh import MeshSampler, fill_nodata
 from three_dgeo_tiles.terrain.stage import load_cell_mesh
 from three_dgeo_tiles.tiles.bounds import Box
 from three_dgeo_tiles.tiles.grid import Cell, Grid
+
+log = get_logger(__name__)
 
 FloatArray = npt.NDArray[np.float64]
 IndexArray = npt.NDArray[np.int64]
@@ -141,6 +144,27 @@ def _grid_pieces(poly: shapely.Polygon, step: float) -> list[shapely.Polygon]:
     return [p for g in cut for p in polygons_of(g) if p.area > 1e-6]
 
 
+def _cdt_one_by_one(pieces: npt.NDArray[np.object_]) -> npt.NDArray[np.object_]:
+    """GEOS can fail on a nearly degenerate piece ("Unable to find a convex corner",
+    an Auckland road, ADR 0028). Triangulate piece by piece; a piece that fails is
+    snapped to a 1 mm grid and repaired, then tried again (or dropped if it still
+    fails: such a sliver has no visible area)."""
+    out = []
+    for piece in pieces:
+        try:
+            out.append(shapely.get_parts(shapely.constrained_delaunay_triangles(piece)))
+            continue
+        except shapely.errors.GEOSException:
+            pass
+        fixed = shapely.make_valid(shapely.set_precision(piece, 1e-3))
+        for part in polygons_of(fixed):
+            try:
+                out.append(shapely.get_parts(shapely.constrained_delaunay_triangles(part)))
+            except shapely.errors.GEOSException:
+                log.warning("triangulation dropped a piece", area_m2=round(part.area, 4))
+    return np.concatenate(out) if out else np.zeros(0, dtype=object)
+
+
 def triangulate(
     geom: BaseGeometry, *, segment_m: float | None = None, steiner_m: float | None = None
 ) -> Surface:
@@ -160,7 +184,10 @@ def triangulate(
     arr = np.asarray(pieces, dtype=object)
     if segment_m:
         arr = shapely.segmentize(arr, segment_m)
-    tris_geom = shapely.get_parts(shapely.constrained_delaunay_triangles(arr))
+    try:
+        tris_geom = shapely.get_parts(shapely.constrained_delaunay_triangles(arr))
+    except shapely.errors.GEOSException:
+        tris_geom = _cdt_one_by_one(arr)
     tris_geom = tris_geom[shapely.get_type_id(tris_geom) == 3]
     if not len(tris_geom):
         return Surface(np.zeros((0, 2)), np.zeros((0, 3), dtype=np.int64))
@@ -261,12 +288,46 @@ def interior_samples(geom: BaseGeometry, step: float) -> FloatArray:
 def surface_height_at(
     xyz: FloatArray, tris: IndexArray, x: FloatArray, y: FloatArray
 ) -> FloatArray:
-    """Linear interpolation on a draped triangulation at (x, y); NaN outside it."""
+    """Linear interpolation on a draped triangulation at (x, y); NaN outside it.
+
+    matplotlib's TriFinder rejects a triangulation with overlapping or degenerate
+    triangles ("Triangulation is invalid"; a Christchurch road, ADR 0028). Then each
+    point takes the lowest-numbered non-degenerate triangle that contains it."""
     from matplotlib.tri import LinearTriInterpolator, Triangulation
 
-    tri = Triangulation(xyz[:, 0], xyz[:, 1], tris)
-    z = LinearTriInterpolator(tri, xyz[:, 2])(x, y)
+    try:
+        tri = Triangulation(xyz[:, 0], xyz[:, 1], tris)
+        z = LinearTriInterpolator(tri, xyz[:, 2])(x, y)
+    except RuntimeError:
+        return _height_by_search(xyz, tris, np.asarray(x, float), np.asarray(y, float))
     return np.ma.filled(np.asarray(z, dtype=np.float64), np.nan)
+
+
+def _height_by_search(
+    xyz: FloatArray, tris: IndexArray, x: FloatArray, y: FloatArray
+) -> FloatArray:
+    out = np.full(x.shape, np.nan)
+    p = xyz[tris]  # (n, 3, 3)
+    a, b, c = p[:, 0], p[:, 1], p[:, 2]
+    det = (b[:, 1] - c[:, 1]) * (a[:, 0] - c[:, 0]) + (c[:, 0] - b[:, 0]) * (a[:, 1] - c[:, 1])
+    ok = np.flatnonzero(np.abs(det) > 1e-12)
+    if not len(ok) or not x.size:
+        return out
+    tree = shapely.STRtree(shapely.polygons(p[ok][:, :, :2]))
+    qi, ti = tree.query(shapely.points(x.ravel(), y.ravel()), predicate="intersects")
+    if not len(qi):
+        return out
+    order = np.lexsort((ok[ti], qi))  # per point, the lowest triangle index first
+    qi, ti = qi[order], ti[order]
+    first = np.r_[True, qi[1:] != qi[:-1]]
+    qi, t = qi[first], ok[ti[first]]
+    px, py = x.ravel()[qi], y.ravel()[qi]
+    a, b, c, d = a[t], b[t], c[t], det[t]
+    l1 = ((b[:, 1] - c[:, 1]) * (px - c[:, 0]) + (c[:, 0] - b[:, 0]) * (py - c[:, 1])) / d
+    l2 = ((c[:, 1] - a[:, 1]) * (px - c[:, 0]) + (a[:, 0] - c[:, 0]) * (py - c[:, 1])) / d
+    flat = out.reshape(-1)
+    flat[qi] = l1 * a[:, 2] + l2 * b[:, 2] + (1 - l1 - l2) * c[:, 2]
+    return out
 
 
 @dataclass(frozen=True)

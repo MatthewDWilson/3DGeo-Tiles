@@ -1,0 +1,4 @@
+{
+ "note": "AOIs with their own viewpoints file here; others use ../viewpoints.json (ADR 0028)",
+ "aois": ["auckland-central", "christchurch-central"]
+}

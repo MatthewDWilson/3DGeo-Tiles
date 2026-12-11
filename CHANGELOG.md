@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+### M10.9: larger AOIs, Christchurch central and Auckland central (2026-12-11)
+- **Sources and AOIs:**
+  - Christchurch 2020–21 (20 km², profile `nz-christchurch`);
+  - Auckland 2024 (48 km², profile `nz-auckland`).
+- **Build:** the source profile's `aoi_id` selects the default lock.
+- **prepare (algorithm 2):**
+  - each LiDAR tile gets only the footprints near it;
+  - PDAL runs in streaming mode, with a peak of 0.4 GB per worker instead of 3.6 GB.
+- **roofer:** the batch timeout grows with the largest footprint.
+- **Surfaces:**
+  - a drape fallback for triangulations matplotlib rejects;
+  - GEOS's constrained Delaunay is retried piece by piece.
+- **transport (algorithm 5):** the lift pass also probes the clearance grid.
+- **QA:** the area-dependent §5.8 budgets scale with the AOI's area.
+- **Viewer:** viewpoints per AOI (`viewer/viewpoints/`). The viewer tests no longer assume Kaiapoi's anchor.
+- ADR 0028, including the partitioning assessment.
+
 ### M10.10: coarse terrain lowered under roads and water (2026-12-11)
 - **Terrain (algorithm 2):** L0–L2 meshes are lowered to the DEM inside road and water corridors (`terrain.under_surfaces`), so a coarse tile never covers surfaces draped on the leaf.
 - **Upstream:** terrain now depends on `features`.

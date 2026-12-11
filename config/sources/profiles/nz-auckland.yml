@@ -1,0 +1,16 @@
+# Larger AOI (M10 item 9, ADR 0028): Auckland central, 48 km² (CBD to Mt Eden).
+# One LiDAR epoch (Part 1, 2024) for the point cloud, DEM and DSM; imagery 2024-25.
+id: nz-auckland
+description: Auckland central 48 km² AOI; anonymous sources only (no keys needed)
+aoi_id: auckland-central
+halo_m: 50
+sources:
+  - opentopography.nz24_auckland
+  - linz.elevation.auckland-part-1_2024_dem_1m
+  - linz.elevation.auckland-part-1_2024_dsm_1m
+  - linz.imagery.auckland_2024_0.075m
+  - overture.buildings
+  - overture.transportation
+  - overture.water
+  - proj.nzgeoid2016
+overrides: {}

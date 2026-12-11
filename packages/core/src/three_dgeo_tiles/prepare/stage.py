@@ -41,7 +41,8 @@ def _sum_hist(results: Sequence[Mapping[str, Any]], key: str) -> dict[str, int]:
 
 class PrepareStage:
     name = "prepare"
-    algorithm_version = "1"
+    # 2: LiDAR in PDAL streaming mode (same points, in source order; ADR 0028)
+    algorithm_version = "2"
     upstream: tuple[str, ...] = ()
     lock_roles: tuple[str, ...] = ("dem", "dsm", "imagery", "lidar", "buildings")
     config_key = "prepare"

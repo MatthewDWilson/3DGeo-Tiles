@@ -196,6 +196,26 @@ def _probe_points(xyz: FloatArray, tris: IndexArray) -> tuple[FloatArray, IndexA
     return pts, np.tile(np.arange(len(tris)), 4)
 
 
+def _grid_probes(
+    geom: BaseGeometry, xyz: FloatArray, tris: IndexArray
+) -> tuple[FloatArray, IndexArray]:
+    """The clearance sample grid inside ``geom`` with the triangle that holds each
+    point (none if the triangulation is one matplotlib cannot search)."""
+    from matplotlib.tri import Triangulation
+
+    pts = interior_samples(geom, CLEARANCE_STEP_M)
+    empty = (np.zeros((0, 2)), np.zeros(0, dtype=np.int64))
+    if not len(pts):
+        return empty
+    try:
+        finder = Triangulation(xyz[:, 0], xyz[:, 1], tris).get_trifinder()
+    except RuntimeError:
+        return empty
+    owner = np.asarray(finder(pts[:, 0], pts[:, 1]), dtype=np.int64)
+    ok = owner >= 0
+    return pts[ok], owner[ok]
+
+
 def drape(
     geom: BaseGeometry,
     dem: Callable[[Any, Any], FloatArray],
@@ -219,6 +239,10 @@ def drape(
     if not len(tris):
         return xyz, tris
     pts, owner = _probe_points(xyz, tris)
+    # The clearance QA grid too (ADR 0028): where the terrain rises steeply inside a
+    # triangle (motorways in cuttings), the centroid and midpoints can miss it.
+    grid_pts, grid_owner = _grid_probes(geom, xyz, tris)
+    pts, owner = np.concatenate([pts, grid_pts]), np.concatenate([owner, grid_owner])
     t_pts = terrain(pts[:, 0], pts[:, 1])
     for _ in range(LIFT_PASSES):
         road = surface_height_at(xyz, tris, pts[:, 0], pts[:, 1])
@@ -284,7 +308,9 @@ def transport_cell(job: dict[str, Any]) -> dict[str, Any]:
 class TransportStage:
     name = "transport"
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
-    algorithm_version = "4"  # 2: drape vs rendered terrain (ADR 0017); 3: style; 4: bridges
+    # 2: drape vs rendered terrain (ADR 0017); 3: style; 4: bridges;
+    # 5: lift probes include the clearance grid (ADR 0028)
+    algorithm_version = "5"
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "transport"

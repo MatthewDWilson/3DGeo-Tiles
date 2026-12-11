@@ -91,6 +91,138 @@ sources:
       download: false
       min_coverage: 0.99
 
+  # ---- Christchurch (M10 item 9, ADR 0028): one LiDAR epoch, Dec 2020 to Feb 2021,
+  # for the point cloud, DEM and DSM, and the imagery of the same summer. Verified
+  # 2026-12-11 against the LINZ STAC catalogues and the OpenTopography bulk index.
+  - id: opentopography.nz20_canterbury
+    adapter: http_bulk_tiles
+    role: lidar
+    title: "Christchurch, Canterbury, New Zealand 2020-2021 LiDAR (NZ20_Canterbury)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: >-
+      Christchurch City Council, Environment Canterbury Regional Council, Toitū Te Whenua
+      Land Information New Zealand (LINZ) (2022). Christchurch, Canterbury, New Zealand
+      2020-2021. Collected by Landpro, distributed by OpenTopography and LINZ.
+      https://doi.org/10.5069/G9KD1W3T
+    params:
+      collection: NZ20_Canterbury
+      index_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ20_Canterbury/NZ20_Canterbury_TileIndex.zip
+      base_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ20_Canterbury/
+      name_field: file_name
+
+  - id: linz.elevation.christchurch_2020-2021_dem_1m
+    adapter: stac_static
+    role: dem
+    title: "Canterbury - Christchurch LiDAR 1m DEM (2020-2021)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Canterbury - Christchurch LiDAR 1m DEM (2020-2021), Christchurch City Council and Environment Canterbury (licensors), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/canterbury/christchurch_2020-2021/dem_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.elevation.christchurch_2020-2021_dsm_1m
+    adapter: stac_static
+    role: dsm
+    title: "Canterbury - Christchurch LiDAR 1m DSM (2020-2021)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Canterbury - Christchurch LiDAR 1m DSM (2020-2021), Christchurch City Council and Environment Canterbury (licensors), via Toitū Te Whenua LINZ, CC BY 4.0"
+    required: false   # QA only
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/canterbury/christchurch_2020-2021/dsm_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.imagery.christchurch_2020-2021_0.075m
+    adapter: stac_static
+    role: imagery
+    title: "Christchurch 0.075m Urban Aerial Photos (2020-2021)"
+    crs: EPSG:2193
+    licence: CC-BY-4.0
+    attribution: "Christchurch 0.075m Urban Aerial Photos (2020-2021), Environment Canterbury (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-imagery.s3.ap-southeast-2.amazonaws.com/canterbury/christchurch_2020-2021_0.075m/rgb/2193/collection.json
+      sheet_scale: 500
+      asset_key: visual
+      download: false
+      min_coverage: 0.99
+
+  # ---- Auckland (M10 item 9, ADR 0028): LiDAR Part 1, April to June 2024, for the point
+  # cloud, DEM and DSM; urban imagery 2024-25. Verified 2026-12-11 against the LINZ STAC
+  # catalogues, the OpenTopography bulk index and the OpenTopography catalogue API.
+  - id: opentopography.nz24_auckland
+    adapter: http_bulk_tiles
+    role: lidar
+    title: "Auckland Part 1, New Zealand 2024 LiDAR (NZ24_Auckland)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: >-
+      Ministry for the Environment, Regional Software Holdings Limited, Toitū Te Whenua
+      Land Information New Zealand (LINZ) (2025). Auckland Part 1, New Zealand 2024.
+      Collected by Woolpert, distributed by OpenTopography and LINZ.
+      https://doi.org/10.5069/G9HH6H8T
+    params:
+      collection: NZ24_Auckland
+      index_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ24_Auckland/NZ24_Auckland_TileIndex.zip
+      base_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ24_Auckland/
+      name_field: file_name
+
+  - id: linz.elevation.auckland-part-1_2024_dem_1m
+    adapter: stac_static
+    role: dem
+    title: "Auckland Part 1 LiDAR 1m DEM (2024)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Auckland Part 1 LiDAR 1m DEM (2024), Regional Software Holdings Limited (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/auckland/auckland-part-1_2024/dem_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.elevation.auckland-part-1_2024_dsm_1m
+    adapter: stac_static
+    role: dsm
+    title: "Auckland Part 1 LiDAR 1m DSM (2024)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Auckland Part 1 LiDAR 1m DSM (2024), Regional Software Holdings Limited (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    required: false   # QA only
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/auckland/auckland-part-1_2024/dsm_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.imagery.auckland_2024_0.075m
+    adapter: stac_static
+    role: imagery
+    title: "Auckland 0.075m Urban Aerial Photos (2024-2025)"
+    crs: EPSG:2193
+    licence: CC-BY-4.0
+    attribution: "Auckland 0.075m Urban Aerial Photos (2024-2025), Auckland Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-imagery.s3.ap-southeast-2.amazonaws.com/auckland/auckland_2024_0.075m/rgb/2193/collection.json
+      sheet_scale: 1000
+      asset_key: visual
+      download: false
+      min_coverage: 0.99
+
   - id: overture.buildings
     adapter: overture
     role: buildings

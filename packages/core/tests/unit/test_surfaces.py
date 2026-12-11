@@ -221,3 +221,39 @@ def test_hex_rgba() -> None:
     assert hex_rgba("#3d5f73", 0.85) == (0x3D, 0x5F, 0x73, 217)
     with pytest.raises(ValueError):
         hex_rgba("#abc")
+
+
+def test_surface_height_with_an_invalid_triangulation() -> None:
+    """Overlapping triangles make matplotlib's TriFinder fail (Christchurch, ADR 0028):
+    the search fallback interpolates on the lowest-numbered triangle instead."""
+    from three_dgeo_tiles.surfaces import surface_height_at
+
+    xyz = np.array([[0, 0, 0], [10, 0, 10], [0, 10, 20], [10, 10, 30], [2, 2, 99]], float)
+    tris = np.array([[0, 1, 2], [1, 3, 2], [0, 1, 3], [0, 0, 4]])  # overlap + degenerate
+    z = surface_height_at(xyz, tris, np.array([2.0, 8.0, 20.0]), np.array([2.0, 8.0, 0.0]))
+    assert z[0] == pytest.approx(6.0)  # triangle 0: z = x + 2y
+    assert z[1] == pytest.approx(24.0)  # triangle 1 (0 does not contain it)
+    assert np.isnan(z[2])
+    ok = surface_height_at(xyz, tris[:2], np.array([2.0]), np.array([2.0]))
+    assert ok[0] == pytest.approx(6.0)
+
+
+def test_triangulate_falls_back_to_one_piece_at_a_time(monkeypatch: pytest.MonkeyPatch) -> None:
+    """GEOS failed on an Auckland road ("Unable to find a convex corner", ADR 0028):
+    the pieces are then triangulated one by one with the same result."""
+    import shapely
+
+    from three_dgeo_tiles import surfaces
+
+    poly = shapely.box(0, 0, 10, 4).union(shapely.box(4, 0, 6, 9))
+    want = surfaces.triangulate(poly, segment_m=2.0, steiner_m=3.0)
+    real = shapely.constrained_delaunay_triangles
+
+    def flaky(g):  # type: ignore[no-untyped-def]
+        if isinstance(g, np.ndarray) and len(g) > 1:
+            raise shapely.errors.GEOSException("IllegalStateException: test")
+        return real(g)
+
+    monkeypatch.setattr(surfaces.shapely, "constrained_delaunay_triangles", flaky)
+    got = surfaces.triangulate(poly, segment_m=2.0, steiner_m=3.0)
+    assert np.array_equal(got.xy, want.xy) and np.array_equal(got.tris, want.tris)

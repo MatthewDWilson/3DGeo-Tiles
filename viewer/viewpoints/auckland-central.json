@@ -1,0 +1,120 @@
+{
+ "version": 1,
+ "aoi_id": "auckland-central",
+ "status": "proposed by the agent (M10 item 9, ADR 0028); not yet reviewed",
+ "height_reference": "ellipsoidal (WGS84), metres",
+ "viewpoints": [
+  {
+   "id": "overview",
+   "name": "Whole AOI from the south",
+   "type": "overview",
+   "lon": 174.761428,
+   "lat": -36.930121,
+   "height": 5890.3,
+   "heading": 0,
+   "pitch": -40,
+   "target": {
+    "lon": 174.76,
+    "lat": -36.868,
+    "h": 105.22
+   },
+   "note": "8 km x 6 km central Auckland"
+  },
+  {
+   "id": "cbd-skytower",
+   "name": "Sky Tower and the CBD",
+   "type": "commercial",
+   "lon": 174.762075,
+   "lat": -36.843038,
+   "height": 414.8,
+   "heading": 180,
+   "pitch": -30,
+   "target": {
+    "lon": 174.7622,
+    "lat": -36.8485,
+    "h": 64.83
+   },
+   "note": "CBD towers around the Sky Tower"
+  },
+  {
+   "id": "park-domain",
+   "name": "Auckland Domain",
+   "type": "park",
+   "lon": 174.78465,
+   "lat": -36.863398,
+   "height": 559.5,
+   "heading": 300,
+   "pitch": -30,
+   "target": {
+    "lon": 174.777,
+    "lat": -36.86,
+    "h": 109.46
+   },
+   "note": "Auckland Domain and the museum"
+  },
+  {
+   "id": "volcano-mt-eden",
+   "name": "Maungawhau / Mt Eden",
+   "type": "terrain",
+   "lon": 174.764369,
+   "lat": -36.88435,
+   "height": 568.1,
+   "heading": 0,
+   "pitch": -25,
+   "target": {
+    "lon": 174.7642,
+    "lat": -36.877,
+    "h": 187.7
+   },
+   "note": "Volcanic cone and crater"
+  },
+  {
+   "id": "com-newmarket",
+   "name": "Newmarket",
+   "type": "commercial",
+   "lon": 174.780747,
+   "lat": -36.867268,
+   "height": 316.3,
+   "heading": 220,
+   "pitch": -30,
+   "target": {
+    "lon": 174.778,
+    "lat": -36.87,
+    "h": 91.26
+   },
+   "note": "Newmarket shopping streets"
+  },
+  {
+   "id": "res-ponsonby",
+   "name": "Ponsonby residential",
+   "type": "residential",
+   "lon": 174.740852,
+   "lat": -36.857523,
+   "height": 311.9,
+   "heading": 60,
+   "pitch": -35,
+   "target": {
+    "lon": 174.744,
+    "lat": -36.856,
+    "h": 82.48
+   },
+   "note": "Villas and narrow streets"
+  },
+  {
+   "id": "motorway-cmj",
+   "name": "Central Motorway Junction",
+   "type": "transport",
+   "lon": 174.754489,
+   "lat": -36.858081,
+   "height": 442.2,
+   "heading": 90,
+   "pitch": -35,
+   "target": {
+    "lon": 174.76,
+    "lat": -36.858,
+    "h": 98.01
+   },
+   "note": "Motorway interchange in cuttings and on viaducts"
+  }
+ ]
+}

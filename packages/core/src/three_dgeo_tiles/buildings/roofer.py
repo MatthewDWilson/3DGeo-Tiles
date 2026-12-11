@@ -33,9 +33,24 @@ ROOFER_VERSION = "1.0.0"
 ROOFER_SHA256 = "85834b289467b0e583e2b9c59a725c97ef39dc03c0c0a12417a8a0666e1aa0a1"
 #: Context around a batch when choosing LAZ tiles (roofer uses a 4 m ground buffer).
 LAZ_MARGIN_M = 20.0
-#: A batch that takes longer than base + per-building seconds is an error.
+#: A batch that takes longer than base + per-building seconds + the largest-footprint
+#: term is an error. roofer's time grows faster than linearly with a footprint's area:
+#: a 33,738 m2 Christchurch building alone took 574 s, its 163 batch-mates 28 s.
 BATCH_TIMEOUT_BASE_S = 300.0
 BATCH_TIMEOUT_PER_BUILDING_S = 2.0
+BATCH_TIMEOUT_PER_LARGEST_M2_S = 0.03
+
+
+def batch_timeout(areas_m2: list[float]) -> float:
+    """Seconds a batch of footprints with these areas may take."""
+    largest = max(areas_m2, default=0.0)
+    return (
+        BATCH_TIMEOUT_BASE_S
+        + BATCH_TIMEOUT_PER_BUILDING_S * len(areas_m2)
+        + BATCH_TIMEOUT_PER_LARGEST_M2_S * largest
+    )
+
+
 #: Seconds roofer gets to exit after logging "Finished serialization" (ADR 0016).
 EXIT_GRACE_S = 30.0
 
@@ -109,7 +124,7 @@ def run_batch(job: dict[str, Any]) -> dict[str, Any]:
         str(out_dir / "out"),
     ]
     t0 = time.monotonic()
-    timeout = job.get("timeout_s") or BATCH_TIMEOUT_BASE_S + BATCH_TIMEOUT_PER_BUILDING_S * len(ids)
+    timeout = job.get("timeout_s") or batch_timeout(gdf.geometry.area.tolist())
     code, output, wrote, hung = _run_roofer(
         cmd, out_dir, timeout, job.get("exit_grace_s", EXIT_GRACE_S)
     )

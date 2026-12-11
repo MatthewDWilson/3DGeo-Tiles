@@ -196,15 +196,23 @@ def build(
     from three_dgeo_tiles.publish import PublishError, publish
 
     t0 = time.monotonic()
-    ctx = build_context(aoi, lock, config, workers=workers, style_path=style)
+    prof = None
     if profile is not None:
         from three_dgeo_tiles.sources.config import Profile, _read_yaml
 
         prof = Profile.model_validate(_read_yaml(profile))
-        if prof.id != ctx.lock.profile:
-            raise typer.BadParameter(
-                f"--profile {prof.id!r} does not match the lock's profile {ctx.lock.profile!r}"
-            )
+    ctx = build_context(
+        aoi,
+        lock,
+        config,
+        workers=workers,
+        style_path=style,
+        aoi_id=prof.aoi_id if prof is not None else None,
+    )
+    if prof is not None and prof.id != ctx.lock.profile:
+        raise typer.BadParameter(
+            f"--profile {prof.id!r} does not match the lock's profile {ctx.lock.profile!r}"
+        )
     if gpkg:
         tiles_cfg = {**ctx.config.get("tiles", {}), "gpkg": True}
         ctx = dataclasses.replace(ctx, config={**ctx.config, "tiles": tiles_cfg})

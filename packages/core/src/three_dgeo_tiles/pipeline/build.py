@@ -49,11 +49,14 @@ def build_context(
     cache_root: Path | None = None,
     work_root: Path | None = None,
     style_path: Path | None = None,
+    aoi_id: str | None = None,
 ) -> BuildContext:
+    """``aoi_id`` (from the source profile) selects the default lock; it falls back to
+    ``pipeline.yml``'s ``aoi_id`` (the POC)."""
     config = load_pipeline_config(config_path)
     if workers is not None:
         config = {**config, "runtime": {**config.get("runtime", {}), "workers": workers}}
-    aoi_id = str(config["aoi_id"])
+    aoi_id = aoi_id or str(config["aoi_id"])
     lock_path = lock_path or data_dir() / "work" / aoi_id / "resolve" / "source_lock.json"
     lock = SourceLock.read(lock_path)
     aoi = load_aoi(aoi_path, lock.aoi_id)

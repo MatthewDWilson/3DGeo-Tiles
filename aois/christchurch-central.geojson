@@ -1,0 +1,39 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Christchurch central (M10 item 9)",
+    "note": "5 km x 4 km NZTM box, 20 km2 (ADR 0028)"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       172.6050927,
+       -43.5493692
+      ],
+      [
+       172.6669893,
+       -43.5495663
+      ],
+      [
+       172.6671874,
+       -43.5135499
+      ],
+      [
+       172.6053277,
+       -43.5133531
+      ],
+      [
+       172.6050927,
+       -43.5493692
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

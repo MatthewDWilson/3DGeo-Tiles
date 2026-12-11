@@ -119,7 +119,19 @@
   async function loadViewpoints() {
     const sel = document.getElementById("viewpoints");
     try {
-      const doc = await (await fetch("viewpoints.json")).json();
+      // Per-AOI viewpoints (viewpoints/<aoi_id>.json, from the product manifest), else
+      // the POC's viewpoints.json (ADR 0028).
+      let doc = null;
+      try {
+        const m = await (await fetch(new URL("manifest.json", baseUrl))).json();
+        const index = await (await fetch("viewpoints/index.json")).json();
+        if ((index.aois || []).includes(m.aoi_id)) {
+          doc = await (await fetch(`viewpoints/${m.aoi_id}.json`)).json();
+        }
+      } catch (e) {
+        /* fall back below */
+      }
+      if (!doc) doc = await (await fetch("viewpoints.json")).json();
       test.viewpoints = doc.viewpoints || [];
       for (const vp of test.viewpoints) {
         const o = document.createElement("option");

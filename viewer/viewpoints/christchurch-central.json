@@ -1,0 +1,104 @@
+{
+ "version": 1,
+ "aoi_id": "christchurch-central",
+ "status": "proposed by the agent (M10 item 9, ADR 0028); not yet reviewed",
+ "height_reference": "ellipsoidal (WGS84), metres",
+ "viewpoints": [
+  {
+   "id": "overview",
+   "name": "Whole AOI from the south",
+   "type": "overview",
+   "lon": 172.635784,
+   "lat": -43.567267,
+   "height": 3359.3,
+   "heading": 0,
+   "pitch": -40,
+   "target": {
+    "lon": 172.636,
+    "lat": -43.5314,
+    "h": 16.81
+   },
+   "note": "5 km x 4 km central Christchurch"
+  },
+  {
+   "id": "cbd-cathedral",
+   "name": "Cathedral Square and the CBD",
+   "type": "commercial",
+   "lon": 172.638826,
+   "lat": -43.52661,
+   "height": 317.2,
+   "heading": 200,
+   "pitch": -30,
+   "target": {
+    "lon": 172.6366,
+    "lat": -43.531,
+    "h": 17.18
+   },
+   "note": "Central city towers around Cathedral Square"
+  },
+  {
+   "id": "park-hagley",
+   "name": "Hagley Park",
+   "type": "park",
+   "lon": 172.607139,
+   "lat": -43.530957,
+   "height": 618.7,
+   "heading": 90,
+   "pitch": -30,
+   "target": {
+    "lon": 172.62,
+    "lat": -43.531,
+    "h": 18.69
+   },
+   "note": "Hagley Park, the botanic gardens and the cricket oval"
+  },
+  {
+   "id": "river-avon",
+   "name": "Avon River east of the CBD",
+   "type": "river",
+   "lon": 172.648876,
+   "lat": -43.530644,
+   "height": 186.3,
+   "heading": 300,
+   "pitch": -25,
+   "target": {
+    "lon": 172.645,
+    "lat": -43.529,
+    "h": 17.26
+   },
+   "note": "Avon River (Ōtākaro) and the residential red zone edge"
+  },
+  {
+   "id": "res-merivale",
+   "name": "Merivale residential",
+   "type": "residential",
+   "lon": 172.618212,
+   "lat": -43.52023,
+   "height": 220.9,
+   "heading": 30,
+   "pitch": -35,
+   "target": {
+    "lon": 172.62,
+    "lat": -43.518,
+    "h": 20.18
+   },
+   "note": "Inner-north residential streets"
+  },
+  {
+   "id": "ind-sydenham",
+   "name": "Sydenham industrial",
+   "type": "industrial",
+   "lon": 172.64198,
+   "lat": -43.548319,
+   "height": 275.1,
+   "heading": 0,
+   "pitch": -35,
+   "target": {
+    "lon": 172.642,
+    "lat": -43.545,
+    "h": 16.97
+   },
+   "note": "Industrial and commercial sheds south of the CBD"
+  }
+ ]
+}

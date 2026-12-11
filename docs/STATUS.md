@@ -167,6 +167,42 @@ After that, a plan for a European application. The human approved amending §5.4
 - **Builds:** both profiles pass QA with validator 0 errors, at 207.7 MB.
 - **Contact sheet:** `docs/evidence/m10/style/sample-sheet.jpg`.
 
+
+### Item 9: larger AOIs, Christchurch central and Auckland central (dev PR 27, ADR 0028)
+- **AOIs:**
+  - **Christchurch central:** 20 km², 3.8× the POC; 2020–21 sources.
+  - **Auckland central:** 48 km², 9.1× the POC; 2024 sources (NZ24_Auckland LiDAR, LINZ DEM, DSM and 0.075 m imagery).
+  - **Coverage:** 100% for each, with no keys.
+- **Fixes needed at this scale:**
+  - **Footprint subset per LiDAR tile:** the first 37 Christchurch prepare steps had taken about 8 h; after the fix the other 47 took 157 s.
+  - **PDAL streaming:** a peak of 0.4 GB per worker instead of 3.6 GB, with identical statistics.
+  - **roofer timeout:** it now grows with the largest footprint; a 33,738 m² building took 574 s on its own.
+  - **Drape fallback:** for a road triangulation that matplotlib rejected.
+  - **GEOS CDT, piece by piece:** an Auckland road piece failed in GEOS's constrained Delaunay.
+  - **Lift probes on the clearance grid (transport algorithm 5):** motorways in cuttings had left 139 clearance samples under 0.05 m.
+  - **Budgets scale with area:** wall time, disk and product size scale by the AOI's area over the POC's 5.28 km².
+  - **Viewpoints per AOI:** the viewer and screenshot test use `viewer/viewpoints/<aoi_id>.json`.
+  - **Viewer tests:** two tests had assumed Kaiapoi's anchor (the geoid range, and camera heights measured from H = 0); fixed.
+- **Final products** (merged code, including dev PR 28 and dev PR 29):
+
+  | | Christchurch `9ab8935e1492bb36` | Auckland `fb1b0860ab173974` |
+  |---|---|---|
+  | Features (buildings; LoD2.2) | 104,139 (22,209; 21,053) | 296,331 (52,510; 48,921) |
+  | Product | 657 MB, 1,338 GLBs | 1,659 MB, 2,981 GLBs |
+  | Validator / QA / viewer | 0 errors / pass / 13 of 13 | 0 errors / pass / 13 of 13 |
+  | Full build from cached sources | about 34 min | about 46 min |
+  | Peak RSS of the build process | 6.6 GB | 9.3 GB |
+  | Working disk | 9.9 GB | 19.2 GB |
+  | Terrain RMSE; roof median \|Δ\| | 0.056 m; 0.158 m | 0.082 m; 0.034 m |
+
+- **Budgets:** all §5.8 budgets pass for both AOIs.
+- **Determinism:**
+  - **Christchurch:** 982 non-building GLBs are byte-identical after rebuilding transport, water and vegetation.
+  - **Auckland:** 1,133 GLBs are byte-identical after rebuilding the same three stages, and the product ID is reproduced.
+- **Screenshots:** `docs/evidence/m10/christchurch/views.jpg`, `facades-before-after.jpg` and `docs/evidence/m10/auckland/views.jpg`, all inspected.
+- **Partitioning (asked for on dev PR 26):** at 48 km², memory and disk are far from their limits, so per-L1 partitioning is deferred. ADR 0028 gives the triggers for doing it.
+- **Viewpoints:** the new ones are proposed and wait for the human's review.
+
 ### Item 10: coarse terrain under roads (ADR 0030; found by the Christchurch pick test, dev PR 27)
 - **Problem:** roads and water drape on L3, but CesiumJS shows L2 terrain until about 40 m away (SSE 16), and L1 further out. On Kaiapoi road vertices, L2 lay above the road at 13.4% of them (up to 0.49 m) and L1 at 27.7% (up to 1.57 m). At mid distance this showed as terrain patches through the roads.
 - **Fix:** coarse meshes are lowered to the DEM inside fixed road (8 m) and water (5 m) corridors. Each geometricError is still the measured deviation (§5.3); SSE stays 16.

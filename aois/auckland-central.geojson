@@ -1,0 +1,39 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Auckland central (M10 item 9)",
+    "note": "8 km x 6 km NZTM box, 48 km2 (ADR 0028)"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       174.7172133,
+       -36.898594
+      ],
+      [
+       174.8069626,
+       -36.8972627
+      ],
+      [
+       174.8056894,
+       -36.8432018
+      ],
+      [
+       174.7160032,
+       -36.8445306
+      ],
+      [
+       174.7172133,
+       -36.898594
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

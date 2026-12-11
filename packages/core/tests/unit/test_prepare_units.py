@@ -93,3 +93,73 @@ def test_ortho_reads_overviews_only(tmp_path: Path, served_cog: tuple[str, int])
     with rasterio.open(dest) as ds:
         assert ds.count == 3 and ds.res == pytest.approx((0.16, 0.16))
         assert ds.profile["compress"].lower() == "jpeg"
+
+
+def _job(tmp_path: Path, footprints: str = "fp.fgb") -> dict[str, object]:
+    return {
+        "src": str(tmp_path / "t.laz"), "dest": str(tmp_path / "out.laz"),
+        "crop_wkt": "POLYGON ((0 0, 1 0, 1 1, 0 0))", "dem": "dem.tif",
+        "footprints": footprints, "reclass": {"from_classes": [1, 6], "hag_min_m": 2.0},
+    }  # fmt: skip
+
+
+def test_pipeline_stages_footprint_override(tmp_path: Path) -> None:
+    from three_dgeo_tiles.prepare.lidar import pipeline_stages
+
+    types = [s["type"] for s in pipeline_stages(_job(tmp_path))]
+    assert "filters.overlay" in types
+    sub = pipeline_stages(_job(tmp_path), "near.fgb")
+    assert next(s for s in sub if s["type"] == "filters.overlay")["datasource"] == "near.fgb"
+    assert "filters.overlay" not in [s["type"] for s in pipeline_stages(_job(tmp_path), "")]
+
+
+def test_tile_footprints_keeps_only_those_near_the_tile(tmp_path: Path) -> None:
+    """Each LiDAR tile gets only the footprints that meet its bounds (Christchurch:
+    PDAL's overlay tests every polygon against every point)."""
+    import json
+
+    import geopandas as gpd
+    import pdal
+
+    from three_dgeo_tiles.prepare.lidar import tile_footprints
+
+    pts = np.zeros(4, dtype=[("X", "f8"), ("Y", "f8"), ("Z", "f8"), ("Classification", "u1")])
+    pts["X"], pts["Y"] = [100, 110, 100, 110], [200, 200, 210, 210]
+    laz = tmp_path / "t.laz"
+    w = pdal.Pipeline(json.dumps([{"type": "writers.las", "filename": str(laz)}]), arrays=[pts])
+    w.execute()
+    polys = [shapely.box(104, 204, 106, 206), shapely.box(500, 500, 510, 510),
+             shapely.box(109, 209, 130, 230)]  # fmt: skip
+    gpd.GeoDataFrame({"cls": [6, 6, 6]}, geometry=polys, crs="EPSG:2193").to_file(
+        tmp_path / "fp.fgb", driver="FlatGeobuf", SPATIAL_INDEX="NO"
+    )
+    job = _job(tmp_path, str(tmp_path / "fp.fgb"))
+    out = tile_footprints(job, tmp_path / "near.fgb")
+    assert out == str(tmp_path / "near.fgb")
+    assert len(gpd.read_file(out)) == 2
+    far = gpd.GeoDataFrame({"cls": [6]}, geometry=[polys[1]], crs="EPSG:2193")
+    far.to_file(tmp_path / "far.fgb", driver="FlatGeobuf", SPATIAL_INDEX="NO")
+    assert tile_footprints(_job(tmp_path, str(tmp_path / "far.fgb")), tmp_path / "x.fgb") == ""
+
+
+def test_build_context_takes_the_lock_from_the_profile_aoi(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A source profile's aoi_id selects the default lock (not pipeline.yml's POC id)."""
+    from three_dgeo_tiles.pipeline import build
+
+    monkeypatch.setattr(build, "data_dir", lambda: tmp_path)
+    aoi = Path(__file__).parents[4] / "aoi.geojson"
+    with pytest.raises(Exception) as exc:
+        build.build_context(aoi, None, aoi_id="christchurch-central")
+    assert "christchurch-central" in str(exc.value)
+
+
+def test_roofer_batch_timeout_grows_with_the_largest_footprint() -> None:
+    """Christchurch: one 33,738 m2 footprint took 574 s alone; the old limit
+    (300 + 2 s per building) gave its batch of 164 only 628 s."""
+    from three_dgeo_tiles.buildings.roofer import batch_timeout
+
+    assert batch_timeout([150.0] * 164) < 700
+    assert batch_timeout([33738.0] + [150.0] * 163) > 2 * 574
+    assert batch_timeout([]) == 300.0

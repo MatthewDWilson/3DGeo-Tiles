@@ -38,6 +38,19 @@ BUDGETS = {
     "glb_bytes": 8 * 2**20,
     "terrain_leaf_glb_bytes": 12 * 2**20,
 }
+#: The §5.8 budgets were set for the POC AOI (Kaiapoi, 5.28 km²). For a larger AOI the
+#: area-dependent ones (wall time, working disk, product size) scale with its area;
+#: per-process and per-GLB budgets do not (ADR 0028).
+REFERENCE_AOI_M2 = 5.28e6
+AREA_SCALED_BUDGETS = ("wall_time_s", "working_disk_bytes", "product_bytes")
+
+
+def budget_limits(aoi_area_m2: float | None) -> dict[str, float]:
+    """The §5.8 limits for an AOI of this area (the POC values up to its size)."""
+    scale = max(1.0, (aoi_area_m2 or 0.0) / REFERENCE_AOI_M2)
+    return {k: v * scale if k in AREA_SCALED_BUDGETS else v for k, v in BUDGETS.items()}
+
+
 #: Plan §6.4 step 3: the clipped terrain area must match the AOI within 0.5 %.
 TERRAIN_AREA_TOL = 0.005
 #: Attributes whose absence is reported per feature type.
@@ -408,6 +421,7 @@ def build_report(
             ),
         ]
     # budgets
+    limits = budget_limits(float(aoi_nztm.area) if aoi_nztm is not None else None)
     terrain_leaf = max(
         (int(lv) for lv in layer_out.get("terrain", {}).get("levels", {})), default=None
     )
@@ -425,42 +439,42 @@ def build_report(
             runtime["build_wall_seconds"]
             if wall_seconds is not None
             else runtime["sum_stage_seconds"],
-            BUDGETS["wall_time_s"],
+            limits["wall_time_s"],
             source="§5.8",
         ),
         _threshold(
             "budget.peak_rss",
             "Peak RSS (MB)",
             runtime["peak_rss_mb"],
-            BUDGETS["peak_rss_mb"],
+            limits["peak_rss_mb"],
             source="§5.8",
         ),
         _threshold(
             "budget.working_disk",
             "Working disk for this build (bytes)",
             working_disk,
-            BUDGETS["working_disk_bytes"],
+            limits["working_disk_bytes"],
             source="§5.8",
         ),
         _threshold(
             "budget.product",
             "Product size (bytes)",
             product_bytes,
-            BUDGETS["product_bytes"],
+            limits["product_bytes"],
             source="§5.8",
         ),
         _threshold(
             "budget.glb",
             "Largest GLB, non-terrain-leaf (bytes)",
             worst_glb,
-            BUDGETS["glb_bytes"],
+            limits["glb_bytes"],
             source="§5.8",
         ),
         _threshold(
             "budget.terrain_leaf_glb",
             "Largest textured terrain leaf GLB (bytes)",
             worst_terrain,
-            BUDGETS["terrain_leaf_glb_bytes"],
+            limits["terrain_leaf_glb_bytes"],
             source="§5.8",
         ),
     ]
