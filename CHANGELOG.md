@@ -18,6 +18,12 @@
 - **QA:** `channels` and `channel_area_m2`.
 - ADR 0023.
 
+### M10.3: building and roof textures (2026-12-11)
+- **Roofs:** a per-tile ortho atlas (`buildings/atlas.py`), stored relative to a per-roof ceiling colour that becomes COLOR_0.
+- **Walls:** a procedural facade texture (`textures.facade`) and the style key `building.facade_texture` (`default@1.3.0`).
+- **Config:** `buildings.roof_atlas` in `pipeline.yml`, plus `roof_atlas` statistics in the buildings QA.
+- ADR 0022.
+
 ### M10.2: vegetation texture (2026-12-11)
 - **§5.4 amended:** base-colour textures on lit layers, over COLOR_0, which stays the fallback (approved on dev issue 16).
 - **Writer:** per-material `TextureSpec` with REPEAT or CLAMP samplers.

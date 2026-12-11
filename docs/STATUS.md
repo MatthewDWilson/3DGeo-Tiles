@@ -104,8 +104,17 @@ After that, a plan for a European application. The human approved amending §5.4
   - **Determinism:** the textured layer rebuilds byte-identically.
 - **Screenshots:** `docs/evidence/m10/vegetation/before-after.jpg`, inspected. Two UV artefacts showed in close-ups inside a dense stand (pole squeeze, per-ring shear); both were fixed.
 
-### Item 3: building textures (dev PR 20)
-Waits for the human's approval (§5.4 amendment); its results are recorded on that branch.
+### Item 3: building and roof textures (dev PR 20, ADR 0022; approved by the human on 2026-12-11)
+- **What:** only L3 tiles are textured; walls and roofs are separate primitives.
+  - **Walls:** a shared procedural facade texture (one window per 3 m bay and 3 m storey), set by the style key `building.facade_texture` (`default@1.3.0`).
+  - **Roofs:** a per-tile JPEG atlas from the ortho. Each roof is stored divided by its 95th-percentile colour, which becomes its COLOR_0, so the texture times COLOR_0 gives back the ortho. Unobserved roofs keep the fallback colour.
+- **POC, against a same-style control:**
+  - **Size:** buildings 45.4 → 74.9 MB (the largest L3 GLB 1.83 MB); product 232.9 → 262.3 MB.
+  - **Atlases:** 83 tiles, 4,639 roofs, 22.2 MB of JPEG, the largest 627 KB.
+  - **Validator:** 0 errors.
+  - **Determinism:** the atlas and facade images are byte-identical after a rebuild; geometry stays within the roofer tolerance (ADR 0016).
+- **Screenshots:** `docs/evidence/m10/buildings/before-after.jpg`, inspected. Roofs show real materials, ridges and solar panels; walls show storeys of windows.
+- **Limitation:** every building class shares one facade texture; per-class facades were requested on dev PR 20 and follow in their own PR.
 
 ### Item 4: water lines as narrow channels (dev PR 21, ADR 0023)
 - **What:** each water line is buffered to its class width (`water.channel_width_m`: stream 3 m, drain 2 m, ditch 1.5 m…), gives way to the polygons and to earlier channels, and is draped on the terrain + 0.05 m (`level_source = dem_drape`).

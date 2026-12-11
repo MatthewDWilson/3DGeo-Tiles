@@ -6,6 +6,7 @@ from __future__ import annotations
 import dataclasses
 import json
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import geopandas as gpd
@@ -132,6 +133,21 @@ def test_layer_tileset_lod_rules(built: dict[str, Any]) -> None:
     assert errors == {1: {4.0}, 3: {0.0}}
 
 
+def _building_prim(glb: Path) -> SimpleNamespace:
+    """A building tile's primitives as one: textured L3 tiles hold walls and roofs
+    (ADR 0022), untextured tiles a single primitive."""
+    prims = read_glb(glb)
+    for p in prims:
+        assert p.feature_ids is not None and p.colors is not None
+    return SimpleNamespace(
+        positions=np.concatenate([p.positions for p in prims]),
+        feature_ids=np.concatenate([p.feature_ids for p in prims]),
+        colors=np.concatenate([p.colors for p in prims]),
+        n=len(prims),
+        textured=[p.texcoords is not None for p in prims],
+    )
+
+
 def test_every_building_once_per_lod_level(built: dict[str, Any]) -> None:
     comp = built["companion"]
     ids = sorted(comp["feature_id"])
@@ -139,8 +155,10 @@ def test_every_building_once_per_lod_level(built: dict[str, Any]) -> None:
         seen: list[str] = []
         for glb in _tiles(built["product"], level):
             table = read_property_table(glb)
-            (prim,) = read_glb(glb)
-            assert prim.feature_ids is not None and prim.colors is not None
+            prim = _building_prim(glb)
+            # L3 tiles carry the facade texture and the roof atlas; L1 blocks do not.
+            assert prim.n in ((1, 2) if level == 3 else (1,))  # walls and/or roofs
+            assert all(prim.textured) == (level == 3), (glb, level)
             assert set(np.unique(prim.feature_ids)) == set(range(len(table["feature_id"])))
             assert table["feature_id"] == sorted(table["feature_id"])
             assert all(v in HEIGHT_SOURCES for v in table["height_source"])
@@ -211,7 +229,7 @@ def test_building_geometry_sits_in_its_footprint(built: dict[str, Any]) -> None:
     comp = built["companion"].set_index("feature_id")
     for glb in _tiles(built["product"], 3):
         t = read_property_table(glb)
-        (prim,) = read_glb(glb)
+        prim = _building_prim(glb)
         ecef = enu_to_ecef(gltf_to_enu(prim.positions), anchor)
         x, y, _ = to_nztm.transform(ecef[:, 0], ecef[:, 1], ecef[:, 2])
         assert prim.feature_ids is not None
@@ -250,8 +268,7 @@ def test_no_base_gaps_read_back_from_glbs(built: dict[str, Any]) -> None:
     tri_xyz = np.concatenate(parts)
     gaps = []
     for glb in _tiles(built["product"], 3):
-        (prim,) = read_glb(glb)
-        assert prim.feature_ids is not None
+        prim = _building_prim(glb)
         enu = gltf_to_enu(prim.positions)
         for i in np.unique(prim.feature_ids):
             v = enu[prim.feature_ids == i]

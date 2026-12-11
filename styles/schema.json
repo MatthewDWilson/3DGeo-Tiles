@@ -59,7 +59,20 @@
         },
         "roof_fallback_palette": {"$ref": "#/$defs/weightedColours"},
         "roof_roughness": {"$ref": "#/$defs/unit"},
-        "facade_roughness": {"$ref": "#/$defs/unit"}
+        "facade_roughness": {"$ref": "#/$defs/unit"},
+        "facade_texture": {
+          "description": "Optional shared procedural facade texture (§5.4 as amended, ADR 0022): one window per bay and storey, multiplying the facade colour. With it, L3 roofs also get a per-tile atlas from the ortho.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["seed", "bay_m", "storey_m", "window", "contrast"],
+          "properties": {
+            "seed": {"type": "integer", "minimum": 0},
+            "bay_m": {"type": "number", "exclusiveMinimum": 0},
+            "storey_m": {"type": "number", "exclusiveMinimum": 0},
+            "window": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 0.9},
+            "contrast": {"$ref": "#/$defs/unit"}
+          }
+        }
       }
     },
     "road": {

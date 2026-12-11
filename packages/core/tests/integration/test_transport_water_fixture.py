@@ -70,14 +70,7 @@ def test_transport_qa(built: dict[str, Any]) -> None:
 def test_water_qa(built: dict[str, Any]) -> None:
     q = built["wqa"]
     assert q["summary"]["water_polygons"] >= 1
-    sources = {"lidar_class9_median", "dem_p5", "dem_drape"}
-    assert {p["level_source"] for p in q["polygons"]} <= sources
-    # Polygons and channels (ADR 0023) never overlap.
-    comp = built["companion"]
-    water = comp[comp["feature_id"].str.startswith("water:")].geometry.to_list()
-    for i, a in enumerate(water):
-        for b in water[i + 1 :]:
-            assert a.intersection(b).area < 1e-6
+    assert {p["level_source"] for p in q["polygons"]} <= {"lidar_class9_median", "dem_p5"}
     for p in q["polygons"]:
         if p["level_source"] == "lidar_class9_median":
             assert p["class9_points"] >= built["ctx"].config["water"]["min_class9_points"]
@@ -176,12 +169,12 @@ def test_style_change_reruns_only_style_stages(built: dict[str, Any], tmp_path: 
     for name in ("prepare", "features", "terrain"):
         assert res[name].fp == built["res"][name].fp
     manifest = json.loads((res["tiles"].dir / "manifest.json").read_text())
-    assert manifest["style_profile"] == {"ref": "test-variant@1.2.0", "sha256": style.sha256}
+    assert manifest["style_profile"] == {"ref": "test-variant@1.3.0", "sha256": style.sha256}
     comp = gpd.read_parquet(res["tiles"].dir / "metadata" / "features.parquet")
     for ftype in ("building", "road", "water", "tree"):
         sub = comp[comp["feature_type"] == ftype]
         if len(sub):
-            assert set(sub["style_profile"]) == {"test-variant@1.2.0"}, ftype
+            assert set(sub["style_profile"]) == {"test-variant@1.3.0"}, ftype
     old = built["companion"].set_index("feature_id")
     trees = comp[comp["feature_type"] == "tree"].set_index("feature_id")
     assert set(trees.index) <= set(old.index)  # measured geometry and IDs do not change

@@ -50,3 +50,32 @@ def foliage(seed: int = 0, size: int = 256, contrast: float = 0.45) -> bytes:
     rgb[..., 0] *= 1.0 + warm
     rgb[..., 2] *= 1.0 - warm
     return _jpeg(rgb)
+
+
+@cache
+def facade(seed: int = 0, size: int = 256, window: float = 0.38, contrast: float = 0.5) -> bytes:
+    """One facade bay by one storey, repeated over walls in metres (u: bay, v: storey).
+
+    A near-white wall with faint render noise, and one window: a darker pane
+    (brightness ``1 - contrast``, slightly cool) with a light frame and a sill, its
+    width ``window`` of the bay plus margins, from 0.30 to 0.80 of the storey. Rows are
+    image top to bottom, so v = 0 (the floor of a storey) is the bottom row.
+    """
+    rng = np.random.Generator(np.random.PCG64(seed))
+    render = 0.96 + 0.04 * _field(rng, size, size / 64)
+    rgb = np.stack([render, render, render], axis=-1)
+    v = (size - 1 - np.arange(size))[:, None] / size  # 0 at the bottom row
+    u = np.arange(size)[None, :] / size
+    half = (1 - window) / 2
+    frame = 0.03
+    in_frame = (
+        (u >= half - frame) & (u <= 1 - half + frame) & (v >= 0.30 - frame) & (v <= 0.80 + frame)
+    )
+    pane = (u >= half) & (u <= 1 - half) & (v >= 0.30) & (v <= 0.80)
+    sill = (u >= half - 2 * frame) & (u <= 1 - half + 2 * frame) & (v >= 0.27) & (v < 0.30 - frame)
+    glass = 1.0 - contrast * (0.85 + 0.15 * _field(rng, size, size / 16))
+    rgb[in_frame] = 0.98
+    rgb[sill] = 0.88
+    for c, k in enumerate((0.95, 1.0, 1.08)):  # a slightly cool pane
+        rgb[..., c] = np.where(pane, np.minimum(glass * k, 1.0), rgb[..., c])
+    return _jpeg(rgb)

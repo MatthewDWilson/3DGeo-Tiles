@@ -22,6 +22,7 @@ from __future__ import annotations
 import json
 import math
 from collections.abc import Mapping
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -36,6 +37,8 @@ import rasterio
 import shapely
 from shapely.geometry.base import BaseGeometry
 
+from three_dgeo_tiles import textures
+from three_dgeo_tiles.buildings import atlas as atlas_mod
 from three_dgeo_tiles.buildings import colour
 from three_dgeo_tiles.buildings.cityjson import (
     ROOF,
@@ -57,7 +60,7 @@ from three_dgeo_tiles.buildings.roofer import (
 from three_dgeo_tiles.crs import Anchor, enu_to_gltf, nztm_to_enu, vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.gltf.metadata import build_property_table
-from three_dgeo_tiles.gltf.writer import MaterialSpec, PrimitiveSpec, write_glb
+from three_dgeo_tiles.gltf.writer import MaterialSpec, PrimitiveSpec, TextureSpec, write_glb
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -441,15 +444,49 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
 # ---------------------------------------------------------------- tiles
 
 
+@dataclass(frozen=True)
+class Texturing:
+    """Textures of an L3 building tile (ADR 0022): the shared facade texture (u along
+    each wall in bays of ``bay_m``, v up in storeys of ``storey_m``) and the tile's
+    roof atlas."""
+
+    walls: MaterialSpec
+    roofs: MaterialSpec
+    bay_m: float
+    storey_m: float
+    atlas: atlas_mod.Atlas
+
+
+def _wall_uv(tri_xyz: FloatArray, base: float, bay_m: float, storey_m: float) -> FloatArray:
+    """(k, 3, 2) texture coordinates of wall triangles (k, 3, 3) in NZTM: u along the
+    face's horizontal tangent, v up from ``base``; v is negated so that, with REPEAT,
+    the storey's floor is the bottom of the image."""
+    n = np.cross(tri_xyz[:, 1] - tri_xyz[:, 0], tri_xyz[:, 2] - tri_xyz[:, 0])
+    t = np.column_stack([-n[:, 1], n[:, 0]])
+    length = np.linalg.norm(t, axis=1, keepdims=True)
+    t = np.where(length > 1e-9, t / np.where(length > 1e-9, length, 1.0), [1.0, 0.0])
+    u = np.einsum("kvi,ki->kv", tri_xyz[:, :, :2], t) / bay_m
+    v = -(tri_xyz[:, :, 2] - base) / storey_m
+    return np.stack([u, v], axis=-1)
+
+
 def _tile_glb(
     path: Path,
     items: list[tuple[dict[str, Any], TriMesh, tuple[int, ...]]],
     anchor: Anchor,
     transformer: Any,
     material: MaterialSpec = MATERIAL,
+    texturing: Texturing | None = None,
 ) -> tuple[Box, int]:
-    """Flat-shaded GLB of ``items`` (record, mesh, roof RGBA), sorted by feature_id."""
+    """Flat-shaded GLB of ``items`` (record, mesh, roof RGBA), sorted by feature_id.
+
+    With ``texturing``, walls and roofs are two primitives: walls carry the facade
+    texture over the facade colour; observed roofs carry their atlas rectangle over
+    their ceiling colour, unobserved roofs the atlas's white block over the fallback.
+    """
     items = sorted(items, key=lambda t: t[0]["feature_id"])
+    if texturing is not None:
+        return _textured_tile_glb(path, items, anchor, transformer, texturing)
     pos, nrm, col, fids = [], [], [], []
     for i, (row, mesh, roof) in enumerate(items):
         enu = nztm_to_enu(mesh.xyz, anchor, transformer)
@@ -479,6 +516,72 @@ def _tile_glb(
     rows = [_property_row(r) for r, _, _ in items]
     size = write_glb(path, [spec], build_property_table(rows))
     return Box.from_points(enu_all), size
+
+
+def _textured_tile_glb(
+    path: Path,
+    items: list[tuple[dict[str, Any], TriMesh, tuple[int, ...]]],
+    anchor: Anchor,
+    transformer: Any,
+    tx: Texturing,
+) -> tuple[Box, int]:
+    parts: dict[str, dict[str, list[Any]]] = {
+        "walls": {"pos": [], "nrm": [], "col": [], "fid": [], "uv": []},
+        "roofs": {"pos": [], "nrm": [], "col": [], "fid": [], "uv": []},
+    }
+    for i, (row, mesh, roof) in enumerate(items):
+        fid = str(row["feature_id"])
+        enu = nztm_to_enu(mesh.xyz, anchor, transformer)
+        p = enu[mesh.tris]
+        n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+        length = np.linalg.norm(n, axis=1, keepdims=True)
+        n = np.where(length > 0, n / np.where(length > 0, length, 1), [0.0, 0.0, 1.0])
+        # NZTM relative to the building (float32 UVs lose precision at NZTM magnitudes).
+        local = mesh.xyz - np.array([*mesh.xyz[:, :2].min(axis=0), 0.0])
+        q = local[mesh.tris]
+        is_roof = mesh.kind == ROOF
+        observed = bool(row.get("roof_colour_observed")) and fid in tx.atlas.placements
+        for name, sel in (("walls", ~is_roof), ("roofs", is_roof)):
+            if not sel.any():
+                continue
+            k = int(sel.sum())
+            d = parts[name]
+            d["pos"].append(p[sel].reshape(-1, 3))
+            d["nrm"].append(np.repeat(n[sel], 3, axis=0))
+            d["fid"].append(np.full(3 * k, i, dtype=np.int64))
+            if name == "walls":
+                rgba = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA)
+                uv = _wall_uv(q[sel], float(mesh.xyz[:, 2].min()), tx.bay_m, tx.storey_m)
+                d["uv"].append(uv.reshape(-1, 2))
+            else:
+                rgba = np.asarray(tx.atlas.images[fid].ceiling if observed else roof)
+                world = mesh.xyz[mesh.tris][sel].reshape(-1, 3)[:, :2]
+                d["uv"].append(tx.atlas.uv(fid if observed else None, world))
+            d["col"].append(np.tile(rgba.astype(np.uint8), (3 * k, 1)))
+    specs = []
+    boxes = []
+    for name, mat in (("walls", tx.walls), ("roofs", tx.roofs)):
+        d = parts[name]
+        if not d["pos"]:
+            continue
+        enu_all = np.concatenate(d["pos"])
+        boxes.append(Box.from_points(enu_all))
+        specs.append(
+            PrimitiveSpec(
+                positions=enu_to_gltf(enu_all),
+                normals=enu_to_gltf(np.concatenate(d["nrm"])),
+                indices=np.arange(len(enu_all), dtype=np.int64).reshape(-1, 3),
+                feature_ids=np.concatenate(d["fid"]),
+                colors=np.concatenate(d["col"]),
+                texcoords=np.concatenate(d["uv"]),
+                material=mat,
+                label="buildings",
+                name=f"buildings-{name}",
+            )
+        )
+    rows = [_property_row(r) for r, _, _ in items]
+    size = write_glb(path, specs, build_property_table(rows))
+    return Box.union(boxes), size
 
 
 PROPERTY_KEYS = (
@@ -649,13 +752,57 @@ class BuildingsStage:
 
         contents: dict[Cell, TileContent] = {}
         sizes: dict[str, int] = {}
-        material = MaterialSpec(
-            "buildings", roughness=float(style.section("building")["facade_roughness"])
-        )
+        bstyle = style.section("building")
+        material = MaterialSpec("buildings", roughness=float(bstyle["facade_roughness"]))
+        ft = bstyle.get("facade_texture")
+        ra = cfg.get("roof_atlas", {})
+        ortho = prep.outputs.get("ortho")
+        textured = bool(ft) and bool(ra.get("enabled")) and ortho is not None
+        atlas_stats: list[dict[str, Any]] = []
+
+        def texturing(cell: Cell) -> Texturing | None:
+            if not textured or cell.level != leaf:
+                return None
+            assert ft is not None and ortho is not None
+            roofs = [
+                (str(r["feature_id"]), r["geometry"])
+                for r, _, _ in by_l3[cell]
+                if r.get("roof_colour_observed")
+            ]
+            at = atlas_mod.tile_atlas(
+                str(prep.dir / ortho["file"]),
+                roofs,
+                margin_m=float(ra["margin_m"]),
+                percentile=float(ra["percentile"]),
+                max_px=int(ra["max_px"]),
+            )
+            scale = max((p.scale for p in at.placements.values()), default=1)
+            atlas_stats.append(
+                {"tile": grid.tile_id(cell), "roofs": len(at.placements), "width": at.width,
+                 "height": at.height, "scale": scale, "jpeg_bytes": len(at.jpeg)}
+            )  # fmt: skip
+            walls = MaterialSpec(
+                "buildings-walls",
+                roughness=float(bstyle["facade_roughness"]),
+                texture=TextureSpec(
+                    textures.facade(int(ft["seed"]), window=float(ft["window"]),
+                                    contrast=float(ft["contrast"])),
+                    repeat=True,
+                ),
+            )  # fmt: skip
+            roofs_mat = MaterialSpec(
+                "buildings-roofs",
+                roughness=float(bstyle["roof_roughness"]),
+                texture=TextureSpec(at.jpeg, repeat=False),
+            )
+            return Texturing(walls, roofs_mat, float(ft["bay_m"]), float(ft["storey_m"]), at)
+
         for tiles in (by_l1, by_l3):
             for cell in sorted(tiles):
                 uri = content_uri(cell)
-                box, size = _tile_glb(ws.path / uri, tiles[cell], anchor, transformer, material)
+                box, size = _tile_glb(
+                    ws.path / uri, tiles[cell], anchor, transformer, material, texturing(cell)
+                )
                 contents[cell] = TileContent(uri, box)
                 sizes[uri] = size
         doc = layer_tileset(LAYERS["buildings"], contents, grid, anchor)
@@ -669,6 +816,15 @@ class BuildingsStage:
             "action": "dropped" if unobs["mode"] == "drop" else "kept, height_source=not_observed",
             "feature_ids": sorted(unobserved),
         }
+        if atlas_stats:
+            qa["roof_atlas"] = {
+                "tiles": len(atlas_stats),
+                "roofs": sum(t["roofs"] for t in atlas_stats),
+                "jpeg_bytes_total": sum(t["jpeg_bytes"] for t in atlas_stats),
+                "jpeg_bytes_max": max(t["jpeg_bytes"] for t in atlas_stats),
+                "max_side_px": max(max(t["width"], t["height"]) for t in atlas_stats),
+                "downsampled_tiles": sorted(t["tile"] for t in atlas_stats if t["scale"] > 1),
+            }
         qa["roofer"] = {
             "version": ROOFER_VERSION,
             "sha256": cfg["roofer_sha256"],
