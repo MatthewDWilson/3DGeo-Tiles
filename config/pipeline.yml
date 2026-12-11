@@ -17,6 +17,9 @@ terrain:
   texture_px: {0: 1024, 1: 1024, 2: 1024, 3: 2048}
   jpeg_quality: 85
   skirt_min_m: 1.0    # skirt depth = max(this, 2 x measured error)
+  # Coarse levels (L0-L2) are lowered to the DEM inside these corridors, so a coarse
+  # tile never covers roads or water draped on the leaf terrain (ADR 0030).
+  under_surfaces: {enabled: true, road_buffer_m: 8.0, water_buffer_m: 5.0}
   qa: {rmse_m: 0.15, p95_m: 0.35}   # L3 mesh vs LiDAR ground points
 
 # How every layer GLB stores vertex data (ADR 0026). quantize: KHR_mesh_quantization

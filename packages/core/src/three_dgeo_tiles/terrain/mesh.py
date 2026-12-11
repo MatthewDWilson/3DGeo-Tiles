@@ -127,6 +127,39 @@ class MeshSampler:
         return np.ma.filled(z.astype(np.float64), np.nan)
 
 
+def lower_to_ceiling(
+    mesh: Mesh, px: FloatArray, py: FloatArray, ceiling: FloatArray, passes: int = 4
+) -> tuple[Mesh, float]:
+    """Lower the mesh so it is nowhere above ``ceiling`` at the points (px, py).
+
+    Each pass interpolates the mesh at the points; every triangle with a point above
+    its ceiling has its three vertices lowered by the largest excess. Returns the new
+    mesh and the largest amount any vertex was lowered (ADR 0030)."""
+    if not len(px) or not len(mesh.tris):
+        return mesh, 0.0
+    tri = Triangulation(mesh.xyz[:, 0], mesh.xyz[:, 1], mesh.tris)
+    finder = tri.get_trifinder()
+    owner = np.asarray(finder(px, py), dtype=np.int64)
+    ok = owner >= 0
+    px, py, ceiling, owner = px[ok], py[ok], ceiling[ok], owner[ok]
+    z0 = mesh.xyz[:, 2].copy()
+    z = z0.copy()
+    for _ in range(passes):
+        h = np.ma.filled(LinearTriInterpolator(tri, z)(px, py).astype(np.float64), np.nan)
+        excess = np.where(np.isfinite(h), h - ceiling, 0.0)
+        if excess.max(initial=0.0) <= 1e-4:
+            break
+        need = np.zeros(len(mesh.tris))
+        np.maximum.at(need, owner, np.maximum(excess, 0.0))
+        drop = np.zeros(len(z))
+        for k in range(3):
+            np.maximum.at(drop, mesh.tris[:, k], need)
+        z -= drop
+    xyz = mesh.xyz.copy()
+    xyz[:, 2] = z
+    return Mesh(xyz, mesh.tris), float((z0 - z).max(initial=0.0))
+
+
 def clip_to_polygon(mesh: Mesh, poly: BaseGeometry) -> Mesh:
     """Exact clip (plan §6.4 step 3). Triangles inside ``poly`` are kept as they are;
     boundary triangles are intersected with ``poly`` and the pieces re-triangulated

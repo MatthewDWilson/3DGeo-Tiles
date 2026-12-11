@@ -231,3 +231,24 @@ def test_terrain_glb_validates(synthetic_inputs: dict[str, Path]) -> None:
     test_terrain_cell_end_to_end(synthetic_inputs)
     rep = run_validator(synthetic_inputs["dir"] / "tiles" / "3" / "a.glb", content=True)
     assert rep["numErrors"] == 0, rep
+
+
+def test_lower_to_ceiling_keeps_the_mesh_under_the_points() -> None:
+    """ADR 0030: a coarse mesh is lowered until it is nowhere above the ceiling at the
+    sample points (a road corridor); triangles away from them keep their heights."""
+    import numpy as np
+
+    from three_dgeo_tiles.terrain.mesh import Mesh, MeshSampler, lower_to_ceiling
+
+    xyz = np.array(
+        [[0, 0, 1.0], [10, 0, 1.0], [0, 10, 1.0], [10, 10, 1.0], [20, 0, 1.0], [20, 10, 1.0]]
+    )
+    tris = np.array([[0, 1, 2], [1, 3, 2], [1, 4, 3], [4, 5, 3]])
+    px, py = np.array([2.0, 3.0]), np.array([2.0, 3.0])
+    ceiling = np.array([0.5, 0.8])
+    out, lowered = lower_to_ceiling(Mesh(xyz, tris), px, py, ceiling)
+    assert (MeshSampler(out)(px, py) <= ceiling + 1e-6).all()
+    assert lowered == pytest.approx(0.5)
+    assert out.xyz[5, 2] == 1.0  # untouched far corner
+    same, none = lower_to_ceiling(Mesh(xyz, tris), px, py, np.array([2.0, 2.0]))
+    assert none == 0.0 and np.array_equal(same.xyz, xyz)

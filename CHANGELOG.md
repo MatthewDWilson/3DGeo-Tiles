@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### M10.10: coarse terrain lowered under roads and water (2026-12-11)
+- **Terrain (algorithm 2):** L0–L2 meshes are lowered to the DEM inside road and water corridors (`terrain.under_surfaces`), so a coarse tile never covers surfaces draped on the leaf.
+- **Upstream:** terrain now depends on `features`.
+- **QA:** `lowered_max_m` and `lowered_tiles` per level.
+- ADR 0030.
+
 ### M10.3b: facades by building class (2026-12-11)
 - **Patterns:** `textures.facade` gains `pattern`: punched (unchanged), glazed and cladding.
 - **Style:** `building.facade_texture.by_group`; `default@1.4.0` sets commercial to glazed and industrial to cladding.

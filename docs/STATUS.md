@@ -167,6 +167,16 @@ After that, a plan for a European application. The human approved amending §5.4
 - **Builds:** both profiles pass QA with validator 0 errors, at 207.7 MB.
 - **Contact sheet:** `docs/evidence/m10/style/sample-sheet.jpg`.
 
+### Item 10: coarse terrain under roads (ADR 0030; found by the Christchurch pick test, dev PR 27)
+- **Problem:** roads and water drape on L3, but CesiumJS shows L2 terrain until about 40 m away (SSE 16), and L1 further out. On Kaiapoi road vertices, L2 lay above the road at 13.4% of them (up to 0.49 m) and L1 at 27.7% (up to 1.57 m). At mid distance this showed as terrain patches through the roads.
+- **Fix:** coarse meshes are lowered to the DEM inside fixed road (8 m) and water (5 m) corridors. Each geometricError is still the measured deviation (§5.3); SSE stays 16.
+- **POC:**
+  - **Coarse terrain:** now never above a road vertex: L2 at least 0.14 m below, L1 at least 0.15 m.
+  - **Measured errors (median):** L2 0.80 → 1.24 m, L1 2.10 → 2.90 m, L0 3.61 → 5.48 m.
+  - **Size:** terrain is still 94.7 MB.
+  - **Checks:** validator 0 errors; viewer suite 13 passed; 384 GLBs byte-identical after rebuilding terrain.
+- **Screenshot:** `docs/evidence/m10/terrain/under-roads-before-after.jpg`, inspected. At 250 m the roads are continuous; before, terrain patches cut them.
+
 ## M9 results (2026-12-10)
 - **Product:** `2dc5db84fc596a27`, the same from two clean data dirs and from the main data dir. Report: `docs/POC-REPORT.md`; decisions: ADR 0019; QA: `docs/evidence/m9/qa-report.md`.
 - **Style profile:**

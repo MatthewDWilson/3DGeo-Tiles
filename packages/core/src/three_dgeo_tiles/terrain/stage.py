@@ -14,12 +14,14 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
+import geopandas as gpd
 import numpy as np
 import pdal
 import rasterio
 import shapely
 from rasterio.features import geometry_mask
 from rasterio.windows import Window, from_bounds
+from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles.crs import Anchor, enu_to_gltf, make_anchor, nztm_to_enu, vertical_transformer
 from three_dgeo_tiles.gltf.metadata import build_property_table
@@ -33,6 +35,7 @@ from three_dgeo_tiles.terrain.mesh import (
     add_skirts,
     clip_to_polygon,
     fill_nodata,
+    lower_to_ceiling,
     martini_mesh,
     sample_nodes,
     texcoords,
@@ -79,6 +82,31 @@ def load_cell_mesh(path: Path) -> Mesh:
     return Mesh(xyz, d["tris"].astype(np.int64))
 
 
+def corridors(feats: StageResult, cfg: Mapping[str, Any], aoi: BaseGeometry) -> BaseGeometry:
+    """Where surfaces are draped on the leaf terrain: every transport line buffered by
+    ``road_buffer_m`` and every water polygon or line buffered by ``water_buffer_m``
+    (generous fixed widths, so terrain does not depend on the style; ADR 0030)."""
+    if not cfg.get("enabled", True):
+        return shapely.Polygon()
+    road_m, water_m = float(cfg.get("road_buffer_m", 8.0)), float(cfg.get("water_buffer_m", 5.0))
+    halo = aoi.buffer(max(road_m, water_m))
+    parts = []
+    for kind, width in (("transport", road_m), ("water", water_m)):
+        if kind not in feats.outputs:
+            continue
+        gdf = gpd.read_parquet(feats.dir / feats.outputs[kind]["file"])
+        geoms = shapely.intersection(gdf.geometry.values, halo)
+        geoms = geoms[~shapely.is_empty(geoms)]
+        if len(geoms):
+            parts.append(shapely.union_all(shapely.buffer(geoms, width)))
+    return shapely.union_all(parts) if parts else shapely.Polygon()
+
+
+def _clip_hex(geom: BaseGeometry, bounds: tuple[float, float, float, float]) -> str:
+    piece = shapely.intersection(geom, shapely.box(*bounds).buffer(2.0))
+    return "" if piece.is_empty else shapely.to_wkb(piece, hex=True)
+
+
 def terrain_cell(job: dict[str, Any]) -> dict[str, Any]:
     """Build one terrain tile. Runs in a worker process."""
     bounds = tuple(job["bounds"])
@@ -98,8 +126,18 @@ def terrain_cell(job: dict[str, Any]) -> dict[str, Any]:
     valid = (dem != NODATA) & np.isfinite(dem)
     grid = sample_nodes(fill_nodata(dem, valid), wt.c, wt.f, res, bounds, job["n"])
 
-    # 2. RTIN mesh and its measured error against the DEM over AOI ∩ cell.
+    # 2. RTIN mesh. A coarse (non-leaf) mesh is lowered to the DEM inside road and
+    #    water corridors, so it never covers surfaces draped on the leaf (ADR 0030).
     mesh, cr = martini_mesh(grid, job["max_error"])
+    lowered = 0.0
+    if job.get("under_wkb"):
+        under = shapely.from_wkb(bytes.fromhex(job["under_wkb"]))
+        m = ~geometry_mask([under], out_shape=dem.shape, transform=wt, all_touched=True) & valid
+        r_u, c_u = np.nonzero(m)
+        mesh, lowered = lower_to_ceiling(
+            mesh, wt.c + (c_u + 0.5) * res, wt.f - (r_u + 0.5) * res, dem[r_u, c_u].astype(float)
+        )
+    # Its measured error against the DEM over AOI ∩ cell (after any lowering).
     inside = ~geometry_mask([target], out_shape=dem.shape, transform=wt, all_touched=False)
     rows, cols = np.nonzero(inside & valid)
     px, py = wt.c + (cols + 0.5) * res, wt.f - (rows + 0.5) * res
@@ -156,6 +194,7 @@ def terrain_cell(job: dict[str, Any]) -> dict[str, Any]:
         "measured_error_m": round(measured, 4),
         "dev_p99_m": round(float(np.nanpercentile(dev, 99)), 4) if len(dev) else 0.0,
         "martini_max_error_m": job["max_error"],
+        "lowered_max_m": round(lowered, 4),
         "skirt_depth_m": round(depth, 4),
         "skirt_edges": skirt_edges,
         "vertices": len(final.xyz),
@@ -298,8 +337,9 @@ def used_errors(measured: Mapping[Cell, float]) -> dict[Cell, float]:
 class TerrainStage:
     name = "terrain"
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
-    algorithm_version = "1"
-    upstream: tuple[str, ...] = ("prepare",)
+    # 2: coarse levels lowered under road and water corridors (ADR 0030)
+    algorithm_version = "2"
+    upstream: tuple[str, ...] = ("prepare", "features")
     lock_roles: tuple[str, ...] = ()
     config_key = "terrain"
 
@@ -307,8 +347,9 @@ class TerrainStage:
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
     ) -> dict[str, Any]:
         cfg = ctx.config["terrain"]
-        prep = upstream["prepare"]
+        prep, feats = upstream["prepare"], upstream["features"]
         dem = prep.dir / prep.outputs["dem"]["file"]
+        under = corridors(feats, cfg.get("under_surfaces", {}), ctx.aoi.nztm)
         ortho = prep.dir / prep.outputs["ortho"]["file"] if "ortho" in prep.outputs else None
         anchor = anchor_for(ctx)
         dem_entry = ctx.entry_by_role("dem")
@@ -326,6 +367,9 @@ class TerrainStage:
                     "bounds": list(ctx.grid.bounds(cell)),
                     "n": int(cfg["grid_nodes"]),
                     "max_error": float(cfg["martini_max_error_m"][level]),
+                    "under_wkb": _clip_hex(under, ctx.grid.bounds(cell))
+                    if level < ctx.grid.max_level
+                    else "",
                     "texture_px": int(cfg["texture_px"][level]),
                     "jpeg_quality": int(cfg["jpeg_quality"]),
                     "gltf": dict(ctx.config.get("gltf") or {}),
@@ -397,6 +441,9 @@ class TerrainStage:
                 "triangles": sum(r["triangles"] for _, r in rs),
                 "glb_bytes_max": max(r["glb_bytes"] for _, r in rs),
                 "glb_bytes_total": sum(r["glb_bytes"] for _, r in rs),
+                # ADR 0030: lowering under road and water corridors (coarse levels).
+                "lowered_max_m": max(r.get("lowered_max_m", 0.0) for _, r in rs),
+                "lowered_tiles": sum(1 for _, r in rs if r.get("lowered_max_m", 0.0) > 0),
             }
         qa["levels"] = per_level
         qa["anchor"] = {"nztm": [anchor.x, anchor.y], "h_ellipsoidal_at_H0": anchor.h}
