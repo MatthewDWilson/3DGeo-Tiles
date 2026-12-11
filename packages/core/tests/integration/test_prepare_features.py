@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
+import hashlib
 import json
 import os
 import signal
@@ -178,6 +180,14 @@ def test_features_repair_and_drops(tmp_path: Path) -> None:
             f"{{'xmin': 0.0, 'xmax': 0.0, 'ymin': 0.0, 'ymax': 0.0}} AS bbox"
         )
     con.execute(f"COPY ({' UNION ALL '.join(rows)}) TO '{path}' (FORMAT parquet)")
+    # The lock must name the file now in the cache (stages check its sha256).
+    sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    entries = [
+        e.model_copy(update={"assets": [e.assets[0].model_copy(update={"sha256": sha})]})
+        if e.role == "buildings" else e
+        for e in ctx.lock.entries
+    ]  # fmt: skip
+    ctx = dataclasses.replace(ctx, lock=ctx.lock.model_copy(update={"entries": entries}))
     res = run_stage(FeaturesStage(), ctx, {})
     drops = json.loads((res.dir / "drops.json").read_text())
     assert drops == [

@@ -257,3 +257,24 @@ def test_triangulate_falls_back_to_one_piece_at_a_time(monkeypatch: pytest.Monke
     monkeypatch.setattr(surfaces.shapely, "constrained_delaunay_triangles", flaky)
     got = surfaces.triangulate(poly, segment_m=2.0, steiner_m=3.0)
     assert np.array_equal(got.xy, want.xy) and np.array_equal(got.tris, want.tris)
+
+
+def test_robust_intersection_falls_back_on_topology_errors(monkeypatch) -> None:
+    import shapely as shp
+
+    from three_dgeo_tiles import surfaces
+
+    a, b = shp.box(0, 0, 2, 2), shp.box(1, 1, 3, 3)
+    assert surfaces.robust_intersection(a, b).equals(shp.box(1, 1, 2, 2))
+    real = shp.intersection
+    calls = []
+
+    def flaky(x, y, **kw):
+        calls.append(kw)
+        if not kw:
+            raise shp.errors.GEOSException("TopologyException: side location conflict")
+        return real(x, y, **kw)
+
+    monkeypatch.setattr(surfaces.shapely, "intersection", flaky)
+    got = surfaces.robust_intersection(a, b)
+    assert got.equals(shp.box(1, 1, 2, 2)) and calls[-1] == {"grid_size": 1e-3}

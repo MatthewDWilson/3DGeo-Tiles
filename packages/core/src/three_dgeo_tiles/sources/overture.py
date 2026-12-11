@@ -12,6 +12,9 @@ re-queries when the file is missing, failing clearly if the release has expired.
 
 from __future__ import annotations
 
+import hashlib
+import json
+from pathlib import Path
 from typing import Any
 
 from three_dgeo_tiles.logging import get_logger
@@ -58,6 +61,28 @@ def query_extract(src_glob: str, dest: str, bbox: tuple[float, float, float, flo
         con.close()
 
 
+def extract_name(type_: str, entry: LockEntry) -> str:
+    """The cache file name of an extract: its type plus a hash of its query box, so the
+    extracts of different AOIs from one release never share a file (ADR 0028)."""
+    box = json.dumps(entry.query["bbox_crs84"], separators=(",", ":"))
+    return f"{type_}-{hashlib.sha256(box.encode()).hexdigest()[:12]}.parquet"
+
+
+def cache_path(entry: LockEntry, cache_root: Path) -> Path:
+    """Where :meth:`Overture.acquire` caches this entry's extract (see ``source_dir``)."""
+    v = entry.version
+    provider = entry.source_id.split(".", 1)[0]
+    release = str(v["release"]).replace("/", "_")
+    return cache_root / provider / entry.source_id / release / extract_name(v["type"], entry)
+
+
+def _with_path(entry: LockEntry, path: str) -> LockEntry:
+    asset = entry.assets[0]
+    if asset.path == path:
+        return entry
+    return entry.model_copy(update={"assets": [asset.model_copy(update={"path": path})]})
+
+
 class Overture:
     def resolve(self, desc: SourceDescriptor, ctx: Context) -> LockEntry:
         p = desc.params
@@ -89,10 +114,20 @@ class Overture:
 
     def acquire(self, entry: LockEntry, desc: SourceDescriptor, ctx: Context) -> LockEntry:
         v = entry.version
-        dest = ctx.source_dir(desc.id, str(v["release"])) / f"{v['type']}.parquet"
+        dest = ctx.source_dir(desc.id, str(v["release"])) / extract_name(v["type"], entry)
         asset = entry.assets[0]
         if dest.is_file() and asset.sha256 and sha256_file(dest) == asset.sha256:
-            return entry
+            return _with_path(entry, ctx.rel(dest))
+        # An extract cached under the old shared name (one per release, overwritten by
+        # each AOI) is moved to its own name when it is this lock's.
+        old = ctx.cache_root / str(asset.path) if asset.path else None
+        if (
+            old is not None and old != dest and old.is_file() and asset.sha256
+            and sha256_file(old) == asset.sha256
+        ):  # fmt: skip
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            old.replace(dest)
+            return _with_path(entry, ctx.rel(dest))
         dest.parent.mkdir(parents=True, exist_ok=True)
         tmp = dest.with_name(dest.name + ".part")
         bbox: Any = tuple(entry.query["bbox_crs84"])

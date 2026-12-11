@@ -35,6 +35,8 @@ from three_dgeo_tiles.tiles.bounds import Box
 from three_dgeo_tiles.tiles.grid import Cell, Grid
 
 log = get_logger(__name__)
+#: Snapping grid (m) for the GEOS fallbacks.
+SNAP_GRID_M = 1e-3
 
 FloatArray = npt.NDArray[np.float64]
 IndexArray = npt.NDArray[np.int64]
@@ -58,6 +60,19 @@ def polygons_of(geom: BaseGeometry | None) -> list[shapely.Polygon]:
         elif isinstance(p, shapely.MultiPolygon | shapely.GeometryCollection):
             out.extend(polygons_of(p))
     return out
+
+
+def robust_intersection(a: BaseGeometry, b: BaseGeometry) -> BaseGeometry:
+    """``a ∩ b``; when GEOS raises a TopologyException (nearly coincident edges), both
+    are repaired and snapped to a 1 mm grid and the intersection is retried. Inputs
+    GEOS handles give exactly the old result."""
+    try:
+        return shapely.intersection(a, b)
+    except shapely.errors.GEOSException:
+        log.warning("intersection: GEOS failed; retrying on a 1 mm grid")
+        return shapely.intersection(
+            shapely.make_valid(a), shapely.make_valid(b), grid_size=SNAP_GRID_M
+        )
 
 
 def polygonal(geom: BaseGeometry | None, min_area: float = MIN_PIECE_AREA_M2) -> BaseGeometry:
@@ -156,7 +171,7 @@ def _cdt_one_by_one(pieces: npt.NDArray[np.object_]) -> npt.NDArray[np.object_]:
             continue
         except shapely.errors.GEOSException:
             pass
-        fixed = shapely.make_valid(shapely.set_precision(piece, 1e-3))
+        fixed = shapely.make_valid(shapely.set_precision(piece, SNAP_GRID_M))
         for part in polygons_of(fixed):
             try:
                 out.append(shapely.get_parts(shapely.constrained_delaunay_triangles(part)))

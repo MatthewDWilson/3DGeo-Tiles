@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
@@ -148,3 +149,36 @@ def test_until_stops(tmp_path: Path) -> None:
     assert list(res) == ["a"]
     with pytest.raises(StageError, match="unknown stage"):
         Pipeline([Toy("a")]).run(_ctx(tmp_path), until="zzz")
+
+
+def _with_asset(ctx: BuildContext, **asset: Any) -> BuildContext:
+    e = ctx.lock.entries[0]
+    e2 = e.model_copy(update={"assets": [LockedAsset(id="d", **asset)]})
+    return dataclasses.replace(ctx, lock=ctx.lock.model_copy(update={"entries": [e2]}))
+
+
+def test_asset_file_checks_the_lock_sha256(tmp_path: Path) -> None:
+    """A cached file that is not the lock's (another AOI's extract) is refused."""
+    import hashlib
+
+    f = tmp_path / "sources" / "x" / "data.parquet"
+    f.parent.mkdir(parents=True)
+    f.write_bytes(b"this AOI")
+    good = hashlib.sha256(b"this AOI").hexdigest()
+    ctx = _with_asset(_ctx(tmp_path), path="x/data.parquet", sha256=good)
+    assert ctx.asset_file(ctx.lock.entries[0]) == f
+    f.write_bytes(b"another AOI")
+    with pytest.raises(StageError, match="does not match"):
+        ctx.asset_file(ctx.lock.entries[0])
+    missing = _with_asset(ctx, path="x/none.parquet", sha256=good)
+    with pytest.raises(StageError, match="missing"):
+        missing.asset_file(missing.lock.entries[0])
+
+
+def test_fingerprint_ignores_where_an_asset_is_cached(tmp_path: Path) -> None:
+    stage = Toy()
+    a = _with_asset(_ctx(tmp_path), path="old/name.parquet", sha256="ab" * 32)
+    b = _with_asset(_ctx(tmp_path), path="new/name-123.parquet", sha256="ab" * 32)
+    c = _with_asset(_ctx(tmp_path), path="new/name-123.parquet", sha256="cd" * 32)
+    fp = [fingerprint(fingerprint_inputs(stage, x, {})) for x in (a, b, c)]
+    assert fp[0] == fp[1] != fp[2]

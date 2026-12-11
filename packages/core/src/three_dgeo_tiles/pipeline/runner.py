@@ -103,6 +103,47 @@ class BuildContext:
             return None
         return found[0]
 
+    def asset_file(self, entry: LockEntry, index: int = 0) -> Path:
+        """The cached file of a locked asset, after checking its sha256 against the lock.
+
+        The cache is shared by every AOI, and a stage fingerprint uses the lock's
+        checksum, not the file's: without this check a stage could read another
+        lock's file and be recorded as built from this one."""
+        asset = entry.assets[index]
+        candidates = [self.cache_root / str(asset.path)] if asset.path else []
+        if entry.adapter == "overture":
+            # A lock is a replayable input and is not rewritten when an extract moves
+            # to its per-AOI name, so the canonical name is tried too (ADR 0028).
+            from three_dgeo_tiles.sources.overture import cache_path
+
+            candidates.append(cache_path(entry, self.cache_root))
+        present = [p for p in candidates if p.is_file()]
+        for path in present:
+            if not asset.sha256 or _sha256_cached(path) == asset.sha256:
+                return path
+        if not present:
+            raise StageError(f"{entry.source_id}: cached file missing ({asset.path}); run acquire")
+        raise StageError(
+            f"{entry.source_id}: cached file {asset.path} does not match the lock's sha256 "
+            "(another lock's extract?); run `3dgeo-tiles acquire` for this AOI"
+        )
+
+
+_SHA_CACHE: dict[tuple[str, int, int], str] = {}
+
+
+def _sha256_cached(path: Path) -> str:
+    """sha256 of a file, remembered per (path, size, mtime) within the process."""
+    st = path.stat()
+    key = (str(path), st.st_size, st.st_mtime_ns)
+    if key not in _SHA_CACHE:
+        h = hashlib.sha256()
+        with path.open("rb") as f:
+            for block in iter(lambda: f.read(1 << 20), b""):
+                h.update(block)
+        _SHA_CACHE[key] = h.hexdigest()
+    return _SHA_CACHE[key]
+
 
 @dataclass
 class StageResult:
@@ -240,6 +281,9 @@ def _lock_inputs(ctx: BuildContext, roles: tuple[str, ...]) -> list[dict[str, An
         if e.role in roles:
             doc = e.model_dump(mode="json")
             doc.pop("retrieved_at", None)  # re-resolving the same versions changes nothing
+            for asset in doc.get("assets", []):
+                # Where a file is cached is not what it holds: the sha256 is (ADR 0028).
+                asset.pop("path", None)
             out.append(doc)
     return out
 

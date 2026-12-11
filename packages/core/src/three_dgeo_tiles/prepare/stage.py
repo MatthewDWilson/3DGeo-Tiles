@@ -108,7 +108,7 @@ class PrepareStage:
         assert buildings is not None
 
         def make_footprints() -> dict[str, Any]:
-            path = ctx.cache_root / str(buildings.assets[0].path)
+            path = ctx.asset_file(buildings)
             polys = []
             for rec in read_records(path):
                 g = shapely.make_valid(rec["geometry"])

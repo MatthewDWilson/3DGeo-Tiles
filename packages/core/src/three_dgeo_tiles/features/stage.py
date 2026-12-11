@@ -140,7 +140,7 @@ class FeaturesStage:
             assert entry is not None
             release = str(entry.version.get("release", ""))
             rows = []
-            for rec in ov.read_records(ctx.cache_root / str(entry.assets[0].path)):
+            for rec in ov.read_records(ctx.asset_file(entry)):
                 if not halo.intersects(rec["geometry"]):
                     continue
                 row = mapper(rec, release)

@@ -53,6 +53,7 @@ from three_dgeo_tiles.surfaces import (
     interior_samples,
     non_overlapping,
     polygonal,
+    robust_intersection,
     split_by_cells,
     surface_glb,
     surface_height_at,
@@ -321,7 +322,7 @@ def transport_cell(job: dict[str, Any]) -> dict[str, Any]:
                 ("r", rc["rail_height_m"], 1.0),
             ):
                 src = job["sleepers" if key == "sl" else "rails"][fid]
-                g = polygonal(shapely.intersection(shapely.from_wkb(bytes.fromhex(src)), geom))
+                g = polygonal(robust_intersection(shapely.from_wkb(bytes.fromhex(src)), geom))
                 gxyz, gtris = on_surface(g, xyz, tris, float(height), seg)
                 arrays[f"{key}xyz{i}"] = gxyz
                 arrays[f"{key}tris{i}"] = gtris
