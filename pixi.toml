@@ -57,6 +57,7 @@ types-pyyaml = "*"
 # Node for the 3D Tiles validator and glTF Transform (plan D14)
 nodejs = "22.*"
 matplotlib-base = ">=3.11.2,<4"
+meshoptimizer = "==1.3"
 
 [pypi-dependencies]
 3dgeo-tiles = { path = "packages/core", editable = true }

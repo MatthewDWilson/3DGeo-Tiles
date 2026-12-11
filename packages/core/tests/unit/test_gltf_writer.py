@@ -21,8 +21,10 @@ from three_dgeo_tiles.gltf.metadata import (
     build_property_table,
     feature_schema,
 )
+from three_dgeo_tiles.gltf.reader import read_glb, read_property_table
 from three_dgeo_tiles.gltf.writer import (
     GlbError,
+    GltfEncoding,
     MaterialSpec,
     PrimitiveSpec,
     TextureSpec,
@@ -272,3 +274,95 @@ def test_lit_textures_shared_and_per_material(tmp_path: Path) -> None:
         write_glb(path, [lit_textured(foliage, "vegetation")], table)
         rep = run_validator(path, content=True)
         assert rep["numErrors"] == 0, json.dumps(rep, indent=1)
+
+
+def _rotate_min_first(tris: np.ndarray) -> np.ndarray:
+    k = np.argmin(tris, axis=1)
+    return np.stack([np.roll(t, -int(i)) for t, i in zip(tris, k, strict=True)])
+
+
+@pytest.mark.parametrize(
+    "enc",
+    [GltfEncoding(quantize=True), GltfEncoding(meshopt=True), GltfEncoding(True, True)],
+    ids=["quantize", "meshopt", "both"],
+)
+def test_encodings_round_trip_and_validate(tmp_path: Path, enc: GltfEncoding) -> None:
+    """ADR 0026: quantized and/or meshopt-compressed GLBs read back to the same mesh
+    (positions within half a quantization step) and pass the validator. Sizes are
+    measured on real tiles (tiny meshes do not shrink)."""
+    spec, rows = boxes()
+    tex = TextureSpec(_jpeg(), repeat=True)
+    prims = [spec, lit_textured(tex, "lit", 1)]
+    table = build_property_table(rows)
+    plain, coded = tmp_path / "plain.glb", tmp_path / "coded.glb"
+    write_glb(plain, prims, table)
+    write_glb(coded, prims, table, encoding=enc)
+    assert build_glb(prims, table, encoding=enc) == coded.read_bytes()  # deterministic
+    doc, _ = parse_glb(coded.read_bytes())
+    want = {"KHR_mesh_quantization"} if enc.quantize else set()
+    want |= {"EXT_meshopt_compression"} if enc.meshopt else set()
+    assert set(doc.get("extensionsRequired", [])) == want
+    for a, b, p in zip(read_glb(plain), read_glb(coded), prims, strict=True):
+        # The TRIANGLES codec may rotate a triangle's vertices; winding is kept.
+        assert np.array_equal(_rotate_min_first(a.indices), _rotate_min_first(b.indices))
+        assert np.array_equal(a.feature_ids, b.feature_ids)
+        assert np.array_equal(a.colors, b.colors)
+        extent = float(np.ptp(np.asarray(p.positions), axis=0).max())
+        tol = extent / 2 / 32767 if enc.quantize else 0.0
+        assert np.abs(a.positions - b.positions).max() <= tol + 1e-5
+        if a.texcoords is not None:
+            assert np.array_equal(a.texcoords, b.texcoords)
+    assert repr(read_property_table(coded)) == repr(read_property_table(plain))
+    if validator_main() is not None:
+        rep = run_validator(coded, content=True)
+        assert rep["numErrors"] == 0, json.dumps(rep, indent=1)
+
+
+def test_meshopt_self_test_passes() -> None:
+    from three_dgeo_tiles.gltf import meshopt
+
+    assert meshopt.available() is None
+
+
+def test_meshopt_falls_back_to_quantization_only(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """#24: with B configured and a broken library, the output is exactly option A, and
+    the effective config (used by stage fingerprints) says so."""
+    from three_dgeo_tiles.gltf import meshopt, writer
+
+    cfg = {"quantize": True, "meshopt": True}
+    assert writer.effective_config(cfg) == cfg
+    spec, rows = boxes()
+    table = build_property_table(rows)
+    option_a = build_glb([spec], table, encoding=GltfEncoding(quantize=True))
+
+    def broken() -> None:
+        raise meshopt.MeshoptError("libmeshoptimizer.so not found")
+
+    meshopt.available.cache_clear()
+    monkeypatch.setattr(meshopt, "_lib", broken)
+    monkeypatch.setattr(meshopt, "_decoders", broken)
+    try:
+        assert "not found" in (meshopt.available() or "")
+        assert writer.effective_config(cfg) == {"quantize": True, "meshopt": False}
+        enc = GltfEncoding.from_config(cfg)
+        assert enc == GltfEncoding(quantize=True, meshopt=False)
+        assert build_glb([spec], table, encoding=enc) == option_a
+    finally:
+        meshopt.available.cache_clear()
+
+
+def test_encoding_census(tmp_path: Path) -> None:
+    from three_dgeo_tiles.qa.report import encoding_census
+
+    spec, rows = boxes()
+    table = build_property_table(rows)
+    for name, enc in (
+        ("a", GltfEncoding()),
+        ("b", GltfEncoding(True)),
+        ("c", GltfEncoding(True, True)),
+    ):
+        write_glb(tmp_path / f"{name}.glb", [spec], table, encoding=enc)
+    got = encoding_census(tmp_path, ["a.glb", "b.glb", "c.glb"])
+    assert got == {"glbs": 3, "meshopt": 1, "quantized": 2}

@@ -27,7 +27,7 @@ from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles.crs import Anchor, enu_to_gltf, nztm_to_enu
 from three_dgeo_tiles.gltf.metadata import build_property_table
-from three_dgeo_tiles.gltf.writer import MaterialSpec, PrimitiveSpec, write_glb
+from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec, PrimitiveSpec, write_glb
 from three_dgeo_tiles.terrain.mesh import MeshSampler, fill_nodata
 from three_dgeo_tiles.terrain.stage import load_cell_mesh
 from three_dgeo_tiles.tiles.bounds import Box
@@ -301,6 +301,7 @@ def surface_glb(
     property_keys: Sequence[str],
     *,
     level_normals: bool = False,
+    encoding: GltfEncoding | None = None,
 ) -> tuple[Box, int]:
     """Smooth-shaded GLB of ``items``, one property-table row per ``feature_id``.
 
@@ -353,7 +354,7 @@ def surface_glb(
         {k: by_fid[f][0].row[k] for k in property_keys if by_fid[f][0].row.get(k) is not None}
         for f in fids
     ]
-    size = write_glb(path, [spec], build_property_table(rows))
+    size = write_glb(path, [spec], build_property_table(rows), encoding=encoding)
     return Box.from_points(enu_all), size
 
 

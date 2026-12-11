@@ -12,15 +12,23 @@ Built from ``reference/spikes/make_glb_with_metadata.py``. Rules it enforces:
   ``count * elementSize`` (no oversize views);
 - no timestamps; the generator string is ``3dgeo-tiles <version>``.
 
+With a :class:`GltfEncoding` (ADR 0026), ``quantize`` stores POSITION as SHORT
+(uniform scale and offset on the node) and NORMAL as normalized BYTE, both padded to
+4-byte elements (``KHR_mesh_quantization``); ``meshopt`` encodes every vertex and
+index bufferView with ``EXT_meshopt_compression`` (images and property tables stay
+plain). Both extensions are then required.
+
 Final GLBs must never pass through trimesh export or gltfpack (C13, C14).
 """
 
 from __future__ import annotations
 
 import os
+import struct
 import tempfile
 from collections.abc import Sequence
 from dataclasses import dataclass, field
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -28,9 +36,11 @@ import numpy as np
 import numpy.typing as npt
 from pygltflib import (
     ARRAY_BUFFER,
+    BYTE,
     ELEMENT_ARRAY_BUFFER,
     FLOAT,
     GLTF2,
+    SHORT,
     UNSIGNED_BYTE,
     UNSIGNED_INT,
     UNSIGNED_SHORT,
@@ -52,7 +62,11 @@ from pygltflib import (
 )
 
 from three_dgeo_tiles import __version__
+from three_dgeo_tiles.gltf import meshopt
 from three_dgeo_tiles.gltf.metadata import PropertyTable, feature_schema
+from three_dgeo_tiles.logging import get_logger
+
+log = get_logger(__name__)
 
 GENERATOR = f"3dgeo-tiles {__version__}"
 ALIGN = 8
@@ -67,6 +81,43 @@ REPEAT = 10497
 
 class GlbError(ValueError):
     """Inputs cannot be written as a valid GLB."""
+
+
+@dataclass(frozen=True)
+class GltfEncoding:
+    """How vertex data is stored (ADR 0026); the default is plain FLOAT, uncompressed."""
+
+    quantize: bool = False
+    meshopt: bool = False
+
+    @classmethod
+    def from_config(cls, cfg: Any) -> GltfEncoding:
+        """The effective encoding: meshopt falls back to off (quantization only) when
+        the library cannot be used (:func:`meshopt.available`)."""
+        eff = effective_config(cfg)
+        return cls(bool(eff.get("quantize", False)), bool(eff.get("meshopt", False)))
+
+
+def effective_config(cfg: Any) -> dict[str, Any]:
+    """The ``gltf`` config as it will be applied: ``meshopt`` is turned off, with a
+    warning, when libmeshoptimizer is missing or fails its self-test (#24). Stage
+    fingerprints use this, so a fallback build never reuses meshopt tiles."""
+    eff = dict(cfg or {})
+    if eff.get("meshopt"):
+        reason = meshopt.available()
+        if reason is not None:
+            _warn_fallback(reason)
+            eff["meshopt"] = False
+    return eff
+
+
+@cache
+def _warn_fallback(reason: str) -> None:
+    log.warning("meshopt unavailable, writing quantization only", reason=reason)
+
+
+#: Quantized positions use this many steps either side of the centre.
+POSITION_STEPS = 32767
 
 
 @dataclass(frozen=True)
@@ -119,14 +170,55 @@ class PrimitiveSpec:
 
 
 class _BufferBuilder:
-    def __init__(self) -> None:
+    def __init__(self, compress: bool = False) -> None:
         self.data = bytearray()
         self.views: list[BufferView] = []
+        self.compress = compress
+        self.fallback = 0  # byte length of the (data-less) fallback buffer 1
 
-    def add(self, blob: bytes, *, target: int | None = None, stride: int | None = None) -> int:
+    def add(
+        self,
+        blob: bytes,
+        *,
+        target: int | None = None,
+        stride: int | None = None,
+        element: int | None = None,
+        count: int | None = None,
+    ) -> int:
+        """Add a bufferView. With compression on, views given an ``element`` size and
+        ``count`` (vertex attributes, or indices with ``target`` ELEMENT_ARRAY_BUFFER)
+        are meshopt-encoded into buffer 0 and point into the fallback buffer 1."""
         if not blob:
             raise GlbError("bufferViews must not be empty")
         self.data += b"\0" * ((-len(self.data)) % ALIGN)
+        if self.compress and element is not None and count is not None:
+            if target == ELEMENT_ARRAY_BUFFER:
+                idx = np.frombuffer(blob, dtype="<u2" if element == 2 else "<u4")
+                enc, mode = meshopt.encode_triangles(idx, int(idx.max()) + 1), "TRIANGLES"
+            else:
+                enc, mode = meshopt.encode_vertices(blob, count, element), "ATTRIBUTES"
+            self.fallback += (-self.fallback) % ALIGN
+            view = BufferView(
+                buffer=1,
+                byteOffset=self.fallback,
+                byteLength=len(blob),
+                target=target,
+                byteStride=stride,
+            )
+            view.extensions = {
+                "EXT_meshopt_compression": {
+                    "buffer": 0,
+                    "byteOffset": len(self.data),
+                    "byteLength": len(enc),
+                    "byteStride": element,
+                    "count": count,
+                    "mode": mode,
+                }
+            }
+            self.views.append(view)
+            self.fallback += len(blob)
+            self.data += enc
+            return len(self.views) - 1
         self.views.append(
             BufferView(
                 buffer=0,
@@ -170,8 +262,10 @@ def build_glb(
     schema: dict[str, Any] | None = None,
     texture: bytes | None = None,
     texture_mime: str = "image/jpeg",
+    encoding: GltfEncoding | None = None,
 ) -> bytes:
     """Return GLB bytes. See :func:`write_glb`."""
+    enc = encoding or GltfEncoding()
     if not primitives:
         raise GlbError("at least one primitive is required")
     count = property_table.count if property_table is not None else 0
@@ -183,7 +277,7 @@ def build_glb(
         if (p.material.textured or p.material.texture is not None) and p.texcoords is None:
             raise GlbError(f"{p.label}: a textured material needs texcoords")
 
-    buf = _BufferBuilder()
+    buf = _BufferBuilder(compress=enc.meshopt)
     accessors: list[Accessor] = []
 
     def accessor(view: int, ctype: int, n: int, atype: str, **kw: Any) -> int:
@@ -247,28 +341,65 @@ def build_glb(
     use_float_ids = count >= UINT16_FEATURE_LIMIT
     for p in primitives:
         n = len(p.positions)
-        pos = np.ascontiguousarray(p.positions, dtype="<f4")
         attrs = Attributes()
-        attrs.POSITION = accessor(
-            buf.add(pos.tobytes(), target=ARRAY_BUFFER),
-            FLOAT,
-            n,
-            "VEC3",
-            min=[float(v) for v in pos.min(axis=0)],
-            max=[float(v) for v in pos.max(axis=0)],
-        )
+        node = Node(mesh=len(meshes))
+        if enc.quantize:
+            p64 = np.asarray(p.positions, dtype=np.float64)
+            lo, hi = p64.min(axis=0), p64.max(axis=0)
+            centre = (lo + hi) / 2
+            scale = max(float((hi - lo).max()) / 2 / POSITION_STEPS, 1e-6)
+            q = np.rint((p64 - centre) / scale).astype("<i2")
+            padded = np.zeros((n, 4), dtype="<i2")
+            padded[:, :3] = q
+            attrs.POSITION = accessor(
+                buf.add(padded.tobytes(), target=ARRAY_BUFFER, stride=8, element=8, count=n),
+                SHORT,
+                n,
+                "VEC3",
+                min=[int(v) for v in q.min(axis=0)],
+                max=[int(v) for v in q.max(axis=0)],
+            )
+            node.translation = [float(v) for v in centre]
+            node.scale = [scale, scale, scale]
+            extensions_used.add("KHR_mesh_quantization")
+        else:
+            pos = np.ascontiguousarray(p.positions, dtype="<f4")
+            attrs.POSITION = accessor(
+                buf.add(pos.tobytes(), target=ARRAY_BUFFER, element=12, count=n),
+                FLOAT,
+                n,
+                "VEC3",
+                min=[float(v) for v in pos.min(axis=0)],
+                max=[float(v) for v in pos.max(axis=0)],
+            )
         if p.normals is not None:
-            nrm = np.ascontiguousarray(p.normals, dtype="<f4")
-            attrs.NORMAL = accessor(buf.add(nrm.tobytes(), target=ARRAY_BUFFER), FLOAT, n, "VEC3")
+            if enc.quantize:
+                nb = np.zeros((n, 4), dtype="i1")
+                nb[:, :3] = np.clip(np.rint(np.asarray(p.normals) * 127), -127, 127)
+                attrs.NORMAL = accessor(
+                    buf.add(nb.tobytes(), target=ARRAY_BUFFER, stride=4, element=4, count=n),
+                    BYTE,
+                    n,
+                    "VEC3",
+                    normalized=True,
+                )
+            else:
+                nrm = np.ascontiguousarray(p.normals, dtype="<f4")
+                attrs.NORMAL = accessor(
+                    buf.add(nrm.tobytes(), target=ARRAY_BUFFER, element=12, count=n),
+                    FLOAT,
+                    n,
+                    "VEC3",
+                )
         if p.texcoords is not None:
             uv = np.ascontiguousarray(p.texcoords, dtype="<f4")
             attrs.TEXCOORD_0 = accessor(
-                buf.add(uv.tobytes(), target=ARRAY_BUFFER), FLOAT, n, "VEC2"
+                buf.add(uv.tobytes(), target=ARRAY_BUFFER, element=8, count=n), FLOAT, n, "VEC2"
             )
         if p.colors is not None:
             col = np.ascontiguousarray(p.colors, dtype=np.uint8)
             attrs.COLOR_0 = accessor(
-                buf.add(col.tobytes(), target=ARRAY_BUFFER),
+                buf.add(col.tobytes(), target=ARRAY_BUFFER, element=4, count=n),
                 UNSIGNED_BYTE,
                 n,
                 "VEC4",
@@ -278,12 +409,14 @@ def build_glb(
         if property_table is not None:
             if use_float_ids:
                 fid_blob = p.feature_ids.astype("<f4").tobytes()
-                fid_acc = accessor(buf.add(fid_blob, target=ARRAY_BUFFER), FLOAT, n, "SCALAR")
-            else:
-                padded = np.zeros((n, 2), dtype="<u2")
-                padded[:, 0] = p.feature_ids
                 fid_acc = accessor(
-                    buf.add(padded.tobytes(), target=ARRAY_BUFFER, stride=4),
+                    buf.add(fid_blob, target=ARRAY_BUFFER, element=4, count=n), FLOAT, n, "SCALAR"
+                )
+            else:
+                fids = np.zeros((n, 2), dtype="<u2")
+                fids[:, 0] = p.feature_ids
+                fid_acc = accessor(
+                    buf.add(fids.tobytes(), target=ARRAY_BUFFER, stride=4, element=4, count=n),
                     UNSIGNED_SHORT,
                     n,
                     "SCALAR",
@@ -297,10 +430,15 @@ def build_glb(
             extensions_used.add("EXT_mesh_features")
         idx = p.indices.ravel()
         if n < 65536:
-            idx_blob, idx_type = idx.astype("<u2").tobytes(), UNSIGNED_SHORT
+            idx_blob, idx_type, isize = idx.astype("<u2").tobytes(), UNSIGNED_SHORT, 2
         else:
-            idx_blob, idx_type = idx.astype("<u4").tobytes(), UNSIGNED_INT
-        ind = accessor(buf.add(idx_blob, target=ELEMENT_ARRAY_BUFFER), idx_type, idx.size, "SCALAR")
+            idx_blob, idx_type, isize = idx.astype("<u4").tobytes(), UNSIGNED_INT, 4
+        ind = accessor(
+            buf.add(idx_blob, target=ELEMENT_ARRAY_BUFFER, element=isize, count=idx.size),
+            idx_type,
+            idx.size,
+            "SCALAR",
+        )
         prim = Primitive(
             attributes=attrs,
             indices=ind,
@@ -312,7 +450,7 @@ def build_glb(
         if p.extras:
             mesh.extras = p.extras
         meshes.append(mesh)
-        nodes.append(Node(mesh=len(meshes) - 1))
+        nodes.append(node)
 
     root_ext: dict[str, Any] = {}
     if property_table is not None:
@@ -334,6 +472,11 @@ def build_glb(
     blob = buf.finish()
     g = GLTF2(asset=Asset(version="2.0", generator=GENERATOR))
     g.buffers = [Buffer(byteLength=len(blob))]
+    if buf.fallback:
+        fallback = Buffer(byteLength=buf.fallback + (-buf.fallback) % 4)
+        fallback.extensions = {"EXT_meshopt_compression": {"fallback": True}}
+        g.buffers.append(fallback)
+        extensions_used.add("EXT_meshopt_compression")
     g.bufferViews = buf.views
     g.accessors = accessors
     g.materials = materials
@@ -346,9 +489,36 @@ def build_glb(
     if root_ext:
         g.extensions = root_ext
     g.extensionsUsed = sorted(extensions_used)
+    required = sorted(extensions_used & {"KHR_mesh_quantization", "EXT_meshopt_compression"})
+    if required:
+        g.extensionsRequired = required
+    if buf.fallback:
+        # pygltflib's save_to_bytes merges buffers, which would drop the fallback
+        # buffer; pack the two chunks directly (same JSON serialization and padding).
+        return _pack_glb(g.gltf_to_json(separators=(",", ":"), indent=None), blob)
     g.set_binary_blob(blob)
     out: bytes = b"".join(g.save_to_bytes())
     return out
+
+
+def _pack_glb(json_text: str, blob: bytes) -> bytes:
+    """GLB container: 12-byte header, JSON chunk padded with spaces so that the BIN
+    data starts 8-byte aligned, then the BIN chunk (already 4-byte padded)."""
+    js = json_text.encode("utf-8")
+    js += b" " * ((-(12 + 8 + len(js))) % ALIGN)
+    total = 12 + 8 + len(js) + 8 + len(blob)
+    return b"".join(
+        [
+            b"glTF",
+            struct.pack("<II", 2, total),
+            struct.pack("<I", len(js)),
+            b"JSON",
+            js,
+            struct.pack("<I", len(blob)),
+            b"BIN\x00",
+            blob,
+        ]
+    )
 
 
 def write_glb(
@@ -357,9 +527,10 @@ def write_glb(
     property_table: PropertyTable | None,
     schema: dict[str, Any] | None = None,
     texture: bytes | None = None,
+    encoding: GltfEncoding | None = None,
 ) -> int:
     """Write a GLB atomically (tmp + ``os.replace``). Returns its size in bytes."""
-    data = build_glb(primitives, property_table, schema, texture)
+    data = build_glb(primitives, property_table, schema, texture, encoding=encoding)
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".tmp-", suffix=".glb")
     try:

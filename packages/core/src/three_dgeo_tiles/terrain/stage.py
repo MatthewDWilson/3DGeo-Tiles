@@ -23,7 +23,7 @@ from rasterio.windows import Window, from_bounds
 
 from three_dgeo_tiles.crs import Anchor, enu_to_gltf, make_anchor, nztm_to_enu, vertical_transformer
 from three_dgeo_tiles.gltf.metadata import build_property_table
-from three_dgeo_tiles.gltf.writer import MaterialSpec, PrimitiveSpec, write_glb
+from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec, PrimitiveSpec, write_glb
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import BuildContext, StageError, StageResult, Workspace
 from three_dgeo_tiles.prepare.rasters import NODATA
@@ -126,7 +126,18 @@ def terrain_cell(job: dict[str, Any]) -> dict[str, Any]:
         material=TERRAIN_MATERIAL if texture else UNTEXTURED_MATERIAL,
         label="terrain",
     )
-    size = write_glb(Path(job["glb"]), [spec], build_property_table([job["row"]]), texture=texture)
+    size = write_glb(
+        Path(job["glb"]),
+        [spec],
+        build_property_table([job["row"]]),
+        texture=texture,
+        # Terrain positions stay FLOAT: its texture coordinates must stay an exact
+        # affine function of them (alignment QA, 0.01 px), and quantization saves ~1% on
+        # a layer that is mostly JPEG (ADR 0026). meshopt still applies.
+        encoding=GltfEncoding(
+            quantize=False, meshopt=GltfEncoding.from_config(job.get("gltf")).meshopt
+        ),
+    )
 
     npz = Path(job["npz"])
     npz.parent.mkdir(parents=True, exist_ok=True)
@@ -286,6 +297,7 @@ def used_errors(measured: Mapping[Cell, float]) -> dict[Cell, float]:
 
 class TerrainStage:
     name = "terrain"
+    writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
     algorithm_version = "1"
     upstream: tuple[str, ...] = ("prepare",)
     lock_roles: tuple[str, ...] = ()
@@ -316,6 +328,7 @@ class TerrainStage:
                     "max_error": float(cfg["martini_max_error_m"][level]),
                     "texture_px": int(cfg["texture_px"][level]),
                     "jpeg_quality": int(cfg["jpeg_quality"]),
+                    "gltf": dict(ctx.config.get("gltf") or {}),
                     "skirt_min_m": float(cfg["skirt_min_m"]),
                     "dem": str(dem),
                     "ortho": str(ortho) if ortho else "",

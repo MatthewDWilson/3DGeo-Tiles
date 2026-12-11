@@ -32,7 +32,7 @@ from shapely.geometry.base import BaseGeometry
 from three_dgeo_tiles.buildings.roofer import laz_bounds
 from three_dgeo_tiles.crs import vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
-from three_dgeo_tiles.gltf.writer import MaterialSpec, TextureSpec
+from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec, TextureSpec
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -213,6 +213,7 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
 
 class VegetationStage:
     name = "vegetation"
+    writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
     algorithm_version = "3"  # 2: style profile (§5.10); 3: foliage texture + UVs
     upstream: tuple[str, ...] = ("prepare", "terrain")
     lock_roles: tuple[str, ...] = ()
@@ -405,6 +406,7 @@ class VegetationStage:
         )
         contents: dict[Cell, TileContent] = {}
         sizes: dict[str, int] = {}
+        encoding = GltfEncoding.from_config(ctx.config.get("gltf"))
         for cell in sorted(by_l3):
             uri = content_uri(cell)
             box, size = surface_glb(
@@ -415,6 +417,7 @@ class VegetationStage:
                 material,
                 "vegetation",
                 PROPERTY_KEYS,
+                encoding=encoding,
             )
             contents[cell] = TileContent(uri, box)
             sizes[uri] = size

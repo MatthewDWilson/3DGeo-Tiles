@@ -28,7 +28,7 @@ After that, a plan for a European application. The human approved amending §5.4
 | M7 Transport + water | Done 2026-12-10 (dev PR 13, tag `m7-done`) | |
 | M8 Vegetation | Done 2026-12-10 (dev PR 14, tag `m8-done`) | |
 | M9 Style, companion, QA, POC acceptance | Done 2026-12-10 (dev PR 15, tag `m9-done`) | R4: approved 2026-12-10 (dev issue 16) |
-| M10 Quality and scale | In progress: item 1 bridges (dev PR 18) | |
+| M10 Quality and scale | In progress: items 1–7 delivered; dev PR 19, dev PR 20, dev PR 22 and the compression PR wait for approval | |
 | M11 Standalone API | Not started | |
 | M12 EDDIE v5 plugin | Not started | R5 |
 
@@ -115,6 +115,15 @@ After that, a plan for a European application. The human approved amending §5.4
   - **Determinism:** the atlas and facade images are byte-identical after a rebuild; geometry stays within the roofer tolerance (ADR 0016).
 - **Screenshots:** `docs/evidence/m10/buildings/before-after.jpg`, inspected. Roofs show real materials, ridges and solar panels; walls show storeys of windows.
 - **Limitation:** every building class shares one facade texture; per-class facades were requested on dev PR 20 and follow in their own PR.
+
+### Item 7: compression in our GLB writer (dev PR 24, ADR 0026; option B with a fallback to A, approved by the human on 2026-12-11)
+- **What:** a `gltf` section in `pipeline.yml`.
+  - `quantize`: `KHR_mesh_quantization` (SHORT positions with a node scale and offset, BYTE normals). Terrain keeps FLOAT positions to hold the 0.01 px UV alignment.
+  - `meshopt`: `EXT_meshopt_compression` on vertex and index views, encoded by the MIT `meshoptimizer` 1.3 library through ctypes. Metadata, images and the 8-byte alignment are untouched.
+- **POC sizes:** plain 262.3 MB → quantized 226.0 MB (0.86) → quantized + meshopt 165.2 MB (0.63). Buildings 74.9 → 38.0 MB, vegetation 61.3 → 22.1 MB, transport 18.1 → 4.0 MB, water 3.2 → 0.6 MB, terrain 99.3 → 94.7 MB.
+- **Validator:** 0 errors, 0 warnings. It cannot decode meshopt views (INFO only), so our reader's round trip and the viewer suite cover them.
+- **Checks:** 289 non-building GLBs byte-identical after a rebuild; `test-all` 272 passed; viewer suite 13 passed on the compressed product; CesiumJS screenshots differ from plain by a mean of 0.15–0.22 grey levels.
+- **Hygiene rule:** the M1 test forbade the `meshoptimizer` package. This PR narrows it to gltfpack (package and binary), pending approval.
 
 ### Item 4: water lines as narrow channels (dev PR 21, ADR 0023)
 - **What:** each water line is buffered to its class width (`water.channel_width_m`: stream 3 m, drain 2 m, ditch 1.5 m…), gives way to the polygons and to earlier channels, and is draped on the terrain + 0.05 m (`level_source = dem_drape`).

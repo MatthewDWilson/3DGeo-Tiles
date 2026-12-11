@@ -18,6 +18,12 @@
 - **QA:** `channels` and `channel_area_m2`.
 - ADR 0023.
 
+### M10.7: compression in our GLB writer (2026-12-11)
+- **Writer:** `GltfEncoding(quantize, meshopt)`: `KHR_mesh_quantization` and `EXT_meshopt_compression` (meshoptimizer 1.3 via ctypes), set by the new `gltf` section of `pipeline.yml` and fingerprinted for every GLB-writing stage.
+- **Reader:** decodes meshopt views and applies the node transform.
+- **POC:** product 262.3 → 165.2 MB.
+- ADR 0026 (proposed).
+
 ### M10.3: building and roof textures (2026-12-11)
 - **Roofs:** a per-tile ortho atlas (`buildings/atlas.py`), stored relative to a per-roof ceiling colour that becomes COLOR_0.
 - **Walls:** a procedural facade texture (`textures.facade`) and the style key `building.facade_texture` (`default@1.3.0`).

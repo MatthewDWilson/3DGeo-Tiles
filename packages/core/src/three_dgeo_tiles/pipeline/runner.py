@@ -36,6 +36,7 @@ import yaml
 from three_dgeo_tiles import __version__
 from three_dgeo_tiles.aoi import Aoi
 from three_dgeo_tiles.config import repo_root
+from three_dgeo_tiles.gltf.writer import effective_config as effective_gltf
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.sources.lock import LockEntry, SourceLock
 from three_dgeo_tiles.style import Style, load_style
@@ -256,6 +257,13 @@ def fingerprint_inputs(
         "grid": ctx.grid.fingerprint(),
         # §5.8: the style profile hash, only for stages that consume style.
         "style": style_of(ctx).sha256 if getattr(stage, "consumes_style", False) else None,
+        # ADR 0026: how GLBs are encoded, only for stages that write them.
+        # Effective: meshopt off when the library cannot be used (#24).
+        **(
+            {"gltf": effective_gltf(ctx.config.get("gltf", {}))}
+            if getattr(stage, "writes_glb", False)
+            else {}
+        ),
     }
 
 

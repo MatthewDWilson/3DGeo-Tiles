@@ -10,6 +10,8 @@ import numpy as np
 import numpy.typing as npt
 from pygltflib import GLTF2
 
+from three_dgeo_tiles.gltf import meshopt
+
 _DTYPES = {5120: "i1", 5121: "u1", 5122: "<i2", 5123: "<u2", 5125: "<u4", 5126: "<f4"}
 _WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
 
@@ -24,14 +26,27 @@ class GlbPrimitive:
     colors: npt.NDArray[np.uint8] | None = None  # per vertex RGBA
 
 
+def _view_data(g: GLTF2, blob: bytes, index: int) -> tuple[bytes, int]:
+    """The bytes holding bufferView ``index`` and the view's offset in them; an
+    ``EXT_meshopt_compression`` view is decoded first (ADR 0026)."""
+    view = g.bufferViews[index]
+    ext = (view.extensions or {}).get("EXT_meshopt_compression")
+    if ext is None:
+        return blob, view.byteOffset or 0
+    start = ext.get("byteOffset", 0)
+    data = blob[start : start + ext["byteLength"]]
+    return meshopt.decode(data, ext["count"], ext["byteStride"], ext["mode"]), 0
+
+
 def _accessor(g: GLTF2, blob: bytes, index: int) -> npt.NDArray[np.generic]:
     acc = g.accessors[index]
     view = g.bufferViews[acc.bufferView]
     width = _WIDTH[acc.type]
     dtype = np.dtype(_DTYPES[acc.componentType])
-    start = (view.byteOffset or 0) + (acc.byteOffset or 0)
+    data, offset = _view_data(g, blob, acc.bufferView)
+    start = offset + (acc.byteOffset or 0)
     stride = view.byteStride or dtype.itemsize * width
-    raw = np.frombuffer(blob, dtype=np.uint8, count=stride * acc.count, offset=start)
+    raw = np.frombuffer(data, dtype=np.uint8, count=stride * acc.count, offset=start)
     rows = raw.reshape(acc.count, stride)[:, : dtype.itemsize * width]
     values = np.ascontiguousarray(rows).view(dtype).reshape(acc.count, width)
     return values[:, 0] if width == 1 else values
@@ -45,9 +60,16 @@ def read_glb(path: Path) -> list[GlbPrimitive]:
         view = g.bufferViews[g.images[0].bufferView]
         image = blob[view.byteOffset : view.byteOffset + view.byteLength]
     out = []
-    for mesh in g.meshes:
+    # Quantized positions carry their scale and offset on the node (KHR_mesh_quantization).
+    node_of = {n.mesh: n for n in g.nodes or [] if n.mesh is not None}
+    for m, mesh in enumerate(g.meshes):
+        node = node_of.get(m)
         for prim in mesh.primitives:
-            pos = _accessor(g, blob, prim.attributes.POSITION).astype(np.float32)
+            pos64 = _accessor(g, blob, prim.attributes.POSITION).astype(np.float64)
+            if node is not None and (node.scale or node.translation):
+                pos64 = pos64 * np.asarray(node.scale or [1.0, 1.0, 1.0])
+                pos64 = pos64 + np.asarray(node.translation or [0.0, 0.0, 0.0])
+            pos = pos64.astype(np.float32)
             idx = _accessor(g, blob, prim.indices).astype(np.int64).reshape(-1, 3)
             uv = None
             if prim.attributes.TEXCOORD_0 is not None:

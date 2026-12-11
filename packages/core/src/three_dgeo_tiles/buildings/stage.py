@@ -60,7 +60,13 @@ from three_dgeo_tiles.buildings.roofer import (
 from three_dgeo_tiles.crs import Anchor, enu_to_gltf, nztm_to_enu, vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.gltf.metadata import build_property_table
-from three_dgeo_tiles.gltf.writer import MaterialSpec, PrimitiveSpec, TextureSpec, write_glb
+from three_dgeo_tiles.gltf.writer import (
+    GltfEncoding,
+    MaterialSpec,
+    PrimitiveSpec,
+    TextureSpec,
+    write_glb,
+)
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -477,6 +483,7 @@ def _tile_glb(
     transformer: Any,
     material: MaterialSpec = MATERIAL,
     texturing: Texturing | None = None,
+    encoding: GltfEncoding | None = None,
 ) -> tuple[Box, int]:
     """Flat-shaded GLB of ``items`` (record, mesh, roof RGBA), sorted by feature_id.
 
@@ -486,7 +493,7 @@ def _tile_glb(
     """
     items = sorted(items, key=lambda t: t[0]["feature_id"])
     if texturing is not None:
-        return _textured_tile_glb(path, items, anchor, transformer, texturing)
+        return _textured_tile_glb(path, items, anchor, transformer, texturing, encoding)
     pos, nrm, col, fids = [], [], [], []
     for i, (row, mesh, roof) in enumerate(items):
         enu = nztm_to_enu(mesh.xyz, anchor, transformer)
@@ -514,7 +521,7 @@ def _tile_glb(
         label="buildings",
     )
     rows = [_property_row(r) for r, _, _ in items]
-    size = write_glb(path, [spec], build_property_table(rows))
+    size = write_glb(path, [spec], build_property_table(rows), encoding=encoding)
     return Box.from_points(enu_all), size
 
 
@@ -524,6 +531,7 @@ def _textured_tile_glb(
     anchor: Anchor,
     transformer: Any,
     tx: Texturing,
+    encoding: GltfEncoding | None = None,
 ) -> tuple[Box, int]:
     parts: dict[str, dict[str, list[Any]]] = {
         "walls": {"pos": [], "nrm": [], "col": [], "fid": [], "uv": []},
@@ -580,7 +588,7 @@ def _textured_tile_glb(
             )
         )
     rows = [_property_row(r) for r, _, _ in items]
-    size = write_glb(path, specs, build_property_table(rows))
+    size = write_glb(path, specs, build_property_table(rows), encoding=encoding)
     return Box.union(boxes), size
 
 
@@ -615,6 +623,7 @@ def _str_or_none(v: Any) -> str | None:
 
 class BuildingsStage:
     name = "buildings"
+    writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
     algorithm_version = "2"  # 2: style profile (§5.10)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
@@ -801,8 +810,9 @@ class BuildingsStage:
             for cell in sorted(tiles):
                 uri = content_uri(cell)
                 box, size = _tile_glb(
-                    ws.path / uri, tiles[cell], anchor, transformer, material, texturing(cell)
-                )
+                    ws.path / uri, tiles[cell], anchor, transformer, material, texturing(cell),
+                    encoding=GltfEncoding.from_config(ctx.config.get("gltf")),
+                )  # fmt: skip
                 contents[cell] = TileContent(uri, box)
                 sizes[uri] = size
         doc = layer_tileset(LAYERS["buildings"], contents, grid, anchor)

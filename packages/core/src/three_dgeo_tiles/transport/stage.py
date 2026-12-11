@@ -35,7 +35,7 @@ from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles.crs import vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
-from three_dgeo_tiles.gltf.writer import MaterialSpec
+from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -283,6 +283,7 @@ def transport_cell(job: dict[str, Any]) -> dict[str, Any]:
 
 class TransportStage:
     name = "transport"
+    writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
     algorithm_version = "4"  # 2: drape vs rendered terrain (ADR 0017); 3: style; 4: bridges
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
@@ -445,8 +446,9 @@ class TransportStage:
                 continue
             uri = content_uri(cell)
             box, size = surface_glb(
-                ws.path / uri, items, anchor, transformer, material, "transport", PROPERTY_KEYS
-            )
+                ws.path / uri, items, anchor, transformer, material, "transport", PROPERTY_KEYS,
+                encoding=GltfEncoding.from_config(ctx.config.get("gltf")),
+            )  # fmt: skip
             contents[cell] = TileContent(uri, box)
             sizes[uri] = size
         doc = layer_tileset(LAYERS["transport"], contents, grid, anchor)

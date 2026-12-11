@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -209,6 +209,29 @@ def _features(product: Path) -> dict[str, Any]:
     }
     invalid = ~shapely.is_valid(np.asarray(df.geometry.values))
     out["invalid_geometries"] = int(invalid.sum())
+    return out
+
+
+def glb_extensions(path: Path) -> list[str]:
+    """``extensionsUsed`` of a GLB, read from its JSON chunk only."""
+    with path.open("rb") as fh:
+        head = fh.read(20)
+        if len(head) < 20 or head[:4] != b"glTF":
+            return []
+        n = int.from_bytes(head[12:16], "little")
+        doc = json.loads(fh.read(n))
+    return sorted(doc.get("extensionsUsed", []))
+
+
+def encoding_census(product: Path, glbs: Iterable[str]) -> dict[str, int]:
+    """How many GLBs use each geometry encoding (ADR 0026): a build that fell back to
+    quantization only (#24) shows ``meshopt: 0``."""
+    out = {"glbs": 0, "meshopt": 0, "quantized": 0}
+    for rel in glbs:
+        ext = glb_extensions(product / rel)
+        out["glbs"] += 1
+        out["meshopt"] += "EXT_meshopt_compression" in ext
+        out["quantized"] += "KHR_mesh_quantization" in ext
     return out
 
 
@@ -488,6 +511,7 @@ def build_report(
             "tilesets": check.tilesets,
             "layers": layer_out,
             "largest_glbs": [{"path": p, "bytes": b} for p, b in largest],
+            "encoding": encoding_census(product, sorted(glb)),
         },
         "features": features,
         "integrity": integrity,
@@ -590,6 +614,15 @@ def report_markdown(r: Mapping[str, Any]) -> str:
         "",
         f"Product: {r['output']['product_bytes'] / 1e6:,.1f} MB, {r['output']['glb_count']} GLBs.",
         "",
+        *(
+            [
+                f"Geometry encoding (ADR 0026): {e['meshopt']} of {e['glbs']} GLBs use"
+                f" EXT_meshopt_compression, {e['quantized']} KHR_mesh_quantization.",
+                "",
+            ]
+            if (e := r["output"].get("encoding"))
+            else []
+        ),
         "| Layer | Tiles | By level | GLB total MB | GLB max MB | GLB P95 MB |",
         "|---|---|---|---|---|---|",
     ]

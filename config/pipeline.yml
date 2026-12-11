@@ -19,6 +19,10 @@ terrain:
   skirt_min_m: 1.0    # skirt depth = max(this, 2 x measured error)
   qa: {rmse_m: 0.15, p95_m: 0.35}   # L3 mesh vs LiDAR ground points
 
+# How every layer GLB stores vertex data (ADR 0026). quantize: KHR_mesh_quantization
+# (SHORT positions, BYTE normals); meshopt: EXT_meshopt_compression on vertex and index data.
+gltf: {quantize: true, meshopt: true}
+
 geometric_error:    # plan §5.3 root/level values (terrain is measured)
   root_tileset: 1000
   buildings: {root: 60, L1: 4.0, L3: 0.0}

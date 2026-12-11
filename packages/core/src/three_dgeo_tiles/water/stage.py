@@ -37,7 +37,7 @@ from shapely.geometry.base import BaseGeometry
 from three_dgeo_tiles.buildings.lod1 import raster_values
 from three_dgeo_tiles.crs import vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
-from three_dgeo_tiles.gltf.writer import MaterialSpec
+from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -174,6 +174,7 @@ def water_level(
 
 class WaterStage:
     name = "water"
+    writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
     # 2: never under the terrain; 3: level normals (ADR 0017); 4: style; 5: channels
     algorithm_version = "5"
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
@@ -341,6 +342,7 @@ class WaterStage:
                 "water",
                 PROPERTY_KEYS,
                 level_normals=True,
+                encoding=GltfEncoding.from_config(ctx.config.get("gltf")),
             )
             contents[cell] = TileContent(uri, box)
             sizes[uri] = size

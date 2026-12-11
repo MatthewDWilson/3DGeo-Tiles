@@ -30,11 +30,20 @@ def test_fixture_budget() -> None:
 def test_no_forbidden_packages_in_lock() -> None:
     """C13-C16: never `triangle`, `py3dtiles` or gltfpack in the environment."""
     lock = (REPO / "pixi.lock").read_text(encoding="utf-8")
-    for name in ("triangle", "py3dtiles", "gltfpack", "meshoptimizer"):
+    # ADR 0026 (pending the human's approval): the meshoptimizer *library* (MIT) is
+    # used only through our own writer; the gltfpack tool stays forbidden (C14).
+    for name in ("triangle", "py3dtiles", "gltfpack"):
         # Package entries look like `- conda: https://.../triangle-1.0-...conda`
         # or `- pypi: https://.../triangle-1.0-...whl`, or `name: triangle`.
         pat = re.compile(rf"(/|name: ){re.escape(name)}(-\d|$)", re.MULTILINE)
         assert not pat.search(lock), f"forbidden package {name} in pixi.lock"
+
+
+def test_no_gltfpack_binary() -> None:
+    """C14: whatever provides meshoptimizer must not bring the gltfpack tool."""
+    import shutil
+
+    assert shutil.which("gltfpack") is None
 
 
 def test_licence_metadata() -> None:
