@@ -4,6 +4,7 @@
 //   tileset=<url>  root tileset.json (default: tiles/tileset.json, as served by `3dgeo-tiles serve`)
 //   view=<id>      start at a viewpoint from viewpoints.json
 //   test=1         expose window.__test for Playwright (plan §5.9)
+//   time=<ISO 8601> sun time for lighting (default: a fixed time, see SUN_*)
 "use strict";
 
 (function () {
@@ -13,6 +14,12 @@
   // maximumScreenSpaceError, tuned in M9 from screenshots (docs/decisions/0019).
   const SSE = 16;
   const baseUrl = new URL(tilesetUrl, window.location.href);
+  // Lit layers (buildings, roads, trees) are shaded by the sun at the clock time.
+  // Cesium's clock defaults to the wall clock, so the model looked darker at dawn
+  // and black at night, and screenshots depended on when they were taken. The sun
+  // is fixed instead: the March equinox at 11:00 local solar time, at the tileset's
+  // longitude, so it stands high in either hemisphere.
+  const SUN_DATE_UTC = Date.UTC(2026, 2, 20, 11, 0, 0);
 
   // Layer (external tileset) -> feature_type values it contains (plan §5.5).
   const LAYER_TYPES = {
@@ -55,6 +62,18 @@
   test.viewer = viewer;
 
   let tileset = null;
+
+  function setSunTime(ts) {
+    let ms = Date.parse(params.get("time") || "");
+    if (Number.isNaN(ms)) {
+      const lon = Cesium.Math.toDegrees(
+        Cesium.Cartographic.fromCartesian(ts.boundingSphere.center).longitude);
+      ms = SUN_DATE_UTC - (lon / 15) * 3600 * 1000;
+    }
+    viewer.clock.shouldAnimate = false;
+    viewer.clock.currentTime = Cesium.JulianDate.fromDate(new Date(ms));
+    test.sunTime = new Date(ms).toISOString();
+  }
   const hidden = new Set();
 
   function applyLayerStyle() {
@@ -256,6 +275,7 @@
     const sse = Number(params.get("sse"));
     tileset.maximumScreenSpaceError = sse > 0 ? sse : SSE;
     test.tileset = tileset;
+    setSunTime(tileset);
     scene.primitives.add(tileset);
     tileset.tileFailed.addEventListener((err) => {
       test.errors.push(`tile failed: ${err.url}: ${err.message}`);

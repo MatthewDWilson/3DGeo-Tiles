@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import io
 import json
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -82,6 +83,24 @@ def test_loads_without_errors(viewer: ViewerPage, product: Path) -> None:
     layers = _layers(product)
     assert info["n"] == len(layers)
     assert sorted(info["layers"]) == layers
+
+
+def test_sun_time_is_fixed(viewer: ViewerPage) -> None:
+    """Lit layers are shaded by a fixed sun, not the wall clock: 11:00 local solar
+    time on the March equinox at the tileset's longitude, with the clock stopped."""
+    got = viewer.page.evaluate(
+        """() => { const t = window.__test, ts = t.tileset;
+            const lon = Cesium.Math.toDegrees(
+                Cesium.Cartographic.fromCartesian(ts.boundingSphere.center).longitude);
+            return {sun: t.sunTime, lon,
+                    clock: Cesium.JulianDate.toDate(t.viewer.clock.currentTime).toISOString(),
+                    animate: t.viewer.clock.shouldAnimate}; }"""
+    )
+    assert got["sun"] == got["clock"]
+    assert got["animate"] is False
+    want = datetime(2026, 3, 20, 11, tzinfo=UTC) - timedelta(hours=got["lon"] / 15)
+    sun = datetime.fromisoformat(got["sun"].replace("Z", "+00:00"))
+    assert abs((sun - want).total_seconds()) < 1
 
 
 #: Terrain pick at the anchor vs. the expected ellipsoidal height (m).

@@ -230,6 +230,10 @@ After that, a plan for a European application. The human approved amending §5.4
   - **Checks:** validator 0 errors; viewer suite 13 passed; 384 GLBs byte-identical after rebuilding terrain.
 - **Screenshot:** `docs/evidence/m10/terrain/under-roads-before-after.jpg`, inspected. At 250 m the roads are continuous; before, terrain patches cut them.
 
+### Viewer: fixed sun time (found while comparing dev issue 31 screenshots)
+- **Problem:** the viewer never set Cesium's clock, so the sun followed the wall clock. Lit layers (buildings, roads, trees) were shaded by the real sun at the moment of viewing; the unlit terrain was not. On Kaiapoi the same road colour rendered as dark asphalt in screenshots taken at 06:30 NZDT and as mid grey at 10:30, which made before/after comparisons of lit layers misleading.
+- **Fix:** the clock is stopped at 11:00 local solar time on the March equinox at the tileset's longitude (`?time=` overrides). New viewer test `test_sun_time_is_fixed`.
+
 ## M9 results (2026-12-10)
 - **Product:** `2dc5db84fc596a27`, the same from two clean data dirs and from the main data dir. Report: `docs/POC-REPORT.md`; decisions: ADR 0019; QA: `docs/evidence/m9/qa-report.md`.
 - **Style profile:**

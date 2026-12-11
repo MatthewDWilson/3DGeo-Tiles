@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### M10: fixed sun time in the viewer (2026-12-12)
+- **Viewer:** the sun that lights buildings, roads and trees is fixed at 11:00 local solar time on the March equinox, at the tileset's longitude; `?time=<ISO 8601>` overrides it. Before, Cesium's clock followed the wall clock, so lit layers looked darker at dawn and black at night, and screenshots depended on when they were taken.
+- **Test:** `test_sun_time_is_fixed`.
+
 ### M10.9: larger AOIs, Christchurch central and Auckland central (2026-12-11)
 - **Sources and AOIs:**
   - Christchurch 2020–21 (20 km², profile `nz-christchurch`);
