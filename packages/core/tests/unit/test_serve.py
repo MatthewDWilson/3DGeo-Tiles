@@ -1,4 +1,4 @@
-"""Static server: MIME types, CORS, single-range 206, traversal (plan §5.9)."""
+"""Static server: MIME types, CORS, single-range 206, traversal, no caching (plan §5.9)."""
 
 from __future__ import annotations
 
@@ -71,3 +71,21 @@ def test_no_traversal(base: str) -> None:
 def test_requires_tileset(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError):
         make_server(tmp_path, tmp_path, port=0)
+
+
+def test_never_cached_and_never_304(base: str) -> None:
+    status, h, body = get(base + "/tiles/tileset.json")
+    assert status == 200 and h["Cache-Control"] == "no-store"
+    assert h["Last-Modified"] is None
+    # A browser that cached a newer file from another product sends a later date.
+    for hdrs in (
+        {"If-Modified-Since": "Fri, 01 Jan 2100 00:00:00 GMT"},
+        {"If-None-Match": '"x"'},
+        {"If-Modified-Since": "Fri, 01 Jan 2100 00:00:00 GMT", "Range": "bytes=0-9"},
+    ):
+        status, h, body = get(base + "/tiles/layers/a.glb", **hdrs)
+        assert status in (200, 206), hdrs
+        assert body == bytes(range(len(body))) and len(body) in (100, 10)
+        assert h["Cache-Control"] == "no-store"
+    status, _, body = get(base + "/", **{"If-Modified-Since": "Fri, 01 Jan 2100 00:00:00 GMT"})
+    assert status == 200 and body == b"<html></html>"

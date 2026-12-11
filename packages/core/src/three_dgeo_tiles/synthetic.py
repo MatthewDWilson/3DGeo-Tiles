@@ -50,6 +50,31 @@ from three_dgeo_tiles.tiles.tileset import (
 
 ALGORITHM_VERSION = "synthetic-boxes-1"
 AOI_ID = "kaiapoi-poc"
+#: Default output root of the skeleton: never the real product root (``build/``).
+DEFAULT_OUTPUT = Path("build/skeleton")
+#: ``manifest.kind`` of a skeleton product.
+KIND = "synthetic-skeleton"
+
+
+class SkeletonError(RuntimeError):
+    pass
+
+
+def _guard_real_products(aoi_dir: Path) -> None:
+    """Refuse to write next to a real product (one whose manifest kind is not the
+    skeleton's): the skeleton would repoint its ``latest.json``."""
+    for manifest in sorted(aoi_dir.glob("*/manifest.json")):
+        try:
+            kind = json.loads(manifest.read_text(encoding="utf-8")).get("kind")
+        except (OSError, ValueError):
+            kind = None
+        if kind != KIND:
+            raise SkeletonError(
+                f"{aoi_dir} holds a real product ({manifest.parent.name}); the synthetic "
+                f"skeleton must go to its own output root (default {DEFAULT_OUTPUT})"
+            )
+
+
 N_BOXES = 20
 BASE_H = 5.0  # metres NZVD2016 (plan §7 M2)
 CLASSES = ("residential", "commercial", "industrial", "other")
@@ -204,6 +229,7 @@ def build_skeleton(aoi_path: Path, output_root: Path, grid: Grid | None = None) 
     aoi = load_aoi_nztm(aoi_path)
     aoi_sha = _sha256(aoi_path)
     fp = product_fingerprint(aoi_sha, grid)
+    _guard_real_products(output_root / AOI_ID)
     product = output_root / AOI_ID / fp[:16]
     layer_dir = product / "layers" / "buildings"
 
@@ -244,7 +270,7 @@ def build_skeleton(aoi_path: Path, output_root: Path, grid: Grid | None = None) 
     write_json(product / "attribution.json", ATTRIBUTION)
     (product / "ATTRIBUTION.md").write_text(_attribution_md(), encoding="utf-8")
     manifest = {
-        "kind": "synthetic-skeleton",
+        "kind": KIND,
         "aoi_id": AOI_ID,
         "aoi_sha256": aoi_sha,
         "product_fp": fp,

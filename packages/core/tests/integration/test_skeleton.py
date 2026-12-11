@@ -95,3 +95,18 @@ def test_validator_zero_errors(product: Path) -> None:
     report = run_validator(product / "tileset.json")
     assert report["numErrors"] == 0, json.dumps(report, indent=1)
     assert report["numWarnings"] == 0, json.dumps(report, indent=1)
+
+
+def test_refuses_to_touch_a_real_product(tmp_path: Path) -> None:
+    """The skeleton never writes next to a real product or repoints its latest.json."""
+    from three_dgeo_tiles.synthetic import SkeletonError
+
+    aoi_dir = tmp_path / "kaiapoi-poc"
+    (aoi_dir / "42ee3c4e94b4b7e2").mkdir(parents=True)
+    (aoi_dir / "42ee3c4e94b4b7e2" / "manifest.json").write_text('{"kind": "product"}')
+    latest = '{"product": "42ee3c4e94b4b7e2"}'
+    (aoi_dir / "latest.json").write_text(latest)
+    with pytest.raises(SkeletonError, match="real product"):
+        build_skeleton(AOI, tmp_path)
+    assert (aoi_dir / "latest.json").read_text() == latest
+    assert sorted(p.name for p in aoi_dir.iterdir()) == ["42ee3c4e94b4b7e2", "latest.json"]

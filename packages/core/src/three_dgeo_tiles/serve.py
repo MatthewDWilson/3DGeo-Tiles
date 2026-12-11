@@ -3,6 +3,10 @@
 - ``/`` serves the viewer (``viewer/``); ``/tiles/`` serves the product directory.
 - Explicit MIME types (``.glb`` -> ``model/gltf-binary``; Python <= 3.13 lacks it, C11).
 - ``Access-Control-Allow-Origin: *``.
+- Never cached: ``Cache-Control: no-store``, no ``Last-Modified``, and conditional
+  requests (``If-Modified-Since``, ``If-None-Match``) are ignored, so the server never
+  answers ``304``. A browser that cached another product served on the same port (an
+  older product can have older file times) would otherwise keep showing it.
 - Single-range ``Range: bytes=a-b`` requests get ``206 Partial Content`` (the stdlib
   handler ignores Range, verified on Python 3.12).
 
@@ -71,8 +75,13 @@ class _Handler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self) -> None:
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Accept-Ranges", "bytes")
-        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Cache-Control", "no-store")
         super().end_headers()
+
+    def send_header(self, keyword: str, value: str) -> None:
+        if keyword.lower() == "last-modified":
+            return  # nothing to revalidate against: every response is a full 200
+        super().send_header(keyword, value)
 
     def do_OPTIONS(self) -> None:
         self.send_response(204)
@@ -81,6 +90,10 @@ class _Handler(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
 
     def send_head(self) -> Any:
+        # The stdlib answers If-Modified-Since with 304; drop the conditionals so it
+        # never does (module docstring).
+        del self.headers["If-Modified-Since"]
+        del self.headers["If-None-Match"]
         rng = self.headers.get("Range")
         path = Path(self.translate_path(self.path))
         if not rng or not path.is_file():

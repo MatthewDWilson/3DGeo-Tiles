@@ -16,12 +16,16 @@ On the build machine, inside WSL:
 
 ```bash
 cd ~/src/3dgeo-tiles
-pixi run skeleton                          # M2: build the synthetic product into build/
-pixi run 3dgeo-tiles serve build/kaiapoi-poc --port 8080
+pixi run 3dgeo-tiles serve build/kaiapoi-poc --port 8080   # the latest full build
+pixi run skeleton                          # M2 synthetic product, into build/skeleton/
+pixi run 3dgeo-tiles serve build/skeleton/kaiapoi-poc --port 8081
 ```
 
-`serve` follows `build/kaiapoi-poc/latest.json` to the newest product (or pass a product
-directory). It serves the viewer at `/` and the product at `/tiles/`, and binds to
+`serve` follows `<aoi dir>/latest.json` to the newest product (or pass a product
+directory). The skeleton has its own output root and refuses to write next to a real
+product, so it never repoints a real build's `latest.json`. Responses are sent with
+`Cache-Control: no-store` and never as `304`, so switching products on one port shows
+the new one on a plain reload. It serves the viewer at `/` and the product at `/tiles/`, and binds to
 `127.0.0.1` only. Stop it with Ctrl-C.
 
 ### On the build machine itself (Windows browser)

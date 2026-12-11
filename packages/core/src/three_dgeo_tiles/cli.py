@@ -367,12 +367,22 @@ def serve(
 @app.command()
 def skeleton(
     aoi: Annotated[Path, typer.Option(help="AOI GeoJSON (CRS84 polygon).")] = Path("aoi.geojson"),
-    output: Annotated[Path, typer.Option(help="Output root.")] = Path("build"),
+    output: Annotated[
+        Path, typer.Option(help="Output root (never the real product root, build/).")
+    ] = Path("build/skeleton"),
 ) -> None:
-    """Build the M2 synthetic walking-skeleton product (20 boxes in the AOI)."""
-    from three_dgeo_tiles.synthetic import build_skeleton
+    """Build the M2 synthetic walking-skeleton product (20 boxes in the AOI).
 
-    _echo(str(build_skeleton(aoi, output)))
+    It refuses an output root whose AOI dir already holds a real product, so it can
+    never repoint that product's ``latest.json``.
+    """
+    from three_dgeo_tiles.synthetic import SkeletonError, build_skeleton
+
+    try:
+        _echo(_home(build_skeleton(aoi, output)))
+    except SkeletonError as exc:
+        _echo(str(exc), err=True)
+        raise typer.Exit(1) from exc
 
 
 @app.command()
