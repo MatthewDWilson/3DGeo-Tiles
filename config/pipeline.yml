@@ -47,7 +47,24 @@ transport:          # plan §6.7 roads; widths and colours come from the style p
   segment_m: 2.0          # boundary densification (step 4)
   steiner_m: 3.0          # interior Steiner grid (step 5)
   drape_offset_m: 0.15    # Z = bilinear DEM + offset (step 6)
-  skip_subtypes: [rail, water]
+  skip_subtypes: [water]
+  # Railway (ADR 0024): the ballast bed is a transport surface (style width and colour)
+  # on a grade-limited profile from the LiDAR ground; sleepers and two rails sit on it.
+  rail:
+    gauge_m: {standard_gauge: 1.435, narrow_gauge: 1.067, default: 1.435}
+    rail_width_m: 0.15
+    rail_height_m: 0.14    # rail top above the bed (over the sleepers)
+    sleeper:
+      spacing_m: 0.7
+      width_m: 0.25
+      height_m: 0.07       # sleeper top above the bed
+      length_m: {standard_gauge: 2.6, narrow_gauge: 2.1, default: 2.6}
+    profile:
+      station_m: 2.0
+      median_window: 11    # stations (22 m): removes isolated ground spikes
+      span_m: 120.0        # dips narrower than this (rivers, underpasses) are spanned
+      dip_m: 0.25          # ... where the ground is this far below the closed profile
+      max_grade: 0.01      # 1 %: a railway cannot change level quickly
   # Bridge decks (ADR 0020): profile from the LiDAR DSM along Overture level/is_bridge ranges.
   bridges:
     station_m: 2.0           # profile station spacing along the centreline

@@ -36,7 +36,7 @@ def _write(tmp_path: Path, doc: dict[str, Any]) -> Path:
 
 def test_default_profile_is_valid_generic_and_global() -> None:
     s = load_style()
-    assert s.ref == "default@1.4.0"
+    assert s.ref == "default@1.5.0"
     assert s.doc["scope"] == "global" and s.doc["provisional"] is False
     assert len(s.sha256) == 64
 

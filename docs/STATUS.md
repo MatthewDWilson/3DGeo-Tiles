@@ -140,6 +140,23 @@ After that, a plan for a European application. The human approved amending §5.4
 - **Tests:** `test-all` 258 passed (skeleton viewer 4 passed, 9 skipped); viewer on the full product 13 passed.
 - **Screenshots:** `docs/evidence/m10/water/before-after.jpg`, inspected: the channels follow the drains in the ortho, without gaps.
 
+### Item 5: railway (dev PR 22, ADR 0024; waits for the human's approval, §5.5 amendment)
+- **ID:** rail segments become `rail:overture:<GERS id>` (`feature_type = rail`) in the transport layer.
+- **Review on dev PR 22 (2026-12-11):** a railway cannot change level quickly, and sleepers were wanted. Both are done:
+  - **Rail profile:** built from max(LiDAR DEM, rendered terrain) along the line. Dips are spanned between the banks, spikes are removed with a running median, and the grade is capped at 1 % with an upper envelope.
+  - **Use of the profile:** the bed follows it on the ground and on decks, and rail decks no longer use the DSM. Every piece has a skirt.
+  - **Sleepers:** 0.25 m sleepers every 0.7 m; the rails sit above them.
+- **POC (before = first version, after = this revision, both on current main):**
+  - steepest bed grade over 5 m: 15.0 % → 1.4 %;
+  - cycle-path deck: 0.8 m below its approaches → level with them;
+  - river deck: straight between the banks;
+  - terrain clamp lifts the bed off the profile by at most 0.084 m;
+  - transport 18.92 → 20.57 MB (max GLB 1.86 MB); validator 0 errors; QA pass;
+  - all 29 transport GLBs byte-identical after a clean rebuild.
+- **Tests:** unit + integration 292 passed (after merging compression); viewer suite on the railway product 13 passed, screenshots inspected (bridges and town centre unchanged).
+- **Screenshots and long section:** `docs/evidence/m10/railway/before-after.jpg`, inspected.
+- **Canterbury profile:** 0.1.1 adds the default's rail keys, which are not measured.
+
 ### Item 6: Giro3D empty-node check (dev PR 23, ADR 0025)
 - **Method:** Giro3D 3.0.0 traverses with 3d-tiles-renderer 0.5.3. A headless sweep of 164 camera positions (4 headings, 100–420 m) at error targets 16 and 8 compared the collapsed buildings tree with a strict one (27 empty L2 nodes, error 4.0 like their L1 parent). A Giro3D browser load at the Kaiapoi Domain viewpoint matched (9 L3 tiles, 34,188 triangles each).
 - **Results:**

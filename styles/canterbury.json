@@ -1,6 +1,6 @@
 {
   "id": "canterbury",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "scope": [
     "NZ",
     "NZ-CAN"
@@ -165,6 +165,14 @@
       "steps": {
         "colour": "#9a958c",
         "roughness": 0.95
+      },
+      "standard_gauge": {
+        "colour": "#a39684",
+        "roughness": 0.95
+      },
+      "narrow_gauge": {
+        "colour": "#a39684",
+        "roughness": 0.95
       }
     },
     "default": {
@@ -190,11 +198,21 @@
       "path": 1.8,
       "pedestrian": 1.8,
       "steps": 1.5,
-      "track": 3
+      "track": 3,
+      "standard_gauge": 3.6,
+      "narrow_gauge": 3.2
     },
     "default_width_m": 4.0,
     "bridge_structure": {
       "colour": "#9c9a93",
+      "roughness": 0.9
+    },
+    "rail_track": {
+      "colour": "#4a4643",
+      "roughness": 0.6
+    },
+    "rail_sleeper": {
+      "colour": "#8b877f",
       "roughness": 0.9
     }
   },
@@ -332,7 +350,8 @@
     "not_observed": [
       "building.facade_palette: facades are not visible from above",
       "tree.archetype_weights: crown shape is not classified",
-      "road.width_by_class: widths stay the base profile's"
+      "road.width_by_class: widths stay the base profile's",
+      "road rail classes, rail_track and rail_sleeper: copied from default@1.5.0 (0.1.1), not measured"
     ],
     "confidence": "low",
     "limits": [

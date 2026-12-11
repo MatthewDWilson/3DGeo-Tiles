@@ -104,7 +104,9 @@
         "unpaved": {"$ref": "#/$defs/surface"},
         "width_by_class": {"type": "object", "additionalProperties": {"type": "number", "exclusiveMinimum": 0}},
         "default_width_m": {"type": "number", "exclusiveMinimum": 0},
-        "bridge_structure": {"$ref": "#/$defs/surface", "description": "Bridge deck skirt and underside (the deck top uses the road surface)."}
+        "bridge_structure": {"$ref": "#/$defs/surface", "description": "Bridge deck skirt and underside (the deck top uses the road surface)."},
+        "rail_track": {"$ref": "#/$defs/surface", "description": "The two rails of a railway (ADR 0024); the ballast bed uses surface_by_class."},
+        "rail_sleeper": {"$ref": "#/$defs/surface", "description": "Railway sleepers (ADR 0024)."}
       }
     },
     "tree": {

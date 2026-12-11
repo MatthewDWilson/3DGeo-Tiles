@@ -24,6 +24,11 @@
 - **Upstream:** terrain now depends on `features`.
 - **QA:** `lowered_max_m` and `lowered_tiles` per level.
 - ADR 0030.
+### M10.5: railway (2026-12-11)
+- **IDs:** rail segments are built as `rail:overture:<GERS id>` (§5.5 amendment, ADR 0024).
+- **Geometry:** a ballast bed through the road pipeline on a grade-limited rail profile from the LiDAR ground (dips such as the river and underpasses spanned, 1 % grade limit; rail decks follow it, not the DSM), with sleepers and two rails.
+- **Style:** `default@1.5.0` (rail classes, `road.rail_track`, `road.rail_sleeper`).
+- **Config:** `transport.rail`.
 
 ### M10.3b: facades by building class (2026-12-11)
 - **Patterns:** `textures.facade` gains `pattern`: punched (unchanged), glazed and cladding.

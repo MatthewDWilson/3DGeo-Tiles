@@ -90,7 +90,8 @@ FIELDS: dict[str, tuple[str, str, str]] = {
     "deck_profile_source": (
         "string",
         "road",
-        "dsm_median (profile measured on the LiDAR DSM) or fallback (no DSM: flat deck).",
+        "dsm_median (profile measured on the LiDAR DSM), fallback (no DSM: flat deck) or"
+        " rail_profile (a railway deck on its grade-limited rail profile, ADR 0024).",
     ),
     "deck_parts": (
         "string",

@@ -356,6 +356,7 @@ Use the tested spike `reference/spikes/make_glb_with_metadata.py` as the startin
 |---|---|---|
 | Building | `bldg:overture:<GERS id>`, or `bldg:linz:<building_outline_id>` | Stable across algorithm versions. The same ID is used at L1 and L3. |
 | Road/path segment | `road:overture:<GERS id>` | If a segment crosses cell boundaries, each piece repeats the same `feature_id`. The companion layer has one row per feature, with a `tile_ids` list. |
+| Rail segment | `rail:overture:<GERS id>` | Transport layer; same rules as roads. Added in M10 (ADR 0024). |
 | Water | `water:overture:<GERS id>` | |
 | Tree | `tree:<lidar source id>:<E rounded to 0.5 m>_<N rounded to 0.5 m>` | Deterministic given the lock and algorithm. Record `algorithm_version` in the companion layer. |
 | Canopy patch | `canopy:<lidar source id>:<cell id>:<n>` | `n` = index after sorting by centroid. |

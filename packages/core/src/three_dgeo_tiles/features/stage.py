@@ -84,7 +84,12 @@ def map_segment(rec: dict[str, Any], release: str) -> dict[str, Any]:
     fl = ov.flags(rec.get("road_flags"))
     level = ov.first_value(rec.get("level_rules"))
     return {
-        **_common(rec, "road", rec.get("subtype") or "road", release),
+        **_common(
+            rec,
+            "rail" if rec.get("subtype") == "rail" else "road",
+            rec.get("subtype") or "road",
+            release,
+        ),
         "subclass": rec.get("subclass"),
         "road_surface": ov.first_value(rec.get("road_surface")),
         "width_m": ov.first_value(rec.get("width_rules")),
@@ -116,7 +121,8 @@ CLASSES: dict[str, tuple[str, Callable[[dict[str, Any], str], dict[str, Any]]]] 
 
 class FeaturesStage:
     name = "features"
-    algorithm_version = "2"  # 2: transport ``linear_ranges`` (M10 bridges)
+    # 2: transport ``linear_ranges`` (M10 bridges); 3: ``rail:`` IDs (ADR 0024)
+    algorithm_version = "3"
     upstream: tuple[str, ...] = ()
     lock_roles: tuple[str, ...] = ("buildings", "transport", "water")
     config_key = "features"
