@@ -89,8 +89,23 @@ After that, a plan for a European application. The human approved amending §5.4
   - **Tests:** `test-all` 256 passed (skeleton viewer 4 passed, 9 skipped).
   - **Viewer tests on the full product:** 13 passed in 17 min 45 s, including the new `test_bridge_closeups`, whose screenshots I inspected.
 
-### Items 2 and 3: vegetation and building textures (dev PR 19, dev PR 20)
-Both wait for the human's approval (§5.4 amendment); their results are recorded on those branches.
+### Item 2: vegetation texture (dev PR 19, ADR 0021; approved by the human on 2026-12-11, §5.4 amendment)
+- **§5.4 amended** as approved on dev issue 16: JPEG base-colour textures on lit layers, multiplying COLOR_0, which stays the fallback.
+- **Writer:** per-material textures with REPEAT or CLAMP samplers.
+- **Foliage texture:**
+  - procedural and seamless: 256 px, about 10 KB, mean brightness 0.81;
+  - set by the style key `tree.foliage_texture` (`default@1.2.0`);
+  - metric, seamless UVs (seam vertices and per-segment poles), only when textured.
+- **POC, against a same-seed control:**
+  - **Geometry:** 1,322,103 triangles in both; vertices 744,369 → 1,187,585.
+  - **Size:** vegetation 36.0 → 61.4 MB (largest GLB 4.71 MB, within the 8 MB budget); product 207.6 → 232.9 MB.
+  - **Validator:** 0 errors.
+  - **Backward compatibility:** the untextured 1.1.0 style reproduces the previous vegetation byte for byte.
+  - **Determinism:** the textured layer rebuilds byte-identically.
+- **Screenshots:** `docs/evidence/m10/vegetation/before-after.jpg`, inspected. Two UV artefacts showed in close-ups inside a dense stand (pole squeeze, per-ring shear); both were fixed.
+
+### Item 3: building textures (dev PR 20)
+Waits for the human's approval (§5.4 amendment); its results are recorded on that branch.
 
 ### Item 4: water lines as narrow channels (dev PR 21, ADR 0023)
 - **What:** each water line is buffered to its class width (`water.channel_width_m`: stream 3 m, drain 2 m, ditch 1.5 m…), gives way to the polygons and to earlier channels, and is draped on the terrain + 0.05 m (`level_source = dem_drape`).

@@ -94,6 +94,17 @@
         "crown_palette": {"$ref": "#/$defs/weightedColours"},
         "trunk_colour": {"$ref": "#/$defs/hex"},
         "canopy_colour": {"$ref": "#/$defs/hex"},
+        "foliage_texture": {
+          "description": "Optional shared procedural foliage texture (§5.4 as amended, ADR 0021). It multiplies the crown colour; without it, trees are vertex-coloured only.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["seed", "repeat_m", "contrast"],
+          "properties": {
+            "seed": {"type": "integer", "minimum": 0},
+            "repeat_m": {"type": "number", "exclusiveMinimum": 0},
+            "contrast": {"$ref": "#/$defs/unit"}
+          }
+        },
         "roughness": {"$ref": "#/$defs/unit"}
       }
     },

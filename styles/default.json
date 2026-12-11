@@ -1,6 +1,6 @@
 {
   "id": "default",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "scope": "global",
   "provisional": false,
   "description": "Generic default profile (plan §5.10): neutral, plausible materials with no regional claims. Measured values (roof colours sampled from the orthophoto, heights from LiDAR) always take precedence; this profile fills only what is not observed.",
@@ -83,6 +83,7 @@
     ],
     "trunk_colour": "#5b4636",
     "canopy_colour": "#4f6f3d",
+    "foliage_texture": {"seed": 0, "repeat_m": 2.0, "contrast": 0.45},
     "roughness": 0.9
   },
   "water": {"colour": "#3d5f73", "alpha": 0.85, "roughness": 0.35}

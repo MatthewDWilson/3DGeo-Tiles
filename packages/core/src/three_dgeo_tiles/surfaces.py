@@ -279,6 +279,7 @@ class FeatureMesh:
     tris: IndexArray
     rgba: tuple[int, int, int, int]
     vertex_rgba: npt.NDArray[np.uint8] | None = None
+    uv: FloatArray | None = None  # TEXCOORD_0, for a textured material
 
 
 def _vertex_normals(p: FloatArray, tris: IndexArray) -> FloatArray:
@@ -314,7 +315,7 @@ def surface_glb(
     for it in items:
         by_fid.setdefault(str(it.row["feature_id"]), []).append(it)
     fids = sorted(by_fid)
-    pos, nrm, col, ids, idx = [], [], [], [], []
+    pos, nrm, col, ids, idx, uvs = [], [], [], [], [], []
     offset = 0
     for i, fid in enumerate(fids):
         for it in by_fid[fid]:
@@ -331,15 +332,20 @@ def surface_glb(
                 else np.tile(np.asarray(it.rgba, dtype=np.uint8), (len(enu), 1))
             )
             ids.append(np.full(len(enu), i, dtype=np.int64))
+            if it.uv is not None:
+                uvs.append(np.asarray(it.uv, dtype=np.float64))
             idx.append(it.tris + offset)
             offset += len(enu)
     enu_all = np.concatenate(pos)
+    if uvs and len(uvs) != len(pos):
+        raise ValueError(f"{label}: some pieces have texture coordinates and some do not")
     spec = PrimitiveSpec(
         positions=enu_to_gltf(enu_all),
         normals=enu_to_gltf(np.concatenate(nrm)),
         indices=np.concatenate(idx),
         feature_ids=np.concatenate(ids),
         colors=np.concatenate(col),
+        texcoords=np.concatenate(uvs) if uvs else None,
         material=material,
         label=label,
     )

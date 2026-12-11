@@ -138,9 +138,13 @@ def test_archetype_choice_by_height_band() -> None:
 
 @pytest.mark.parametrize("kind", arch.KINDS)
 @pytest.mark.parametrize("detail", arch.DETAILS)
-def test_archetypes_are_closed_and_outward(kind: str, detail: str) -> None:
-    m = arch.unit_archetype(kind, detail)
-    e = np.vstack([m.tris[:, [0, 1]], m.tris[:, [1, 2]], m.tris[:, [2, 0]]])
+@pytest.mark.parametrize("textured", [False, True])
+def test_archetypes_are_closed_and_outward(kind: str, detail: str, textured: bool) -> None:
+    m = arch.unit_archetype(kind, detail, textured)
+    # Seam vertices are repeated for texture coordinates: weld by position first.
+    _, weld = np.unique(np.round(m.xyz, 9), axis=0, return_inverse=True)
+    t = weld.ravel()[m.tris]
+    e = np.vstack([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]])
     directed = {tuple(x) for x in e.tolist()}
     assert len(directed) == len(e)  # no edge used twice in one direction
     assert all((b, a) in directed for a, b in e.tolist())  # closed
@@ -150,6 +154,14 @@ def test_archetypes_are_closed_and_outward(kind: str, detail: str) -> None:
     assert m.xyz[:, 2].min() == pytest.approx(0) and m.xyz[:, 2].max() == pytest.approx(1)
     assert set(np.unique(m.part)) == {arch.TRUNK, arch.CROWN}
     assert len(arch.unit_archetype(kind, "low").tris) < len(arch.unit_archetype(kind, "high").tris)
+    # Texturing changes vertices (seams, poles), never the shape or the triangle count.
+    if textured:
+        plain = arch.unit_archetype(kind, detail)
+        assert len(m.tris) == len(plain.tris) and plain.ang is None
+        assert np.allclose(
+            np.sort(np.unique(np.round(m.xyz, 9), axis=0), axis=0),
+            np.sort(np.unique(np.round(plain.xyz, 9), axis=0), axis=0),
+        )
 
 
 def test_place_scales_to_the_tree() -> None:
@@ -159,6 +171,28 @@ def test_place_scales_to_the_tree() -> None:
     assert np.hypot(crown[:, 0] - 100, crown[:, 1] - 200).max() == pytest.approx(3.0)
     trunk = m.xyz[m.part == arch.TRUNK]
     assert np.hypot(trunk[:, 0] - 100, trunk[:, 1] - 200).max() == pytest.approx(0.24)
+
+
+def test_tree_uvs_are_metric_and_seamless() -> None:
+    m = arch.place("round_broadleaf", "high", 100.0, 200.0, 5.0, 17.0, 3.0, repeat_m=2.0)
+    assert arch.place("round_broadleaf", "high", 100.0, 200.0, 5.0, 17.0, 3.0).uv is None
+    assert m.uv is not None and m.uv.shape == (len(m.xyz), 2)
+    assert m.uv[:, 1].min() == pytest.approx(0) and m.uv[:, 1].max() == pytest.approx(12.0)
+    crown = m.part == arch.CROWN
+    u = m.uv[crown, 0]
+    # Around the widest ring: 0 to its circumference in whole 2 m repeats (2*pi*3 -> 18).
+    assert u.min() == pytest.approx(0) and u.max() == pytest.approx(18.0)
+    # Every seam vertex sits on the same whole number of repeats (no shear between
+    # rings), and no triangle spans more than one segment of texture around the axis
+    # (poles have one vertex per segment).
+    unit = arch.unit_archetype("round_broadleaf", "high", True)
+    assert unit.ang is not None
+    seam = m.uv[(unit.ang == 1.0) & crown, 0]
+    assert np.allclose(seam, 18.0)
+    span = np.ptp(unit.ang[unit.tris], axis=1)
+    crown_tri = unit.part[unit.tris[:, 0]] == arch.CROWN
+    assert span[crown_tri].max() <= 1 / 10 + 1e-9  # 10 sides
+    assert span[~crown_tri].max() <= 1 / 5 + 1e-9  # trunk: 5 sides
 
 
 def test_canopy_mesh_is_rounded() -> None:

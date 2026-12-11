@@ -32,7 +32,7 @@ from shapely.geometry.base import BaseGeometry
 from three_dgeo_tiles.buildings.roofer import laz_bounds
 from three_dgeo_tiles.crs import vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
-from three_dgeo_tiles.gltf.writer import MaterialSpec
+from three_dgeo_tiles.gltf.writer import MaterialSpec, TextureSpec
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -53,6 +53,7 @@ from three_dgeo_tiles.surfaces import (
     surface_glb,
 )
 from three_dgeo_tiles.terrain.stage import anchor_for
+from three_dgeo_tiles.textures import foliage
 from three_dgeo_tiles.tiles.bounds import Box
 from three_dgeo_tiles.tiles.grid import Cell
 from three_dgeo_tiles.tiles.tileset import (
@@ -212,7 +213,7 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
 
 class VegetationStage:
     name = "vegetation"
-    algorithm_version = "2"  # 2: style profile (§5.10)
+    algorithm_version = "3"  # 2: style profile (§5.10); 3: foliage texture + UVs
     upstream: tuple[str, ...] = ("prepare", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "vegetation"
@@ -266,6 +267,17 @@ class VegetationStage:
         tree_style = style.section("tree")
         trunk_rgba = np.asarray(hex_rgba(tree_style["trunk_colour"]), dtype=np.uint8)
         canopy_rgba = hex_rgba(tree_style["canopy_colour"])
+        ft = tree_style.get("foliage_texture")
+        repeat_m = float(ft["repeat_m"]) if ft else arch.TEXTURE_M
+        foliage_tex = (
+            TextureSpec(foliage(int(ft["seed"]), contrast=float(ft["contrast"])), repeat=True)
+            if ft
+            else None
+        )
+
+        def uv_of(mesh: arch.Mesh) -> Any:
+            return None if foliage_tex is None or mesh.uv is None else mesh.uv / repeat_m
+
         by_l3: dict[Cell, list[FeatureMesh]] = {}
         companion: list[dict[str, Any]] = []
         tree_heights = []
@@ -279,8 +291,9 @@ class VegetationStage:
                 crown = hex_rgba(crown_hex)
                 detail = "high" if t["height"] >= arch.HIGH_DETAIL_MIN_M else "low"
                 mesh = arch.place(
-                    kind, detail, t["x"], t["y"], t["base"], t["top"], t["crown_radius"]
-                )
+                    kind, detail, t["x"], t["y"], t["base"], t["top"], t["crown_radius"],
+                    repeat_m if foliage_tex is not None else None,
+                )  # fmt: skip
                 colours = np.where(
                     (mesh.part == arch.TRUNK)[:, None],
                     trunk_rgba,
@@ -304,7 +317,9 @@ class VegetationStage:
                     "style_profile": style.ref,
                 }
                 by_l3.setdefault(cell, []).append(
-                    FeatureMesh(row, mesh.xyz, mesh.tris, crown, vertex_rgba=colours)
+                    FeatureMesh(
+                        row, mesh.xyz, mesh.tris, crown, vertex_rgba=colours, uv=uv_of(mesh)
+                    )
                 )
                 archetype_counts[kind] = archetype_counts.get(kind, 0) + 1
                 tree_heights.append(t["height"])
@@ -347,7 +362,7 @@ class VegetationStage:
             )
             for n, (geom, p) in enumerate(items):
                 fid = f"canopy:{lidar_src}:{grid.tile_id(cell)}:{n}"
-                mesh = arch.canopy_mesh(geom, p["base"], p["top"])
+                mesh = arch.canopy_mesh(geom, p["base"], p["top"], textured=foliage_tex is not None)
                 if not len(mesh.tris):
                     continue
                 row = {
@@ -365,7 +380,7 @@ class VegetationStage:
                     "style_profile": style.ref,
                 }
                 by_l3.setdefault(cell, []).append(
-                    FeatureMesh(row, mesh.xyz, mesh.tris, canopy_rgba)
+                    FeatureMesh(row, mesh.xyz, mesh.tris, canopy_rgba, uv=uv_of(mesh))
                 )
                 patch_area += geom.area
                 n_patches += 1
@@ -385,7 +400,9 @@ class VegetationStage:
 
         anchor = anchor_for(ctx)
         transformer = vertical_transformer()
-        material = MaterialSpec("vegetation", roughness=float(tree_style["roughness"]))
+        material = MaterialSpec(
+            "vegetation", roughness=float(tree_style["roughness"]), texture=foliage_tex
+        )
         contents: dict[Cell, TileContent] = {}
         sizes: dict[str, int] = {}
         for cell in sorted(by_l3):

@@ -327,6 +327,11 @@ Use the tested spike `reference/spikes/make_glb_with_metadata.py` as the startin
 
 - **Structure:** glTF 2.0 GLB, one buffer, one scene. One mesh per material group, one primitive per material. Positions are FLOAT VEC3 with accurate `min`/`max`. Indices are UNSIGNED_INT, or UNSIGNED_SHORT when there are fewer than 65,536 vertices.
 - **Normals:** NORMAL (FLOAT VEC3) for lit layers; flat-shaded buildings duplicate vertices per face. Terrain is unlit (`KHR_materials_unlit`) with TEXCOORD_0, and its texture is JPEG (quality 85, embedded via bufferView, `mimeType: image/jpeg`). Buildings, trees and roads use COLOR_0 (UNSIGNED_BYTE normalized VEC4, or FLOAT VEC3) with a shared PBR material per layer: `metallicFactor 0`, `roughnessFactor` from the style.
+- **Base-colour textures on lit layers (amended in M10, approved by the human on dev issue 16, ADR 0021):** buildings, roofs and trees may also carry TEXCOORD_0 and a `baseColorTexture`, which multiplies COLOR_0. COLOR_0 stays on every vertex as the fallback colour.
+  - **Format:** JPEG (quality 85), embedded via bufferView like the terrain texture.
+  - **Roofs:** a per-tile atlas cut from the ortho, with CLAMP_TO_EDGE wrap.
+  - **Walls and tree foliage:** shared procedural tiling textures with REPEAT wrap and metric texture coordinates. Features that carry them are `synthetic_appearance = 1`.
+  - **Still required:** validator 0 errors, determinism and the §5.8 budgets.
 - **Feature IDs:** a `_FEATURE_ID_0` vertex attribute. Use FLOAT SCALAR, or UNSIGNED_SHORT with **byteStride 4** / padding so each element is 4-byte aligned (the validator rejects tightly packed UINT16). Value = row index into the tile's property table. The primitive extension is `EXT_mesh_features.featureIds = [{featureCount, attribute: 0, propertyTable: 0, label: "<layer>"}]`.
 - **Metadata:** root `EXT_structural_metadata` with an embedded `schema` (id `3dgeo_tiles`, `version` = schema semver) and one `propertyTables` entry per primitive group.
   - **Allowed property types:** `STRING`, `SCALAR` FLOAT32/UINT32/UINT8 only. Booleans are UINT8 0/1. No enums or arrays in v1.

@@ -62,6 +62,7 @@ UINT16_FEATURE_LIMIT = 65535
 LINEAR = 9729
 LINEAR_MIPMAP_LINEAR = 9987
 CLAMP_TO_EDGE = 33071
+REPEAT = 10497
 
 
 class GlbError(ValueError):
@@ -69,7 +70,24 @@ class GlbError(ValueError):
 
 
 @dataclass(frozen=True)
+class TextureSpec:
+    """An embedded base-colour image (§5.4 as amended in M10, ADR 0021).
+
+    ``repeat`` tiles it (REPEAT wrap, for shared procedural textures addressed in
+    metres); otherwise it is clamped (per-tile images such as terrain or a roof atlas).
+    """
+
+    data: bytes
+    mime: str = "image/jpeg"
+    repeat: bool = False
+
+
+@dataclass(frozen=True)
 class MaterialSpec:
+    """A material. ``textured`` uses the GLB-wide ``texture`` argument (terrain);
+    ``texture`` carries the material's own image. On a lit layer the texture multiplies
+    COLOR_0, which stays the fallback colour."""
+
     name: str
     base_color: tuple[float, float, float, float] = (1.0, 1.0, 1.0, 1.0)
     metallic: float = 0.0
@@ -78,6 +96,7 @@ class MaterialSpec:
     textured: bool = False
     double_sided: bool = False
     alpha_blend: bool = False
+    texture: TextureSpec | None = None
 
 
 @dataclass
@@ -160,6 +179,9 @@ def build_glb(
         _check_primitive(p, count)
     if any(p.material.textured for p in primitives) and texture is None:
         raise GlbError("a textured material needs texture bytes")
+    for p in primitives:
+        if (p.material.textured or p.material.texture is not None) and p.texcoords is None:
+            raise GlbError(f"{p.label}: a textured material needs texcoords")
 
     buf = _BufferBuilder()
     accessors: list[Accessor] = []
@@ -171,7 +193,8 @@ def build_glb(
     # Materials: dedupe by spec, keep first-seen order (deterministic).
     material_index: dict[MaterialSpec, int] = {}
     materials: list[Material] = []
-    texture_index: int | None = None
+    texture_index: dict[TextureSpec, int] = {}
+    sampler_index: dict[bool, int] = {}
     images: list[Image] = []
     textures: list[Texture] = []
     samplers: list[Sampler] = []
@@ -186,22 +209,27 @@ def build_glb(
             metallicFactor=m.metallic,
             roughnessFactor=m.roughness,
         )
+        tex: TextureSpec | None = m.texture
         if m.textured:
-            if texture_index is None:
-                assert texture is not None
-                img_view = buf.add(texture)
-                images.append(Image(bufferView=img_view, mimeType=texture_mime))
-                samplers.append(
-                    Sampler(
-                        magFilter=LINEAR,
-                        minFilter=LINEAR_MIPMAP_LINEAR,
-                        wrapS=CLAMP_TO_EDGE,
-                        wrapT=CLAMP_TO_EDGE,
+            assert texture is not None
+            tex = TextureSpec(texture, texture_mime, repeat=False)
+        if tex is not None:
+            if tex not in texture_index:
+                if tex.repeat not in sampler_index:
+                    wrap = REPEAT if tex.repeat else CLAMP_TO_EDGE
+                    sampler_index[tex.repeat] = len(samplers)
+                    samplers.append(
+                        Sampler(
+                            magFilter=LINEAR,
+                            minFilter=LINEAR_MIPMAP_LINEAR,
+                            wrapS=wrap,
+                            wrapT=wrap,
+                        )
                     )
-                )
-                textures.append(Texture(sampler=0, source=0))
-                texture_index = 0
-            pbr.baseColorTexture = TextureInfo(index=texture_index)
+                images.append(Image(bufferView=buf.add(tex.data), mimeType=tex.mime))
+                textures.append(Texture(sampler=sampler_index[tex.repeat], source=len(images) - 1))
+                texture_index[tex] = len(textures) - 1
+            pbr.baseColorTexture = TextureInfo(index=texture_index[tex])
         mat = Material(
             name=m.name,
             pbrMetallicRoughness=pbr,

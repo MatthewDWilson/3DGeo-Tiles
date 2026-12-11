@@ -18,6 +18,13 @@
 - **QA:** `channels` and `channel_area_m2`.
 - ADR 0023.
 
+### M10.2: vegetation texture (2026-12-11)
+- **§5.4 amended:** base-colour textures on lit layers, over COLOR_0, which stays the fallback (approved on dev issue 16).
+- **Writer:** per-material `TextureSpec` with REPEAT or CLAMP samplers.
+- **Foliage:** a procedural foliage texture (`three_dgeo_tiles.textures`) and the style key `tree.foliage_texture` (`default@1.2.0`).
+- **UVs:** seamless metric UVs for trees and canopy patches. Untextured output is unchanged.
+- ADR 0021.
+
 ### M10.1: bridges (2026-12-11)
 - **Fix:** road segments with an Overture level or bridge *range* are no longer dropped whole. The features stage writes `linear_ranges`, and transport cuts segments into ground, deck and tunnel parts.
 - **Bridge decks:**

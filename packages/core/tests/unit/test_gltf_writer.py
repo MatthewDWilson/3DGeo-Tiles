@@ -21,7 +21,14 @@ from three_dgeo_tiles.gltf.metadata import (
     build_property_table,
     feature_schema,
 )
-from three_dgeo_tiles.gltf.writer import GlbError, MaterialSpec, PrimitiveSpec, build_glb, write_glb
+from three_dgeo_tiles.gltf.writer import (
+    GlbError,
+    MaterialSpec,
+    PrimitiveSpec,
+    TextureSpec,
+    build_glb,
+    write_glb,
+)
 from three_dgeo_tiles.validator import run_validator, validator_main
 
 ELEMENT_SIZE = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
@@ -218,3 +225,50 @@ def test_validator_zero_errors(tmp_path: Path) -> None:
     write_glb(p2, [textured_square()], table, texture=_jpeg())
     rep = run_validator(p2, content=True)
     assert rep["numErrors"] == 0, json.dumps(rep, indent=1)
+
+
+def lit_textured(tex: TextureSpec, name: str, fid: int = 0) -> PrimitiveSpec:
+    """A lit, vertex-coloured square whose texture multiplies COLOR_0 (§5.4, M10)."""
+    sq = textured_square()
+    return PrimitiveSpec(
+        positions=sq.positions,
+        indices=sq.indices,
+        feature_ids=np.full(4, fid, np.int64),
+        normals=np.tile([0.0, 1.0, 0.0], (4, 1)),
+        colors=np.tile(np.array([70, 120, 50, 255], np.uint8), (4, 1)),
+        texcoords=sq.texcoords * 5,  # repeats 5 times
+        material=MaterialSpec(name, roughness=0.8, texture=tex),
+        label=name,
+    )
+
+
+def test_lit_textures_shared_and_per_material(tmp_path: Path) -> None:
+    rows = [
+        {"feature_id": "tree:a", "feature_type": "tree"},
+        {"feature_id": "b", "feature_type": "b"},
+    ]
+    table = build_property_table(rows)
+    foliage = TextureSpec(_jpeg(), repeat=True)
+    atlas = TextureSpec(_jpeg()[:-2] + b"\xff\xd9", repeat=False)  # different bytes
+    prims = [lit_textured(foliage, "vegetation"), lit_textured(foliage, "vegetation2", 1),
+             lit_textured(atlas, "roof", 1)]  # fmt: skip
+    data = build_glb(prims, table)
+    doc, _ = parse_glb(data)
+    assert len(doc["images"]) == 2 and len(doc["textures"]) == 3 - 1
+    assert sorted(s["wrapS"] for s in doc["samplers"]) == [10497, 33071]
+    tex_of = [m["pbrMetallicRoughness"]["baseColorTexture"]["index"] for m in doc["materials"]]
+    assert tex_of == [0, 0, 1]
+    for m in doc["meshes"]:
+        attrs = m["primitives"][0]["attributes"]
+        assert {"COLOR_0", "TEXCOORD_0", "NORMAL"} <= set(attrs)
+    assert "KHR_materials_unlit" not in doc.get("extensionsUsed", [])
+    assert build_glb(prims, table) == data  # deterministic
+    no_uv = lit_textured(foliage, "x")
+    no_uv.texcoords = None
+    with pytest.raises(GlbError, match="texcoords"):
+        build_glb([no_uv], table)
+    if validator_main() is not None:
+        path = tmp_path / "lit.glb"
+        write_glb(path, [lit_textured(foliage, "vegetation")], table)
+        rep = run_validator(path, content=True)
+        assert rep["numErrors"] == 0, json.dumps(rep, indent=1)

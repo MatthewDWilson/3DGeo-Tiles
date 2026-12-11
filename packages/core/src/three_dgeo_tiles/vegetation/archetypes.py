@@ -28,27 +28,109 @@ DETAILS = ("low", "high")
 HIGH_DETAIL_MIN_M = 8.0
 #: Trunk radius relative to the crown radius, with an absolute floor (m).
 TRUNK_REL, TRUNK_MIN_M = 0.08, 0.12
+#: Default texture repeat (m). Texture coordinates are in metres; around a trunk or
+#: crown they are rounded to whole multiples of the repeat so the seam matches.
+TEXTURE_M = 2.0
 
 
 @dataclass(frozen=True)
 class Mesh:
+    """``ang``: per vertex, the angle around the axis as a fraction of a turn (lathe
+    surfaces, unit frame). ``uv``: texture coordinates in metres (placed meshes)."""
+
     xyz: FloatArray
     tris: IndexArray
     part: npt.NDArray[np.int8]  # per vertex: TRUNK or CROWN
+    ang: FloatArray | None = None
+    uv: FloatArray | None = None
 
 
 def _concat(meshes: list[Mesh]) -> Mesh:
     off = np.cumsum([0, *[len(m.xyz) for m in meshes[:-1]]])
+
+    def cat(name: str, width: int) -> FloatArray | None:
+        arrs = [getattr(m, name) for m in meshes]
+        if all(a is None for a in arrs):
+            return None
+        return np.concatenate(
+            [a if a is not None else np.zeros((len(m.xyz), width) if width > 1 else len(m.xyz))
+             for a, m in zip(arrs, meshes, strict=True)]
+        )  # fmt: skip
+
     return Mesh(
         np.vstack([m.xyz for m in meshes]),
         np.vstack([m.tris + o for m, o in zip(meshes, off, strict=True)]),
         np.concatenate([m.part for m in meshes]),
+        cat("ang", 1),
+        cat("uv", 2),
     )
 
 
-def _lathe(profile: list[tuple[float, float]], sides: int, part: int) -> Mesh:
+def _lathe_uv(profile: list[tuple[float, float]], sides: int, part: int) -> Mesh:
     """Surface of revolution of ``profile`` [(radius, z)] from bottom to top, closed
     with a point (radius 0) or a flat cap at each end; outward, counter-clockwise."""
+    # sides + 1 vertices per ring: the seam vertex is repeated so that texture
+    # coordinates can run from 0 to a whole number of repeats around the axis.
+    frac = np.arange(sides + 1) / sides
+    ang = frac * 2 * np.pi
+    rings: list[FloatArray] = []
+    fracs: list[FloatArray] = []
+    mid = (np.arange(sides) + 0.5) / sides
+    for r, z in profile:
+        if r == 0:
+            # A pole: one vertex per segment, at the segment's middle angle, so each
+            # fan triangle spans one segment of texture instead of all of it.
+            rings.append(np.tile([0.0, 0.0, z], (sides, 1)))
+            fracs.append(mid)
+        else:
+            rings.append(np.column_stack([r * np.cos(ang), r * np.sin(ang), np.full(sides + 1, z)]))
+            fracs.append(frac)
+    xyz = [np.zeros((0, 3))]
+    angs = [np.zeros(0)]
+    tris = []
+    base = 0
+    starts = []
+    for ring, fr in zip(rings, fracs, strict=True):
+        starts.append(base)
+        xyz.append(ring)
+        angs.append(fr)
+        base += len(ring)
+    for a, b in zip(range(len(rings) - 1), range(1, len(rings)), strict=True):
+        ra, rb, sa, sb = rings[a], rings[b], starts[a], starts[b]
+        for i in range(sides):
+            j = i + 1
+            if len(ra) == sides:  # pole at the bottom
+                tris.append([sa + i, sb + j, sb + i])
+            elif len(rb) == sides:  # pole at the top
+                tris.append([sa + i, sa + j, sb + i])
+            else:
+                tris += [[sa + i, sa + j, sb + j], [sa + i, sb + j, sb + i]]
+    # Flat caps where an end ring is not a point.
+    for end, flip in ((0, True), (len(rings) - 1, False)):
+        ring = rings[end]
+        if len(ring) == sides:  # a pole: no cap
+            continue
+        c = base
+        xyz.append(np.tile([0.0, 0.0, ring[0, 2]], (sides, 1)))
+        angs.append(mid)
+        base += sides
+        s0 = starts[end]
+        for i in range(sides):
+            j = i + 1
+            tris.append([c + i, s0 + j, s0 + i] if flip else [c + i, s0 + i, s0 + j])
+    v = np.vstack(xyz)
+    return Mesh(
+        v,
+        np.asarray(tris, dtype=np.int64),
+        np.full(len(v), part, dtype=np.int8),
+        ang=np.concatenate(angs),
+    )
+
+
+def _lathe_plain(profile: list[tuple[float, float]], sides: int, part: int) -> Mesh:
+    """Surface of revolution of ``profile`` [(radius, z)] from bottom to top, closed
+    with a point (radius 0) or a flat cap at each end; outward, counter-clockwise.
+    No texture coordinates: the R4 topology, kept so untextured output is unchanged."""
     ang = np.arange(sides) * 2 * np.pi / sides
     rings: list[FloatArray] = []
     for r, z in profile:
@@ -104,11 +186,15 @@ def _ellipsoid(
 
 
 @cache
-def unit_archetype(kind: str, detail: str) -> Mesh:
+def unit_archetype(kind: str, detail: str, textured: bool = False) -> Mesh:
     """The archetype ``kind`` at ``detail`` in the unit frame (crown radius 1, top 1).
 
     The trunk has radius 1 here and is scaled separately by :func:`place`.
+    ``textured`` adds a seam vertex per ring and one pole vertex per segment, so that
+    texture coordinates can wrap without squeezing (ADR 0021); otherwise the mesh is
+    exactly the untextured one.
     """
+    _lathe = _lathe_uv if textured else _lathe_plain
     hi = detail == "high"
     sides = 10 if hi else 6
     if kind == "round_broadleaf":
@@ -131,10 +217,18 @@ def unit_archetype(kind: str, detail: str) -> Mesh:
 
 
 def place(
-    kind: str, detail: str, x: float, y: float, base_z: float, top_z: float, crown_r: float
+    kind: str,
+    detail: str,
+    x: float,
+    y: float,
+    base_z: float,
+    top_z: float,
+    crown_r: float,
+    repeat_m: float | None = None,
 ) -> Mesh:
-    """``kind`` scaled to a tree: trunk base at (x, y, base_z), top at ``top_z``."""
-    m = unit_archetype(kind, detail)
+    """``kind`` scaled to a tree: trunk base at (x, y, base_z), top at ``top_z``. With
+    ``repeat_m``, the mesh is the textured one and carries metric ``uv``."""
+    m = unit_archetype(kind, detail, repeat_m is not None)
     h = max(top_z - base_z, 0.5)
     trunk_r = max(TRUNK_REL * crown_r, TRUNK_MIN_M)
     if kind == "columnar":
@@ -143,12 +237,29 @@ def place(
     xyz = np.column_stack(
         [x + m.xyz[:, 0] * scale_h, y + m.xyz[:, 1] * scale_h, base_z + m.xyz[:, 2] * h]
     )
-    return Mesh(xyz, m.tris.copy(), m.part.copy())
+    if repeat_m is None:
+        return Mesh(xyz, m.tris.copy(), m.part.copy())
+    assert m.ang is not None
+    # Around the axis: the widest circumference in metres, rounded to whole repeats of
+    # ``repeat_m`` so the seam matches. One count for every ring: different counts per
+    # ring shear the texture between rings. Up the axis: metres above the base.
+    circ = np.maximum(np.round(2 * np.pi * scale_h / repeat_m), 1.0) * repeat_m
+    uv = np.column_stack([m.ang * circ, m.xyz[:, 2] * h])
+    return Mesh(xyz, m.tris.copy(), m.part.copy(), uv=uv)
 
 
-def canopy_mesh(polygon: BaseGeometry, base_z: float, top_z: float, edge_m: float = 1.5) -> Mesh:
+def canopy_mesh(
+    polygon: BaseGeometry,
+    base_z: float,
+    top_z: float,
+    edge_m: float = 1.5,
+    textured: bool = False,
+) -> Mesh:
     """A canopy patch: walls up to 85% of the height, then a cap that rises to
-    ``top_z`` within ``edge_m`` of the edge, so the silhouette is rounded."""
+    ``top_z`` within ``edge_m`` of the edge, so the silhouette is rounded.
+
+    ``textured`` adds metric ``uv`` (cap: plan x, y; walls: arc length, height) and
+    keeps each wall's closing vertex so the arc length does not wrap to 0."""
     polys: list[shapely.Polygon] = []
     for p in polygons_of(polygon):
         simple = shapely.make_valid(shapely.Polygon(p.exterior).simplify(0.25))
@@ -167,20 +278,38 @@ def canopy_mesh(polygon: BaseGeometry, base_z: float, top_z: float, edge_m: floa
                 np.column_stack([surf.xy, cap_z]),
                 surf.tris,
                 np.full(len(surf.xy), CROWN, dtype=np.int8),
+                uv=surf.xy.copy() if textured else None,
             )
         )
         ring = shapely.segmentize(poly.exterior, 1.0)
         if not ring.is_ccw:
             ring = ring.reverse()
-        pts = np.asarray(ring.coords)[:-1, :2]
+        if not textured:
+            pts = np.asarray(ring.coords)[:-1, :2]
+            k = len(pts)
+            v = np.vstack(
+                [np.column_stack([pts, np.full(k, base_z)]), np.column_stack([pts, np.full(k, z1)])]
+            )
+            i = np.arange(k)
+            j = (i + 1) % k
+            t = np.vstack([np.column_stack([i, j, j + k]), np.column_stack([i, j + k, i + k])])
+            meshes.append(Mesh(v, t.astype(np.int64), np.full(len(v), CROWN, dtype=np.int8)))
+            continue
+        # The closing vertex is kept (k + 1 per row) so the wall texture runs along
+        # the arc length without wrapping back to 0 across the last quad.
+        pts = np.asarray(ring.coords)[:, :2]
         k = len(pts)
+        arc = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
         v = np.vstack(
             [np.column_stack([pts, np.full(k, base_z)]), np.column_stack([pts, np.full(k, z1)])]
         )
-        i = np.arange(k)
-        j = (i + 1) % k
+        uv = np.vstack(
+            [np.column_stack([arc, np.zeros(k)]), np.column_stack([arc, np.full(k, z1 - base_z)])]
+        )
+        i = np.arange(k - 1)
+        j = i + 1
         t = np.vstack([np.column_stack([i, j, j + k]), np.column_stack([i, j + k, i + k])])
-        meshes.append(Mesh(v, t.astype(np.int64), np.full(len(v), CROWN, dtype=np.int8)))
+        meshes.append(Mesh(v, t.astype(np.int64), np.full(len(v), CROWN, dtype=np.int8), uv=uv))
     if not meshes:
         return Mesh(np.zeros((0, 3)), np.zeros((0, 3), dtype=np.int64), np.zeros(0, dtype=np.int8))
     return _concat(meshes)
