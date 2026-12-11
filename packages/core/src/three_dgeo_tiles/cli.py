@@ -224,6 +224,95 @@ def build(
     _echo(f"published {_home(product)} (QA {report['status']}); latest.json updated")
 
 
+@app.command("style-calibrate")
+def style_calibrate(
+    aoi: AoiOpt = DEFAULT_AOI,
+    lock: Annotated[Path | None, typer.Option("--lock", help="Source lock.")] = None,
+    config: Annotated[Path | None, typer.Option("--config", help="Pipeline config.")] = None,
+    base: Annotated[
+        Path | None, typer.Option("--base", help="Base profile (default styles/default.json).")
+    ] = None,
+    profile_id: Annotated[str, typer.Option("--id", help="New profile ID.")] = "canterbury",
+    version: Annotated[str, typer.Option("--version", help="New profile version.")] = "0.1.0",
+    scope: Annotated[
+        str, typer.Option("--scope", help="Comma-separated ISO 3166 codes (advisory).")
+    ] = "NZ,NZ-CAN",
+    description: Annotated[str, typer.Option("--description")] = (
+        "Provisional Canterbury profile: colours measured from open LINZ imagery and LiDAR "
+        "over the Kaiapoi AOI (ADR 0027). Facades and tree forms are the default's."
+    ),
+    out: Annotated[Path, typer.Option("--out", help="Profile JSON to write.")] = Path(
+        "styles/canterbury.json"
+    ),
+    report: Annotated[
+        Path | None, typer.Option("--report", help="Scoring report JSON (held-out ΔE).")
+    ] = None,
+    sheet: Annotated[
+        Path | None, typer.Option("--sheet", help="Evidence contact sheet (JPEG).")
+    ] = None,
+    per_stratum: Annotated[int, typer.Option(help="Features sampled per stratum.")] = 600,
+) -> None:
+    """Calibrate a regional style profile from the built inputs of an AOI (design §10.3).
+
+    Runs the pipeline up to vegetation (reusing up-to-date stages), measures colours
+    from the orthophoto, and writes a provisional profile with an evidence block."""
+    import json
+
+    import geopandas as gpd
+
+    from three_dgeo_tiles.pipeline.build import build_context, default_pipeline
+    from three_dgeo_tiles.style import load_style
+    from three_dgeo_tiles.stylecal import Rasters, calibrate, collect, lock_sources
+    from three_dgeo_tiles.stylecal.sheet import contact_sheet
+
+    ctx = build_context(aoi, lock, config, style_path=base)
+    base_style = load_style(base)
+    res = default_pipeline().run(ctx, until="vegetation")
+    prep, feat, veg = res["prepare"].dir, res["features"].dir, res["vegetation"].dir
+    rasters = Rasters.open(prep / "ortho.tif", prep / "dsm_1m.tif", prep / "dem_1m.tif")
+    try:
+        road = base_style.section("road")
+        samples = collect(
+            rasters,
+            buildings=gpd.read_parquet(feat / "buildings.parquet"),
+            roads=gpd.read_parquet(feat / "transport.parquet"),
+            road_widths=road["width_by_class"],
+            default_width=float(road["default_width_m"]),
+            trees=gpd.read_parquet(veg / "_companion.parquet"),
+            water=gpd.read_parquet(feat / "water.parquet"),
+            per_stratum=per_stratum,
+        )
+        lock_doc = json.loads(ctx.lock.model_dump_json())
+        roles = ("imagery", "dsm", "dem", "buildings", "transport", "water")
+        doc, rep = calibrate(
+            base_style.doc,
+            samples,
+            profile_id=profile_id,
+            version=version,
+            scope=[c.strip() for c in scope.split(",") if c.strip()],
+            description=description,
+            sources=lock_sources(lock_doc, roles),
+        )
+        if sheet is not None:
+            palettes = {
+                "roof": [p["colour"] for p in doc["building"]["roof_fallback_palette"]],
+                "tree": [p["colour"] for p in doc["tree"]["crown_palette"]],
+                "road": sorted({v["colour"] for v in doc["road"]["surface_by_class"].values()}),
+                "water": [doc["water"]["colour"]],
+            }
+            n = contact_sheet(rasters, samples, palettes, sheet)
+            _echo(f"{_home(sheet)}: {n} held-out crops")
+    finally:
+        rasters.close()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    load_style(out)  # the written profile must validate
+    if report is not None:
+        report.parent.mkdir(parents=True, exist_ok=True)
+        report.write_text(json.dumps(rep, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    _echo(f"{_home(out)}: {len(samples.items)} features measured")
+
+
 def _home(p: Path) -> str:
     """A path with $HOME written as ``~``, safe to paste."""
     s = str(p)

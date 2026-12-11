@@ -1,0 +1,345 @@
+{
+  "id": "canterbury",
+  "version": "0.1.0",
+  "scope": [
+    "NZ",
+    "NZ-CAN"
+  ],
+  "provisional": true,
+  "description": "Provisional Canterbury profile: colours measured from open LINZ imagery and LiDAR over the Kaiapoi AOI (ADR 0027). Facades and tree forms are the default's.",
+  "global_seed": 0,
+  "building": {
+    "facade_palette": {
+      "residential": [
+        {
+          "colour": "#e4ded2",
+          "weight": 0.3
+        },
+        {
+          "colour": "#d8d2c4",
+          "weight": 0.25
+        },
+        {
+          "colour": "#c9c3b6",
+          "weight": 0.2
+        },
+        {
+          "colour": "#b9b2a6",
+          "weight": 0.15
+        },
+        {
+          "colour": "#a89f92",
+          "weight": 0.1
+        }
+      ],
+      "commercial": [
+        {
+          "colour": "#cfcdc8",
+          "weight": 0.4
+        },
+        {
+          "colour": "#b8b6b1",
+          "weight": 0.35
+        },
+        {
+          "colour": "#a3a19c",
+          "weight": 0.25
+        }
+      ],
+      "industrial": [
+        {
+          "colour": "#b4b8bb",
+          "weight": 0.5
+        },
+        {
+          "colour": "#9da2a6",
+          "weight": 0.3
+        },
+        {
+          "colour": "#c2bfb7",
+          "weight": 0.2
+        }
+      ],
+      "other": [
+        {
+          "colour": "#ded6c6",
+          "weight": 0.35
+        },
+        {
+          "colour": "#cfc8ba",
+          "weight": 0.3
+        },
+        {
+          "colour": "#bdb7ab",
+          "weight": 0.2
+        },
+        {
+          "colour": "#aaa49a",
+          "weight": 0.15
+        }
+      ]
+    },
+    "roof_fallback_palette": [
+      {
+        "colour": "#e8e9e9",
+        "weight": 0.31
+      },
+      {
+        "colour": "#9a9d9d",
+        "weight": 0.3
+      },
+      {
+        "colour": "#bfbfbf",
+        "weight": 0.19
+      },
+      {
+        "colour": "#777b7d",
+        "weight": 0.11
+      },
+      {
+        "colour": "#c2a498",
+        "weight": 0.08
+      }
+    ],
+    "roof_roughness": 0.8,
+    "facade_roughness": 0.9
+  },
+  "road": {
+    "surface_by_class": {
+      "motorway": {
+        "colour": "#a2a4a2",
+        "roughness": 0.95
+      },
+      "trunk": {
+        "colour": "#4f5052",
+        "roughness": 0.95
+      },
+      "primary": {
+        "colour": "#b1b0af",
+        "roughness": 0.95
+      },
+      "secondary": {
+        "colour": "#afafad",
+        "roughness": 0.95
+      },
+      "tertiary": {
+        "colour": "#a6a8a6",
+        "roughness": 0.95
+      },
+      "residential": {
+        "colour": "#a4a4a2",
+        "roughness": 0.95
+      },
+      "living_street": {
+        "colour": "#aeadaa",
+        "roughness": 0.95
+      },
+      "unclassified": {
+        "colour": "#acadaa",
+        "roughness": 0.95
+      },
+      "service": {
+        "colour": "#afaeab",
+        "roughness": 0.95
+      },
+      "track": {
+        "colour": "#8a7b62",
+        "roughness": 0.95
+      },
+      "cycleway": {
+        "colour": "#b2b1ac",
+        "roughness": 0.95
+      },
+      "pedestrian": {
+        "colour": "#9a958c",
+        "roughness": 0.95
+      },
+      "footway": {
+        "colour": "#b7b4b0",
+        "roughness": 0.95
+      },
+      "path": {
+        "colour": "#c1c1ba",
+        "roughness": 0.95
+      },
+      "steps": {
+        "colour": "#9a958c",
+        "roughness": 0.95
+      }
+    },
+    "default": {
+      "colour": "#5e5f61",
+      "roughness": 0.95
+    },
+    "unpaved": {
+      "colour": "#8a7b62",
+      "roughness": 0.95
+    },
+    "width_by_class": {
+      "motorway": 14,
+      "trunk": 12,
+      "primary": 12,
+      "secondary": 10,
+      "tertiary": 8,
+      "residential": 7,
+      "living_street": 6,
+      "unclassified": 6,
+      "service": 4,
+      "cycleway": 2,
+      "footway": 1.8,
+      "path": 1.8,
+      "pedestrian": 1.8,
+      "steps": 1.5,
+      "track": 3
+    },
+    "default_width_m": 4.0,
+    "bridge_structure": {
+      "colour": "#9c9a93",
+      "roughness": 0.9
+    }
+  },
+  "tree": {
+    "archetype_weights": {
+      "6": {
+        "round_broadleaf": 0.7,
+        "columnar": 0.2,
+        "conifer": 0.1
+      },
+      "15": {
+        "round_broadleaf": 0.6,
+        "conifer": 0.25,
+        "columnar": 0.15
+      },
+      "inf": {
+        "round_broadleaf": 0.5,
+        "conifer": 0.4,
+        "columnar": 0.1
+      }
+    },
+    "crown_palette": [
+      {
+        "colour": "#626c5b",
+        "weight": 0.3
+      },
+      {
+        "colour": "#757d66",
+        "weight": 0.25
+      },
+      {
+        "colour": "#4e584f",
+        "weight": 0.19
+      },
+      {
+        "colour": "#333f3f",
+        "weight": 0.12
+      },
+      {
+        "colour": "#93977d",
+        "weight": 0.11
+      },
+      {
+        "colour": "#cac4b8",
+        "weight": 0.03
+      }
+    ],
+    "trunk_colour": "#5b4636",
+    "canopy_colour": "#4f6f3d",
+    "roughness": 0.9
+  },
+  "water": {
+    "colour": "#41494c",
+    "alpha": 0.85,
+    "roughness": 0.35
+  },
+  "evidence": {
+    "method": "Sunlit median orthophoto colour per feature (brighter 75% of pixels; tree crowns keep only excess-green > 0 pixels, roads drop excess-green > 20 verge pixels, water skips dry basins and pools), stratified sample thinned by feature-ID hash, 50/50 calibration/held-out split by feature-ID hash; palettes by deterministic k-means in CIELAB (three_dgeo_tiles.stylecal, ADR 0027).",
+    "sources": [
+      {
+        "source_id": "linz.elevation.dem_1m",
+        "role": "dem",
+        "licence": "CC-BY-4.0",
+        "attribution": "Canterbury LiDAR 1m DEM (2020-2025), Environment Canterbury (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+      },
+      {
+        "source_id": "linz.elevation.dsm_1m",
+        "role": "dsm",
+        "licence": "CC-BY-4.0",
+        "attribution": "Canterbury LiDAR 1m DSM (2020-2025), Environment Canterbury (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+      },
+      {
+        "source_id": "linz.imagery.waimakariri_2025_0.04m",
+        "role": "imagery",
+        "licence": "CC-BY-4.0",
+        "attribution": "Waimakariri 0.04m Urban Aerial Photos (2025), Waimakariri District Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+      },
+      {
+        "source_id": "overture.buildings",
+        "role": "buildings",
+        "licence": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors, Overture Maps Foundation (ODbL). Esri Community Maps contributors (CC BY 4.0) for Esri-sourced records."
+      },
+      {
+        "source_id": "overture.transportation",
+        "role": "transport",
+        "licence": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors, Overture Maps Foundation (ODbL); plus the per-record sources[] attributions"
+      },
+      {
+        "source_id": "overture.water",
+        "role": "water",
+        "licence": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors, Overture Maps Foundation (ODbL)"
+      }
+    ],
+    "sample_counts": {
+      "road": {
+        "cycleway": 103,
+        "footway": 365,
+        "living_street": 32,
+        "motorway": 28,
+        "path": 26,
+        "primary": 11,
+        "residential": 202,
+        "secondary": 64,
+        "service": 211,
+        "steps": 4,
+        "tertiary": 23,
+        "track": 13,
+        "unclassified": 60,
+        "unknown": 7
+      },
+      "roof": {
+        "250-1000": 600,
+        "60-250": 600,
+        "ge1000": 26,
+        "lt60": 598
+      },
+      "tree": {
+        "6-15": 588,
+        "ge15": 598,
+        "lt6": 574
+      },
+      "water": {
+        "river": 5
+      }
+    },
+    "measured": [
+      "building.roof_fallback_palette",
+      "road.surface_by_class (classes with enough samples; see calibration report)",
+      "tree.crown_palette",
+      "water.colour"
+    ],
+    "not_observed": [
+      "building.facade_palette: facades are not visible from above",
+      "tree.archetype_weights: crown shape is not classified",
+      "road.width_by_class: widths stay the base profile's"
+    ],
+    "confidence": "low",
+    "limits": [
+      "Top-down colour is not a material: roofs and roads are colour distributions only.",
+      "The orthophoto is not true-ortho: roof samples near eaves can include walls or ground.",
+      "One survey date and one AOI (Kaiapoi); not evidence for all of Canterbury.",
+      "Provisional until the human-led sampling protocol (design §10.3, plan M13)."
+    ]
+  }
+}

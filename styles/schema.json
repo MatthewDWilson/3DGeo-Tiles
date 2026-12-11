@@ -106,6 +106,37 @@
         "alpha": {"$ref": "#/$defs/unit"},
         "roughness": {"$ref": "#/$defs/unit"}
       }
+    },
+    "evidence": {
+      "description": "Self-description of a calibrated profile (design §10.2, ADR 0027): method, sources, sample counts, what was and was not observed, confidence and limits. Advisory: the generators never read it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "sources", "sample_counts", "measured", "not_observed", "confidence", "limits"],
+      "properties": {
+        "method": {"type": "string"},
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source_id", "licence", "attribution"],
+            "properties": {
+              "source_id": {"type": "string"},
+              "role": {"type": "string"},
+              "licence": {"type": "string"},
+              "attribution": {"type": "string"}
+            }
+          }
+        },
+        "sample_counts": {
+          "type": "object",
+          "additionalProperties": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}
+        },
+        "measured": {"type": "array", "items": {"type": "string"}},
+        "not_observed": {"type": "array", "items": {"type": "string"}},
+        "confidence": {"enum": ["low", "medium", "high"]},
+        "limits": {"type": "array", "items": {"type": "string"}}
+      }
     }
   }
 }

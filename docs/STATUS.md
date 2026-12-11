@@ -109,6 +109,25 @@ Both wait for the human's approval (§5.4 amendment); their results are recorded
 - **Decision:** keep the collapse; it works in both viewers.
 - **Notes for a future Giro3D viewer:** pass an absolute tileset URL; buildings disappear beyond about 3 km by design (root error 60).
 
+### Item 8: Canterbury style profile with an evidence sample (ADR 0027)
+- **What:**
+  - a new command, `3dgeo-tiles style-calibrate`, and the module `three_dgeo_tiles.stylecal`;
+  - an optional `evidence` block in the style schema;
+  - `styles/canterbury.json` 0.1.0, which is **provisional** and not the default.
+- **Sample:** 4,738 features measured from the ortho: 1,824 roofs, 1,149 roads, 1,760 trees, 5 rivers. The sample is stratified, with a 50/50 calibration/held-out split by feature-ID hash.
+- **Held-out ΔE (median), default → Canterbury:**
+  - roof fallback palette 22.7 → 5.5; crowns 20.1 → 4.2;
+  - residential roads 27.3 → 2.9; footways 13.7 → 5.3;
+  - water (all 5) 15.5 → 2.8.
+- **Reproducibility:** a rerun is byte-identical.
+- **Renders:** `docs/evidence/m10/style/before-after.jpg`, inspected.
+  - Roads are lighter, water is darker.
+  - Trees read greyer: CesiumJS scales lit colours by about 0.6–0.75 and adds a blue cast.
+  - Render-space ΔE against the ortho is still lower with Canterbury (trees 18.8 vs 20.7, roads 24.1 vs 35.3).
+  - Whether the tree look is wanted is a question for the human.
+- **Builds:** both profiles pass QA with validator 0 errors, at 207.7 MB.
+- **Contact sheet:** `docs/evidence/m10/style/sample-sheet.jpg`.
+
 ## M9 results (2026-12-10)
 - **Product:** `2dc5db84fc596a27`, the same from two clean data dirs and from the main data dir. Report: `docs/POC-REPORT.md`; decisions: ADR 0019; QA: `docs/evidence/m9/qa-report.md`.
 - **Style profile:**

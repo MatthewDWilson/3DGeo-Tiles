@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### M10.8: provisional Canterbury style profile (2026-12-11)
+- **Command:** `3dgeo-tiles style-calibrate` (`three_dgeo_tiles.stylecal`). It measures roof, road, crown and water colours from the ortho, with a held-out split, and writes a contact sheet.
+- **Schema:** the style schema gains an optional `evidence` block.
+- **Profile:** `styles/canterbury.json` 0.1.0, provisional.
+- ADR 0027.
+
 ### M10.6: Giro3D empty-node check (2026-12-11)
 - Giro3D (3d-tiles-renderer) renders the strict building tree correctly; the collapse is kept (ADR 0025).
 - Reproduction scripts are in `tools/spikes/giro3d-empty-nodes/`.
