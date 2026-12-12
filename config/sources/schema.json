@@ -68,6 +68,11 @@
           "title": "Overrides",
           "type": "object"
         },
+        "region": {
+          "default": "nz",
+          "title": "Region",
+          "type": "string"
+        },
         "sources": {
           "items": {
             "type": "string"

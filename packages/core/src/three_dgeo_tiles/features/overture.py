@@ -15,17 +15,14 @@ from typing import Any
 import duckdb
 import numpy as np
 import shapely
-from pyproj import Transformer
 from shapely.geometry.base import BaseGeometry
 
-from three_dgeo_tiles.crs import CRS84, NZTM
-
-_TO_NZTM = Transformer.from_crs(CRS84, NZTM, always_xy=True)
+from three_dgeo_tiles.crs import CRS84, to_projected
 
 
 def to_nztm(geom: BaseGeometry) -> BaseGeometry:
     return shapely.transform(
-        geom, lambda xy: np.column_stack(_TO_NZTM.transform(xy[:, 0], xy[:, 1]))
+        geom, lambda xy: np.column_stack(to_projected(CRS84).transform(xy[:, 0], xy[:, 1]))
     )
 
 

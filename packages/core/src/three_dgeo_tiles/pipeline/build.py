@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from three_dgeo_tiles import crs
 from three_dgeo_tiles.aoi import load_aoi
 from three_dgeo_tiles.barriers.stage import BarriersStage
 from three_dgeo_tiles.buildings.stage import BuildingsStage
-from three_dgeo_tiles.config import data_dir
+from three_dgeo_tiles.config import data_dir, repo_root
 from three_dgeo_tiles.features.stage import FeaturesStage
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -42,6 +43,12 @@ def default_pipeline() -> Pipeline:
     )
 
 
+def _repo_path(rel: str) -> Path | None:
+    """``rel`` under the repository root, or ``None`` outside a checkout (Grid default)."""
+    root = repo_root()
+    return root / rel if root is not None else None
+
+
 def build_context(
     aoi_path: Path,
     lock_path: Path | None,
@@ -61,6 +68,9 @@ def build_context(
     aoi_id = aoi_id or str(config["aoi_id"])
     lock_path = lock_path or data_dir() / "work" / aoi_id / "resolve" / "source_lock.json"
     lock = SourceLock.read(lock_path)
+    # The region fixes the processing CRS; set it before the AOI is projected. Worker
+    # processes inherit it through the environment (ADR 0039).
+    region = crs.set_region(lock.region or crs.DEFAULT_REGION)
     aoi = load_aoi(aoi_path, lock.aoi_id)
     if aoi.sha256 != lock.aoi_sha256:
         raise StageError("the lock was made for a different AOI (sha256 mismatch)")
@@ -71,6 +81,6 @@ def build_context(
         cache_root=cache_root or data_dir() / "sources",
         work_root=work_root or data_dir() / "work" / lock.aoi_id,
         config=config,
-        grid=Grid.load(),
-        style=load_style(style_path, country="NZ"),
+        grid=Grid.load(_repo_path(region.grid)),
+        style=load_style(style_path, country=region.country),
     )

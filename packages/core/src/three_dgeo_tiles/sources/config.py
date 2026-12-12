@@ -73,6 +73,8 @@ class Profile(BaseModel):
     description: str = ""
     aoi_id: str
     halo_m: float = 50.0
+    #: Region profile (``config/regions/<id>.yml``, ADR 0039): CRS, height system, grid.
+    region: str = "nz"
     sources: list[str]
     #: Per-source overrides, deep-merged onto the default descriptor.
     overrides: dict[str, dict[str, Any]] = Field(default_factory=dict)

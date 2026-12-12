@@ -226,6 +226,18 @@
     "profile": {
       "title": "Profile",
       "type": "string"
+    },
+    "region": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Region"
     }
   },
   "required": [

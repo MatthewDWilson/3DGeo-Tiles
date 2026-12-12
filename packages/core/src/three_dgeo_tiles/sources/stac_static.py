@@ -20,10 +20,9 @@ from urllib.parse import urljoin
 
 import numpy as np
 import shapely
-from pyproj import Transformer
 from shapely.geometry.base import BaseGeometry
 
-from three_dgeo_tiles.crs import CRS84, NZTM
+from three_dgeo_tiles.crs import CRS84, to_projected
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.sources.base import Context, CoverageError, base_entry, ensure_cached
 from three_dgeo_tiles.sources.config import SourceDescriptor
@@ -32,12 +31,11 @@ from three_dgeo_tiles.sources.lock import LockedAsset, LockEntry
 from three_dgeo_tiles.sources.nztiles import tiles_in_bounds
 
 log = get_logger(__name__)
-_TO_NZTM = Transformer.from_crs(CRS84, NZTM, always_xy=True)
 
 
 def to_nztm(geom: BaseGeometry) -> BaseGeometry:
     return shapely.transform(
-        geom, lambda xy: np.column_stack(_TO_NZTM.transform(xy[:, 0], xy[:, 1]))
+        geom, lambda xy: np.column_stack(to_projected(CRS84).transform(xy[:, 0], xy[:, 1]))
     )
 
 

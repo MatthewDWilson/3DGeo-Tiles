@@ -37,7 +37,7 @@ import rasterio
 import shapely
 from shapely.geometry.base import BaseGeometry
 
-from three_dgeo_tiles import textures
+from three_dgeo_tiles import crs, textures
 from three_dgeo_tiles.buildings import colour
 from three_dgeo_tiles.buildings import roofs as roofs_mod
 from three_dgeo_tiles.buildings.cityjson import (
@@ -1200,7 +1200,7 @@ class BuildingsStage:
                     "base_elev_m": r["base_elev_m"],
                     "roof_elev_max_m": r["roof_elev_max_m"],
                     "roof_elev_at_point_m": r["roof_elev_at_point_m"],
-                    "vertical_datum": "EPSG:7839",
+                    "vertical_datum": crs.region().vertical_crs,
                     "source_release": r["source_release"],
                     "source_properties": r["source_properties"],
                     "licence_refs": r["licence_refs"],
@@ -1216,7 +1216,7 @@ class BuildingsStage:
                     "area_m2": r["area_m2"],
                 }
             )
-        gdf = gpd.GeoDataFrame(rows, geometry="geometry", crs="EPSG:2193")
+        gdf = gpd.GeoDataFrame(rows, geometry="geometry", crs=crs.horizontal_crs())
         table = pa.table(gdf.to_arrow(index=False, geometry_encoding="WKB"))
         table = table.replace_schema_metadata({b"geo": geo_metadata(gdf)})
         pq.write_table(table, path, compression="zstd")

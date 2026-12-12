@@ -131,7 +131,8 @@ def test_geoid_checksum_mismatch_is_warning_only(monkeypatch: pytest.MonkeyPatch
     from three_dgeo_tiles import crs
 
     assert doctor.check_geoid().status is doctor.Status.OK
-    monkeypatch.setattr(crs, "GEOID_GRID_SHA256", "0" * 64)
+    wrong = crs.region().model_copy(update={"geoid_sha256": "0" * 64})
+    monkeypatch.setattr(crs, "region", lambda: wrong)
     result = doctor.check_geoid()
     assert result.status is doctor.Status.WARN
     assert "differs from recorded" in result.detail

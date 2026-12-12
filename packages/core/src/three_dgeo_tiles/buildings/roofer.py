@@ -23,6 +23,7 @@ import geopandas as gpd
 import pdal
 import shapely
 
+from three_dgeo_tiles import crs
 from three_dgeo_tiles.config import repo_root
 from three_dgeo_tiles.logging import get_logger
 
@@ -102,7 +103,7 @@ def run_batch(job: dict[str, Any]) -> dict[str, Any]:
     gdf = gpd.GeoDataFrame(
         {"feature_id": ids},
         geometry=shapely.from_wkb([bytes.fromhex(job["footprints"][i]) for i in ids]),
-        crs="EPSG:2193",
+        crs=crs.horizontal_crs(),
     )
     fp = out_dir / "footprints.gpkg"
     gdf.to_file(fp, driver="GPKG", layer="footprints")

@@ -266,6 +266,7 @@ Record the output in `docs/STATUS.md`.
 ### 5.1 Coordinate pipeline
 
 - **Processing CRS:** `EPSG:2193` horizontally and `EPSG:7839` (NZVD2016 height) vertically. All metric operations happen here: buffering, rasters, meshing.
+- **Regions (ADR 0039):** the CRS, height system, geoid grid, separation range, check point and tile grid come from a region profile, `config/regions/<id>.yml`, chosen by the source profile's `region` (default `nz`) and recorded in the lock. The NZ values in this section are the `nz` region; other regions substitute theirs (for example `ch`: EPSG:2056 + LN02 EPSG:5728 with `ch_swisstopo_chgeo2004_ETRS89_LN02.tif`).
 - **Output frame, per layer tileset:**
   - **Anchor** A = the AOI polygon centroid at H = 0 m NZVD2016, converted to ellipsoidal height. One anchor is shared by all layers.
   - `root.transform` = the 4×4 ENU→ECEF matrix at A, **column-major**: `[Ex,Ey,Ez,0, Nx,Ny,Nz,0, Ux,Uy,Uz,0, X,Y,Z,1]`. Child tiles have no transform.

@@ -1,4 +1,4 @@
-"""Area of interest: validation, NZTM geometry and halo (plan §5.2, §6.1 step 1)."""
+"""Area of interest: validation, processing-CRS geometry and halo (plan §5.2, §6.1 step 1)."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import shapely
 from pyproj import Transformer
 from shapely.geometry.base import BaseGeometry
 
-from three_dgeo_tiles.crs import CRS84, NZTM
+from three_dgeo_tiles.crs import CRS84, horizontal_crs, to_projected
 
 DEFAULT_HALO_M = 50.0
 
@@ -34,7 +34,7 @@ class Aoi:
         return self.nztm.buffer(metres, join_style="mitre")
 
     def halo_crs84(self, metres: float = DEFAULT_HALO_M) -> BaseGeometry:
-        to_geo = Transformer.from_crs(NZTM, CRS84, always_xy=True)
+        to_geo = Transformer.from_crs(horizontal_crs(), CRS84, always_xy=True)
         return shapely.transform(
             self.halo(metres), lambda xy: np.column_stack(to_geo.transform(xy[:, 0], xy[:, 1]))
         )
@@ -73,7 +73,7 @@ def load_aoi(path: Path, aoi_id: str) -> Aoi:
     minx, miny, maxx, maxy = poly.bounds
     if not (-180 <= minx <= maxx <= 180 and -90 <= miny <= maxy <= 90):
         raise AoiError("AOI coordinates are not longitude/latitude degrees")
-    to_nztm = Transformer.from_crs(CRS84, NZTM, always_xy=True)
+    to_nztm = to_projected(CRS84)
     nztm = shapely.transform(
         poly, lambda xy: np.column_stack(to_nztm.transform(xy[:, 0], xy[:, 1]))
     )

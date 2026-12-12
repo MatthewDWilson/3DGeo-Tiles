@@ -65,6 +65,7 @@ DEFAULT_PROFILE = Path("config/sources/profiles/nz-poc.yml")
 
 
 def _context(aoi_path: Path, profile_path: Path) -> tuple[Any, Any, Any]:
+    from three_dgeo_tiles import crs
     from three_dgeo_tiles.aoi import load_aoi
     from three_dgeo_tiles.config import data_dir
     from three_dgeo_tiles.sources.base import Context
@@ -72,6 +73,7 @@ def _context(aoi_path: Path, profile_path: Path) -> tuple[Any, Any, Any]:
     from three_dgeo_tiles.sources.http import HttpClient
 
     profile, descs = resolve_profile(profile_path)
+    crs.set_region(profile.region)  # before the AOI is projected (ADR 0039)
     aoi = load_aoi(aoi_path, profile.aoi_id)
     ctx = Context(aoi, profile.halo_m, data_dir() / "sources", HttpClient())
     return profile, descs, ctx
@@ -482,9 +484,13 @@ def validate(
 
 
 @app.command("fetch-geoid")
-def fetch_geoid_cmd() -> None:
-    """Download the NZGeoid2016 grid into the data dir (network; run once)."""
-    path = doctor.fetch_geoid()
+def fetch_geoid_cmd(
+    region: Annotated[
+        str, typer.Option("--region", help="Region whose grid to fetch (config/regions).")
+    ] = "nz",
+) -> None:
+    """Download a region's geoid grid into the data dir (network; run once per region)."""
+    path = doctor.fetch_geoid(region_id=region)
     _echo(f"geoid grid: {path}")
 
 

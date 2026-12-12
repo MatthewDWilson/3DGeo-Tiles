@@ -17,6 +17,7 @@ import geopandas as gpd
 import shapely
 from shapely.geometry.base import BaseGeometry
 
+from three_dgeo_tiles import crs
 from three_dgeo_tiles.features import overture as ov
 from three_dgeo_tiles.features.schema import SCHEMAS, arrow_schema, check_file
 from three_dgeo_tiles.pipeline.runner import (
@@ -180,7 +181,7 @@ class FeaturesStage:
         return gpd.GeoDataFrame(
             {c: [r.get(c) for r in rows] for c in cols},
             geometry=[r["geometry"] for r in rows],
-            crs="EPSG:2193",
+            crs=crs.horizontal_crs(),
         )
 
     def run(
@@ -232,7 +233,7 @@ class FeaturesStage:
             gdf = gpd.GeoDataFrame(
                 {c: [r.get(c) for r in rows] for c in cols},
                 geometry=[r["geometry"] for r in rows],
-                crs="EPSG:2193",
+                crs=crs.horizontal_crs(),
             )
             table = _to_arrow(gdf, kind)
             dest = ws.path / f"{kind}.parquet"

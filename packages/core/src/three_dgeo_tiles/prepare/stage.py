@@ -11,6 +11,7 @@ from typing import Any
 import geopandas as gpd
 import shapely
 
+from three_dgeo_tiles import crs
 from three_dgeo_tiles.features.overture import read_records
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
@@ -116,7 +117,7 @@ class PrepareStage:
                 if parts and halo.intersects(g):
                     polys.append(shapely.MultiPolygon(parts).buffer(rc["buffer_m"]))
             gdf = gpd.GeoDataFrame(
-                {"cls": [rc["to_class"]] * len(polys)}, geometry=polys, crs="EPSG:2193"
+                {"cls": [rc["to_class"]] * len(polys)}, geometry=polys, crs=crs.horizontal_crs()
             )
             dest = ws.path / "footprints_buffered.fgb"
             with atomic_output(dest) as tmp:

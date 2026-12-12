@@ -25,10 +25,9 @@ import numpy as np
 import numpy.typing as npt
 import shapely
 from PIL import Image
-from pyproj import Transformer
 from scipy import ndimage
 
-from three_dgeo_tiles.crs import NZTM, Anchor, ecef_to_geodetic, enu_to_ecef, gltf_to_enu
+from three_dgeo_tiles.crs import Anchor, ecef_to_geodetic, enu_to_ecef, gltf_to_enu, to_projected
 from three_dgeo_tiles.gltf.reader import read_glb
 from three_dgeo_tiles.tiles.grid import Grid
 
@@ -37,7 +36,6 @@ ROAD_CLASSES = ("primary", "secondary", "tertiary", "residential")
 #: Profile geometry (metres).
 ALONG = np.arange(-6.0, 6.01, 1.0)
 ACROSS = np.arange(-12.0, 12.001, 0.125)
-_TO_NZTM = Transformer.from_crs("EPSG:4326", NZTM, always_xy=True)
 
 
 @dataclass
@@ -102,7 +100,7 @@ class TileTexture:
         img = np.asarray(Image.open(io.BytesIO(prim.image)).convert("RGB"), dtype=np.float64)
         self.image = img
         geo = ecef_to_geodetic(enu_to_ecef(gltf_to_enu(prim.positions), anchor))
-        x, y = _TO_NZTM.transform(geo[:, 0], geo[:, 1])
+        x, y = to_projected("EPSG:4326").transform(geo[:, 0], geo[:, 1])
         a = np.column_stack([x - x.mean(), y - y.mean(), np.ones(len(x))])
         coef, *_ = np.linalg.lstsq(a, prim.texcoords.astype(np.float64), rcond=None)
         self._mean = (float(x.mean()), float(y.mean()))

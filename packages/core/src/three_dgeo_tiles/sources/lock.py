@@ -79,6 +79,9 @@ class SourceLock(BaseModel):
     profile: str
     generator: str
     entries: list[LockEntry]
+    #: Region profile (``config/regions``, ADR 0039); unset means ``nz``, and is left
+    #: out of the file so NZ locks and products are unchanged.
+    region: str | None = None
 
     def entry(self, source_id: str) -> LockEntry:
         for e in self.entries:
@@ -89,6 +92,8 @@ class SourceLock(BaseModel):
     def dumps(self) -> str:
         doc = self.model_dump(mode="json")
         doc["entries"] = sorted(doc["entries"], key=lambda e: e["source_id"])
+        if doc.get("region") is None:
+            doc.pop("region", None)
         for e in doc["entries"]:
             e["assets"] = sorted(e["assets"], key=lambda a: (a["role"], a["id"]))
         return json.dumps(doc, indent=1, sort_keys=True, ensure_ascii=False) + "\n"

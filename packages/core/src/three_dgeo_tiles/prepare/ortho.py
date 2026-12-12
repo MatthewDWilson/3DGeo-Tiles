@@ -7,6 +7,7 @@ from typing import Any
 
 from osgeo import gdal
 
+from three_dgeo_tiles import crs
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.prepare.gdalenv import network_bytes, remote_reads, reset_network_stats
 
@@ -40,7 +41,7 @@ def mosaic_ortho(
             outputBounds=bounds,
             xRes=res,
             yRes=res,
-            dstSRS="EPSG:2193",
+            dstSRS=crs.horizontal_crs(),
             resampleAlg=resampling,
             multithread=True,
             warpOptions=["NUM_THREADS=ALL_CPUS"],

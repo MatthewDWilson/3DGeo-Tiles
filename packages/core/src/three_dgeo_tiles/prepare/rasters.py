@@ -12,11 +12,12 @@ from rasterio.features import geometry_mask
 from rasterio.windows import from_bounds
 from shapely.geometry.base import BaseGeometry
 
+from three_dgeo_tiles import crs
 from three_dgeo_tiles.prepare.gdalenv import remote_reads
 
 NODATA = -9999.0
 #: NZTM + NZVD2016; PROJ 9.9 reads it back as EPSG:11460 (STATUS, M1).
-COMPOUND_CRS = "EPSG:2193+7839"
+COMPOUND_CRS = "EPSG:2193+7839"  # the nz region; see crs.region().processing_crs
 
 
 def aligned_bounds(
@@ -41,8 +42,8 @@ def warp_elevation(
         outputBounds=bounds,
         xRes=res,
         yRes=res,
-        srcSRS="EPSG:2193",
-        dstSRS=COMPOUND_CRS,
+        srcSRS=crs.horizontal_crs(),
+        dstSRS=crs.region().processing_crs,
         outputType=gdal.GDT_Float32,
         resampleAlg="bilinear",
         srcNodata=NODATA,

@@ -34,6 +34,7 @@ import rasterio
 import shapely
 from shapely.geometry.base import BaseGeometry
 
+from three_dgeo_tiles import crs
 from three_dgeo_tiles.buildings.lod1 import raster_values
 from three_dgeo_tiles.crs import vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
@@ -300,7 +301,7 @@ class WaterStage:
                         else round(hidden, 4),
                         "draped_vertex_share": round(draped_v / total_v, 4) if total_v else None,
                         "is_intermittent": rec.get("is_intermittent"),
-                        "vertical_datum": "EPSG:7839",
+                        "vertical_datum": crs.region().vertical_crs,
                         "source_release": rec.get("source_release"),
                         "source_properties": rec.get("source_properties"),
                         "licence_refs": rec.get("licence_refs"),
@@ -397,7 +398,7 @@ class WaterStage:
 
     @staticmethod
     def _write_companion(path: Path, rows: list[dict[str, Any]]) -> None:
-        gdf = gpd.GeoDataFrame(rows, geometry="geometry", crs="EPSG:2193")
+        gdf = gpd.GeoDataFrame(rows, geometry="geometry", crs=crs.horizontal_crs())
         table = pa.table(gdf.to_arrow(index=False, geometry_encoding="WKB"))
         table = table.replace_schema_metadata({b"geo": geo_metadata(gdf)})
         pq.write_table(table, path, compression="zstd")

@@ -17,6 +17,8 @@ from typing import Any
 
 import pyarrow.parquet as pq
 
+from three_dgeo_tiles import crs
+
 TERRAIN_PREFIX = "terrain:"
 
 #: column -> (type, applies to, description). ``*`` means every feature type.
@@ -145,7 +147,17 @@ def fields_markdown() -> str:
     ]
     for name, (typ, applies, desc) in FIELDS.items():
         lines.append(f"| `{name}` | {typ} | {applies} | {desc} |")
-    return "\n".join(lines) + "\n"
+    text = "\n".join(lines) + "\n"
+    # The descriptions name the NZ CRS; other regions get theirs (ADR 0039).
+    reg = crs.region()
+    for nz, here in (
+        (crs.NZTM, reg.horizontal_crs),
+        ("NZTM2000", reg.horizontal_name),
+        (crs.NZVD2016, reg.vertical_crs),
+        ("NZVD2016", reg.vertical_name),
+    ):
+        text = text.replace(nz, here)
+    return text
 
 
 def undocumented(columns: list[str]) -> list[str]:

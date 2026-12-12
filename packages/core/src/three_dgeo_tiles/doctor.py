@@ -138,17 +138,18 @@ def check_geoid() -> CheckResult:
         sep = crs.assert_geoid_available()
     except crs.GeoidGridError as exc:
         return CheckResult("geoid", Status.FAIL, str(exc))
-    detail = f"{crs.GEOID_GRID} in {proj_grid_dir()}; h-H at AOI centre = {sep:.3f} m"
-    grid = proj_grid_dir() / crs.GEOID_GRID
+    reg = crs.region()
+    detail = f"{reg.geoid_grid} in {proj_grid_dir()}; h-H at the {reg.id} check point = {sep:.3f} m"
+    grid = proj_grid_dir() / reg.geoid_grid
     if grid.is_file():
         digest = hashlib.sha256(grid.read_bytes()).hexdigest()
-        if digest != crs.GEOID_GRID_SHA256:
+        if digest != reg.geoid_sha256:
             # Warning only (R1, issue #3): the separation check above is the safeguard.
             return CheckResult(
                 "geoid",
                 Status.WARN,
                 f"{detail}; sha256 {digest[:12]}… differs from recorded "
-                f"{crs.GEOID_GRID_SHA256[:12]}… (grid republished?)",
+                f"{reg.geoid_sha256[:12]}… (grid republished?)",
             )
     return CheckResult("geoid", Status.OK, detail)
 
@@ -288,16 +289,18 @@ def as_json(results: list[CheckResult]) -> str:
     return json.dumps([asdict(r) for r in results], indent=2)
 
 
-def fetch_geoid(target: Path | None = None) -> Path:
-    """Download the NZGeoid2016 grid with ``projsync`` (explicit, network)."""
+def fetch_geoid(target: Path | None = None, region_id: str | None = None) -> Path:
+    """Download a region's geoid grid (default: the active region, ``nz`` unless set)
+    with ``projsync`` (explicit, network)."""
     from three_dgeo_tiles import crs
 
+    grid_file = (crs.load_region(region_id) if region_id else crs.region()).geoid_grid
     target = (target or proj_grid_dir()).expanduser()
     target.mkdir(parents=True, exist_ok=True)
     projsync = shutil.which("projsync")
     if not projsync:
         raise RuntimeError("projsync not found (run inside `pixi run`)")
     subprocess.run(
-        [projsync, "--file", crs.GEOID_GRID, "--target-dir", str(target), "--quiet"], check=True
+        [projsync, "--file", grid_file, "--target-dir", str(target), "--quiet"], check=True
     )
-    return target / crs.GEOID_GRID
+    return target / grid_file

@@ -25,6 +25,7 @@ import shapely
 from rasterio.windows import Window, from_bounds
 from shapely.geometry.base import BaseGeometry
 
+from three_dgeo_tiles import crs
 from three_dgeo_tiles.barriers import rules
 from three_dgeo_tiles.barriers.mesh import WallMesh, wall_mesh
 from three_dgeo_tiles.crs import Anchor, enu_to_gltf, nztm_to_enu, vertical_transformer
@@ -402,7 +403,7 @@ class BarriersStage:
                     "length_m": round(float(b.line.length), 2),
                     "barrier_role": b.role,
                     "hedge_evidence_share": d["hedge_share"],
-                    "vertical_datum": "EPSG:7839",
+                    "vertical_datum": crs.region().vertical_crs,
                     "licence_refs": licence["mapped" if b.role == "mapped" else "rule"],
                     "algorithm_version": self.algorithm_version,
                     "reconstruction_params": json.dumps(
@@ -485,7 +486,7 @@ class BarriersStage:
 
     @staticmethod
     def _write_companion(path: Path, rows: list[dict[str, Any]]) -> None:
-        gdf = gpd.GeoDataFrame(rows, geometry="geometry", crs="EPSG:2193")
+        gdf = gpd.GeoDataFrame(rows, geometry="geometry", crs=crs.horizontal_crs())
         table = pa.table(gdf.to_arrow(index=False, geometry_encoding="WKB"))
         table = table.replace_schema_metadata({b"geo": geo_metadata(gdf)})
         pq.write_table(table, path, compression="zstd")

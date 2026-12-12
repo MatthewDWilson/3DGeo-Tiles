@@ -29,6 +29,7 @@ import pyarrow.parquet as pq
 import shapely
 from shapely.geometry.base import BaseGeometry
 
+from three_dgeo_tiles import crs
 from three_dgeo_tiles.buildings.roofer import laz_bounds
 from three_dgeo_tiles.crs import vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
@@ -460,7 +461,7 @@ class VegetationStage:
         write_json(ws.path / "tileset.json", doc)
 
         for c in companion:
-            c["vertical_datum"] = "EPSG:7839"
+            c["vertical_datum"] = crs.region().vertical_crs
             c["licence_refs"] = lidar_src
             c["algorithm_version"] = self.algorithm_version
             c["reconstruction_params"] = json.dumps(
@@ -518,7 +519,7 @@ class VegetationStage:
 
     @staticmethod
     def _write_companion(path: Path, rows: list[dict[str, Any]]) -> None:
-        gdf = gpd.GeoDataFrame(rows, geometry="geometry", crs="EPSG:2193")
+        gdf = gpd.GeoDataFrame(rows, geometry="geometry", crs=crs.horizontal_crs())
         table = pa.table(gdf.to_arrow(index=False, geometry_encoding="WKB"))
         table = table.replace_schema_metadata({b"geo": geo_metadata(gdf)})
         pq.write_table(table, path, compression="zstd")

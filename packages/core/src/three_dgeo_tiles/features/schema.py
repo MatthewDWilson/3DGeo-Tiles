@@ -9,6 +9,8 @@ from __future__ import annotations
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from three_dgeo_tiles import crs
+
 COMMON: dict[str, pa.DataType] = {
     "feature_id": pa.string(),
     "feature_type": pa.string(),
@@ -99,6 +101,7 @@ def check_file(kind: str, path: str) -> pa.Table:
     if ids != sorted(ids) or len(set(ids)) != len(ids):
         raise SchemaError(f"{kind}: feature_id not sorted and unique")
     meta = table.schema.metadata or {}
-    if b"geo" not in meta or b"2193" not in meta[b"geo"]:
-        raise SchemaError(f"{kind}: missing GeoParquet metadata with EPSG:2193")
+    code = crs.horizontal_crs().split(":")[1].encode()
+    if b"geo" not in meta or code not in meta[b"geo"]:
+        raise SchemaError(f"{kind}: missing GeoParquet metadata with {crs.horizontal_crs()}")
     return table

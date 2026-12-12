@@ -1,18 +1,28 @@
 """Coordinate pipeline (plan §5.1).
 
-Processing CRS is NZTM2000 (EPSG:2193) + NZVD2016 height (EPSG:7839). Output
+The processing CRS comes from the **region** (``config/regions/<id>.yml``, ADR 0039):
+a projected horizontal CRS plus a national height system and its geoid grid. The
+default region, ``nz``, is NZTM2000 (EPSG:2193) + NZVD2016 height (EPSG:7839). Output
 vertices are local ENU metres about a shared anchor, written to glTF as
 ``(E, U, -N)``; each layer's root ``transform`` is the ENU->ECEF matrix at the
 anchor.
 
-The geoid guard is mandatory: without ``nz_linz_nzgeoid2016.tif`` PROJ silently
-falls back to a *ballpark* vertical transform (h == H), sinking the whole scene
-by about 12 m. :func:`assert_geoid_available` fails hard in that case.
+The region is chosen by the source profile, recorded in the lock, and passed to
+worker processes in ``$THREEDGEO_REGION`` (they are spawned, so they do not share
+module state). Names such as ``nztm_to_enu`` and ``Aoi.nztm`` predate regions and
+mean "the processing CRS".
+
+The geoid guard is mandatory: without the region's grid PROJ silently falls back
+to a *ballpark* vertical transform (h == H), sinking the whole scene by the geoid
+separation (about 12 m in NZ, 47 m in Switzerland). :func:`assert_geoid_available`
+fails hard in that case.
 """
 
 from __future__ import annotations
 
+import functools
 import json
+import os
 import warnings
 from dataclasses import dataclass
 from pathlib import Path
@@ -20,9 +30,11 @@ from pathlib import Path
 import numpy as np
 import numpy.typing as npt
 import pyproj
+import yaml
+from pydantic import BaseModel, ConfigDict
 from pyproj.transformer import Transformer, TransformerGroup
 
-from three_dgeo_tiles.config import proj_grid_dir
+from three_dgeo_tiles.config import proj_grid_dir, repo_root
 
 NZTM = "EPSG:2193"
 NZVD2016 = "EPSG:7839"  # NOT 7893 (plan C1)
@@ -42,9 +54,98 @@ DEFAULT_CHECK_POINT = (1571856.0, 5196643.5)
 
 FloatArray = npt.NDArray[np.float64]
 
+REGION_ENV = "THREEDGEO_REGION"
+DEFAULT_REGION = "nz"
+
+
+class Region(BaseModel):
+    """A region profile (ADR 0039): CRS, height system, geoid grid and its checks."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    id: str
+    #: ISO 3166-1 alpha-2 code (also the style profiles' ``country``).
+    country: str
+    horizontal_crs: str
+    horizontal_name: str
+    vertical_crs: str
+    vertical_name: str
+    geoid_grid: str
+    #: A mismatch is only a warning (R1 decision); the separation check gates.
+    geoid_sha256: str
+    #: Expected ellipsoid-minus-height separation in the region's AOIs.
+    separation_range: tuple[float, float]
+    #: A point (processing CRS metres) for the separation check.
+    check_point: tuple[float, float]
+    #: The tiling grid file, relative to the repository root.
+    grid: str
+
+    @property
+    def processing_crs(self) -> str:
+        """Compound horizontal + vertical CRS, e.g. ``EPSG:2193+7839``."""
+        return f"{self.horizontal_crs}+{self.vertical_crs.split(':')[1]}"
+
+
+#: The NZ region, also used outside a checkout (no ``config/regions``).
+NZ_REGION = Region(
+    id="nz",
+    country="NZ",
+    horizontal_crs=NZTM,
+    horizontal_name="NZTM2000",
+    vertical_crs=NZVD2016,
+    vertical_name="NZVD2016",
+    geoid_grid=GEOID_GRID,
+    geoid_sha256=GEOID_GRID_SHA256,
+    separation_range=GEOID_SEPARATION_RANGE,
+    check_point=DEFAULT_CHECK_POINT,
+    grid="config/tiling/nztm-quadtree.yml",
+)
+
+
+@functools.cache
+def load_region(region_id: str) -> Region:
+    """Read ``config/regions/<id>.yml``; ``nz`` falls back to :data:`NZ_REGION`."""
+    root = repo_root()
+    path = root / "config" / "regions" / f"{region_id}.yml" if root is not None else None
+    if path is None or not path.is_file():
+        if region_id == DEFAULT_REGION:
+            return NZ_REGION
+        raise GeoidGridError(f"unknown region {region_id!r} (no config/regions/{region_id}.yml)")
+    region = Region.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+    if region.id != region_id:
+        raise GeoidGridError(f"{path}: id {region.id!r} does not match the file name")
+    return region
+
+
+def region() -> Region:
+    """The active region: ``$THREEDGEO_REGION``, default ``nz``."""
+    return load_region(os.environ.get(REGION_ENV) or DEFAULT_REGION)
+
+
+def set_region(region_id: str) -> Region:
+    """Make ``region_id`` active here and in worker processes started from now on."""
+    found = load_region(region_id)
+    os.environ[REGION_ENV] = region_id
+    return found
+
+
+def horizontal_crs() -> str:
+    """The active region's projected CRS (``EPSG:2193`` in NZ)."""
+    return region().horizontal_crs
+
+
+@functools.cache
+def _to_projected(region_id: str, src: str) -> Transformer:
+    return Transformer.from_crs(src, load_region(region_id).horizontal_crs, always_xy=True)
+
+
+def to_projected(src: str = "OGC:CRS84") -> Transformer:
+    """A cached ``src -> processing CRS`` (horizontal) transformer for the active region."""
+    return _to_projected(region().id, src)
+
 
 class GeoidGridError(RuntimeError):
-    """The NZGeoid2016 grid is missing, or PROJ would not use it."""
+    """The region's geoid grid is missing, or PROJ would not use it."""
 
 
 def register_grid_dir(grid_dir: Path | None = None) -> Path:
@@ -57,11 +158,12 @@ def register_grid_dir(grid_dir: Path | None = None) -> Path:
 
 
 def vertical_transformer(grid_dir: Path | None = None) -> Transformer:
-    """Return the verified grid-based ``2193+7839 -> 4979`` transformer.
+    """Return the verified grid-based ``processing CRS -> 4979`` transformer.
 
     Raises :class:`GeoidGridError` if the best operation is unavailable or the
-    chosen pipeline does not apply ``nz_linz_nzgeoid2016.tif``.
+    chosen pipeline does not apply the region's geoid grid.
     """
+    reg = region()
     if pyproj.network.is_network_enabled():  # type: ignore[attr-defined]
         raise GeoidGridError(
             "PROJ network access is enabled; builds must not fetch grids at run time. "
@@ -70,7 +172,7 @@ def vertical_transformer(grid_dir: Path | None = None) -> Transformer:
     path = register_grid_dir(grid_dir)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", UserWarning)  # we raise our own, clearer error
-        group = TransformerGroup(PROCESSING_CRS, WGS84_3D, always_xy=True)
+        group = TransformerGroup(reg.processing_crs, WGS84_3D, always_xy=True)
     missing = sorted(
         {g.short_name for op in group.unavailable_operations for g in op.grids if not g.available}
     )
@@ -81,9 +183,9 @@ def vertical_transformer(grid_dir: Path | None = None) -> Transformer:
         )
     transformer = group.transformers[0]
     definition = transformer.definition
-    if GEOID_GRID not in definition or "vgridshift" not in definition:
+    if reg.geoid_grid not in definition or "vgridshift" not in definition:
         raise GeoidGridError(
-            f"Chosen transform does not apply {GEOID_GRID}: {transformer.description}"
+            f"Chosen transform does not apply {reg.geoid_grid}: {transformer.description}"
         )
     return transformer
 
@@ -93,9 +195,10 @@ def assert_geoid_available(
 ) -> float:
     """Geoid guard (plan §5.1). Returns the measured separation h - H in metres."""
     transformer = vertical_transformer(grid_dir)
-    x, y = check_point or DEFAULT_CHECK_POINT
+    reg = region()
+    x, y = check_point or reg.check_point
     _lon, _lat, h = transformer.transform(x, y, 0.0, errcheck=True)
-    lo, hi = GEOID_SEPARATION_RANGE
+    lo, hi = reg.separation_range
     if not (lo <= h <= hi):
         raise GeoidGridError(f"Geoid separation {h:.3f} m at {x},{y} is outside [{lo}, {hi}]")
     return float(h)
@@ -103,7 +206,7 @@ def assert_geoid_available(
 
 @dataclass(frozen=True)
 class Anchor:
-    """The shared ENU origin: AOI centroid at H = 0 m NZVD2016."""
+    """The shared ENU origin: AOI centroid at H = 0 m in the region's height system."""
 
     x: float
     y: float
@@ -156,7 +259,7 @@ def make_anchor(x: float, y: float, transformer: Transformer, H: float = 0.0) ->
 
 
 def aoi_centroid_nztm(aoi_path: Path) -> tuple[float, float]:
-    """Centroid of the AOI polygon (CRS84 GeoJSON) in NZTM metres."""
+    """Centroid of the AOI polygon (CRS84 GeoJSON) in processing-CRS metres."""
     import shapely
     from shapely.geometry import shape
 
@@ -166,7 +269,7 @@ def aoi_centroid_nztm(aoi_path: Path) -> tuple[float, float]:
         geom = doc["features"][0]["geometry"]
     elif doc.get("type") == "Feature":
         geom = doc["geometry"]
-    to_nztm = Transformer.from_crs(CRS84, NZTM, always_xy=True)
+    to_nztm = to_projected(CRS84)
     poly = shapely.transform(
         shape(geom), lambda xy: np.column_stack(to_nztm.transform(xy[:, 0], xy[:, 1]))
     )
@@ -201,7 +304,7 @@ def enu_to_ecef(enu: npt.ArrayLike, anchor: Anchor) -> FloatArray:
 def nztm_to_enu(
     xyz: npt.ArrayLike, anchor: Anchor, transformer: Transformer | None = None
 ) -> FloatArray:
-    """(x, y, H) in EPSG:2193+7839 -> local ENU metres about ``anchor``."""
+    """(x, y, H) in the processing CRS (EPSG:2193+7839 in NZ) -> local ENU metres."""
     transformer = transformer or vertical_transformer()
     p = np.asarray(xyz, dtype=np.float64)
     lon, lat, h = transformer.transform(p[..., 0], p[..., 1], p[..., 2], errcheck=True)

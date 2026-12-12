@@ -1,0 +1,15 @@
+# Region profile (ADR 0039): the processing CRS, height system and geoid grid.
+# Must equal three_dgeo_tiles.crs.NZ_REGION (a test checks), which is the fallback
+# outside a checkout.
+id: nz
+country: NZ
+horizontal_crs: EPSG:2193
+horizontal_name: NZTM2000
+vertical_crs: EPSG:7839   # NZVD2016; NOT 7893 (plan C1)
+vertical_name: NZVD2016
+geoid_grid: nz_linz_nzgeoid2016.tif
+# sha256 of the grid fetched on 2026-12-09 (5,232,082 bytes); a mismatch only warns.
+geoid_sha256: b986261d778e30b52b7d9ae24280c704c280c13bb02e51f3dca65fa862d1f027
+separation_range: [11.9, 12.5]   # h - H in the Kaiapoi AOI (plan C2, §5.1)
+check_point: [1571856.0, 5196643.5]
+grid: config/tiling/nztm-quadtree.yml

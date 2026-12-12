@@ -45,6 +45,14 @@ After that, a plan for a European application. The human approved amending §5.4
   - the viewer job only on push to `main` and `workflow_dispatch`;
   - one run per branch at a time (`cancel-in-progress`).
 
+## Europe: Zurich PoC (in progress; dev issue 31: "go ahead with the first PoC for Zurich")
+### E0 spikes and E1 region profiles (ADR 0039)
+- **Spikes (2026-12-12):** swisstopo OGD terms read in full: free use, redistribution, derivatives and commercial use, with a mandatory "© swisstopo" credit; no keys. The STAC API, a 2018 LAS tile (LAS 1.2, no CRS in the header, 12.9 pts/m², classes 2/3/6), a SWISSIMAGE COG window read (5.4 s for 100 m) and the LV95 + LN02 transform all work. Details and numbers in ADR 0039.
+- **Vertical datum [verify]:** PROJ's CHGeo2004 grids agree with each other to 1 mm, but swisstopo's REFRAME `lv95towgs84` heights differ from them by 0.08–0.22 m in Zurich (0.63 m at the Bern origin). This matters only for absolute heights; all Swiss inputs share LN02.
+- **Region profiles:** `config/regions/<id>.yml` sets the CRS, height system, geoid grid and checks, and the tile grid. The source profile chooses it (default `nz`), the lock records it, and worker processes get it through `$THREEDGEO_REGION`.
+- **NZ unchanged:** Kaiapoi built from scratch with `main` and with this change in two fresh data dirs gives the same product ID (`1ba8091598a83894`). All 494 files are byte-identical except the buildings layer and the files that summarise it (94 GLBs).
+- **Open issue, buildings determinism:** the buildings layer also differs between two runs of `main` itself (88 GLBs). roofer's output varies slightly between runs (for example, a LoD1.2 volume of 970.09 against 969.96 m³, with roof heights within a few centimetres). M9 recorded identical products from two clean data dirs, so this is a regression since M9, not caused by regions. To investigate (roofer threads, `-j`).
+
 ## M1 results (2026-12-09)
 - **PR:** dev issue 2, squash-merged as `912d25f`, tagged `m1-done`. CI on the PR head: https://github.com/MatthewDWilson/3DGeo-Tiles/actions/runs/48165214017 (green). CI on main (`ffcfd60`, the merge plus this STATUS update; the run for `912d25f` alone was cancelled by the concurrency group when this commit was pushed): https://github.com/MatthewDWilson/3DGeo-Tiles/actions/runs/48165819643 (green).
 - **Tests:** 39 passed locally (37 unit, 2 integration) in about 6 s; the same in CI. Lint: ruff clean, mypy strict clean (8 source files).
