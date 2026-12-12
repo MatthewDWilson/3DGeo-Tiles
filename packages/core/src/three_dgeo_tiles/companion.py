@@ -225,13 +225,23 @@ class ProductCheck:
         }
 
 
-def _tile_id(product: Path, glb: Path) -> str | None:
-    """``layers/<layer>/tiles/<level>/<ix>_<iy>.glb`` -> ``nztm-q/<level>/<ix>/<iy>``."""
+def _grid_id(product: Path) -> str:
+    """The product's grid ID from its manifest (``nztm-q`` for products without one)."""
+    manifest = product / "manifest.json"
+    if manifest.is_file():
+        grid = json.loads(manifest.read_text(encoding="utf-8")).get("grid") or {}
+        if grid.get("id"):
+            return str(grid["id"])
+    return "nztm-q"
+
+
+def _tile_id(product: Path, glb: Path, grid_id: str = "nztm-q") -> str | None:
+    """``layers/<layer>/tiles/<level>/<ix>_<iy>.glb`` -> ``<grid>/<level>/<ix>/<iy>``."""
     rel = glb.relative_to(product)
     if len(rel.parts) != 5 or rel.parts[2] != "tiles":
         return None
     ix, iy = rel.stem.split("_")
-    return f"nztm-q/{rel.parts[3]}/{ix}/{iy}"
+    return f"{grid_id}/{rel.parts[3]}/{ix}/{iy}"
 
 
 def _walk_tileset(path: Path, check: ProductCheck, product: Path, glbs: set[Path]) -> None:
@@ -263,6 +273,7 @@ def check_product(product: Path) -> ProductCheck:
     _walk_tileset(product / "tileset.json", check, product, glbs)
     by_tile: dict[str, set[str]] = {}
     root = product.resolve()
+    grid_id = _grid_id(root)
     for glb in sorted(glbs):
         rel = str(glb.relative_to(root))
         check.glbs += 1
@@ -276,7 +287,7 @@ def check_product(product: Path) -> ProductCheck:
         # Terrain tiles carry one ``terrain:<tile>`` ID each; the plan excludes them.
         ids = [i for i in table.get("feature_id", []) if not str(i).startswith(TERRAIN_PREFIX)]
         check.glb_ids.update(ids)
-        tid = _tile_id(root, glb)
+        tid = _tile_id(root, glb, grid_id)
         if tid is not None:
             for fid in ids:
                 by_tile.setdefault(fid, set()).add(tid)

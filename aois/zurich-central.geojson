@@ -1,0 +1,11 @@
+{
+  "type": "FeatureCollection",
+  "name": "zurich-central",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {"aoi_id": "zurich-central", "note": "Europe plan E2: central Zurich, 5.0 km2 (Altstadt, Limmat, lake edge, ETH and university hill)"},
+      "geometry": {"type": "Polygon", "coordinates": [[[8.530, 47.362], [8.560, 47.362], [8.560, 47.382], [8.530, 47.382], [8.530, 47.362]]]}
+    }
+  ]
+}

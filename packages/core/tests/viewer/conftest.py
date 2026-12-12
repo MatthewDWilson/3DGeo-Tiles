@@ -9,6 +9,7 @@ Screenshots go to ``$THREEDGEO_SCREENSHOT_DIR`` when set, else a pytest temp dir
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import threading
@@ -53,6 +54,12 @@ def product(tmp_path_factory: pytest.TempPathFactory) -> Path:
         path = Path(env).expanduser()
         if not (path / "tileset.json").is_file():
             raise FileNotFoundError(f"${PRODUCT_ENV}: no tileset.json in {path}")
+        # Checks that transform coordinates use the product's region (ADR 0039).
+        from three_dgeo_tiles import crs
+
+        lock = path / "source_lock.json"
+        region = json.loads(lock.read_text()).get("region") if lock.is_file() else None
+        crs.set_region(region or crs.DEFAULT_REGION)
         return path
     from three_dgeo_tiles.synthetic import build_skeleton
 

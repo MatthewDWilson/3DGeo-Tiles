@@ -223,6 +223,85 @@ sources:
       download: false
       min_coverage: 0.99
 
+  # swisstopo (Europe plan E2, ADR 0040). Keyless STAC API; free use, redistribution and
+  # derivatives under the OGD terms (https://www.swisstopo.admin.ch/ogd-conditions,
+  # read 2026-12-12), source credit mandatory. Bulk data come from the download
+  # service (the asset hrefs), as the FSDI fair-use rules ask.
+  - id: swisstopo.swisssurface3d
+    adapter: stac_api
+    role: lidar
+    title: "swissSURFACE3D classified point cloud (1 km tiles; COPC from 2024, zipped LAS 1.2 before)"
+    crs: EPSG:2056
+    vertical_crs: EPSG:5728   # not in the LAS header (ADR 0039/0040 spikes): assigned in prepare
+    licence: "swisstopo OGD terms (https://www.swisstopo.admin.ch/ogd-conditions)"
+    attribution: "swissSURFACE3D © swisstopo (Federal Office of Topography swisstopo), free geodata (OGD)"
+    params:
+      api_url: https://data.geo.admin.ch/api/stac/v0.9
+      collection: ch.swisstopo.swisssurface3d
+      # The latest tile per square: 2024 COPC (25.5 pts/m²) in Zurich (ADR 0040).
+      asset_regex: '\.(copc\.laz|las\.zip)$'
+      download: true
+      assign_crs: true   # no vertical CRS in the header (2018 LAS: none at all)
+      min_coverage: 0.99
+
+  - id: swisstopo.swissalti3d
+    adapter: stac_api
+    role: dem
+    title: "swissALTI3D digital terrain model, 0.5 m"
+    crs: EPSG:2056
+    vertical_crs: EPSG:5728
+    licence: "swisstopo OGD terms (https://www.swisstopo.admin.ch/ogd-conditions)"
+    attribution: "swissALTI3D © swisstopo (Federal Office of Topography swisstopo), free geodata (OGD)"
+    params:
+      api_url: https://data.geo.admin.ch/api/stac/v0.9
+      collection: ch.swisstopo.swissalti3d
+      asset_regex: '_0\.5_2056_5728\.tif$'
+      # The latest per tile (2026 in Zurich, all nine tiles), after the 2024 point cloud;
+      # older epochs (2019, 2020) can be pinned with max_year.
+      download: true
+      min_coverage: 0.99
+
+  - id: swisstopo.swisssurface3d_raster
+    adapter: stac_api
+    role: dsm
+    title: "swissSURFACE3D Raster digital surface model, 0.5 m"
+    crs: EPSG:2056
+    vertical_crs: EPSG:5728
+    licence: "swisstopo OGD terms (https://www.swisstopo.admin.ch/ogd-conditions)"
+    attribution: "swissSURFACE3D Raster © swisstopo (Federal Office of Topography swisstopo), free geodata (OGD)"
+    required: false   # QA and evidence
+    params:
+      api_url: https://data.geo.admin.ch/api/stac/v0.9
+      collection: ch.swisstopo.swisssurface3d-raster
+      asset_regex: '_0\.5_2056_5728\.tif$'
+      download: true   # latest: 2024 in Zurich, the point cloud's epoch
+      min_coverage: 0.99
+
+  - id: swisstopo.swissimage_dop10
+    adapter: stac_api
+    role: imagery
+    title: "SWISSIMAGE 10 cm orthophoto mosaic"
+    crs: EPSG:2056
+    licence: "swisstopo OGD terms (https://www.swisstopo.admin.ch/ogd-conditions)"
+    attribution: "SWISSIMAGE 10 cm © swisstopo (Federal Office of Topography swisstopo), free geodata (OGD)"
+    params:
+      api_url: https://data.geo.admin.ch/api/stac/v0.9
+      collection: ch.swisstopo.swissimage-dop10
+      asset_regex: '_0\.1_2056\.tif$'
+      download: false   # COGs, window-read in prepare
+      min_coverage: 0.99
+
+  - id: proj.chgeo2004_ln02
+    adapter: local_file
+    role: geoid
+    title: "CHGeo2004 geoid, ETRS89 to LN02 (PROJ-data ch_swisstopo_chgeo2004_ETRS89_LN02.tif)"
+    licence: "swisstopo OGD terms (https://www.swisstopo.admin.ch/ogd-conditions)"
+    attribution: "CHGeo2004 © swisstopo (Federal Office of Topography swisstopo), via PROJ-data"
+    params:
+      # provisioned by `3dgeo-tiles fetch-geoid --region ch`
+      paths: ["${PROJ_GRID_DIR}/ch_swisstopo_chgeo2004_ETRS89_LN02.tif"]
+      version: ch_swisstopo_chgeo2004_ETRS89_LN02
+
   - id: overture.buildings
     adapter: overture
     role: buildings

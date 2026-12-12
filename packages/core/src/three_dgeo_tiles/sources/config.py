@@ -20,7 +20,9 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from three_dgeo_tiles.config import repo_root
 
-AdapterName = Literal["http_bulk_tiles", "stac_static", "overture", "lds_wfs", "local_file"]
+AdapterName = Literal[
+    "http_bulk_tiles", "stac_static", "stac_api", "overture", "lds_wfs", "local_file"
+]
 Role = Literal[
     "lidar",
     "dem",

@@ -36,7 +36,7 @@
   - **Merge gate:** run `scripts/ci_local.sh` (lint, mypy, unit and integration tests, doctor, the Playwright viewer suite) on a clean checkout of the PR head, paste its result block (commit SHA, commands, pass counts, durations) into the PR, and merge only if every step passes and the SHA is the PR head.
   - **Do not start `workflow_dispatch` runs** unless the human asks.
   - **Push in batches** to PR branches, not in many small steps.
-  - After the reset, the trimmed workflow on branch `ci-trim-after-reset` replaces this rule (with the human's go-ahead).
+  - The trimmed workflow on branch `ci-trim-after-reset` is **not** to be merged (the human, dev issue 50): the repository will be public by then.
 
 ## Working rules (plan §8, copied in M1; the plan is authoritative if they ever differ)
 

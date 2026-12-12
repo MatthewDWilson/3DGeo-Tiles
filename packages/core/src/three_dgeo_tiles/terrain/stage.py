@@ -409,8 +409,9 @@ class TerrainStage:
     name = "terrain"
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
     # 2: coarse levels lowered under road and water corridors (ADR 0030);
-    # 3: procedural ground texture (ADR 0033); 4: car parks and bay lines (issue #31)
-    algorithm_version = "4"
+    # 3: procedural ground texture (ADR 0033); 4: car parks and bay lines (issue #31);
+    # 5: source_provider from the DEM source (was always "linz"; ADR 0040)
+    algorithm_version = "5"
     #: Only this style section reaches the fingerprint: the mesh, which every draped
     #: layer depends on, is not rebuilt for other style changes (``ground.seed``, not
     #: ``global_seed``, seeds the ground noise).
@@ -529,7 +530,7 @@ class TerrainStage:
                     "row": {
                         "feature_id": f"terrain:{tile_id}",
                         "feature_type": "terrain",
-                        "source_provider": "linz",
+                        "source_provider": dem_entry.source_id.split(".", 1)[0],
                         "source_record_id": dem_entry.source_id,
                         "lod": "n/a",
                         "reconstruction_method": "pymartini RTIN",

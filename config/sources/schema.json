@@ -96,6 +96,7 @@
           "enum": [
             "http_bulk_tiles",
             "stac_static",
+            "stac_api",
             "overture",
             "lds_wfs",
             "local_file"

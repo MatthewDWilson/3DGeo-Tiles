@@ -1,0 +1,13 @@
+# Region profile (ADR 0039): Switzerland. Spikes in ADR 0039 (E0, 2026-12-12).
+id: ch
+country: CH
+horizontal_crs: EPSG:2056
+horizontal_name: CH1903+ / LV95
+vertical_crs: EPSG:5728   # LN02, the height system of swissALTI3D and swissSURFACE3D
+vertical_name: LN02
+geoid_grid: ch_swisstopo_chgeo2004_ETRS89_LN02.tif
+# sha256 of the grid fetched from cdn.proj.org on 2026-12-12 (295,192 bytes).
+geoid_sha256: ec9638c152f4519278b3e7a781d1a7c2769bd54de39accec099bd5036f4fd214
+separation_range: [46.8, 47.8]   # h - H: 47.218 m at the Zurich check point
+check_point: [2683561.0, 1247384.0]
+grid: config/tiling/ch-lv95-quadtree.yml

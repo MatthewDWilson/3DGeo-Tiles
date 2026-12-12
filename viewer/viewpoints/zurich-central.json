@@ -1,0 +1,104 @@
+{
+ "aoi_id": "zurich-central",
+ "height_reference": "ellipsoidal (WGS84), metres",
+ "status": "proposed by the agent (Europe plan E3, ADR 0040); not yet reviewed",
+ "version": 1,
+ "viewpoints": [
+  {
+   "id": "overview",
+   "name": "Whole AOI from the south",
+   "type": "overview",
+   "lon": 8.545,
+   "lat": 47.347199,
+   "height": 2771.2,
+   "heading": 0,
+   "pitch": -40,
+   "target": {
+    "lon": 8.545,
+    "lat": 47.372,
+    "h": 457.2
+   },
+   "note": "5 km² central Zurich (Europe plan E3, ADR 0040)"
+  },
+  {
+   "id": "limmat-altstadt",
+   "name": "The Limmat through the old town",
+   "type": "residential",
+   "lon": 8.539965,
+   "lat": 47.365853,
+   "height": 830.0,
+   "heading": 30,
+   "pitch": -35,
+   "target": {
+    "lon": 8.5435,
+    "lat": 47.37,
+    "h": 457.2
+   },
+   "note": "bridges, Grossmünster, Fraumünster"
+  },
+  {
+   "id": "grossmuenster",
+   "name": "Grossmünster above the Altstadt",
+   "type": "heritage",
+   "lon": 8.545231,
+   "lat": 47.368356,
+   "height": 532.1,
+   "heading": 330,
+   "pitch": -22,
+   "target": {
+    "lon": 8.544,
+    "lat": 47.3698,
+    "h": 457.2
+   },
+   "note": "twin towers and pitched roofs"
+  },
+  {
+   "id": "eth-hill",
+   "name": "ETH and the university on the hill",
+   "type": "commercial",
+   "lon": 8.55168,
+   "lat": 47.3749,
+   "height": 720.2,
+   "heading": 300,
+   "pitch": -35,
+   "target": {
+    "lon": 8.5481,
+    "lat": 47.3763,
+    "h": 502.2
+   },
+   "note": "domed main buildings, trees on the slope"
+  },
+  {
+   "id": "bellevue-lake",
+   "name": "Bellevue and the lake edge",
+   "type": "water",
+   "lon": 8.543683,
+   "lat": 47.368951,
+   "height": 587.4,
+   "heading": 160,
+   "pitch": -25,
+   "target": {
+    "lon": 8.545,
+    "lat": 47.3665,
+    "h": 452.2
+   },
+   "note": "Quaibrücke and the lake front"
+  },
+  {
+   "id": "niederdorf",
+   "name": "An old-town lane",
+   "type": "street",
+   "lon": 8.544,
+   "lat": 47.374768,
+   "height": 509.5,
+   "heading": 180,
+   "pitch": -20,
+   "target": {
+    "lon": 8.544,
+    "lat": 47.3735,
+    "h": 458.2
+   },
+   "note": "Niederdorf roofs and hedges"
+  }
+ ]
+}

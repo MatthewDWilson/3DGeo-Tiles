@@ -33,25 +33,41 @@ After that, a plan for a European application. The human approved amending §5.4
 | M12 EDDIE v5 plugin | Not started | R5 |
 
 ## Blocked
-- Nothing.
+- Nothing. (The Zurich terrain QA question, dev issue 49, was answered on 2026-12-12: option B.)
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
 - **Why:** the account's GitHub Actions minutes reached 99% on 2026-12-12 (about 1,700 billed minutes since 1 December: 125 runs of about 14 minutes; viewer job about 8.4 minutes, lint and tests about 5.9).
 - **Now:** `ci.yml` runs only on `workflow_dispatch`, and no runs are started unless the human asks. The merge gate is `scripts/ci_local.sh` on the PR head, with its result block pasted into the PR.
 - **Pushes:** in batches.
 - **Open item: the reset date.** Probably 1 January 2027; the human will confirm it from Settings → Billing.
-- **After the reset:** merge the trimmed workflow (branch `ci-trim-after-reset`, with the human's go-ahead):
-  - lint and tests on `pull_request`, skipped for docs-only changes;
-  - the viewer job only on push to `main` and `workflow_dispatch`;
-  - one run per branch at a time (`cancel-in-progress`).
+- **Trimmed workflow: not used.** The human said no on dev issue 50 (2026-12-12): the repository will be public by then. Branch `ci-trim-after-reset` stays unmerged.
 
-## Europe: Zurich PoC (in progress; dev issue 31: "go ahead with the first PoC for Zurich")
+## Review dev issue 50 (2026-12-12): decisions
+- **Proceed.** The human checked all four sites, Zurich included.
+- **dev PR 48:** tile names `ch-lv95-q` approved; neutral manifest anchor names approved (§5.4 change, own PR); Zurich roof colours and the PROJ/REFRAME height difference documented as input-data limitations (ADR 0040); building sources as a pipeline option, with official 3D buildings first and OSM buildings they lack still included, several sources allowed.
+- **dev issue 49:** terrain QA option B (RMSE within 1 m, plus a limit on the share beyond 1 m), after re-measuring NZ.
+- **Roofer determinism:** accept small differences.
+- **CI trim around 1 January: no**; the repository will be public by then. The local gate (ADR 0037) stays until then.
+- **Old worktrees:** removed (11 worktrees, 1.4 GB of scratch builds).
+- **Usability:** the tile-generation API must be flexible, with options (parcel boundaries, multiple building sources).
+- **Feedback issues:** dev PR 46 straight fences and optional parcel boundaries; dev PR 43 straight car-park bays split into about 6 m spaces; dev PR 13 water shading; dev PR 39 no vegetation inside buildings, and the latest source wins in conflicts; dev PR 28 a stadium style; dev PR 18 an Auckland bridge; dev PR 22 Auckland railway.
+- **New sites:** dev issue 51 Luxembourg with official 3D buildings (**priority**); dev issue 52 Northland rural (non-urban).
+
+## Europe: Zurich PoC (dev issue 31: "go ahead with the first PoC for Zurich"; merged in dev PR 48)
 ### E0 spikes and E1 region profiles (ADR 0039)
 - **Spikes (2026-12-12):** swisstopo OGD terms read in full: free use, redistribution, derivatives and commercial use, with a mandatory "© swisstopo" credit; no keys. The STAC API, a 2018 LAS tile (LAS 1.2, no CRS in the header, 12.9 pts/m², classes 2/3/6), a SWISSIMAGE COG window read (5.4 s for 100 m) and the LV95 + LN02 transform all work. Details and numbers in ADR 0039.
 - **Vertical datum [verify]:** PROJ's CHGeo2004 grids agree with each other to 1 mm, but swisstopo's REFRAME `lv95towgs84` heights differ from them by 0.08–0.22 m in Zurich (0.63 m at the Bern origin). This matters only for absolute heights; all Swiss inputs share LN02.
 - **Region profiles:** `config/regions/<id>.yml` sets the CRS, height system, geoid grid and checks, and the tile grid. The source profile chooses it (default `nz`), the lock records it, and worker processes get it through `$THREEDGEO_REGION`.
 - **NZ unchanged:** Kaiapoi built from scratch with `main` and with this change in two fresh data dirs gives the same product ID (`1ba8091598a83894`). All 494 files are byte-identical except the buildings layer and the files that summarise it (94 GLBs).
 - **Open issue, buildings determinism:** the buildings layer also differs between two runs of `main` itself (88 GLBs). roofer's output varies slightly between runs (for example, a LoD1.2 volume of 970.09 against 969.96 m³, with roof heights within a few centimetres). M9 recorded identical products from two clean data dirs, so this is a regression since M9, not caused by regions. To investigate (roofer threads, `-j`).
+
+### E2 and E3: Zurich from swisstopo (ADR 0040; draft PR, §5.2 wording waits for approval)
+- **Sources:** new `stac_api` adapter; swissSURFACE3D 2024 COPC (25.5 pts/m², replaces the 2018 LAS the plan expected), swissALTI3D 2026, swissSURFACE3D Raster 2024, SWISSIMAGE 10 cm 2025, CHGeo2004; Overture as in NZ. Resolve and acquire: 100% coverage, 1.7 GB.
+- **Region `ch`, grid `ch-lv95-q`, AOI `zurich-central`** (5.04 km²), style `switzerland@0.1.0` (roofs and roads measured; trees, water, facades and boundaries set by hand: the photo is leaf-off).
+- **Build:** every stage runs; 1,406 s. Validator 0 errors; integrity and companion join pass; 37,364 features (4,976 buildings, 4,672 LoD2.2; 15,223 trees; 10,087 barriers); 140 MB. **Not published:** terrain RMSE (see Blocked).
+- **Fixes found by the first non-NZ build:** the HTTP client dropped URL query strings when it passed parameters (httpx), the companion check fixed the `nztm-q` prefix, and swisstopo's upper-case checksums.
+- **Screenshots, inspected:** `docs/evidence/europe/zurich/zurich-views.jpg` (the whole AOI, the Limmat, the Grossmünster's towers above the old town, the domed main building on the hill, the Bellevue lake edge, an old-town lane). Roofs render grey-lilac where the old town has brown-red tiles.
+- **Viewer suite on the Zurich output** (product `b0f61f9bab1a019f`, validator 0 errors): 14 passed in 1,834 s, after fixing NZ assumptions in the tests (NZTM, the NZ geoid, the `nztm-q` prefix) and the terrain rows' fixed `linz` provider. Zurich viewpoints proposed in `viewer/viewpoints/zurich-central.json`; the sheet shows the six of them.
 
 ## M1 results (2026-12-09)
 - **PR:** dev issue 2, squash-merged as `912d25f`, tagged `m1-done`. CI on the PR head: https://github.com/MatthewDWilson/3DGeo-Tiles/actions/runs/48165214017 (green). CI on main (`ffcfd60`, the merge plus this STATUS update; the run for `912d25f` alone was cancelled by the concurrency group when this commit was pushed): https://github.com/MatthewDWilson/3DGeo-Tiles/actions/runs/48165819643 (green).

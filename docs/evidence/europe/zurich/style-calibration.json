@@ -1,0 +1,284 @@
+{
+  "layers": {
+    "road": {
+      "cycleway": {
+        "calibration_features": 47,
+        "held_out": {
+          "base": {
+            "median_de": 10.7,
+            "n": 34,
+            "p90_de": 18.7
+          },
+          "calibrated": {
+            "median_de": 7.8,
+            "n": 34,
+            "p90_de": 20.9
+          }
+        },
+        "measured": true
+      },
+      "footway": {
+        "calibration_features": 243,
+        "held_out": {
+          "base": {
+            "median_de": 8.9,
+            "n": 274,
+            "p90_de": 46.5
+          },
+          "calibrated": {
+            "median_de": 16.1,
+            "n": 274,
+            "p90_de": 29.2
+          }
+        },
+        "measured": true
+      },
+      "living_street": {
+        "calibration_features": 23,
+        "held_out": {
+          "base": {
+            "median_de": 20.6,
+            "n": 14,
+            "p90_de": 30.4
+          },
+          "calibrated": {
+            "median_de": 11.0,
+            "n": 14,
+            "p90_de": 40.5
+          }
+        },
+        "measured": true
+      },
+      "motorway": {
+        "calibration_features": 0,
+        "held_out": {
+          "base": null,
+          "calibrated": null
+        },
+        "measured": false
+      },
+      "narrow_gauge": {
+        "calibration_features": 0,
+        "held_out": {
+          "base": null,
+          "calibrated": null
+        },
+        "measured": false
+      },
+      "path": {
+        "calibration_features": 52,
+        "held_out": {
+          "base": {
+            "median_de": 21.6,
+            "n": 55,
+            "p90_de": 42.5
+          },
+          "calibrated": {
+            "median_de": 17.9,
+            "n": 55,
+            "p90_de": 34.4
+          }
+        },
+        "measured": true
+      },
+      "pedestrian": {
+        "calibration_features": 84,
+        "held_out": {
+          "base": {
+            "median_de": 37.3,
+            "n": 80,
+            "p90_de": 47.4
+          },
+          "calibrated": {
+            "median_de": 9.5,
+            "n": 80,
+            "p90_de": 37.3
+          }
+        },
+        "measured": true
+      },
+      "primary": {
+        "calibration_features": 28,
+        "held_out": {
+          "base": {
+            "median_de": 20.2,
+            "n": 31,
+            "p90_de": 22.6
+          },
+          "calibrated": {
+            "median_de": 2.7,
+            "n": 31,
+            "p90_de": 13.9
+          }
+        },
+        "measured": true
+      },
+      "residential": {
+        "calibration_features": 307,
+        "held_out": {
+          "base": {
+            "median_de": 19.1,
+            "n": 291,
+            "p90_de": 24.6
+          },
+          "calibrated": {
+            "median_de": 17.5,
+            "n": 291,
+            "p90_de": 27.3
+          }
+        },
+        "measured": true
+      },
+      "secondary": {
+        "calibration_features": 53,
+        "held_out": {
+          "base": {
+            "median_de": 18.2,
+            "n": 39,
+            "p90_de": 20.1
+          },
+          "calibrated": {
+            "median_de": 4.8,
+            "n": 39,
+            "p90_de": 34.7
+          }
+        },
+        "measured": true
+      },
+      "service": {
+        "calibration_features": 288,
+        "held_out": {
+          "base": {
+            "median_de": 18.9,
+            "n": 305,
+            "p90_de": 30.0
+          },
+          "calibrated": {
+            "median_de": 19.0,
+            "n": 305,
+            "p90_de": 27.8
+          }
+        },
+        "measured": true
+      },
+      "standard_gauge": {
+        "calibration_features": 0,
+        "held_out": {
+          "base": null,
+          "calibrated": null
+        },
+        "measured": false
+      },
+      "steps": {
+        "calibration_features": 144,
+        "held_out": {
+          "base": {
+            "median_de": 15.9,
+            "n": 133,
+            "p90_de": 50.0
+          },
+          "calibrated": {
+            "median_de": 20.5,
+            "n": 133,
+            "p90_de": 34.1
+          }
+        },
+        "measured": true
+      },
+      "tertiary": {
+        "calibration_features": 145,
+        "held_out": {
+          "base": {
+            "median_de": 16.9,
+            "n": 129,
+            "p90_de": 21.0
+          },
+          "calibrated": {
+            "median_de": 5.5,
+            "n": 129,
+            "p90_de": 32.2
+          }
+        },
+        "measured": true
+      },
+      "track": {
+        "calibration_features": 0,
+        "held_out": {
+          "base": null,
+          "calibrated": null
+        },
+        "measured": false
+      },
+      "trunk": {
+        "calibration_features": 0,
+        "held_out": {
+          "base": null,
+          "calibrated": null
+        },
+        "measured": false
+      },
+      "unclassified": {
+        "calibration_features": 4,
+        "held_out": {
+          "base": {
+            "median_de": 14.2,
+            "n": 5,
+            "p90_de": 20.5
+          },
+          "calibrated": {
+            "median_de": 14.2,
+            "n": 5,
+            "p90_de": 20.5
+          }
+        },
+        "measured": false
+      }
+    },
+    "roof": {
+      "calibration_features": 1008,
+      "held_out": {
+        "base": {
+          "median_de": 17.7,
+          "n": 1019,
+          "p90_de": 31.1
+        },
+        "calibrated": {
+          "median_de": 4.6,
+          "n": 1019,
+          "p90_de": 9.1
+        }
+      }
+    },
+    "tree": {
+      "calibration_features": 813,
+      "held_out": {
+        "base": {
+          "median_de": 23.6,
+          "n": 800,
+          "p90_de": 30.3
+        },
+        "calibrated": {
+          "median_de": 4.3,
+          "n": 800,
+          "p90_de": 7.1
+        }
+      }
+    },
+    "water": {
+      "all": {
+        "base": {
+          "median_de": 26.1,
+          "n": 7,
+          "p90_de": 31.2
+        },
+        "calibrated": {
+          "median_de": 17.1,
+          "n": 7,
+          "p90_de": 31.6
+        }
+      },
+      "features": 7,
+      "note": "fitted on all water bodies (too few to hold out)"
+    }
+  }
+}

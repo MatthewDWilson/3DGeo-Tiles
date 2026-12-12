@@ -74,7 +74,7 @@ def multihash_to_sha256(mh: str) -> str:
     """STAC ``file:checksum`` multihash (``1220`` + hex) -> plain sha256 hex."""
     if not mh.startswith("1220") or len(mh) != 68:
         raise ValueError(f"not a sha2-256 multihash: {mh[:8]}...")
-    return mh[4:]
+    return mh[4:].lower()  # swisstopo writes upper-case hex
 
 
 class HttpClient:
@@ -149,7 +149,10 @@ class HttpClient:
         )
         def once() -> httpx.Response:
             with self._slot(url):
-                req = self._client.build_request(method, url, params=params, headers=all_headers)
+                # httpx replaces a URL's own query with ``params`` (even ``{}``), which
+                # dropped STAC search filters (ADR 0040); merge the credential instead.
+                target = httpx.URL(url).copy_merge_params(params) if params else url
+                req = self._client.build_request(method, target, headers=all_headers)
                 resp = self._client.send(req, stream=stream)
                 if resp.status_code >= 400:
                     resp.read()

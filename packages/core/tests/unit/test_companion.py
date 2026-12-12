@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from three_dgeo_tiles.companion import FIELDS, fields_markdown, undocumented
+import json
+from pathlib import Path
+
+from three_dgeo_tiles.companion import FIELDS, _grid_id, _tile_id, fields_markdown, undocumented
 
 #: §5.6 names every one of these explicitly.
 PLAN_COLUMNS = {
@@ -35,3 +38,12 @@ def test_markdown_lists_every_field_once() -> None:
 
 def test_undocumented() -> None:
     assert undocumented(["feature_id", "zzz_new", "geometry"]) == ["zzz_new"]
+
+
+def test_tile_ids_follow_the_product_grid(tmp_path: Path) -> None:
+    """Tile IDs take the grid ID from the manifest (``ch-lv95-q`` in Zurich, ADR 0040)."""
+    glb = tmp_path / "layers" / "terrain" / "tiles" / "3" / "10482_4871.glb"
+    assert _tile_id(tmp_path, glb) == "nztm-q/3/10482/4871"
+    assert _grid_id(tmp_path) == "nztm-q"  # no manifest: the NZ grid
+    (tmp_path / "manifest.json").write_text(json.dumps({"grid": {"id": "ch-lv95-q"}}))
+    assert _tile_id(tmp_path, glb, _grid_id(tmp_path)) == "ch-lv95-q/3/10482/4871"

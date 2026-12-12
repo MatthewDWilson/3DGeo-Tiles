@@ -22,7 +22,7 @@ import pytest
 from PIL import Image
 from pyproj import Transformer
 
-from three_dgeo_tiles.crs import NZTM, vertical_transformer
+from three_dgeo_tiles.crs import horizontal_crs, vertical_transformer
 
 REPO = Path(__file__).resolve().parents[4]
 ViewerPage = Any  # conftest.ViewerPage (conftest modules are not importable)
@@ -53,7 +53,7 @@ def _roof_targets(product: Path) -> list[dict[str, Any]]:
         gdf = gdf[gdf["roof_elev_at_point_m"].notna()]
     idx = np.linspace(0, len(gdf) - 1, N_PICKS).round().astype(int)
     vt = vertical_transformer()
-    to_geo = Transformer.from_crs(NZTM, "EPSG:4326", always_xy=True)
+    to_geo = Transformer.from_crs(horizontal_crs(), "EPSG:4326", always_xy=True)
     out = []
     for _, row in gdf.iloc[idx].iterrows():
         c = row.geometry.representative_point() if at_point else row.geometry.centroid
@@ -139,7 +139,8 @@ def test_terrain_height_at_anchor(viewer: ViewerPage, product: Path) -> None:
     finally:
         if hide:
             viewer.page.click(toggle)  # the page is shared by the module's tests
-    assert r["properties"]["feature_id"].startswith("terrain:nztm-q/"), r
+    grid = json.loads((product / "manifest.json").read_text())["grid"]["id"]
+    assert r["properties"]["feature_id"].startswith(f"terrain:{grid}/"), r
     assert r["properties"]["feature_type"] == "terrain"
     assert r["pickedHeight"] is not None
     assert abs(r["pickedHeight"] - expected) < TERRAIN_HEIGHT_TOL_M, (r, check)
@@ -307,7 +308,7 @@ def _surface_targets(product: Path, layer: str) -> list[dict[str, Any]]:
     else:
         gdf = gdf.sort_values("area_m2", ascending=False).iloc[:1]
     vt = vertical_transformer()
-    to_geo = Transformer.from_crs(NZTM, "EPSG:4326", always_xy=True)
+    to_geo = Transformer.from_crs(horizontal_crs(), "EPSG:4326", always_xy=True)
     out = []
     for _, row in gdf.iterrows():
         c = row.geometry.representative_point()
@@ -380,7 +381,7 @@ def test_building_base_closeups(viewer: ViewerPage, product: Path, screenshot_di
     gdf = gdf.assign(drop=gdf["ground_elev_m"] - gdf["base_elev_m"])
     gdf = gdf.sort_values(["drop", "feature_id"], ascending=[False, True]).head(N_BASE_CLOSEUPS)
     vt = vertical_transformer()
-    to_geo = Transformer.from_crs(NZTM, "EPSG:4326", always_xy=True)
+    to_geo = Transformer.from_crs(horizontal_crs(), "EPSG:4326", always_xy=True)
     for k, (_, row) in enumerate(gdf.iterrows()):
         c = row.geometry.representative_point()
         _, _, h = vt.transform(c.x, c.y, row["base_elev_m"])
@@ -435,7 +436,7 @@ def test_street_level_closeups(viewer: ViewerPage, product: Path, screenshot_dir
     water = gdf[gdf["feature_id"].str.startswith("water:")].sort_values("area_m2", ascending=False)
     picks += [("water", r) for _, r in water.head(1).iterrows()]
     vt = vertical_transformer()
-    to_geo = Transformer.from_crs(NZTM, "EPSG:4326", always_xy=True)
+    to_geo = Transformer.from_crs(horizontal_crs(), "EPSG:4326", always_xy=True)
     for k, (kind, row) in enumerate(picks):
         c = row.geometry.representative_point()
         _, _, h = vt.transform(c.x, c.y, row["surface_elev_at_point_m"])
@@ -481,7 +482,7 @@ def test_bridge_closeups(viewer: ViewerPage, product: Path, screenshot_dir: Path
         pytest.skip("no deck of 15 m or more")
     parts.sort(key=lambda p: (-p["height_max_m"], p["feature_id"]))
     vt = vertical_transformer()
-    to_geo = Transformer.from_crs(NZTM, "EPSG:4326", always_xy=True)
+    to_geo = Transformer.from_crs(horizontal_crs(), "EPSG:4326", always_xy=True)
     for k, p in enumerate(parts[:N_BRIDGE_VIEWS]):
         x, y, z = p["mid"]
         _, _, h = vt.transform(x, y, z)
@@ -516,7 +517,7 @@ def _tree_targets(product: Path, n: int, min_height: float = 8.0) -> list[dict[s
     trees = trees.sort_values("feature_id")
     trees = trees.iloc[np.linspace(0, len(trees) - 1, n).round().astype(int)]
     vt = vertical_transformer()
-    to_geo = Transformer.from_crs(NZTM, "EPSG:4326", always_xy=True)
+    to_geo = Transformer.from_crs(horizontal_crs(), "EPSG:4326", always_xy=True)
     out = []
     for _, row in trees.iterrows():
         p = row.geometry

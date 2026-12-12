@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Europe: Zurich PoC (2026-12-13)
+- **Region profiles** (dev PR 47, ADR 0039): CRS, height system, geoid grid and tile grid from `config/regions/<id>.yml`; NZ unchanged.
+- **New adapter `stac_api`**, swisstopo sources (swissSURFACE3D 2024 COPC, swissALTI3D, swissSURFACE3D Raster, SWISSIMAGE 10 cm, CHGeo2004), region `ch`, grid `ch-lv95-q`, AOI `zurich-central`, profile `ch-zurich`.
+- **Style:** `switzerland@0.1.0` (provisional; roofs and roads measured, facades and boundaries set by hand).
+- **Fixes:** URL query strings kept by the HTTP client; grid-aware tile IDs in the companion check; zipped LAS and COPC LiDAR in `prepare`.
+- ADR 0040; plan §5.2 amended (waits for the human's approval).
+
 ### M10 fences, hedges and walls (2026-12-12)
 - **New stage and layer `barriers`** (L3, ADD, root error 20 m; feature type `barrier`): OSM barriers from `overture.infrastructure`, plus rule lines (front, side, edge) from plots that divide residential blocks among their houses. Rule lines become hedges where the photo is green and the nDSM is 0.6–3.5 m (`barriers.evidence`). One primitive per material (fence boards, masonry, foliage, rails) with procedural textures.
 - **Tiles (algorithm 4):** optional layers without a tileset are skipped; the manifest lists only the included layers.

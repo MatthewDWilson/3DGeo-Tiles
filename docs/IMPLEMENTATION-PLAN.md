@@ -299,7 +299,7 @@ Record the output in `docs/STATUS.md`.
   | L2 | 512 m |
   | L3 | 256 m |
 
-  Cell `(level, ix, iy)` covers `[ix·s, (ix+1)·s) × [iy·s, (iy+1)·s)`. Tile ID string: `nztm-q/<level>/<ix>/<iy>`. The grid definition is config (`config/tiling/nztm-quadtree.yml`). Other regions get their own grid file later.
+  Cell `(level, ix, iy)` covers `[ix·s, (ix+1)·s) × [iy·s, (iy+1)·s)`. Tile ID string: `nztm-q/<level>/<ix>/<iy>`. The grid definition is config (`config/tiling/nztm-quadtree.yml`). **Other regions** (ADR 0040; approved by the human on dev PR 48, 2026-12-12) have their own grid file, named in the region profile (ADR 0039), with the same levels in the region's CRS and a tile ID prefix of the lower-case ISO 3166-1 alpha-2 code, the CRS name and `q`: Switzerland is `ch-lv95-q/<level>/<ix>/<iy>` in EPSG:2056 (`config/tiling/ch-lv95-quadtree.yml`). NZ keeps `nztm-q`.
 - **Tile set:** only cells that intersect the AOI plus halo are created. Each layer tileset's root is a content-less node bounding all of the layer's L0 cells.
 - **Ownership:**
   - **Buildings** go in the L3 cell containing the footprint's `representative_point()`. A building is included only if that point is inside the AOI polygon. Buildings are never cut.

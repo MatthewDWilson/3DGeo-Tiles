@@ -20,6 +20,7 @@ from three_dgeo_tiles.sources.http_bulk_tiles import HttpBulkTiles
 from three_dgeo_tiles.sources.local_file import LocalFile
 from three_dgeo_tiles.sources.lock import LockEntry, SourceLock
 from three_dgeo_tiles.sources.overture import Overture
+from three_dgeo_tiles.sources.stac_api import StacApi
 from three_dgeo_tiles.sources.stac_static import StacStatic
 
 log = get_logger(__name__)
@@ -27,6 +28,7 @@ log = get_logger(__name__)
 ADAPTERS: dict[str, Adapter] = {
     "http_bulk_tiles": HttpBulkTiles(),
     "stac_static": StacStatic(),
+    "stac_api": StacApi(),
     "overture": Overture(),
     "local_file": LocalFile(),
 }

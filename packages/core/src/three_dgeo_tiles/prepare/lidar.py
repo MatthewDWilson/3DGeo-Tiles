@@ -17,6 +17,8 @@ peak 417 MB instead of 3.6 GB, with byte-identical output; ADR 0028).
 from __future__ import annotations
 
 import json
+import shutil
+import zipfile
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -30,6 +32,32 @@ ORIG = "OrigClassification"
 CHUNK = 1_000_000
 
 
+def laz_name(name: str) -> str:
+    """Output tile name: ``x.las.zip`` and ``x.las`` become ``x.laz``; ``x.laz`` stays."""
+    name = name.removesuffix(".zip")
+    return name[: -len(".las")] + ".laz" if name.lower().endswith(".las") else name
+
+
+def assigned_srs(entry: Any) -> str | None:
+    """``crs+vertical`` for a lock entry whose query asks to assign it (``assign_crs``)."""
+    if not entry.query.get("assign_crs"):
+        return None
+    if not entry.crs or not entry.vertical_crs:
+        raise ValueError(f"{entry.source_id}: assign_crs needs crs and vertical_crs")
+    return f"{entry.crs}+{entry.vertical_crs.split(':')[1]}"
+
+
+def _unzipped(src: str, dest: Path) -> Path:
+    """Extract the single LAS/LAZ member of a zipped tile to ``dest``."""
+    with zipfile.ZipFile(src) as z:
+        members = [m for m in z.namelist() if m.lower().endswith((".las", ".laz"))]
+        if len(members) != 1:
+            raise ValueError(f"{src}: expected one LAS/LAZ member, found {members}")
+        with z.open(members[0]) as f, dest.open("wb") as out:
+            shutil.copyfileobj(f, out, 1 << 20)
+    return dest
+
+
 def where_clause(from_classes: list[int], hag_min: float) -> str:
     cls = " || ".join(f"Classification == {c}" for c in from_classes)
     return f"({cls}) && HeightAboveGround > {hag_min}"
@@ -40,8 +68,11 @@ def pipeline_stages(job: dict[str, Any], footprints: str | None = None) -> list[
     string drops the overlay (no footprint near the tile)."""
     rc = job["reclass"]
     fp = job["footprints"] if footprints is None else footprints
+    reader: dict[str, Any] = {"type": "readers.las", "filename": job["src"]}
+    if job.get("srs"):
+        reader["override_srs"] = job["srs"]
     stages = [
-        {"type": "readers.las", "filename": job["src"]},
+        reader,
         {"type": "filters.crop", "polygon": job["crop_wkt"]},
         {"type": "filters.ferry", "dimensions": f"Classification => {ORIG}"},
         {"type": "filters.hag_dem", "raster": job["dem"]},
@@ -115,6 +146,9 @@ class _Stats:
 def reclassify_tile(job: dict[str, Any]) -> dict[str, Any]:
     """Run one tile; return point counts and class histograms (all and inside the AOI)."""
     sub = Path(job["dest"] + ".footprints.fgb")
+    unzipped = Path(job["dest"] + ".src.las")
+    if job["src"].endswith(".zip"):
+        job = {**job, "src": str(_unzipped(job["src"], unzipped))}
     stats = _Stats(job["aoi_wkt"])
     try:
         p = pdal.Pipeline(json.dumps(pipeline_stages(job, tile_footprints(job, sub))))
@@ -127,6 +161,7 @@ def reclassify_tile(job: dict[str, Any]) -> dict[str, Any]:
                 stats.add(arr)
     finally:
         sub.unlink(missing_ok=True)
+        unzipped.unlink(missing_ok=True)
     if stats.points == 0:
         Path(job["dest"]).unlink(missing_ok=True)
         return {"points": 0}

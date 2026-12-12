@@ -157,3 +157,21 @@ def test_multihash() -> None:
     assert multihash_to_sha256("1220" + SHA) == SHA
     with pytest.raises(ValueError):
         multihash_to_sha256("1114" + SHA)
+
+
+@respx.mock
+def test_url_query_is_kept(client: HttpClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A URL's own query survives, with and without a query-parameter credential
+    (httpx replaces it when ``params`` is passed; ADR 0040)."""
+    seen: list[dict[str, str]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(dict(request.url.params))
+        return httpx.Response(200, json={})
+
+    respx.get(host="data.example.org").mock(side_effect=handler)
+    client.get_json("https://data.example.org/search?collections=c&bbox=1,2,3,4")
+    monkeypatch.setenv(CRED.env, SENTINEL)
+    client.get_json("https://data.example.org/search?collections=c", credential=CRED)
+    assert seen[0] == {"collections": "c", "bbox": "1,2,3,4"}
+    assert seen[1] == {"collections": "c", "key": SENTINEL}

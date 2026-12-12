@@ -22,7 +22,7 @@ from three_dgeo_tiles.pipeline.runner import (
     atomic_output,
 )
 from three_dgeo_tiles.prepare.gdalenv import data_sources
-from three_dgeo_tiles.prepare.lidar import reclassify_tile
+from three_dgeo_tiles.prepare.lidar import assigned_srs, laz_name, reclassify_tile
 from three_dgeo_tiles.prepare.ortho import mosaic_ortho
 from three_dgeo_tiles.prepare.rasters import aligned_bounds, nodata_share, warp_elevation
 
@@ -134,10 +134,13 @@ class PrepareStage:
         for src in data_sources(lidar, ctx.cache_root):
             if src.startswith("/vsicurl/"):
                 raise StageError(f"LiDAR tile not in the cache (run acquire): {src}")
-            tile = Path(src).name
+            tile = laz_name(Path(src).name)
             jobs[f"lidar/{tile}"] = {
                 "src": src,
                 "dest": str(ws.path / "lidar" / tile),
+                # Tiles without a CRS in the header (swisstopo LAS 1.2, ADR 0040) get the
+                # source's; NZ tiles carry theirs and are read as before.
+                "srs": assigned_srs(lidar),
                 "crop_wkt": halo.wkt,
                 "aoi_wkt": ctx.aoi.nztm.wkt,
                 "dem": str(ws.path / out["dem"]["file"]),
