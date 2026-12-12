@@ -85,6 +85,15 @@
           }
         },
         "roof_fallback_palette": {"$ref": "#/$defs/weightedColours"},
+        "roof_tone": {
+          "description": "Applied to roof colours measured from the ortho, which read pale in sunlit aerial photos (issue #31): HLS lightness and saturation are multiplied by these factors.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lightness": {"type": "number", "exclusiveMinimum": 0, "maximum": 2},
+            "saturation": {"type": "number", "minimum": 0, "maximum": 3}
+          }
+        },
         "roof_roughness": {"$ref": "#/$defs/unit"},
         "facade_roughness": {"$ref": "#/$defs/unit"},
         "facade_jitter": {
@@ -255,6 +264,12 @@
           }
         },
         "crown_palette": {"$ref": "#/$defs/weightedColours"},
+        "crown_palette_by_archetype": {
+          "description": "Crown palettes per archetype (issue #31: darker greens for conifers, lighter for round broadleaf); archetypes not listed use crown_palette.",
+          "type": "object",
+          "propertyNames": {"enum": ["round_broadleaf", "conifer", "columnar"]},
+          "additionalProperties": {"$ref": "#/$defs/weightedColours"}
+        },
         "trunk_colour": {"$ref": "#/$defs/hex"},
         "canopy_colour": {"$ref": "#/$defs/hex"},
         "foliage_texture": {

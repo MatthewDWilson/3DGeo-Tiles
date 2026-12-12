@@ -76,7 +76,7 @@ from three_dgeo_tiles.pipeline.runner import (
     Workspace,
     style_of,
 )
-from three_dgeo_tiles.style import Style, jitter_colour, pick_colour, pick_variant
+from three_dgeo_tiles.style import Style, jitter_colour, pick_colour, pick_variant, tone_rgba
 from three_dgeo_tiles.surfaces import hex_rgba
 from three_dgeo_tiles.terrain.mesh import MeshSampler
 from three_dgeo_tiles.terrain.stage import anchor_for, load_cell_mesh, mesh_npz_path
@@ -137,6 +137,8 @@ def appearance(
     if len(variants) > 1:
         choices["facade_variant"] = pick_variant(rng, variants)
     roof = tuple(int(v) for v in roof_rgba)
+    if roof_observed and b.get("roof_tone"):  # issue #31: ortho roofs read pale
+        roof = tone_rgba(roof, b["roof_tone"])
     if not roof_observed:
         fallback = pick_colour(rng, b["roof_fallback_palette"])
         roof = hex_rgba(fallback)
@@ -780,8 +782,8 @@ class BuildingsStage:
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
     # 2: style profile (§5.10); 3: procedural roofs (ADR 0031); 4: LOD1 drops LiDAR noise
     # above the DSM (#38); 5: facade colour jitter and window variants (issue #31);
-    # 6: public streets win over footprints mostly on them (ADR 0035)
-    algorithm_version = "6"
+    # 6: public streets win over footprints mostly on them (ADR 0035); 7: roof tone (issue #31)
+    algorithm_version = "7"
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "buildings"

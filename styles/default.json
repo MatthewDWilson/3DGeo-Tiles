@@ -1,6 +1,6 @@
 {
   "id": "default",
-  "version": "1.9.0",
+  "version": "1.10.1",
   "scope": "global",
   "provisional": false,
   "description": "Generic default profile (plan §5.10): neutral, plausible materials with no regional claims. Measured values (roof colours sampled from the orthophoto, heights from LiDAR) always take precedence; this profile fills only what is not observed.",
@@ -8,49 +8,50 @@
   "building": {
     "facade_palette": {
       "residential": [
-        {"colour": "#ece8de", "weight": 0.12},
-        {"colour": "#e4ded2", "weight": 0.1},
-        {"colour": "#d8d2c4", "weight": 0.08},
-        {"colour": "#c9c3b6", "weight": 0.07},
-        {"colour": "#b9b2a6", "weight": 0.05},
-        {"colour": "#a89f92", "weight": 0.04},
-        {"colour": "#dcd3b4", "weight": 0.08},
-        {"colour": "#c8cfc6", "weight": 0.07},
-        {"colour": "#b9c4cb", "weight": 0.07},
-        {"colour": "#8f5e4b", "weight": 0.1},
-        {"colour": "#7e6a58", "weight": 0.07},
-        {"colour": "#62666a", "weight": 0.06},
-        {"colour": "#d9c2a8", "weight": 0.05},
-        {"colour": "#9fae94", "weight": 0.04}
+        {"colour": "#e4e0d5", "weight": 0.22},
+        {"colour": "#d6d0c2", "weight": 0.08},
+        {"colour": "#3b3d40", "weight": 0.18},
+        {"colour": "#2b2e31", "weight": 0.07},
+        {"colour": "#696d70", "weight": 0.07},
+        {"colour": "#c3b384", "weight": 0.06},
+        {"colour": "#7c8d70", "weight": 0.05},
+        {"colour": "#8098a8", "weight": 0.05},
+        {"colour": "#6a4031", "weight": 0.08},
+        {"colour": "#5b493a", "weight": 0.05},
+        {"colour": "#8f5e46", "weight": 0.04},
+        {"colour": "#4d5a46", "weight": 0.05}
       ],
       "commercial": [
-        {"colour": "#d8d6d1", "weight": 0.22},
-        {"colour": "#cfcdc8", "weight": 0.2},
-        {"colour": "#b8b6b1", "weight": 0.18},
-        {"colour": "#a3a19c", "weight": 0.12},
-        {"colour": "#c9bfae", "weight": 0.1},
-        {"colour": "#9a6b57", "weight": 0.08},
-        {"colour": "#7d8287", "weight": 0.06},
-        {"colour": "#e6e2d6", "weight": 0.04}
+        {"colour": "#c1bdb5", "weight": 0.22},
+        {"colour": "#b8b5ae", "weight": 0.2},
+        {"colour": "#a3a19a", "weight": 0.18},
+        {"colour": "#918e88", "weight": 0.12},
+        {"colour": "#b7aa93", "weight": 0.1},
+        {"colour": "#885e4d", "weight": 0.08},
+        {"colour": "#6e7277", "weight": 0.06},
+        {"colour": "#dad4c3", "weight": 0.04}
       ],
       "industrial": [
-        {"colour": "#b4b8bb", "weight": 0.5},
-        {"colour": "#9da2a6", "weight": 0.3},
-        {"colour": "#c2bfb7", "weight": 0.2}
+        {"colour": "#898f94", "weight": 0.5},
+        {"colour": "#898f94", "weight": 0.3},
+        {"colour": "#ada99f", "weight": 0.2}
       ],
       "other": [
-        {"colour": "#ded6c6", "weight": 0.35},
-        {"colour": "#cfc8ba", "weight": 0.3},
-        {"colour": "#bdb7ab", "weight": 0.2},
-        {"colour": "#aaa49a", "weight": 0.15}
+        {"colour": "#ded9ce", "weight": 0.3},
+        {"colour": "#3f4144", "weight": 0.25},
+        {"colour": "#74797d", "weight": 0.2},
+        {"colour": "#a59d8d", "weight": 0.15},
+        {"colour": "#6a4031", "weight": 0.1}
       ]
     },
     "roof_fallback_palette": [
-      {"colour": "#78767a", "weight": 0.5},
-      {"colour": "#5f5d60", "weight": 0.3},
-      {"colour": "#8a6a5a", "weight": 0.2}
+      {"colour": "#4b494c", "weight": 0.4},
+      {"colour": "#37383b", "weight": 0.3},
+      {"colour": "#633d31", "weight": 0.15},
+      {"colour": "#313c44", "weight": 0.15}
     ],
     "facade_jitter": {"lightness": 0.08, "saturation": 0.06, "hue_deg": 10},
+    "roof_tone": {"lightness": 0.6, "saturation": 1.2},
     "roof_roughness": 0.8,
     "facade_roughness": 0.9,
     "roof_texture": {
@@ -64,13 +65,13 @@
       }
     },
     "facade_texture": {
-      "seed": 0, "bay_m": 3.0, "storey_m": 3.0, "window": 0.38, "contrast": 0.5,
+      "seed": 0, "bay_m": 3.0, "storey_m": 3.0, "window": 0.57, "contrast": 0.5,
       "variants": [
         {"weight": 0.35},
-        {"weight": 0.2, "window": 0.55, "window_h": 0.45, "bay_m": 3.6},
-        {"weight": 0.2, "window": 0.28, "window_h": 0.55, "bay_m": 2.6, "storey_m": 2.8},
-        {"weight": 0.15, "window": 0.42, "window_h": 0.35, "bay_m": 3.2, "contrast": 0.45},
-        {"weight": 0.1, "window": 0.6, "window_h": 0.55, "bay_m": 4.0, "contrast": 0.55}
+        {"weight": 0.2, "window": 0.82, "window_h": 0.45, "bay_m": 3.6},
+        {"weight": 0.2, "window": 0.42, "window_h": 0.55, "bay_m": 2.6, "storey_m": 2.8},
+        {"weight": 0.15, "window": 0.63, "window_h": 0.35, "bay_m": 3.2, "contrast": 0.45},
+        {"weight": 0.1, "window": 0.85, "window_h": 0.55, "bay_m": 4.0, "contrast": 0.55}
       ],
       "by_group": {
         "commercial": {
@@ -190,6 +191,29 @@
       {"colour": "#4d6e45", "weight": 0.1},
       {"colour": "#6b7f45", "weight": 0.1}
     ],
+    "crown_palette_by_archetype": {
+      "conifer": [
+        {"colour": "#2f4a2c", "weight": 0.3},
+        {"colour": "#34502f", "weight": 0.25},
+        {"colour": "#263d26", "weight": 0.2},
+        {"colour": "#3b5636", "weight": 0.15},
+        {"colour": "#2b4536", "weight": 0.1}
+      ],
+      "round_broadleaf": [
+        {"colour": "#5f8a42", "weight": 0.25},
+        {"colour": "#6d9447", "weight": 0.2},
+        {"colour": "#78a04f", "weight": 0.15},
+        {"colour": "#567f3c", "weight": 0.15},
+        {"colour": "#86a85c", "weight": 0.1},
+        {"colour": "#4f7a3c", "weight": 0.15}
+      ],
+      "columnar": [
+        {"colour": "#46693a", "weight": 0.35},
+        {"colour": "#3f6136", "weight": 0.3},
+        {"colour": "#557a40", "weight": 0.2},
+        {"colour": "#4b6e46", "weight": 0.15}
+      ]
+    },
     "trunk_colour": "#5b4636",
     "canopy_colour": "#4f6f3d",
     "foliage_texture": {"seed": 0, "repeat_m": 2.0, "contrast": 0.45},

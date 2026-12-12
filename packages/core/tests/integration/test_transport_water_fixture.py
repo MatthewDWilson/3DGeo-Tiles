@@ -187,12 +187,12 @@ def test_style_change_reruns_only_style_stages(built: dict[str, Any], tmp_path: 
     for name in ("prepare", "features", "terrain"):
         assert res[name].fp == built["res"][name].fp
     manifest = json.loads((res["tiles"].dir / "manifest.json").read_text())
-    assert manifest["style_profile"] == {"ref": "test-variant@1.9.0", "sha256": style.sha256}
+    assert manifest["style_profile"] == {"ref": "test-variant@1.10.1", "sha256": style.sha256}
     comp = gpd.read_parquet(res["tiles"].dir / "metadata" / "features.parquet")
     for ftype in ("building", "road", "water", "tree"):
         sub = comp[comp["feature_type"] == ftype]
         if len(sub):
-            assert set(sub["style_profile"]) == {"test-variant@1.9.0"}, ftype
+            assert set(sub["style_profile"]) == {"test-variant@1.10.1"}, ftype
     old = built["companion"].set_index("feature_id")
     trees = comp[comp["feature_type"] == "tree"].set_index("feature_id")
     assert set(trees.index) <= set(old.index)  # measured geometry and IDs do not change

@@ -125,6 +125,19 @@ def jitter_colour(rng: np.random.Generator, colour: str, spec: Mapping[str, Any]
     return "#" + "".join(f"{round(v * 255):02x}" for v in out)
 
 
+def tone_rgba(rgba: Sequence[int], spec: Mapping[str, Any]) -> tuple[int, ...]:
+    """``rgba`` with its HLS lightness and saturation multiplied by ``spec``'s
+    ``lightness`` and ``saturation`` (issue #31: measured roof colours read pale)."""
+    import colorsys
+
+    r, g, b = (float(v) / 255 for v in rgba[:3])
+    hue, light, sat = colorsys.rgb_to_hls(r, g, b)
+    light = min(max(light * float(spec.get("lightness", 1.0)), 0.0), 1.0)
+    sat = min(max(sat * float(spec.get("saturation", 1.0)), 0.0), 1.0)
+    out = colorsys.hls_to_rgb(hue, light, sat)
+    return (*(round(v * 255) for v in out), *(int(v) for v in rgba[3:]))
+
+
 def pick_variant(rng: np.random.Generator, variants: Sequence[Mapping[str, Any]]) -> int:
     """Index of a weighted choice from ``[{weight, ...}]``."""
     w = _normalise([float(v.get("weight", 1.0)) for v in variants], "variants")

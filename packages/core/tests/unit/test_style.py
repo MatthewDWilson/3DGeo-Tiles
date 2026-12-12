@@ -17,6 +17,7 @@ from three_dgeo_tiles.style import (
     load_style,
     pick_colour,
     pick_weighted,
+    tone_rgba,
 )
 from three_dgeo_tiles.surfaces import hex_rgba
 
@@ -37,7 +38,7 @@ def _write(tmp_path: Path, doc: dict[str, Any]) -> Path:
 
 def test_default_profile_is_valid_generic_and_global() -> None:
     s = load_style()
-    assert s.ref == "default@1.9.0"
+    assert s.ref == "default@1.10.1"
     assert s.doc["scope"] == "global" and s.doc["provisional"] is False
     assert len(s.sha256) == 64
 
@@ -101,7 +102,9 @@ def test_building_appearance_is_measured_first() -> None:
     """§5.10: an observed roof colour is kept; only unobserved roofs get a fallback."""
     s = load_style()
     facade, roof, choices = appearance(s, "bldg:x", "residential", (10, 20, 30, 255), True)
-    assert roof == (10, 20, 30, 255) and "roof_fallback_colour" not in choices
+    # The measured colour is kept, toned darker (issue #31: ortho roofs read pale).
+    tone = s.section("building")["roof_tone"]
+    assert roof == tone_rgba((10, 20, 30, 255), tone) and "roof_fallback_colour" not in choices
     palette = {p["colour"] for p in s.section("building")["facade_palette"]["residential"]}
     # Issue #31: the palette colour is jittered per building; both are recorded.
     assert choices["facade_palette_colour"] in palette and facade[3] == 255
@@ -119,3 +122,40 @@ def test_facade_groups() -> None:
     assert facade_group(None, "retail") == "commercial"
     assert facade_group("education", "school") == "other"
     assert facade_group(None, None) == "other"
+
+
+def test_tone_rgba_darkens_and_saturates() -> None:
+    """Issue #31: measured roof colours are darkened (HLS lightness x 0.72)."""
+    import colorsys
+
+    from three_dgeo_tiles.style import tone_rgba
+
+    out = tone_rgba((200, 150, 120, 255), {"lightness": 0.72, "saturation": 1.2})
+    assert out[3] == 255
+    _, l0, s0 = colorsys.rgb_to_hls(200 / 255, 150 / 255, 120 / 255)
+    _, l1, s1 = colorsys.rgb_to_hls(*(v / 255 for v in out[:3]))
+    assert l1 == pytest.approx(l0 * 0.72, abs=0.005)
+    assert s1 == pytest.approx(min(s0 * 1.2, 1.0), abs=0.01)
+    assert tone_rgba((10, 20, 30, 255), {}) == (10, 20, 30, 255)
+
+
+def test_default_style_feedback_palettes() -> None:
+    """Issue #31: white and dark grey lead the residential palette; conifers are darker
+    than round broadleaf crowns; residential windows are 50% wider than in 1.9.0."""
+    import colorsys
+
+    s = load_style()
+    res = s.section("building")["facade_palette"]["residential"]
+    top = [c["colour"] for c in sorted(res, key=lambda c: -c["weight"])[:2]]
+    assert top == ["#e4e0d5", "#3b3d40"]
+
+    def mean_l(pal: list[dict[str, object]]) -> float:
+        ls = [
+            colorsys.rgb_to_hls(*(int(str(c["colour"])[i : i + 2], 16) / 255 for i in (1, 3, 5)))[1]
+            for c in pal
+        ]
+        return sum(ls) / len(ls)
+
+    by = s.section("tree")["crown_palette_by_archetype"]
+    assert mean_l(by["conifer"]) < mean_l(by["columnar"]) < mean_l(by["round_broadleaf"])
+    assert s.section("building")["facade_texture"]["window"] == pytest.approx(0.38 * 1.5)

@@ -231,8 +231,8 @@ class VegetationStage:
     name = "vegetation"
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
     # 2: style profile (§5.10); 3: foliage texture + UVs; 4: trunks off public streets
-    # (ADR 0035)
-    algorithm_version = "4"
+    # (ADR 0035); 5: crown palettes per archetype (issue #31)
+    algorithm_version = "5"
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "vegetation"
@@ -320,7 +320,10 @@ class VegetationStage:
                 fid = tree_id(lidar_src, t.get("peak_x", t["x"]), t.get("peak_y", t["y"]))
                 rng = style.rng(fid)
                 kind = arch.choose(rng, t["height"], tree_style["archetype_weights"])
-                crown_hex = pick_colour(rng, tree_style["crown_palette"])
+                palette = (tree_style.get("crown_palette_by_archetype") or {}).get(
+                    kind, tree_style["crown_palette"]
+                )  # issue #31: darker conifers, lighter round broadleaf
+                crown_hex = pick_colour(rng, palette)
                 crown = hex_rgba(crown_hex)
                 detail = "high" if t["height"] >= arch.HIGH_DETAIL_MIN_M else "low"
                 mesh = arch.place(
