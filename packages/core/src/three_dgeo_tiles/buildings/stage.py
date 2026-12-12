@@ -67,7 +67,7 @@ from three_dgeo_tiles.gltf.writer import (
     TextureSpec,
     write_glb,
 )
-from three_dgeo_tiles.layout import street_share, street_surfaces
+from three_dgeo_tiles.layout import door_edge, street_pieces, street_share
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -97,6 +97,7 @@ KIND_CODE = {ROOF: 0}  # anything else is wall
 #: roofer attributes that vary between identical runs (timings): never stored.
 VOLATILE = frozenset({"rf_t_run"})
 MATERIAL = MaterialSpec("buildings", roughness=0.85)
+DOOR_MATERIAL = MaterialSpec("buildings-doors", roughness=0.6)
 #: Overture ``subtype``/``class`` -> facade palette group (§5.10); anything else: other.
 FACADE_GROUPS = {
     "residential": "residential",
@@ -136,6 +137,8 @@ def appearance(
     variants = facade_variants(b.get("facade_texture"), group)
     if len(variants) > 1:
         choices["facade_variant"] = pick_variant(rng, variants)
+    if b.get("door"):  # issue #31: a door on the side facing the street
+        choices["door_colour"] = pick_colour(rng, b["door"]["palette"])
     roof = tuple(int(v) for v in roof_rgba)
     if roof_observed and b.get("roof_tone"):  # issue #31: ortho roofs read pale
         roof = tone_rgba(roof, b["roof_tone"])
@@ -317,21 +320,7 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
     dem = rasterio.open(job["dem"])
     dsm = rasterio.open(job["dsm"]) if job["dsm"] else None
     ortho = rasterio.open(job["ortho"]) if job["ortho"] else None
-    terrain_cache: dict[str, MeshSampler] = {}
-
-    def terrain_at(xy: FloatArray) -> FloatArray:
-        out = np.full(len(xy), np.nan)
-        size = job["l3_size"]
-        cx, cy = np.floor(xy[:, 0] / size).astype(int), np.floor(xy[:, 1] / size).astype(int)
-        for key in set(zip(cx.tolist(), cy.tolist(), strict=True)):
-            path = job["terrain_meshes"].get(f"{key[0]}_{key[1]}")
-            if path is None:
-                continue
-            if path not in terrain_cache:
-                terrain_cache[path] = MeshSampler(load_cell_mesh(Path(path)))
-            sel = (cx == key[0]) & (cy == key[1])
-            out[sel] = terrain_cache[path](xy[sel, 0], xy[sel, 1])
-        return out
+    terrain_at = TerrainAt(job["terrain_meshes"], job["l3_size"])
 
     records = []
     l3_meshes: list[tuple[TriMesh, tuple[int, int, int, int]]] = []
@@ -616,6 +605,97 @@ def _wall_uv(tri_xyz: FloatArray, base: float, bay_m: float, storey_m: float) ->
     return np.stack([u, v], axis=-1)
 
 
+class TerrainAt:
+    """Heights of the rendered (L3) terrain at NZTM points; NaN off the meshes. Keeps
+    the ``keep`` most recently used cell meshes."""
+
+    def __init__(self, meshes: Mapping[str, str], size: float, keep: int = 64) -> None:
+        self.meshes, self.size, self.keep = meshes, size, keep
+        self.cache: dict[str, MeshSampler] = {}
+
+    def __call__(self, xy: FloatArray) -> FloatArray:
+        out = np.full(len(xy), np.nan)
+        cx = np.floor(xy[:, 0] / self.size).astype(int)
+        cy = np.floor(xy[:, 1] / self.size).astype(int)
+        for key in sorted(set(zip(cx.tolist(), cy.tolist(), strict=True))):
+            path = self.meshes.get(f"{key[0]}_{key[1]}")
+            if path is None:
+                continue
+            sampler = self.cache.pop(path, None) or MeshSampler(load_cell_mesh(Path(path)))
+            self.cache[path] = sampler  # most recent last
+            while len(self.cache) > self.keep:
+                self.cache.pop(next(iter(self.cache)))
+            sel = (cx == key[0]) & (cy == key[1])
+            out[sel] = sampler(xy[sel, 0], xy[sel, 1])
+        return out
+
+
+def door_ground(edge: tuple[float, float, float, float], terrain: TerrainAt) -> float | None:
+    """Terrain height just outside the middle of a door edge (outside: right)."""
+    x0, y0, x1, y1 = edge
+    length = math.hypot(x1 - x0, y1 - y0)
+    tx, ty = (x1 - x0) / length, (y1 - y0) / length
+    p = np.array([[(x0 + x1) / 2 + ty * 0.3, (y0 + y1) / 2 - tx * 0.3]])
+    z = float(terrain(p)[0])
+    return z if math.isfinite(z) else None
+
+
+def mesh_outline(mesh: TriMesh) -> BaseGeometry:
+    """The plan outline of a building mesh: its triangles projected to the ground,
+    merged, the largest part, with sub-5 cm detail removed. roofer's walls do not
+    always follow the footprint (it leaves out parts such as carports), so doors are
+    placed on this outline."""
+    t = mesh.xyz[mesh.tris][:, :, :2]
+    polys = shapely.polygons(t)
+    polys = polys[shapely.area(polys) > 1e-6]
+    if not len(polys):
+        return shapely.Polygon()
+    u = shapely.make_valid(shapely.union_all(polys, grid_size=0.001))
+    parts = [g for g in getattr(u, "geoms", [u]) if g.geom_type == "Polygon"]
+    if not parts:
+        return shapely.Polygon()
+    return max(parts, key=lambda g: g.area).simplify(0.05)
+
+
+def door_quad(row: Mapping[str, Any], door: Mapping[str, Any] | None) -> FloatArray | None:
+    """(2, 3, 3) NZTM triangles of the building's door (issue #31), facing outwards,
+    ``offset_m`` proud of the wall on ``row["door_edge"]``; None without one."""
+    edge = row.get("door_edge")
+    if not door or edge is None or _style_choice(row, "door_colour") is None:
+        return None
+    width, height = float(door["width_m"]), float(door["height_m"])
+    ground = float(
+        row["ground_elev_m"] if row.get("door_ground_m") is None else row["door_ground_m"]
+    )
+    if float(row["roof_elev_max_m"]) - ground < height + 0.4:
+        return None
+    x0, y0, x1, y1 = edge
+    length = math.hypot(x1 - x0, y1 - y0)
+    tx, ty = (x1 - x0) / length, (y1 - y0) / length
+    off = float(door["offset_m"])
+    mx, my = (x0 + x1) / 2 + ty * off, (y0 + y1) / 2 - tx * off  # outside: right
+    w = min(width, length - 0.4) / 2
+    a = (mx - tx * w, my - ty * w)
+    c = (mx + tx * w, my + ty * w)
+    z0, z1 = ground, ground + height
+    q = np.array([[*a, z0], [*c, z0], [*c, z1], [*a, z1]])
+    return np.stack([q[[0, 1, 2]], q[[0, 2, 3]]])
+
+
+def _door_parts(
+    row: Mapping[str, Any], door: Mapping[str, Any] | None, anchor: Anchor, transformer: Any
+) -> tuple[FloatArray, FloatArray, npt.NDArray[np.uint8]] | None:
+    """ENU positions (6, 3), normals (6, 3) and colours (6, 4) of the door, or None."""
+    quad = door_quad(row, door)
+    if quad is None:
+        return None
+    p = nztm_to_enu(quad.reshape(-1, 3), anchor, transformer).reshape(2, 3, 3)
+    n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    n = n / np.linalg.norm(n, axis=1, keepdims=True)
+    rgba = np.asarray(hex_rgba(str(_style_choice(row, "door_colour"))), dtype=np.uint8)
+    return p.reshape(-1, 3), np.repeat(n, 3, axis=0), np.tile(rgba, (6, 1))
+
+
 def _tile_glb(
     path: Path,
     items: list[tuple[dict[str, Any], TriMesh, tuple[int, ...]]],
@@ -624,6 +704,7 @@ def _tile_glb(
     material: MaterialSpec = MATERIAL,
     texturing: Texturing | None = None,
     encoding: GltfEncoding | None = None,
+    door: Mapping[str, Any] | None = None,
 ) -> tuple[Box, int]:
     """Flat-shaded GLB of ``items`` (record, mesh, roof RGBA), sorted by feature_id.
 
@@ -634,7 +715,7 @@ def _tile_glb(
     """
     items = sorted(items, key=lambda t: t[0]["feature_id"])
     if texturing is not None:
-        return _textured_tile_glb(path, items, anchor, transformer, texturing, encoding)
+        return _textured_tile_glb(path, items, anchor, transformer, texturing, encoding, door)
     pos, nrm, col, fids = [], [], [], []
     for i, (row, mesh, roof) in enumerate(items):
         enu = nztm_to_enu(mesh.xyz, anchor, transformer)
@@ -651,6 +732,12 @@ def _tile_glb(
         nrm.append(np.repeat(n, 3, axis=0))
         col.append(np.repeat(rgba, 3, axis=0).astype(np.uint8))
         fids.append(np.full(3 * len(mesh.tris), i, dtype=np.int64))
+        dp = _door_parts(row, door, anchor, transformer)
+        if dp is not None:
+            pos.append(dp[0])
+            nrm.append(dp[1])
+            col.append(dp[2])
+            fids.append(np.full(6, i, dtype=np.int64))
     enu_all = np.concatenate(pos)
     spec = PrimitiveSpec(
         positions=enu_to_gltf(enu_all),
@@ -673,10 +760,12 @@ def _textured_tile_glb(
     transformer: Any,
     tx: Texturing,
     encoding: GltfEncoding | None = None,
+    door: Mapping[str, Any] | None = None,
 ) -> tuple[Box, int]:
     keys = [
         "walls", *(f"walls-{g}" for g in sorted(tx.groups)),
         "roofs", *(f"roofs-{p}" for p in sorted(tx.roofs)),
+        "doors",
     ]  # fmt: skip
     parts: dict[str, dict[str, list[Any]]] = {
         k: {"pos": [], "nrm": [], "col": [], "fid": [], "uv": []} for k in keys
@@ -718,9 +807,16 @@ def _textured_tile_glb(
             else:
                 rgba = np.asarray(roof)
             d["col"].append(np.tile(rgba.astype(np.uint8), (3 * k, 1)))
+        dp = _door_parts(row, door, anchor, transformer)
+        if dp is not None:
+            d = parts["doors"]
+            d["pos"].append(dp[0])
+            d["nrm"].append(dp[1])
+            d["col"].append(dp[2])
+            d["fid"].append(np.full(6, i, dtype=np.int64))
     specs = []
     boxes = []
-    mats = {"walls": tx.walls, "roofs": tx.roof_material}
+    mats = {"walls": tx.walls, "roofs": tx.roof_material, "doors": DOOR_MATERIAL}
     mats.update({f"walls-{g}": w.material for g, w in tx.groups.items()})
     mats.update({f"roofs-{p}": r.material for p, r in tx.roofs.items()})
     for name in keys:
@@ -782,8 +878,10 @@ class BuildingsStage:
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
     # 2: style profile (§5.10); 3: procedural roofs (ADR 0031); 4: LOD1 drops LiDAR noise
     # above the DSM (#38); 5: facade colour jitter and window variants (issue #31);
-    # 6: public streets win over footprints mostly on them (ADR 0035); 7: roof tone (issue #31)
-    algorithm_version = "7"
+    # 6: public streets win over footprints mostly on them (ADR 0035); 7: roof tone
+    # (issue #31); 8: doors (issue #31); 9: doors on the mesh outline, not the
+    # footprint; 10: door base at the terrain in front of it (review on #31)
+    algorithm_version = "10"
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "buildings"
@@ -816,16 +914,24 @@ class BuildingsStage:
         gdf = gpd.read_parquet(feats.dir / feats.outputs["buildings"]["file"])
         # Public streets win over footprints mostly on them (ADR 0035).
         road = style.section("road")
-        streets = (
-            street_surfaces(
+        pieces = (
+            street_pieces(
                 gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]).to_dict("records"),
                 road["width_by_class"],
                 float(road["default_width_m"]),
                 clip=aoi.buffer(100.0),
             )
             if "transport" in feats.outputs
+            else []
+        )
+        clip = aoi.buffer(100.0)
+        streets = (
+            shapely.intersection(shapely.union_all([g for _, g in pieces]), clip)
+            if pieces
             else shapely.Polygon()
         )
+        street_tree = shapely.STRtree([g for _, g in pieces]) if pieces else None
+        door_spec = style.section("building").get("door")
         gdf = gdf.sort_values("feature_id")
         shares = dict(
             zip(gdf["feature_id"], street_share(gdf.geometry.values, streets), strict=True)
@@ -889,6 +995,7 @@ class BuildingsStage:
                 for p in (terr.dir / "_mesh" / str(leaf)).glob("*.npz")
             )
         }
+        door_terrain = TerrainAt(terrain_meshes, grid.cell_size(leaf))
         jobs: dict[str, dict[str, Any]] = {}
         for l2 in sorted(owned):
             bl = owned[l2]
@@ -939,6 +1046,13 @@ class BuildingsStage:
                 l3cell: Cell = row["l3"]
                 m3, roof = _unpack(l3, i)
                 m1, _ = _unpack(l1, i)
+                if door_spec:  # on the walls drawn, not the footprint (review on #31)
+                    edge = door_edge(
+                        mesh_outline(m3), pieces, street_tree, float(door_spec["street_reach_m"])
+                    )
+                    row["door_edge"] = edge
+                    # At the terrain in front of it: sloping sites (review on #31).
+                    row["door_ground_m"] = door_ground(edge, door_terrain) if edge else None
                 by_l3.setdefault(l3cell, []).append((row, m3, roof))
                 block_row = {**row, "lod": "LoD1.2" if rec["lod"] != "LoD1" else "LoD1"}
                 by_l1.setdefault(l3cell.ancestor(1), []).append((block_row, m1, roof))
@@ -966,6 +1080,7 @@ class BuildingsStage:
                 box, size = _tile_glb(
                     ws.path / uri, tiles[cell], anchor, transformer, material, texturing(cell),
                     encoding=GltfEncoding.from_config(ctx.config.get("gltf")),
+                    door=bstyle.get("door") if cell.level == leaf else None,
                 )  # fmt: skip
                 contents[cell] = TileContent(uri, box)
                 sizes[uri] = size

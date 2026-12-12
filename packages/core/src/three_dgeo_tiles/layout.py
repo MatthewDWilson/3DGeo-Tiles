@@ -16,6 +16,7 @@ tree trunks never stand on a street.
 
 from __future__ import annotations
 
+import itertools
 import json
 from collections.abc import Iterable, Mapping
 from typing import Any
@@ -85,7 +86,22 @@ def street_surfaces(
     clip: BaseGeometry | None = None,
 ) -> BaseGeometry:
     """The union of at-grade public street carriageways (flat caps)."""
-    polys = []
+    polys = [g for _, g in street_pieces(transport, width_by_class, default_width_m, clip)]
+    if not polys:
+        return shapely.Polygon()
+    u = shapely.union_all(polys)
+    return shapely.intersection(u, clip) if clip is not None else u
+
+
+def street_pieces(
+    transport: Iterable[Mapping[str, Any]],
+    width_by_class: Mapping[str, float],
+    default_width_m: float,
+    clip: BaseGeometry | None = None,
+) -> list[tuple[str, BaseGeometry]]:
+    """``(road feature_id, carriageway polygon)`` of each at-grade public street part,
+    sorted by id."""
+    polys: list[tuple[str, BaseGeometry]] = []
     for row in transport:
         if row.get("feature_type") != "road" or row.get("subtype") not in (None, "road"):
             continue
@@ -98,11 +114,10 @@ def street_surfaces(
         for part in _at_grade_parts(row):
             if clip is not None and not part.intersects(clip):
                 continue
-            polys.append(shapely.buffer(part, float(w) / 2, cap_style="flat"))
-    if not polys:
-        return shapely.Polygon()
-    u = shapely.union_all(polys)
-    return shapely.intersection(u, clip) if clip is not None else u
+            polys.append(
+                (str(row.get("feature_id")), shapely.buffer(part, float(w) / 2, cap_style="flat"))
+            )
+    return sorted(polys, key=lambda t: t[0])
 
 
 def street_share(geoms: Iterable[BaseGeometry], streets: BaseGeometry) -> FloatArray:
@@ -145,3 +160,67 @@ def off_street(
     if shapely.contains_xy(streets, nx, ny):
         return None
     return (round(nx, 3), round(ny, 3), round(d + EDGE_CLEARANCE_M, 3))
+
+
+#: Footprint edges shorter than this get no door (m).
+DOOR_MIN_EDGE_M = 1.6
+
+
+def door_edge(
+    footprint: BaseGeometry,
+    pieces: list[tuple[str, BaseGeometry]],
+    tree: shapely.STRtree | None,
+    reach_m: float,
+) -> tuple[float, float, float, float] | None:
+    """The footprint edge that gets the door (issue #31): ``(x0, y0, x1, y1)`` with the
+    outside on the right, going from (x0, y0) to (x1, y1).
+
+    An edge *faces* a street when a probe from its midpoint along its outward normal
+    reaches a street piece within ``reach_m``. Each street faced picks its nearest
+    edge (ties: the longer); with two or more streets (a corner site), the longest of
+    those edges wins. With no street faced, the door goes on the edge nearest any
+    street, else on the longest edge.
+    """
+    poly = footprint
+    if poly.geom_type == "MultiPolygon":
+        poly = max(poly.geoms, key=lambda g: g.area)
+    if poly.geom_type != "Polygon" or poly.is_empty:
+        return None
+    ring = shapely.geometry.polygon.orient(poly, sign=1.0).exterior  # counter-clockwise
+    xy = np.asarray(ring.coords)[:, :2]
+    edges = []
+    for (x0, y0), (x1, y1) in itertools.pairwise(xy):
+        length = float(np.hypot(x1 - x0, y1 - y0))
+        if length >= DOOR_MIN_EDGE_M:
+            edges.append((float(x0), float(y0), float(x1), float(y1), length))
+    if not edges:
+        return None
+    best: dict[str, tuple[float, float, tuple[float, float, float, float, float]]] = {}
+    nearest: tuple[float, tuple[float, float, float, float, float]] | None = None
+    for e in edges:
+        x0, y0, x1, y1, length = e
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        # Counter-clockwise ring: the outside is on the right of travel.
+        nx, ny = (y1 - y0) / length, -(x1 - x0) / length
+        sx, sy = mx + nx * 0.05, my + ny * 0.05
+        probe = shapely.LineString([(sx, sy), (mx + nx * reach_m, my + ny * reach_m)])
+        if tree is None:
+            continue
+        for j in sorted(int(k) for k in tree.query(probe, predicate="intersects")):
+            fid, g = pieces[j]
+            d = float(shapely.Point(sx, sy).distance(probe.intersection(g)))
+            cur = best.get(fid)
+            if cur is None or (d, -length) < (cur[0], cur[1]):
+                best[fid] = (d, -length, e)
+        if tree is not None and len(pieces):
+            j = int(tree.nearest(shapely.Point(mx, my)))
+            d = float(pieces[j][1].distance(shapely.Point(mx, my)))
+            if nearest is None or (d, -length) < (nearest[0], -nearest[1][4]):
+                nearest = (d, e)
+    if best:
+        chosen = max((v[2] for v in best.values()), key=lambda e: (e[4], e[:4]))
+    elif nearest is not None and nearest[0] <= reach_m:
+        chosen = nearest[1]
+    else:
+        chosen = max(edges, key=lambda e: (e[4], e[:4]))
+    return chosen[0], chosen[1], chosen[2], chosen[3]

@@ -85,6 +85,19 @@
           }
         },
         "roof_fallback_palette": {"$ref": "#/$defs/weightedColours"},
+        "door": {
+          "description": "One door per building (issue #31), on the footprint edge facing a street (the longest such edge at a corner), from the DEM ground up; drawn on the finest tiles only.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["width_m", "height_m", "offset_m", "street_reach_m", "palette"],
+          "properties": {
+            "width_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 4},
+            "height_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 5},
+            "offset_m": {"type": "number", "minimum": 0, "maximum": 0.3},
+            "street_reach_m": {"type": "number", "exclusiveMinimum": 0},
+            "palette": {"$ref": "#/$defs/weightedColours"}
+          }
+        },
         "roof_tone": {
           "description": "Applied to roof colours measured from the ortho, which read pale in sunlit aerial photos (issue #31): HLS lightness and saturation are multiplied by these factors.",
           "type": "object",

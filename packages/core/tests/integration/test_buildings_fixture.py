@@ -160,16 +160,23 @@ def _building_prim(glb: Path) -> SimpleNamespace:
 def test_every_building_once_per_lod_level(built: dict[str, Any]) -> None:
     comp = built["companion"]
     ids = sorted(comp["feature_id"])
+    doors = 0
     for level in (1, 3):
         seen: list[str] = []
         for glb in _tiles(built["product"], level):
             table = read_property_table(glb)
             prim = _building_prim(glb)
             # L3 tiles carry facade textures by group and roof textures by pattern
-            # (ADR 0029, 0031); L1 blocks are untextured.
-            # Facade variants per group (issue #31) add primitives.
-            assert (1 <= prim.n <= 24) if level == 3 else prim.n == 1
-            assert all(prim.textured) == (level == 3), (glb, level)
+            # (ADR 0029, 0031), and one untextured door primitive (issue #31); L1
+            # blocks are untextured. Facade variants per group (issue #31) add
+            # primitives.
+            assert (1 <= prim.n <= 25) if level == 3 else prim.n == 1
+            plain = sum(not t for t in prim.textured)
+            if level == 3:
+                assert plain <= 1, glb
+                doors += plain
+            else:
+                assert plain == prim.n, glb
             assert set(np.unique(prim.feature_ids)) == set(range(len(table["feature_id"])))
             assert table["feature_id"] == sorted(table["feature_id"])
             assert all(v in HEIGHT_SOURCES for v in table["height_source"])
@@ -177,6 +184,7 @@ def test_every_building_once_per_lod_level(built: dict[str, Any]) -> None:
             assert "nan" not in table.get("name", [])
             seen += table["feature_id"]
         assert sorted(seen) == ids, level
+    assert doors > 0  # issue #31: buildings have doors
 
 
 def test_l3_properties_match_companion(built: dict[str, Any]) -> None:
