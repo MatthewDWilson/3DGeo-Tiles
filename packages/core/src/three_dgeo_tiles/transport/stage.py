@@ -83,7 +83,7 @@ from three_dgeo_tiles.transport.bridges import (
     skirt,
     split_parts,
 )
-from three_dgeo_tiles.transport.markings import road_markings
+from three_dgeo_tiles.transport.markings import Road, junction_marks, road_markings
 from three_dgeo_tiles.transport.rail import (
     deck_profile_from_rail,
     on_surface,
@@ -362,8 +362,9 @@ class TransportStage:
     # 2: drape vs rendered terrain (ADR 0017); 3: style; 4: bridges;
     # 5: lift probes include the clearance grid (ADR 0028);
     # 6: railway, rail profile and sleepers (ADR 0024, review on #22);
-    # 7: road markings (ADR 0032, issue #31)
-    algorithm_version = "7"
+    # 7: road markings (ADR 0032, issue #31); 8: edge lines on local roads, junction
+    # mouths and give-way lines (issue #31)
+    algorithm_version = "8"
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "transport"
@@ -646,13 +647,22 @@ class TransportStage:
         spec = cfg.get("markings") or {}
         if not spec.get("by_class"):
             return {}
-        out = {}
+        lines: dict[str, BaseGeometry] = {}
+        roads: list[Road] = []
         for fid in sorted(rows):
             rec = rows[fid]
             if rec.get("subtype") == "rail" or rec.get("road_surface") in UNPAVED:
                 continue
-            line = robust_intersection(rec["geometry"], halo)
-            g = road_markings(line, rec, width_for(rec, cfg), spec)
+            lines[fid] = robust_intersection(rec["geometry"], halo)
+            ln = rec["geometry"]
+            if rec.get("class") in spec["by_class"] and ln.geom_type == "LineString":
+                roads.append(Road(fid, ln, width_for(rec, cfg), priority_key(rec, cfg)[0]))
+        mouths, give = junction_marks(roads, spec)  # issue #31
+        out = {}
+        for fid, line in lines.items():
+            rec = rows[fid]
+            extra = [robust_intersection(g, halo) for g in give.get(fid, [])]
+            g = road_markings(line, rec, width_for(rec, cfg), spec, mouths.get(fid), extra)
             if not g.is_empty:
                 out[fid] = shapely.to_wkb(g, hex=True)
         return out

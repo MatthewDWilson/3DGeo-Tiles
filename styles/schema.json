@@ -208,6 +208,25 @@
             "lane_dash_m": {"type": "number", "exclusiveMinimum": 0},
             "lane_gap_m": {"type": "number", "exclusiveMinimum": 0},
             "collector_edges_min_m": {"type": "number", "minimum": 0},
+            "local_edges_min_m": {"type": "number", "minimum": 0, "description": "Local roads at least this wide get edge lines (issue #31)."},
+            "junctions": {
+              "description": "Junction marks (issue #31): edge lines stop at the mouths of joining roads; a road that gives way gets a broken limit line across its approach lane.",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "mouth_clearance_m": {"type": "number", "minimum": 0},
+                "give_way": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "setback_m": {"type": "number", "minimum": 0},
+                    "dash_m": {"type": "number", "exclusiveMinimum": 0},
+                    "gap_m": {"type": "number", "exclusiveMinimum": 0},
+                    "width_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.6}
+                  }
+                }
+              }
+            },
             "lift_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.2}
           }
         }

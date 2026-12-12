@@ -1,6 +1,6 @@
 {
   "id": "default",
-  "version": "1.10.1",
+  "version": "1.11.1",
   "scope": "global",
   "provisional": false,
   "description": "Generic default profile (plan §5.10): neutral, plausible materials with no regional claims. Measured values (roof colours sampled from the orthophoto, heights from LiDAR) always take precedence; this profile fills only what is not observed.",
@@ -131,7 +131,8 @@
       "by_class": {"motorway": "divided", "trunk": "arterial", "primary": "arterial", "secondary": "arterial", "tertiary": "collector", "residential": "local", "unclassified": "local"},
       "line_width_m": 0.15, "min_width_m": 5.5, "edge_inset_m": 0.35, "lane_width_m": 3.5,
       "dash_m": 3.0, "gap_m": 7.0, "lane_dash_m": 3.0, "lane_gap_m": 9.0,
-      "collector_edges_min_m": 9.0, "lift_m": 0.04
+      "collector_edges_min_m": 9.0, "local_edges_min_m": 5.5,
+      "junctions": {"mouth_clearance_m": 1.0, "give_way": {"setback_m": 0.6, "dash_m": 0.6, "gap_m": 0.6, "width_m": 0.3}}, "lift_m": 0.04
     }
   },
   "ground": {
