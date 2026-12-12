@@ -1,6 +1,6 @@
 {
   "id": "canterbury",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "scope": [
     "NZ",
     "NZ-CAN"
@@ -208,6 +208,13 @@
     "rail_sleeper": {
       "colour": "#8b877f",
       "roughness": 0.9
+    },
+    "markings": {
+      "colour": "#e6e4dc",
+      "by_class": {"motorway": "divided", "trunk": "arterial", "primary": "arterial", "secondary": "arterial", "tertiary": "collector", "residential": "local", "unclassified": "local"},
+      "line_width_m": 0.15, "min_width_m": 5.5, "edge_inset_m": 0.35, "lane_width_m": 3.5,
+      "dash_m": 3.0, "gap_m": 7.0, "lane_dash_m": 3.0, "lane_gap_m": 9.0,
+      "collector_edges_min_m": 9.0, "lift_m": 0.04
     }
   },
   "tree": {
@@ -345,7 +352,8 @@
       "building.facade_palette: facades are not visible from above",
       "tree.archetype_weights: crown shape is not classified",
       "road.width_by_class: widths stay the base profile's",
-      "road rail classes, rail_track and rail_sleeper: copied from default@1.5.0 (0.1.1), not measured"
+      "road rail classes, rail_track and rail_sleeper: copied from default@1.5.0 (0.1.1), not measured",
+      "road markings: copied from default@1.8.0 (0.3.0), not measured"
     ],
     "confidence": "low",
     "limits": [

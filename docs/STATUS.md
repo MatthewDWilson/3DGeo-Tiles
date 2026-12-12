@@ -279,6 +279,12 @@ After that, a plan for a European application. The human approved amending §5.4
 - **Checks:** validator 0 errors and viewer suite 13 passed on all three top-of-stack products (see item 14); budgets pass.
 - **Screenshots, inspected** (top of the stack: `docs/evidence/m10/ground/*-main-roofs-top.jpg`, added in dev PR 36; fixed sun, dev PR 37): streets now mix white, cream, grey-blue, brick and dark houses instead of near-uniform grey; city blocks show brick, beige and pale facades. The change is clear at street and neighbourhood scale and subtle from far away.
 
+### Item 13: road markings (dev PR 35, ADR 0032; dev issue 31 item 4)
+- **Change:** centre, lane and edge lines as extra triangles of each paved road's own feature (no §5.4–5.6 change), by scheme per class (divided, arterial, collector, local), from the road width; rail and unpaved roads are skipped. Style `road.markings`.
+- **Measured (top of the stack):** Kaiapoi 395 roads, 7,088 m², 56,641 triangles; Christchurch 1,965 roads, 34,378 m², 278,356 triangles; Auckland 4,814 roads, 83,265 m², 679,015 triangles. The transport layer grows by 0–10% (Auckland 58 → 64 MB).
+- **Checks:** validator 0 errors and viewer suite 13 passed on all three; budgets pass.
+- **Screenshots, inspected:** street-level views show dashed centre lines and solid edge lines on the road surface without z-fighting; lane lines on wider arterials. Junctions were not inspected close up. Not modelled: crossings, stop lines, arrows, parking bays.
+
 ## M9 results (2026-12-10)
 - **Product:** `2dc5db84fc596a27`, the same from two clean data dirs and from the main data dir. Report: `docs/POC-REPORT.md`; decisions: ADR 0019; QA: `docs/evidence/m9/qa-report.md`.
 - **Style profile:**

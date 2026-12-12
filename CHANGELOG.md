@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### M10.13: road markings (2026-12-12)
+- **Transport (algorithm 7):** centre, lane and edge lines draped on paved roads, as part of each road's feature; schemes by class in `road.markings`. QA `markings {features, area_m2, triangles}`.
+- **Style:** `default@1.8.0`, `canterbury@0.3.0`.
+- ADR 0032.
+
 ### M10.12: building variety (2026-12-12)
 - **Buildings (algorithm 4):** facade colours are jittered per building in HLS (`building.facade_jitter`), and facade textures come in weighted variants per group (`facade_texture.variants`, `by_group.<group>.variants`) with window sizes including the new `window_h`. Recorded as `style_choices.facade_palette_colour`, `facade_colour` and `facade_variant`.
 - **Style:** `default@1.7.0` (residential palette 14 colours, commercial 8; variants), `canterbury@0.2.0`.

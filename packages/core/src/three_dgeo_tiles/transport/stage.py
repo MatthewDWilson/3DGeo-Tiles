@@ -83,6 +83,7 @@ from three_dgeo_tiles.transport.bridges import (
     skirt,
     split_parts,
 )
+from three_dgeo_tiles.transport.markings import road_markings
 from three_dgeo_tiles.transport.rail import (
     deck_profile_from_rail,
     on_surface,
@@ -141,6 +142,7 @@ def style_config(cfg: Mapping[str, Any], style: Style) -> dict[str, Any]:
         "structure_colour": road.get("bridge_structure", {}).get("colour", "#9c9a93"),
         "rail_colour": road.get("rail_track", {}).get("colour", "#4a4643"),
         "sleeper_colour": road.get("rail_sleeper", {}).get("colour", "#8b877f"),
+        "markings": dict(road.get("markings") or {}),
         "style_profile": style.ref,
     }
 
@@ -326,6 +328,14 @@ def transport_cell(job: dict[str, Any]) -> dict[str, Any]:
                 gxyz, gtris = on_surface(g, xyz, tris, float(height), seg)
                 arrays[f"{key}xyz{i}"] = gxyz
                 arrays[f"{key}tris{i}"] = gtris
+        if fid in job.get("markings", {}):
+            # Road markings (ADR 0032): clipped to this piece, just above its surface.
+            src = shapely.from_wkb(bytes.fromhex(job["markings"][fid]))
+            g = polygonal(robust_intersection(src, geom), min_area=0.0)
+            lift = float(cfg["markings"]["lift_m"])
+            mxyz, mtris = on_surface(g, xyz, tris, lift, 2.0)
+            arrays[f"mxyz{i}"] = mxyz
+            arrays[f"mtris{i}"] = mtris
         pts = interior_samples(geom, CLEARANCE_STEP_M)
         n_low = 0
         if len(pts) and len(tris):
@@ -351,8 +361,9 @@ class TransportStage:
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
     # 2: drape vs rendered terrain (ADR 0017); 3: style; 4: bridges;
     # 5: lift probes include the clearance grid (ADR 0028);
-    # 6: railway, rail profile and sleepers (ADR 0024, review on #22)
-    algorithm_version = "6"
+    # 6: railway, rail profile and sleepers (ADR 0024, review on #22);
+    # 7: road markings (ADR 0032, issue #31)
+    algorithm_version = "7"
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "transport"
@@ -471,6 +482,7 @@ class TransportStage:
             fid: shapely.to_wkb(sleepers(ln, rows[fid], cfg), hex=True)
             for fid, ln in rail_lines.items()
         }
+        marks = self._markings(rows, cfg, halo)
         leaf = grid.max_level
         meshes = terrain_meshes(terr.dir, leaf)
         jobs: dict[str, dict[str, Any]] = {}
@@ -491,6 +503,7 @@ class TransportStage:
                 },
                 "rails": {fid: rails[fid] for fid, _, _ in cell_items if fid in rails},
                 "sleepers": {fid: ties[fid] for fid, _, _ in cell_items if fid in ties},
+                "markings": {fid: marks[fid] for fid, _, _ in cell_items if fid in marks},
                 "rail_profiles": {
                     fid: {"parts": rail_profiles[fid], "outline": rail_outlines.get(fid, "")}
                     for fid, _, _ in cell_items
@@ -510,6 +523,8 @@ class TransportStage:
         structure_rgba = hex_rgba(cfg["structure_colour"])
         rail_rgba = hex_rgba(cfg["rail_colour"])
         sleeper_rgba = hex_rgba(cfg["sleeper_colour"])
+        marking_rgba = hex_rgba(cfg["markings"].get("colour", "#e8e6df"))
+        n_mark_tris = 0
         deck_fids = {str(r["feature_id"]) for r in deck_rows}
         contents: dict[Cell, TileContent] = {}
         sizes: dict[str, int] = {}
@@ -550,6 +565,9 @@ class TransportStage:
                     )
                 if f"rtris{i}" in arr.files and len(arr[f"rtris{i}"]):
                     items.append(FeatureMesh(row, arr[f"rxyz{i}"], arr[f"rtris{i}"], rail_rgba))
+                if f"mtris{i}" in arr.files and len(arr[f"mtris{i}"]):
+                    n_mark_tris += len(arr[f"mtris{i}"])
+                    items.append(FeatureMesh(row, arr[f"mxyz{i}"], arr[f"mtris{i}"], marking_rgba))
             if not items:
                 continue
             uri = content_uri(cell)
@@ -601,6 +619,13 @@ class TransportStage:
                 (float(r.get("rail_lift_max_m", 0.0)) for r in results.values()), default=0.0
             ),
         }
+        qa["markings"] = {
+            "features": len(marks),
+            "area_m2": round(
+                sum(shapely.from_wkb(bytes.fromhex(w)).area for w in marks.values()), 1
+            ),
+            "triangles": n_mark_tris,
+        }
         write_json(ws.path / "transport_qa.json", qa)
         layer_box = Box.union(c.box for c in contents.values())
         log.info("transport done", **qa["summary"])
@@ -612,6 +637,25 @@ class TransportStage:
             "qa": "transport_qa.json",
             **qa["summary"],
         }
+
+    @staticmethod
+    def _markings(
+        rows: Mapping[str, Mapping[str, Any]], cfg: Mapping[str, Any], halo: BaseGeometry
+    ) -> dict[str, str]:
+        """WKB of each road's marking polygons (ADR 0032); roads without any are left out."""
+        spec = cfg.get("markings") or {}
+        if not spec.get("by_class"):
+            return {}
+        out = {}
+        for fid in sorted(rows):
+            rec = rows[fid]
+            if rec.get("subtype") == "rail" or rec.get("road_surface") in UNPAVED:
+                continue
+            line = robust_intersection(rec["geometry"], halo)
+            g = road_markings(line, rec, width_for(rec, cfg), spec)
+            if not g.is_empty:
+                out[fid] = shapely.to_wkb(g, hex=True)
+        return out
 
     @staticmethod
     def _row(

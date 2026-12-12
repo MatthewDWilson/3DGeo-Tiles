@@ -181,7 +181,27 @@
         "default_width_m": {"type": "number", "exclusiveMinimum": 0},
         "bridge_structure": {"$ref": "#/$defs/surface", "description": "Bridge deck skirt and underside (the deck top uses the road surface)."},
         "rail_track": {"$ref": "#/$defs/surface", "description": "The two rails of a railway (ADR 0024); the ballast bed uses surface_by_class."},
-        "rail_sleeper": {"$ref": "#/$defs/surface", "description": "Railway sleepers (ADR 0024)."}
+        "rail_sleeper": {"$ref": "#/$defs/surface", "description": "Railway sleepers (ADR 0024)."},
+        "markings": {
+          "description": "Road markings (ADR 0032): a scheme per road class (divided, arterial, collector, local); classes without one get none.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["colour", "by_class", "line_width_m", "min_width_m", "edge_inset_m", "lane_width_m", "dash_m", "gap_m", "lane_dash_m", "lane_gap_m", "collector_edges_min_m", "lift_m"],
+          "properties": {
+            "colour": {"$ref": "#/$defs/hex"},
+            "by_class": {"type": "object", "additionalProperties": {"enum": ["divided", "arterial", "collector", "local"]}},
+            "line_width_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.5},
+            "min_width_m": {"type": "number", "minimum": 0},
+            "edge_inset_m": {"type": "number", "minimum": 0},
+            "lane_width_m": {"type": "number", "exclusiveMinimum": 0},
+            "dash_m": {"type": "number", "exclusiveMinimum": 0},
+            "gap_m": {"type": "number", "exclusiveMinimum": 0},
+            "lane_dash_m": {"type": "number", "exclusiveMinimum": 0},
+            "lane_gap_m": {"type": "number", "exclusiveMinimum": 0},
+            "collector_edges_min_m": {"type": "number", "minimum": 0},
+            "lift_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.2}
+          }
+        }
       }
     },
     "tree": {
