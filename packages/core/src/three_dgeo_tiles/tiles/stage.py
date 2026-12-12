@@ -47,6 +47,18 @@ LAYER_SOURCES: dict[str, tuple[str, ...]] = {
     "transport": ("transport", "dem", "geoid"),
     "water": ("water", "lidar", "dem", "geoid"),
     "vegetation": ("lidar", "dem", "geoid"),
+    # Fences, hedges and walls (issue #31, ADR 0038): mapped OSM barriers, and rule
+    # lines from land use, footprints and streets, with photo and nDSM evidence.
+    "barriers": (
+        "infrastructure",
+        "land_use",
+        "buildings",
+        "transport",
+        "imagery",
+        "dsm",
+        "dem",
+        "geoid",
+    ),
 }
 
 
@@ -117,8 +129,9 @@ def attribution_md(doc: Mapping[str, Any]) -> str:
 
 class TilesStage:
     name = "tiles"
-    # 2: FIELDS.md, optional GPKG, style profile; 3: terrain attributes OSM land (ADR 0033)
-    algorithm_version = "3"
+    # 2: FIELDS.md, optional GPKG, style profile; 3: terrain attributes OSM land (ADR 0033);
+    # 4: the barriers layer, optional (ADR 0038)
+    algorithm_version = "4"
     upstream: tuple[str, ...] = tuple(LAYER_SOURCES)
     lock_roles: tuple[str, ...] = ()
     config_key = "tiles"
@@ -130,8 +143,12 @@ class TilesStage:
         anchor = anchor_for(ctx)
         refs = []
         roles: set[str] = set()
+        layers = []
         for layer, layer_roles in LAYER_SOURCES.items():
             res = upstream[layer]
+            if "tileset" not in res.outputs:
+                continue  # an optional layer with no content (barriers)
+            layers.append(layer)
             _link_tree(res.dir, ws.path / "layers" / layer)
             box = Box(tuple(res.outputs["box"][0]), tuple(res.outputs["box"][1]))
             refs.append(
@@ -141,7 +158,7 @@ class TilesStage:
         write_json(ws.path / "tileset.json", root_tileset(refs, anchor))
         companions = [
             upstream[layer].dir / upstream[layer].outputs["companion"]
-            for layer in LAYER_SOURCES
+            for layer in layers
             if "companion" in upstream[layer].outputs
         ]
         if companions:
@@ -176,9 +193,9 @@ class TilesStage:
                 "lat": anchor.lat,
                 "h_ellipsoidal": anchor.h,
             },
-            "layers": sorted(LAYER_SOURCES),
+            "layers": sorted(layers),
             "stages": {name: r.fp for name, r in sorted(upstream.items())},
             "files": files,
         }
         write_json(ws.path / "manifest.json", manifest)
-        return {"product": ".", "layers": sorted(LAYER_SOURCES), "files": len(files) + 1}
+        return {"product": ".", "layers": sorted(layers), "files": len(files) + 1}

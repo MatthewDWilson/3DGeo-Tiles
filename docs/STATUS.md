@@ -28,7 +28,7 @@ After that, a plan for a European application. The human approved amending §5.4
 | M7 Transport + water | Done 2026-12-10 (dev PR 13, tag `m7-done`) | |
 | M8 Vegetation | Done 2026-12-10 (dev PR 14, tag `m8-done`) | |
 | M9 Style, companion, QA, POC acceptance | Done 2026-12-10 (dev PR 15, tag `m9-done`) | R4: approved 2026-12-10 (dev issue 16) |
-| M10 Quality and scale | In progress: items 1–7 delivered; dev PR 19, dev PR 20, dev PR 22 and the compression PR wait for approval | |
+| M10 Quality and scale | In progress: items 1–14, car parks and the dev issue 31 PRs merged; fences, hedges and walls (dev PR 46) is the last item | |
 | M11 Standalone API | Not started | |
 | M12 EDDIE v5 plugin | Not started | R5 |
 
@@ -320,6 +320,28 @@ After that, a plan for a European application. The human approved amending §5.4
   - **Christchurch, procedural lot (19,700 m²):** from 150 m it is plain asphalt (coarser level), and from 60 m rows of bays show between the lanes, clear of trees and the building.
   - **Auckland, mapped angled bays** (670 bays in a 20,500 m² car park): herringbone double rows between the aisles; before, plain mottled ground (`auckland-car-parks-before-after.jpg`).
 - **Tests:** 339 pass.
+
+### Fences, hedges and walls (dev PR 46, ADR 0038; dev issue 31: "Fences, hedges and walls: yes, as discussed; please go ahead, including the new feature type this needs")
+- **Change:** a new stage and optional layer, `barriers` (feature type `barrier`; plan §5.3 and §5.5 amended by ADR 0038).
+  - **Mapped:** OSM barriers from `overture.infrastructure` keep their class (fence, wall, retaining wall, hedge, guard rail).
+  - **Rules:** residential blocks (land use minus streets) are divided among their houses by a Voronoi of the house outlines. Plot rims within 8 m of a street become fronts (none, low wall, hedge or picket fence, with a driveway gap); shared lines become side fences (paling 85%, hedge 15%); the rest are block edges.
+  - **Evidence:** a rule line becomes a hedge where at least 60% of samples on and beside it are green in the photo and 0.6–3.5 m tall in the nDSM.
+  - **Look:** thin boxes on the terrain, one primitive per material with procedural paling and masonry textures and the foliage texture; all `synthetic_appearance = 1`.
+- **Products:**
+
+  | AOI | Product | Validator | Barriers | Hedges from evidence | Layer / product size | Barriers stage |
+  |---|---|---|---|---|---|---|
+  | Kaiapoi | `1ba8091598a83894` | 0 errors | 9,407 lines, 156 km (313 mapped; 1,885 front, 6,603 side, 606 edge) | 1,268 | 15 MB / 91 MB | – |
+  | Christchurch | `f650304728aa666a` | 0 errors | 39,463 lines, 599 km (2,744 mapped) | 17,268 | 62 MB / 381 MB | 469 s |
+  | Auckland | `f1613aae52db34eb` | 0 errors | 102,513 lines, 1,702 km (1,589 mapped) | 21,968 | 171 MB / 1,003 MB | 430 s |
+
+- **Performance fix:** the first Auckland build spent 5,158 s in the stage (7,104 s in total). The obstacle query matched bounding boxes, and the harbour polygons (up to 50,621 vertices) enclose every block, so each of the 1,189 blocks unioned the coastline. Obstacles are now clipped to the block's box: 430 s, with the same lines and attributes (145 of 102,513 lines differ by at most 2×10⁻¹⁰ m in coordinates).
+- **Robustness:** real data produced GEOS errors (a self-intersecting Voronoi cell, overlay dimension errors, duplicate Voronoi sites). Invalid cells are repaired, sites are deduplicated at 10 cm, and overlays retry on repaired inputs snapped to 1 cm.
+- **Screenshots, inspected** (`docs/evidence/m10/feedback/kaiapoi-fences-before-after.jpg`):
+  - **Site 1:** paling fences run between neighbouring houses and along the rear lines, with a hedge along one shared boundary; a low front hedge and fences mark the street side at the top.
+  - **Site 2:** a long paling fence runs along the railway edge of the block, hedges separate the units, and front walls and hedges line the street at the top.
+  - **Weaknesses:** some boundaries bend towards a small house beside a large one, and rear sections get side lines only. Fences were near-black in the first build; the palette is now weathered timber.
+- **Tests:** 353 unit and integration tests pass, plus a validator check of a barriers GLB (one primitive per kind); the viewer suite passes 14 of 14 on the Kaiapoi product.
 
 ## M9 results (2026-12-10)
 - **Product:** `2dc5db84fc596a27`, the same from two clean data dirs and from the main data dir. Report: `docs/POC-REPORT.md`; decisions: ADR 0019; QA: `docs/evidence/m9/qa-report.md`.

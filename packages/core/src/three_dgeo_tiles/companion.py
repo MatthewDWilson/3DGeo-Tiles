@@ -113,6 +113,19 @@ FIELDS: dict[str, tuple[str, str, str]] = {
     "terrain_above_share": ("float64", "water", "Share of the surface where terrain > level."),
     "draped_vertex_share": ("float64", "water", "Share of vertices lifted onto the terrain."),
     "is_intermittent": ("bool", "water", "Source flag."),
+    # barriers (ADR 0038)
+    "length_m": ("float64", "barrier", "Length of the line inside the AOI (m)."),
+    "barrier_role": (
+        "string",
+        "barrier",
+        "mapped (an OSM barrier), or a rule line of a plot: front, side or edge.",
+    ),
+    "hedge_evidence_share": (
+        "float64",
+        "barrier",
+        "Share of samples along a rule line where the photo is green and the nDSM is"
+        " 0.6-3.5 m (a hedge at 0.6 or more).",
+    ),
     # vegetation
     "crown_radius_m": ("float64", "tree", "Crown radius from the watershed region."),
     "crown_area_m2": ("float64", "tree", "Crown area from the watershed region, m²."),

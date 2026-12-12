@@ -210,3 +210,38 @@ def roof_mean(pattern: str, seed: int = 0, size: int = 256) -> float:
     """Mean brightness of :func:`roof`, so COLOR_0 = colour / mean keeps the average
     roof colour equal to the measured one."""
     return float(_roof_rgb(pattern, seed, size).mean())
+
+
+@cache
+def paling(seed: int = 0, size: int = 256, boards: int = 10, contrast: float = 0.35) -> bytes:
+    """Timber paling fence (issue #31, ADR 0038): ``boards`` vertical boards across
+    the tile with dark gaps between them, wood grain along each board and a slight
+    shade per board. Tiles seamlessly."""
+    rng = np.random.Generator(np.random.PCG64(seed))
+    x = np.arange(size) / size * boards
+    frac = x % 1.0
+    gap = (frac < 0.06) | (frac > 0.97)
+    board = np.floor(x).astype(int)
+    shade = 1.0 - 0.12 * rng.random(boards)[board]
+    grain = ndimage.gaussian_filter(rng.standard_normal((size, size)), (size / 6, 0.8), mode="wrap")
+    grain = (grain - grain.min()) / max(float(np.ptp(grain)), 1e-9)
+    lum = (1.0 - contrast * 0.5 * grain) * shade[None, :]
+    lum = np.where(gap[None, :], 1.0 - contrast * 1.6, lum)
+    return _jpeg(np.repeat(lum[..., None], 3, axis=-1))
+
+
+@cache
+def masonry(seed: int = 0, size: int = 256, courses: int = 8, contrast: float = 0.25) -> bytes:
+    """Rendered block wall (ADR 0038): ``courses`` faint courses of blocks in stretcher
+    bond, with mottled render. Tiles seamlessly."""
+    rng = np.random.Generator(np.random.PCG64(seed))
+    y = np.arange(size) / size * courses
+    x = np.arange(size) / size * courses / 2
+    row = np.floor(y).astype(int)
+    xs = (x[None, :] + 0.5 * (row[:, None] % 2)) % 1.0
+    joint = ((y % 1.0) < 0.05)[:, None] | (xs < 0.025)
+    mottle = _field(rng, size, size / 24)
+    fine = _field(rng, size, size / 96)
+    lum = 1.0 - contrast * (0.6 * mottle + 0.4 * fine)
+    lum = np.where(joint, lum - contrast * 0.6, lum)
+    return _jpeg(np.repeat(lum[..., None], 3, axis=-1))

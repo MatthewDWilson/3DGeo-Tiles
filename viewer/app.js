@@ -28,6 +28,7 @@
     transport: ["road"],
     water: ["water"],
     vegetation: ["tree", "canopy"],
+    barriers: ["barrier"],
   };
 
   const test = {

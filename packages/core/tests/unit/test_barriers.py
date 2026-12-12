@@ -1,0 +1,276 @@
+"""Fences, hedges and walls (issue #31, ADR 0038): rules, meshes, evidence."""
+
+from __future__ import annotations
+
+import io
+from pathlib import Path
+
+import numpy as np
+import pytest
+import rasterio
+import shapely
+from PIL import Image
+from rasterio.transform import from_origin
+
+from three_dgeo_tiles.barriers import rules
+from three_dgeo_tiles.barriers.mesh import SINK_M, wall_mesh
+from three_dgeo_tiles.barriers.stage import KINDS, _texture, _write_tile, barrier_evidence
+from three_dgeo_tiles.crs import Anchor, geodetic_to_ecef, vertical_transformer
+from three_dgeo_tiles.gltf.writer import MaterialSpec, TextureSpec
+from three_dgeo_tiles.style import load_style
+from three_dgeo_tiles.textures import masonry, paling
+from three_dgeo_tiles.validator import run_validator, validator_main
+
+SPEC = load_style().section("barrier")
+X0, Y0 = 1570000.0, 5190000.0
+
+
+def rng_for(key: str) -> np.random.Generator:
+    return np.random.Generator(np.random.PCG64(abs(hash(key)) % 2**32))
+
+
+def test_mapped_barriers_lines_and_polygons() -> None:
+    line = shapely.LineString([(X0, Y0), (X0 + 20, Y0)])
+    hedge = shapely.box(X0, Y0 + 10, X0 + 10, Y0 + 12)
+    recs = [
+        {"id": "a", "subtype": "barrier", "class": "fence", "geometry": line, "height": 1.2},
+        {"id": "b", "subtype": "barrier", "class": "hedge", "geometry": hedge},
+        {"id": "c", "subtype": "barrier", "class": "gate", "geometry": shapely.Point(X0, Y0)},
+        {"id": "d", "subtype": "barrier", "class": "bollard", "geometry": line},
+        {"id": "e", "subtype": "power", "class": "fence", "geometry": line},
+    ]
+    got = rules.mapped_barriers(recs, SPEC, shapely.box(X0 - 50, Y0 - 50, X0 + 50, Y0 + 50))
+    assert [(b.feature_id, b.type, b.height_m) for b in got] == [
+        ("barrier:overture:a", "paling_fence", 1.2),
+        ("barrier:overture:b", "hedge", None),
+    ]
+    assert got[1].line.length == pytest.approx(24.0)  # the polygon's ring
+
+
+def test_houses_by_area_and_zone() -> None:
+    zone = shapely.box(X0, Y0, X0 + 100, Y0 + 100)
+    bl = [
+        {"feature_id": "h1", "geometry": shapely.box(X0 + 10, Y0 + 10, X0 + 20, Y0 + 20)},  # 100
+        {"feature_id": "shed", "geometry": shapely.box(X0 + 30, Y0 + 10, X0 + 33, Y0 + 13)},
+        {"feature_id": "out", "geometry": shapely.box(X0 + 200, Y0, X0 + 210, Y0 + 10)},
+        {"feature_id": "mall", "geometry": shapely.box(X0 + 40, Y0 + 40, X0 + 90, Y0 + 90)},
+    ]
+    assert [h[0] for h in rules.houses(bl, zone, (60, 400))] == ["h1"]
+
+
+def test_blocks_are_cut_by_streets() -> None:
+    zone = shapely.box(X0, Y0, X0 + 100, Y0 + 100)
+    street = shapely.box(X0, Y0 + 45, X0 + 100, Y0 + 55)
+    got = rules.blocks(zone, street, 2.5)
+    assert len(got) == 2
+    assert all(p.distance(street) == pytest.approx(2.5) for p in got)
+
+
+def test_plots_divide_a_block_among_houses() -> None:
+    block = shapely.box(X0, Y0, X0 + 60, Y0 + 30)
+    fps = [
+        (f"h{i}", shapely.box(X0 + 5 + 20 * i, Y0 + 10, X0 + 15 + 20 * i, Y0 + 20))
+        for i in range(3)
+    ]
+    cells = rules.plots(block, fps)
+    assert [fid for fid, _ in cells] == ["h0", "h1", "h2"]
+    assert sum(c.area for _, c in cells) == pytest.approx(block.area, rel=1e-3)
+    assert all(c.contains(g) for (_, c), (_, g) in zip(cells, fps, strict=True))
+
+
+def test_plots_with_touching_footprints() -> None:
+    block = shapely.box(X0, Y0, X0 + 40, Y0 + 30)
+    a = shapely.box(X0 + 5, Y0 + 10, X0 + 20, Y0 + 20)
+    b = shapely.box(X0 + 20, Y0 + 10, X0 + 35, Y0 + 20)  # shares a wall with a
+    assert [f for f, _ in rules.plots(block, [("a", a), ("b", b)])] == ["a", "b"]
+
+
+def test_plot_boundaries_run_between_walls_not_centres() -> None:
+    """A large house beside a small one: the boundary lies midway between their walls
+    (x = 25), not midway between their centres (x = 27.5)."""
+    block = shapely.box(X0, Y0, X0 + 50, Y0 + 30)
+    big = shapely.box(X0 + 5, Y0 + 5, X0 + 20, Y0 + 25)
+    small = shapely.box(X0 + 30, Y0 + 10, X0 + 40, Y0 + 20)
+    cells = dict(rules.plots(block, [("a", big), ("b", small)]))
+    shared = cells["a"].intersection(cells["b"])
+    xy = shapely.get_coordinates(shared) - [X0, Y0]
+    beside = (xy[:, 1] >= 10) & (xy[:, 1] <= 20)  # where both walls face each other
+    assert beside.any() and np.allclose(xy[beside, 0], 25.0, atol=0.6)
+
+
+def _two_house_block() -> tuple[
+    shapely.Polygon, list[tuple[str, shapely.Polygon]], dict, shapely.Polygon
+]:
+    block = shapely.box(X0, Y0, X0 + 40, Y0 + 30)  # street along the south edge
+    street = shapely.box(X0 - 10, Y0 - 12.5, X0 + 50, Y0 - 2.5)
+    fps = {
+        "h0": shapely.box(X0 + 5, Y0 + 8, X0 + 15, Y0 + 18),
+        "h1": shapely.box(X0 + 25, Y0 + 8, X0 + 35, Y0 + 18),
+    }
+    cells = rules.plots(block, list(fps.items()))
+    return block, cells, fps, street
+
+
+def test_rule_boundaries_front_side_and_edges() -> None:
+    block, cells, fps, street = _two_house_block()
+    obstacles = shapely.union_all([g.buffer(0.4) for g in fps.values()])
+    spec = {**SPEC, "rules": {**SPEC["rules"], "front_weights": {"low_wall": 1.0}}}
+    got = rules.rule_boundaries(block, cells, fps, street, obstacles, spec, rng_for)
+    roles = {r: [b for b in got if b.role == r] for r in ("front", "side", "edge")}
+    # Fronts along the street, each with a driveway gap: 2 pieces per 20 m plot.
+    assert len(roles["front"]) == 4
+    assert all(b.type == "low_wall" for b in roles["front"])
+    # 40 m of street front, less two 3 m gaps; fronts do not turn the corners.
+    assert sum(b.line.length for b in roles["front"]) == pytest.approx(40 - 2 * 3.0, abs=0.2)
+    assert all(b.line.distance(street) == pytest.approx(2.5, abs=0.06) for b in roles["front"])
+    # One shared side line between the plots, the full depth of the block.
+    assert len(roles["side"]) == 1
+    assert roles["side"][0].line.length == pytest.approx(30.0)
+    # Edges: the west, east and north sides of the block.
+    assert sum(b.line.length for b in roles["edge"]) == pytest.approx(30 + 30 + 40, abs=0.2)
+    assert all(not b.line.intersects(obstacles) for b in got)
+
+
+def test_rule_boundaries_front_none_and_obstacles() -> None:
+    block, cells, fps, street = _two_house_block()
+    driveway = shapely.box(X0 + 18, Y0 - 3, X0 + 22, Y0 + 31)  # covers the shared line
+    obstacles = shapely.union_all([*(g.buffer(0.4) for g in fps.values()), driveway])
+    spec = {**SPEC, "rules": {**SPEC["rules"], "front_weights": {"none": 1.0}}}
+    got = rules.rule_boundaries(block, cells, fps, street, obstacles, spec, rng_for)
+    assert not [b for b in got if b.role == "front"]
+    assert not [b for b in got if b.role == "side"]
+
+
+def test_choose_type() -> None:
+    line = shapely.LineString([(0, 0), (5, 0)])
+    rng = np.random.Generator(np.random.PCG64(1))
+    mapped = rules.Boundary("barrier:overture:x", "wall", "mapped", line)
+    front = rules.Boundary("barrier:rule:a", "picket_fence", "front", line)
+    side = rules.Boundary("barrier:rule:b", "", "side", line)
+    assert rules.choose_type(mapped, rng, SPEC, True) == "wall"
+    assert rules.choose_type(front, rng, SPEC, False) == "picket_fence"
+    assert rules.choose_type(front, rng, SPEC, True) == "hedge"
+    assert rules.choose_type(side, rng, SPEC, True) == "hedge"
+    assert rules.choose_type(side, rng, SPEC, False) in SPEC["rules"]["side_weights"]
+
+
+def test_wall_mesh_box_on_the_ground() -> None:
+    line = shapely.LineString([(0, 0), (10, 0)])
+    m = wall_mesh(line, 1.8, 0.2, lambda x, y: np.full(len(x), 5.0), step=3.0)
+    spans = 4  # 10 m at <= 3 m
+    assert len(m.tris) == 2 * (3 * spans + 2)
+    assert m.xyz[:, 2].min() == pytest.approx(5.0 - SINK_M)
+    assert m.xyz[:, 2].max() == pytest.approx(6.8)
+    assert m.xyz[:, 1].min() == pytest.approx(-0.1) and m.xyz[:, 1].max() == pytest.approx(0.1)
+    # Every face points away from the box's centre line (outward, counter-clockwise).
+    p = m.xyz[m.tris]
+    n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    centre = p.mean(axis=1) - np.array([5.0, 0.0, 5.0 + (1.8 - SINK_M) / 2])
+    centre[:, 0] = np.where(np.abs(centre[:, 0]) < 4.99, 0.0, centre[:, 0])
+    assert (np.einsum("ij,ij->i", n, centre) > 0).all()
+    # Metric UVs: along the line and up the face.
+    assert m.uv[:, 0].max() == pytest.approx(10.0)
+
+
+def test_wall_mesh_follows_the_ground() -> None:
+    line = shapely.LineString([(0, 0), (9, 0)])
+    m = wall_mesh(line, 1.0, 0.1, lambda x, y: x * 0.5, step=3.0)
+    top = m.xyz[m.xyz[:, 2] > m.xyz[:, 0] * 0.5]
+    assert np.allclose(top[:, 2] - top[:, 0] * 0.5, 1.0)
+
+
+@pytest.mark.parametrize("tex", [paling, masonry])
+def test_barrier_textures_tile_and_are_deterministic(tex: object) -> None:
+    a = tex()  # type: ignore[operator]
+    assert a == tex.__wrapped__()  # type: ignore[attr-defined]
+    img = np.asarray(Image.open(io.BytesIO(a)).convert("L"), dtype=float) / 255
+    assert 0.7 < img.mean() < 0.95  # near white: COLOR_0 carries the colour
+    # Seamless: the step across the wrap is no larger than the largest step inside.
+    for axis in (0, 1):
+        inner = np.abs(np.diff(img, axis=axis)).max(axis=axis).max()
+        wrap = np.abs(np.take(img, 0, axis=axis) - np.take(img, -1, axis=axis)).max()
+        assert wrap <= inner + 1e-9
+
+
+def _raster(path: Path, data: np.ndarray, res: float) -> None:
+    bands = data if data.ndim == 3 else data[None]
+    with rasterio.open(
+        path, "w", driver="GTiff", width=bands.shape[2], height=bands.shape[1],
+        count=bands.shape[0], dtype=bands.dtype, crs="EPSG:2193",
+        transform=from_origin(X0, Y0 + bands.shape[1] * res, res, res),
+    ) as ds:  # fmt: skip
+        ds.write(bands)
+
+
+def test_evidence_finds_a_hedge(tmp_path: Path) -> None:
+    n = 40  # 40 m square at 1 m; the ortho at 0.25 m
+    dem = np.zeros((n, n), dtype=np.float32)
+    dsm = dem.copy()
+    dsm[18:22, :] = 1.5  # a 4 m strip of growth along y = 18..22 (rows from the top)
+    ortho = np.full((3, 4 * n, 4 * n), 150, dtype=np.uint8)
+    ortho[1, 4 * 18 : 4 * 22, :] = 200  # green there
+    ortho[0, 4 * 18 : 4 * 22, :] = 90
+    ortho[2, 4 * 18 : 4 * 22, :] = 80
+    _raster(tmp_path / "dem.tif", dem, 1.0)
+    _raster(tmp_path / "dsm.tif", dsm, 1.0)
+    _raster(tmp_path / "ortho.tif", ortho, 0.25)
+    y_hedge = Y0 + n - 20  # the strip's centre in NZTM
+    on = shapely.LineString([(X0 + 5, y_hedge), (X0 + 35, y_hedge)])
+    off = shapely.LineString([(X0 + 5, Y0 + 5), (X0 + 35, Y0 + 5)])
+    job = {
+        "lines": [("on", shapely.to_wkb(on, hex=True)), ("off", shapely.to_wkb(off, hex=True))],
+        "dem": str(tmp_path / "dem.tif"),
+        "dsm": str(tmp_path / "dsm.tif"),
+        "ortho": str(tmp_path / "ortho.tif"),
+        "evidence": {
+            "step_m": 1.0, "offset_m": 0.75, "ndsm_min_m": 0.6, "ndsm_max_m": 3.5,
+            "exg_min": 0.04, "share_min": 0.6, "hedge_height_m": [0.8, 3.0],
+        },
+    }  # fmt: skip
+    got = barrier_evidence(job)["lines"]
+    assert got["on"]["share"] > 0.9
+    assert got["on"]["height"] == pytest.approx(1.5, abs=0.1)
+    assert got["off"]["share"] == 0.0
+
+
+needs_node = pytest.mark.skipif(validator_main() is None, reason="run `pixi run node-install`")
+
+
+@needs_node
+def test_barriers_tile_validates(tmp_path: Path) -> None:
+    """One GLB with a primitive per material kind (fence, wall, hedge, rail), textured
+    where the style has a texture, and one property-table row per feature."""
+    lon, lat, h = 172.652590, -43.382565, 12.168
+    e = geodetic_to_ecef(lon, lat, h)
+    anchor = Anchor(1571859.47, 5196641.98, 0.0, lon, lat, h, (e[0], e[1], e[2]))
+    tex = SPEC["textures"]
+    materials = {
+        k: MaterialSpec(
+            f"barriers-{k}",
+            texture=TextureSpec(_texture(k, tex[k]), repeat=True) if k in tex else None,
+        )
+        for k in KINDS
+    }
+    flat = lambda x, y: np.full(len(x), 5.0)  # noqa: E731
+    items, rows, decided = [], {}, {}
+    for i, (typ, kind) in enumerate(
+        [
+            ("paling_fence", "fence"),
+            ("low_wall", "wall"),
+            ("hedge", "hedge"),
+            ("guard_rail", "rail"),
+        ]
+    ):
+        fid = f"barrier:rule:{i}"
+        line = shapely.LineString([(1571859 + 10 * i, 5196640), (1571865 + 10 * i, 5196650)])
+        ts = SPEC["types"][typ]
+        items.append((fid, wall_mesh(line, ts["height_m"], ts["width_m"], flat)))
+        decided[fid] = {"kind": kind, "colour": ts["palette"][0]["colour"]}
+        rows[fid] = {
+            "feature_id": fid, "feature_type": "barrier", "class": typ, "height_m": 1.0,
+            "lod": "n/a", "synthetic_appearance": 1,
+        }  # fmt: skip
+    path = tmp_path / "t.glb"
+    _write_tile(path, items, rows, decided, materials, tex, anchor, vertical_transformer(), None)
+    rep = run_validator(path, content=True)
+    assert rep["numErrors"] == 0, rep

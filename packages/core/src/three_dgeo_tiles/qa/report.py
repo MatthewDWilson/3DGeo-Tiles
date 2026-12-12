@@ -62,7 +62,7 @@ KEY_ATTRIBUTES = (
     "source_release",
     "source_properties",
 )
-EXPECTED_LAYERS = ("terrain", "buildings", "transport", "water", "vegetation")
+EXPECTED_LAYERS = ("terrain", "buildings", "transport", "water", "vegetation", "barriers")
 EXPECTED_ROLES = ("dem", "dsm", "imagery", "lidar", "buildings", "transport", "water")
 
 LIMITATIONS = [

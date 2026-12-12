@@ -317,6 +317,7 @@ The root `tileset.json` has `asset.version: "1.1"` and `geometricError: 1000`. I
 | `transport` | L2 | ADD | Road and path surface polygons, draped | L2: 0.0. Root: 30 m (roads appear at close range only). |
 | `water` | L2 | ADD | Flat water surfaces | 0.0. Root: 60 m. |
 | `vegetation` | L3 | ADD | Tree meshes (merged per tile) plus canopy patches | 0.0. Root: 40 m. |
+| `barriers` (added in M10, ADR 0038; optional) | L3 | ADD | Fences, hedges and walls: thin draped boxes, one primitive per material (fence, wall, hedge, rail). Mapped OSM barriers, and rule lines around residential plots. | 0.0. Root: 20 m. |
 
 Notes:
 - **Empty cells:** if a cell has no content for a layer, omit its content (keep the node only if it has children with content).
@@ -362,6 +363,7 @@ Use the tested spike `reference/spikes/make_glb_with_metadata.py` as the startin
 | Tree | `tree:<lidar source id>:<E rounded to 0.5 m>_<N rounded to 0.5 m>` | Deterministic given the lock and algorithm. Record `algorithm_version` in the companion layer. |
 | Canopy patch | `canopy:<lidar source id>:<cell id>:<n>` | `n` = index after sorting by centroid. |
 | Terrain | `terrain:<tile id>` | |
+| Barrier (fence, hedge, wall; added in M10, ADR 0038) | `barrier:overture:<GERS id>` for a mapped OSM barrier; `barrier:rule:<E>_<N>` for a rule line, from its midpoint rounded to 0.5 m (`:<k>` added when two lines share one) | Mapped IDs are stable. Rule IDs are deterministic given the lock, the style profile and the algorithm. A line crossing cells repeats its ID in each tile; the companion layer has one row with `tile_ids`. |
 
 ### 5.6 Companion layer and product layout
 

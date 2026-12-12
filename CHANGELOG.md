@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### M10 fences, hedges and walls (2026-12-12)
+- **New stage and layer `barriers`** (L3, ADD, root error 20 m; feature type `barrier`): OSM barriers from `overture.infrastructure`, plus rule lines (front, side, edge) from plots that divide residential blocks among their houses. Rule lines become hedges where the photo is green and the nDSM is 0.6–3.5 m (`barriers.evidence`). One primitive per material (fence boards, masonry, foliage, rails) with procedural textures.
+- **Tiles (algorithm 4):** optional layers without a tileset are skipped; the manifest lists only the included layers.
+- **Companion:** `length_m`, `barrier_role`, `hedge_evidence_share`.
+- **Style:** `default@1.14.0`, `canterbury@0.9.0` (`barrier`).
+- **Plan:** §5.3 and §5.5 amended (ADR 0038, approved by the human on dev issue 31).
+
 ### M10 car parks (2026-12-12)
 - **Source:** `overture.infrastructure` (`base/infrastructure`), ODbL, optional in all three profiles; added to the locks with `sources add`.
 - **Features (algorithm 5):** ground-level `parking` and `parking_space` in `land.parquet`; loose surfaces become `parking_unpaved`; multi-storey, underground, rooftop and carport car parks are left out.

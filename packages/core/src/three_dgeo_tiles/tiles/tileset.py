@@ -48,6 +48,7 @@ LAYERS: dict[str, LayerSpec] = {
     "transport": LayerSpec("transport", "ADD", 30.0, {2: 0.0}),
     "water": LayerSpec("water", "ADD", 60.0, {2: 0.0}),
     "vegetation": LayerSpec("vegetation", "ADD", 40.0, {3: 0.0}),
+    "barriers": LayerSpec("barriers", "ADD", 20.0, {3: 0.0}),  # ADR 0038
 }
 
 

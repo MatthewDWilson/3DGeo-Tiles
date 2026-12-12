@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from three_dgeo_tiles.aoi import load_aoi
+from three_dgeo_tiles.barriers.stage import BarriersStage
 from three_dgeo_tiles.buildings.stage import BuildingsStage
 from three_dgeo_tiles.config import data_dir
 from three_dgeo_tiles.features.stage import FeaturesStage
@@ -35,6 +36,7 @@ def default_pipeline() -> Pipeline:
             TransportStage(),
             WaterStage(),
             VegetationStage(),
+            BarriersStage(),
             TilesStage(),
         ]
     )

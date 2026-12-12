@@ -1,6 +1,6 @@
 {
   "id": "canterbury",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "scope": [
     "NZ",
     "NZ-CAN"
@@ -446,5 +446,36 @@
       "One survey date and one AOI (Kaiapoi); not evidence for all of Canterbury.",
       "Provisional until the human-led sampling protocol (design §10.3, plan M13)."
     ]
+  },
+  "barrier": {
+    "description": "Fences, hedges and walls (issue #31, ADR 0038). Mapped OSM barriers keep their class's type; elsewhere rule lines around the plots of houses in residential land use. Front lines take a type per plot from front_weights (none leaves the front open), side and edge lines from side_weights; the photo and nDSM can make any rule line a hedge.",
+    "roughness": 0.9,
+    "types": {
+      "paling_fence": {"kind": "fence", "height_m": 1.8, "width_m": 0.06, "palette": [{"colour": "#a8957c", "weight": 0.35}, {"colour": "#968670", "weight": 0.25}, {"colour": "#b5afa3", "weight": 0.25}, {"colour": "#7a6a58", "weight": 0.15}]},
+      "picket_fence": {"kind": "fence", "height_m": 1.0, "width_m": 0.05, "palette": [{"colour": "#e8e6df", "weight": 0.6}, {"colour": "#3b3d40", "weight": 0.2}, {"colour": "#8a7560", "weight": 0.2}]},
+      "low_wall": {"kind": "wall", "height_m": 0.9, "width_m": 0.2, "palette": [{"colour": "#d9d6cc", "weight": 0.35}, {"colour": "#a9a49a", "weight": 0.3}, {"colour": "#8c5a46", "weight": 0.2}, {"colour": "#5e5f60", "weight": 0.15}]},
+      "wall": {"kind": "wall", "height_m": 1.8, "width_m": 0.25, "palette": [{"colour": "#cfcbc0", "weight": 0.4}, {"colour": "#9c978d", "weight": 0.35}, {"colour": "#8c5a46", "weight": 0.25}]},
+      "retaining_wall": {"kind": "wall", "height_m": 1.0, "width_m": 0.3, "palette": [{"colour": "#8f8a80", "weight": 0.6}, {"colour": "#6f6a62", "weight": 0.4}]},
+      "hedge": {"kind": "hedge", "height_m": 1.5, "width_m": 0.8, "palette": [{"colour": "#3f5a32", "weight": 0.4}, {"colour": "#4a6b3a", "weight": 0.35}, {"colour": "#2f4528", "weight": 0.25}]},
+      "guard_rail": {"kind": "rail", "height_m": 0.75, "width_m": 0.1, "palette": [{"colour": "#a3a6a8", "weight": 1.0}]}
+    },
+    "textures": {
+      "fence": {"seed": 31, "repeat_m": 1.5},
+      "wall": {"seed": 32, "repeat_m": 3.2},
+      "hedge": {"seed": 33, "repeat_m": 2.0}
+    },
+    "mapped": {"fence": "paling_fence", "wall": "wall", "city_wall": "wall", "retaining_wall": "retaining_wall", "hedge": "hedge", "guard_rail": "guard_rail"},
+    "rules": {
+      "residential_classes": ["residential"],
+      "house_area_m2": [60, 400],
+      "front_setback_m": 2.5,
+      "front_max_m": 8.0,
+      "reach_m": 30,
+      "clearance_m": 0.4,
+      "mapped_clear_m": 1.5,
+      "driveway_gap_m": 3.0,
+      "front_weights": {"none": 0.3, "low_wall": 0.25, "hedge": 0.2, "picket_fence": 0.25},
+      "side_weights": {"paling_fence": 0.85, "hedge": 0.15}
+    }
   }
 }
