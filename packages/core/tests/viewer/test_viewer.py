@@ -96,10 +96,12 @@ def test_sun_time_is_fixed(viewer: ViewerPage) -> None:
                     clock: Cesium.JulianDate.toDate(t.viewer.clock.currentTime).toISOString(),
                     animate: t.viewer.clock.shouldAnimate}; }"""
     )
-    assert got["sun"] == got["clock"]
+    sun = datetime.fromisoformat(got["sun"].replace("Z", "+00:00"))
+    clock = datetime.fromisoformat(got["clock"].replace("Z", "+00:00"))
+    # The clock holds the sun time as a Julian date, which can round it by 1 ms.
+    assert abs((clock - sun).total_seconds()) < 0.01
     assert got["animate"] is False
     want = datetime(2026, 3, 20, 11, tzinfo=UTC) - timedelta(hours=got["lon"] / 15)
-    sun = datetime.fromisoformat(got["sun"].replace("Z", "+00:00"))
     assert abs((sun - want).total_seconds()) < 1
 
 
