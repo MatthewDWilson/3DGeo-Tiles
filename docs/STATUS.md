@@ -35,6 +35,16 @@ After that, a plan for a European application. The human approved amending §5.4
 ## Blocked
 - Nothing.
 
+## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
+- **Why:** the account's GitHub Actions minutes reached 99% on 2026-12-12 (about 1,700 billed minutes since 1 December: 125 runs of about 14 minutes; viewer job about 8.4 minutes, lint and tests about 5.9).
+- **Now:** `ci.yml` runs only on `workflow_dispatch`, and no runs are started unless the human asks. The merge gate is `scripts/ci_local.sh` on the PR head, with its result block pasted into the PR.
+- **Pushes:** in batches.
+- **Open item: the reset date.** Probably 1 January 2027; the human will confirm it from Settings → Billing.
+- **After the reset:** merge the trimmed workflow (branch `ci-trim-after-reset`, with the human's go-ahead):
+  - lint and tests on `pull_request`, skipped for docs-only changes;
+  - the viewer job only on push to `main` and `workflow_dispatch`;
+  - one run per branch at a time (`cancel-in-progress`).
+
 ## M1 results (2026-12-09)
 - **PR:** dev issue 2, squash-merged as `912d25f`, tagged `m1-done`. CI on the PR head: https://github.com/MatthewDWilson/3DGeo-Tiles/actions/runs/48165214017 (green). CI on main (`ffcfd60`, the merge plus this STATUS update; the run for `912d25f` alone was cancelled by the concurrency group when this commit was pushed): https://github.com/MatthewDWilson/3DGeo-Tiles/actions/runs/48165819643 (green).
 - **Tests:** 39 passed locally (37 unit, 2 integration) in about 6 s; the same in CI. Lint: ruff clean, mypy strict clean (8 source files).

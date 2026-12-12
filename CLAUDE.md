@@ -32,6 +32,11 @@
   - The merged PR and `docs/STATUS.md` are the record of each milestone. Do not open issues for progress notes.
   - The human judges progress by GitHub alone.
 - **Branch protection is not available.** The repository is private on GitHub Free, so GitHub refuses branch protection and rulesets. The human wants CI required before merging (R1, dev issue 3), so enforce it yourself: never merge a PR unless its latest CI run is green (`gh pr checks`). Do not try to configure protection.
+- **Temporary rule, until the Actions minutes reset (ADR 0037):** GitHub Actions CI is manual only (`workflow_dispatch`), so nothing runs on push or pull request.
+  - **Merge gate:** run `scripts/ci_local.sh` (lint, mypy, unit and integration tests, doctor, the Playwright viewer suite) on a clean checkout of the PR head, paste its result block (commit SHA, commands, pass counts, durations) into the PR, and merge only if every step passes and the SHA is the PR head.
+  - **Do not start `workflow_dispatch` runs** unless the human asks.
+  - **Push in batches** to PR branches, not in many small steps.
+  - After the reset, the trimmed workflow on branch `ci-trim-after-reset` replaces this rule (with the human's go-ahead).
 
 ## Working rules (plan §8, copied in M1; the plan is authoritative if they ever differ)
 
