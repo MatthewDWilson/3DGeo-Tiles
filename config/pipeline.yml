@@ -42,6 +42,8 @@ buildings:          # plan §6.5, §6.6; roofer pinned in ADR 0016
   # Footprints with no building in the LiDAR (LOD1 from the DSM, under max_height_m tall):
   # drop them from the product, or keep them with height_source=not_observed (ADR 0016 item 14).
   unobserved: {mode: drop, max_height_m: 1.0}
+  # Public streets win over footprints with at least min_share on them (ADR 0035).
+  street_conflict: {mode: drop, min_share: 0.25}
   # Roof atlas from the ortho for L3 tiles (ADR 0022); used only with a style facade_texture.
   qa: {lod22_share_min: 0.80, lod22_share_warn: 0.70, roof_dsm_median_abs_m: 0.5, min_area_m2: 30}
 
@@ -94,6 +96,7 @@ vegetation:         # plan §6.8; archetypes, colours and seeds come from the st
   chm_res_m: 0.5
   margin_m: 15            # CHM context around each L2 cell
   trunk_sink_m: 0.3       # trunk base below the rendered terrain
+  off_street: {max_move_m: 6.0}  # trunks on public streets move beside them (ADR 0035)
 
 # Not fingerprinted: how a run executes, never what it produces.
 runtime:

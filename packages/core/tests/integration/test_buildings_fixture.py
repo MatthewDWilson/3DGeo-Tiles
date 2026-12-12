@@ -70,6 +70,15 @@ def test_unobserved_footprints_dropped_and_listed(built: dict[str, Any]) -> None
     assert ((flat["roof_elev_max_m"] - flat["ground_elev_m"]) >= cfg["max_height_m"] - 0.002).all()
 
 
+def test_street_conflicts_listed_and_absent(built: dict[str, Any]) -> None:
+    """ADR 0035: footprints mostly on a public street are dropped and listed in QA."""
+    qa = built["qa"]["street_conflict"]
+    cfg = built["ctx"].config["buildings"]["street_conflict"]
+    assert (qa["mode"], qa["min_share"]) == (cfg["mode"], cfg["min_share"]) == ("drop", 0.25)
+    assert qa["count"] == len(qa["feature_ids"])
+    assert not set(qa["feature_ids"]) & set(built["companion"]["feature_id"])
+
+
 def test_unobserved_footprints_flagged(
     built: dict[str, Any], tmp_path_factory: pytest.TempPathFactory
 ) -> None:

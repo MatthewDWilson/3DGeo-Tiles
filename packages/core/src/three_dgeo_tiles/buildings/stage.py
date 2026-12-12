@@ -67,6 +67,7 @@ from three_dgeo_tiles.gltf.writer import (
     TextureSpec,
     write_glb,
 )
+from three_dgeo_tiles.layout import street_share, street_surfaces
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -218,6 +219,8 @@ def validate_lod22(mesh: TriMesh, ground: float) -> str | None:
 
 
 UNOBSERVED_MODES = ("drop", "flag")
+#: buildings.street_conflict.mode (ADR 0035).
+STREET_CONFLICT_MODES = ("drop", "keep")
 
 
 def is_unobserved(rec: Mapping[str, Any], max_height_m: float) -> bool:
@@ -776,8 +779,9 @@ class BuildingsStage:
     name = "buildings"
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
     # 2: style profile (§5.10); 3: procedural roofs (ADR 0031); 4: LOD1 drops LiDAR noise
-    # above the DSM (#38); 5: facade colour jitter and window variants (issue #31)
-    algorithm_version = "5"
+    # above the DSM (#38); 5: facade colour jitter and window variants (issue #31);
+    # 6: public streets win over footprints mostly on them (ADR 0035)
+    algorithm_version = "6"
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "buildings"
@@ -793,6 +797,11 @@ class BuildingsStage:
         unobs = cfg["unobserved"]
         if unobs["mode"] not in UNOBSERVED_MODES:
             raise StageError(f"buildings.unobserved.mode must be one of {UNOBSERVED_MODES}")
+        conflict = dict(cfg.get("street_conflict") or {"mode": "keep", "min_share": 1.0})
+        if conflict["mode"] not in STREET_CONFLICT_MODES:
+            raise StageError(
+                f"buildings.street_conflict.mode must be one of {STREET_CONFLICT_MODES}"
+            )
         roofer = roofer_path()
         found = roofer_version(roofer)
         if found != ROOFER_VERSION:
@@ -803,14 +812,35 @@ class BuildingsStage:
         shapely.prepare(aoi)
 
         gdf = gpd.read_parquet(feats.dir / feats.outputs["buildings"]["file"])
+        # Public streets win over footprints mostly on them (ADR 0035).
+        road = style.section("road")
+        streets = (
+            street_surfaces(
+                gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]).to_dict("records"),
+                road["width_by_class"],
+                float(road["default_width_m"]),
+                clip=aoi.buffer(100.0),
+            )
+            if "transport" in feats.outputs
+            else shapely.Polygon()
+        )
+        gdf = gdf.sort_values("feature_id")
+        shares = dict(
+            zip(gdf["feature_id"], street_share(gdf.geometry.values, streets), strict=True)
+        )
+        on_street: list[str] = []
         owned: dict[Cell, list[dict[str, Any]]] = {}
         base_rows: dict[str, dict[str, Any]] = {}
-        for _, row in gdf.sort_values("feature_id").iterrows():
+        for _, row in gdf.iterrows():
             if row.get("is_underground") is True:
                 continue
             rp = row.geometry.representative_point()
             if not aoi.contains(rp):
                 continue
+            if shares[row["feature_id"]] >= float(conflict["min_share"]):
+                on_street.append(row["feature_id"])
+                if conflict["mode"] == "drop":
+                    continue
             cell = grid.cell_at(leaf, rp.x, rp.y)
             fid = row["feature_id"]
             hm = row["height_m"]
@@ -942,6 +972,12 @@ class BuildingsStage:
 
         self._write_companion(ws.path / "_companion.parquet", records, grid)
         qa = self._qa(records, np.concatenate(diffs) if diffs else np.zeros(0), cfg, sizes)
+        qa["street_conflict"] = {
+            **conflict,
+            "count": len(on_street),
+            "action": "dropped" if conflict["mode"] == "drop" else "kept",
+            "feature_ids": sorted(on_street),
+        }
         qa["unobserved"] = {
             **unobs,
             "count": len(unobserved),

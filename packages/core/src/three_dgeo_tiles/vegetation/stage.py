@@ -33,6 +33,7 @@ from three_dgeo_tiles.buildings.roofer import laz_bounds
 from three_dgeo_tiles.crs import vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec, TextureSpec
+from three_dgeo_tiles.layout import off_street, street_surfaces
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -156,6 +157,9 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
     shapely.prepare(aoi)
     terrain = TerrainSampler(job["terrain_meshes"], job["leaf_size"])
     sink = float(job["trunk_sink_m"])
+    streets = shapely.from_wkb(bytes.fromhex(job["streets"])) if job.get("streets") else None
+    max_move = float(job.get("max_move_m", 0.0))
+    moved = dropped = 0
     out_trees = []
     tree_labels = np.zeros(len(tops) + 1, dtype=bool)
     label_of = {(int(r), int(c)): k + 1 for k, (r, c) in enumerate(tops)}
@@ -163,13 +167,24 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
         tree_labels[label_of[(t.row, t.col)]] = True
         if not (cx0 <= t.x < cx1 and cy0 <= t.y < cy1) or not shapely.contains_xy(aoi, t.x, t.y):
             continue
-        ground = float(dem(np.array([t.x]), np.array([t.y]))[0])
-        terr = float(terrain(np.array([t.x]), np.array([t.y]))[0])
+        # Trunks never stand on a public street (ADR 0035); the ID stays on the peak.
+        x, y = t.x, t.y
+        if streets is not None:
+            spot = off_street(t.x, t.y, streets, max_move)
+            if spot is None:
+                dropped += 1
+                continue
+            x, y, d = spot
+            moved += d > 0
+        ground = float(dem(np.array([x]), np.array([y]))[0])
+        terr = float(terrain(np.array([x]), np.array([y]))[0])
         base = (min(ground, terr) if np.isfinite(terr) else ground) - sink
         out_trees.append(
             {
-                "x": t.x,
-                "y": t.y,
+                "peak_x": t.x,
+                "peak_y": t.y,
+                "x": x,
+                "y": y,
                 "height": round(t.height, 3),
                 "crown_area": round(t.crown_area, 3),
                 "crown_radius": round(t.crown_radius, 3),
@@ -208,14 +223,17 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
         "chm_cells_over_2m": int((sm.z > 2).sum()),
         "trees": out_trees,
         "patches": patches,
+        "off_street": {"moved": moved, "dropped": dropped},
     }
 
 
 class VegetationStage:
     name = "vegetation"
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
-    algorithm_version = "3"  # 2: style profile (§5.10); 3: foliage texture + UVs
-    upstream: tuple[str, ...] = ("prepare", "terrain")
+    # 2: style profile (§5.10); 3: foliage texture + UVs; 4: trunks off public streets
+    # (ADR 0035)
+    algorithm_version = "4"
+    upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "vegetation"
     consumes_style = True
@@ -224,7 +242,7 @@ class VegetationStage:
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
     ) -> dict[str, Any]:
         cfg = ctx.config["vegetation"]
-        prep, terr = upstream["prepare"], upstream["terrain"]
+        prep, feats, terr = upstream["prepare"], upstream["features"], upstream["terrain"]
         grid, aoi = ctx.grid, ctx.aoi.nztm
         lidar_src = next((e.source_id for e in ctx.lock.entries if e.role == "lidar"), None)
         if lidar_src is None:
@@ -249,8 +267,20 @@ class VegetationStage:
         leaf = grid.max_level
         meshes = terrain_meshes(terr.dir, leaf)
         aoi_hex = shapely.to_wkb(aoi, hex=True)
+        off = dict(cfg.get("off_street") or {})
+        streets = shapely.Polygon()
+        if off and "transport" in feats.outputs:
+            road = style_of(ctx).section("road")
+            streets = street_surfaces(
+                gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"]).to_dict("records"),
+                road["width_by_class"],
+                float(road["default_width_m"]),
+                clip=aoi.buffer(margin),
+            )
         cjobs: dict[str, dict[str, Any]] = {}
         for cell in grid.cells_intersecting(BATCH_LEVEL, aoi):
+            cb = shapely.box(*grid.bounds(cell)).buffer(1.0)
+            local = shapely.intersection(streets, cb) if not streets.is_empty else streets
             cjobs[f"cell/{cell.ix}_{cell.iy}"] = {
                 "cell": list(grid.bounds(cell)),
                 "margin_m": margin,
@@ -261,6 +291,8 @@ class VegetationStage:
                 "leaf_size": grid.cell_size(leaf),
                 "aoi": aoi_hex,
                 "trunk_sink_m": float(cfg["trunk_sink_m"]),
+                "streets": "" if local.is_empty else shapely.to_wkb(local, hex=True),
+                "max_move_m": float(off.get("max_move_m", 0.0)),
             }
         results = ws.parallel_steps(cjobs, vegetation_cell, ctx.workers)
 
@@ -285,7 +317,7 @@ class VegetationStage:
         archetype_counts: dict[str, int] = {}
         for step in sorted(results):
             for t in results[step]["trees"]:
-                fid = tree_id(lidar_src, t["x"], t["y"])
+                fid = tree_id(lidar_src, t.get("peak_x", t["x"]), t.get("peak_y", t["y"]))
                 rng = style.rng(fid)
                 kind = arch.choose(rng, t["height"], tree_style["archetype_weights"])
                 crown_hex = pick_colour(rng, tree_style["crown_palette"])
@@ -455,6 +487,10 @@ class VegetationStage:
             "crowns_below_4m2": sum(r["crowns_too_small"] for r in results.values()),
             "tree_crown_area_m2": round(crown_area, 1),
             "archetypes": dict(sorted(archetype_counts.items())),
+            "off_street": {
+                "moved": sum(r.get("off_street", {}).get("moved", 0) for r in results.values()),
+                "dropped": sum(r.get("off_street", {}).get("dropped", 0) for r in results.values()),
+            },
             "height_bands": {
                 "3-6": int(((h >= 3) & (h < 6)).sum()),
                 "6-15": int(((h >= 6) & (h < 15)).sum()),

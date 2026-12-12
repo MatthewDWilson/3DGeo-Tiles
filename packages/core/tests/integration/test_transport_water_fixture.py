@@ -10,12 +10,15 @@ from typing import Any
 import geopandas as gpd
 import numpy as np
 import pytest
+import shapely
 from fixture_ctx import fixture_context
 from pygltflib import GLTF2
 
 from three_dgeo_tiles.buildings.roofer import RooferError, roofer_path
 from three_dgeo_tiles.gltf.reader import read_glb, read_property_table
+from three_dgeo_tiles.layout import EDGE_CLEARANCE_M, street_surfaces
 from three_dgeo_tiles.pipeline.build import default_pipeline
+from three_dgeo_tiles.pipeline.runner import style_of
 
 
 def _have_roofer() -> bool:
@@ -144,10 +147,21 @@ def test_vegetation_qa_and_ids(built: dict[str, Any]) -> None:
     aoi = built["ctx"].aoi.nztm
     assert trees.geometry.within(aoi).all()  # owned by the trunk point (§5.2)
     lidar = next(e.source_id for e in built["ctx"].lock.entries if e.role == "lidar")
+    # The id is the crown peak; a trunk on a public street moves beside it (ADR 0035).
+    max_move = built["ctx"].config["vegetation"]["off_street"]["max_move_m"] + EDGE_CLEARANCE_M
     for fid, pt in zip(trees["feature_id"], trees.geometry, strict=True):
         e, n = fid.rsplit(":", 1)[1].split("_")
         assert fid.startswith(f"tree:{lidar}:")
-        assert abs(float(e) - pt.x) <= 0.25 and abs(float(n) - pt.y) <= 0.25
+        d = float(np.hypot(float(e) - pt.x, float(n) - pt.y))
+        assert d <= max_move + 0.36  # ids are on a 0.5 m grid
+    assert built["vqa"]["off_street"]["moved"] > 0  # the fixture's street trees
+    road = style_of(built["ctx"]).section("road")
+    feats = built["res"]["features"]
+    tr = gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"])
+    streets = street_surfaces(
+        tr.to_dict("records"), road["width_by_class"], float(road["default_width_m"])
+    )
+    assert not shapely.contains_xy(streets, trees.geometry.x, trees.geometry.y).any()
     assert (trees["base_elev_m"] < trees["ground_elev_m"]).all()  # trunks start below ground
     assert np.allclose(trees["top_elev_m"] - trees["ground_elev_m"], trees["height_m"], atol=0.002)
 
