@@ -120,6 +120,13 @@ def validate_style(doc: Mapping[str, Any], schema: Mapping[str, Any]) -> None:
     for group, palette in b["facade_palette"].items():
         _normalise([p["weight"] for p in palette], f"building.facade_palette.{group}")
     _normalise([p["weight"] for p in b["roof_fallback_palette"]], "building.roof_fallback_palette")
+    rt = b.get("roof_texture")
+    if rt:
+        for kind in ("flat", "pitched"):
+            _normalise(list(rt[kind].values()), f"building.roof_texture.{kind}")
+        for group, over in (rt.get("by_group") or {}).items():
+            for kind, w in over.items():
+                _normalise(list(w.values()), f"building.roof_texture.by_group.{group}.{kind}")
     _normalise([p["weight"] for p in doc["tree"]["crown_palette"]], "tree.crown_palette")
     bands = doc["tree"]["archetype_weights"]
     if "inf" not in bands:

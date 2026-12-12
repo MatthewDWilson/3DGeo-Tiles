@@ -240,6 +240,20 @@ After that, a plan for a European application. The human approved amending §5.4
   - **Checks:** validator 0 errors; viewer suite 13 passed; 384 GLBs byte-identical after rebuilding terrain.
 - **Screenshot:** `docs/evidence/m10/terrain/under-roads-before-after.jpg`, inspected. At 250 m the roads are continuous; before, terrain patches cut them.
 
+### Item 11: procedural roofs; the ortho is colour evidence only (dev PR 33, ADR 0031; dev issue 31 item 1; waits for the human's approval, §5.4 amendment)
+- **Change:** the per-tile roof atlas cut from the ortho is gone. Every roof carries one of four shared procedural tiling textures (corrugated, tile, membrane, gravel; REPEAT wrap, metric UVs), chosen from the style by slope and group and seeded per building. COLOR_0 is still the ortho's roof colour, but from 20 m height only when the pixels agree (luminance IQR ≤ 0.12); otherwise the style's fallback palette applies.
+- **Roof patterns:** Christchurch (22,209 buildings) corrugated 44.3%, tile 24.6%, membrane 21.7%, gravel 9.4%; colour rejected on 67 roofs (153 buildings are 20 m or taller). Auckland (52,510) corrugated 44.9%, tile 26.5%, membrane 19.8%, gravel 8.7%; colour rejected on 468 (970 are 20 m or taller).
+- **Products and sizes (before → after):**
+
+  | AOI | Product | Size | Build |
+  |---|---|---|---|
+  | Kaiapoi | `738bb2492fc74f19` | 165 → 146 MB | buildings 76 → 62 s |
+  | Christchurch | `827bb637a3f5e6fb` | 657 → 561 MB | 2,407 s (buildings 1,323 s) |
+  | Auckland | `ba702bdb211d5345` | 1,659 → 1,425 MB | 3,345 s (buildings 1,340 s) |
+
+- **Checks:** validator 0 errors on all three; viewer suite 13 passed on Christchurch (34 min) and Auckland (49 min); all §5.8 budgets pass (largest GLB 1.47 MB, peak RSS 10.0 GB in Auckland).
+- **Determinism:** two rebuilds of the Kaiapoi buildings stage give identical roof patterns, roof colours, materials and texture images. As before, roofer 1.0.0 is not bit-reproducible (ADR 0016 item 7): 3 of 4,647 heights differ by more than 1 mm (at most 0.061 m) and 1 building changed LOD, so 89 buildings GLBs differ in their geometry.
+- **Screenshots, inspected:** `~/3dgeo-data/screens/roofs-{kaiapoi,christchurch-central,auckland-central}` and the tall-building close-ups (`tall-before-*`, `tall-after-*`). See ADR 0031 for what they show.
 ### Viewer: fixed sun time (found while comparing dev issue 31 screenshots)
 - **Problem:** the viewer never set Cesium's clock, so the sun followed the wall clock. Lit layers (buildings, roads, trees) were shaded by the real sun at the moment of viewing; the unlit terrain was not. On Kaiapoi the same road colour rendered as dark asphalt in screenshots taken at 06:30 NZDT and as mid grey at 10:30, which made before/after comparisons of lit layers misleading.
 - **Fix:** the clock is stopped at 11:00 local solar time on the March equinox at the tileset's longitude (`?time=` overrides). New viewer test `test_sun_time_is_fixed`.

@@ -38,8 +38,8 @@ import shapely
 from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles import textures
-from three_dgeo_tiles.buildings import atlas as atlas_mod
 from three_dgeo_tiles.buildings import colour
+from three_dgeo_tiles.buildings import roofs as roofs_mod
 from three_dgeo_tiles.buildings.cityjson import (
     ROOF,
     CityJSONError,
@@ -331,8 +331,12 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
         h: Heights = lod1_heights(
             fp, dem, dsm, class6.get(fid, np.zeros(0)), b["height_m"], b["num_floors"]
         )
-        rgba, n_px = colour.roof_colour(ortho, fp) if ortho else (colour.ROOF_FALLBACK_RGBA, 0)
-        roof_observed = n_px >= colour.MIN_PIXELS
+        rgba, n_px, spread = (
+            colour.roof_evidence(ortho, fp) if ortho else (colour.ROOF_FALLBACK_RGBA, 0, 0.0)
+        )
+        tall = h.roof - h.ground >= roofs_mod.TALL_M
+        layover = tall and spread > roofs_mod.TALL_MAX_SPREAD
+        roof_observed = n_px >= colour.MIN_PIXELS and not layover
         facade_rgba, rgba, choices = appearance(style, fid, b["group"], rgba, roof_observed)
         feat = features.get(fid)
         attrs = feat.attributes if feat else {}
@@ -401,6 +405,13 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
                         d = np.abs(rz[ok] - cells[ok, 2])
                         roof_dsm_diffs.extend(d.tolist())
                         dsm_med = float(np.median(d))
+        if layover:
+            choices["roof_colour_rejected"] = f"tall building, luminance spread {spread:.3f}"
+        rt = style.section("building").get("roof_texture")
+        if rt:
+            slope = roofs_mod.roof_slope_deg(chosen.xyz, chosen.tris, chosen.kind == ROOF)
+            rng = np.random.Generator(np.random.PCG64([style.seed(fid), 31]))
+            choices["roof_pattern"] = roofs_mod.roof_pattern(rng, rt, slope, b["group"], rgba)
         # Measured on the geometry written, not on ``base``: > 0 means it floats.
         gap = float(chosen.xyz[:, 2].min()) - terr
         gap_max = float(np.nanmax(gap)) if np.isfinite(gap).any() else None
@@ -427,6 +438,7 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
                 "style_seed": str(style.seed(fid)),
                 "style_choices": json.dumps(choices, sort_keys=True),
                 "roof_pixels": n_px,
+                "roof_spread": spread,
                 "roof_dsm_median_abs_m": None if dsm_med is None else round(dsm_med, 4),
                 "base_gap_max_m": None if gap_max is None else round(gap_max, 4),
                 "roofer": {
@@ -461,17 +473,27 @@ class WallTexture:
 
 
 @dataclass(frozen=True)
+class RoofTexture:
+    """A procedural roof texture (ADR 0031), ``tile_m`` metres per repeat, and the
+    mean brightness that COLOR_0 is divided by."""
+
+    material: MaterialSpec
+    tile_m: float
+    mean: float
+
+
+@dataclass(frozen=True)
 class Texturing:
-    """Textures of an L3 building tile (ADR 0022): the shared facade texture, per-group
-    facade textures (ADR 0029; ``groups``, keyed by facade group) and the tile's roof
-    atlas."""
+    """Textures of an L3 building tile: the shared facade texture, per-group facade
+    textures (ADR 0029; ``groups``) and the procedural roof textures by pattern
+    (ADR 0031; ``roofs``; empty for untextured roofs)."""
 
     walls: MaterialSpec
-    roofs: MaterialSpec
+    roof_material: MaterialSpec
     bay_m: float
     storey_m: float
-    atlas: atlas_mod.Atlas
     groups: Mapping[str, WallTexture] = field(default_factory=dict)
+    roofs: Mapping[str, RoofTexture] = field(default_factory=dict)
 
     def wall_for(self, group: str | None) -> tuple[str, WallTexture]:
         """(primitive key, texture) of a building's walls."""
@@ -480,13 +502,36 @@ class Texturing:
         return "walls", WallTexture(self.walls, self.bay_m, self.storey_m)
 
 
-def facade_group_of(row: Mapping[str, Any]) -> str | None:
-    """The facade group recorded in a building's ``style_choices``."""
+def roof_textures(rt: Mapping[str, Any] | None, roughness: float) -> dict[str, RoofTexture]:
+    """The style's roof textures, by pattern (none without ``roof_texture``)."""
+    if not rt:
+        return {}
+    seed = int(rt["seed"])
+    return {
+        p: RoofTexture(
+            MaterialSpec(
+                f"buildings-roofs-{p}",
+                roughness=roughness,
+                texture=TextureSpec(textures.roof(p, seed), repeat=True),
+            ),
+            float(rt["tile_m"][p]),
+            textures.roof_mean(p, seed),
+        )
+        for p in roofs_mod.ROOF_PATTERNS
+    }
+
+
+def _style_choice(row: Mapping[str, Any], key: str) -> str | None:
     sc = row.get("style_choices")
     if not sc:
         return None
-    group = (json.loads(sc) if isinstance(sc, str) else sc).get("facade_group")
-    return None if group is None else str(group)
+    v = (json.loads(sc) if isinstance(sc, str) else sc).get(key)
+    return None if v is None else str(v)
+
+
+def facade_group_of(row: Mapping[str, Any]) -> str | None:
+    """The facade group recorded in a building's ``style_choices``."""
+    return _style_choice(row, "facade_group")
 
 
 def wall_textures(
@@ -534,9 +579,10 @@ def _tile_glb(
 ) -> tuple[Box, int]:
     """Flat-shaded GLB of ``items`` (record, mesh, roof RGBA), sorted by feature_id.
 
-    With ``texturing``, walls and roofs are two primitives: walls carry the facade
-    texture over the facade colour; observed roofs carry their atlas rectangle over
-    their ceiling colour, unobserved roofs the atlas's white block over the fallback.
+    With ``texturing``, walls carry the facade texture of their group over the facade
+    colour, and roofs the procedural texture of their pattern over the roof colour
+    divided by the texture's mean brightness, so the average stays the roof colour
+    (ADR 0031). One primitive per material.
     """
     items = sorted(items, key=lambda t: t[0]["feature_id"])
     if texturing is not None:
@@ -580,12 +626,14 @@ def _textured_tile_glb(
     tx: Texturing,
     encoding: GltfEncoding | None = None,
 ) -> tuple[Box, int]:
-    keys = ["walls", *(f"walls-{g}" for g in sorted(tx.groups)), "roofs"]
+    keys = [
+        "walls", *(f"walls-{g}" for g in sorted(tx.groups)),
+        "roofs", *(f"roofs-{p}" for p in sorted(tx.roofs)),
+    ]  # fmt: skip
     parts: dict[str, dict[str, list[Any]]] = {
         k: {"pos": [], "nrm": [], "col": [], "fid": [], "uv": []} for k in keys
     }
     for i, (row, mesh, roof) in enumerate(items):
-        fid = str(row["feature_id"])
         enu = nztm_to_enu(mesh.xyz, anchor, transformer)
         p = enu[mesh.tris]
         n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
@@ -595,9 +643,11 @@ def _textured_tile_glb(
         local = mesh.xyz - np.array([*mesh.xyz[:, :2].min(axis=0), 0.0])
         q = local[mesh.tris]
         is_roof = mesh.kind == ROOF
-        observed = bool(row.get("roof_colour_observed")) and fid in tx.atlas.placements
         wall_key, wall = tx.wall_for(facade_group_of(row))
-        for name, sel in ((wall_key, ~is_roof), ("roofs", is_roof)):
+        pattern = _style_choice(row, "roof_pattern")
+        roof_tex = tx.roofs.get(pattern) if pattern else None
+        roof_key = f"roofs-{pattern}" if roof_tex else "roofs"
+        for name, sel in ((wall_key, ~is_roof), (roof_key, is_roof)):
             if not sel.any():
                 continue
             k = int(sel.sum())
@@ -605,19 +655,23 @@ def _textured_tile_glb(
             d["pos"].append(p[sel].reshape(-1, 3))
             d["nrm"].append(np.repeat(n[sel], 3, axis=0))
             d["fid"].append(np.full(3 * k, i, dtype=np.int64))
-            if name != "roofs":
+            if name == wall_key:
                 rgba = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA)
                 uv = _wall_uv(q[sel], float(mesh.xyz[:, 2].min()), wall.bay_m, wall.storey_m)
                 d["uv"].append(uv.reshape(-1, 2))
+            elif roof_tex is not None:
+                rgb = np.minimum(np.rint(np.asarray(roof[:3]) / roof_tex.mean), 255)
+                rgba = np.asarray([*rgb, 255])
+                axis = roofs_mod.main_axis(row["geometry"])
+                d["uv"].append(roofs_mod.roof_uv(q[sel], axis, roof_tex.tile_m).reshape(-1, 2))
             else:
-                rgba = np.asarray(tx.atlas.images[fid].ceiling if observed else roof)
-                world = mesh.xyz[mesh.tris][sel].reshape(-1, 3)[:, :2]
-                d["uv"].append(tx.atlas.uv(fid if observed else None, world))
+                rgba = np.asarray(roof)
             d["col"].append(np.tile(rgba.astype(np.uint8), (3 * k, 1)))
     specs = []
     boxes = []
-    mats = {"walls": tx.walls, "roofs": tx.roofs}
+    mats = {"walls": tx.walls, "roofs": tx.roof_material}
     mats.update({f"walls-{g}": w.material for g, w in tx.groups.items()})
+    mats.update({f"roofs-{p}": r.material for p, r in tx.roofs.items()})
     for name in keys:
         mat = mats[name]
         d = parts[name]
@@ -632,7 +686,7 @@ def _textured_tile_glb(
                 indices=np.arange(len(enu_all), dtype=np.int64).reshape(-1, 3),
                 feature_ids=np.concatenate(d["fid"]),
                 colors=np.concatenate(d["col"]),
-                texcoords=np.concatenate(d["uv"]),
+                texcoords=np.concatenate(d["uv"]) if d["uv"] else None,
                 material=mat,
                 label="buildings",
                 name=f"buildings-{name}",
@@ -675,7 +729,9 @@ def _str_or_none(v: Any) -> str | None:
 class BuildingsStage:
     name = "buildings"
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
-    algorithm_version = "3"  # 2: style profile (§5.10); 3: LOD1 drops LiDAR noise above the DSM
+    # 2: style profile (§5.10); 3: procedural roofs (ADR 0031); 4: LOD1 drops LiDAR noise
+    # above the DSM (#38)
+    algorithm_version = "4"
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "buildings"
@@ -815,39 +871,16 @@ class BuildingsStage:
         bstyle = style.section("building")
         material = MaterialSpec("buildings", roughness=float(bstyle["facade_roughness"]))
         ft = bstyle.get("facade_texture")
-        ra = cfg.get("roof_atlas", {})
-        ortho = prep.outputs.get("ortho")
-        textured = bool(ft) and bool(ra.get("enabled")) and ortho is not None
-        atlas_stats: list[dict[str, Any]] = []
+        textured = bool(ft)
+        wall_tex = wall_textures(ft, float(bstyle["facade_roughness"])) if ft else None
+        roof_tex = roof_textures(bstyle.get("roof_texture"), float(bstyle["roof_roughness"]))
+        roof_plain = MaterialSpec("buildings-roofs", roughness=float(bstyle["roof_roughness"]))
 
         def texturing(cell: Cell) -> Texturing | None:
-            if not textured or cell.level != leaf:
+            if wall_tex is None or cell.level != leaf:
                 return None
-            assert ft is not None and ortho is not None
-            roofs = [
-                (str(r["feature_id"]), r["geometry"])
-                for r, _, _ in by_l3[cell]
-                if r.get("roof_colour_observed")
-            ]
-            at = atlas_mod.tile_atlas(
-                str(prep.dir / ortho["file"]),
-                roofs,
-                margin_m=float(ra["margin_m"]),
-                percentile=float(ra["percentile"]),
-                max_px=int(ra["max_px"]),
-            )
-            scale = max((p.scale for p in at.placements.values()), default=1)
-            atlas_stats.append(
-                {"tile": grid.tile_id(cell), "roofs": len(at.placements), "width": at.width,
-                 "height": at.height, "scale": scale, "jpeg_bytes": len(at.jpeg)}
-            )  # fmt: skip
-            wall, groups = wall_textures(ft, float(bstyle["facade_roughness"]))
-            roofs_mat = MaterialSpec(
-                "buildings-roofs",
-                roughness=float(bstyle["roof_roughness"]),
-                texture=TextureSpec(at.jpeg, repeat=False),
-            )
-            return Texturing(wall.material, roofs_mat, wall.bay_m, wall.storey_m, at, groups)
+            wall, groups = wall_tex
+            return Texturing(wall.material, roof_plain, wall.bay_m, wall.storey_m, groups, roof_tex)
 
         for tiles in (by_l1, by_l3):
             for cell in sorted(tiles):
@@ -869,14 +902,16 @@ class BuildingsStage:
             "action": "dropped" if unobs["mode"] == "drop" else "kept, height_source=not_observed",
             "feature_ids": sorted(unobserved),
         }
-        if atlas_stats:
-            qa["roof_atlas"] = {
-                "tiles": len(atlas_stats),
-                "roofs": sum(t["roofs"] for t in atlas_stats),
-                "jpeg_bytes_total": sum(t["jpeg_bytes"] for t in atlas_stats),
-                "jpeg_bytes_max": max(t["jpeg_bytes"] for t in atlas_stats),
-                "max_side_px": max(max(t["width"], t["height"]) for t in atlas_stats),
-                "downsampled_tiles": sorted(t["tile"] for t in atlas_stats if t["scale"] > 1),
+        if textured:
+            patterns: dict[str, int] = {}
+            for r in records:
+                p = _style_choice(r, "roof_pattern") or "none"
+                patterns[p] = patterns.get(p, 0) + 1
+            qa["roofs"] = {
+                "patterns": dict(sorted(patterns.items())),
+                "colour_rejected_layover": sum(
+                    _style_choice(r, "roof_colour_rejected") is not None for r in records
+                ),
             }
         qa["roofer"] = {
             "version": ROOFER_VERSION,

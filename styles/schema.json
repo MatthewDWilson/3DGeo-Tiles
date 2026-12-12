@@ -7,6 +7,12 @@
   "additionalProperties": false,
   "required": ["id", "version", "scope", "provisional", "description", "global_seed", "building", "road", "tree", "water"],
   "$defs": {
+    "roofPatternWeights": {
+      "type": "object",
+      "propertyNames": {"enum": ["corrugated", "tile", "membrane", "gravel"]},
+      "additionalProperties": {"type": "number", "minimum": 0},
+      "minProperties": 1
+    },
     "facade_pattern": {"description": "punched: windows in a wall; glazed: ribbon glazing between spandrels; cladding: ribbed metal with a high window strip (ADR 0029).", "enum": ["punched", "glazed", "cladding"]},
     "hex": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
     "unit": {"type": "number", "minimum": 0, "maximum": 1},
@@ -61,8 +67,43 @@
         "roof_fallback_palette": {"$ref": "#/$defs/weightedColours"},
         "roof_roughness": {"$ref": "#/$defs/unit"},
         "facade_roughness": {"$ref": "#/$defs/unit"},
+        "roof_texture": {
+          "description": "Optional procedural roof textures (ADR 0031): one tiling texture per pattern, multiplying the roof colour (measured from the ortho where reliable, else the fallback palette). The pattern is drawn per building, seeded by its feature ID: by slope (flat below 8 degrees, else pitched), with weights per facade group; a reddish pitched roof is tile where tile is allowed.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["seed", "tile_m", "flat", "pitched"],
+          "properties": {
+            "seed": {"type": "integer", "minimum": 0},
+            "tile_m": {
+              "description": "Size (m) of one texture tile, per pattern.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["corrugated", "tile", "membrane", "gravel"],
+              "properties": {
+                "corrugated": {"type": "number", "exclusiveMinimum": 0},
+                "tile": {"type": "number", "exclusiveMinimum": 0},
+                "membrane": {"type": "number", "exclusiveMinimum": 0},
+                "gravel": {"type": "number", "exclusiveMinimum": 0}
+              }
+            },
+            "flat": {"$ref": "#/$defs/roofPatternWeights"},
+            "pitched": {"$ref": "#/$defs/roofPatternWeights"},
+            "by_group": {
+              "type": "object",
+              "propertyNames": {"enum": ["residential", "commercial", "industrial", "other"]},
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "flat": {"$ref": "#/$defs/roofPatternWeights"},
+                  "pitched": {"$ref": "#/$defs/roofPatternWeights"}
+                }
+              }
+            }
+          }
+        },
         "facade_texture": {
-          "description": "Optional shared procedural facade texture (§5.4 as amended, ADR 0022): one window per bay and storey, multiplying the facade colour. With it, L3 roofs also get a per-tile atlas from the ortho.",
+          "description": "Optional shared procedural facade texture (§5.4 as amended, ADR 0022): one window per bay and storey, multiplying the facade colour.",
           "type": "object",
           "additionalProperties": false,
           "required": ["seed", "bay_m", "storey_m", "window", "contrast"],

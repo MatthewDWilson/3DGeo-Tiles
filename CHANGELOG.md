@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### M10.11: procedural roofs; the ortho is colour evidence only (2026-12-12)
+- **Buildings (algorithm 3):** the per-tile roof atlas is removed. Roofs carry shared procedural tiling textures (`corrugated`, `tile`, `membrane`, `gravel`) with REPEAT wrap and metric UVs; the pattern comes from `building.roof_texture` by slope and group, seeded per building, and is recorded in `style_choices.roof_pattern`. A reddish pitched roof triples the tile weight.
+- **Colour evidence:** from 20 m height the ortho roof colour is used only when its luminance IQR is at most 0.12 (`style_choices.roof_colour_rejected` otherwise).
+- **Style:** `default@1.6.0` (`building.roof_texture`).
+- **Plan:** §5.4 roofs line amended (ADR 0031; waits for the human's approval).
 ### M10: LiDAR noise no longer lifts buildings (2026-12-12)
 - **Buildings (algorithm 3):** LOD1 heights ignore class-6 points more than 3 m above the DSM maximum around the footprint. A 234 m spike in Christchurch (reported on dev issue 31) is now a 1 m structure.
 - **Test:** `test_lod1_drops_lidar_noise_above_the_dsm`.

@@ -156,8 +156,9 @@ def test_every_building_once_per_lod_level(built: dict[str, Any]) -> None:
         for glb in _tiles(built["product"], level):
             table = read_property_table(glb)
             prim = _building_prim(glb)
-            # L3 tiles carry the facade texture and the roof atlas; L1 blocks do not.
-            assert prim.n in ((1, 2) if level == 3 else (1,))  # walls and/or roofs
+            # L3 tiles carry facade textures by group and roof textures by pattern
+            # (ADR 0029, 0031); L1 blocks are untextured.
+            assert (1 <= prim.n <= 8) if level == 3 else prim.n == 1
             assert all(prim.textured) == (level == 3), (glb, level)
             assert set(np.unique(prim.feature_ids)) == set(range(len(table["feature_id"])))
             assert table["feature_id"] == sorted(table["feature_id"])

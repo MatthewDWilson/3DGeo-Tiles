@@ -152,3 +152,58 @@ def _cladding(seed: int, size: int, window: float, contrast: float) -> npt.NDArr
         pane = (v >= 0.80) & (v <= 0.90) & (np.abs(cell - 0.5) <= half)
         _cool_glass(rgb, pane, np.full_like(lum, 1.0 - contrast))
     return rgb
+
+
+#: Roof patterns (ADR 0031): procedural, never cut from the ortho.
+ROOF_PATTERNS = ("corrugated", "tile", "membrane", "gravel")
+
+
+def _roof_rgb(pattern: str, seed: int, size: int) -> npt.NDArray[np.float64]:
+    """One tile of roof, ``v`` (rows, bottom up) down the slope and ``u`` along the
+    eave. Near white, so COLOR_0 (the roof's colour) stays the colour."""
+    rng = np.random.Generator(np.random.PCG64(seed))
+    v, u = _uv(size)
+    weather = _field(rng, size, size / 24)  # broad streaks and stains
+    if pattern == "corrugated":
+        # 6 ribs per tile running down the slope, a sharp crest and a soft valley.
+        rib = 0.5 + 0.5 * np.cos(2 * np.pi * 6 * u)
+        streak = _field(rng, size, size / 48)
+        lum = 0.97 - 0.30 * rib**3 + 0.05 * (np.roll(rib, size // 48, axis=1) - rib)
+        lum = lum - 0.05 * weather - 0.02 * streak
+    elif pattern == "tile":
+        # 4 courses across the slope, 5 tiles per course, alternate courses staggered.
+        course = v * 4
+        row = np.floor(course)
+        cu = (u * 5 + 0.5 * (row % 2)) % 1.0
+        cv = course % 1.0
+        shade = 0.12 * (1 - cv) ** 3  # the course below's overlap: dark at its lower edge
+        gap = np.abs(cu - 0.5) > 0.47
+        rows = rng.random((4, 5))  # one tone per tile; % 5 keeps the wrap seamless
+        tone = rows[row.astype(int) % 4, np.floor(u * 5 + 0.5 * (row % 2)).astype(int) % 5]
+        lum = 0.93 - shade - 0.10 * gap - 0.06 * tone - 0.05 * weather
+    elif pattern == "membrane":
+        # Seams every half tile along u, faint welds, mottling and a few patches.
+        seam = np.abs(((u * 2) % 1.0) - 0.5) > 0.485
+        patch = _field(rng, size, size / 10) > 0.82
+        lum = 0.95 - 0.08 * weather - 0.07 * seam - 0.05 * patch
+    elif pattern == "gravel":
+        stones = _field(rng, size, 0.8)
+        grain = _field(rng, size, 2.5)
+        lum = 0.86 + 0.12 * (stones - 0.5) + 0.06 * (grain - 0.5) - 0.06 * weather
+    else:
+        raise ValueError(f"unknown roof pattern {pattern!r}")
+    lum = np.clip(lum, 0.0, 1.0)
+    return np.stack([lum, lum, lum], axis=-1)
+
+
+@cache
+def roof(pattern: str, seed: int = 0, size: int = 256) -> bytes:
+    """A tiling roof texture (JPEG) for ``pattern`` (:data:`ROOF_PATTERNS`)."""
+    return _jpeg(_roof_rgb(pattern, seed, size))
+
+
+@cache
+def roof_mean(pattern: str, seed: int = 0, size: int = 256) -> float:
+    """Mean brightness of :func:`roof`, so COLOR_0 = colour / mean keeps the average
+    roof colour equal to the measured one."""
+    return float(_roof_rgb(pattern, seed, size).mean())

@@ -329,7 +329,7 @@ Use the tested spike `reference/spikes/make_glb_with_metadata.py` as the startin
 - **Normals:** NORMAL (FLOAT VEC3) for lit layers; flat-shaded buildings duplicate vertices per face. Terrain is unlit (`KHR_materials_unlit`) with TEXCOORD_0, and its texture is JPEG (quality 85, embedded via bufferView, `mimeType: image/jpeg`). Buildings, trees and roads use COLOR_0 (UNSIGNED_BYTE normalized VEC4, or FLOAT VEC3) with a shared PBR material per layer: `metallicFactor 0`, `roughnessFactor` from the style.
 - **Base-colour textures on lit layers (amended in M10, approved by the human on dev issue 16, ADR 0021):** buildings, roofs and trees may also carry TEXCOORD_0 and a `baseColorTexture`, which multiplies COLOR_0. COLOR_0 stays on every vertex as the fallback colour.
   - **Format:** JPEG (quality 85), embedded via bufferView like the terrain texture.
-  - **Roofs:** a per-tile atlas cut from the ortho, with CLAMP_TO_EDGE wrap.
+  - **Roofs (amended for dev issue 31, ADR 0031):** shared procedural tiling textures by roof pattern, with REPEAT wrap and metric texture coordinates. The ortho is colour evidence only: COLOR_0 is the roof colour measured from it where reliable. No roof pixels are cut from the ortho, because layover on tall buildings makes them wrong.
   - **Walls and tree foliage:** shared procedural tiling textures with REPEAT wrap and metric texture coordinates. Features that carry them are `synthetic_appearance = 1`.
   - **Still required:** validator 0 errors, determinism and the §5.8 budgets.
 - **Feature IDs:** a `_FEATURE_ID_0` vertex attribute. Use FLOAT SCALAR, or UNSIGNED_SHORT with **byteStride 4** / padding so each element is 4-byte aligned (the validator rejects tightly packed UINT16). Value = row index into the tile's property table. The primitive extension is `EXT_mesh_features.featureIds = [{featureCount, attribute: 0, propertyTable: 0, label: "<layer>"}]`.
@@ -774,7 +774,7 @@ Tasks:
 Pick items in an agreed order. Each item needs before/after metrics and screenshots.
 - **Compression:** glTF Transform `weld` + `draco` plus our realign step (extend realign to meshopt if needed). Validate 0 errors and check CesiumJS performance (load time, frames).
 - **Trees:** GPU instancing (`EXT_mesh_gpu_instancing` + `EXT_instance_features`), with a picking test.
-- **Roofs:** textures projected from the ortho (per-tile atlas). Note the misalignment risk because the imagery is not true-ortho.
+- **Roofs:** textures projected from the ortho (per-tile atlas). Note the misalignment risk because the imagery is not true-ortho. *Done in M10.3 (ADR 0022), then replaced by procedural roof textures with the ortho as colour evidence (M10.11, ADR 0031), because of that misalignment on tall buildings.*
 - **Facades:** procedural facade detail (window patterns by storey height, labelled synthetic).
 - **Data sources:**
   - OSM snapshot provider (dated PBF via pyosmium) for enrichment, with source-aware conflict rules (FR-03).

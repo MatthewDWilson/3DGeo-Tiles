@@ -1,6 +1,6 @@
 {
   "id": "default",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "scope": "global",
   "provisional": false,
   "description": "Generic default profile (plan §5.10): neutral, plausible materials with no regional claims. Measured values (roof colours sampled from the orthophoto, heights from LiDAR) always take precedence; this profile fills only what is not observed.",
@@ -38,6 +38,16 @@
     ],
     "roof_roughness": 0.8,
     "facade_roughness": 0.9,
+    "roof_texture": {
+      "seed": 0,
+      "tile_m": {"corrugated": 1.2, "tile": 1.2, "membrane": 4.0, "gravel": 2.0},
+      "flat": {"membrane": 0.7, "gravel": 0.3},
+      "pitched": {"corrugated": 0.65, "tile": 0.35},
+      "by_group": {
+        "commercial": {"flat": {"membrane": 0.6, "gravel": 0.4}, "pitched": {"corrugated": 0.9, "tile": 0.1}},
+        "industrial": {"flat": {"membrane": 0.5, "corrugated": 0.5}, "pitched": {"corrugated": 1.0}}
+      }
+    },
     "facade_texture": {
       "seed": 0, "bay_m": 3.0, "storey_m": 3.0, "window": 0.38, "contrast": 0.5,
       "by_group": {

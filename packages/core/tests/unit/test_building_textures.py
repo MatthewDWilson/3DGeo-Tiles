@@ -1,4 +1,4 @@
-"""Roof atlas and facade texture coordinates (ADR 0022)."""
+"""Procedural roofs (ADR 0031) and facade texture coordinates (ADR 0022)."""
 
 from __future__ import annotations
 
@@ -6,58 +6,71 @@ import io
 
 import numpy as np
 import pytest
-import rasterio
 import shapely
 from PIL import Image
-from rasterio.transform import from_origin
 
 from three_dgeo_tiles import textures
-from three_dgeo_tiles.buildings import atlas
+from three_dgeo_tiles.buildings import roofs
 from three_dgeo_tiles.buildings.stage import _wall_uv
 
-
-def _ortho(path, value=(200, 100, 50)):
-    data = np.zeros((3, 200, 200), dtype=np.uint8)
-    data[0, 50:100, 50:100], data[1, 50:100, 50:100], data[2, 50:100, 50:100] = value
-    data[:, 60:70, 60:70] = 255  # a bright patch above the ceiling
-    with rasterio.open(path, "w", driver="GTiff", width=200, height=200, count=3,
-                       dtype="uint8", crs="EPSG:2193",
-                       transform=from_origin(1000.0, 2000.0, 0.5, 0.5)) as d:  # fmt: skip
-        d.write(data)
-    return str(path)
+SPEC = {
+    "flat": {"membrane": 0.7, "gravel": 0.3},
+    "pitched": {"corrugated": 0.65, "tile": 0.35},
+    "by_group": {"industrial": {"pitched": {"corrugated": 1.0}}},
+}
 
 
-def test_roof_rectangle_times_ceiling_is_the_ortho(tmp_path):
-    path = _ortho(tmp_path / "o.tif")
-    # Pixels 50..100 -> x 1025..1050, y 1975..1950.
-    fp = shapely.box(1026.0, 1951.0, 1049.0, 1974.0)
-    at = atlas.tile_atlas(path, [("b", fp), ("a", shapely.box(1100, 1900, 1101, 1901))],
-                          margin_m=1.0, percentile=95, max_px=2048)  # fmt: skip
-    assert set(at.placements) == {"a", "b"}
-    ceiling = np.array(at.images["b"].ceiling[:3])
-    # Per channel, floored at CEILING_MIN (64) so dark channels are not amplified.
-    assert np.allclose(ceiling, (200, 100, 64), atol=1)
-    img = np.asarray(Image.open(io.BytesIO(at.jpeg)).convert("RGB"), dtype=float)
-    assert img.shape[:2] == (at.height, at.width)
-    # Sample the centre of the roof through its UVs: atlas x ceiling ~ ortho.
-    uv = at.uv("b", np.array([[1040.0, 1955.0]]))
-    px = img[int(uv[0, 1] * at.height), int(uv[0, 0] * at.width)]
-    assert np.allclose(px / 255 * ceiling, (200, 100, 50), atol=12)
-    # Unplaced or unobserved roofs land in the white block.
-    w = at.uv(None, np.zeros((2, 2)))
-    assert np.allclose(img[int(w[0, 1] * at.height), int(w[0, 0] * at.width)], 255, atol=3)
-    # Deterministic.
-    again = atlas.tile_atlas(path, [("a", shapely.box(1100, 1900, 1101, 1901)), ("b", fp)],
-                             margin_m=1.0, percentile=95, max_px=2048)  # fmt: skip
-    assert again.jpeg == at.jpeg
+def test_roof_textures_tile_and_are_deterministic() -> None:
+    for p in textures.ROOF_PATTERNS:
+        jpeg = textures.roof(p)
+        assert jpeg == textures.roof(p)
+        img = np.asarray(Image.open(io.BytesIO(jpeg))).astype(float)
+        # Seamless: the wrap (last column to first) is no harsher than a typical step.
+        wrap = np.abs(img[:, -1] - img[:, 0]).mean()
+        inner = np.abs(np.diff(img, axis=1)).mean()
+        assert wrap <= 3 * inner + 2, p
+        assert 0.75 < textures.roof_mean(p) < 0.95, p
+    assert len({textures.roof(p) for p in textures.ROOF_PATTERNS}) == 4
+    with pytest.raises(ValueError):
+        textures.roof("thatch")
 
 
-def test_atlas_downsamples_to_fit(tmp_path):
-    path = _ortho(tmp_path / "o.tif")
-    fp = shapely.box(1000.0, 1900.0, 1100.0, 2000.0)  # 200 x 200 px with the margin clipped
-    at = atlas.tile_atlas(path, [("b", fp)], margin_m=0.0, percentile=95, max_px=128)
-    assert at.width <= 128 and at.height <= 128
-    assert at.placements["b"].scale == 2
+def test_roof_pattern_by_slope_group_and_colour() -> None:
+    grey = (120, 120, 120, 255)
+    rng = np.random.default_rng(0)
+    flat = {roofs.roof_pattern(rng, SPEC, 2.0, "other", grey) for _ in range(200)}
+    assert flat == {"membrane", "gravel"}
+    pitched = {roofs.roof_pattern(rng, SPEC, 30.0, "residential", grey) for _ in range(200)}
+    assert pitched == {"corrugated", "tile"}
+    # Reddish roofs: tile is more likely (x3), not certain.
+    red = (150, 70, 50, 255)
+    picks = [roofs.roof_pattern(rng, SPEC, 30.0, "residential", red) for _ in range(400)]
+    share = picks.count("tile") / len(picks)
+    assert 0.55 < share < 0.75  # 0.35*3 / (0.35*3 + 0.65) = 0.62
+    # Industrial: tiles not allowed, so a reddish roof stays corrugated.
+    assert roofs.roof_pattern(rng, SPEC, 30.0, "industrial", (150, 70, 50, 255)) == "corrugated"
+    a = [roofs.roof_pattern(np.random.default_rng(7), SPEC, 2.0, "other", grey) for _ in range(3)]
+    assert len(set(a)) == 1  # same seed, same choice
+
+
+def test_roof_slope_and_uv_follow_the_face() -> None:
+    # A 45-degree face sloping down towards +y (a gable side), in local metres.
+    xyz = np.array([[0.0, 0.0, 10.0], [4.0, 0.0, 10.0], [4.0, 3.0, 7.0], [0.0, 3.0, 7.0]])
+    tris = np.array([[0, 1, 2], [0, 2, 3]])
+    assert roofs.roof_slope_deg(xyz, tris, np.array([True, True])) == pytest.approx(45.0)
+    uv = roofs.roof_uv(xyz[tris], np.array([1.0, 0.0]), tile_m=1.0)
+    # v runs down the slope along the face: 3 m across, 3*sqrt(2) m along the face.
+    v = uv[..., 1]
+    assert v.max() - v.min() == pytest.approx(3 * np.sqrt(2))
+    u = uv[..., 0]
+    assert u.max() - u.min() == pytest.approx(4.0)
+    # A flat face follows the footprint's main axis.
+    axis = roofs.main_axis(shapely.box(0, 0, 10, 2))
+    assert abs(axis[0]) == pytest.approx(1.0)
+    flat = np.array([[[0.0, 0.0, 5.0], [10.0, 0.0, 5.0], [10.0, 2.0, 5.0]]])
+    fu = roofs.roof_uv(flat, axis, tile_m=2.0)
+    assert np.ptp(fu[..., 0]) == pytest.approx(5.0)
+    assert np.ptp(fu[..., 1]) == pytest.approx(1.0)
 
 
 def test_wall_uv_metric_and_continuous():
@@ -115,7 +128,7 @@ def test_wall_textures_by_group() -> None:
     assert ind.material.name == "buildings-walls-industrial" and ind.storey_m == 6.0
     assert ind.material.texture is not None
     assert ind.material.texture.data == textures.facade(window=0.38, pattern="cladding")
-    tx = Texturing(base.material, base.material, 3.0, 3.0, None, groups)  # type: ignore[arg-type]
+    tx = Texturing(base.material, base.material, 3.0, 3.0, groups)
     assert tx.wall_for("industrial")[0] == "walls-industrial"
     assert tx.wall_for("residential")[0] == "walls" and tx.wall_for(None)[1].bay_m == 3.0
     assert facade_group_of({"style_choices": '{"facade_group": "commercial"}'}) == "commercial"
