@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Manifest anchor names (2026-12-13, ADR 0041)
+- `manifest.json` `anchor` uses `projected`, `projected_crs`, `H` and `vertical_crs` in place of `nztm` and `H_nzvd2016` (approved on dev PR 48). Breaking for readers of those two fields.
+
 ### Europe: Zurich PoC (2026-12-13)
 - **Region profiles** (dev PR 47, ADR 0039): CRS, height system, geoid grid and tile grid from `config/regions/<id>.yml`; NZ unchanged.
 - **New adapter `stac_api`**, swisstopo sources (swissSURFACE3D 2024 COPC, swissALTI3D, swissSURFACE3D Raster, SWISSIMAGE 10 cm, CHGeo2004), region `ch`, grid `ch-lv95-q`, AOI `zurich-central`, profile `ch-zurich`.

@@ -120,7 +120,7 @@ def test_terrain_height_at_anchor(viewer: ViewerPage, product: Path) -> None:
     # 34 m in Auckland), not a fixed range.
     from three_dgeo_tiles.crs import vertical_transformer
 
-    x, y = anchor["nztm"]
+    x, y = anchor["projected"]
     assert abs(vertical_transformer().transform(x, y, 0.0)[2] - check["geoid_N_m"]) < 0.01
     lon, lat = anchor["lon"], anchor["lat"]
     toggle = "#layers input[data-layer='buildings']"

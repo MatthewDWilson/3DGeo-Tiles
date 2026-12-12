@@ -20,7 +20,7 @@ from typing import Any
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from three_dgeo_tiles import __version__
+from three_dgeo_tiles import __version__, crs
 from three_dgeo_tiles.companion import fields_markdown, write_gpkg
 from three_dgeo_tiles.gltf.metadata import SCHEMA_ID, SCHEMA_VERSION
 from three_dgeo_tiles.pipeline.runner import BuildContext, StageResult, Workspace, style_of
@@ -130,8 +130,8 @@ def attribution_md(doc: Mapping[str, Any]) -> str:
 class TilesStage:
     name = "tiles"
     # 2: FIELDS.md, optional GPKG, style profile; 3: terrain attributes OSM land (ADR 0033);
-    # 4: the barriers layer, optional (ADR 0038)
-    algorithm_version = "4"
+    # 4: the barriers layer, optional (ADR 0038); 5: neutral manifest anchor names (ADR 0041)
+    algorithm_version = "5"
     upstream: tuple[str, ...] = tuple(LAYER_SOURCES)
     lock_roles: tuple[str, ...] = ()
     config_key = "tiles"
@@ -187,8 +187,10 @@ class TilesStage:
             "style_profile": {"ref": style.ref, "sha256": style.sha256},
             "grid": {"id": ctx.grid.config.id, "sha256": ctx.grid.fingerprint()},
             "anchor": {
-                "nztm": [anchor.x, anchor.y],
-                "H_nzvd2016": anchor.H,
+                "projected": [anchor.x, anchor.y],
+                "projected_crs": crs.region().horizontal_crs,
+                "H": anchor.H,
+                "vertical_crs": crs.region().vertical_crs,
                 "lon": anchor.lon,
                 "lat": anchor.lat,
                 "h_ellipsoidal": anchor.h,

@@ -410,8 +410,9 @@ class TerrainStage:
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
     # 2: coarse levels lowered under road and water corridors (ADR 0030);
     # 3: procedural ground texture (ADR 0033); 4: car parks and bay lines (issue #31);
-    # 5: source_provider from the DEM source (was always "linz"; ADR 0040)
-    algorithm_version = "5"
+    # 5: source_provider from the DEM source (was always "linz"; ADR 0040);
+    # 6: neutral anchor name in terrain_qa.json (ADR 0041)
+    algorithm_version = "6"
     #: Only this style section reaches the fingerprint: the mesh, which every draped
     #: layer depends on, is not rebuilt for other style changes (``ground.seed``, not
     #: ``global_seed``, seeds the ground noise).
@@ -604,7 +605,7 @@ class TerrainStage:
                 else {}
             ),
         }
-        qa["anchor"] = {"nztm": [anchor.x, anchor.y], "h_ellipsoidal_at_H0": anchor.h}
+        qa["anchor"] = {"projected": [anchor.x, anchor.y], "h_ellipsoidal_at_H0": anchor.h}
         write_json(ws.path / "terrain_qa.json", qa)
         layer_box = Box.union(c.box for c in contents.values())
         log.info("terrain done", tiles=len(tiles), **qa.get("lidar_ground", {}))

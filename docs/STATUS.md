@@ -50,6 +50,7 @@ After that, a plan for a European application. The human approved amending §5.4
 - **CI trim around 1 January: no**; the repository will be public by then. The local gate (ADR 0037) stays until then.
 - **Old worktrees:** removed (11 worktrees, 1.4 GB of scratch builds).
 - **Usability:** the tile-generation API must be flexible, with options (parcel boundaries, multiple building sources).
+- **Neutral anchor names** done in ADR 0041 (`projected`, `projected_crs`, `H`, `vertical_crs`).
 - **Feedback issues:** dev PR 46 straight fences and optional parcel boundaries; dev PR 43 straight car-park bays split into about 6 m spaces; dev PR 13 water shading; dev PR 39 no vegetation inside buildings, and the latest source wins in conflicts; dev PR 28 a stadium style; dev PR 18 an Auckland bridge; dev PR 22 Auckland railway.
 - **New sites:** dev issue 51 Luxembourg with official 3D buildings (**priority**); dev issue 52 Northland rural (non-urban).
 

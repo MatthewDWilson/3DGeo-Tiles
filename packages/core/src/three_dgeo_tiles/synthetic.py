@@ -22,7 +22,7 @@ import numpy as np
 import shapely
 from pyproj import Transformer
 
-from three_dgeo_tiles import __version__
+from three_dgeo_tiles import __version__, crs
 from three_dgeo_tiles.crs import (
     CRS84,
     NZTM,
@@ -279,8 +279,10 @@ def build_skeleton(aoi_path: Path, output_root: Path, grid: Grid | None = None) 
         "schema": f"{SCHEMA_ID}@{SCHEMA_VERSION}",
         "grid": {"id": grid.config.id, "sha256": grid.fingerprint()},
         "anchor": {
-            "nztm": [anchor.x, anchor.y],
-            "H_nzvd2016": anchor.H,
+            "projected": [anchor.x, anchor.y],
+            "projected_crs": crs.region().horizontal_crs,
+            "H": anchor.H,
+            "vertical_crs": crs.region().vertical_crs,
             "lon": anchor.lon,
             "lat": anchor.lat,
             "h_ellipsoidal": anchor.h,
