@@ -26,7 +26,8 @@ BOUNDS = (1570000.0, 5190000.0, 1570064.0, 5190064.0)
 def test_material_mapping_class_before_subtype() -> None:
     land = SPEC["land"]
     assert material_of("recreation", "pitch", land) == "grass"
-    assert material_of("developed", "parking", land) == "paved"
+    assert material_of("developed", "parking", land) == "asphalt"  # car parks (issue #31)
+    assert material_of("transit", "parking_unpaved", land) == "gravel"
     assert material_of("developed", "something_new", land) == "paved"  # subtype fallback
     assert material_of("land", "island", land) is None
 

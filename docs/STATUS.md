@@ -301,6 +301,26 @@ After that, a plan for a European application. The human approved amending §5.4
 - **Screenshots, inspected:** `docs/evidence/m10/ground/{kaiapoi,christchurch,auckland}-main-roofs-top.jpg` (main, roofs, top; fixed sun, dev PR 37). Flat cars, tree shadows and layover are gone and seasonal colour is kept; fine detail not in OSM is lost (Kaiapoi gardens become soft blotches, pitch lines fade, a white-patterned area in Newmarket without a building footprint becomes plain ground), and car parks are plain light paving. See ADR 0033.
 - **Verified external behaviour:** see the spike entry below (Overture land types).
 
+### Car parks (dev PR 43, ADR 0036; dev issue 31: "Please go ahead with the car parks")
+- **Change:** OSM car parks (Overture `base/infrastructure`, new optional source `overture.infrastructure`, added to the three locks with `sources add`) become a dark `asphalt` ground material, and unpaved car parks become gravel. Multi-storey, underground and rooftop car parks are left out.
+- **Bay lines:** painted into the finest terrain level (≤ 0.25 m per pixel):
+  - the outlines of mapped `parking_space` bays;
+  - otherwise procedural 2.5 × 5 m rows with 6 m aisles along the car park's long axis, clear of buildings.
+- **Products:**
+
+  | AOI | Product | Validator | Size | Build |
+  |---|---|---|---|---|
+  | Kaiapoi | `27ee1a574c41b10a` (42 car parks) | 0 errors | – | 262 s |
+  | Christchurch | `5f74df592d084fa8` | 0 errors | 376 MB (373 MB before) | 1,925 s (terrain 519 s, buildings 1,128 s rerun on the new terrain) |
+  | Auckland | `1b3d401e6abd32fc` | 0 errors | 989 MB (975 MB at dev PR 36) | 3,055 s (terrain 1,100 s, buildings 1,279 s) |
+
+- **Screenshots, inspected** (`docs/evidence/m10/feedback/kaiapoi-car-parks-before-after.jpg`, `christchurch-car-parks-before-after.jpg`):
+  - **Kaiapoi:** the two largest car parks change from pale ground to asphalt with rows of bays between the service roads.
+  - **Christchurch, mapped bays:** a 100-bay car park shows the mapped bay outlines in rows beside the road; before, it was plain ground.
+  - **Christchurch, procedural lot (19,700 m²):** from 150 m it is plain asphalt (coarser level), and from 60 m rows of bays show between the lanes, clear of trees and the building.
+  - **Auckland, mapped angled bays** (670 bays in a 20,500 m² car park): herringbone double rows between the aisles; before, plain mottled ground (`auckland-car-parks-before-after.jpg`).
+- **Tests:** 339 pass.
+
 ## M9 results (2026-12-10)
 - **Product:** `2dc5db84fc596a27`, the same from two clean data dirs and from the main data dir. Report: `docs/POC-REPORT.md`; decisions: ADR 0019; QA: `docs/evidence/m9/qa-report.md`.
 - **Style profile:**

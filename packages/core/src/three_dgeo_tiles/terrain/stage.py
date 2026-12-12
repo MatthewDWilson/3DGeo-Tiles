@@ -47,6 +47,7 @@ from three_dgeo_tiles.terrain.mesh import (
     sample_nodes,
     texcoords,
 )
+from three_dgeo_tiles.terrain.parking import PAVED_CLASSES, bay_lines
 from three_dgeo_tiles.terrain.texture import cell_image, encode_jpeg
 from three_dgeo_tiles.tiles.bounds import Box
 from three_dgeo_tiles.tiles.grid import Cell
@@ -149,6 +150,27 @@ def ground_inputs(
     mask = shapely.union_all(geoms) if len(geoms) else shapely.Polygon()
     shapes = [(g, m) for g, m in shapes if not g.is_empty]
     return shapes, mask
+
+
+def car_park_bays(
+    feats: StageResult, spec: Mapping[str, Any], aoi: BaseGeometry
+) -> BaseGeometry | None:
+    """Bay-line polygons for the car parks in ``land.parquet`` (issue #31), or None
+    without a ``ground.parking`` style section."""
+    park = spec.get("parking")
+    if not park or "land" not in feats.outputs:
+        return None
+    land = gpd.read_parquet(feats.dir / feats.outputs["land"]["file"])
+    sel = land["class"].isin(PAVED_CLASSES) & land.intersects(aoi.buffer(50.0))
+    lots = sorted(
+        zip(land.loc[sel, "feature_id"], land.geometry[sel], land.loc[sel, "class"], strict=True)
+    )
+    obstacles: BaseGeometry = shapely.Polygon()
+    if "buildings" in feats.outputs:
+        b = gpd.read_parquet(feats.dir / feats.outputs["buildings"]["file"])
+        b = b[b.intersects(aoi.buffer(50.0))]
+        obstacles = shapely.union_all(shapely.buffer(b.geometry.values, float(park["obstacle_m"])))
+    return bay_lines([(g, str(c)) for _, g, c in lots], obstacles, park)
 
 
 def terrain_cell(job: dict[str, Any]) -> dict[str, Any]:
@@ -387,8 +409,8 @@ class TerrainStage:
     name = "terrain"
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
     # 2: coarse levels lowered under road and water corridors (ADR 0030);
-    # 3: procedural ground texture (ADR 0033)
-    algorithm_version = "3"
+    # 3: procedural ground texture (ADR 0033); 4: car parks and bay lines (issue #31)
+    algorithm_version = "4"
     #: Only this style section reaches the fingerprint: the mesh, which every draped
     #: layer depends on, is not rebuilt for other style changes (``ground.seed``, not
     #: ``global_seed``, seeds the ground noise).
@@ -416,6 +438,7 @@ class TerrainStage:
             "shapes": shapes,
             "mask": mask,
             "tree": shapely.STRtree([g for g, _ in shapes]),
+            "bays": car_park_bays(feats, spec, ctx.aoi.nztm),
         }
 
     @staticmethod
@@ -425,8 +448,16 @@ class TerrainStage:
         mask: BaseGeometry,
         tree: Any,
         bounds: tuple[float, float, float, float],
+        pixel_m: float = math.inf,
     ) -> dict[str, Any]:
         spec = ground["spec"]
+        park = spec.get("parking") or {}
+        bays = ground.get("bays")
+        bays_wkb = (
+            _clip_hex(bays, bounds, 1.0)
+            if bays is not None and park and pixel_m <= float(park["max_px_m"])
+            else ""
+        )
         margin = 3 * float(spec["fill_sigma_m"]) + 2 * float(spec["evidence_res_m"])
         box = shapely.box(*bounds).buffer(1.0)
         land = []
@@ -441,6 +472,7 @@ class TerrainStage:
             "dsm": ground["dsm"],
             "land": land,
             "mask_wkb": _clip_hex(mask, bounds, margin),
+            "bays_wkb": bays_wkb,
         }
 
     def run(
@@ -479,7 +511,14 @@ class TerrainStage:
                     "skirt_min_m": float(cfg["skirt_min_m"]),
                     "dem": str(dem),
                     "ortho": str(ortho) if ortho else "",
-                    "ground": self._cell_ground(ground, shapes, mask, tree, ctx.grid.bounds(cell))
+                    "ground": self._cell_ground(
+                        ground,
+                        shapes,
+                        mask,
+                        tree,
+                        ctx.grid.bounds(cell),
+                        ctx.grid.cell_size(level) / int(cfg["texture_px"][level]),
+                    )
                     if ground is not None
                     else None,
                     "aoi_wkt": aoi_wkt,

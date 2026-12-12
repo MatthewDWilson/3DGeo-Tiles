@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### M10 car parks (2026-12-12)
+- **Source:** `overture.infrastructure` (`base/infrastructure`), ODbL, optional in all three profiles; added to the locks with `sources add`.
+- **Features (algorithm 5):** ground-level `parking` and `parking_space` in `land.parquet`; loose surfaces become `parking_unpaved`; multi-storey, underground, rooftop and carport car parks are left out.
+- **Terrain (algorithm 4):** a new `asphalt` ground material; bay lines (mapped `parking_space` outlines, or procedural rows) painted into terrain textures of at most 0.25 m per pixel (`ground.parking`).
+- **Style:** `default@1.13.0`, `canterbury@0.8.0`.
+- ADR 0036.
+
+### CI: manual only until the Actions minutes reset (2026-12-12, dev PR 44)
+- `ci.yml` runs only on `workflow_dispatch`; `scripts/ci_local.sh` is the merge gate. ADR 0037.
+
 ### M10.14: procedural ground texture (2026-12-12)
 - **Sources:** `overture.land_use` (`base/land_use`) and `overture.land_cover` (`base/land`), ODbL, optional in all three profiles; `3dgeo-tiles sources add` adds sources to an existing lock.
 - **Features (algorithm 4):** `land.parquet` (internal input of the terrain texture).

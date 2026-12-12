@@ -268,6 +268,15 @@ sources:
     attribution: "© OpenStreetMap contributors, Overture Maps Foundation (ODbL)"
     params: {theme: base, type: land, release: latest}
 
+  - id: overture.infrastructure
+    adapter: overture
+    role: infrastructure
+    title: "Overture Maps base/infrastructure (car parks)"
+    crs: OGC:CRS84
+    licence: ODbL-1.0
+    attribution: "© OpenStreetMap contributors, Overture Maps Foundation (ODbL)"
+    params: {theme: base, type: infrastructure, release: latest}
+
   - id: proj.nzgeoid2016
     adapter: local_file
     role: geoid

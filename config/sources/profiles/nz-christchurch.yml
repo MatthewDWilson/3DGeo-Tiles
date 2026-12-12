@@ -14,5 +14,6 @@ sources:
   - overture.water
   - overture.land_use
   - overture.land_cover
+  - overture.infrastructure
   - proj.nzgeoid2016
 overrides: {}

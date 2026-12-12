@@ -31,6 +31,7 @@ Role = Literal[
     "water",
     "land_use",
     "land_cover",
+    "infrastructure",
     "geoid",
     "building_outlines",
 ]

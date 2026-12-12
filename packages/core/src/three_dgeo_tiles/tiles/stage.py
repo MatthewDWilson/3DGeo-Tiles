@@ -32,7 +32,17 @@ from three_dgeo_tiles.tiles.tileset import LayerRef, root_tileset, write_json
 LAYER_SOURCES: dict[str, tuple[str, ...]] = {
     # ADR 0033: the ground texture is classified from OSM land and water, with the
     # DSM masking what stands above the ground.
-    "terrain": ("dem", "dsm", "imagery", "geoid", "land_use", "land_cover", "water"),
+    # Car parks (issue #31) come from base/infrastructure.
+    "terrain": (
+        "dem",
+        "dsm",
+        "imagery",
+        "geoid",
+        "land_use",
+        "land_cover",
+        "infrastructure",
+        "water",
+    ),
     "buildings": ("buildings", "lidar", "dem", "dsm", "imagery", "geoid"),
     "transport": ("transport", "dem", "geoid"),
     "water": ("water", "lidar", "dem", "geoid"),

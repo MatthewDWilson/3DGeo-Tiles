@@ -45,7 +45,7 @@ FloatArray = npt.NDArray[np.float32]
 #: Materials in index order (the class raster stores the index).
 MATERIALS = (
     "auto", "grass", "pasture", "garden", "paved", "woodland", "wetland", "sand",
-    "gravel", "water", "bare",
+    "gravel", "water", "bare", "asphalt",
 )  # fmt: skip
 #: Materials split by greenness: (green material, bare material).
 SPLIT = {"auto": ("pasture", "bare"), "garden": ("grass", "paved")}
@@ -377,6 +377,12 @@ def cell_ground(
     shapes = [(shapely.from_wkb(bytes.fromhex(w)), m) for w, m in g["land"]]
     classes = class_raster(shapes, bounds, px, spec["priority"])
     rgb = synthesise(ev, classes, bounds, spec, int(g["seed"]))
+    if g.get("bays_wkb"):  # car-park bay lines (issue #31)
+        from three_dgeo_tiles.terrain.parking import paint
+
+        park = spec["parking"]
+        rgb = paint(rgb, shapely.from_wkb(bytes.fromhex(g["bays_wkb"])), bounds,
+                    hex_rgb01(park["colour"]) * 255, float(park["opacity"]))  # fmt: skip
     qa = {
         "evidence_share": round(float(valid.mean()) / share_in, 4) if share_in else 0.0,
         "classified_share": round(float((classes > 0).mean()), 4),

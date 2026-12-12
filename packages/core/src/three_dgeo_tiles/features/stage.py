@@ -9,6 +9,7 @@ GeoParquet sorted by ``feature_id`` (§5.5), plus ``drops.json``.
 from __future__ import annotations
 
 import json
+import math
 from collections.abc import Callable, Mapping
 from typing import Any
 
@@ -122,14 +123,48 @@ CLASSES: dict[str, tuple[str, Callable[[dict[str, Any], str], dict[str, Any]]]] 
     "water": ("water", map_water),
 }
 #: Optional polygon sources merged into ``land.parquet`` (ADR 0033): role -> type.
-LAND_ROLES = {"land_use": "land_use", "land_cover": "land"}
+LAND_ROLES = {"land_use": "land_use", "land_cover": "land", "infrastructure": "infrastructure"}
+#: Infrastructure classes kept as ground (issue #31: car parks); the rest (bus stops,
+#: towers, bridges, ...) is not ground cover.
+PARKING_CLASSES = frozenset({"parking", "parking_space"})
+#: OSM ``parking=*`` values that are not ground-level car parks.
+OFF_GROUND_PARKING = frozenset(
+    {"multi-storey", "underground", "rooftop", "carports", "garage_boxes"}
+)
+#: Car-park surfaces drawn as gravel rather than asphalt.
+UNPAVED_SURFACES = frozenset(
+    {"gravel", "unpaved", "dirt", "grass", "ground", "fine_gravel", "compacted", "grass_paver"}
+)
+
+
+def parking_class(rec: Mapping[str, Any]) -> str | None:
+    """The land class of an Overture infrastructure record, or None to skip it:
+    ``parking`` / ``parking_space`` at ground level (``parking_unpaved`` on loose
+    surfaces); multi-storey, underground and rooftop car parks are left out."""
+    cls = rec.get("class")
+    if cls not in PARKING_CLASSES:
+        return None
+    level = rec.get("level")
+    if level is not None and not (isinstance(level, float) and math.isnan(level)) and level != 0:
+        return None
+    tags = rec.get("source_tags") or {}
+    if isinstance(tags, list | tuple):
+        tags = dict(tags)
+    if tags.get("parking") in OFF_GROUND_PARKING or tags.get("location") == "underground":
+        return None
+    if rec.get("height") and float(rec["height"]) > 3.0:
+        return None  # a parking building
+    if str(rec.get("surface") or "") in UNPAVED_SURFACES:
+        return "parking_unpaved" if cls == "parking" else None
+    return str(cls)
 
 
 class FeaturesStage:
     name = "features"
     # 2: transport ``linear_ranges`` (M10 bridges); 3: ``rail:`` IDs (ADR 0024);
-    # 4: optional ``land`` polygons (ADR 0033)
-    algorithm_version = "4"
+    # 4: optional ``land`` polygons (ADR 0033); 5: car parks from base/infrastructure
+    # (issue #31)
+    algorithm_version = "5"
     upstream: tuple[str, ...] = ()
     lock_roles: tuple[str, ...] = ("buildings", "transport", "water", *LAND_ROLES)
     config_key = "features"
@@ -232,6 +267,11 @@ def _land_rows(
         for rec in ov.read_records(ctx.asset_file(entry)):
             if not halo.intersects(rec["geometry"]):
                 continue
+            if type_ == "infrastructure":
+                cls = parking_class(rec)
+                if cls is None:
+                    continue
+                rec = {**rec, "class": cls}
             fixed, repaired = keep_parts(rec["geometry"], POLY)
             row = {**map_land(rec, release), "theme_type": type_}
             if fixed is None:
