@@ -264,6 +264,23 @@ def test_lod1_height_chain(rasters: tuple[Any, Any]) -> None:
     assert (h.source, h.roof, h.confidence) == ("default", pytest.approx(1.9 + 6.0), 0.2)
 
 
+def test_lod1_drops_lidar_noise_above_the_dsm(rasters: tuple[Any, Any]) -> None:
+    """Class-6 noise far above the DSM (issue #31: 22 points at 239 m on bare ground)
+    is dropped; with too few points left, the DSM decides."""
+    dem, dsm = rasters
+    noise = np.full(22, 239.0)
+    h = lod1_heights(SQUARE, dem, dsm, noise, None, None)
+    assert (h.source, h.n_points) == ("dsm", 0)
+    assert h.roof == pytest.approx(9.0)
+    z = np.concatenate([np.linspace(8.0, 10.0, 11), noise])
+    h = lod1_heights(SQUARE, dem, dsm, z, None, None)
+    assert (h.source, h.n_points) == ("lidar_percentile", 11)
+    assert h.roof == pytest.approx(np.percentile(np.linspace(8.0, 10.0, 11), 70))
+    # Without a DSM nothing can be checked, as before.
+    h = lod1_heights(SQUARE, dem, None, noise, None, None)
+    assert h.roof == pytest.approx(239.0)
+
+
 # ------------------------------------------------------------------ roof colour
 
 

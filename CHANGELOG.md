@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### M10: LiDAR noise no longer lifts buildings (2026-12-12)
+- **Buildings (algorithm 3):** LOD1 heights ignore class-6 points more than 3 m above the DSM maximum around the footprint. A 234 m spike in Christchurch (reported on dev issue 31) is now a 1 m structure.
+- **Test:** `test_lod1_drops_lidar_noise_above_the_dsm`.
+
 ### M10: fixed sun time in the viewer (2026-12-12)
 - **Viewer:** the sun that lights buildings, roads and trees is fixed at 11:00 local solar time on the March equinox, at the tileset's longitude; `?time=<ISO 8601>` overrides it. Before, Cesium's clock followed the wall clock, so lit layers looked darker at dawn and black at night, and screenshots depended on when they were taken.
 - **Test:** `test_sun_time_is_fixed`.

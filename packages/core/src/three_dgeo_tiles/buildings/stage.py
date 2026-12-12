@@ -675,7 +675,7 @@ def _str_or_none(v: Any) -> str | None:
 class BuildingsStage:
     name = "buildings"
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
-    algorithm_version = "2"  # 2: style profile (§5.10)
+    algorithm_version = "3"  # 2: style profile (§5.10); 3: LOD1 drops LiDAR noise above the DSM
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "buildings"

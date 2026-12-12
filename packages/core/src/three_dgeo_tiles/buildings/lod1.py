@@ -4,6 +4,10 @@
 - Roof: P70 of class-6 LiDAR points inside the footprint (roofer's LoD1.2 convention)
   when there are at least 10; else P70 of the DSM cells inside; else Overture
   ``height`` (or ``num_floors`` x 3 m) above ground; else 6 m with confidence 0.2.
+- Outliers: class-6 points more than ``DSM_OUTLIER_M`` above the highest DSM cell
+  around the footprint are dropped first. Survey noise (birds, aircraft) is sometimes
+  classified as building: 22 such points at 239 m made a 234 m tower on bare ground
+  in Christchurch (issue #31). The DSM does not contain them.
 """
 
 from __future__ import annotations
@@ -27,6 +31,8 @@ from three_dgeo_tiles.buildings.cityjson import ROOF, WALL, TriMesh
 FloatArray = npt.NDArray[np.float64]
 
 MIN_LIDAR_POINTS = 10
+#: Class-6 points this far above the DSM maximum around the footprint are noise (m).
+DSM_OUTLIER_M = 3.0
 FLOOR_HEIGHT_M = 3.0
 DEFAULT_HEIGHT_M = 6.0
 #: height_source -> confidence (plan §6.5 fixes only "default": 0.2).
@@ -119,6 +125,12 @@ def lod1_heights(
     if not len(g):
         raise ValueError("no DEM cells around the footprint")
     ground = float(np.percentile(g, 10)) - 0.1
+    lidar_z = np.asarray(lidar_z, dtype=np.float64)
+    if dsm is not None and len(lidar_z):
+        top = raster_values(dsm, footprint.buffer(1.0))
+        top = top[np.isfinite(top)]
+        if len(top):
+            lidar_z = lidar_z[lidar_z <= float(top.max()) + DSM_OUTLIER_M]
     n = len(lidar_z)
     if n >= MIN_LIDAR_POINTS:
         return Heights(

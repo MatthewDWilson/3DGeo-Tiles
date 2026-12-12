@@ -234,6 +234,18 @@ After that, a plan for a European application. The human approved amending §5.4
 - **Problem:** the viewer never set Cesium's clock, so the sun followed the wall clock. Lit layers (buildings, roads, trees) were shaded by the real sun at the moment of viewing; the unlit terrain was not. On Kaiapoi the same road colour rendered as dark asphalt in screenshots taken at 06:30 NZDT and as mid grey at 10:30, which made before/after comparisons of lit layers misleading.
 - **Fix:** the clock is stopped at 11:00 local solar time on the March equinox at the tileset's longitude (`?time=` overrides). New viewer test `test_sun_time_is_fixed`.
 
+### Buildings: LiDAR noise above the DSM (dev PR 38; found by the human on dev issue 31)
+- **Cause:** a building in Christchurch was 234 m tall on a 50 m² footprint.
+  - It had 22 class-6 LiDAR points at 239.1–239.8 m, while the DSM there is 5.6–10.2 m: noise (birds or atmospheric returns) classified as building.
+  - roofer skipped the building, so LOD1 took the P70 of those points.
+- **Fix (buildings algorithm 3):** LOD1 drops class-6 points more than 3 m above the DSM maximum around the footprint (1 m buffer) before the 10-point check.
+- **Scan:** roofs more than 3 m above the DSM maximum: Kaiapoi 0 of 112, Christchurch 2 of 504, Auckland 0 of 1,198.
+- **Christchurch rebuild** (tiles `5c49c35b59be0978`):
+  - the building is 1.04 m (`dsm` source, LoD1), and the tallest building is now 78.0 m (roofer);
+  - validator: 0 errors; viewer suite: 14 passed (33 min). The CBD view shows towers at plausible heights and no spikes.
+  - Evidence: `docs/evidence/m10/buildings/christchurch-lidar-noise-before-after.jpg`. Before: a thin tower rises far above the suburb. After: the street has only houses.
+- **Publish blocked:** the product was blocked from publishing by an attribution check for `overture.land_cover`/`overture.land_use`. The source lock in the shared data cache was written by the dev PR 36 stack, which adds those sources. This is not caused by this change, and it goes away when dev PR 36 merges.
+
 ## M9 results (2026-12-10)
 - **Product:** `2dc5db84fc596a27`, the same from two clean data dirs and from the main data dir. Report: `docs/POC-REPORT.md`; decisions: ADR 0019; QA: `docs/evidence/m9/qa-report.md`.
 - **Style profile:**
