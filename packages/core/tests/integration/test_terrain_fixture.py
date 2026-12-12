@@ -136,10 +136,17 @@ def test_height_at_anchor_from_glb(built: dict[str, Any]) -> None:
     assert abs(h - (check["geoid_N_m"] + check["dem_H_m"])) < 0.3, (h, check)
 
 
-def test_road_alignment_on_fixture(built: dict[str, Any]) -> None:
+def test_road_alignment_on_fixture(built: dict[str, Any], tmp_path: Path) -> None:
+    """The ortho chain's georeferencing (§7 M5), on a terrain textured with the ortho
+    itself (``texture: ortho``): the procedural ground masks roads (ADR 0033)."""
+    import dataclasses
+
     ctx = built["ctx"]
+    cfg = {**ctx.config, "terrain": {**ctx.config["terrain"], "texture": "ortho"}}
+    octx = dataclasses.replace(ctx, config=cfg, work_root=tmp_path / "work")
+    res = default_pipeline().run(octx, until="terrain")
     rep = alignment_report(
-        built["res"]["tiles"].dir / "layers/terrain/tiles",
+        res["terrain"].dir / "tiles",
         built["res"]["features"].dir / "transport.parquet",
         ctx.aoi.nztm,
         anchor_for(ctx),

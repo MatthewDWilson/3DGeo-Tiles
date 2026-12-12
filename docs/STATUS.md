@@ -285,6 +285,22 @@ After that, a plan for a European application. The human approved amending §5.4
 - **Checks:** validator 0 errors and viewer suite 13 passed on all three; budgets pass.
 - **Screenshots, inspected:** street-level views show dashed centre lines and solid edge lines on the road surface without z-fighting; lane lines on wider arterials. Junctions were not inspected close up. Not modelled: crossings, stop lines, arrows, parking bays.
 
+### Item 14: procedural ground texture (dev PR 36, ADR 0033; dev issue 31 item 3; waits for the human's approval: terrain texture §6.4 and two ODbL sources)
+- **Change:** the terrain texture is synthesised per cell from OSM land use and land cover (Overture `base/land_use` and `base/land`, new optional sources) and coloured from the ortho as evidence. Buildings, roads, water, everything above the ground (nDSM), layover bands around tall structures, shadows and strong blues are masked, and the rest is blurred at two scales and modulated by world-space value noise. `terrain.texture: ortho` restores the old texture.
+- **Sources:** the three locks gained `overture.land_use` and `overture.land_cover` through the new `3dgeo-tiles sources add` (backups `source_lock.json.bak`).
+- **Products (top of the dev PR 33–dev PR 36 stack):** Kaiapoi `ff7ce576567f491b`, Christchurch `3d39b8815f6e9da4`, Auckland `0748aa582fe4b302`.
+
+  | AOI | Product size (main → roofs → top) | Terrain layer | Terrain stage | Evidence share | Classified | Build |
+  |---|---|---|---|---|---|---|
+  | Kaiapoi | 165 → 146 → 92 MB | 91 → 37 MB | 15 → 153 s | 0.38 | 0.70 | 192 s (buildings onwards) |
+  | Christchurch | 657 → 561 → 384 MB | 308 → 126 MB | 92 → 509 s | 0.12 | 0.75 | 2,166 s |
+  | Auckland | 1,659 → 1,425 → 1,016 MB | 723 → 302 MB | 211 → 1,183 s | 0.13 | 0.79 | 3,822 s |
+
+- **Checks:** validator 0 errors on all three; viewer suite 13 passed (Kaiapoi 20 min, Christchurch 33 min, Auckland 38 min); every §5.8 budget passes (peak RSS 9.5 GB in Auckland; largest GLB 1.47 MB; terrain leaf GLBs at most 0.56 MB).
+- **Determinism:** all 148 Kaiapoi terrain GLBs are byte-identical after rebuilding the terrain stage.
+- **Screenshots, inspected:** `docs/evidence/m10/ground/{kaiapoi,christchurch,auckland}-main-roofs-top.jpg` (main, roofs, top; fixed sun, dev PR 37). Flat cars, tree shadows and layover are gone and seasonal colour is kept; fine detail not in OSM is lost (Kaiapoi gardens become soft blotches, pitch lines fade, a white-patterned area in Newmarket without a building footprint becomes plain ground), and car parks are plain light paving. See ADR 0033.
+- **Verified external behaviour:** see the spike entry below (Overture land types).
+
 ## M9 results (2026-12-10)
 - **Product:** `2dc5db84fc596a27`, the same from two clean data dirs and from the main data dir. Report: `docs/POC-REPORT.md`; decisions: ADR 0019; QA: `docs/evidence/m9/qa-report.md`.
 - **Style profile:**
@@ -611,6 +627,8 @@ After that, a plan for a European application. The human approved amending §5.4
 - **2026-12-10, GDAL 3.13 COG with `EPSG:2193+7839`:** writes a compound CRS that reads back as EPSG:11460 (`IsCompound`, vertical code 7839). `gdal.NetworkStatsGetAsSerializedJSON` is available (enable with `CPL_VSIL_NETWORK_STATS_ENABLED=YES`).
 - **2026-12-10, roofer 1.0.0 (ADR 0016):** release `v1.0.0` Linux tarball sha256 `85834b28…a1` equals GitHub's asset digest; `bin/roofer` ships without the execute bit. Docker Hub `3dgi/roofer` has no `v1.0.0` tag (only `develop` and `v1.1.0-beta.*`). CLI verified from `--help-all`: `roofer [options] <pointcloud>... <polygons> <outdir>`, `--lod12/--lod13/--lod22`, `--id-attribute`, `--bld-class` 6, `--grnd-class` 2, `-j`. Output: CityJSONSeq 2.0, `Building` + `BuildingPart` with LoD 1.2/2.2 Solids and semantics; attributes prefixed `rf_`. Writes `roofer.log.json` into its working directory. **Not bit-reproducible**, even with `-j 1`: roofs differ by ≤ 1 mm on the fixture, and over the AOI 1 of 4,785 buildings changed LOD.
 - **2026-12-10, PDAL 2.10 `filters.overlay`:** the `where` option accepts `(Classification == 1 || Classification == 6) && HeightAboveGround > 2.0` (resolves plan §6.2 [verify]). `filters.ferry` keeps the original class for before/after histograms. FlatGeobuf works as the overlay datasource.
+
+- **Overture land types (2026-12-12, release 2026-11-18.0, Kaiapoi bounding box; ADR 0033):** `theme=base/type=land_use` holds OSM landuse, leisure and amenity areas with `class` and `subtype` (82 residential, 30 pitch, 29 park, 26 grass, 17 playground, 15 garden, 10 industrial, 7 farmland, …). `theme=base/type=land` holds OSM natural areas (127 tree, 2 scrub, 1 wetland, 1 shingle). `theme=base/type=land_cover` is ESA WorldCover at 10 m with no OSM class column, so it is not used.
 
 ## Log
 - 2026-12-08 — The plan was reviewed and written; external facts verified (plan Appendix B). Repository initialised from the planning laptop with the plan, the original design, the Nemotron review, the AOI and the research spikes.

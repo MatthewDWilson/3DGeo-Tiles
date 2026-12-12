@@ -204,6 +204,40 @@
         }
       }
     },
+    "ground": {
+      "description": "Procedural terrain texture (ADR 0033): ground materials, the OSM land use and land cover class mapping, and how the orthophoto is used as evidence.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_res_m", "evidence_sigma_m", "fill_sigma_m", "green_sigma_m", "green_threshold", "green_soft", "shadow_ratio", "blue_max", "mask_footprint_m", "mask_road_m", "ndsm_mask_m", "ndsm_grow_m", "layover_min_m", "layover_ratio", "layover_max_m", "priority", "materials", "land"],
+      "properties": {
+        "seed": {"type": "integer", "minimum": 0, "description": "Seeds the ground noise (not global_seed, so other style changes do not rebuild the terrain)."},
+        "evidence_res_m": {"type": "number", "exclusiveMinimum": 0},
+        "evidence_sigma_m": {"type": "number", "exclusiveMinimum": 0},
+        "fill_sigma_m": {"type": "number", "exclusiveMinimum": 0},
+        "green_sigma_m": {"type": "number", "exclusiveMinimum": 0},
+        "green_threshold": {"type": "number", "minimum": 0},
+        "green_soft": {"type": "number", "exclusiveMinimum": 0},
+        "shadow_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+        "blue_max": {"type": "integer", "minimum": 0, "maximum": 255},
+        "mask_footprint_m": {"type": "number", "minimum": 0},
+        "mask_road_m": {"type": "number", "minimum": 0},
+        "ndsm_mask_m": {"type": "number", "minimum": 0},
+        "ndsm_grow_m": {"type": "number", "minimum": 0},
+        "layover_min_m": {"type": "number", "minimum": 0},
+        "layover_ratio": {"type": "number", "minimum": 0},
+        "layover_max_m": {"type": "number", "minimum": 0},
+        "priority": {"type": "array", "items": {"enum": ["garden", "grass", "pasture", "paved", "bare", "woodland", "wetland", "sand", "gravel", "water"]}, "uniqueItems": true},
+        "materials": {"type": "object", "additionalProperties": false, "required": ["grass", "pasture", "paved", "bare", "woodland", "wetland", "sand", "gravel", "water"], "properties": {"grass": {"type": "object", "additionalProperties": false, "required": ["colour", "evidence"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "evidence": {"$ref": "#/$defs/unit"}, "detail": {"$ref": "#/$defs/unit"}, "noise": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "minimum": 0, "maximum": 0.5}], "minItems": 2, "maxItems": 2}}}}, "pasture": {"type": "object", "additionalProperties": false, "required": ["colour", "evidence"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "evidence": {"$ref": "#/$defs/unit"}, "detail": {"$ref": "#/$defs/unit"}, "noise": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "minimum": 0, "maximum": 0.5}], "minItems": 2, "maxItems": 2}}}}, "paved": {"type": "object", "additionalProperties": false, "required": ["colour", "evidence"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "evidence": {"$ref": "#/$defs/unit"}, "detail": {"$ref": "#/$defs/unit"}, "noise": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "minimum": 0, "maximum": 0.5}], "minItems": 2, "maxItems": 2}}}}, "bare": {"type": "object", "additionalProperties": false, "required": ["colour", "evidence"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "evidence": {"$ref": "#/$defs/unit"}, "detail": {"$ref": "#/$defs/unit"}, "noise": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "minimum": 0, "maximum": 0.5}], "minItems": 2, "maxItems": 2}}}}, "woodland": {"type": "object", "additionalProperties": false, "required": ["colour", "evidence"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "evidence": {"$ref": "#/$defs/unit"}, "detail": {"$ref": "#/$defs/unit"}, "noise": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "minimum": 0, "maximum": 0.5}], "minItems": 2, "maxItems": 2}}}}, "wetland": {"type": "object", "additionalProperties": false, "required": ["colour", "evidence"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "evidence": {"$ref": "#/$defs/unit"}, "detail": {"$ref": "#/$defs/unit"}, "noise": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "minimum": 0, "maximum": 0.5}], "minItems": 2, "maxItems": 2}}}}, "sand": {"type": "object", "additionalProperties": false, "required": ["colour", "evidence"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "evidence": {"$ref": "#/$defs/unit"}, "detail": {"$ref": "#/$defs/unit"}, "noise": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "minimum": 0, "maximum": 0.5}], "minItems": 2, "maxItems": 2}}}}, "gravel": {"type": "object", "additionalProperties": false, "required": ["colour", "evidence"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "evidence": {"$ref": "#/$defs/unit"}, "detail": {"$ref": "#/$defs/unit"}, "noise": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "minimum": 0, "maximum": 0.5}], "minItems": 2, "maxItems": 2}}}}, "water": {"type": "object", "additionalProperties": false, "required": ["colour", "evidence"], "properties": {"colour": {"$ref": "#/$defs/hex"}, "evidence": {"$ref": "#/$defs/unit"}, "detail": {"$ref": "#/$defs/unit"}, "noise": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "minimum": 0, "maximum": 0.5}], "minItems": 2, "maxItems": 2}}}}}},
+        "land": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "by_class": {"type": "object", "additionalProperties": {"enum": ["garden", "grass", "pasture", "paved", "bare", "woodland", "wetland", "sand", "gravel", "water"]}},
+            "by_subtype": {"type": "object", "additionalProperties": {"enum": ["garden", "grass", "pasture", "paved", "bare", "woodland", "wetland", "sand", "gravel", "water"]}}
+          }
+        }
+      }
+    },
     "tree": {
       "type": "object",
       "additionalProperties": false,

@@ -85,6 +85,12 @@ class Style:
     def sha256(self) -> str:
         return hashlib.sha256(canonical(self.doc).encode()).hexdigest()
 
+    def section_sha256(self, keys: tuple[str, ...]) -> str:
+        """Hash of only these top-level sections (a stage that reads only them is not
+        rebuilt when the rest of the profile changes)."""
+        part = {k: self.doc.get(k) for k in sorted(keys)}
+        return hashlib.sha256(canonical(part).encode()).hexdigest()
+
     def seed(self, feature_id: str) -> int:
         key = f"{feature_id}|{self.ref}|{self.doc['global_seed']}"
         return int(hashlib.sha256(key.encode()).hexdigest()[:16], 16)

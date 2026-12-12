@@ -1,6 +1,6 @@
 {
   "id": "default",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "scope": "global",
   "provisional": false,
   "description": "Generic default profile (plan §5.10): neutral, plausible materials with no regional claims. Measured values (roof colours sampled from the orthophoto, heights from LiDAR) always take precedence; this profile fills only what is not observed.",
@@ -131,6 +131,49 @@
       "line_width_m": 0.15, "min_width_m": 5.5, "edge_inset_m": 0.35, "lane_width_m": 3.5,
       "dash_m": 3.0, "gap_m": 7.0, "lane_dash_m": 3.0, "lane_gap_m": 9.0,
       "collector_edges_min_m": 9.0, "lift_m": 0.04
+    }
+  },
+  "ground": {
+    "seed": 0,
+    "evidence_res_m": 0.5, "evidence_sigma_m": 4.0, "fill_sigma_m": 12.0, "green_sigma_m": 1.5,
+    "green_threshold": 0.04, "green_soft": 0.03, "shadow_ratio": 0.7, "blue_max": 18,
+    "mask_footprint_m": 1.5, "mask_road_m": 4.0,
+    "ndsm_mask_m": 1.5, "ndsm_grow_m": 1.0, "layover_min_m": 15.0, "layover_ratio": 0.2, "layover_max_m": 25.0,
+    "priority": ["garden", "pasture", "paved", "grass", "bare", "woodland", "gravel", "sand", "wetland", "water"],
+    "materials": {
+      "grass":    {"colour": "#6f8a4a", "evidence": 0.9, "detail": 0.6,  "noise": [[6.0, 0.06], [1.5, 0.05], [0.4, 0.06], [0.12, 0.05]]},
+      "pasture":  {"colour": "#7f8c52", "evidence": 0.9, "detail": 0.5, "noise": [[20.0, 0.06], [4.0, 0.05], [0.8, 0.04], [0.2, 0.04]]},
+      "paved":    {"colour": "#8a8781", "evidence": 0.8, "detail": 0.3,  "noise": [[8.0, 0.04], [1.0, 0.03], [0.15, 0.06]]},
+      "bare":     {"colour": "#8a7a62", "evidence": 0.9, "detail": 0.5,  "noise": [[5.0, 0.08], [0.8, 0.06], [0.15, 0.06]]},
+      "woodland": {"colour": "#4a5a34", "evidence": 0.8, "detail": 0.5,  "noise": [[3.0, 0.1], [0.6, 0.08], [0.15, 0.05]]},
+      "wetland":  {"colour": "#5f6b4a", "evidence": 0.8, "detail": 0.5,  "noise": [[10.0, 0.08], [1.0, 0.06]]},
+      "sand":     {"colour": "#c9b88f", "evidence": 0.8, "detail": 0.4,  "noise": [[4.0, 0.04], [0.3, 0.04]]},
+      "gravel":   {"colour": "#8f8b84", "evidence": 0.8, "detail": 0.4,  "noise": [[2.0, 0.05], [0.25, 0.08], [0.08, 0.06]]},
+      "water":    {"colour": "#3d4a4e", "evidence": 0.6, "detail": 0.0,  "noise": [[10.0, 0.03]]}
+    },
+    "land": {
+      "by_class": {
+        "grass": "grass", "park": "grass", "pitch": "grass", "playground": "grass", "recreation_ground": "grass",
+        "village_green": "grass", "dog_park": "grass", "cemetery": "grass", "golf_course": "grass", "fairway": "grass",
+        "tee": "grass", "green": "grass", "rough": "grass", "grassland": "grass", "meadow": "pasture",
+        "farmland": "pasture", "farmyard": "bare", "orchard": "pasture", "vineyard": "pasture",
+        "garden": "garden", "allotments": "garden", "residential": "garden", "school": "garden",
+        "kindergarten": "garden", "university": "garden", "college": "garden", "hospital": "garden",
+        "industrial": "paved", "commercial": "paved", "retail": "paved", "railway": "gravel", "parking": "paved",
+        "pedestrian": "paved", "plaza": "paved", "garages": "paved", "depot": "paved", "port": "paved",
+        "track": "bare", "construction": "bare", "brownfield": "bare", "landfill": "bare", "quarry": "gravel",
+        "bunker": "sand", "sand": "sand", "beach": "sand", "dune": "sand",
+        "shingle": "gravel", "scree": "gravel", "bare_rock": "gravel", "rock": "gravel",
+        "forest": "woodland", "wood": "woodland", "scrub": "woodland", "heath": "woodland",
+        "wetland": "wetland", "marsh": "wetland", "swamp": "wetland", "reedbed": "wetland"
+      },
+      "by_subtype": {
+        "developed": "paved", "residential": "garden", "agriculture": "pasture", "park": "grass",
+        "recreation": "grass", "golf": "grass", "education": "garden", "horticulture": "garden",
+        "managed": "grass", "cemetery": "grass", "construction": "bare", "medical": "garden",
+        "forest": "woodland", "tree": "woodland", "shrub": "woodland", "wetland": "wetland",
+        "rock": "gravel", "sand": "sand", "grass": "grass"
+      }
     }
   },
   "tree": {

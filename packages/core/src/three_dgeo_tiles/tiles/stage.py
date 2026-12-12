@@ -30,7 +30,9 @@ from three_dgeo_tiles.tiles.tileset import LayerRef, root_tileset, write_json
 
 #: Mesh stages that produce a layer, in product order, with the lock roles they draw on.
 LAYER_SOURCES: dict[str, tuple[str, ...]] = {
-    "terrain": ("dem", "imagery", "geoid"),
+    # ADR 0033: the ground texture is classified from OSM land and water, with the
+    # DSM masking what stands above the ground.
+    "terrain": ("dem", "dsm", "imagery", "geoid", "land_use", "land_cover", "water"),
     "buildings": ("buildings", "lidar", "dem", "dsm", "imagery", "geoid"),
     "transport": ("transport", "dem", "geoid"),
     "water": ("water", "lidar", "dem", "geoid"),
@@ -105,7 +107,8 @@ def attribution_md(doc: Mapping[str, Any]) -> str:
 
 class TilesStage:
     name = "tiles"
-    algorithm_version = "2"  # 2: FIELDS.md, optional GPKG, style profile
+    # 2: FIELDS.md, optional GPKG, style profile; 3: terrain attributes OSM land (ADR 0033)
+    algorithm_version = "3"
     upstream: tuple[str, ...] = tuple(LAYER_SOURCES)
     lock_roles: tuple[str, ...] = ()
     config_key = "tiles"

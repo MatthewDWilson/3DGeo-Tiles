@@ -56,6 +56,13 @@ SCHEMAS: dict[str, dict[str, pa.DataType]] = {
         "area_m2": pa.float64(),
         "length_m": pa.float64(),
     },
+    # OSM land use and land cover polygons (issue #31 item 3, ADR 0033); internal to
+    # the terrain texture, not published.
+    "land": {
+        **COMMON,
+        "theme_type": pa.string(),
+        "area_m2": pa.float64(),
+    },
 }
 
 NOT_NULL = ("feature_id", "feature_type", "source_provider", "source_record_id", "geometry")
@@ -63,6 +70,7 @@ GEOMETRY_KINDS = {
     "buildings": {"Polygon", "MultiPolygon"},
     "transport": {"LineString", "MultiLineString"},
     "water": {"Polygon", "MultiPolygon", "LineString", "MultiLineString"},
+    "land": {"Polygon", "MultiPolygon"},
 }
 
 

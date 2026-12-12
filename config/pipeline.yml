@@ -16,6 +16,9 @@ terrain:
   martini_max_error_m: {0: 4.0, 1: 1.5, 2: 0.5, 3: 0.15}
   texture_px: {0: 1024, 1: 1024, 2: 1024, 3: 2048}
   jpeg_quality: 85
+  # procedural: generated from OSM land classes with the ortho as evidence (ADR 0033,
+  # style section `ground`); ortho: the orthophoto itself.
+  texture: procedural
   skirt_min_m: 1.0    # skirt depth = max(this, 2 x measured error)
   # Coarse levels (L0-L2) are lowered to the DEM inside these corridors, so a coarse
   # tile never covers roads or water draped on the leaf terrain (ADR 0030).

@@ -299,8 +299,15 @@ def fingerprint_inputs(
         "config": ctx.config.get(stage.config_key, {}),
         "aoi": {"sha256": ctx.aoi.sha256, "halo_m": ctx.halo_m},
         "grid": ctx.grid.fingerprint(),
-        # §5.8: the style profile hash, only for stages that consume style.
-        "style": style_of(ctx).sha256 if getattr(stage, "consumes_style", False) else None,
+        # §5.8: the style profile hash, only for stages that consume style; a stage
+        # that reads only some sections (``style_sections``) hashes only those.
+        "style": (
+            style_of(ctx).section_sha256(tuple(stage.style_sections))  # type: ignore[attr-defined]
+            if getattr(stage, "style_sections", None)
+            else style_of(ctx).sha256
+            if getattr(stage, "consumes_style", False)
+            else None
+        ),
         # ADR 0026: how GLBs are encoded, only for stages that write them.
         # Effective: meshopt off when the library cannot be used (#24).
         **(

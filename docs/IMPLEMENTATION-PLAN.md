@@ -137,6 +137,7 @@ AOI file: repository root `aoi.geojson`, a CRS84 polygon. Preserve it byte-for-b
 | `overture.buildings` | STAC `https://stac.overturemaps.org/catalog.json` for the latest release. Data: `s3://overturemaps-us-west-2/release/<release>/theme=buildings/type=building/*.parquet` (Azure mirror: `https://overturemapswestus2.blob.core.windows.net/release/...`). Filter on `bbox` struct columns (DuckDB). Release on 2026-12-08: `2026-11-18.0` | GeoParquet | EPSG:4326 | ODbL-1.0: "© OpenStreetMap contributors, Overture Maps Foundation". Plus "Esri Community Maps contributors, CC BY 4.0" for Esri-sourced records (216 in the AOI) | under 2 MB |
 | `overture.transportation` | Same pattern, `theme=transportation/type=segment` | GeoParquet | EPSG:4326 | ODbL. Include the source attributions listed in each record's `sources[]` (OSM, TomTom) | under 1 MB |
 | `overture.water` | `theme=base/type=water` **[verify coverage of the Kaiapoi River in M2]** | GeoParquet | EPSG:4326 | ODbL | small |
+| `overture.land_use`, `overture.land_cover` (added in M10, ADR 0033) | `theme=base/type=land_use` and `theme=base/type=land` (OSM landuse, leisure and natural areas; verified on release 2026-11-18.0 over Kaiapoi) | GeoParquet | EPSG:4326 | ODbL | small |
 | `linz.building_outlines` (optional) | LDS layer 101290 via WFS. **Needs `LINZ_DATA_SERVICE_API_KEY`** (free) | WFS / GeoPackage | EPSG:2193 | CC BY 4.0, "Land Information New Zealand via LINZ Data Service" | small |
 | `proj.nzgeoid2016` | `https://cdn.proj.org/nz_linz_nzgeoid2016.tif`, or `projsync --file nz_linz_nzgeoid2016.tif` | GeoTIFF grid | EPSG:9326 transformation | open | 5.2 MB |
 
@@ -498,7 +499,7 @@ Companion columns:
 3. **LINZ STAC:** read `collection.json`. Reject collections whose `capture-area.geojson` covers less than 99% of the AOI. Iterate the item links, keep items whose bbox or geometry intersects the AOI plus halo, and record the item ids and asset `file:checksum`.
 4. **Overture:**
    - Discover the newest release from `https://stac.overturemaps.org/catalog.json`, unless the profile pins one.
-   - With DuckDB (`httpfs`, `spatial`), query `buildings/building`, `transportation/segment` and `base/water` using `bbox.xmin/xmax/ymin/ymax` predicates over the AOI plus halo.
+   - With DuckDB (`httpfs`, `spatial`), query `buildings/building`, `transportation/segment`, `base/water`, `base/land_use` and `base/land` using `bbox.xmin/xmax/ymin/ymax` predicates over the AOI plus halo.
    - Write GeoParquet to the raw cache, sha256 it, and record the release and schema version.
 5. Write `source_lock.json`, and a coverage report `work/<aoi>/resolve/coverage.md` giving the percentage of AOI area each source covers.
 
@@ -528,7 +529,7 @@ For each terrain cell at each level:
 2. Run pymartini `create_tile` / `get_mesh(max_error)`. Measure the true maximum deviation against the 1 m DEM over the cell, and store it as the tile's `geometricError`.
 3. **Exact AOI clip:** keep triangles fully inside the AOI. Clip boundary triangles with shapely and re-triangulate the pieces with earcut, interpolating Z on the triangle plane. Acceptance: the mesh's 2D area equals the AOI ∩ cell area within 0.5%.
 4. Add **skirts** along cell edges (not along the AOI boundary), extending down by `max(1 m, 2 × max_error)`.
-5. UVs come from NZTM x/y relative to the cell extent. Texture: crop the ortho mosaic to the cell. Size by level: L3 2048 px, others 1024 px. Mask outside the AOI to a neutral colour.
+5. UVs come from NZTM x/y relative to the cell extent. Texture (amended for dev issue 31, ADR 0033): a procedural ground texture per cell, classified from OSM land use and land cover and coloured from the ortho mosaic as evidence, with buildings, roads, water, everything above the ground, layover bands and shadows masked and the rest blurred. `terrain.texture: ortho` restores the ortho crop. Size by level: L3 2048 px, others 1024 px. Mask outside the AOI to a neutral colour.
 6. Use one feature per tile (`terrain:<tile id>`).
 7. **QA:** RMSE and P95 of the L3 meshes against LiDAR class-2 points (an independent check). Thresholds: RMSE ≤ 0.15 m, P95 ≤ 0.35 m.
 

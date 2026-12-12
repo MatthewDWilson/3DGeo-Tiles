@@ -28,6 +28,20 @@ def cell_image(
     resampling: str = "cubic",
 ) -> npt.NDArray[np.uint8]:
     """(px, px, 3) RGB of the ortho over ``cell``; row 0 is the north edge."""
+    rgb, ok = cell_rgb(ortho, cell, px, aoi, resampling)
+    rgb[~ok] = NEUTRAL_RGB
+    return rgb
+
+
+def cell_rgb(
+    ortho: Path,
+    cell: tuple[float, float, float, float],
+    px: int,
+    aoi: BaseGeometry,
+    resampling: str = "cubic",
+) -> tuple[npt.NDArray[np.uint8], npt.NDArray[np.bool_]]:
+    """(px, px, 3) RGB of the ortho over ``cell`` and where it is valid (has data and is
+    inside the AOI); row 0 is the north edge."""
     x0, y0, x1, y1 = cell
     ds = gdal.Warp(
         "",
@@ -50,8 +64,7 @@ def cell_image(
     valid = arr[3] > 0
     transform = Affine((x1 - x0) / px, 0, x0, 0, -(y1 - y0) / px, y1)
     inside = ~geometry_mask([aoi], out_shape=(px, px), transform=transform, all_touched=True)
-    rgb[~(valid & inside)] = NEUTRAL_RGB
-    return rgb
+    return rgb, valid & inside
 
 
 def encode_jpeg(rgb: npt.NDArray[np.uint8], quality: int) -> bytes:

@@ -12,5 +12,7 @@ sources:
   - overture.buildings
   - overture.transportation
   - overture.water
+  - overture.land_use
+  - overture.land_cover
   - proj.nzgeoid2016
 overrides: {}

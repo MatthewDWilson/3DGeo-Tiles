@@ -108,6 +108,28 @@ def sources_resolve(
     _echo(f"{lock_path}\n{cov}")
 
 
+@sources_app.command("add")
+def sources_add(
+    source_ids: Annotated[list[str], typer.Argument(help="Source IDs to add (from the profile).")],
+    lock: Annotated[Path, typer.Option("--lock", help="The source lock to extend in place.")],
+    aoi: AoiOpt = DEFAULT_AOI,
+    profile: ProfileOpt = DEFAULT_PROFILE,
+) -> None:
+    """Resolve and acquire new sources into an existing lock, leaving its other entries
+    as they are (ADR 0033). Overture sources take the lock's Overture release."""
+    from three_dgeo_tiles.sources.lock import SourceLock
+    from three_dgeo_tiles.sources.registry import add_sources
+
+    prof, descs, ctx = _context(aoi, profile)
+    locked = SourceLock.read(lock)
+    with ctx.http:
+        new = add_sources(locked, prof, {d.id: d for d in descs}, source_ids, ctx)
+    backup = lock.with_suffix(".json.bak")
+    backup.write_text(locked.dumps(), encoding="utf-8")
+    new.write(lock)
+    _echo(f"{_home(lock)}: added {', '.join(source_ids)} ({len(ctx.downloads)} downloads)")
+
+
 @app.command()
 def acquire(
     aoi: AoiOpt = DEFAULT_AOI,

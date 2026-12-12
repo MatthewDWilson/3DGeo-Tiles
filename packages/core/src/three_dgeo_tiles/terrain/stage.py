@@ -27,8 +27,15 @@ from three_dgeo_tiles.crs import Anchor, enu_to_gltf, make_anchor, nztm_to_enu, 
 from three_dgeo_tiles.gltf.metadata import build_property_table
 from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec, PrimitiveSpec, write_glb
 from three_dgeo_tiles.logging import get_logger
-from three_dgeo_tiles.pipeline.runner import BuildContext, StageError, StageResult, Workspace
+from three_dgeo_tiles.pipeline.runner import (
+    BuildContext,
+    StageError,
+    StageResult,
+    Workspace,
+    style_of,
+)
 from three_dgeo_tiles.prepare.rasters import NODATA
+from three_dgeo_tiles.terrain.ground import cell_ground, material_of
 from three_dgeo_tiles.terrain.mesh import (
     Mesh,
     MeshSampler,
@@ -102,9 +109,46 @@ def corridors(feats: StageResult, cfg: Mapping[str, Any], aoi: BaseGeometry) -> 
     return shapely.union_all(parts) if parts else shapely.Polygon()
 
 
-def _clip_hex(geom: BaseGeometry, bounds: tuple[float, float, float, float]) -> str:
-    piece = shapely.intersection(geom, shapely.box(*bounds).buffer(2.0))
+def _clip_hex(
+    geom: BaseGeometry, bounds: tuple[float, float, float, float], margin: float = 2.0
+) -> str:
+    piece = shapely.intersection(geom, shapely.box(*bounds).buffer(margin))
     return "" if piece.is_empty else shapely.to_wkb(piece, hex=True)
+
+
+def ground_inputs(
+    feats: StageResult, spec: Mapping[str, Any], aoi: BaseGeometry
+) -> tuple[list[tuple[BaseGeometry, str]], BaseGeometry]:
+    """(land shapes with their material, evidence mask) for the procedural ground
+    (ADR 0033). Water polygons are material ``water``; the mask covers building
+    footprints, roads and water (cars, roofs, reflections)."""
+    halo = aoi.buffer(float(spec["mask_road_m"]) + 50.0)
+    shapes: list[tuple[BaseGeometry, str]] = []
+    if "land" in feats.outputs:
+        land = gpd.read_parquet(feats.dir / feats.outputs["land"]["file"])
+        for sub, cls, geom in zip(land["subtype"], land["class"], land.geometry, strict=True):
+            mat = material_of(sub, cls, spec["land"])
+            if mat is not None:
+                shapes.append((shapely.intersection(geom, halo), mat))
+    parts = []
+    if "water" in feats.outputs:
+        water = gpd.read_parquet(feats.dir / feats.outputs["water"]["file"])
+        for kind, geom in zip(water["geometry_kind"], water.geometry, strict=True):
+            if kind == "polygon":
+                shapes.append((shapely.intersection(geom, halo), "water"))
+                parts.append(geom)
+            else:
+                parts.append(shapely.buffer(geom, 3.0))
+    if "buildings" in feats.outputs:
+        b = gpd.read_parquet(feats.dir / feats.outputs["buildings"]["file"])
+        parts.extend(shapely.buffer(b.geometry.values, float(spec["mask_footprint_m"])))
+    if "transport" in feats.outputs:
+        t = gpd.read_parquet(feats.dir / feats.outputs["transport"]["file"])
+        parts.extend(shapely.buffer(t.geometry.values, float(spec["mask_road_m"])))
+    geoms = shapely.intersection(np.asarray(parts, dtype=object), halo) if parts else []
+    mask = shapely.union_all(geoms) if len(geoms) else shapely.Polygon()
+    shapes = [(g, m) for g, m in shapes if not g.is_empty]
+    return shapes, mask
 
 
 def terrain_cell(job: dict[str, Any]) -> dict[str, Any]:
@@ -153,7 +197,11 @@ def terrain_cell(job: dict[str, Any]) -> dict[str, Any]:
     # 5-6. ENU/glTF positions, UVs and texture; one feature per tile.
     enu = nztm_to_enu(final.xyz, Anchor(**job["anchor"]), vertical_transformer())
     texture = None
-    if job["ortho"]:
+    ground_qa: dict[str, float] = {}
+    if job.get("ground"):
+        rgb, ground_qa = cell_ground(job, bounds, job["texture_px"], aoi)
+        texture = encode_jpeg(rgb, job["jpeg_quality"])
+    elif job["ortho"]:
         rgb = cell_image(Path(job["ortho"]), bounds, job["texture_px"], aoi)
         texture = encode_jpeg(rgb, job["jpeg_quality"])
     spec = PrimitiveSpec(
@@ -203,6 +251,7 @@ def terrain_cell(job: dict[str, Any]) -> dict[str, Any]:
         "target_area_m2": round(target_area, 3),
         "glb_bytes": size,
         "texture_bytes": len(texture) if texture else 0,
+        **ground_qa,
     }
 
 
@@ -337,11 +386,62 @@ def used_errors(measured: Mapping[Cell, float]) -> dict[Cell, float]:
 class TerrainStage:
     name = "terrain"
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
-    # 2: coarse levels lowered under road and water corridors (ADR 0030)
-    algorithm_version = "2"
+    # 2: coarse levels lowered under road and water corridors (ADR 0030);
+    # 3: procedural ground texture (ADR 0033)
+    algorithm_version = "3"
+    #: Only this style section reaches the fingerprint: the mesh, which every draped
+    #: layer depends on, is not rebuilt for other style changes (``ground.seed``, not
+    #: ``global_seed``, seeds the ground noise).
+    style_sections: tuple[str, ...] = ("ground",)
     upstream: tuple[str, ...] = ("prepare", "features")
     lock_roles: tuple[str, ...] = ()
     config_key = "terrain"
+
+    @staticmethod
+    def _ground(
+        ctx: BuildContext, cfg: Mapping[str, Any], feats: StageResult, prep: StageResult
+    ) -> dict[str, Any] | None:
+        """The procedural ground inputs, or None for the ortho texture (config
+        ``texture: ortho``, or a style without a ``ground`` section)."""
+        style = style_of(ctx)
+        spec = style.doc.get("ground")
+        if cfg.get("texture", "procedural") != "procedural" or not spec:
+            return None
+        shapes, mask = ground_inputs(feats, spec, ctx.aoi.nztm)
+        dsm = prep.outputs.get("dsm")
+        return {
+            "spec": spec,
+            "seed": int(spec.get("seed", 0)),
+            "dsm": str(prep.dir / dsm["file"]) if dsm else "",
+            "shapes": shapes,
+            "mask": mask,
+            "tree": shapely.STRtree([g for g, _ in shapes]),
+        }
+
+    @staticmethod
+    def _cell_ground(
+        ground: Mapping[str, Any],
+        shapes: list[tuple[BaseGeometry, str]],
+        mask: BaseGeometry,
+        tree: Any,
+        bounds: tuple[float, float, float, float],
+    ) -> dict[str, Any]:
+        spec = ground["spec"]
+        margin = 3 * float(spec["fill_sigma_m"]) + 2 * float(spec["evidence_res_m"])
+        box = shapely.box(*bounds).buffer(1.0)
+        land = []
+        for k in sorted(int(i) for i in tree.query(box)):
+            g, m = shapes[k]
+            piece = shapely.intersection(g, box)
+            if not piece.is_empty:
+                land.append((shapely.to_wkb(piece, hex=True), m))
+        return {
+            "spec": spec,
+            "seed": ground["seed"],
+            "dsm": ground["dsm"],
+            "land": land,
+            "mask_wkb": _clip_hex(mask, bounds, margin),
+        }
 
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
@@ -351,6 +451,9 @@ class TerrainStage:
         dem = prep.dir / prep.outputs["dem"]["file"]
         under = corridors(feats, cfg.get("under_surfaces", {}), ctx.aoi.nztm)
         ortho = prep.dir / prep.outputs["ortho"]["file"] if "ortho" in prep.outputs else None
+        ground = self._ground(ctx, cfg, feats, prep)
+        if ground is not None:
+            shapes, mask, tree = ground["shapes"], ground["mask"], ground["tree"]
         anchor = anchor_for(ctx)
         dem_entry = ctx.entry_by_role("dem")
         assert dem_entry is not None
@@ -376,6 +479,9 @@ class TerrainStage:
                     "skirt_min_m": float(cfg["skirt_min_m"]),
                     "dem": str(dem),
                     "ortho": str(ortho) if ortho else "",
+                    "ground": self._cell_ground(ground, shapes, mask, tree, ctx.grid.bounds(cell))
+                    if ground is not None
+                    else None,
                     "aoi_wkt": aoi_wkt,
                     "anchor": anchor.__dict__,
                     "uri": content_uri(cell),
@@ -446,6 +552,18 @@ class TerrainStage:
                 "lowered_tiles": sum(1 for _, r in rs if r.get("lowered_max_m", 0.0) > 0),
             }
         qa["levels"] = per_level
+        leaf_rs = [r for c, r in tiles.items() if c.level == ctx.grid.max_level]
+        qa["texture"] = {
+            "mode": "procedural" if ground is not None else ("ortho" if ortho else "none"),
+            **(
+                {
+                    k: round(float(np.median([r[k] for r in leaf_rs])), 4)
+                    for k in ("evidence_share", "classified_share")
+                }
+                if ground is not None and leaf_rs
+                else {}
+            ),
+        }
         qa["anchor"] = {"nztm": [anchor.x, anchor.y], "h_ellipsoidal_at_H0": anchor.h}
         write_json(ws.path / "terrain_qa.json", qa)
         layer_box = Box.union(c.box for c in contents.values())

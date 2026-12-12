@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### M10.14: procedural ground texture (2026-12-12)
+- **Sources:** `overture.land_use` (`base/land_use`) and `overture.land_cover` (`base/land`), ODbL, optional in all three profiles; `3dgeo-tiles sources add` adds sources to an existing lock.
+- **Features (algorithm 4):** `land.parquet` (internal input of the terrain texture).
+- **Terrain (algorithm 3):** procedural ground texture (`terrain.texture: procedural`, default; `ortho` restores the old one), classified from OSM and coloured from masked, blurred ortho evidence with world-space noise. The terrain fingerprint hashes only the style's `ground` section. QA `texture {mode, evidence_share, classified_share}`.
+- **Tiles (algorithm 3):** the terrain layer's attribution includes the land sources.
+- **Style:** `default@1.9.0`, `canterbury@0.4.0` (`ground`).
+- **Plan:** §3 sources, §6.2 and §6.4 step 5 amended (ADR 0033; waits for the human's approval).
+
 ### M10.13: road markings (2026-12-12)
 - **Transport (algorithm 7):** centre, lane and edge lines draped on paved roads, as part of each road's feature; schemes by class in `road.markings`. QA `markings {features, area_m2, triangles}`.
 - **Style:** `default@1.8.0`, `canterbury@0.3.0`.

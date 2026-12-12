@@ -112,20 +112,41 @@ def map_water(rec: dict[str, Any], release: str) -> dict[str, Any]:
     }
 
 
+def map_land(rec: dict[str, Any], release: str) -> dict[str, Any]:
+    return _common(rec, "land", "land", release)
+
+
 CLASSES: dict[str, tuple[str, Callable[[dict[str, Any], str], dict[str, Any]]]] = {
     "buildings": ("buildings", map_building),
     "transport": ("transport", map_segment),
     "water": ("water", map_water),
 }
+#: Optional polygon sources merged into ``land.parquet`` (ADR 0033): role -> type.
+LAND_ROLES = {"land_use": "land_use", "land_cover": "land"}
 
 
 class FeaturesStage:
     name = "features"
-    # 2: transport ``linear_ranges`` (M10 bridges); 3: ``rail:`` IDs (ADR 0024)
-    algorithm_version = "3"
+    # 2: transport ``linear_ranges`` (M10 bridges); 3: ``rail:`` IDs (ADR 0024);
+    # 4: optional ``land`` polygons (ADR 0033)
+    algorithm_version = "4"
     upstream: tuple[str, ...] = ()
-    lock_roles: tuple[str, ...] = ("buildings", "transport", "water")
+    lock_roles: tuple[str, ...] = ("buildings", "transport", "water", *LAND_ROLES)
     config_key = "features"
+
+    @staticmethod
+    def _land(
+        ctx: BuildContext, halo: BaseGeometry, drops: list[dict[str, Any]]
+    ) -> gpd.GeoDataFrame | None:
+        rows = _land_rows(ctx, halo, drops)
+        if rows is None:
+            return None
+        cols = [c for c in SCHEMAS["land"] if c != "geometry"]
+        return gpd.GeoDataFrame(
+            {c: [r.get(c) for r in rows] for c in cols},
+            geometry=[r["geometry"] for r in rows],
+            crs="EPSG:2193",
+        )
 
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
@@ -184,10 +205,43 @@ class FeaturesStage:
                 _write(table, tmp)
             check_file(kind, str(dest))
             out[kind] = {"file": dest.name, "count": len(rows), "release": release}
+        land = self._land(ctx, halo, drops)
+        if land is not None:
+            dest = ws.path / "land.parquet"
+            with atomic_output(dest) as tmp:
+                _write(_to_arrow(land, "land"), tmp)
+            check_file("land", str(dest))
+            out["land"] = {"file": dest.name, "count": len(land)}
         drops.sort(key=lambda d: d["feature_id"])
         (ws.path / "drops.json").write_text(json.dumps(drops, indent=1) + "\n", encoding="utf-8")
         out["drops"] = {"file": "drops.json", "count": len(drops)}
         return out
+
+
+def _land_rows(
+    ctx: BuildContext, halo: BaseGeometry, drops: list[dict[str, Any]]
+) -> list[dict[str, Any]] | None:
+    rows: list[dict[str, Any]] = []
+    found = False
+    for role, type_ in LAND_ROLES.items():
+        entry = ctx.entry_by_role(role, required=False)
+        if entry is None:
+            continue
+        found = True
+        release = str(entry.version.get("release", ""))
+        for rec in ov.read_records(ctx.asset_file(entry)):
+            if not halo.intersects(rec["geometry"]):
+                continue
+            fixed, repaired = keep_parts(rec["geometry"], POLY)
+            row = {**map_land(rec, release), "theme_type": type_}
+            if fixed is None:
+                continue  # points and lines (trees, tree rows) are not ground cover
+            row.update(repaired=repaired, area_m2=fixed.area, geometry=fixed)
+            rows.append(row)
+    if not found:
+        return None
+    rows.sort(key=lambda r: r["feature_id"])
+    return rows
 
 
 def _to_arrow(gdf: gpd.GeoDataFrame, kind: str) -> Any:

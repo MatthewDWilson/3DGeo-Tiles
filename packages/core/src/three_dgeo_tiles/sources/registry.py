@@ -97,6 +97,40 @@ def acquire_sources(
     return lock.model_copy(update={"entries": out})
 
 
+def add_sources(
+    lock: SourceLock,
+    profile: Profile,
+    descs: Mapping[str, SourceDescriptor],
+    source_ids: list[str],
+    ctx: Context,
+) -> SourceLock:
+    """``lock`` with ``source_ids`` resolved, acquired and added; the other entries are
+    untouched. An Overture source is pinned to the release the lock already uses, so
+    every Overture extract of a build comes from one release."""
+    if lock.aoi_sha256 != ctx.aoi.sha256:
+        raise SourceError("the lock was made for a different AOI (sha256 mismatch)")
+    have = {e.source_id for e in lock.entries}
+    releases = sorted(
+        {str(e.version.get("release")) for e in lock.entries if e.adapter == "overture"}
+    )
+    picked = []
+    for sid in source_ids:
+        if sid in have:
+            raise SourceError(f"{sid} is already in the lock")
+        desc = descs.get(sid)
+        if desc is None or sid not in profile.sources:
+            raise SourceError(f"{sid} is not a source of profile {profile.id}")
+        if desc.adapter == "overture" and len(releases) == 1:
+            desc = desc.model_copy(update={"params": {**desc.params, "release": releases[0]}})
+        picked.append(desc)
+    added = resolve_sources(profile, picked, ctx)
+    if added.skipped:
+        raise SourceError(f"could not resolve: {added.skipped}")
+    extra = acquire_sources(added.lock.model_copy(update={"aoi_id": lock.aoi_id}),
+                            {d.id: d for d in picked}, ctx)  # fmt: skip
+    return lock.model_copy(update={"entries": [*lock.entries, *extra.entries]})
+
+
 def coverage_markdown(result: ResolveResult) -> str:
     lock = result.lock
     lines = [
