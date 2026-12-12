@@ -240,7 +240,7 @@ After that, a plan for a European application. The human approved amending §5.4
   - **Checks:** validator 0 errors; viewer suite 13 passed; 384 GLBs byte-identical after rebuilding terrain.
 - **Screenshot:** `docs/evidence/m10/terrain/under-roads-before-after.jpg`, inspected. At 250 m the roads are continuous; before, terrain patches cut them.
 
-### Item 11: procedural roofs; the ortho is colour evidence only (dev PR 33, ADR 0031; dev issue 31 item 1; waits for the human's approval, §5.4 amendment)
+### Item 11: procedural roofs; the ortho is colour evidence only (dev PR 33, ADR 0031; dev issue 31 item 1; §5.4 amendment approved by the human on 2026-12-12, merged as `2f2eb7a` on the local CI gate)
 - **Change:** the per-tile roof atlas cut from the ortho is gone. Every roof carries one of four shared procedural tiling textures (corrugated, tile, membrane, gravel; REPEAT wrap, metric UVs), chosen from the style by slope and group and seeded per building. COLOR_0 is still the ortho's roof colour, but from 20 m height only when the pixels agree (luminance IQR ≤ 0.12); otherwise the style's fallback palette applies.
 - **Roof patterns:** Christchurch (22,209 buildings) corrugated 44.3%, tile 24.6%, membrane 21.7%, gravel 9.4%; colour rejected on 67 roofs (153 buildings are 20 m or taller). Auckland (52,510) corrugated 44.9%, tile 26.5%, membrane 19.8%, gravel 8.7%; colour rejected on 468 (970 are 20 m or taller).
 - **Products and sizes (before → after):**
@@ -269,6 +269,15 @@ After that, a plan for a European application. The human approved amending §5.4
   - validator: 0 errors; viewer suite: 14 passed (33 min). The CBD view shows towers at plausible heights and no spikes.
   - Evidence: `docs/evidence/m10/buildings/christchurch-lidar-noise-before-after.jpg`. Before: a thin tower rises far above the suburb. After: the street has only houses.
 - **Publish blocked:** the product was blocked from publishing by an attribution check for `overture.land_cover`/`overture.land_use`. The source lock in the shared data cache was written by the dev PR 36 stack, which adds those sources. This is not caused by this change, and it goes away when dev PR 36 merges.
+
+### Item 12: building variety (dev PR 34, ADR 0034; dev issue 31 item 2)
+- **Change:** facade colours are drawn from wider palettes (residential 14 colours, about half the weight on coloured entries; commercial 8) and jittered per building in HLS (lightness ±0.08, saturation ±0.06, hue ±10°), seeded by the feature ID. Facade textures come in variants per group (5 shared, 4 commercial with one punched-window variant, 3 industrial) with different window sizes (`window_h`). The companion records `facade_palette_colour`, `facade_colour` and `facade_variant`.
+- **Measured (top of the dev PR 33–dev PR 36 stack, same building style):**
+  - Christchurch, 22,209 buildings: variants 0–4 used 35/20/20/15/9%; 29 palette entries and 12,003 distinct facade colours.
+  - Auckland, 52,510 buildings: 35/20/20/15/10%; 29 palette entries and 18,453 distinct colours.
+  - Buildings layer: Kaiapoi 18 → 20 MB, Christchurch 95 → 106 MB, Auckland 254 → 278 MB (more facade textures per tile).
+- **Checks:** validator 0 errors and viewer suite 13 passed on all three top-of-stack products (see item 14); budgets pass.
+- **Screenshots, inspected** (top of the stack: `docs/evidence/m10/ground/*-main-roofs-top.jpg`, added in dev PR 36; fixed sun, dev PR 37): streets now mix white, cream, grey-blue, brick and dark houses instead of near-uniform grey; city blocks show brick, beige and pale facades. The change is clear at street and neighbourhood scale and subtle from far away.
 
 ## M9 results (2026-12-10)
 - **Product:** `2dc5db84fc596a27`, the same from two clean data dirs and from the main data dir. Report: `docs/POC-REPORT.md`; decisions: ADR 0019; QA: `docs/evidence/m9/qa-report.md`.

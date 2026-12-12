@@ -75,7 +75,7 @@ from three_dgeo_tiles.pipeline.runner import (
     Workspace,
     style_of,
 )
-from three_dgeo_tiles.style import Style, pick_colour
+from three_dgeo_tiles.style import Style, jitter_colour, pick_colour, pick_variant
 from three_dgeo_tiles.surfaces import hex_rgba
 from three_dgeo_tiles.terrain.mesh import MeshSampler
 from three_dgeo_tiles.terrain.stage import anchor_for, load_cell_mesh, mesh_npz_path
@@ -127,7 +127,14 @@ def appearance(
     b = style.section("building")
     rng = style.rng(feature_id)
     facade = pick_colour(rng, b["facade_palette"][group])
-    choices: dict[str, Any] = {"facade_group": group, "facade_colour": facade}
+    choices: dict[str, Any] = {"facade_group": group}
+    if b.get("facade_jitter"):  # issue #31: no two houses quite the same colour
+        choices["facade_palette_colour"] = facade
+        facade = jitter_colour(rng, facade, b["facade_jitter"])
+    choices["facade_colour"] = facade
+    variants = facade_variants(b.get("facade_texture"), group)
+    if len(variants) > 1:
+        choices["facade_variant"] = pick_variant(rng, variants)
     roof = tuple(int(v) for v in roof_rgba)
     if not roof_observed:
         fallback = pick_colour(rng, b["roof_fallback_palette"])
@@ -495,8 +502,12 @@ class Texturing:
     groups: Mapping[str, WallTexture] = field(default_factory=dict)
     roofs: Mapping[str, RoofTexture] = field(default_factory=dict)
 
-    def wall_for(self, group: str | None) -> tuple[str, WallTexture]:
-        """(primitive key, texture) of a building's walls."""
+    def wall_for(self, group: str | None, variant: int | None = None) -> tuple[str, WallTexture]:
+        """(primitive key, texture) of a building's walls: its group's variant (issue
+        #31), else its group's texture (ADR 0029), else the shared one."""
+        if group is not None and variant is not None and f"{group}-v{variant}" in self.groups:
+            key = f"{group}-v{variant}"
+            return f"walls-{key}", self.groups[key]
         if group is not None and group in self.groups:
             return f"walls-{group}", self.groups[group]
         return "walls", WallTexture(self.walls, self.bay_m, self.storey_m)
@@ -534,24 +545,56 @@ def facade_group_of(row: Mapping[str, Any]) -> str | None:
     return _style_choice(row, "facade_group")
 
 
+FACADE_GROUP_NAMES = ("residential", "commercial", "industrial", "other")
+
+
+def facade_variants(ft: Mapping[str, Any] | None, group: str) -> list[dict[str, Any]]:
+    """The facade texture variants of a group (issue #31): ``by_group.<g>.variants``,
+    else the shared ``variants``; each merged over the group's texture. One entry (the
+    group's texture) when there are none."""
+    if not ft:
+        return [{}]
+    base = {k: v for k, v in ft.items() if k not in ("by_group", "variants")}
+    over = dict((ft.get("by_group") or {}).get(group) or {})
+    variants = over.pop("variants", None) or ft.get("variants") or [{}]
+    spec = {**base, **over}
+    out = []
+    for k, v in enumerate(variants):
+        merged = {**spec, **{x: y for x, y in v.items() if x != "weight"}}
+        merged.setdefault("seed", 0)
+        merged["seed"] = int(merged["seed"]) + 101 * k  # a different render per variant
+        out.append({**merged, "weight": float(v.get("weight", 1.0))})
+    return out
+
+
 def wall_textures(
     ft: Mapping[str, Any], roughness: float
 ) -> tuple[WallTexture, dict[str, WallTexture]]:
-    """The shared facade texture and the per-group ones (``by_group``, ADR 0029)."""
+    """The shared facade texture, the per-group ones (``by_group``, ADR 0029) and the
+    per-group variants (``<group>-v<k>``, issue #31)."""
 
     def make(name: str, p: Mapping[str, Any]) -> WallTexture:
+        extra: dict[str, Any] = {}
+        if p.get("pattern", "punched") != "punched":
+            extra["pattern"] = str(p["pattern"])
+        if "window_h" in p:
+            extra["window_h"] = float(p["window_h"])
         tex = textures.facade(
-            int(p["seed"]), window=float(p["window"]), contrast=float(p["contrast"]),
-            **({"pattern": str(p["pattern"])} if p.get("pattern", "punched") != "punched" else {}),
-        )  # fmt: skip
+            int(p["seed"]), window=float(p["window"]), contrast=float(p["contrast"]), **extra
+        )
         mat = MaterialSpec(name, roughness=roughness, texture=TextureSpec(tex, repeat=True))
         return WallTexture(mat, float(p["bay_m"]), float(p["storey_m"]))
 
-    base = {k: v for k, v in ft.items() if k != "by_group"}
-    groups = {
-        g: make(f"buildings-walls-{g}", {**base, **over})
-        for g, over in sorted((ft.get("by_group") or {}).items())
-    }
+    base = {k: v for k, v in ft.items() if k not in ("by_group", "variants")}
+    groups: dict[str, WallTexture] = {}
+    for g, over in sorted((ft.get("by_group") or {}).items()):
+        spec = {k: v for k, v in over.items() if k != "variants"}
+        groups[g] = make(f"buildings-walls-{g}", {**base, **spec})
+    for g in FACADE_GROUP_NAMES:
+        variants = facade_variants(ft, g)
+        if len(variants) > 1:
+            for k, v in enumerate(variants):
+                groups[f"{g}-v{k}"] = make(f"buildings-walls-{g}-v{k}", v)
     return make("buildings-walls", base), groups
 
 
@@ -643,7 +686,10 @@ def _textured_tile_glb(
         local = mesh.xyz - np.array([*mesh.xyz[:, :2].min(axis=0), 0.0])
         q = local[mesh.tris]
         is_roof = mesh.kind == ROOF
-        wall_key, wall = tx.wall_for(facade_group_of(row))
+        variant = _style_choice(row, "facade_variant")
+        wall_key, wall = tx.wall_for(
+            facade_group_of(row), None if variant is None else int(variant)
+        )
         pattern = _style_choice(row, "roof_pattern")
         roof_tex = tx.roofs.get(pattern) if pattern else None
         roof_key = f"roofs-{pattern}" if roof_tex else "roofs"
@@ -730,8 +776,8 @@ class BuildingsStage:
     name = "buildings"
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
     # 2: style profile (§5.10); 3: procedural roofs (ADR 0031); 4: LOD1 drops LiDAR noise
-    # above the DSM (#38)
-    algorithm_version = "4"
+    # above the DSM (#38); 5: facade colour jitter and window variants (issue #31)
+    algorithm_version = "5"
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "buildings"

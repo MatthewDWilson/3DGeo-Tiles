@@ -103,6 +103,28 @@ def pick_colour(rng: np.random.Generator, palette: Sequence[Mapping[str, Any]]) 
     return str(palette[int(rng.choice(len(palette), p=w))]["colour"])
 
 
+def jitter_colour(rng: np.random.Generator, colour: str, spec: Mapping[str, Any]) -> str:
+    """``colour`` varied per building (issue #31): uniform offsets of up to
+    ``lightness`` and ``saturation`` (0-1, in HLS) and ``hue_deg`` degrees."""
+    import colorsys
+
+    c = colour.lstrip("#")
+    r, g, b = (int(c[i : i + 2], 16) / 255 for i in (0, 2, 4))
+    hue, light, sat = colorsys.rgb_to_hls(r, g, b)
+    dh, dl, ds = rng.uniform(-1.0, 1.0, 3)
+    hue = (hue + dh * float(spec.get("hue_deg", 0.0)) / 360.0) % 1.0
+    light = min(max(light + dl * float(spec.get("lightness", 0.0)), 0.0), 1.0)
+    sat = min(max(sat + ds * float(spec.get("saturation", 0.0)), 0.0), 1.0)
+    out = colorsys.hls_to_rgb(hue, light, sat)
+    return "#" + "".join(f"{round(v * 255):02x}" for v in out)
+
+
+def pick_variant(rng: np.random.Generator, variants: Sequence[Mapping[str, Any]]) -> int:
+    """Index of a weighted choice from ``[{weight, ...}]``."""
+    w = _normalise([float(v.get("weight", 1.0)) for v in variants], "variants")
+    return int(rng.choice(len(variants), p=w))
+
+
 def pick_weighted(rng: np.random.Generator, weights: Mapping[str, float]) -> str:
     keys = sorted(weights)
     w = _normalise([weights[k] for k in keys], "weights")

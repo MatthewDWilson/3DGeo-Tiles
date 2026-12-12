@@ -63,6 +63,7 @@ def facade(
     window: float = 0.38,
     contrast: float = 0.5,
     pattern: str = "punched",
+    window_h: float = 0.5,
 ) -> bytes:
     """One facade bay by one storey, repeated over walls in metres (u: bay, v: storey).
 
@@ -71,7 +72,8 @@ def facade(
 
     A near-white wall with faint render noise, and one window: a darker pane
     (brightness ``1 - contrast``, slightly cool) with a light frame and a sill, its
-    width ``window`` of the bay plus margins, from 0.30 to 0.80 of the storey. Rows are
+    width ``window`` of the bay plus margins, from 0.30 of the storey up by ``window_h``
+    (default 0.5, so to 0.80; issue #31 varies it per building). Rows are
     image top to bottom, so v = 0 (the floor of a storey) is the bottom row.
     """
     if pattern == "glazed":
@@ -87,10 +89,11 @@ def facade(
     u = np.arange(size)[None, :] / size
     half = (1 - window) / 2
     frame = 0.03
+    top = min(0.30 + window_h, 0.92)
     in_frame = (
-        (u >= half - frame) & (u <= 1 - half + frame) & (v >= 0.30 - frame) & (v <= 0.80 + frame)
+        (u >= half - frame) & (u <= 1 - half + frame) & (v >= 0.30 - frame) & (v <= top + frame)
     )
-    pane = (u >= half) & (u <= 1 - half) & (v >= 0.30) & (v <= 0.80)
+    pane = (u >= half) & (u <= 1 - half) & (v >= 0.30) & (v <= top)
     sill = (u >= half - 2 * frame) & (u <= 1 - half + 2 * frame) & (v >= 0.27) & (v < 0.30 - frame)
     glass = 1.0 - contrast * (0.85 + 0.15 * _field(rng, size, size / 16))
     rgb[in_frame] = 0.98

@@ -18,6 +18,7 @@ from three_dgeo_tiles.style import (
     pick_colour,
     pick_weighted,
 )
+from three_dgeo_tiles.surfaces import hex_rgba
 
 
 def _doc() -> dict[str, Any]:
@@ -36,7 +37,7 @@ def _write(tmp_path: Path, doc: dict[str, Any]) -> Path:
 
 def test_default_profile_is_valid_generic_and_global() -> None:
     s = load_style()
-    assert s.ref == "default@1.6.0"
+    assert s.ref == "default@1.7.0"
     assert s.doc["scope"] == "global" and s.doc["provisional"] is False
     assert len(s.sha256) == 64
 
@@ -102,7 +103,9 @@ def test_building_appearance_is_measured_first() -> None:
     facade, roof, choices = appearance(s, "bldg:x", "residential", (10, 20, 30, 255), True)
     assert roof == (10, 20, 30, 255) and "roof_fallback_colour" not in choices
     palette = {p["colour"] for p in s.section("building")["facade_palette"]["residential"]}
-    assert choices["facade_colour"] in palette and facade[3] == 255
+    # Issue #31: the palette colour is jittered per building; both are recorded.
+    assert choices["facade_palette_colour"] in palette and facade[3] == 255
+    assert hex_rgba(choices["facade_colour"]) == facade
     _, roof2, choices2 = appearance(s, "bldg:x", "residential", (10, 20, 30, 255), False)
     fallbacks = {p["colour"] for p in s.section("building")["roof_fallback_palette"]}
     assert choices2["roof_fallback_colour"] in fallbacks and roof2 != (10, 20, 30, 255)

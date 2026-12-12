@@ -1,6 +1,6 @@
 {
   "id": "canterbury",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "scope": [
     "NZ",
     "NZ-CAN"
@@ -11,98 +11,92 @@
   "building": {
     "facade_palette": {
       "residential": [
-        {
-          "colour": "#e4ded2",
-          "weight": 0.3
-        },
-        {
-          "colour": "#d8d2c4",
-          "weight": 0.25
-        },
-        {
-          "colour": "#c9c3b6",
-          "weight": 0.2
-        },
-        {
-          "colour": "#b9b2a6",
-          "weight": 0.15
-        },
-        {
-          "colour": "#a89f92",
-          "weight": 0.1
-        }
+        {"colour": "#ece8de", "weight": 0.12},
+        {"colour": "#e4ded2", "weight": 0.1},
+        {"colour": "#d8d2c4", "weight": 0.08},
+        {"colour": "#c9c3b6", "weight": 0.07},
+        {"colour": "#b9b2a6", "weight": 0.05},
+        {"colour": "#a89f92", "weight": 0.04},
+        {"colour": "#dcd3b4", "weight": 0.08},
+        {"colour": "#c8cfc6", "weight": 0.07},
+        {"colour": "#b9c4cb", "weight": 0.07},
+        {"colour": "#8f5e4b", "weight": 0.1},
+        {"colour": "#7e6a58", "weight": 0.07},
+        {"colour": "#62666a", "weight": 0.06},
+        {"colour": "#d9c2a8", "weight": 0.05},
+        {"colour": "#9fae94", "weight": 0.04}
       ],
       "commercial": [
-        {
-          "colour": "#cfcdc8",
-          "weight": 0.4
-        },
-        {
-          "colour": "#b8b6b1",
-          "weight": 0.35
-        },
-        {
-          "colour": "#a3a19c",
-          "weight": 0.25
-        }
+        {"colour": "#d8d6d1", "weight": 0.22},
+        {"colour": "#cfcdc8", "weight": 0.2},
+        {"colour": "#b8b6b1", "weight": 0.18},
+        {"colour": "#a3a19c", "weight": 0.12},
+        {"colour": "#c9bfae", "weight": 0.1},
+        {"colour": "#9a6b57", "weight": 0.08},
+        {"colour": "#7d8287", "weight": 0.06},
+        {"colour": "#e6e2d6", "weight": 0.04}
       ],
       "industrial": [
-        {
-          "colour": "#b4b8bb",
-          "weight": 0.5
-        },
-        {
-          "colour": "#9da2a6",
-          "weight": 0.3
-        },
-        {
-          "colour": "#c2bfb7",
-          "weight": 0.2
-        }
+        {"colour": "#b4b8bb", "weight": 0.5},
+        {"colour": "#9da2a6", "weight": 0.3},
+        {"colour": "#c2bfb7", "weight": 0.2}
       ],
       "other": [
-        {
-          "colour": "#ded6c6",
-          "weight": 0.35
-        },
-        {
-          "colour": "#cfc8ba",
-          "weight": 0.3
-        },
-        {
-          "colour": "#bdb7ab",
-          "weight": 0.2
-        },
-        {
-          "colour": "#aaa49a",
-          "weight": 0.15
-        }
+        {"colour": "#ded6c6", "weight": 0.35},
+        {"colour": "#cfc8ba", "weight": 0.3},
+        {"colour": "#bdb7ab", "weight": 0.2},
+        {"colour": "#aaa49a", "weight": 0.15}
       ]
     },
     "roof_fallback_palette": [
-      {
-        "colour": "#e8e9e9",
-        "weight": 0.31
-      },
-      {
-        "colour": "#9a9d9d",
-        "weight": 0.3
-      },
-      {
-        "colour": "#bfbfbf",
-        "weight": 0.19
-      },
-      {
-        "colour": "#777b7d",
-        "weight": 0.11
-      },
-      {
-        "colour": "#c2a498",
-        "weight": 0.08
-      }
+      {"colour": "#e8e9e9", "weight": 0.31},
+      {"colour": "#9a9d9d", "weight": 0.3},
+      {"colour": "#bfbfbf", "weight": 0.19},
+      {"colour": "#777b7d", "weight": 0.11},
+      {"colour": "#c2a498", "weight": 0.08}
     ],
+    "facade_jitter": {"lightness": 0.08, "saturation": 0.06, "hue_deg": 10},
     "roof_roughness": 0.8,
-    "facade_roughness": 0.9
+    "facade_roughness": 0.9,
+    "roof_texture": {
+      "seed": 0,
+      "tile_m": {"corrugated": 1.2, "tile": 1.2, "membrane": 4.0, "gravel": 2.0},
+      "flat": {"membrane": 0.7, "gravel": 0.3},
+      "pitched": {"corrugated": 0.65, "tile": 0.35},
+      "by_group": {
+        "commercial": {"flat": {"membrane": 0.6, "gravel": 0.4}, "pitched": {"corrugated": 0.9, "tile": 0.1}},
+        "industrial": {"flat": {"membrane": 0.5, "corrugated": 0.5}, "pitched": {"corrugated": 1.0}}
+      }
+    },
+    "facade_texture": {
+      "seed": 0, "bay_m": 3.0, "storey_m": 3.0, "window": 0.38, "contrast": 0.5,
+      "variants": [
+        {"weight": 0.35},
+        {"weight": 0.2, "window": 0.55, "window_h": 0.45, "bay_m": 3.6},
+        {"weight": 0.2, "window": 0.28, "window_h": 0.55, "bay_m": 2.6, "storey_m": 2.8},
+        {"weight": 0.15, "window": 0.42, "window_h": 0.35, "bay_m": 3.2, "contrast": 0.45},
+        {"weight": 0.1, "window": 0.6, "window_h": 0.55, "bay_m": 4.0, "contrast": 0.55}
+      ],
+      "by_group": {
+        "commercial": {
+          "pattern": "glazed", "bay_m": 3.6, "storey_m": 3.6, "window": 0.55, "contrast": 0.55,
+          "variants": [
+            {"weight": 0.4},
+            {"weight": 0.25, "window": 0.7, "bay_m": 3.0, "storey_m": 3.8},
+            {"weight": 0.2, "window": 0.42, "bay_m": 4.5, "storey_m": 3.4, "contrast": 0.5},
+            {"weight": 0.15, "pattern": "punched", "window": 0.45, "window_h": 0.5, "bay_m": 3.0, "storey_m": 3.5}
+          ]
+        },
+        "industrial": {
+          "pattern": "cladding", "bay_m": 6.0, "storey_m": 6.0, "window": 0.5, "contrast": 0.5,
+          "variants": [
+            {"weight": 0.5},
+            {"weight": 0.3, "window": 0.0, "bay_m": 5.0},
+            {"weight": 0.2, "window": 0.3, "bay_m": 7.5, "storey_m": 7.0, "contrast": 0.6}
+          ]
+        }
+      }
+    }
   },
   "road": {
     "surface_by_class": {

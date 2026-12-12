@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### M10.12: building variety (2026-12-12)
+- **Buildings (algorithm 4):** facade colours are jittered per building in HLS (`building.facade_jitter`), and facade textures come in weighted variants per group (`facade_texture.variants`, `by_group.<group>.variants`) with window sizes including the new `window_h`. Recorded as `style_choices.facade_palette_colour`, `facade_colour` and `facade_variant`.
+- **Style:** `default@1.7.0` (residential palette 14 colours, commercial 8; variants), `canterbury@0.2.0`.
+- ADR 0034.
+
 ### M10.11: procedural roofs; the ortho is colour evidence only (2026-12-12)
 - **Buildings (algorithm 3):** the per-tile roof atlas is removed. Roofs carry shared procedural tiling textures (`corrugated`, `tile`, `membrane`, `gravel`) with REPEAT wrap and metric UVs; the pattern comes from `building.roof_texture` by slope and group, seeded per building, and is recorded in `style_choices.roof_pattern`. A reddish pitched roof triples the tile weight.
 - **Colour evidence:** from 20 m height the ortho roof colour is used only when its luminance IQR is at most 0.12 (`style_choices.roof_colour_rejected` otherwise).

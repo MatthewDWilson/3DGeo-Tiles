@@ -133,3 +133,41 @@ def test_wall_textures_by_group() -> None:
     assert tx.wall_for("residential")[0] == "walls" and tx.wall_for(None)[1].bay_m == 3.0
     assert facade_group_of({"style_choices": '{"facade_group": "commercial"}'}) == "commercial"
     assert facade_group_of({}) is None
+
+
+def test_facade_variants_and_jitter() -> None:
+    from three_dgeo_tiles.buildings.stage import facade_variants, wall_textures
+    from three_dgeo_tiles.style import jitter_colour, pick_variant
+
+    ft = {"seed": 0, "bay_m": 3.0, "storey_m": 3.0, "window": 0.38, "contrast": 0.5,
+          "variants": [{"weight": 0.7}, {"weight": 0.3, "window": 0.6, "window_h": 0.4}],
+          "by_group": {"industrial": {"pattern": "cladding", "bay_m": 6.0}}}  # fmt: skip
+    res = facade_variants(ft, "residential")
+    assert [v["window"] for v in res] == [0.38, 0.6] and res[1]["window_h"] == 0.4
+    assert res[0]["seed"] != res[1]["seed"]
+    ind = facade_variants(ft, "industrial")  # the shared variants over the group's texture
+    assert all(v["pattern"] == "cladding" and v["bay_m"] == 6.0 for v in ind)
+    _, groups = wall_textures(ft, 0.9)
+    assert {"residential-v0", "residential-v1", "industrial", "industrial-v1"} <= set(groups)
+    assert (
+        groups["residential-v0"].material.texture.data
+        != groups["residential-v1"].material.texture.data
+    )  # type: ignore[union-attr]
+    # Window height changes the punched texture.
+    assert textures.facade(window_h=0.3) != textures.facade()
+    # Jitter: deterministic per seed, bounded, and different between buildings.
+    a = jitter_colour(np.random.default_rng(1), "#c8b090", {"lightness": 0.05, "hue_deg": 6})
+    assert a == jitter_colour(
+        np.random.default_rng(1), "#c8b090", {"lightness": 0.05, "hue_deg": 6}
+    )
+    many = {
+        jitter_colour(np.random.default_rng(i), "#c8b090", {"lightness": 0.05}) for i in range(20)
+    }
+    assert len(many) > 10
+    rgb = [int(a[i : i + 2], 16) for i in (1, 3, 5)]
+    assert all(abs(x - y) <= 0.05 * 255 + 30 for x, y in zip(rgb, (200, 176, 144), strict=True))
+    picks = [
+        pick_variant(np.random.default_rng(i), [{"weight": 0.9}, {"weight": 0.1}])
+        for i in range(300)
+    ]
+    assert 0.8 < picks.count(0) / 300 < 0.97

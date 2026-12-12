@@ -7,6 +7,26 @@
   "additionalProperties": false,
   "required": ["id", "version", "scope", "provisional", "description", "global_seed", "building", "road", "tree", "water"],
   "$defs": {
+    "facadeVariants": {
+      "description": "Facade texture variants (issue #31): each building draws one, seeded by its feature ID; each entry overrides its group's texture keys.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "weight": {"type": "number", "exclusiveMinimum": 0},
+          "seed": {"type": "integer", "minimum": 0},
+          "bay_m": {"type": "number", "exclusiveMinimum": 0},
+          "storey_m": {"type": "number", "exclusiveMinimum": 0},
+          "window": {"type": "number", "minimum": 0, "exclusiveMaximum": 0.9},
+          "window_h": {"$ref": "#/$defs/windowHeight"},
+          "contrast": {"$ref": "#/$defs/unit"},
+          "pattern": {"$ref": "#/$defs/facade_pattern"}
+        }
+      }
+    },
+    "windowHeight": {"description": "Punched windows: height as a share of the storey, from 0.30 up (default 0.5).", "type": "number", "exclusiveMinimum": 0, "maximum": 0.62},
     "roofPatternWeights": {
       "type": "object",
       "propertyNames": {"enum": ["corrugated", "tile", "membrane", "gravel"]},
@@ -67,6 +87,16 @@
         "roof_fallback_palette": {"$ref": "#/$defs/weightedColours"},
         "roof_roughness": {"$ref": "#/$defs/unit"},
         "facade_roughness": {"$ref": "#/$defs/unit"},
+        "facade_jitter": {
+          "description": "Per-building variation of the palette colour (issue #31), seeded by its feature ID: uniform offsets of up to these amounts in HLS.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lightness": {"type": "number", "minimum": 0, "maximum": 0.3},
+            "saturation": {"type": "number", "minimum": 0, "maximum": 0.3},
+            "hue_deg": {"type": "number", "minimum": 0, "maximum": 30}
+          }
+        },
         "roof_texture": {
           "description": "Optional procedural roof textures (ADR 0031): one tiling texture per pattern, multiplying the roof colour (measured from the ortho where reliable, else the fallback palette). The pattern is drawn per building, seeded by its feature ID: by slope (flat below 8 degrees, else pitched), with weights per facade group; a reddish pitched roof is tile where tile is allowed.",
           "type": "object",
@@ -114,6 +144,8 @@
             "window": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 0.9},
             "contrast": {"$ref": "#/$defs/unit"},
             "pattern": {"$ref": "#/$defs/facade_pattern"},
+            "window_h": {"$ref": "#/$defs/windowHeight"},
+            "variants": {"$ref": "#/$defs/facadeVariants"},
             "by_group": {
               "description": "Per facade group (residential, commercial, industrial, other; ADR 0029): a texture of its own, replacing the keys given. Groups not listed use the texture above.",
               "type": "object",
@@ -127,7 +159,9 @@
                   "storey_m": {"type": "number", "exclusiveMinimum": 0},
                   "window": {"type": "number", "minimum": 0, "exclusiveMaximum": 0.9},
                   "contrast": {"$ref": "#/$defs/unit"},
-                  "pattern": {"$ref": "#/$defs/facade_pattern"}
+                  "pattern": {"$ref": "#/$defs/facade_pattern"},
+                  "window_h": {"$ref": "#/$defs/windowHeight"},
+                  "variants": {"$ref": "#/$defs/facadeVariants"}
                 }
               }
             }
