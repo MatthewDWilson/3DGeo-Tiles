@@ -1,0 +1,14 @@
+# Region profile (ADR 0042): Luxembourg. Spikes in ADR 0042 (2026-12-13).
+id: lu
+country: LU
+horizontal_crs: EPSG:2169
+horizontal_name: LUREF / Luxembourg TM
+vertical_crs: EPSG:5774   # NG95, the height system of the ACT's LiDAR, DEM and 3D buildings
+vertical_name: NG95
+# No NG95 geoid grid is available to PROJ, so EGM2008 approximates it (ADR 0042, [verify]).
+geoid_grid: us_nga_egm08_25.tif
+geoid_sha256: 4191d471eefebf24091b56dbc604353cb3b8cf8cc70e448bb9ae56a272bef17a
+geoid_operation: compose
+separation_range: [46.0, 49.0]
+check_point: [77300.0, 75100.0]   # Luxembourg City, place Guillaume II
+grid: config/tiling/lu-luref-quadtree.yml

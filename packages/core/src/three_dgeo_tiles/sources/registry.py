@@ -22,6 +22,8 @@ from three_dgeo_tiles.sources.lock import LockEntry, SourceLock
 from three_dgeo_tiles.sources.overture import Overture
 from three_dgeo_tiles.sources.stac_api import StacApi
 from three_dgeo_tiles.sources.stac_static import StacStatic
+from three_dgeo_tiles.sources.tiles3d import Tiles3d
+from three_dgeo_tiles.sources.udata import Udata
 
 log = get_logger(__name__)
 
@@ -29,6 +31,8 @@ ADAPTERS: dict[str, Adapter] = {
     "http_bulk_tiles": HttpBulkTiles(),
     "stac_static": StacStatic(),
     "stac_api": StacApi(),
+    "udata": Udata(),
+    "tiles3d": Tiles3d(),
     "overture": Overture(),
     "local_file": LocalFile(),
 }
@@ -152,6 +156,8 @@ def coverage_markdown(result: ResolveResult) -> str:
             or e.version.get("collection_id")
             or e.version.get("collection")
             or e.version.get("version")
+            or e.version.get("dataset")
+            or e.version.get("tileset_version")
         )
         data = [a for a in e.assets if a.role == "data"]
         cov = "n/a" if e.coverage is None else f"{100 * e.coverage:.2f}%"

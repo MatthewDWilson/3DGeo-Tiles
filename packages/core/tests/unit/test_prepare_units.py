@@ -12,6 +12,7 @@ import rasterio
 import shapely
 from osgeo import gdal
 
+from three_dgeo_tiles import crs
 from three_dgeo_tiles.prepare.lidar import where_clause
 from three_dgeo_tiles.prepare.ortho import mosaic_ortho
 from three_dgeo_tiles.prepare.rasters import NODATA, aligned_bounds, nodata_share
@@ -163,3 +164,38 @@ def test_roofer_batch_timeout_grows_with_the_largest_footprint() -> None:
     assert batch_timeout([150.0] * 164) < 700
     assert batch_timeout([33738.0] + [150.0] * 163) > 2 * 574
     assert batch_timeout([]) == 300.0
+
+
+def test_window_boxes_cover_bounds_on_the_pixel_grid() -> None:
+    from three_dgeo_tiles.prepare.ortho import window_boxes
+
+    boxes = window_boxes((1000.0, 2000.0, 2100.0, 2600.0), 500.0, 0.16)
+    assert len(boxes) == 3 * 2
+    assert boxes[0] == pytest.approx((1000.0, 2100.0, 1500.0, 2600.0))
+    assert boxes[-1] == pytest.approx((2000.0, 2000.0, 2100.0, 2100.0))
+    area = sum((r - le) * (t - b) for le, b, r, t in boxes)
+    assert area == pytest.approx(1100.0 * 600.0)
+
+
+def test_jp2_ortho_is_warped_in_windows(tmp_path: Path) -> None:
+    """ADR 0042: a JPEG 2000 source goes through the windowed path, same output grid."""
+    if gdal.GetDriverByName("JP2OpenJPEG") is None:
+        pytest.skip("no JPEG 2000 driver")
+    n, res = 400, 0.1
+    mem = gdal.GetDriverByName("MEM").Create("", n, n, 3, gdal.GDT_Byte)
+    mem.SetGeoTransform((X0, res, 0, Y0, 0, -res))
+    mem.SetProjection(crs.horizontal_crs())
+    for b in range(3):
+        mem.GetRasterBand(b + 1).WriteArray(
+            (np.add.outer(np.arange(n), np.arange(n)) % 255).astype(np.uint8)
+        )
+    src = tmp_path / "src.jp2"
+    gdal.GetDriverByName("JP2OpenJPEG").CreateCopy(str(src), mem, options=["QUALITY=100"])
+    dest = tmp_path / "ortho.tif"
+    side = n * res
+    info = mosaic_ortho([str(src)], dest, (X0, Y0 - side, X0 + side, Y0), res=0.16, window_m=16.0)
+    assert info["windows_m"] == 16.0
+    assert (info["width"], info["height"]) == (250, 250)
+    assert not (tmp_path / "ortho.windows").exists()
+    with rasterio.open(dest) as ds:
+        assert ds.count == 3 and ds.profile["compress"].lower() == "jpeg"

@@ -302,6 +302,96 @@ sources:
       paths: ["${PROJ_GRID_DIR}/ch_swisstopo_chgeo2004_ETRS89_LN02.tif"]
       version: ch_swisstopo_chgeo2004_ETRS89_LN02
 
+  # Luxembourg: the ACT (Administration du cadastre et de la topographie) on
+  # data.public.lu (ADR 0042). All CC0 1.0 (read 2026-12-13); udata API, no keys.
+  - id: act.lidar2024
+    adapter: udata
+    role: lidar
+    title: "ACT LiDAR 2024, classified point cloud (500 m LAZ tiles in zips of up to 3 x 3)"
+    crs: EPSG:2169
+    vertical_crs: EPSG:5774   # NG95; not in the LAS header (spike): assigned in prepare
+    licence: CC0-1.0
+    attribution: "LiDAR 2024 © Administration du cadastre et de la topographie (ACT), Luxembourg, CC0"
+    params:
+      dataset: lidar-2024-releve-3d-du-territoire-luxembourgeois
+      index_regex: '^lidar2024-ta\.gpkg$'
+      link_field: DownloadLink
+      member_field: Fichier
+      member_suffix: .laz
+      download: true
+      assign_crs: true
+      min_coverage: 0.99
+
+  - id: act.dtm2024
+    adapter: udata
+    role: dem
+    title: "ACT LiDAR 2024 digital terrain model (MNT), 0.5 m, national COG"
+    crs: EPSG:2169
+    vertical_crs: EPSG:5774
+    licence: CC0-1.0
+    attribution: "MNT LiDAR 2024 © Administration du cadastre et de la topographie (ACT), Luxembourg, CC0"
+    params:
+      dataset: lidar-2024-releve-3d-du-territoire-luxembourgeois
+      resource_regex: '^mnt-cog-lidar2024\.tif$'
+      download: false   # 40 GB national COG, window-read in prepare
+      min_coverage: 0.99
+
+  - id: act.dsm2024
+    adapter: udata
+    role: dsm
+    title: "ACT LiDAR 2024 digital surface model (MNS), 0.5 m, national COG"
+    crs: EPSG:2169
+    vertical_crs: EPSG:5774
+    licence: CC0-1.0
+    attribution: "MNS LiDAR 2024 © Administration du cadastre et de la topographie (ACT), Luxembourg, CC0"
+    required: false   # QA and evidence
+    params:
+      dataset: lidar-2024-releve-3d-du-territoire-luxembourgeois
+      resource_regex: '^mns-cog-lidar2024\.tif$'
+      download: false
+      min_coverage: 0.99
+
+  - id: act.ortho2025_luxembourg
+    adapter: udata
+    role: imagery
+    title: "ACT official orthophoto, summer 2025 (10 May 2025), 10 cm RGB, commune of Luxembourg"
+    crs: EPSG:2169
+    licence: CC0-1.0
+    attribution: "Orthophoto 2025 © Administration du cadastre et de la topographie (ACT), Luxembourg, CC0"
+    params:
+      dataset: orthophoto-officielle-du-grand-duche-de-luxembourg-edition-ete-2025
+      resource_regex: '^orthophoto-2025-ete-10cm-rgb-luxembourg\.jp2$'
+      download: true   # JPEG 2000: window reads over HTTP are far too slow (spike)
+      min_coverage: 0.99
+
+  - id: act.bati3d_2023
+    adapter: tiles3d
+    role: buildings_3d
+    title: "ACT BD-L-BATI3D 2023: official LoD2.2 buildings, textured, as 3D Tiles (geoportail.lu)"
+    crs: EPSG:4979
+    vertical_crs: EPSG:5774   # the content's heights are NG95, not ellipsoidal (spike)
+    licence: CC0-1.0
+    attribution: "Bâtiments 3D 2023 (BD-L-BATI3D) © Administration du cadastre et de la topographie (ACT), Luxembourg, CC0"
+    params:
+      # The national 3D viewer's buildings layer (map.geoportail.lu themes, layer
+      # ACT2023_v2_buildings; metadata 9fc6ea3d-81ab-4ac7-b2bc-5429d18b657b, CC0).
+      tileset_url: https://acts3.geoportail.lu/3d-data/3d-tiles/ACT2023_v2_buildings/tileset.json
+      height_reference: orthometric
+      id_property: Building_id
+      priority: 1   # official 3D buildings first; OSM/Overture buildings they lack follow
+      min_coverage: 0.99
+
+  - id: proj.egm2008
+    adapter: local_file
+    role: geoid
+    title: "EGM2008 geoid (PROJ-data us_nga_egm08_25.tif), approximating NG95 (ADR 0042)"
+    licence: "Public domain (US NGA)"
+    attribution: "EGM2008 © US National Geospatial-Intelligence Agency, via PROJ-data"
+    params:
+      # provisioned by `3dgeo-tiles fetch-geoid --region lu`
+      paths: ["${PROJ_GRID_DIR}/us_nga_egm08_25.tif"]
+      version: us_nga_egm08_25
+
   - id: overture.buildings
     adapter: overture
     role: buildings

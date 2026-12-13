@@ -39,9 +39,13 @@ class LockedAsset(BaseModel):
     sha256: str | None = None
     size: int | None = None
     #: Where the expected checksum came from.
-    checksum_source: Literal["download", "stac_file_checksum", "local_file", "none"] = "none"
+    checksum_source: Literal[
+        "download", "stac_file_checksum", "publisher", "local_file", "none"
+    ] = "none"
     #: STAC ``file:checksum`` (multihash) when the source publishes one.
     stac_file_checksum: str | None = None
+    #: The publisher's own checksum, ``<sha1|md5|sha256>:<hex>`` (udata, ADR 0042).
+    publisher_checksum: str | None = None
     role: Literal["data", "index", "metadata"] = "data"
 
     @field_validator("url")

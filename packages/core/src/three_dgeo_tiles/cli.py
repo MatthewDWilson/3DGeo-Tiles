@@ -232,6 +232,7 @@ def build(
         workers=workers,
         style_path=style,
         aoi_id=prof.aoi_id if prof is not None else None,
+        overrides=prof.pipeline if prof is not None else None,
     )
     if prof is not None and prof.id != ctx.lock.profile:
         raise typer.BadParameter(

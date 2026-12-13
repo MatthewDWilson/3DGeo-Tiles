@@ -22,7 +22,12 @@ from three_dgeo_tiles.pipeline.runner import (
     atomic_output,
 )
 from three_dgeo_tiles.prepare.gdalenv import data_sources
-from three_dgeo_tiles.prepare.lidar import assigned_srs, laz_name, reclassify_tile
+from three_dgeo_tiles.prepare.lidar import (
+    assigned_srs,
+    laz_name,
+    lidar_inputs,
+    reclassify_tile,
+)
 from three_dgeo_tiles.prepare.ortho import mosaic_ortho
 from three_dgeo_tiles.prepare.rasters import aligned_bounds, nodata_share, warp_elevation
 
@@ -43,7 +48,7 @@ def _sum_hist(results: Sequence[Mapping[str, Any]], key: str) -> dict[str, int]:
 class PrepareStage:
     name = "prepare"
     # 2: LiDAR in PDAL streaming mode (same points, in source order; ADR 0028)
-    algorithm_version = "2"
+    algorithm_version = "3"
     upstream: tuple[str, ...] = ()
     lock_roles: tuple[str, ...] = ("dem", "dsm", "imagery", "lidar", "buildings")
     config_key = "prepare"
@@ -98,6 +103,8 @@ class PrepareStage:
                         res=oc["res_m"],
                         resampling=oc["resampling"],
                         quality=oc["jpeg_quality"],
+                        window_m=oc.get("window_m", 500.0),
+                        window_workers=oc.get("window_workers", 2),
                     )
                 return {"file": "ortho.tif", "bounds": list(ortho_bounds), **info}
 
@@ -131,12 +138,13 @@ class PrepareStage:
         assert lidar is not None
         (ws.path / "lidar").mkdir(exist_ok=True)
         jobs: dict[str, dict[str, Any]] = {}
-        for src in data_sources(lidar, ctx.cache_root):
+        for src, member in lidar_inputs(lidar, data_sources(lidar, ctx.cache_root)):
             if src.startswith("/vsicurl/"):
                 raise StageError(f"LiDAR tile not in the cache (run acquire): {src}")
-            tile = laz_name(Path(src).name)
+            tile = laz_name(Path(member or src).name)
             jobs[f"lidar/{tile}"] = {
                 "src": src,
+                "member": member,
                 "dest": str(ws.path / "lidar" / tile),
                 # Tiles without a CRS in the header (swisstopo LAS 1.2, ADR 0040) get the
                 # source's; NZ tiles carry theirs and are read as before.

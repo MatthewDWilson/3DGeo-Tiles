@@ -42,6 +42,7 @@ from three_dgeo_tiles.buildings import colour
 from three_dgeo_tiles.buildings import roofs as roofs_mod
 from three_dgeo_tiles.buildings.cityjson import (
     ROOF,
+    WALL,
     CityJSONError,
     Feature,
     TriMesh,
@@ -49,6 +50,15 @@ from three_dgeo_tiles.buildings.cityjson import (
     read_cityjsonseq,
 )
 from three_dgeo_tiles.buildings.lod1 import Heights, extrude, lod1_heights, raster_cells
+from three_dgeo_tiles.buildings.official import (
+    OfficialBuilding,
+    covered_share,
+    load_entry,
+    pack_atlas,
+    roof_top_at,
+    texture_colour,
+    to_trimesh,
+)
 from three_dgeo_tiles.buildings.roofer import (
     ROOFER_VERSION,
     laz_bounds,
@@ -223,7 +233,7 @@ def validate_lod22(mesh: TriMesh, ground: float) -> str | None:
 # ---------------------------------------------------------------- batch worker
 
 
-UNOBSERVED_MODES = ("drop", "flag")
+UNOBSERVED_MODES = ("drop", "flag", "procedural")
 #: buildings.street_conflict.mode (ADR 0035).
 STREET_CONFLICT_MODES = ("drop", "keep")
 
@@ -239,6 +249,34 @@ def is_unobserved(rec: Mapping[str, Any], max_height_m: float) -> bool:
     return bool(
         rec["lod"] == "LoD1" and rec["lod1_source"] == "dsm" and rec["lod1_height_m"] < max_height_m
     )
+
+
+def unobserved_reason(rec: Mapping[str, Any], unobs: Mapping[str, Any]) -> str | None:
+    """Why the LiDAR and DSM do not confirm a footprint, or None (ADR 0016 item 14,
+    ADR 0042): ``no_building`` (nothing there at capture time) or ``dsm_conflict``
+    (a roofer roof the DSM disagrees with by more than ``dsm_conflict_m``, median:
+    under tree canopy, under a bridge, or a building site)."""
+    if is_unobserved(rec, float(unobs["max_height_m"])):
+        return "no_building"
+    limit = unobs.get("dsm_conflict_m")
+    med = rec.get("roof_dsm_median_abs_m")
+    if limit is not None and rec["lod"] == "LoD2.2" and med is not None and med > float(limit):
+        return "dsm_conflict"
+    return None
+
+
+def procedural_height(
+    fp: BaseGeometry, observed: list[tuple[float, float, float]], radius_m: float
+) -> tuple[float, int]:
+    """Median height of the observed buildings within ``radius_m`` of ``fp`` (all of
+    them when none is that close), and how many were used."""
+    c = fp.centroid
+    pts = np.asarray(observed, dtype=np.float64).reshape(-1, 3)
+    if not len(pts):
+        return 6.0, 0
+    near = np.hypot(pts[:, 0] - c.x, pts[:, 1] - c.y) <= radius_m
+    use = pts[near] if near.any() else pts
+    return float(np.median(use[:, 2])), len(use)
 
 
 def _pack(meshes: list[tuple[TriMesh, tuple[int, int, int, int]]]) -> dict[str, Any]:
@@ -322,10 +360,11 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
     ortho = rasterio.open(job["ortho"]) if job["ortho"] else None
     terrain_at = TerrainAt(job["terrain_meshes"], job["l3_size"])
 
-    records = []
+    records: list[dict[str, Any]] = []
     l3_meshes: list[tuple[TriMesh, tuple[int, int, int, int]]] = []
     l1_meshes: list[tuple[TriMesh, tuple[int, int, int, int]]] = []
     roof_dsm_diffs: list[float] = []
+    roof_dsm_idx: list[int] = []  # the record each diff belongs to
     for b in job["buildings"]:
         fid = b["feature_id"]
         fp = polys[fid]
@@ -405,6 +444,7 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
                     if ok.any():
                         d = np.abs(rz[ok] - cells[ok, 2])
                         roof_dsm_diffs.extend(d.tolist())
+                        roof_dsm_idx.extend([len(records)] * len(d))
                         dsm_med = float(np.median(d))
         if layover:
             choices["roof_colour_rejected"] = f"tall building, luminance spread {spread:.3f}"
@@ -457,6 +497,8 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
     np.savez_compressed(batch_dir / "l1.npz", **_pack(l1_meshes))
     diffs = np.asarray(roof_dsm_diffs)
     (batch_dir / "roof_dsm_abs.npy").write_bytes(diffs.astype(np.float32).tobytes())
+    idx = np.asarray(roof_dsm_idx, dtype=np.int32)
+    (batch_dir / "roof_dsm_idx.npy").write_bytes(idx.tobytes())
     return {"roofer": roofer_out, "records": records}
 
 
@@ -718,6 +760,8 @@ def _tile_glb(
         return _textured_tile_glb(path, items, anchor, transformer, texturing, encoding, door)
     pos, nrm, col, fids = [], [], [], []
     for i, (row, mesh, roof) in enumerate(items):
+        if row.get("_official"):
+            continue
         enu = nztm_to_enu(mesh.xyz, anchor, transformer)
         p = enu[mesh.tris]  # (k, 3, 3)
         n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
@@ -738,19 +782,25 @@ def _tile_glb(
             nrm.append(dp[1])
             col.append(dp[2])
             fids.append(np.full(6, i, dtype=np.int64))
-    enu_all = np.concatenate(pos)
-    spec = PrimitiveSpec(
-        positions=enu_to_gltf(enu_all),
-        normals=enu_to_gltf(np.concatenate(nrm)),
-        indices=np.arange(len(enu_all), dtype=np.int64).reshape(-1, 3),
-        feature_ids=np.concatenate(fids),
-        colors=np.concatenate(col),
-        material=material,
-        label="buildings",
-    )
+    specs, boxes = _official_specs(items, anchor, transformer, material.roughness)
+    if pos:
+        enu_all = np.concatenate(pos)
+        boxes.append(Box.from_points(enu_all))
+        specs.insert(
+            0,
+            PrimitiveSpec(
+                positions=enu_to_gltf(enu_all),
+                normals=enu_to_gltf(np.concatenate(nrm)),
+                indices=np.arange(len(enu_all), dtype=np.int64).reshape(-1, 3),
+                feature_ids=np.concatenate(fids),
+                colors=np.concatenate(col),
+                material=material,
+                label="buildings",
+            ),
+        )
     rows = [_property_row(r) for r, _, _ in items]
-    size = write_glb(path, [spec], build_property_table(rows), encoding=encoding)
-    return Box.from_points(enu_all), size
+    size = write_glb(path, specs, build_property_table(rows), encoding=encoding)
+    return Box.union(boxes), size
 
 
 def _textured_tile_glb(
@@ -771,6 +821,8 @@ def _textured_tile_glb(
         k: {"pos": [], "nrm": [], "col": [], "fid": [], "uv": []} for k in keys
     }
     for i, (row, mesh, roof) in enumerate(items):
+        if row.get("_official"):
+            continue
         enu = nztm_to_enu(mesh.xyz, anchor, transformer)
         p = enu[mesh.tris]
         n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
@@ -839,9 +891,197 @@ def _textured_tile_glb(
                 name=f"buildings-{name}",
             )
         )
+    off_specs, off_boxes = _official_specs(items, anchor, transformer, tx.walls.roughness)
+    specs += off_specs
+    boxes += off_boxes
     rows = [_property_row(r) for r, _, _ in items]
     size = write_glb(path, specs, build_property_table(rows), encoding=encoding)
     return Box.union(boxes), size
+
+
+# ------------------------------------------------------- official 3D buildings (ADR 0042)
+
+
+def official_in_aoi(
+    ctx: BuildContext, aoi: BaseGeometry, transformer: Any
+) -> tuple[dict[str, tuple[bytes, str]], list[tuple[Any, OfficialBuilding, BaseGeometry]]]:
+    """Buildings of every ``buildings_3d`` source near the AOI, by priority.
+
+    A building of a later source mostly under an earlier source's buildings is left
+    out (the human on #48: several building sources, the first given wins).
+    """
+    entries = sorted(
+        (e for e in ctx.lock.entries if e.role == "buildings_3d"),
+        key=lambda e: (int(e.query.get("priority", 1)), e.source_id),
+    )
+    near = aoi.buffer(float(ctx.lock.halo_m))
+    images: dict[str, tuple[bytes, str]] = {}
+    out: list[tuple[Any, OfficialBuilding, BaseGeometry]] = []
+    for entry in entries:
+        files = [
+            (a.id, ctx.asset_file(entry, i)) for i, a in enumerate(entry.assets) if a.role == "data"
+        ]
+        imgs, found = load_entry(entry, files, transformer)
+        earlier = [fp for _, _, fp in out]
+        mine = []
+        for bid in sorted(found):
+            fp = found[bid].footprint()
+            if fp.is_empty or not fp.intersects(near):
+                continue
+            mine.append((entry, found[bid], fp))
+        if earlier:
+            share = covered_share([fp for _, _, fp in mine], earlier)
+            mine = [m for m, v in zip(mine, share, strict=True) if v < 0.5]
+        out.extend(mine)
+        images.update(imgs)
+    return images, out
+
+
+def official_record(
+    entry: Any,
+    b: OfficialBuilding,
+    fp: BaseGeometry,
+    images: Mapping[str, tuple[bytes, str]],
+    cell: Cell,
+    terrain: TerrainAt,
+    style: Any,
+    dsm: Any = None,
+) -> tuple[dict[str, Any], TriMesh, TriMesh, tuple[int, ...]]:
+    """Companion row, L3 mesh, LoD1.2 block and roof colour of an official building.
+
+    With ``dsm``, the row's ``_dsm_d`` holds |roof − DSM| for the DSM cells inside the
+    footprint shrunk by 0.5 m, as for the roofer buildings (§6.6)."""
+    mesh = to_trimesh(b)
+    z = mesh.xyz[:, 2]
+    base, top = float(z.min()), float(z.max())
+    terr = terrain(outline_samples(fp))
+    gap = base - terr
+    gap_max = float(np.nanmax(gap)) if np.isfinite(gap).any() else None
+    ground = float(np.nanmin(terr)) if np.isfinite(terr).any() else base
+    roof = texture_colour(b, images, ROOF) or tuple(colour.FACADE_RGBA)
+    wall = texture_colour(b, images, WALL) or tuple(colour.FACADE_RGBA)
+    med = b.properties.get("ZMed")
+    block_top = float(med) if med not in (None, "") else top
+    provider = entry.source_id.split(".", 1)[0]
+    fid = f"bldg:{provider}:{b.building_id}"
+    textured = [p for p in b.parts if p.image is not None]
+    dsm_d = None
+    inner = fp.buffer(-0.5)
+    if dsm is not None and not inner.is_empty:
+        cells = raster_cells(dsm, inner)
+        if len(cells):
+            rz = roof_top_at(mesh.xyz, mesh.tris, cells[:, 0], cells[:, 1])
+            ok = np.isfinite(rz)
+            dsm_d = np.abs(rz[ok] - cells[ok, 2]) if ok.any() else None
+    row: dict[str, Any] = {
+        "feature_id": fid,
+        "feature_type": "building",
+        "name": None,
+        "class": None,
+        "source_provider": provider,
+        "source_record_id": b.building_id,
+        "source_release": str(entry.version.get("tileset_version")),
+        "source_properties": json.dumps(b.properties, sort_keys=True, default=str),
+        "licence_refs": json.dumps([entry.licence]),
+        "synthetic_appearance": 0 if textured else 1,
+        "area_m2": float(fp.area),
+        "geometry": fp,
+        "l3": cell,
+        "lod": "LoD2.2",
+        "reconstruction_method": f"official 3D buildings ({entry.source_id})",
+        "height_source": "official",
+        "height_confidence": 1.0,
+        "fallback_reason": None,
+        "ground_elev_m": round(ground, 3),
+        "base_elev_m": round(base, 3),
+        "roof_elev_max_m": round(top, 3),
+        "roof_elev_at_point_m": None,
+        "height_m": round(top - base, 3),
+        "roof_rgba": list(roof),
+        "facade_rgba": list(wall),
+        "roof_colour_observed": bool(textured),
+        "style_profile": style.ref,
+        "style_seed": str(style.seed(fid)),
+        "style_choices": "{}",
+        "roof_dsm_median_abs_m": None if dsm_d is None else round(float(np.median(dsm_d)), 4),
+        "base_gap_max_m": None if gap_max is None else round(gap_max, 4),
+        "_dsm_d": dsm_d,
+        "roofer": {},
+        "_official": [(p, images.get(p.image) if p.image else None) for p in b.parts],
+    }
+    block = extrude(fp, base, max(block_top, base + 1.0))
+    return row, mesh, block, tuple(roof)
+
+
+def _official_specs(
+    items: list[tuple[dict[str, Any], TriMesh, tuple[int, ...]]],
+    anchor: Anchor,
+    transformer: Any,
+    roughness: float,
+) -> tuple[list[PrimitiveSpec], list[Box]]:
+    """Official buildings' triangles: one primitive per source image, one untextured."""
+    groups: dict[str, dict[str, Any]] = {}
+    for i, (row, _mesh, _roof) in enumerate(items):
+        for part, image in row.get("_official") or []:
+            key = part.image if image is not None and part.uv is not None else ""
+            g = groups.setdefault(
+                key, {"pos": [], "nrm": [], "uv": [], "fid": [], "col": [], "img": image}
+            )
+            enu = nztm_to_enu(part.xyz, anchor, transformer)
+            p = enu[part.tris]
+            n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+            length = np.linalg.norm(n, axis=1, keepdims=True)
+            n = np.where(length > 0, n / np.where(length > 0, length, 1), [0.0, 0.0, 1.0])
+            k = 3 * len(part.tris)
+            g["pos"].append(p.reshape(-1, 3))
+            g["nrm"].append(np.repeat(n, 3, axis=0))
+            g["fid"].append(np.full(k, i, dtype=np.int64))
+            if key:
+                g["uv"].append(part.uv[part.tris].reshape(-1, 2))
+                g["col"].append(np.full((k, 4), 255, dtype=np.uint8))
+            else:
+                rgba = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA, dtype=np.uint8)
+                g["col"].append(np.tile(rgba, (k, 1)))
+    # All textured parts share one atlas per tile (the used windows of the source
+    # atlases), so a tile carries one image and one textured primitive (ADR 0042).
+    textured = sorted(k for k in groups if k)
+    if textured:
+        atlas, mapped, _ = pack_atlas([(groups[k]["img"][0], groups[k]["uv"]) for k in textured])
+        merged: dict[str, Any] = {"pos": [], "nrm": [], "uv": [], "fid": [], "col": []}
+        for src_key, uvs in zip(textured, mapped, strict=True):
+            g = groups.pop(src_key)
+            for f in ("pos", "nrm", "fid", "col"):
+                merged[f] += g[f]
+            merged["uv"] += uvs
+        groups["atlas"] = {**merged, "img": (atlas, "image/jpeg")}
+    specs, boxes = [], []
+    for key in sorted(groups):
+        g = groups[key]
+        if key:
+            data, mime = g["img"]
+            mat = MaterialSpec(
+                "buildings-official-atlas",
+                roughness=roughness,
+                texture=TextureSpec(data, mime, repeat=False),
+            )
+        else:
+            mat = MaterialSpec("buildings-official", roughness=roughness)
+        enu_all = np.concatenate(g["pos"])
+        boxes.append(Box.from_points(enu_all))
+        specs.append(
+            PrimitiveSpec(
+                positions=enu_to_gltf(enu_all),
+                normals=enu_to_gltf(np.concatenate(g["nrm"])),
+                indices=np.arange(len(enu_all), dtype=np.int64).reshape(-1, 3),
+                feature_ids=np.concatenate(g["fid"]),
+                colors=np.concatenate(g["col"]),
+                texcoords=np.concatenate(g["uv"]) if key else None,
+                material=mat,
+                label="buildings",
+                name="buildings-official-atlas" if key else "buildings-official",
+            )
+        )
+    return specs, boxes
 
 
 PROPERTY_KEYS = (
@@ -880,10 +1120,11 @@ class BuildingsStage:
     # above the DSM (#38); 5: facade colour jitter and window variants (issue #31);
     # 6: public streets win over footprints mostly on them (ADR 0035); 7: roof tone
     # (issue #31); 8: doors (issue #31); 9: doors on the mesh outline, not the
-    # footprint; 10: door base at the terrain in front of it (review on #31)
-    algorithm_version = "10"
+    # footprint; 10: door base at the terrain in front of it (review on #31); 11: official
+    # 3D buildings first, Overture footprints under them dropped (ADR 0042)
+    algorithm_version = "15"
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
-    lock_roles: tuple[str, ...] = ()
+    lock_roles: tuple[str, ...] = ("buildings_3d",)
     config_key = "buildings"
     consumes_style = True
 
@@ -894,9 +1135,10 @@ class BuildingsStage:
         style = style_of(ctx)
         if cfg.get("roofer_version") != ROOFER_VERSION:
             raise StageError(f"config buildings.roofer_version must be {ROOFER_VERSION}")
-        unobs = cfg["unobserved"]
-        if unobs["mode"] not in UNOBSERVED_MODES:
-            raise StageError(f"buildings.unobserved.mode must be one of {UNOBSERVED_MODES}")
+        unobs = {"conflict_mode": "flag", **cfg["unobserved"]}
+        for key in ("mode", "conflict_mode"):
+            if unobs[key] not in UNOBSERVED_MODES:
+                raise StageError(f"buildings.unobserved.{key} must be one of {UNOBSERVED_MODES}")
         conflict = dict(cfg.get("street_conflict") or {"mode": "keep", "min_share": 1.0})
         if conflict["mode"] not in STREET_CONFLICT_MODES:
             raise StageError(
@@ -936,6 +1178,23 @@ class BuildingsStage:
         shares = dict(
             zip(gdf["feature_id"], street_share(gdf.geometry.values, streets), strict=True)
         )
+        # Official 3D buildings first (ADR 0042; the human on #48): written as the
+        # publisher made them; Overture footprints mostly under one are dropped.
+        off_cfg = dict(cfg.get("official") or {"replace_min_share": 0.5})
+        transformer = vertical_transformer()
+        off_images, official = official_in_aoi(ctx, aoi, transformer)
+        replace_share = dict(
+            zip(
+                gdf["feature_id"],
+                covered_share(gdf.geometry.values, [fp for _, _, fp in official]),
+                strict=True,
+            )
+        )
+        replaced = sorted(
+            f for f, v in replace_share.items() if v >= float(off_cfg["replace_min_share"])
+        )
+        replaced_set = set(replaced)
+        official = [o for o in official if aoi.contains(o[2].representative_point())]
         on_street: list[str] = []
         owned: dict[Cell, list[dict[str, Any]]] = {}
         base_rows: dict[str, dict[str, Any]] = {}
@@ -944,6 +1203,8 @@ class BuildingsStage:
                 continue
             rp = row.geometry.representative_point()
             if not aoi.contains(rp):
+                continue
+            if row["feature_id"] in replaced_set:
                 continue
             if shares[row["feature_id"]] >= float(conflict["min_share"]):
                 on_street.append(row["feature_id"])
@@ -980,7 +1241,7 @@ class BuildingsStage:
                 "geometry": row.geometry,
                 "l3": cell,
             }
-        if not owned:
+        if not owned and not official:
             raise StageError("no buildings owned inside the AOI")
 
         lidar = prep.outputs["lidar"]
@@ -1017,15 +1278,17 @@ class BuildingsStage:
         # One roofer thread per batch, batches in parallel. roofer 1.0.0 is not
         # bit-reproducible even single-threaded: roofs differ by <= 1 mm between
         # identical runs (ADR 0016), so building GLBs are compared within tolerance.
-        results = ws.parallel_steps(jobs, process_batch, ctx.workers)
+        results = ws.parallel_steps(jobs, process_batch, ctx.workers) if jobs else {}
 
         # Gather records and meshes per tile.
         anchor = anchor_for(ctx)
-        transformer = vertical_transformer()
         by_l3: dict[Cell, list[tuple[dict[str, Any], TriMesh, tuple[int, ...]]]] = {}
         by_l1: dict[Cell, list[tuple[dict[str, Any], TriMesh, tuple[int, ...]]]] = {}
         records: list[dict[str, Any]] = []
         unobserved: list[str] = []
+        unobserved_why: dict[str, str] = {}
+        # (row, roof colour) of unobserved footprints to rebuild from their neighbours
+        pending_procedural: list[tuple[dict[str, Any], tuple[int, ...]]] = []
         roofer_seconds = 0.0
         diffs: list[FloatArray] = []
         for step in sorted(results):
@@ -1034,18 +1297,30 @@ class BuildingsStage:
             roofer_seconds += res["roofer"]["seconds"]
             l3 = dict(np.load(bdir / "l3.npz"))
             l1 = dict(np.load(bdir / "l1.npz"))
-            diffs.append(np.frombuffer((bdir / "roof_dsm_abs.npy").read_bytes(), dtype=np.float32))
+            d_all = np.frombuffer((bdir / "roof_dsm_abs.npy").read_bytes(), dtype=np.float32)
+            d_idx = np.frombuffer((bdir / "roof_dsm_idx.npy").read_bytes(), dtype=np.int32)
+            left_out: set[int] = set()
             for i, rec in enumerate(res["records"]):
                 row = {**base_rows[rec["feature_id"]], **rec}
-                if is_unobserved(row, unobs["max_height_m"]):
+                reason = unobserved_reason(row, unobs)
+                mode = None
+                if reason is not None:
+                    left_out.add(i)
+                    mode = unobs["mode"] if reason == "no_building" else unobs["conflict_mode"]
                     unobserved.append(row["feature_id"])
-                    if unobs["mode"] == "drop":
+                    unobserved_why[row["feature_id"]] = reason
+                    if mode == "drop":
                         continue
                     row["height_source"] = "not_observed"
-                    row["reconstruction_method"] = "not_observed: " + row["reconstruction_method"]
+                    row["reconstruction_method"] = (
+                        f"not_observed ({reason}): " + row["reconstruction_method"]
+                    )
                 l3cell: Cell = row["l3"]
                 m3, roof = _unpack(l3, i)
                 m1, _ = _unpack(l1, i)
+                if mode == "procedural":
+                    pending_procedural.append((row, roof))
+                    continue
                 if door_spec:  # on the walls drawn, not the footprint (review on #31)
                     edge = door_edge(
                         mesh_outline(m3), pieces, street_tree, float(door_spec["street_reach_m"])
@@ -1056,6 +1331,54 @@ class BuildingsStage:
                 by_l3.setdefault(l3cell, []).append((row, m3, roof))
                 block_row = {**row, "lod": "LoD1.2" if rec["lod"] != "LoD1" else "LoD1"}
                 by_l1.setdefault(l3cell.ancestor(1), []).append((block_row, m1, roof))
+                records.append(row)
+            # The §6.6 roof check covers the roofs we keep as reconstructed.
+            keep = ~np.isin(d_idx, np.fromiter(left_out, dtype=np.int32))
+            diffs.append(d_all[keep].astype(np.float64))
+        dsm_path = prep.outputs.get("dsm")
+        off_dsm = rasterio.open(prep.dir / dsm_path["file"]) if official and dsm_path else None
+        off_diffs: list[FloatArray] = []
+        for entry, b, fp in official:
+            row, m3, m1, roof = official_record(
+                entry, b, fp, off_images, grid.cell_at(leaf, *fp.representative_point().coords[0]),
+                door_terrain, style, off_dsm,
+            )  # fmt: skip
+            dsm_d = row.pop("_dsm_d")
+            if dsm_d is not None:
+                off_diffs.append(dsm_d)
+            by_l3.setdefault(row["l3"], []).append((row, m3, roof))
+            block_row = {**row, "lod": "LoD1.2", "_official": None}
+            by_l1.setdefault(row["l3"].ancestor(1), []).append((block_row, m1, roof))
+            records.append(row)
+        # On request (mode procedural), an unobserved footprint becomes a block as tall
+        # as the observed buildings around it (#54).
+        if pending_procedural:
+            radius = float(unobs.get("procedural_radius_m", 150.0))
+            observed = [
+                (r["geometry"].centroid.x, r["geometry"].centroid.y, float(r["height_m"]))
+                for r in records
+                if r["height_source"] != "not_observed" and r.get("height_m")
+            ]
+            for row, roof in pending_procedural:
+                fp = row["geometry"]
+                height, n_used = procedural_height(fp, observed, radius)
+                base = float(row["base_elev_m"])
+                block = extrude(fp, base, base + height)
+                row.update(
+                    {
+                        "height_source": "procedural",
+                        "lod": "LoD1",
+                        "height_m": round(height, 3),
+                        "roof_elev_max_m": round(base + height, 3),
+                        "synthetic_appearance": 1,
+                        "reconstruction_method": (
+                            f"procedural: median height of {n_used} observed buildings within "
+                            f"{radius:g} m ({unobserved_why[row['feature_id']]})"
+                        ),
+                    }
+                )
+                by_l3.setdefault(row["l3"], []).append((row, block, roof))
+                by_l1.setdefault(row["l3"].ancestor(1), []).append((row, block, roof))
                 records.append(row)
 
         contents: dict[Cell, TileContent] = {}
@@ -1088,7 +1411,34 @@ class BuildingsStage:
         write_json(ws.path / "tileset.json", doc)
 
         self._write_companion(ws.path / "_companion.parquet", records, grid)
-        qa = self._qa(records, np.concatenate(diffs) if diffs else np.zeros(0), cfg, sizes)
+        if off_dsm is not None:
+            off_dsm.close()
+        roofer_d = np.concatenate(diffs) if diffs else np.zeros(0)
+        official_d = np.concatenate(off_diffs) if off_diffs else np.zeros(0)
+        # §6.6 applies to the roofs roofer reconstructs; official roofs get their own row
+        # and limit (the human, #54: keep them as published, report the difference).
+        qa = self._qa(records, roofer_d, cfg, sizes)
+        oq = cfg["qa"].get("roof_dsm_official_median_abs_m", 1.0)
+        off_med = float(np.median(official_d)) if len(official_d) else None
+        qa["summary"]["roof_dsm_official_median_abs_m"] = (
+            None if off_med is None else round(off_med, 4)
+        )
+        qa["summary"]["roof_dsm_official_pass"] = off_med is None or off_med <= oq
+        qa["roof_dsm_by_source"] = {
+            name: {
+                "samples": len(d),
+                "median_abs_m": round(float(np.median(d)), 4) if len(d) else None,
+                "p90_abs_m": round(float(np.percentile(d, 90)), 4) if len(d) else None,
+            }
+            for name, d in (("roofer", roofer_d), ("official", official_d))
+        }
+        qa["official"] = {
+            **off_cfg,
+            "sources": sorted({e.source_id for e, _, _ in official}),
+            "buildings": len(official),
+            "replaced_overture": len(replaced),
+            "replaced_feature_ids": replaced,
+        }
         qa["street_conflict"] = {
             **conflict,
             "count": len(on_street),
@@ -1098,7 +1448,14 @@ class BuildingsStage:
         qa["unobserved"] = {
             **unobs,
             "count": len(unobserved),
-            "action": "dropped" if unobs["mode"] == "drop" else "kept, height_source=not_observed",
+            "by_reason": {
+                r: sum(v == r for v in unobserved_why.values())
+                for r in sorted(set(unobserved_why.values()))
+            },
+            "action": {
+                "no_building": unobs["mode"],
+                "dsm_conflict": unobs["conflict_mode"],
+            },
             "feature_ids": sorted(unobserved),
         }
         if textured:
@@ -1112,7 +1469,7 @@ class BuildingsStage:
                     _style_choice(r, "roof_colour_rejected") is not None for r in records
                 ),
             }
-        qa["roofer"] = {
+        qa["roofer"] = {  # roofer runs only for buildings no official source has
             "version": ROOFER_VERSION,
             "sha256": cfg["roofer_sha256"],
             "seconds": round(roofer_seconds, 1),

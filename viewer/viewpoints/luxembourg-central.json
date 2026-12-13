@@ -1,0 +1,104 @@
+{
+  "aoi_id": "luxembourg-central",
+  "height_reference": "ellipsoidal (WGS84), metres",
+  "status": "proposed by the agent (#51, ADR 0042); not yet reviewed",
+  "version": 1,
+  "viewpoints": [
+    {
+      "id": "overview",
+      "name": "5.6 km² central Luxembourg (#51, ADR 0042)",
+      "type": "overview",
+      "lon": 6.132516,
+      "lat": 49.587271,
+      "height": 2469.8,
+      "heading": 0,
+      "pitch": -40,
+      "target": {
+        "lon": 6.1325,
+        "lat": 49.61,
+        "h": 348.6
+      },
+      "note": "5.6 km² central Luxembourg (#51, ADR 0042)"
+    },
+    {
+      "id": "ville-haute",
+      "name": "Old town and the Grand Ducal Palace",
+      "type": "heritage",
+      "lon": 6.135606,
+      "lat": 49.615958,
+      "height": 697.3,
+      "heading": 200,
+      "pitch": -32,
+      "target": {
+        "lon": 6.133,
+        "lat": 49.6113,
+        "h": 352.8
+      },
+      "note": "Old town and the Grand Ducal Palace: official LoD2.2 buildings"
+    },
+    {
+      "id": "petrusse-adolphe",
+      "name": "Pétrusse valley and the Adolphe bridge",
+      "type": "water",
+      "lon": 6.118901,
+      "lat": 49.605145,
+      "height": 600.7,
+      "heading": 60,
+      "pitch": -25,
+      "target": {
+        "lon": 6.1265,
+        "lat": 49.608,
+        "h": 304.9
+      },
+      "note": "Pétrusse valley and the Adolphe bridge"
+    },
+    {
+      "id": "grund",
+      "name": "Grund on the Alzette, below the casemates",
+      "type": "residential",
+      "lon": 6.142208,
+      "lat": 49.60686,
+      "height": 583.6,
+      "heading": 300,
+      "pitch": -30,
+      "target": {
+        "lon": 6.1365,
+        "lat": 49.609,
+        "h": 308.6
+      },
+      "note": "Grund on the Alzette, below the casemates"
+    },
+    {
+      "id": "gare",
+      "name": "Avenue de la Gare towards the station",
+      "type": "commercial",
+      "lon": 6.133004,
+      "lat": 49.595549,
+      "height": 683.3,
+      "heading": 0,
+      "pitch": -30,
+      "target": {
+        "lon": 6.133,
+        "lat": 49.601,
+        "h": 333.3
+      },
+      "note": "Avenue de la Gare towards the station"
+    },
+    {
+      "id": "limpertsberg",
+      "name": "Limpertsberg streets",
+      "type": "street",
+      "lon": 6.121397,
+      "lat": 49.619926,
+      "height": 496.6,
+      "heading": 150,
+      "pitch": -20,
+      "target": {
+        "lon": 6.124,
+        "lat": 49.617,
+        "h": 359.8
+      },
+      "note": "Limpertsberg streets"
+    }
+  ]
+}

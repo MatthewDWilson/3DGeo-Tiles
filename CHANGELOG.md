@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Europe: Luxembourg with the official 3D buildings (2026-12-13, ADR 0042, dev issue 51)
+- **Region `lu`** (LUREF, NG95 via EGM2008 [verify]), grid `lu-luref-q`, AOI `luxembourg-central`, profile `lu-luxembourg`.
+- **New adapters:** `udata` (data.public.lu: tile indexes, single resources, publisher checksums) and `tiles3d` (leaf tiles of a 3D Tiles tileset).
+- **Building sources:** sources with role `buildings_3d` come first, in priority order; Overture footprints mostly under them are left out (`buildings.official.replace_min_share`). Official buildings keep their triangles and textures, packed into one atlas per tile.
+- **Prepare:** several LiDAR tiles per zip; single-codestream JPEG 2000 orthophotos read in windows (`prepare.ortho.window_m`, `window_workers`).
+- **QA:** the LoD2.2 roof-vs-DSM check also covers official roofs, reported by source.
+- **Dependency:** `libgdal-jp2openjpeg` 3.13.3.
+
 ### Terrain QA option B (2026-12-13, ADR 0043, dev issue 49)
 - The terrain RMSE and P95 limits apply to LiDAR ground points within 1 m of the L3 mesh; the share beyond it has its own limit (1%, QA row `terrain.outliers`). All-points figures stay in `terrain_qa.json`. Zurich passes (RMSE 0.106 m, 0.52% beyond 1 m); NZ products change by at most 2.4 mm.
 

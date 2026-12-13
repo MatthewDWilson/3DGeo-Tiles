@@ -33,7 +33,6 @@ After that, a plan for a European application. The human approved amending §5.4
 | M12 EDDIE v5 plugin | Not started | R5 |
 
 ## Blocked
-- Nothing. (The Zurich terrain QA question, dev issue 49, was answered on 2026-12-12: option B.)
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
 - **Why:** the account's GitHub Actions minutes reached 99% on 2026-12-12 (about 1,700 billed minutes since 1 December: 125 runs of about 14 minutes; viewer job about 8.4 minutes, lint and tests about 5.9).
@@ -45,7 +44,7 @@ After that, a plan for a European application. The human approved amending §5.4
 ## Review dev issue 50 (2026-12-12): decisions
 - **Proceed.** The human checked all four sites, Zurich included.
 - **dev PR 48:** tile names `ch-lv95-q` approved; neutral manifest anchor names approved (§5.4 change, own PR); Zurich roof colours and the PROJ/REFRAME height difference documented as input-data limitations (ADR 0040); building sources as a pipeline option, with official 3D buildings first and OSM buildings they lack still included, several sources allowed.
-- **dev issue 49:** terrain QA option B (RMSE within 1 m, plus a limit on the share beyond 1 m), after re-measuring NZ. **Done in ADR 0043**: re-measured RMSE within 1 m / share beyond: Kaiapoi 0.060 m / 0.0001%, Christchurch 0.055 m / 0.003%, Auckland 0.080 m / 0.015%, Zurich 0.106 m / 0.52%; share limit 1%.
+- **dev issue 49:** terrain QA option B (RMSE within 1 m, plus a limit on the share beyond 1 m), after re-measuring NZ. **Done in ADR 0043 (dev PR 55)**; Zurich published 2026-12-13 as `a806bfed6da0d0e5` (all QA pass, validator 0 errors): re-measured RMSE within 1 m / share beyond: Kaiapoi 0.060 m / 0.0001%, Christchurch 0.055 m / 0.003%, Auckland 0.080 m / 0.015%, Zurich 0.106 m / 0.52%; share limit 1%.
 - **Roofer determinism:** accept small differences.
 - **CI trim around 1 January: no**; the repository will be public by then. The local gate (ADR 0037) stays until then.
 - **Old worktrees:** removed (11 worktrees, 1.4 GB of scratch builds).
@@ -53,6 +52,13 @@ After that, a plan for a European application. The human approved amending §5.4
 - **Neutral anchor names** done in ADR 0041 (`projected`, `projected_crs`, `H`, `vertical_crs`).
 - **Feedback issues:** dev PR 46 straight fences and optional parcel boundaries; dev PR 43 straight car-park bays split into about 6 m spaces; dev PR 13 water shading; dev PR 39 no vegetation inside buildings, and the latest source wins in conflicts; dev PR 28 a stadium style; dev PR 18 an Auckland bridge; dev PR 22 Auckland railway.
 - **New sites:** dev issue 51 Luxembourg with official 3D buildings (**priority**); dev issue 52 Northland rural (non-urban).
+
+## Europe: Luxembourg (dev issue 51, priority; dev PR 54, ADR 0042)
+- **Roof check: option A** (the human, dev PR 54, 2026-12-13). Product `66637fa4208594ad`: reconstructed roofs 0.183 m (0.5 m), official roofs 0.552 m (1.0 m, own row); 55 DSM-conflict footprints flagged `not_observed`, 24 empty footprints dropped; validator 0 errors; QA pass.
+- **Built:** `luxembourg-central`, 5.63 km², from ACT open data (CC0). 5,235 official LoD2.2 textured buildings replace 5,774 Overture footprints; 160 roofer and 60 LoD1 buildings fill the gaps.
+- **QA:** terrain RMSE 0.114 m within 1 m, 0.40% beyond; anchor 3.5 mm; LoD2.2 share 99.3%. The roof check fails at 0.553 m (see Blocked).
+- **Budgets:** peak RSS 10.2 GB, largest GLB 2.6 MB, product 242 MB. Validator 0 errors; viewer suite 14 passed.
+- **Fixed on the way:** the JPEG 2000 orthophoto is read in 500 m windows (one read of it reached 34.9 GB, and Claude Code stopped the first build); one texture atlas of at most 2048 px per tile (was 19.9 MB GLBs; 4096 px atlases exhausted the viewer's tile memory); `buildings_3d` attribution.
 
 ## Europe: Zurich PoC (dev issue 31: "go ahead with the first PoC for Zurich"; merged in dev PR 48)
 ### E0 spikes and E1 region profiles (ADR 0039)

@@ -1,0 +1,28 @@
+# lu-luxembourg without the official 3D buildings: every building from Overture footprints
+# and roofer, for comparison with the official ones (#54).
+# #51 (ADR 0042): central Luxembourg City, 5.6 km², from the ACT (data.public.lu, CC0),
+# the ACT's official 3D buildings, and Overture. Region lu: LUREF (EPSG:2169), NG95 heights.
+id: lu-luxembourg-roofer
+description: Central Luxembourg City 5.6 km² AOI; ACT open data (CC0) and Overture (no keys needed)
+aoi_id: luxembourg-central
+region: lu
+halo_m: 50
+sources:
+  - act.lidar2024
+  - act.dtm2024
+  - act.dsm2024
+  - act.ortho2025_luxembourg
+  - overture.buildings
+  - overture.transportation
+  - overture.water
+  - overture.land_use
+  - overture.land_cover
+  - overture.infrastructure
+  - proj.egm2008
+overrides: {}
+# Footprints the official buildings leave are often sheds under canopy, a building site
+# or a footprint across a viaduct: flag a roofer roof the DSM contradicts by more than
+# 2 m as not observed (the human, #54; ADR 0042).
+pipeline:
+  buildings:
+    unobserved: {dsm_conflict_m: 2.0}

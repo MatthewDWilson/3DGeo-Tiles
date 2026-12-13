@@ -68,6 +68,11 @@
           "title": "Overrides",
           "type": "object"
         },
+        "pipeline": {
+          "additionalProperties": true,
+          "title": "Pipeline",
+          "type": "object"
+        },
         "region": {
           "default": "nz",
           "title": "Region",
@@ -97,6 +102,8 @@
             "http_bulk_tiles",
             "stac_static",
             "stac_api",
+            "udata",
+            "tiles3d",
             "overture",
             "lds_wfs",
             "local_file"
@@ -156,6 +163,7 @@
             "dsm",
             "imagery",
             "buildings",
+            "buildings_3d",
             "transport",
             "water",
             "land_use",

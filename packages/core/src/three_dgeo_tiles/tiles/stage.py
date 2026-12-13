@@ -43,7 +43,7 @@ LAYER_SOURCES: dict[str, tuple[str, ...]] = {
         "infrastructure",
         "water",
     ),
-    "buildings": ("buildings", "lidar", "dem", "dsm", "imagery", "geoid"),
+    "buildings": ("buildings", "buildings_3d", "lidar", "dem", "dsm", "imagery", "geoid"),
     "transport": ("transport", "dem", "geoid"),
     "water": ("water", "lidar", "dem", "geoid"),
     "vegetation": ("lidar", "dem", "geoid"),
@@ -131,7 +131,7 @@ class TilesStage:
     name = "tiles"
     # 2: FIELDS.md, optional GPKG, style profile; 3: terrain attributes OSM land (ADR 0033);
     # 4: the barriers layer, optional (ADR 0038); 5: neutral manifest anchor names (ADR 0041)
-    algorithm_version = "5"
+    algorithm_version = "6"
     upstream: tuple[str, ...] = tuple(LAYER_SOURCES)
     lock_roles: tuple[str, ...] = ()
     config_key = "tiles"

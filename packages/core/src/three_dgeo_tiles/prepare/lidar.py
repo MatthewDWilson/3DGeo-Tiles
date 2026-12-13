@@ -47,13 +47,40 @@ def assigned_srs(entry: Any) -> str | None:
     return f"{entry.crs}+{entry.vertical_crs.split(':')[1]}"
 
 
-def _unzipped(src: str, dest: Path) -> Path:
-    """Extract the single LAS/LAZ member of a zipped tile to ``dest``."""
+def lidar_inputs(entry: Any, sources: list[str]) -> list[tuple[str, str | None]]:
+    """``(source, zip member)`` pairs, one per tile.
+
+    A lock entry with ``query.members`` (udata tile index, ADR 0042) names the tiles it
+    needs; each zip contributes those of its members (several 500 m tiles per zip in
+    Luxembourg). Otherwise each source is one tile (a zip with a single member).
+    """
+    wanted = entry.query.get("members")
+    if not wanted:
+        return [(s, None) for s in sources]
+    names = set(wanted)
+    out: list[tuple[str, str | None]] = []
+    for s in sources:
+        if not s.endswith(".zip"):
+            out.append((s, None))
+            continue
+        with zipfile.ZipFile(s) as z:
+            out += [(s, m) for m in sorted(z.namelist()) if Path(m).name in names]
+    found = {Path(m).name for _, m in out if m}
+    missing = sorted(names - found)
+    if missing:
+        raise ValueError(f"{entry.source_id}: tiles not in the zips: {missing[:5]}")
+    return out
+
+
+def _unzipped(src: str, dest: Path, member: str | None = None) -> Path:
+    """Extract ``member`` (default: the single LAS/LAZ member) of a zip to ``dest``."""
     with zipfile.ZipFile(src) as z:
-        members = [m for m in z.namelist() if m.lower().endswith((".las", ".laz"))]
-        if len(members) != 1:
-            raise ValueError(f"{src}: expected one LAS/LAZ member, found {members}")
-        with z.open(members[0]) as f, dest.open("wb") as out:
+        if member is None:
+            members = [m for m in z.namelist() if m.lower().endswith((".las", ".laz"))]
+            if len(members) != 1:
+                raise ValueError(f"{src}: expected one LAS/LAZ member, found {members}")
+            member = members[0]
+        with z.open(member) as f, dest.open("wb") as out:
             shutil.copyfileobj(f, out, 1 << 20)
     return dest
 
@@ -146,9 +173,12 @@ class _Stats:
 def reclassify_tile(job: dict[str, Any]) -> dict[str, Any]:
     """Run one tile; return point counts and class histograms (all and inside the AOI)."""
     sub = Path(job["dest"] + ".footprints.fgb")
-    unzipped = Path(job["dest"] + ".src.las")
+    member = job.get("member")
+    unzipped = Path(
+        job["dest"] + (".src.laz" if member and member.endswith(".laz") else ".src.las")
+    )
     if job["src"].endswith(".zip"):
-        job = {**job, "src": str(_unzipped(job["src"], unzipped))}
+        job = {**job, "src": str(_unzipped(job["src"], unzipped, member))}
     stats = _Stats(job["aoi_wkt"])
     try:
         p = pdal.Pipeline(json.dumps(pipeline_stages(job, tile_footprints(job, sub))))

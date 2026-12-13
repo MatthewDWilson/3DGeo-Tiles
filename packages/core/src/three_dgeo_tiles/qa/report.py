@@ -406,12 +406,22 @@ def build_report(
             ),
             _threshold(
                 "buildings.roof_dsm",
-                "Median |LoD2.2 roof − DSM| (m)",
+                "Median |LoD2.2 roof − DSM|, reconstructed roofs (m)",
                 bq.get("roof_dsm_median_abs_m"),
                 bth.get("roof_dsm_median_abs_m", 0.5),
                 source="§6.6",
             ),
         ]
+        if bq.get("roof_dsm_official_median_abs_m") is not None:
+            thresholds.append(
+                _threshold(
+                    "buildings.roof_dsm_official",
+                    "Median |roof − DSM|, official 3D buildings (m)",
+                    bq["roof_dsm_official_median_abs_m"],
+                    bth.get("roof_dsm_official_median_abs_m", 1.0),
+                    source="ADR 0042",
+                )
+            )
     trq = (stage_qa.get("transport") or {}).get("summary", {})
     if trq:
         thresholds += [

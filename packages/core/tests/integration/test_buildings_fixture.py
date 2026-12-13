@@ -99,7 +99,35 @@ def test_unobserved_footprints_flagged(
     comp = gpd.read_parquet(res.dir / "_companion.parquet")
     flagged = comp[comp["height_source"] == "not_observed"]
     assert sorted(flagged["feature_id"]) == dropped
-    assert flagged["reconstruction_method"].str.startswith("not_observed: ").all()
+    assert flagged["reconstruction_method"].str.startswith("not_observed (no_building): ").all()
+
+
+def test_unobserved_footprints_procedural(
+    built: dict[str, Any], tmp_path_factory: pytest.TempPathFactory
+) -> None:
+    """Mode ``procedural`` (#54): the same footprints become blocks as tall as their
+    observed neighbours, in the companion and in the tiles."""
+    dropped = built["qa"]["unobserved"]["feature_ids"]
+    ctx = built["ctx"]
+    unobs = {"mode": "procedural", "max_height_m": 1.0, "procedural_radius_m": 150}
+    b_cfg = {**ctx.config["buildings"], "unobserved": unobs}
+    p_ctx = dataclasses.replace(
+        ctx,
+        config={**ctx.config, "buildings": b_cfg},
+        work_root=tmp_path_factory.mktemp("procedural") / "work",
+    )
+    res = default_pipeline().run(p_ctx, until="buildings")["buildings"]
+    comp = gpd.read_parquet(res.dir / "_companion.parquet")
+    made = comp[comp["height_source"] == "procedural"]
+    assert sorted(made["feature_id"]) == dropped
+    assert (made["lod"] == "LoD1").all() and (made["height_m"] > 2.0).all()
+    assert made["reconstruction_method"].str.startswith("procedural: median height of").all()
+
+    # The blocks are in the tiles: more geometry than the default build, which drops them.
+    def glb_bytes(d: Path) -> int:
+        return sum(f.stat().st_size for f in d.rglob("*.glb"))
+
+    assert glb_bytes(res.dir) > glb_bytes(built["res"]["buildings"].dir)
 
 
 def _tiles(product: Path, level: int) -> list[Path]:

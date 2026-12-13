@@ -26,6 +26,7 @@ import os
 import warnings
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Literal
 
 import numpy as np
 import numpy.typing as npt
@@ -79,6 +80,10 @@ class Region(BaseModel):
     check_point: tuple[float, float]
     #: The tiling grid file, relative to the repository root.
     grid: str
+    #: ``proj``: PROJ's best grid-based operation for the compound CRS (NZ, CH).
+    #: ``compose``: PROJ has no such operation (Luxembourg's NG95, ADR 0042), so use
+    #: PROJ's best horizontal operation and add the geoid grid's separation to H.
+    geoid_operation: Literal["proj", "compose"] = "proj"
 
     @property
     def processing_crs(self) -> str:
@@ -164,6 +169,8 @@ def vertical_transformer(grid_dir: Path | None = None) -> Transformer:
     chosen pipeline does not apply the region's geoid grid.
     """
     reg = region()
+    if reg.geoid_operation == "compose":
+        return _composed_transformer(reg, grid_dir)
     if pyproj.network.is_network_enabled():  # type: ignore[attr-defined]
         raise GeoidGridError(
             "PROJ network access is enabled; builds must not fetch grids at run time. "
@@ -188,6 +195,31 @@ def vertical_transformer(grid_dir: Path | None = None) -> Transformer:
             f"Chosen transform does not apply {reg.geoid_grid}: {transformer.description}"
         )
     return transformer
+
+
+def _composed_transformer(reg: Region, grid_dir: Path | None) -> Transformer:
+    """PROJ's best horizontal operation, then H + N from the region's geoid grid.
+
+    For height systems that PROJ cannot reach through a grid (ADR 0042). The horizontal
+    path is the one :func:`to_projected` inverts, so features and meshes agree.
+    """
+    if pyproj.network.is_network_enabled():  # type: ignore[attr-defined]
+        raise GeoidGridError("PROJ network access is enabled; set PROJ_NETWORK=OFF.")
+    path = register_grid_dir(grid_dir)
+    if not (path / reg.geoid_grid).is_file():
+        raise GeoidGridError(
+            f"Geoid grid {reg.geoid_grid} not in {path}. "
+            f"Run `pixi run fetch-geoid --region {reg.id}`."
+        )
+    horizontal = TransformerGroup(reg.horizontal_crs, "EPSG:4326", always_xy=True).transformers[0]
+    definition = horizontal.definition
+    tail = "step proj=unitconvert xy_in=rad xy_out=deg"
+    if "proj=pop v_3" not in definition or not definition.endswith(tail):
+        raise GeoidGridError(f"Unexpected horizontal operation: {definition}")
+    # vgridshift's forward direction subtracts the grid (h -> H); the inverse adds it.
+    shift = f"step inv proj=vgridshift grids={reg.geoid_grid} multiplier=-1"
+    composed = definition[: -len(tail)] + shift + " " + tail
+    return Transformer.from_pipeline(composed)
 
 
 def assert_geoid_available(

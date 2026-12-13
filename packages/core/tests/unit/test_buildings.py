@@ -453,3 +453,28 @@ def test_is_unobserved_only_flat_dsm_lod1() -> None:
     assert not is_unobserved({**base, "lod": "LoD1.2"}, 1.0)
     for src in ("lidar_percentile", "overture", "default"):
         assert not is_unobserved({**base, "lod1_source": src}, 1.0)
+
+
+def test_unobserved_reasons() -> None:
+    """#54: a roofer roof the DSM disagrees with is missing data, like an empty footprint."""
+    from three_dgeo_tiles.buildings.stage import unobserved_reason
+
+    unobs = {"max_height_m": 1.0, "dsm_conflict_m": 2.0}
+    empty = {"lod": "LoD1", "lod1_source": "dsm", "lod1_height_m": 0.3}
+    assert unobserved_reason(empty, unobs) == "no_building"
+    shed = {"lod": "LoD2.2", "lod1_source": "lidar", "lod1_height_m": 3.0,
+            "roof_dsm_median_abs_m": 14.1}  # fmt: skip
+    assert unobserved_reason(shed, unobs) == "dsm_conflict"
+    assert unobserved_reason({**shed, "roof_dsm_median_abs_m": 0.4}, unobs) is None
+    assert unobserved_reason(shed, {"max_height_m": 1.0}) is None  # no limit set
+
+
+def test_procedural_height_uses_neighbours() -> None:
+    from three_dgeo_tiles.buildings.stage import procedural_height
+
+    fp = shapely.box(0, 0, 10, 10)
+    observed = [(20.0, 5.0, 9.0), (30.0, 5.0, 12.0), (-40.0, 5.0, 10.0), (900.0, 0.0, 40.0)]
+    h, n = procedural_height(fp, observed, 150.0)
+    assert (h, n) == (10.0, 3)
+    h, n = procedural_height(fp, [(900.0, 0.0, 40.0)], 150.0)  # none near: all of them
+    assert (h, n) == (40.0, 1)

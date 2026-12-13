@@ -1,0 +1,11 @@
+{
+  "type": "FeatureCollection",
+  "name": "luxembourg-central",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {"aoi_id": "luxembourg-central", "note": "#51: central Luxembourg City, 5.6 km2 (Ville Haute, Grund, Pfaffenthal, Clausen, Gare, edge of Kirchberg)"},
+      "geometry": {"type": "Polygon", "coordinates": [[[6.115, 49.600], [6.150, 49.600], [6.150, 49.620], [6.115, 49.620], [6.115, 49.600]]]}
+    }
+  ]
+}

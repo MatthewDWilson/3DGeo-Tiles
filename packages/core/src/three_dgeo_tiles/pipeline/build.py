@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 from three_dgeo_tiles import crs
 from three_dgeo_tiles.aoi import load_aoi
@@ -59,10 +60,15 @@ def build_context(
     work_root: Path | None = None,
     style_path: Path | None = None,
     aoi_id: str | None = None,
+    overrides: dict[str, Any] | None = None,
 ) -> BuildContext:
     """``aoi_id`` (from the source profile) selects the default lock; it falls back to
     ``pipeline.yml``'s ``aoi_id`` (the POC)."""
     config = load_pipeline_config(config_path)
+    if overrides:  # the source profile's pipeline: block (ADR 0042)
+        from three_dgeo_tiles.sources.config import _deep_merge
+
+        config = _deep_merge(config, overrides)
     if workers is not None:
         config = {**config, "runtime": {**config.get("runtime", {}), "workers": workers}}
     aoi_id = aoi_id or str(config["aoi_id"])

@@ -102,6 +102,7 @@
           "enum": [
             "download",
             "stac_file_checksum",
+            "publisher",
             "local_file",
             "none"
           ],
@@ -123,6 +124,18 @@
           ],
           "default": null,
           "title": "Path"
+        },
+        "publisher_checksum": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publisher Checksum"
         },
         "role": {
           "default": "data",

@@ -42,13 +42,28 @@ geometric_error:    # plan §5.3 root/level values (terrain is measured)
 buildings:          # plan §6.5, §6.6; roofer pinned in ADR 0016
   roofer_version: 1.0.0
   roofer_sha256: 85834b289467b0e583e2b9c59a725c97ef39dc03c0c0a12417a8a0666e1aa0a1
-  # Footprints with no building in the LiDAR (LOD1 from the DSM, under max_height_m tall):
-  # drop them from the product, or keep them with height_source=not_observed (ADR 0016 item 14).
-  unobserved: {mode: drop, max_height_m: 1.0}
+  # Footprints the LiDAR does not confirm (ADR 0016 item 14, ADR 0042, #54):
+  # - no building (LOD1 from the DSM, under max_height_m tall): `mode`;
+  # - a roofer roof the DSM disagrees with by more than dsm_conflict_m (median: tree
+  #   canopy, a bridge, a building site): `conflict_mode`. Off (null) by default: in NZ
+  #   and Zurich these are mostly tall or complex buildings roofer gets wrong, not
+  #   missing ones; Luxembourg's profile turns it on for the footprints the official
+  #   buildings leave (ADR 0042).
+  # drop: left out; flag: kept, height_source=not_observed (missing data); procedural:
+  # a block as tall as the median observed building within procedural_radius_m.
+  unobserved: {mode: drop, max_height_m: 1.0, dsm_conflict_m: null, conflict_mode: flag,
+               procedural_radius_m: 150}
   # Public streets win over footprints with at least min_share on them (ADR 0035).
   street_conflict: {mode: drop, min_share: 0.25}
+  # Official 3D buildings (sources with role buildings_3d, ADR 0042) come first, in their
+  # priority order; an Overture footprint with at least replace_min_share of its area
+  # under them is dropped, the rest are reconstructed with roofer as before.
+  official: {replace_min_share: 0.5}
   # Roof atlas from the ortho for L3 tiles (ADR 0022); used only with a style facade_texture.
-  qa: {lod22_share_min: 0.80, lod22_share_warn: 0.70, roof_dsm_median_abs_m: 0.5, min_area_m2: 30}
+  # roof_dsm: roofs roofer reconstructs; roof_dsm_official: official 3D buildings, kept as
+  # published (an independent survey; the human, #54).
+  qa: {lod22_share_min: 0.80, lod22_share_warn: 0.70, roof_dsm_median_abs_m: 0.5,
+       roof_dsm_official_median_abs_m: 1.0, min_area_m2: 30}
 
 transport:          # plan §6.7 roads; widths and colours come from the style profile (§5.10)
   segment_m: 2.0          # boundary densification (step 4)
@@ -125,6 +140,10 @@ prepare:            # plan §6.2
     res_m: 0.16       # 4x overview of the 0.04 m source: only overview bytes are read
     resampling: cubic
     jpeg_quality: 85
+    # JPEG 2000 of one codestream tile (ACT, ADR 0042): windows of this size, this many
+    # at a time; OpenJPEG holds about 6 GB per window.
+    window_m: 500
+    window_workers: 2
     align_m: 4.0      # extent aligned to 4 m, a whole number of 0.16 m pixels
   reclass:            # Classification -> 6 where in {1, 6}, HAG > 2 m, inside footprints + 0.5 m
     buffer_m: 0.5

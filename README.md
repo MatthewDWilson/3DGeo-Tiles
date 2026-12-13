@@ -41,6 +41,18 @@ pixi run 3dgeo-tiles serve build/kaiapoi-poc     # follows latest.json; open htt
 - It moves `build/<aoi_id>/latest.json` to the new product only when QA has no blockers.
 - To repeat a build exactly, pass `--lock <source_lock.json>` to both `acquire` and `build`. `3dgeo-tiles qa <product>` re-creates the QA report.
 
+## Other sites and options
+- **Sites:** each AOI in `aois/` has a source profile in `config/sources/profiles/` (Christchurch, Auckland, Zurich, Luxembourg). The profile names a region (`config/regions/<id>.yml`: CRS, height system, geoid grid, tile grid), so the same commands work in every region:
+  ```bash
+  pixi run fetch-geoid --region lu
+  pixi run 3dgeo-tiles acquire --aoi aois/luxembourg-central.geojson --profile config/sources/profiles/lu-luxembourg.yml
+  pixi run 3dgeo-tiles build --aoi aois/luxembourg-central.geojson --profile config/sources/profiles/lu-luxembourg.yml \
+      --style styles/default.json --output build/
+  ```
+- **Building sources:** a profile may list sources with role `buildings_3d` (ready-made 3D buildings, such as the ACT's 3D Tiles in `lu-luxembourg`). They come first, in their `priority` order. An Overture footprint is left out when at least `buildings.official.replace_min_share` (default 0.5, `config/pipeline.yml`) of it lies under them, and every other footprint is still reconstructed from the LiDAR. To add a source, define it in `config/sources/defaults.yml` (adapter `tiles3d`, with `height_reference` and `id_property`) and list it in the profile; `3dgeo-tiles sources add <id> --lock <lock>` adds it to an existing lock (ADR 0042).
+- **Adding sources to a lock:** `3dgeo-tiles sources add` resolves and downloads new sources without touching the others (ADR 0033).
+- **Workers:** `build --workers N` sets the parallel processes (not part of the fingerprint). Dense LiDAR needs about 0.5 GB per worker in `prepare`.
+
 ## Repository layout
 See `docs/IMPLEMENTATION-PLAN.md` §9. Folders that later milestones fill contain a one-line README.
 
