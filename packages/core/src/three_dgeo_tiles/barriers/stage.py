@@ -166,9 +166,10 @@ def _rows(path: Path) -> list[dict[str, Any]]:
 class BarriersStage:
     name = "barriers"
     writes_glb = True
-    algorithm_version = "1"
+    # 2: straight side lines (#46); 3: parcel boundaries, when a parcels source is set
+    algorithm_version = "3"
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
-    lock_roles: tuple[str, ...] = ("infrastructure",)
+    lock_roles: tuple[str, ...] = ("infrastructure", "parcels")
     config_key = "barriers"
     style_sections: tuple[str, ...] = ("barrier", "road")
 
@@ -220,6 +221,10 @@ class BarriersStage:
         obstacles += [b.line.buffer(float(rc["mapped_clear_m"])) for b in mapped]
         obs_tree = shapely.STRtree(obstacles)
 
+        parcels, parcel_source = self._parcels(ctx, halo, cfg)
+        n_from_parcels = 0
+
+        parcel_tree = shapely.STRtree(parcels) if parcels is not None else None
         footprints = {fid: g for fid, _, g in homes}
         pts = shapely.STRtree([p for _, p, _ in homes])
         found: list[rules.Boundary] = []
@@ -229,7 +234,12 @@ class BarriersStage:
             members = [(homes[i][0], homes[i][2]) for i in sorted(idx)]
             if not members:
                 continue
-            cells = rules.plots(block, members)
+            if parcels is not None and parcel_tree is not None:
+                near = [parcels[i] for i in sorted(parcel_tree.query(block, "intersects"))]
+                cells, k = rules.parcel_plots(block, members, near)
+                n_from_parcels += k
+            else:
+                cells = rules.plots(block, members)
             # Clip to the block's box: harbour and river polygons have tens of
             # thousands of vertices, and every block would otherwise union them whole.
             reach = block.buffer(1.0)
@@ -443,6 +453,12 @@ class BarriersStage:
             "houses": len(homes),
             "blocks": n_blocks,
             "plots": n_plots,
+            # #46: where plots come from; without a parcels source, the plot rules only.
+            "parcels": {
+                "source": parcel_source,
+                "polygons": 0 if parcels is None else len(parcels),
+                "plots_from_parcels": n_from_parcels,
+            },
             "tiles": len(sizes),
             "glb_bytes_max": max(sizes.values()),
             "glb_bytes_total": sum(sizes.values()),
@@ -458,6 +474,26 @@ class BarriersStage:
             "qa": "barriers_qa.json",
             **summary,
         }
+
+    @staticmethod
+    def _parcels(
+        ctx: BuildContext, halo: BaseGeometry, cfg: Mapping[str, Any]
+    ) -> tuple[list[BaseGeometry] | None, str]:
+        """Parcel polygons over the halo (#46), from the source with role ``parcels``
+        (LINZ NZ Primary Parcels, or a file of the user's): (None, reason) without one."""
+        entry = ctx.entry_by_role("parcels", required=False)
+        if entry is None:
+            return None, "none (no parcels source in the lock)"
+        gdf = gpd.read_file(ctx.asset_file(entry))
+        if gdf.crs is not None and gdf.crs != crs.horizontal_crs():
+            gdf = gdf.to_crs(crs.horizontal_crs())
+        geoms = [
+            g
+            for g in shapely.get_parts(shapely.make_valid(gdf.geometry.to_numpy()))
+            if g.geom_type == "Polygon" and g.intersects(halo)
+        ]
+        geoms.sort(key=lambda g: (round(g.centroid.x, 2), round(g.centroid.y, 2)))
+        return geoms, entry.source_id
 
     @staticmethod
     def _row(b: rules.Boundary, d: Mapping[str, Any], style_ref: str) -> dict[str, Any]:

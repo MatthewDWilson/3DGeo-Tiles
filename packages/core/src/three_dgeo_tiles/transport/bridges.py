@@ -336,6 +336,7 @@ def extend_decks(
     dem: Callable[[Any, Any], FloatArray],
     cfg: Mapping[str, Any],
     min_length_m: float = 0.5,
+    dsm: Callable[[Any, Any], FloatArray] | None = None,
 ) -> list[Part]:
     """Move deck ends that stop short of the abutment (ADR 0020).
 
@@ -346,6 +347,11 @@ def extend_decks(
     time, up to ``max_extend_m``, to the first point where the DEM is within
     ``end_pin_m`` of the deck end; it never runs into another deck or tunnel. The
     ground parts are what is left of the segment.
+
+    Where the DEM dips under the abutment and never meets the deck within reach (the
+    Hopetoun Street bridge, review on #18), ``dsm`` gives a second test: the end moves,
+    up to twice ``max_extend_m``, to where the DSM is back on the DEM, if the ramp down
+    to it is no steeper than ``max_grade``; the deck profile then follows the DSM down.
     """
     if line.geom_type != "LineString" or not any(p.kind == DECK for p in parts):
         return parts
@@ -376,6 +382,23 @@ def extend_decks(
                 continue
             pts = shapely.line_interpolate_point(line, ss)
             ok = np.nonzero(dem(shapely.get_x(pts), shapely.get_y(pts)) >= z_end - pin)[0]
+            if not len(ok) and dsm is not None:
+                base = sp[2] if end == 1 else sp[1]
+                far = np.arange(1.0, 2 * reach + 1e-9, 1.0)
+                far = base + far if end == 1 else base - far
+                if end == 1:
+                    far = far[far <= (fixed[i + 1][1] if i + 1 < len(fixed) else length)]
+                else:
+                    far = far[far >= (fixed[i - 1][2] if i > 0 else 0.0)]
+                if len(far):
+                    fp = shapely.line_interpolate_point(line, far)
+                    fx, fy = shapely.get_x(fp), shapely.get_y(fp)
+                    g = dem(fx, fy)
+                    on_ground = np.abs(dsm(fx, fy) - g) <= pin
+                    grade = (z_end - g) / np.abs(far - base)
+                    hit = np.nonzero(on_ground & (grade <= float(cfg["max_grade"])))[0]
+                    if len(hit):
+                        ss, ok = far, hit[:1]
             if len(ok):
                 s_new = float(ss[ok[0]])
                 if end == 1:

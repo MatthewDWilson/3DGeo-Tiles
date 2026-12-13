@@ -27,6 +27,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import numpy as np
+import numpy.typing as npt
 import shapely
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import substring
@@ -190,6 +191,63 @@ def blocks(zone: BaseGeometry, streets: BaseGeometry, setback_m: float) -> list[
 OUTLINE_STEP_M = 2.0
 #: Tolerance for simplifying the plot outlines together (m).
 PLOT_SIMPLIFY_M = 0.5
+#: Straight side lines (review on #46): an inner plot edge becomes the chord between
+#: its ends when the chord stays this close to it (m) ...
+STRAIGHTEN_MAX_DEV_M = 3.0
+#: ... and this far from every house (m).
+PLOT_CLEAR_M = 0.3
+
+
+def _straight_runs(c: npt.NDArray[np.float64], clear: BaseGeometry) -> list[int]:
+    """Indices of the vertices kept: Douglas-Peucker, but a chord is accepted only if
+    it keeps clear of the houses and within ``STRAIGHTEN_MAX_DEV_M`` of the line."""
+    if len(c) <= 2:
+        return list(range(len(c)))
+    chord = shapely.LineString([c[0], c[-1]])
+    pts = shapely.points(c[1:-1])
+    d = shapely.distance(chord, pts)
+    if float(d.max()) <= STRAIGHTEN_MAX_DEV_M and not clear.intersects(chord):
+        return [0, len(c) - 1]
+    k = int(np.argmax(d)) + 1
+    left = _straight_runs(c[: k + 1], clear)
+    right = _straight_runs(c[k:], clear)
+    return left + [k + i for i in right[1:]]
+
+
+def straighten(
+    cells: Sequence[tuple[str, shapely.Polygon]],
+    block: shapely.Polygon,
+    houses: Sequence[tuple[str, BaseGeometry]],
+) -> list[tuple[str, shapely.Polygon]]:
+    """``cells`` with each inner edge (between two plots, junction to junction)
+    replaced by its straight chord where that keeps clear of the houses and close to
+    the original edge; the plots are rebuilt from the edges, so they still share their
+    boundaries exactly."""
+    if len(cells) < 2:
+        return list(cells)
+    rings = shapely.union_all([shapely.boundary(c) for _, c in cells])
+    edges = list(shapely.get_parts(shapely.line_merge(rings)))
+    outer = shapely.boundary(block).buffer(0.05)
+    clear = shapely.union_all([fp.buffer(PLOT_CLEAR_M) for _, fp in houses])
+    shapely.prepare(clear)
+    shapely.prepare(outer)
+    new = []
+    for e in edges:
+        c = np.asarray(e.coords)
+        if len(c) > 2 and not outer.covers(e):
+            e = shapely.LineString(c[_straight_runs(c, clear)])
+        new.append(e)
+    noded = shapely.get_parts(shapely.union_all(new))
+    faces = list(shapely.get_parts(shapely.polygonize(noded)))
+    out = []
+    for fid, fp in houses:
+        rp = fp.representative_point()
+        hit = [f for f in faces if f.contains(rp)]
+        if hit:
+            out.append((fid, hit[0]))
+    if len(out) != len(cells) or len({id(f) for _, f in out}) != len(out):
+        return list(cells)  # topology changed (two houses in one face): keep as was
+    return sorted(out, key=lambda t: t[0])
 
 
 def _union_cells(cells: list[BaseGeometry]) -> BaseGeometry:
@@ -252,7 +310,63 @@ def plots(
         if polys:
             out.append((fid, max(polys, key=lambda q: q.area)))
     out.sort(key=lambda t: t[0])
-    return out
+    owners = {fid for fid, _ in out}
+    return straighten(out, block, [(f, g) for f, g in members if f in owners])
+
+
+def parcel_plots(
+    block: shapely.Polygon,
+    members: Sequence[tuple[str, BaseGeometry]],
+    parcels: Sequence[BaseGeometry],
+    min_share: float = 0.5,
+) -> tuple[list[tuple[str, shapely.Polygon]], int]:
+    """Plots from parcel boundaries (#46): a house's plot is the parcel holding most of
+    its footprint (at least ``min_share``), clipped to the block. Houses that share a
+    parcel (units on one title) divide it with :func:`plots`; houses with no parcel
+    divide what the parcels leave of the block the same way. Returns the plots and the
+    number taken from parcels."""
+    if not members:
+        return [], 0
+    tree = shapely.STRtree(list(parcels)) if parcels else None
+    by_parcel: dict[int, list[tuple[str, BaseGeometry]]] = {}
+    loose: list[tuple[str, BaseGeometry]] = []
+    for fid, fp in members:
+        best, share = -1, 0.0
+        if tree is not None:
+            for i in sorted(int(j) for j in tree.query(fp, predicate="intersects")):
+                sh = float(shapely.intersection(fp, parcels[i]).area) / max(fp.area, 1e-9)
+                if sh > share:
+                    best, share = i, sh
+        if best >= 0 and share >= min_share:
+            by_parcel.setdefault(best, []).append((fid, fp))
+        else:
+            loose.append((fid, fp))
+    out: list[tuple[str, shapely.Polygon]] = []
+    used: list[BaseGeometry] = []
+    from_parcels = 0
+    for i in sorted(by_parcel):
+        group = by_parcel[i]
+        cell = inter(parcels[i], block)
+        polys = [g for g in getattr(cell, "geoms", [cell]) if g.geom_type == "Polygon"]
+        if not polys:
+            loose += group
+            continue
+        cell = max(polys, key=lambda g: g.area)
+        used.append(cell)
+        if len(group) == 1:
+            out.append((group[0][0], cell))
+            from_parcels += 1
+        else:
+            out += plots(cell, group)
+    if loose:
+        rest = block.difference(shapely.union_all(used)) if used else block
+        parts = [g for g in getattr(rest, "geoms", [rest]) if g.geom_type == "Polygon"]
+        for part in sorted(parts, key=lambda g: (-g.area, g.centroid.x)):
+            inside = [(f, g) for f, g in loose if part.contains(g.representative_point())]
+            if inside:
+                out += plots(part, inside)
+    out.sort(key=lambda t: t[0])
+    return out, from_parcels
 
 
 def _line_id(line: BaseGeometry) -> str:

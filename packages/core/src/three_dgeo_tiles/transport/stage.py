@@ -365,7 +365,7 @@ class TransportStage:
     # 6: railway, rail profile and sleepers (ADR 0024, review on #22);
     # 7: road markings (ADR 0032, issue #31); 8: edge lines on local roads, junction
     # mouths and give-way lines (issue #31)
-    algorithm_version = "8"
+    algorithm_version = "9"
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "transport"
@@ -724,7 +724,7 @@ class TransportStage:
                 pr = deck_profile(p.line, width_for(rec, cfg), dsm, dem, bcfg)
                 return float(pr.z[0]), float(pr.z[-1]), *pr.end_step_m
 
-            return extend_decks(rec["geometry"], parts, ends, dem, bcfg)
+            return extend_decks(rec["geometry"], parts, ends, dem, bcfg, dsm=dsm)
 
         return run
 

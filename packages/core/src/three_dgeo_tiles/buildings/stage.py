@@ -120,6 +120,9 @@ FACADE_GROUPS = {
     "office": "commercial",
     "industrial": "industrial",
     "warehouse": "industrial",
+    # Review on #28: stadiums and stands were drawn as offices.
+    "stadium": "stadium",
+    "grandstand": "stadium",
 }
 
 
@@ -138,7 +141,8 @@ def appearance(
     style_choices)."""
     b = style.section("building")
     rng = style.rng(feature_id)
-    facade = pick_colour(rng, b["facade_palette"][group])
+    pal = b["facade_palette"]
+    facade = pick_colour(rng, pal.get(group) or pal["other"])
     choices: dict[str, Any] = {"facade_group": group}
     if b.get("facade_jitter"):  # issue #31: no two houses quite the same colour
         choices["facade_palette_colour"] = facade
@@ -277,6 +281,43 @@ def procedural_height(
     near = np.hypot(pts[:, 0] - c.x, pts[:, 1] - c.y) <= radius_m
     use = pts[near] if near.any() else pts
     return float(np.median(use[:, 2])), len(use)
+
+
+def lidar_capture_end(entries: Any) -> str | None:
+    """Latest capture end date (ISO) of the lock's LiDAR, DEM and DSM sources, if any
+    publishes one (the LINZ STAC collections do)."""
+    ends = [
+        str(e.version.get("capture_end"))[:10]
+        for e in entries
+        if e.role in ("lidar", "dem", "dsm")
+        and isinstance(e.version, dict)
+        and e.version.get("capture_end")
+    ]
+    return max(ends) if ends else None
+
+
+def newer_footprint_height(
+    rec: Mapping[str, Any], capture_end: str | None, min_ratio: float
+) -> tuple[float, str] | None:
+    """Latest source wins (#39): (height, edit date) when the footprint's record was
+    edited after the LiDAR was captured and gives a height at least ``min_ratio`` times
+    what the LiDAR measured: a building finished after the survey (the Christchurch
+    stadium). Else None. Lower record heights never win: tags that miss a building's
+    upper floors or a mast are common, and the LiDAR measured the building as it was."""
+    if capture_end is None:
+        return None
+    try:
+        props = json.loads(rec.get("source_properties") or "{}")
+    except (TypeError, ValueError):
+        return None
+    h = props.get("height")
+    edited = max((str(s.get("update_time") or "") for s in props.get("sources") or []), default="")
+    if not h or edited[:10] <= capture_end:
+        return None
+    measured = float(rec.get("height_m") or 0.0)
+    if float(h) < min_ratio * max(measured, 0.1):
+        return None
+    return float(h), edited[:10]
 
 
 def _pack(meshes: list[tuple[TriMesh, tuple[int, int, int, int]]]) -> dict[str, Any]:
@@ -581,7 +622,7 @@ def facade_group_of(row: Mapping[str, Any]) -> str | None:
     return _style_choice(row, "facade_group")
 
 
-FACADE_GROUP_NAMES = ("residential", "commercial", "industrial", "other")
+FACADE_GROUP_NAMES = ("residential", "commercial", "industrial", "stadium", "other")
 
 
 def facade_variants(ft: Mapping[str, Any] | None, group: str) -> list[dict[str, Any]]:
@@ -1122,7 +1163,7 @@ class BuildingsStage:
     # (issue #31); 8: doors (issue #31); 9: doors on the mesh outline, not the
     # footprint; 10: door base at the terrain in front of it (review on #31); 11: official
     # 3D buildings first, Overture footprints under them dropped (ADR 0042)
-    algorithm_version = "15"
+    algorithm_version = "18"
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ("buildings_3d",)
     config_key = "buildings"
@@ -1136,6 +1177,9 @@ class BuildingsStage:
         if cfg.get("roofer_version") != ROOFER_VERSION:
             raise StageError(f"config buildings.roofer_version must be {ROOFER_VERSION}")
         unobs = {"conflict_mode": "flag", **cfg["unobserved"]}
+        newer_cfg = {"mode": "off", "min_ratio": 2.0, **(cfg.get("newer_footprint") or {})}
+        capture_end = lidar_capture_end(ctx.lock.entries) if newer_cfg["mode"] == "use" else None
+        newer: dict[str, dict[str, Any]] = {}
         for key in ("mode", "conflict_mode"):
             if unobs[key] not in UNOBSERVED_MODES:
                 raise StageError(f"buildings.unobserved.{key} must be one of {UNOBSERVED_MODES}")
@@ -1321,6 +1365,29 @@ class BuildingsStage:
                 if mode == "procedural":
                     pending_procedural.append((row, roof))
                     continue
+                won = newer_footprint_height(row, capture_end, float(newer_cfg["min_ratio"]))
+                if won is not None:
+                    height, edited = won
+                    base = float(row["base_elev_m"])
+                    m3 = m1 = extrude(row["geometry"], base, base + height)
+                    left_out.add(i)  # its roofer roof is not the building now
+                    newer[row["feature_id"]] = {
+                        "measured_m": row["height_m"],
+                        "record_m": height,
+                        "edited": edited,
+                    }
+                    row.update(
+                        {
+                            "lod": "LoD1",
+                            "height_source": "overture",  # the record's height (schema value)
+                            "height_m": round(height, 3),
+                            "roof_elev_max_m": round(base + height, 3),
+                            "reconstruction_method": (
+                                f"footprint record edited {edited}, after the LiDAR "
+                                f"({capture_end}): its height wins (#39)"
+                            ),
+                        }
+                    )
                 if door_spec:  # on the walls drawn, not the footprint (review on #31)
                     edge = door_edge(
                         mesh_outline(m3), pieces, street_tree, float(door_spec["street_reach_m"])
@@ -1444,6 +1511,12 @@ class BuildingsStage:
             "count": len(on_street),
             "action": "dropped" if conflict["mode"] == "drop" else "kept",
             "feature_ids": sorted(on_street),
+        }
+        qa["newer_footprint"] = {
+            **newer_cfg,
+            "lidar_capture_end": capture_end,
+            "count": len(newer),
+            "buildings": dict(sorted(newer.items())),
         }
         qa["unobserved"] = {
             **unobs,

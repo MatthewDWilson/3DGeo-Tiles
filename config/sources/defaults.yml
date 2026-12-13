@@ -465,6 +465,24 @@ sources:
     licence: CC-BY-4.0
     attribution: "Land Information New Zealand via LINZ Data Service, CC BY 4.0"
     required: false
-    # [verify] in M10: how LDS takes the key for WFS (the M0 check used it); adapter not built yet
-    credential: {env: LINZ_DATA_SERVICE_API_KEY, query_param: key}
+    # Verified 2026-12-13 (#46): the WFS takes the key as "Authorization: key <value>".
+    credential: {env: LINZ_DATA_SERVICE_API_KEY, header: Authorization, header_prefix: "key "}
     params: {layer: 101290}
+
+  # Parcel boundaries for fences (#46, ADR 0045). NZ Primary Parcels, LDS layer 50772,
+  # CC BY 4.0 (read 2026-12-13); updated weekly, so the lock keeps the extract's sha256.
+  # Optional: without the key the build skips it and fences follow the plot rules.
+  # A parcel file of your own: a local_file entry with role parcels in user.yml.
+  - id: linz.parcels
+    adapter: lds_wfs
+    role: parcels
+    title: "NZ Primary Parcels (LDS layer 50772)"
+    crs: EPSG:2193
+    licence: CC-BY-4.0
+    attribution: "NZ Primary Parcels: Land Information New Zealand via LINZ Data Service, CC BY 4.0"
+    required: false
+    credential: {env: LINZ_DATA_SERVICE_API_KEY, header: Authorization, header_prefix: "key "}
+    params:
+      layer: 50772
+      geometry_column: shape
+      where: "parcel_intent NOT IN ('Road','Hydro','Railway')"

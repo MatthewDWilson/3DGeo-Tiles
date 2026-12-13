@@ -33,7 +33,7 @@
       "additionalProperties": {"type": "number", "minimum": 0},
       "minProperties": 1
     },
-    "facade_pattern": {"description": "punched: windows in a wall; glazed: ribbon glazing between spandrels; cladding: ribbed metal with a high window strip (ADR 0029).", "enum": ["punched", "glazed", "cladding"]},
+    "facade_pattern": {"description": "punched: windows in a wall; glazed: ribbon glazing between spandrels; cladding: ribbed metal with a high window strip (ADR 0029); stands: the open face of a stadium stand, columns and seat rows (#28).", "enum": ["punched", "glazed", "cladding", "stands"]},
     "hex": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
     "unit": {"type": "number", "minimum": 0, "maximum": 1},
     "weightedColours": {
@@ -81,6 +81,7 @@
             "residential": {"$ref": "#/$defs/weightedColours"},
             "commercial": {"$ref": "#/$defs/weightedColours"},
             "industrial": {"$ref": "#/$defs/weightedColours"},
+            "stadium": {"$ref": "#/$defs/weightedColours", "description": "Stadiums and grandstands (review on #28). Optional: without it they take the other palette."},
             "other": {"$ref": "#/$defs/weightedColours"}
           }
         },
@@ -142,7 +143,7 @@
             "pitched": {"$ref": "#/$defs/roofPatternWeights"},
             "by_group": {
               "type": "object",
-              "propertyNames": {"enum": ["residential", "commercial", "industrial", "other"]},
+              "propertyNames": {"enum": ["residential", "commercial", "industrial", "stadium", "other"]},
               "additionalProperties": {
                 "type": "object",
                 "additionalProperties": false,
@@ -171,7 +172,7 @@
             "by_group": {
               "description": "Per facade group (residential, commercial, industrial, other; ADR 0029): a texture of its own, replacing the keys given. Groups not listed use the texture above.",
               "type": "object",
-              "propertyNames": {"enum": ["residential", "commercial", "industrial", "other"]},
+              "propertyNames": {"enum": ["residential", "commercial", "industrial", "stadium", "other"]},
               "additionalProperties": {
                 "type": "object",
                 "additionalProperties": false,
@@ -327,7 +328,10 @@
       "properties": {
         "colour": {"$ref": "#/$defs/hex"},
         "alpha": {"$ref": "#/$defs/unit"},
-        "roughness": {"$ref": "#/$defs/unit"}
+        "roughness": {"$ref": "#/$defs/unit"},
+        "shore_colour": {"$ref": "#/$defs/hex", "description": "Review on #13: the colour at the banks; it blends to colour over gradient_m. Optional: without it the water is one colour."},
+        "gradient_m": {"type": "number", "exclusiveMinimum": 0, "description": "Distance from the bank (m) at which the water reaches colour (default 30)."},
+        "ripple": {"type": "object", "additionalProperties": false, "required": ["seed", "tile_m", "contrast"], "description": "A tiling ripple texture (review on #13), repeated every tile_m metres; the average colour is kept.", "properties": {"seed": {"type": "integer", "minimum": 0}, "tile_m": {"type": "number", "exclusiveMinimum": 0}, "contrast": {"$ref": "#/$defs/unit"}}}
       }
     },
     "evidence": {

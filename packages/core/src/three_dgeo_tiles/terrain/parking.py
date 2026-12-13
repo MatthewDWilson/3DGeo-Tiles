@@ -4,7 +4,11 @@ Car parks come from Overture ``base/infrastructure`` (OSM ``amenity=parking`` an
 ``parking_space``) as land classes; the ground texture gives them an asphalt
 material (ADR 0033). This module adds the white bay lines:
 
-- **Mapped bays** (``parking_space`` polygons): their outlines.
+- **Mapped bays** (``parking_space`` polygons): never curved, at most about 6 m long
+  (review on #43): each is replaced by its minimum rotated rectangle, and a rectangle
+  longer than ``MAX_SPACE_M`` is split: one bay wide, into pieces of at most
+  ``SPLIT_M`` (a 12 m line is two spaces end to end); a mapped row, into bays of
+  ``bay_w_m``. See :func:`regular_spaces`.
 - **Procedural bays**, for a paved car park of at least ``min_area_m2`` with no
   mapped bays inside: rows of ``bay_w_m`` x ``bay_d_m`` bays, back to back, with
   ``aisle_m`` aisles between the double rows, laid along the car park's long axis
@@ -31,6 +35,39 @@ from shapely import affinity
 from shapely.geometry.base import BaseGeometry
 
 PAVED_CLASSES = ("parking", "parking_space")
+#: A mapped space longer than this is more than one space (review on #43).
+MAX_SPACE_M = 6.7
+#: Longest piece when one-bay-wide spaces are split end to end.
+SPLIT_M = 6.0
+#: Wider than this, a mapped space is a row of bays side by side.
+ROW_MIN_W_M = 3.6
+
+
+def regular_spaces(space: BaseGeometry, bay_w_m: float) -> list[BaseGeometry]:
+    """Straight rectangles for one mapped ``parking_space`` polygon (see module doc)."""
+    rect = shapely.minimum_rotated_rectangle(space)
+    if rect.geom_type != "Polygon" or rect.area <= 0:
+        return []
+    p = np.asarray(rect.exterior.coords)[:4]
+    e1, e2 = p[1] - p[0], p[3] - p[0]
+    if np.hypot(*e1) < np.hypot(*e2):
+        e1, e2 = e2, e1
+    a, b = float(np.hypot(*e1)), float(np.hypot(*e2))
+    o = p[0]  # both edges start at the first corner
+    if a <= MAX_SPACE_M:
+        na = 1
+    elif b <= ROW_MIN_W_M:
+        na = math.ceil(a / SPLIT_M)
+    else:
+        na = max(1, round(a / bay_w_m))
+    nb = math.ceil(b / SPLIT_M) if b > MAX_SPACE_M else 1
+    out: list[BaseGeometry] = []
+    for i in range(na):
+        for j in range(nb):
+            q0 = o + e1 * (i / na) + e2 * (j / nb)
+            c = [q0, q0 + e1 / na, q0 + e1 / na + e2 / nb, q0 + e2 / nb]
+            out.append(shapely.Polygon(c))
+    return out
 
 
 def _axis_deg(poly: BaseGeometry) -> float:
@@ -95,7 +132,12 @@ def bay_lines(
     half = float(spec["line_width_m"]) / 2
     spaces = [g for g, c in lots if c == "parking_space"]
     tree = shapely.STRtree(spaces) if spaces else None
-    out: list[BaseGeometry] = [shapely.buffer(shapely.boundary(g), half) for g in spaces]
+    w = float(spec["bay_w_m"])
+    out: list[BaseGeometry] = [
+        shapely.buffer(shapely.boundary(r), half, join_style="mitre")
+        for g in spaces
+        for r in regular_spaces(g, w)
+    ]
     for g, c in lots:
         if c != "parking" or g.area < float(spec["min_area_m2"]):
             continue

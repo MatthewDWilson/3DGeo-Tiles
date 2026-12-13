@@ -1,6 +1,6 @@
 {
   "id": "switzerland",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "scope": [
     "CH",
     "CH-ZH"
@@ -104,6 +104,7 @@
           "weight": 0.2
         }
       ],
+      "stadium": [{"colour": "#d9d6cf", "weight": 0.6}, {"colour": "#c4c1b9", "weight": 0.4}],
       "other": [
         {
           "colour": "#e3ddd0",
@@ -209,6 +210,7 @@
         "tile": 0.35
       },
       "by_group": {
+        "stadium": {"flat": {"membrane": 1.0}, "pitched": {"membrane": 0.6, "corrugated": 0.4}},
         "commercial": {
           "flat": {
             "membrane": 0.6,
@@ -269,6 +271,7 @@
         }
       ],
       "by_group": {
+        "stadium": {"pattern": "stands", "bay_m": 8.0, "storey_m": 12.0, "window": 0.7, "contrast": 0.6, "variants": [{"weight": 1.0}]},
         "commercial": {
           "pattern": "glazed",
           "bay_m": 3.6,
@@ -909,7 +912,10 @@
   "water": {
     "colour": "#3e6470",
     "alpha": 0.85,
-    "roughness": 0.35
+    "roughness": 0.35,
+    "shore_colour": "#64908a",
+    "gradient_m": 30.0,
+    "ripple": {"seed": 0, "tile_m": 24.0, "contrast": 0.25}
   },
   "barrier": {
     "description": "Fences, hedges and walls (issue #31, ADR 0038). Mapped OSM barriers keep their class's type; elsewhere rule lines around the plots of houses in residential land use. Front lines take a type per plot from front_weights (none leaves the front open), side and edge lines from side_weights; the photo and nDSM can make any rule line a hedge.",

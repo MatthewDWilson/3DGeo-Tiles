@@ -40,6 +40,29 @@ def mosaic_ortho(
     overview matching ``res`` (``-ovr AUTO``), so only overview bytes are fetched.
     """
     vrt = dest.with_name(dest.stem + ".mosaic.vrt")
+    # GDAL's COG driver puts its temporary files in CPL_TMPDIR, else the current
+    # directory: keep them in the stage workspace (a 451 MB one ended up in a checkout).
+    old_tmp = gdal.GetConfigOption("CPL_TMPDIR")
+    gdal.SetConfigOption("CPL_TMPDIR", str(dest.parent))
+    try:
+        return _mosaic(
+            sources, dest, vrt, bounds, res, resampling, quality, window_m, window_workers
+        )
+    finally:
+        gdal.SetConfigOption("CPL_TMPDIR", old_tmp)
+
+
+def _mosaic(
+    sources: list[str],
+    dest: Path,
+    vrt: Path,
+    bounds: tuple[float, float, float, float],
+    res: float,
+    resampling: str,
+    quality: int,
+    window_m: float,
+    window_workers: int,
+) -> dict[str, Any]:
     with remote_reads():
         reset_network_stats()
         mosaic = gdal.BuildVRT(str(vrt), sources, options=gdal.BuildVRTOptions(bandList=[1, 2, 3]))

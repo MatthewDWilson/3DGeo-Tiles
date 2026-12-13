@@ -127,7 +127,7 @@ class HttpClient:
         if credential.query_param:
             return {credential.query_param: value}, {}
         assert credential.header is not None
-        return {}, {credential.header: value}
+        return {}, {credential.header: credential.header_prefix + value}
 
     def _request(
         self,

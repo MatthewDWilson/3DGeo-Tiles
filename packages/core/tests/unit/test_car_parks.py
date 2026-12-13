@@ -65,3 +65,31 @@ def test_paint_blends_by_coverage() -> None:
     # A third of a pixel row: one of the three supersampled rows.
     third = paint(rgb, shapely.box(0, 4, 10, 4.3), (0, 0, 10, 10), (250, 250, 250), 1.0)
     assert (third[5] == 117).all()
+
+
+def _sides(poly: shapely.Polygon) -> tuple[float, float]:
+    p = np.asarray(poly.exterior.coords)[:3]
+    s = sorted([float(np.hypot(*(p[1] - p[0]))), float(np.hypot(*(p[2] - p[1])))])
+    return s[1], s[0]
+
+
+def test_mapped_spaces_are_straight_and_at_most_6m() -> None:
+    """#43: never curved; a 12 m one-bay-wide space is two spaces end to end; a mapped
+    row of 10 m x 5 m is four bays side by side."""
+    from shapely import affinity
+
+    from three_dgeo_tiles.terrain.parking import regular_spaces
+
+    single = affinity.rotate(shapely.box(0, 0, 5.0, 2.5), 30, origin=(0, 0))
+    assert len(regular_spaces(single, 2.5)) == 1
+    double = affinity.rotate(shapely.box(0, 0, 12.0, 2.5), 30, origin=(0, 0))
+    parts = regular_spaces(double, 2.5)
+    assert len(parts) == 2 and all(abs(_sides(q)[0] - 6.0) < 1e-6 for q in parts)
+    row = shapely.box(0, 0, 10.0, 5.0)
+    parts = regular_spaces(row, 2.5)
+    assert len(parts) == 4 and all(abs(_sides(q)[1] - 2.5) < 1e-6 for q in parts)
+    # A curved outline (an arc-ended stall) becomes a rectangle: four straight sides.
+    curvy = shapely.box(0, 0, 5.0, 2.5).union(shapely.Point(5.0, 1.25).buffer(1.25))
+    (r,) = regular_spaces(curvy, 2.5)
+    assert len(r.exterior.coords) == 5
+    assert abs(shapely.area(shapely.union_all(parts)) - row.area) < 1e-6

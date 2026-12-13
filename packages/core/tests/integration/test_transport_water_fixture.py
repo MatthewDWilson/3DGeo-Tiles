@@ -166,6 +166,19 @@ def test_vegetation_qa_and_ids(built: dict[str, Any]) -> None:
     assert np.allclose(trees["top_elev_m"] - trees["ground_elev_m"], trees["height_m"], atol=0.002)
 
 
+def test_no_vegetation_inside_buildings(built: dict[str, Any]) -> None:
+    """#39: never a tree or a canopy patch inside a building polygon of the product."""
+    comp = built["companion"]
+    blds = shapely.union_all(comp[comp["feature_type"] == "building"].geometry.values)
+    trees = comp[comp["feature_type"] == "tree"]
+    assert not shapely.contains_xy(blds, trees.geometry.x, trees.geometry.y).any()
+    canopy = comp[comp["feature_type"] == "canopy"]
+    if len(canopy):
+        overlap = shapely.area(shapely.intersection(canopy.geometry.values, blds)).sum()
+        assert overlap < 1e-3 * max(float(canopy.geometry.area.sum()), 1.0)
+    assert built["vqa"]["in_building_dropped"] >= 0
+
+
 def test_style_change_reruns_only_style_stages(built: dict[str, Any], tmp_path: Path) -> None:
     """§7 M9: a new style profile re-runs only the style-consuming stages (fingerprints),
     the product records it, and its seeds change the tree choices."""
@@ -187,12 +200,12 @@ def test_style_change_reruns_only_style_stages(built: dict[str, Any], tmp_path: 
     for name in ("prepare", "features", "terrain"):
         assert res[name].fp == built["res"][name].fp
     manifest = json.loads((res["tiles"].dir / "manifest.json").read_text())
-    assert manifest["style_profile"] == {"ref": "test-variant@1.14.0", "sha256": style.sha256}
+    assert manifest["style_profile"] == {"ref": "test-variant@1.15.0", "sha256": style.sha256}
     comp = gpd.read_parquet(res["tiles"].dir / "metadata" / "features.parquet")
     for ftype in ("building", "road", "water", "tree"):
         sub = comp[comp["feature_type"] == ftype]
         if len(sub):
-            assert set(sub["style_profile"]) == {"test-variant@1.14.0"}, ftype
+            assert set(sub["style_profile"]) == {"test-variant@1.15.0"}, ftype
     old = built["companion"].set_index("feature_id")
     trees = comp[comp["feature_type"] == "tree"].set_index("feature_id")
     assert set(trees.index) <= set(old.index)  # measured geometry and IDs do not change

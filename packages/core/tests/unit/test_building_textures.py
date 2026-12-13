@@ -102,7 +102,7 @@ def test_facade_patterns_differ_and_tile() -> None:
                       dtype=float) / 255
         for p in textures.FACADE_PATTERNS
     }  # fmt: skip
-    assert len({im.tobytes() for im in imgs.values()}) == 3
+    assert len({im.tobytes() for im in imgs.values()}) == len(textures.FACADE_PATTERNS)
     glazed, cladding = imgs["glazed"], imgs["cladding"]
     assert glazed.mean() < imgs["punched"].mean()  # more glass
     # cladding: vertical ribs, so columns vary much more than rows (below the windows)

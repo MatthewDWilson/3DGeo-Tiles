@@ -53,7 +53,7 @@ def foliage(seed: int = 0, size: int = 256, contrast: float = 0.45) -> bytes:
 
 
 #: Facade patterns (per building class, ADR 0029).
-FACADE_PATTERNS = ("punched", "glazed", "cladding")
+FACADE_PATTERNS = ("punched", "glazed", "cladding", "stands")
 
 
 @cache
@@ -80,6 +80,8 @@ def facade(
         return _jpeg(_glazed(seed, size, window, contrast))
     if pattern == "cladding":
         return _jpeg(_cladding(seed, size, window, contrast))
+    if pattern == "stands":
+        return _jpeg(_stands(seed, size, window, contrast))
     if pattern != "punched":
         raise ValueError(f"unknown facade pattern {pattern!r}")
     rng = np.random.Generator(np.random.PCG64(seed))
@@ -155,6 +157,57 @@ def _cladding(seed: int, size: int, window: float, contrast: float) -> npt.NDArr
         pane = (v >= 0.80) & (v <= 0.90) & (np.abs(cell - 0.5) <= half)
         _cool_glass(rgb, pane, np.full_like(lum, 1.0 - contrast))
     return rgb
+
+
+def _stands(seed: int, size: int, window: float, contrast: float) -> npt.NDArray[np.float64]:
+    """Stadium (review on #28): the outside of a stand, one bay by one storey (about
+    8 m by 12 m). Light ribbed cladding (16 panels per bay), an open concourse band
+    ``window`` x 0.35 of the storey high with a column at the bay edge, a darker plinth,
+    and a bright fascia at the top with a shadow line under it. Not an office: no
+    rows of windows."""
+    rng = np.random.Generator(np.random.PCG64(seed))
+    v, u = _uv(size)
+    rib = 0.5 + 0.5 * np.cos(2 * np.pi * 16 * u)
+    lum = 0.95 - 0.06 * contrast * rib**6 - 0.02 * _field(rng, size, size / 48)
+    lum = np.where(v < 0.08, lum * 0.85, lum)  # plinth
+    lo = 0.42
+    hi = lo + 0.35 * min(max(window, 0.1), 1.0)
+    col = 0.05
+    slot = (v >= lo) & (v <= hi) & (u > col) & (u < 1 - col)
+    depth = 1.0 - contrast * (0.95 - 0.35 * (v - lo) / max(hi - lo, 1e-6))  # lit at the top
+    lum = np.where(slot, depth, lum)
+    lum = np.where((v > hi) & (v < hi + 0.015), lum * 0.8, lum)  # slab edge
+    lum = np.where(v > 0.9, 0.98, lum)  # fascia
+    lum = np.where((v > 0.88) & (v <= 0.9), 0.75, lum)  # its shadow
+    rgb = np.stack([lum, lum, lum * 1.01], axis=-1)
+    return np.minimum(rgb, 1.0)
+
+
+def _water_rgb(seed: int, size: int, contrast: float) -> npt.NDArray[np.float64]:
+    """Soft ripples (review on #13): wave crests stretched across the wind (x), with
+    finer chop, slightly cooler in the troughs. Tiles seamlessly."""
+    rng = np.random.Generator(np.random.PCG64(seed))
+    f = rng.standard_normal((size, size))
+    waves = ndimage.gaussian_filter(f, (size / 64, size / 16), mode="wrap")
+    chop = ndimage.gaussian_filter(rng.standard_normal((size, size)), size / 128, mode="wrap")
+    w = (waves - waves.mean()) / (waves.std() or 1.0)
+    c = (chop - chop.mean()) / (chop.std() or 1.0)
+    shade = np.tanh(0.7 * w + 0.3 * c)  # -1 trough .. 1 crest
+    lum = 1.0 - contrast * 0.5 * (1.0 - shade)
+    rgb = np.stack([lum * 0.98, lum, np.minimum(lum * 1.02, 1.0)], axis=-1)
+    return rgb
+
+
+@cache
+def water(seed: int = 0, size: int = 256, contrast: float = 0.25) -> bytes:
+    """A tiling water texture (JPEG): soft ripples, addressed in metres."""
+    return _jpeg(_water_rgb(seed, size, contrast))
+
+
+@cache
+def water_mean(seed: int = 0, size: int = 256, contrast: float = 0.25) -> float:
+    """Mean brightness of :func:`water`, so COLOR_0 / mean keeps the average colour."""
+    return float(_water_rgb(seed, size, contrast).mean())
 
 
 #: Roof patterns (ADR 0031): procedural, never cut from the ortho.

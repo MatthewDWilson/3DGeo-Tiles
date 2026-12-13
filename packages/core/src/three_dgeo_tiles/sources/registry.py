@@ -17,6 +17,7 @@ from three_dgeo_tiles.sources.base import Adapter, Context
 from three_dgeo_tiles.sources.config import Profile, SourceDescriptor
 from three_dgeo_tiles.sources.http import MissingCredentialError
 from three_dgeo_tiles.sources.http_bulk_tiles import HttpBulkTiles
+from three_dgeo_tiles.sources.lds_wfs import LdsWfs
 from three_dgeo_tiles.sources.local_file import LocalFile
 from three_dgeo_tiles.sources.lock import LockEntry, SourceLock
 from three_dgeo_tiles.sources.overture import Overture
@@ -35,6 +36,7 @@ ADAPTERS: dict[str, Adapter] = {
     "tiles3d": Tiles3d(),
     "overture": Overture(),
     "local_file": LocalFile(),
+    "lds_wfs": LdsWfs(),
 }
 
 

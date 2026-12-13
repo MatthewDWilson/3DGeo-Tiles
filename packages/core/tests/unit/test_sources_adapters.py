@@ -355,9 +355,9 @@ def test_optional_source_without_key_is_skipped(
     assert "Skipped optional sources" in coverage_markdown(result)
 
 
-def test_required_unimplemented_adapter_fails(tmp_path: Path) -> None:
-    desc = _desc("linz.outlines", "lds_wfs", "building_outlines", {})
-    with pytest.raises(SourceError, match="not implemented"):
+def test_required_source_with_bad_params_fails(tmp_path: Path) -> None:
+    desc = _desc("linz.outlines", "lds_wfs", "building_outlines", {})  # no layer
+    with pytest.raises(SourceError, match=r"linz\.outlines"):
         resolve_sources(_profile(desc.id), [desc], make_context(tmp_path))
 
 
@@ -375,3 +375,23 @@ def test_context_paths(tmp_path: Path) -> None:
     d = ctx.source_dir("linz.elevation.dem_1m", "01ABC")
     assert d == ctx.cache_root / "linz" / "linz.elevation.dem_1m" / "01ABC"
     assert ctx.rel(d / "x.tif") == "linz/linz.elevation.dem_1m/01ABC/x.tif"
+
+
+def test_user_parcel_file_and_missing_key(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """#46: a parcel file of the user's (local_file, role parcels) resolves; LINZ
+    parcels without the key are skipped, so the build goes on with the plot rules."""
+    from three_dgeo_tiles.sources.config import CredentialSpec
+
+    f = tmp_path / "parcels.geojson"
+    f.write_text('{"type": "FeatureCollection", "features": []}')
+    mine = _desc("user.parcels", "local_file", "parcels", {"paths": [str(f)]})
+    ctx = make_context(tmp_path)
+    res = resolve_sources(_profile(mine.id), [mine], ctx)
+    assert [e.role for e in res.lock.entries] == ["parcels"]
+    monkeypatch.delenv("LINZ_DATA_SERVICE_API_KEY", raising=False)
+    cred = CredentialSpec(env="LINZ_DATA_SERVICE_API_KEY", header="Authorization",
+                          header_prefix="key ")  # fmt: skip
+    linz = _desc("linz.parcels", "lds_wfs", "parcels", {"layer": 50772},
+                 required=False, credential=cred)  # fmt: skip
+    res = resolve_sources(_profile(linz.id), [linz], ctx)
+    assert res.lock.entries == [] and "not set" in res.skipped["linz.parcels"]

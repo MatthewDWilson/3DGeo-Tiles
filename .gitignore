@@ -40,3 +40,6 @@ playwright-report/
 Thumbs.db
 *.swp
 roofer.log.json
+
+# GDAL temporary files (COG driver), never committed
+*.tmp_*

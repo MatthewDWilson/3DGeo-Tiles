@@ -33,6 +33,8 @@ After that, a plan for a European application. The human approved amending §5.4
 | M12 EDDIE v5 plugin | Not started | R5 |
 
 ## Blocked
+- **Output contract (dev PR 54, asked 2026-12-13):** merged dev PR 54 writes `height_source` values `official` (and `procedural`, opt-in only) that metadata schema 1.1.0 does not list. Option A (recommended): schema 1.2.0 adds both, then Luxembourg is rebuilt and republished; option B: map them to existing values. Waiting for the human.
+- **Decisions asked, work continues meanwhile:** dev PR 48 (swissBUILDINGS3D as the Zurich default or an option; dev PR 57), dev issue 52 (Northland rural viewpoints and two style questions; dev PR 56), dev PR 28 (is the stadium facade the right direction).
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
 - **Why:** the account's GitHub Actions minutes reached 99% on 2026-12-12 (about 1,700 billed minutes since 1 December: 125 runs of about 14 minutes; viewer job about 8.4 minutes, lint and tests about 5.9).
@@ -52,6 +54,15 @@ After that, a plan for a European application. The human approved amending §5.4
 - **Neutral anchor names** done in ADR 0041 (`projected`, `projected_crs`, `H`, `vertical_crs`).
 - **Feedback issues:** dev PR 46 straight fences and optional parcel boundaries; dev PR 43 straight car-park bays split into about 6 m spaces; dev PR 13 water shading; dev PR 39 no vegetation inside buildings, and the latest source wins in conflicts; dev PR 28 a stadium style; dev PR 18 an Auckland bridge; dev PR 22 Auckland railway.
 - **New sites:** dev issue 51 Luxembourg with official 3D buildings (**priority**); dev issue 52 Northland rural (non-urban).
+
+## Review dev issue 50 fixes (dev PR 58, ADR 0045; in progress)
+- **Done in code:** dev PR 39 (no trees in buildings; a much taller footprint record edited after the LiDAR wins), dev PR 43 (straight car-park spaces of at most about 6 m), dev PR 46 (straight fence lines; optional parcels: LINZ NZ Primary Parcels or a user file), dev PR 18 (bridge ends follow the DSM where the DEM dips), dev PR 22 (rail tunnels and bridges from Overture `rail_flags`), dev PR 28 (stadium facade group), dev PR 13 (water gradient and ripples).
+- **Spike (2026-12-13), LDS WFS:** layer 50772 (NZ Primary Parcels, CC BY 4.0, updated 2026-12-11) via WFS 2.0 GetFeature with `cql_filter` (BBOX on `shape` plus a where clause), `sortBy=id` paging (1,000 per page, about 0.8 s, no overlap between pages). The key works as an `Authorization: key <value>` header, so it never goes in a URL. The LDS API metadata endpoint refuses this key (401), so the licence was read from the public layer page. Parcels in the locks: Christchurch 24,557, Auckland 42,964, Kaiapoi 3,811.
+- **Christchurch rebuilt:** product `2664ba2b736897f8` (QA pass, validator 0 errors, 1,072 s from cached prepare). Newer footprints: 9 buildings (One New Zealand Stadium 48 m, was 6.2 m). 2,725 trees dropped from inside buildings. Plots: 7,574 of 12,472 from parcels; 23,506 barriers, 420 km. Screenshots: `docs/evidence/review-50/`, posted on dev PR 39, dev PR 28, dev PR 13 and dev PR 46.
+- **Found on the way:** GDAL's COG driver wrote a 451 MB temporary file into the checkout (now `CPL_TMPDIR` = the stage workspace; `*.tmp_*` ignored); the parcels source was read but not credited, which blocked publish (now credited; a test checks that every stage's lock roles are attributed).
+- **Auckland rebuilt:** product `88afa026154a244b` (QA pass, validator 0 errors, 3,928 s). Hopetoun Street's west end: the 4.52 m step is gone (deck 27 m longer, following the DSM). Rail tunnels: the City Rail Link (3 km, all tunnel in Overture) is no longer laid on the surface; tunnel length skipped 10.8 → 22.8 km. Plots: 23,151 of 32,899 from 41,419 parcels. Posted on dev PR 18, dev PR 22 and dev PR 43 (dev PR 43 asks whether bus and truck bays should stay unsplit).
+- **Kaiapoi, Zurich, Luxembourg rebuilt** (all QA pass, validator 0 errors): Kaiapoi `25c49d355765e8f7` (333 s; 1,511 of 2,907 plots from parcels; 26 of 44 decks placed), Zurich `9d3d6a19a0f4b05b` (744 s), Luxembourg `77ead62596a2d57e` (748 s). Zurich and Luxembourg have no parcel source, so QA records `parcels.source: none` and the plot rules apply.
+- **Next:** the local gate on dev PR 58 (it runs the integration and viewer suites); then the M10 `review-checkpoint` issue.
 
 ## Europe: Luxembourg (dev issue 51, priority; dev PR 54, ADR 0042)
 - **Roof check: option A** (the human, dev PR 54, 2026-12-13). Product `66637fa4208594ad`: reconstructed roofs 0.183 m (0.5 m), official roofs 0.552 m (1.0 m, own row); 55 DSM-conflict footprints flagged `not_observed`, 24 empty footprints dropped; validator 0 errors; QA pass.

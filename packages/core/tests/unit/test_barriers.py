@@ -274,3 +274,41 @@ def test_barriers_tile_validates(tmp_path: Path) -> None:
     _write_tile(path, items, rows, decided, materials, tex, anchor, vertical_transformer(), None)
     rep = run_validator(path, content=True)
     assert rep["numErrors"] == 0, rep
+
+
+def test_side_lines_are_straight_between_l_shaped_houses() -> None:
+    """Review on #46: fence lines straight, not meandering; never through a house."""
+    block = shapely.box(X0, Y0, X0 + 40, Y0 + 40)
+    a = shapely.Polygon(  # an L-shaped house with a wing
+        [(X0 + 4, Y0 + 5), (X0 + 16, Y0 + 5), (X0 + 16, Y0 + 15), (X0 + 11, Y0 + 15),
+         (X0 + 11, Y0 + 25), (X0 + 4, Y0 + 25)]
+    )  # fmt: skip
+    b = shapely.box(X0 + 22, Y0 + 12, X0 + 34, Y0 + 30)  # staggered neighbour
+    cells = dict(rules.plots(block, [("a", a), ("b", b)]))
+    shared = shapely.line_merge(cells["a"].intersection(cells["b"]))
+    assert shared.geom_type == "LineString"
+    assert len(shared.coords) <= 3  # one straight run, or one bend
+    for fp in (a, b):
+        assert not shared.intersects(fp.buffer(-0.2))
+
+
+def test_parcel_plots_follow_parcels_and_fall_back() -> None:
+    """#46: with parcels, plots are the parcels; houses on one title split it, houses
+    with no parcel keep the plot rules."""
+    from three_dgeo_tiles.barriers.rules import parcel_plots
+
+    block = shapely.box(0, 0, 60, 30)
+    parcels = [shapely.box(0, 0, 17, 30), shapely.box(17, 0, 40, 30)]  # a crooked split
+    members = [
+        ("a", shapely.box(4, 10, 12, 20)),
+        ("b", shapely.box(20, 5, 26, 12)),  # b and c share the second parcel
+        ("c", shapely.box(30, 18, 36, 25)),
+        ("d", shapely.box(48, 10, 56, 20)),  # no parcel
+    ]
+    out, n = parcel_plots(block, members, parcels)
+    cells = dict(out)
+    assert n == 1 and sorted(cells) == ["a", "b", "c", "d"]
+    assert cells["a"].equals(parcels[0])
+    assert cells["b"].union(cells["c"]).area == pytest.approx(parcels[1].area, rel=1e-3)
+    assert cells["d"].within(shapely.box(40, 0, 60, 30).buffer(1e-6))
+    assert parcel_plots(block, members, [])[1] == 0  # no parcels: the plot rules only

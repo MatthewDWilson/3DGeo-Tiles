@@ -34,11 +34,11 @@ import rasterio
 import shapely
 from shapely.geometry.base import BaseGeometry
 
-from three_dgeo_tiles import crs
+from three_dgeo_tiles import crs, textures
 from three_dgeo_tiles.buildings.lod1 import raster_values
 from three_dgeo_tiles.crs import vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
-from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec
+from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec, TextureSpec
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -173,11 +173,39 @@ def water_level(
     return float(np.percentile(vals, 5)), "dem_p5", n
 
 
+def shore_distance(geom: BaseGeometry, xy: FloatArray) -> FloatArray:
+    """Distance (m) from each point to the polygon's boundary (banks and islands)."""
+    segs = []
+    for ring in shapely.get_rings(shapely.get_parts(geom)):
+        c = np.asarray(ring.coords)[:, :2]
+        segs.append(np.stack([c[:-1], c[1:]], axis=1))
+    if not segs:
+        return np.full(len(xy), np.inf)
+    lines = shapely.linestrings(np.concatenate(segs))
+    tree = shapely.STRtree(lines)
+    pts = shapely.points(xy[:, 0], xy[:, 1])
+    _, dist = tree.query_nearest(pts, return_distance=True, all_matches=False)
+    return np.asarray(dist, dtype=np.float64)
+
+
+def graded_colours(
+    dist: FloatArray, deep: tuple[int, ...], shore: tuple[int, ...], gradient_m: float
+) -> npt.NDArray[np.uint8]:
+    """Per-vertex RGBA (review on #13): the shore colour at the bank, the deep colour
+    ``gradient_m`` out and beyond, eased so the change is quick near the bank."""
+    t = np.clip(dist / max(gradient_m, 1e-6), 0.0, 1.0) ** 0.6
+    d, sh = np.asarray(deep, dtype=float), np.asarray(shore, dtype=float)
+    rgba = sh[None, :] + (d - sh)[None, :] * t[:, None]
+    out: npt.NDArray[np.uint8] = np.clip(np.rint(rgba), 0, 255).astype(np.uint8)
+    return out
+
+
 class WaterStage:
     name = "water"
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
-    # 2: never under the terrain; 3: level normals (ADR 0017); 4: style; 5: channels
-    algorithm_version = "5"
+    # 2: never under the terrain; 3: level normals (ADR 0017); 4: style; 5: channels;
+    # 6: shore-to-deep colour gradient and a ripple texture (review on #13)
+    algorithm_version = "6"
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "water"
@@ -234,9 +262,45 @@ class WaterStage:
             terrain_meshes(terr.dir, grid.max_level), grid.cell_size(grid.max_level)
         )
         rgba = hex_rgba(cfg["colour"], float(cfg["alpha"]))
-        material = MaterialSpec(
-            "water", roughness=float(cfg["roughness"]), alpha_blend=True, double_sided=False
+        shore = (
+            hex_rgba(cfg["shore_colour"], float(cfg["alpha"])) if cfg.get("shore_colour") else None
         )
+        gradient_m = float(cfg.get("gradient_m", 30.0))
+        ripple = cfg.get("ripple")
+        texture, tile_m, scale = None, 1.0, 1.0
+        if ripple:
+            seed, contrast = int(ripple["seed"]), float(ripple["contrast"])
+            texture = TextureSpec(textures.water(seed, contrast=contrast), repeat=True)
+            tile_m = float(ripple["tile_m"])
+            scale = 1.0 / textures.water_mean(seed, contrast=contrast)
+        material = MaterialSpec(
+            "water",
+            roughness=float(cfg["roughness"]),
+            alpha_blend=True,
+            double_sided=False,
+            texture=texture,
+        )
+
+        def shade(geom: BaseGeometry, xyz: FloatArray, channel: bool) -> tuple[Any, Any]:
+            """(vertex RGBA or None, UV or None) for one piece."""
+            vrgba = None
+            if shore is not None or texture is not None:
+                if shore is not None and not channel:
+                    vrgba = graded_colours(shore_distance(geom, xyz), rgba, shore, gradient_m)
+                elif shore is not None:  # narrow channels: halfway between
+                    mid = tuple(round((a + b) / 2) for a, b in zip(rgba, shore, strict=True))
+                    vrgba = np.tile(np.asarray(mid, dtype=np.uint8), (len(xyz), 1))
+                else:
+                    vrgba = np.tile(np.asarray(rgba, dtype=np.uint8), (len(xyz), 1))
+                if texture is not None:  # the texture darkens on average: lift COLOR_0
+                    rgb = np.minimum(vrgba[:, :3].astype(float) * scale, 255)
+                    vrgba = np.concatenate([np.rint(rgb).astype(np.uint8), vrgba[:, 3:]], axis=1)
+            uv = None
+            if texture is not None:  # whole-tile shift: seamless, and float32-safe
+                uv = xyz[:, :2] / tile_m
+                uv = uv - np.floor(uv.min(axis=0)) if len(uv) else uv
+            return vrgba, uv
+
         off = float(cfg["surface_offset_m"])
         drape_cfg = {
             "drape_offset_m": off,
@@ -272,7 +336,10 @@ class WaterStage:
                     zs.append(xyz[:, 2])
                     if not channel:
                         draped_v += int((xyz[:, 2] > level + off + 1e-3).sum())
-                    by_cell.setdefault(cell, []).append(FeatureMesh(row, xyz, tris, rgba))
+                    vrgba, uv = shade(geom, xyz, channel)
+                    by_cell.setdefault(cell, []).append(
+                        FeatureMesh(row, xyz, tris, rgba, vertex_rgba=vrgba, uv=uv)
+                    )
                 if channel:
                     # A channel's "level" is the median of its draped surface.
                     level = float(np.median(np.concatenate(zs))) - off if zs else float("nan")
@@ -316,7 +383,17 @@ class WaterStage:
                         ),
                         "algorithm_version": self.algorithm_version,
                         "style_choices": json.dumps(
-                            {"colour": cfg["colour"], "alpha": cfg["alpha"]}, sort_keys=True
+                            {
+                                "colour": cfg["colour"],
+                                "alpha": cfg["alpha"],
+                                **(
+                                    {"shore_colour": cfg["shore_colour"], "gradient_m": gradient_m}
+                                    if shore is not None
+                                    else {}
+                                ),
+                                **({"ripple": ripple} if ripple else {}),
+                            },
+                            sort_keys=True,
                         ),
                         "fallback_reason": ""
                         if source in ("lidar_class9_median", "dem_drape")

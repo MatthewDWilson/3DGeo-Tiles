@@ -58,6 +58,7 @@ LAYER_SOURCES: dict[str, tuple[str, ...]] = {
         "dsm",
         "dem",
         "geoid",
+        "parcels",  # #46: plot boundaries, when a parcels source is set
     ),
 }
 
@@ -131,7 +132,7 @@ class TilesStage:
     name = "tiles"
     # 2: FIELDS.md, optional GPKG, style profile; 3: terrain attributes OSM land (ADR 0033);
     # 4: the barriers layer, optional (ADR 0038); 5: neutral manifest anchor names (ADR 0041)
-    algorithm_version = "6"
+    algorithm_version = "7"
     upstream: tuple[str, ...] = tuple(LAYER_SOURCES)
     lock_roles: tuple[str, ...] = ()
     config_key = "tiles"

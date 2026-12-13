@@ -20,6 +20,11 @@
           "default": null,
           "title": "Header"
         },
+        "header_prefix": {
+          "default": "",
+          "title": "Header Prefix",
+          "type": "string"
+        },
         "query_param": {
           "anyOf": [
             {
@@ -170,7 +175,8 @@
             "land_cover",
             "infrastructure",
             "geoid",
-            "building_outlines"
+            "building_outlines",
+            "parcels"
           ],
           "title": "Role",
           "type": "string"

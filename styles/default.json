@@ -1,6 +1,6 @@
 {
   "id": "default",
-  "version": "1.14.0",
+  "version": "1.15.0",
   "scope": "global",
   "provisional": false,
   "description": "Generic default profile (plan §5.10): neutral, plausible materials with no regional claims. Measured values (roof colours sampled from the orthophoto, heights from LiDAR) always take precedence; this profile fills only what is not observed.",
@@ -36,6 +36,7 @@
         {"colour": "#898f94", "weight": 0.3},
         {"colour": "#ada99f", "weight": 0.2}
       ],
+      "stadium": [{"colour": "#d9d6cf", "weight": 0.6}, {"colour": "#c4c1b9", "weight": 0.4}],
       "other": [
         {"colour": "#ded9ce", "weight": 0.3},
         {"colour": "#3f4144", "weight": 0.25},
@@ -71,6 +72,7 @@
       "flat": {"membrane": 0.7, "gravel": 0.3},
       "pitched": {"corrugated": 0.65, "tile": 0.35},
       "by_group": {
+        "stadium": {"flat": {"membrane": 1.0}, "pitched": {"membrane": 0.6, "corrugated": 0.4}},
         "commercial": {"flat": {"membrane": 0.6, "gravel": 0.4}, "pitched": {"corrugated": 0.9, "tile": 0.1}},
         "industrial": {"flat": {"membrane": 0.5, "corrugated": 0.5}, "pitched": {"corrugated": 1.0}}
       }
@@ -85,6 +87,7 @@
         {"weight": 0.1, "window": 0.85, "window_h": 0.55, "bay_m": 4.0, "contrast": 0.55}
       ],
       "by_group": {
+        "stadium": {"pattern": "stands", "bay_m": 8.0, "storey_m": 12.0, "window": 0.7, "contrast": 0.6, "variants": [{"weight": 1.0}]},
         "commercial": {
           "pattern": "glazed", "bay_m": 3.6, "storey_m": 3.6, "window": 0.55, "contrast": 0.55,
           "variants": [
@@ -233,7 +236,7 @@
     "foliage_texture": {"seed": 0, "repeat_m": 2.0, "contrast": 0.45},
     "roughness": 0.9
   },
-  "water": {"colour": "#3d5f73", "alpha": 0.85, "roughness": 0.35},
+  "water": {"colour": "#3d5f73", "alpha": 0.85, "roughness": 0.35, "shore_colour": "#6a8f8c", "gradient_m": 30.0, "ripple": {"seed": 0, "tile_m": 24.0, "contrast": 0.25}},
   "barrier": {
     "description": "Fences, hedges and walls (issue #31, ADR 0038). Mapped OSM barriers keep their class's type; elsewhere rule lines around the plots of houses in residential land use. Front lines take a type per plot from front_weights (none leaves the front open), side and edge lines from side_weights; the photo and nDSM can make any rule line a hedge.",
     "roughness": 0.9,

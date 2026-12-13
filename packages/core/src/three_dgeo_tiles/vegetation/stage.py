@@ -160,7 +160,11 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
     sink = float(job["trunk_sink_m"])
     streets = shapely.from_wkb(bytes.fromhex(job["streets"])) if job.get("streets") else None
     max_move = float(job.get("max_move_m", 0.0))
-    moved = dropped = 0
+    # Never inside a building polygon (#39): the footprints can be newer than the LiDAR.
+    blds = shapely.from_wkb(bytes.fromhex(job["buildings"])) if job.get("buildings") else None
+    if blds is not None:
+        shapely.prepare(blds)
+    moved = dropped = in_building = 0
     out_trees = []
     tree_labels = np.zeros(len(tops) + 1, dtype=bool)
     label_of = {(int(r), int(c)): k + 1 for k, (r, c) in enumerate(tops)}
@@ -177,6 +181,11 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
                 continue
             x, y, d = spot
             moved += d > 0
+        if blds is not None and (
+            shapely.contains_xy(blds, x, y) or shapely.contains_xy(blds, t.x, t.y)
+        ):
+            in_building += 1
+            continue
         ground = float(dem(np.array([x]), np.array([y]))[0])
         terr = float(terrain(np.array([x]), np.array([y]))[0])
         base = (min(ground, terr) if np.isfinite(terr) else ground) - sink
@@ -197,6 +206,8 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
     in_tree = tree_labels[labels]
     patches = []
     region = polygonal(shapely.intersection(core, aoi))
+    if blds is not None:
+        region = polygonal(shapely.difference(region, blds))
     for p in canopy_patches(raw, sm, in_tree):
         clipped = polygonal(shapely.intersection(p.polygon, region))
         if clipped.is_empty:
@@ -225,6 +236,7 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
         "trees": out_trees,
         "patches": patches,
         "off_street": {"moved": moved, "dropped": dropped},
+        "in_building": in_building,
     }
 
 
@@ -233,8 +245,8 @@ class VegetationStage:
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
     # 2: style profile (§5.10); 3: foliage texture + UVs; 4: trunks off public streets
     # (ADR 0035); 5: crown palettes per archetype (issue #31)
-    algorithm_version = "5"
-    upstream: tuple[str, ...] = ("prepare", "features", "terrain")
+    algorithm_version = "6"
+    upstream: tuple[str, ...] = ("prepare", "features", "terrain", "buildings")
     lock_roles: tuple[str, ...] = ()
     config_key = "vegetation"
     consumes_style = True
@@ -244,6 +256,7 @@ class VegetationStage:
     ) -> dict[str, Any]:
         cfg = ctx.config["vegetation"]
         prep, feats, terr = upstream["prepare"], upstream["features"], upstream["terrain"]
+        bldg = upstream["buildings"]
         grid, aoi = ctx.grid, ctx.aoi.nztm
         lidar_src = next((e.source_id for e in ctx.lock.entries if e.role == "lidar"), None)
         if lidar_src is None:
@@ -278,10 +291,21 @@ class VegetationStage:
                 float(road["default_width_m"]),
                 clip=aoi.buffer(margin),
             )
+        # The footprints of the buildings in the product (#39).
+        comp = bldg.dir / "_companion.parquet"
+        footprints = (
+            shapely.union_all(gpd.read_parquet(comp, columns=["geometry"]).geometry.values)
+            if comp.exists()
+            else shapely.Polygon()
+        )
         cjobs: dict[str, dict[str, Any]] = {}
         for cell in grid.cells_intersecting(BATCH_LEVEL, aoi):
             cb = shapely.box(*grid.bounds(cell)).buffer(1.0)
             local = shapely.intersection(streets, cb) if not streets.is_empty else streets
+            cbm = shapely.box(*grid.bounds(cell)).buffer(margin)
+            local_b = (
+                shapely.intersection(footprints, cbm) if not footprints.is_empty else footprints
+            )
             cjobs[f"cell/{cell.ix}_{cell.iy}"] = {
                 "cell": list(grid.bounds(cell)),
                 "margin_m": margin,
@@ -294,6 +318,7 @@ class VegetationStage:
                 "trunk_sink_m": float(cfg["trunk_sink_m"]),
                 "streets": "" if local.is_empty else shapely.to_wkb(local, hex=True),
                 "max_move_m": float(off.get("max_move_m", 0.0)),
+                "buildings": "" if local_b.is_empty else shapely.to_wkb(local_b, hex=True),
             }
         results = ws.parallel_steps(cjobs, vegetation_cell, ctx.workers)
 
@@ -491,6 +516,7 @@ class VegetationStage:
             "crowns_below_4m2": sum(r["crowns_too_small"] for r in results.values()),
             "tree_crown_area_m2": round(crown_area, 1),
             "archetypes": dict(sorted(archetype_counts.items())),
+            "in_building_dropped": sum(r.get("in_building", 0) for r in results.values()),
             "off_street": {
                 "moved": sum(r.get("off_street", {}).get("moved", 0) for r in results.values()),
                 "dropped": sum(r.get("off_street", {}).get("dropped", 0) for r in results.values()),

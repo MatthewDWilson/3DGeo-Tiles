@@ -16,4 +16,5 @@ sources:
   - overture.land_cover
   - overture.infrastructure
   - proj.nzgeoid2016
+  - linz.parcels   # optional (#46): needs LINZ_DATA_SERVICE_API_KEY
 overrides: {}

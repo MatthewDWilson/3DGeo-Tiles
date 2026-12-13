@@ -1,6 +1,6 @@
 {
   "id": "canterbury",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "scope": [
     "NZ",
     "NZ-CAN"
@@ -39,6 +39,7 @@
         {"colour": "#898f94", "weight": 0.3},
         {"colour": "#ada99f", "weight": 0.2}
       ],
+      "stadium": [{"colour": "#d9d6cf", "weight": 0.6}, {"colour": "#c4c1b9", "weight": 0.4}],
       "other": [
         {"colour": "#ded9ce", "weight": 0.3},
         {"colour": "#3f4144", "weight": 0.25},
@@ -75,6 +76,7 @@
       "flat": {"membrane": 0.7, "gravel": 0.3},
       "pitched": {"corrugated": 0.65, "tile": 0.35},
       "by_group": {
+        "stadium": {"flat": {"membrane": 1.0}, "pitched": {"membrane": 0.6, "corrugated": 0.4}},
         "commercial": {"flat": {"membrane": 0.6, "gravel": 0.4}, "pitched": {"corrugated": 0.9, "tile": 0.1}},
         "industrial": {"flat": {"membrane": 0.5, "corrugated": 0.5}, "pitched": {"corrugated": 1.0}}
       }
@@ -89,6 +91,7 @@
         {"weight": 0.1, "window": 0.85, "window_h": 0.55, "bay_m": 4.0, "contrast": 0.55}
       ],
       "by_group": {
+        "stadium": {"pattern": "stands", "bay_m": 8.0, "storey_m": 12.0, "window": 0.7, "contrast": 0.6, "variants": [{"weight": 1.0}]},
         "commercial": {
           "pattern": "glazed", "bay_m": 3.6, "storey_m": 3.6, "window": 0.55, "contrast": 0.55,
           "variants": [
@@ -351,7 +354,10 @@
   "water": {
     "colour": "#41494c",
     "alpha": 0.85,
-    "roughness": 0.35
+    "roughness": 0.35,
+    "shore_colour": "#5e6d69",
+    "gradient_m": 30.0,
+    "ripple": {"seed": 0, "tile_m": 24.0, "contrast": 0.25}
   },
   "evidence": {
     "method": "Sunlit median orthophoto colour per feature (brighter 75% of pixels; tree crowns keep only excess-green > 0 pixels, roads drop excess-green > 20 verge pixels, water skips dry basins and pools), stratified sample thinned by feature-ID hash, 50/50 calibration/held-out split by feature-ID hash; palettes by deterministic k-means in CIELAB (three_dgeo_tiles.stylecal, ADR 0027).",

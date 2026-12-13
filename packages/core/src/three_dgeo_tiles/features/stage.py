@@ -82,8 +82,15 @@ def map_building(rec: dict[str, Any], release: str) -> dict[str, Any]:
     }
 
 
+def segment_flags(rec: Mapping[str, Any]) -> list[Any]:
+    """Flag rules of a segment: Overture keeps rail flags (``is_tunnel``, ``is_bridge``)
+    in ``rail_flags``, road flags in ``road_flags`` (review on #22: the City Rail Link
+    tunnel lost its ``is_tunnel`` and was draped on the surface)."""
+    return [*(rec.get("road_flags") or []), *(rec.get("rail_flags") or [])]
+
+
 def map_segment(rec: dict[str, Any], release: str) -> dict[str, Any]:
-    fl = ov.flags(rec.get("road_flags"))
+    fl = ov.flags(segment_flags(rec))
     level = ov.first_value(rec.get("level_rules"))
     return {
         **_common(
@@ -99,7 +106,7 @@ def map_segment(rec: dict[str, Any], release: str) -> dict[str, Any]:
         "is_tunnel": "is_tunnel" in fl,
         "level": level,
         "linear_ranges": json.dumps(
-            ov.linear_ranges(rec.get("level_rules"), rec.get("road_flags")),
+            ov.linear_ranges(rec.get("level_rules"), segment_flags(rec)),
             sort_keys=True,
             separators=(",", ":"),
         ),
@@ -165,7 +172,7 @@ class FeaturesStage:
     # 2: transport ``linear_ranges`` (M10 bridges); 3: ``rail:`` IDs (ADR 0024);
     # 4: optional ``land`` polygons (ADR 0033); 5: car parks from base/infrastructure
     # (issue #31)
-    algorithm_version = "5"
+    algorithm_version = "6"
     upstream: tuple[str, ...] = ()
     lock_roles: tuple[str, ...] = ("buildings", "transport", "water", *LAND_ROLES)
     config_key = "features"

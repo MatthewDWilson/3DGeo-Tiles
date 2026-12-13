@@ -44,6 +44,7 @@ Role = Literal[
     "infrastructure",
     "geoid",
     "building_outlines",
+    "parcels",
 ]
 
 
@@ -54,6 +55,8 @@ class CredentialSpec(BaseModel):
     env: str
     query_param: str | None = None
     header: str | None = None
+    #: Put before the value in the header, e.g. ``"key "`` for the LINZ Data Service.
+    header_prefix: str = ""
 
     @model_validator(mode="after")
     def _one_place(self) -> CredentialSpec:

@@ -53,6 +53,10 @@ buildings:          # plan §6.5, §6.6; roofer pinned in ADR 0016
   # a block as tall as the median observed building within procedural_radius_m.
   unobserved: {mode: drop, max_height_m: 1.0, dsm_conflict_m: null, conflict_mode: flag,
                procedural_radius_m: 150}
+  # Latest source wins (#39, ADR 0045): a footprint record edited after the LiDAR capture
+  # that gives a height at least min_ratio times the LiDAR's becomes an LoD1 block at the
+  # record's height (height_source overture). Off where no source dates the LiDAR.
+  newer_footprint: {mode: use, min_ratio: 2.0}
   # Public streets win over footprints with at least min_share on them (ADR 0035).
   street_conflict: {mode: drop, min_share: 0.25}
   # Official 3D buildings (sources with role buildings_3d, ADR 0042) come first, in their

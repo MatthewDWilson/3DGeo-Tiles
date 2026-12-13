@@ -218,3 +218,50 @@ def test_extend_decks_moves_short_ends_to_the_abutment() -> None:
     # Never past max_extend_m: no abutment within 15 m keeps the end.
     out2 = extend_decks(line, parts, lambda p: (9.0, 9.0, 9.0, 9.0), dem, BCFG)
     assert out2[1].line.length == pytest.approx(20) and out2[1].extended_m == (0.0, 0.0)
+
+
+def test_extend_decks_follows_the_dsm_where_the_dem_dips() -> None:
+    """Review on #18 (Hopetoun Street): the DEM dips under the abutment, so it never
+    meets the deck within reach; the DSM shows the road ramping down to the ground."""
+    line = shapely.LineString([(0, 0), (100, 0)])
+    rec = _rec(linear_ranges([{"between": [0.3, 0.7], "value": 1}], None))
+    parts = split_parts(rec)
+
+    def dem(x: object, y: object) -> np.ndarray:  # ground 50 m; dips to 47 m by the deck
+        xa = np.asarray(x, dtype=float)
+        return np.where((xa > 8) & (xa < 92), 47.0, 50.0)
+
+    def dsm(x: object, y: object) -> np.ndarray:  # the ramp: 50 m at x <= 8, 52 m at 30
+        xa = np.asarray(x, dtype=float)
+        up = np.clip((xa - 8) / 22, 0, 1) * 2.0
+        down = np.clip((92 - xa) / 22, 0, 1) * 2.0
+        return 50.0 + np.minimum(up, down)
+
+    ends = lambda p: (52.0, 52.0, 5.0, 5.0)  # noqa: E731
+    assert extend_decks(line, parts, ends, dem, BCFG)[1].extended_m == (0.0, 0.0)
+    out = extend_decks(line, parts, ends, dem, BCFG, dsm=dsm)
+    deck = out[1]
+    # The first on-ground point with a ramp no steeper than 8%: x = 5 (2 m over 25 m).
+    assert deck.line.coords[0][0] == pytest.approx(5) and deck.extended_m[0] == 25.0
+    assert deck.line.coords[-1][0] == pytest.approx(95)
+
+
+def test_rail_tunnel_flags_come_from_rail_flags() -> None:
+    """Review on #22: Overture puts a railway's is_tunnel in rail_flags (the City Rail
+    Link, levels -2 and -3, was draped on the surface)."""
+    from three_dgeo_tiles.features.stage import map_segment
+
+    rec = {
+        "id": "18a89c79", "subtype": "rail", "class": "standard_gauge",
+        "geometry": shapely.LineString([(0, 0), (100, 0)]),
+        "level_rules": [{"between": [0.0, 0.925], "value": -2},
+                        {"between": [0.925, 1.0], "value": -3}],
+        "road_flags": None,
+        "rail_flags": [{"between": None, "values": ["is_passenger", "is_tunnel"]}],
+    }  # fmt: skip
+    row = map_segment(rec, "2026-11-18.0")
+    assert row["is_tunnel"] is True
+    ranges = json.loads(row["linear_ranges"])
+    assert all("is_tunnel" in r["flags"] for r in ranges)
+    parts = split_parts({**row, "geometry": rec["geometry"]})
+    assert {p.kind for p in parts} == {TUNNEL}

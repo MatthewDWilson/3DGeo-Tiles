@@ -478,3 +478,50 @@ def test_procedural_height_uses_neighbours() -> None:
     assert (h, n) == (10.0, 3)
     h, n = procedural_height(fp, [(900.0, 0.0, 40.0)], 150.0)  # none near: all of them
     assert (h, n) == (40.0, 1)
+
+
+def test_newer_footprint_height_wins_only_when_much_taller() -> None:
+    """#39: the Christchurch stadium (OSM 48 m, edited 2026) over 2021 LiDAR (6.2 m)."""
+    import json as _json
+
+    from three_dgeo_tiles.buildings.stage import newer_footprint_height
+
+    def rec(h: float | None, edited: str, measured: float) -> dict[str, object]:
+        props = {"height": h, "sources": [{"update_time": edited}]}
+        return {"source_properties": _json.dumps(props), "height_m": measured}
+
+    end = "2021-02-16"
+    assert newer_footprint_height(rec(48.0, "2026-09-28T13:03:20Z", 6.2), end, 2.0) == (
+        48.0,
+        "2026-09-28",
+    )
+    assert newer_footprint_height(rec(48.0, "2020-05-01T00:00:00Z", 6.2), end, 2.0) is None
+    assert newer_footprint_height(rec(10.0, "2026-09-28T00:00:00Z", 6.2), end, 2.0) is None
+    assert newer_footprint_height(rec(21.0, "2026-09-28T00:00:00Z", 76.4), end, 2.0) is None
+    assert newer_footprint_height(rec(None, "2026-09-28T00:00:00Z", 1.0), end, 2.0) is None
+    assert newer_footprint_height(rec(48.0, "2026-09-28T00:00:00Z", 6.2), None, 2.0) is None
+
+
+def test_lidar_capture_end_takes_the_latest_elevation_date() -> None:
+    from types import SimpleNamespace
+
+    from three_dgeo_tiles.buildings.stage import lidar_capture_end
+
+    entries = [
+        SimpleNamespace(role="lidar", version={"collection": "NZ20_Canterbury"}),
+        SimpleNamespace(role="dem", version={"capture_end": "2021-02-16T11:00:00Z"}),
+        SimpleNamespace(role="imagery", version={"capture_end": "2025-01-01T00:00:00Z"}),
+    ]
+    assert lidar_capture_end(entries) == "2021-02-16"
+    assert lidar_capture_end(entries[:1]) is None
+
+
+def test_stadiums_get_the_stands_facade() -> None:
+    """Review on #28: stadiums and grandstands looked like office buildings."""
+    from three_dgeo_tiles import textures
+    from three_dgeo_tiles.buildings.stage import facade_group
+
+    assert facade_group("entertainment", "stadium") == "stadium"
+    assert facade_group(None, "grandstand") == "stadium"
+    jpg = textures.facade(0, pattern="stands", window=0.7, contrast=0.6)
+    assert jpg[:2] == b"\xff\xd8" and jpg != textures.facade(0, pattern="cladding")
