@@ -59,6 +59,7 @@ nodejs = "22.*"
 matplotlib-base = ">=3.11.2,<4"
 meshoptimizer = "==1.3"
 libgdal-jp2openjpeg = "==3.13.3"
+dracopy = "==2.2.0"
 
 [pypi-dependencies]
 3dgeo-tiles = { path = "packages/core", editable = true }

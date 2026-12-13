@@ -846,6 +846,7 @@ Specified against the verified contract (C10–C12). **Re-verify the contract at
 - Object storage publishing.
 - Progressive delivery.
 - *For consideration* (the human, dev PR 54): procedural generation of building details the sources cannot give (balconies, window recesses, roof fittings), guided by what official 3D models show.
+- Opt-in (the human, dev PR 48): procedural window textures on untextured official 3D walls (swissBUILDINGS3D), off by default so released datasets do not change. Low priority.
 
 ### Mapping to the design's stages
 

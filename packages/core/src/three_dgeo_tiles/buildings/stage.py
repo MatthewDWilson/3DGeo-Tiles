@@ -58,6 +58,7 @@ from three_dgeo_tiles.buildings.official import (
     roof_top_at,
     texture_colour,
     to_trimesh,
+    triangle_kinds,
 )
 from three_dgeo_tiles.buildings.roofer import (
     ROOFER_VERSION,
@@ -987,8 +988,12 @@ def official_record(
     terrain: TerrainAt,
     style: Any,
     dsm: Any = None,
+    ortho: Any = None,
 ) -> tuple[dict[str, Any], TriMesh, TriMesh, tuple[int, ...]]:
     """Companion row, L3 mesh, LoD1.2 block and roof colour of an official building.
+
+    An untextured building (swissBUILDINGS3D) takes its roof colour from ``ortho`` and
+    its facade colour from the style, as a roofer building does (ADR 0044).
 
     With ``dsm``, the row's ``_dsm_d`` holds |roof − DSM| for the DSM cells inside the
     footprint shrunk by 0.5 m, as for the roofer buildings (§6.6)."""
@@ -1006,6 +1011,14 @@ def official_record(
     provider = entry.source_id.split(".", 1)[0]
     fid = f"bldg:{provider}:{b.building_id}"
     textured = [p for p in b.parts if p.image is not None]
+    choices: dict[str, Any] = {}
+    observed = bool(textured)
+    if not textured:
+        rgba, n_px, _ = (
+            colour.roof_evidence(ortho, fp) if ortho else (colour.ROOF_FALLBACK_RGBA, 0, 0.0)
+        )
+        observed = n_px >= colour.MIN_PIXELS
+        wall, roof, choices = appearance(style, fid, facade_group(None, None), rgba, observed)
     dsm_d = None
     inner = fp.buffer(-0.5)
     if dsm is not None and not inner.is_empty:
@@ -1040,10 +1053,10 @@ def official_record(
         "height_m": round(top - base, 3),
         "roof_rgba": list(roof),
         "facade_rgba": list(wall),
-        "roof_colour_observed": bool(textured),
+        "roof_colour_observed": observed,
         "style_profile": style.ref,
         "style_seed": str(style.seed(fid)),
-        "style_choices": "{}",
+        "style_choices": json.dumps(choices, sort_keys=True),
         "roof_dsm_median_abs_m": None if dsm_d is None else round(float(np.median(dsm_d)), 4),
         "base_gap_max_m": None if gap_max is None else round(gap_max, 4),
         "_dsm_d": dsm_d,
@@ -1081,8 +1094,10 @@ def _official_specs(
                 g["uv"].append(part.uv[part.tris].reshape(-1, 2))
                 g["col"].append(np.full((k, 4), 255, dtype=np.uint8))
             else:
-                rgba = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA, dtype=np.uint8)
-                g["col"].append(np.tile(rgba, (k, 1)))
+                wall = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA, dtype=np.uint8)
+                roof_c = np.asarray(row.get("roof_rgba") or wall, dtype=np.uint8)
+                is_roof = triangle_kinds(part.xyz, part.tris) == ROOF
+                g["col"].append(np.repeat(np.where(is_roof[:, None], roof_c, wall), 3, axis=0))
     # All textured parts share one atlas per tile (the used windows of the source
     # atlases), so a tile carries one image and one textured primitive (ADR 0042).
     textured = sorted(k for k in groups if k)
@@ -1163,7 +1178,8 @@ class BuildingsStage:
     # (issue #31); 8: doors (issue #31); 9: doors on the mesh outline, not the
     # footprint; 10: door base at the terrain in front of it (review on #31); 11: official
     # 3D buildings first, Overture footprints under them dropped (ADR 0042)
-    algorithm_version = "18"
+    # 19: merge of swissBUILDINGS3D (16, ADR 0044) with the #50 fixes (18, ADR 0045)
+    algorithm_version = "19"
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ("buildings_3d",)
     config_key = "buildings"
@@ -1404,11 +1420,13 @@ class BuildingsStage:
             diffs.append(d_all[keep].astype(np.float64))
         dsm_path = prep.outputs.get("dsm")
         off_dsm = rasterio.open(prep.dir / dsm_path["file"]) if official and dsm_path else None
+        ortho_out = prep.outputs.get("ortho")
+        off_ortho = rasterio.open(prep.dir / ortho_out["file"]) if official and ortho_out else None
         off_diffs: list[FloatArray] = []
         for entry, b, fp in official:
             row, m3, m1, roof = official_record(
                 entry, b, fp, off_images, grid.cell_at(leaf, *fp.representative_point().coords[0]),
-                door_terrain, style, off_dsm,
+                door_terrain, style, off_dsm, off_ortho,
             )  # fmt: skip
             dsm_d = row.pop("_dsm_d")
             if dsm_d is not None:
@@ -1478,8 +1496,9 @@ class BuildingsStage:
         write_json(ws.path / "tileset.json", doc)
 
         self._write_companion(ws.path / "_companion.parquet", records, grid)
-        if off_dsm is not None:
-            off_dsm.close()
+        for ds in (off_dsm, off_ortho):
+            if ds is not None:
+                ds.close()
         roofer_d = np.concatenate(diffs) if diffs else np.zeros(0)
         official_d = np.concatenate(off_diffs) if off_diffs else np.zeros(0)
         # §6.6 applies to the roofs roofer reconstructs; official roofs get their own row

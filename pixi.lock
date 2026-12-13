@@ -48,6 +48,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cpd-0.5.5-h434a139_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/cyrus-sasl-2.1.28-h33492a9_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/draco-1.5.9-h4dbf13b_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/dracopy-2.2.0-np2py312h748b537_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/eigen-5.0.1-h19c2612_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/eigen-abi-5.0.1.80-hf414acd_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/fast-simplification-0.2.0-py312hbc31894_1.conda
@@ -967,6 +968,24 @@ packages:
     - draco >=1.5.9,<1.5.10.0a0
   size: 1063736
   timestamp: 1792239950456
+- conda: https://conda.anaconda.org/conda-forge/linux-64/dracopy-2.2.0-np2py312h748b537_0.conda
+  sha256: a5157d5bb8c8bc6f0ffb41079c83d21f79a8cd8883d4a7cc238fb2dc6f90cffd
+  md5: 4953c566c9c7da9a0aada0f466ce1456
+  depends:
+  - python
+  - libgcc >=15
+  - libstdcxx >=15
+  - __glibc >=2.17,<3.0.a0
+  - numpy >=1.25,<3
+  - draco >=1.5.9,<1.5.10.0a0
+  - python_abi 3.12.* *_cp312
+  license: Apache-2.0
+  license_family: APACHE
+  purls:
+  - pkg:pypi/dracopy?source=hash-mapping
+  run_exports: {}
+  size: 218886
+  timestamp: 1792261642324
 - conda: https://conda.anaconda.org/conda-forge/linux-64/eigen-5.0.1-h19c2612_3.conda
   sha256: e134dba3ad3523573d5902ff1222a4033372089ea31efa99e6adaf0aa18f904a
   md5: cf1f7131e9055f06f07a834091f44ca4

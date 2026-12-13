@@ -143,6 +143,29 @@ def batch_properties(bt: Mapping[str, Any], n: int) -> list[dict[str, Any]]:
     return out
 
 
+def _draco_arrays(
+    gltf: Mapping[str, Any], binary: bytes, prim: Mapping[str, Any]
+) -> dict[str, npt.NDArray[Any]] | None:
+    """Attributes and indices of a ``KHR_draco_mesh_compression`` primitive (swisstopo)."""
+    ext = (prim.get("extensions") or {}).get("KHR_draco_mesh_compression")
+    if ext is None:
+        return None
+    import DracoPy
+
+    view = gltf["bufferViews"][ext["bufferView"]]
+    start = int(view.get("byteOffset", 0))
+    mesh = DracoPy.decode(binary[start : start + int(view["byteLength"])])
+    by_id = {int(a["unique_id"]): np.asarray(a["data"]) for a in getattr(mesh, "attributes", [])}
+    out: dict[str, npt.NDArray[Any]] = {"indices": np.asarray(mesh.faces).reshape(-1)}
+    for name, uid in ext["attributes"].items():
+        if name == "POSITION":
+            out[name] = np.asarray(mesh.points, dtype=np.float64).reshape(-1, 3)
+        elif int(uid) in by_id:
+            data = by_id[int(uid)]
+            out[name] = data.reshape(len(data), -1) if data.ndim > 1 else data
+    return out
+
+
 def _node_meshes(gltf: Mapping[str, Any]) -> Iterator[tuple[int, FloatArray]]:
     """(mesh index, world matrix) for every mesh node of the default scene."""
     nodes = gltf.get("nodes", [])
@@ -218,7 +241,18 @@ def decode_tile(
             if prim.get("mode", 4) != 4:
                 continue
             attrs = prim["attributes"]
-            pos = _accessor(gltf, binary, attrs["POSITION"]).astype(np.float64)
+            draco = _draco_arrays(gltf, binary, prim)
+
+            def attr(
+                name: str,
+                draco: dict[str, npt.NDArray[Any]] | None = draco,
+                attrs: Mapping[str, int] = attrs,
+            ) -> npt.NDArray[Any]:
+                if draco is not None and name in draco:
+                    return draco[name]
+                return _accessor(gltf, binary, attrs[name])
+
+            pos = attr("POSITION").astype(np.float64)
             ecef = pos @ m[:3, :3].T + m[:3, 3] + rtc
             lon, lat, h = ecef_to_geodetic(ecef).T
             x, y = to_proj.transform(lon, lat)
@@ -227,23 +261,20 @@ def decode_tile(
             else:
                 _, _, z = vertical.transform(x, y, h, direction="INVERSE")
             xyz = np.column_stack([x, y, z])
-            idx = (
-                _accessor(gltf, binary, prim["indices"]).astype(np.int64)
-                if "indices" in prim
-                else np.arange(len(pos), dtype=np.int64)
-            )
+            if draco is not None:
+                idx = draco["indices"].astype(np.int64)
+            elif "indices" in prim:
+                idx = _accessor(gltf, binary, prim["indices"]).astype(np.int64)
+            else:
+                idx = np.arange(len(pos), dtype=np.int64)
             tris = idx.reshape(-1, 3)
             bid_key = "_BATCHID" if "_BATCHID" in attrs else "_FEATURE_ID_0"
             batch = (
-                _accessor(gltf, binary, attrs[bid_key]).astype(np.int64)
+                np.rint(attr(bid_key)).astype(np.int64).reshape(-1)
                 if bid_key in attrs
                 else np.zeros(len(pos), dtype=np.int64)
             )
-            uv = (
-                _accessor(gltf, binary, attrs["TEXCOORD_0"]).astype(np.float64)
-                if "TEXCOORD_0" in attrs
-                else None
-            )
+            uv = attr("TEXCOORD_0").astype(np.float64) if "TEXCOORD_0" in attrs else None
             img = _image_key(gltf, prim.get("material"))
             key = None if img is None or uv is None else f"{tile}#{img}"
             tri_batch = batch[tris[:, 0]]
@@ -252,7 +283,8 @@ def decode_tile(
                 used, inv = np.unique(sel, return_inverse=True)
                 if b not in found:
                     p = props[b] if b < len(props) else {}
-                    bid = str(p.get(id_property, f"{tile}#{b}"))
+                    raw = p.get(id_property)
+                    bid = f"{tile}#{b}" if raw in (None, "") else str(raw)
                     found[int(b)] = OfficialBuilding(bid, p, tile=tile)
                 found[int(b)].parts.append(
                     Part(

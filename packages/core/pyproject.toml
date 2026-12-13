@@ -39,5 +39,5 @@ warn_unused_ignores = true
 mypy_path = "src"
 
 [[tool.mypy.overrides]]
-module = ["osgeo.*", "pdal.*", "pyproj.*", "shapely.*", "pygltflib.*", "geopandas.*", "mapbox_earcut.*", "pyarrow.*", "duckdb.*", "pyogrio.*", "rasterio.*", "scipy.*", "matplotlib.*", "affine.*", "pandas.*", "jsonschema.*"]
+module = ["osgeo.*", "pdal.*", "pyproj.*", "shapely.*", "pygltflib.*", "geopandas.*", "mapbox_earcut.*", "pyarrow.*", "duckdb.*", "pyogrio.*", "rasterio.*", "scipy.*", "matplotlib.*", "affine.*", "pandas.*", "jsonschema.*", "DracoPy"]
 ignore_missing_imports = true

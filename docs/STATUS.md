@@ -64,6 +64,10 @@ After that, a plan for a European application. The human approved amending §5.4
 - **Kaiapoi, Zurich, Luxembourg rebuilt** (all QA pass, validator 0 errors): Kaiapoi `25c49d355765e8f7` (333 s; 1,511 of 2,907 plots from parcels; 26 of 44 decks placed), Zurich `9d3d6a19a0f4b05b` (744 s), Luxembourg `77ead62596a2d57e` (748 s). Zurich and Luxembourg have no parcel source, so QA records `parcels.source: none` and the plot rules apply.
 - **Next:** the local gate on dev PR 58 (it runs the integration and viewer suites); then the M10 `review-checkpoint` issue.
 
+## Zurich with swissBUILDINGS3D (dev PR 48, dev PR 57, ADR 0044)
+- **Default since the human's decision on dev PR 48:** `ch-zurich` = swissBUILDINGS3D first (LoD2.2 99.5%; landmarks such as the Grossmünster's towers modelled); `ch-zurich-roofer` for comparison. Roofs a median 0.24 m from the 2024 DSM (roofer 0.06 m), on their own QA row.
+- **Backlog (opt-in, low priority):** procedural windows on untextured official walls.
+
 ## Northland rural (dev issue 52, dev PR 56, ADR 0047)
 - **Built:** product `c09ef582758e82dc`, 35.05 km², QA pass, validator 0 errors; viewpoints confirmed on dev issue 52.
 - **Review on dev issue 52, done:** distant bush shaded from the DSM (the flat olive areas were woodland ground texture beyond the L3 tree distance, not canopy patches: corrected on dev issue 52); 15,518 mangroves; open water darkens over 400 m; river-mouth sediment tint; parcels credited though no barriers are drawn. Offered: a coarse 3D canopy at L1–L2 (§5.3), not done.

@@ -447,6 +447,23 @@ sources:
       priority: 1   # official 3D buildings first; OSM/Overture buildings they lack follow
       min_coverage: 0.99
 
+  - id: swisstopo.swissbuildings3d
+    adapter: tiles3d
+    role: buildings_3d
+    title: "swissBUILDINGS3D 3.0 (swisstopo), as the 3D Tiles of map.geo.admin.ch, release 2026-11-16"
+    crs: EPSG:4979
+    vertical_crs: EPSG:5728   # the content's heights are LN02, not ellipsoidal (spike: tops = DACH_MAX)
+    licence: "swisstopo OGD terms (https://www.swisstopo.admin.ch/ogd-conditions)"
+    attribution: "swissBUILDINGS3D 3.0 © swisstopo (Federal Office of Topography swisstopo), free geodata (OGD)"
+    params:
+      # ch.swisstopo.swissbuildings3d.3d/v1 lists two parts; sb3_0 is the 3.0 model. Draco-
+      # compressed b3dm, untextured, columnar batch table (EGID, DACH_MAX, GELAENDEPUNKT, ...).
+      tileset_url: https://3d.geo.admin.ch/ch.swisstopo.swissbuildings3d.3d/v1/20261116/sb3_0/tileset.json
+      height_reference: orthometric
+      id_property: EGID
+      priority: 1
+      min_coverage: 0.99
+
   - id: proj.egm2008
     adapter: local_file
     role: geoid

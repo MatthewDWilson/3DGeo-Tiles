@@ -210,11 +210,13 @@ def test_no_cracks_at_oblique_views(
 
 
 def test_pick_by_projection(viewer: ViewerPage, product: Path) -> None:
+    # Straight down: from an oblique camera a taller neighbour can hide a small
+    # building's roof point (Zurich: a 28 m² courtyard building, #48).
     results = []
     with _hidden(viewer, product, ("vegetation",)):  # crowns can overhang a roof
         for t in _roof_targets(product):
             viewer.page.evaluate(
-                "([lon, lat, h]) => window.__test.lookAt(lon, lat, h, 150, -60)",
+                "([lon, lat, h]) => window.__test.lookAt(lon, lat, h, 150, -89)",
                 [t["lon"], t["lat"], t["h"]],
             )
             assert viewer.wait_tiles()
@@ -363,7 +365,7 @@ def test_layer_toggle_hides_features(viewer: ViewerPage, product: Path, layer: s
     t = _roof_targets(product)[0]
     with _hidden(viewer, product, ("vegetation",)):  # crowns can overhang a roof
         viewer.page.evaluate(
-            "([lon, lat, h]) => window.__test.lookAt(lon, lat, h, 150, -60)",
+            "([lon, lat, h]) => window.__test.lookAt(lon, lat, h, 150, -89)",
             [t["lon"], t["lat"], t["h"]],
         )
         assert viewer.wait_tiles()

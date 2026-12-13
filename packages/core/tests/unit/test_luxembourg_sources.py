@@ -288,6 +288,73 @@ def test_roof_top_at_takes_the_highest_roof() -> None:
     assert np.isnan(z[2])
 
 
+def _draco_b3dm(points_h: np.ndarray, props: dict[str, Any]) -> bytes:
+    """A b3dm with one Draco-compressed primitive (swisstopo layout), one building."""
+    import DracoPy
+
+    ecef = crs.geodetic_to_ecef(points_h[:, 0], points_h[:, 1], points_h[:, 2])
+    rtc = ecef.mean(axis=0)
+    local = ecef - rtc
+    yup = np.column_stack([local[:, 0], local[:, 2], -local[:, 1]])
+    faces = np.arange(len(yup)).reshape(-1, 3)
+    blob = DracoPy.encode(yup, faces, quantization_bits=20, preserve_order=True)
+    blob += b"\0" * (-len(blob) % 4)
+    n = len(yup)
+    gltf = {
+        "asset": {"version": "2.0"},
+        "extensionsUsed": ["KHR_draco_mesh_compression"],
+        "extensionsRequired": ["KHR_draco_mesh_compression"],
+        "scenes": [{"nodes": [0]}],
+        "nodes": [{"mesh": 0, "translation": [0.0, 0.0, 0.0], "rotation": [0, 0, 0, 1]}],
+        "meshes": [{"primitives": [{
+            "attributes": {"POSITION": 1}, "indices": 0, "mode": 4,
+            "extensions": {"KHR_draco_mesh_compression": {
+                "bufferView": 0, "attributes": {"POSITION": 0}}},
+        }]}],
+        "buffers": [{"byteLength": len(blob)}],
+        "bufferViews": [{"buffer": 0, "byteOffset": 0, "byteLength": len(blob)}],
+        "accessors": [
+            {"componentType": 5125, "count": n, "type": "SCALAR"},
+            {"componentType": 5126, "count": n, "type": "VEC3"},
+        ],
+    }  # fmt: skip
+    j = json.dumps(gltf).encode()
+    j += b" " * (-len(j) % 4)
+    glb = (
+        struct.pack("<4sII", b"glTF", 2, 12 + 8 + len(j) + 8 + len(blob))
+        + struct.pack("<I4s", len(j), b"JSON") + j
+        + struct.pack("<I4s", len(blob), b"BIN\0") + blob
+    )  # fmt: skip
+    ft = json.dumps({"BATCH_LENGTH": 1, "RTC_CENTER": rtc.tolist()}).encode()
+    ft += b" " * (-(28 + len(ft)) % 8)
+    bt = json.dumps(props).encode()
+    bt += b" " * (-(28 + len(ft) + len(bt)) % 8)
+    header = struct.pack(
+        "<4sIIIIII", b"b3dm", 1, 28 + len(ft) + len(bt) + len(glb), len(ft), 0, len(bt), 0
+    )
+    return header + ft + bt + glb
+
+
+@pytest.mark.usefixtures("lu")
+def test_draco_b3dm_decodes_with_columnar_properties() -> None:
+    """swissBUILDINGS3D (ADR 0044): Draco geometry, TRS nodes, a columnar batch table."""
+    to_geo = crs.to_projected("EPSG:4326")
+    xyh = np.array(
+        [[77300.0, 75100.0, 300.0], [77310.0, 75100.0, 300.0], [77310.0, 75110.0, 312.5],
+         [77300.0, 75100.0, 300.0], [77310.0, 75110.0, 312.5], [77300.0, 75110.0, 312.5]]
+    )  # fmt: skip
+    lon, lat = to_geo.transform(xyh[:, 0], xyh[:, 1], direction="INVERSE")
+    data = _draco_b3dm(
+        np.column_stack([lon, lat, xyh[:, 2]]), {"EGID": [None], "DACH_MAX": [312.5]}
+    )
+    tile = decode_tile(data, "11/1/2.b3dm", "EGID", orthometric=True)
+    (b,) = tile.buildings
+    assert b.building_id == "11/1/2.b3dm#0"  # a null EGID falls back to the tile and batch
+    assert b.properties["DACH_MAX"] == 312.5
+    assert b.xyz[:, 2].max() == pytest.approx(312.5, abs=0.01)
+    assert b.footprint().area == pytest.approx(100.0, rel=1e-2)
+
+
 def test_profile_pipeline_block_turns_on_the_conflict_rule() -> None:
     """ADR 0042: only Luxembourg's profile flags DSM-conflict roofs; the default is off."""
     from three_dgeo_tiles.config import repo_root
@@ -303,6 +370,6 @@ def test_profile_pipeline_block_turns_on_the_conflict_rule() -> None:
     unobs = merged["buildings"]["unobserved"]
     assert unobs["dsm_conflict_m"] == 2.0
     assert unobs["mode"] == "drop" and unobs["conflict_mode"] == "flag"
-    for name in ("nz-poc", "nz-christchurch", "nz-auckland", "ch-zurich"):
+    for name in ("nz-poc", "nz-christchurch", "nz-auckland", "ch-zurich", "ch-zurich-roofer"):
         p = Profile.model_validate(_read_yaml(repo_root() / f"config/sources/profiles/{name}.yml"))
         assert p.pipeline == {}

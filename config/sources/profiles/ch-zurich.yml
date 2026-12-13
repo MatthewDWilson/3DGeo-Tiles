@@ -1,7 +1,8 @@
-# Europe plan E2/E3 (ADR 0040): central Zurich, 5.0 km², from swisstopo and Overture.
+# Central Zurich, 5.0 km² (ADR 0040), with swissBUILDINGS3D 3.0 first as a buildings_3d
+# source: the default since the human's decision on #48 (ADR 0044); ch-zurich-roofer leaves it out.
 # Region ch: LV95 (EPSG:2056) with LN02 heights (EPSG:5728), CHGeo2004 grid.
 id: ch-zurich
-description: Central Zurich 5 km² AOI; swisstopo OGD and Overture sources (no keys needed)
+description: Central Zurich 5 km² AOI, swissBUILDINGS3D 3.0 first; swisstopo OGD and Overture (no keys needed)
 aoi_id: zurich-central
 region: ch
 halo_m: 50
@@ -10,6 +11,7 @@ sources:
   - swisstopo.swissalti3d
   - swisstopo.swisssurface3d_raster
   - swisstopo.swissimage_dop10
+  - swisstopo.swissbuildings3d
   - overture.buildings
   - overture.transportation
   - overture.water

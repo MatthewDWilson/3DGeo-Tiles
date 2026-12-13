@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Zurich with swissBUILDINGS3D 3.0 (2026-12-14, ADR 0044, dev PR 48)
+- **Source** `swisstopo.swissbuildings3d` (`tiles3d`, role `buildings_3d`; Draco decoding with DracoPy 2.2.0). Roofs take their colour from the orthophoto, walls from the Swiss style.
+- **Default** (the human, dev PR 48): profile `ch-zurich` puts swissBUILDINGS3D first; `ch-zurich-roofer` keeps Overture footprints and roofer for comparison.
+- Buildings algorithm 19.
+
 ### Northland rural, a non-urban site (2026-12-14, ADR 0047, dev issue 52)
 - **Site:** AOI `northland-rural` (35 km², Hokianga), profile `nz-northland-rural` (Northland LiDAR 2018–2020, rural imagery, Overture, optional LINZ parcels), six viewpoints.
 - **Distant bush:** ground material option `canopy_shade` shades woodland by the DSM hillshade. Canopy patches follow ground + CHM (`vegetation.canopy_relief`).
