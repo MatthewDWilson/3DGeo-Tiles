@@ -366,3 +366,14 @@ def test_encoding_census(tmp_path: Path) -> None:
         write_glb(tmp_path / f"{name}.glb", [spec], table, encoding=enc)
     got = encoding_census(tmp_path, ["a.glb", "b.glb", "c.glb"])
     assert got == {"glbs": 3, "meshopt": 1, "quantized": 2}
+
+
+def test_metadata_schema_lists_every_height_source() -> None:
+    """Schema 1.2.0 documents the official and procedural height sources (ADR 0046)."""
+    from three_dgeo_tiles.gltf.metadata import HEIGHT_SOURCES, SCHEMA_VERSION, feature_schema
+
+    schema = feature_schema()
+    assert schema["version"] == SCHEMA_VERSION == "1.2.0"
+    desc = schema["classes"]["feature"]["properties"]["height_source"]["description"]
+    assert set(desc.split("|")) == set(HEIGHT_SOURCES)
+    assert {"not_observed", "official", "procedural"} <= set(HEIGHT_SOURCES)

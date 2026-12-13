@@ -36,6 +36,7 @@ import yaml
 from three_dgeo_tiles import __version__
 from three_dgeo_tiles.aoi import Aoi
 from three_dgeo_tiles.config import repo_root
+from three_dgeo_tiles.gltf.metadata import SCHEMA_VERSION
 from three_dgeo_tiles.gltf.writer import effective_config as effective_gltf
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.sources.lock import LockEntry, SourceLock
@@ -309,9 +310,13 @@ def fingerprint_inputs(
             else None
         ),
         # ADR 0026: how GLBs are encoded, only for stages that write them.
-        # Effective: meshopt off when the library cannot be used (#24).
+        # Effective: meshopt off when the library cannot be used (#24). Each GLB
+        # embeds the metadata schema version, so a new one rebuilds them (ADR 0046).
         **(
-            {"gltf": effective_gltf(ctx.config.get("gltf", {}))}
+            {
+                "gltf": effective_gltf(ctx.config.get("gltf", {})),
+                "metadata_schema": SCHEMA_VERSION,
+            }
             if getattr(stage, "writes_glb", False)
             else {}
         ),

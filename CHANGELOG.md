@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Metadata schema 1.2.0 (2026-12-14, ADR 0046, dev PR 54)
+- `height_source` gains `official` (official 3D-building sources) and `procedural` (opt-in procedural blocks). GLB-writing stages fingerprint the schema version, so layers rebuild when it changes.
+
 ### Europe: Luxembourg with the official 3D buildings (2026-12-13, ADR 0042, dev issue 51)
 - **Region `lu`** (LUREF, NG95 via EGM2008 [verify]), grid `lu-luref-q`, AOI `luxembourg-central`, profile `lu-luxembourg`.
 - **New adapters:** `udata` (data.public.lu: tile indexes, single resources, publisher checksums) and `tiles3d` (leaf tiles of a 3D Tiles tileset).

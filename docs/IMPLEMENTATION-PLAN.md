@@ -343,7 +343,7 @@ Use the tested spike `reference/spikes/make_glb_with_metadata.py` as the startin
 - **Property table columns** (class `feature`, shared by all layers; empty string or NaN when unknown):
   - `feature_id`, `feature_type`, `name`, `class`, `source_provider`, `source_record_id`, `product_version` (STRING)
   - `height_m`, `height_confidence` (FLOAT32)
-  - `height_source` (STRING: `lidar_roofer|lidar_percentile|dsm|overture|osm|default`)
+  - `height_source` (STRING: `lidar_roofer|lidar_percentile|dsm|overture|osm|default|not_observed|official|procedural`; `not_observed` from schema 1.1.0, ADR 0016; `official` and `procedural` from 1.2.0, ADR 0046)
   - `lod` (STRING: `LoD2.2|LoD1.2|LoD1|n/a`)
   - `reconstruction_method` (STRING)
   - `synthetic_appearance` (UINT8)
@@ -845,6 +845,7 @@ Specified against the verified contract (C10–C12). **Re-verify the contract at
 - Further regions (UTM processing CRS, other providers).
 - Object storage publishing.
 - Progressive delivery.
+- *For consideration* (the human, dev PR 54): procedural generation of building details the sources cannot give (balconies, window recesses, roof fittings), guided by what official 3D models show.
 
 ### Mapping to the design's stages
 

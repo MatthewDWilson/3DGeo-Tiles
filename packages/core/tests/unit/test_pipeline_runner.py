@@ -182,3 +182,19 @@ def test_fingerprint_ignores_where_an_asset_is_cached(tmp_path: Path) -> None:
     c = _with_asset(_ctx(tmp_path), path="new/name-123.parquet", sha256="cd" * 32)
     fp = [fingerprint(fingerprint_inputs(stage, x, {})) for x in (a, b, c)]
     assert fp[0] == fp[1] != fp[2]
+
+
+def test_glb_stages_fingerprint_the_metadata_schema(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """GLBs embed the metadata schema version, so a new version rebuilds them (ADR 0046)."""
+    import three_dgeo_tiles.pipeline.runner as runner
+
+    plain, glb = Toy("plain"), Toy("glb")
+    glb.writes_glb = True  # type: ignore[attr-defined]
+    ctx = _ctx(tmp_path)
+    before = {s.name: fingerprint(fingerprint_inputs(s, ctx, {})) for s in (plain, glb)}
+    monkeypatch.setattr(runner, "SCHEMA_VERSION", "9.9.9")
+    after = {s.name: fingerprint(fingerprint_inputs(s, ctx, {})) for s in (plain, glb)}
+    assert before["plain"] == after["plain"]
+    assert before["glb"] != after["glb"]
