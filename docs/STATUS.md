@@ -1,18 +1,7 @@
 # Status
 
-**Current milestone:** M10 Quality and scale. R4 approved 2026-12-10 (dev issue 16). One PR per item, in the human's order (ADR 0020):
-1. bridges (dev PR 18);
-2. vegetation texture;
-3. building and roof facades;
-4. water lines as channels;
-5. railway;
-6. Giro3D check;
-7. compression;
-8. Canterbury style;
-9. larger AOI (Christchurch, then Auckland).
-
-After that, a plan for a European application. The human approved amending §5.4 for JPEG base-colour textures on lit layers (dev issue 16); this goes into the item-2 PR.
-**Last updated:** 2026-12-11 (M10 session)
+**Current milestone:** M10 Quality and scale, **at its exit**: all items in the human's order (ADR 0020) are merged, plus the review dev issue 50 fixes (dev PR 58), Luxembourg (dev PR 54), Northland rural (dev PR 56), swissBUILDINGS3D for Zurich (dev PR 57) and the clean-ups (dev PR 60). Next: the M10 review checkpoint, then M11 and M12 after approval.
+**Last updated:** 2026-12-14 (M10 exit)
 
 ## Milestones
 
@@ -28,12 +17,12 @@ After that, a plan for a European application. The human approved amending §5.4
 | M7 Transport + water | Done 2026-12-10 (dev PR 13, tag `m7-done`) | |
 | M8 Vegetation | Done 2026-12-10 (dev PR 14, tag `m8-done`) | |
 | M9 Style, companion, QA, POC acceptance | Done 2026-12-10 (dev PR 15, tag `m9-done`) | R4: approved 2026-12-10 (dev issue 16) |
-| M10 Quality and scale | In progress: items 1–14, car parks and the dev issue 31 PRs merged; fences, hedges and walls (dev PR 46) is the last item | |
+| M10 Quality and scale | Exit 2026-12-14 (tag `m10-done`): items 1–15 merged; sites Kaiapoi, Christchurch, Auckland, Zurich, Luxembourg, Northland rural | M10 checkpoint (dev issue 50 plan) |
 | M11 Standalone API | Not started | |
 | M12 EDDIE v5 plugin | Not started | R5 |
 
 ## Blocked
-- **Output contract (dev PR 54, asked 2026-12-13):** merged dev PR 54 writes `height_source` values `official` (and `procedural`, opt-in only) that metadata schema 1.1.0 does not list. Option A (recommended): schema 1.2.0 adds both, then Luxembourg is rebuilt and republished; option B: map them to existing values. Waiting for the human.
+- **Resolved:** output contract (dev PR 54): schema 1.2.0 adds `official` and `procedural` (option A, ADR 0046, dev PR 59); Luxembourg republished.
 - **Decisions asked, work continues meanwhile:** dev PR 28 (is the stadium facade the right direction), dev PR 43 (keep bus and truck bays unsplit?). Answered: dev PR 48 (swissBUILDINGS3D is the Zurich default; dev PR 57), dev issue 52 (viewpoints confirmed; bush relief, mangroves and water done; dev PR 56), dev PR 54 (schema 1.2.0, merged in dev PR 59).
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
@@ -124,7 +113,24 @@ After that, a plan for a European application. The human approved amending §5.4
 - **Viewpoints:** 8 candidates (2 each residential, commercial, river, park) plus an overview, from Overture `2026-11-18.0` `places`/`base`. See `docs/evidence/m2/viewpoints.md`. **Confirmed at R2** (dev issue 6).
 - **Viewer access:** `serve` was checked inside WSL (200s, MIME, CORS, 206 ranges). **The Windows-side routes could not be verified from this session:** WSL interop fails (`UtilAcceptVsock: accept4 failed 110`, probably because WSL was started by the S4U keep-alive task), and the agent has no Windows SSH credentials. Windows sshd is reachable from WSL on :22. The human is asked to confirm both routes at R2; `viewer/README.md` documents a fallback (`--host 0.0.0.0` plus the WSL IP). **R2 outcome:** the human confirmed `http://localhost:8080` works in a browser on the build machine; the SSH tunnel from another computer did not work, which the human accepted (not pursued).
 
-## M10 results (in progress)
+## M10 exit (2026-12-14)
+Products rebuilt on `main` after dev PR 60 (`e530a3f`); every one publishes with QA pass and validator 0 errors.
+
+| Site | Product | Size | Buildings: LiDAR/DSM · official · inferred | Style |
+|---|---|---|---|---|
+| Kaiapoi (POC) | `a5512385bfe6674d` | 101 MB | 100% · 0% · 0% (4,642) | default 1.16.0 |
+| Christchurch | `fe1227c4f1a38d1d` | 426 MB | 100% · 0% · 0.04% (22,209) | default 1.16.0 |
+| Auckland | `c986189ef58450ad` | 1.2 GB | 100% · 0% · 0% (52,485) | default 1.16.0 |
+| Zurich | `166fc22bf30d8533` | 193 MB | 2.7% · 97.3% · 0% (5,121) | switzerland 0.3.0 |
+| Luxembourg | `6af57314ba575dca` | 242 MB | 3.0% · 96.0% · 1.0% (5,455) | luxembourg 0.1.0 |
+| Northland rural | `8f6cfa6e74837e5b` | 741 MB | 100% · 0% · 0% (309) | default 1.16.0 |
+
+- **Viewer suite (14 tests):** passed on Northland rural (dev PR 56), Zurich (dev PR 57), Luxembourg (dev PR 60) and Kaiapoi (exit PR).
+- **Screenshots inspected:** Northland rural before and after the dev issue 52 review, Luxembourg Swiss vs Luxembourg style, Auckland bridge and rail (dev PR 18, dev PR 22), Zurich comparison sheet (dev PR 48).
+- **Open questions, not blocking:** dev PR 28 (stadium facade direction), dev PR 43 (bus and truck bays). Offered on dev issue 52: a coarse 3D canopy at L1–L2 (§5.3).
+- **Backlog recorded in the plan (M13):** procedural building details (dev PR 54), opt-in procedural windows on official walls (dev PR 48), the official NG95 Helmert route (ADR 0042).
+
+## M10 results
 
 ### Item 1: bridges (dev PR 18, ADR 0020)
 - **Pre-existing M7 defect, fixed.**
