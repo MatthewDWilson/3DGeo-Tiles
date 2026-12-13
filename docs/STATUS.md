@@ -45,7 +45,7 @@ After that, a plan for a European application. The human approved amending §5.4
 ## Review dev issue 50 (2026-12-12): decisions
 - **Proceed.** The human checked all four sites, Zurich included.
 - **dev PR 48:** tile names `ch-lv95-q` approved; neutral manifest anchor names approved (§5.4 change, own PR); Zurich roof colours and the PROJ/REFRAME height difference documented as input-data limitations (ADR 0040); building sources as a pipeline option, with official 3D buildings first and OSM buildings they lack still included, several sources allowed.
-- **dev issue 49:** terrain QA option B (RMSE within 1 m, plus a limit on the share beyond 1 m), after re-measuring NZ.
+- **dev issue 49:** terrain QA option B (RMSE within 1 m, plus a limit on the share beyond 1 m), after re-measuring NZ. **Done in ADR 0043**: re-measured RMSE within 1 m / share beyond: Kaiapoi 0.060 m / 0.0001%, Christchurch 0.055 m / 0.003%, Auckland 0.080 m / 0.015%, Zurich 0.106 m / 0.52%; share limit 1%.
 - **Roofer determinism:** accept small differences.
 - **CI trim around 1 January: no**; the repository will be public by then. The local gate (ADR 0037) stays until then.
 - **Old worktrees:** removed (11 worktrees, 1.4 GB of scratch builds).

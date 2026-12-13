@@ -28,6 +28,7 @@ from three_dgeo_tiles.terrain.stage import (
     HIST_MAX_M,
     summarise_residuals,
     terrain_cell,
+    terrain_qa_pass,
     used_errors,
 )
 from three_dgeo_tiles.terrain.texture import NEUTRAL_RGB
@@ -146,15 +147,43 @@ def test_summarise_residuals() -> None:
         "n": len(r),
         "sum": float(r.sum()),
         "sumsq": float((r * r).sum()),
+        "n_in": len(r),
+        "sumsq_in": float((r * r).sum()),
         "outside_mesh": 0,
         "hist": np.bincount(b, minlength=HIST_BINS + 1).tolist(),
-        "per_cell": {"3/1_1": [len(r), float(r.sum()), float((r * r).sum())]},
+        "per_cell": {"3/1_1": [len(r), float(r.sum()), float((r * r).sum()), 0.0]},
     }
     s = summarise_residuals([part])
     assert s["rmse_m"] == pytest.approx(np.sqrt((r * r).mean()), abs=1e-4)
     assert s["p50_abs_m"] == pytest.approx(0.011)
     assert s["p95_abs_m"] == pytest.approx(0.011)
     assert s["p99_abs_m"] == pytest.approx(1.001)
+
+
+def test_outliers_are_reported_apart() -> None:
+    """#49 option B (ADR 0043): points beyond 1 m count as a share, not in the RMSE."""
+    r = np.r_[np.full(97, 0.05), np.full(3, 7.7)]  # built ground the DEM leaves out
+    inside = np.abs(r) <= 1.0
+    b = np.minimum((np.abs(r) / HIST_MAX_M * HIST_BINS).astype(int), HIST_BINS)
+    part = {
+        "n": len(r),
+        "sum": float(r.sum()),
+        "sumsq": float((r * r).sum()),
+        "n_in": int(inside.sum()),
+        "sumsq_in": float((r[inside] ** 2).sum()),
+        "outside_mesh": 0,
+        "hist": np.bincount(b, minlength=HIST_BINS + 1).tolist(),
+        "per_cell": {"3/1_1": [len(r), float(r.sum()), float((r * r).sum()), 3.0]},
+    }
+    s = summarise_residuals([part], outlier_m=1.0)
+    assert s["rmse_m"] > 1.0
+    assert s["rmse_within_m"] == pytest.approx(0.05, abs=1e-4)
+    assert s["p95_within_m"] == pytest.approx(0.051)
+    assert s["outlier_share"] == pytest.approx(0.03)
+    assert s["worst_cells_outlier_share"][0] == {"tile": "3/1_1", "share": 0.03, "points": 100}
+    th = {"rmse_m": 0.15, "p95_m": 0.35, "outlier_share_max": 0.05}
+    assert terrain_qa_pass(s, th)
+    assert not terrain_qa_pass(s, {**th, "outlier_share_max": 0.02})
 
 
 @pytest.fixture

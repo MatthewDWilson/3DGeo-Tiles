@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Terrain QA option B (2026-12-13, ADR 0043, dev issue 49)
+- The terrain RMSE and P95 limits apply to LiDAR ground points within 1 m of the L3 mesh; the share beyond it has its own limit (1%, QA row `terrain.outliers`). All-points figures stay in `terrain_qa.json`. Zurich passes (RMSE 0.106 m, 0.52% beyond 1 m); NZ products change by at most 2.4 mm.
+
 ### Manifest anchor names (2026-12-13, ADR 0041)
 - `manifest.json` `anchor` uses `projected`, `projected_crs`, `H` and `vertical_crs` in place of `nztm` and `H_nzvd2016` (approved on dev PR 48). Breaking for readers of those two fields.
 

@@ -342,19 +342,29 @@ def build_report(
         thresholds += [
             _threshold(
                 "terrain.rmse",
-                "L3 mesh vs LiDAR ground RMSE (m)",
-                lg.get("rmse_m"),
+                f"L3 mesh vs LiDAR ground RMSE, within {lg.get('outlier_m', 1.0):g} m (m)",
+                lg.get("rmse_within_m", lg.get("rmse_m")),
                 th.get("rmse_m", 0.15),
-                source="§6.4",
+                source="§6.4, ADR 0043",
             ),
             _threshold(
                 "terrain.p95",
-                "L3 mesh vs LiDAR ground P95 |dz| (m)",
-                lg.get("p95_abs_m"),
+                f"L3 mesh vs LiDAR ground P95 |dz|, within {lg.get('outlier_m', 1.0):g} m (m)",
+                lg.get("p95_within_m", lg.get("p95_abs_m")),
                 th.get("p95_m", 0.35),
-                source="§6.4",
+                source="§6.4, ADR 0043",
             ),
         ]
+        if "outlier_share" in lg and "outlier_share_max" in th:
+            thresholds.append(
+                _threshold(
+                    "terrain.outliers",
+                    f"Share of LiDAR ground points more than {lg['outlier_m']:g} m off the mesh",
+                    lg["outlier_share"],
+                    th["outlier_share_max"],
+                    source="ADR 0043",
+                )
+            )
         ac = tq.get("anchor_check", {})
         if "h_minus_dem_m" in ac:
             dev = round(abs(ac["h_minus_dem_m"] - ac["geoid_N_m"]), 4)

@@ -299,7 +299,8 @@ def lidar_residuals(job: dict[str, Any]) -> dict[str, Any]:
     ix, iy = np.floor(x / size).astype(np.int64), np.floor(y / size).astype(np.int64)
     hist = np.zeros(HIST_BINS + 1, dtype=np.int64)
     per_cell: dict[str, list[float]] = {}
-    total = {"n": 0, "sum": 0.0, "sumsq": 0.0, "outside_mesh": 0}
+    total = {"n": 0, "sum": 0.0, "sumsq": 0.0, "outside_mesh": 0, "n_in": 0, "sumsq_in": 0.0}
+    limit = float(job.get("outlier_m", 1.0))
     for cx, cy in sorted(set(zip(ix.tolist(), iy.tolist(), strict=True))):
         key = f"{job['level']}/{cx}_{cy}"
         sel = (ix == cx) & (iy == cy)
@@ -316,21 +317,27 @@ def lidar_residuals(job: dict[str, Any]) -> dict[str, Any]:
         total["n"] += len(r)
         total["sum"] += float(r.sum())
         total["sumsq"] += float((r * r).sum())
-        per_cell[key] = [len(r), float(r.sum()), float((r * r).sum())]
+        inside = np.abs(r) <= limit
+        total["n_in"] += int(inside.sum())
+        total["sumsq_in"] += float((r[inside] ** 2).sum())
+        per_cell[key] = [len(r), float(r.sum()), float((r * r).sum()), float((~inside).sum())]
     return {**total, "hist": hist.tolist(), "per_cell": per_cell}
 
 
-def summarise_residuals(parts: list[Mapping[str, Any]]) -> dict[str, Any]:
+def summarise_residuals(parts: list[Mapping[str, Any]], outlier_m: float = 1.0) -> dict[str, Any]:
+    """All-points statistics, and (ADR 0043, #49 option B) the statistics of the points
+    within ``outlier_m`` of the mesh plus the share beyond it."""
     hist = np.zeros(HIST_BINS + 1, dtype=np.int64)
-    n, s, ss, outside = 0, 0.0, 0.0, 0
+    n, s, ss, outside, n_in, ss_in = 0, 0.0, 0.0, 0, 0, 0.0
     cells: dict[str, list[float]] = {}
     for p in parts:
         hist += np.asarray(p["hist"], dtype=np.int64)
         n, s, ss = n + p["n"], s + p["sum"], ss + p["sumsq"]
+        n_in, ss_in = n_in + p["n_in"], ss_in + p["sumsq_in"]
         outside += p["outside_mesh"]
         for k, v in p["per_cell"].items():
-            acc = cells.setdefault(k, [0, 0.0, 0.0])
-            for i in range(3):
+            acc = cells.setdefault(k, [0, 0.0, 0.0, 0.0])
+            for i in range(4):
                 acc[i] += v[i]
     if n == 0:
         raise StageError("no LiDAR ground points inside the AOI for the terrain check")
@@ -344,6 +351,17 @@ def summarise_residuals(parts: list[Mapping[str, Any]]) -> dict[str, Any]:
         ((math.sqrt(v[2] / v[0]), k, int(v[0])) for k, v in cells.items() if v[0] >= 100),
         reverse=True,
     )[:5]
+    worst_share = sorted(
+        ((v[3] / v[0], k, int(v[0])) for k, v in cells.items() if v[0] >= 100), reverse=True
+    )[:5]
+    # p95 of the points within the limit: the histogram up to the limit's bin.
+    lim_bin = min(int(outlier_m / HIST_MAX_M * HIST_BINS), HIST_BINS)
+    cum_in = np.cumsum(hist[: lim_bin + 1])
+
+    def quantile_in(q: float) -> float:
+        i = int(np.searchsorted(cum_in, q * max(int(cum_in[-1]), 1)))
+        return (i + 1) * HIST_MAX_M / HIST_BINS
+
     return {
         "points": n,
         "points_outside_mesh": outside,
@@ -354,7 +372,25 @@ def summarise_residuals(parts: list[Mapping[str, Any]]) -> dict[str, Any]:
         "p99_abs_m": round(quantile(0.99), 4),
         "over_hist_max": int(hist[-1]),
         "worst_cells_rmse": [{"tile": k, "rmse_m": round(r, 4), "points": c} for r, k, c in worst],
+        "outlier_m": outlier_m,
+        "rmse_within_m": round(math.sqrt(ss_in / n_in), 4) if n_in else None,
+        "p95_within_m": round(quantile_in(0.95), 4),
+        "outlier_share": round((n - n_in) / n, 6),
+        "worst_cells_outlier_share": [
+            {"tile": k, "share": round(v, 4), "points": c} for v, k, c in worst_share
+        ],
     }
+
+
+def terrain_qa_pass(q: Mapping[str, Any], th: Mapping[str, Any]) -> bool:
+    """RMSE and p95 over the points within ``outlier_m`` of the mesh, and the share
+    beyond it (ADR 0043: built ground the DEM leaves out is not a mesh error)."""
+    return bool(
+        q["rmse_within_m"] is not None
+        and q["rmse_within_m"] <= th["rmse_m"]
+        and q["p95_within_m"] <= th["p95_m"]
+        and q["outlier_share"] <= th.get("outlier_share_max", 1.0)
+    )
 
 
 def dem_at(dem: Path, x: float, y: float) -> float:
@@ -412,7 +448,7 @@ class TerrainStage:
     # 3: procedural ground texture (ADR 0033); 4: car parks and bay lines (issue #31);
     # 5: source_provider from the DEM source (was always "linz"; ADR 0040);
     # 6: neutral anchor name in terrain_qa.json (ADR 0041)
-    algorithm_version = "6"
+    algorithm_version = "7"
     #: Only this style section reaches the fingerprint: the mesh, which every draped
     #: layer depends on, is not rebuilt for other style changes (``ground.seed``, not
     #: ``global_seed``, seeds the ground noise).
@@ -559,6 +595,7 @@ class TerrainStage:
         # QA: L3 meshes against LiDAR ground points (independent of the DEM).
         lidar = prep.outputs.get("lidar")
         qa: dict[str, Any] = {"thresholds": dict(cfg["qa"])}
+        outlier_m = float(cfg["qa"].get("outlier_m", 1.0))
         qa["anchor_check"] = anchor_check(ws.path, dem, anchor, ctx)
         if lidar:
             leaf = ctx.grid.max_level
@@ -570,13 +607,13 @@ class TerrainStage:
                     "level": leaf,
                     "cell_size": ctx.grid.cell_size(leaf),
                     "meshes": meshes,
+                    "outlier_m": outlier_m,
                 }
                 for name in lidar["tiles"]
             }
             parts = ws.parallel_steps(qjobs, lidar_residuals, ctx.workers)
-            qa["lidar_ground"] = summarise_residuals([parts[k] for k in sorted(parts)])
-            q = qa["lidar_ground"]
-            qa["pass"] = q["rmse_m"] <= cfg["qa"]["rmse_m"] and q["p95_abs_m"] <= cfg["qa"]["p95_m"]
+            qa["lidar_ground"] = summarise_residuals([parts[k] for k in sorted(parts)], outlier_m)
+            qa["pass"] = terrain_qa_pass(qa["lidar_ground"], cfg["qa"])
 
         per_level: dict[str, dict[str, Any]] = {}
         for lv in sorted({c.level for c in tiles}):
