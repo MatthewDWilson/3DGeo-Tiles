@@ -34,7 +34,7 @@ After that, a plan for a European application. The human approved amending §5.4
 
 ## Blocked
 - **Output contract (dev PR 54, asked 2026-12-13):** merged dev PR 54 writes `height_source` values `official` (and `procedural`, opt-in only) that metadata schema 1.1.0 does not list. Option A (recommended): schema 1.2.0 adds both, then Luxembourg is rebuilt and republished; option B: map them to existing values. Waiting for the human.
-- **Decisions asked, work continues meanwhile:** dev PR 48 (swissBUILDINGS3D as the Zurich default or an option; dev PR 57), dev issue 52 (Northland rural viewpoints and two style questions; dev PR 56), dev PR 28 (is the stadium facade the right direction).
+- **Decisions asked, work continues meanwhile:** dev PR 28 (is the stadium facade the right direction), dev PR 43 (keep bus and truck bays unsplit?). Answered: dev PR 48 (swissBUILDINGS3D is the Zurich default; dev PR 57), dev issue 52 (viewpoints confirmed; bush relief, mangroves and water done; dev PR 56), dev PR 54 (schema 1.2.0, merged in dev PR 59).
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
 - **Why:** the account's GitHub Actions minutes reached 99% on 2026-12-12 (about 1,700 billed minutes since 1 December: 125 runs of about 14 minutes; viewer job about 8.4 minutes, lint and tests about 5.9).
@@ -63,6 +63,10 @@ After that, a plan for a European application. The human approved amending §5.4
 - **Auckland rebuilt:** product `88afa026154a244b` (QA pass, validator 0 errors, 3,928 s). Hopetoun Street's west end: the 4.52 m step is gone (deck 27 m longer, following the DSM). Rail tunnels: the City Rail Link (3 km, all tunnel in Overture) is no longer laid on the surface; tunnel length skipped 10.8 → 22.8 km. Plots: 23,151 of 32,899 from 41,419 parcels. Posted on dev PR 18, dev PR 22 and dev PR 43 (dev PR 43 asks whether bus and truck bays should stay unsplit).
 - **Kaiapoi, Zurich, Luxembourg rebuilt** (all QA pass, validator 0 errors): Kaiapoi `25c49d355765e8f7` (333 s; 1,511 of 2,907 plots from parcels; 26 of 44 decks placed), Zurich `9d3d6a19a0f4b05b` (744 s), Luxembourg `77ead62596a2d57e` (748 s). Zurich and Luxembourg have no parcel source, so QA records `parcels.source: none` and the plot rules apply.
 - **Next:** the local gate on dev PR 58 (it runs the integration and viewer suites); then the M10 `review-checkpoint` issue.
+
+## Northland rural (dev issue 52, dev PR 56, ADR 0047)
+- **Built:** product `c09ef582758e82dc`, 35.05 km², QA pass, validator 0 errors; viewpoints confirmed on dev issue 52.
+- **Review on dev issue 52, done:** distant bush shaded from the DSM (the flat olive areas were woodland ground texture beyond the L3 tree distance, not canopy patches: corrected on dev issue 52); 15,518 mangroves; open water darkens over 400 m; river-mouth sediment tint; parcels credited though no barriers are drawn. Offered: a coarse 3D canopy at L1–L2 (§5.3), not done.
 
 ## Europe: Luxembourg (dev issue 51, priority; dev PR 54, ADR 0042)
 - **Roof check: option A** (the human, dev PR 54, 2026-12-13). Product `66637fa4208594ad`: reconstructed roofs 0.183 m (0.5 m), official roofs 0.552 m (1.0 m, own row); 55 DSM-conflict footprints flagged `not_observed`, 24 empty footprints dropped; validator 0 errors; QA pass.

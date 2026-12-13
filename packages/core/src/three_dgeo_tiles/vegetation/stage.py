@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 from collections.abc import Mapping
 from pathlib import Path
@@ -27,6 +28,7 @@ import pdal
 import pyarrow as pa
 import pyarrow.parquet as pq
 import shapely
+from scipy import ndimage
 from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles import crs
@@ -68,6 +70,8 @@ from three_dgeo_tiles.tiles.tileset import (
 from three_dgeo_tiles.transport.stage import terrain_meshes
 from three_dgeo_tiles.vegetation import archetypes as arch
 from three_dgeo_tiles.vegetation.chm import (
+    CROWN_MASK_M,
+    Raster,
     build_chm,
     canopy_patches,
     crowns,
@@ -205,6 +209,12 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
         )
     in_tree = tree_labels[labels]
     patches = []
+    relief_res = float(job.get("relief_res_m") or 0.0)
+    relief_chm = (
+        Raster(ndimage.gaussian_filter(sm.z, relief_res / (2 * res)), sm.x0, sm.y1, res)
+        if relief_res
+        else None
+    )
     region = polygonal(shapely.intersection(core, aoi))
     if blds is not None:
         region = polygonal(shapely.difference(region, blds))
@@ -226,6 +236,11 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
                 "ground": round(ground, 3),
                 "base": round(low - sink, 3),
                 "top": round(ground + p.height, 3),
+                **(
+                    {"relief": relief_grid(clipped, relief_chm, dem, relief_res)}
+                    if relief_res
+                    else {}
+                ),
             }
         )
     return {
@@ -240,12 +255,94 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def relief_grid(patch: BaseGeometry, chm: Any, dem: Any, res_m: float) -> dict[str, Any]:
+    """Ground and smoothed canopy height on a ``res_m`` grid over ``patch`` (#52).
+
+    Cell centres; the ground from the DEM (float32), the canopy height from the CHM
+    (float16, at least 2 m), both base64 so the step result stays JSON."""
+    x0, y0, x1, y1 = patch.bounds
+    x0, y1 = np.floor(x0 / res_m) * res_m - res_m, np.ceil(y1 / res_m) * res_m + res_m
+    w = int(np.ceil((x1 - x0) / res_m)) + 2
+    h = int(np.ceil((y1 - y0) / res_m)) + 2
+    xs = x0 + (np.arange(w) + 0.5) * res_m
+    ys = y1 - (np.arange(h) + 0.5) * res_m
+    gx, gy = np.meshgrid(xs, ys)
+    col = np.clip(((gx - chm.x0) / chm.res).astype(np.int64), 0, chm.z.shape[1] - 1)
+    row = np.clip(((chm.y1 - gy) / chm.res).astype(np.int64), 0, chm.z.shape[0] - 1)
+    hgt = np.maximum(chm.z[row, col], CROWN_MASK_M)
+    ground = np.asarray(dem(gx.ravel(), gy.ravel()), dtype=np.float32).reshape(h, w)
+    return {
+        "x0": float(x0),
+        "y1": float(y1),
+        "res": res_m,
+        "w": w,
+        "h": h,
+        "ground": base64.b64encode(np.ascontiguousarray(ground, "<f4").tobytes()).decode(),
+        "chm": base64.b64encode(np.ascontiguousarray(hgt, "<f2").tobytes()).decode(),
+    }
+
+
+def relief_sampler(relief: Mapping[str, Any] | None) -> Any:
+    """``xy -> (ground, canopy height)`` by bilinear interpolation, or None (flat)."""
+    if not relief:
+        return None
+    w, h, r = int(relief["w"]), int(relief["h"]), float(relief["res"])
+    ground = np.frombuffer(base64.b64decode(relief["ground"]), "<f4").reshape(h, w)
+    hgt = np.frombuffer(base64.b64decode(relief["chm"]), "<f2").astype(np.float64).reshape(h, w)
+
+    def sample(xy: npt.NDArray[np.float64]) -> tuple[Any, Any]:
+        fx = np.clip((xy[:, 0] - relief["x0"]) / r - 0.5, 0, w - 1.000001)
+        fy = np.clip((relief["y1"] - xy[:, 1]) / r - 0.5, 0, h - 1.000001)
+        c0, r0 = fx.astype(np.int64), fy.astype(np.int64)
+        tx, ty = fx - c0, fy - r0
+
+        def bil(a: Any) -> Any:
+            return (
+                a[r0, c0] * (1 - tx) * (1 - ty)
+                + a[r0, c0 + 1] * tx * (1 - ty)
+                + a[r0 + 1, c0] * (1 - tx) * ty
+                + a[r0 + 1, c0 + 1] * tx * ty
+            )
+
+        return bil(ground.astype(np.float64)), bil(hgt)
+
+    return sample
+
+
+def is_mangrove(source_properties: str | None) -> bool:
+    """A land polygon mapped as mangrove (OSM ``wetland=mangrove``, as in LINZ's
+    mangrove layer imported into OSM)."""
+    if not source_properties:
+        return False
+    try:
+        tags = json.loads(source_properties).get("source_tags") or {}
+    except (ValueError, AttributeError):
+        return False
+    return tags.get("wetland") == "mangrove" or tags.get("natural") == "mangrove"
+
+
+def mangrove_area(feats: StageResult) -> BaseGeometry | None:
+    """The union of the mangrove polygons in the features' land, prepared; or None."""
+    if "land" not in feats.outputs:
+        return None
+    land = gpd.read_parquet(
+        feats.dir / feats.outputs["land"]["file"], columns=["source_properties", "geometry"]
+    )
+    sel = [is_mangrove(s) for s in land["source_properties"]]
+    if not any(sel):
+        return None
+    area = shapely.union_all(land.geometry.values[np.asarray(sel)])
+    shapely.prepare(area)
+    return area
+
+
 class VegetationStage:
     name = "vegetation"
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
     # 2: style profile (§5.10); 3: foliage texture + UVs; 4: trunks off public streets
-    # (ADR 0035); 5: crown palettes per archetype (issue #31)
-    algorithm_version = "6"
+    # (ADR 0035); 5: crown palettes per archetype (issue #31); 6: no trees in buildings
+    # (#39); 7: mangroves, canopy relief (#52)
+    algorithm_version = "7"
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "buildings")
     lock_roles: tuple[str, ...] = ()
     config_key = "vegetation"
@@ -319,11 +416,13 @@ class VegetationStage:
                 "streets": "" if local.is_empty else shapely.to_wkb(local, hex=True),
                 "max_move_m": float(off.get("max_move_m", 0.0)),
                 "buildings": "" if local_b.is_empty else shapely.to_wkb(local_b, hex=True),
+                "relief_res_m": float((cfg.get("canopy_relief") or {}).get("res_m", 0.0)),
             }
         results = ws.parallel_steps(cjobs, vegetation_cell, ctx.workers)
 
         style = style_of(ctx)
         tree_style = style.section("tree")
+        mangrove = mangrove_area(feats)
         trunk_rgba = np.asarray(hex_rgba(tree_style["trunk_colour"]), dtype=np.uint8)
         canopy_rgba = hex_rgba(tree_style["canopy_colour"])
         ft = tree_style.get("foliage_texture")
@@ -346,6 +445,9 @@ class VegetationStage:
                 fid = tree_id(lidar_src, t.get("peak_x", t["x"]), t.get("peak_y", t["y"]))
                 rng = style.rng(fid)
                 kind = arch.choose(rng, t["height"], tree_style["archetype_weights"])
+                # After the draw, so other trees keep their choices (#52).
+                if mangrove is not None and shapely.contains_xy(mangrove, t["x"], t["y"]):
+                    kind = "mangrove"
                 palette = (tree_style.get("crown_palette_by_archetype") or {}).get(
                     kind, tree_style["crown_palette"]
                 )  # issue #31: darker conifers, lighter round broadleaf
@@ -424,7 +526,10 @@ class VegetationStage:
             )
             for n, (geom, p) in enumerate(items):
                 fid = f"canopy:{lidar_src}:{grid.tile_id(cell)}:{n}"
-                mesh = arch.canopy_mesh(geom, p["base"], p["top"], textured=foliage_tex is not None)
+                mesh = arch.canopy_mesh(
+                    geom, p["base"], p["top"], textured=foliage_tex is not None,
+                    surface=relief_sampler(p.get("relief")),
+                )  # fmt: skip
                 if not len(mesh.tris):
                     continue
                 row = {

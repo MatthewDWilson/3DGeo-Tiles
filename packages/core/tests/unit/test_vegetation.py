@@ -3,6 +3,8 @@ patches, deterministic ids and seeds, archetype meshes."""
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import pytest
 import shapely
@@ -203,3 +205,69 @@ def test_canopy_mesh_is_rounded() -> None:
     on_edge = shapely.distance(shapely.points(m.xyz[:, :2]), poly.boundary) < 1e-6
     tops = m.xyz[on_edge, 2]
     assert tops.max() == pytest.approx(2.0 + 0.85 * 8.0)  # edges stop at 85%
+
+
+def test_canopy_relief_follows_ground_and_chm() -> None:
+    """#52: a patch on a slope with uneven canopy is no longer one flat level."""
+    from three_dgeo_tiles.vegetation.stage import relief_grid, relief_sampler
+
+    res = 0.5
+    ny, nx = 120, 160  # 60 m x 80 m, origin (0, 60)
+    xs = (np.arange(nx) + 0.5) * res
+    chm = Raster(np.tile(8.0 + 4.0 * (xs > 40), (ny, 1)), 0.0, 60.0, res)
+
+    def dem(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        return 100.0 + 0.2 * np.asarray(x)  # 20% slope up to the east
+
+    patch = shapely.box(10, 10, 70, 50)
+    sample = relief_sampler(relief_grid(patch, chm, dem, 3.0))
+    g, h = sample(np.array([[20.0, 30.0], [60.0, 30.0]]))
+    assert g == pytest.approx([104.0, 112.0], abs=0.7)
+    assert h == pytest.approx([8.0, 12.0], abs=0.1)
+    assert relief_sampler(None) is None
+
+    flat = arch.canopy_mesh(patch, 99.0, 112.0)
+    relief = arch.canopy_mesh(patch, 99.0, 112.0, surface=sample)
+    west = relief.xyz[:, 0] < 25
+    east = relief.xyz[:, 0] > 55
+    assert relief.xyz[east, 2].max() - relief.xyz[west, 2].max() > 8.0  # follows the hill
+    assert np.ptp(flat.xyz[flat.xyz[:, 2] > 111.9, 2]) == pytest.approx(0.0)
+    assert relief.xyz[:, 2].min() == pytest.approx(99.0)  # walls still reach the base
+
+
+def test_mangroves_from_land_tags() -> None:
+    """#52: trees inside OSM ``wetland=mangrove`` polygons become mangroves."""
+    from three_dgeo_tiles.vegetation.stage import is_mangrove
+
+    assert is_mangrove('{"source_tags": {"natural": "wetland", "wetland": "mangrove"}}')
+    assert not is_mangrove('{"source_tags": {"natural": "wetland", "wetland": "marsh"}}')
+    assert not is_mangrove(None) and not is_mangrove("not json")
+    m = arch.place("mangrove", "low", 0.0, 0.0, 0.0, 3.0, 2.0)
+    r = arch.place("round_broadleaf", "low", 0.0, 0.0, 0.0, 3.0, 2.0)
+    assert np.ptp(m.xyz[:, 0]) > np.ptp(r.xyz[:, 0])  # wider than a broadleaf
+    style = load_style()
+    assert "mangrove" in style.section("tree")["crown_palette_by_archetype"]
+
+
+def test_mangrove_area_from_features_land(tmp_path: Path) -> None:
+    """#52: the stage's lookup reads the land layer and answers point queries."""
+    import geopandas as gpd
+
+    from three_dgeo_tiles.pipeline.runner import StageResult
+    from three_dgeo_tiles.vegetation.stage import mangrove_area
+
+    land = gpd.GeoDataFrame(
+        {
+            "source_properties": [
+                '{"source_tags": {"wetland": "mangrove"}}',
+                '{"source_tags": {"wetland": "marsh"}}',
+            ]
+        },
+        geometry=[shapely.box(0, 0, 10, 10), shapely.box(20, 0, 30, 10)],
+        crs="EPSG:2193",
+    )
+    land.to_parquet(tmp_path / "land.parquet")
+    feats = StageResult("features", "0" * 64, tmp_path, {"land": {"file": "land.parquet"}}, False)
+    area = mangrove_area(feats)
+    assert area is not None
+    assert shapely.contains_xy(area, 5.0, 5.0) and not shapely.contains_xy(area, 25.0, 5.0)

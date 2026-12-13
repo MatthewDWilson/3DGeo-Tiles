@@ -223,6 +223,72 @@ sources:
       download: false
       min_coverage: 0.99
 
+  # ---- Northland rural, Hokianga (#52): Northland LiDAR 2018-2020 (the 2024 survey stops at
+  # 173.72 E) for the point cloud, DEM and DSM; rural imagery 2023-25 at 0.3 m. Verified
+  # 2026-12-13 against the LINZ STAC catalogues, the OpenTopography catalogue API and the
+  # NZ18_North bulk index.
+  - id: opentopography.nz18_north
+    adapter: http_bulk_tiles
+    role: lidar
+    title: "Northland, New Zealand 2018-2020 LiDAR (NZ18_North)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: >-
+      Northland Regional Council, Toitū Te Whenua Land Information New Zealand (LINZ)
+      (2022). Northland, New Zealand 2018-2020. Collected by RPS Group, distributed by
+      OpenTopography and LINZ. https://doi.org/10.5069/G9BR8QDQ
+    params:
+      collection: NZ18_North
+      index_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ18_North/NZ18_North_TileIndex.zip
+      base_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ18_North/
+      name_field: file_name
+
+  - id: linz.elevation.northland_2018-2020_dem_1m
+    adapter: stac_static
+    role: dem
+    title: "Northland LiDAR 1m DEM (2018-2020)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Northland LiDAR 1m DEM (2018-2020), Northland Regional Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/northland/northland_2018-2020/dem_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.elevation.northland_2018-2020_dsm_1m
+    adapter: stac_static
+    role: dsm
+    title: "Northland LiDAR 1m DSM (2018-2020)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Northland LiDAR 1m DSM (2018-2020), Northland Regional Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    required: false   # QA only
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/northland/northland_2018-2020/dsm_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.imagery.northland_2023-2024_0.3m
+    adapter: stac_static
+    role: imagery
+    title: "Northland 0.3m Rural Aerial Photos (2023-2025)"
+    crs: EPSG:2193
+    licence: CC-BY-4.0
+    attribution: "Northland 0.3m Rural Aerial Photos (2023-2025), Northland Regional Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-imagery.s3.ap-southeast-2.amazonaws.com/northland/northland_2023-2024_0.3m/rgb/2193/collection.json
+      sheet_scale: 5000
+      asset_key: visual
+      download: false
+      min_coverage: 0.99
+
   # swisstopo (Europe plan E2, ADR 0040). Keyless STAC API; free use, redistribution and
   # derivatives under the OGD terms (https://www.swisstopo.admin.ch/ogd-conditions,
   # read 2026-12-12), source credit mandatory. Bulk data come from the download

@@ -447,8 +447,9 @@ class TerrainStage:
     # 2: coarse levels lowered under road and water corridors (ADR 0030);
     # 3: procedural ground texture (ADR 0033); 4: car parks and bay lines (issue #31);
     # 5: source_provider from the DEM source (was always "linz"; ADR 0040);
-    # 6: neutral anchor name in terrain_qa.json (ADR 0041)
-    algorithm_version = "8"
+    # 6: neutral anchor name in terrain_qa.json (ADR 0041); 9: canopy hillshade on
+    # woodland ground (#52)
+    algorithm_version = "9"
     #: Only this style section reaches the fingerprint: the mesh, which every draped
     #: layer depends on, is not rebuilt for other style changes (``ground.seed``, not
     #: ``global_seed``, seeds the ground noise).

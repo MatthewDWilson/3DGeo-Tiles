@@ -128,11 +128,16 @@ def attribution_md(doc: Mapping[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def credited_roles() -> set[str]:
+    """The lock roles the product's attribution credits: those of every layer."""
+    return {r for roles in LAYER_SOURCES.values() for r in roles}
+
+
 class TilesStage:
     name = "tiles"
     # 2: FIELDS.md, optional GPKG, style profile; 3: terrain attributes OSM land (ADR 0033);
     # 4: the barriers layer, optional (ADR 0038); 5: neutral manifest anchor names (ADR 0041)
-    algorithm_version = "7"
+    algorithm_version = "8"  # 8: sources of empty layers credited (#52)
     upstream: tuple[str, ...] = tuple(LAYER_SOURCES)
     lock_roles: tuple[str, ...] = ()
     config_key = "tiles"
@@ -143,9 +148,8 @@ class TilesStage:
     ) -> dict[str, Any]:
         anchor = anchor_for(ctx)
         refs = []
-        roles: set[str] = set()
         layers = []
-        for layer, layer_roles in LAYER_SOURCES.items():
+        for layer in LAYER_SOURCES:
             res = upstream[layer]
             if "tileset" not in res.outputs:
                 continue  # an optional layer with no content (barriers)
@@ -155,7 +159,6 @@ class TilesStage:
             refs.append(
                 LayerRef(layer, f"layers/{layer}/tileset.json", box, res.outputs["root_error"])
             )
-            roles.update(layer_roles)
         write_json(ws.path / "tileset.json", root_tileset(refs, anchor))
         companions = [
             upstream[layer].dir / upstream[layer].outputs["companion"]
@@ -171,7 +174,9 @@ class TilesStage:
         ctx.lock.write(ws.path / "source_lock.json")
         style = style_of(ctx)
         write_json(ws.path / "style_profile.json", dict(style.doc))
-        attr = attribution(ctx, roles)
+        # Every layer's sources, even an empty layer's: the product's lock lists every
+        # source the build read (Northland rural: parcels, but no barriers in the AOI, #52).
+        attr = attribution(ctx, credited_roles())
         write_json(ws.path / "attribution.json", attr)
         (ws.path / "ATTRIBUTION.md").write_text(attribution_md(attr), encoding="utf-8")
         files = {

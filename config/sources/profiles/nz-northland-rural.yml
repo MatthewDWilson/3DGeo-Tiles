@@ -1,0 +1,22 @@
+# #52: Northland rural (Hokianga), 35 km², a non-urban comparison site: farmland,
+# bush, the river and a small settlement. Northland LiDAR 2018-2020 for the point
+# cloud, DEM and DSM; rural imagery 2023-25. Anonymous sources, plus LINZ parcels when a
+# LINZ key is set (optional: skipped without one).
+id: nz-northland-rural
+description: Northland rural (Hokianga) 35 km² rural AOI; anonymous sources, optional LINZ parcels
+aoi_id: northland-rural
+halo_m: 50
+sources:
+  - opentopography.nz18_north
+  - linz.elevation.northland_2018-2020_dem_1m
+  - linz.elevation.northland_2018-2020_dsm_1m
+  - linz.imagery.northland_2023-2024_0.3m
+  - overture.buildings
+  - overture.transportation
+  - overture.water
+  - overture.land_use
+  - overture.land_cover
+  - overture.infrastructure
+  - linz.parcels
+  - proj.nzgeoid2016
+overrides: {}

@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import io
 import json
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -109,6 +111,21 @@ def test_sun_time_is_fixed(viewer: ViewerPage) -> None:
 TERRAIN_HEIGHT_TOL_M = 0.3
 
 
+@contextmanager
+def _hidden(viewer: ViewerPage, product: Path, layers: tuple[str, ...]) -> Iterator[None]:
+    """Hide ``layers`` the product has while picking; the page is shared by the
+    module's tests, so they are shown again afterwards. Trees can stand on the
+    anchor or overhang a roof (Northland rural's bush, #52)."""
+    present = [la for la in layers if la in _layers(product)]
+    for la in present:
+        viewer.page.click(f"#layers input[data-layer='{la}']")
+    try:
+        yield
+    finally:
+        for la in present:
+            viewer.page.click(f"#layers input[data-layer='{la}']")
+
+
 def test_terrain_height_at_anchor(viewer: ViewerPage, product: Path) -> None:
     """Plan §7 M5: the terrain's ellipsoidal height at the anchor is the geoid
     separation (about 12 m) plus the DEM height, as picked in CesiumJS."""
@@ -123,11 +140,8 @@ def test_terrain_height_at_anchor(viewer: ViewerPage, product: Path) -> None:
     x, y = anchor["projected"]
     assert abs(vertical_transformer().transform(x, y, 0.0)[2] - check["geoid_N_m"]) < 0.01
     lon, lat = anchor["lon"], anchor["lat"]
-    toggle = "#layers input[data-layer='buildings']"
-    hide = "buildings" in _layers(product)  # a building may stand on the anchor (M6)
-    if hide:
-        viewer.page.click(toggle)
-    try:
+    # A building (M6) or a tree may stand on the anchor.
+    with _hidden(viewer, product, ("buildings", "vegetation")):
         viewer.page.evaluate(
             "([lon, lat, h]) => window.__test.lookAt(lon, lat, h, 120, -70)",
             [lon, lat, expected],
@@ -136,9 +150,6 @@ def test_terrain_height_at_anchor(viewer: ViewerPage, product: Path) -> None:
         r = viewer.page.evaluate(
             "([lon, lat, h]) => window.__test.pick(lon, lat, h)", [lon, lat, expected]
         )
-    finally:
-        if hide:
-            viewer.page.click(toggle)  # the page is shared by the module's tests
     grid = json.loads((product / "manifest.json").read_text())["grid"]["id"]
     assert r["properties"]["feature_id"].startswith(f"terrain:{grid}/"), r
     assert r["properties"]["feature_type"] == "terrain"
@@ -200,16 +211,18 @@ def test_no_cracks_at_oblique_views(
 
 def test_pick_by_projection(viewer: ViewerPage, product: Path) -> None:
     results = []
-    for t in _roof_targets(product):
-        viewer.page.evaluate(
-            "([lon, lat, h]) => window.__test.lookAt(lon, lat, h, 150, -60)",
-            [t["lon"], t["lat"], t["h"]],
-        )
-        assert viewer.wait_tiles()
-        r = viewer.page.evaluate(
-            "([lon, lat, h]) => window.__test.pick(lon, lat, h)", [t["lon"], t["lat"], t["h"]]
-        )
-        results.append((t, r))
+    with _hidden(viewer, product, ("vegetation",)):  # crowns can overhang a roof
+        for t in _roof_targets(product):
+            viewer.page.evaluate(
+                "([lon, lat, h]) => window.__test.lookAt(lon, lat, h, 150, -60)",
+                [t["lon"], t["lat"], t["h"]],
+            )
+            assert viewer.wait_tiles()
+            r = viewer.page.evaluate(
+                "([lon, lat, h]) => window.__test.pick(lon, lat, h)",
+                [t["lon"], t["lat"], t["h"]],
+            )
+            results.append((t, r))
     for t, r in results:
         assert r.get("properties"), f"nothing picked for {t['feature_id']}: {r}"
         assert r["properties"]["feature_id"] == t["feature_id"]
@@ -222,12 +235,13 @@ def test_pick_by_projection(viewer: ViewerPage, product: Path) -> None:
         for t, r in results:
             assert r["properties"].get("lod") == t["lod"], (t, r["properties"])
             assert r["properties"].get("name") != "nan", r["properties"]
-        lod22 = [
-            r["properties"].get("lod") == "LoD2.2"
-            and r["properties"].get("height_source") == "lidar_roofer"
-            for _, r in results
-        ]
-        assert sum(lod22) > len(lod22) / 2, [r["properties"] for _, r in results]
+        # Most buildings are LoD2.2, from roofer or an official 3D source, over the
+        # product rather than the five picks: Northland rural (74%) drew three LoD1 sheds in
+        # its five (#52). Each pick above already matched its companion LOD.
+        gdf = gpd.read_parquet(product / "metadata" / "features.parquet")
+        b = gdf[gdf["feature_type"] == "building"]
+        lod22 = (b["lod"] == "LoD2.2") & b["height_source"].isin(["lidar_roofer", "official"])
+        assert lod22.mean() > 0.5, b["lod"].value_counts().to_dict()
     assert viewer.console_errors == []
 
 
@@ -347,19 +361,20 @@ def test_pick_roads_and_water(viewer: ViewerPage, product: Path, layer: str) -> 
 @pytest.mark.parametrize("layer", ["buildings"])
 def test_layer_toggle_hides_features(viewer: ViewerPage, product: Path, layer: str) -> None:
     t = _roof_targets(product)[0]
-    viewer.page.evaluate(
-        "([lon, lat, h]) => window.__test.lookAt(lon, lat, h, 150, -60)",
-        [t["lon"], t["lat"], t["h"]],
-    )
-    assert viewer.wait_tiles()
-    viewer.page.click(f"#layers input[data-layer='{layer}']")
-    hidden = viewer.page.evaluate(
-        "([lon, lat, h]) => window.__test.pick(lon, lat, h)", [t["lon"], t["lat"], t["h"]]
-    )
-    viewer.page.click(f"#layers input[data-layer='{layer}']")
-    shown = viewer.page.evaluate(
-        "([lon, lat, h]) => window.__test.pick(lon, lat, h)", [t["lon"], t["lat"], t["h"]]
-    )
+    with _hidden(viewer, product, ("vegetation",)):  # crowns can overhang a roof
+        viewer.page.evaluate(
+            "([lon, lat, h]) => window.__test.lookAt(lon, lat, h, 150, -60)",
+            [t["lon"], t["lat"], t["h"]],
+        )
+        assert viewer.wait_tiles()
+        viewer.page.click(f"#layers input[data-layer='{layer}']")
+        hidden = viewer.page.evaluate(
+            "([lon, lat, h]) => window.__test.pick(lon, lat, h)", [t["lon"], t["lat"], t["h"]]
+        )
+        viewer.page.click(f"#layers input[data-layer='{layer}']")
+        shown = viewer.page.evaluate(
+            "([lon, lat, h]) => window.__test.pick(lon, lat, h)", [t["lon"], t["lat"], t["h"]]
+        )
     # Hidden buildings: the pick goes through to the terrain (or nothing).
     assert (hidden["properties"] or {}).get("feature_type") != "building", hidden
     assert shown["properties"]["feature_id"] == t["feature_id"]

@@ -131,6 +131,7 @@ vegetation:         # plan §6.8; archetypes, colours and seeds come from the st
   margin_m: 15            # CHM context around each L2 cell
   trunk_sink_m: 0.3       # trunk base below the rendered terrain
   off_street: {max_move_m: 6.0}  # trunks on public streets move beside them (ADR 0035)
+  canopy_relief: {res_m: 3.0}    # patch tops follow ground + smoothed CHM on this grid (#52); {} = flat
 
 # Not fingerprinted: how a run executes, never what it produces.
 runtime:

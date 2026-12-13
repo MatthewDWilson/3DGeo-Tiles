@@ -1,6 +1,6 @@
 {
   "id": "canterbury",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "scope": [
     "NZ",
     "NZ-CAN"
@@ -246,8 +246,8 @@
       "paved":    {"colour": "#8a8781", "evidence": 0.8, "detail": 0.3,  "noise": [[8.0, 0.04], [1.0, 0.03], [0.15, 0.06]]},
         "asphalt": {"colour": "#4a4b4d", "evidence": 0.5, "detail": 0.1, "noise": [[6.0, 0.04], [0.8, 0.03], [0.12, 0.05]]},
       "bare":     {"colour": "#8a7a62", "evidence": 0.9, "detail": 0.5,  "noise": [[5.0, 0.08], [0.8, 0.06], [0.15, 0.06]]},
-      "woodland": {"colour": "#4a5a34", "evidence": 0.8, "detail": 0.5,  "noise": [[3.0, 0.1], [0.6, 0.08], [0.15, 0.05]]},
-      "wetland":  {"colour": "#5f6b4a", "evidence": 0.8, "detail": 0.5,  "noise": [[10.0, 0.08], [1.0, 0.06]]},
+      "woodland": {"colour": "#4a5a34", "evidence": 0.8, "detail": 0.5, "canopy_shade": 0.8, "noise": [[8.0, 0.1], [3.0, 0.1], [0.6, 0.08], [0.15, 0.05]]},
+      "wetland":  {"colour": "#5f6b4a", "evidence": 0.8, "detail": 0.5, "canopy_shade": 0.4, "noise": [[10.0, 0.08], [1.0, 0.06]]},
       "sand":     {"colour": "#c9b88f", "evidence": 0.8, "detail": 0.4,  "noise": [[4.0, 0.04], [0.3, 0.04]]},
       "gravel":   {"colour": "#8f8b84", "evidence": 0.8, "detail": 0.4,  "noise": [[2.0, 0.05], [0.25, 0.08], [0.08, 0.06]]},
       "water":    {"colour": "#3d4a4e", "evidence": 0.6, "detail": 0.0,  "noise": [[10.0, 0.03]]}
@@ -322,6 +322,12 @@
       }
     ],
     "crown_palette_by_archetype": {
+      "mangrove": [
+        {"colour": "#6b7550", "weight": 0.35},
+        {"colour": "#5f6a47", "weight": 0.3},
+        {"colour": "#77805a", "weight": 0.2},
+        {"colour": "#56603f", "weight": 0.15}
+      ],
       "conifer": [
         {"colour": "#495244", "weight": 0.3},
         {"colour": "#585f4c", "weight": 0.25},
@@ -357,7 +363,10 @@
     "roughness": 0.35,
     "shore_colour": "#5e6d69",
     "gradient_m": 30.0,
-    "ripple": {"seed": 0, "tile_m": 24.0, "contrast": 0.25}
+    "ripple": {"seed": 0, "tile_m": 24.0, "contrast": 0.25},
+    "far_colour": "#363f45",
+    "far_gradient_m": 400.0,
+    "sediment": {"colour": "#8c7f60", "reach_m": 400.0, "strength": 0.65}
   },
   "evidence": {
     "method": "Sunlit median orthophoto colour per feature (brighter 75% of pixels; tree crowns keep only excess-green > 0 pixels, roads drop excess-green > 20 verge pixels, water skips dry basins and pools), stratified sample thinned by feature-ID hash, 50/50 calibration/held-out split by feature-ID hash; palettes by deterministic k-means in CIELAB (three_dgeo_tiles.stylecal, ADR 0027).",

@@ -22,7 +22,7 @@ FloatArray = npt.NDArray[np.float64]
 IndexArray = npt.NDArray[np.int64]
 
 TRUNK, CROWN = 0, 1
-KINDS = ("round_broadleaf", "conifer", "columnar")
+KINDS = ("round_broadleaf", "conifer", "columnar", "mangrove")
 DETAILS = ("low", "high")
 #: Trees at least this tall get the high-detail archetype.
 HIGH_DETAIL_MIN_M = 8.0
@@ -210,6 +210,11 @@ def unit_archetype(kind: str, detail: str, textured: bool = False) -> Mesh:
     elif kind == "columnar":
         trunk_top = 0.2
         crown = _ellipsoid(0.56, 0.44, 1.0, 5 if hi else 3, sides)
+    elif kind == "mangrove":
+        # Low, dense and spreading (#52): a short trunk under a broad, flattened dome
+        # that reaches nearly down to the water.
+        trunk_top = 0.25
+        crown = _ellipsoid(0.6, 0.4, 1.0, 4 if hi else 3, sides)
     else:
         raise ValueError(f"unknown archetype {kind!r}")
     trunk = _lathe([(1.0, 0.0), (1.0, trunk_top)], 5 if hi else 4, TRUNK)
@@ -233,6 +238,8 @@ def place(
     trunk_r = max(TRUNK_REL * crown_r, TRUNK_MIN_M)
     if kind == "columnar":
         crown_r = crown_r * 0.6
+    elif kind == "mangrove":
+        crown_r = crown_r * 1.15  # crowns of neighbouring mangroves merge
     scale_h = np.where(m.part == TRUNK, trunk_r, crown_r)
     xyz = np.column_stack(
         [x + m.xyz[:, 0] * scale_h, y + m.xyz[:, 1] * scale_h, base_z + m.xyz[:, 2] * h]
@@ -254,25 +261,38 @@ def canopy_mesh(
     top_z: float,
     edge_m: float = 1.5,
     textured: bool = False,
+    surface: Any = None,
 ) -> Mesh:
     """A canopy patch: walls up to 85% of the height, then a cap that rises to
     ``top_z`` within ``edge_m`` of the edge, so the silhouette is rounded.
 
     ``textured`` adds metric ``uv`` (cap: plan x, y; walls: arc length, height) and
-    keeps each wall's closing vertex so the arc length does not wrap to 0."""
+    keeps each wall's closing vertex so the arc length does not wrap to 0.
+
+    ``surface`` (``xy -> (ground, canopy height)``, #52) gives the patch relief: the
+    top follows ground + canopy height at each vertex, with the walls up to 85% of
+    the local height, instead of one flat level."""
     polys: list[shapely.Polygon] = []
     for p in polygons_of(polygon):
         simple = shapely.make_valid(shapely.Polygon(p.exterior).simplify(0.25))
         polys += [q for q in polygons_of(simple) if q.area > 0]
     meshes = []
-    z1 = base_z + 0.85 * (top_z - base_z)
+
+    def levels(xy: FloatArray) -> tuple[Any, Any]:
+        """Wall top and cap top at ``xy``."""
+        if surface is None:
+            return np.full(len(xy), base_z + 0.85 * (top_z - base_z)), np.full(len(xy), top_z)
+        g, hc = surface(xy)
+        return np.maximum(g + 0.85 * hc, base_z), np.maximum(g + hc, base_z)
+
     for poly in polys:
         surf = triangulate(poly, segment_m=1.0, steiner_m=2.0)
         if not len(surf.tris):
             continue
         d = shapely.distance(shapely.points(surf.xy), poly.boundary)
         frac = np.clip(d / edge_m, 0.0, 1.0)
-        cap_z = z1 + (top_z - z1) * np.sin(frac * np.pi / 2)
+        z1, top = levels(surf.xy)
+        cap_z = z1 + (top - z1) * np.sin(frac * np.pi / 2)
         meshes.append(
             Mesh(
                 np.column_stack([surf.xy, cap_z]),
@@ -288,7 +308,7 @@ def canopy_mesh(
             pts = np.asarray(ring.coords)[:-1, :2]
             k = len(pts)
             v = np.vstack(
-                [np.column_stack([pts, np.full(k, base_z)]), np.column_stack([pts, np.full(k, z1)])]
+                [np.column_stack([pts, np.full(k, base_z)]), np.column_stack([pts, levels(pts)[0]])]
             )
             i = np.arange(k)
             j = (i + 1) % k
@@ -300,12 +320,9 @@ def canopy_mesh(
         pts = np.asarray(ring.coords)[:, :2]
         k = len(pts)
         arc = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
-        v = np.vstack(
-            [np.column_stack([pts, np.full(k, base_z)]), np.column_stack([pts, np.full(k, z1)])]
-        )
-        uv = np.vstack(
-            [np.column_stack([arc, np.zeros(k)]), np.column_stack([arc, np.full(k, z1 - base_z)])]
-        )
+        wall = levels(pts)[0]
+        v = np.vstack([np.column_stack([pts, np.full(k, base_z)]), np.column_stack([pts, wall])])
+        uv = np.vstack([np.column_stack([arc, np.zeros(k)]), np.column_stack([arc, wall - base_z])])
         i = np.arange(k - 1)
         j = i + 1
         t = np.vstack([np.column_stack([i, j, j + k]), np.column_stack([i, j + k, i + k])])

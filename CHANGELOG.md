@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Northland rural, a non-urban site (2026-12-14, ADR 0047, dev issue 52)
+- **Site:** AOI `northland-rural` (35 km², Hokianga), profile `nz-northland-rural` (Northland LiDAR 2018–2020, rural imagery, Overture, optional LINZ parcels), six viewpoints.
+- **Distant bush:** ground material option `canopy_shade` shades woodland by the DSM hillshade. Canopy patches follow ground + CHM (`vegetation.canopy_relief`).
+- **Mangroves:** new tree archetype `mangrove` for trees in `wetland=mangrove` polygons.
+- **Water:** optional `far_colour`/`far_gradient_m` and a river-mouth `sediment` tint.
+- **Attribution:** sources of empty layers are credited.
+- Styles `default@1.16.0`, `canterbury@0.11.0`, `switzerland@0.3.0`; algorithms terrain 9, vegetation 7, water 7, tiles 8.
+
 ### Metadata schema 1.2.0 (2026-12-14, ADR 0046, dev PR 54)
 - `height_source` gains `official` (official 3D-building sources) and `procedural` (opt-in procedural blocks). GLB-writing stages fingerprint the schema version, so layers rebuild when it changes.
 

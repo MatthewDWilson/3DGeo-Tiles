@@ -267,9 +267,14 @@ def synthesise(
     bounds: tuple[float, float, float, float],
     spec: Mapping[str, Any],
     seed: int,
+    shade: FloatArray | None = None,
 ) -> npt.NDArray[np.uint8]:
     """The (px, px, 3) ground texture of a cell from its class raster and the
-    evidence layers resampled to it (:func:`upsample`)."""
+    evidence layers resampled to it (:func:`upsample`).
+
+    ``shade`` (#52): the DSM hillshade relative to flat ground, per pixel. Materials
+    with ``canopy_shade`` are brightened or darkened by it, so bush seen from afar,
+    where the trees are not loaded, shows the canopy's relief."""
     px = classes.shape[0]
     x0, _, x1, y1 = bounds
     pixel_m = (x1 - x0) / px
@@ -299,6 +304,8 @@ def synthesise(
             seen = colour[here] * (1 - dt) + fine[here] * dt
             col = base * (1 - we) + seen * we
             nz = fbm_grid(xs, ys, m.get("noise", []), seed + MATERIALS.index(mat), pixel_m)[here]
+            if shade is not None and m.get("canopy_shade"):
+                nz = nz + float(m["canopy_shade"]) * shade[here]
             acc += col * (1 + nz[:, None]) * share[:, None]
         out[here] = acc
     return np.clip(np.rint(out * 255), 0, 255).astype(np.uint8)
@@ -340,6 +347,23 @@ def above_ground(ndsm: FloatArray, spec: Mapping[str, Any], res_m: float) -> npt
     return np.asarray(out, dtype=bool)
 
 
+#: Sun for the canopy hillshade (#52): from the north (southern hemisphere), 40° up.
+SUN_AZIMUTH_DEG, SUN_ALTITUDE_DEG = 0.0, 40.0
+
+
+def hillshade(z: FloatArray, res_m: float) -> FloatArray:
+    """Lambertian shading of surface ``z`` (row 0 north) minus that of flat ground:
+    0 on flat ground, positive on slopes facing the sun, negative away from it."""
+    z = np.nan_to_num(z, nan=float(np.nanmedian(z)) if np.isfinite(z).any() else 0.0)
+    dzdy, dzdx = np.gradient(z, res_m)  # rows run south, so dz/dnorth = -dzdy
+    nx, ny, nz = -dzdx, dzdy, np.ones_like(z)
+    norm = np.sqrt(nx * nx + ny * ny + 1.0)
+    alt, az = np.radians(SUN_ALTITUDE_DEG), np.radians(SUN_AZIMUTH_DEG)
+    sx, sy, sz = np.cos(alt) * np.sin(az), np.cos(alt) * np.cos(az), np.sin(alt)
+    out: FloatArray = (nx * sx + ny * sy + nz * sz) / norm - sz
+    return out
+
+
 def cell_ground(
     job: Mapping[str, Any],
     bounds: tuple[float, float, float, float],
@@ -376,7 +400,10 @@ def cell_ground(
     ev = upsample(layers, outer, bounds, px)
     shapes = [(shapely.from_wkb(bytes.fromhex(w)), m) for w, m in g["land"]]
     classes = class_raster(shapes, bounds, px, spec["priority"])
-    rgb = synthesise(ev, classes, bounds, spec, int(g["seed"]))
+    shade = None
+    if g.get("dsm") and any(m.get("canopy_shade") for m in spec["materials"].values()):
+        shade = hillshade(_read_on_grid(g["dsm"], bounds, px), (x1 - x0) / px)
+    rgb = synthesise(ev, classes, bounds, spec, int(g["seed"]), shade)
     if g.get("bays_wkb"):  # car-park bay lines (issue #31)
         from three_dgeo_tiles.terrain.parking import paint
 

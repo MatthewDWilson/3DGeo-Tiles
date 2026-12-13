@@ -1,0 +1,24 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "northland-rural",
+    "note": "Northland rural (Hokianga): a non-urban comparison site; coordinates exactly as given by the human on #52 (CRS84)"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [173.420871590039553, -35.425155442570635],
+      [173.474910041795368, -35.426903833868479],
+      [173.478022433127933, -35.488653645810004],
+      [173.419914272747548, -35.487670585300599],
+      [173.420871590039553, -35.425155442570635]
+     ]
+    ]
+   }
+  }
+ ]
+}

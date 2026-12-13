@@ -1,6 +1,6 @@
 {
   "id": "switzerland",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "scope": [
     "CH",
     "CH-ZH"
@@ -833,6 +833,24 @@
       }
     ],
     "crown_palette_by_archetype": {
+      "mangrove": [
+        {
+          "colour": "#6b7550",
+          "weight": 0.35
+        },
+        {
+          "colour": "#5f6a47",
+          "weight": 0.3
+        },
+        {
+          "colour": "#77805a",
+          "weight": 0.2
+        },
+        {
+          "colour": "#56603f",
+          "weight": 0.15
+        }
+      ],
       "conifer": [
         {
           "colour": "#2f4a2c",

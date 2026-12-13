@@ -93,3 +93,17 @@ def test_synthesise_splits_garden_by_greenness_and_is_deterministic() -> None:
         a[:, -8:].astype(float).mean(axis=(0, 1)),
     )
     assert lawn[1] > lawn[0] + 20 and abs(drive[0] - drive[1]) < 15
+
+
+def test_canopy_hillshade_lights_north_slopes() -> None:
+    """#52: woodland ground is shaded by the DSM, sun from the north."""
+    import numpy as np
+
+    from three_dgeo_tiles.terrain.ground import hillshade
+
+    flat = hillshade(np.full((8, 8), 50.0), 1.0)
+    assert np.allclose(flat, 0.0)
+    rows = np.arange(8, dtype=float)[:, None] * np.ones((1, 8))
+    north_facing = hillshade(50.0 + rows, 1.0)  # higher to the south: faces north
+    south_facing = hillshade(50.0 - rows, 1.0)
+    assert north_facing.mean() > 0.1 > -0.1 > south_facing.mean()

@@ -189,14 +189,82 @@ def shore_distance(geom: BaseGeometry, xy: FloatArray) -> FloatArray:
 
 
 def graded_colours(
-    dist: FloatArray, deep: tuple[int, ...], shore: tuple[int, ...], gradient_m: float
+    dist: FloatArray,
+    deep: tuple[int, ...],
+    shore: tuple[int, ...],
+    gradient_m: float,
+    far: tuple[int, ...] | None = None,
+    far_gradient_m: float = 0.0,
 ) -> npt.NDArray[np.uint8]:
     """Per-vertex RGBA (review on #13): the shore colour at the bank, the deep colour
-    ``gradient_m`` out and beyond, eased so the change is quick near the bank."""
+    ``gradient_m`` out, eased so the change is quick near the bank. With ``far``
+    (#52), the colour goes on from deep to ``far`` over the next ``far_gradient_m``,
+    so open water darkens away from the shore."""
     t = np.clip(dist / max(gradient_m, 1e-6), 0.0, 1.0) ** 0.6
     d, sh = np.asarray(deep, dtype=float), np.asarray(shore, dtype=float)
     rgba = sh[None, :] + (d - sh)[None, :] * t[:, None]
+    if far is not None and far_gradient_m > 0:
+        t2 = np.clip((dist - gradient_m) / far_gradient_m, 0.0, 1.0)
+        rgba = rgba + (np.asarray(far, dtype=float) - d)[None, :] * t2[:, None]
     out: npt.NDArray[np.uint8] = np.clip(np.rint(rgba), 0, 255).astype(np.uint8)
+    return out
+
+
+#: Water lines whose mouths carry sediment (#52).
+SEDIMENT_LINE_CLASSES = ("river", "stream")
+#: Water bodies that do not take a sediment tint: the rivers themselves.
+SEDIMENT_SKIP_SUBTYPES = ("river", "stream", "canal")
+
+
+def outlets(recs: Mapping[str, Mapping[str, Any]], geom: BaseGeometry) -> FloatArray:
+    """Points where rivers and streams meet ``geom``: river lines crossing or ending
+    on its boundary, and river polygons touching it, sampled every 10 m."""
+    edge = geom.boundary
+    pts: list[FloatArray] = []
+    for r in recs.values():
+        g = r["geometry"]
+        if r.get("subtype") not in SEDIMENT_LINE_CLASSES and r.get("class") not in (
+            SEDIMENT_LINE_CLASSES
+        ):
+            continue
+        if g.geom_type in ("LineString", "MultiLineString"):
+            if not g.intersects(geom):
+                continue
+            hit = shapely.intersection(g, edge)
+            ends = [p for p in shapely.get_parts(shapely.boundary(g)) if geom.contains(p)]
+            for q in [hit, *ends]:
+                if not q.is_empty:
+                    pts.append(shapely.get_coordinates(q))
+        elif g.geom_type in ("Polygon", "MultiPolygon") and g.intersects(geom.buffer(1.0)):
+            shared = shapely.intersection(g.boundary, geom.buffer(1.0))
+            if not shared.is_empty and shared.length > 0:
+                pts.append(shapely.get_coordinates(shapely.segmentize(shared, 10.0)))
+    if not pts:
+        return np.zeros((0, 2))
+    out = np.unique(np.round(np.concatenate(pts)[:, :2], 2), axis=0)
+    return out
+
+
+def sediment_tint(
+    rgba: npt.NDArray[np.uint8],
+    xy: FloatArray,
+    mouths: FloatArray,
+    colour: tuple[int, ...],
+    reach_m: float,
+    strength: float,
+) -> npt.NDArray[np.uint8]:
+    """Blend toward ``colour`` near river mouths (#52): ``strength`` at a mouth,
+    fading to nothing ``reach_m`` away (eased, so the plume has a soft edge)."""
+    if not len(mouths) or not len(xy):
+        return rgba
+    tree = shapely.STRtree(shapely.points(mouths))
+    _, d = tree.query_nearest(shapely.points(xy[:, 0], xy[:, 1]), return_distance=True,
+                              all_matches=False)  # fmt: skip
+    w = strength * (1.0 - np.clip(np.asarray(d) / max(reach_m, 1e-6), 0.0, 1.0)) ** 1.5
+    c = np.asarray(colour[:3], dtype=float)
+    rgb = rgba[:, :3].astype(float) * (1 - w[:, None]) + c[None, :] * w[:, None]
+    out = rgba.copy()
+    out[:, :3] = np.clip(np.rint(rgb), 0, 255).astype(np.uint8)
     return out
 
 
@@ -204,8 +272,9 @@ class WaterStage:
     name = "water"
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
     # 2: never under the terrain; 3: level normals (ADR 0017); 4: style; 5: channels;
-    # 6: shore-to-deep colour gradient and a ripple texture (review on #13)
-    algorithm_version = "6"
+    # 6: shore-to-deep colour gradient and a ripple texture (review on #13);
+    # 7: far colour and river-mouth sediment (#52)
+    algorithm_version = "7"
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "water"
@@ -266,6 +335,12 @@ class WaterStage:
             hex_rgba(cfg["shore_colour"], float(cfg["alpha"])) if cfg.get("shore_colour") else None
         )
         gradient_m = float(cfg.get("gradient_m", 30.0))
+        far = hex_rgba(cfg["far_colour"], float(cfg["alpha"])) if cfg.get("far_colour") else None
+        far_m = float(cfg.get("far_gradient_m", 0.0))
+        sed = cfg.get("sediment")
+        sed_rgba = hex_rgba(sed["colour"]) if sed else None
+        sed_reach = float(sed["reach_m"]) if sed else 0.0
+        sed_strength = float(sed["strength"]) if sed else 0.0
         ripple = cfg.get("ripple")
         texture, tile_m, scale = None, 1.0, 1.0
         if ripple:
@@ -281,17 +356,26 @@ class WaterStage:
             texture=texture,
         )
 
-        def shade(geom: BaseGeometry, xyz: FloatArray, channel: bool) -> tuple[Any, Any]:
+        def shade(
+            geom: BaseGeometry, xyz: FloatArray, channel: bool, mouths: FloatArray
+        ) -> tuple[Any, Any]:
             """(vertex RGBA or None, UV or None) for one piece."""
             vrgba = None
             if shore is not None or texture is not None:
                 if shore is not None and not channel:
-                    vrgba = graded_colours(shore_distance(geom, xyz), rgba, shore, gradient_m)
+                    vrgba = graded_colours(
+                        shore_distance(geom, xyz), rgba, shore, gradient_m, far, far_m
+                    )
                 elif shore is not None:  # narrow channels: halfway between
                     mid = tuple(round((a + b) / 2) for a, b in zip(rgba, shore, strict=True))
                     vrgba = np.tile(np.asarray(mid, dtype=np.uint8), (len(xyz), 1))
                 else:
                     vrgba = np.tile(np.asarray(rgba, dtype=np.uint8), (len(xyz), 1))
+                if sed_rgba is not None and len(mouths):
+                    vrgba = sediment_tint(
+                        vrgba, xyz[:, :2], mouths, sed_rgba,
+                        sed_reach, sed_strength,
+                    )  # fmt: skip
                 if texture is not None:  # the texture darkens on average: lift COLOR_0
                     rgb = np.minimum(vrgba[:, :3].astype(float) * scale, 255)
                     vrgba = np.concatenate([np.rint(rgb).astype(np.uint8), vrgba[:, 3:]], axis=1)
@@ -310,6 +394,7 @@ class WaterStage:
         by_cell: dict[Cell, list[FeatureMesh]] = {}
         companion = []
         coverage = []
+        n_mouths = 0
         dem_path = prep.dir / prep.outputs["dem"]["file"]
         dem_bilinear = DemSampler(dem_path, tuple(aoi.bounds)) if lines else None
         with rasterio.open(dem_path) as dem:
@@ -326,6 +411,14 @@ class WaterStage:
                 width = channel_width(rec.get("class"), widths) if channel else None
                 row = self._row(rec, level, source, cfg["style_profile"], width)
                 pieces = split_by_cells(geom, grid, LEVEL)
+                mouths = (
+                    outlets(recs, geom)
+                    if sed_rgba is not None
+                    and not channel
+                    and rec.get("subtype") not in SEDIMENT_SKIP_SUBTYPES
+                    else np.zeros((0, 2))
+                )
+                n_mouths += len(mouths) > 0
                 zs = []
                 draped_v = total_v = 0
                 for cell, piece in pieces.items():
@@ -336,7 +429,7 @@ class WaterStage:
                     zs.append(xyz[:, 2])
                     if not channel:
                         draped_v += int((xyz[:, 2] > level + off + 1e-3).sum())
-                    vrgba, uv = shade(geom, xyz, channel)
+                    vrgba, uv = shade(geom, xyz, channel, mouths)
                     by_cell.setdefault(cell, []).append(
                         FeatureMesh(row, xyz, tris, rgba, vertex_rgba=vrgba, uv=uv)
                     )
@@ -391,6 +484,12 @@ class WaterStage:
                                     if shore is not None
                                     else {}
                                 ),
+                                **(
+                                    {"far_colour": cfg["far_colour"], "far_gradient_m": far_m}
+                                    if far is not None
+                                    else {}
+                                ),
+                                **({"sediment": sed} if sed and len(mouths) else {}),
                                 **({"ripple": ripple} if ripple else {}),
                             },
                             sort_keys=True,
@@ -431,6 +530,7 @@ class WaterStage:
         self._write_companion(ws.path / "_companion.parquet", companion)
 
         qa = self._qa(recs, surfaces, companion, coverage, c9, aoi, cfg, sizes)
+        qa["sediment"] = {"enabled": sed is not None, "bodies_with_mouths": n_mouths}
         write_json(ws.path / "water_qa.json", qa)
         layer_box = Box.union(c.box for c in contents.values())
         log.info("water done", **qa["summary"])
