@@ -165,12 +165,14 @@ def _features(product: Path) -> dict[str, Any]:
     if len(b):
         hs = counts(b, "height_source")
         observed = sum(v for k, v in hs.items() if k.startswith("lidar") or k == "dsm")
+        official = hs.get("official", 0)  # heights from an official 3D model (ADR 0042)
         lod = counts(b, "lod")
         out["buildings"] = {
             "count": len(b),
             "height_source": hs,
             "height_observed_share": round(observed / len(b), 4),
-            "height_inferred_share": round(1 - observed / len(b), 4),
+            "height_official_share": round(official / len(b), 4),
+            "height_inferred_share": round(1 - (observed + official) / len(b), 4),
             "by_lod": lod,
             "roof_lidar_share": round(lod.get("LoD2.2", 0) / len(b), 4),
             "roof_fallback_share": round(1 - lod.get("LoD2.2", 0) / len(b), 4),
@@ -617,7 +619,8 @@ def report_markdown(r: Mapping[str, Any]) -> str:
         lines += [
             "",
             "**Buildings:**",
-            f"- Height observed (LiDAR/DSM): {b['height_observed_share']:.1%}; inferred: "
+            f"- Height observed (LiDAR/DSM): {b['height_observed_share']:.1%}; official 3D "
+            f"model: {b.get('height_official_share', 0.0):.1%}; inferred: "
             f"{b['height_inferred_share']:.1%} ({b['height_source']})",
             f"- Roofs reconstructed from LiDAR (LoD2.2): {b['roof_lidar_share']:.1%}; "
             f"fallback: {b['roof_fallback_share']:.1%} ({b['by_lod']})",

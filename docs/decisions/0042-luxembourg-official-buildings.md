@@ -56,7 +56,7 @@ The ACT orthophoto is one lossless JPEG 2000 codestream of 97,154 × 104,403 pix
 
 ## Limitations
 
-- EGM2008 for NG95 (decision 1).
+- EGM2008 for NG95 (decision 1): checked on 2026-12-14, see below.
 - The official buildings date from the summer 2023 flight; the LiDAR is 2024 and the orthophoto 2025. Where they disagree the official buildings still win, as the human asked on dev PR 48; "the latest source wins" (dev PR 39) is handled with that feedback.
 - The INSPIRE GML is not used (its coordinates are inconsistent; spike above).
 - The official roofs are 0.36 m below the 2024 LiDAR roof points on average (results above): a difference between the 2023 photogrammetric models and the 2024 LiDAR.
@@ -70,3 +70,9 @@ The ACT orthophoto is one lossless JPEG 2000 codestream of 97,154 × 104,403 pix
 - **The conflict rule is off by default and on in Luxembourg's profile.** Measured on the current products, roofer roofs more than 2 m from the DSM: Kaiapoi 8 of 4,403 LoD2.2, Christchurch 256 of 21,051, Auckland 377 of 48,901, Zurich 253 of 5,064. There they are mostly tall or complex buildings roofer models poorly, not missing buildings, so flagging them would be wrong. In Luxembourg the official buildings cover the real buildings, and the leftovers are sheds under canopy, a building site and a footprint across a viaduct.
 - **Mechanism:** a source profile's optional `pipeline:` block is deep-merged onto `config/pipeline.yml` when the build is given `--profile`. `lu-luxembourg` sets `buildings.unobserved.dsm_conflict_m: 2.0`. The merged config is part of each stage's fingerprint, so a build without `--profile` gives a different product id rather than a silent change.
 - Reading the orthophoto takes about 25 minutes of the 40-minute prepare.
+
+## NG95 check (2026-12-14)
+The ACT publishes no NG95 geoid. Its official ETRS89 → LUREF transformation is a 7-parameter Helmert onto the International 1924 ellipsoid, and the resulting LUREF ellipsoidal height approximates NG95 to 5–15 cm (EPSG:9895, LUREF / Luxembourg TM (3D); [ACT, SPSLux geodetic datum](https://act.public.lu/fr/gps-reseaux/spslux1/spsluxgeodeticdatum.html)).
+- **Method:** on a 5 km grid (192 points over the country and its edges), NG95 0 m was taken to WGS84 ellipsoidal height with our EGM2008 transform, then back through PROJ's ETRS89 → LUREF 3D operation; the LUREF height gives the official separation.
+- **Result:** EGM2008 minus official = **+0.20 m mean, 0.06 m s.d.** (−0.06 to +0.32 m). Luxembourg City: EGM2008 47.98 m, official 47.77 m.
+- **Decision:** keep EGM2008. The offset is systematic, a fraction of the LiDAR and roof checks (0.5 m, 1 m), and invisible at viewing scale. Using the official Helmert instead would remove it, but needs a non-grid vertical operation in `crs.py`; that is backlog, not done. `[verify]` closed.

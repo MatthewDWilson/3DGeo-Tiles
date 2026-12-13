@@ -188,3 +188,21 @@ def test_shipped_canterbury_profile() -> None:
     assert cant.doc["tree"]["archetype_weights"] == default.doc["tree"]["archetype_weights"]
     assert cant.doc["road"]["width_by_class"] == default.doc["road"]["width_by_class"]
     assert set(cant.doc) - set(default.doc) == {"evidence"}
+
+
+def test_shipped_luxembourg_profile() -> None:
+    """styles/luxembourg.json (ADR 0048): provisional, measured from ACT open data,
+    and the Swiss profile's values for facades, tree forms, widths and water."""
+    lux = load_style(REPO / "styles/luxembourg.json")
+    swiss = load_style(REPO / "styles/switzerland.json")
+    assert lux.doc["provisional"] is True and "LU" in lux.doc["scope"]
+    ev = lux.doc["evidence"]
+    assert ev["not_observed"] and ev["limits"]
+    assert {s["role"] for s in ev["sources"]} >= {"imagery", "dsm", "dem", "transport"}
+    for section, key in [
+        ("building", "facade_palette"),
+        ("tree", "archetype_weights"),
+        ("road", "width_by_class"),
+    ]:
+        assert lux.doc[section][key] == swiss.doc[section][key], (section, key)
+    assert lux.doc["water"] == swiss.doc["water"]

@@ -11,3 +11,28 @@ def test_budgets_scale_with_aoi_area() -> None:
     assert big["wall_time_s"] == BUDGETS["wall_time_s"] * k
     assert big["peak_rss_mb"] == BUDGETS["peak_rss_mb"]
     assert big["glb_bytes"] == BUDGETS["glb_bytes"]
+
+
+def test_official_heights_are_not_counted_as_inferred(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    """Official 3D-model heights (ADR 0042) get their own share, not "inferred"."""
+    import geopandas as gpd
+    from shapely.geometry import box
+
+    from three_dgeo_tiles.qa.report import _features
+
+    (tmp_path / "metadata").mkdir()
+    hs = ["official", "official", "lidar_roofer", "dsm", "footprint_default"]
+    gpd.GeoDataFrame(
+        {
+            "feature_id": [f"bldg:{i}" for i in range(5)],
+            "feature_type": ["building"] * 5,
+            "height_source": hs,
+            "lod": ["LoD2.2", "LoD2.2", "LoD2.2", "LoD1", "LoD1"],
+        },
+        geometry=[box(i, 0, i + 1, 1) for i in range(5)],
+        crs="EPSG:2193",
+    ).to_parquet(tmp_path / "metadata" / "features.parquet")
+    b = _features(tmp_path)["buildings"]
+    assert b["height_observed_share"] == 0.4
+    assert b["height_official_share"] == 0.4
+    assert b["height_inferred_share"] == 0.2
