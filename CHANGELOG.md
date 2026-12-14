@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.1.3] — 2026-12-15
+
+- Documentation: backlog entry (plan M13) for a coastal NZ site using LINZ coastal bathymetric LiDAR, to test depth attributes for rendering (issue 1), with the source spike. No output changes.
+
 ## [0.1.2] — 2026-12-15
 
 - Documentation: the project moved to this repository; CLAUDE.md names the working clone and the development record (`3DGeo-Tiles-dev`). No output changes.
