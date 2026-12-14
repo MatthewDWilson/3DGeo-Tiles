@@ -2660,7 +2660,7 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
 
 - **Luxembourg heights:** they rest on EGM2008 as an approximation of NG95, about 0.20 m above the official separation (ADR 0042).
 - **Swiss absolute heights:** PROJ's results differ from swisstopo's REFRAME `lv95towgs84` heights by 0.08–0.22 m at Zurich points. Which one is right was not settled ([ADR 0039](decisions/0039-region-profiles.md)). Within a product this does not matter, because all inputs and the anchor use the same transform.
-- **Only some config is fingerprinted:** each stage's own `pipeline.yml` section, plus `gltf` for GLB writers. Top-level keys and unused sections (`geometric_error`, `budgets`) are not. The tiles stage fingerprints no lock roles of its own: it depends on the lock only through the upstream fingerprints.
+- **Only some config is fingerprinted:** each stage's own `pipeline.yml` section, plus `gltf` for GLB writers. Top-level keys and unused sections (`geometric_error`, `budgets`) are not. The tiles stage fingerprints the lock entries of every credited role and the software version, because it copies the lock and attribution into the product and records the version as the manifest's `generator` ([ADR 0051](decisions/0051-tiles-stage-fingerprint.md)).
 - **Calibrated profiles are colour distributions only:** they cover one AOI and one survey date, under the survey's lighting, and are not materials. Facades, tree forms and road widths are not observed, and stay those of the base profile.
 - **Roofer is not reproducible:** builds are deterministic except for the buildings layer (roofer 1.0.0).
 
