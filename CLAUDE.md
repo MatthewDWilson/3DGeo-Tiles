@@ -6,7 +6,11 @@
 - `docs/STATUS.md` is the live progress log. Update it at every milestone exit and whenever you are blocked.
 
 ## Where things run
-- The build machine is Windows 11 with **WSL2 Ubuntu 24.04**. All development, builds and tests run **inside WSL**, in `~/src/3dgeo-tiles`. Never work from `/mnt/c`, `/mnt/d` or OneDrive paths.
+- The build machine is Windows 11 with **WSL2 Ubuntu 24.04**. All development, builds and tests run **inside WSL**, in `~/src/3dgeo-tiles-public`. Never work from `/mnt/c`, `/mnt/d` or OneDrive paths.
+- **Repositories:**
+  - `~/src/3dgeo-tiles-public` is the working clone of this repository (`MatthewDWilson/3DGeo-Tiles`). Make every branch, commit, PR, gate checkout and build from here.
+  - `~/src/3dgeo-tiles` is the development record (`MatthewDWilson/3DGeo-Tiles-dev`, private). Read it, but never commit or push from it, and never push its history or branches to this repository. "dev PR N" and "dev issue N" in this repository refer to it.
+  - The watcher starts and resumes the session in the working clone.
 - Sessions run in Claude Code **auto mode** (`claude --permission-mode auto`) with the allow and deny rules in `.claude/settings.json`. If auto mode blocks an action, do not work around it: record it under **Blocked** and open a `needs-human` issue.
 - **Restarts:** Windows Update can restart the workstation without warning. Push work-in-progress often. After a restart, the watcher resumes this session (`claude --continue`) with a `[watcher] restarted` message. When you get it:
   - Check `git status` and the draft PR.
@@ -36,7 +40,7 @@
   - **Merge gate:** run `scripts/ci_local.sh` (lint, mypy, unit and integration tests, doctor, the Playwright viewer suite) on a clean checkout of the PR head, paste its result block (commit SHA, commands, pass counts, durations) into the PR, and merge only if every step passes and the SHA is the PR head.
   - **Do not start `workflow_dispatch` runs** unless the human asks.
   - **Push in batches** to PR branches, not in many small steps.
-  - The trimmed workflow on branch `ci-trim-after-reset` is **not** to be merged (the human, dev issue 50): the repository will be public by then.
+  - The trimmed workflow (branch `ci-trim-after-reset`, kept only in the development record) is **not** to be merged (the human, dev issue 50): the repository will be public by then.
 
 ## Working rules (plan §8, copied in M1; the plan is authoritative if they ever differ)
 

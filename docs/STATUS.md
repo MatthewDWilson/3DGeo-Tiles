@@ -113,6 +113,12 @@
 - **Viewpoints:** 8 candidates (2 each residential, commercial, river, park) plus an overview, from Overture `2026-11-18.0` `places`/`base`. See `docs/evidence/m2/viewpoints.md`. **Confirmed at R2** (dev issue 6).
 - **Viewer access:** `serve` was checked inside WSL (200s, MIME, CORS, 206 ranges). **The Windows-side routes could not be verified from this session:** WSL interop fails (`UtilAcceptVsock: accept4 failed 110`, probably because WSL was started by the S4U keep-alive task), and the agent has no Windows SSH credentials. Windows sshd is reachable from WSL on :22. The human is asked to confirm both routes at R2; `viewer/README.md` documents a fallback (`--host 0.0.0.0` plus the WSL IP). **R2 outcome:** the human confirmed `http://localhost:8080` works in a browser on the build machine; the SSH tunnel from another computer did not work, which the human accepted (not pursued).
 
+## Repository move (2026-12-15)
+- This repository (`MatthewDWilson/3DGeo-Tiles`) was created fresh by the human. It holds the development history with issue and PR references made plain text ("dev PR N", "dev issue N"), and every tag. The development repository is now `MatthewDWilson/3DGeo-Tiles-dev` (private) and stays the record.
+- Before the push, local CI passed at `main` (`2a1976e`), and `v0.1.0` built from scratch (Kaiapoi product `9ae1476822b0cbcc`, QA pass, validator 0 errors).
+- Re-created here: the v0.1.0 release, the labels `review-checkpoint` and `needs-human`, the M12 milestone, the review checkpoint (issue 1) and the M12 EDDIE request (issue 2).
+- Working clone: `~/src/3dgeo-tiles-public`. See CLAUDE.md, "Where things run".
+
 ## Northland rural test site renamed (2026-12-15)
 - The rural NZ test site is now called "Northland rural" everywhere: AOI `aois/northland-rural.geojson`, profile `nz-northland-rural`, AOI ID `northland-rural`, ADR 0047, the evidence folder and the viewpoints. The coordinates are unchanged.
 - Rebuilt under the new name: product `31b71bae1ecc43ce`, 813 MB, QA pass, validator 0 errors. The old build and work folders are deleted.
