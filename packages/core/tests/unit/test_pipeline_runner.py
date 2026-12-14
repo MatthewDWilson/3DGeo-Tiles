@@ -199,3 +199,19 @@ def test_glb_stages_fingerprint_the_metadata_schema(
     after = {s.name: fingerprint(fingerprint_inputs(s, ctx, {})) for s in (plain, glb)}
     assert before["plain"] == after["plain"]
     assert before["glb"] != after["glb"]
+
+
+def test_version_recording_stages_fingerprint_the_version(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A stage that writes the version into its output re-runs on a new release (ADR 0051)."""
+    import three_dgeo_tiles.pipeline.runner as runner
+
+    plain, recording = Toy("plain"), Toy("recording")
+    recording.records_version = True  # type: ignore[attr-defined]
+    ctx = _ctx(tmp_path)
+    before = {s.name: fingerprint(fingerprint_inputs(s, ctx, {})) for s in (plain, recording)}
+    monkeypatch.setattr(runner, "__version__", "9.9.9")
+    after = {s.name: fingerprint(fingerprint_inputs(s, ctx, {})) for s in (plain, recording)}
+    assert before["plain"] == after["plain"]
+    assert before["recording"] != after["recording"]

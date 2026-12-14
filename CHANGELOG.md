@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.1.5] — 2026-12-15
+
+- Fix (ADR 0051): the tiles stage now fingerprints the lock entries it copies into the product (attribution, lock copy) and the software version it records as the manifest `generator`, so a build after a release records that release. Product IDs change; layer content does not.
+
 ## [0.1.4] — 2026-12-15
 
 - Fix: the `tiles3d` adapter cached tilesets without `asset.tilesetVersion` (swissBUILDINGS3D) under a folder named `None`; it now uses `url-` and a short hash of the tileset URL. No output changes.

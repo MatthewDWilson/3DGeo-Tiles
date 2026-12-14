@@ -443,6 +443,7 @@ Companion columns:
   - the stage `ALGORITHM_VERSION` constant;
   - the style profile hash (only for stages that consume style);
   - the tiling grid hash.
+  - (As built, ADR 0051: the tiles stage also fingerprints the software version, which it records as the manifest's `generator`.)
 - **Cache behaviour:** a stage is skipped if `_stage.json` exists and its fingerprint matches. Stages write to `.tmp-<uuid>` and rename on success. This makes the pipeline restartable and idempotent.
 - **Style changes:** changing the style invalidates only the style-consuming mesh stages and later stages, not acquire/prepare/features (FR-20).
 - **Budgets for the full AOI on the recommended machine.** Measure them, report them in QA, and treat exceeding one by more than 2× as a blocker to investigate.
