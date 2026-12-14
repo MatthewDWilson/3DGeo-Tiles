@@ -160,23 +160,18 @@ def _cladding(seed: int, size: int, window: float, contrast: float) -> npt.NDArr
 
 
 def _stands(seed: int, size: int, window: float, contrast: float) -> npt.NDArray[np.float64]:
-    """Stadium (review on #28): the outside of a stand, one bay by one storey (about
-    8 m by 12 m). Light ribbed cladding (16 panels per bay), an open concourse band
-    ``window`` x 0.35 of the storey high with a column at the bay edge, a darker plinth,
-    and a bright fascia at the top with a shadow line under it. Not an office: no
-    rows of windows."""
+    """Stadium (reviews on #28): the outside of a stand, one bay by one storey (about
+    8 m by 12 m), as horizontal lines only: light cladding, a darker plinth, a slab
+    line at the concourse level, and a bright fascia at the top with a shadow line
+    under it. No openings or vertical ribs: the human asked to drop the window
+    styling and keep the horizontal lines (#28, 2026-12-14). ``window`` places the
+    slab line, as the top of the former concourse band."""
     rng = np.random.Generator(np.random.PCG64(seed))
-    v, u = _uv(size)
-    rib = 0.5 + 0.5 * np.cos(2 * np.pi * 16 * u)
-    lum = 0.95 - 0.06 * contrast * rib**6 - 0.02 * _field(rng, size, size / 48)
+    v, _ = _uv(size)
+    lum = 0.95 - 0.02 * _field(rng, size, size / 48)
     lum = np.where(v < 0.08, lum * 0.85, lum)  # plinth
-    lo = 0.42
-    hi = lo + 0.35 * min(max(window, 0.1), 1.0)
-    col = 0.05
-    slot = (v >= lo) & (v <= hi) & (u > col) & (u < 1 - col)
-    depth = 1.0 - contrast * (0.95 - 0.35 * (v - lo) / max(hi - lo, 1e-6))  # lit at the top
-    lum = np.where(slot, depth, lum)
-    lum = np.where((v > hi) & (v < hi + 0.015), lum * 0.8, lum)  # slab edge
+    hi = 0.42 + 0.35 * min(max(window, 0.1), 1.0)
+    lum = np.where((v > hi) & (v < hi + 0.02), lum * (1.0 - 0.3 * contrast), lum)  # slab line
     lum = np.where(v > 0.9, 0.98, lum)  # fascia
     lum = np.where((v > 0.88) & (v <= 0.9), 0.75, lum)  # its shadow
     rgb = np.stack([lum, lum, lum * 1.01], axis=-1)

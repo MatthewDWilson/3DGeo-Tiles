@@ -8,7 +8,8 @@ material (ADR 0033). This module adds the white bay lines:
   (review on #43): each is replaced by its minimum rotated rectangle, and a rectangle
   longer than ``MAX_SPACE_M`` is split: one bay wide, into pieces of at most
   ``SPLIT_M`` (a 12 m line is two spaces end to end); a mapped row, into bays of
-  ``bay_w_m``. See :func:`regular_spaces`.
+  ``bay_w_m``. See :func:`regular_spaces`. Spaces OSM tags for large vehicles (buses,
+  lorries, port machines; :func:`large_vehicle`) keep their length (the human, #43).
 - **Procedural bays**, for a paved car park of at least ``min_area_m2`` with no
   mapped bays inside: rows of ``bay_w_m`` x ``bay_d_m`` bays, back to back, with
   ``aisle_m`` aisles between the double rows, laid along the car park's long axis
@@ -22,6 +23,7 @@ per cell and :func:`paint` draws them into textures fine enough to show them
 
 from __future__ import annotations
 
+import json
 import math
 from collections.abc import Mapping, Sequence
 from typing import Any
@@ -41,13 +43,34 @@ MAX_SPACE_M = 6.7
 SPLIT_M = 6.0
 #: Wider than this, a mapped space is a row of bays side by side.
 ROW_MIN_W_M = 3.6
+#: ``parking_space`` values for large vehicles: never split (the human, #43).
+LARGE_VEHICLE_SPACES = ("bus", "coach", "hgv", "truck", "straddle_carrier", "container")
 
 
-def regular_spaces(space: BaseGeometry, bay_w_m: float) -> list[BaseGeometry]:
-    """Straight rectangles for one mapped ``parking_space`` polygon (see module doc)."""
+def large_vehicle(source_properties: str | None) -> bool:
+    """A mapped space for buses or lorries: ``parking_space`` is a large-vehicle kind,
+    or ``hgv``/``bus`` is ``designated``."""
+    if not source_properties:
+        return False
+    try:
+        tags = json.loads(source_properties).get("source_tags") or {}
+    except (ValueError, AttributeError):
+        return False
+    return (
+        tags.get("parking_space") in LARGE_VEHICLE_SPACES
+        or tags.get("hgv") == "designated"
+        or tags.get("bus") == "designated"
+    )
+
+
+def regular_spaces(space: BaseGeometry, bay_w_m: float, large: bool = False) -> list[BaseGeometry]:
+    """Straight rectangles for one mapped ``parking_space`` polygon (see module doc);
+    a large-vehicle space stays one rectangle."""
     rect = shapely.minimum_rotated_rectangle(space)
     if rect.geom_type != "Polygon" or rect.area <= 0:
         return []
+    if large:
+        return [rect]
     p = np.asarray(rect.exterior.coords)[:4]
     e1, e2 = p[1] - p[0], p[3] - p[0]
     if np.hypot(*e1) < np.hypot(*e2):
@@ -123,22 +146,23 @@ def procedural_bays(
 
 
 def bay_lines(
-    lots: Sequence[tuple[BaseGeometry, str]],
+    lots: Sequence[tuple[BaseGeometry, str] | tuple[BaseGeometry, str, bool]],
     obstacles: BaseGeometry,
     spec: Mapping[str, Any],
 ) -> BaseGeometry:
     """All bay-line polygons: mapped bay outlines, plus procedural bays in paved car
-    parks with none mapped."""
+    parks with none mapped. A lot's optional third item marks a large-vehicle space."""
     half = float(spec["line_width_m"]) / 2
-    spaces = [g for g, c in lots if c == "parking_space"]
-    tree = shapely.STRtree(spaces) if spaces else None
+    items = [(lot[0], lot[1], bool(lot[2]) if len(lot) > 2 else False) for lot in lots]
+    spaces = [(g, big) for g, c, big in items if c == "parking_space"]
+    tree = shapely.STRtree([g for g, _ in spaces]) if spaces else None
     w = float(spec["bay_w_m"])
     out: list[BaseGeometry] = [
         shapely.buffer(shapely.boundary(r), half, join_style="mitre")
-        for g in spaces
-        for r in regular_spaces(g, w)
+        for g, big in spaces
+        for r in regular_spaces(g, w, big)
     ]
-    for g, c in lots:
+    for g, c, _ in items:
         if c != "parking" or g.area < float(spec["min_area_m2"]):
             continue
         if tree is not None and len(tree.query(g, predicate="intersects")):

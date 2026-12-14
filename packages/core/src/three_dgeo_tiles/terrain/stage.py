@@ -47,7 +47,7 @@ from three_dgeo_tiles.terrain.mesh import (
     sample_nodes,
     texcoords,
 )
-from three_dgeo_tiles.terrain.parking import PAVED_CLASSES, bay_lines
+from three_dgeo_tiles.terrain.parking import PAVED_CLASSES, bay_lines, large_vehicle
 from three_dgeo_tiles.terrain.texture import cell_image, encode_jpeg
 from three_dgeo_tiles.tiles.bounds import Box
 from three_dgeo_tiles.tiles.grid import Cell
@@ -162,15 +162,24 @@ def car_park_bays(
         return None
     land = gpd.read_parquet(feats.dir / feats.outputs["land"]["file"])
     sel = land["class"].isin(PAVED_CLASSES) & land.intersects(aoi.buffer(50.0))
+    props = land["source_properties"] if "source_properties" in land else [None] * len(land)
+    big = [large_vehicle(p) for p in props]  # #43: bus and lorry bays keep their length
+    land["large"] = big
     lots = sorted(
-        zip(land.loc[sel, "feature_id"], land.geometry[sel], land.loc[sel, "class"], strict=True)
+        zip(
+            land.loc[sel, "feature_id"],
+            land.geometry[sel],
+            land.loc[sel, "class"],
+            land.loc[sel, "large"],
+            strict=True,
+        )
     )
     obstacles: BaseGeometry = shapely.Polygon()
     if "buildings" in feats.outputs:
         b = gpd.read_parquet(feats.dir / feats.outputs["buildings"]["file"])
         b = b[b.intersects(aoi.buffer(50.0))]
         obstacles = shapely.union_all(shapely.buffer(b.geometry.values, float(park["obstacle_m"])))
-    return bay_lines([(g, str(c)) for _, g, c in lots], obstacles, park)
+    return bay_lines([(g, str(c), bool(b)) for _, g, c, b in lots], obstacles, park)
 
 
 def terrain_cell(job: dict[str, Any]) -> dict[str, Any]:
@@ -449,7 +458,7 @@ class TerrainStage:
     # 5: source_provider from the DEM source (was always "linz"; ADR 0040);
     # 6: neutral anchor name in terrain_qa.json (ADR 0041); 9: canopy hillshade on
     # woodland ground (#52)
-    algorithm_version = "9"
+    algorithm_version = "10"  # 10: bus and lorry bays unsplit (#43)
     #: Only this style section reaches the fingerprint: the mesh, which every draped
     #: layer depends on, is not rebuilt for other style changes (``ground.seed``, not
     #: ``global_seed``, seeds the ground noise).

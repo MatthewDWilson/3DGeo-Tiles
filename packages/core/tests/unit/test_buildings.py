@@ -525,3 +525,19 @@ def test_stadiums_get_the_stands_facade() -> None:
     assert facade_group(None, "grandstand") == "stadium"
     jpg = textures.facade(0, pattern="stands", window=0.7, contrast=0.6)
     assert jpg[:2] == b"\xff\xd8" and jpg != textures.facade(0, pattern="cladding")
+
+
+def test_stadium_facade_is_horizontal_lines_only() -> None:
+    """The human on #28 (2026-12-14): drop the window styling, keep the horizontal
+    lines. Every row of the texture is one shade (up to the noise)."""
+    import io
+
+    import numpy as np
+    from PIL import Image
+
+    from three_dgeo_tiles import textures
+
+    img = Image.open(io.BytesIO(textures.facade(0, pattern="stands", window=0.7, contrast=0.6)))
+    lum = np.asarray(img.convert("L"), dtype=float)
+    assert lum.std(axis=1).max() < 4.0  # no openings, columns or ribs across a row
+    assert np.ptp(lum.mean(axis=1)) > 40  # but plinth, slab line and fascia remain

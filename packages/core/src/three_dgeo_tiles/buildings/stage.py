@@ -1179,7 +1179,7 @@ class BuildingsStage:
     # footprint; 10: door base at the terrain in front of it (review on #31); 11: official
     # 3D buildings first, Overture footprints under them dropped (ADR 0042)
     # 19: merge of swissBUILDINGS3D (16, ADR 0044) with the #50 fixes (18, ADR 0045)
-    algorithm_version = "19"
+    algorithm_version = "20"  # 20: stadium facade without windows (#28)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ("buildings_3d",)
     config_key = "buildings"

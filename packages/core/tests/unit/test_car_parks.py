@@ -93,3 +93,25 @@ def test_mapped_spaces_are_straight_and_at_most_6m() -> None:
     (r,) = regular_spaces(curvy, 2.5)
     assert len(r.exterior.coords) == 5
     assert abs(shapely.area(shapely.union_all(parts)) - row.area) < 1e-6
+
+
+def test_large_vehicle_spaces_are_not_split() -> None:
+    """The human on #43: skip the split where OSM tags the space for large vehicles."""
+    import json
+
+    from shapely.geometry import box
+
+    from three_dgeo_tiles.terrain.parking import large_vehicle, regular_spaces
+
+    def props(**tags: str) -> str:
+        return json.dumps({"source_tags": tags})
+
+    assert large_vehicle(props(parking_space="bus"))
+    assert large_vehicle(props(parking_space="hgv"))
+    assert large_vehicle(props(hgv="designated"))
+    assert not large_vehicle(props(parking_space="normal"))
+    assert not large_vehicle(None) and not large_vehicle("not json")
+    bay = box(0, 0, 3.5, 13.0)  # a 13 m bus bay
+    assert len(regular_spaces(bay, 2.5)) == 3
+    (whole,) = regular_spaces(bay, 2.5, large=True)
+    assert abs(whole.area - bay.area) < 1e-6
