@@ -1,6 +1,6 @@
 # Status
 
-**Current milestone:** M10 Quality and scale, **at its exit**: all items in the human's order (ADR 0020) are merged, plus the review dev issue 50 fixes (dev PR 58), Luxembourg (dev PR 54), Northland rural (dev PR 56), swissBUILDINGS3D for Zurich (dev PR 57) and the clean-ups (dev PR 60). Next: the M10 review checkpoint, then M11 and M12 after approval.
+**Current milestone:** release preparation for 0.1.0 (the human, dev issue 62: repository and history check, methods documentation, versioning after FloodA5), then M12 (needs the human's EDDIE instance). M11 done (dev PR 64).
 **Last updated:** 2026-12-14 (M10 exit)
 
 ## Milestones
@@ -17,8 +17,8 @@
 | M7 Transport + water | Done 2026-12-10 (dev PR 13, tag `m7-done`) | |
 | M8 Vegetation | Done 2026-12-10 (dev PR 14, tag `m8-done`) | |
 | M9 Style, companion, QA, POC acceptance | Done 2026-12-10 (dev PR 15, tag `m9-done`) | R4: approved 2026-12-10 (dev issue 16) |
-| M10 Quality and scale | Exit 2026-12-14 (tag `m10-done`): items 1–15 merged; sites Kaiapoi, Christchurch, Auckland, Zurich, Luxembourg, Northland rural | M10 checkpoint (dev issue 50 plan) |
-| M11 Standalone API | Not started | |
+| M10 Quality and scale | Exit 2026-12-14 (tag `m10-done`): items 1–15 merged; sites Kaiapoi, Christchurch, Auckland, Zurich, Luxembourg, Northland rural | M10 checkpoint: approved 2026-12-14 (dev issue 62) |
+| M11 Standalone API | Done 2026-12-14 (dev PR 64, tag `m11-done`, ADR 0050) | |
 | M12 EDDIE v5 plugin | Not started | R5 |
 
 ## Blocked
@@ -112,6 +112,11 @@
   - Candidate views show at most one or two boxes, because the synthetic lattice does not follow real places.
 - **Viewpoints:** 8 candidates (2 each residential, commercial, river, park) plus an overview, from Overture `2026-11-18.0` `places`/`base`. See `docs/evidence/m2/viewpoints.md`. **Confirmed at R2** (dev issue 6).
 - **Viewer access:** `serve` was checked inside WSL (200s, MIME, CORS, 206 ranges). **The Windows-side routes could not be verified from this session:** WSL interop fails (`UtilAcceptVsock: accept4 failed 110`, probably because WSL was started by the S4U keep-alive task), and the agent has no Windows SSH credentials. Windows sshd is reachable from WSL on :22. The human is asked to confirm both routes at R2; `viewer/README.md` documents a fallback (`--host 0.0.0.0` plus the WSL IP). **R2 outcome:** the human confirmed `http://localhost:8080` works in a browser on the build machine; the SSH tunnel from another computer did not work, which the human accepted (not pursued).
+
+## M11 exit (2026-12-14, dev PR 64, ADR 0050)
+- **API:** `jobs.run_build` plus a FastAPI app (`3dgeo-tiles api`): submit, status, cancel, environments with ranged product files, sources, styles, health. Bearer token, 127.0.0.1, AOI 25 km², body 1 MB; one job at a time in a spawn process pool, state on disk.
+- **Exit evidence:** 17 API unit tests (auth failures, validation, submit, status, cancel, limits, traversal, ranges, cancellation between steps); the fixture build through the API with a real process pool, QA pass, validator 0 errors, tileset served (52 s).
+- **Not done (optional in the plan):** `GET /features/{id}`; the companion GeoParquet ships with each product.
 
 ## M10 exit (2026-12-14)
 Products rebuilt on `main` after dev PR 60 (`e530a3f`); every one publishes with QA pass and validator 0 errors.

@@ -401,11 +401,20 @@ class Pipeline:
     stages: list[Stage]
     results: dict[str, StageResult] = field(default_factory=dict)
 
-    def run(self, ctx: BuildContext, until: str | None = None) -> dict[str, StageResult]:
+    def run(
+        self,
+        ctx: BuildContext,
+        until: str | None = None,
+        before_stage: Callable[[str], None] | None = None,
+    ) -> dict[str, StageResult]:
+        """Run the stages in order. ``before_stage(name)`` is called before each one; a
+        job raises from it to cancel between stages (M11)."""
         names = [s.name for s in self.stages]
         if until is not None and until not in names:
             raise StageError(f"unknown stage {until!r}; known: {names}")
         for stage in self.stages:
+            if before_stage is not None:
+                before_stage(stage.name)
             self.results[stage.name] = run_stage(stage, ctx, self.results)
             if stage.name == until:
                 break

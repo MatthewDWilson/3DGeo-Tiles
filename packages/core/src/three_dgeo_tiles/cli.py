@@ -398,6 +398,30 @@ def serve(
 
 
 @app.command()
+def api(
+    port: Annotated[int, typer.Option(help="TCP port.")] = 8000,
+    host: Annotated[
+        str, typer.Option(help="Bind address (localhost only by default).")
+    ] = "127.0.0.1",
+    workers: Annotated[
+        int | None, typer.Option(help="Pipeline workers inside a job (jobs run one at a time).")
+    ] = None,
+) -> None:
+    """Run the standalone service API (M11, ADR 0050); needs $THREEDGEO_API_TOKEN."""
+    import uvicorn
+
+    from three_dgeo_tiles.api.app import Settings, create_app
+
+    try:
+        settings = Settings.from_env()
+    except RuntimeError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    settings.workers = workers
+    _echo(f"3DGeo-Tiles API at http://{host}:{port}/api/v1 (jobs: {_home(settings.jobs)})")
+    uvicorn.run(create_app(settings), host=host, port=port, log_level="warning")
+
+
+@app.command()
 def skeleton(
     aoi: Annotated[Path, typer.Option(help="AOI GeoJSON (CRS84 polygon).")] = Path("aoi.geojson"),
     output: Annotated[

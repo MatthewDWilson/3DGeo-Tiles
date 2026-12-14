@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Standalone service API (M11, 2026-12-14, ADR 0050)
+- `three_dgeo_tiles.jobs.run_build`: one build request (inline AOI, registered profile and style, a fixed option list) to a published product.
+- FastAPI app (`3dgeo-tiles api`): submit, status, cancel, environments with ranged product files, sources, styles, health; bearer token, 127.0.0.1, 25 km² and 1 MB limits; one job at a time in a process pool, state on disk.
+
 ### Zurich with swissBUILDINGS3D 3.0 (2026-12-14, ADR 0044, dev PR 48)
 - **Source** `swisstopo.swissbuildings3d` (`tiles3d`, role `buildings_3d`; Draco decoding with DracoPy 2.2.0). Roofs take their colour from the orthophoto, walls from the Swiss style.
 - **Default** (the human, dev PR 48): profile `ch-zurich` puts swissBUILDINGS3D first; `ch-zurich-roofer` keeps Overture footprints and roofer for comparison.
