@@ -118,7 +118,22 @@
 - **0.1.4 (PR 6):** `tiles3d` caches tilesets without `tilesetVersion` under `url-<sha12>`, not `None/`.
 - **0.1.5 (PR 7, ADR 0051):** the tiles stage fingerprints its credited lock roles and the version, so products record the release that built them. Product IDs change; layer content does not.
 - **0.1.6 (PR 8):** stale NZTM docstrings.
-- **Open:** unused style roughness values (issue 5, asked). Next: rebuild the sites so their products record the release version.
+- **Open:** unused style roughness values (issue 5, asked).
+
+## Sites rebuilt at 0.1.6 (2026-12-15)
+Each site was rebuilt in the working clone from the source lock of its previous product (`--workers 8`, default style). All pass QA with no blockers, validator 0 errors, and the manifests record `3dgeo-tiles 0.1.6`:
+
+| Site | Product | Was | Size | Time | Changed files |
+|---|---|---|---|---|---|
+| Kaiapoi | `ee39c4e7434f85ee` | `9ae1476822b0cbcc` (0.1.0) | 109 MB | 19 s | root `tileset.json` only (generator) |
+| Northland rural | `c0716fc3adfb69c4` | `31b71bae1ecc43ce` (0.1.0) | 813 MB | 49 s | root `tileset.json` only |
+| Christchurch | `3b94836da7a1a855` | `79726aa949df181e` (0.1.0) | 464 MB | 66 s | root `tileset.json` only |
+| Zurich | `17669dd83f88638b` | `6dc2cbdbddaae6c2` (0.1.0.dev0) | 207 MB | 620 s | every layer |
+| Luxembourg | `659a346a2a8f8258` | `c478a31676699bfb` (0.1.0.dev0) | 268 MB | 707 s | every layer |
+| Auckland | `75ca34d073dd1a27` | `4d9507240c10d6c3` (0.1.0.dev0) | 1,245 MB | 1,940 s | every layer |
+
+- The 0.1.0 products re-ran only the tiles stage (ADR 0051). The three pre-0.1.0 products re-ran their layer stages: same feature IDs and companion columns, with the 0.1.0 methods-review fixes (for example Zurich barriers now `draped on max(DEM, rendered terrain) + 0.15 m`) and roofer's run-to-run height differences of a few millimetres.
+- Products are in the working clone's `build/`; logs and the locks used are in `$THREEDGEO_DATA_DIR/logs/rebuild-0.1.6/`. Since ADR 0051 a later release changes product IDs again (only the tiles stage re-runs).
 
 ## Backlog: coastal bathymetry site (issue 1, 2026-12-15)
 - Added to plan M13 at the human's request: a coastal site using LINZ coastal bathymetric LiDAR, to test depth attributes for rendering.

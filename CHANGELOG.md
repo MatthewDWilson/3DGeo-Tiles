@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.1.7] — 2026-12-15
+
+- Documentation: STATUS records the six sites rebuilt at 0.1.6 (all QA pass, validator 0 errors). No output changes.
+
 ## [0.1.6] — 2026-12-15
 
 - Documentation: docstrings say processing CRS, not NZTM, where the code is region-aware (ADR 0039); the synthetic walking skeleton is documented as NZ-only. No output changes.
