@@ -861,6 +861,11 @@ Specified against the verified contract (C10–C12). **Re-verify the contract at
 - Progressive delivery.
 - *For consideration* (the human, dev PR 54): procedural generation of building details the sources cannot give (balconies, window recesses, roof fittings), guided by what official 3D models show.
 - Opt-in (the human, dev PR 48): procedural window textures on untextured official 3D walls (swissBUILDINGS3D), off by default so released datasets do not change. Low priority.
+- A coastal NZ site using LINZ coastal bathymetric LiDAR (the human, issue 1), to test depth attributes for rendering: a water layer carrying depth (water surface minus seabed DEM) per feature or per vertex. Source facts from a spike (2026-12-15):
+  - The public bucket `nz-coastal` (`s3://nz-coastal`, region `ap-southeast-2`, no key) holds about 30 surveys from 2024–2026, plus a national coastal `dem_1m` and `dsm_1m`. Each survey has `dem_1m`, `dem_2m`, `dem_10m` and `dsm_1m` as COGs with STAC items, EPSG 2193, CC BY 4.0, licensor LINZ. Northland surveys: Bay of Islands/Tokerau (2025–2026), Doubtless Bay and Mangōnui Harbour (2025), Whangārei to Bream Bay (2025).
+  - The DEM includes the seabed: Bay of Islands `dem_10m` tile AV29 ranges from −27.8 m to 33.5 m (mean −5.24 m, 8.0% of the tile valid).
+  - [verify] The vertical datum: the GeoTIFFs and STAC metadata carry only the horizontal CRS (EPSG 2193), so it must come from LINZ's published layer documentation (presumably NZVD2016, as for the other LINZ elevation data).
+  - [verify] How far offshore the seabed coverage reaches, and whether the point clouds are published with bathymetric classes.
 
 ### M14 — International fallback pipeline (after M12)
 

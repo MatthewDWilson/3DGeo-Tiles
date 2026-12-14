@@ -2,9 +2,9 @@
 
 An open, reproducible pipeline that generates geolocated 3D environments as **OGC 3D Tiles 1.1** (glTF 2.0 / GLB with per-feature metadata). It builds them from open geospatial data: LiDAR, aerial imagery, elevation models and vector footprints and roads. It is intended for digital-twin work, including an optional plugin for EDDIE v5.
 
-![version](https://img.shields.io/badge/version-0.1.2-blue) ![licence](https://img.shields.io/badge/licence-AGPL--3.0--or--later-green)
+![version](https://img.shields.io/badge/version-0.1.3-blue) ![licence](https://img.shields.io/badge/licence-AGPL--3.0--or--later-green)
 
-**Status:** version 0.1.2, the first public release (`VERSIONING.md`, `CHANGELOG.md`). The full pipeline, the CLI, the standalone service API and the viewer work; the EDDIE v5 plugin (M12) is next. How every stage works, and where in the code, is in **`docs/METHODS.md`**.
+**Status:** version 0.1.3, the first public release (`VERSIONING.md`, `CHANGELOG.md`). The full pipeline, the CLI, the standalone service API and the viewer work; the EDDIE v5 plugin (M12) is next. How every stage works, and where in the code, is in **`docs/METHODS.md`**.
 
 ## Quick start (WSL2 Ubuntu 24.04 or Linux x86-64)
 ```bash

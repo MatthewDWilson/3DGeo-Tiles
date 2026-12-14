@@ -113,6 +113,10 @@
 - **Viewpoints:** 8 candidates (2 each residential, commercial, river, park) plus an overview, from Overture `2026-11-18.0` `places`/`base`. See `docs/evidence/m2/viewpoints.md`. **Confirmed at R2** (dev issue 6).
 - **Viewer access:** `serve` was checked inside WSL (200s, MIME, CORS, 206 ranges). **The Windows-side routes could not be verified from this session:** WSL interop fails (`UtilAcceptVsock: accept4 failed 110`, probably because WSL was started by the S4U keep-alive task), and the agent has no Windows SSH credentials. Windows sshd is reachable from WSL on :22. The human is asked to confirm both routes at R2; `viewer/README.md` documents a fallback (`--host 0.0.0.0` plus the WSL IP). **R2 outcome:** the human confirmed `http://localhost:8080` works in a browser on the build machine; the SSH tunnel from another computer did not work, which the human accepted (not pursued).
 
+## Backlog: coastal bathymetry site (issue 1, 2026-12-15)
+- Added to plan M13 at the human's request: a coastal site using LINZ coastal bathymetric LiDAR, to test depth attributes for rendering.
+- Spike: public bucket `nz-coastal`, about 30 surveys (2024–2026), DEMs with the seabed (Bay of Islands tile AV29 down to −27.8 m), CC BY 4.0, EPSG 2193. The files carry no vertical CRS, so the datum is still [verify], as are the offshore extent and bathymetric point classes.
+
 ## Repository move (2026-12-15)
 - This repository (`MatthewDWilson/3DGeo-Tiles`) was created fresh by the human. It holds the development history with issue and PR references made plain text ("dev PR N", "dev issue N"), and every tag. The development repository is now `MatthewDWilson/3DGeo-Tiles-dev` (private) and stays the record.
 - Before the push, local CI passed at `main` (`2a1976e`), and `v0.1.0` built from scratch (Kaiapoi product `9ae1476822b0cbcc`, QA pass, validator 0 errors).
