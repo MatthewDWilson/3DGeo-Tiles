@@ -6,6 +6,9 @@ with their base at H = 5 m NZVD2016. They go through the real pipeline end to en
 NZTM -> ellipsoidal (geoid grid) -> ENU -> glTF, the GLB writer with metadata, the
 quadtree tileset writer, the companion GeoParquet and the product layout of §5.6.
 
+New Zealand only: it uses NZTM and NZVD2016 directly, not the region profile
+(ADR 0039), so the AOI must lie in New Zealand.
+
 The ``buildings`` layer follows §5.3: L1 holds every box (LoD1 blocks, geometric
 error 4 m) and L3 holds the same boxes per owning cell (geometric error 0).
 """

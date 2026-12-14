@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.1.6] — 2026-12-15
+
+- Documentation: docstrings say processing CRS, not NZTM, where the code is region-aware (ADR 0039); the synthetic walking skeleton is documented as NZ-only. No output changes.
+
 ## [0.1.5] — 2026-12-15
 
 - Fix (ADR 0051): the tiles stage now fingerprints the lock entries it copies into the product (attribution, lock copy) and the software version it records as the manifest `generator`, so a build after a release records that release. Product IDs change; layer content does not.

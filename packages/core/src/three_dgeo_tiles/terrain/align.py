@@ -3,9 +3,9 @@
 up with Overture centrelines?
 
 Everything is read back from the written L3 GLBs, so the check covers the whole chain:
-GLB positions are taken back to NZTM (glTF -> ENU -> ECEF -> geodetic -> NZTM) and an
-affine NZTM -> UV map is fitted to them. The fit's residual shows the UVs agree with
-the geometry; the map then samples the GLB's own texture.
+GLB positions are taken back to the processing CRS (glTF -> ENU -> ECEF -> geodetic ->
+projected) and an affine projected -> UV map is fitted to them. The fit's residual shows
+the UVs agree with the geometry; the map then samples the GLB's own texture.
 
 At each sampled road point, cross-road colour profiles are combined (median) along a
 12 m stretch of road. The road surface is the run of samples around the centreline
@@ -92,7 +92,7 @@ def road_points(
 
 
 class TileTexture:
-    """One terrain GLB: its texture and a fitted NZTM -> UV map."""
+    """One terrain GLB: its texture and a fitted projected -> UV map."""
 
     def __init__(self, glb: Path, anchor: Anchor) -> None:
         (prim,) = read_glb(glb)
@@ -119,7 +119,7 @@ class TileTexture:
         return out
 
     def rgb(self, x: FloatArray, y: FloatArray) -> FloatArray:
-        """Bilinear RGB of the texture at NZTM points."""
+        """Bilinear RGB of the texture at processing-CRS points."""
         uv = self.uv(np.ravel(x), np.ravel(y))
         h, w = self.image.shape[:2]
         cols, rows = uv[:, 0] * w - 0.5, uv[:, 1] * h - 0.5

@@ -80,7 +80,7 @@ class Boundary:
     feature_id: str
     type: str  # a key of the style's ``barrier.types`` ("" = decided later / none)
     role: str  # mapped | front | side | edge
-    line: BaseGeometry  # LineString or MultiLineString, NZTM
+    line: BaseGeometry  # LineString or MultiLineString, processing CRS
     height_m: float | None = None  # mapped height, if any
     source_record_id: str = ""
     source_class: str = ""

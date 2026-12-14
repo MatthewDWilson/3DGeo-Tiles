@@ -17,7 +17,7 @@ material (ADR 0033). This module adds the white bay lines:
   (its minimum rotated rectangle). A bay line is kept only where it lies wholly inside
   the car park, at least ``edge_m`` from its edge, and clear of buildings.
 
-The lines are polygons (``line_width_m`` wide) in NZTM. The terrain stage clips them
+The lines are polygons (``line_width_m`` wide) in the processing CRS. The terrain stage clips them
 per cell and :func:`paint` draws them into textures fine enough to show them
 (``max_px_m``). They add no geometry and no features.
 """

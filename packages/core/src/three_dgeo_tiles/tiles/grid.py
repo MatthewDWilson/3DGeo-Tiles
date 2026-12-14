@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""NZTM quadtree tiling grid (plan §5.2).
+"""Quadtree tiling grid in the processing CRS (plan §5.2).
 
-Cell ``(level, ix, iy)`` covers ``[ix*s, (ix+1)*s) x [iy*s, (iy+1)*s)`` in EPSG:2193,
-where ``s`` is the level's cell size. The grid definition is config
-(``config/tiling/nztm-quadtree.yml``).
+Cell ``(level, ix, iy)`` covers ``[ix*s, (ix+1)*s) x [iy*s, (iy+1)*s)`` in the region's
+projected CRS (EPSG:2193 in NZ), where ``s`` is the level's cell size. The grid
+definition is config (``config/tiling/``, chosen by the region profile, ADR 0039;
+``nztm-quadtree.yml`` in NZ).
 """
 
 from __future__ import annotations
