@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Companion field dictionary (plan §5.6)."""
 
 from __future__ import annotations

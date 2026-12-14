@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Area of interest: validation, processing-CRS geometry and halo (plan §5.2, §6.1 step 1)."""
 
 from __future__ import annotations

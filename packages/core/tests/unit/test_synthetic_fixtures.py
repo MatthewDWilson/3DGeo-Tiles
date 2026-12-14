@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Tiny synthetic fixtures (scripts/make_synthetic_fixtures.py) are consistent."""
 
 from __future__ import annotations

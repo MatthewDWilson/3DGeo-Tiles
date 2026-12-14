@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """The ``tiles`` stage (plan §5.6, §5.8): assemble the product directory.
 
 Collects each mesh stage's layer (its ``tileset.json`` and ``tiles/``), writes the root

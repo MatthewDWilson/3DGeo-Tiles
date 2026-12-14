@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Small static server for the viewer and a product directory (plan §5.9).
 
 - ``/`` serves the viewer (``viewer/``); ``/tiles/`` serves the product directory.

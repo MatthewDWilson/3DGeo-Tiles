@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Tiles stage: product attribution covers every source a stage reads."""
 
 from __future__ import annotations

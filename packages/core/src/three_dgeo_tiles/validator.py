@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Wrapper for the pinned CesiumGS 3d-tiles-validator (plan D14).
 
 The validator CLI exits 0 even when it reports errors (verified with 0.6.1 on

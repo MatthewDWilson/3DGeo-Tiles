@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Feature metadata schema and property tables (plan §5.4).
 
 One class, ``feature``, is shared by every layer. The same schema is embedded in

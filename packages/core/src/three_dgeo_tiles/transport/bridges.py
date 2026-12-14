@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Bridge decks for the ``transport`` stage (M10, ADR 0020).
 
 Overture puts ``level`` and flags such as ``is_bridge`` on a *range* of a segment

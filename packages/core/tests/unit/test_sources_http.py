@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """HTTP client: retries, resume, checksums and credential handling (respx-mocked)."""
 
 from __future__ import annotations

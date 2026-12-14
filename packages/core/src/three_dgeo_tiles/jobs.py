@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Build jobs (plan §7 M11, ADR 0050): one request in, one published product out.
 
 :func:`run_build` is the single entry point that the standalone API (``api/``) and the

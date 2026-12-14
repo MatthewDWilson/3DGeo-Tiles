@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """M5 evidence: docs/evidence/m5/terrain.md and docs/evidence/m5/road-alignment.jpg.
 
 Reads the built product (``tiles`` stage output) and the canonical features:

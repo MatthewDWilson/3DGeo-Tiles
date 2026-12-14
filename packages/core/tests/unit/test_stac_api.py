@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """``stac_api`` adapter (ADR 0040): search paging, one item per tile, asset choice."""
 
 from __future__ import annotations

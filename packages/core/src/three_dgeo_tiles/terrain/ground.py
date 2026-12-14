@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Procedural ground textures (issue #31 item 3, ADR 0033).
 
 The terrain texture is generated rather than copied from the orthophoto. The
@@ -6,8 +7,9 @@ orthophoto is used only as evidence of colour, after removing what would show as
 
 1. **Class map.** OSM land use and land polygons (Overture ``base/land_use`` and
    ``base/land``) are mapped to a small set of ground *materials* (grass, pasture,
-   garden, paved, woodland, wetland, sand, gravel, water) and rasterised in priority
-   order. Pixels with no polygon get ``auto``.
+   garden, paved, bare, woodland, wetland, sand, gravel, asphalt for car parks (ADR
+   0036), water) and rasterised in priority order. Pixels with no polygon get
+   ``auto``. :data:`MATERIALS` lists all 12, ``auto`` included.
 2. **Evidence.** The ortho is masked where it shows things that are modelled in 3D
    or move: building footprints and anything above the ground in the nDSM (roofs,
    trees, and the layover band beside tall buildings), and road and water corridors

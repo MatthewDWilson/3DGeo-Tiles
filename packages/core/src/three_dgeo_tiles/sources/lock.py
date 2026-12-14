@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """``source_lock.json`` (plan §5.7).
 
 The lock pins every source to a concrete version and every file to a sha256, so a

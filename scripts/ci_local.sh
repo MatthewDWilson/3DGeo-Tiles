@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
 # Local CI (ADR 0037): the steps of .github/workflows/ci.yml, run on the workstation
 # while GitHub Actions minutes are exhausted. Prints a Markdown result block to paste
 # into the PR before merging. Usage: scripts/ci_local.sh [--no-viewer]

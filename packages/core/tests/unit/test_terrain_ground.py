@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Procedural ground textures (ADR 0033), on synthetic data."""
 
 from __future__ import annotations

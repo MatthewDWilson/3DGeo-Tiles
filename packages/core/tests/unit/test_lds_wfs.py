@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """LDS WFS adapter (#46): paging, deterministic output, the key only in a header."""
 
 from __future__ import annotations

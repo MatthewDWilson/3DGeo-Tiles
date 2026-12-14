@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Car-park bay lines painted into the ground texture (issue #31).
 
 Car parks come from Overture ``base/infrastructure`` (OSM ``amenity=parking`` and

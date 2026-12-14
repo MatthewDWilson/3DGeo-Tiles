@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Bridge decks end to end on a synthetic variant of the fixture (ADR 0020).
 
 The fixture has no road bridge, so one road gets an Overture ``is_bridge`` / level 1

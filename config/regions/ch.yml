@@ -11,3 +11,4 @@ geoid_sha256: ec9638c152f4519278b3e7a781d1a7c2769bd54de39accec099bd5036f4fd214
 separation_range: [46.8, 47.8]   # h - H: 47.218 m at the Zurich check point
 check_point: [2683561.0, 1247384.0]
 grid: config/tiling/ch-lv95-quadtree.yml
+traffic_side: right   # give-way lines on the right half of the approach

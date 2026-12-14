@@ -53,3 +53,5 @@
      no library version strings and are byte-identical between runs.
    - **Not yet filled:** the §5.6 companion-only columns (`tile_ids`, heights, style) are filled
      by later stages; the canonical files carry the source-side columns.
+
+> **Note (2026-12-14):** two details differ in the code. (1) Item 7: the LiDAR workers (and every other `Workspace.parallel_steps` pool) use the `spawn` start method, not `forkserver`, for the same reason (no fork after GDAL threads), as direct children that die with the build (`pipeline/runner.py:parallel_steps`, `die_with_parent`). (2) Item 1: the DEM, DSM, ortho and footprints are written through `atomic_output` (temporary name, then rename), but PDAL writes each LiDAR tile directly to its final name (`prepare/lidar.py:pipeline_stages`). Only the step record in `_steps/` is atomic for those; a tile left half-written by a kill has no record, so the rerun runs that step again and overwrites it (see the code).

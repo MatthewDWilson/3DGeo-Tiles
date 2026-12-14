@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """``local_file``: files already on disk (offline overrides, the geoid grid; plan §5.7).
 
 ``params.paths`` may use ``~``, ``${THREEDGEO_DATA_DIR}`` and ``${PROJ_GRID_DIR}``.

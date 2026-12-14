@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Procedural roofs (ADR 0031) and facade texture coordinates (ADR 0022)."""
 
 from __future__ import annotations

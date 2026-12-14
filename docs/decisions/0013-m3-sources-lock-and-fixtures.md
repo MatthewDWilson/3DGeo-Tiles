@@ -60,3 +60,5 @@
   cover 18% of the AOI. Roof extraction should use class 1 and 6 above 2 m HAG inside footprints.
 - **M4 input:** imagery is read remotely, so `prepare` needs the network unless a `local_file`
   override supplies the ortho.
+
+> **Note (2026-12-14):** the `lds_wfs` adapter is now built (`sources/lds_wfs.py`, ADR 0045, dev PR 46). It serves `linz.parcels` (role `parcels`, optional, needs `LINZ_DATA_SERVICE_API_KEY`), which is in all four NZ profiles. `linz.building_outlines` still uses it in `defaults.yml` but is in no profile, and no stage reads its role (see ADR 0045 / the code).

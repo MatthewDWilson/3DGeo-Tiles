@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """``tiles3d``: an official 3D Tiles 1.0 building tileset, e.g. the ACT's (ADR 0042).
 
 resolve walks ``tileset.json`` from the root, following external tilesets (content

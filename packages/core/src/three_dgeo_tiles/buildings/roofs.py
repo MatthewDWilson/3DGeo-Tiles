@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Procedural roofs (ADR 0031, issue #31).
 
 The orthophoto is evidence only: it gives a roof its colour (``colour.roof_colour``)
@@ -104,7 +105,7 @@ def main_axis(footprint: BaseGeometry) -> FloatArray:
 def roof_uv(tri_xyz: FloatArray, axis: FloatArray, tile_m: float) -> FloatArray:
     """(k, 3, 2) texture coordinates of roof triangles (k, 3, 3), in units of
     ``tile_m``, in coordinates local to the building (float32 UVs lose precision at
-    NZTM magnitudes).
+    projected-CRS magnitudes).
 
     Sloped faces: ``v`` down the slope, measured along the face (so tiles keep their
     size on steep roofs), and ``u`` along the eave. Flat faces: ``u`` along ``axis``

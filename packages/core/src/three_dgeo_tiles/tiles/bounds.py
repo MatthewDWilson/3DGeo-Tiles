@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Bounding volumes (plan §5.1).
 
 Layer tilesets use ``box`` volumes in the anchor's ENU frame, in tileset (z-up)

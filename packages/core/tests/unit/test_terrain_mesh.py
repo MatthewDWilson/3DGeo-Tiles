@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Terrain meshing (plan §6.4) on synthetic grids and polygons."""
 
 from __future__ import annotations

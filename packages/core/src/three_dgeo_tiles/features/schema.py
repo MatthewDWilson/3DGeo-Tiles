@@ -1,6 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Column schemas of the canonical GeoParquet files (plan §5.5, §5.6, §6.3).
 
-``geometry`` is WKB in EPSG:2193 (GeoParquet metadata names the CRS). Nullable
+``geometry`` is WKB in the region's horizontal CRS (``crs.horizontal_crs()``;
+GeoParquet metadata names the CRS). Nullable
 columns are null when the source does not say.
 """
 

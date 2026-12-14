@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Railway geometry for the ``transport`` stage (ADR 0024).
 
 A railway cannot change level quickly. A rail segment therefore does not follow the

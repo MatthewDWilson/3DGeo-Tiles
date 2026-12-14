@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Shared helpers for the polygon surface layers, transport and water (plan §6.7).
 
 - :func:`non_overlapping`: deterministic non-overlap (each polygon minus the union of

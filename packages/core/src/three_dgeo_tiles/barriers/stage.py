@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Barriers layer: fences, hedges and walls (issue #31, ADR 0038).
 
 Mapped OSM barriers (Overture ``base/infrastructure``) first; elsewhere property
@@ -25,7 +26,7 @@ import shapely
 from rasterio.windows import Window, from_bounds
 from shapely.geometry.base import BaseGeometry
 
-from three_dgeo_tiles import crs
+from three_dgeo_tiles import crs, provenance
 from three_dgeo_tiles.barriers import rules
 from three_dgeo_tiles.barriers.mesh import WallMesh, wall_mesh
 from three_dgeo_tiles.crs import Anchor, enu_to_gltf, nztm_to_enu, vertical_transformer
@@ -163,11 +164,23 @@ def _rows(path: Path) -> list[dict[str, Any]]:
     return list(gpd.read_parquet(path).to_dict("records"))
 
 
+def _ground_along(parts: list[Any], ground: Any, step: float) -> list[float]:
+    """Ground heights sampled every ``step`` metres along ``parts`` (ends included)."""
+    out: list[float] = []
+    for p in parts:
+        n = max(2, int(np.ceil(p.length / step)) + 1)
+        pts = shapely.line_interpolate_point(p, np.linspace(0.0, 1.0, n), normalized=True)
+        xy = shapely.get_coordinates(pts)
+        z = np.asarray(ground(xy[:, 0], xy[:, 1]), dtype=np.float64)
+        out += z[np.isfinite(z)].tolist()
+    return out
+
+
 class BarriersStage:
     name = "barriers"
     writes_glb = True
     # 2: straight side lines (#46); 3: parcel boundaries, when a parcels source is set
-    algorithm_version = "3"
+    algorithm_version = "4"  # 4: licence_refs as source IDs (#62); ground_elev_m is the ground
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ("infrastructure", "parcels")
     config_key = "barriers"
@@ -345,20 +358,21 @@ class BarriersStage:
         for fid in sorted(decided):
             d = decided[fid]
             line = lines[fid].line
-            zs = []
+            zs: list[float] = []
+            step = float(cfg["mesh_step_m"])
             for cell in grid.cells_intersecting(leaf, line):
                 piece = rules.inter(line, grid.polygon(cell))
-                meshes = [
-                    wall_mesh(p, d["height"], d["width"], ground, float(cfg["mesh_step_m"]))
-                    for p in rules.lines_of(piece)
-                ]
+                parts = rules.lines_of(piece)
+                meshes = [wall_mesh(p, d["height"], d["width"], ground, step) for p in parts]
                 meshes = [m for m in meshes if len(m.tris)]
                 if not meshes:
                     continue
                 by_cell.setdefault(cell, []).extend((fid, m) for m in meshes)
                 tile_ids.setdefault(fid, []).append(grid.tile_id(cell))
-                zs += [float(np.median(m.xyz[:, 2])) for m in meshes]
+                zs += _ground_along(parts, ground, step)
             if zs:
+                # the ground the barrier stands on, not its mesh (the top has more
+                # vertices than the base, so their median was near the top)
                 ground_med[fid] = float(np.median(zs))
 
         anchor = anchor_for(ctx)
@@ -389,14 +403,16 @@ class BarriersStage:
         doc = layer_tileset(LAYERS["barriers"], contents, grid, anchor)
         write_json(ws.path / "tileset.json", doc)
 
+        # provenance: mapped barriers come from their source, rule barriers from the
+        # evidence they were placed by; both stand on the DEM
+        dem_ids = provenance.role_ids(ctx.lock, "dem")
         licence = {
-            "mapped": entry.source_id if entry is not None else "",
-            "rule": ",".join(
-                sorted(
-                    e.source_id
-                    for e in ctx.lock.entries
-                    if e.role in ("land_use", "buildings", "transport", "imagery", "dsm")
-                )
+            "mapped": provenance.refs(entry.source_id if entry is not None else None, dem_ids),
+            "rule": provenance.refs(
+                provenance.role_ids(
+                    ctx.lock, "land_use", "buildings", "transport", "imagery", "dsm", "parcels"
+                ),
+                dem_ids,
             ),
         }
         companion = []

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Environment checks for ``3dgeo-tiles doctor`` (plan M1).
 
 Each check returns a :class:`CheckResult`. ``FAIL`` makes the command exit

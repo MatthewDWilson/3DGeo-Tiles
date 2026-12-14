@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Buildings stage units on synthetic data (plan §6.5, §6.6)."""
 
 from __future__ import annotations

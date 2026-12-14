@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Vegetation (plan §6.8, §7 M8): synthetic CHM detection recall, crowns, canopy
 patches, deterministic ids and seeds, archetype meshes."""
 
@@ -271,3 +272,27 @@ def test_mangrove_area_from_features_land(tmp_path: Path) -> None:
     area = mangrove_area(feats)
     assert area is not None
     assert shapely.contains_xy(area, 5.0, 5.0) and not shapely.contains_xy(area, 25.0, 5.0)
+
+
+@pytest.mark.parametrize("textured", [False, True])
+def test_canopy_patch_keeps_building_holes(textured: bool) -> None:
+    """A building cut out of a patch stays open (ADR 0045; the cap was rebuilt from
+    the exterior ring only), and the hole's walls face into the hole."""
+    import shapely as _shp
+
+    from three_dgeo_tiles.vegetation.archetypes import canopy_mesh as _canopy
+
+    hole = [(8, 8), (12, 8), (12, 12), (8, 12)]
+    patch = _shp.Polygon([(0, 0), (20, 0), (20, 20), (0, 20)], [hole])
+    m = _canopy(patch, 0.0, 10.0, textured=textured)
+    centroids = m.xyz[m.tris].mean(axis=1)
+    inside = (np.abs(centroids[:, 0] - 10) < 1.9) & (np.abs(centroids[:, 1] - 10) < 1.9)
+    assert not inside.any()  # no cap over the building
+    a, b, c = (m.xyz[m.tris[:, k]] for k in range(3))
+    n = np.cross(b - a, c - a)
+    on_hole = (np.abs(np.abs(centroids[:, 0] - 10) - 2) < 1e-6) & (np.abs(centroids[:, 1] - 10) < 2)
+    assert on_hole.any()
+    # x = 8 face of the hole faces +x (into the hole), the x = 12 face faces -x
+    left = on_hole & (centroids[:, 0] < 10)
+    right = on_hole & (centroids[:, 0] > 10)
+    assert (n[left, 0] > 0).all() and (n[right, 0] < 0).all()

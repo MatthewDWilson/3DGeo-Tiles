@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Headless CesiumJS checks of the walking-skeleton product (plan §5.9, §7 M2 exit).
 
 - the product loads with no console errors and every visible tile loads;

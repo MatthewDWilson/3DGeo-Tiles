@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 globalThis.window = globalThis; globalThis.requestAnimationFrame ??= (f) => setTimeout(() => f(performance.now()), 16); globalThis.cancelAnimationFrame ??= clearTimeout;
 globalThis.location ??= new URL("http://127.0.0.1:" + (process.argv[6] || "8765") + "/index.html");
 // Headless traversal with 3d-tiles-renderer 0.5.3 (the library inside Giro3D 3.0.0).

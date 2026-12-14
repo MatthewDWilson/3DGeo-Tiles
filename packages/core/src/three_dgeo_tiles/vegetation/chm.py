@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Canopy height model, tree tops, crowns and canopy patches (plan §6.8 steps 2-4).
 
 Pure functions on arrays, so they can be tested on synthetic data. A :class:`Raster`

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Evidence contact sheet: orthophoto crops of sampled features beside their measured
 colour and the calibrated palette colour nearest to it (ADR 0027)."""
 

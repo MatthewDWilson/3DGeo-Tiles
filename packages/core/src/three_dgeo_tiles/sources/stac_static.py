@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """``stac_static``: a static STAC collection on S3 (LINZ elevation/imagery, plan §6.1 step 3).
 
 resolve:

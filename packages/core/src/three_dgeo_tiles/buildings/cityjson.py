@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """roofer CityJSONSeq -> triangles with semantics (plan §6.6 step 4).
 
 roofer 1.0.0 output (verified in the M6 spike, ADR 0016):

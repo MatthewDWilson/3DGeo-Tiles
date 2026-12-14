@@ -2,7 +2,9 @@
 
 An open, reproducible pipeline that generates geolocated 3D environments as **OGC 3D Tiles 1.1** (glTF 2.0 / GLB with per-feature metadata). It builds them from open geospatial data: LiDAR, aerial imagery, elevation models and vector footprints and roads. It is intended for digital-twin work, including an optional plugin for EDDIE v5.
 
-**Status:** M1 (scaffold, environment, CI). There is no pipeline yet: the environment, the coordinate/geoid guard, the CLI skeleton and `doctor` exist. Implementation follows `docs/IMPLEMENTATION-PLAN.md`, milestone by milestone, and progress is tracked in `docs/STATUS.md`.
+![version](https://img.shields.io/badge/version-0.1.0-blue) ![licence](https://img.shields.io/badge/licence-AGPL--3.0--or--later-green)
+
+**Status:** version 0.1.0, the first public release (`VERSIONING.md`, `CHANGELOG.md`). The full pipeline, the CLI, the standalone service API and the viewer work; the EDDIE v5 plugin (M12) is next. How every stage works, and where in the code, is in **`docs/METHODS.md`**.
 
 ## Quick start (WSL2 Ubuntu 24.04 or Linux x86-64)
 ```bash
@@ -22,11 +24,11 @@ No API keys are needed. Optional keys go in `.env` (see `.env.example`).
   - LINZ 1 m DEM/DSM and Waimakariri 2025 aerial imagery (AWS open data)
   - Overture Maps buildings, transportation and water
 - **Output layers:**
-  - Orthophoto-textured terrain
-  - LOD2 buildings (via 3DBAG roofer)
-  - Roads and paths
+  - Terrain with a procedural ground texture (the ortho is colour evidence only)
+  - LoD2.2 buildings (via 3DBAG roofer, LoD1 fallbacks) or official 3D buildings where a region has them
+  - Roads, paths, bridges, rail, road markings and car parks
   - Water
-  - Trees
+  - Trees, canopy and barriers (fences, hedges, walls)
   - A companion GeoParquet feature layer
   - A CesiumJS viewer with feature picking
 
@@ -42,7 +44,7 @@ pixi run 3dgeo-tiles serve build/kaiapoi-poc     # follows latest.json; open htt
 - To repeat a build exactly, pass `--lock <source_lock.json>` to both `acquire` and `build`. `3dgeo-tiles qa <product>` re-creates the QA report.
 
 ## Other sites and options
-- **Sites:** each AOI in `aois/` has a source profile in `config/sources/profiles/` (Christchurch, Auckland, Zurich, Luxembourg). The profile names a region (`config/regions/<id>.yml`: CRS, height system, geoid grid, tile grid), so the same commands work in every region:
+- **Sites:** each AOI in `aois/` has a source profile in `config/sources/profiles/` (Christchurch, Auckland, Northland rural, Zurich, Luxembourg). The profile names a region (`config/regions/<id>.yml`: CRS, height system, geoid grid, tile grid), so the same commands work in every region:
   ```bash
   pixi run fetch-geoid --region lu
   pixi run 3dgeo-tiles acquire --aoi aois/luxembourg-central.geojson --profile config/sources/profiles/lu-luxembourg.yml
@@ -51,13 +53,16 @@ pixi run 3dgeo-tiles serve build/kaiapoi-poc     # follows latest.json; open htt
   ```
 - **Building sources:** a profile may list sources with role `buildings_3d` (ready-made 3D buildings, such as the ACT's 3D Tiles in `lu-luxembourg`). They come first, in their `priority` order. An Overture footprint is left out when at least `buildings.official.replace_min_share` (default 0.5, `config/pipeline.yml`) of it lies under them, and every other footprint is still reconstructed from the LiDAR. To add a source, define it in `config/sources/defaults.yml` (adapter `tiles3d`, with `height_reference` and `id_property`) and list it in the profile; `3dgeo-tiles sources add <id> --lock <lock>` adds it to an existing lock (ADR 0042).
 - **Adding sources to a lock:** `3dgeo-tiles sources add` resolves and downloads new sources without touching the others (ADR 0033).
+- **Service API:** `pixi run 3dgeo-tiles api` serves build jobs, products and source discovery over HTTP on 127.0.0.1 (bearer token, `docs/API.md`, ADR 0050).
 - **Workers:** `build --workers N` sets the parallel processes (not part of the fingerprint). Dense LiDAR needs about 0.5 GB per worker in `prepare`.
 
 ## Repository layout
-See `docs/IMPLEMENTATION-PLAN.md` §9. Folders that later milestones fill contain a one-line README.
+See `docs/IMPLEMENTATION-PLAN.md` §9.
 
 | Path | Purpose |
 |---|---|
+| `docs/METHODS.md` | Methods, parameters and the code that implements them |
+| `docs/API.md` | Standalone service API |
 | `docs/IMPLEMENTATION-PLAN.md` | Roadmap and technical contract |
 | `docs/STATUS.md` | Live progress log |
 | `docs/decisions/` | Architecture decision records (ADRs) |
@@ -67,6 +72,9 @@ See `docs/IMPLEMENTATION-PLAN.md` §9. Folders that later milestones fill contai
 | `docs/DESIGN-ORIGINAL.md` | Original technical design (background) |
 | `docs/REVIEW-NEMOTRON.md` | Earlier review of the design |
 | `reference/spikes/` | Research spike scripts (not production code) |
+| `aois/`, `config/regions/` | Other sites and the region profiles (CRS, height system, geoid, tile grid) |
+| `styles/` | Style profiles (colours, textures, archetypes) |
+| `viewer/` | CesiumJS viewer |
 | `aoi.geojson` | Authoritative POC boundary; do not modify |
 
 ## Licence
@@ -74,3 +82,6 @@ Software: **AGPL-3.0-or-later** (see `LICENSE`). Source data and generated produ
 - CC BY 4.0: OpenTopography/LINZ and Environment Canterbury
 - CC BY 4.0: LINZ imagery and elevation
 - ODbL-1.0: Overture and OpenStreetMap contributors
+- Swiss and Luxembourg sources: see their entries in `config/sources/defaults.yml`
+
+Every feature in the companion layer lists the sources whose licences apply in `licence_refs`.

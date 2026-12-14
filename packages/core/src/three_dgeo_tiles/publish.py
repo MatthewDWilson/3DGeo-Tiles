@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Atomic publish (plan §5.6, §7 M9).
 
 1. Hard-link the tiles stage output into ``<output>/<aoi_id>/.staging-<fp16>-<pid>/``.

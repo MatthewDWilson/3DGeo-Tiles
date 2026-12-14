@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """The ``water`` stage (plan §6.7): flat, alpha-blended water surfaces at L2.
 
 - Overture water **polygons** are clipped to the AOI and made non-overlapping (in
@@ -13,8 +14,9 @@
   + 0.05 m instead of vanishing under it: Z = max(level, L3 terrain) + 0.05 m on a
   3 m vertex grid, with the transport lift pass (ADR 0017).
 - QA: how much of each surface the rendered terrain covers (water hidden) or comes
-  within 0.05 m of (z-fighting risk), class-9 points outside every polygon, and the
-  water lines with no polygon.
+  within 0.05 m of (z-fighting risk), class-9 points more than ``gap_line_buffer_m``
+  (3 m) from every water surface (polygons and channels), and the length of each
+  water line in the AOI beyond that distance from every surface.
 """
 
 from __future__ import annotations
@@ -34,7 +36,7 @@ import rasterio
 import shapely
 from shapely.geometry.base import BaseGeometry
 
-from three_dgeo_tiles import crs, textures
+from three_dgeo_tiles import crs, provenance, textures
 from three_dgeo_tiles.buildings.lod1 import raster_values
 from three_dgeo_tiles.crs import vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
@@ -274,7 +276,7 @@ class WaterStage:
     # 2: never under the terrain; 3: level normals (ADR 0017); 4: style; 5: channels;
     # 6: shore-to-deep colour gradient and a ripple texture (review on #13);
     # 7: far colour and river-mouth sediment (#52)
-    algorithm_version = "7"
+    algorithm_version = "8"  # 8: licence_refs list every source (provenance, #62)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "water"
@@ -464,7 +466,14 @@ class WaterStage:
                         "vertical_datum": crs.region().vertical_crs,
                         "source_release": rec.get("source_release"),
                         "source_properties": rec.get("source_properties"),
-                        "licence_refs": rec.get("licence_refs"),
+                        # level from the DEM, or from the LiDAR water points (provenance)
+                        "licence_refs": provenance.refs(
+                            rec.get("licence_refs"),
+                            provenance.role_ids(ctx.lock, "dem"),
+                            provenance.role_ids(ctx.lock, "lidar")
+                            if source == "lidar_class9_median"
+                            else None,
+                        ),
                         "reconstruction_params": json.dumps(
                             {"surface_offset_m": off, "channel_width_m": width}
                             if channel

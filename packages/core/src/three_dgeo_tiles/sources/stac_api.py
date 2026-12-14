@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """``stac_api``: a dynamic STAC API (``/search``), e.g. swisstopo (Europe plan E2, ADR 0040).
 
 resolve:

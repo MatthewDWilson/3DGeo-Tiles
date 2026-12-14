@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """HTTP for source adapters (plan §5.7).
 
 - httpx with tenacity retries (exponential backoff, at most 5 attempts) on network

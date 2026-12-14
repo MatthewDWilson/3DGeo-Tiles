@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """``udata``: a dataset on a udata open-data portal, e.g. data.public.lu (ADR 0042).
 
 udata's API (``GET <api>/datasets/<slug>/``) lists a dataset's resources with their

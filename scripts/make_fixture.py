@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Cut tests/fixtures/kaiapoi_small/ from the acquired sources (plan §7 M3).
 
     pixi run python scripts/make_fixture.py [--lock PATH]

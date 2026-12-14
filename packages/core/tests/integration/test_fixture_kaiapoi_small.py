@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """The kaiapoi_small real-data fixture is complete, intact and as described (plan §7 M3)."""
 
 from __future__ import annotations

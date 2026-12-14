@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Overture extract cache names (ADR 0028)."""
 
 from __future__ import annotations

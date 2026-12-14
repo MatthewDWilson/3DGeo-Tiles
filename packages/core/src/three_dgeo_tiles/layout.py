@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Street surfaces as the layout guide for buildings and trees (issue #31, ADR 0035).
 
 Footprints and the LiDAR can be older than the streets: in Kaiapoi, houses cleared

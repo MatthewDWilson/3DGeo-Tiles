@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """The ``buildings`` stage (plan §6.5, §6.6): LoD2.2 by roofer with fallbacks.
 
 Ownership (§5.2): a building belongs to the L3 cell containing its footprint's
@@ -37,7 +38,7 @@ import rasterio
 import shapely
 from shapely.geometry.base import BaseGeometry
 
-from three_dgeo_tiles import crs, textures
+from three_dgeo_tiles import crs, provenance, textures
 from three_dgeo_tiles.buildings import colour
 from three_dgeo_tiles.buildings import roofs as roofs_mod
 from three_dgeo_tiles.buildings.cityjson import (
@@ -677,7 +678,7 @@ def wall_textures(
 
 
 def _wall_uv(tri_xyz: FloatArray, base: float, bay_m: float, storey_m: float) -> FloatArray:
-    """(k, 3, 2) texture coordinates of wall triangles (k, 3, 3) in NZTM: u along the
+    """(k, 3, 2) texture coordinates of wall triangles (k, 3, 3) in the region CRS: u along the
     face's horizontal tangent, v up from ``base``; v is negated so that, with REPEAT,
     the storey's floor is the bottom of the image."""
     n = np.cross(tri_xyz[:, 1] - tri_xyz[:, 0], tri_xyz[:, 2] - tri_xyz[:, 0])
@@ -690,7 +691,7 @@ def _wall_uv(tri_xyz: FloatArray, base: float, bay_m: float, storey_m: float) ->
 
 
 class TerrainAt:
-    """Heights of the rendered (L3) terrain at NZTM points; NaN off the meshes. Keeps
+    """Heights of the rendered (L3) terrain at region-CRS points; NaN off the meshes. Keeps
     the ``keep`` most recently used cell meshes."""
 
     def __init__(self, meshes: Mapping[str, str], size: float, keep: int = 64) -> None:
@@ -742,7 +743,7 @@ def mesh_outline(mesh: TriMesh) -> BaseGeometry:
 
 
 def door_quad(row: Mapping[str, Any], door: Mapping[str, Any] | None) -> FloatArray | None:
-    """(2, 3, 3) NZTM triangles of the building's door (issue #31), facing outwards,
+    """(2, 3, 3) region-CRS triangles of the building's door (issue #31), facing outwards,
     ``offset_m`` proud of the wall on ``row["door_edge"]``; None without one."""
     edge = row.get("door_edge")
     if not door or edge is None or _style_choice(row, "door_colour") is None:
@@ -870,7 +871,7 @@ def _textured_tile_glb(
         n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
         length = np.linalg.norm(n, axis=1, keepdims=True)
         n = np.where(length > 0, n / np.where(length > 0, length, 1), [0.0, 0.0, 1.0])
-        # NZTM relative to the building (float32 UVs lose precision at NZTM magnitudes).
+        # Region CRS relative to the building (float32 UVs lose precision at projected magnitudes).
         local = mesh.xyz - np.array([*mesh.xyz[:, :2].min(axis=0), 0.0])
         q = local[mesh.tris]
         is_roof = mesh.kind == ROOF
@@ -979,6 +980,19 @@ def official_in_aoi(
     return images, out
 
 
+def _licence_refs(r: Mapping[str, Any], lock: Any) -> str:
+    """Sources of a building (``provenance``): its footprint or 3D source and the DEM
+    (ground and base); for a reconstructed building also the LiDAR (roofer, class 6,
+    observation) and the DSM (LoD1 heights, conflict checks); and the imagery when the
+    roof colour was observed."""
+    ids = [*provenance.parse(r["licence_refs"]), *provenance.role_ids(lock, "dem")]
+    if r.get("height_source") != "official":
+        ids += provenance.role_ids(lock, "lidar", "dsm")
+    if r.get("roof_colour_observed"):
+        ids += provenance.role_ids(lock, "imagery")
+    return provenance.refs(ids)
+
+
 def official_record(
     entry: Any,
     b: OfficialBuilding,
@@ -1036,7 +1050,7 @@ def official_record(
         "source_record_id": b.building_id,
         "source_release": str(entry.version.get("tileset_version")),
         "source_properties": json.dumps(b.properties, sort_keys=True, default=str),
-        "licence_refs": json.dumps([entry.licence]),
+        "licence_refs": provenance.refs(entry.source_id),
         "synthetic_appearance": 0 if textured else 1,
         "area_m2": float(fp.area),
         "geometry": fp,
@@ -1179,7 +1193,8 @@ class BuildingsStage:
     # footprint; 10: door base at the terrain in front of it (review on #31); 11: official
     # 3D buildings first, Overture footprints under them dropped (ADR 0042)
     # 19: merge of swissBUILDINGS3D (16, ADR 0044) with the #50 fixes (18, ADR 0045)
-    algorithm_version = "20"  # 20: stadium facade without windows (#28)
+    # 20: stadium facade without windows (#28)
+    algorithm_version = "21"  # 21: licence_refs list every source (provenance, #62)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ("buildings_3d",)
     config_key = "buildings"
@@ -1495,7 +1510,7 @@ class BuildingsStage:
         doc = layer_tileset(LAYERS["buildings"], contents, grid, anchor)
         write_json(ws.path / "tileset.json", doc)
 
-        self._write_companion(ws.path / "_companion.parquet", records, grid)
+        self._write_companion(ws.path / "_companion.parquet", records, grid, ctx.lock)
         for ds in (off_dsm, off_ortho):
             if ds is not None:
                 ds.close()
@@ -1636,7 +1651,7 @@ class BuildingsStage:
         }
 
     @staticmethod
-    def _write_companion(path: Path, records: list[dict[str, Any]], grid: Any) -> None:
+    def _write_companion(path: Path, records: list[dict[str, Any]], grid: Any, lock: Any) -> None:
         rows = []
         for r in sorted(records, key=lambda r: r["feature_id"]):
             cell: Cell = r["l3"]
@@ -1652,7 +1667,7 @@ class BuildingsStage:
                     "vertical_datum": crs.region().vertical_crs,
                     "source_release": r["source_release"],
                     "source_properties": r["source_properties"],
-                    "licence_refs": r["licence_refs"],
+                    "licence_refs": _licence_refs(r, lock),
                     "reconstruction_params": json.dumps(r["roofer"], sort_keys=True),
                     "algorithm_version": BuildingsStage.algorithm_version,
                     "fallback_reason": r["fallback_reason"],

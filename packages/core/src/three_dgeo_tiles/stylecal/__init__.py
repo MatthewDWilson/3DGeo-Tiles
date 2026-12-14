@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Regional style calibration from open evidence (design §10.3, M10 item 8, ADR 0027).
 
 Measures what top-down open data can support and nothing else:
@@ -379,6 +380,7 @@ def calibrate(
     roof_k: int = 5,
     crown_k: int = 6,
     min_class_features: int = 8,
+    aoi_id: str = "the calibration AOI",
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """A calibrated profile (a deep copy of ``base`` with the measured keys replaced and
     an ``evidence`` block) and the scoring report. Classes with fewer than
@@ -469,7 +471,8 @@ def calibrate(
             "Top-down colour is not a material: roofs and roads are colour distributions only.",
             "The orthophoto is not true-ortho: roof samples near eaves"
             " can include walls or ground.",
-            "One survey date and one AOI (Kaiapoi); not evidence for all of Canterbury.",
+            f"One survey date and one AOI ({aoi_id}); not evidence for all of"
+            f" {', '.join(scope) or 'the region'}.",
             "Provisional until the human-led sampling protocol (design §10.3, plan M13).",
         ],
     }

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Low-poly tree archetypes generated in code, and canopy-patch meshes (plan §6.8 step 5).
 
 Each archetype is a closed mesh in a unit frame: the trunk base at the origin, the tree
@@ -274,7 +275,8 @@ def canopy_mesh(
     the local height, instead of one flat level."""
     polys: list[shapely.Polygon] = []
     for p in polygons_of(polygon):
-        simple = shapely.make_valid(shapely.Polygon(p.exterior).simplify(0.25))
+        # holes are kept: building footprints cut out of the patch (ADR 0045)
+        simple = shapely.make_valid(p.simplify(0.25))
         polys += [q for q in polygons_of(simple) if q.area > 0]
     meshes = []
 
@@ -301,35 +303,42 @@ def canopy_mesh(
                 uv=surf.xy.copy() if textured else None,
             )
         )
-        ring = shapely.segmentize(poly.exterior, 1.0)
-        if not ring.is_ccw:
-            ring = ring.reverse()
-        if not textured:
-            pts = np.asarray(ring.coords)[:-1, :2]
-            k = len(pts)
-            v = np.vstack(
-                [np.column_stack([pts, np.full(k, base_z)]), np.column_stack([pts, levels(pts)[0]])]
-            )
-            i = np.arange(k)
-            j = (i + 1) % k
-            t = np.vstack([np.column_stack([i, j, j + k]), np.column_stack([i, j + k, i + k])])
-            meshes.append(Mesh(v, t.astype(np.int64), np.full(len(v), CROWN, dtype=np.int8)))
-            continue
-        # The closing vertex is kept (k + 1 per row) so the wall texture runs along
-        # the arc length without wrapping back to 0 across the last quad.
-        pts = np.asarray(ring.coords)[:, :2]
-        k = len(pts)
-        arc = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
-        wall = levels(pts)[0]
-        v = np.vstack([np.column_stack([pts, np.full(k, base_z)]), np.column_stack([pts, wall])])
-        uv = np.vstack([np.column_stack([arc, np.zeros(k)]), np.column_stack([arc, wall - base_z])])
-        i = np.arange(k - 1)
-        j = i + 1
-        t = np.vstack([np.column_stack([i, j, j + k]), np.column_stack([i, j + k, i + k])])
-        meshes.append(Mesh(v, t.astype(np.int64), np.full(len(v), CROWN, dtype=np.int8), uv=uv))
+        # walls face away from the canopy: the exterior counter-clockwise, holes
+        # clockwise (their walls face into the hole)
+        for ring_geom, ccw in [(poly.exterior, True), *((r, False) for r in poly.interiors)]:
+            meshes.append(_patch_wall(ring_geom, ccw, base_z, levels, textured))
     if not meshes:
         return Mesh(np.zeros((0, 3)), np.zeros((0, 3), dtype=np.int64), np.zeros(0, dtype=np.int8))
     return _concat(meshes)
+
+
+def _patch_wall(ring_geom: Any, ccw: bool, base_z: float, levels: Any, textured: bool) -> Mesh:
+    """Wall of a canopy patch along one ring, from ``base_z`` to the wall top."""
+    ring = shapely.segmentize(ring_geom, 1.0)
+    if ring.is_ccw != ccw:
+        ring = ring.reverse()
+    if not textured:
+        pts = np.asarray(ring.coords)[:-1, :2]
+        k = len(pts)
+        v = np.vstack(
+            [np.column_stack([pts, np.full(k, base_z)]), np.column_stack([pts, levels(pts)[0]])]
+        )
+        i = np.arange(k)
+        j = (i + 1) % k
+        t = np.vstack([np.column_stack([i, j, j + k]), np.column_stack([i, j + k, i + k])])
+        return Mesh(v, t.astype(np.int64), np.full(len(v), CROWN, dtype=np.int8))
+    # The closing vertex is kept (k + 1 per row) so the wall texture runs along
+    # the arc length without wrapping back to 0 across the last quad.
+    pts = np.asarray(ring.coords)[:, :2]
+    k = len(pts)
+    arc = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
+    wall = levels(pts)[0]
+    v = np.vstack([np.column_stack([pts, np.full(k, base_z)]), np.column_stack([pts, wall])])
+    uv = np.vstack([np.column_stack([arc, np.zeros(k)]), np.column_stack([arc, wall - base_z])])
+    i = np.arange(k - 1)
+    j = i + 1
+    t = np.vstack([np.column_stack([i, j, j + k]), np.column_stack([i, j + k, i + k])])
+    return Mesh(v, t.astype(np.int64), np.full(len(v), CROWN, dtype=np.int8), uv=uv)
 
 
 def choose(rng: Any, height: float, weights: dict[str, dict[str, float]]) -> str:

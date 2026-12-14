@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """``overture``: a theme/type extract from a pinned Overture release (plan §6.1 step 4).
 
 resolve: find the release (the STAC catalogue's ``latest`` unless pinned) and its

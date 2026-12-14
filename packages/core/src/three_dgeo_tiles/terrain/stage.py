@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """The ``terrain`` stage (plan §6.4): textured, skirted RTIN tiles at L0-L3.
 
 Every grid cell intersecting the AOI, at every level, becomes one GLB with a single

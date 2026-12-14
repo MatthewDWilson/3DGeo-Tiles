@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """transport, water and vegetation stages on the kaiapoi_small fixture (plan §6.7, §6.8,
 §7 M7, M8)."""
 

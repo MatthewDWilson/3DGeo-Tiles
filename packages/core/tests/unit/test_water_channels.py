@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Water lines as narrow channels (ADR 0023)."""
 
 from __future__ import annotations

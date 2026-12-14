@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Secret handling: presence checks and redaction only.
 
 Values are never returned to callers for display, logged or written anywhere.

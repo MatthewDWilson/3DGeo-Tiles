@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Stage runner (plan §5.8): fingerprints, cached and resumable stages, ``_stage.json``.
 
 A stage writes into ``work/<aoi_id>/<stage>/.partial-<fp16>/`` and the directory is

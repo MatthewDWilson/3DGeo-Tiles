@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Transport and water surfaces (plan §6.7, §7 M7): non-overlap, drape, tile splits,
 water level fallback."""
 

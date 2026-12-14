@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Official 3D buildings from a 3D Tiles source (``tiles3d``, ADR 0042).
 
 Reads the cached b3dm (or glb) leaf tiles of a ``buildings_3d`` lock entry and splits

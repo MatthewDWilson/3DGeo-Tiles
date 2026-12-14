@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Terrain cell meshing (plan §6.4 steps 1-5), in NZTM metres and NZVD2016 heights.
 
 Node grid: a cell ``[x0, x1) x [y0, y1)`` gets ``n x n`` nodes (n = 257) with spacing

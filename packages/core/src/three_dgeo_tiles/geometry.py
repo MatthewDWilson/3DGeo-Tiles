@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Small mesh helpers shared by the mesh stages (flat-shaded prisms, normals).
 
 All coordinates here are local ENU metres (z-up). Triangles are counter-clockwise

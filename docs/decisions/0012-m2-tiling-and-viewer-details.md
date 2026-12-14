@@ -38,3 +38,5 @@
    source data. Vendoring CesiumJS stays optional.
 10. **`serve`** binds to `127.0.0.1` by default and serves the viewer at `/` and the product at
     `/tiles/`. It does no per-request logging.
+
+> **Note (2026-12-14):** item 1 no longer holds. Content-less nodes below a layer root are not written: their children are attached to the nearest ancestor with content (see ADR 0016 item 13, kept after the Giro3D check in ADR 0025, and `tiles/tileset.py:_node_json`).

@@ -1,9 +1,11 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """roofer batch runner (plan §6.6 steps 1-3, ADR 0016).
 
 roofer 1.0.0 is a pinned release binary (``scripts/install_roofer.sh``), run as a
 separate program. Each batch is the footprints owned by one L2 cell, written to a
-GeoPackage in EPSG:2193 with ``feature_id``, plus the reclassified LAZ tiles that
-overlap them; roofer writes CityJSONSeq (LoD 1.2 and 2.2) to the batch directory.
+GeoPackage in the region's horizontal CRS (``crs.horizontal_crs()``) with
+``feature_id``, plus the reclassified LAZ tiles that overlap them; roofer writes
+CityJSONSeq (LoD 1.2 and 2.2) to the batch directory.
 """
 
 from __future__ import annotations

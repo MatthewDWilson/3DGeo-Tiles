@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """``lds_wfs``: a LINZ Data Service vector layer over the AOI, through WFS 2.0 (#46).
 
 The LDS is live: a layer has no release to pin, so ``resolve`` records the query

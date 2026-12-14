@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Car parks from Overture infrastructure and bay lines in the ground texture (issue #31)."""
 
 from __future__ import annotations

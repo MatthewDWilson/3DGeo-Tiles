@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Street surfaces guide buildings and trees (issue #31, ADR 0035)."""
 
 from __future__ import annotations

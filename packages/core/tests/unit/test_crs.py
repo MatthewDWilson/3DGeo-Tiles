@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Coordinate pipeline tests (plan §5.1, M1)."""
 
 from __future__ import annotations

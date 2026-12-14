@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """prepare building blocks: grid alignment, nodata share, overview-only ortho reads."""
 
 from __future__ import annotations

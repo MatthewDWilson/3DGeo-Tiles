@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Mid-level canopy surfaces (#52, ADR 0049): a coarse 3D canopy at L1 and L2 that the
 individual trees replace at L3, so bush keeps its relief from a distance.
 

@@ -9,3 +9,5 @@
 
 ## M1 finding (verified 2026-12-09)
 The validator CLI **exits 0 even when it reports errors** (a deliberately broken tileset gave `numErrors: 3`, exit 0). `3dgeo-tiles validate` and `three_dgeo_tiles.validator.run_validator` therefore always write a JSON report and fail on `numErrors > 0`. An integration test covers both the 0-error and the error case.
+
+> **Note (2026-12-14):** no warning allow-list was built. `3dgeo-tiles validate` (`cli.py:validate`) and the QA report (`qa/report.py`) fail only on validator errors; warnings and infos are counted and reported, but never block (see the code).

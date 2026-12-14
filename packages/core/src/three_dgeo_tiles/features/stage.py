@@ -1,9 +1,11 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """The ``features`` stage (plan §6.3): canonical GeoParquet per class from Overture.
 
-Reproject to EPSG:2193, keep features intersecting the AOI + halo, repair with
-``shapely.make_valid`` keeping the parts of the class's geometry kind, drop buildings
-under ``min_building_area_m2``, and write ``buildings``, ``transport`` and ``water``
-GeoParquet sorted by ``feature_id`` (§5.5), plus ``drops.json``.
+Reproject to the region's horizontal CRS (``crs.horizontal_crs()``), keep features
+intersecting the AOI + halo, repair with ``shapely.make_valid`` keeping the parts of
+the class's geometry kind, drop buildings under ``min_building_area_m2``, and write
+``buildings``, ``transport`` and ``water`` GeoParquet sorted by ``feature_id`` (§5.5),
+``land`` polygons when the lock has land roles (ADR 0033), plus ``drops.json``.
 """
 
 from __future__ import annotations
@@ -17,7 +19,7 @@ import geopandas as gpd
 import shapely
 from shapely.geometry.base import BaseGeometry
 
-from three_dgeo_tiles import crs
+from three_dgeo_tiles import crs, provenance
 from three_dgeo_tiles.features import overture as ov
 from three_dgeo_tiles.features.schema import SCHEMAS, arrow_schema, check_file
 from three_dgeo_tiles.pipeline.runner import (
@@ -53,7 +55,9 @@ def keep_parts(geom: BaseGeometry, kinds: tuple[str, ...]) -> tuple[BaseGeometry
     return shapely.MultiLineString(parts), True
 
 
-def _common(rec: dict[str, Any], prefix: str, ftype: str, release: str) -> dict[str, Any]:
+def _common(
+    rec: dict[str, Any], prefix: str, ftype: str, release: str, source_id: str = ""
+) -> dict[str, Any]:
     return {
         "feature_id": f"{prefix}:overture:{rec['id']}",
         "feature_type": ftype,
@@ -65,13 +69,13 @@ def _common(rec: dict[str, Any], prefix: str, ftype: str, release: str) -> dict[
         "source_record_id": rec["id"],
         "source_release": release,
         "source_properties": ov.source_properties(rec),
-        "licence_refs": json.dumps(ov.licences(rec)),
+        "licence_refs": provenance.refs(source_id),  # the record's own licence: source_properties
     }
 
 
-def map_building(rec: dict[str, Any], release: str) -> dict[str, Any]:
+def map_building(rec: dict[str, Any], release: str, source_id: str = "") -> dict[str, Any]:
     return {
-        **_common(rec, "bldg", "building", release),
+        **_common(rec, "bldg", "building", release, source_id),
         "height_m": rec.get("height"),
         "min_height_m": rec.get("min_height"),
         "num_floors": rec.get("num_floors"),
@@ -89,7 +93,7 @@ def segment_flags(rec: Mapping[str, Any]) -> list[Any]:
     return [*(rec.get("road_flags") or []), *(rec.get("rail_flags") or [])]
 
 
-def map_segment(rec: dict[str, Any], release: str) -> dict[str, Any]:
+def map_segment(rec: dict[str, Any], release: str, source_id: str = "") -> dict[str, Any]:
     fl = ov.flags(segment_flags(rec))
     level = ov.first_value(rec.get("level_rules"))
     return {
@@ -98,6 +102,7 @@ def map_segment(rec: dict[str, Any], release: str) -> dict[str, Any]:
             "rail" if rec.get("subtype") == "rail" else "road",
             rec.get("subtype") or "road",
             release,
+            source_id,
         ),
         "subclass": rec.get("subclass"),
         "road_surface": ov.first_value(rec.get("road_surface")),
@@ -113,19 +118,19 @@ def map_segment(rec: dict[str, Any], release: str) -> dict[str, Any]:
     }
 
 
-def map_water(rec: dict[str, Any], release: str) -> dict[str, Any]:
+def map_water(rec: dict[str, Any], release: str, source_id: str = "") -> dict[str, Any]:
     return {
-        **_common(rec, "water", "water", release),
+        **_common(rec, "water", "water", release, source_id),
         "is_intermittent": rec.get("is_intermittent"),
         "is_salt": rec.get("is_salt"),
     }
 
 
-def map_land(rec: dict[str, Any], release: str) -> dict[str, Any]:
-    return _common(rec, "land", "land", release)
+def map_land(rec: dict[str, Any], release: str, source_id: str = "") -> dict[str, Any]:
+    return _common(rec, "land", "land", release, source_id)
 
 
-CLASSES: dict[str, tuple[str, Callable[[dict[str, Any], str], dict[str, Any]]]] = {
+CLASSES: dict[str, tuple[str, Callable[[dict[str, Any], str, str], dict[str, Any]]]] = {
     "buildings": ("buildings", map_building),
     "transport": ("transport", map_segment),
     "water": ("water", map_water),
@@ -171,8 +176,8 @@ class FeaturesStage:
     name = "features"
     # 2: transport ``linear_ranges`` (M10 bridges); 3: ``rail:`` IDs (ADR 0024);
     # 4: optional ``land`` polygons (ADR 0033); 5: car parks from base/infrastructure
-    # (issue #31)
-    algorithm_version = "6"
+    # (issue #31); 6: rail tunnels and bridges from Overture ``rail_flags`` (#22)
+    algorithm_version = "7"  # 7: licence_refs are lock source IDs (provenance, #62)
     upstream: tuple[str, ...] = ()
     lock_roles: tuple[str, ...] = ("buildings", "transport", "water", *LAND_ROLES)
     config_key = "features"
@@ -207,7 +212,7 @@ class FeaturesStage:
             for rec in ov.read_records(ctx.asset_file(entry)):
                 if not halo.intersects(rec["geometry"]):
                     continue
-                row = mapper(rec, release)
+                row = mapper(rec, release, entry.source_id)
                 geom = rec["geometry"]
                 if kind == "water":
                     kinds = POLY if geom.geom_type.endswith("Polygon") else LINE
@@ -281,9 +286,10 @@ def _land_rows(
                     continue
                 rec = {**rec, "class": cls}
             fixed, repaired = keep_parts(rec["geometry"], POLY)
-            row = {**map_land(rec, release), "theme_type": type_}
-            if fixed is None:
-                continue  # points and lines (trees, tree rows) are not ground cover
+            row = {**map_land(rec, release, entry.source_id), "theme_type": type_}
+            if fixed is None:  # points and lines (trees, tree rows) are not ground cover
+                drops.append({"feature_id": row["feature_id"], "reason": "not a polygon"})
+                continue
             row.update(repaired=repaired, area_m2=fixed.area, geometry=fixed)
             rows.append(row)
     if not found:

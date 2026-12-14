@@ -3,13 +3,8 @@
 aoi_id: kaiapoi-poc
 halo_m: 50
 
-budgets:            # plan §5.8; exceeding one by more than 2x is a blocker
-  wall_time_h: 2
-  peak_rss_gb: 16
-  working_disk_gb: 30
-  product_size_gb: 1.5
-  single_glb_mb: 8
-  terrain_l3_glb_mb: 12
+# Budgets (plan §5.8; exceeding one by more than 2x is a blocker) are not read from
+# this file: they are the constants qa/report.py:BUDGETS (area-scaled, ADR 0028).
 
 terrain:
   grid_nodes: 257
@@ -31,13 +26,9 @@ terrain:
 # (SHORT positions, BYTE normals); meshopt: EXT_meshopt_compression on vertex and index data.
 gltf: {quantize: true, meshopt: true}
 
-geometric_error:    # plan §5.3 root/level values (terrain is measured)
-  root_tileset: 1000
-  buildings: {root: 60, L1: 4.0, L3: 0.0}
-  transport: {root: 30, L2: 0.0}
-  water: {root: 60, L2: 0.0}
-  vegetation: {root: 40, L3: 0.0}
-  barriers: {root: 20, L3: 0.0}     # ADR 0038
+# Geometric errors (plan §5.3) are not read from this file: they are the constants
+# tiles/tileset.py:LAYERS and ROOT_GEOMETRIC_ERROR (terrain is measured per tile). Vegetation's
+# mid-canopy levels set theirs below (vegetation.mid_canopy, ADR 0049).
 
 buildings:          # plan §6.5, §6.6; roofer pinned in ADR 0016
   roofer_version: 1.0.0
@@ -63,7 +54,6 @@ buildings:          # plan §6.5, §6.6; roofer pinned in ADR 0016
   # priority order; an Overture footprint with at least replace_min_share of its area
   # under them is dropped, the rest are reconstructed with roofer as before.
   official: {replace_min_share: 0.5}
-  # Roof atlas from the ortho for L3 tiles (ADR 0022); used only with a style facade_texture.
   # roof_dsm: roofs roofer reconstructs; roof_dsm_official: official 3D buildings, kept as
   # published (an independent survey; the human, #54).
   qa: {lod22_share_min: 0.80, lod22_share_warn: 0.70, roof_dsm_median_abs_m: 0.5,
@@ -72,7 +62,7 @@ buildings:          # plan §6.5, §6.6; roofer pinned in ADR 0016
 transport:          # plan §6.7 roads; widths and colours come from the style profile (§5.10)
   segment_m: 2.0          # boundary densification (step 4)
   steiner_m: 3.0          # interior Steiner grid (step 5)
-  drape_offset_m: 0.15    # Z = bilinear DEM + offset (step 6)
+  drape_offset_m: 0.15    # Z = max(DEM, rendered L3 terrain) + offset (step 6, ADR 0017)
   skip_subtypes: [water]
   # Railway (ADR 0024): the ballast bed is a transport surface (style width and colour)
   # on a grade-limited profile from the LiDAR ground; sleepers and two rails sit on it.

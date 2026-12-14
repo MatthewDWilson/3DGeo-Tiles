@@ -384,6 +384,8 @@ build/<aoi_id>/<product_fp16>/            # immutable product directory
 build/<aoi_id>/latest.json                # mutable pointer, written atomically (tmp + os.replace)
 ```
 
+(As built: publish writes `qa/qa-report.{json,md}`, `qa/validator-report.json`, `qa/stages.json` and `qa/stages/<stage>_qa.json`, but no `qa/screenshots/`. Screenshots come from the Playwright viewer suite (§5.9) and are kept outside the product.)
+
 Companion columns:
 - Every property-table column.
 - `geometry`: 2D footprint/polygon/line/point in EPSG:2193.
@@ -414,7 +416,7 @@ Companion columns:
   - A `redact()` filter on all logging and exceptions.
   - A test asserts that a sentinel key never appears in logs, manifests, the lock, cache paths or GLBs.
 - **HTTP behaviour:** httpx with retries (tenacity, exponential backoff, at most 5 attempts), concurrency ≤ 4 per host, resumable downloads (Range) and sha256 verification. For GDAL `/vsicurl/` reads of LINZ COGs, set `AWS_NO_SIGN_REQUEST=YES`, `GDAL_DISABLE_READDIR_ON_OPEN=EMPTY_DIR` and `GDAL_HTTP_MAX_RETRY=5`.
-- **Raw cache:** `data/sources/<provider>/<source_id>/<version>/...` (immutable). Derived clips go in `data/derived/<aoi_id>/...`. The data root is configurable (`THREEDGEO_DATA_DIR`, default `~/3dgeo-data`), outside the repo.
+- **Raw cache:** `data/sources/<provider>/<source_id>/<version>/...` (immutable). Derived clips go in `data/derived/<aoi_id>/...`. The data root is configurable (`THREEDGEO_DATA_DIR`, default `~/3dgeo-data`), outside the repo. (As built: the raw cache is `$THREEDGEO_DATA_DIR/sources/<provider>/<source_id>/<version>/...`; there is no `derived/` directory. Each stage writes its outputs to `$THREEDGEO_DATA_DIR/work/<aoi_id>/<stage>/<fp16>/` (§5.8, ADR 0014), and the resolved lock goes to `$THREEDGEO_DATA_DIR/work/<aoi_id>/resolve/source_lock.json`.)
 
 ### 5.8 Stage runner, fingerprints and budgets
 
@@ -592,8 +594,8 @@ For each footprint:
    - else the fallback: class 1, outside footprints buffered by 1.5 m, HAG > 2 m. Optionally also require the multi-return ratio over 0.3 per 1 m cell.
 2. Build a CHM at 0.5 m (max HAG per cell) and apply a Gaussian (σ = 1 cell).
 3. Find tree tops with `skimage.feature.peak_local_max` using a height-dependent window (radius = 1.5 m + 0.1 × h), with h ≥ 3 m. Delineate crowns with `skimage.segmentation.watershed`, masked where CHM > 2 m.
-4. Crowns ≥ 4 m² become trees (height, crown radius, trunk = peak position). Remaining vegetation pixel regions ≥ 10 m² become canopy patches: a 2D hull extruded to the P90 height and rounded.
-5. Archetypes are generated in code: 3 types (round broadleaf, conifer, columnar) × 2 detail levels, low-poly. They are merged per L3 tile, carry vertex colours from the style, and get a per-instance `_FEATURE_ID_0`. GPU instancing (`EXT_mesh_gpu_instancing`) is an M10 optimisation, because instanced picking has known CesiumJS issues.
+4. Crowns ≥ 4 m² become trees (height, crown radius, trunk = peak position). Remaining vegetation pixel regions ≥ 10 m² become canopy patches: a 2D hull extruded to the P90 height and rounded. (As built: the patch outline is the exact raster outline, the union of the region's CHM cells, simplified by 0.25 m when meshed, not a hull; with `canopy_relief` the top follows ground plus the smoothed CHM, ADR 0047.)
+5. Archetypes are generated in code: 3 types (round broadleaf, conifer, columnar) × 2 detail levels, low-poly. (As built: 4 types; `mangrove` (ADR 0047) is not drawn from the height-band weights but overrides them for trees whose trunk is in a mangrove land polygon.) They are merged per L3 tile, carry vertex colours from the style, and get a per-instance `_FEATURE_ID_0`. GPU instancing (`EXT_mesh_gpu_instancing`) is an M10 optimisation, because instanced picking has known CesiumJS issues.
 6. **QA:** the number of trees, the patch area, and visual review on screenshots. There is no ground-truth threshold in the POC.
 
 ---
@@ -803,6 +805,18 @@ Pick items in an agreed order. Each item needs before/after metrics and screensh
 
 **Exit:** API tests (httpx TestClient) cover submit, status, cancel and auth failure; the fixture build runs through the API.
 
+### Release 0.1.0 — public-release preparation (between M11 and M12)
+
+Asked for by the human on dev issue 62, while M12 waits for an EDDIE instance:
+
+- A full check of the repository and its history for anything that should not be public. The findings go to the human before any decision on rewriting history.
+- `docs/METHODS.md`: every method, its parameters and limitations, and the code that implements it.
+- Versioning after FloodA5 (`VERSIONING.md`): semantic versions from 0.1.0, a `VERSION` file, and a version bump with every merged PR.
+- Licence provenance for every feature: `licence_refs` lists lock source IDs, and QA checks them.
+- Licence: AGPL-3.0-or-later. The repository includes only the small Kaiapoi fixture; other sites' products go to Zenodo later.
+
+**Exit:** PR "Release 0.1.0" merged through the merge gate, tag `v0.1.0`, and a GitHub release.
+
 ### M12 — EDDIE v5 plugin
 
 Specified against the verified contract (C10–C12). **Re-verify the contract at the start**, because the branch may have moved since `a684546`.
@@ -847,6 +861,17 @@ Specified against the verified contract (C10–C12). **Re-verify the contract at
 - Progressive delivery.
 - *For consideration* (the human, dev PR 54): procedural generation of building details the sources cannot give (balconies, window recesses, roof fittings), guided by what official 3D models show.
 - Opt-in (the human, dev PR 48): procedural window textures on untextured official 3D walls (swissBUILDINGS3D), off by default so released datasets do not change. Low priority.
+
+### M14 — International fallback pipeline (after M12)
+
+Asked for by the human on dev issue 62: a pipeline for regions without national LiDAR, elevation models or official buildings, using only global open data.
+
+- **Buildings, transport, water and land use:** OpenStreetMap and Overture. Heights come from tags (`height`, `building:levels`) or, failing those, a documented regional default, with `height_source` and the confidence saying so.
+- **Terrain:** a global open DEM (for example Copernicus GLO-30). Whether it can be redistributed must be checked before it is relied on ([verify]).
+- **Imagery and background styles:** Sentinel-2 and Landsat surface reflectance for colour evidence. Open land cover (for example ESA WorldCover; licence [verify]) drives the ground materials and the vegetation in place of LiDAR.
+- **Vegetation without LiDAR:** canopy from land cover plus a global canopy-height product where one is openly licensed ([verify]); otherwise procedural trees in the land-cover polygons, flagged as `synthetic_appearance`.
+- **Output:** the same output contract and QA. Fallback provenance is recorded per feature, and the QA report states clearly what was inferred rather than observed.
+- **Exit:** to be agreed with the human when the milestone starts (a site outside NZ, CH and LU, QA pass, and a comparison against a LiDAR site built both ways).
 
 ### Mapping to the design's stages
 

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """prepare and features stages on the kaiapoi_small fixture (plan §7 M4)."""
 
 from __future__ import annotations
@@ -133,7 +134,10 @@ def test_overture_field_mapping(built: dict[str, StageResult]) -> None:
         assert row["height_m"] == height
         assert json.loads(row["source_properties"])["id"] == rid
         assert row["source_release"] == "2026-11-18.0"
-        assert "ODbL-1.0" in json.loads(row["licence_refs"]) or dataset != "OpenStreetMap"
+        # licence_refs name the lock source; the record's own licence stays in its sources
+        assert json.loads(row["licence_refs"]) == ["overture.buildings"]
+        upstream = {s.get("license") for s in json.loads(row["source_properties"])["sources"]}
+        assert "ODbL-1.0" in upstream or dataset != "OpenStreetMap"
         assert row["area_m2"] >= 4.0
     datasets = {r["source_dataset"] for r in rows}
     assert datasets == {"OpenStreetMap", "Esri Community Maps"}

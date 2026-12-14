@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Luxembourg (ADR 0042): udata and tiles3d adapters, b3dm buildings, zipped tiles."""
 
 from __future__ import annotations

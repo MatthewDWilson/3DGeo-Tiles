@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Region profiles (ADR 0039): NZ is unchanged, and the region reaches the build."""
 
 from __future__ import annotations

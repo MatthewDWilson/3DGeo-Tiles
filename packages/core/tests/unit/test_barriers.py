@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Fences, hedges and walls (issue #31, ADR 0038): rules, meshes, evidence."""
 
 from __future__ import annotations
@@ -312,3 +313,18 @@ def test_parcel_plots_follow_parcels_and_fall_back() -> None:
     assert cells["b"].union(cells["c"]).area == pytest.approx(parcels[1].area, rel=1e-3)
     assert cells["d"].within(shapely.box(40, 0, 60, 30).buffer(1e-6))
     assert parcel_plots(block, members, [])[1] == 0  # no parcels: the plot rules only
+
+
+def test_ground_elev_is_the_ground_not_the_mesh() -> None:
+    """``ground_elev_m`` samples the ground along the line (METHODS review: the median
+    of the box vertices was near the top)."""
+    import shapely as _shp
+
+    from three_dgeo_tiles.barriers.stage import _ground_along
+
+    def ground(x, y):  # a 1 % slope along x, 10 m datum
+        return 10.0 + 0.01 * np.asarray(x)
+
+    z = _ground_along([_shp.LineString([(0, 0), (100, 0)])], ground, 3.0)
+    assert len(z) >= 34
+    assert float(np.median(z)) == pytest.approx(10.5, abs=0.02)

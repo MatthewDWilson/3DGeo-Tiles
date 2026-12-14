@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """GDAL settings for reading source rasters (plan §5.7) and source-path resolution."""
 
 from __future__ import annotations

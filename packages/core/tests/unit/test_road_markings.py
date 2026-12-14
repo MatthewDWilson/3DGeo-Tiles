@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Road markings (ADR 0032)."""
 
 from __future__ import annotations
@@ -86,3 +87,20 @@ def test_equal_t_split_at_the_node() -> None:
     s = Road("s", shapely.LineString([(0, -50), (0, 0)]), 8.0, 6)
     _, give = junction_marks([w, e, s], SPEC)
     assert set(give) == {"s"}
+
+
+def test_give_way_on_the_right_where_traffic_keeps_right() -> None:
+    """Zurich and Luxembourg (``traffic_side: right``): the give-way line covers the
+    right half of the approach (west, driving south). METHODS review."""
+    from three_dgeo_tiles import crs
+
+    main = Road("main", shapely.LineString([(-100, 0), (100, 0)]), 12.0, 3)
+    side = Road("side", shapely.LineString([(0, 60), (0, 0)]), 8.0, 6)
+    before = crs.region().id
+    try:
+        assert crs.set_region("ch").traffic_side == "right"
+        _, give = junction_marks([main, side], SPEC)
+    finally:
+        crs.set_region(before)
+    minx, _, maxx, _ = give["side"][0].bounds
+    assert minx >= -4.0 and maxx <= 0.01

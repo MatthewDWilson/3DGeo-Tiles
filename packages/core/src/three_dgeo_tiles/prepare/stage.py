@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """The ``prepare`` stage (plan §6.2): DEM/DSM, ortho mosaic, reclassified LiDAR."""
 
 from __future__ import annotations
@@ -47,7 +48,8 @@ def _sum_hist(results: Sequence[Mapping[str, Any]], key: str) -> dict[str, int]:
 
 class PrepareStage:
     name = "prepare"
-    # 2: LiDAR in PDAL streaming mode (same points, in source order; ADR 0028)
+    # 2: LiDAR in PDAL streaming mode (same points, in source order; ADR 0028);
+    # 3: LiDAR tiles as named zip members and windowed JPEG 2000 ortho (ADR 0042)
     algorithm_version = "3"
     upstream: tuple[str, ...] = ()
     lock_roles: tuple[str, ...] = ("dem", "dsm", "imagery", "lidar", "buildings")

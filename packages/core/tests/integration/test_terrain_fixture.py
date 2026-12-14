@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """terrain and tiles stages on the kaiapoi_small fixture (plan §6.4, §7 M5).
 
 The pipeline now includes buildings (M6), so roofer must be installed."""

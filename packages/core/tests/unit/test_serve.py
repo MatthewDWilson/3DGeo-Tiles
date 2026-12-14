@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Static server: MIME types, CORS, single-range 206, traversal, no caching (plan §5.9)."""
 
 from __future__ import annotations

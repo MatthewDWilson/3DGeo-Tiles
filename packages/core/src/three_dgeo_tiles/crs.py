@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Coordinate pipeline (plan §5.1).
 
 The processing CRS comes from the **region** (``config/regions/<id>.yml``, ADR 0039):
@@ -84,6 +85,8 @@ class Region(BaseModel):
     #: ``compose``: PROJ has no such operation (Luxembourg's NG95, ADR 0042), so use
     #: PROJ's best horizontal operation and add the geoid grid's separation to H.
     geoid_operation: Literal["proj", "compose"] = "proj"
+    #: The side of the road traffic keeps to (give-way lines cover the approach lane).
+    traffic_side: Literal["left", "right"] = "left"
 
     @property
     def processing_crs(self) -> str:

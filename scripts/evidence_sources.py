@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """M3 evidence report: docs/evidence/kaiapoi-sources.md and docs/evidence/m3/*.png.
 
 Reads only the source lock and the raw cache written by ``3dgeo-tiles acquire``:

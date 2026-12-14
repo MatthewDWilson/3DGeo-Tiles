@@ -1,4 +1,6 @@
-"""The ``vegetation`` stage (plan §6.8): trees and canopy patches at L3.
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""The ``vegetation`` stage (plan §6.8): trees and canopy patches at L3, and by default
+mid-level canopy surfaces at L1 and L2 (ADR 0049).
 
 1. Vegetation points (classes 3-5) are extracted per LAZ tile (resumable steps).
 2. Per L2 cell, with a margin for context (resumable steps): height above ground from
@@ -11,6 +13,11 @@
 3. Each tree gets a code-generated archetype and colours chosen with the §5.10
    deterministic seed, is placed on the rendered terrain, and becomes one feature
    (``_FEATURE_ID_0``) in its L3 tile's merged mesh.
+4. With ``vegetation.mid_canopy.enabled`` (the default), each L2 cell job also returns
+   canopy blocks (``block_res_m``); per L1 and L2 tile they become one canopy
+   height-field surface, and the layer refines REPLACE with the configured level
+   errors, so the L3 trees and patches replace it. With it off, the layer is L3-only
+   ADD (``tiles.tileset.LAYERS``).
 """
 
 from __future__ import annotations
@@ -34,7 +41,7 @@ from affine import Affine
 from scipy import ndimage
 from shapely.geometry.base import BaseGeometry
 
-from three_dgeo_tiles import crs
+from three_dgeo_tiles import crs, provenance
 from three_dgeo_tiles.buildings.roofer import laz_bounds
 from three_dgeo_tiles.crs import vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
@@ -412,8 +419,8 @@ class VegetationStage:
     # 2: style profile (§5.10); 3: foliage texture + UVs; 4: trunks off public streets
     # (ADR 0035); 5: crown palettes per archetype (issue #31); 6: no trees in buildings
     # (#39); 7: mangroves, canopy relief (#52)
-    # 8: optional mid-level canopy surfaces (#52, ADR 0049)
-    algorithm_version = "9"  # 8: mid-level canopy (ADR 0049); 9: tree colours, off roofs
+    # 8: mid-level canopy (ADR 0049); 9: tree colours, off roofs
+    algorithm_version = "10"  # 10: licence_refs as source IDs (#62); building holes kept in patches
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "buildings")
     lock_roles: tuple[str, ...] = ()
     config_key = "vegetation"
@@ -689,7 +696,7 @@ class VegetationStage:
 
         for c in companion:
             c["vertical_datum"] = crs.region().vertical_crs
-            c["licence_refs"] = lidar_src
+            c["licence_refs"] = provenance.refs(lidar_src, provenance.role_ids(ctx.lock, "dem"))
             c["algorithm_version"] = self.algorithm_version
             c["reconstruction_params"] = json.dumps(
                 {"chm_res_m": cfg["chm_res_m"], "classes": list(cfg["classes"])}, sort_keys=True

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Plan §7 M11 exit: the fixture build runs through the API (a real process pool)."""
 
 from __future__ import annotations

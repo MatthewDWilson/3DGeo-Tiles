@@ -58,3 +58,5 @@
 - **Smoothness:** the ground is deliberately smooth. Small real features that are not in OSM, such as paths across a lawn, flowerbeds and driveway edges, appear only as soft colour changes.
 - **Car parks:** without OSM `parking` polygons, car parks are coloured from blurred evidence, with cars removed by the blur and not by a mask.
 - **Noise:** the noise is generic; a regional style can change its amplitudes and colours.
+
+> **Note (2026-12-14):** item 3's count is off: it says "nine" and lists ten. The code (`terrain/ground.py:MATERIALS`) now has 12 entries: `auto` (no polygon), the ten listed here, and `asphalt`, added for car parks by ADR 0036. `auto` and `garden` are split by greenness into pasture/bare and grass/paved (`SPLIT`).

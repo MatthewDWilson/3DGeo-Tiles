@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """``3dgeo-tiles`` command-line interface (Typer).
 
 M1 provides the command skeleton. Commands that later milestones implement exit
@@ -325,6 +326,7 @@ def style_calibrate(
             scope=[c.strip() for c in scope.split(",") if c.strip()],
             description=description,
             sources=lock_sources(lock_doc, roles),
+            aoi_id=ctx.lock.aoi_id,
         )
         if sheet is not None:
             palettes = {

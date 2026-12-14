@@ -1,4 +1,6 @@
-"""Read Overture GeoParquet extracts (schema 2.0.0) into plain records in EPSG:2193.
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Read Overture GeoParquet extracts (schema 2.0.0) into plain records in the region's
+horizontal CRS (``crs.horizontal_crs()``; ``to_nztm`` keeps its historical name).
 
 Field names are those of the pinned release; the mapping to canonical columns lives
 in :mod:`three_dgeo_tiles.features.stage` and is tested against the fixture (§6.3).
@@ -27,7 +29,7 @@ def to_nztm(geom: BaseGeometry) -> BaseGeometry:
 
 
 def read_records(path: Path) -> list[dict[str, Any]]:
-    """All rows (minus ``bbox``) as dicts, ``geometry`` as an NZTM shapely geometry."""
+    """All rows (minus ``bbox``) as dicts, ``geometry`` as a shapely geometry in the region CRS."""
     con = duckdb.connect()
     try:
         con.install_extension("spatial")

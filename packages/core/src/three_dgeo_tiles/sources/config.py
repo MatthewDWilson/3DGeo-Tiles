@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Source descriptors and profiles (plan §5.7).
 
 - ``config/sources/defaults.yml``: one descriptor per source id (plan §3).

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """GLB writer (plan §5.4): column types, padding, alignment, determinism, validator."""
 
 from __future__ import annotations

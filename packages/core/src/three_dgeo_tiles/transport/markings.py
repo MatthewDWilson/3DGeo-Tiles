@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Road markings (issue #31, item 4; ADR 0032).
 
 Markings are thin polygons built from a road's centreline and width, clipped to the
@@ -15,9 +16,10 @@ class.
   there is room for two lanes each way.
 - ``collector``: a dashed centre line, and edge lines on roads at least
   ``collector_edges_min_m`` wide.
-- ``local``: a dashed centre line on roads at least ``min_width_m`` wide.
+- ``local``: a dashed centre line.
 
-Classes without a scheme (service roads, tracks, paths, rail) get none. Links
+Roads narrower than ``min_width_m`` get no lines, whatever their scheme. Classes
+without a scheme (service roads, tracks, paths, rail) get none. Links
 (``subclass`` ``link``) get edge lines only. Local roads get edge lines from
 ``local_edges_min_m`` (issue #31: "road edge markings are also needed").
 
@@ -28,7 +30,7 @@ Junctions (``junctions``, issue #31), from the marked roads' centrelines:
 - **Mouths:** a road's edge lines are cut where another road joins it, over that
   road's half width plus ``mouth_clearance_m``.
 - **Give way:** a road that ends at a junction gets a broken limit line across its
-  approach lane (the left half: traffic keeps left in New Zealand), ``setback_m``
+  approach lane (the half traffic keeps to: the region's ``traffic_side``), ``setback_m``
   before the crossing road's edge, when it is the minor road there: the crossing road
   ranks higher, or passes through, or the other two roads of a T continue each other.
 """
@@ -45,6 +47,7 @@ import shapely
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import substring
 
+from three_dgeo_tiles import crs
 from three_dgeo_tiles.surfaces import polygonal
 
 SCHEMES = ("divided", "arterial", "collector", "local")
@@ -247,7 +250,8 @@ def _give_way(
     r: Road, at_end: bool, p: BaseGeometry, roads: Sequence[Road], near: list[int],
     spec: Mapping[str, Any], gw: Mapping[str, Any],
 ) -> BaseGeometry | None:  # fmt: skip
-    """A broken limit line across the left half of ``r``, before the crossing road."""
+    """A broken limit line across the approach half of ``r`` (the region's
+    ``traffic_side``), before the crossing road."""
     tx, ty = _end_dir(r.line, at_end)
     # Distance back from the node to the crossing road's edge: the widest road there.
     back = max(roads[j].width for j in near) / 2 + float(gw.get("setback_m", 0.6))
@@ -255,7 +259,9 @@ def _give_way(
     if back >= n - 1.0:
         return None
     q = r.line.interpolate(n - back if at_end else back)
-    lx, ly = -ty, tx  # left of the direction of travel into the junction
+    # the approach lane: left of the direction of travel into the junction where
+    # traffic keeps left (NZ), right where it keeps right (CH, LU)
+    lx, ly = (-ty, tx) if crs.region().traffic_side == "left" else (ty, -tx)
     reach = r.width / 2 - float(spec["edge_inset_m"])
     if reach <= 0.5:
         return None

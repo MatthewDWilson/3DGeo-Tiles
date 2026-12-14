@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Smoke test of the pinned validator against the reference GLB spike (plan D9, D14).
 
 Proves the Node toolchain works and that our wrapper turns validator errors into

@@ -1,9 +1,10 @@
-"""The ``transport`` stage (plan §6.7): draped road and path surfaces at L2.
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""The ``transport`` stage (plan §6.7): draped road, path and rail surfaces at L2.
 
-1. Segments are clipped to the AOI plus halo. Non-road subtypes (rail, water) are
-   skipped and listed in QA. Each segment is split along its Overture level and flag
-   ranges into ground, bridge-deck and tunnel parts (``bridges``, ADR 0020); tunnel
-   parts are skipped.
+1. Segments are clipped to the AOI plus halo. Subtypes in ``skip_subtypes`` (water)
+   are skipped and listed in QA; rail is built (ADR 0024). Each segment is split along
+   its Overture level and flag ranges into ground, bridge-deck and tunnel parts
+   (``bridges``, ADR 0020); tunnel parts are skipped.
 2. Each part is buffered by half its class width with flat caps.
 3. Overlaps are removed deterministically, separately for ground parts and for decks:
    parts are placed in order of (class priority, feature_id) and each loses the union
@@ -11,10 +12,15 @@
    ``ground_cut_below_m`` above the DEM (deck ends).
 4. The surfaces are clipped to the AOI and cut along L2 cells; a feature cut into
    several pieces repeats its ``feature_id`` in every tile (§5.5).
-5. Per L2 cell (a resumable worker step): boundary densified to 2 m, constrained
-   Delaunay triangulation with interior Steiner points on a 3 m grid, vertices
-   re-indexed, Z = bilinear DEM + 0.15 m. QA samples the clearance between the road
-   surface and the rendered L3 terrain on a 0.5 m grid.
+5. Per L2 cell (a resumable worker step): boundary densified to ``segment_m``,
+   constrained Delaunay triangulation with interior Steiner points on a ``steiner_m``
+   grid, vertices re-indexed, then :func:`drape`: Z = max(bilinear DEM, rendered L3
+   terrain) + ``drape_offset_m``, with lift passes that raise triangles still too
+   close to the terrain (ADR 0017, 0028). Bridge decks start from their DSM deck
+   profile and rail beds from their rail profile instead of the DEM, both with a
+   skirt; sleepers, rails and road markings (ADR 0032) sit on the draped surface.
+   QA samples the clearance between the road surface and the rendered L3 terrain on
+   a 0.5 m grid.
 """
 
 from __future__ import annotations
@@ -33,7 +39,7 @@ import pyarrow.parquet as pq
 import shapely
 from shapely.geometry.base import BaseGeometry
 
-from three_dgeo_tiles import crs
+from three_dgeo_tiles import crs, provenance
 from three_dgeo_tiles.crs import vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec
@@ -364,8 +370,9 @@ class TransportStage:
     # 5: lift probes include the clearance grid (ADR 0028);
     # 6: railway, rail profile and sleepers (ADR 0024, review on #22);
     # 7: road markings (ADR 0032, issue #31); 8: edge lines on local roads, junction
-    # mouths and give-way lines (issue #31)
-    algorithm_version = "9"
+    # mouths and give-way lines (issue #31); 9: bridge ends follow the DSM where the
+    # DEM dips under the abutment (#18)
+    algorithm_version = "10"  # 10: licence_refs as source IDs (#62); give-way side per region
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "transport"
@@ -586,6 +593,7 @@ class TransportStage:
         companion = self._companion(
             rows, placed, rep_points, surface_at_point, cfg, grid, bridges, tunnel_m,
             frozenset(rail_profiles),
+            {r: provenance.role_ids(ctx.lock, r) for r in ("dem", "dsm")},
         )  # fmt: skip
         self._write_companion(ws.path / "_companion.parquet", companion)
         d = np.concatenate(clearance) if clearance else np.zeros(0)
@@ -686,7 +694,7 @@ class TransportStage:
             "reconstruction_method": (
                 f"rail profile from LiDAR ground (grade-limited) + {cfg['drape_offset_m']} m"
                 if rail
-                else f"draped on DEM + {cfg['drape_offset_m']} m"
+                else f"draped on max(DEM, rendered terrain) + {cfg['drape_offset_m']} m"
                 + ("; bridge deck on LiDAR DSM profile" if deck else "")
             ),
             "synthetic_appearance": 1,
@@ -850,8 +858,10 @@ class TransportStage:
         bridges: Mapping[str, Mapping[str, Any]] | None = None,
         tunnel_m: Mapping[str, float] | None = None,
         rail_fids: frozenset[str] = frozenset(),
+        sources: Mapping[str, list[str]] | None = None,
     ) -> list[dict[str, Any]]:
         bridges = bridges or {}
+        sources = sources or {}
         tunnel_m = tunnel_m or {}
         bcfg = cfg.get("bridges", {})
         out = []
@@ -870,7 +880,12 @@ class TransportStage:
                     "vertical_datum": crs.region().vertical_crs,
                     "source_release": rec.get("source_release"),
                     "source_properties": rec.get("source_properties"),
-                    "licence_refs": rec.get("licence_refs"),
+                    # draped on the DEM; a bridge deck also follows the DSM (provenance)
+                    "licence_refs": provenance.refs(
+                        rec.get("licence_refs"),
+                        sources.get("dem"),
+                        sources.get("dsm") if br is not None else None,
+                    ),
                     "reconstruction_params": json.dumps(
                         {
                             "width_m": width_for(rec, cfg),

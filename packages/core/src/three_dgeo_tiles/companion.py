@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Companion layer (plan §5.6): field dictionary, optional GeoPackage, product join check.
 
 ``metadata/features.parquet`` (GeoParquet, EPSG:2193) holds one row per ``feature_id``

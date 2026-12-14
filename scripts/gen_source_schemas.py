@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Regenerate config/sources/schema.json and lock.schema.json from the pydantic models."""
 
 from __future__ import annotations

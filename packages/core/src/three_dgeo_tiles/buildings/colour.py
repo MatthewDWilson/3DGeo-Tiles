@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Building colours (plan §6.6 step 6, §5.10).
 
 Roof: the median RGB of ortho pixels inside the footprint shrunk by 1 m, ignoring

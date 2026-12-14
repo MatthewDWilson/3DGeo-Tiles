@@ -1,15 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """tileset.json writers (plan §5.2–5.3, D10).
 
 - A **layer tileset** (``layers/<layer>/tileset.json``) has a content-less root that
   carries the ENU->ECEF ``transform`` at the anchor, then an explicit quadtree of the
-  grid cells that hold content and their ancestors. Bounding volumes are ENU boxes
-  computed from the actual vertices of everything below each node.
+  grid cells that hold content. Bounding volumes are ENU boxes computed from the
+  actual vertices of everything below each node.
 - The **root tileset** references each layer tileset as external content and uses
   ``region`` volumes (which ignore transforms).
 
-Geometric error: a node with content gets its level's error from the layer spec. A
-content-less node inherits its parent's error, so it refines exactly when its
-parent would and never shows a gap.
+Geometric error: a node with content gets its measured error (terrain) or its level's
+error from the layer spec. A content-less node below the layer root is not written:
+its children take its place under the nearest ancestor with content (ADR 0016 item
+13, ADR 0025), so a viewer never stops refining at an empty node and leaves a gap.
+
+:data:`LAYERS` gives each layer's default refinement and errors. The vegetation stage
+replaces its entry when the mid-level canopy is on (the default, ADR 0049): REPLACE,
+with canopy surfaces at L1 and L2 and the trees at L3.
 """
 
 from __future__ import annotations

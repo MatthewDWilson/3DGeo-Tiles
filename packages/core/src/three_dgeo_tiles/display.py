@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Make text safe to paste: home-directory paths are shown as ``~`` (CLAUDE.md).
 
 The home directory's absolute path contains the local user name, which must not

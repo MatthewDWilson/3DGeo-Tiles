@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Write ``viewer/viewpoints.json`` from chosen target points (plan §11 item 5).
 
 Targets were chosen in M2 from an Overture ``2026-11-18.0`` extract of ``places/place``,

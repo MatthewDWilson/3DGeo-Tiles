@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """M2 synthetic product end to end: layout, validator, determinism, heights (plan §7 M2)."""
 
 from __future__ import annotations

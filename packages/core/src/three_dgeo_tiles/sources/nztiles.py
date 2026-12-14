@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """LINZ / NZTopo50 sheet tile names (e.g. ``BW24_10000_0402``, ``BW24_500_079029``).
 
 LINZ elevation and imagery items, and the OpenTopography Canterbury LiDAR tiles

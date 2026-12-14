@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Terrain textures (plan §6.4 step 5): the ortho mosaic cropped to the cell, with
 everything outside the AOI set to a neutral colour, encoded as JPEG."""
 

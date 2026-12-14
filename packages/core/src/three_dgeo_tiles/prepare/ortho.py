@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Ortho mosaic at 0.16 m from the 0.04 m COGs' overviews (plan §6.2 step 2).
 
 JPEG 2000 sources made of one codestream tile (the ACT's commune orthophotos, ADR

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Style profile (plan §5.10, §7 M9): schema and rule validation, seeds, choices."""
 
 from __future__ import annotations

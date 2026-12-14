@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """meshoptimizer encoders for ``EXT_meshopt_compression`` (ADR 0026), via ctypes.
 
 The library is the conda-forge ``meshoptimizer`` package (MIT), pinned in

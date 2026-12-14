@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """FastAPI app (plan §7 M11, design §13.1, ADR 0050).
 
 - Bind to 127.0.0.1 by default (``3dgeo-tiles api``); every endpoint but ``health``

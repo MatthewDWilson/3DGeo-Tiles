@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Licence provenance of features (#62).
+
+Every feature in the companion layer carries ``licence_refs``: a JSON list, sorted, of
+the **source IDs in the product's source lock** whose data determine the feature's
+geometry or attributes. ``ATTRIBUTION.md`` gives each source's licence and credit
+line, so a feature's licences are found by looking its IDs up there.
+
+Rules:
+
+- the source of the feature itself (an Overture theme, the LiDAR, a 3D buildings
+  source) is always listed;
+- so is every raster or point cloud its heights, shape or colours were taken from
+  (the DEM for ground levels, the LiDAR and DSM for building heights, the imagery
+  for an observed roof colour);
+- data used only to *exclude* or *move* a feature (trees inside building footprints,
+  trunks off streets) are not listed;
+- product-wide inputs (the geoid grid, used by every height conversion) are credited
+  once in ``ATTRIBUTION.md``, not on every feature.
+
+The upstream licence of an individual Overture record (for example Esri's CC BY 4.0
+building records) stays in its ``source_properties`` (the record's ``sources``).
+QA checks that every ID is in the lock (``qa.report``).
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Iterable
+from typing import Any
+
+
+def refs(*groups: Iterable[str | None] | str | None) -> str:
+    """``licence_refs`` value: the sorted, de-duplicated source IDs as a JSON list.
+
+    Each argument is a source ID, an iterable of IDs, or ``None`` (ignored)."""
+    ids: set[str] = set()
+    for g in groups:
+        if g is None:
+            continue
+        if isinstance(g, str):
+            ids.update(parse(g) if g.startswith("[") else [g] if g else [])
+        else:
+            ids.update(i for i in g if i)
+    return json.dumps(sorted(ids))
+
+
+def parse(value: Any) -> list[str]:
+    """Source IDs of a ``licence_refs`` value (a JSON list; empty for ``None``)."""
+    if value is None or value == "":
+        return []
+    if isinstance(value, list | tuple):
+        return [str(v) for v in value]
+    out = json.loads(value)
+    if not isinstance(out, list):
+        raise ValueError(f"licence_refs is not a JSON list: {value!r}")
+    return [str(v) for v in out]
+
+
+def role_ids(lock: Any, *roles: str) -> list[str]:
+    """Source IDs of the lock entries with any of ``roles`` (sorted)."""
+    return sorted(e.source_id for e in lock.entries if e.role in roles)

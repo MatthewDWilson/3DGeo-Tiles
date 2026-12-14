@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Water appearance (review on #13)."""
 
 from __future__ import annotations

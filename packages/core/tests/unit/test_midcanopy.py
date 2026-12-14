@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Mid-level canopy surfaces (#52, ADR 0049)."""
 
 from __future__ import annotations

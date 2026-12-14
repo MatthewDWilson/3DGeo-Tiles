@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """LOD1 baseline (plan §6.5): ground and roof heights per footprint, and extrusion.
 
 - Ground: P10 of the DEM cells within the footprint buffered by 1 m, minus 0.1 m.
@@ -42,7 +43,7 @@ CONFIDENCE = {"lidar_percentile": 0.8, "dsm": 0.6, "overture": 0.4, "default": 0
 @dataclass(frozen=True)
 class Heights:
     ground: float
-    roof: float  # absolute (NZVD2016)
+    roof: float  # absolute (the region's vertical datum)
     source: str  # lidar_percentile | dsm | overture | default
     confidence: float
     n_points: int

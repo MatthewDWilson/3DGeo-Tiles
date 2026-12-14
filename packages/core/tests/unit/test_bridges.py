@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Bridge decks (ADR 0020): linear ranges, part splitting, deck profile and skirt."""
 
 from __future__ import annotations

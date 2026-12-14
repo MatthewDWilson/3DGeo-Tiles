@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Meshes for fences, hedges and walls: a thin box along a line, on the ground.
 
 Faces are separate (flat shading), with metric texture coordinates: along the line

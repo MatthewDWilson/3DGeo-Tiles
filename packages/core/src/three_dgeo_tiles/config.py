@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Runtime locations and environment handling.
 
 Secrets are never read here; see :mod:`three_dgeo_tiles.secrets`.

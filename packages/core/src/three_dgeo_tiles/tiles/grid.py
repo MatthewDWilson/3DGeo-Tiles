@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """NZTM quadtree tiling grid (plan §5.2).
 
 Cell ``(level, ix, iy)`` covers ``[ix*s, (ix+1)*s) x [iy*s, (iy+1)*s)`` in EPSG:2193,

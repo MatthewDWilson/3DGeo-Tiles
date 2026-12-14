@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Shrink viewer screenshots into small evidence PNGs for docs/evidence/<milestone>/.
 
     pixi run python scripts/evidence_png.py <screenshot_dir> docs/evidence/m2 [--width 960]

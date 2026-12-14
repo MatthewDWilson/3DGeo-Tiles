@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 def test_budgets_scale_with_aoi_area() -> None:
     """ADR 0028: wall time, working disk and product size scale with the AOI's area
     above the POC's; per-process and per-GLB budgets do not."""

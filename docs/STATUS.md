@@ -113,6 +113,34 @@
 - **Viewpoints:** 8 candidates (2 each residential, commercial, river, park) plus an overview, from Overture `2026-11-18.0` `places`/`base`. See `docs/evidence/m2/viewpoints.md`. **Confirmed at R2** (dev issue 6).
 - **Viewer access:** `serve` was checked inside WSL (200s, MIME, CORS, 206 ranges). **The Windows-side routes could not be verified from this session:** WSL interop fails (`UtilAcceptVsock: accept4 failed 110`, probably because WSL was started by the S4U keep-alive task), and the agent has no Windows SSH credentials. Windows sshd is reachable from WSL on :22. The human is asked to confirm both routes at R2; `viewer/README.md` documents a fallback (`--host 0.0.0.0` plus the WSL IP). **R2 outcome:** the human confirmed `http://localhost:8080` works in a browser on the build machine; the SSH tunnel from another computer did not work, which the human accepted (not pursued).
 
+## Release 0.1.0 preparation (2026-12-14/15, dev PR 65)
+- **Decisions (the human, dev issue 62):**
+  - The Kaiapoi fixture goes in the public repository; other sites' products go to Zenodo later.
+  - Licence: AGPL-3.0-or-later.
+  - History: publish as is, no rewrite. The audit found no identifiers, keys or tokens in any file, commit or GitHub text.
+  - The agent-workflow files (`CLAUDE.md`, `.claude/settings.json`) are kept for the record.
+- **Done:**
+  - `VERSIONING.md` (after FloodA5) and `VERSION` 0.1.0;
+  - `docs/METHODS.md`;
+  - licence provenance per feature (`licence_refs` as lock source IDs), with a QA check;
+  - SPDX identifiers in every source file;
+  - the dependency licence audit (all compatible);
+  - three bug fixes from the methods review: barrier `ground_elev_m`, building holes in canopy patches, give-way side per region;
+  - stale documentation corrected;
+  - M14 (international fallback pipeline) added to the plan.
+- **Mid-level canopy standard (dev issue 52, dev PR 66, ADR 0049).** Six sites rebuilt from main (`921fc42`), all QA pass, validator 0 errors:
+
+  | Site | Product | Size | Vegetation | Canopy surface tiles (L1 / L2) | Surface triangles |
+  |---|---|---|---|---|---|
+  | Kaiapoi | `c0c3b71d40735960` | 109 MB | 26 MB | 12 / 30 | 0.18 M |
+  | Northland rural | `d53b8dc442db09d1` | 813 MB | 423 MB | 44 / 159 | 2.53 M |
+  | Christchurch | `fb00ab5877585d16` | 464 MB | 105 MB | 30 / 99 | 1.15 M |
+  | Auckland | `4d9507240c10d6c3` | 1,245 MB | 330 MB | 60 / 213 | 3.56 M |
+  | Zurich | `6dc2cbdbddaae6c2` | 207 MB | 26 MB | 9 / 25 | 0.29 M |
+  | Luxembourg | `c478a31676699bfb` | 268 MB | 42 MB | 9 / 30 | 0.43 M |
+
+  Inspected: the Auckland view at 1.5 km and 700 m over Eden Park has no canopy surface on roofs, and the trees resolve into separate crowns.
+
 ## M11 exit (2026-12-14, dev PR 64, ADR 0050)
 - **API:** `jobs.run_build` plus a FastAPI app (`3dgeo-tiles api`): submit, status, cancel, environments with ranged product files, sources, styles, health. Bearer token, 127.0.0.1, AOI 25 km², body 1 MB; one job at a time in a spawn process pool, state on disk.
 - **Exit evidence:** 17 API unit tests (auth failures, validation, submit, status, cancel, limits, traversal, ranges, cancellation between steps); the fixture build through the API with a real process pool, QA pass, validator 0 errors, tileset served (52 s).

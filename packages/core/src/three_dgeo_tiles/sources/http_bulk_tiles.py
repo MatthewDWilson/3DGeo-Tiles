@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """``http_bulk_tiles``: tiled files listed in a tile index (OpenTopography LAZ, plan §6.1).
 
 resolve: download the tile-index zip (shapefile), keep tiles that intersect the AOI

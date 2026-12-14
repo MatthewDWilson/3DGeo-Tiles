@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Resolve and acquire every source of a profile (plan §6.1); coverage report.
 
 Optional sources (``required: false``) that fail to resolve, or need a key that

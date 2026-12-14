@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Pasted output must never show the expanded home directory (CLAUDE.md, M3)."""
 
 from __future__ import annotations

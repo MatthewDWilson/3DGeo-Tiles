@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Standalone API (plan §7 M11, ADR 0050): auth, validation, job state, cancel, and
 product serving. Jobs do not run here (a stub executor); the fixture build through
 the API is an integration test."""

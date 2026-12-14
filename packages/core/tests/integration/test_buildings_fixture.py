@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """buildings stage on the kaiapoi_small fixture with the pinned roofer (plan §6.5, §6.6,
 §7 M6). Needs roofer: ``pixi run install-roofer``."""
 

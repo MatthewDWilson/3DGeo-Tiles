@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Shared procedural tiling textures (§5.4 as amended in M10, ADR 0021).
 
 The textures are near white: glTF multiplies the base-colour texture by COLOR_0, so

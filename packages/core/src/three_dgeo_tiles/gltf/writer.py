@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """GLB writer with EXT_mesh_features + EXT_structural_metadata (plan §5.4, D9).
 
 Built from ``reference/spikes/make_glb_with_metadata.py``. Rules it enforces:

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Tiny synthetic fixtures for unit tests (plan §7 M3): packages/core/tests/fixtures/synthetic/.
 
     pixi run python scripts/make_synthetic_fixtures.py

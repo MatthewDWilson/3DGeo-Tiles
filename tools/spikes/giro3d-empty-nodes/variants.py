@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Write the tilesets compared in ADR 0025 from a product's buildings layer.
 
 usage: python variants.py <product dir> <out dir> <viewpoints.json> <viewpoint id>

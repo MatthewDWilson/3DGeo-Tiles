@@ -1,6 +1,38 @@
 # Changelog
 
-## Unreleased
+All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
+
+## [Unreleased]
+
+## [0.1.0] — 2026-12-14
+
+The first public release.
+
+- **Pipeline:** source resolution and a checksummed source lock; prepare; canonical features; terrain with a procedural ground texture; LoD2.2 buildings with roofer (LoD1 fallbacks) or official 3D buildings; transport with bridges, rail, markings and car parks; water; vegetation (trees and canopy patches from the LiDAR, with mid-level canopy surfaces at L1–L2, ADR 0049); barriers; tiles, QA and publishing. Every stage is a pure function of its inputs and config, cached by fingerprint.
+- **Licence provenance:** every feature's `licence_refs` lists the lock sources it came from; QA blocks publication otherwise (dev issue 62).
+- **Output:** OGC 3D Tiles 1.1 with glTF 2.0 GLBs (meshopt, quantised), per-feature metadata (`EXT_structural_metadata`, schema 1.2.0), a companion GeoParquet feature layer, a QA report and validator report, attribution generated from the source lock.
+- **Regions:** New Zealand (NZTM, NZVD2016), Switzerland (LV95, LN02) and Luxembourg (LUREF, NG95) region profiles; sites Kaiapoi, Christchurch, Auckland, Northland rural, Zurich and Luxembourg.
+- **Interfaces:** the `3dgeo-tiles` CLI, the standalone service API (`3dgeo-tiles api`, ADR 0050) and a CesiumJS viewer.
+- **Licence:** AGPL-3.0-or-later; every source file carries an SPDX identifier.
+- **Documentation:** `docs/METHODS.md` (methods and the code that implements them), ADRs 0001–0050.
+
+## Development history (before 0.1.0)
+
+3DGeo-Tiles was built milestone by milestone before formal versioning began; no version numbers are retrofitted to that period (`VERSIONING.md`). In outline:
+
+- **M0–M2:** environment (pixi, pinned tools), coordinate and geoid guards, a walking skeleton through the CesiumJS viewer.
+- **M3–M5:** source adapters with a checksummed lock and the `kaiapoi_small` fixture; prepare and canonical features; terrain meshes with measured geometric error.
+- **M6–M9:** buildings with roofer LoD2.2 and LoD1 fallbacks; transport and water; vegetation from the canopy height model; style profiles, the companion layer and QA; proof-of-concept acceptance at Kaiapoi.
+- **M10:** quality and scale (bridges, textures, facades, rail, compression, regional styles, larger areas, procedural roofs and ground, road markings, car parks, barriers), then the Europe work (Zurich, Luxembourg, official 3D buildings) and a rural site (Northland rural).
+- **M11:** the standalone service API.
+
+The detailed milestone log follows; tags `m1-done` … `m11-done` mark the milestone merges.
+
+## Development log (milestones M1–M11)
+
+### Review answers: large-vehicle bays and stadium facades (dev PR 63, dev PR 28, dev PR 43)
+- Car-park spaces tagged for buses, coaches or lorries are no longer split into car bays. Stadium stands keep horizontal lines only (no windows). Terrain algorithm 10, buildings 20.
+
 
 ### Mid-level canopy, standard (ADR 0049, dev issue 52)
 - `vegetation.mid_canopy.enabled` (on by default, the human on dev issue 52): a coarse 3D canopy surface at L1–L2 that the L3 trees replace (REPLACE refinement). At Northland rural it adds 10% to the vegetation layer and 5% to the product. The surface takes the trees' own crown colours (crown-area-weighted, 3×3 grid cells), darkened by `shade` 0.8 for the crowns' self-shadowing. Coarse surfaces skip 2 m blocks inside building footprints. Vegetation algorithm 9.

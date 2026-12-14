@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Assemble the build context and the stage list for ``3dgeo-tiles build``."""
 
 from __future__ import annotations

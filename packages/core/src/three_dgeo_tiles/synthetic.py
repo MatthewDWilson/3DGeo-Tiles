@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """M2 walking skeleton: a synthetic product at the real AOI location (plan §7 M2).
 
 Twenty boxes are placed on a regular lattice inside the AOI, at real NZTM positions,

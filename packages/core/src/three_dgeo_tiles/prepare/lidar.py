@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Per-tile LiDAR preparation (plan §6.2 step 3), run in worker processes.
 
 readers.las -> filters.crop (AOI + halo) -> filters.ferry (keep the original class)

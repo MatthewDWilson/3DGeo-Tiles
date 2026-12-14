@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Job state on disk (ADR 0050): ``<root>/<job_id>/`` holds ``request.json``,
 ``status.json``, ``result.json`` when done, and a ``cancel`` flag file. Writes are
 atomic, so the API process and the worker process can share it."""

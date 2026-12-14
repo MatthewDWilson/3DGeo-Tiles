@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Adapter interface and shared context (plan §5.7, §6.1).
 
 Every adapter has two steps:

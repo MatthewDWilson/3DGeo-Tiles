@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Tiling grid, bounding volumes and tileset writers (plan §5.1–5.3)."""
 
 from __future__ import annotations

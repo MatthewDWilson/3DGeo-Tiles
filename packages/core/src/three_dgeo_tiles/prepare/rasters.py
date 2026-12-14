@@ -1,4 +1,6 @@
-"""DEM/DSM on a 1 m grid aligned to integer NZTM metres, tagged NZVD2016 (plan §6.2 step 1)."""
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""DEM/DSM on a 1 m grid aligned to integer metres in the region's processing CRS
+(``crs.region().processing_crs``: horizontal CRS plus vertical datum; plan §6.2 step 1)."""
 
 from __future__ import annotations
 
@@ -16,8 +18,6 @@ from three_dgeo_tiles import crs
 from three_dgeo_tiles.prepare.gdalenv import remote_reads
 
 NODATA = -9999.0
-#: NZTM + NZVD2016; PROJ 9.9 reads it back as EPSG:11460 (STATUS, M1).
-COMPOUND_CRS = "EPSG:2193+7839"  # the nz region; see crs.region().processing_crs
 
 
 def aligned_bounds(

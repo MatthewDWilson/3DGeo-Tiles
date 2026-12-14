@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Playwright viewer fixtures (plan §5.9).
 
 One headless Chromium page is shared per module: creating a WebGL context under

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Style profiles (plan §5.10): data-only JSON, validated, with deterministic choices.
 
 - :func:`load_style` validates against ``styles/schema.json`` (JSON Schema 2020-12) and

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Style calibration (ADR 0027): colour maths, palette fitting, sampling, profile."""
 
 from __future__ import annotations

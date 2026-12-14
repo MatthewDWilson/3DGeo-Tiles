@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
 # Install the pinned roofer release binary (plan §6.6, ADR 0016) into tools/.
 #
 #   scripts/install_roofer.sh            # or: pixi run install-roofer

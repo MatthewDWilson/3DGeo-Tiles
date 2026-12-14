@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Build context over the kaiapoi_small fixture: a lock whose assets are local files."""
 
 from __future__ import annotations

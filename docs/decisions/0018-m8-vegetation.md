@@ -42,3 +42,5 @@
 - **Viewer test time:** at 98 L3 vegetation tiles, the full-product viewer suite takes about 16 min (it was 9.5 min). This is acceptable for the milestone exit; CI runs the viewer suite on the skeleton product.
 - **Tree positions follow the 2020–2025 LiDAR,** not the 2025 ortho, so trees felled or planted since then show up as mismatches against the ortho.
 - **No ground truth exists in the POC** (§6.8 step 6). Detection is checked on synthetic data (recall ≥ 0.9, at most 10% extra tops) and by screenshot review.
+
+> **Note (2026-12-14):** item 8 was superseded by the M9 style profile (ADR 0019). The archetype weights, crown palettes (also `crown_palette_by_archetype`) and trunk and canopy colours are now in the style's `tree` section (`styles/*.json`), not in `config/pipeline.yml`. Item 7 also no longer lists every kind: a fourth archetype, `mangrove`, overrides the drawn kind inside mangrove land polygons (ADR 0047). See the code (`vegetation/archetypes.py:KINDS`, `vegetation/stage.py`).

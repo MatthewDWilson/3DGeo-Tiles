@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 import sys, json, struct, math
 sys.path.insert(0, sys.argv[1])
 import numpy as np

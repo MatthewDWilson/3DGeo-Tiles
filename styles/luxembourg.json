@@ -1,6 +1,6 @@
 {
   "id": "luxembourg",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "scope": [
     "LU"
   ],
@@ -1240,7 +1240,7 @@
     "limits": [
       "Top-down colour is not a material: roofs and roads are colour distributions only.",
       "The orthophoto is not true-ortho: roof samples near eaves can include walls or ground.",
-      "One survey date and one AOI (Kaiapoi); not evidence for all of Canterbury.",
+      "One survey date and one AOI (luxembourg-central); not evidence for all of LU.",
       "Provisional until the human-led sampling protocol (design §10.3, plan M13)."
     ]
   }

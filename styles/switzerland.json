@@ -1,6 +1,6 @@
 {
   "id": "switzerland",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "scope": [
     "CH",
     "CH-ZH"
@@ -1208,7 +1208,7 @@
     "limits": [
       "Top-down colour is not a material: roofs and roads are colour distributions only.",
       "The orthophoto is not true-ortho: roof samples near eaves can include walls or ground.",
-      "One survey date and one AOI (Kaiapoi); not evidence for all of Canterbury.",
+      "One survey date and one AOI (zurich-central); not evidence for all of CH-ZH.",
       "Provisional until the human-led sampling protocol (design §10.3, plan M13)."
     ]
   }
