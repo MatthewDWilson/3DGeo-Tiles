@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Mid-level canopy, standard (ADR 0049, dev issue 52)
+- `vegetation.mid_canopy.enabled` (on by default, the human on dev issue 52): a coarse 3D canopy surface at L1–L2 that the L3 trees replace (REPLACE refinement). At Northland rural it adds 10% to the vegetation layer and 5% to the product. The surface takes the trees' own crown colours (crown-area-weighted, 3×3 grid cells), darkened by `shade` 0.8 for the crowns' self-shadowing. Coarse surfaces skip 2 m blocks inside building footprints. Vegetation algorithm 9.
+
 ### Standalone service API (M11, 2026-12-14, ADR 0050)
 - `three_dgeo_tiles.jobs.run_build`: one build request (inline AOI, registered profile and style, a fixed option list) to a published product.
 - FastAPI app (`3dgeo-tiles api`): submit, status, cancel, environments with ranged product files, sources, styles, health; bearer token, 127.0.0.1, 25 km² and 1 MB limits; one job at a time in a process pool, state on disk.

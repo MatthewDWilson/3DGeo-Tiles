@@ -27,7 +27,10 @@ import numpy.typing as npt
 import pdal
 import pyarrow as pa
 import pyarrow.parquet as pq
+import rasterio.features
 import shapely
+import shapely.geometry
+from affine import Affine
 from scipy import ndimage
 from shapely.geometry.base import BaseGeometry
 
@@ -62,6 +65,7 @@ from three_dgeo_tiles.tiles.bounds import Box
 from three_dgeo_tiles.tiles.grid import Cell
 from three_dgeo_tiles.tiles.tileset import (
     LAYERS,
+    LayerSpec,
     TileContent,
     content_uri,
     layer_tileset,
@@ -78,6 +82,7 @@ from three_dgeo_tiles.vegetation.chm import (
     smooth,
     tree_tops,
 )
+from three_dgeo_tiles.vegetation.midcanopy import Mosaic, cell_blocks, surface
 
 log = get_logger(__name__)
 FloatArray = npt.NDArray[np.float64]
@@ -243,7 +248,29 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
                 ),
             }
         )
+    mid = {}
+    block = float(job.get("mid_block_m") or 0.0)
+    if block:  # mid-level canopy surfaces (#52, ADR 0049)
+        f = round(block / res)
+        nr, nc = round((cy1 - cy0) / res), round((cx1 - cx0) / res)
+        bh, bw = nr // f, nc // f
+        bx = cx0 + (np.arange(bw) + 0.5) * block
+        by = cy1 - (np.arange(bh) + 0.5) * block
+        gx, gy = np.meshgrid(bx, by)
+        keep = shapely.contains_xy(aoi, gx, gy)
+        if blds is not None:
+            keep &= ~shapely.contains_xy(blds, gx, gy)
+        mid = cell_blocks(
+            sm.z,
+            (round(m / res), round(m / res), bh * f, bw * f),
+            res,
+            block,
+            float(job["mid_min_height_m"]),
+            keep,
+            dem(gx.ravel(), gy.ravel()).reshape(gx.shape),
+        )
     return {
+        "mid": mid,
         "points": len(pts),
         "tops": len(tops),
         "crowns_too_small": len(tops) - len(trees),
@@ -336,13 +363,57 @@ def mangrove_area(feats: StageResult) -> BaseGeometry | None:
     return area
 
 
+def _tree_colours(companion: list[dict[str, Any]]) -> tuple[Any, Any, Any] | None:
+    """Positions, crown colours (RGB) and crown areas of the trees in ``companion``."""
+    xy, rgb, w = [], [], []
+    for c in companion:
+        if c.get("feature_type") != "tree":
+            continue
+        colour = json.loads(c["style_choices"])["crown_colour"]
+        xy.append((c["geometry"].x, c["geometry"].y))
+        rgb.append(hex_rgba(colour)[:3])
+        w.append(float(c["crown_area_m2"]))
+    if not xy:
+        return None
+    return np.asarray(xy), np.asarray(rgb, dtype=np.float64), np.asarray(w)
+
+
+def tree_mean_colour(trees: tuple[Any, Any, Any], points: Any, res_m: float) -> tuple[Any, Any]:
+    """Crown-area-weighted mean tree colour around each of ``points``: the trees in
+    the point's ``res_m`` grid cell and its eight neighbours. Returns the colours
+    (uint8 RGB) and which points had any tree."""
+    from scipy.ndimage import convolve
+
+    xy, rgb, w = trees
+    pts = np.asarray(points, dtype=np.float64)
+    pk = np.floor(pts / res_m).astype(np.int64)
+    lo = pk.min(axis=0) - 1
+    shape = tuple((pk.max(axis=0) - lo + 2).tolist())
+    tk = np.floor(xy / res_m).astype(np.int64) - lo
+    ok = (tk >= 0).all(axis=1) & (tk[:, 0] < shape[0]) & (tk[:, 1] < shape[1])
+    acc = np.zeros((4, *shape))
+    for ch in range(3):
+        np.add.at(acc[ch], (tk[ok, 0], tk[ok, 1]), rgb[ok, ch] * w[ok])
+    np.add.at(acc[3], (tk[ok, 0], tk[ok, 1]), w[ok])
+    k = np.ones((3, 3))
+    acc = np.stack([convolve(a, k, mode="constant") for a in acc])
+    q = pk - lo
+    tot = acc[3][q[:, 0], q[:, 1]]
+    have = tot > 0
+    out = np.zeros((len(pts), 3))
+    for ch in range(3):
+        out[have, ch] = acc[ch][q[have, 0], q[have, 1]] / tot[have]
+    return np.clip(np.rint(out), 0, 255).astype(np.uint8), have
+
+
 class VegetationStage:
     name = "vegetation"
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
     # 2: style profile (§5.10); 3: foliage texture + UVs; 4: trunks off public streets
     # (ADR 0035); 5: crown palettes per archetype (issue #31); 6: no trees in buildings
     # (#39); 7: mangroves, canopy relief (#52)
-    algorithm_version = "7"
+    # 8: optional mid-level canopy surfaces (#52, ADR 0049)
+    algorithm_version = "9"  # 8: mid-level canopy (ADR 0049); 9: tree colours, off roofs
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "buildings")
     lock_roles: tuple[str, ...] = ()
     config_key = "vegetation"
@@ -395,6 +466,8 @@ class VegetationStage:
             if comp.exists()
             else shapely.Polygon()
         )
+        mid_cfg = dict(cfg.get("mid_canopy") or {})
+        mid_on = bool(mid_cfg.get("enabled"))
         cjobs: dict[str, dict[str, Any]] = {}
         for cell in grid.cells_intersecting(BATCH_LEVEL, aoi):
             cb = shapely.box(*grid.bounds(cell)).buffer(1.0)
@@ -417,6 +490,8 @@ class VegetationStage:
                 "max_move_m": float(off.get("max_move_m", 0.0)),
                 "buildings": "" if local_b.is_empty else shapely.to_wkb(local_b, hex=True),
                 "relief_res_m": float((cfg.get("canopy_relief") or {}).get("res_m", 0.0)),
+                "mid_block_m": float(mid_cfg["block_res_m"]) if mid_on else 0.0,
+                "mid_min_height_m": float(mid_cfg.get("min_height_m", 2.0)),
             }
         results = ws.parallel_steps(cjobs, vegetation_cell, ctx.workers)
 
@@ -564,6 +639,20 @@ class VegetationStage:
                 )
         if not by_l3:
             raise StageError("no vegetation inside the AOI")
+        mid_rows, mid_qa = (
+            self._mid_canopy(
+                ctx,
+                mid_cfg,
+                cjobs,
+                results,
+                lidar_src,
+                mangrove,
+                _tree_colours(companion),
+                footprints,
+            )
+            if mid_on
+            else ({}, {})
+        )
 
         anchor = anchor_for(ctx)
         transformer = vertical_transformer()
@@ -573,11 +662,13 @@ class VegetationStage:
         contents: dict[Cell, TileContent] = {}
         sizes: dict[str, int] = {}
         encoding = GltfEncoding.from_config(ctx.config.get("gltf"))
-        for cell in sorted(by_l3):
+        tiles = {**by_l3, **{c: [fm] for c, (fm, _) in mid_rows.items()}}
+        companion += [row for _, (_, row) in sorted(mid_rows.items())]
+        for cell in sorted(tiles):
             uri = content_uri(cell)
             box, size = surface_glb(
                 ws.path / uri,
-                by_l3[cell],
+                tiles[cell],
                 anchor,
                 transformer,
                 material,
@@ -587,7 +678,13 @@ class VegetationStage:
             )
             contents[cell] = TileContent(uri, box)
             sizes[uri] = size
-        doc = layer_tileset(LAYERS["vegetation"], contents, grid, anchor)
+        spec = LAYERS["vegetation"]
+        if mid_on:  # coarse canopy at L1-L2, replaced by the trees at L3 (ADR 0049)
+            levels = {int(k): float(v["geometric_error"]) for k, v in mid_cfg["levels"].items()}
+            spec = LayerSpec(
+                "vegetation", "REPLACE", float(mid_cfg["root_error"]), {**levels, leaf: 0.0}
+            )
+        doc = layer_tileset(spec, contents, grid, anchor)
         write_json(ws.path / "tileset.json", doc)
 
         for c in companion:
@@ -632,6 +729,7 @@ class VegetationStage:
                 ">=15": int((h >= 15).sum()),
             },
             "aoi_area_m2": round(float(aoi.area), 1),
+            "mid_canopy": mid_qa,
             "tiles": len(sizes),
             "glb_bytes_max": max(sizes.values()) if sizes else 0,
             "glb_bytes_total": sum(sizes.values()),
@@ -647,6 +745,136 @@ class VegetationStage:
             "qa": "vegetation_qa.json",
             **summary,
         }
+
+    @staticmethod
+    def _mid_canopy(
+        ctx: BuildContext,
+        mid_cfg: Mapping[str, Any],
+        cjobs: Mapping[str, Mapping[str, Any]],
+        results: Mapping[str, Mapping[str, Any]],
+        lidar_src: str,
+        mangrove: BaseGeometry | None,
+        trees: tuple[Any, Any, Any] | None = None,
+        footprints: BaseGeometry | None = None,
+    ) -> tuple[dict[Cell, tuple[FeatureMesh, dict[str, Any]]], dict[str, Any]]:
+        """Canopy height fields per L1/L2 cell (#52, ADR 0049): one feature per tile,
+        ``canopy:<lidar>:<tile id>:0``."""
+        grid, aoi = ctx.grid, ctx.aoi.nztm
+        style = style_of(ctx)
+        tree_style = style.section("tree")
+        block = float(mid_cfg["block_res_m"])
+        min_h = float(mid_cfg.get("min_height_m", 2.0))
+        blocks, ext = {}, []
+        for step, job in cjobs.items():
+            x0, y0, x1, y1 = job["cell"]
+            ext.append((x0, y0, x1, y1))
+            if results[step].get("mid"):
+                blocks[(x0, y1)] = results[step]["mid"]
+        e = np.asarray(ext)
+        mosaic = Mosaic.build(
+            blocks, (e[:, 0].min(), e[:, 1].min(), e[:, 2].max(), e[:, 3].max()), block
+        ).without(footprints)
+        ft = tree_style.get("foliage_texture")
+        repeat_m = float(ft["repeat_m"]) if ft else None
+        palettes = {
+            "bush": tree_style["crown_palette"],
+            "mangrove": (tree_style.get("crown_palette_by_archetype") or {}).get(
+                "mangrove", tree_style["crown_palette"]
+            ),
+        }
+        cum = {
+            k: (
+                np.cumsum([float(c["weight"]) for c in v]) / sum(float(c["weight"]) for c in v),
+                np.asarray([hex_rgba(c["colour"]) for c in v], dtype=np.uint8),
+            )
+            for k, v in palettes.items()
+        }
+        seed = style.seed("canopy-surface") & 0xFFFFFFFF
+        shade = float(mid_cfg.get("shade", 1.0))
+        out: dict[Cell, tuple[FeatureMesh, dict[str, Any]]] = {}
+        qa: dict[str, Any] = {"levels": {}}
+        for key, lv in sorted(mid_cfg["levels"].items(), key=lambda kv: int(kv[0])):
+            level = int(key)
+            m = mosaic.level(round(float(lv["res_m"]) / block))
+            n_tiles = n_tris = 0
+            area = 0.0
+            for cell in grid.cells_intersecting(level, aoi):
+                bounds = grid.bounds(cell)
+                sm = surface(m, bounds, min_h)
+                if sm is None:
+                    continue
+                # A colour per node, the same in every tile that shares it.
+                r = sm.node[:, 0].astype(np.uint64)
+                c = sm.node[:, 1].astype(np.uint64)
+                hsh = (r * np.uint64(73856093)) ^ (c * np.uint64(19349663)) ^ np.uint64(seed)
+                hsh = (hsh * np.uint64(2654435761)) & np.uint64(0xFFFFFFFF)
+                u = hsh.astype(np.float64) / 2.0**32
+                rgba = np.empty((len(u), 4), dtype=np.uint8)
+                mg = (
+                    shapely.contains_xy(mangrove, sm.xyz[:, 0], sm.xyz[:, 1])
+                    if mangrove is not None
+                    else np.zeros(len(u), dtype=bool)
+                )
+                for name, sel in (("bush", ~mg), ("mangrove", mg)):
+                    cw, cols = cum[name]
+                    rgba[sel] = cols[np.minimum(np.searchsorted(cw, u[sel]), len(cols) - 1)]
+                # The trees' own crown colours where there are trees (the palette is
+                # the fallback), darkened for the crowns' self-shadowing (#52).
+                if trees is not None:
+                    mean, have = tree_mean_colour(trees, sm.xyz[:, :2], float(lv["res_m"]))
+                    rgba[have, :3] = mean[have]
+                rgba[:, :3] = np.clip(rgba[:, :3] * shade, 0, 255).astype(np.uint8)
+                tid = grid.tile_id(cell)
+                row = {
+                    "feature_id": f"canopy:{lidar_src}:{tid}:0",
+                    "feature_type": "canopy",
+                    "class": "canopy_surface",
+                    "source_provider": lidar_src,
+                    "source_record_id": "",
+                    "height_m": round(sm.mean_height, 3),
+                    "height_confidence": CONFIDENCE,
+                    "height_source": "lidar_percentile",
+                    "lod": "n/a",
+                    "reconstruction_method": (
+                        f"smoothed CHM on a {lv['res_m']} m grid over the DEM (L{level})"
+                    ),
+                    "synthetic_appearance": 1,
+                    "style_profile": style.ref,
+                }
+                transform = Affine(m.res, 0, bounds[0], 0, -m.res, bounds[3])
+                polys = [
+                    shapely.geometry.shape(g)
+                    for g, v in rasterio.features.shapes(
+                        sm.mask.astype(np.uint8), mask=sm.mask, transform=transform
+                    )
+                    if v
+                ]
+                geom = shapely.union_all(polys)
+                uv = sm.xyz[:, :2] / repeat_m if repeat_m else None
+                fm = FeatureMesh(row, sm.xyz, sm.tris, rgba[0].tolist(), vertex_rgba=rgba, uv=uv)
+                ground = float(np.nanmean(m.ground)) if np.isfinite(m.ground).any() else 0.0
+                out[cell] = (
+                    fm,
+                    {
+                        **row,
+                        "geometry": geom,
+                        "tile_ids": [tid],
+                        "ground_elev_m": round(ground, 3),
+                        "base_elev_m": round(float(sm.xyz[:, 2].min()), 3),
+                        "top_elev_m": round(float(sm.xyz[:, 2].max()), 3),
+                        "area_m2": round(sm.canopy_area, 3),
+                    },
+                )
+                n_tiles += 1
+                n_tris += len(sm.tris)
+                area += sm.canopy_area
+            qa["levels"][f"L{level}"] = {
+                "res_m": float(lv["res_m"]),
+                "tiles": n_tiles,
+                "triangles": n_tris,
+                "canopy_area_m2": round(area, 1),
+            }
+        return out, qa
 
     @staticmethod
     def _write_companion(path: Path, rows: list[dict[str, Any]]) -> None:

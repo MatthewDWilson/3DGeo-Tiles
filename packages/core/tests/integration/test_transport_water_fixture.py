@@ -167,15 +167,24 @@ def test_vegetation_qa_and_ids(built: dict[str, Any]) -> None:
 
 
 def test_no_vegetation_inside_buildings(built: dict[str, Any]) -> None:
-    """#39: never a tree or a canopy patch inside a building polygon of the product."""
+    """#39: never a tree or a canopy patch inside a building polygon of the product;
+    the coarse canopy surfaces stay off buildings except along their edges."""
     comp = built["companion"]
     blds = shapely.union_all(comp[comp["feature_type"] == "building"].geometry.values)
     trees = comp[comp["feature_type"] == "tree"]
     assert not shapely.contains_xy(blds, trees.geometry.x, trees.geometry.y).any()
     canopy = comp[comp["feature_type"] == "canopy"]
-    if len(canopy):
-        overlap = shapely.area(shapely.intersection(canopy.geometry.values, blds)).sum()
-        assert overlap < 1e-3 * max(float(canopy.geometry.area.sum()), 1.0)
+    patches = canopy[canopy["class"] != "canopy_surface"]
+    if len(patches):
+        overlap = shapely.area(shapely.intersection(patches.geometry.values, blds)).sum()
+        assert overlap < 1e-3 * max(float(patches.geometry.area.sum()), 1.0)
+    # The coarse L1/L2 surfaces (ADR 0049) skip blocks inside footprints, but a 4-8 m
+    # cell can still touch a building's edge: at most 2% of the building area.
+    surf = canopy[canopy["class"] == "canopy_surface"]
+    if len(surf):
+        for g in surf.geometry.values:
+            hit = float(shapely.area(shapely.intersection(g, blds)))
+            assert hit <= 0.02 * float(blds.area), (hit, float(blds.area))
     assert built["vqa"]["in_building_dropped"] >= 0
 
 
@@ -285,3 +294,39 @@ def test_failed_publish_keeps_previous_pointer(
     assert exc.value.product is not None
     failed = json.loads((exc.value.product / "qa" / "qa-report.json").read_text())
     assert failed["status"] == "fail" and failed["blockers"]
+
+
+def test_mid_canopy_standard_and_off(built: dict[str, Any]) -> None:
+    """#52, ADR 0049: by default the vegetation layer refines REPLACE from coarse
+    canopy surfaces at L1 and L2 to the trees at L3, and every surface is a
+    ``canopy_surface`` feature in its tile and the companion layer. With
+    ``vegetation.mid_canopy.enabled: false`` the layer is L3-only ADD again, and only
+    vegetation and tiles rebuild."""
+    import dataclasses
+
+    ctx = built["ctx"]
+    assert ctx.config["vegetation"]["mid_canopy"]["enabled"] is True
+    product = built["product"]
+    ts = json.loads((product / "layers/vegetation/tileset.json").read_text())
+    assert ts["root"]["refine"] == "REPLACE"
+    levels = built["vqa"]["mid_canopy"]["levels"]
+    assert levels["L1"]["tiles"] >= 1 and levels["L2"]["tiles"] >= 1
+    assert levels["L2"]["triangles"] > levels["L1"]["triangles"] > 0
+
+    def walk(node: dict[str, Any], depth: int, parent: float) -> None:
+        assert node["geometricError"] <= parent
+        for c in node.get("children", []):
+            walk(c, depth + 1, node["geometricError"])
+
+    walk(ts["root"], 0, ts["root"]["geometricError"])
+    comp = gpd.read_parquet(product / "metadata" / "features.parquet")
+    surf = comp[comp["class"] == "canopy_surface"]
+    assert len(surf) == levels["L1"]["tiles"] + levels["L2"]["tiles"]
+
+    veg = dict(ctx.config["vegetation"])
+    veg["mid_canopy"] = {**veg["mid_canopy"], "enabled": False}
+    ctx2 = dataclasses.replace(ctx, config={**ctx.config, "vegetation": veg})
+    res = default_pipeline().run(ctx2)
+    assert {n for n, r in res.items() if not r.skipped} == {"vegetation", "tiles"}
+    off = json.loads((res["tiles"].dir / "layers/vegetation/tileset.json").read_text())
+    assert off["root"]["refine"] == "ADD"

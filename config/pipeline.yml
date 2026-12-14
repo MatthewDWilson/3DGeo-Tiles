@@ -132,6 +132,17 @@ vegetation:         # plan §6.8; archetypes, colours and seeds come from the st
   trunk_sink_m: 0.3       # trunk base below the rendered terrain
   off_street: {max_move_m: 6.0}  # trunks on public streets move beside them (ADR 0035)
   canopy_relief: {res_m: 3.0}    # patch tops follow ground + smoothed CHM on this grid (#52); {} = flat
+  # Mid-level canopy surfaces (#52, ADR 0049): a coarse 3D canopy at L1 and L2 that the
+  # trees replace at L3 (the layer refines REPLACE). Errors keep the trees' load distance.
+  mid_canopy:
+    enabled: true         # standard (the human, #52); false keeps the L3-only layer
+    block_res_m: 2.0      # per-cell CHM blocks, averaged per level below
+    min_height_m: 2.0
+    shade: 0.8            # crown self-shadowing the flat surface lacks (#52)
+    root_error: 400
+    levels:
+      1: {res_m: 8.0, geometric_error: 100}
+      2: {res_m: 4.0, geometric_error: 40}
 
 # Not fingerprinted: how a run executes, never what it produces.
 runtime:
