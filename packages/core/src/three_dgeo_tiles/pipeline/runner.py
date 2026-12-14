@@ -310,6 +310,9 @@ def fingerprint_inputs(
             if getattr(stage, "consumes_style", False)
             else None
         ),
+        # ADR 0051: a stage that writes the software version into its output (the
+        # tiles stage's manifest ``generator``) re-runs when the version changes.
+        **({"generator": __version__} if getattr(stage, "records_version", False) else {}),
         # ADR 0026: how GLBs are encoded, only for stages that write them.
         # Effective: meshopt off when the library cannot be used (#24). Each GLB
         # embeds the metadata schema version, so a new one rebuilds them (ADR 0046).

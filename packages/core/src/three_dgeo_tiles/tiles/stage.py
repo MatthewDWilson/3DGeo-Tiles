@@ -140,9 +140,12 @@ class TilesStage:
     # 4: the barriers layer, optional (ADR 0038); 5: neutral manifest anchor names (ADR 0041)
     algorithm_version = "8"  # 8: sources of empty layers credited (#52)
     upstream: tuple[str, ...] = tuple(LAYER_SOURCES)
-    lock_roles: tuple[str, ...] = ()
+    # ADR 0051: the product's lock copy and attribution come from these entries, so a
+    # change to their titles, licences or credits re-runs this stage.
+    lock_roles: tuple[str, ...] = tuple(sorted(credited_roles()))
     config_key = "tiles"
     consumes_style = True  # copies the resolved profile into the product (§5.6)
+    records_version = True  # the manifest's ``generator`` (ADR 0051)
 
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
