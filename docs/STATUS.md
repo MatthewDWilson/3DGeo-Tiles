@@ -113,6 +113,10 @@
 - **Viewpoints:** 8 candidates (2 each residential, commercial, river, park) plus an overview, from Overture `2026-11-18.0` `places`/`base`. See `docs/evidence/m2/viewpoints.md`. **Confirmed at R2** (dev issue 6).
 - **Viewer access:** `serve` was checked inside WSL (200s, MIME, CORS, 206 ranges). **The Windows-side routes could not be verified from this session:** WSL interop fails (`UtilAcceptVsock: accept4 failed 110`, probably because WSL was started by the S4U keep-alive task), and the agent has no Windows SSH credentials. Windows sshd is reachable from WSL on :22. The human is asked to confirm both routes at R2; `viewer/README.md` documents a fallback (`--host 0.0.0.0` plus the WSL IP). **R2 outcome:** the human confirmed `http://localhost:8080` works in a browser on the build machine; the SSH tunnel from another computer did not work, which the human accepted (not pursued).
 
+## Northland rural test site renamed (2026-12-15)
+- The rural NZ test site is now called "Northland rural" everywhere: AOI `aois/northland-rural.geojson`, profile `nz-northland-rural`, AOI ID `northland-rural`, ADR 0047, the evidence folder and the viewpoints. The coordinates are unchanged.
+- Rebuilt under the new name: product `31b71bae1ecc43ce`, 813 MB, QA pass, validator 0 errors. The old build and work folders are deleted.
+
 ## Release 0.1.0 preparation (2026-12-14/15, dev PR 65)
 - **Decisions (the human, dev issue 62):**
   - The Kaiapoi fixture goes in the public repository; other sites' products go to Zenodo later.

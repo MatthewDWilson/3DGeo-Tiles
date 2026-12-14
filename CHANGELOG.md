@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.1.1] — 2026-12-15
+
+- The rural NZ test site is renamed "Northland rural": AOI `aois/northland-rural.geojson`, profile `nz-northland-rural`, AOI ID `northland-rural`. The coordinates and the products of the other sites are unchanged.
+
 ## [0.1.0] — 2026-12-14
 
 The first public release.
