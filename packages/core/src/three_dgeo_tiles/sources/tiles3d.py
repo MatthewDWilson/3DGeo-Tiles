@@ -10,6 +10,8 @@ AOI under the leaves' regions.
 
 acquire downloads the leaves into the raw cache; the publisher gives no checksums,
 so the lock records the sha256 of the first download (``checksum_source: download``).
+The cache folder is named after ``asset.tilesetVersion``, or, for a tileset without
+one (swissBUILDINGS3D), after a short hash of the tileset URL (:func:`cache_folder`).
 
 Heights: ``params.height_reference: orthometric`` records that the content's heights
 are in the descriptor's ``vertical_crs`` although 3D Tiles expects ellipsoidal ones
@@ -18,6 +20,7 @@ are in the descriptor's ``vertical_crs`` although 3D Tiles expects ellipsoidal o
 
 from __future__ import annotations
 
+import hashlib
 import math
 from typing import Any
 from urllib.parse import urljoin
@@ -95,6 +98,19 @@ def leaf_contents(
     return out
 
 
+def cache_folder(version: dict[str, Any]) -> str:
+    """The raw-cache folder name for a locked tileset version.
+
+    ``tilesetVersion`` when the publisher declares one; otherwise ``url-`` and the first
+    12 hex digits of the tileset URL's sha256, never the string ``None``.
+    """
+    tv = version.get("tileset_version")
+    if tv not in (None, ""):
+        return str(tv)
+    url = str(version["tileset_url"])
+    return "url-" + hashlib.sha256(url.encode("utf-8")).hexdigest()[:12]
+
+
 class Tiles3d:
     def resolve(self, desc: SourceDescriptor, ctx: Context) -> LockEntry:
         p = desc.params
@@ -141,7 +157,7 @@ class Tiles3d:
         )
 
     def acquire(self, entry: LockEntry, desc: SourceDescriptor, ctx: Context) -> LockEntry:
-        folder = ctx.source_dir(desc.id, str(entry.version.get("tileset_version")))
+        folder = ctx.source_dir(desc.id, cache_folder(entry.version))
         out = []
         for a in entry.assets:
             assert a.url is not None

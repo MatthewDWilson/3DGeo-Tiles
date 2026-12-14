@@ -18,7 +18,7 @@ from three_dgeo_tiles import crs
 from three_dgeo_tiles.buildings.official import covered_share, decode_tile, load_entry
 from three_dgeo_tiles.prepare.lidar import lidar_inputs
 from three_dgeo_tiles.sources.base import CoverageError
-from three_dgeo_tiles.sources.tiles3d import leaf_contents
+from three_dgeo_tiles.sources.tiles3d import cache_folder, leaf_contents
 from three_dgeo_tiles.sources.udata import (
     ChecksumMismatchError,
     _one,
@@ -147,6 +147,15 @@ def _b3dm(points_h: np.ndarray, batch: np.ndarray, props: dict[str, Any]) -> byt
 
 
 @pytest.mark.usefixtures("lu")
+def test_tiles3d_cache_folder_never_none() -> None:
+    url = "https://example.org/3d/tileset.json"
+    assert cache_folder({"tileset_url": url, "tileset_version": "2024-05"}) == "2024-05"
+    unversioned = cache_folder({"tileset_url": url, "tileset_version": None})
+    assert unversioned == cache_folder({"tileset_url": url})
+    assert unversioned.startswith("url-") and len(unversioned) == 16
+    assert unversioned != cache_folder({"tileset_url": url + "?v=2", "tileset_version": None})
+
+
 def test_b3dm_buildings_keep_orthometric_heights() -> None:
     to_geo = crs.to_projected("EPSG:4326")
     # Two triangles of one building and one of another, in LUREF metres with NG95 H.
