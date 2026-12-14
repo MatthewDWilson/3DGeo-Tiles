@@ -348,8 +348,8 @@ def _height_by_search(
 
 @dataclass(frozen=True)
 class FeatureMesh:
-    """One feature's piece in one tile: NZTM ``xyz`` and CCW ``tris``, with a colour
-    (or, if ``vertex_rgba`` is given, one colour per vertex)."""
+    """One feature's piece in one tile: ``xyz`` as (x, y, H) in the processing CRS and
+    CCW ``tris``, with a colour (or, if ``vertex_rgba`` is given, one per vertex)."""
 
     row: Mapping[str, Any]
     xyz: FloatArray

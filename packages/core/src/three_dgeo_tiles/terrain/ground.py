@@ -283,7 +283,7 @@ def synthesise(
     mats = spec["materials"]
     colour, trust, green, fine = ev[..., :3], ev[..., 3], ev[..., 4], ev[..., 5:]
     # Pixel centres in world coordinates (row 0 north); float64, so the noise lattice
-    # is exact at NZTM magnitudes and identical across tiles and levels.
+    # is exact at projected-CRS magnitudes and identical across tiles and levels.
     xs = x0 + (np.arange(px, dtype=np.float64) + 0.5) * pixel_m
     ys = y1 - (np.arange(px, dtype=np.float64) + 0.5) * pixel_m
     thr, soft = float(spec["green_threshold"]), float(spec["green_soft"])

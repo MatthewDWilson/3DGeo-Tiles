@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Terrain cell meshing (plan §6.4 steps 1-5), in NZTM metres and NZVD2016 heights.
+"""Terrain cell meshing (plan §6.4 steps 1-5), in
+processing-CRS metres and heights (NZTM and NZVD2016 in NZ).
 
 Node grid: a cell ``[x0, x1) x [y0, y1)`` gets ``n x n`` nodes (n = 257) with spacing
 ``s / (n - 1)``. Row 0 is the **north** edge (y1) and column 0 the west edge (x0), so
@@ -49,7 +50,7 @@ class NodeGrid:
 
 @dataclass
 class Mesh:
-    """Triangle mesh: ``xyz`` (m, 3) in NZTM + NZVD2016, ``tris`` (k, 3)."""
+    """Triangle mesh: ``xyz`` (m, 3) in the processing CRS (x, y, H), ``tris`` (k, 3)."""
 
     xyz: FloatArray
     tris: IndexArray
@@ -273,7 +274,7 @@ def add_skirts(
 
 
 def texcoords(xy: FloatArray, cell: tuple[float, float, float, float]) -> FloatArray:
-    """glTF UVs from NZTM x/y relative to the cell (origin top-left, v down)."""
+    """glTF UVs from processing-CRS x/y relative to the cell (origin top-left, v down)."""
     x0, y0, x1, y1 = cell
     u = (xy[:, 0] - x0) / (x1 - x0)
     v = (y1 - xy[:, 1]) / (y1 - y0)

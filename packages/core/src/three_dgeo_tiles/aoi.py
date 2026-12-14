@@ -28,10 +28,12 @@ class Aoi:
     path: Path
     sha256: str
     crs84: shapely.Polygon
+    #: The polygon in the active region's processing CRS (NZTM in NZ, LV95 in
+    #: Switzerland, LUREF in Luxembourg; ADR 0039). The name predates region profiles.
     nztm: shapely.Polygon
 
     def halo(self, metres: float = DEFAULT_HALO_M) -> BaseGeometry:
-        """The NZTM polygon buffered by ``metres`` (mitred corners)."""
+        """The processing-CRS polygon buffered by ``metres`` (mitred corners)."""
         return self.nztm.buffer(metres, join_style="mitre")
 
     def halo_crs84(self, metres: float = DEFAULT_HALO_M) -> BaseGeometry:

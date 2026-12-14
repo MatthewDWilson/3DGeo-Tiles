@@ -24,7 +24,7 @@ SINK_M = 0.15
 
 @dataclass(frozen=True)
 class WallMesh:
-    xyz: FloatArray  # (n, 3) NZTM + NZVD2016
+    xyz: FloatArray  # (n, 3) processing CRS (x, y, H)
     tris: npt.NDArray[np.int64]  # (m, 3), counter-clockwise seen from outside
     normals: FloatArray  # (n, 3), per face
     uv: FloatArray  # (n, 2), metres
