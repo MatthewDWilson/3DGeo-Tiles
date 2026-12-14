@@ -22,6 +22,7 @@
 | M12 EDDIE v5 plugin | Not started | R5 |
 
 ## Blocked
+- **Asked 2026-12-15 (issue 5):** unused roughness values in the style profiles (per-class road, unpaved, bridge structure, rail track and sleeper): honour them (A, recommended, MINOR), remove them (B) or keep them documented as reserved (C). Other work continues.
 - **Resolved:** output contract (dev PR 54): schema 1.2.0 adds `official` and `procedural` (option A, ADR 0046, dev PR 59); Luxembourg republished.
 - **Decisions asked, work continues meanwhile:** dev PR 28 (is the stadium facade the right direction), dev PR 43 (keep bus and truck bays unsplit?). Answered: dev PR 48 (swissBUILDINGS3D is the Zurich default; dev PR 57), dev issue 52 (viewpoints confirmed; bush relief, mangroves and water done; dev PR 56), dev PR 54 (schema 1.2.0, merged in dev PR 59).
 
@@ -112,6 +113,12 @@
   - Candidate views show at most one or two boxes, because the synthetic lattice does not follow real places.
 - **Viewpoints:** 8 candidates (2 each residential, commercial, river, park) plus an overview, from Overture `2026-11-18.0` `places`/`base`. See `docs/evidence/m2/viewpoints.md`. **Confirmed at R2** (dev issue 6).
 - **Viewer access:** `serve` was checked inside WSL (200s, MIME, CORS, 206 ranges). **The Windows-side routes could not be verified from this session:** WSL interop fails (`UtilAcceptVsock: accept4 failed 110`, probably because WSL was started by the S4U keep-alive task), and the agent has no Windows SSH credentials. Windows sshd is reachable from WSL on :22. The human is asked to confirm both routes at R2; `viewer/README.md` documents a fallback (`--host 0.0.0.0` plus the WSL IP). **R2 outcome:** the human confirmed `http://localhost:8080` works in a browser on the build machine; the SSH tunnel from another computer did not work, which the human accepted (not pursued).
+
+## Methods-review fixes (2026-12-15, one PR each)
+- **0.1.4 (PR 6):** `tiles3d` caches tilesets without `tilesetVersion` under `url-<sha12>`, not `None/`.
+- **0.1.5 (PR 7, ADR 0051):** the tiles stage fingerprints its credited lock roles and the version, so products record the release that built them. Product IDs change; layer content does not.
+- **0.1.6 (PR 8):** stale NZTM docstrings.
+- **Open:** unused style roughness values (issue 5, asked). Next: rebuild the sites so their products record the release version.
 
 ## Backlog: coastal bathymetry site (issue 1, 2026-12-15)
 - Added to plan M13 at the human's request: a coastal site using LINZ coastal bathymetric LiDAR, to test depth attributes for rendering.
