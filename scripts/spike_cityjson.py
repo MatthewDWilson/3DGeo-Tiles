@@ -42,6 +42,8 @@ log = get_logger("spike_cityjson")
 
 SCALE = 0.001
 EXTENSION = json.loads((Path(__file__).parent / "cityjson" / "3dgeo-tiles.ext.json").read_text())
+SNAP_FLOOR = True  # --no-snap: roofer's floor as written (to test what the snap changes)
+TERRAIN_PER_TILE = True  # --terrain-single-tin turns it off
 SNAP_TOL_M = 0.01  # roofer floor ring: vertices within 1 cm of the lowest (snap_ground)
 ATTRS = [
     "height_m", "height_source", "height_confidence", "lod", "reconstruction_method",
@@ -91,7 +93,7 @@ def _clean(v: Any) -> Any:
 
 def _attributes(row: Any) -> dict[str, Any]:
     out = {k: _clean(row[k]) for k in ATTRS if k in row and row[k] is not None}
-    out = {k: v for k, v in out.items() if v not in (None, "")}
+    out = {"feature_id": row["feature_id"]} | {k: v for k, v in out.items() if v not in (None, "")}
     if row.get("licence_refs"):
         out["licence_refs"] = json.loads(row["licence_refs"])
     out["procedural"] = row.get("height_source") == "procedural"
@@ -131,7 +133,8 @@ def _roofer_solid(
     zmin = verts[used, 2].min()
     v = verts.copy()
     floor = np.isclose(v[:, 2], zmin, atol=SNAP_TOL_M)
-    v[floor, 2] = base
+    if SNAP_FLOOR:
+        v[floor, 2] = base
     shells = []
     for shell in g["boundaries"]:
         surfaces = []
@@ -253,25 +256,43 @@ def water(product: Path, work: Path, vx: Vertices, objs: dict[str, Any]) -> dict
 
 # --------------------------------------------------------------------------- terrain
 def terrain(product: Path, work: Path, vx: Vertices, objs: dict[str, Any]) -> dict[str, Any]:
+    """One TINRelief, or with ``TERRAIN_PER_TILE`` one per level-3 tile (``terrain:<tile id>``,
+    the tiles' terrain feature IDs): neighbouring tiles are meshed on their own and their
+    seam vertices do not match."""
     stage = _stage_dir(work, product, "terrain")
+    grid_id = json.loads((product / "manifest.json").read_text())["grid"]["id"]
     level = max(int(p.name) for p in (stage / "_mesh").iterdir() if p.name.isdigit())
     tris: list[list[list[int]]] = []
+    n = 0
     for f in sorted((stage / "_mesh" / str(level)).glob("*.npz")):
         d = np.load(f)
         x0, y1, step = (float(v) for v in d["origin"])
         cr = d["cr"].astype(np.float64)
         xyz = np.column_stack([x0 + cr[:, 0] * step, y1 - cr[:, 1] * step, d["z"]])
         ids = [vx.add(*p) for p in xyz]
+        cell_tris = []
         for a, b, c in d["tris"]:
             t = [ids[a], ids[b], ids[c]]
             if len(set(t)) == 3:
-                tris.append([t])
-    objs["terrain:tin"] = {
+                cell_tris.append([t])
+        n += len(cell_tris)
+        if TERRAIN_PER_TILE:
+            ix, iy = f.stem.split("_")
+            fid = f"terrain:{grid_id}/{level}/{ix}/{iy}"
+            objs[fid] = _tin(fid, level, cell_tris)
+        else:
+            tris.extend(cell_tris)
+    if not TERRAIN_PER_TILE:
+        objs["terrain:tin"] = _tin("terrain:tin", level, tris)
+    return {"terrain_triangles": n, "terrain_level": level}
+
+
+def _tin(fid: str, level: int, tris: list[list[list[int]]]) -> dict[str, Any]:
+    return {
         "type": "TINRelief",
-        "attributes": {"feature_id": "terrain:tin", "lod_level": level},
+        "attributes": {"feature_id": fid, "tile_level": level},
         "geometry": [{"type": "CompositeSurface", "lod": "1", "boundaries": tris}],
     }
-    return {"terrain_triangles": len(tris), "terrain_level": level}
 
 
 def _compact(objs: dict[str, Any], items: list[list[int]]) -> list[list[int]]:
@@ -289,6 +310,18 @@ def _compact(objs: dict[str, Any], items: list[list[int]]) -> list[list[int]]:
     out = [[0, 0, 0]] * len(used)
     for old, new in used.items():
         out[new] = items[old]
+    return out
+
+
+def ncname(feature_id: str) -> str:
+    """Reversible NCName for ``gml:id``: every character but ASCII letters, digits, ``.``
+    and ``-`` (and ``_`` itself) becomes ``_xHHHH_`` (the XML name-escaping convention).
+    ``bldg:overture:<uuid>`` -> ``bldg_x003A_overture_x003A_<uuid>``."""
+    out = "".join(
+        c if (c.isascii() and c.isalnum()) or c in ".-" else f"_x{ord(c):04X}_" for c in feature_id
+    )
+    if not out[0].isalpha():  # every feature ID starts with its type (bldg:, water:, ...)
+        raise ValueError(f"feature ID does not start with a letter: {feature_id}")
     return out
 
 
@@ -314,7 +347,15 @@ def main() -> int:
     ap.add_argument("product", type=Path)
     ap.add_argument("out", type=Path)
     ap.add_argument("--layers", default="buildings,water,terrain")
+    ap.add_argument("--no-snap", action="store_true", help="keep roofer's floor height")
+    ap.add_argument(
+        "--terrain-single-tin", action="store_true", help="one TINRelief, not one per tile"
+    )
+    ap.add_argument("--xml-ids", action="store_true", help="NCName-safe object keys (gml:id)")
     args = ap.parse_args()
+    global SNAP_FLOOR, TERRAIN_PER_TILE
+    SNAP_FLOOR = not args.no_snap
+    TERRAIN_PER_TILE = not args.terrain_single_tin
     manifest = json.loads((args.product / "manifest.json").read_text())
     aoi = manifest["aoi_id"]
     work = data_dir() / "work" / aoi
@@ -345,7 +386,7 @@ def main() -> int:
         "extensions": {"3DGeoTiles": {"url": EXTENSION["url"], "version": EXTENSION["version"]}},
         "+verticalReferenceSystem": f"https://www.opengis.net/def/crs/EPSG/0/{vcrs}",
         "+sources": attribution["sources"],
-        "CityObjects": dict(sorted(objs.items())),
+        "CityObjects": dict(sorted((ncname(k) if args.xml_ids else k, v) for k, v in objs.items())),
         "vertices": _compact(objs, vx.items),
     }
     args.out.mkdir(parents=True, exist_ok=True)
