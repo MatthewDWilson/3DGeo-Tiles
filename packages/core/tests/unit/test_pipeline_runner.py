@@ -154,7 +154,9 @@ def test_until_stops(tmp_path: Path) -> None:
 
 def _with_asset(ctx: BuildContext, **asset: Any) -> BuildContext:
     e = ctx.lock.entries[0]
-    e2 = e.model_copy(update={"assets": [LockedAsset(id="d", **asset)]})
+    # A downloading adapter: its asset paths are under the cache root (local_file paths
+    # are templates, see test_local_file_assets_resolve_their_path_template).
+    e2 = e.model_copy(update={"adapter": "stac_static", "assets": [LockedAsset(id="d", **asset)]})
     return dataclasses.replace(ctx, lock=ctx.lock.model_copy(update={"entries": [e2]}))
 
 
@@ -215,3 +217,39 @@ def test_version_recording_stages_fingerprint_the_version(
     after = {s.name: fingerprint(fingerprint_inputs(s, ctx, {})) for s in (plain, recording)}
     assert before["plain"] == after["plain"]
     assert before["recording"] != after["recording"]
+
+
+def test_local_file_assets_resolve_their_path_template(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A ``local_file`` asset's path is a template (``~``, ``${THREEDGEO_DATA_DIR}``),
+    not a path under the cache root: prepare, asset_file and the API's cache check
+    all expand it."""
+    import hashlib
+
+    from three_dgeo_tiles.jobs import _cached
+    from three_dgeo_tiles.prepare.gdalenv import data_sources
+    from three_dgeo_tiles.sources.local_file import asset_path
+
+    home = tmp_path / "home"
+    f = home / "ortho" / "mosaic.tif"
+    f.parent.mkdir(parents=True)
+    f.write_bytes(b"pixels")
+    monkeypatch.setenv("HOME", str(home))
+    sha = hashlib.sha256(b"pixels").hexdigest()
+    ctx = _ctx(tmp_path)
+    entry = ctx.lock.entries[0].model_copy(
+        update={
+            "adapter": "local_file",
+            "assets": [LockedAsset(id="mosaic.tif", path="~/ortho/mosaic.tif", sha256=sha)],
+        }
+    )
+    ctx = dataclasses.replace(ctx, lock=ctx.lock.model_copy(update={"entries": [entry]}))
+    assert asset_path(entry, entry.assets[0], ctx.cache_root) == f
+    assert ctx.asset_file(entry) == f
+    assert data_sources(entry, ctx.cache_root) == [str(f)]
+    assert _cached(ctx.lock, ctx.cache_root)
+    # A record-only asset (no path, read over HTTP) does not make the cache incomplete.
+    remote = LockedAsset(id="r", url="https://example.org/r.tif")
+    entry2 = entry.model_copy(update={"assets": [*entry.assets, remote]})
+    assert _cached(ctx.lock.model_copy(update={"entries": [entry2]}), ctx.cache_root)
