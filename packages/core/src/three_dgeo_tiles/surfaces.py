@@ -357,6 +357,8 @@ class FeatureMesh:
     rgba: tuple[int, int, int, int]
     vertex_rgba: npt.NDArray[np.uint8] | None = None
     uv: FloatArray | None = None  # TEXCOORD_0, for a textured material
+    #: This piece's material; None means the ``material`` given to :func:`surface_glb`.
+    material: MaterialSpec | None = None
 
 
 def _vertex_normals(p: FloatArray, tris: IndexArray) -> FloatArray:
@@ -393,45 +395,61 @@ def surface_glb(
     for it in items:
         by_fid.setdefault(str(it.row["feature_id"]), []).append(it)
     fids = sorted(by_fid)
-    pos, nrm, col, ids, idx, uvs = [], [], [], [], [], []
-    offset = 0
+    # One primitive per material (issue 5): ``material`` first, then the others by
+    # name. Every primitive indexes the same property table.
+    groups: dict[str, dict[str, Any]] = {}
     for i, fid in enumerate(fids):
         for it in by_fid[fid]:
+            mat = it.material or material
+            g = groups.setdefault(
+                mat.name,
+                {"material": mat, "pos": [], "nrm": [], "col": [], "ids": [], "idx": [],
+                 "uvs": [], "offset": 0},
+            )  # fmt: skip
+            if g["material"] != mat:
+                raise ValueError(f"{label}: two materials named {mat.name!r}")
             enu = nztm_to_enu(it.xyz, anchor, transformer)
-            pos.append(enu)
-            nrm.append(
+            g["pos"].append(enu)
+            g["nrm"].append(
                 np.tile([0.0, 0.0, 1.0], (len(enu), 1))
                 if level_normals
                 else _vertex_normals(enu, it.tris)
             )
-            col.append(
+            g["col"].append(
                 it.vertex_rgba.astype(np.uint8)
                 if it.vertex_rgba is not None
                 else np.tile(np.asarray(it.rgba, dtype=np.uint8), (len(enu), 1))
             )
-            ids.append(np.full(len(enu), i, dtype=np.int64))
+            g["ids"].append(np.full(len(enu), i, dtype=np.int64))
             if it.uv is not None:
-                uvs.append(np.asarray(it.uv, dtype=np.float64))
-            idx.append(it.tris + offset)
-            offset += len(enu)
-    enu_all = np.concatenate(pos)
-    if uvs and len(uvs) != len(pos):
-        raise ValueError(f"{label}: some pieces have texture coordinates and some do not")
-    spec = PrimitiveSpec(
-        positions=enu_to_gltf(enu_all),
-        normals=enu_to_gltf(np.concatenate(nrm)),
-        indices=np.concatenate(idx),
-        feature_ids=np.concatenate(ids),
-        colors=np.concatenate(col),
-        texcoords=np.concatenate(uvs) if uvs else None,
-        material=material,
-        label=label,
-    )
+                g["uvs"].append(np.asarray(it.uv, dtype=np.float64))
+            g["idx"].append(it.tris + g["offset"])
+            g["offset"] += len(enu)
+    order = sorted(groups, key=lambda n: (n != material.name, n))
+    specs = []
+    for name in order:
+        g = groups[name]
+        if g["uvs"] and len(g["uvs"]) != len(g["pos"]):
+            raise ValueError(f"{label}: some pieces have texture coordinates and some do not")
+        enu_g = np.concatenate(g["pos"])
+        specs.append(
+            PrimitiveSpec(
+                positions=enu_to_gltf(enu_g),
+                normals=enu_to_gltf(np.concatenate(g["nrm"])),
+                indices=np.concatenate(g["idx"]),
+                feature_ids=np.concatenate(g["ids"]),
+                colors=np.concatenate(g["col"]),
+                texcoords=np.concatenate(g["uvs"]) if g["uvs"] else None,
+                material=g["material"],
+                label=label,  # the layer's feature-ID label, as in buildings
+            )
+        )
+    enu_all = np.concatenate([p for n in order for p in groups[n]["pos"]])
     rows = [
         {k: by_fid[f][0].row[k] for k in property_keys if by_fid[f][0].row.get(k) is not None}
         for f in fids
     ]
-    size = write_glb(path, [spec], build_property_table(rows), encoding=encoding)
+    size = write_glb(path, specs, build_property_table(rows), encoding=encoding)
     return Box.from_points(enu_all), size
 
 

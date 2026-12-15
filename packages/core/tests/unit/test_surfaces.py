@@ -279,3 +279,68 @@ def test_robust_intersection_falls_back_on_topology_errors(monkeypatch) -> None:
     monkeypatch.setattr(surfaces.shapely, "intersection", flaky)
     got = surfaces.robust_intersection(a, b)
     assert got.equals(shp.box(1, 1, 2, 2)) and calls[-1] == {"grid_size": 1e-3}
+
+
+def test_transport_materials_follow_the_style_roughness() -> None:
+    """Issue 5 (option A): every roughness in the style is used; equal values share."""
+    from three_dgeo_tiles.transport.stage import roughness_for, transport_material
+
+    cfg = {
+        "roughness": 0.95,
+        "roughness_by_class": {"primary": 0.95, "footway": 0.8},
+        "unpaved_roughness": 0.9,
+    }
+    assert roughness_for({"class": "footway"}, cfg) == 0.8
+    assert roughness_for({"class": "track", "road_surface": "gravel"}, cfg) == 0.9
+    assert roughness_for({"class": "unknown"}, cfg) == 0.95
+    default = transport_material(None, cfg)
+    assert default.name == "transport" and default.roughness == 0.95
+    assert transport_material(0.95, cfg) == default
+    rail = transport_material(0.6, cfg)
+    assert rail.name == "transport-r60" and rail.roughness == 0.6
+    assert transport_material(0.6, cfg) == rail
+
+
+def test_surface_glb_writes_one_primitive_per_material(tmp_path: Path) -> None:
+    from pygltflib import GLTF2
+
+    from three_dgeo_tiles.crs import make_anchor, vertical_transformer
+    from three_dgeo_tiles.gltf.reader import read_glb
+    from three_dgeo_tiles.gltf.writer import MaterialSpec
+    from three_dgeo_tiles.surfaces import FeatureMesh, surface_glb
+
+    x0, y0 = 1571840.0, 5196544.0
+    tr = vertical_transformer()
+    anchor = make_anchor(x0, y0, tr)
+    tri = np.array([[0, 1, 2]])
+
+    def piece(fid: str, dx: float, material: MaterialSpec | None = None) -> FeatureMesh:
+        xyz = np.array([[x0 + dx, y0, 5.0], [x0 + dx + 4, y0, 5.0], [x0 + dx, y0 + 4, 5.0]])
+        row = {"feature_id": fid, "feature_type": "road"}
+        return FeatureMesh(row, xyz, tri, hex_rgba("#808080"), material=material)
+
+    base = MaterialSpec("transport", roughness=0.95)
+    rail = MaterialSpec("transport-r60", roughness=0.6)
+    one, two = tmp_path / "one.glb", tmp_path / "two.glb"
+    surface_glb(one, [piece("a", 0), piece("b", 10)], anchor, tr, base, "transport", ["feature_id"])
+    surface_glb(
+        two, [piece("b", 10, rail), piece("a", 0), piece("a", 20, rail)], anchor, tr, base,
+        "transport", ["feature_id"],
+    )  # fmt: skip
+    assert len(read_glb(one)) == 1
+    prims = read_glb(two)
+    assert len(prims) == 2
+    # The default material comes first; both primitives index the same sorted table (a, b).
+    assert prims[0].feature_ids is not None and prims[1].feature_ids is not None
+    assert sorted(set(prims[0].feature_ids)) == [0]
+    assert sorted(set(prims[1].feature_ids)) == [0, 1]
+    g = GLTF2.load_binary(str(two))
+    labels = [
+        p.extensions["EXT_mesh_features"]["featureIds"][0]["label"]
+        for m in g.meshes
+        for p in m.primitives
+    ]
+    assert labels == ["transport", "transport"]  # identifiers (validator pattern)
+    mats = g.materials
+    assert [m.name for m in mats] == ["transport", "transport-r60"]
+    assert [m.pbrMetallicRoughness.roughnessFactor for m in mats] == pytest.approx([0.95, 0.6])

@@ -1185,7 +1185,7 @@ Width and colour come from the style's `road` section (`styles/default.json`, ve
 
 - **Width:** the segment's `width_m` if it is set and positive, else `road.width_by_class[class]`, else `road.default_width_m` (4.0 m).
 - **Colour:** `road.unpaved.colour` (`#8a7b62`) when `road_surface` is one of `unpaved, gravel, dirt, ground, compacted, sand, grass`. Otherwise `road.surface_by_class[class].colour`, else `road.default.colour`.
-- **Material:** one `transport` material per tile, with roughness `road.default.roughness` (0.95). Colours are per-vertex.
+- **Materials:** one material, and one primitive, per distinct roughness ([ADR 0052](decisions/0052-transport-roughness.md)). A road surface takes `road.unpaved.roughness` if unpaved, else its class's `road.surface_by_class.<class>.roughness`, else `road.default.roughness`; bridge structures, rail tracks and sleepers take `road.bridge_structure`, `road.rail_track` and `road.rail_sleeper`, and markings the default. The default material is `transport`; others are `transport-r<hundredths>` (default style: `transport` 0.95, `transport-r90` for structures and sleepers, `transport-r60` for rails). Every primitive indexes the tile's one property table. Colours are per-vertex.
 
 | Class | Width (m) | Colour |
 |---|---|---|
@@ -1396,7 +1396,6 @@ Dash patterns are centred on each segment, so both ends look alike. A line short
 - **Markings:**
   - Not modelled: pedestrian crossings, arrows, parking bays, cycle lanes and stop lines.
   - Junction analysis uses only LineString centrelines of marked classes.
-- **Materials:** one roughness per layer (`road.default.roughness`). The per-class roughness values in the style, and the roughness of the structure and rail surfaces, are not used.
 - **Drape:** the lift passes raise whole triangles, so a road can sit locally more than 0.15 m above the terrain next to a steep rise. The clearance is guaranteed only at the probe points.
 
 ### Implementation
