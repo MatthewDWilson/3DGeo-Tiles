@@ -74,7 +74,33 @@ Screenshots (ninja, from the exported CityJSON). For viewing only, the LoD1.2 so
 | ![building attributes](../evidence/issue-12/ninja-building-attributes.png) | ![terrain tile](../evidence/issue-12/ninja-terrain-tile.png) |
 
 ### Results: scale
-Pending: Christchurch and Auckland runs in progress.
+The same trial on the two largest NZ products:
+
+| | Kaiapoi | Christchurch `3b94836da7a1a855` | Auckland `75ca34d073dd1a27` |
+|---|---|---|---|
+| Buildings (roofer LoD2.2 / LoD1.2 / LoD1) | 4,642 (4,403 / 1 / 238) | 22,209 (21,040 / 43 / 1,126) | 52,485 (48,897 / 656 / 2,932) |
+| Water bodies | 24 | 280 | 1,915 |
+| Terrain TINs (triangles) | 100 (0.44 M) | 340 (1.04 M) | 768 (8.13 M) |
+| CityJSON | 34 MB | 138 MB | 593 MB (115 MB gzip; terrain 323 MB) |
+| Tiles' buildings + terrain + water layers | 61 MB | 256 MB | 656 MB |
+| CityGML 3.0 XML | 341 MB | 1.25 GB | 5.50 GB |
+| cjval | valid | valid | valid |
+| val3dity invalid | 83 (1.7%) | 648 (2.8%) | 2,080 (3.8%) |
+| … roofer LoD2.2 buildings invalid | 83 of 4,403 (1.9%) | 641 of 21,040 (3.0%) | 2,064 of 48,897 (4.2%) |
+| … roofer LoD1.2 buildings invalid | 0 of 1 | 2 of 43 | 15 of 656 |
+| … water invalid | 0 | 5 (3 m channels) | 1 (3 m channel) |
+| … LoD1 extrusions, terrain invalid | 0 | 0 | 0 |
+| CityGML schema | valid | valid | valid |
+| 3DCityDB import | all objects | all objects | all objects; database 2.3 GB |
+| Time: export / cjval / val3dity | 11 / 2 / 7 s | 47 / 10 / 28 s | 159 / 42 / 151 s |
+| Time: XML / XML validation | 7 / 6 s | 17 / 18 s | 65 / 71 s |
+| Time: 3DCityDB import / export | 8 / 5 s | 26 / 10 s | 74 / 32 s |
+| Peak memory of any step | 0.8 GB | 2.6 GB | 10.9 GB |
+
+What scale shows:
+- **Size:** the CityJSON is about the size of the tiles' three layers. Auckland's XML (5.5 GB in one file) is too large for most tools to open, and the export held the whole model in memory (10.9 GB peak).
+- **Water:** narrow channels (water lines buffered to a few metres, ADR 0023) give 6 invalid polygons. Phase 1 must repair them (`make_valid`) before writing.
+- **Buildings:** roofer's invalid LoD2.2 share grows with the site, from 1.9% to 4.2%.
 
 ### Geometric validity (val3dity)
 On Kaiapoi, 83 of 4,404 roofer buildings (1.9%) are invalid. The errors come from roofer, not from the export:
@@ -119,7 +145,8 @@ On Kaiapoi, 83 of 4,404 roofer buildings (1.9%) are invalid. The errors come fro
    - As one TIN, Kaiapoi's terrain fails val3dity with 478 non-manifold vertices. Neighbouring tiles are meshed on their own and their seam vertices do not match (4,510 edges are used only once); in the tiles, skirts hide this.
    - As 100 TINs, all are valid, and val3dity takes 7 s instead of 113 s.
    - The per-tile TINs still do not form one watertight surface.
-9. **Size:** CityGML XML is 10× the CityJSON (3× gzipped).
+9. **Size:** CityGML XML is 9–10× the CityJSON (3× gzipped). Auckland is 593 MB of CityJSON and 5.5 GB of XML as single files.
+10. **Water channels:** water lines buffered into narrow channels can give invalid polygons (6 at Christchurch and Auckland).
 
 ## Decisions (recommendations; for the human to decide)
 1. **Main format: CityJSON 2.0, with CityGML 3.0 XML by conversion (recommended), rather than a native XML writer.**
@@ -159,10 +186,11 @@ On Kaiapoi, 83 of 4,404 roofer buildings (1.9%) are invalid. The errors come fro
   - official buildings as decoded triangles.
 
   The export then repeats none of the stage's choices; the spike re-derives them from roofer's files and the companion.
-- **Output:** in the product:
-  - `citymodel/<aoi>.city.json`;
-  - `citymodel/<aoi>.city.gml` when XML is requested;
-  - `citymodel/3dgeo-tiles.ext.json`.
+- **Output:** in the product, one file per level-1 tile, so that large AOIs stay usable (Auckland is 593 MB of CityJSON and 5.5 GB of XML as one file) and the stage streams tile by tile instead of holding the model in memory:
+  - `citymodel/<tile>.city.json` (objects by their representative point, as for the tiles);
+  - `citymodel/<tile>.city.gml` when XML is requested;
+  - `citymodel/3dgeo-tiles.ext.json`;
+  - optionally one CityJSONSeq file of the whole AOI (`citymodel/<aoi>.city.jsonl`), which 3DCityDB and cjio read as a stream.
 
   The manifest lists them with sizes and checksums, and the attribution files cover them. Determinism: sorted objects, integer vertices, no timestamps.
 - **IDs:**
@@ -174,7 +202,7 @@ On Kaiapoi, 83 of 4,404 roofer buildings (1.9%) are invalid. The errors come fro
 - **QA:**
   - cjval must find 0 errors;
   - citygml-tools must report XML valid;
-  - val3dity counts are recorded by layer and error code. For buildings, a threshold (for example at most 3% invalid) plus the list of invalid feature IDs; for water and terrain, 0 invalid.
+  - val3dity counts are recorded by layer and error code. For buildings, a recorded share and the list of invalid feature IDs; a hard threshold would have to allow at least 5% (Auckland: 4.2% of roofer LoD2.2). For water and terrain, 0 invalid.
   - Whether an invalid LoD2.2 solid should instead be left out of the city model (keeping LoD1.2) is a question for the human; the spike keeps it, so the city model matches the tiles.
 - **Tools:** val3dity and cjval as pinned binaries with checksums, like roofer, in `pixi run doctor`. citygml-tools as a pinned zip plus conda-forge OpenJDK. Builds without them skip the XML and the validation with a QA warning.
 - **Config:** `citymodel.enabled` (default false), `citymodel.xml` (default false), `citymodel.layers`, `citymodel.include_procedural` (default true).
@@ -184,14 +212,14 @@ Agent working time, including tests, docs and the merge gate.
 
 | Phase | Work | Estimate |
 |---|---|---|
-| 1 | `citymodel` stage, writer, IDs, CRS, extension, attribution, manifest, determinism | 1.5 days |
+| 1 | `citymodel` stage, writer, IDs, CRS, extension, attribution, manifest, determinism; per-tile files, streamed | 2 days |
 | 1 | buildings stage writes its chosen solids; official buildings as surfaces | 1 day |
-| 1 | terrain per tile (optional seam stitching +0.5 day) | 0.5 day |
+| 1 | terrain per tile (optional seam stitching +0.5 day); water polygon repair | 0.5 day |
 | 1 | CityGML 3.0 by citygml-tools, pinned with OpenJDK | 0.5 day |
 | 1 | QA: cjval, val3dity, XML validation, thresholds, doctor | 1 day |
 | 1 | fixtures, unit and integration tests, METHODS, plan §5 contract text, ADR | 1 day |
 | 1 | 3DCityDB how-to and opt-in docker test; six-site run | 0.5 day |
-| **1** | **total** | **6–6.5 days** |
+| **1** | **total** | **6.5–7 days** |
 | 2 | transport as `Road`/`Railway` with `TrafficArea` surfaces from the transport polygons | 2 days |
 | 2 | vegetation as `SolitaryVegetationObject` with template (implicit) geometry; canopy | 2 days |
 | 2 | barriers as `CityFurniture` or generic objects; bridges | 1.5 days |

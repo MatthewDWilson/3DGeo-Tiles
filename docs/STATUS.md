@@ -139,6 +139,20 @@ Each site was rebuilt in the working clone from the source lock of its previous 
 - Added to plan M13 at the human's request: a coastal site using LINZ coastal bathymetric LiDAR, to test depth attributes for rendering.
 - Spike: public bucket `nz-coastal`, about 30 surveys (2024–2026), DEMs with the seabed (Bay of Islands tile AV29 down to −27.8 m), CC BY 4.0, EPSG 2193. The files carry no vertical CRS, so the datum is still [verify], as are the offshore extent and bathymetric point classes.
 
+## Spike: CityJSON/CityGML export (issue 12, PR 13, ADR 0053 proposed; 2026-12-15)
+- No product or contract change; the design waits for the human.
+- `scripts/spike_cityjson.py` exports buildings, water and terrain from the stage outputs (before tiling, the tiles' feature IDs) as CityJSON 2.0. It was tried on Kaiapoi, Christchurch and Auckland.
+- **Format checks:** cjval and the CityGML 3.0 schema (citygml-tools 2.5.0) pass everywhere. 3DCityDB 5.1.4 (citydb-tool 1.4.1) imports every object.
+- **val3dity 2.7.0:** 1.7% / 2.8% / 3.8% of objects invalid. Almost all are roofer LoD2.2 buildings (1.9% / 3.0% / 4.2% of them); 80 of Kaiapoi's 83 are already invalid in roofer's own output. Also 6 narrow water channels. All terrain tiles and LoD1 extrusions are valid.
+- **Mapping problems:**
+  - no EPSG compound code for NZTM + NZVD2016;
+  - `gml:id` must be an NCName;
+  - LoD x.y and booleans are lost in CityGML and 3DCityDB;
+  - attribution has no XML home;
+  - a single terrain TIN is non-manifold at the tile seams;
+  - Auckland as one file is 593 MB of CityJSON and 5.5 GB of XML.
+- Details, recommendations, stage design and estimates (phase 1: 6.5–7 days) are in ADR 0053.
+
 ## Repository move (2026-12-15)
 - This repository (`MatthewDWilson/3DGeo-Tiles`) was created fresh by the human. It holds the development history with issue and PR references made plain text ("dev PR N", "dev issue N"), and every tag. The development repository is now `MatthewDWilson/3DGeo-Tiles-dev` (private) and stays the record.
 - Before the push, local CI passed at `main` (`2a1976e`), and `v0.1.0` built from scratch (Kaiapoi product `9ae1476822b0cbcc`, QA pass, validator 0 errors).
