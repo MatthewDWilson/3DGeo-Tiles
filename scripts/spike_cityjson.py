@@ -41,6 +41,7 @@ from three_dgeo_tiles.logging import get_logger
 log = get_logger("spike_cityjson")
 
 SCALE = 0.001
+EXTENSION = json.loads((Path(__file__).parent / "cityjson" / "3dgeo-tiles.ext.json").read_text())
 SNAP_TOL_M = 0.01  # roofer floor ring: vertices within 1 cm of the lowest (snap_ground)
 ATTRS = [
     "height_m", "height_source", "height_confidence", "lod", "reconstruction_method",
@@ -273,6 +274,41 @@ def terrain(product: Path, work: Path, vx: Vertices, objs: dict[str, Any]) -> di
     return {"terrain_triangles": len(tris), "terrain_level": level}
 
 
+def _compact(objs: dict[str, Any], items: list[list[int]]) -> list[list[int]]:
+    """Keep only the vertices a boundary uses (rings dropped as degenerate leave some)."""
+    used: dict[int, int] = {}
+
+    def remap(b: Any) -> Any:
+        if isinstance(b, int):
+            return used.setdefault(b, len(used))
+        return [remap(x) for x in b]
+
+    for obj in objs.values():
+        for g in obj["geometry"]:
+            g["boundaries"] = remap(g["boundaries"])
+    out = [[0, 0, 0]] * len(used)
+    for old, new in used.items():
+        out[new] = items[old]
+    return out
+
+
+def _crs_code(hcrs: str, vcrs: str) -> str:
+    """The EPSG compound CRS of ``hcrs`` + ``vcrs`` if EPSG has one, else ``hcrs``.
+
+    Luxembourg has one (9897, LUREF + NG95); NZTM + NZVD2016 and LV95 + LN02 do not, so
+    their files name the horizontal CRS and carry ``+verticalReferenceSystem``.
+    """
+    from pyproj import CRS
+    from pyproj.database import query_crs_info
+    from pyproj.enums import PJType
+
+    for info in query_crs_info(auth_name="EPSG", pj_types=PJType.COMPOUND_CRS):
+        parts = CRS.from_epsg(int(info.code)).sub_crs_list
+        if [p.to_epsg() for p in parts] == [int(hcrs), int(vcrs)]:
+            return info.code
+    return hcrs
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("product", type=Path)
@@ -302,23 +338,22 @@ def main() -> int:
         "transform": {"scale": [SCALE] * 3, "translate": list(vx.translate)},
         "metadata": {
             "identifier": f"{aoi}/{args.product.name}",
-            "referenceSystem": (
-                "https://www.opengis.net/def/crs-compound?"
-                f"1=https://www.opengis.net/def/crs/EPSG/0/{hcrs}&"
-                f"2=https://www.opengis.net/def/crs/EPSG/0/{vcrs}"
-            ),
+            # The CityJSON 2.0 schema takes one CRS URL; the OGC crs-compound form fails it.
+            "referenceSystem": f"https://www.opengis.net/def/crs/EPSG/0/{_crs_code(hcrs, vcrs)}",
             "title": f"3DGeo-Tiles {aoi}, product {args.product.name} (spike export)",
         },
+        "extensions": {"3DGeoTiles": {"url": EXTENSION["url"], "version": EXTENSION["version"]}},
+        "+verticalReferenceSystem": f"https://www.opengis.net/def/crs/EPSG/0/{vcrs}",
         "+sources": attribution["sources"],
         "CityObjects": dict(sorted(objs.items())),
-        "vertices": vx.items,
+        "vertices": _compact(objs, vx.items),
     }
     args.out.mkdir(parents=True, exist_ok=True)
     path = args.out / f"{aoi}.city.json"
     path.write_text(json.dumps(doc, separators=(",", ":")) + "\n", encoding="utf-8")
     summary["file"] = path.name
     summary["bytes"] = path.stat().st_size
-    summary["vertices"] = len(vx.items)
+    summary["vertices"] = len(doc["vertices"])
     summary["city_objects"] = len(objs)
     (args.out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     log.info("written", path=str(path), bytes=summary["bytes"], objects=len(objs))

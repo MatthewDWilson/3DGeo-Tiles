@@ -1,0 +1,22 @@
+{
+  "type": "CityJSONExtension",
+  "name": "3DGeoTiles",
+  "url": "https://raw.githubusercontent.com/MatthewDWilson/3DGeo-Tiles/main/scripts/cityjson/3dgeo-tiles.ext.json",
+  "version": "0.1.0",
+  "versionCityJSON": "2.0",
+  "description": "3DGeo-Tiles export (spike, issue 12): the vertical CRS where EPSG has no compound code, and the product's source list with licences and credits.",
+  "definitions": {},
+  "extraAttributes": {},
+  "extraCityObjects": {},
+  "extraRootProperties": {
+    "+verticalReferenceSystem": {
+      "type": "string",
+      "pattern": "^(http|https)://www.opengis.net/def/crs/"
+    },
+    "+sources": {
+      "type": "array",
+      "items": {"type": "object"}
+    }
+  },
+  "extraSemanticSurfaces": {}
+}
