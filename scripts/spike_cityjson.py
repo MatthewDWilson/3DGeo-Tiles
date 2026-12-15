@@ -135,22 +135,32 @@ def _roofer_solid(
     floor = np.isclose(v[:, 2], zmin, atol=SNAP_TOL_M)
     if SNAP_FLOOR:
         v[floor, 2] = base
-    shells = []
+    shells, kept = [], []
     for shell in g["boundaries"]:
-        surfaces = []
-        for srf in shell:
+        surfaces, keep = [], []
+        for j, srf in enumerate(shell):
             rings = [vx.ring(v[ring]) for ring in srf]
             if len(rings[0]) < 3:
-                return None
+                # zero-area once the floor moves (a sliver wall between floor vertices
+                # less than 1 cm apart in height): drop the surface, not the solid
+                continue
             surfaces.append([r for r in rings if len(r) >= 3])
+            keep.append(j)
         shells.append(surfaces)
+        kept.append(keep)
+    if not any(shells):
+        return None
     geom = {"type": "Solid", "lod": g["lod"], "boundaries": shells}
     if g.get("semantics"):
         surfaces = [
             {k: val for k, val in s.items() if not k.startswith("rf_")}
             for s in g["semantics"]["surfaces"]
         ]
-        geom["semantics"] = {"surfaces": surfaces, "values": g["semantics"]["values"]}
+        values = [
+            [vals[j] for j in keep]
+            for vals, keep in zip(g["semantics"]["values"], kept, strict=True)
+        ]
+        geom["semantics"] = {"surfaces": surfaces, "values": values}
     return geom
 
 
@@ -378,7 +388,7 @@ def main() -> int:
         "version": "2.0",
         "transform": {"scale": [SCALE] * 3, "translate": list(vx.translate)},
         "metadata": {
-            "identifier": f"{aoi}/{args.product.name}",
+            "identifier": f"{aoi}.{args.product.name}",  # CityGML: an NCName after "ID_"
             # The CityJSON 2.0 schema takes one CRS URL; the OGC crs-compound form fails it.
             "referenceSystem": f"https://www.opengis.net/def/crs/EPSG/0/{_crs_code(hcrs, vcrs)}",
             "title": f"3DGeo-Tiles {aoi}, product {args.product.name} (spike export)",
