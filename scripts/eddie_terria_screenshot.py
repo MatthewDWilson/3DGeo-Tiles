@@ -32,6 +32,9 @@ TERRIA = os.environ.get("EDDIE_TERRIA_URL", "http://localhost:3001")
 BACKEND = os.environ.get("EDDIE_BACKEND_URL", "http://localhost:5000")
 WEBGL_PROBE = "() => !!document.createElement('canvas').getContext('webgl2')"
 MAX_ATTEMPTS = 25
+#: Without DISPLAY and WAYLAND_DISPLAY: with DISPLAY set, ANGLE's Vulkan back end calls
+#: xcb_connect(), and WebGL fails whenever WSLg's X server is not up.
+BROWSER_ENV = {k: v for k, v in os.environ.items() if k not in ("DISPLAY", "WAYLAND_DISPLAY")}
 CHROMIUM_ARGS = [
     "--use-angle=swiftshader",
     "--enable-unsafe-swiftshader",
@@ -90,7 +93,7 @@ def main() -> None:
             # development workstation SwiftShader's EGL start fails at random for some
             # launches ("eglInitialize SwANGLE failed"), so relaunch until a probe
             # context works.
-            browser = p.chromium.launch(channel="chromium", args=CHROMIUM_ARGS)
+            browser = p.chromium.launch(channel="chromium", args=CHROMIUM_ARGS, env=BROWSER_ENV)
             try:
                 page = browser.new_page(viewport={"width": 1600, "height": 1000})
                 page.goto("about:blank")

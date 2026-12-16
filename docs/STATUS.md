@@ -58,7 +58,7 @@ Runs beside the Phase 2 agent at the human's request (17 December 2026): its own
   - `terria-product.png`: textured terrain, LOD2 buildings with roof and facade textures, trees, and the road with markings over the OSM basemap;
   - `terria-pick.png`: Feature Information for a terrain tile (`feature_id terrain:nztm-q/3/6141/20300`, `source_record_id linz.elevation.dem_1m`, `reconstruction_method pymartini RTIN`).
   - Expected console errors: Cesium ion terrain gives 401 (no token on this instance), so Terria uses the ellipsoid, which is fine because every layer carries absolute ellipsoidal heights. OSM tiles at zoom 20 are refused for CORS.
-  - Headless WebGL: the headless shell has none, and full Chromium's SwiftShader starts only on some launches ("eglInitialize SwANGLE failed"; the same flags fail in one minute and work 6 of 6 times in the next). The script relaunches until a WebGL probe passes.
+  - **Headless WebGL on the workstation, root cause:** with `DISPLAY=:0` set, ANGLE's Vulkan back end calls `xcb_connect()`. When WSLg's X server is not up (no `/tmp/.X11-unix` socket), EGL fails ("eglInitialize SwANGLE failed") and there is no WebGL: 0 of 3 launches failed this way at one point, and 4 of 4 worked with `DISPLAY` unset. The viewer suite (`packages/core/tests/viewer/conftest.py`) and the Terria script now launch Chromium without `DISPLAY` or `WAYLAND_DISPLAY`. Before the fix, the merge gate's viewer step failed twice: all 14 tests timed out in setup.
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
 - **Why:** the account's GitHub Actions minutes reached 99% on 2026-12-12 (about 1,700 billed minutes since 1 December: 125 runs of about 14 minutes; viewer job about 8.4 minutes, lint and tests about 5.9).
