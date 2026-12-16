@@ -82,6 +82,7 @@ test-all = { cmd = "pytest packages/core/tests/unit packages/core/tests/integrat
 doctor = { cmd = "3dgeo-tiles doctor", description = "Check the environment" }
 fetch-geoid = { cmd = "3dgeo-tiles fetch-geoid", description = "Download the NZGeoid2016 grid into the data dir" }
 install-roofer = { cmd = "scripts/install_roofer.sh", description = "Install the pinned roofer release binary (ADR 0016)" }
+install-citymodel-tools = { cmd = "scripts/install_citymodel_tools.sh", description = "Build or download the pinned city-model QA tools: val3dity, cjval, citygml-tools (ADR 0054)" }
 node-install = { cmd = "npm ci --no-audit --no-fund", cwd = "tools/node", description = "Install pinned Node tools" }
 validate-tiles = { cmd = "node tools/node/node_modules/3d-tiles-validator/build/main.js", description = "Run the 3D Tiles validator; pass args after --" }
 build-poc = { cmd = "3dgeo-tiles build --aoi aoi.geojson --profile config/sources/profiles/nz-poc.yml --style styles/default.json --output build/", description = "Full POC build (implemented from M4)" }

@@ -45,6 +45,7 @@ The supported sites are Kaiapoi (the proof-of-concept AOI, `aoi.geojson`), Chris
 10. [Tiles, tileset structure and LOD rules](#10-tiles-tileset-structure-and-lod-rules)
 11. [QA and publishing](#11-qa-and-publishing)
 12. [Cross-cutting: coordinates, stage runner, styles](#12-cross-cutting-coordinates-stage-runner-styles)
+13. [City model (CityJSON, opt-in)](#13-city-model-cityjson-opt-in)
 
 ## Third-party tools
 
@@ -60,6 +61,9 @@ The supported sites are Kaiapoi (the proof-of-concept AOI, `aoi.geojson`), Chris
 | DracoPy | 2.2.0 | Decoding Draco-compressed official 3D Tiles buildings |
 | 3d-tiles-validator | 0.6.1 | Tileset validation (Node 22) |
 | @gltf-transform/cli | 4.5.1 | Pinned and checked by `doctor` for inspecting output; the build writes GLB with its own writer |
+| val3dity | 2.7.0, built from the tagged source (`scripts/install_citymodel_tools.sh`) | City model: geometric validation (opt-in, ADR 0054) |
+| cjval | 0.10.0 (`cargo install --locked`) | City model: CityJSON schema validation (opt-in) |
+| citygml-tools | 2.5.0, release zip pinned by sha256, on OpenJDK 21 | City model: CityGML 3.0 conversion and validation (opt-in) |
 | CesiumJS | 1.148.1 (from jsDelivr) | The viewer in `viewer/` and the Playwright viewer tests |
 
 ## 1. Sources, resolution and the source lock
@@ -2682,3 +2686,41 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
 - `three_dgeo_tiles/stylecal/sheet.py:contact_sheet`: the evidence contact sheet.
 - `three_dgeo_tiles/cli.py:style_calibrate`: the `style-calibrate` command.
 - `three_dgeo_tiles/logging.py:configure_logging`, `three_dgeo_tiles/secrets.py:redact`, `is_set`: structured logging with redaction, and secret presence checks.
+
+## 13. City model (CityJSON, opt-in)
+
+### Method
+The `citymodel` stage (ADR 0053, ADR 0054) writes the buildings, water and terrain the tiles show as CityJSON 2.0, one file per level-1 tile, from the stage outputs rather than from the tiles:
+- **roofer buildings:** roofer's own solids (LoD1.2, and LoD2.2 where the buildings stage kept it), with the floor moved to the stage's `base_elev_m` as `snap_ground` does;
+- **other buildings:** the LoD1 extrusion as a closed solid;
+- **official 3D buildings:** decoded again from the locked source with the buildings stage's reader, as a `MultiSurface` LoD2.2. Triangles less than 2 mm high are dropped. A LoD1.2 block sits beside them, on the footprint cleaned to a 1 cm grid.
+- **Water:** a flat `WaterSurface` at the water stage's level plus its offset; invalid polygons (narrow channels) are repaired with `make_valid`.
+- **Terrain:** one `TINRelief` per level-3 mesh, before skirts.
+
+Every file is checked with val3dity. Each building gets `lod22_valid` and `lod12_valid`, and the error codes of an invalid solid; nothing is dropped. cjval checks the schema, and citygml-tools converts to and validates CityGML 3.0 when asked.
+
+### Inputs and outputs
+- **In:** the buildings, water and terrain stage outputs; the `buildings_3d` lock entries (official buildings).
+- **Out:**
+  - `citymodel/1/<ix>_<iy>.city.json` (`.city.gml`);
+  - `citymodel/3dgeo-tiles.ext.json`;
+  - `citymodel_qa.json`.
+
+  `docs/CITYMODEL.md` describes the files.
+
+### Limitations
+- The per-tile terrain TINs are not stitched: neighbouring tiles' seam vertices do not match.
+- Official buildings are surfaces, not closed solids: triangles from 3D Tiles are not guaranteed to close.
+- Up to about 4% of roofer LoD2.2 solids are invalid (Auckland in the spike). They are flagged, not repaired.
+- Transport, vegetation, barriers, bridges and textures are phase 2 (ADR 0053).
+
+### Implementation
+`three_dgeo_tiles/citymodel/`:
+- `stage.py`: the stage, per-tile validation, QA;
+- `objects.py`: city objects from the stage outputs;
+- `cityjson.py`: vertices, materials, palette, CRS, document;
+- `tools.py`: val3dity, cjval, citygml-tools.
+
+Scripts:
+- `scripts/install_citymodel_tools.sh` installs the QA tools;
+- `scripts/citydb_roundtrip.sh` does the 3DCityDB round trip.

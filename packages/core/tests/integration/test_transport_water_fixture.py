@@ -206,7 +206,9 @@ def test_style_change_reruns_only_style_stages(built: dict[str, Any], tmp_path: 
     ctx = dataclasses.replace(built["ctx"], style=style)
     res = default_pipeline().run(ctx)
     rebuilt = {n for n, r in res.items() if not r.skipped}
-    assert rebuilt == {"buildings", "transport", "water", "vegetation", "tiles"}
+    # citymodel (ADR 0054) follows its upstream stages, but is off by default: a no-op
+    assert rebuilt == {"buildings", "transport", "water", "vegetation", "citymodel", "tiles"}
+    assert res["citymodel"].outputs["enabled"] is False
     for name in ("prepare", "features", "terrain"):
         assert res[name].fp == built["res"][name].fp
     manifest = json.loads((res["tiles"].dir / "manifest.json").read_text())

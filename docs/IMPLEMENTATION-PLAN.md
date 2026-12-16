@@ -381,8 +381,13 @@ build/<aoi_id>/<product_fp16>/            # immutable product directory
   manifest.json                           # product manifest
   ATTRIBUTION.md / attribution.json       # every source's licence and attribution text
   qa/qa-report.json, qa/qa-report.md, qa/validator-report.json, qa/screenshots/*.png
+  citymodel/1/<ix>_<iy>.city.json         # opt-in (build --citymodel; ADR 0053, ADR 0054): CityJSON 2.0
+  citymodel/1/<ix>_<iy>.city.gml          # opt-in (--citymodel-xml): CityGML 3.0
+  citymodel/3dgeo-tiles.ext.json          # opt-in: copy of the CityJSON Extension schema
 build/<aoi_id>/latest.json                # mutable pointer, written atomically (tmp + os.replace)
 ```
+
+(Amendment, 0.4.0, design approved in Decisions batch 1, P2-1; merge pending in batch 2: the `citymodel/` folder and the manifest's `citymodel` block exist only when the city model is enabled; see `docs/CITYMODEL.md`.)
 
 (As built: publish writes `qa/qa-report.{json,md}`, `qa/validator-report.json`, `qa/stages.json` and `qa/stages/<stage>_qa.json`, but no `qa/screenshots/`. Screenshots come from the Playwright viewer suite (§5.9) and are kept outside the product.)
 
