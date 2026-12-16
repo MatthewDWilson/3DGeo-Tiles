@@ -4,6 +4,18 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.3.5] — 2026-12-17
+
+- .claude/settings.json: remove the two Write(...) deny rules that never match (Edit rules cover every file-editing tool); add Edit(**/.env) and Read/Edit deny rules for the EDDIE key files beside the M12 worktree (Decisions batch 1, P2-13).
+
+## [0.3.4] — 2026-12-17
+
+- docs/PHASE2-PLAN.md: the Phase 2 development plan (Decisions batch 1, P2-2); docs/.nojekyll so GitHub Pages serves docs/ as plain files (P2-10). Documentation only.
+
+## [0.3.3] — 2026-12-17
+
+- CI on pull requests and pushes to main again (ADR 0056, superseding ADR 0037; Decisions batch 1, P2-11). CLAUDE.md: CI is the merge gate again.
+
 ## [0.3.0] — 2026-12-17
 
 - M12: the EDDIE v5 plugin `eddie-3dgeo-tiles` (`packages/eddie-plugin/`, ADR 0060): a Celery task on EDDIE's worker, routes under `/3dgeo-tiles` (products with MIME types, ETag and Range; jobs), the WPS process `3dgeo_tiles.build`, and a Terria catalogue group. The core runs in its own pixi environment in the EDDIE images, as a subprocess; `docker/compose.eddie.yml` is the compose overlay. Tested against EDDIE `v5-integration` `ac5fd0b` and the `v5.0.0-rc1` tag.
