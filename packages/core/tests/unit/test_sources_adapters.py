@@ -396,3 +396,83 @@ def test_user_parcel_file_and_missing_key(tmp_path: Path, monkeypatch: pytest.Mo
                  required=False, credential=cred)  # fmt: skip
     res = resolve_sources(_profile(linz.id), [linz], ctx)
     assert res.lock.entries == [] and "not set" in res.skipped["linz.parcels"]
+
+
+WC = "https://wc.example.org/v200/ESA_WorldCover_10m_2021_v200_{tile}_Map.tif"
+
+
+@respx.mock
+def test_grid_tiles_resolve_and_acquire(tmp_path: Path) -> None:
+    """ADR 0057: the AOI near Kaiapoi is in cell S45E171; acquire caches and checks it."""
+    body = b"tile" * 100
+    url = WC.format(tile="S45E171")
+    respx.head(url).mock(
+        return_value=httpx.Response(200, headers={"content-length": str(len(body))})
+    )
+    respx.get(url).mock(return_value=httpx.Response(200, content=body))
+    desc = _desc(
+        "esa.test_worldcover", "grid_tiles", "land_cover_grid",
+        {"product": "v200-2021", "grid_deg": 3, "url_template": WC},
+    )  # fmt: skip
+    ctx = make_context(tmp_path)
+    result = resolve_sources(_profile(desc.id), [desc], ctx)
+    entry = result.lock.entry(desc.id)
+    assert entry.version["tiles"] == ["S45E171"] and entry.version["missing"] == []
+    assert entry.coverage == 1.0
+    lock = acquire_sources(result.lock, {desc.id: desc}, ctx)
+    (a,) = lock.entry(desc.id).assets
+    assert a.sha256 == hashlib.sha256(body).hexdigest() and a.size == len(body)
+
+
+@respx.mock
+def test_grid_tiles_ocean_only_is_a_coverage_error(tmp_path: Path) -> None:
+    respx.head(WC.format(tile="S45E171")).mock(return_value=httpx.Response(404))
+    desc = _desc(
+        "esa.test_worldcover", "grid_tiles", "land_cover_grid",
+        {"product": "v200-2021", "url_template": WC},
+    )  # fmt: skip
+    with pytest.raises(SourceError, match="no published tile"):
+        resolve_sources(_profile(desc.id), [desc], make_context(tmp_path))
+
+
+@respx.mock
+def test_zenodo_cog_resolve_and_window_extract(tmp_path: Path) -> None:
+    """ADR 0058: resolve records Zenodo's checksum and the CRS84 window; the window
+    extract of a (here local) tiled GeoTIFF is reproducible."""
+    import numpy as np
+    import rasterio
+    from rasterio.transform import from_origin
+
+    from three_dgeo_tiles.sources.zenodo_cog import extract_window
+
+    respx.get("https://zenodo.org/api/records/123").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "doi": "10.5281/zenodo.123",
+                "metadata": {"version": "3.0.0"},
+                "files": [{"key": "lcz.tif", "size": 99, "checksum": "md5:abc"}],
+            },
+        )
+    )
+    desc = _desc("demo.lcz", "zenodo_cog", "lcz_grid", {"record": "123", "file": "lcz.tif"})
+    ctx = make_context(tmp_path)
+    entry = resolve_sources(_profile(desc.id), [desc], ctx).lock.entry(desc.id)
+    assert entry.version["file_checksum"] == "md5:abc"
+    w = entry.version["window_crs84"]
+    assert 172.6 < w[0] < w[2] < 172.7 and -43.4 < w[1] < w[3] < -43.3
+
+    src = tmp_path / "global.tif"
+    with rasterio.open(
+        src, "w", driver="GTiff", width=400, height=400, count=1, dtype="uint8",
+        crs="EPSG:4326", transform=from_origin(172.5, -43.2, 0.001, 0.001), nodata=0,
+        tiled=True, blockxsize=256, blockysize=256,
+    ) as dst:  # fmt: skip
+        dst.write((np.arange(400 * 400) % 17 + 1).astype("uint8").reshape(1, 400, 400))
+    a, b = tmp_path / "a.tif", tmp_path / "b.tif"
+    extract_window(str(src), tuple(w), a)
+    extract_window(str(src), tuple(w), b)
+    assert a.read_bytes() == b.read_bytes()
+    with rasterio.open(a) as r:
+        assert r.bounds.left <= w[0] and r.bounds.right >= w[2]
+        assert r.width < 200 and r.crs.to_epsg() == 4326
