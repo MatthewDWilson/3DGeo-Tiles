@@ -4,6 +4,12 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-12-17
+
+- M12: the EDDIE v5 plugin `eddie-3dgeo-tiles` (`packages/eddie-plugin/`, ADR 0060): a Celery task on EDDIE's worker, routes under `/3dgeo-tiles` (products with MIME types, ETag and Range; jobs), the WPS process `3dgeo_tiles.build`, and a Terria catalogue group. The core runs in its own pixi environment in the EDDIE images, as a subprocess; `docker/compose.eddie.yml` is the compose overlay. Tested against EDDIE `v5-integration` `ac5fd0b` and the `v5.0.0-rc1` tag.
+- Core: `3dgeo-tiles build --request <json> --job-dir <dir>` runs a service build request in a named job directory (the M11 job files). No output changes.
+- Viewer tests: Chromium starts without `DISPLAY`/`WAYLAND_DISPLAY`. With `DISPLAY` set, ANGLE's Vulkan back end needs the X server, and in WSL WebGL failed whenever WSLg's X server was not up (every viewer test timed out in setup).
+
 ## [0.2.2] — 2026-12-17
 
 - CLAUDE.md: two agents in parallel (Phase 2 and M12, at the human's request), the heavy-job lock, watcher routing and decision batches. Documentation only.

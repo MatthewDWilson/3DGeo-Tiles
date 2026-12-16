@@ -25,6 +25,10 @@ from three_dgeo_tiles.serve import make_server
 REPO = Path(__file__).resolve().parents[4]
 VIEWER = REPO / "viewer"
 CHROMIUM_ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+#: The browser's environment without DISPLAY and WAYLAND_DISPLAY. With DISPLAY set, ANGLE's
+#: Vulkan back end calls xcb_connect(), and when WSLg's X server is not up, WebGL fails
+#: ("eglInitialize SwANGLE failed") and every test times out in setup.
+BROWSER_ENV = {k: v for k, v in os.environ.items() if k not in ("DISPLAY", "WAYLAND_DISPLAY")}
 #: Generous: WebGL start-up can stall for ~100 s in WSL, and tiles must load (§5.9: 300 s).
 LOAD_TIMEOUT_MS = 300_000
 
@@ -118,7 +122,7 @@ def viewer(base_url: str) -> Iterator[ViewerPage]:
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(args=CHROMIUM_ARGS)
+        browser = p.chromium.launch(args=CHROMIUM_ARGS, env=BROWSER_ENV)
         page = browser.new_page(viewport={"width": 1280, "height": 800})
         page.set_default_timeout(LOAD_TIMEOUT_MS)
         vp = ViewerPage(page)

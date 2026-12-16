@@ -21,5 +21,11 @@ def test_versions_agree() -> None:
     assert py["project"]["version"] == version
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert f"version-{version}-" in readme and f"version {version}" in readme
+    plugin = tomllib.loads(
+        (ROOT / "packages/eddie-plugin/pyproject.toml").read_text(encoding="utf-8")
+    )
+    assert plugin["project"]["version"] == version  # the EDDIE plugin (ADR 0060)
+    init = (ROOT / "packages/eddie-plugin/src/eddie_3dgeo_tiles/__init__.py").read_text()
+    assert f'__version__ = "{version}"' in init
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     assert re.search(rf"^## \[{re.escape(version)}\] — \d{{4}}-\d{{2}}-\d{{2}}$", changelog, re.M)
