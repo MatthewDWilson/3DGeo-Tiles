@@ -32,7 +32,7 @@ TASK_NAME = "eddie_3dgeo_tiles.build"
 REQUEST_FIELDS = ("aoi", "aoi_id", "profile", "style", "options")
 #: Environment passed to the core: nothing else from the worker's environment (which
 #: holds EDDIE's database, broker and GeoServer credentials) reaches the subprocess.
-PASS_ENV = ("PATH", "HOME", "LANG", "LC_ALL", "TZ", "TMPDIR")
+PASS_ENV = ("PATH", "LANG", "LC_ALL", "TZ", "TMPDIR")
 PASS_ENV_PREFIXES = ("THREEDGEO_", "LINZ_")
 BLOCK_ENV = ("THREEDGEO_API_TOKEN",)
 POLL_SECONDS = 5.0
@@ -52,6 +52,11 @@ def core_env() -> dict[str, str]:
         }
     )
     env["THREEDGEO_DATA_DIR"] = str(config.data_dir())
+    # The worker user's home may not exist or be writable (the EDDIE images' system
+    # user), and DuckDB, matplotlib and npm write caches there.
+    home = config.data_dir() / "home"
+    home.mkdir(parents=True, exist_ok=True)
+    env["HOME"] = str(home)
     return env
 
 

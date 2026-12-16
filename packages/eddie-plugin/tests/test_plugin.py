@@ -347,6 +347,7 @@ def test_run_core_succeeds_with_a_clean_env(
         line.split("=", 1) for line in (job / "env.txt").read_text().splitlines() if "=" in line
     )
     assert env["THREEDGEO_DATA_DIR"] == str(data_dir)
+    assert env["HOME"] == str(data_dir / "home") and (data_dir / "home").is_dir()
     assert env["LINZ_DATA_SERVICE_API_KEY"] == "lds-key-value"  # sources may need it
     assert "POSTGRES_PASSWORD" not in env and "THREEDGEO_API_TOKEN" not in env
     assert "UNRELATED_SETTING" not in env

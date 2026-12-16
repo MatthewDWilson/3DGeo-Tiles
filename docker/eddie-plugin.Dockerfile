@@ -16,12 +16,18 @@
 ARG EDDIE_IMAGE=eddie-backend:latest
 ARG CORE_BASE=eddie-backend:latest
 
+# The pinned roofer release binary needs glibc 2.38 and GLIBCXX 3.4.32 (Ubuntu 24.04);
+# the EDDIE images are Ubuntu 22.04 (glibc 2.35). roofer links only libc, libm,
+# libstdc++ and libgcc_s, so the image carries those (and the loader) from Ubuntu 24.04
+# for roofer alone, and its copy of roofer is pointed at them with patchelf.
+FROM ubuntu:24.04 AS noble
+
 # --- The core environment (shared by the backend and worker builds) ---------------
 FROM ${CORE_BASE} AS core
 USER root
 ARG PIXI_VERSION=0.86.0
 # The EDDIE runtime image has curl but no CA bundle.
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates patchelf \
  && rm -rf /var/lib/apt/lists/*
 RUN curl -fsSL --retry 5 -o /usr/local/bin/pixi \
       "https://github.com/prefix-dev/pixi/releases/download/v${PIXI_VERSION}/pixi-x86_64-unknown-linux-musl" \
@@ -33,8 +39,15 @@ COPY packages/core packages/core
 RUN pixi install --locked && rm -rf /tmp/pixi-cache
 COPY tools/node/package.json tools/node/package-lock.json tools/node/
 COPY scripts/install_roofer.sh scripts/
+COPY --from=noble /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 \
+     /usr/lib/x86_64-linux-gnu/libc.so.6 /usr/lib/x86_64-linux-gnu/libm.so.6 \
+     /usr/lib/x86_64-linux-gnu/libstdc++.so.6 /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 \
+     /opt/3dgeo-tiles/tools/roofer-runtime/
 RUN pixi run --frozen node-install \
  && scripts/install_roofer.sh \
+ && patchelf --set-interpreter /opt/3dgeo-tiles/tools/roofer-runtime/ld-linux-x86-64.so.2 \
+      --set-rpath /opt/3dgeo-tiles/tools/roofer-runtime tools/roofer-v1.0.0/bin/roofer \
+ && tools/bin/roofer --version \
  && THREEDGEO_PROJ_DIR=/opt/3dgeo-tiles/proj pixi run --frozen 3dgeo-tiles fetch-geoid \
  && rm -rf /root/.npm /root/.cache
 COPY config config

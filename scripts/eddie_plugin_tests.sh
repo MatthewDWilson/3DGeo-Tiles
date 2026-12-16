@@ -7,6 +7,8 @@
 #   scripts/eddie_plugin_tests.sh absent               # EDDIE without the plugin (plain image)
 #   scripts/eddie_plugin_tests.sh live                 # test 4 against the running stack
 #
+# The plugin is reinstalled from the working tree first, so the tests need no image
+# rebuild for plugin changes (the core environment comes from the image).
 # EDDIE_REF (optional): reinstall EDDIE in a throwaway container from that commit or
 # tag of GeospatialResearch/Digital-Twins before the tests (e.g. v5.0.0-rc1). Without
 # it the image's EDDIE is tested (the pinned commit, ac5fd0b).
@@ -30,17 +32,20 @@ case "${1:-}" in
     ref="${2:-}"
     reinstall=""
     if [[ -n "${ref}" ]]; then
-      # pip needs no git: the GitHub archive of the ref, with setuptools-scm told the version.
+      # pip needs no git: the GitHub archive of the ref. setuptools-scm is told a
+      # version naming the ref (the image sets one for its own build).
       reinstall="/venv/bin/python -m pip install -q --no-deps --no-cache-dir --force-reinstall \
-        https://github.com/GeospatialResearch/Digital-Twins/archive/${ref}.tar.gz \
-        && /venv/bin/python -c 'import eddie; print(\"EDDIE\", eddie.__version__)' && "
+        https://github.com/GeospatialResearch/Digital-Twins/archive/${ref}.tar.gz && "
     fi
     docker run --rm --user root -w /app --entrypoint bash \
-      -e SETUPTOOLS_SCM_PRETEND_VERSION="5.0.0+${ref:-image}" \
+      -e SETUPTOOLS_SCM_PRETEND_VERSION_FOR_EDDIE="${ref:+0+ref.${ref//[^a-zA-Z0-9]/.}}" \
       -e PYTHONDONTWRITEBYTECODE=1 \
       -v "${tests}:/plugin-tests:ro" \
+      -v "${repo}/packages/eddie-plugin:/plugin-src:ro" \
       "${image}" -c "${reinstall} \
-        /venv/bin/python -c 'import eddie; print(\"EDDIE\", eddie.__version__)' && \
+        cp -r /plugin-src /tmp/plugin-src && \
+        /venv/bin/python -m pip install -q --no-deps --no-cache-dir --force-reinstall /tmp/plugin-src && \
+        /venv/bin/python -c 'import eddie, importlib.util as u; print(\"EDDIE\", eddie.__version__, \"(eddie.package_files present:\", u.find_spec(\"eddie.package_files\") is not None, \")\")' && \
         setpriv --reuid=nonroot --regid=nonroot --init-groups \
         /venv/bin/python -m pytest /plugin-tests -p no:cacheprovider -q -rA ${PYTEST_ARGS:-}"
     ;;
