@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.2.1] — 2026-12-16
+
+- Fix: `local_file` assets expand their path templates (`~`, `${THREEDGEO_DATA_DIR}`, `${PROJ_GRID_DIR}`) wherever a file is opened (the runner's asset lookup, jobs and the GDAL environment), not only at resolve. No output changes.
+
 ## [0.2.0] — 2026-12-15
 
 - Transport uses every roughness in the style (issue 5 option A, ADR 0052): one material and primitive per distinct roughness, so rail tracks (0.6), bridge structures and sleepers (0.9) are no longer drawn at the road default (0.95). Default transport output changes; other layers are unchanged.
