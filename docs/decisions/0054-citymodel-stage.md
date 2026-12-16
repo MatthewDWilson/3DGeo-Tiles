@@ -83,5 +83,5 @@
 - **3DCityDB round trip (Kaiapoi):** all 12 files imported in 9 s and exported in 6 s, with the same counts both ways: 4,642 buildings, 100 TINs, 24 water bodies. `lod22_valid` and the val3dity codes survive (as strings, as ADR 0053 noted).
 
 ## Consequences
-- An opt-in product folder and a manifest block: a MINOR release (0.3.0) when approved.
+- An opt-in product folder and a manifest block: a MINOR release (0.4.0) when approved.
 - The spike script stays on its branch (PR 13); nothing in the pipeline imports it.

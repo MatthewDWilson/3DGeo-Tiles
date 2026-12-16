@@ -387,7 +387,7 @@ build/<aoi_id>/<product_fp16>/            # immutable product directory
 build/<aoi_id>/latest.json                # mutable pointer, written atomically (tmp + os.replace)
 ```
 
-(Amendment, 0.3.0, pending approval in Decisions batch 1: the `citymodel/` folder and the manifest's `citymodel` block exist only when the city model is enabled; see `docs/CITYMODEL.md`.)
+(Amendment, 0.4.0, design approved in Decisions batch 1, P2-1; merge pending in batch 2: the `citymodel/` folder and the manifest's `citymodel` block exist only when the city model is enabled; see `docs/CITYMODEL.md`.)
 
 (As built: publish writes `qa/qa-report.{json,md}`, `qa/validator-report.json`, `qa/stages.json` and `qa/stages/<stage>_qa.json`, but no `qa/screenshots/`. Screenshots come from the Playwright viewer suite (§5.9) and are kept outside the product.)
 
