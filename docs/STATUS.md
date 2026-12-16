@@ -61,6 +61,7 @@ Runs beside the Phase 2 agent at the human's request (17 December 2026): its own
   - **Headless WebGL on the workstation, root cause:** with `DISPLAY=:0` set, ANGLE's Vulkan back end calls `xcb_connect()`. When WSLg's X server is not up (no `/tmp/.X11-unix` socket), EGL fails ("eglInitialize SwANGLE failed") and there is no WebGL: 0 of 3 launches failed this way at one point, and 4 of 4 worked with `DISPLAY` unset. The viewer suite (`packages/core/tests/viewer/conftest.py`) and the Terria script now launch Chromium without `DISPLAY` or `WAYLAND_DISPLAY`. Before the fix, the merge gate's viewer step failed twice: all 14 tests timed out in setup.
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
+- **Superseded 2026-12-17 (ADR 0056):** the repository is public, and CI runs on pull requests and pushes to `main` again (#16, P2-11). The notes below are the record.
 - **Why:** the account's GitHub Actions minutes reached 99% on 2026-12-12 (about 1,700 billed minutes since 1 December: 125 runs of about 14 minutes; viewer job about 8.4 minutes, lint and tests about 5.9).
 - **Now:** `ci.yml` runs only on `workflow_dispatch`, and no runs are started unless the human asks. The merge gate is `scripts/ci_local.sh` on the PR head, with its result block pasted into the PR.
 - **Pushes:** in batches.

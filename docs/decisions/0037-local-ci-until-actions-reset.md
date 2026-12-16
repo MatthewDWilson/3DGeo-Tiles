@@ -1,6 +1,6 @@
 # ADR 0037: Local CI until the GitHub Actions minutes reset
 
-- **Status:** accepted (the human's decision, 2026-12-12: "local CI now, trim after the reset").
+- **Status:** superseded by ADR 0056 (17 December 2026): CI runs on pull requests again.
 - **Date:** 2026-12-12
 - **Context:** the repository is private, so its Actions runs are billed against the account's included minutes. By 12 December they were at 99%: about 1,700 billed minutes since 1 December, from 125 runs of about 14 minutes each (the viewer job about 8.4 minutes, lint and tests about 5.9). At 100%, CI on private repositories stops until the billing cycle resets. M10's stacked PRs, each merge of `main` down the stack, and frequent pushes caused most of the runs.
 

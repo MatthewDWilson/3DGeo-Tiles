@@ -4,9 +4,13 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
-## [0.3.2] — 2026-12-17
+## [0.3.5] — 2026-12-17
 
 - .claude/settings.json: remove the two Write(...) deny rules that never match (Edit rules cover every file-editing tool); add Edit(**/.env) and Read/Edit deny rules for the EDDIE key files beside the M12 worktree (Decisions batch 1, P2-13).
+
+## [0.3.3] — 2026-12-17
+
+- CI on pull requests and pushes to main again (ADR 0056, superseding ADR 0037; Decisions batch 1, P2-11). CLAUDE.md: CI is the merge gate again.
 
 ## [0.3.0] — 2026-12-17
 
