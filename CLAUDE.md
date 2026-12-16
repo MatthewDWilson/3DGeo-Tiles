@@ -81,12 +81,12 @@ At the human's request (17 December 2026), **Phase 2 and M12 run in parallel**, 
   - Push at least every hour of work and tick the boxes as you go.
   - The merged PR and `docs/STATUS.md` are the record of each milestone. Do not open issues for progress notes.
   - The human judges progress by GitHub alone.
-- **Branch protection is not available.** The repository is private on GitHub Free, so GitHub refuses branch protection and rulesets. The human wants CI required before merging (R1, dev issue 3), so enforce it yourself: never merge a PR unless its latest CI run is green (`gh pr checks`). Do not try to configure protection.
-- **Temporary rule, until the Actions minutes reset (ADR 0037):** GitHub Actions CI is manual only (`workflow_dispatch`), so nothing runs on push or pull request.
-  - **Merge gate:** run `scripts/ci_local.sh` (lint, mypy, unit and integration tests, doctor, the Playwright viewer suite) on a clean checkout of the PR head, paste its result block (commit SHA, commands, pass counts, durations) into the PR, and merge only if every step passes and the SHA is the PR head.
-  - **Do not start `workflow_dispatch` runs** unless the human asks.
-  - **Push in batches** to PR branches, not in many small steps.
-  - The trimmed workflow (branch `ci-trim-after-reset`, kept only in the development record) is **not** to be merged (the human, dev issue 50): the repository will be public by then.
+- **CI is the merge gate (ADR 0056).** GitHub Actions CI (`ci.yml`) runs on every pull request and every push to `main`. The repository is public, so standard hosted runners cost nothing.
+  - **Merge gate:** merge only when the latest CI run on the PR head is green (`gh pr checks <n>`, every check passing, and the head SHA is the one you mean to merge, `--match-head-commit`).
+  - **Rulesets:** GitHub can enforce this itself with a ruleset on `main`. Only the human sets that up (Settings → Rules; it needs admin rights). Until they do, the agents enforce it.
+  - **Flaky failures:** re-run the failed jobs (`gh run rerun <id> --failed`) at most once. Say so in the PR. Never merge on a red run.
+  - **`scripts/ci_local.sh`** (lint, mypy, unit and integration tests, doctor, the viewer suite) stays available for local checks under `3dgeo-heavy`. It is no longer the merge gate.
+  - The local-gate rule of ADR 0037 is superseded, and the trimmed workflow (branch `ci-trim-after-reset`, in the development record only) is not needed.
 
 ## Working rules (plan §8, copied in M1; the plan is authoritative if they ever differ)
 
