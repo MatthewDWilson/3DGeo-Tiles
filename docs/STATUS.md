@@ -139,7 +139,7 @@ Each site was rebuilt in the working clone from the source lock of its previous 
 - Added to plan M13 at the human's request: a coastal site using LINZ coastal bathymetric LiDAR, to test depth attributes for rendering.
 - Spike: public bucket `nz-coastal`, about 30 surveys (2024–2026), DEMs with the seabed (Bay of Islands tile AV29 down to −27.8 m), CC BY 4.0, EPSG 2193. The files carry no vertical CRS, so the datum is still [verify], as are the offshore extent and bathymetric point classes.
 
-## Spike: CityJSON/CityGML export (issue 12, PR 13, ADR 0053 proposed; 2026-12-15)
+## Spike: CityJSON/CityGML export (issue 12, PR 13, ADR 0053 proposed; 2026-12-15/16)
 - No product or contract change; the design waits for the human.
 - `scripts/spike_cityjson.py` exports buildings, water and terrain from the stage outputs (before tiling, the tiles' feature IDs) as CityJSON 2.0. It was tried on Kaiapoi, Christchurch and Auckland.
 - **Format checks:** cjval and the CityGML 3.0 schema (citygml-tools 2.5.0) pass everywhere. 3DCityDB 5.1.4 (citydb-tool 1.4.1) imports every object.
@@ -151,7 +151,13 @@ Each site was rebuilt in the working clone from the source lock of its previous 
   - attribution has no XML home;
   - a single terrain TIN is non-manifold at the tile seams;
   - Auckland as one file is 593 MB of CityJSON and 5.5 GB of XML.
-- Details, recommendations, stage design and estimates (phase 1: 6.5–7 days) are in ADR 0053.
+- Details, recommendations, stage design and estimates are in ADR 0053.
+- **Round 2 (2026-12-16, the human on issue 12):**
+  - **Official buildings:** Luxembourg (EPSG 9897) and Zurich, passed through as `MultiSurface` LoD 2.2 with the tiles' IDs. All format checks and the 3DCityDB round trip pass. Uncleaned, 69% / 87% of the official buildings failed val3dity: the LoD1.2 footprint and sliver triangles were degenerate at 1 mm. With the cleaning, 0 / 23 are invalid.
+  - **Colours:** stored as materials. They survive citygml-tools and the 3DCityDB round trip exactly. They cost +7% on the buildings file (+2–3% gzipped). ninja shows them only with at most about 200 materials.
+  - **Invalid LoD2.2, option (a):** `lod22_valid` and `lod22_val3dity_errors`, which survive XML and 3DCityDB. 92–95% of the invalid ones have a valid LoD1.2.
+  - **Extension URL:** the file is versioned at `docs/schemas/cityjson/3dgeo-tiles/1.0/`, with a placeholder Pages URL. cjval and cjio fetch raw, redirect and (once served) Pages URLs. cjio 0.10.1 `validate` is broken for any file with an extension.
+  - **Phase 1 estimate:** now 8.25–8.75 days.
 
 ## Repository move (2026-12-15)
 - This repository (`MatthewDWilson/3DGeo-Tiles`) was created fresh by the human. It holds the development history with issue and PR references made plain text ("dev PR N", "dev issue N"), and every tag. The development repository is now `MatthewDWilson/3DGeo-Tiles-dev` (private) and stays the record.

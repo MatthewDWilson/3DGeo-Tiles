@@ -12,13 +12,19 @@ product's manifest), *before* tiling:
   ``feature_id`` is the tiles' feature ID.
 - **Water:** one ``WaterBody`` per water polygon, a flat ``WaterSurface`` at the
   stage's surface height (level + offset).
-- **Terrain:** one ``TINRelief`` from the level-3 terrain meshes (before skirts).
+- **Terrain:** one ``TINRelief`` per level-3 terrain mesh (before skirts).
+- **Official buildings** (round 2): the locked ``buildings_3d`` source decoded again with
+  the stage's reader, as a MultiSurface LoD 2.2 (slivers dropped) beside the LoD1.2 block.
+- **Colours** (round 2): roof and facade colours as materials (theme ``3dgeo-tiles``).
+- **Validity** (round 2, option (a)): ``--validity <val3dity report>`` adds ``lod22_valid``
+  and ``lod22_val3dity_errors``.
 
     pixi run python scripts/spike_cityjson.py build/kaiapoi-poc/<product> out/ \\
-        [--layers buildings,water,terrain]
+        [--layers buildings,water,terrain] [--validity report.json] [--xml-ids]
 
-Heights are NZVD2016 (the region's vertical CRS); the reference system is the compound
-CRS. Writes ``<aoi>.city.json`` and a summary JSON.
+Heights are in the region's vertical CRS; the reference system is the EPSG compound CRS
+where one exists, else the horizontal CRS plus ``+verticalReferenceSystem``. Writes
+``<aoi>.city.json`` and a summary JSON.
 """
 
 from __future__ import annotations
