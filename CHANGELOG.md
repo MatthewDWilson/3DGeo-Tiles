@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.2.4] — 2026-12-17
+
+- .claude/settings.json: remove the two Write(...) deny rules that never match (Edit rules cover every file-editing tool); add Edit(**/.env) and Read/Edit deny rules for the EDDIE key files beside the M12 worktree (Decisions batch 1, P2-13).
+
 ## [0.2.2] — 2026-12-17
 
 - CLAUDE.md: two agents in parallel (Phase 2 and M12, at the human's request), the heavy-job lock, watcher routing and decision batches. Documentation only.
