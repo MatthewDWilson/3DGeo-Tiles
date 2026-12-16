@@ -146,6 +146,12 @@ def style_config(cfg: Mapping[str, Any], style: Style) -> dict[str, Any]:
         "default_colour": road["default"]["colour"],
         "unpaved_colour": road["unpaved"]["colour"],
         "roughness": road["default"]["roughness"],
+        # Issue 5 (option A): every roughness in the style is used.
+        "roughness_by_class": {k: v["roughness"] for k, v in road["surface_by_class"].items()},
+        "unpaved_roughness": road["unpaved"]["roughness"],
+        "structure_roughness": road.get("bridge_structure", {}).get("roughness"),
+        "rail_roughness": road.get("rail_track", {}).get("roughness"),
+        "sleeper_roughness": road.get("rail_sleeper", {}).get("roughness"),
         "structure_colour": road.get("bridge_structure", {}).get("colour", "#9c9a93"),
         "rail_colour": road.get("rail_track", {}).get("colour", "#4a4643"),
         "sleeper_colour": road.get("rail_sleeper", {}).get("colour", "#8b877f"),
@@ -165,6 +171,23 @@ def colour_for(row: Mapping[str, Any], cfg: Mapping[str, Any]) -> tuple[int, int
     if row.get("road_surface") in UNPAVED:
         return hex_rgba(cfg["unpaved_colour"])
     return hex_rgba(cfg["colour_by_class"].get(row.get("class"), cfg["default_colour"]))
+
+
+def roughness_for(row: Mapping[str, Any], cfg: Mapping[str, Any]) -> float:
+    """A road surface's roughness: unpaved, else its class, else the default (issue 5)."""
+    if row.get("road_surface") in UNPAVED:
+        return float(cfg["unpaved_roughness"])
+    return float(cfg["roughness_by_class"].get(row.get("class"), cfg["roughness"]))
+
+
+def transport_material(roughness: float | None, cfg: Mapping[str, Any]) -> MaterialSpec:
+    """The material for a roughness; the default one is called ``transport``, others
+    ``transport-r<hundredths>`` (``transport-r60`` for 0.6), so equal values share one."""
+    default = float(cfg["roughness"])
+    r = default if roughness is None else float(roughness)
+    if r == default:
+        return MaterialSpec("transport", roughness=default)
+    return MaterialSpec(f"transport-r{round(r * 100):02d}", roughness=r)
 
 
 def skip_reason(row: Mapping[str, Any], cfg: Mapping[str, Any]) -> str | None:
@@ -372,7 +395,8 @@ class TransportStage:
     # 7: road markings (ADR 0032, issue #31); 8: edge lines on local roads, junction
     # mouths and give-way lines (issue #31); 9: bridge ends follow the DSM where the
     # DEM dips under the abutment (#18)
-    algorithm_version = "10"  # 10: licence_refs as source IDs (#62); give-way side per region
+    # 10: licence_refs as source IDs (#62); give-way side per region
+    algorithm_version = "11"  # 11: every style roughness used, one primitive each (issue 5)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "transport"
@@ -528,7 +552,10 @@ class TransportStage:
 
         anchor = anchor_for(ctx)
         transformer = vertical_transformer()
-        material = MaterialSpec("transport", roughness=float(cfg["roughness"]))
+        material = transport_material(None, cfg)
+        structure_mat = transport_material(cfg.get("structure_roughness"), cfg)
+        rail_mat = transport_material(cfg.get("rail_roughness"), cfg)
+        sleeper_mat = transport_material(cfg.get("sleeper_roughness"), cfg)
         structure_rgba = hex_rgba(cfg["structure_colour"])
         rail_rgba = hex_rgba(cfg["rail_colour"])
         sleeper_rgba = hex_rgba(cfg["sleeper_colour"])
@@ -563,17 +590,30 @@ class TransportStage:
                     if np.isfinite(z):
                         surface_at_point[fid] = float(z)
                 row = self._row(rows[fid], cfg, fid in deck_fids, fid in rail_profiles)
-                items.append(FeatureMesh(row, xyz, tris, colour_for(rows[fid], cfg)))
+                surface_mat = transport_material(roughness_for(rows[fid], cfg), cfg)
+                items.append(
+                    FeatureMesh(row, xyz, tris, colour_for(rows[fid], cfg), material=surface_mat)
+                )
                 if f"stris{i}" in arr.files and len(arr[f"stris{i}"]):
                     items.append(
-                        FeatureMesh(row, arr[f"sxyz{i}"], arr[f"stris{i}"], structure_rgba)
-                    )
+                        FeatureMesh(
+                            row, arr[f"sxyz{i}"], arr[f"stris{i}"], structure_rgba,
+                            material=structure_mat,
+                        )
+                    )  # fmt: skip
                 if f"sltris{i}" in arr.files and len(arr[f"sltris{i}"]):
                     items.append(
-                        FeatureMesh(row, arr[f"slxyz{i}"], arr[f"sltris{i}"], sleeper_rgba)
-                    )
+                        FeatureMesh(
+                            row, arr[f"slxyz{i}"], arr[f"sltris{i}"], sleeper_rgba,
+                            material=sleeper_mat,
+                        )
+                    )  # fmt: skip
                 if f"rtris{i}" in arr.files and len(arr[f"rtris{i}"]):
-                    items.append(FeatureMesh(row, arr[f"rxyz{i}"], arr[f"rtris{i}"], rail_rgba))
+                    items.append(
+                        FeatureMesh(
+                            row, arr[f"rxyz{i}"], arr[f"rtris{i}"], rail_rgba, material=rail_mat
+                        )
+                    )
                 if f"mtris{i}" in arr.files and len(arr[f"mtris{i}"]):
                     n_mark_tris += len(arr[f"mtris{i}"])
                     items.append(FeatureMesh(row, arr[f"mxyz{i}"], arr[f"mtris{i}"], marking_rgba))
