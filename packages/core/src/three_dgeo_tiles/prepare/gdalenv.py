@@ -30,12 +30,15 @@ def remote_reads() -> Iterator[None]:
 
 def data_sources(entry: LockEntry, cache_root: Path) -> list[str]:
     """GDAL paths of an entry's data assets: the cached file if present, else /vsicurl/."""
+    from three_dgeo_tiles.sources.local_file import asset_path
+
     out = []
     for a in sorted(entry.assets, key=lambda a: a.id):
         if a.role != "data":
             continue
-        if a.path and not a.path.startswith("$") and (cache_root / a.path).is_file():
-            out.append(str(cache_root / a.path))
+        path = asset_path(entry, a, cache_root)
+        if path is not None and path.is_file():
+            out.append(str(path))
         elif a.url:
             out.append(f"/vsicurl/{a.url}")
         else:

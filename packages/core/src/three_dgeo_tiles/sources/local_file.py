@@ -30,6 +30,19 @@ def expand(template: str) -> Path:
     return Path(out).expanduser()
 
 
+def asset_path(entry: LockEntry, asset: LockedAsset, cache_root: Path) -> Path | None:
+    """Where a locked asset's file is: a ``local_file`` path template expanded (``~``,
+    ``${THREEDGEO_DATA_DIR}``, ``${PROJ_GRID_DIR}``), any other path under the cache
+    root. A ``local_file`` path that is still relative after expansion (the test
+    fixtures' locks) is under the cache root too. None when the asset records no path."""
+    if not asset.path:
+        return None
+    if entry.adapter == "local_file":
+        path = expand(asset.path)
+        return path if path.is_absolute() else cache_root / path
+    return cache_root / asset.path
+
+
 class LocalFile:
     def resolve(self, desc: SourceDescriptor, ctx: Context) -> LockEntry:
         paths = desc.params.get("paths") or []

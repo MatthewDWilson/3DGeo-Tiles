@@ -164,10 +164,13 @@ def check_request(req: BuildRequest, max_area_km2: float = MAX_AREA_KM2) -> floa
 def _cached(lock: Any, cache_root: Path) -> bool:
     """Every locked asset is in the cache with its recorded checksum."""
     from three_dgeo_tiles.sources.http import sha256_file
+    from three_dgeo_tiles.sources.local_file import asset_path
 
     for e in lock.entries:
         for a in e.assets:
-            p = cache_root / a.path
+            p = asset_path(e, a, cache_root)
+            if p is None:
+                continue  # record-only: read over HTTP in prepare, never cached
             if not p.is_file() or not a.sha256 or sha256_file(p) != a.sha256:
                 return False
     return True

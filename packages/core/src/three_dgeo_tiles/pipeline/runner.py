@@ -112,7 +112,10 @@ class BuildContext:
         checksum, not the file's: without this check a stage could read another
         lock's file and be recorded as built from this one."""
         asset = entry.assets[index]
-        candidates = [self.cache_root / str(asset.path)] if asset.path else []
+        from three_dgeo_tiles.sources.local_file import asset_path
+
+        own = asset_path(entry, asset, self.cache_root)
+        candidates = [own] if own is not None else []
         if entry.adapter == "overture":
             # A lock is a replayable input and is not rewritten when an extract moves
             # to its per-AOI name, so the canonical name is tried too (ADR 0028).
