@@ -32,7 +32,7 @@ Details:
 - **Root properties:**
   - `+sources`: the product's attribution (source, licence, credit);
   - `+verticalReferenceSystem`: needed where EPSG has no compound CRS (see mapping problem 1).
-  - Both are declared in a small CityJSON Extension, `scripts/cityjson/3dgeo-tiles.ext.json`.
+  - Both are declared in a small CityJSON Extension, `docs/schemas/cityjson/3dgeo-tiles/1.0/3dgeo-tiles.ext.json`.
 - **Vertices:** integers at 1 mm (`transform`), de-duplicated, unused ones removed.
 
 ### Tools (spike only: none is a project dependency)

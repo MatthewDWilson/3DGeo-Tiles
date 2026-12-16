@@ -41,9 +41,13 @@ from three_dgeo_tiles.logging import get_logger
 log = get_logger("spike_cityjson")
 
 SCALE = 0.001
-EXTENSION = json.loads((Path(__file__).parent / "cityjson" / "3dgeo-tiles.ext.json").read_text())
+EXT_PATH = Path(__file__).parents[1] / "docs/schemas/cityjson/3dgeo-tiles/1.0/3dgeo-tiles.ext.json"
+EXTENSION = json.loads(EXT_PATH.read_text())
 SNAP_FLOOR = True  # --no-snap: roofer's floor as written (to test what the snap changes)
 TERRAIN_PER_TILE = True  # --terrain-single-tin turns it off
+MATERIALS = True  # --no-materials: no appearance (to measure its size cost)
+THEME = "3dgeo-tiles"  # the appearance theme: the colours the tiles show
+VALIDITY: dict[str, dict[int, list[int]]] = {}  # --validity: fid -> geometry -> codes
 SNAP_TOL_M = 0.01  # roofer floor ring: vertices within 1 cm of the lowest (snap_ground)
 ATTRS = [
     "height_m", "height_source", "height_confidence", "lod", "reconstruction_method",
@@ -164,7 +168,9 @@ def _roofer_solid(
     return geom
 
 
-def _extrusion(poly: shapely.Polygon, base: float, top: float, vx: Vertices) -> dict[str, Any]:
+def _extrusion(
+    poly: shapely.Polygon, base: float, top: float, vx: Vertices, lod: str = "1"
+) -> dict[str, Any]:
     """Our LoD1 prism as a closed Solid: ground (down), roof (up), one wall per edge."""
     poly = orient(poly, 1.0)  # exterior CCW, holes CW
     rings = [np.asarray(poly.exterior.coords)[:-1]] + [
@@ -183,7 +189,7 @@ def _extrusion(poly: shapely.Polygon, base: float, top: float, vx: Vertices) -> 
                 values.append(2)
     return {
         "type": "Solid",
-        "lod": "1",
+        "lod": lod,
         "boundaries": [surfaces],
         "semantics": {
             "surfaces": [{"type": "GroundSurface"}, {"type": "RoofSurface"},
@@ -193,17 +199,144 @@ def _extrusion(poly: shapely.Polygon, base: float, top: float, vx: Vertices) -> 
     }  # fmt: skip
 
 
-def buildings(product: Path, work: Path, vx: Vertices, objs: dict[str, Any]) -> dict[str, Any]:
+class Materials:
+    """CityJSON ``appearance.materials``, one per distinct colour."""
+
+    def __init__(self) -> None:
+        self.index: dict[str, int] = {}
+        self.items: list[dict[str, Any]] = []
+
+    def add(self, hex_colour: str | None) -> int | None:
+        if not hex_colour:
+            return None
+        h = hex_colour.lower()
+        i = self.index.get(h)
+        if i is None:
+            rgb = [round(int(h[k : k + 2], 16) / 255.0, 4) for k in (1, 3, 5)]
+            i = self.index[h] = len(self.items)
+            self.items.append({"name": h, "diffuseColor": rgb, "ambientIntensity": 1.0})
+        return i
+
+
+def _hex(rgba: Any) -> str:
+    return "#{:02x}{:02x}{:02x}".format(*(int(v) for v in rgba[:3]))
+
+
+def _paint(g: dict[str, Any], roof: int | None, wall: int | None) -> None:
+    """Roof colour on roof surfaces, facade colour on walls (and on surfaces of other
+    types roofer writes, such as outer ceilings), none on the ground surface."""
+    if not MATERIALS or (roof is None and wall is None):
+        return
+    sem = g.get("semantics")
+    kinds = [s["type"] for s in sem["surfaces"]] if sem else []
+
+    def pick(v: int | None) -> int | None:
+        k = kinds[v] if v is not None and kinds else None
+        return roof if k == "RoofSurface" else None if k == "GroundSurface" else wall
+
+    if g["type"] == "Solid":
+        vals = [[pick(v) for v in shell] for shell in sem["values"]]
+    else:
+        vals = [pick(v) for v in sem["values"]]
+    g["material"] = {THEME: {"values": vals}}
+
+
+def _colours(row: Any) -> tuple[str | None, str | None]:
+    """(roof, facade) as the tiles chose them: the companion's roof colour and the
+    style's facade colour (``style_choices``)."""
+    choices = json.loads(row.get("style_choices") or "{}")
+    return row.get("roof_colour"), choices.get("facade_colour")
+
+
+def _official(work: Path, ids: set[str]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Decode the official 3D Tiles source again (the stage keeps no triangles):
+    building_id -> OfficialBuilding, and the source images (for mean texture colours)."""
+    from three_dgeo_tiles import crs
+    from three_dgeo_tiles.buildings.official import load_entry
+    from three_dgeo_tiles.crs import vertical_transformer
+    from three_dgeo_tiles.pipeline.runner import BuildContext
+    from three_dgeo_tiles.sources.lock import SourceLock
+
+    lock = SourceLock.read(work / "resolve" / "source_lock.json")
+    crs.set_region(lock.region or crs.DEFAULT_REGION)
+    ctx = BuildContext(
+        aoi=None, halo_m=lock.halo_m, lock=lock, cache_root=data_dir() / "sources",
+        work_root=work, config={}, grid=None,
+    )  # type: ignore[arg-type]  # fmt: skip
+    transformer = vertical_transformer()
+    found: dict[str, Any] = {}
+    images: dict[str, Any] = {}
+    for entry in (e for e in lock.entries if e.role == "buildings_3d"):
+        files = [
+            (a.id, ctx.asset_file(entry, i)) for i, a in enumerate(entry.assets) if a.role == "data"
+        ]
+        imgs, bs = load_entry(entry, files, transformer)
+        images.update(imgs)
+        found.update({k: v for k, v in bs.items() if k in ids})
+    return found, images
+
+
+def _official_surfaces(b: Any, vx: Vertices) -> dict[str, Any]:
+    """The publisher's triangles as a MultiSurface LoD 2.2, one surface per triangle,
+    typed by its normal as the tiles do (roof up, ground down, else wall)."""
+    from three_dgeo_tiles.buildings.official import triangle_kinds
+
+    kinds = ["GroundSurface", "RoofSurface", "WallSurface"]
+    surfaces, values = [], []
+    for part in b.parts:
+        ids = [vx.add(*p) for p in part.xyz]
+        kind = triangle_kinds(part.xyz, part.tris)
+        for (a, c, d), k in zip(part.tris, kind, strict=True):
+            t = [ids[a], ids[c], ids[d]]
+            if len(set(t)) == 3:  # degenerate after 1 mm quantisation
+                surfaces.append([t])
+                values.append(kinds.index(str(k)))
+    return {
+        "type": "MultiSurface", "lod": "2.2", "boundaries": surfaces,
+        "semantics": {"surfaces": [{"type": k} for k in kinds], "values": values},
+    }  # fmt: skip
+
+
+def buildings(
+    product: Path, work: Path, vx: Vertices, objs: dict[str, Any], mats: Materials
+) -> dict[str, Any]:
     stage = _stage_dir(work, product, "buildings")
     comp = gpd.read_parquet(stage / "_companion.parquet")
     roofer = _roofer_features(stage)
-    stats: dict[str, int] = {}
+    off_rows = comp[comp["height_source"] == "official"]
+    t0 = time.monotonic()
+    official, images = (
+        _official(work, set(off_rows["source_record_id"])) if len(off_rows) else ({}, {})
+    )
+    stats: dict[str, Any] = {"official_decode_s": round(time.monotonic() - t0, 1)}
+    kinds: dict[str, int] = {}
+    validity = {"lod22_invalid": 0, "lod22_invalid_lod12_valid": 0, "lod22_invalid_no_lod12": 0}
     for _, row in comp.sort_values("feature_id").iterrows():
         fid = row["feature_id"]
         geoms: list[dict[str, Any]] = []
         method = str(row["reconstruction_method"])
         base = float(row["base_elev_m"])
-        if method.startswith("roofer") and fid in roofer:
+        roof_c, wall_c = _colours(row)
+        polys = (
+            list(row.geometry.geoms) if row.geometry.geom_type == "MultiPolygon" else [row.geometry]
+        )
+        if row["height_source"] == "official" and row["source_record_id"] in official:
+            from three_dgeo_tiles.buildings.official import texture_colour
+
+            b = official[row["source_record_id"]]
+            # the LoD1.2 block the tiles show far away: up to ZMed, else the roof top
+            med = json.loads(row["source_properties"] or "{}").get("ZMed")
+            top = float(med) if med not in (None, "") else float(row["roof_elev_max_m"])
+            for poly in polys:
+                geoms.append(_extrusion(poly, base, max(top, base + 1.0), vx, "1.2"))
+            geoms.append(_official_surfaces(b, vx))
+            if not wall_c:  # textured: the stage's mean texture colours (not stored)
+                wall = texture_colour(b, images, "WallSurface")
+                roof = texture_colour(b, images, "RoofSurface")
+                wall_c = _hex(wall) if wall else None
+                roof_c = _hex(roof) if roof else roof_c
+            kind = "official LoD2.2 MultiSurface"
+        elif method.startswith("roofer") and fid in roofer:
             chosen = "2.2" if row["lod"] == "LoD2.2" else "1.2"
             for lod in ("1.2", "2.2"):
                 if lod == "2.2" and chosen == "1.2":
@@ -215,17 +348,32 @@ def buildings(product: Path, work: Path, vx: Vertices, objs: dict[str, Any]) -> 
             kind = f"roofer LoD{chosen}"
         else:
             top = float(row["roof_elev_max_m"])
-            polys = (
-                list(row.geometry.geoms)
-                if row.geometry.geom_type == "MultiPolygon"
-                else [row.geometry]
-            )
-            for p in polys:
-                geoms.append(_extrusion(p, base, max(top, base + 0.5), vx))
+            for poly in polys:
+                geoms.append(_extrusion(poly, base, max(top, base + 0.5), vx))
             kind = "LoD1 extrusion"
-        stats[kind] = stats.get(kind, 0) + 1
-        objs[fid] = {"type": "Building", "attributes": _attributes(row), "geometry": geoms}
-    return {"buildings": len(comp), "by_kind": stats}
+        r, w = mats.add(roof_c), mats.add(wall_c)
+        for g in geoms:
+            _paint(g, r, w)
+        kinds[kind] = kinds.get(kind, 0) + 1
+        attrs = _attributes(row)
+        if VALIDITY and any(g["lod"] == "2.2" for g in geoms):
+            # option (a), the human on #12: keep an invalid LoD2.2, say so, keep LoD1.2
+            errs = VALIDITY.get(fid, {})
+            i22 = next(i for i, g in enumerate(geoms) if g["lod"] == "2.2")
+            i12 = [i for i, g in enumerate(geoms) if g["lod"] == "1.2"]
+            attrs["lod22_valid"] = i22 not in errs
+            if i22 in errs:
+                attrs["lod22_val3dity_errors"] = ",".join(str(c) for c in errs[i22])
+                validity["lod22_invalid"] += 1
+                if not i12:
+                    validity["lod22_invalid_no_lod12"] += 1
+                elif not any(i in errs for i in i12):
+                    validity["lod22_invalid_lod12_valid"] += 1
+        objs[fid] = {"type": "Building", "attributes": attrs, "geometry": geoms}
+    stats.update({"buildings": len(comp), "by_kind": kinds, "materials": len(mats.items)})
+    if VALIDITY:
+        stats["validity"] = validity
+    return stats
 
 
 # ----------------------------------------------------------------------------- water
@@ -352,6 +500,17 @@ def _crs_code(hcrs: str, vcrs: str) -> str:
     return hcrs
 
 
+def _val3dity_errors(report: Path) -> dict[str, dict[int, list[int]]]:
+    """feature ID -> geometry index -> sorted val3dity error codes."""
+    out: dict[str, dict[int, set[int]]] = {}
+    for f in json.loads(report.read_text())["features"]:
+        for e in f.get("errors") or []:
+            parts = dict(p.split("=", 1) for p in e["id"].split("|") if "=" in p)
+            g = int(parts.get("geom", -1))
+            out.setdefault(f["id"], {}).setdefault(g, set()).add(int(e["code"]))
+    return {k: {g: sorted(c) for g, c in v.items()} for k, v in out.items()}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("product", type=Path)
@@ -362,8 +521,16 @@ def main() -> int:
         "--terrain-single-tin", action="store_true", help="one TINRelief, not one per tile"
     )
     ap.add_argument("--xml-ids", action="store_true", help="NCName-safe object keys (gml:id)")
+    ap.add_argument("--no-materials", action="store_true", help="no roof and facade colours")
+    ap.add_argument(
+        "--validity", type=Path, help="val3dity report of this export: LoD2.2 validity attributes"
+    )
+    ap.add_argument("--ext-url", help="extension URL to write (tests which URL forms tools fetch)")
     args = ap.parse_args()
-    global SNAP_FLOOR, TERRAIN_PER_TILE
+    global SNAP_FLOOR, TERRAIN_PER_TILE, MATERIALS
+    MATERIALS = not args.no_materials
+    if args.validity:
+        VALIDITY.update(_val3dity_errors(args.validity))
     SNAP_FLOOR = not args.no_snap
     TERRAIN_PER_TILE = not args.terrain_single_tin
     manifest = json.loads((args.product / "manifest.json").read_text())
@@ -372,12 +539,16 @@ def main() -> int:
     x, y = manifest["anchor"]["projected"]
     vx = Vertices((math.floor(x) - 5000.0, math.floor(y) - 5000.0, -100.0))
     objs: dict[str, Any] = {}
+    mats = Materials()
     summary: dict[str, Any] = {"product": args.product.name, "aoi_id": aoi, "seconds": {}}
     for layer in args.layers.split(","):
         t0 = time.monotonic()
-        summary[layer] = {"buildings": buildings, "water": water, "terrain": terrain}[layer](
-            args.product, work, vx, objs
-        )
+        if layer == "buildings":
+            summary[layer] = buildings(args.product, work, vx, objs, mats)
+        else:
+            summary[layer] = {"water": water, "terrain": terrain}[layer](
+                args.product, work, vx, objs
+            )
         summary["seconds"][layer] = round(time.monotonic() - t0, 1)
         log.info("exported", layer=layer, **summary[layer])
     hcrs = manifest["anchor"]["projected_crs"].split(":")[1]
@@ -393,12 +564,16 @@ def main() -> int:
             "referenceSystem": f"https://www.opengis.net/def/crs/EPSG/0/{_crs_code(hcrs, vcrs)}",
             "title": f"3DGeo-Tiles {aoi}, product {args.product.name} (spike export)",
         },
-        "extensions": {"3DGeoTiles": {"url": EXTENSION["url"], "version": EXTENSION["version"]}},
+        "extensions": {
+            "3DGeoTiles": {"url": args.ext_url or EXTENSION["url"], "version": EXTENSION["version"]}
+        },
         "+verticalReferenceSystem": f"https://www.opengis.net/def/crs/EPSG/0/{vcrs}",
         "+sources": attribution["sources"],
         "CityObjects": dict(sorted((ncname(k) if args.xml_ids else k, v) for k, v in objs.items())),
         "vertices": _compact(objs, vx.items),
     }
+    if mats.items:
+        doc["appearance"] = {"materials": mats.items, "default-theme-material": THEME}
     args.out.mkdir(parents=True, exist_ok=True)
     path = args.out / f"{aoi}.city.json"
     path.write_text(json.dumps(doc, separators=(",", ":")) + "\n", encoding="utf-8")
