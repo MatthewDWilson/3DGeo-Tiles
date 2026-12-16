@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Compose overlay: the 3DGeo-Tiles plugin in an EDDIE v5 stack (plan §7 M12, ADR 0053).
+#
+#   THREEDGEO_REPO=~/src/3dgeo-tiles-public \
+#   docker compose -f <eddie>/docker-compose.yml -f "$THREEDGEO_REPO/docker/compose.eddie.yml" \
+#     --project-directory <eddie> up -d --build backend celery_worker
+#
+# Builds the backend and worker FROM the stack's own images (build those first:
+# `docker compose build` in the EDDIE checkout) and tags the results separately, so
+# the plain EDDIE images stay as they are (EDDIE runs with the plugin absent when
+# this overlay is left out). Adds no Redis, PostGIS or /wps of its own.
+#
+# THREEDGEO_REPO must be absolute: compose resolves relative paths in this file
+# against the EDDIE project directory.
+
+services:
+  # /stored_data is root-owned in the EDDIE images (their ACLs do not survive the
+  # image store), so the worker (nonroot) cannot create the plugin's data directory.
+  threedgeo_init:
+    image: eddie-backend:latest
+    user: root
+    entrypoint: ["bash", "-c", "mkdir -p /stored_data/3dgeo-tiles && chown nonroot:nonroot /stored_data/3dgeo-tiles"]
+    volumes:
+      - stored_data:/stored_data
+    restart: "no"
+
+  backend:
+    image: eddie-backend-3dgeo-tiles:latest
+    build:
+      context: ${THREEDGEO_REPO:?set THREEDGEO_REPO to the absolute path of the 3DGeo-Tiles checkout}
+      dockerfile: docker/eddie-plugin.Dockerfile
+      args:
+        EDDIE_IMAGE: eddie-backend:latest
+    environment:
+      THREEDGEO_DATA_DIR: /stored_data/3dgeo-tiles
+      THREEDGEO_PUBLIC_URL: ${THREEDGEO_PUBLIC_URL:-}
+    depends_on:
+      threedgeo_init:
+        condition: service_completed_successfully
+
+  celery_worker:
+    image: eddie-celery_worker-3dgeo-tiles:latest
+    build:
+      context: ${THREEDGEO_REPO:?set THREEDGEO_REPO to the absolute path of the 3DGeo-Tiles checkout}
+      dockerfile: docker/eddie-plugin.Dockerfile
+      args:
+        EDDIE_IMAGE: eddie-celery_worker:latest
+    environment:
+      THREEDGEO_DATA_DIR: /stored_data/3dgeo-tiles
+      THREEDGEO_PUBLIC_URL: ${THREEDGEO_PUBLIC_URL:-}
+      # Set only for the integration test (a registry holding the fixture profile).
+      THREEDGEO_REGISTRY_DIR: ${THREEDGEO_REGISTRY_DIR:-}
+      THREEDGEO_BUILD_WORKERS: ${THREEDGEO_BUILD_WORKERS:-}
+    depends_on:
+      threedgeo_init:
+        condition: service_completed_successfully
