@@ -21,6 +21,10 @@
 | M11 Standalone API | Done 2026-12-14 (dev PR 64, tag `m11-done`, ADR 0050) | |
 | M12 EDDIE v5 plugin | In progress from 2026-12-17 (PR #17, ADR 0060; M12 agent, in parallel with Phase 2) | R5 |
 
+## Phase 2 (session `impl`; started 2026-12-17)
+- The human approved Phase 2 and a second agent for M12 on 2026-12-17. The two run in parallel; CLAUDE.md "Two agents in parallel" has the rules (0.2.2). M12 writes its own section.
+- Order: CLAUDE.md PR (0.2.2), Decisions batch 1, CityJSON phase 1 (ADR 0053) and the context layer (plan workstream B).
+
 ## Blocked
 - **Resolved (issue 5):** unused style roughness values: the human chose option A (honour them); done in 0.2.0 (ADR 0052).
 - **Resolved:** output contract (dev PR 54): schema 1.2.0 adds `official` and `procedural` (option A, ADR 0046, dev PR 59); Luxembourg republished.
