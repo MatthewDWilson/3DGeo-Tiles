@@ -253,3 +253,16 @@ def test_local_file_assets_resolve_their_path_template(
     remote = LockedAsset(id="r", url="https://example.org/r.tif")
     entry2 = entry.model_copy(update={"assets": [*entry.assets, remote]})
     assert _cached(ctx.lock.model_copy(update={"entries": [entry2]}), ctx.cache_root)
+
+
+def test_local_file_relative_path_is_under_cache_root(tmp_path: Path) -> None:
+    """A relative ``local_file`` path (the fixture locks) stays under the cache root."""
+    from three_dgeo_tiles.sources.local_file import asset_path
+
+    asset = LockedAsset(id="dem.tif", path="dem/dem.tif", sha256="", size=0,
+                        checksum_source="local_file")  # fmt: skip
+    entry = LockEntry(
+        source_id="t.dem", adapter="local_file", role="dem", version={}, licence="x",
+        attribution="x", retrieved_at="2026-01-01T00:00:00Z", assets=[asset],
+    )  # fmt: skip
+    assert asset_path(entry, asset, tmp_path / "sources") == tmp_path / "sources/dem/dem.tif"
