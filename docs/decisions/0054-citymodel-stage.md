@@ -79,6 +79,7 @@
 - **ninja:** tiles from Kaiapoi, Luxembourg and Zurich, each reduced to 191 materials, render in colour (`docs/evidence/citymodel/`).
 - cjval: every file valid. CityGML: every file schema-valid. val3dity: 0 invalid water bodies or terrain TINs.
 - The numbers match the spike: Kaiapoi's 83 invalid LoD2.2 solids, 79 of them with a valid LoD1.2. The water polygons the spike found invalid are repaired.
+- **3DCityDB round trip (Auckland):** all 63 files; 52,485 buildings, 768 TINs and 1,915 water bodies imported and exported with the same counts both ways.
 - **3DCityDB round trip (Kaiapoi):** all 12 files imported in 9 s and exported in 6 s, with the same counts both ways: 4,642 buildings, 100 TINs, 24 water bodies. `lod22_valid` and the val3dity codes survive (as strings, as ADR 0053 noted).
 
 ## Consequences
