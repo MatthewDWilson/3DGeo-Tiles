@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.4.1] — 2026-12-17
+
+- Context layer (Phase 2 B1, ADR 0055): `3dgeo-tiles analyze-context`, analysis only. 100 m cells and street blocks with metrics, a 12-label context mixture and a confidence; GeoParquet, GeoPackage, a report and a contact sheet. The CityStack/citypy spike (B3, ADR 0059): concepts only, no dependency. ESA WorldCover 2021 as an optional land-cover source (B2, ADR 0057): a `grid_tiles` adapter, role `land_cover_grid`, and `acquire --only` to add a source to an existing lock. Context layer: the Global LCZ map v3.0.0 (an independent check on the labels) and the CGLS-LC100 forest-type layer as optional sources, read as AOI windows from Zenodo (`zenodo_cog` adapter; ADR 0058). No product changes.
+
 ## [0.4.0] — 2026-12-17
 
 - CityJSON city model, phase 1 (ADR 0053, accepted in Decisions batch 1, P2-1; ADR 0054): an opt-in `citymodel` stage (`build --citymodel [--citymodel-xml]`) writes one CityJSON 2.0 file per level-1 tile (and optionally CityGML 3.0) with official or roofer buildings (LoD1.2 + LoD2.2), roof and wall colours as materials (optional palette), water bodies and terrain TINs, `lod22_valid`/`lod12_valid` validity attributes from val3dity, a CityJSON Extension served from GitHub Pages, QA with val3dity, cjval and the CityGML schema, a pinned tool installer, a doctor check and a 3DCityDB round-trip script. Additive output contract change (plan §5.6): the `citymodel/` folder and manifest block exist only when enabled. The product budget excludes the city model (reported as `citymodel_bytes`). Results for five sites in ADR 0054.

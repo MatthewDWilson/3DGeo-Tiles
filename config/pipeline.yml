@@ -171,3 +171,7 @@ citymodel:          # ADR 0053, ADR 0054: CityJSON 2.0 (+ CityGML 3.0) per level
   material_palette: null  # e.g. 192: at most this many colours per file (median cut), for ninja
   include_procedural: true  # procedural buildings, flagged procedural: true
   validity: true      # val3dity on every file; lod22_valid/lod12_valid attributes (option (a))
+
+context:            # Phase 2 plan B1, ADR 0055: analysis only (3dgeo-tiles analyze-context)
+  cell_m: 100.0           # analysis cells, aligned to the tiling grid's origin
+  block_min_area_m2: 500.0  # street blocks smaller than this are left out

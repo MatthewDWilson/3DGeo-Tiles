@@ -141,22 +141,45 @@ def acquire(
         Path | None, typer.Option("--lock", help="Use this lock only; never re-resolve.")
     ] = None,
     out: OutOpt = None,
+    only: Annotated[
+        list[str] | None,
+        typer.Option(
+            "--only",
+            help="Resolve and acquire only these source IDs (repeatable), merged into the "
+            "AOI's existing lock; every other entry stays as locked.",
+        ),
+    ] = None,
 ) -> None:
     """Download and verify source data for an AOI into the raw cache.
 
     Without --lock: resolve, download, then write source_lock.json and coverage.md.
     With --lock: fetch only what is missing from the cache, verifying every checksum.
+    With --only: add or refresh just the named sources in the existing lock.
     """
     from three_dgeo_tiles.sources.lock import SourceLock
     from three_dgeo_tiles.sources.registry import (
         ResolveResult,
+        SourceError,
         acquire_sources,
+        merge_into,
         resolve_sources,
         write_outputs,
     )
 
     prof, descs, ctx = _context(aoi, profile)
     by_id = {d.id: d for d in descs}
+    if only:
+        unknown = sorted(set(only) - set(by_id))
+        if unknown:
+            raise SourceError(f"--only: not in profile {prof.id}: {unknown}")
+        existing = SourceLock.read(_out_dir(out, prof.aoi_id) / "source_lock.json")
+        with ctx.http:
+            result = resolve_sources(prof, [by_id[i] for i in only], ctx)
+            new = acquire_sources(result.lock, by_id, ctx)
+        merged = ResolveResult(merge_into(existing, new), result.skipped)
+        lock_path, cov = write_outputs(merged, _out_dir(out, prof.aoi_id))
+        _echo(f"{lock_path}\n{cov}\n{len(ctx.downloads)} downloads ({', '.join(only)})")
+        return
     with ctx.http:
         if lock is not None:
             locked = SourceLock.read(lock)
@@ -297,6 +320,52 @@ def build(
         _echo(f"publish blocked: {exc}", err=True)
         raise typer.Exit(1) from exc
     _echo(f"published {_home(product)} (QA {report['status']}); latest.json updated")
+
+
+@app.command("analyze-context")
+def analyze_context(
+    aoi: AoiOpt = DEFAULT_AOI,
+    profile: Annotated[
+        Path | None, typer.Option(help="Source profile (default: the POC lock).")
+    ] = None,
+    lock: Annotated[Path | None, typer.Option(help="Source lock (default: the AOI's).")] = None,
+    output: Annotated[
+        Path | None,
+        typer.Option(
+            help="Where to copy the outputs (default: $THREEDGEO_DATA_DIR/context/<aoi>)."
+        ),
+    ] = None,
+    workers: Annotated[int | None, typer.Option(help="Parallel workers.")] = None,
+) -> None:
+    """Context layer (Phase 2 plan B1, ADR 0055): cells and street blocks with metrics,
+    a context-label mixture and a confidence. Analysis only: no product, no style change."""
+    import shutil
+
+    from three_dgeo_tiles.config import data_dir
+    from three_dgeo_tiles.context.stage import context_pipeline
+    from three_dgeo_tiles.pipeline.build import build_context
+
+    prof = None
+    if profile is not None:
+        from three_dgeo_tiles.sources.config import Profile, _read_yaml
+
+        prof = Profile.model_validate(_read_yaml(profile))
+    ctx = build_context(
+        aoi,
+        lock,
+        None,
+        workers=workers,
+        aoi_id=prof.aoi_id if prof is not None else None,
+        overrides=prof.pipeline if prof is not None else None,
+    )
+    res = context_pipeline().run(ctx)["context"]
+    dest = (output or data_dir() / "context" / ctx.lock.aoi_id) / res.fp16
+    dest.mkdir(parents=True, exist_ok=True)
+    for p in sorted(res.dir.iterdir()):
+        if p.is_file() and p.name.startswith("context_"):
+            shutil.copyfile(p, dest / p.name)
+    _echo(f"context {res.fp16}: {res.outputs['cells']} cells, {res.outputs['blocks']} blocks")
+    _echo(f"written {_home(dest)}")
 
 
 def _build_request(request: Path, job_dir: Path | None, workers: int | None) -> None:

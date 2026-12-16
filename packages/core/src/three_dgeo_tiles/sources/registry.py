@@ -16,6 +16,7 @@ from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.secrets import redact
 from three_dgeo_tiles.sources.base import Adapter, Context
 from three_dgeo_tiles.sources.config import Profile, SourceDescriptor
+from three_dgeo_tiles.sources.grid_tiles import GridTiles
 from three_dgeo_tiles.sources.http import MissingCredentialError
 from three_dgeo_tiles.sources.http_bulk_tiles import HttpBulkTiles
 from three_dgeo_tiles.sources.lds_wfs import LdsWfs
@@ -26,6 +27,7 @@ from three_dgeo_tiles.sources.stac_api import StacApi
 from three_dgeo_tiles.sources.stac_static import StacStatic
 from three_dgeo_tiles.sources.tiles3d import Tiles3d
 from three_dgeo_tiles.sources.udata import Udata
+from three_dgeo_tiles.sources.zenodo_cog import ZenodoCog
 
 log = get_logger(__name__)
 
@@ -38,6 +40,8 @@ ADAPTERS: dict[str, Adapter] = {
     "overture": Overture(),
     "local_file": LocalFile(),
     "lds_wfs": LdsWfs(),
+    "grid_tiles": GridTiles(),
+    "zenodo_cog": ZenodoCog(),
 }
 
 
@@ -169,6 +173,19 @@ def coverage_markdown(result: ResolveResult) -> str:
         lines += ["", "Skipped optional sources:", ""]
         lines += [f"- `{k}`: {v}" for k, v in sorted(result.skipped.items())]
     return "\n".join(lines) + "\n"
+
+
+def merge_into(existing: SourceLock, new: SourceLock) -> SourceLock:
+    """``existing`` with ``new``'s entries added, replacing entries of the same source.
+
+    Every other entry is kept exactly as locked, so adding one source (``acquire
+    --only``) re-resolves nothing else, and stages that do not read it keep their
+    fingerprints (ADR 0057)."""
+    if (existing.aoi_id, existing.aoi_sha256) != (new.aoi_id, new.aoi_sha256):
+        raise SourceError("acquire --only: the existing lock is for another AOI")
+    replaced = {e.source_id for e in new.entries}
+    kept = [e for e in existing.entries if e.source_id not in replaced]
+    return existing.model_copy(update={"entries": [*kept, *new.entries]})
 
 
 def write_outputs(result: ResolveResult, out_dir: Path) -> tuple[Path, Path]:

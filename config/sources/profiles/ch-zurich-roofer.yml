@@ -19,4 +19,7 @@ sources:
   - overture.land_cover
   - overture.infrastructure
   - proj.chgeo2004_ln02
+  - esa.worldcover_2021   # optional: the context layer's land cover (ADR 0057)
+  - demuzere.lcz_v3   # optional: LCZ check on the context labels (ADR 0058)
+  - copernicus.cgls_lc100_forest_type_2019   # optional: forest type (ADR 0058)
 overrides: {}

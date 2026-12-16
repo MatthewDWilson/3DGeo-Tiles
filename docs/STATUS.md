@@ -27,7 +27,10 @@
 - **Decisions batch 1 (#16), answered 2026-12-17:** all as recommended (P2-1 to P2-13). Köppen–Geiger is left out until the authors confirm the licence (P2-12; the human emails them).
   - Merged: PR 22 (CI on PRs again, ADR 0056, 0.3.3), PR 15 (`docs/PHASE2-PLAN.md`, 0.3.4) and PR 19 (deny rules, 0.3.5).
   - GitHub Pages serves `main` `/docs`.
-- **CityJSON phase 1 (PR 18, 0.4.0; ADR 0053 accepted, ADR 0054):** an opt-in `citymodel` stage. It waits for "merge PR 18?" in Decisions batch 2 (additive change to plan §5.6).
+- **CityJSON phase 1 (PR 18; ADR 0053 accepted, ADR 0054):** an opt-in `citymodel` stage.
+  - Merged 2026-12-17 as **0.4.0** (release v0.4.0), on the human's approval (#23, P2-14). It is an additive change to plan §5.6.
+  - The CityJSON Extension resolves on Pages.
+  - Review checkpoint **P2-R1 is #24**.
 
   | Site | Files | Buildings | CityJSON | Invalid buildings | Stage |
   |---|---|---|---|---|---|
@@ -40,7 +43,11 @@
   - All five sites pass QA, with every file cjval-valid and CityGML schema-valid.
   - The 3DCityDB round trip keeps the same counts (Kaiapoi, Auckland).
   - Peak memory is at most 3.6 GB.
-- **Context layer (PR 20, ADR 0055):** analysis only (`analyze-context`), run on five sites. Northland rural is 43% unknown (unmapped pasture), which the global land cover (B2) will fill.
+- **Context layer (PR 20, 0.4.1; ADRs 0055, 0057–0059):** analysis only (`analyze-context`). It covers B1 (cells, blocks, metrics, label mixture), B2 (WorldCover, LCZ v3.0.0, CGLS forest type) and B3 (the CityStack spike: concepts only).
+  - **Unknown cells:** at most 2.6% on all five sites (Northland rural was 42.9% before WorldCover).
+  - **LCZ agreement**, label or runner-up, cells: Kaiapoi 85%, Christchurch 72%, Northland 79%, Zurich 71%, Luxembourg 65%.
+  - **New:** `acquire --only` adds a source to an existing lock. The new sources were added to the five sites' locks this way, and every other entry is unchanged (backups: `source_lock.json.bak-pre-worldcover`).
+  - **Review checkpoint:** P2-R2 (context maps as GIS layers).
 - **ADR numbers:** M12 uses 0060–0064; Phase 2 uses 0053–0059, then 0065 onwards.
 
 ## Blocked

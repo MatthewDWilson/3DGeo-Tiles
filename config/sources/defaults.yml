@@ -569,3 +569,60 @@ sources:
       layer: 50772
       geometry_column: shape
       where: "parcel_intent NOT IN ('Road','Hydro','Railway')"
+
+  # ESA WorldCover 10 m 2021 v200 (Phase 2 plan B2, ADR 0057; approved in #16, P2-5).
+  # CC BY 4.0, checked at the source on 2026-12-17 (esa-worldcover.org; Zenodo 10.5281/zenodo.7254221).
+  # Public 3°x3° COGs on AWS, named by their south-west corner; ocean-only cells are not
+  # published (404). Used by the context layer only (analyze-context): no product credits it.
+  - id: esa.worldcover_2021
+    adapter: grid_tiles
+    role: land_cover_grid
+    title: "ESA WorldCover 10 m 2021 v200"
+    crs: EPSG:4326
+    licence: CC-BY-4.0
+    attribution: >-
+      © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021)
+      processed by ESA WorldCover consortium. Zanaga, D. et al. (2022). ESA WorldCover 10 m
+      2021 v200. https://doi.org/10.5281/zenodo.7254221
+    required: false
+    params:
+      product: v200-2021
+      grid_deg: 3
+      url_template: https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_{tile}_Map.tif
+
+  # Global map of Local Climate Zones v3.0.0 (Demuzere et al.; ADR 0058; approved in #16, P2-6).
+  # CC BY 4.0 (Zenodo record 8419340, checked 2026-12-17). A single 1.4 GB global GeoTIFF,
+  # tiled 256x256: only the AOI window is read (HTTP ranges). An independent check on the
+  # context labels; no product credits it.
+  - id: demuzere.lcz_v3
+    adapter: zenodo_cog
+    role: lcz_grid
+    title: "Global map of Local Climate Zones v3.0.0 (morphologically filtered)"
+    crs: EPSG:4326
+    licence: CC-BY-4.0
+    attribution: >-
+      Demuzere, M., Kittner, J., Martilli, A., Mills, G., Moede, C., Stewart, I. D., van
+      Vliet, J., and Bechtel, B. (2022). A global map of local climate zones to support
+      earth system modelling and urban-scale environmental science. Earth System Science
+      Data 14, 3835-3873. Map v3.0.0, https://doi.org/10.5281/zenodo.8419340, CC BY 4.0
+    required: false
+    params: {record: "8419340", file: lcz_filter_v3.tif}
+
+  # Copernicus Global Land Service Land Cover 100 m, Collection 3, epoch 2019, V3.0.1:
+  # the forest-type layer (ADR 0058; approved in #16, P2-5). CC BY 4.0 (Zenodo record
+  # 3939050, checked 2026-12-17). Only the AOI window is read.
+  - id: copernicus.cgls_lc100_forest_type_2019
+    adapter: zenodo_cog
+    role: forest_type_grid
+    title: "CGLS-LC100 Collection 3 (2019) forest type"
+    crs: EPSG:4326
+    licence: CC-BY-4.0
+    attribution: >-
+      Generated using European Union's Copernicus Land Monitoring Service information
+      (modified: resampled and summarised per analysis unit). Buchhorn, M. et al. (2020).
+      Copernicus Global Land Service: Land Cover 100m: collection 3: epoch 2019: Globe
+      (V3.0.1). https://doi.org/10.5281/zenodo.3939050
+    required: false
+    params:
+      record: "3939050"
+      file: PROBAV_LC100_global_v3.0.1_2019-nrt_Forest-Type-layer_EPSG-4326.tif
