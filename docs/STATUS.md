@@ -41,7 +41,16 @@ Runs beside the Phase 2 agent at the human's request (17 December 2026): its own
 **Results so far:**
 - Test 1 (contract), test 2 (co-hosting with a mock plugin reusing the same local names), test 3 (Celery eager fixture build: QA pass, validator 0 errors, served through the routes, listed in the catalogue) and the unit tests of routes, catalogue, settings, WPS execute and task runner: **36 passed** (about 50 s, `scripts/eddie_plugin_tests.sh unit`).
 - Plugin images: `eddie-backend-3dgeo-tiles`, `eddie-celery_worker-3dgeo-tiles`, 6.1 GB each (EDDIE 3.0 GB plus the core environment).
-- Test 4 (live stack) and Terria screenshots: next.
+- **EDDIE with the plugin absent** (plain image): starts, no plugins, 0 WPS processes, empty catalogue (`scripts/eddie_plugin_tests.sh absent`).
+- **Test 4, live stack** (`scripts/eddie_plugin_tests.sh live`, 2026-12-17): **9/9 checks passed** in 70 s.
+  - The overlay adds only `threedgeo_init`; one Redis and one PostGIS are running.
+  - The fixture build was queued through EDDIE's `/wps` (`3dgeo_tiles.build`). The job ID came back at once, and the build ran on the existing worker in **30.2 s**: QA pass, validator 0 errors, 0 warnings; 51 buildings, 14 roads, 2 water, 291 trees, 5 canopy. Product `kaiapoi-small.73b23d068846f2e8`.
+  - The tileset, a layer tileset and a GLB were served through `/3dgeo-tiles`: Range 206, `model/gltf-binary`, CORS echoing the Terria origin. The job's tileset URL (the WPS output) serves the same product.
+  - `/terria-catalog.json` lists the product.
+  - A failing build for the same AOI ID (another AOI: `StageError: lock has no source with role 'dem'`) left the valid product published.
+  - After `docker compose restart celery_worker`, the product is still served and the job still reads `SUCCESS`.
+  - Credentials: `POSTGRES_PASSWORD`, `GEOSERVER_ADMIN_PASSWORD` and `MESSAGE_BROKER_PASSWORD` were checked inside the backend container against about 47 kB of responses, backend and worker logs and job files: **0 matches**.
+- **Terria** (`scripts/eddie_terria_screenshot.py`): the product's catalogue item loads onto Terria's workbench from EDDIE's catalogue. Headless Chromium's software WebGL (SwiftShader) starts only on some launches on the development workstation ("eglInitialize SwANGLE failed"); the headless shell has none. The script relaunches until a WebGL probe passes.
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
 - **Why:** the account's GitHub Actions minutes reached 99% on 2026-12-12 (about 1,700 billed minutes since 1 December: 125 runs of about 14 minutes; viewer job about 8.4 minutes, lint and tests about 5.9).

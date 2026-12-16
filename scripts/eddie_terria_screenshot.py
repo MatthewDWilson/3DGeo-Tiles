@@ -25,11 +25,18 @@ from typing import Any
 from urllib.parse import quote
 
 import httpx
+from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import sync_playwright
 
 TERRIA = os.environ.get("EDDIE_TERRIA_URL", "http://localhost:3001")
 BACKEND = os.environ.get("EDDIE_BACKEND_URL", "http://localhost:5000")
-CHROMIUM_ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+WEBGL_PROBE = "() => !!document.createElement('canvas').getContext('webgl2')"
+MAX_ATTEMPTS = 25
+CHROMIUM_ARGS = [
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader",
+    "--ignore-gpu-blocklist",
+]
 
 
 def wait_settled(requests: list[str], timeout: float = 240) -> None:
@@ -79,9 +86,22 @@ def main() -> None:
             tile_requests.clear()
             failed.clear()
             console_errors.clear()
-            # Full Chromium (new headless): the headless shell has no WebGL here.
+            # Full Chromium (new headless): the headless shell has no WebGL here. On the
+            # development workstation SwiftShader's EGL start fails at random for some
+            # launches ("eglInitialize SwANGLE failed"), so relaunch until a probe
+            # context works.
             browser = p.chromium.launch(channel="chromium", args=CHROMIUM_ARGS)
-            page = browser.new_page(viewport={"width": 1600, "height": 1000})
+            try:
+                page = browser.new_page(viewport={"width": 1600, "height": 1000})
+                page.goto("about:blank")
+                webgl = bool(page.evaluate(WEBGL_PROBE))
+            except PlaywrightError:  # the browser itself can die when the GPU start fails
+                webgl = False
+            if not webgl:
+                browser.close()
+                if attempts < MAX_ATTEMPTS:
+                    continue
+                raise RuntimeError(f"no WebGL in {attempts} browser launches")
 
             def on_response(r: Any) -> None:
                 if "/3dgeo-tiles/" in r.url:
@@ -95,7 +115,7 @@ def main() -> None:
             page.goto(url, wait_until="domcontentloaded", timeout=120_000)
             # SwiftShader WebGL sometimes fails to start (Terria then falls back to 2D);
             # try again in a new browser.
-            if cesium_failed(page, console_errors) and attempts < 5:
+            if cesium_failed(page, console_errors) and attempts < MAX_ATTEMPTS:
                 browser.close()
                 continue
             break
