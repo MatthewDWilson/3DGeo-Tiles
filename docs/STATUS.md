@@ -22,7 +22,7 @@
 | M12 EDDIE v5 plugin | Not started | R5 |
 
 ## Blocked
-- **Asked 2026-12-15 (issue 5):** unused roughness values in the style profiles (per-class road, unpaved, bridge structure, rail track and sleeper): honour them (A, recommended, MINOR), remove them (B) or keep them documented as reserved (C). Other work continues.
+- **Resolved (issue 5):** unused style roughness values: the human chose option A (honour them); done in 0.2.0 (ADR 0052).
 - **Resolved:** output contract (dev PR 54): schema 1.2.0 adds `official` and `procedural` (option A, ADR 0046, dev PR 59); Luxembourg republished.
 - **Decisions asked, work continues meanwhile:** dev PR 28 (is the stadium facade the right direction), dev PR 43 (keep bus and truck bays unsplit?). Answered: dev PR 48 (swissBUILDINGS3D is the Zurich default; dev PR 57), dev issue 52 (viewpoints confirmed; bush relief, mangroves and water done; dev PR 56), dev PR 54 (schema 1.2.0, merged in dev PR 59).
 
@@ -118,7 +118,7 @@
 - **0.1.4 (PR 6):** `tiles3d` caches tilesets without `tilesetVersion` under `url-<sha12>`, not `None/`.
 - **0.1.5 (PR 7, ADR 0051):** the tiles stage fingerprints its credited lock roles and the version, so products record the release that built them. Product IDs change; layer content does not.
 - **0.1.6 (PR 8):** stale NZTM docstrings.
-- **Open:** unused style roughness values (issue 5, asked).
+- **0.2.0 (issue 5 option A, ADR 0052):** transport uses every roughness in the style, one material and primitive per distinct value (`transport` 0.95, `transport-r90` structures and sleepers, `transport-r60` rails). Kaiapoi rebuilt: product `b8bca13b1aa5af0c`, QA pass, validator 0 errors and 0 warnings; only the transport layer (29 GLBs: 15 roads only, 7 with `transport-r90`, 7 also with `transport-r60`), the companion and the root tileset changed. A first build labelled the extra primitives with their material names and failed the validator (`EXT_mesh_features` labels must be identifiers); every primitive now carries the layer label `transport`, as buildings do.
 
 ## Sites rebuilt at 0.1.6 (2026-12-15)
 Each site was rebuilt in the working clone from the source lock of its previous product (`--workers 8`, default style). All pass QA with no blockers, validator 0 errors, and the manifests record `3dgeo-tiles 0.1.6`:

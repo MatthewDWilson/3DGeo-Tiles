@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-15
+
+- Transport uses every roughness in the style (issue 5 option A, ADR 0052): one material and primitive per distinct roughness, so rail tracks (0.6), bridge structures and sleepers (0.9) are no longer drawn at the road default (0.95). Default transport output changes; other layers are unchanged.
+
 ## [0.1.7] — 2026-12-15
 
 - Documentation: STATUS records the six sites rebuilt at 0.1.6 (all QA pass, validator 0 errors). No output changes.
