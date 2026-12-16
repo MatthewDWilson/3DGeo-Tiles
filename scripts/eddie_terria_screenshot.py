@@ -19,6 +19,7 @@ import os
 import sys
 import time
 from pathlib import Path
+from typing import Any
 from urllib.parse import quote
 
 import httpx
@@ -47,10 +48,12 @@ def main() -> None:
     with sync_playwright() as p:
         browser = p.chromium.launch(args=CHROMIUM_ARGS)
         page = browser.new_page(viewport={"width": 1600, "height": 1000})
-        page.on(
-            "response",
-            lambda r: (tile_requests.append(f"{r.status} {r.url}") if "/3dgeo-tiles/" in r.url else None),
-        )
+
+        def on_response(r: Any) -> None:
+            if "/3dgeo-tiles/" in r.url:
+                tile_requests.append(f"{r.status} {r.url}")
+
+        page.on("response", on_response)
         page.on("requestfailed", lambda r: failed.append(r.url))
         page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
         page.goto(url, wait_until="domcontentloaded", timeout=120_000)
