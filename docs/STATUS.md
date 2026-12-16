@@ -24,6 +24,24 @@
 ## Phase 2 (session `impl`; started 2026-12-17)
 - The human approved Phase 2 and a second agent for M12 on 2026-12-17. The two run in parallel; CLAUDE.md "Two agents in parallel" has the rules (0.2.2). M12 writes its own section.
 - Order: CLAUDE.md PR (0.2.2), Decisions batch 1, CityJSON phase 1 (ADR 0053) and the context layer (plan workstream B).
+- **Decisions batch 1 (#16), answered 2026-12-17:** all as recommended (P2-1 to P2-13). Köppen–Geiger is left out until the authors confirm the licence (P2-12; the human emails them).
+  - Merged: PR 22 (CI on PRs again, ADR 0056, 0.3.3), PR 15 (`docs/PHASE2-PLAN.md`, 0.3.4) and PR 19 (deny rules, 0.3.5).
+  - GitHub Pages serves `main` `/docs`.
+- **CityJSON phase 1 (PR 18, 0.4.0; ADR 0053 accepted, ADR 0054):** an opt-in `citymodel` stage. It waits for "merge PR 18?" in Decisions batch 2 (additive change to plan §5.6).
+
+  | Site | Files | Buildings | CityJSON | Invalid buildings | Stage |
+  |---|---|---|---|---|---|
+  | Kaiapoi | 12 | 4,642 | 34 MB | 1.8% | 25 s |
+  | Christchurch | 30 | 22,209 | 134 MB | 2.9% | 82 s |
+  | Auckland | 63 | 52,485 | 553 MB | 4.0% | 272 s |
+  | Luxembourg | 9 | 5,455 | 114 MB | 0.07% | 117 s |
+  | Zurich | 9 | 5,121 | 219 MB | 0.47% | 130 s |
+
+  - All five sites pass QA, with every file cjval-valid and CityGML schema-valid.
+  - The 3DCityDB round trip keeps the same counts (Kaiapoi, Auckland).
+  - Peak memory is at most 3.6 GB.
+- **Context layer (PR 20, ADR 0055):** analysis only (`analyze-context`), run on five sites. Northland rural is 43% unknown (unmapped pasture), which the global land cover (B2) will fill.
+- **ADR numbers:** M12 uses 0060–0064; Phase 2 uses 0053–0059, then 0065 onwards.
 
 ## Blocked
 - **Resolved (issue 5):** unused style roughness values: the human chose option A (honour them); done in 0.2.0 (ADR 0052).
