@@ -64,7 +64,16 @@
 | Site | Files | Objects (buildings / water / terrain) | CityJSON | CityGML | Invalid buildings | LoD2.2 invalid, LoD1.2 valid | Stage time |
 |---|---|---|---|---|---|---|---|
 | Kaiapoi | 12 | 4,642 / 24 / 100 | 33.6 MB | 358 MB | 83 (1.8%) | 79 of 83 | 25 s |
+| Luxembourg | 9 | 5,455 / 46 / 110 | 114.5 MB | 1,241 MB | 4 (0.07%) | 3 of 4 | 117 s |
+| Zurich | 9 | 5,121 / 34 / 92 | 219.3 MB | 3,300 MB | 24 (0.47%) | 1 of 1 (23 invalid at LoD1.2 only) | 130 s |
 
+- **Luxembourg and Zurich:**
+  - Buildings are almost all official: Luxembourg 5,235 official, 105 roofer, 115 extrusions; Zurich 4,985, 79, 57.
+  - Zurich's 23 invalid LoD1.2 solids are val3dity 303 (non-manifold), from official footprints that touch themselves.
+  - Peak memory: Kaiapoi 1.0 GB, Luxembourg 2.2 GB, Zurich 3.6 GB.
+  - Each had one invalid water body (val3dity 104) on the first build. Water is now made valid on the files' 1 mm vertex grid, and the rebuild has none.
+  - The product budget now excludes the opt-in `citymodel/` folder (reported as `citymodel_bytes`): Zurich's CityGML alone is 3.3 GB.
+- **ninja:** tiles from Kaiapoi, Luxembourg and Zurich, each reduced to 191 materials, render in colour (`docs/evidence/citymodel/`).
 - cjval: every file valid. CityGML: every file schema-valid. val3dity: 0 invalid water bodies or terrain TINs.
 - The numbers match the spike: Kaiapoi's 83 invalid LoD2.2 solids, 79 of them with a valid LoD1.2. The water polygons the spike found invalid are repaired.
 - **3DCityDB round trip (Kaiapoi):** all 12 files imported in 9 s and exported in 6 s, with the same counts both ways: 4,642 buildings, 100 TINs, 24 water bodies. `lod22_valid` and the val3dity codes survive (as strings, as ADR 0053 noted).
