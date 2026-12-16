@@ -4,6 +4,11 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-12-17
+
+- M12: the EDDIE v5 plugin `eddie-3dgeo-tiles` (`packages/eddie-plugin/`, ADR 0053): a Celery task on EDDIE's worker, routes under `/3dgeo-tiles` (products with MIME types, ETag and Range; jobs), the WPS process `3dgeo_tiles.build`, and a Terria catalogue group. The core runs in its own pixi environment in the EDDIE images, as a subprocess; `docker/compose.eddie.yml` is the compose overlay. Tested against EDDIE `v5-integration` `ac5fd0b` and the `v5.0.0-rc1` tag.
+- Core: `3dgeo-tiles build --request <json> --job-dir <dir>` runs a service build request in a named job directory (the M11 job files). No output changes.
+
 ## [0.2.1] — 2026-12-16
 
 - Fix: `local_file` assets expand their path templates (`~`, `${THREEDGEO_DATA_DIR}`, `${PROJ_GRID_DIR}`) wherever a file is opened (the runner's asset lookup, jobs and the GDAL environment), not only at resolve. No output changes.

@@ -16,7 +16,7 @@ from typing import Any
 
 from pywps import ComplexInput, ComplexOutput, Format, LiteralInput, LiteralOutput, Process
 
-from eddie_3dgeo_tiles import config
+from eddie_3dgeo_tiles import __version__, config
 
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}$")
 GEOJSON = Format("application/geo+json", extension=".geojson")
@@ -71,7 +71,7 @@ def build_process() -> Process:
             "Returns the job ID and, by reference, the job status and the tileset URL "
             "(available once the job has succeeded)."
         ),
-        version="0.3.0",
+        version=__version__,
         inputs=[
             ComplexInput(
                 "aoi",
