@@ -53,6 +53,7 @@ pixi run 3dgeo-tiles serve build/kaiapoi-poc     # follows latest.json; open htt
   ```
 - **Building sources:** a profile may list sources with role `buildings_3d` (ready-made 3D buildings, such as the ACT's 3D Tiles in `lu-luxembourg`). They come first, in their `priority` order. An Overture footprint is left out when at least `buildings.official.replace_min_share` (default 0.5, `config/pipeline.yml`) of it lies under them, and every other footprint is still reconstructed from the LiDAR. To add a source, define it in `config/sources/defaults.yml` (adapter `tiles3d`, with `height_reference` and `id_property`) and list it in the profile; `3dgeo-tiles sources add <id> --lock <lock>` adds it to an existing lock (ADR 0042).
 - **Adding sources to a lock:** `3dgeo-tiles sources add` resolves and downloads new sources without touching the others (ADR 0033).
+- **City model (opt-in):** `build --citymodel` also writes the buildings, water and terrain as CityJSON 2.0, one file per level-1 tile, and `--citymodel-xml` adds CityGML 3.0. It needs `pixi run install-citymodel-tools` (`docs/CITYMODEL.md`, ADR 0054).
 - **Service API:** `pixi run 3dgeo-tiles api` serves build jobs, products and source discovery over HTTP on 127.0.0.1 (bearer token, `docs/API.md`, ADR 0050).
 - **Workers:** `build --workers N` sets the parallel processes (not part of the fingerprint). Dense LiDAR needs about 0.5 GB per worker in `prepare`.
 

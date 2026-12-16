@@ -557,6 +557,9 @@ def build_report(
         )
     if vsum is not None and vsum["errors"]:
         blockers.append(f"validator reported {vsum['errors']} errors")
+    city = stage_qa.get("citymodel") or {}
+    if city.get("failures"):  # ADR 0054: the opt-in city model's own QA
+        blockers += [f"citymodel: {f}" for f in city["failures"]]
     blockers += [
         f"{t['id']}: {t['value']} vs {t['limit']}" for t in thresholds if t["status"] == "fail"
     ]
