@@ -17,6 +17,8 @@ sources:
   - proj.nzgeoid2016
   - linz.parcels   # optional (#46): needs LINZ_DATA_SERVICE_API_KEY
   - esa.worldcover_2021   # optional: the context layer's land cover (ADR 0057)
+  - demuzere.lcz_v3   # optional: LCZ check on the context labels (ADR 0058)
+  - copernicus.cgls_lc100_forest_type_2019   # optional: forest type (ADR 0058)
 overrides: {}
 # To pin an Overture release instead of "latest":
 #   overrides:

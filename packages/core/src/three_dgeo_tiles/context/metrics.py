@@ -223,19 +223,49 @@ WORLDCOVER = {
 }
 
 
+#: Local Climate Zones (Stewart and Oke 2012; Demuzere et al. v3: 1-10 built, 11-17 = A-G).
+LCZ = {i: str(i) for i in range(1, 11)} | dict(zip(range(11, 18), "ABCDEFG", strict=True))
+
+#: CGLS-LC100 forest type layer (product user manual, Collection 3).
+FOREST_TYPE = {
+    0: "unknown",
+    1: "evergreen_needle",
+    2: "evergreen_broad",
+    3: "deciduous_needle",
+    4: "deciduous_broad",
+    5: "mixed",
+}
+
+
 def landcover_metrics(
     units: gpd.GeoSeries, tiles: list[Any], crs: Any, res_m: float = 10.0
 ) -> pd.DataFrame:
     """Share of each unit in each WorldCover class (``wc_<class>_share``) and the share
     without data (``wc_nodata_share``). ``tiles`` are paths to the 10 m CRS84 tiles; they
     are resampled (nearest) onto a ``res_m`` grid in the processing CRS ``crs``."""
+    return class_shares(units, tiles, crs, WORLDCOVER, "wc", nodata=0, res_m=res_m)
+
+
+def class_shares(
+    units: gpd.GeoSeries,
+    tiles: list[Any],
+    crs: Any,
+    classes: Mapping[int, str],
+    prefix: str,
+    *,
+    nodata: int,
+    res_m: float = 10.0,
+) -> pd.DataFrame:
+    """Share of each unit in each class of a categorical CRS84 raster
+    (``<prefix>_<name>_share``), plus ``<prefix>_nodata_share``: pixels that are
+    ``nodata`` or not in ``classes``. Nearest resampling onto a ``res_m`` grid in ``crs``."""
     import rasterio
     from rasterio.features import rasterize
     from rasterio.merge import merge
     from rasterio.transform import from_origin
     from rasterio.warp import Resampling, reproject, transform_bounds
 
-    cols = [f"wc_{v}_share" for v in WORLDCOVER.values()] + ["wc_nodata_share"]
+    cols = [f"{prefix}_{v}_share" for v in classes.values()] + [f"{prefix}_nodata_share"]
     if len(units) == 0 or not tiles:
         return pd.DataFrame(np.nan, index=units.index, columns=cols)
     x0, y0, x1, y1 = units.total_bounds
@@ -243,20 +273,21 @@ def landcover_metrics(
     x1, y1 = np.ceil(x1 / res_m) * res_m, np.ceil(y1 / res_m) * res_m
     width, height = round((x1 - x0) / res_m), round((y1 - y0) / res_m)
     dst_transform = from_origin(x0, y1, res_m, res_m)
-    pad = 0.001  # degrees: a little more than one source pixel
+    pad = 0.002  # degrees: more than one source pixel (WorldCover 10 m, LCZ/CGLS 100 m)
     lon0, lat0, lon1, lat1 = transform_bounds(crs, "EPSG:4326", x0, y0, x1, y1)
     srcs = [rasterio.open(t) for t in sorted(tiles)]
     try:
         mosaic, src_transform = merge(
-            srcs, bounds=(lon0 - pad, lat0 - pad, lon1 + pad, lat1 + pad), nodata=0
+            srcs, bounds=(lon0 - pad, lat0 - pad, lon1 + pad, lat1 + pad), nodata=nodata
         )
     finally:
         for src in srcs:
             src.close()
-    grid = np.zeros((height, width), dtype=np.uint8)
+    grid = np.full((height, width), nodata, dtype=np.uint8)
     reproject(
-        mosaic[0], grid, src_transform=src_transform, src_crs="EPSG:4326", src_nodata=0,
-        dst_transform=dst_transform, dst_crs=crs, dst_nodata=0, resampling=Resampling.nearest,
+        mosaic[0], grid, src_transform=src_transform, src_crs="EPSG:4326", src_nodata=nodata,
+        dst_transform=dst_transform, dst_crs=crs, dst_nodata=nodata,
+        resampling=Resampling.nearest,
     )  # fmt: skip
     ids = rasterize(
         ((g, i + 1) for i, g in enumerate(units.values)),
@@ -267,8 +298,9 @@ def landcover_metrics(
         ids[inside].astype(np.int64) * 256 + grid[inside], minlength=(len(units) + 1) * 256
     ).reshape(len(units) + 1, 256)[1:]
     total = counts.sum(axis=1).astype(np.float64)
-    out = {f"wc_{v}_share": counts[:, k] for k, v in WORLDCOVER.items()}
-    out["wc_nodata_share"] = counts[:, 0]
+    out = {f"{prefix}_{v}_share": counts[:, k] for k, v in classes.items()}
+    known = sum(counts[:, k] for k in classes)
+    out[f"{prefix}_nodata_share"] = counts.sum(axis=1) - known
     with np.errstate(invalid="ignore", divide="ignore"):
         frame = {k: np.where(total > 0, v / total, np.nan) for k, v in out.items()}
     return pd.DataFrame(frame, index=units.index)[cols]
@@ -280,6 +312,7 @@ def all_metrics(
     dem: Any = None,
     dsm: Any = None,
     landcover: tuple[list[Any], Any] | None = None,
+    grids: list[tuple[list[Any], Any, Mapping[int, str], str, int]] | None = None,
 ) -> pd.DataFrame:
     """Every raw metric for ``units`` (columns sorted). ``landcover``: WorldCover tile
     paths and the processing CRS, when the lock has a ``land_cover_grid`` source."""
@@ -305,6 +338,8 @@ def all_metrics(
         parts.append(raster_metrics(units, dem, dsm, b.geometry))
     if landcover is not None:
         parts.append(landcover_metrics(units, landcover[0], landcover[1]))
+    for files, crs, classes, prefix, nodata in grids or []:  # LCZ, forest type (ADR 0058)
+        parts.append(class_shares(units, files, crs, classes, prefix, nodata=nodata))
     out = pd.concat(parts, axis=1)
     out["area_m2"] = shapely.area(units.values)
     out["impervious_share"] = (out["bldg_coverage"] + out["road_share"]).clip(upper=1.0)
@@ -322,3 +357,59 @@ def normalise(raw: pd.DataFrame) -> pd.DataFrame:
 def as_array(s: pd.Series) -> npt.NDArray[np.float64]:
     out: npt.NDArray[np.float64] = s.to_numpy(dtype=np.float64, na_value=np.nan)
     return out
+
+
+#: LCZ -> the context labels consistent with it (ADR 0058), for the agreement check
+#: only. LCZ classes are broader than ours in places: B (scattered trees) is also open
+#: land with trees, so pasture with shelter belts (``agricultural``) or a park
+#: (``green_open``) agrees with it; 9 (sparsely built) also covers open low-rise
+#: edges. LCZ 4 (open high-rise) has no label of its own.
+LCZ_LABELS: dict[str, frozenset[str]] = {
+    k: frozenset(v)
+    for k, v in {
+        "1": {"compact_highrise"},
+        "2": {"compact_midrise"},
+        "3": {"compact_lowrise"},
+        "4": {"open_midrise", "compact_highrise"},
+        "5": {"open_midrise"},
+        "6": {"open_lowrise"},
+        "7": {"sparse_built"},
+        "8": {"large_lowrise"},
+        "9": {"sparse_built", "open_lowrise"},
+        "10": {"large_lowrise"},
+        "A": {"woodland"},
+        "B": {"woodland", "green_open", "agricultural"},
+        "C": {"agricultural", "woodland"},
+        "D": {"agricultural", "green_open"},
+        "E": {"paved_open"},
+        "F": {"agricultural"},
+        "G": {"water"},
+    }.items()
+}
+
+
+def lcz_agreement(table: pd.DataFrame) -> dict[str, Any]:
+    """How often the context label is consistent with the unit's majority LCZ
+    (``LCZ_LABELS``): ``top1`` (the label) and ``top2`` (label or runner-up), over
+    units with an LCZ and a known label; and the most common label/LCZ pairs."""
+    cols = [f"lcz_{c}_share" for c in LCZ.values()]
+    if not set(cols) <= set(table.columns):
+        return {"units": 0}
+    shares = np.nan_to_num(table[cols].to_numpy(dtype=np.float64), nan=-1.0)
+    has = np.clip(shares, 0, None).sum(axis=1) > 0.5
+    major = np.array(list(LCZ.values()))[np.argmax(shares, axis=1)]
+    ok = has & (table["label"] != "unknown").to_numpy()
+    if not ok.any():
+        return {"units": 0}
+    lab = table["label"].to_numpy()[ok]
+    lab2 = table["label_2"].to_numpy()[ok]
+    lcz = major[ok]
+    in1 = np.array([a in LCZ_LABELS[c] for a, c in zip(lab, lcz, strict=True)])
+    in2 = in1 | np.array([b in LCZ_LABELS[c] for b, c in zip(lab2, lcz, strict=True)])
+    pairs = pd.Series([f"{a} | LCZ {c}" for a, c in zip(lab, lcz, strict=True)]).value_counts()
+    return {
+        "units": int(ok.sum()),
+        "top1": round(float(in1.mean()), 4),
+        "top2": round(float(in2.mean()), 4),
+        "top_pairs": {str(k): int(n) for k, n in pairs.head(15).items()},
+    }

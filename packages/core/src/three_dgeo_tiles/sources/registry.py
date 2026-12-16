@@ -27,6 +27,7 @@ from three_dgeo_tiles.sources.stac_api import StacApi
 from three_dgeo_tiles.sources.stac_static import StacStatic
 from three_dgeo_tiles.sources.tiles3d import Tiles3d
 from three_dgeo_tiles.sources.udata import Udata
+from three_dgeo_tiles.sources.zenodo_cog import ZenodoCog
 
 log = get_logger(__name__)
 
@@ -40,6 +41,7 @@ ADAPTERS: dict[str, Adapter] = {
     "local_file": LocalFile(),
     "lds_wfs": LdsWfs(),
     "grid_tiles": GridTiles(),
+    "zenodo_cog": ZenodoCog(),
 }
 
 

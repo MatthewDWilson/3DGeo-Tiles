@@ -68,11 +68,12 @@ def context_pipeline() -> Any:
 
 class ContextStage:
     name = "context"
-    algorithm_version = "4"  # 2: high-rise 25-35 m (LCZ); 3: WorldCover; 4: its attribution
+    algorithm_version = "6"  # 2: high-rise 25-35 m; 3-4: WorldCover; 5-6: LCZ, forest type
     upstream: tuple[str, ...] = (
         "prepare", "features", "terrain", "buildings", "transport", "water", "vegetation",
     )  # fmt: skip
-    lock_roles: tuple[str, ...] = ("land_cover_grid",)  # WorldCover (ADR 0057), optional
+    # optional: WorldCover (ADR 0057), LCZ and CGLS forest type (ADR 0058)
+    lock_roles: tuple[str, ...] = ("land_cover_grid", "lcz_grid", "forest_type_grid")
     config_key = "context"
 
     def run(
@@ -101,6 +102,17 @@ class ContextStage:
         if wc is not None:
             files = [ctx.asset_file(wc, i) for i, a in enumerate(wc.assets) if a.role == "data"]
             landcover = (files, h)
+        grids: list[tuple[list[Any], Any, Mapping[int, str], str, int]] = []
+        used = [wc] if wc is not None else []
+        for role, classes, prefix, nodata in (
+            ("lcz_grid", metrics.LCZ, "lcz", 0),
+            ("forest_type_grid", metrics.FOREST_TYPE, "forest", 255),
+        ):
+            e = ctx.entry_by_role(role, required=False)
+            if e is not None:
+                paths = [ctx.asset_file(e, i) for i, a in enumerate(e.assets) if a.role == "data"]
+                grids.append((paths, h, classes, prefix, nodata))
+                used.append(e)
         out: dict[str, Any] = {}
         qa: dict[str, Any] = {"summary": {}, "landcover": None}
         if wc is not None:
@@ -111,11 +123,15 @@ class ContextStage:
                 "attribution": wc.attribution,
                 "tiles": list(wc.version.get("tiles", [])),
             }
+        qa["sources"] = [
+            {"source_id": e.source_id, "licence": e.licence, "attribution": e.attribution}
+            for e in used
+        ]
         dem_path = prep.dir / prep.outputs["dem"]["file"]
         dsm_path = prep.dir / prep.outputs["dsm"]["file"]
         with rasterio.open(dem_path) as dem, rasterio.open(dsm_path) as dsm:
             for kind, geoms in units.items():
-                raw = metrics.all_metrics(geoms, layers, dem, dsm, landcover)
+                raw = metrics.all_metrics(geoms, layers, dem, dsm, landcover, grids)
                 mix = labels.mixture(raw)
                 table = pd.concat([raw, metrics.normalise(raw), mix], axis=1)
                 gdf = gpd.GeoDataFrame(table, geometry=geoms.values, crs=h)
@@ -125,6 +141,9 @@ class ContextStage:
                 gdf.to_file(ws.path / f"context_{kind}.gpkg", driver="GPKG", layer=kind)
                 out[kind] = f"context_{kind}.parquet"
                 qa[kind] = _summary(gdf)
+                qa[kind]["lcz_agreement"] = metrics.lcz_agreement(gdf)
+                if qa[kind]["lcz_agreement"].get("units"):
+                    qa["summary"][f"{kind}_lcz_top2"] = qa[kind]["lcz_agreement"]["top2"]
                 qa["summary"][f"{kind}"] = len(gdf)
                 qa["summary"][f"{kind}_unknown_share"] = qa[kind]["unknown_share"]
                 qa["summary"][f"{kind}_confidence_median"] = qa[kind]["confidence_median"]

@@ -185,3 +185,36 @@ def test_pasture_from_worldcover() -> None:
     # a mapped park on grassland stays green_open
     park = labels.mixture(_metrics(wc_grass_share=0.9, land_green_share=0.9))
     assert park.loc["u", "label"] == "green_open"
+
+
+def test_lcz_agreement_uses_consistent_label_sets() -> None:
+    names = list(metrics.LCZ.values())
+
+    def row(lcz: str, label: str, label_2: str) -> dict[str, object]:
+        return {**{f"lcz_{c}_share": float(c == lcz) for c in names}, "label": label,
+                "label_2": label_2}  # fmt: skip
+
+    t = pd.DataFrame(
+        [
+            row("6", "open_lowrise", "sparse_built"),  # match
+            row("B", "agricultural", "woodland"),  # scattered trees: consistent
+            row("2", "open_midrise", "compact_midrise"),  # runner-up only
+            row("G", "woodland", "green_open"),  # no
+            row("6", "unknown", "unknown"),  # not counted
+        ]
+    )
+    a = metrics.lcz_agreement(t)
+    assert a["units"] == 4
+    assert a["top1"] == 0.5 and a["top2"] == 0.75
+    assert metrics.lcz_agreement(pd.DataFrame({"label": ["water"]})) == {"units": 0}
+
+
+def test_zenodo_window_names_are_stable() -> None:
+    from three_dgeo_tiles.sources.zenodo_cog import bbox_key, file_url
+
+    assert bbox_key((173.419364, -35.489111, 173.4786, -35.42469)) == (
+        "173.41936_m35.48911_173.47860_m35.42469"
+    )
+    assert file_url("8419340", "lcz_filter_v3.tif") == (
+        "https://zenodo.org/api/records/8419340/files/lcz_filter_v3.tif/content"
+    )

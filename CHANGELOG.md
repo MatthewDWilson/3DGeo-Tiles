@@ -6,7 +6,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [0.4.1] — 2026-12-17
 
-- Context layer (Phase 2 B1, ADR 0055): `3dgeo-tiles analyze-context`, analysis only. 100 m cells and street blocks with metrics, a 12-label context mixture and a confidence; GeoParquet, GeoPackage, a report and a contact sheet. ESA WorldCover 2021 as an optional land-cover source (B2, ADR 0057): a `grid_tiles` adapter, role `land_cover_grid`, and `acquire --only` to add a source to an existing lock. No product changes.
+- Context layer (Phase 2 B1, ADR 0055): `3dgeo-tiles analyze-context`, analysis only. 100 m cells and street blocks with metrics, a 12-label context mixture and a confidence; GeoParquet, GeoPackage, a report and a contact sheet. ESA WorldCover 2021 as an optional land-cover source (B2, ADR 0057): a `grid_tiles` adapter, role `land_cover_grid`, and `acquire --only` to add a source to an existing lock. Context layer: the Global LCZ map v3.0.0 (an independent check on the labels) and the CGLS-LC100 forest-type layer as optional sources, read as AOI windows from Zenodo (`zenodo_cog` adapter; ADR 0058). No product changes.
 
 ## [0.4.0] — 2026-12-17
 

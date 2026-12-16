@@ -42,7 +42,7 @@
 
 ## Results (first runs, 17 December 2026)
 
-With WorldCover (ADR 0057, `algorithm_version` 4); the first run, without it, is in brackets.
+With WorldCover (ADR 0057) and the LCZ and forest-type sources (ADR 0058), at `algorithm_version` 6; the first run, without them, is in brackets. The agreement with the LCZ map is in ADR 0058.
 
 | Site | Cells | Unknown cells (area) | Median confidence (cells) | Blocks | Median confidence (blocks) |
 |---|---|---|---|---|---|

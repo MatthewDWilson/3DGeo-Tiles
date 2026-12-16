@@ -31,6 +31,7 @@ AdapterName = Literal[
     "lds_wfs",
     "local_file",
     "grid_tiles",
+    "zenodo_cog",
 ]
 Role = Literal[
     "lidar",
@@ -49,6 +50,10 @@ Role = Literal[
     "parcels",
     #: A global land-cover raster (WorldCover; ADR 0057), for the context layer.
     "land_cover_grid",
+    #: Local Climate Zones (Demuzere et al. v3.0.0; ADR 0058): a check on the context labels.
+    "lcz_grid",
+    #: Forest type (CGLS-LC100 Collection 3; ADR 0058).
+    "forest_type_grid",
 ]
 
 

@@ -145,17 +145,29 @@ def report_markdown(
         "- `context_sheet.png`: maps of the labels, the confidence and four metrics.",
         "",
     ]
-    lc = qa.get("landcover")
-    if lc:
+    agree = [
+        (n, qa[k].get("lcz_agreement") or {}) for n, k in (("Cells", "cells"), ("Blocks", "blocks"))
+    ]
+    if any(a.get("units") for _, a in agree):
+        lines += ["## Check against the Local Climate Zones map (ADR 0058)", ""]
+        for name, a in agree:
+            if a.get("units"):
+                lines.append(
+                    f"- **{name}:** {a['units']} units; the label matches the majority LCZ "
+                    f"(mapped to the nearest label) in {_fmt(100 * a['top1'], 0)}%, and the label "
+                    f"or runner-up in {_fmt(100 * a['top2'], 0)}%."
+                )
+        pairs = list(agree[0][1].get("top_pairs", {}).items())[:8]
+        lines += ["", "Most common pairs (cells): " + "; ".join(f"{k} ({v})" for k, v in pairs), ""]
+    sources = qa.get("sources") or []
+    if sources:
+        lines += ["## Global sources", ""]
+        for src in sources:
+            lines += [f"- `{src['source_id']}` ({src['licence']}): {src['attribution']}"]
+        lines.append("")
+    else:
         lines += [
-            "## Land cover",
-            "",
-            f"`wc_<class>_share` columns: {lc['title']} (`{lc['source_id']}`, ADR 0057).",
-            "",
-            f"- Licence: {lc['licence']}",
-            f"- {lc['attribution']}",
+            "No global raster sources in the lock: no `wc_*`, `lcz_*` or `forest_*` columns.",
             "",
         ]
-    else:
-        lines += ["No land-cover raster in the lock: `wc_*` columns are absent.", ""]
     return "\n".join(lines)
