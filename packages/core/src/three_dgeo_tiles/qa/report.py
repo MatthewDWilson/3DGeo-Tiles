@@ -350,7 +350,10 @@ def build_report(
         }
         for name, d in sorted(layers.items())
     }
-    product_bytes = _du(product)
+    # ADR 0054: the opt-in city model (CityGML XML is about 10x the CityJSON) is
+    # reported on its own; the product budget is for the tiles product it was set for.
+    citymodel_bytes = _du(product / "citymodel") if (product / "citymodel").is_dir() else 0
+    product_bytes = _du(product) - citymodel_bytes
     largest = sorted(glb.items(), key=lambda kv: -kv[1])[:5]
 
     runtime: dict[str, Any] = {
@@ -587,6 +590,7 @@ def build_report(
         "runtime": runtime,
         "output": {
             "product_bytes": product_bytes,
+            "citymodel_bytes": citymodel_bytes,
             "glb_count": len(glb),
             "tilesets": check.tilesets,
             "layers": layer_out,

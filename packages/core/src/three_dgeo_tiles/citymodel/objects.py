@@ -319,7 +319,8 @@ def water_body(row: Mapping[str, Any], vx: Vertices) -> dict[str, Any] | None:
     """A flat WaterSurface at the stage's level plus offset; ``None`` without a level.
 
     Narrow channels (water lines buffered, ADR 0023) can give invalid polygons: they
-    are repaired with ``make_valid`` before writing."""
+    are repaired with ``make_valid`` and made valid on the 1 mm vertex grid before
+    writing."""
     level = clean_value(row.get("water_level_m"))
     if level is None:
         return None
@@ -329,8 +330,9 @@ def water_body(row: Mapping[str, Any], vx: Vertices) -> dict[str, Any] | None:
     geom = row["geometry"]
     if geom is None or geom.is_empty:
         return None
-    if not geom.is_valid:
-        geom = shapely.make_valid(geom)
+    # Valid on the files' 1 mm vertex grid: make_valid alone can leave rings that touch
+    # or cross once rounded (val3dity 104 in Luxembourg and Zurich).
+    geom = shapely.set_precision(shapely.make_valid(geom), 0.001)
     surfaces = []
     for p in polygons(geom):
         p = orient(p, 1.0)

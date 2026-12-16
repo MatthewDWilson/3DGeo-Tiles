@@ -88,7 +88,7 @@ def _decode_official(ctx: BuildContext, ids: set[str]) -> objects.Official:
 
 class CitymodelStage:
     name = "citymodel"
-    algorithm_version = "1"
+    algorithm_version = "2"  # 2: water valid on the 1 mm grid
     upstream: tuple[str, ...] = ("terrain", "buildings", "water")
     # The files' +sources credit these layers' sources; official buildings are decoded
     # again from the buildings_3d entries.
