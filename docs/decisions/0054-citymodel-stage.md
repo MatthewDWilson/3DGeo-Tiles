@@ -64,13 +64,16 @@
 | Site | Files | Objects (buildings / water / terrain) | CityJSON | CityGML | Invalid buildings | LoD2.2 invalid, LoD1.2 valid | Stage time |
 |---|---|---|---|---|---|---|---|
 | Kaiapoi | 12 | 4,642 / 24 / 100 | 33.6 MB | 358 MB | 83 (1.8%) | 79 of 83 | 25 s |
+| Christchurch | 30 | 22,209 / 280 / 340 | 134.4 MB | 1,342 MB | 643 (2.9%) | 603 of 640 | 82 s |
+| Auckland | 63 | 52,485 / 1,915 / 768 | 553.3 MB | 5,742 MB | 2,079 (4.0%) | 1,890 of 2,063 | 272 s |
 | Luxembourg | 9 | 5,455 / 46 / 110 | 114.5 MB | 1,241 MB | 4 (0.07%) | 3 of 4 | 117 s |
 | Zurich | 9 | 5,121 / 34 / 92 | 219.3 MB | 3,300 MB | 24 (0.47%) | 1 of 1 (23 invalid at LoD1.2 only) | 130 s |
 
+- **NZ sites:** buildings are roofer LoD2.2 (95% in Christchurch, 93% in Auckland), with LoD1.2-only and extrusion fall-backs. Invalid shares are 1.8–4.0%, and most of those buildings keep a valid LoD1.2. All five sites pass QA, with 0 invalid water or terrain.
 - **Luxembourg and Zurich:**
   - Buildings are almost all official: Luxembourg 5,235 official, 105 roofer, 115 extrusions; Zurich 4,985, 79, 57.
   - Zurich's 23 invalid LoD1.2 solids are val3dity 303 (non-manifold), from official footprints that touch themselves.
-  - Peak memory: Kaiapoi 1.0 GB, Luxembourg 2.2 GB, Zurich 3.6 GB.
+  - Peak memory: Kaiapoi 1.0 GB, Christchurch 1.6 GB, Auckland 3.5 GB, Luxembourg 2.2 GB, Zurich 3.6 GB.
   - Each had one invalid water body (val3dity 104) on the first build. Water is now made valid on the files' 1 mm vertex grid, and the rebuild has none.
   - The product budget now excludes the opt-in `citymodel/` folder (reported as `citymodel_bytes`): Zurich's CityGML alone is 3.3 GB.
 - **ninja:** tiles from Kaiapoi, Luxembourg and Zurich, each reduced to 191 materials, render in colour (`docs/evidence/citymodel/`).
