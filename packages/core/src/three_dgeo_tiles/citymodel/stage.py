@@ -45,6 +45,7 @@ DEFAULTS: dict[str, Any] = {
     "layers": list(LAYERS),
     "xml": False,
     "materials": True,
+    "material_palette": None,
     "include_procedural": True,
     "validity": True,
 }
@@ -217,6 +218,8 @@ class CitymodelStage:
         counts: Counter[str] = Counter()
         dropped = 0
         n_materials = 0
+        n_palette = 0
+        palette_error = 0
         for cell in sorted(by_tile):
             x0, y0, _, _ = grid.bounds(cell)
             vx = cityjson.Vertices(cityjson.translate_for(x0, y0))
@@ -255,6 +258,10 @@ class CitymodelStage:
                 vcrs=vcrs,
                 sources=sources,
             )
+            if mats is not None and cfg["material_palette"]:
+                pal = cityjson.palette(doc, int(cfg["material_palette"]))
+                palette_error = max(palette_error, pal["max_error"])
+                n_palette += pal["after"]
             cityjson.write(doc, raw_dir / str(FILE_LEVEL) / f"{cell.ix}_{cell.iy}.city.json")
         stats.update(
             {
@@ -262,6 +269,11 @@ class CitymodelStage:
                 "buildings_by_kind": dict(sorted(kinds.items())),
                 "official_triangles_dropped": dropped,
                 "materials": n_materials,
+                **(
+                    {"materials_palette": n_palette, "palette_max_channel_error": palette_error}
+                    if cfg["material_palette"]
+                    else {}
+                ),
                 "files": len(list(raw_dir.glob(f"{FILE_LEVEL}/*.city.json"))),
             }
         )

@@ -275,3 +275,31 @@ def test_document_is_deterministic(tmp_path: Path) -> None:
     assert doc["+verticalReferenceSystem"].endswith("/EPSG/0/7839")
     assert doc["extensions"]["3DGeoTiles"]["version"] == "1.0"
     assert doc["appearance"]["default-theme-material"] == cityjson.THEME
+
+
+def test_palette_reduces_and_remaps() -> None:
+    vx = cityjson.Vertices((0.0, 0.0, 0.0))
+    mats = cityjson.Materials()
+    objs = {}
+    rng = np.random.default_rng(0)
+    for i in range(300):
+        g = objects.extrusion(shapely.box(i, 0, i + 0.5, 0.5), 0, 3, vx)
+        r, gg, b = (int(x) for x in rng.integers(0, 256, 3))
+        cityjson.paint(g, mats.add(f"#{r:02x}{gg:02x}{b:02x}"), mats.add("#808080"))
+        objs[f"bldg:{i:03d}"] = {"type": "Building", "geometry": [g]}
+    doc = cityjson.document(
+        objs, vx, mats, identifier="x", title="t", hcrs=2193, vcrs=7839, sources=[]
+    )
+    out = cityjson.palette(doc, 64)
+    assert out["before"] == 301 and out["after"] <= 64
+    n = len(doc["appearance"]["materials"])
+    vals = [
+        v
+        for o in doc["CityObjects"].values()
+        for g in o["geometry"]
+        for shell in g["material"][cityjson.THEME]["values"]
+        for v in shell
+    ]
+    assert {v for v in vals if v is not None} <= set(range(n))
+    assert None in vals  # ground surfaces stay unpainted
+    assert cityjson.palette(doc, 64)["after"] == n  # already small enough: unchanged

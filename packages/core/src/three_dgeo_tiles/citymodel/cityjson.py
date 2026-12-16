@@ -232,3 +232,52 @@ def write(doc: Mapping[str, Any], path: Path) -> int:
 def translate_for(x: float, y: float) -> tuple[float, float, float]:
     """A round translate near ``(x, y)`` so integer vertices stay small."""
     return (float(math.floor(x / 1000.0) * 1000), float(math.floor(y / 1000.0) * 1000), -100.0)
+
+
+def _walk(v: Any, f: Any) -> Any:
+    if isinstance(v, list):
+        return [_walk(x, f) for x in v]
+    return f(v)
+
+
+def palette(doc: dict[str, Any], n: int) -> dict[str, int]:
+    """Reduce a document's materials to at most ``n`` colours (median cut), remapping
+    every material value in place (``citymodel.material_palette``, ADR 0053 decision 7).
+
+    Viewers such as ninja draw nothing with more than about 200 materials. Returns the
+    material counts before and after and the largest and median channel change (0-255).
+    """
+    from PIL import Image
+
+    mats = doc.get("appearance", {}).get("materials") or []
+    if len(mats) <= n:
+        return {"before": len(mats), "after": len(mats), "max_error": 0, "median_error": 0}
+    rgb = np.array(
+        [[round(c * 255) for c in m["diffuseColor"]] for m in mats], dtype=np.uint8
+    ).reshape(1, -1, 3)
+    q = Image.fromarray(rgb).quantize(colors=n, method=Image.Quantize.MEDIANCUT)
+    k = len(q.getpalette() or []) // 3
+    pal = np.array((q.getpalette() or [])[: 3 * k], dtype=np.int64).reshape(-1, 3)
+    idx = np.asarray(q).reshape(-1)
+    used = sorted(set(idx.tolist()))
+    renum = {old: new for new, old in enumerate(used)}
+    new_of = [renum[int(i)] for i in idx]
+    for obj in doc["CityObjects"].values():
+        for g in obj.get("geometry", []):
+            for theme in (g.get("material") or {}).values():
+                theme["values"] = _walk(theme["values"], lambda v: None if v is None else new_of[v])
+    doc["appearance"]["materials"] = [
+        {
+            "name": "#{:02x}{:02x}{:02x}".format(*(int(c) for c in pal[i])),
+            "diffuseColor": [round(int(c) / 255.0, 4) for c in pal[i]],
+            "ambientIntensity": 1.0,
+        }
+        for i in used
+    ]
+    err = np.abs(pal[idx] - rgb.reshape(-1, 3).astype(np.int64)).max(axis=1)
+    return {
+        "before": len(mats),
+        "after": len(used),
+        "max_error": int(err.max()),
+        "median_error": int(np.median(err)),
+    }
