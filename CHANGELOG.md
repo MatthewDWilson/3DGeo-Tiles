@@ -8,6 +8,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - docs/PHASE2-PLAN.md: the Phase 2 development plan (Decisions batch 1, P2-2); docs/.nojekyll so GitHub Pages serves docs/ as plain files (P2-10). Documentation only.
 
+## [0.2.2] — 2026-12-17
+
+- CLAUDE.md: two agents in parallel (Phase 2 and M12, at the human's request), the heavy-job lock, watcher routing and decision batches. Documentation only.
+
 ## [0.2.1] — 2026-12-16
 
 - Fix: `local_file` assets expand their path templates (`~`, `${THREEDGEO_DATA_DIR}`, `${PROJ_GRID_DIR}`) wherever a file is opened (the runner's asset lookup, jobs and the GDAL environment), not only at resolve. No output changes.
