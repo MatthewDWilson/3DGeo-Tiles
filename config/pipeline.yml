@@ -163,6 +163,15 @@ features:           # plan §6.3
 tiles:              # plan §5.6
   gpkg: false         # also write metadata/features.gpkg (build --gpkg)
 
+citymodel:          # ADR 0053, ADR 0054: CityJSON 2.0 (+ CityGML 3.0) per level-1 tile, opt-in
+  enabled: false      # build --citymodel turns it on
+  layers: [buildings, water, terrain]
+  xml: false          # also CityGML 3.0 XML (citygml-tools; about 10x the CityJSON size)
+  materials: true     # roof and facade colours as materials (theme 3dgeo-tiles)
+  material_palette: null  # e.g. 192: at most this many colours per file (median cut), for ninja
+  include_procedural: true  # procedural buildings, flagged procedural: true
+  validity: true      # val3dity on every file; lod22_valid/lod12_valid attributes (option (a))
+
 context:            # Phase 2 plan B1, ADR 0055: analysis only (3dgeo-tiles analyze-context)
   cell_m: 100.0           # analysis cells, aligned to the tiling grid's origin
   block_min_area_m2: 500.0  # street blocks smaller than this are left out

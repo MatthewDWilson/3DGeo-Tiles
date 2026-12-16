@@ -1,9 +1,11 @@
 name: CI
 
-# Temporarily manual only (ADR 0037): the account's Actions minutes ran out in
-# December 2026. Until the reset the merge gate is local CI (scripts/ci_local.sh).
-# Do not start runs unless the human asks.
+# Runs on pull requests and on pushes to main (ADR 0056, superseding ADR 0037).
+# The repository is public, so standard GitHub-hosted runners cost no minutes.
 on:
+  pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

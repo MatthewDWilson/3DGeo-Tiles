@@ -211,6 +211,31 @@ def check_roofer() -> CheckResult:
     return CheckResult("roofer", status, "not installed: run scripts/install_roofer.sh")
 
 
+def check_citymodel_tools() -> CheckResult:
+    """The city-model QA tools (ADR 0054): optional, needed only for ``--citymodel``."""
+    from three_dgeo_tiles.citymodel import tools
+
+    found, wrong, missing = [], [], []
+    for tool, pinned in sorted(tools.PINNED.items()):
+        v = tools.version(tool)
+        if v is None:
+            missing.append(tool)
+        elif v != pinned:
+            wrong.append(f"{tool} {v} (pinned {pinned})")
+        else:
+            found.append(f"{tool} {v}")
+    if wrong:
+        return CheckResult("citymodel-tools", Status.FAIL, "; ".join(wrong))
+    if missing:
+        return CheckResult(
+            "citymodel-tools",
+            Status.WARN,
+            f"optional, for --citymodel: {', '.join(missing)} not installed"
+            " (scripts/install_citymodel_tools.sh)",
+        )
+    return CheckResult("citymodel-tools", Status.OK, ", ".join(found))
+
+
 def check_docker() -> CheckResult:
     if not shutil.which("docker"):
         return CheckResult("docker", Status.FAIL, "docker CLI not found")
@@ -260,6 +285,7 @@ CHECKS: dict[str, Callable[[], CheckResult]] = {
     "node-tools": check_node_tools,
     "docker": check_docker,
     "roofer": check_roofer,
+    "citymodel-tools": check_citymodel_tools,
     "licence": check_forbidden_packages,
     "disk": check_disk,
     "keys": check_secrets,

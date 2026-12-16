@@ -199,12 +199,23 @@ def build(
             "--until",
             help=(
                 "Stop after this stage (prepare, features, terrain, buildings, transport, "
-                "water, vegetation, tiles); nothing is published."
+                "water, vegetation, barriers, citymodel, tiles); nothing is published."
             ),
         ),
     ] = None,
     gpkg: Annotated[
         bool, typer.Option("--gpkg", help="Also write metadata/features.gpkg.")
+    ] = False,
+    citymodel: Annotated[
+        bool,
+        typer.Option(
+            "--citymodel",
+            help="Also write the city model: CityJSON 2.0 per level-1 tile (ADR 0054).",
+        ),
+    ] = False,
+    citymodel_xml: Annotated[
+        bool,
+        typer.Option("--citymodel-xml", help="With --citymodel, also CityGML 3.0 XML."),
     ] = False,
     validate: Annotated[
         bool, typer.Option(help="Run the 3D Tiles validator before publishing.")
@@ -212,10 +223,35 @@ def build(
     workers: Annotated[
         int | None, typer.Option(help="Parallel workers (not fingerprinted).")
     ] = None,
+    request: Annotated[
+        Path | None,
+        typer.Option(
+            "--request",
+            help=(
+                "Run a service build request (JSON, as the API takes) instead; the other "
+                "options except --workers are ignored. Needs --job-dir."
+            ),
+        ),
+    ] = None,
+    job_dir: Annotated[
+        Path | None,
+        typer.Option(
+            "--job-dir",
+            help="With --request: the job directory for status.json, result.json and cancel.",
+        ),
+    ] = None,
 ) -> None:
-    """Run the pipeline from a source lock, then QA and publish (latest.json)."""
+    """Run the pipeline from a source lock, then QA and publish (latest.json).
+
+    With ``--request``, run a build request as a job instead (plan M12: the EDDIE
+    plugin's worker task): products go to ``$THREEDGEO_DATA_DIR/products``. Exit
+    status 0 succeeded, 1 failed, 3 cancelled."""
     import dataclasses
     import time
+
+    if request is not None:
+        _build_request(request, job_dir, workers)
+        return
 
     from three_dgeo_tiles.pipeline.build import build_context, default_pipeline
     from three_dgeo_tiles.publish import PublishError, publish
@@ -242,6 +278,11 @@ def build(
     if gpkg:
         tiles_cfg = {**ctx.config.get("tiles", {}), "gpkg": True}
         ctx = dataclasses.replace(ctx, config={**ctx.config, "tiles": tiles_cfg})
+    if citymodel or citymodel_xml:
+        cm = {**ctx.config.get("citymodel", {}), "enabled": True}
+        if citymodel_xml:
+            cm["xml"] = True
+        ctx = dataclasses.replace(ctx, config={**ctx.config, "citymodel": cm})
     results = default_pipeline().run(ctx, until=until)
     for name, r in results.items():
         state = "up to date" if r.skipped else "built"
@@ -302,6 +343,29 @@ def analyze_context(
             shutil.copyfile(p, dest / p.name)
     _echo(f"context {res.fp16}: {res.outputs['cells']} cells, {res.outputs['blocks']} blocks")
     _echo(f"written {_home(dest)}")
+
+
+def _build_request(request: Path, job_dir: Path | None, workers: int | None) -> None:
+    import shutil
+
+    from three_dgeo_tiles.api.store import execute_dir
+    from three_dgeo_tiles.jobs import MAX_REQUEST_BYTES, BuildRequest
+
+    if job_dir is None:
+        raise typer.BadParameter("--request needs --job-dir")
+    if request.stat().st_size > MAX_REQUEST_BYTES:
+        raise typer.BadParameter(f"request over {MAX_REQUEST_BYTES} bytes")
+    req = BuildRequest.model_validate_json(request.read_text(encoding="utf-8"))
+    job_dir.mkdir(parents=True, exist_ok=True)
+    target = job_dir / "request.json"
+    if request.resolve() != target.resolve():
+        shutil.copyfile(request, target)
+    state = execute_dir(job_dir, workers=workers)
+    _echo(f"job {req.aoi_id}: {state}")
+    if state == "succeeded":
+        _echo((job_dir / "result.json").read_text(encoding="utf-8"))
+        return
+    raise typer.Exit(3 if state == "cancelled" else 1)
 
 
 @app.command("style-calibrate")

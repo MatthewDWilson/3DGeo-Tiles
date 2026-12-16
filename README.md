@@ -2,9 +2,9 @@
 
 An open, reproducible pipeline that generates geolocated 3D environments as **OGC 3D Tiles 1.1** (glTF 2.0 / GLB with per-feature metadata). It builds them from open geospatial data: LiDAR, aerial imagery, elevation models and vector footprints and roads. It is intended for digital-twin work, including an optional plugin for EDDIE v5.
 
-![version](https://img.shields.io/badge/version-0.2.2-blue) ![licence](https://img.shields.io/badge/licence-AGPL--3.0--or--later-green)
+![version](https://img.shields.io/badge/version-0.4.0-blue) ![licence](https://img.shields.io/badge/licence-AGPL--3.0--or--later-green)
 
-**Status:** version 0.2.2, the first public release (`VERSIONING.md`, `CHANGELOG.md`). The full pipeline, the CLI, the standalone service API and the viewer work; the EDDIE v5 plugin (M12) is next. How every stage works, and where in the code, is in **`docs/METHODS.md`**.
+**Status:** version 0.4.0 (`VERSIONING.md`, `CHANGELOG.md`; 0.1.0 was the first public release). The full pipeline, the CLI, the standalone service API and the viewer work, and the EDDIE v5 plugin (M12, `packages/eddie-plugin/`) builds and serves products from an EDDIE instance. How every stage works, and where in the code, is in **`docs/METHODS.md`**.
 
 ## Quick start (WSL2 Ubuntu 24.04 or Linux x86-64)
 ```bash
@@ -53,6 +53,7 @@ pixi run 3dgeo-tiles serve build/kaiapoi-poc     # follows latest.json; open htt
   ```
 - **Building sources:** a profile may list sources with role `buildings_3d` (ready-made 3D buildings, such as the ACT's 3D Tiles in `lu-luxembourg`). They come first, in their `priority` order. An Overture footprint is left out when at least `buildings.official.replace_min_share` (default 0.5, `config/pipeline.yml`) of it lies under them, and every other footprint is still reconstructed from the LiDAR. To add a source, define it in `config/sources/defaults.yml` (adapter `tiles3d`, with `height_reference` and `id_property`) and list it in the profile; `3dgeo-tiles sources add <id> --lock <lock>` adds it to an existing lock (ADR 0042).
 - **Adding sources to a lock:** `3dgeo-tiles sources add` resolves and downloads new sources without touching the others (ADR 0033).
+- **City model (opt-in):** `build --citymodel` also writes the buildings, water and terrain as CityJSON 2.0, one file per level-1 tile, and `--citymodel-xml` adds CityGML 3.0. It needs `pixi run install-citymodel-tools` (`docs/CITYMODEL.md`, ADR 0054).
 - **Service API:** `pixi run 3dgeo-tiles api` serves build jobs, products and source discovery over HTTP on 127.0.0.1 (bearer token, `docs/API.md`, ADR 0050).
 - **Workers:** `build --workers N` sets the parallel processes (not part of the fingerprint). Dense LiDAR needs about 0.5 GB per worker in `prepare`.
 
