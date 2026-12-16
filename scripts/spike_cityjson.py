@@ -45,6 +45,7 @@ EXT_PATH = Path(__file__).parents[1] / "docs/schemas/cityjson/3dgeo-tiles/1.0/3d
 EXTENSION = json.loads(EXT_PATH.read_text())
 SNAP_FLOOR = True  # --no-snap: roofer's floor as written (to test what the snap changes)
 TERRAIN_PER_TILE = True  # --terrain-single-tin turns it off
+CLEAN_OFFICIAL = True  # --raw-official: footprints and triangles as decoded
 MATERIALS = True  # --no-materials: no appearance (to measure its size cost)
 THEME = "3dgeo-tiles"  # the appearance theme: the colours the tiles show
 VALIDITY: dict[str, dict[int, list[int]]] = {}  # --validity: fid -> geometry -> codes
@@ -276,6 +277,27 @@ def _official(work: Path, ids: set[str]) -> tuple[dict[str, Any], dict[str, Any]
     return found, images
 
 
+SLIVER_M = 0.002  # a triangle less than 2 mm high (over its longest edge) is a line
+SLIVERS = [0]
+
+
+def _slivers(t: Any) -> Any:
+    """(k, 3, 3) triangles -> True where less than ``SLIVER_M`` high over the longest edge."""
+    e = np.stack([t[:, 1] - t[:, 0], t[:, 2] - t[:, 1], t[:, 0] - t[:, 2]], axis=1)
+    longest = np.linalg.norm(e, axis=2).max(axis=1)
+    area2 = np.linalg.norm(np.cross(e[:, 0], -e[:, 2]), axis=1)
+    return (longest == 0) | (area2 < SLIVER_M * longest)
+
+
+def _clean_footprint(fp: Any) -> list[shapely.Polygon]:
+    """The official footprint (the union of the triangles seen from above) has vertices
+    less than 1 mm apart and slivers: on a 1 cm grid, simplified by 2 cm, parts of at
+    least 1 m², for the LoD1.2 block."""
+    g = shapely.make_valid(shapely.set_precision(shapely.simplify(fp, 0.02), 0.01))
+    parts = [x for x in getattr(g, "geoms", [g]) if x.geom_type == "Polygon" and x.area >= 1.0]
+    return parts
+
+
 def _official_surfaces(b: Any, vx: Vertices) -> dict[str, Any]:
     """The publisher's triangles as a MultiSurface LoD 2.2, one surface per triangle,
     typed by its normal as the tiles do (roof up, ground down, else wall)."""
@@ -286,11 +308,15 @@ def _official_surfaces(b: Any, vx: Vertices) -> dict[str, Any]:
     for part in b.parts:
         ids = [vx.add(*p) for p in part.xyz]
         kind = triangle_kinds(part.xyz, part.tris)
-        for (a, c, d), k in zip(part.tris, kind, strict=True):
+        q = np.asarray([vx.items[i] for i in ids], dtype=np.float64) * SCALE
+        thin = _slivers(q[part.tris]) if CLEAN_OFFICIAL else np.zeros(len(part.tris), bool)
+        for (a, c, d), k, bad in zip(part.tris, kind, thin, strict=True):
             t = [ids[a], ids[c], ids[d]]
-            if len(set(t)) == 3:  # degenerate after 1 mm quantisation
-                surfaces.append([t])
-                values.append(kinds.index(str(k)))
+            if len(set(t)) < 3 or bad:
+                SLIVERS[0] += 1  # collapses to a line at 1 mm (val3dity 101/102/104)
+                continue
+            surfaces.append([t])
+            values.append(kinds.index(str(k)))
     return {
         "type": "MultiSurface", "lod": "2.2", "boundaries": surfaces,
         "semantics": {"surfaces": [{"type": k} for k in kinds], "values": values},
@@ -327,7 +353,7 @@ def buildings(
             # the LoD1.2 block the tiles show far away: up to ZMed, else the roof top
             med = json.loads(row["source_properties"] or "{}").get("ZMed")
             top = float(med) if med not in (None, "") else float(row["roof_elev_max_m"])
-            for poly in polys:
+            for poly in _clean_footprint(row.geometry) if CLEAN_OFFICIAL else polys:
                 geoms.append(_extrusion(poly, base, max(top, base + 1.0), vx, "1.2"))
             geoms.append(_official_surfaces(b, vx))
             if not wall_c:  # textured: the stage's mean texture colours (not stored)
@@ -371,6 +397,7 @@ def buildings(
                     validity["lod22_invalid_lod12_valid"] += 1
         objs[fid] = {"type": "Building", "attributes": attrs, "geometry": geoms}
     stats.update({"buildings": len(comp), "by_kind": kinds, "materials": len(mats.items)})
+    stats["official_triangles_dropped"] = SLIVERS[0]
     if VALIDITY:
         stats["validity"] = validity
     return stats
@@ -521,13 +548,15 @@ def main() -> int:
         "--terrain-single-tin", action="store_true", help="one TINRelief, not one per tile"
     )
     ap.add_argument("--xml-ids", action="store_true", help="NCName-safe object keys (gml:id)")
+    ap.add_argument("--raw-official", action="store_true", help="official geometry as decoded")
     ap.add_argument("--no-materials", action="store_true", help="no roof and facade colours")
     ap.add_argument(
         "--validity", type=Path, help="val3dity report of this export: LoD2.2 validity attributes"
     )
     ap.add_argument("--ext-url", help="extension URL to write (tests which URL forms tools fetch)")
     args = ap.parse_args()
-    global SNAP_FLOOR, TERRAIN_PER_TILE, MATERIALS
+    global SNAP_FLOOR, TERRAIN_PER_TILE, MATERIALS, CLEAN_OFFICIAL
+    CLEAN_OFFICIAL = not args.raw_official
     MATERIALS = not args.no_materials
     if args.validity:
         VALIDITY.update(_val3dity_errors(args.validity))
