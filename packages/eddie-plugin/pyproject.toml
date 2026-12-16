@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "eddie-3dgeo-tiles"
+version = "0.3.0"
+description = "EDDIE v5 plugin: build and serve 3DGeo-Tiles 3D Tiles products from an EDDIE instance"
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+requires-python = ">=3.11"
+authors = [{ name = "Matt Wilson" }]
+# EDDIE itself (Flask, Celery, PyWPS) is the host environment; the plugin adds no
+# dependencies to it. The 3DGeo-Tiles core runs in its own environment as a
+# subprocess (ADR 0060), so GDAL/PDAL never enter EDDIE's environment.
+dependencies = []
+
+[project.entry-points."eddie.plugins"]
+# The value must be the top-level module (plan §7 M12). EDDIE namespaces WPS
+# processes by the module name minus "eddie_": "3dgeo_tiles.build".
+three_dgeo_tiles = "eddie_3dgeo_tiles"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/eddie_3dgeo_tiles"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers"]
+markers = [
+    "build: runs the fixture build through the core environment (slow)",
+    "live: needs the running EDDIE stack with the plugin installed (test 4)",
+]

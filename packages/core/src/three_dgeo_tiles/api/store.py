@@ -109,26 +109,40 @@ def execute(root: str, job_id: str, workers: int | None = None) -> str:
     st = store.status(job_id)
     if st["status"] != "queued":
         return str(st["status"])
-    req = BuildRequest.model_validate_json(
-        (store.dir(job_id) / "request.json").read_text(encoding="utf-8")
-    )
-    store.update(job_id, status="running", started=time.time())
+    return execute_dir(store.dir(job_id), workers=workers)
+
+
+def execute_dir(d: Path, workers: int | None = None) -> str:
+    """Run the job whose ``request.json`` is in ``d``: the same state files as
+    :class:`JobStore` (``status.json``, ``result.json``, the ``cancel`` flag), for
+    callers that name their own job directory (``3dgeo-tiles build --request``, the
+    EDDIE plugin). Returns the final state."""
+    req = BuildRequest.model_validate_json((d / "request.json").read_text(encoding="utf-8"))
+    status_path = d / "status.json"
+
+    def update(**fields: Any) -> None:
+        doc: dict[str, Any] = (
+            json.loads(status_path.read_text(encoding="utf-8")) if status_path.is_file() else {}
+        )
+        doc.update(fields)
+        _write(status_path, doc)
+
+    update(status="running", aoi_id=req.aoi_id, started=time.time())
 
     def check(step: str) -> None:
-        if store.cancelled(job_id):
+        if (d / "cancel").exists():
             raise JobCancelledError(step)
-        store.update(job_id, step=step)
+        update(step=step)
 
     try:
-        result = run_build(req, store.dir(job_id) / "work", check=check, workers=workers)
+        result = run_build(req, d / "work", check=check, workers=workers)
     except JobCancelledError as exc:
-        store.update(job_id, status="cancelled", step=str(exc), finished=time.time())
+        update(status="cancelled", step=str(exc), finished=time.time())
         return "cancelled"
     except Exception as exc:  # the job records any failure
-        log.warning("job failed", job_id=job_id, error=str(exc))
-        store.update(job_id, status="failed", error=f"{type(exc).__name__}: {exc}",
-                     finished=time.time())  # fmt: skip
+        log.warning("job failed", job=d.name, error=str(exc))
+        update(status="failed", error=f"{type(exc).__name__}: {exc}", finished=time.time())
         return "failed"
-    _write(store.dir(job_id) / "result.json", result.model_dump(mode="json"))
-    store.update(job_id, status="succeeded", step=None, finished=time.time())
+    _write(d / "result.json", result.model_dump(mode="json"))
+    update(status="succeeded", step=None, finished=time.time())
     return "succeeded"

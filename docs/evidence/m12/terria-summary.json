@@ -1,0 +1,19 @@
+{
+ "product": "kaiapoi-small.73b23d068846f2e8",
+ "terria": "http://localhost:3001",
+ "start_url_item": "3dgeo-tiles-kaiapoi-small.73b23d068846f2e8",
+ "browser_attempts": 1,
+ "plugin_requests": 17,
+ "plugin_non_2xx": [],
+ "glb_requests": 11,
+ "failed_requests": [],
+ "console_errors": [
+  "Failed to load resource: the server responded with a status of 401 ()",
+  "Terrain Server Not Responding:  The terrain server is not responding at the moment.  You can still use all the features of Environmental Digital Data Intelligen"
+ ],
+ "screenshots": [
+  "terria-product.png",
+  "terria-pick.png"
+ ],
+ "failed_basemap_tiles": "20+ OpenStreetMap tiles at zoom 20 (Terria requests them without CORS)"
+}
