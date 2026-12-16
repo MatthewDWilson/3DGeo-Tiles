@@ -9,7 +9,9 @@ Opens Terria (``http://localhost:3001``) headless with the product's catalogue i
 workbench, waits for the tiles, and writes PNGs to
 ``$THREEDGEO_DATA_DIR/m12/screenshots/``. It also records the tile requests Terria made
 to the plugin's routes and any failed ones. Without PRODUCT_ID it takes the first
-product the plugin lists. Uses the viewer suite's Chromium flags (SwiftShader WebGL).
+product the plugin lists. Uses full Chromium in new-headless mode with SwiftShader
+WebGL (the headless shell
+has no WebGL on the development workstation).
 """
 
 from __future__ import annotations
@@ -27,7 +29,32 @@ from playwright.sync_api import sync_playwright
 
 TERRIA = os.environ.get("EDDIE_TERRIA_URL", "http://localhost:3001")
 BACKEND = os.environ.get("EDDIE_BACKEND_URL", "http://localhost:5000")
-CHROMIUM_ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+CHROMIUM_ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+
+
+def wait_settled(requests: list[str], timeout: float = 240) -> None:
+    """Wait until the tile requests stop growing (at least one GLB)."""
+    deadline = time.monotonic() + timeout
+    last = -1
+    while time.monotonic() < deadline:
+        time.sleep(10)
+        n = len(requests)
+        if n == last and any(".glb" in r for r in requests):
+            return
+        last = n
+
+
+def cesium_failed(page: Any, console_errors: list[str], timeout: float = 90) -> bool:
+    """Wait for Terria's 3D viewer; True if Cesium could not start."""
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        time.sleep(5)
+        if any("Error constructing CesiumWidget" in e for e in console_errors):
+            return True
+        if page.locator(".cesium-widget canvas").count() > 0:
+            time.sleep(10)  # an error may still follow the canvas
+            return any("Error constructing CesiumWidget" in e for e in console_errors)
+    return True
 
 
 def main() -> None:
@@ -45,37 +72,53 @@ def main() -> None:
     tile_requests: list[str] = []
     failed: list[str] = []
     console_errors: list[str] = []
+    attempts = 0
     with sync_playwright() as p:
-        browser = p.chromium.launch(args=CHROMIUM_ARGS)
-        page = browser.new_page(viewport={"width": 1600, "height": 1000})
+        while True:
+            attempts += 1
+            tile_requests.clear()
+            failed.clear()
+            console_errors.clear()
+            # Full Chromium (new headless): the headless shell has no WebGL here.
+            browser = p.chromium.launch(channel="chromium", args=CHROMIUM_ARGS)
+            page = browser.new_page(viewport={"width": 1600, "height": 1000})
 
-        def on_response(r: Any) -> None:
-            if "/3dgeo-tiles/" in r.url:
-                tile_requests.append(f"{r.status} {r.url}")
+            def on_response(r: Any) -> None:
+                if "/3dgeo-tiles/" in r.url:
+                    tile_requests.append(f"{r.status} {r.url}")
 
-        page.on("response", on_response)
-        page.on("requestfailed", lambda r: failed.append(r.url))
-        page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
-        page.goto(url, wait_until="domcontentloaded", timeout=120_000)
-        deadline = time.monotonic() + 180
-        last = -1
-        while time.monotonic() < deadline:  # until the tile requests settle
-            time.sleep(10)
-            n = len(tile_requests)
-            if n == last and n > 0:
+            page.on("response", on_response)
+            page.on("requestfailed", lambda r: failed.append(r.url))
+            page.on(
+                "console", lambda m: console_errors.append(m.text) if m.type == "error" else None
+            )
+            page.goto(url, wait_until="domcontentloaded", timeout=120_000)
+            # SwiftShader WebGL sometimes fails to start (Terria then falls back to 2D);
+            # try again in a new browser.
+            if cesium_failed(page, console_errors) and attempts < 5:
+                browser.close()
+                continue
+            break
+        # Without a Cesium ion token Terria reports that its terrain server is not
+        # responding (expected on this instance) and uses the ellipsoid.
+        for _ in range(3):
+            ok = page.locator(".tjs-notification-window__wrapper").get_by_role("button", name="OK")
+            if ok.count() == 0:
                 break
-            last = n
+            ok.first.click(timeout=10_000)
+            time.sleep(2)
+        page.get_by_role("button", name="Ideal zoom").first.click(timeout=30_000)
+        wait_settled(tile_requests)
         page.screenshot(path=str(shots / "terria-product.png"))
-        # The workbench item's info panel names the product and its attribution.
-        page.keyboard.press("Escape")
-        page.mouse.click(800, 520)  # pick near the centre: Terria's feature info
-        time.sleep(8)
+        page.mouse.click(1000, 500)  # pick near the centre of the map: feature info
+        time.sleep(10)
         page.screenshot(path=str(shots / "terria-pick.png"))
         browser.close()
     summary = {
         "product": pid,
         "terria": TERRIA,
         "start_url_item": item_id,
+        "browser_attempts": attempts,
         "plugin_requests": len(tile_requests),
         "plugin_non_2xx": [r for r in tile_requests if not r.startswith(("200", "206", "304"))],
         "glb_requests": sum(".glb" in r for r in tile_requests),
