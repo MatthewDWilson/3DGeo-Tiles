@@ -134,12 +134,31 @@ def credited_roles() -> set[str]:
     return {r for roles in LAYER_SOURCES.values() for r in roles}
 
 
+def _citymodel_manifest(out: Mapping[str, Any]) -> dict[str, Any]:
+    """The manifest's ``citymodel`` block (ADR 0054)."""
+    from three_dgeo_tiles.citymodel.cityjson import extension
+
+    ext = extension()
+    return {
+        "format": "CityJSON 2.0",
+        "xml": "CityGML 3.0" if out.get("xml") else None,
+        "layers": list(out.get("layers", [])),
+        "files": [f for f in out.get("files", []) if f.endswith((".city.json", ".city.gml"))],
+        "extension": {"url": ext["url"], "version": ext["version"],
+                      "file": "citymodel/3dgeo-tiles.ext.json"},
+        "status": out.get("citymodel_status"),
+    }  # fmt: skip
+
+
 class TilesStage:
     name = "tiles"
     # 2: FIELDS.md, optional GPKG, style profile; 3: terrain attributes OSM land (ADR 0033);
     # 4: the barriers layer, optional (ADR 0038); 5: neutral manifest anchor names (ADR 0041)
-    algorithm_version = "8"  # 8: sources of empty layers credited (#52)
-    upstream: tuple[str, ...] = tuple(LAYER_SOURCES)
+    algorithm_version = (
+        "9"  # 9: the opt-in city model (ADR 0054); 8: sources of empty layers credited (#52)
+    )
+    # ADR 0054: the opt-in city model is copied in as ``citymodel/``.
+    upstream: tuple[str, ...] = (*LAYER_SOURCES, "citymodel")
     # ADR 0051: the product's lock copy and attribution come from these entries, so a
     # change to their titles, licences or credits re-runs this stage.
     lock_roles: tuple[str, ...] = tuple(sorted(credited_roles()))
@@ -164,6 +183,9 @@ class TilesStage:
                 LayerRef(layer, f"layers/{layer}/tileset.json", box, res.outputs["root_error"])
             )
         write_json(ws.path / "tileset.json", root_tileset(refs, anchor))
+        city = upstream["citymodel"].outputs if "citymodel" in upstream else {}
+        if city.get("enabled"):
+            _link_tree(upstream["citymodel"].dir / city["dir"], ws.path / "citymodel")
         companions = [
             upstream[layer].dir / upstream[layer].outputs["companion"]
             for layer in layers
@@ -206,7 +228,13 @@ class TilesStage:
                 "h_ellipsoidal": anchor.h,
             },
             "layers": sorted(layers),
-            "stages": {name: r.fp for name, r in sorted(upstream.items())},
+            # A disabled city model reads nothing and writes nothing: not listed.
+            "stages": {
+                name: r.fp
+                for name, r in sorted(upstream.items())
+                if name != "citymodel" or city.get("enabled")
+            },
+            **({"citymodel": _citymodel_manifest(city)} if city.get("enabled") else {}),
             "files": files,
         }
         write_json(ws.path / "manifest.json", manifest)

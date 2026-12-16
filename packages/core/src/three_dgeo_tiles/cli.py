@@ -199,12 +199,23 @@ def build(
             "--until",
             help=(
                 "Stop after this stage (prepare, features, terrain, buildings, transport, "
-                "water, vegetation, tiles); nothing is published."
+                "water, vegetation, barriers, citymodel, tiles); nothing is published."
             ),
         ),
     ] = None,
     gpkg: Annotated[
         bool, typer.Option("--gpkg", help="Also write metadata/features.gpkg.")
+    ] = False,
+    citymodel: Annotated[
+        bool,
+        typer.Option(
+            "--citymodel",
+            help="Also write the city model: CityJSON 2.0 per level-1 tile (ADR 0054).",
+        ),
+    ] = False,
+    citymodel_xml: Annotated[
+        bool,
+        typer.Option("--citymodel-xml", help="With --citymodel, also CityGML 3.0 XML."),
     ] = False,
     validate: Annotated[
         bool, typer.Option(help="Run the 3D Tiles validator before publishing.")
@@ -242,6 +253,11 @@ def build(
     if gpkg:
         tiles_cfg = {**ctx.config.get("tiles", {}), "gpkg": True}
         ctx = dataclasses.replace(ctx, config={**ctx.config, "tiles": tiles_cfg})
+    if citymodel or citymodel_xml:
+        cm = {**ctx.config.get("citymodel", {}), "enabled": True}
+        if citymodel_xml:
+            cm["xml"] = True
+        ctx = dataclasses.replace(ctx, config={**ctx.config, "citymodel": cm})
     results = default_pipeline().run(ctx, until=until)
     for name, r in results.items():
         state = "up to date" if r.skipped else "built"

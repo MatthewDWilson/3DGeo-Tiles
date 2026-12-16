@@ -10,6 +10,7 @@ from three_dgeo_tiles import crs
 from three_dgeo_tiles.aoi import load_aoi
 from three_dgeo_tiles.barriers.stage import BarriersStage
 from three_dgeo_tiles.buildings.stage import BuildingsStage
+from three_dgeo_tiles.citymodel.stage import CitymodelStage
 from three_dgeo_tiles.config import data_dir, repo_root
 from three_dgeo_tiles.features.stage import FeaturesStage
 from three_dgeo_tiles.pipeline.runner import (
@@ -40,6 +41,7 @@ def default_pipeline() -> Pipeline:
             WaterStage(),
             VegetationStage(),
             BarriersStage(),
+            CitymodelStage(),
             TilesStage(),
         ]
     )

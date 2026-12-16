@@ -22,6 +22,11 @@ build/
 node_modules/
 tools/bin/
 tools/roofer-*/
+tools/val3dity-*/
+tools/cjval-*/
+tools/citygml-tools-*/
+tools/src/
+tools/citymodel/.pixi/
 __pycache__/
 *.py[cod]
 *.egg-info/

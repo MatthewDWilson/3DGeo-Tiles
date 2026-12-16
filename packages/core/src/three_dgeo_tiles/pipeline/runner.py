@@ -316,6 +316,13 @@ def fingerprint_inputs(
         # ADR 0051: a stage that writes the software version into its output (the
         # tiles stage's manifest ``generator``) re-runs when the version changes.
         **({"generator": __version__} if getattr(stage, "records_version", False) else {}),
+        # ADR 0054: inputs only a stage knows (the city model's QA tool versions); a
+        # stage without the hook, or one returning nothing, keeps its fingerprint.
+        **(
+            {"extra": extra}
+            if (extra := getattr(stage, "extra_fingerprint", lambda _c: None)(ctx))
+            else {}
+        ),
         # ADR 0026: how GLBs are encoded, only for stages that write them.
         # Effective: meshopt off when the library cannot be used (#24). Each GLB
         # embeds the metadata schema version, so a new one rebuilds them (ADR 0046).
