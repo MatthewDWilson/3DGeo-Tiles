@@ -4,9 +4,13 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
-## [0.3.1] — 2026-12-17
+## [0.3.4] — 2026-12-17
 
 - docs/PHASE2-PLAN.md: the Phase 2 development plan (Decisions batch 1, P2-2); docs/.nojekyll so GitHub Pages serves docs/ as plain files (P2-10). Documentation only.
+
+## [0.3.3] — 2026-12-17
+
+- CI on pull requests and pushes to main again (ADR 0056, superseding ADR 0037; Decisions batch 1, P2-11). CLAUDE.md: CI is the merge gate again.
 
 ## [0.3.0] — 2026-12-17
 
