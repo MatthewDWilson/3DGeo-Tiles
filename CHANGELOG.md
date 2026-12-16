@@ -8,6 +8,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - .claude/settings.json: remove the two Write(...) deny rules that never match (Edit rules cover every file-editing tool); add Edit(**/.env) and Read/Edit deny rules for the EDDIE key files beside the M12 worktree (Decisions batch 1, P2-13).
 
+## [0.3.4] — 2026-12-17
+
+- docs/PHASE2-PLAN.md: the Phase 2 development plan (Decisions batch 1, P2-2); docs/.nojekyll so GitHub Pages serves docs/ as plain files (P2-10). Documentation only.
+
 ## [0.3.3] — 2026-12-17
 
 - CI on pull requests and pushes to main again (ADR 0056, superseding ADR 0037; Decisions batch 1, P2-11). CLAUDE.md: CI is the merge gate again.
