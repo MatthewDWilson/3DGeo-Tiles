@@ -30,6 +30,7 @@ AdapterName = Literal[
     "overture",
     "lds_wfs",
     "local_file",
+    "grid_tiles",
 ]
 Role = Literal[
     "lidar",
@@ -46,6 +47,8 @@ Role = Literal[
     "geoid",
     "building_outlines",
     "parcels",
+    #: A global land-cover raster (WorldCover; ADR 0057), for the context layer.
+    "land_cover_grid",
 ]
 
 

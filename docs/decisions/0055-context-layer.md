@@ -42,11 +42,13 @@
 
 ## Results (first runs, 17 December 2026)
 
+With WorldCover (ADR 0057, `algorithm_version` 4); the first run, without it, is in brackets.
+
 | Site | Cells | Unknown cells (area) | Median confidence (cells) | Blocks | Median confidence (blocks) |
 |---|---|---|---|---|---|
-| Kaiapoi | 551 | 6.4% | 0.76 | 174 | 0.76 |
-| Christchurch | 2,000 | 0.9% | 0.63 | 1,314 | 0.65 |
-| Northland rural | 3,561 | **42.9%** | 0.50 | 9 | 0.91 |
+| Kaiapoi | 551 | 0.3% (6.4%) | 0.75 | 174 | 0.76 |
+| Christchurch | 2,000 | 0.7% (0.9%) | 0.63 | 1,314 | 0.66 |
+| Northland rural | 3,561 | **2.6% (42.9%)** | 1.00 (0.50) | 9 | 1.00 |
 | Zurich | 518 | 0.8% | 0.46 | 615 | 0.46 |
 | Luxembourg | 597 | 1.3% | 0.53 | 397 | 0.45 |
 
@@ -59,7 +61,7 @@ Contact sheets are in `docs/evidence/context/`.
   - Dense centres are compact mid-rise, with open mid-rise around them.
   - Confidence is lower, because most cells sit between the compact and open classes. That is expected of a mixture, and the mixture is what workstream C uses.
 - **High-rise threshold:** the first run labelled much of Zurich's old town `compact_highrise`, because high-rise started at 18 m. It now starts at 25–35 m (the LCZ definition: mid-rise is 3–9 storeys). `algorithm_version` is 2.
-- **Northland rural:** 43% of the cells are unknown. They are pasture with no buildings or trees, and no land-use polygon in OSM, so nothing scores. This is the main gap the global evidence (B2) fills: WorldCover's grassland and cropland classes give these cells a land cover.
+- **Northland rural:** 43% of the cells were unknown in the first run: pasture with no buildings, no trees and no land-use polygon in OSM, so nothing scored. WorldCover's grassland and cropland (B2, ADR 0057) brought this down to 2.6%.
 
 ## Consequences
 - No change to any product, until workstream C conditions styles on the labels.

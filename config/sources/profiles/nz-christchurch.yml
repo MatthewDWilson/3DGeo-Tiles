@@ -17,4 +17,5 @@ sources:
   - overture.infrastructure
   - proj.nzgeoid2016
   - linz.parcels   # optional (#46): needs LINZ_DATA_SERVICE_API_KEY
+  - esa.worldcover_2021   # optional: the context layer's land cover (ADR 0057)
 overrides: {}

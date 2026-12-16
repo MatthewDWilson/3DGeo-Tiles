@@ -145,4 +145,17 @@ def report_markdown(
         "- `context_sheet.png`: maps of the labels, the confidence and four metrics.",
         "",
     ]
+    lc = qa.get("landcover")
+    if lc:
+        lines += [
+            "## Land cover",
+            "",
+            f"`wc_<class>_share` columns: {lc['title']} (`{lc['source_id']}`, ADR 0057).",
+            "",
+            f"- Licence: {lc['licence']}",
+            f"- {lc['attribution']}",
+            "",
+        ]
+    else:
+        lines += ["No land-cover raster in the lock: `wc_*` columns are absent.", ""]
     return "\n".join(lines)

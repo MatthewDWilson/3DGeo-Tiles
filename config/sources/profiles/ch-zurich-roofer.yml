@@ -19,4 +19,5 @@ sources:
   - overture.land_cover
   - overture.infrastructure
   - proj.chgeo2004_ln02
+  - esa.worldcover_2021   # optional: the context layer's land cover (ADR 0057)
 overrides: {}

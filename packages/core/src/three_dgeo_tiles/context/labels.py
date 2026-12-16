@@ -62,6 +62,11 @@ def _col(m: pd.DataFrame, name: str) -> Arr:
     return out
 
 
+def _wc(m: pd.DataFrame, cls: str) -> Arr:
+    """A WorldCover class share (ADR 0057); 0 where the source is absent."""
+    return np.nan_to_num(_col(m, f"wc_{cls}_share"), nan=0.0)
+
+
 #: label -> score function over the raw metrics.
 RULES: dict[str, Callable[[pd.DataFrame], Arr]] = {}
 
@@ -141,16 +146,24 @@ def _(m: pd.DataFrame) -> Arr:
 @_rule("agricultural")
 def _(m: pd.DataFrame) -> Arr:
     agri = up(_col(m, "land_agricultural_share"), 0.15, 0.45)
+    # WorldCover (ADR 0057): cropland and grassland not mapped as parks. Unmapped
+    # pasture is the usual rural case (Northland rural was 43% unknown without it).
+    park = np.clip(np.nan_to_num(_col(m, "land_green_share")), 0.0, 1.0)
+    wc_open = _wc(m, "crop") + _wc(m, "grass")
+    agri = np.maximum(agri, up(wc_open, 0.4, 0.7) * (1.0 - park))
     open_ground = down(_col(m, "bldg_coverage"), 0.02, 0.06) * down(
         _col(m, "canopy_cover"), 0.25, 0.5, 1.0
     )
-    natural = up(_col(m, "land_natural_share"), 0.3, 0.6)  # open scrub and grassland too
+    natural = np.maximum(
+        up(_col(m, "land_natural_share"), 0.3, 0.6),  # open scrub and grassland too
+        up(_wc(m, "shrub") + _wc(m, "bare") + _wc(m, "moss") + _wc(m, "wetland"), 0.3, 0.6),
+    )
     return open_ground * np.maximum(agri, 0.5 * natural)
 
 
 @_rule("water")
 def _(m: pd.DataFrame) -> Arr:
-    return up(_col(m, "water_share"), 0.3, 0.6)
+    return np.maximum(up(_col(m, "water_share"), 0.3, 0.6), up(_wc(m, "water"), 0.5, 0.8))
 
 
 @_rule("paved_open")

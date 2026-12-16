@@ -207,13 +207,82 @@ def raster_metrics(
     return out
 
 
+#: ESA WorldCover classes (product user manual v2) -> metric names (ADR 0057).
+WORLDCOVER = {
+    10: "tree",
+    20: "shrub",
+    30: "grass",
+    40: "crop",
+    50: "built",
+    60: "bare",
+    70: "snow",
+    80: "water",
+    90: "wetland",
+    95: "mangrove",
+    100: "moss",
+}
+
+
+def landcover_metrics(
+    units: gpd.GeoSeries, tiles: list[Any], crs: Any, res_m: float = 10.0
+) -> pd.DataFrame:
+    """Share of each unit in each WorldCover class (``wc_<class>_share``) and the share
+    without data (``wc_nodata_share``). ``tiles`` are paths to the 10 m CRS84 tiles; they
+    are resampled (nearest) onto a ``res_m`` grid in the processing CRS ``crs``."""
+    import rasterio
+    from rasterio.features import rasterize
+    from rasterio.merge import merge
+    from rasterio.transform import from_origin
+    from rasterio.warp import Resampling, reproject, transform_bounds
+
+    cols = [f"wc_{v}_share" for v in WORLDCOVER.values()] + ["wc_nodata_share"]
+    if len(units) == 0 or not tiles:
+        return pd.DataFrame(np.nan, index=units.index, columns=cols)
+    x0, y0, x1, y1 = units.total_bounds
+    x0, y0 = np.floor(x0 / res_m) * res_m, np.floor(y0 / res_m) * res_m
+    x1, y1 = np.ceil(x1 / res_m) * res_m, np.ceil(y1 / res_m) * res_m
+    width, height = round((x1 - x0) / res_m), round((y1 - y0) / res_m)
+    dst_transform = from_origin(x0, y1, res_m, res_m)
+    pad = 0.001  # degrees: a little more than one source pixel
+    lon0, lat0, lon1, lat1 = transform_bounds(crs, "EPSG:4326", x0, y0, x1, y1)
+    srcs = [rasterio.open(t) for t in sorted(tiles)]
+    try:
+        mosaic, src_transform = merge(
+            srcs, bounds=(lon0 - pad, lat0 - pad, lon1 + pad, lat1 + pad), nodata=0
+        )
+    finally:
+        for src in srcs:
+            src.close()
+    grid = np.zeros((height, width), dtype=np.uint8)
+    reproject(
+        mosaic[0], grid, src_transform=src_transform, src_crs="EPSG:4326", src_nodata=0,
+        dst_transform=dst_transform, dst_crs=crs, dst_nodata=0, resampling=Resampling.nearest,
+    )  # fmt: skip
+    ids = rasterize(
+        ((g, i + 1) for i, g in enumerate(units.values)),
+        out_shape=grid.shape, transform=dst_transform, fill=0, dtype="int32",
+    )  # fmt: skip
+    inside = ids > 0
+    counts = np.bincount(
+        ids[inside].astype(np.int64) * 256 + grid[inside], minlength=(len(units) + 1) * 256
+    ).reshape(len(units) + 1, 256)[1:]
+    total = counts.sum(axis=1).astype(np.float64)
+    out = {f"wc_{v}_share": counts[:, k] for k, v in WORLDCOVER.items()}
+    out["wc_nodata_share"] = counts[:, 0]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        frame = {k: np.where(total > 0, v / total, np.nan) for k, v in out.items()}
+    return pd.DataFrame(frame, index=units.index)[cols]
+
+
 def all_metrics(
     units: gpd.GeoSeries,
     layers: Mapping[str, gpd.GeoDataFrame],
     dem: Any = None,
     dsm: Any = None,
+    landcover: tuple[list[Any], Any] | None = None,
 ) -> pd.DataFrame:
-    """Every raw metric for ``units`` (columns sorted)."""
+    """Every raw metric for ``units`` (columns sorted). ``landcover``: WorldCover tile
+    paths and the processing CRS, when the lock has a ``land_cover_grid`` source."""
     b = layers["buildings"]
     parts = [
         building_metrics(units, b),
@@ -234,6 +303,8 @@ def all_metrics(
     )
     if dem is not None and dsm is not None:
         parts.append(raster_metrics(units, dem, dsm, b.geometry))
+    if landcover is not None:
+        parts.append(landcover_metrics(units, landcover[0], landcover[1]))
     out = pd.concat(parts, axis=1)
     out["area_m2"] = shapely.area(units.values)
     out["impervious_share"] = (out["bldg_coverage"] + out["road_share"]).clip(upper=1.0)

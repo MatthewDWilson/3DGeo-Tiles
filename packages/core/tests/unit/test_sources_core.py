@@ -232,3 +232,21 @@ def test_sources_schema_file_in_sync() -> None:
 
 def test_write_aoi_helper_is_valid(tmp_path: Path) -> None:
     assert load_aoi(write_aoi(tmp_path), "t").nztm.is_valid
+
+
+def test_merge_into_adds_one_source_and_keeps_the_rest() -> None:
+    """``acquire --only`` (ADR 0057): other entries stay exactly as locked."""
+    from three_dgeo_tiles.sources.registry import SourceError, merge_into
+
+    def lock(entries: list[LockEntry], aoi: str = "a") -> SourceLock:
+        return SourceLock(aoi_id=aoi, aoi_sha256="0" * 64, halo_m=50, profile="p",
+                          generator="g", entries=entries)  # fmt: skip
+
+    old = lock([_entry("a.src", [LockedAsset(id="1")]), _entry("b.src", [])])
+    new = lock([_entry("b.src", [LockedAsset(id="2")]), _entry("c.src", [])], aoi="a")
+    merged = merge_into(old, new)
+    assert [e.source_id for e in merged.entries] == ["a.src", "b.src", "c.src"]
+    assert merged.entry("a.src") == old.entry("a.src")
+    assert [a.id for a in merged.entry("b.src").assets] == ["2"]
+    with pytest.raises(SourceError):
+        merge_into(old, lock([], aoi="other"))

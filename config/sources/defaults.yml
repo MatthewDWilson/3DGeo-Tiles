@@ -569,3 +569,23 @@ sources:
       layer: 50772
       geometry_column: shape
       where: "parcel_intent NOT IN ('Road','Hydro','Railway')"
+
+  # ESA WorldCover 10 m 2021 v200 (Phase 2 plan B2, ADR 0057; approved in #16, P2-5).
+  # CC BY 4.0, checked at the source on 2026-12-17 (esa-worldcover.org; Zenodo 10.5281/zenodo.7254221).
+  # Public 3°x3° COGs on AWS, named by their south-west corner; ocean-only cells are not
+  # published (404). Used by the context layer only (analyze-context): no product credits it.
+  - id: esa.worldcover_2021
+    adapter: grid_tiles
+    role: land_cover_grid
+    title: "ESA WorldCover 10 m 2021 v200"
+    crs: EPSG:4326
+    licence: CC-BY-4.0
+    attribution: >-
+      © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021)
+      processed by ESA WorldCover consortium. Zanaga, D. et al. (2022). ESA WorldCover 10 m
+      2021 v200. https://doi.org/10.5281/zenodo.7254221
+    required: false
+    params:
+      product: v200-2021
+      grid_deg: 3
+      url_template: https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_{tile}_Map.tif

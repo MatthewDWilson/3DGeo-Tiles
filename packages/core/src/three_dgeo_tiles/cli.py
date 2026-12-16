@@ -141,22 +141,45 @@ def acquire(
         Path | None, typer.Option("--lock", help="Use this lock only; never re-resolve.")
     ] = None,
     out: OutOpt = None,
+    only: Annotated[
+        list[str] | None,
+        typer.Option(
+            "--only",
+            help="Resolve and acquire only these source IDs (repeatable), merged into the "
+            "AOI's existing lock; every other entry stays as locked.",
+        ),
+    ] = None,
 ) -> None:
     """Download and verify source data for an AOI into the raw cache.
 
     Without --lock: resolve, download, then write source_lock.json and coverage.md.
     With --lock: fetch only what is missing from the cache, verifying every checksum.
+    With --only: add or refresh just the named sources in the existing lock.
     """
     from three_dgeo_tiles.sources.lock import SourceLock
     from three_dgeo_tiles.sources.registry import (
         ResolveResult,
+        SourceError,
         acquire_sources,
+        merge_into,
         resolve_sources,
         write_outputs,
     )
 
     prof, descs, ctx = _context(aoi, profile)
     by_id = {d.id: d for d in descs}
+    if only:
+        unknown = sorted(set(only) - set(by_id))
+        if unknown:
+            raise SourceError(f"--only: not in profile {prof.id}: {unknown}")
+        existing = SourceLock.read(_out_dir(out, prof.aoi_id) / "source_lock.json")
+        with ctx.http:
+            result = resolve_sources(prof, [by_id[i] for i in only], ctx)
+            new = acquire_sources(result.lock, by_id, ctx)
+        merged = ResolveResult(merge_into(existing, new), result.skipped)
+        lock_path, cov = write_outputs(merged, _out_dir(out, prof.aoi_id))
+        _echo(f"{lock_path}\n{cov}\n{len(ctx.downloads)} downloads ({', '.join(only)})")
+        return
     with ctx.http:
         if lock is not None:
             locked = SourceLock.read(lock)

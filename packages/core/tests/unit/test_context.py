@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import geopandas as gpd
 import numpy as np
 import pandas as pd
@@ -130,3 +132,56 @@ def test_normalise_percentile_rank() -> None:
     n = metrics.normalise(raw)
     assert list(n.columns) == ["a_pct"]
     assert n["a_pct"].iloc[2] == 1.0 and np.isnan(n["a_pct"].iloc[3])
+
+
+def test_worldcover_grid_names() -> None:
+    from three_dgeo_tiles.sources.grid_tiles import cell_name, cells
+
+    assert cell_name(-45, 171) == "S45E171"
+    assert cell_name(48, 6) == "N48E006"
+    assert cell_name(30, -111) == "N30W111"
+    # Kaiapoi: one cell; a box across 0°/3°E and the equator: four
+    assert [n for n, _ in cells((172.6, -43.4, 172.7, -43.3), 3)] == ["S45E171"]
+    names = [n for n, _ in cells((2.5, -0.5, 3.5, 0.5), 3)]
+    assert names == ["N00E000", "N00E003", "S03E000", "S03E003"]
+
+
+def test_landcover_shares(tmp_path: Path) -> None:
+    """Synthetic 10 m CRS84 tile: west half cropland (40), east half tree cover (10)."""
+    import rasterio
+    from rasterio.transform import from_origin
+
+    res = 1 / 12000  # WorldCover's 8.33e-05 degrees
+    data = np.full((600, 600), 40, dtype=np.uint8)
+    data[:, 300:] = 10
+    tif = tmp_path / "wc.tif"
+    with rasterio.open(
+        tif, "w", driver="GTiff", width=600, height=600, count=1, dtype="uint8",
+        crs="EPSG:4326", transform=from_origin(172.0, -43.0, res, res), nodata=0,
+    ) as dst:  # fmt: skip
+        dst.write(data, 1)
+    from pyproj import Transformer
+
+    to = Transformer.from_crs("EPSG:4326", "EPSG:2193", always_xy=True)
+    mid_x = 172.0 + 300 * res
+    xw, yw = to.transform(172.0 + 50 * res, -43.0 - 300 * res)
+    xe, ye = to.transform(mid_x + 250 * res, -43.0 - 300 * res)
+    units = gpd.GeoSeries(
+        [shapely.box(xw - 50, yw - 50, xw + 50, yw + 50), shapely.box(xe - 50, ye - 50, xe + 50, ye + 50)],  # noqa: E501
+        index=pd.Index(["w", "e"], name="unit_id"),
+    )  # fmt: skip
+    m = metrics.landcover_metrics(units, [tif], "EPSG:2193")
+    assert m.loc["w", "wc_crop_share"] == pytest.approx(1.0)
+    assert m.loc["e", "wc_tree_share"] == pytest.approx(1.0)
+    assert m.loc["w", "wc_nodata_share"] == 0.0
+    assert m.filter(like="wc_").sum(axis=1).round(6).tolist() == [1.0, 1.0]
+
+
+def test_pasture_from_worldcover() -> None:
+    """Unmapped grassland (no OSM land use) is agricultural with WorldCover, unknown without."""
+    assert labels.mixture(_metrics()).loc["u", "label"] == "unknown"
+    mix = labels.mixture(_metrics(wc_grass_share=0.85, wc_tree_share=0.1))
+    assert mix.loc["u", "label"] == "agricultural"
+    # a mapped park on grassland stays green_open
+    park = labels.mixture(_metrics(wc_grass_share=0.9, land_green_share=0.9))
+    assert park.loc["u", "label"] == "green_open"

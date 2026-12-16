@@ -68,11 +68,11 @@ def context_pipeline() -> Any:
 
 class ContextStage:
     name = "context"
-    algorithm_version = "2"  # 2: high-rise from 25-35 m (LCZ)
+    algorithm_version = "4"  # 2: high-rise 25-35 m (LCZ); 3: WorldCover; 4: its attribution
     upstream: tuple[str, ...] = (
         "prepare", "features", "terrain", "buildings", "transport", "water", "vegetation",
     )  # fmt: skip
-    lock_roles: tuple[str, ...] = ()
+    lock_roles: tuple[str, ...] = ("land_cover_grid",)  # WorldCover (ADR 0057), optional
     config_key = "context"
 
     def run(
@@ -96,13 +96,26 @@ class ContextStage:
             "blocks": metrics.street_blocks(aoi, transport_lines, float(cfg["block_min_area_m2"])),
         }
         h = crs.region().horizontal_crs
+        wc = ctx.entry_by_role("land_cover_grid", required=False)
+        landcover = None
+        if wc is not None:
+            files = [ctx.asset_file(wc, i) for i, a in enumerate(wc.assets) if a.role == "data"]
+            landcover = (files, h)
         out: dict[str, Any] = {}
-        qa: dict[str, Any] = {"summary": {}}
+        qa: dict[str, Any] = {"summary": {}, "landcover": None}
+        if wc is not None:
+            qa["landcover"] = {
+                "source_id": wc.source_id,
+                "title": f"{wc.source_id} ({wc.version.get('product', '')})",
+                "licence": wc.licence,
+                "attribution": wc.attribution,
+                "tiles": list(wc.version.get("tiles", [])),
+            }
         dem_path = prep.dir / prep.outputs["dem"]["file"]
         dsm_path = prep.dir / prep.outputs["dsm"]["file"]
         with rasterio.open(dem_path) as dem, rasterio.open(dsm_path) as dsm:
             for kind, geoms in units.items():
-                raw = metrics.all_metrics(geoms, layers, dem, dsm)
+                raw = metrics.all_metrics(geoms, layers, dem, dsm, landcover)
                 mix = labels.mixture(raw)
                 table = pd.concat([raw, metrics.normalise(raw), mix], axis=1)
                 gdf = gpd.GeoDataFrame(table, geometry=geoms.values, crs=h)

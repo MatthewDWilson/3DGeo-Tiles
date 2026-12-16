@@ -111,7 +111,8 @@
             "tiles3d",
             "overture",
             "lds_wfs",
-            "local_file"
+            "local_file",
+            "grid_tiles"
           ],
           "title": "Adapter",
           "type": "string"
@@ -176,7 +177,8 @@
             "infrastructure",
             "geoid",
             "building_outlines",
-            "parcels"
+            "parcels",
+            "land_cover_grid"
           ],
           "title": "Role",
           "type": "string"
