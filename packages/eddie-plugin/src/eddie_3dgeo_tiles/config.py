@@ -26,7 +26,7 @@ class EnvVariable(_CoreEnvVariable):  # pylint: disable=too-few-public-methods
     THREEDGEO_DATA_DIR = pathlib.Path(
         _CoreEnvVariable._get_env_variable("THREEDGEO_DATA_DIR", default="/stored_data/3dgeo-tiles")
     )
-    #: The core's command, in its own environment (ADR 0053).
+    #: The core's command, in its own environment (ADR 0060).
     THREEDGEO_CLI = _CoreEnvVariable._get_env_variable(
         "THREEDGEO_CLI", default="/opt/3dgeo-tiles/bin/3dgeo-tiles"
     )

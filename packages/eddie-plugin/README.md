@@ -1,6 +1,6 @@
 # eddie-3dgeo-tiles
 
-EDDIE v5 plugin for 3DGeo-Tiles (plan §7 M12, ADR 0053). It lets an EDDIE instance build OGC 3D Tiles 1.1 products (terrain, LOD2 buildings, transport, water and vegetation, with feature metadata) on its own Celery worker, serves them, and lists them in the Terria catalogue.
+EDDIE v5 plugin for 3DGeo-Tiles (plan §7 M12, ADR 0060). It lets an EDDIE instance build OGC 3D Tiles 1.1 products (terrain, LOD2 buildings, transport, water and vegetation, with feature metadata) on its own Celery worker, serves them, and lists them in the Terria catalogue.
 
 Licence: AGPL-3.0-or-later.
 
@@ -50,7 +50,7 @@ Builds run one at a time per data directory. The subprocess gets only `PATH`, lo
 
 ## Install (Docker compose overlay)
 
-The core needs its own GDAL/PDAL/PROJ stack (`pixi.lock`), so it is not installed into EDDIE's `/venv`; the image overlay builds both (ADR 0053). From the 3DGeo-Tiles checkout, with the EDDIE images already built (`docker compose build` in the EDDIE checkout):
+The core needs its own GDAL/PDAL/PROJ stack (`pixi.lock`), so it is not installed into EDDIE's `/venv`; the image overlay builds both (ADR 0060). From the 3DGeo-Tiles checkout, with the EDDIE images already built (`docker compose build` in the EDDIE checkout):
 
 ```bash
 export THREEDGEO_REPO="$PWD"          # absolute path of this repository

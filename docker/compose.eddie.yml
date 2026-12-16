@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Compose overlay: the 3DGeo-Tiles plugin in an EDDIE v5 stack (plan §7 M12, ADR 0053).
+# Compose overlay: the 3DGeo-Tiles plugin in an EDDIE v5 stack (plan §7 M12, ADR 0060).
 #
 #   THREEDGEO_REPO=~/src/3dgeo-tiles-public \
 #   docker compose -f <eddie>/docker-compose.yml -f "$THREEDGEO_REPO/docker/compose.eddie.yml" \

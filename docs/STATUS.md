@@ -19,21 +19,21 @@
 | M9 Style, companion, QA, POC acceptance | Done 2026-12-10 (dev PR 15, tag `m9-done`) | R4: approved 2026-12-10 (dev issue 16) |
 | M10 Quality and scale | Exit 2026-12-14 (tag `m10-done`): items 1–15 merged; sites Kaiapoi, Christchurch, Auckland, Zurich, Luxembourg, Northland rural | M10 checkpoint: approved 2026-12-14 (dev issue 62) |
 | M11 Standalone API | Done 2026-12-14 (dev PR 64, tag `m11-done`, ADR 0050) | |
-| M12 EDDIE v5 plugin | In progress from 2026-12-17 (PR #17, ADR 0053; M12 agent, in parallel with Phase 2) | R5 |
+| M12 EDDIE v5 plugin | In progress from 2026-12-17 (PR #17, ADR 0060; M12 agent, in parallel with Phase 2) | R5 |
 
 ## Blocked
 - **Resolved (issue 5):** unused style roughness values: the human chose option A (honour them); done in 0.2.0 (ADR 0052).
 - **Resolved:** output contract (dev PR 54): schema 1.2.0 adds `official` and `procedural` (option A, ADR 0046, dev PR 59); Luxembourg republished.
 - **Decisions asked, work continues meanwhile:** dev PR 28 (is the stadium facade the right direction), dev PR 43 (keep bus and truck bays unsplit?). Answered: dev PR 48 (swissBUILDINGS3D is the Zurich default; dev PR 57), dev issue 52 (viewpoints confirmed; bush relief, mangroves and water done; dev PR 56), dev PR 54 (schema 1.2.0, merged in dev PR 59).
 
-## M12 EDDIE v5 plugin (M12 agent; from 2026-12-17, PR #17, ADR 0053)
+## M12 EDDIE v5 plugin (M12 agent; from 2026-12-17, PR #17, ADR 0060)
 
 Runs beside the Phase 2 agent at the human's request (17 December 2026): its own worktree, data directory and heavy-job lock.
 
 **EDDIE instance** (issue 2, answered 2026-12-17): a disposable test stack in Docker Engine inside WSL on the development workstation; `v5-integration` at `ac5fd0b` (v5.0.0-rc1 content plus upstream PRs 507, 517, 519) with one local commit (`bd0366fe`: PyWPS log ownership and the Terria healthcheck; Docker files only). Pre-WP8 layout (no ingress, `EDDIE_PUBLIC_URL` unset).
 
 **Contract spike (plan §0.4, §7 M12), 2026-12-17:**
-- `v5-integration` is still at `ac5fd0b` (`git ls-remote`, 2026-12-17). Since the plan's check (`a684546`) only raster layers, `eddie.package_files` and the cache lookup changed; discovery, blueprints, tasks, WPS namespacing and `catalog()` are unchanged. Details in ADR 0053.
+- `v5-integration` is still at `ac5fd0b` (`git ls-remote`, 2026-12-17). Since the plan's check (`a684546`) only raster layers, `eddie.package_files` and the cache lookup changed; discovery, blueprints, tasks, WPS namespacing and `catalog()` are unchanged. Details in ADR 0060.
 - New since the plan: `EDDIE_PUBLIC_URL` (ingress origin; backend at `<url>/api`) and `EDDIE_CORS_ORIGINS` (the test stack allows the Terria origin).
 - Plugin tests 1–3 (36 tests) pass inside the plugin image at the pin **and** with EDDIE reinstalled from the `v5.0.0-rc1` tag (`9ad487b`; confirmed by content: `eddie.package_files` absent).
 - Found on the way: the pinned roofer release binary needs glibc 2.38 and the EDDIE images are Ubuntu 22.04 (glibc 2.35): the image bundles Ubuntu 24.04's loader and four libraries for roofer alone (patchelf). `/stored_data` is root-owned in the EDDIE images (the `setfacl` grants are lost), so the worker cannot create directories there: the overlay's `threedgeo_init` service creates `/stored_data/3dgeo-tiles`. The core subprocess gets `HOME=<data>/home` (DuckDB writes `~/.duckdb`).

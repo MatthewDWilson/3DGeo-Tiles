@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# EDDIE plugin tests (plan §7 M12, ADR 0053). Heavy: run under 3dgeo-heavy.
+# EDDIE plugin tests (plan §7 M12, ADR 0060). Heavy: run under 3dgeo-heavy.
 #
 #   scripts/eddie_plugin_tests.sh build                # build the plugin images (overlay)
 #   scripts/eddie_plugin_tests.sh unit [EDDIE_REF]     # tests 1-3 inside the plugin image

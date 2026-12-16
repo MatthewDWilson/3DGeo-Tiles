@@ -12,7 +12,7 @@ requires-python = ">=3.11"
 authors = [{ name = "Matt Wilson" }]
 # EDDIE itself (Flask, Celery, PyWPS) is the host environment; the plugin adds no
 # dependencies to it. The 3DGeo-Tiles core runs in its own environment as a
-# subprocess (ADR 0053), so GDAL/PDAL never enter EDDIE's environment.
+# subprocess (ADR 0060), so GDAL/PDAL never enter EDDIE's environment.
 dependencies = []
 
 [project.entry-points."eddie.plugins"]

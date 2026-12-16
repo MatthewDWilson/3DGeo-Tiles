@@ -2,7 +2,7 @@
 """The Celery build task (plan §7 M12), registered on EDDIE's own Celery app.
 
 The worker runs Celery with ``-P threads`` and the build is CPU- and memory-heavy,
-and the core needs its own GDAL/PDAL stack (ADR 0053). So the task runs the core as
+and the core needs its own GDAL/PDAL stack (ADR 0060). So the task runs the core as
 a subprocess, ``3dgeo-tiles build --request <json> --job-dir <dir>``, in the core's
 own environment, one build at a time per data directory (a file lock). Task arguments
 and results are JSON only.

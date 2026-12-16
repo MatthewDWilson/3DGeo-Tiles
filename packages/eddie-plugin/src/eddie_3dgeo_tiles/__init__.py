@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""EDDIE v5 plugin for 3DGeo-Tiles (plan §7 M12, ADR 0053).
+"""EDDIE v5 plugin for 3DGeo-Tiles (plan §7 M12, ADR 0060).
 
 EDDIE imports this package through the ``eddie.plugins`` entry point and then its
 optional contributions as submodules: :mod:`.tasks` (the Celery build task),

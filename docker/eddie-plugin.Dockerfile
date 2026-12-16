@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# EDDIE backend / worker image with the 3DGeo-Tiles plugin (plan §7 M12, ADR 0053).
+# EDDIE backend / worker image with the 3DGeo-Tiles plugin (plan §7 M12, ADR 0060).
 #
 # Built by docker/compose.eddie.yml FROM the local EDDIE images (eddie-backend:latest,
 # eddie-celery_worker:latest). The build context is this repository (.dockerignore

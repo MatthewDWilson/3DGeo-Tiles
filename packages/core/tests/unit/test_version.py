@@ -24,7 +24,7 @@ def test_versions_agree() -> None:
     plugin = tomllib.loads(
         (ROOT / "packages/eddie-plugin/pyproject.toml").read_text(encoding="utf-8")
     )
-    assert plugin["project"]["version"] == version  # the EDDIE plugin (ADR 0053)
+    assert plugin["project"]["version"] == version  # the EDDIE plugin (ADR 0060)
     init = (ROOT / "packages/eddie-plugin/src/eddie_3dgeo_tiles/__init__.py").read_text()
     assert f'__version__ = "{version}"' in init
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")

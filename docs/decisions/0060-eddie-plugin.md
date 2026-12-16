@@ -1,4 +1,4 @@
-# ADR 0053: The EDDIE v5 plugin (M12)
+# ADR 0060: The EDDIE v5 plugin (M12)
 
 - **Status:** accepted (plan §7 M12; the plan leaves the environment question to an ADR).
 
