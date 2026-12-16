@@ -84,12 +84,12 @@ def _open(m: pd.DataFrame) -> Arr:
 
 @_rule("compact_highrise")
 def _(m: pd.DataFrame) -> Arr:
-    return _compact(m) * up(_col(m, "bldg_height_median_m"), 18.0, 25.0)
+    return _compact(m) * up(_col(m, "bldg_height_median_m"), 25.0, 35.0)
 
 
 @_rule("compact_midrise")
 def _(m: pd.DataFrame) -> Arr:
-    return _compact(m) * band(_col(m, "bldg_height_median_m"), 8.0, 11.0, 18.0, 25.0)
+    return _compact(m) * band(_col(m, "bldg_height_median_m"), 8.0, 11.0, 25.0, 35.0)
 
 
 @_rule("compact_lowrise")

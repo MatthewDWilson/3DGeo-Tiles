@@ -40,9 +40,26 @@
    - a contact sheet PNG (label maps, confidence, four metric maps);
    - `context_qa.json`.
 
-## Results (first run)
-- **Kaiapoi:** 551 cells and 174 blocks in 15 s; median confidence 0.76; unknown 6.4% of the cell area.
-- **What the map shows:** detached suburbs (`open_lowrise`) across most of the town, green and open land along the river in the east, sparser building in the north, and a few `large_lowrise` (supermarkets, schools) and `compact_lowrise` cells in the centre.
+## Results (first runs, 17 December 2026)
+
+| Site | Cells | Unknown cells (area) | Median confidence (cells) | Blocks | Median confidence (blocks) |
+|---|---|---|---|---|---|
+| Kaiapoi | 551 | 6.4% | 0.76 | 174 | 0.76 |
+| Christchurch | 2,000 | 0.9% | 0.63 | 1,314 | 0.65 |
+| Northland rural | 3,561 | **42.9%** | 0.50 | 9 | 0.91 |
+| Zurich | 518 | 0.8% | 0.46 | 615 | 0.46 |
+| Luxembourg | 597 | 1.3% | 0.53 | 397 | 0.45 |
+
+Contact sheets are in `docs/evidence/context/`.
+- **Kaiapoi:** detached suburbs (`open_lowrise`) across most of the town, green and open land along the river in the east, sparser building in the north, and a few `large_lowrise` and `compact_lowrise` cells in the centre.
+- **Christchurch:**
+  - Hagley Park comes out as green and woodland, the CBD as compact mid- and low-rise, the suburbs as `open_lowrise`, and large low-rise along the rail corridor.
+  - The big park block is labelled `sparse_built` (it has scattered buildings and covers many cells); the cells are right.
+- **Zurich and Luxembourg:**
+  - Dense centres are compact mid-rise, with open mid-rise around them.
+  - Confidence is lower, because most cells sit between the compact and open classes. That is expected of a mixture, and the mixture is what workstream C uses.
+- **High-rise threshold:** the first run labelled much of Zurich's old town `compact_highrise`, because high-rise started at 18 m. It now starts at 25–35 m (the LCZ definition: mid-rise is 3–9 storeys). `algorithm_version` is 2.
+- **Northland rural:** 43% of the cells are unknown. They are pasture with no buildings or trees, and no land-use polygon in OSM, so nothing scores. This is the main gap the global evidence (B2) fills: WorldCover's grassland and cropland classes give these cells a land cover.
 
 ## Consequences
 - No change to any product, until workstream C conditions styles on the labels.
