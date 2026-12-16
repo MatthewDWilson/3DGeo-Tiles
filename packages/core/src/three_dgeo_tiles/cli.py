@@ -258,6 +258,52 @@ def build(
     _echo(f"published {_home(product)} (QA {report['status']}); latest.json updated")
 
 
+@app.command("analyze-context")
+def analyze_context(
+    aoi: AoiOpt = DEFAULT_AOI,
+    profile: Annotated[
+        Path | None, typer.Option(help="Source profile (default: the POC lock).")
+    ] = None,
+    lock: Annotated[Path | None, typer.Option(help="Source lock (default: the AOI's).")] = None,
+    output: Annotated[
+        Path | None,
+        typer.Option(
+            help="Where to copy the outputs (default: $THREEDGEO_DATA_DIR/context/<aoi>)."
+        ),
+    ] = None,
+    workers: Annotated[int | None, typer.Option(help="Parallel workers.")] = None,
+) -> None:
+    """Context layer (Phase 2 plan B1, ADR 0055): cells and street blocks with metrics,
+    a context-label mixture and a confidence. Analysis only: no product, no style change."""
+    import shutil
+
+    from three_dgeo_tiles.config import data_dir
+    from three_dgeo_tiles.context.stage import context_pipeline
+    from three_dgeo_tiles.pipeline.build import build_context
+
+    prof = None
+    if profile is not None:
+        from three_dgeo_tiles.sources.config import Profile, _read_yaml
+
+        prof = Profile.model_validate(_read_yaml(profile))
+    ctx = build_context(
+        aoi,
+        lock,
+        None,
+        workers=workers,
+        aoi_id=prof.aoi_id if prof is not None else None,
+        overrides=prof.pipeline if prof is not None else None,
+    )
+    res = context_pipeline().run(ctx)["context"]
+    dest = (output or data_dir() / "context" / ctx.lock.aoi_id) / res.fp16
+    dest.mkdir(parents=True, exist_ok=True)
+    for p in sorted(res.dir.iterdir()):
+        if p.is_file() and p.name.startswith("context_"):
+            shutil.copyfile(p, dest / p.name)
+    _echo(f"context {res.fp16}: {res.outputs['cells']} cells, {res.outputs['blocks']} blocks")
+    _echo(f"written {_home(dest)}")
+
+
 @app.command("style-calibrate")
 def style_calibrate(
     aoi: AoiOpt = DEFAULT_AOI,

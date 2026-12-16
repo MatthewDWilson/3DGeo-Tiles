@@ -162,3 +162,7 @@ features:           # plan §6.3
 
 tiles:              # plan §5.6
   gpkg: false         # also write metadata/features.gpkg (build --gpkg)
+
+context:            # Phase 2 plan B1, ADR 0055: analysis only (3dgeo-tiles analyze-context)
+  cell_m: 100.0           # analysis cells, aligned to the tiling grid's origin
+  block_min_area_m2: 500.0  # street blocks smaller than this are left out

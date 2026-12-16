@@ -1,0 +1,253 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Raw context metrics per analysis unit (Phase 2 plan B1, ADR 0055).
+
+An analysis unit is a polygon: a 100 m grid cell or a street block. Each metric
+describes what is in the unit from the canonical features, the stage companions and
+the LiDAR rasters; none changes any geometry or style.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any
+
+import geopandas as gpd
+import numpy as np
+import numpy.typing as npt
+import pandas as pd
+import shapely
+
+#: OSM/Overture land classes grouped into the shares the labels read.
+LAND_GROUPS: dict[str, tuple[str, ...]] = {
+    "residential": ("residential", "garages", "allotments"),
+    "commercial": ("retail", "commercial", "office"),
+    "industrial": ("industrial", "railway", "port", "quarry", "landfill", "brownfield",
+                   "construction", "depot"),
+    "civic": ("school", "kindergarten", "university", "college", "hospital", "religious",
+              "military", "education"),
+    "green": ("park", "grass", "pitch", "playground", "garden", "golf_course", "fairway",
+              "green", "tee", "dog_park", "recreation_ground", "cemetery", "village_green",
+              "bunker", "rough", "stadium"),
+    "agricultural": ("farmland", "meadow", "orchard", "vineyard", "farmyard", "pasture",
+                     "greenhouse_horticulture", "plant_nursery", "animal_keeping"),
+    "natural": ("scrub", "wood", "forest", "heath", "wetland", "grassland", "nature_reserve",
+                "shrub", "mangrove", "beach", "sand", "bare_rock", "scree", "moor"),
+}  # fmt: skip
+#: Transport classes that are not part of the street network that forms blocks.
+MINOR_PATHS = ("footway", "path", "cycleway", "steps", "pedestrian", "track", "bridleway")
+#: Canopy: nDSM above this, outside building footprints.
+CANOPY_MIN_M = 2.0
+
+
+def units_grid(aoi: shapely.Geometry, size_m: float, origin: tuple[float, float]) -> gpd.GeoSeries:
+    """Grid cells of ``size_m`` aligned to ``origin`` that intersect the AOI, clipped to
+    it; index ``"<ix>_<iy>"``."""
+    minx, miny, maxx, maxy = aoi.bounds
+    ox, oy = origin
+    ix0, iy0 = int(np.floor((minx - ox) / size_m)), int(np.floor((miny - oy) / size_m))
+    ix1, iy1 = int(np.floor((maxx - ox) / size_m)), int(np.floor((maxy - oy) / size_m))
+    ids, geoms = [], []
+    for iy in range(iy0, iy1 + 1):
+        for ix in range(ix0, ix1 + 1):
+            cell = shapely.box(ox + ix * size_m, oy + iy * size_m, ox + (ix + 1) * size_m,
+                               oy + (iy + 1) * size_m)  # fmt: skip
+            part = cell.intersection(aoi)
+            if part.area >= 0.25 * size_m * size_m:  # a sliver cell says little
+                ids.append(f"{ix}_{iy}")
+                geoms.append(part)
+    return gpd.GeoSeries(geoms, index=pd.Index(ids, name="unit_id"))
+
+
+def street_blocks(
+    aoi: shapely.Geometry, transport: gpd.GeoDataFrame, min_area_m2: float = 500.0
+) -> gpd.GeoSeries:
+    """Street blocks: the AOI cut by the street network (centrelines, minor paths left
+    out), each at least ``min_area_m2``; index ``"b<n>"`` in a stable order."""
+    lines = transport[~transport["class"].isin(MINOR_PATHS)].geometry
+    lines = lines[lines.geom_type.isin(["LineString", "MultiLineString"])]
+    edges = shapely.union_all([*lines.values, aoi.boundary])
+    polys = [p for p in shapely.get_parts(shapely.polygonize(shapely.get_parts(edges)))]
+    blocks = [p.intersection(aoi) for p in polys if p.representative_point().within(aoi)]
+    blocks = [b for b in blocks if b.area >= min_area_m2]
+    # stable: by representative point, south to north then west to east
+    keyed = sorted(blocks, key=lambda b: (round(b.representative_point().y, 1),
+                                          round(b.representative_point().x, 1)))  # fmt: skip
+    return gpd.GeoSeries(
+        keyed, index=pd.Index([f"b{i}" for i in range(len(keyed))], name="unit_id")
+    )
+
+
+def _share(units: gpd.GeoSeries, polys: gpd.GeoSeries) -> pd.Series:
+    """Share of each unit's area covered by ``polys`` (dissolved first)."""
+    if len(polys) == 0:
+        return pd.Series(0.0, index=units.index)
+    cover = shapely.union_all(shapely.make_valid(polys.values))
+    inter = shapely.intersection(units.values, cover)
+    return pd.Series(shapely.area(inter) / shapely.area(units.values), index=units.index)
+
+
+def _by_point(units: gpd.GeoSeries, gdf: gpd.GeoDataFrame) -> pd.Series:
+    """For each row of ``gdf``, the unit holding its representative point (or NaN)."""
+    if len(gdf) == 0:
+        return pd.Series(dtype=object)
+    pts = gpd.GeoDataFrame(geometry=np.asarray(gdf.geometry.representative_point()),
+                           index=gdf.index)  # fmt: skip
+    u = gpd.GeoDataFrame(geometry=units.values, index=units.index)
+    j = gpd.sjoin(pts, u.rename_axis("unit_id").reset_index(), how="left", predicate="within")
+    return j[~j.index.duplicated()]["unit_id"]
+
+
+def building_metrics(units: gpd.GeoSeries, b: gpd.GeoDataFrame) -> pd.DataFrame:
+    """Coverage, count, heights, footprint size, volume density, adjacency, LoD2.2 share."""
+    out = pd.DataFrame(index=units.index)
+    out["bldg_coverage"] = _share(units, b.geometry)
+    if len(b) == 0:
+        for k in ("bldg_count", "bldg_density_per_ha", "bldg_volume_m3_per_m2",
+                  "bldg_adjacent_share", "bldg_lod22_share"):  # fmt: skip
+            out[k] = 0.0
+        for k in ("bldg_height_median_m", "bldg_height_p90_m", "bldg_footprint_median_m2"):
+            out[k] = np.nan
+        return out
+    b = b.copy()
+    b["unit_id"] = _by_point(units, b)
+    b["volume"] = b.geometry.area * b["height_m"].astype(float).clip(lower=0)
+    # adjacency: a footprint within 0.5 m of another (terraced, semi-detached, attached)
+    tree = shapely.STRtree(b.geometry.values)
+    pairs = tree.query(b.geometry.values, predicate="dwithin", distance=0.5)
+    touching = np.zeros(len(b), dtype=bool)
+    touching[pairs[0][pairs[0] != pairs[1]]] = True
+    b["adjacent"] = touching
+    b["lod22"] = b["lod"].astype(str).eq("LoD2.2")
+    g = b.dropna(subset=["unit_id"]).groupby("unit_id")
+    area = pd.Series(shapely.area(units.values), index=units.index)
+    out["bldg_count"] = g.size().reindex(units.index).fillna(0).astype(int)
+    out["bldg_density_per_ha"] = out["bldg_count"] / (area / 10_000.0)
+    out["bldg_height_median_m"] = g["height_m"].median().reindex(units.index)
+    out["bldg_height_p90_m"] = g["height_m"].quantile(0.9).reindex(units.index)
+    out["bldg_footprint_median_m2"] = g.apply(lambda d: float(np.median(d.geometry.area)),
+                                              include_groups=False).reindex(units.index)  # fmt: skip  # noqa: E501
+    out["bldg_volume_m3_per_m2"] = g["volume"].sum().reindex(units.index).fillna(0.0) / area
+    out["bldg_adjacent_share"] = g["adjacent"].mean().reindex(units.index).fillna(0.0)
+    out["bldg_lod22_share"] = g["lod22"].mean().reindex(units.index).fillna(0.0)
+    return out
+
+
+def tree_metrics(units: gpd.GeoSeries, veg: gpd.GeoDataFrame) -> pd.DataFrame:
+    """Tree count per hectare and median tree height (vegetation companion)."""
+    out = pd.DataFrame(index=units.index)
+    trees = veg[veg["feature_type"] == "tree"] if len(veg) else veg
+    area = pd.Series(shapely.area(units.values), index=units.index)
+    if len(trees) == 0:
+        out["tree_density_per_ha"] = 0.0
+        out["tree_height_median_m"] = np.nan
+        return out
+    t = trees.copy()
+    t["unit_id"] = _by_point(units, t)
+    g = t.dropna(subset=["unit_id"]).groupby("unit_id")
+    out["tree_density_per_ha"] = g.size().reindex(units.index).fillna(0) / (area / 10_000.0)
+    out["tree_height_median_m"] = g["height_m"].median().reindex(units.index)
+    return out
+
+
+def land_metrics(units: gpd.GeoSeries, land: gpd.GeoDataFrame) -> pd.DataFrame:
+    """Share of each unit under each land group (OSM/Overture land use and cover)."""
+    out = pd.DataFrame(index=units.index)
+    for group, classes in LAND_GROUPS.items():
+        sel = land[land["class"].isin(classes)].geometry if len(land) else gpd.GeoSeries()
+        out[f"land_{group}_share"] = _share(units, sel)
+    return out
+
+
+def raster_metrics(
+    units: gpd.GeoSeries,
+    dem: Any,
+    dsm: Any,
+    footprints: gpd.GeoSeries,
+) -> pd.DataFrame:
+    """Canopy cover and height (nDSM above 2 m outside footprints), and slope, from the
+    prepared 1 m rasters (open rasterio datasets on the same grid)."""
+    from rasterio.features import geometry_mask
+    from rasterio.windows import from_bounds
+
+    out = pd.DataFrame(index=units.index, columns=["canopy_cover", "canopy_height_p90_m",
+                                                    "slope_median_deg", "raster_nodata_share"],
+                       dtype=float)  # fmt: skip
+    fp_tree = shapely.STRtree(footprints.values) if len(footprints) else None
+    for uid, geom in units.items():
+        win = from_bounds(*geom.bounds, transform=dem.transform).round_offsets().round_lengths()
+        z = dem.read(1, window=win, masked=True).astype(np.float64)
+        s = dsm.read(1, window=win, masked=True, boundless=True, out_shape=z.shape).astype(
+            np.float64
+        )
+        if z.size == 0:
+            continue
+        tr = dem.window_transform(win)
+        inside = ~geometry_mask([geom], out_shape=z.shape, transform=tr)
+        if fp_tree is not None:
+            near = footprints.values[fp_tree.query(geom)]
+            if len(near):
+                inside &= geometry_mask(list(near), out_shape=z.shape, transform=tr)
+        valid = inside & ~np.ma.getmaskarray(z) & ~np.ma.getmaskarray(s)
+        total = int((~geometry_mask([geom], out_shape=z.shape, transform=tr)).sum())
+        if total == 0:
+            continue
+        ndsm = (s - z).filled(np.nan)
+        canopy = valid & (ndsm > CANOPY_MIN_M)
+        n_valid = int(valid.sum())
+        out.loc[uid, "canopy_cover"] = canopy.sum() / n_valid if n_valid else np.nan
+        out.loc[uid, "canopy_height_p90_m"] = (
+            float(np.nanpercentile(ndsm[canopy], 90)) if canopy.any() else np.nan
+        )
+        zz = z.filled(np.nan)
+        gy, gx = np.gradient(zz, abs(tr.e), abs(tr.a))
+        slope = np.degrees(np.arctan(np.hypot(gx, gy)))
+        body = ~geometry_mask([geom], out_shape=z.shape, transform=tr) & np.isfinite(slope)
+        out.loc[uid, "slope_median_deg"] = float(np.median(slope[body])) if body.any() else np.nan
+        out.loc[uid, "raster_nodata_share"] = 1.0 - n_valid / total if total else 1.0
+    return out
+
+
+def all_metrics(
+    units: gpd.GeoSeries,
+    layers: Mapping[str, gpd.GeoDataFrame],
+    dem: Any = None,
+    dsm: Any = None,
+) -> pd.DataFrame:
+    """Every raw metric for ``units`` (columns sorted)."""
+    b = layers["buildings"]
+    parts = [
+        building_metrics(units, b),
+        tree_metrics(units, layers.get("vegetation", gpd.GeoDataFrame(geometry=[]))),
+        land_metrics(units, layers.get("land", gpd.GeoDataFrame({"class": []}, geometry=[]))),
+    ]
+    roads = layers.get("roads")
+    parts.append(
+        pd.DataFrame(
+            {"road_share": _share(units, roads.geometry if roads is not None else gpd.GeoSeries())}
+        )
+    )
+    water = layers.get("water")
+    parts.append(
+        pd.DataFrame(
+            {"water_share": _share(units, water.geometry if water is not None else gpd.GeoSeries())}
+        )
+    )
+    if dem is not None and dsm is not None:
+        parts.append(raster_metrics(units, dem, dsm, b.geometry))
+    out = pd.concat(parts, axis=1)
+    out["area_m2"] = shapely.area(units.values)
+    out["impervious_share"] = (out["bldg_coverage"] + out["road_share"]).clip(upper=1.0)
+    return out[sorted(out.columns)]
+
+
+def normalise(raw: pd.DataFrame) -> pd.DataFrame:
+    """Percentile rank of each metric within the AOI (0-1, NaN kept): comparable across
+    metrics, robust to outliers; the raw values stay for comparison across sites."""
+    out = raw.rank(pct=True, na_option="keep")
+    out.columns = [f"{c}_pct" for c in raw.columns]
+    return out
+
+
+def as_array(s: pd.Series) -> npt.NDArray[np.float64]:
+    out: npt.NDArray[np.float64] = s.to_numpy(dtype=np.float64, na_value=np.nan)
+    return out
