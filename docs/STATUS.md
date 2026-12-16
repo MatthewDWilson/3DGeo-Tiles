@@ -50,7 +50,11 @@ Runs beside the Phase 2 agent at the human's request (17 December 2026): its own
   - A failing build for the same AOI ID (another AOI: `StageError: lock has no source with role 'dem'`) left the valid product published.
   - After `docker compose restart celery_worker`, the product is still served and the job still reads `SUCCESS`.
   - Credentials: `POSTGRES_PASSWORD`, `GEOSERVER_ADMIN_PASSWORD` and `MESSAGE_BROKER_PASSWORD` were checked inside the backend container against about 47 kB of responses, backend and worker logs and job files: **0 matches**.
-- **Terria** (`scripts/eddie_terria_screenshot.py`): the product's catalogue item loads onto Terria's workbench from EDDIE's catalogue. Headless Chromium's software WebGL (SwiftShader) starts only on some launches on the development workstation ("eglInitialize SwANGLE failed"); the headless shell has none. The script relaunches until a WebGL probe passes.
+- **Terria** (`scripts/eddie_terria_screenshot.py`, 2026-12-17): **the product loads in EDDIE's Terria frontend in 3D.** It is added from EDDIE's catalogue and zoomed with "Ideal zoom": 17 requests to the plugin's routes, 11 of them GLBs, all 2xx. Picking shows the feature metadata in Terria's Feature Information panel. Screenshots (inspected) are in `docs/evidence/m12/`:
+  - `terria-product.png`: textured terrain, LOD2 buildings with roof and facade textures, trees, and the road with markings over the OSM basemap;
+  - `terria-pick.png`: Feature Information for a terrain tile (`feature_id terrain:nztm-q/3/6141/20300`, `source_record_id linz.elevation.dem_1m`, `reconstruction_method pymartini RTIN`).
+  - Expected console errors: Cesium ion terrain gives 401 (no token on this instance), so Terria uses the ellipsoid, which is fine because every layer carries absolute ellipsoidal heights. OSM tiles at zoom 20 are refused for CORS.
+  - Headless WebGL: the headless shell has none, and full Chromium's SwiftShader starts only on some launches ("eglInitialize SwANGLE failed"; the same flags fail in one minute and work 6 of 6 times in the next). The script relaunches until a WebGL probe passes.
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
 - **Why:** the account's GitHub Actions minutes reached 99% on 2026-12-12 (about 1,700 billed minutes since 1 December: 125 runs of about 14 minutes; viewer job about 8.4 minutes, lint and tests about 5.9).
