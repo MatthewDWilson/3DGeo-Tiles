@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.4.2] — 2026-12-17
+
+- Tests: offline (mocked) tests for the grid_tiles and zenodo_cog adapters (ADR 0057, 0058), including reproducible window extracts; zenodo_cog's extract also reads a local file (for tests). No behaviour change.
+
 ## [0.4.1] — 2026-12-17
 
 - Context layer (Phase 2 B1, ADR 0055): `3dgeo-tiles analyze-context`, analysis only. 100 m cells and street blocks with metrics, a 12-label context mixture and a confidence; GeoParquet, GeoPackage, a report and a contact sheet. The CityStack/citypy spike (B3, ADR 0059): concepts only, no dependency. ESA WorldCover 2021 as an optional land-cover source (B2, ADR 0057): a `grid_tiles` adapter, role `land_cover_grid`, and `acquire --only` to add a source to an existing lock. Context layer: the Global LCZ map v3.0.0 (an independent check on the labels) and the CGLS-LC100 forest-type layer as optional sources, read as AOI windows from Zenodo (`zenodo_cog` adapter; ADR 0058). No product changes.

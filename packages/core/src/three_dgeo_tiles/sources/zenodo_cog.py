@@ -45,7 +45,8 @@ def extract_window(url: str, bounds: tuple[float, float, float, float], dest: Pa
     from rasterio.windows import Window, from_bounds
 
     env = {"GDAL_HTTP_USERAGENT": USER_AGENT, "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR"}
-    with rasterio.Env(**env), rasterio.open("/vsicurl/" + url) as src:
+    path = "/vsicurl/" + url if url.startswith(("http://", "https://")) else url  # tests: a file
+    with rasterio.Env(**env), rasterio.open(path) as src:
         w = from_bounds(*bounds, transform=src.transform)
         c0 = max(0, math.floor(w.col_off) - 2)
         r0 = max(0, math.floor(w.row_off) - 2)
