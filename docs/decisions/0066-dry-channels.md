@@ -1,6 +1,6 @@
 # ADR 0066: wet or dry water features, and dry beds
 
-- **Status:** proposed. The agent's design. It adds one `level_source` value (`dry_bed`) to the companion (plan §5.6), so it waits for the human: Decisions batch 2, P2-15.
+- **Status:** accepted (the human approved it on PR #33, 2026-12-18; Decisions batch 2, P2-15). It adds one `level_source` value (`dry_bed`) to the companion (plan §5.6).
 - **Date:** 18 December 2026.
 
 ## Context
