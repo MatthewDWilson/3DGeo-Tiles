@@ -21,3 +21,7 @@ sources:
   - demuzere.lcz_v3   # optional: LCZ check on the context labels (ADR 0058)
   - copernicus.cgls_lc100_forest_type_2019   # optional: forest type (ADR 0058)
 overrides: {}
+pipeline:
+  prepare:
+    # NAIP is red, green, blue, near-infrared: NDVI for the vegetation fallback (ADR 0065)
+    ortho: {nir_band: 4}

@@ -150,6 +150,8 @@ def vegetation_points(job: dict[str, Any]) -> dict[str, Any]:
         xyz = np.column_stack([a["X"], a["Y"], a["Z"]])[keep].astype(np.float64)
         if fb and len(xyz):
             xyz = xyz[~_near_footprints(xyz, fb)]
+        if fb and fb.get("ndvi") and len(xyz):
+            xyz = xyz[_green(xyz, fb["ndvi"], float(fb["ndvi_min"]))]
     else:
         xyz = np.zeros((0, 3))
     out = Path(job["out"])
@@ -172,6 +174,24 @@ def _near_footprints(xyz: npt.NDArray[np.float64], fb: dict[str, Any]) -> npt.ND
     near = shapely.union_all(fp.geometry.buffer(float(fb["extra_buffer_m"])).values)
     shapely.prepare(near)
     return np.asarray(shapely.contains_xy(near, xyz[:, 0], xyz[:, 1]), dtype=bool)
+
+
+def _green(xyz: npt.NDArray[np.float64], ndvi_path: str, ndvi_min: float) -> npt.NDArray[np.bool_]:
+    """Points whose NDVI cell is at least ``ndvi_min`` (outside the raster: not green).
+    In a desert, class 1 above ground is also shade sails, carports, poles and wires;
+    the imagery's near-infrared tells them from plants (ADR 0065)."""
+    import rasterio
+
+    with rasterio.open(ndvi_path) as r:
+        ndvi = r.read(1)
+        t = r.transform
+    col = np.floor((xyz[:, 0] - t.c) / t.a).astype(np.int64)
+    row = np.floor((xyz[:, 1] - t.f) / t.e).astype(np.int64)
+    ok = (col >= 0) & (col < ndvi.shape[1]) & (row >= 0) & (row < ndvi.shape[0])
+    out = np.zeros(len(xyz), dtype=bool)
+    v = ndvi[row[ok], col[ok]]
+    out[ok] = np.isfinite(v) & (v >= ndvi_min)
+    return out
 
 
 def vegetation_mode(histogram: dict[str, int], cfg: dict[str, Any]) -> str:
@@ -490,6 +510,9 @@ class VegetationStage:
                 # the prepared footprints already carry the reclassification buffer
                 "extra_buffer_m": max(0.0, float(fb["footprint_buffer_m"]) - prep_buffer),
             }
+            if fb.get("ndvi_min") is not None and "ndvi" in prep.outputs:
+                fallback["ndvi"] = str(prep.dir / prep.outputs["ndvi"]["file"])
+                fallback["ndvi_min"] = float(fb["ndvi_min"])
             log.info("vegetation class-1 fallback", **{k: v for k, v in fb.items()})
         pjobs: dict[str, dict[str, Any]] = {}
         for n in sorted(lidar["tiles"]):

@@ -1,0 +1,120 @@
+{
+  "aoi_id": "tucson-central",
+  "height_reference": "ellipsoidal (WGS84), metres",
+  "status": "proposed by the agent (ADR 0065); not yet reviewed",
+  "version": 1,
+  "viewpoints": [
+    {
+      "id": "overview",
+      "name": "Central Tucson, 7.0 km² (ADR 0065)",
+      "type": "overview",
+      "lon": -110.978,
+      "lat": 32.193131,
+      "height": 3001.8,
+      "heading": 0,
+      "pitch": -40,
+      "target": {
+        "lon": -110.978,
+        "lat": 32.218,
+        "h": 687.8
+      },
+      "note": "Downtown, Barrio Viejo, Menlo Park, the Santa Cruz River and Sentinel Peak"
+    },
+    {
+      "id": "downtown",
+      "name": "Downtown: flat roofs and parapets",
+      "type": "urban",
+      "lon": -110.966152,
+      "lat": 32.224866,
+      "height": 1048.0,
+      "heading": 225,
+      "pitch": -30,
+      "target": {
+        "lon": -110.9707,
+        "lat": 32.221,
+        "h": 698.0
+      },
+      "note": "Mid-rise blocks with flat roofs and parapets"
+    },
+    {
+      "id": "barrio-viejo",
+      "name": "Barrio Viejo: adobe row houses",
+      "type": "heritage",
+      "lon": -110.9725,
+      "lat": 32.210676,
+      "height": 954.5,
+      "heading": 0,
+      "pitch": -35,
+      "target": {
+        "lon": -110.9725,
+        "lat": 32.214,
+        "h": 696.4
+      },
+      "note": "Adobe row houses with courtyards"
+    },
+    {
+      "id": "santa-cruz-river",
+      "name": "The dry Santa Cruz River",
+      "type": "water",
+      "lon": -110.984,
+      "lat": 32.224686,
+      "height": 987.7,
+      "heading": 180,
+      "pitch": -30,
+      "target": {
+        "lon": -110.984,
+        "lat": 32.22,
+        "h": 687.7
+      },
+      "note": "A wash: usually dry, mapped as a river"
+    },
+    {
+      "id": "sentinel-peak",
+      "name": "Sentinel Peak: Sonoran desert",
+      "type": "natural",
+      "lon": -110.981809,
+      "lat": 32.2108,
+      "height": 1084.8,
+      "heading": 270,
+      "pitch": -25,
+      "target": {
+        "lon": -110.9895,
+        "lat": 32.2108,
+        "h": 746.7
+      },
+      "note": "Desert slopes with saguaros and shrubs"
+    },
+    {
+      "id": "menlo-park",
+      "name": "Menlo Park: low-rise housing",
+      "type": "residential",
+      "lon": -110.9862,
+      "lat": 32.221737,
+      "height": 942.0,
+      "heading": 0,
+      "pitch": -40,
+      "target": {
+        "lon": -110.9862,
+        "lat": 32.2245,
+        "h": 684.9
+      },
+      "note": "Detached low-rise houses, yards and street trees"
+    },
+    {
+      "id": "armory-park",
+      "name": "Armory Park: trees close up",
+      "type": "vegetation",
+      "lon": -110.9688,
+      "lat": 32.217543,
+      "height": 808.2,
+      "heading": 180,
+      "pitch": -25,
+      "target": {
+        "lon": -110.9688,
+        "lat": 32.2155,
+        "h": 702.5
+      },
+      "note": "Street and park trees from the class-1 fallback (plan §6.8)"
+    }
+  ]
+}

@@ -244,3 +244,20 @@ def test_lidar_dsm_takes_the_highest_non_noise_return(tmp_path: Path) -> None:
     assert got[0, 0] == 709.0  # noise (class 7) left out
     assert got[1, 1] == 702.0 and got[0, 2] == 700.0  # empty cell: the DEM
     assert stats["filled_from_dem_share"] == pytest.approx(4 / 6)
+
+
+def test_green_keeps_points_on_high_ndvi_cells(tmp_path: Path) -> None:
+    import rasterio
+    from rasterio.transform import from_origin
+
+    from three_dgeo_tiles.vegetation.stage import _green
+
+    path = tmp_path / "ndvi.tif"
+    data = np.array([[0.4, 0.05], [np.nan, 0.12]], dtype="float32")
+    with rasterio.open(
+        path, "w", driver="GTiff", width=2, height=2, count=1, dtype="float32",
+        crs="EPSG:6341", transform=from_origin(0.0, 1.0, 0.5, 0.5), nodata=np.nan,
+    ) as d:  # fmt: skip
+        d.write(data[None])
+    xyz = np.array([[0.2, 0.8, 1], [0.7, 0.8, 1], [0.2, 0.2, 1], [0.7, 0.2, 1], [5.0, 5.0, 1]])
+    assert _green(xyz.astype(float), str(path), 0.1).tolist() == [True, False, False, True, False]

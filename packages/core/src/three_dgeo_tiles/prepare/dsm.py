@@ -47,3 +47,51 @@ def lidar_dsm(laz_files: list[Path], dem_path: Path, dest: Path) -> dict[str, fl
         dst.write(out, 1)
     filled = float((empty & valid).sum()) / max(1, int(valid.sum()))
     return {"filled_from_dem_share": round(filled, 6)}
+
+
+def ndvi_raster(
+    sources: list[str],
+    dest: Path,
+    bounds: tuple[float, float, float, float],
+    res: float,
+    nir_band: int,
+    red_band: int = 1,
+) -> dict[str, float]:
+    """NDVI ``(NIR - red) / (NIR + red)`` of the imagery on a ``res`` grid over ``bounds``
+    (region CRS), averaged from the source pixels; nodata (NaN) where both are 0."""
+    from osgeo import gdal
+
+    from three_dgeo_tiles import crs
+
+    gdal.UseExceptions()
+    vrt = str(dest.with_suffix(".src.vrt"))
+    gdal.BuildVRT(vrt, sources, options=gdal.BuildVRTOptions(bandList=[red_band, nir_band]))
+    warped = str(dest.with_suffix(".rn.tif"))
+    gdal.Warp(
+        warped,
+        vrt,
+        options=gdal.WarpOptions(
+            outputBounds=bounds,
+            xRes=res,
+            yRes=res,
+            dstSRS=crs.horizontal_crs(),
+            resampleAlg="average",
+            outputType=gdal.GDT_Float32,
+            creationOptions=["COMPRESS=DEFLATE"],
+        ),
+    )
+    with rasterio.open(warped) as src:
+        red, nir = src.read(1), src.read(2)
+        profile = src.profile.copy()
+    total = nir + red
+    with np.errstate(invalid="ignore", divide="ignore"):
+        ndvi = np.where(total > 0, (nir - red) / total, np.nan).astype(np.float32)
+    profile.update(count=1, dtype="float32", nodata=np.nan, compress="deflate", predictor=3)
+    for k in ("blockxsize", "blockysize", "tiled"):
+        profile.pop(k, None)
+    with rasterio.open(dest, "w", **profile) as dst:
+        dst.write(ndvi, 1)
+    Path(vrt).unlink(missing_ok=True)
+    Path(warped).unlink(missing_ok=True)
+    valid = np.isfinite(ndvi)
+    return {"ndvi_median": round(float(np.median(ndvi[valid])), 4) if valid.any() else 0.0}

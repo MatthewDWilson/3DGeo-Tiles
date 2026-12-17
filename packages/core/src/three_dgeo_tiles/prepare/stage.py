@@ -22,7 +22,7 @@ from three_dgeo_tiles.pipeline.runner import (
     Workspace,
     atomic_output,
 )
-from three_dgeo_tiles.prepare.dsm import lidar_dsm
+from three_dgeo_tiles.prepare.dsm import lidar_dsm, ndvi_raster
 from three_dgeo_tiles.prepare.gdalenv import data_sources
 from three_dgeo_tiles.prepare.lidar import (
     assigned_srs,
@@ -112,6 +112,24 @@ class PrepareStage:
                 return {"file": "ortho.tif", "bounds": list(ortho_bounds), **info}
 
             out["ortho"] = ws.step("ortho", make_ortho)
+
+            # NDVI where the profile names the imagery's near-infrared band (NAIP: 4).
+            # Not guessed: LINZ's fourth band is alpha (ADR 0065).
+            if oc.get("nir_band"):
+
+                def make_ndvi() -> dict[str, Any]:
+                    dest = ws.path / "ndvi.tif"
+                    with atomic_output(dest) as tmp:
+                        stats = ndvi_raster(
+                            data_sources(imagery, ctx.cache_root),
+                            tmp,
+                            (ortho_bounds[0], ortho_bounds[1], ortho_bounds[2], ortho_bounds[3]),
+                            float(oc.get("ndvi_res_m", 0.5)),
+                            int(oc["nir_band"]),
+                        )
+                    return {"file": dest.name, "nir_band": int(oc["nir_band"]), **stats}
+
+                out["ndvi"] = ws.step("ndvi", make_ndvi)
 
         # 3. Buffered footprints for the reclassification overlay.
         rc = cfg["reclass"]
