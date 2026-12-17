@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.4.3] — 2026-12-17
+
+- Tucson, Arizona (Phase 2 F1, ADR 0065): the `us-utm12` region (NAD83(2011) / UTM 12N, NAVD88, GEOID18), the `ept` and `tnm` source adapters (USGS 3DEP LiDAR and 1 m DEM), NAIP imagery via the Planetary Computer, and the Tucson AOI and viewpoints. The vegetation fallback of plan §6.8 for LiDAR without vegetation classes, filtered by NAIP NDVI; a DSM from the LiDAR when no DSM source is locked. Fix: the attribution QA check no longer requires the context layer's analysis-only sources, which blocked publishing. No change to the products of the existing sites.
+
 ## [0.4.2] — 2026-12-17
 
 - Tests: offline (mocked) tests for the grid_tiles and zenodo_cog adapters (ADR 0057, 0058), including reproducible window extracts; zenodo_cog's extract also reads a local file (for tests). No behaviour change.

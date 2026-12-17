@@ -47,7 +47,16 @@
   - **Unknown cells:** at most 2.6% on all five sites (Northland rural was 42.9% before WorldCover).
   - **LCZ agreement**, label or runner-up, cells: Kaiapoi 85%, Christchurch 72%, Northland 79%, Zurich 71%, Luxembourg 65%.
   - **New:** `acquire --only` adds a source to an existing lock. The new sources were added to the five sites' locks this way, and every other entry is unchanged (backups: `source_lock.json.bak-pre-worldcover`).
-  - **Review checkpoint:** P2-R2 (context maps as GIS layers).
+  - **Review checkpoint:** P2-R2 (#25), approved 2026-12-17. The GIS layers stay on the workstation, not released.
+- **Checkpoints:** P2-R1 (#24, the city model) approved 2026-12-17.
+- **Tucson baseline (PR 28, 0.4.3; ADR 0065):** step 3 (F1).
+  - **Sources:** USGS 3DEP LiDAR (EPT on AWS), the 3DEP 1 m DEM and NAIP 2023 at 0.3 m; public domain, no keys.
+  - **Region:** `us-utm12`, with GEOID18 composed.
+  - **Build:** QA pass, validator 0 errors; 753 s; 4.65 GB.
+  - **New:** the vegetation class-1 fallback (plan §6.8), filtered by NAIP NDVI, and a DSM from the LiDAR.
+  - **Fixed:** the attribution QA blocker from PR 20.
+  - **Known gaps** (for C and D): the dry river renders as water; desert vegetation uses temperate archetypes; the context labels have no desert class (10% of cells called `agricultural`).
+  - **Review checkpoint:** the Tucson baseline viewpoints.
 - **ADR numbers:** M12 uses 0060–0064; Phase 2 uses 0053–0059, then 0065 onwards.
 
 ## Blocked

@@ -42,5 +42,26 @@ The plan's F1 asks for "one `us` region profile" with "NAD83(2011) / UTM zone pe
    **Not inside:** golf courses, and the area has few pools. If the review wants them, a second AOI in the Catalina Foothills would add both.
 6. **Baseline styles:** `styles/default.json`, the global profile, unchanged (plan F1: "built with today's styles first").
 
-## Results
-To be filled in from the first build.
+7. **The vegetation fallback of plan §6.8 step 1** (left unbuilt in ADR 0018 "until a region needs it") is now built. Tucson has no LiDAR vegetation classes: 129.8 M points in the AOI, all in classes 1, 2, 6, 7, 17 and 18. So the fallback takes class 1 points more than 2 m above ground and at least 1.5 m from the footprints.
+   - **Problem without NDVI:** class 1 above 2 m here also holds shade sails, carports, poles and wires. A quarter of the first build's trees (24%) stood on pixels with NAIP NDVI < 0.1, and the 99th-percentile tree was 29.9 m. In the screenshots this showed as rows of thin trees along the railway and at building walls.
+   - **The fix:** where a profile names the imagery's near-infrared band (`prepare.ortho.nir_band`; NAIP: 4), prepare writes a 0.5 m NDVI raster, and the fallback keeps only points on cells with NDVI ≥ 0.1. It is not inferred from a fourth band, because LINZ's fourth band is alpha.
+   - **Where the fallback applies:** only when the AOI has no points in classes 3–5. Every other site keeps its output.
+8. **A DSM from the LiDAR when the lock has none.** 3DEP publishes no DSM. The barrier evidence and the context layer read one, so prepare derives it on the DEM's grid: the highest non-noise return per cell, with the DEM where a cell has no return.
+9. **Attribution QA counts only the roles the product credits.** It used to require every lock entry, so the context layer's global grids (WorldCover, LCZ, CGLS; ADRs 0057, 0058), which are not part of the product, blocked Tucson's publish. The same would have happened on the next rebuild of the five sites whose locks gained them in PR 20.
+
+## Results (Tucson baseline, 2026-12-17)
+- **Build:** QA **pass**; the 3D Tiles validator reports 0 errors and 0 warnings. 34,728 features; 638 GLBs; product 135.6 MB.
+- **Time and memory:** 753 s from a clean prepare (4 workers); peak RSS 4.65 GB. The acquire took about an hour, mostly the 12 EPT tiles, at 17–19 M points each.
+- **Terrain:** L3 mesh against the LiDAR ground: RMSE 0.071 m, P95 0.135 m, and 0.07% of points beyond 1 m. At the anchor, |(h − H) − N| = 0.044 m.
+- **Buildings:** 3,976. LoD2.2 covers 98.2% of those over 30 m², and 99.3% of heights are observed.
+- **Vegetation (fallback with NDVI):**
+  - 21,747 trees (28,186 without NDVI) and 121 canopy-patch features covering 1.14 km².
+  - Trees with NDVI < 0.1: 1.4% (24% without NDVI). Median tree NDVI 0.34; tree height P50 7.0 m and P99 27.6 m.
+  - For comparison, WorldCover puts 3.4% of the AOI in trees and 11.3% in shrubland.
+- **Known baseline gaps (for the review and workstreams C and D):**
+  - The dry Santa Cruz River renders as blue water, bank to bank (OSM maps it as a river).
+  - Desert trees use the temperate archetypes (round broadleaf, conifer, columnar); saguaros and desert shrubs need D2.
+  - Facades come from the default profile.
+- **Context layer:** 754 cells and 878 blocks; median confidence 0.75.
+  - **Desert as farmland:** 10% of cells (the desert slopes and vacant land) are labelled `agricultural` with confidence 1.0, because WorldCover calls them grassland or shrubland and the 12 labels have no desert or scrub class.
+  - **LCZ agreement** (label or runner-up): 53% of cells, against 65–85% on the five other sites (ADR 0058).
