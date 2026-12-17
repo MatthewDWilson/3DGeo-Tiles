@@ -19,7 +19,7 @@
 | M9 Style, companion, QA, POC acceptance | Done 2026-12-10 (dev PR 15, tag `m9-done`) | R4: approved 2026-12-10 (dev issue 16) |
 | M10 Quality and scale | Exit 2026-12-14 (tag `m10-done`): items 1–15 merged; sites Kaiapoi, Christchurch, Auckland, Zurich, Luxembourg, Northland rural | M10 checkpoint: approved 2026-12-14 (dev issue 62) |
 | M11 Standalone API | Done 2026-12-14 (dev PR 64, tag `m11-done`, ADR 0050) | |
-| M12 EDDIE v5 plugin | In progress from 2026-12-17 (PR #17, ADR 0060; M12 agent, in parallel with Phase 2) | R5 |
+| M12 EDDIE v5 plugin | Done 2026-12-17 (PR #17, tag `m12-done`, 0.3.0, ADR 0060; M12 agent, in parallel with Phase 2). R5 open: #21 | R5 |
 
 ## Phase 2 (session `impl`; started 2026-12-17)
 - The human approved Phase 2 and a second agent for M12 on 2026-12-17. The two run in parallel; CLAUDE.md "Two agents in parallel" has the rules (0.2.2). M12 writes its own section.
