@@ -61,6 +61,10 @@
     - add close-ups of buildings and the river (0.4.5);
     - detect dry rivers from imagery and LiDAR, with Sentinel-2 colour where neither exists;
     - add a second AOI with a golf course and pools: the Catalina Foothills.
+- **Catalina Foothills baseline (0.4.7; ADR 0065, second AOI):** 7.3 km² around La Paloma Golf Club.
+  - **Build:** QA pass; 716 s; 4.24 GB.
+  - **Gaps:** the washes render as water (ADR 0066 is next), and Overture maps only 28 pools.
+  - **Viewer:** every test passes. The first full run stalled after the street close-ups; the remaining three tests then passed on their own (bridges skipped: none 15 m or longer).
 - **ADR numbers:** M12 uses 0060–0064; Phase 2 uses 0053–0059, then 0065 onwards.
 
 ## Blocked
@@ -97,6 +101,21 @@ Runs beside the Phase 2 agent at the human's request (17 December 2026): its own
   - `terria-pick.png`: Feature Information for a terrain tile (`feature_id terrain:nztm-q/3/6141/20300`, `source_record_id linz.elevation.dem_1m`, `reconstruction_method pymartini RTIN`).
   - Expected console errors: Cesium ion terrain gives 401 (no token on this instance), so Terria uses the ellipsoid, which is fine because every layer carries absolute ellipsoidal heights. OSM tiles at zoom 20 are refused for CORS.
   - **Headless WebGL on the workstation, root cause:** with `DISPLAY=:0` set, ANGLE's Vulkan back end calls `xcb_connect()`. When WSLg's X server is not up (no `/tmp/.X11-unix` socket), EGL fails ("eglInitialize SwANGLE failed") and there is no WebGL: 0 of 3 launches failed this way at one point, and 4 of 4 worked with `DISPLAY` unset. The viewer suite (`packages/core/tests/viewer/conftest.py`) and the Terria script now launch Chromium without `DISPLAY` or `WAYLAND_DISPLAY`. Before the fix, the merge gate's viewer step failed twice: all 14 tests timed out in setup.
+- **R5 check: a user-supplied AOI end to end** (#21, PR #31, 2026-12-17). Matthew asked for 5 km × 5 km centred on Mataura, Southland, generated on demand.
+  - **Request:** a 5 km NZTM square, 24.96 km² geodesic, sent as a GeoJSON polygon through EDDIE's `/wps` (`3dgeo_tiles.build`) with the new profile `nz-southland`. The job ID came back in 0.1 s, and the build ran on EDDIE's Celery worker (`scripts/eddie_user_aoi.py`).
+  - **New sources:** the registry had no Southland sources (sources are configured per region). Added: the `NZ21_South` point cloud (Southland 2020-2024, DOI 10.5069/G9TM78B1), the LINZ Southland 1 m DEM and DSM, and the 2023-24 rural imagery at 0.25 m. The 0.1 m urban set does not cover Mataura. Coverage: 100%, and 99.99% for the point cloud (96 tiles).
+  - **Bug found and fixed:** the first attempt failed after 90 s. Live Overture reads through DuckDB `httpfs` need a system CA bundle, and the EDDIE runtime image has none (`ca-certificates` is not installed). The plugin image now installs it, with a test in the image. Test 4 could not catch this: its fixture's Overture data is pre-seeded.
+  - **First full run: 943 s**, QA pass, validator 0 errors. The LINZ and point-cloud downloads (828 MB) had been made by the failed attempt, which took 90 s. Stage times: prepare 174 s, terrain 400 s, buildings 47 s, transport 15 s, water 25 s, vegetation 37 s, barriers 12 s.
+    - Features: 1,956 buildings, 212 roads, 8 rail, 20 water, 30,092 trees, 519 canopy, 3,229 barriers.
+    - Sizes: product 217 MB; source cache 862 MB; work 2.0 GB.
+    - The product appears in EDDIE's Terria catalogue as "Mataura (0ce2fdaf)".
+  - **Second run, the same AOI: 40 s.** The source lock was reused (`job: lock reused`, 14 sources), nothing was downloaded (the source cache stayed at 862 MB), and every stage came from the cache, leaving only publish. Same product fingerprint `0ce2fdafeae737c0`.
+  - **Terria** (inspected): 401 plugin requests, 394 of them GLBs, all 2xx. Screenshots in `docs/evidence/m12/mataura/`:
+    - `terria-product.png`: the whole 5 km square, with the town on both banks of the Mataura River, SH1 and the railway, and farmland.
+    - `terria-closeup.png`: the industrial site by the river, houses, trees and roads.
+    - `terria-pick.png`: Feature Information for an industrial building (Overture ID, 10.98 m, `lidar_roofer`). At that distance the L1 tile shows its LoD1.2 block, while `reconstruction_method` keeps roofer LoD2.2, the geometry used in L3.
+    - Without Cesium ion terrain, the product's edge stands above the ellipsoid as a low plateau over the basemap; this is expected.
+  - **Drawing the AOI on the map** in Terria is not offered yet: decision M12-3 in #23.
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
 - **Superseded 2026-12-17 (ADR 0056):** the repository is public, and CI runs on pull requests and pushes to `main` again (#16, P2-11). The notes below are the record.
