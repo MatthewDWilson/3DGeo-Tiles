@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.4.3] — 2026-12-17
+
+- STATUS: M12 is done (PR #17, `m12-done`); its R5 review checkpoint is #21. Documentation only.
+
 ## [0.4.2] — 2026-12-17
 
 - Tests: offline (mocked) tests for the grid_tiles and zenodo_cog adapters (ADR 0057, 0058), including reproducible window extracts; zenodo_cog's extract also reads a local file (for tests). No behaviour change.
