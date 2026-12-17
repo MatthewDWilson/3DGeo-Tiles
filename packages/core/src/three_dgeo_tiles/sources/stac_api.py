@@ -74,7 +74,7 @@ def latest_per_tile(
         m = rx.search(item["id"])
         if m is None:
             raise CoverageError(f"item {item['id']!r} does not match tile_pattern {pattern!r}")
-        year, tile = int(m["year"]), m["tile"]
+        year, tile = int(m["year"]), m["tile"].lower()  # NAIP: "nw" in 2023, "NW" in 2025
         if max_year is not None and year > max_year:
             continue
         key = (year, item["id"])

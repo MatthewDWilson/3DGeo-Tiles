@@ -16,6 +16,7 @@ from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.secrets import redact
 from three_dgeo_tiles.sources.base import Adapter, Context
 from three_dgeo_tiles.sources.config import Profile, SourceDescriptor
+from three_dgeo_tiles.sources.ept import Ept
 from three_dgeo_tiles.sources.grid_tiles import GridTiles
 from three_dgeo_tiles.sources.http import MissingCredentialError
 from three_dgeo_tiles.sources.http_bulk_tiles import HttpBulkTiles
@@ -26,6 +27,7 @@ from three_dgeo_tiles.sources.overture import Overture
 from three_dgeo_tiles.sources.stac_api import StacApi
 from three_dgeo_tiles.sources.stac_static import StacStatic
 from three_dgeo_tiles.sources.tiles3d import Tiles3d
+from three_dgeo_tiles.sources.tnm import Tnm
 from three_dgeo_tiles.sources.udata import Udata
 from three_dgeo_tiles.sources.zenodo_cog import ZenodoCog
 
@@ -42,6 +44,8 @@ ADAPTERS: dict[str, Adapter] = {
     "lds_wfs": LdsWfs(),
     "grid_tiles": GridTiles(),
     "zenodo_cog": ZenodoCog(),
+    "ept": Ept(),
+    "tnm": Tnm(),
 }
 
 

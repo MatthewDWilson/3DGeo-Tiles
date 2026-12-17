@@ -217,7 +217,11 @@ def _composed_transformer(reg: Region, grid_dir: Path | None) -> Transformer:
     horizontal = TransformerGroup(reg.horizontal_crs, "EPSG:4326", always_xy=True).transformers[0]
     definition = horizontal.definition
     tail = "step proj=unitconvert xy_in=rad xy_out=deg"
-    if "proj=pop v_3" not in definition or not definition.endswith(tail):
+    # Heights must pass the horizontal step unchanged: either a Helmert path that pushes
+    # and pops them (Luxembourg), or no Cartesian step at all (NAD83(2011) -> WGS 84 is a
+    # null transformation in PROJ, so the step is the inverse UTM projection; ADR 0065).
+    keeps_height = "proj=pop v_3" in definition or "proj=cart" not in definition
+    if not keeps_height or not definition.endswith(tail):
         raise GeoidGridError(f"Unexpected horizontal operation: {definition}")
     # vgridshift's forward direction subtracts the grid (h -> H); the inverse adds it.
     shift = f"step inv proj=vgridshift grids={reg.geoid_grid} multiplier=-1"

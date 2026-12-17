@@ -37,3 +37,19 @@ def test_official_heights_are_not_counted_as_inferred(tmp_path) -> None:  # type
     assert b["height_observed_share"] == 0.4
     assert b["height_official_share"] == 0.4
     assert b["height_inferred_share"] == 0.2
+
+
+def test_attribution_ignores_analysis_only_sources() -> None:
+    from three_dgeo_tiles.qa.report import missing_attribution
+    from three_dgeo_tiles.tiles.stage import credited_roles
+
+    sources = [
+        {"source_id": "usgs.lidar", "role": "lidar"},
+        {"source_id": "overture.buildings", "role": "buildings"},
+        {"source_id": "esa.worldcover_2021", "role": "land_cover_grid"},
+        {"source_id": "demuzere.lcz_v3", "role": "lcz_grid"},
+    ]
+    credited = credited_roles()
+    assert "land_cover_grid" not in credited and "lcz_grid" not in credited
+    assert missing_attribution(sources, {"usgs.lidar", "overture.buildings"}, credited) == []
+    assert missing_attribution(sources, {"usgs.lidar"}, credited) == ["overture.buildings"]

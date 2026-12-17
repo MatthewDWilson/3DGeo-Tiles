@@ -284,6 +284,15 @@ def encoding_census(product: Path, glbs: Iterable[str]) -> dict[str, int]:
     return out
 
 
+def missing_attribution(
+    sources: list[dict[str, Any]], attributed: set[str], credited: set[str]
+) -> list[str]:
+    """Locked sources the product credits but does not attribute. Only the credited
+    roles count (the layers' sources): analysis-only sources, such as the context
+    layer's global grids (ADRs 0057, 0058), are not part of the product."""
+    return sorted({s["source_id"] for s in sources if s["role"] in credited} - attributed)
+
+
 def build_report(
     product: Path,
     *,
@@ -321,11 +330,14 @@ def build_report(
             }
         )
     roles = {s["role"] for s in sources}
+    from three_dgeo_tiles.tiles.stage import credited_roles
+
+    credited = credited_roles()
     attr = _load(product / "attribution.json") or {"sources": []}
     attributed = {a["source_id"] for a in attr["sources"] if a.get("attribution")}
     attribution: dict[str, Any] = {
         "sources": len(attributed),
-        "missing": sorted({s["source_id"] for s in sources} - attributed),
+        "missing": missing_attribution(sources, attributed, credited),
         "markdown": (product / "ATTRIBUTION.md").is_file(),
         "feature_refs": _feature_licences(product, {s["source_id"] for s in sources}),
     }

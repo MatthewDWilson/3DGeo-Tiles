@@ -1,0 +1,27 @@
+# Phase 2 F1 (ADR 0065): central Tucson, Arizona, 7.0 km² (hot desert, Köppen BWh).
+# USGS 3DEP LiDAR and DEM, USDA NAIP imagery (all public domain) and Overture (no keys).
+# Built first with today's styles, as a baseline for the context-conditioned styles.
+id: us-tucson
+description: Central Tucson 7.0 km² AOI; USGS 3DEP and USDA NAIP (public domain) and Overture (no keys needed)
+aoi_id: tucson-central
+region: us-utm12
+halo_m: 50
+sources:
+  - usgs.3dep_az_pimaco_2021
+  - usgs.3dep_dem_1m_az_pima_2021
+  - usda.naip_az
+  - overture.buildings
+  - overture.transportation
+  - overture.water
+  - overture.land_use
+  - overture.land_cover
+  - overture.infrastructure
+  - proj.geoid18
+  - esa.worldcover_2021   # optional: the context layer's land cover (ADR 0057)
+  - demuzere.lcz_v3   # optional: LCZ check on the context labels (ADR 0058)
+  - copernicus.cgls_lc100_forest_type_2019   # optional: forest type (ADR 0058)
+overrides: {}
+pipeline:
+  prepare:
+    # NAIP is red, green, blue, near-infrared: NDVI for the vegetation fallback (ADR 0065)
+    ortho: {nir_band: 4}

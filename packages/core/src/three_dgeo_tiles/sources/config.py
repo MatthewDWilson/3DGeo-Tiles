@@ -32,6 +32,8 @@ AdapterName = Literal[
     "local_file",
     "grid_tiles",
     "zenodo_cog",
+    "ept",
+    "tnm",
 ]
 Role = Literal[
     "lidar",

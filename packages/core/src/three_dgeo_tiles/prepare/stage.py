@@ -22,6 +22,7 @@ from three_dgeo_tiles.pipeline.runner import (
     Workspace,
     atomic_output,
 )
+from three_dgeo_tiles.prepare.dsm import lidar_dsm, ndvi_raster
 from three_dgeo_tiles.prepare.gdalenv import data_sources
 from three_dgeo_tiles.prepare.lidar import (
     assigned_srs,
@@ -112,6 +113,24 @@ class PrepareStage:
 
             out["ortho"] = ws.step("ortho", make_ortho)
 
+            # NDVI where the profile names the imagery's near-infrared band (NAIP: 4).
+            # Not guessed: LINZ's fourth band is alpha (ADR 0065).
+            if oc.get("nir_band"):
+
+                def make_ndvi() -> dict[str, Any]:
+                    dest = ws.path / "ndvi.tif"
+                    with atomic_output(dest) as tmp:
+                        stats = ndvi_raster(
+                            data_sources(imagery, ctx.cache_root),
+                            tmp,
+                            (ortho_bounds[0], ortho_bounds[1], ortho_bounds[2], ortho_bounds[3]),
+                            float(oc.get("ndvi_res_m", 0.5)),
+                            int(oc["nir_band"]),
+                        )
+                    return {"file": dest.name, "nir_band": int(oc["nir_band"]), **stats}
+
+                out["ndvi"] = ws.step("ndvi", make_ndvi)
+
         # 3. Buffered footprints for the reclassification overlay.
         rc = cfg["reclass"]
         buildings = ctx.entry_by_role("buildings")
@@ -178,6 +197,22 @@ class PrepareStage:
         (ws.path / "class_histogram.json").write_text(
             json.dumps(hist, indent=1, sort_keys=True) + "\n", encoding="utf-8"
         )
+        # 5. Without a DSM source (USGS 3DEP has none), a DSM from the LiDAR (ADR 0065).
+        if "dsm" not in out:
+            laz_files = [Path(j["dest"]) for s, j in jobs.items() if results[s]["points"]]
+
+            def make_lidar_dsm() -> dict[str, Any]:
+                dest = ws.path / "dsm_1m.tif"
+                with atomic_output(dest) as tmp:
+                    stats = lidar_dsm(laz_files, ws.path / out["dem"]["file"], tmp)
+                return {
+                    "file": dest.name,
+                    "bounds": out["dem"]["bounds"],
+                    "source": "lidar (highest non-noise return per cell)",
+                    **stats,
+                }
+
+            out["dsm"] = ws.step("dsm_from_lidar", make_lidar_dsm)
         out["lidar"] = {
             "dir": "lidar",
             "tiles": sorted(Path(j["dest"]).name for s, j in jobs.items() if results[s]["points"]),

@@ -116,7 +116,11 @@ barriers:           # ADR 0038 (issue #31); types, rules and colours come from t
     hedge_height_m: [0.8, 3.0]
 
 vegetation:         # plan §6.8; archetypes, colours and seeds come from the style profile
-  classes: [3, 4, 5]      # present in the AOI, so no class-1 fallback
+  classes: [3, 4, 5]
+  # Plan §6.8 step 1: without classes 3-5 in the AOI (3DEP Tucson; ADR 0065), class 1
+  # points above hag_min_m and outside the footprints buffered by footprint_buffer_m.
+  # ndvi_min applies where prepare has an NDVI raster (prepare.ortho.nir_band set).
+  fallback: {from_class: 1, hag_min_m: 2.0, footprint_buffer_m: 1.5, ndvi_min: 0.1}
   chm_res_m: 0.5
   margin_m: 15            # CHM context around each L2 cell
   trunk_sink_m: 0.3       # trunk base below the rendered terrain

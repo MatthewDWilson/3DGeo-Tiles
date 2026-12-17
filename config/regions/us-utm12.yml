@@ -1,0 +1,19 @@
+# Region profile (ADR 0065): the United States, UTM zone 12N (Tucson, Arizona).
+# A region has one horizontal CRS, so each UTM zone is its own region (us-utm12 now;
+# Utqiaġvik will add its zone); the height system and geoid are the same for all.
+id: us-utm12
+country: US
+horizontal_crs: EPSG:6341
+horizontal_name: NAD83(2011) / UTM zone 12N
+vertical_crs: EPSG:5703   # NAVD88, the height system of 3DEP LiDAR and DEMs
+vertical_name: NAVD88
+geoid_grid: us_noaa_g2018u0.tif   # GEOID18 (CONUS)
+# PROJ reaches WGS 84 from NAD83(2011) + NAVD88 only through NADCON5/HPGN grids, so add
+# the GEOID18 separation to the best horizontal operation, as for Luxembourg (ADR 0065).
+geoid_operation: compose
+# sha256 of the grid fetched from cdn.proj.org on 2026-12-17 (16,742,155 bytes).
+geoid_sha256: fa9a407ac7ee3f5a3694008e4bcd09ce9cc250452f0c3b11700a4960340abce2
+separation_range: [-30.5, -28.0]   # h - H; measured below in ADR 0065
+check_point: [502073.0, 3564600.0]   # Tucson, Pennington Street at Church Avenue
+grid: config/tiling/us-utm12n-quadtree.yml
+traffic_side: right
