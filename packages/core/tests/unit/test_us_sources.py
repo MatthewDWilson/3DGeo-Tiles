@@ -215,3 +215,32 @@ def test_fallback_drops_points_near_footprints(tmp_path: Path) -> None:
     xyz = np.array([[5.0, 5.0, 3.0], [10.5, 5.0, 3.0], [11.5, 5.0, 3.0], [30.0, 30.0, 3.0]])
     near = _near_footprints(xyz, {"footprints": str(fgb), "extra_buffer_m": 1.0})
     assert near.tolist() == [True, True, False, False]
+
+
+def test_lidar_dsm_takes_the_highest_non_noise_return(tmp_path: Path) -> None:
+    import pdal
+    import rasterio
+    from rasterio.transform import from_origin
+
+    from three_dgeo_tiles.prepare.dsm import lidar_dsm
+
+    dem = tmp_path / "dem.tif"
+    with rasterio.open(
+        dem, "w", driver="GTiff", width=3, height=2, count=1, dtype="float32",
+        crs="EPSG:6341", transform=from_origin(100.0, 202.0, 1.0, 1.0), nodata=-9999.0,
+    ) as d:  # fmt: skip
+        d.write(np.full((1, 2, 3), 700.0, dtype="float32"))
+    dt = [("X", "f8"), ("Y", "f8"), ("Z", "f8"), ("Classification", "u1")]
+    pts = np.array(
+        [(100.5, 201.5, 705.0, 1), (100.6, 201.4, 709.0, 6), (100.7, 201.3, 750.0, 7),
+         (101.5, 200.5, 702.0, 2)],
+        dtype=dt,
+    )  # fmt: skip
+    laz = tmp_path / "t.laz"
+    pdal.Writer.las(filename=str(laz), a_srs="EPSG:6341").pipeline(pts).execute()
+    stats = lidar_dsm([laz], dem, tmp_path / "dsm.tif")
+    with rasterio.open(tmp_path / "dsm.tif") as r:
+        got = r.read(1)
+    assert got[0, 0] == 709.0  # noise (class 7) left out
+    assert got[1, 1] == 702.0 and got[0, 2] == 700.0  # empty cell: the DEM
+    assert stats["filled_from_dem_share"] == pytest.approx(4 / 6)
