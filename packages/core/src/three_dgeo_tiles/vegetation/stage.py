@@ -113,6 +113,11 @@ PROPERTY_KEYS = (
 )
 
 
+FALLBACK_REASON = (
+    "no LiDAR vegetation classes in the AOI: class 1 above ground, away from buildings"
+)
+
+
 def tree_id(lidar_source: str, x: float, y: float) -> str:
     """§5.5: ``tree:<lidar source id>:<E>_<N>`` with E and N rounded to 0.5 m."""
     return f"tree:{lidar_source}:{round(x * 2) / 2:.1f}_{round(y * 2) / 2:.1f}"
@@ -121,12 +126,19 @@ def tree_id(lidar_source: str, x: float, y: float) -> str:
 def vegetation_points(job: dict[str, Any]) -> dict[str, Any]:
     """Vegetation-class points of one LAZ tile within ``bounds`` (worker), as .npy."""
     x0, y0, x1, y1 = job["bounds"]
-    lo, hi = min(job["classes"]), max(job["classes"])
+    fb = job.get("fallback")
+    if fb:  # plan §6.8 step 1: class 1 above ``hag_min_m``, away from the footprints
+        limits = f"Classification[{fb['from_class']}:{fb['from_class']}],"
+        limits += f"HeightAboveGround({fb['hag_min_m']}:]"
+        classes = [int(fb["from_class"])]
+    else:
+        lo, hi = min(job["classes"]), max(job["classes"])
+        limits, classes = f"Classification[{lo}:{hi}]", list(job["classes"])
     pipe = pdal.Pipeline(
         json.dumps(
             [
                 {"type": "readers.las", "filename": job["laz"]},
-                {"type": "filters.range", "limits": f"Classification[{lo}:{hi}]"},
+                {"type": "filters.range", "limits": limits},
                 {"type": "filters.crop", "bounds": f"([{x0},{x1}],[{y0},{y1}])"},
             ]
         )
@@ -134,14 +146,39 @@ def vegetation_points(job: dict[str, Any]) -> dict[str, Any]:
     n = pipe.execute()
     a = pipe.arrays[0] if n else None
     if a is not None and len(a):
-        keep = np.isin(a["Classification"], job["classes"])
+        keep = np.isin(a["Classification"], classes)
         xyz = np.column_stack([a["X"], a["Y"], a["Z"]])[keep].astype(np.float64)
+        if fb and len(xyz):
+            xyz = xyz[~_near_footprints(xyz, fb)]
     else:
         xyz = np.zeros((0, 3))
     out = Path(job["out"])
     out.parent.mkdir(parents=True, exist_ok=True)
     np.save(out, xyz)
     return {"points": len(xyz)}
+
+
+def _near_footprints(xyz: npt.NDArray[np.float64], fb: dict[str, Any]) -> npt.NDArray[np.bool_]:
+    """Points within ``fb["extra_buffer_m"]`` of the prepared (already buffered) footprints."""
+    box = (
+        float(xyz[:, 0].min()),
+        float(xyz[:, 1].min()),
+        float(xyz[:, 0].max()),
+        float(xyz[:, 1].max()),
+    )
+    fp = gpd.read_file(fb["footprints"], bbox=box)
+    if fp.empty:
+        return np.zeros(len(xyz), dtype=bool)
+    near = shapely.union_all(fp.geometry.buffer(float(fb["extra_buffer_m"])).values)
+    shapely.prepare(near)
+    return np.asarray(shapely.contains_xy(near, xyz[:, 0], xyz[:, 1]), dtype=bool)
+
+
+def vegetation_mode(histogram: dict[str, int], cfg: dict[str, Any]) -> str:
+    """``classes`` if any of the vegetation classes is in the AOI, else ``fallback``
+    (plan §6.8 step 1; 3DEP Tucson has none, ADR 0065)."""
+    present = sum(int(histogram.get(str(c), 0)) for c in cfg["classes"])
+    return "classes" if present or not cfg.get("fallback") else "fallback"
 
 
 def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
@@ -440,6 +477,20 @@ class VegetationStage:
         margin = float(cfg["margin_m"])
         ax0, ay0, ax1, ay1 = aoi.bounds
         bounds = [ax0 - margin, ay0 - margin, ax1 + margin, ay1 + margin]
+        hist = json.loads((prep.dir / lidar["histogram"]).read_text(encoding="utf-8"))
+        mode = vegetation_mode(hist["after_aoi"], cfg)
+        fallback: dict[str, Any] | None = None
+        if mode == "fallback":
+            fb = dict(cfg["fallback"])
+            prep_buffer = float(ctx.config["prepare"]["reclass"]["buffer_m"])
+            fallback = {
+                "from_class": int(fb["from_class"]),
+                "hag_min_m": float(fb["hag_min_m"]),
+                "footprints": str(prep.dir / prep.outputs["footprints"]["file"]),
+                # the prepared footprints already carry the reclassification buffer
+                "extra_buffer_m": max(0.0, float(fb["footprint_buffer_m"]) - prep_buffer),
+            }
+            log.info("vegetation class-1 fallback", **{k: v for k, v in fb.items()})
         pjobs: dict[str, dict[str, Any]] = {}
         for n in sorted(lidar["tiles"]):
             laz = prep.dir / lidar["dir"] / n
@@ -447,6 +498,7 @@ class VegetationStage:
                 "laz": str(laz),
                 "bounds": bounds,
                 "classes": list(cfg["classes"]),
+                **({"fallback": fallback} if fallback else {}),
                 "out": str(ws.path / "_points" / f"{Path(n).stem}.npy"),
                 "laz_bounds": list(laz_bounds(laz)),
             }
@@ -698,10 +750,14 @@ class VegetationStage:
             c["vertical_datum"] = crs.region().vertical_crs
             c["licence_refs"] = provenance.refs(lidar_src, provenance.role_ids(ctx.lock, "dem"))
             c["algorithm_version"] = self.algorithm_version
-            c["reconstruction_params"] = json.dumps(
-                {"chm_res_m": cfg["chm_res_m"], "classes": list(cfg["classes"])}, sort_keys=True
-            )
-            c["fallback_reason"] = ""
+            params: dict[str, Any] = {
+                "chm_res_m": cfg["chm_res_m"],
+                "classes": list(cfg["classes"]),
+            }
+            if fallback:
+                params = {"chm_res_m": cfg["chm_res_m"], "fallback": cfg["fallback"]}
+            c["reconstruction_params"] = json.dumps(params, sort_keys=True)
+            c["fallback_reason"] = FALLBACK_REASON if fallback else ""
         companion.sort(key=lambda c: c["feature_id"])
         ids = [c["feature_id"] for c in companion]
         if len(set(ids)) != len(ids):
@@ -721,6 +777,7 @@ class VegetationStage:
         qa = {
             "summary": summary,
             "vegetation_points": sum(r["points"] for r in results.values()),
+            "point_selection": "class 1 fallback (plan §6.8)" if fallback else "classes 3-5",
             "tops_detected": sum(r["tops"] for r in results.values()),
             "crowns_below_4m2": sum(r["crowns_too_small"] for r in results.values()),
             "tree_crown_area_m2": round(crown_area, 1),

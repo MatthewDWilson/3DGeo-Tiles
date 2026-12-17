@@ -191,3 +191,27 @@ def test_tucson_heights_use_geoid18_with_proj_horizontal() -> None:
     assert x == pytest.approx(reg.check_point[0], abs=0.01)
     assert y == pytest.approx(reg.check_point[1], abs=0.01)
     assert shapely.Point(lon, lat).within(shapely.box(-111.0, 32.2, -110.9, 32.3))
+
+
+def test_vegetation_falls_back_to_class_1_only_without_classes_3_to_5() -> None:
+    from three_dgeo_tiles.vegetation.stage import vegetation_mode
+
+    cfg = {"classes": [3, 4, 5], "fallback": {"from_class": 1}}
+    tucson = {"1": 54608910, "2": 52863011, "6": 21726343, "7": 16765}  # ADR 0065
+    assert vegetation_mode(tucson, cfg) == "fallback"
+    assert vegetation_mode({**tucson, "4": 10}, cfg) == "classes"
+    assert vegetation_mode(tucson, {"classes": [3, 4, 5]}) == "classes"  # no fallback set
+
+
+def test_fallback_drops_points_near_footprints(tmp_path: Path) -> None:
+    import geopandas as gpd
+
+    from three_dgeo_tiles.vegetation.stage import _near_footprints
+
+    fgb = tmp_path / "fp.fgb"
+    gpd.GeoDataFrame(geometry=[shapely.box(0, 0, 10, 10)], crs="EPSG:6341").to_file(
+        fgb, driver="FlatGeobuf"
+    )
+    xyz = np.array([[5.0, 5.0, 3.0], [10.5, 5.0, 3.0], [11.5, 5.0, 3.0], [30.0, 30.0, 3.0]])
+    near = _near_footprints(xyz, {"footprints": str(fgb), "extra_buffer_m": 1.0})
+    assert near.tolist() == [True, True, False, False]
