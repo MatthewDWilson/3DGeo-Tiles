@@ -60,9 +60,15 @@ RUN pixi shell-hook --frozen > activate.sh \
 # --- EDDIE + plugin ---------------------------------------------------------------
 FROM ${EDDIE_IMAGE}
 USER root
+# The EDDIE runtime image has no system CA bundle. Python's HTTP clients bring their own
+# (certifi), but DuckDB's httpfs (the Overture sources) only reads the system paths:
+# without this, live Overture reads fail with "Problem with the SSL CA cert".
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
 COPY --from=core /opt/3dgeo-tiles /opt/3dgeo-tiles
 COPY packages/eddie-plugin /tmp/eddie-plugin
-# /venv/bin/pip has a broken shebang in the EDDIE images; use the interpreter.
+# /venv/bin/pip needs `source /venv/bin/activate` (its shebang is python3.12 on PATH); use
+# the interpreter.
 RUN /venv/bin/python -m pip install --no-deps --no-cache-dir /tmp/eddie-plugin \
  && rm -rf /tmp/eddie-plugin
 ENV THREEDGEO_CLI=/opt/3dgeo-tiles/bin/3dgeo-tiles
