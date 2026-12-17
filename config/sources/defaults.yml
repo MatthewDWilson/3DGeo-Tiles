@@ -289,6 +289,71 @@ sources:
       download: false
       min_coverage: 0.99
 
+  # Southland (R5 check, #21): Mataura, a user-supplied 5 km x 5 km AOI. Southland LiDAR
+  # 2020-2024 for the point cloud, DEM and DSM; the 2023-2024 rural imagery (0.25 m;
+  # the 0.1 m urban set does not cover Mataura). Anonymous sources.
+  - id: opentopography.nz21_south
+    adapter: http_bulk_tiles
+    role: lidar
+    title: "Southland, New Zealand 2020-2024 LiDAR (NZ21_South)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: >-
+      Environment Southland Regional Council, Toitū Te Whenua Land Information New Zealand
+      (LINZ) (2024). Southland, New Zealand 2020-2024. Collected by Aerial Surveys,
+      distributed by OpenTopography and LINZ. https://doi.org/10.5069/G9TM78B1
+    params:
+      collection: NZ21_South
+      index_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ21_South/NZ21_South_TileIndex.zip
+      base_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ21_South/
+      name_field: file_name
+
+  - id: linz.elevation.southland_2020-2023_dem_1m
+    adapter: stac_static
+    role: dem
+    title: "Southland LiDAR 1m DEM (2020-2024)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Southland LiDAR 1m DEM (2020-2024), Environment Southland (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/southland/southland_2020-2023/dem_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.elevation.southland_2020-2023_dsm_1m
+    adapter: stac_static
+    role: dsm
+    title: "Southland LiDAR 1m DSM (2020-2024)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Southland LiDAR 1m DSM (2020-2024), Environment Southland (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    required: false   # QA only
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/southland/southland_2020-2023/dsm_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.imagery.southland_2023_0.25m
+    adapter: stac_static
+    role: imagery
+    title: "Southland 0.25m Rural Aerial Photos (2023-2024)"
+    crs: EPSG:2193
+    licence: CC-BY-4.0
+    attribution: "Southland 0.25m Rural Aerial Photos (2023-2024), Environment Southland (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-imagery.s3.ap-southeast-2.amazonaws.com/southland/southland_2023_0.25m/rgb/2193/collection.json
+      sheet_scale: 5000
+      asset_key: visual
+      download: false
+      min_coverage: 0.99
+
   # swisstopo (Europe plan E2, ADR 0040). Keyless STAC API; free use, redistribution and
   # derivatives under the OGD terms (https://www.swisstopo.admin.ch/ogd-conditions,
   # read 2026-12-12), source credit mandatory. Bulk data come from the download
