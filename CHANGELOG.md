@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.4.7] — 2026-12-18
+
+- Catalina Foothills, Tucson (Phase 2, second US AOI, asked for on #29): the AOI (7.3 km², La Paloma Golf Club, hillside houses with pools, desert washes), its source profile, six viewpoints and the baseline evidence (ADR 0065, new section). No code change; no change to the products of the existing sites.
+
 ## [0.4.6] — 2026-12-17
 
 - EDDIE plugin image: install `ca-certificates`. DuckDB's `httpfs` needs a system CA bundle for live Overture reads, and the EDDIE runtime image has none. Found by the R5 user-AOI check (#21); there is a test in the image.

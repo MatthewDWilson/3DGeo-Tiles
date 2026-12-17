@@ -61,6 +61,10 @@
     - add close-ups of buildings and the river (0.4.5);
     - detect dry rivers from imagery and LiDAR, with Sentinel-2 colour where neither exists;
     - add a second AOI with a golf course and pools: the Catalina Foothills.
+- **Catalina Foothills baseline (0.4.7; ADR 0065, second AOI):** 7.3 km² around La Paloma Golf Club.
+  - **Build:** QA pass; 716 s; 4.24 GB.
+  - **Gaps:** the washes render as water (ADR 0066 is next), and Overture maps only 28 pools.
+  - **Viewer:** every test passes. The first full run stalled after the street close-ups; the remaining three tests then passed on their own (bridges skipped: none 15 m or longer).
 - **ADR numbers:** M12 uses 0060–0064; Phase 2 uses 0053–0059, then 0065 onwards.
 
 ## Blocked

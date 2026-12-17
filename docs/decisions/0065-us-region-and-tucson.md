@@ -65,3 +65,22 @@ The plan's F1 asks for "one `us` region profile" with "NAD83(2011) / UTM zone pe
 - **Context layer:** 754 cells and 878 blocks; median confidence 0.75.
   - **Desert as farmland:** 10% of cells (the desert slopes and vacant land) are labelled `agricultural` with confidence 1.0, because WorldCover calls them grassland or shrubland and the 12 labels have no desert or scrub class.
   - **LCZ agreement** (label or runner-up): 53% of cells, against 65–85% on the five other sites (ADR 0058).
+
+## Second AOI: the Catalina Foothills (2026-12-18)
+The human asked for it on the Tucson review (#29): "a second AOI with a golf course and pools".
+- **AOI:** `catalina-foothills`, −110.930 to −110.898 by 32.304 to 32.326 (7.3 km²). It holds La Paloma Golf Club (27 holes), the resort, hillside houses (most with a pool) and several desert washes.
+- **Sources and settings:** the same as Tucson (profile `us-catalina-foothills`): 12 EPT tiles, one 1 m DEM tile, two NAIP 2023 quarter quads (4.4 GB) and Overture `2026-12-16.0`. No new code.
+- **Build:** QA **pass**; validator 0 errors, 0 warnings.
+  - **Size and cost:** 54,495 features; 689 GLBs; product 153 MB; 716 s; peak RSS 4.24 GB.
+  - **Terrain:** RMSE 0.081 m against the LiDAR ground; |(h − H) − N| = 0.087 m at the anchor.
+  - **Buildings:** 1,966, of which 1,488 are houses; LoD2.2 share 98.6%.
+  - **Vegetation (class-1 fallback with NDVI):** 47,612 trees (height P50 5.3 m, P99 12.6 m) and 305 canopy patches covering 2.19 km². Desert scrub here is denser than in central Tucson.
+  - **Water:** 75 streams (washes), 28 swimming pools and 4 drains.
+- **What the screenshots show:**
+  - **Correct:** the golf turf is green with sand bunkers, and the resort pools read as water.
+  - **Gaps:**
+    - The washes are drawn as blue water.
+    - Overture maps only 28 pools, against many more visible in NAIP.
+    - The desert trees use the temperate archetypes.
+
+  The first gap is the dry-channel work (ADR 0066); the others are for step 4.
