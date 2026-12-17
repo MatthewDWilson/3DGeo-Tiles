@@ -108,7 +108,7 @@ def main() -> None:
         "products": du(f"{DATA}/products/{args.aoi_id}"),
     }
     if summary["first"]["state"] == "SUCCESS":
-        pid = summary["first"]["result"]["product"]
+        pid = f"{args.aoi_id}.{summary['first']['result']['product']}"
         cat = live.get(client, "/terria-catalog.json").json()
         items = [
             m
