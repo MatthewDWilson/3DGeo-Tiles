@@ -1,0 +1,46 @@
+# ADR 0065: the us-utm12 region and the Tucson sources
+
+- **Status:** accepted (Phase 2 plan, step 3, F1; the sites were approved in Decisions batch 1, P2-3, and the step started after P2-R1 and P2-R2 were approved). The agent's design choices; no change to the output contract.
+- **Date:** 17 December 2026.
+
+## Context
+The plan's F1 asks for "one `us` region profile" with "NAD83(2011) / UTM zone per site", USGS 3DEP LiDAR, NAIP imagery and the GEOID18 geoid, and a Tucson AOI built first with today's styles as a baseline. Every source item was marked [verify]; the spikes below were run on 2026-12-17.
+
+## Spikes
+- **LiDAR: USGS 3DEP *AZ PimaCounty 2021 B21* (work unit `AZ_PimaCo_2_2021`), QL2.** Public domain. Three copies were tried:
+  - **The original LAZ tiles** (1 km UTM tiles, listed by the National Map API; 16 meet the AOI, 746 MB) are served from `rockyweb.usgs.gov` at about 70 KB/s (21.6 MB in 300 s), so a build would wait hours. The `prd-tnm` S3 mirror does not have them (404).
+  - **The OpenTopography copy** (`pc-bulk/AZ_PimaCo_2`, an EPT) answered shallow nodes in 1.5 s but hung on a deep node (`11-1078-1075-1011.laz`) for 180 s, even for a HEAD request.
+  - **The USGS EPT on AWS** (`usgs-lidar-public/AZ_PimaCo_2_2021`, 200.9 billion points, the same count as OpenTopography's) read a 100 m box in 3.3 s. **Chosen.**
+  - **Facts from the AWS EPT:** 9.1 points/m² near downtown; classes 1, 2, 6 (buildings already classified), 7 and 18; horizontal CRS EPSG:3857, with no vertical CRS recorded. The ground median in that box is **726.8 m**, which matches downtown Tucson's published elevation (about 728 m) and not the ellipsoidal height (about 697 m). So the heights are **NAVD88 metres** as delivered, which the USGS project report confirms (NAVD88, GEOID18, metres).
+  - **Reproducibility:** two extracts of the same box were byte-identical after a full sort of the points and a fixed LAS header date. Without these, they differed (PDAL writes today's date, and its sort by GPS time is not stable on ties).
+- **DEM: USGS 3DEP 1 m DEM**, same project, one 10 km tile (`USGS_1M_12_x50y357_AZ_PimaCounty_2021_B21.tif`, 269 MB) on `prd-tnm` S3, listed by the National Map API (no key). An older 2018 project and a 2015 survey also cover the tile; the title filter picks 2021, the LiDAR's own survey.
+- **Imagery: USDA NAIP** on the Microsoft Planetary Computer STAC (`naip`). Search needs no key, and the blobs are publicly readable (HEAD 200 without a SAS token). The quarter quad `3211049_nw` covers the AOI in every year from 2010.
+  - **The two newest** are 2025 (0.6 m, 4 August) and 2023 (**0.3 m**, October 2023 to January 2024). **2023 is chosen** for the resolution: roof and ground textures matter more here than leaf-on season, because desert vegetation is mostly evergreen. The 2023 imagery is also closer to the 2021 LiDAR.
+  - **Tile IDs change case between years** (`nw` in 2023, `NW` in 2025), so `stac_api` now compares tile keys in lower case. The swisstopo tile keys are numbers, so nothing else changes.
+- **Geoid: GEOID18** (`us_noaa_g2018u0.tif`, PROJ-data, 16.7 MB). PROJ's own GEOID18 operation gives h − H = −29.288 m at downtown Tucson.
+  - **PROJ cannot use it to reach WGS 84:** its best operation from NAD83(2011) + NAVD88 to WGS 84 needs NADCON5 and HPGN grids, so `best_available` is false.
+  - **So the region uses `compose`, as Luxembourg does** (ADR 0042): PROJ's best horizontal operation, then the GEOID18 separation. Across the AOI that is −29.24 to −29.33 m. The horizontal step is a plain inverse UTM projection (PROJ treats NAD83(2011) to WGS 84 as a null transformation). The compose guard therefore now also accepts a pipeline with no Cartesian step, because such a step cannot touch the heights.
+  - **Effect:** the products place Tucson in WGS 84 as NAD83(2011). The difference is about 1–1.5 m horizontally in Arizona, below what the viewer or the basemap shows.
+
+## Decisions
+1. **One region per UTM zone.** A region has one horizontal CRS (ADR 0039), and the tiling grid is in that CRS.
+   - **`us-utm12` now:** NAD83(2011) / UTM zone 12N (EPSG:6341), NAVD88 (EPSG:5703), GEOID18. Utqiaġvik will add its own zone.
+   - **Shared:** everything but the CRS, the check point and the grid.
+   - **Tiling grid:** `us-utm12n-q`, using the prefix rule approved on #48.
+2. **A new `ept` adapter** reads 1 km tiles of the region's CRS from an EPT. For each tile it reads the tile's Web Mercator bounds plus 2 m, reprojects to the region's CRS, keeps the points in the half-open tile, sorts them, and writes LAZ with the region's compound CRS and a fixed date.
+   - **The lock records:** the `ept.json` sha256 (which identifies the version) and each extract's sha256.
+   - **Downstream:** the prepare stage reads these tiles as it reads any other tile.
+3. **A new `tnm` adapter** lists products from the National Map API by dataset and a title pattern, and downloads them. It is used for the 1 m DEM.
+4. **NAIP 2023 (0.3 m)** goes through the existing `stac_api` adapter (`max_year: 2023`).
+5. **The AOI `tucson-central`**, 7.0 km² (110.992–110.964° W, 32.206–32.230° N):
+   - downtown (flat roofs and parapets, a few mid-rise blocks);
+   - Barrio Viejo (adobe row houses with courtyards);
+   - Menlo Park (low-rise housing);
+   - the dry Santa Cruz River (a wash);
+   - Sentinel Peak (Sonoran desert with saguaros).
+
+   **Not inside:** golf courses, and the area has few pools. If the review wants them, a second AOI in the Catalina Foothills would add both.
+6. **Baseline styles:** `styles/default.json`, the global profile, unchanged (plan F1: "built with today's styles first").
+
+## Results
+To be filled in from the first build.
