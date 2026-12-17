@@ -25,4 +25,5 @@ overrides: {}
 pipeline:
   prepare:
     # NAIP is red, green, blue, near-infrared: NDVI for the vegetation fallback (ADR 0065)
-    ortho: {nir_band: 4}
+    # and NDWI for the wet-or-dry decision on water features (ADR 0066)
+    ortho: {nir_band: 4, green_band: 2}

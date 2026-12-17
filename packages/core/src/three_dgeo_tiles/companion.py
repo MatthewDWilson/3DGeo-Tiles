@@ -110,7 +110,8 @@ FIELDS: dict[str, tuple[str, str, str]] = {
     "level_source": (
         "string",
         "water",
-        "lidar_class9_median, dem_p5, or dem_drape (a channel from a water line, ADR 0023).",
+        "lidar_class9_median, dem_p5, dem_drape (a channel from a water line, ADR 0023), "
+        "or dry_bed (measured dry: an opaque bed, no water level; ADR 0066).",
     ),
     "class9_points": ("int64", "water", "LiDAR class-9 points inside the polygon."),
     "confidence_level": ("float64", "water", "0–1 confidence in the water level."),

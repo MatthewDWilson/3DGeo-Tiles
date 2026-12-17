@@ -102,6 +102,25 @@ water:              # plan §6.7; colour, alpha and roughness come from the styl
   gap_line_buffer_m: 3.0  # a water line counts as covered when within this of a surface
   # Water lines become channels this wide (m), by Overture class (ADR 0023).
   channel_width_m: {stream: 3.0, river: 8.0, canal: 6.0, drain: 2.0, ditch: 1.5, default: 2.0}
+  # Wet or dry per water feature (ADR 0066): a dry one is drawn as an opaque bed draped
+  # on the terrain, coloured from the ortho, instead of a water surface. Imagery
+  # evidence needs prepare.ortho.green_band and nir_band (NAIP); LiDAR evidence is the
+  # point density inside against a ring around, and the class-9 share.
+  dry:
+    ndwi_threshold: 0.1     # NDWI above this counts as an open-water pixel
+    ndwi_wet_share: 0.3     # wet at or above this share of such pixels (pools: 0.57-0.84)
+    ndwi_dry_share: 0.1     # dry at or below (washes and the Santa Cruz River: <= 0.07)
+    min_pixels: 20
+    cell_m: 1.0             # LiDAR count grid
+    ring_m: 15.0            # reference ring around each feature
+    min_points: 50
+    density_wet_ratio: 0.5  # inside/ring density at or below: wet (pools 2.4-8 vs 10-34/m2)
+    density_dry_ratio: 0.8
+    class9_wet_share: 0.2
+    class9_dry_share: 0.02
+  # The bed's look until the arid style profile (step 4, D) takes it over: the colour
+  # off the ortho, and how far the vertex colours move towards the blurred ortho.
+  dry_bed: {colour: "#c9b38a", ortho_weight: 0.8, blur_m: 2.0, roughness: 1.0}
 
 barriers:           # ADR 0038 (issue #31); types, rules and colours come from the style profile
   margin_m: 30            # plots and streets are computed over the AOI plus this

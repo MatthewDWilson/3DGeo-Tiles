@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-12-17
+
+- Dry channels (Phase 2 step 4, asked for on #29; ADR 0066): every water feature is judged wet or dry from the imagery (NDWI, when the profile names the green and NIR bands) and the LiDAR (first-return density against the surroundings, class-9 share). A dry feature is drawn as an opaque bed draped on the terrain and coloured from the ortho, with `level_source = dry_bed` (a new value; Decisions batch 2, P2-15). Prepare writes `ndwi.tif` for the US profiles. Products change: the water stage is now algorithm version 9 at every site; the wet features keep their geometry and fields.
+
 ## [0.4.7] — 2026-12-18
 
 - Catalina Foothills, Tucson (Phase 2, second US AOI, asked for on #29): the AOI (7.3 km², La Paloma Golf Club, hillside houses with pools, desert washes), its source profile, six viewpoints and the baseline evidence (ADR 0065, new section). No code change; no change to the products of the existing sites.

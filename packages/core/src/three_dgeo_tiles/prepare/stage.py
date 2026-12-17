@@ -22,7 +22,7 @@ from three_dgeo_tiles.pipeline.runner import (
     Workspace,
     atomic_output,
 )
-from three_dgeo_tiles.prepare.dsm import lidar_dsm, ndvi_raster
+from three_dgeo_tiles.prepare.dsm import lidar_dsm, ndvi_raster, ndwi_raster
 from three_dgeo_tiles.prepare.gdalenv import data_sources
 from three_dgeo_tiles.prepare.lidar import (
     assigned_srs,
@@ -130,6 +130,25 @@ class PrepareStage:
                     return {"file": dest.name, "nir_band": int(oc["nir_band"]), **stats}
 
                 out["ndvi"] = ws.step("ndvi", make_ndvi)
+
+            # NDWI where the profile also names the green band (NAIP: 2), for the
+            # wet-or-dry decision on water features (ADR 0066).
+            if oc.get("nir_band") and oc.get("green_band"):
+
+                def make_ndwi() -> dict[str, Any]:
+                    dest = ws.path / "ndwi.tif"
+                    with atomic_output(dest) as tmp:
+                        stats = ndwi_raster(
+                            data_sources(imagery, ctx.cache_root),
+                            tmp,
+                            (ortho_bounds[0], ortho_bounds[1], ortho_bounds[2], ortho_bounds[3]),
+                            float(oc.get("ndvi_res_m", 0.5)),
+                            int(oc["green_band"]),
+                            int(oc["nir_band"]),
+                        )
+                    return {"file": dest.name, "green_band": int(oc["green_band"]), **stats}
+
+                out["ndwi"] = ws.step("ndwi", make_ndwi)
 
         # 3. Buffered footprints for the reclassification overlay.
         rc = cfg["reclass"]
