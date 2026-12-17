@@ -528,10 +528,20 @@ def test_bridge_closeups(viewer: ViewerPage, product: Path, screenshot_dir: Path
 N_TREE_PICKS = 3
 
 
-def _tree_targets(product: Path, n: int, min_height: float = 8.0) -> list[dict[str, Any]]:
+def _tree_targets(
+    product: Path, n: int, min_height: float = 8.0, edge_margin_m: float = 0.0
+) -> list[dict[str, Any]]:
+    """``n`` trees of at least ``min_height`` spread over the feature IDs. With
+    ``edge_margin_m``, only trees that far inside the extent of all features (the AOI,
+    as clipped) or a quarter of its smaller side if less, so that a close-up does not
+    look past the edge of the product."""
     _needs_layer(product, "vegetation")
     gdf = gpd.read_parquet(product / "metadata" / "features.parquet")
     trees = gdf[(gdf["feature_type"] == "tree") & (gdf["height_m"] >= min_height)]
+    if edge_margin_m > 0:
+        x0, y0, x1, y1 = gdf.total_bounds
+        m = min(edge_margin_m, (x1 - x0) / 4, (y1 - y0) / 4)
+        trees = trees.cx[x0 + m : x1 - m, y0 + m : y1 - m]
     trees = trees.sort_values("feature_id")
     trees = trees.iloc[np.linspace(0, len(trees) - 1, n).round().astype(int)]
     vt = vertical_transformer()
@@ -575,25 +585,63 @@ def test_pick_trees(viewer: ViewerPage, product: Path) -> None:
     assert viewer.console_errors == []
 
 
+CLOSEUP_HEADINGS = (20, 65, 110, 155, 200, 245, 290, 335)
+CLOSEUP_MIN_CLEARANCE_M = 2.0
+#: Close-up trees stay this far inside the product, so the view stays on the model.
+CLOSEUP_EDGE_MARGIN_M = 150.0
+
+
+def _camera_clearance(viewer: ViewerPage) -> float:
+    """Height of the camera above the loaded surface (terrain and models) directly
+    below it; -inf when there is no product surface there (outside the AOI, where the
+    view would look past the edge of the terrain)."""
+    clearance = viewer.page.evaluate(
+        """() => {
+            const v = window.__test.viewer;
+            const c = Cesium.Cartographic.fromCartesian(v.camera.positionWC);
+            const below = new Cesium.Cartographic(c.longitude, c.latitude);
+            const h = v.scene.sampleHeightSupported ? v.scene.sampleHeight(below) : undefined;
+            return h === undefined ? null : c.height - h;
+        }"""
+    )
+    return float("-inf") if clearance is None else float(clearance)
+
+
 def test_tree_closeups(viewer: ViewerPage, product: Path, screenshot_dir: Path) -> None:
     """M8 exit: trees at plausible positions and heights. Low oblique views of trees
     of different heights, reviewed by eye against the ortho and the buildings."""
-    targets = _tree_targets(product, 4, min_height=5.0)
+    targets = _tree_targets(product, 4, min_height=5.0, edge_margin_m=CLOSEUP_EDGE_MARGIN_M)
     for k, t in enumerate(targets):
         mid = (t["ground"] + t["h"]) / 2
         rng = max(25.0, 3.0 * t["height"])
-        viewer.page.evaluate(
-            """([lon, lat, h, range]) => {
-                const tgt = Cesium.Cartesian3.fromDegrees(lon, lat, h);
-                const cam = window.__test.viewer.camera;
-                cam.lookAt(tgt, new Cesium.HeadingPitchRange(
-                    Cesium.Math.toRadians(20), Cesium.Math.toRadians(-12), range));
-                cam.lookAtTransform(Cesium.Matrix4.IDENTITY);
-                window.__test.tilesLoaded = false;
-            }""",
-            [t["lon"], t["lat"], mid, rng],
-        )
-        assert viewer.wait_tiles()
+
+        # On a slope a low oblique camera can end up inside the hillside, and near the
+        # AOI edge outside the terrain; either way it sees through the ground. Pan right
+        # (heading +45 degrees) until the camera is clear of the product surface under
+        # it, or else use the heading with the most clearance.
+        def aim(heading: float) -> None:
+            viewer.page.evaluate(
+                """([lon, lat, h, range, heading]) => {
+                    const tgt = Cesium.Cartesian3.fromDegrees(lon, lat, h);
+                    const cam = window.__test.viewer.camera;
+                    cam.lookAt(tgt, new Cesium.HeadingPitchRange(
+                        Cesium.Math.toRadians(heading), Cesium.Math.toRadians(-12), range));
+                    cam.lookAtTransform(Cesium.Matrix4.IDENTITY);
+                    window.__test.tilesLoaded = false;
+                }""",
+                [t["lon"], t["lat"], mid, rng, heading],  # noqa: B023
+            )
+            assert viewer.wait_tiles()
+
+        best = (float("-inf"), CLOSEUP_HEADINGS[0])
+        for heading in CLOSEUP_HEADINGS:
+            aim(heading)
+            clearance = _camera_clearance(viewer)
+            if clearance >= CLOSEUP_MIN_CLEARANCE_M:
+                break
+            best = max(best, (clearance, heading))
+        else:
+            aim(best[1])
         viewer.page.wait_for_timeout(300)
         png = viewer.page.screenshot(path=str(screenshot_dir / f"tree-{k}.png"))
         assert not _is_blank(png)

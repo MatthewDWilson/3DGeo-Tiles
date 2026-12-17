@@ -56,7 +56,11 @@
   - **New:** the vegetation class-1 fallback (plan §6.8), filtered by NAIP NDVI, and a DSM from the LiDAR.
   - **Fixed:** the attribution QA blocker from PR 20.
   - **Known gaps** (for C and D): the dry river renders as water; desert vegetation uses temperate archetypes; the context labels have no desert class (10% of cells called `agricultural`).
-  - **Review checkpoint:** the Tucson baseline viewpoints.
+  - **Review checkpoint:** #29, answered 2026-12-17: go on to step 4, with four changes:
+    - fix the tree close-up that saw through the ground;
+    - add close-ups of buildings and the river (0.4.5);
+    - detect dry rivers from imagery and LiDAR, with Sentinel-2 colour where neither exists;
+    - add a second AOI with a golf course and pools: the Catalina Foothills.
 - **ADR numbers:** M12 uses 0060–0064; Phase 2 uses 0053–0059, then 0065 onwards.
 
 ## Blocked

@@ -1,8 +1,8 @@
 {
   "aoi_id": "tucson-central",
   "height_reference": "ellipsoidal (WGS84), metres",
-  "status": "proposed by the agent (ADR 0065); not yet reviewed",
-  "version": 1,
+  "status": "proposed by the agent (ADR 0065); overview set reviewed in #29, close-ups added at the human's request",
+  "version": 2,
   "viewpoints": [
     {
       "id": "overview",
@@ -115,6 +115,102 @@
         "h": 702.5
       },
       "note": "Street and park trees from the class-1 fallback (plan §6.8)"
+    },
+    {
+      "id": "downtown-towers",
+      "name": "Downtown towers close up",
+      "type": "urban",
+      "lon": -110.969093,
+      "lat": 32.220868,
+      "height": 798.0,
+      "heading": 300,
+      "pitch": -15,
+      "target": {
+        "lon": -110.9714,
+        "lat": 32.222,
+        "h": 730.7
+      },
+      "note": "One South Church and the Legal Services Building (about 74 m): walls, parapets, roof plant"
+    },
+    {
+      "id": "courthouse",
+      "name": "Pima County Superior Court and the Transamerica Building",
+      "type": "urban",
+      "lon": -110.972683,
+      "lat": 32.224908,
+      "height": 845.7,
+      "heading": 200,
+      "pitch": -30,
+      "target": {
+        "lon": -110.9735,
+        "lat": 32.223,
+        "h": 715.7
+      },
+      "note": "Mid-rise civic blocks around the old courthouse"
+    },
+    {
+      "id": "barrio-viejo-street",
+      "name": "Barrio Viejo at street level",
+      "type": "heritage",
+      "lon": -110.972304,
+      "lat": 32.213056,
+      "height": 727.2,
+      "heading": 350,
+      "pitch": -15,
+      "target": {
+        "lon": -110.9725,
+        "lat": 32.214,
+        "h": 698.7
+      },
+      "note": "Adobe row houses: flat roofs, parapets, party walls"
+    },
+    {
+      "id": "menlo-park-houses",
+      "name": "Menlo Park houses close up",
+      "type": "residential",
+      "lon": -110.989403,
+      "lat": 32.2215,
+      "height": 725.3,
+      "heading": 270,
+      "pitch": -20,
+      "target": {
+        "lon": -110.9905,
+        "lat": 32.2215,
+        "h": 687.7
+      },
+      "note": "Detached single-storey houses, yards and street trees"
+    },
+    {
+      "id": "santa-cruz-congress",
+      "name": "Santa Cruz River at Congress Street",
+      "type": "water",
+      "lon": -110.97974,
+      "lat": 32.2215,
+      "height": 744.7,
+      "heading": 270,
+      "pitch": -18,
+      "target": {
+        "lon": -110.98196,
+        "lat": 32.2215,
+        "h": 676.7
+      },
+      "note": "The channel bank to bank, looking west towards Menlo Park"
+    },
+    {
+      "id": "santa-cruz-south",
+      "name": "Santa Cruz River south of Cushing Street",
+      "type": "water",
+      "lon": -110.983249,
+      "lat": 32.210199,
+      "height": 733.7,
+      "heading": 340,
+      "pitch": -15,
+      "target": {
+        "lon": -110.98402,
+        "lat": 32.212,
+        "h": 676.7
+      },
+      "note": "Looking upstream along the wash: bed, banks and riparian trees"
     }
   ]
 }
