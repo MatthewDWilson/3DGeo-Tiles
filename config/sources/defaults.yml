@@ -475,6 +475,63 @@ sources:
       paths: ["${PROJ_GRID_DIR}/us_nga_egm08_25.tif"]
       version: us_nga_egm08_25
 
+  # Tucson, Arizona (Phase 2 F1, ADR 0065): USGS 3DEP and USDA NAIP, public domain, no keys.
+  - id: usgs.3dep_az_pimaco_2021
+    adapter: ept
+    role: lidar
+    title: "USGS 3DEP LiDAR, AZ PimaCounty 2021 B21 (AZ_PimaCo_2_2021), QL2, as EPT on AWS"
+    crs: EPSG:6341
+    vertical_crs: EPSG:5703   # NAVD88 (GEOID18), metres: the EPT keeps the delivered heights
+    licence: "Public domain (USGS)"
+    attribution: >-
+      U.S. Geological Survey, 3D Elevation Program (3DEP): AZ PimaCounty 2021 B21
+      (AZ_PimaCo_2_2021), with the Pima Association of Governments; Entwine Point Tiles from
+      the USGS 3DEP public dataset on AWS (usgs-lidar-public)
+    params:
+      ept_url: https://s3-us-west-2.amazonaws.com/usgs-lidar-public/AZ_PimaCo_2_2021/ept.json
+      tile_m: 1000
+
+  - id: usgs.3dep_dem_1m_az_pima_2021
+    adapter: tnm
+    role: dem
+    title: "USGS 3DEP 1 m DEM, AZ PimaCounty 2021 B21 (10 km UTM tiles)"
+    crs: EPSG:6341
+    vertical_crs: EPSG:5703
+    licence: "Public domain (USGS)"
+    attribution: "U.S. Geological Survey, 3D Elevation Program (3DEP), 1 m DEM: AZ PimaCounty 2021 B21"
+    params:
+      dataset: "Digital Elevation Model (DEM) 1 meter"
+      title_regex: 'AZ_PimaCounty_2021_B21$'
+      min_coverage: 0.99
+
+  - id: usda.naip_az
+    adapter: stac_api
+    role: imagery
+    title: "USDA NAIP aerial imagery, Arizona (RGBN; 0.3 m in 2023), via Microsoft Planetary Computer"
+    crs: EPSG:26912
+    licence: "Public domain (USDA)"
+    attribution: "National Agriculture Imagery Program (NAIP), USDA Farm Production and Conservation Business Center; via Microsoft Planetary Computer"
+    params:
+      api_url: https://planetarycomputer.microsoft.com/api/stac/v1
+      collection: naip
+      # az_m_3211049_nw_12_030_20231018_20240119: quarter quad and acquisition year
+      tile_pattern: '^[a-z]{2}_m_(?P<tile>\d{7}_[A-Za-z]{2})_\d+_[^_]+_(?P<year>\d{4})'
+      max_year: 2023   # 0.3 m (2023); 2025 is 0.6 m (ADR 0065)
+      asset_regex: '^image$'
+      download: true
+      min_coverage: 0.99
+
+  - id: proj.geoid18
+    adapter: local_file
+    role: geoid
+    title: "GEOID18 (CONUS; PROJ-data us_noaa_g2018u0.tif), NAVD88 heights"
+    licence: "Public domain (US NOAA NGS)"
+    attribution: "GEOID18 © US NOAA National Geodetic Survey, via PROJ-data"
+    params:
+      # provisioned by `3dgeo-tiles fetch-geoid --region us-utm12`
+      paths: ["${PROJ_GRID_DIR}/us_noaa_g2018u0.tif"]
+      version: us_noaa_g2018u0
+
   - id: overture.buildings
     adapter: overture
     role: buildings

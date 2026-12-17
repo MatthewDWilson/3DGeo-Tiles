@@ -113,7 +113,9 @@
             "lds_wfs",
             "local_file",
             "grid_tiles",
-            "zenodo_cog"
+            "zenodo_cog",
+            "ept",
+            "tnm"
           ],
           "title": "Adapter",
           "type": "string"
