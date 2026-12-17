@@ -1460,6 +1460,23 @@ Surfaces never go under the rendered terrain. Colour follows a shore-to-deep gra
 - **Fallback:** otherwise the level is the 5th percentile of the DEM cells inside the polygon. Source `dem_p5`, confidence 0.4, and `fallback_reason` records the point count.
 - **Channels** have no single level. Source `dem_drape`, confidence 0.3. Their recorded `water_level_m` is the median of the draped surface minus the offset.
 
+#### Wet or dry (ADR 0066)
+
+Each water surface, polygon or channel, is first judged wet or dry from measured evidence (`water/dryness.py`, thresholds in `water.dry`).
+- **Imagery:** the share of the feature's pixels with NDWI ((green − NIR) / (green + NIR)) above 0.1. It needs `prepare.ortho.green_band` and `nir_band` in the profile (NAIP: 2 and 4); prepare then writes `ndwi.tif` at 0.5 m.
+- **LiDAR:** first returns per 1 m cell, one resumable PDAL step per LAZ tile (`point_counts`). From them come the density inside the feature against a 15 m ring around it, and the class-9 share.
+- **Rule:**
+  1. Wet on open-water imagery (share ≥ 0.3) or class-9 returns (share ≥ 0.2).
+  2. Dry on dry imagery (share ≤ 0.1), even if the returns are sparse.
+  3. Wet on sparse returns (inside/ring ≤ 0.5) when the imagery is missing or unclear.
+  4. Without imagery, dry only if the LiDAR says dry and the source tags the feature intermittent.
+  5. Otherwise wet.
+- **A dry feature** keeps its ID and polygon but becomes an opaque `dry_bed`:
+  - draped on the terrain at +0.05 m;
+  - vertex colours from the 1 m ortho, blurred by 2 m and blended 80% from a sand colour (`water.dry_bed`);
+  - `level_source = dry_bed`, no water level, and the evidence in `reconstruction_params`.
+- **QA:** every decision is listed in `water_qa.json` under `wet_or_dry`.
+
 #### Mesh and heights (ADR 0017)
 
 Water uses the transport `drape` function with its own settings:
@@ -1560,6 +1577,9 @@ The Canterbury style sets darker grey-green colours (`#41494c`, shore `#5e6d69`,
 - `three_dgeo_tiles/water/stage.py:channels`, `channel_width`: buffer water lines to their class width (ADR 0023).
 - `three_dgeo_tiles/water/stage.py:class9_points`: PDAL worker that extracts class-9 points of one LAZ tile.
 - `three_dgeo_tiles/water/stage.py:water_level`: class-9 median level, else the DEM 5th percentile.
+- `three_dgeo_tiles/water/stage.py:point_counts`, `WaterStage._states`: first-return counts per tile, and the wet-or-dry decision per surface (ADR 0066).
+- `three_dgeo_tiles/water/dryness.py:decide`, `imagery_evidence`, `PointCounts`, `bed_colours`: the rule, its evidence and the dry-bed colours.
+- `three_dgeo_tiles/prepare/dsm.py:ndwi_raster`, `index_raster`: the NDWI raster from the imagery's green and NIR bands.
 - `three_dgeo_tiles/water/stage.py:shore_distance`, `graded_colours`: vertex distance to the banks; shore, deep and far colour ramp.
 - `three_dgeo_tiles/water/stage.py:outlets`, `sediment_tint`: river-mouth points and the sediment blend (ADR 0047).
 - `three_dgeo_tiles/water/stage.py:WaterStage._qa`: coverage, class-9 and gap-line QA.

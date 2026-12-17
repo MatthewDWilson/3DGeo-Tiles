@@ -65,9 +65,14 @@
   - **Build:** QA pass; 716 s; 4.24 GB.
   - **Gaps:** the washes render as water (ADR 0066 is next), and Overture maps only 28 pools.
   - **Viewer:** every test passes. The first full run stalled after the street close-ups; the remaining three tests then passed on their own (bridges skipped: none 15 m or longer).
+- **Dry channels (ADR 0066; 0.5.0; waits for P2-15):** every water feature is judged wet or dry from NAIP NDWI and LiDAR first-return density; dry ones become opaque beds coloured from the ortho.
+  - **Tucson:** 66 dry and 30 wet (pools); 19.1 ha of dry bed.
+  - **Catalina Foothills:** 79 dry and 28 wet; 4.9 ha of dry bed.
+  - **Other sites:** they keep their wet water unless their LiDAR is dry and the source tags the feature intermittent.
 - **ADR numbers:** M12 uses 0060–0064; Phase 2 uses 0053–0059, then 0065 onwards.
 
 ## Blocked
+- **Waiting (P2-15 on #23):** the dry-bed value `level_source = dry_bed` adds to the companion (plan §5.6) after M9, so the dry-channel PR (ADR 0066) waits for the human before merging. The rest of step 4 continues meanwhile.
 - **Resolved (issue 5):** unused style roughness values: the human chose option A (honour them); done in 0.2.0 (ADR 0052).
 - **Resolved:** output contract (dev PR 54): schema 1.2.0 adds `official` and `procedural` (option A, ADR 0046, dev PR 59); Luxembourg republished.
 - **Decisions asked, work continues meanwhile:** dev PR 28 (is the stadium facade the right direction), dev PR 43 (keep bus and truck bays unsplit?). Answered: dev PR 48 (swissBUILDINGS3D is the Zurich default; dev PR 57), dev issue 52 (viewpoints confirmed; bush relief, mangroves and water done; dev PR 56), dev PR 54 (schema 1.2.0, merged in dev PR 59).

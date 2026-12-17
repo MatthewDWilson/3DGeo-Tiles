@@ -47,4 +47,12 @@ The measurements cover the 12 largest water features of each AOI, plus the pools
     - **66 dry:** 55 on imagery and LiDAR together, 11 on imagery alone.
     - **30 wet:** 23 on imagery (pools), 2 on LiDAR where the imagery was unclear, and 5 small features (3–7 m²) with no usable evidence.
   - **Dry area:** 19.1 ha of dry bed, nearly all the Santa Cruz River and the washes, out of 19.3 ha of mapped water.
-- **The other sites:** NZ and Europe (RGB imagery) use only the LiDAR part of the rule.
+- **Catalina Foothills, product `f3cc47b1e699914f`:** QA pass.
+  - **Decisions:** 79 dry (77 on imagery and LiDAR, 2 on imagery alone) and 28 wet (22 pools on imagery, 6 small features with no usable evidence).
+  - **Dry area:** 4.9 ha of dry bed out of 5.1 ha of mapped water.
+- **What the screenshots show:**
+  - **Before:** the Santa Cruz River and the washes were blue water.
+  - **After:** they are pale sand-and-gravel beds coloured from NAIP, and the pools stay water.
+  - The images are in `docs/evidence/dry-channels/`.
+- **The other sites:** NZ and Europe (RGB imagery) use only the LiDAR part of the rule, so a feature there turns dry only if its LiDAR says dry and it is tagged intermittent. The fixture integration suite passes unchanged.
+- **Every product changes** where it has water: the water stage's algorithm version is now 9. Wet features keep the same geometry and fields.
