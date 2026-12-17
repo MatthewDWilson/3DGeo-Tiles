@@ -4,6 +4,13 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.4.6] — 2026-12-17
+
+- EDDIE plugin image: install `ca-certificates`. DuckDB's `httpfs` needs a system CA bundle for live Overture reads, and the EDDIE runtime image has none. Found by the R5 user-AOI check (#21); there is a test in the image.
+- Sources: Southland (the `NZ21_South` point cloud; LINZ Southland 1 m DEM and DSM 2020-2024; rural imagery 2023-24 at 0.25 m) and the profile `nz-southland`.
+- `scripts/eddie_user_aoi.py`: a user-supplied AOI end to end through EDDIE's `/wps`, then the same request again to measure the cache. `scripts/eddie_terria_screenshot.py`: an optional close-up, and one folder per product.
+- Evidence: `docs/evidence/m12/mataura/`, a 5 km × 5 km AOI at Mataura: built in 943 s, and in 40 s from the cache.
+
 ## [0.4.5] — 2026-12-17
 
 - Tucson review (#29): six more close-up viewpoints (downtown towers, the courthouse blocks, Barrio Viejo at street level, Menlo Park houses, and the Santa Cruz River at Congress Street and south of Cushing Street). The tree close-up test turns the camera until it is clear of the ground and picks trees at least 150 m inside the AOI, so its views no longer see through a hillside or past the edge of the product. Viewer and tests only; no change to the products.

@@ -383,3 +383,13 @@ def test_write_request_refuses_unknown_fields(data_dir: Path) -> None:
 
     with pytest.raises(ValueError, match="unknown"):
         tasks.write_request(data_dir / "j", {"aoi": AOI, "aoi_id": "x", "output": "/etc"})
+
+
+# --- image ---------------------------------------------------------------------------
+
+
+@pytest.mark.skipif(not Path("/opt/3dgeo-tiles").is_dir(), reason="only in the plugin image")
+def test_image_has_system_ca_bundle() -> None:
+    """DuckDB's httpfs (live Overture reads) only reads the system CA paths; the EDDIE
+    runtime image ships none, so the plugin image installs ca-certificates (#21)."""
+    assert Path("/etc/ssl/certs/ca-certificates.crt").is_file()

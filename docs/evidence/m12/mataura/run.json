@@ -1,0 +1,96 @@
+{
+ "aoi_id": "mataura",
+ "cache_bytes": {
+  "products": 217150884,
+  "sources_after": 861899887,
+  "sources_after_second": 861899887,
+  "sources_before": 828173414,
+  "work": 2003303964
+ },
+ "catalogue_item": {
+  "description": "3DGeo-Tiles product mataura.0ce2fdafeae737c0, built with 3dgeo-tiles 0.4.5. Attribution and licences: ATTRIBUTION.md in the product.",
+  "id": "3dgeo-tiles-mataura.0ce2fdafeae737c0",
+  "info": [
+   {
+    "content": "[ATTRIBUTION.md](http://localhost:5000/3dgeo-tiles/products/mataura.0ce2fdafeae737c0/ATTRIBUTION.md)",
+    "name": "Attribution"
+   }
+  ],
+  "name": "Mataura (0ce2fdaf)",
+  "type": "3d-tiles",
+  "url": "http://localhost:5000/3dgeo-tiles/products/mataura.0ce2fdafeae737c0/tileset.json"
+ },
+ "first": {
+  "cache_log": [
+   "[info     ] stage done                     fp=f5ec3e837e15d5d9 seconds=173.8 stage=prepare",
+   "[info     ] stage done                     fp=abc4cf8f6e5da346 seconds=0.7 stage=features",
+   "[info     ] stage done                     fp=33745a7a1c4ec227 seconds=399.7 stage=terrain",
+   "[info     ] stage done                     fp=23a1823701b2493a seconds=47.3 stage=buildings",
+   "[info     ] stage done                     fp=fce05566ededaeb7 seconds=15.2 stage=transport",
+   "[info     ] stage done                     fp=8a233b0a54626ef9 seconds=24.6 stage=water",
+   "[info     ] stage done                     fp=8e7579be72444043 seconds=37.1 stage=vegetation",
+   "[info     ] stage done                     fp=fd10d1b649095740 seconds=11.5 stage=barriers",
+   "[info     ] stage done                     fp=88c27d252de281a4 seconds=0.0 stage=citymodel",
+   "[info     ] stage done                     fp=0ce2fdafeae737c0 seconds=1.1 stage=tiles"
+  ],
+  "job_id": "310db665-e2ca-4fed-8e0e-0971d40d3ab9",
+  "result": {
+   "feature_counts": {
+    "barrier": 3229,
+    "building": 1956,
+    "canopy": 519,
+    "rail": 8,
+    "road": 212,
+    "tree": 30092,
+    "water": 20
+   },
+   "product": "0ce2fdafeae737c0",
+   "qa_status": "pass",
+   "tileset_url": "http://localhost:5000/3dgeo-tiles/products/mataura.0ce2fdafeae737c0/tileset.json",
+   "validator": {
+    "errors": 0,
+    "infos": 6,
+    "warnings": 0
+   },
+   "warnings": []
+  },
+  "state": "SUCCESS",
+  "wall_s": 942.6
+ },
+ "first_attempt": {
+  "downloaded_bytes": 828173414,
+  "error": "overture.buildings: IOException (no system CA bundle in the image for DuckDB httpfs); fixed in this PR",
+  "state": "FAILURE",
+  "wall_s": 90
+ },
+ "profile": "nz-southland",
+ "second": {
+  "cache_log": [
+   "[info     ] job: lock reused               aoi_id=mataura sources=14"
+  ],
+  "job_id": "83488b92-9f34-4689-8014-db7674624fb8",
+  "result": {
+   "feature_counts": {
+    "barrier": 3229,
+    "building": 1956,
+    "canopy": 519,
+    "rail": 8,
+    "road": 212,
+    "tree": 30092,
+    "water": 20
+   },
+   "product": "0ce2fdafeae737c0",
+   "qa_status": "pass",
+   "tileset_url": "http://localhost:5000/3dgeo-tiles/products/mataura.0ce2fdafeae737c0/tileset.json",
+   "validator": {
+    "errors": 0,
+    "infos": 6,
+    "warnings": 0
+   },
+   "warnings": []
+  },
+  "state": "SUCCESS",
+  "wall_s": 40.2
+ },
+ "tileset_http": "200 (checked by hand: the script asked for the wrong path, fixed in this PR)"
+}

@@ -2,7 +2,7 @@
 """Screenshots of a plugin product in the EDDIE Terria frontend (plan §7 M12; design
 §15.4: tileset and content URLs load in the target viewer).
 
-    pixi run python scripts/eddie_terria_screenshot.py [PRODUCT_ID]
+    [TERRIA_ZOOM_STEPS=n] pixi run python scripts/eddie_terria_screenshot.py [PRODUCT_ID]
 
 Opens Terria (``http://localhost:3001``) headless with the product's catalogue item
 (``3dgeo-tiles-<product id>``, from EDDIE's ``/terria-catalog.json``) on the
@@ -35,6 +35,8 @@ MAX_ATTEMPTS = 25
 #: Without DISPLAY and WAYLAND_DISPLAY: with DISPLAY set, ANGLE's Vulkan back end calls
 #: xcb_connect(), and WebGL fails whenever WSLg's X server is not up.
 BROWSER_ENV = {k: v for k, v in os.environ.items() if k not in ("DISPLAY", "WAYLAND_DISPLAY")}
+#: Wheel steps for the close-up after "Ideal zoom" (0: none); $TERRIA_ZOOM_STEPS.
+ZOOM_STEPS = int(os.environ.get("TERRIA_ZOOM_STEPS", "0"))
 CHROMIUM_ARGS = [
     "--use-angle=swiftshader",
     "--enable-unsafe-swiftshader",
@@ -71,7 +73,7 @@ def main() -> None:
     products = httpx.get(f"{BACKEND}/3dgeo-tiles/products", timeout=30).json()["products"]
     pid = sys.argv[1] if len(sys.argv) > 1 else products[0]["id"]
     out = Path(os.environ.get("THREEDGEO_DATA_DIR", "~/3dgeo-data")).expanduser() / "m12"
-    shots = out / "screenshots"
+    shots = out / "screenshots" / pid
     shots.mkdir(parents=True, exist_ok=True)
     item_id = f"3dgeo-tiles-{pid}"
     start = {
@@ -133,9 +135,21 @@ def main() -> None:
         page.get_by_role("button", name="Ideal zoom").first.click(timeout=30_000)
         wait_settled(tile_requests)
         page.screenshot(path=str(shots / "terria-product.png"))
+        names = ["terria-product.png"]
+        if ZOOM_STEPS:
+            # Closer view: wheel-zoom towards the middle of the map (the AOI's centre after
+            # "Ideal zoom"); Cesium zooms towards the cursor.
+            page.mouse.move(985, 520)
+            for _ in range(ZOOM_STEPS):
+                page.mouse.wheel(0, -400)
+                time.sleep(0.5)
+            wait_settled(tile_requests)
+            page.screenshot(path=str(shots / "terria-closeup.png"))
+            names.append("terria-closeup.png")
         page.mouse.click(1000, 500)  # pick near the centre of the map: feature info
         time.sleep(10)
         page.screenshot(path=str(shots / "terria-pick.png"))
+        names.append("terria-pick.png")
         browser.close()
     summary = {
         "product": pid,
@@ -147,9 +161,9 @@ def main() -> None:
         "glb_requests": sum(".glb" in r for r in tile_requests),
         "failed_requests": failed[:20],
         "console_errors": console_errors[:20],
-        "screenshots": ["terria-product.png", "terria-pick.png"],
+        "screenshots": [f"screenshots/{pid}/{n}" for n in names],
     }
-    (out / "terria-summary.json").write_text(json.dumps(summary, indent=1))
+    (shots / "terria-summary.json").write_text(json.dumps(summary, indent=1))
     sys.stdout.write(json.dumps(summary, indent=1) + "\n")
 
 
