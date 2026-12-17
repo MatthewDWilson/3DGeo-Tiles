@@ -59,13 +59,42 @@ def ndvi_raster(
 ) -> dict[str, float]:
     """NDVI ``(NIR - red) / (NIR + red)`` of the imagery on a ``res`` grid over ``bounds``
     (region CRS), averaged from the source pixels; nodata (NaN) where both are 0."""
+    v = index_raster(sources, dest, bounds, res, nir_band, red_band)
+    return {"ndvi_median": v}
+
+
+def ndwi_raster(
+    sources: list[str],
+    dest: Path,
+    bounds: tuple[float, float, float, float],
+    res: float,
+    green_band: int,
+    nir_band: int,
+) -> dict[str, float]:
+    """McFeeters NDWI ``(green - NIR) / (green + NIR)``: above about 0.1 over open
+    water, below 0 over soil, sand and vegetation (ADR 0066)."""
+    v = index_raster(sources, dest, bounds, res, green_band, nir_band)
+    return {"ndwi_median": v}
+
+
+def index_raster(
+    sources: list[str],
+    dest: Path,
+    bounds: tuple[float, float, float, float],
+    res: float,
+    a_band: int,
+    b_band: int,
+) -> float:
+    """The normalised difference ``(a - b) / (a + b)`` of two imagery bands on a ``res``
+    grid over ``bounds`` (region CRS), averaged from the source pixels; nodata (NaN)
+    where both are 0. Returns the median of the valid pixels (0 if none)."""
     from osgeo import gdal
 
     from three_dgeo_tiles import crs
 
     gdal.UseExceptions()
     vrt = str(dest.with_suffix(".src.vrt"))
-    gdal.BuildVRT(vrt, sources, options=gdal.BuildVRTOptions(bandList=[red_band, nir_band]))
+    gdal.BuildVRT(vrt, sources, options=gdal.BuildVRTOptions(bandList=[b_band, a_band]))
     warped = str(dest.with_suffix(".rn.tif"))
     gdal.Warp(
         warped,
@@ -81,17 +110,17 @@ def ndvi_raster(
         ),
     )
     with rasterio.open(warped) as src:
-        red, nir = src.read(1), src.read(2)
+        b, a = src.read(1), src.read(2)
         profile = src.profile.copy()
-    total = nir + red
+    total = a + b
     with np.errstate(invalid="ignore", divide="ignore"):
-        ndvi = np.where(total > 0, (nir - red) / total, np.nan).astype(np.float32)
+        idx = np.where(total > 0, (a - b) / total, np.nan).astype(np.float32)
     profile.update(count=1, dtype="float32", nodata=np.nan, compress="deflate", predictor=3)
     for k in ("blockxsize", "blockysize", "tiled"):
         profile.pop(k, None)
     with rasterio.open(dest, "w", **profile) as dst:
-        dst.write(ndvi, 1)
+        dst.write(idx, 1)
     Path(vrt).unlink(missing_ok=True)
     Path(warped).unlink(missing_ok=True)
-    valid = np.isfinite(ndvi)
-    return {"ndvi_median": round(float(np.median(ndvi[valid])), 4) if valid.any() else 0.0}
+    valid = np.isfinite(idx)
+    return round(float(np.median(idx[valid])), 4) if valid.any() else 0.0

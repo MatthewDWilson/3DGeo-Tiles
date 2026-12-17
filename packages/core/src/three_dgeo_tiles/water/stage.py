@@ -71,6 +71,13 @@ from three_dgeo_tiles.tiles.tileset import (
     write_json,
 )
 from three_dgeo_tiles.transport.stage import drape, terrain_meshes
+from three_dgeo_tiles.water.dryness import (
+    DRY,
+    PointCounts,
+    bed_colours,
+    decide,
+    imagery_evidence,
+)
 
 log = get_logger(__name__)
 FloatArray = npt.NDArray[np.float64]
@@ -156,6 +163,57 @@ def class9_points(job: dict[str, Any]) -> dict[str, Any]:
     out.parent.mkdir(parents=True, exist_ok=True)
     np.save(out, xyz)
     return {"points": len(xyz)}
+
+
+def point_counts(job: dict[str, Any]) -> dict[str, Any]:
+    """First returns per ``cell_m`` cell of one LAZ tile on the grid ``origin`` /
+    ``shape`` (worker): all of them and those in class 9, streamed in chunks, saved as
+    .npz (ADR 0066). First returns count pulses, so a ring of trees or walls (several
+    returns per pulse) does not inflate the reference density."""
+    x0, y0 = job["origin"]  # top-left corner
+    rows, cols = job["shape"]
+    cell = float(job["cell_m"])
+    total = np.zeros((rows, cols), np.int32)
+    c9 = np.zeros((rows, cols), np.int32)
+    x1, y1 = x0 + cols * cell, y0 - rows * cell
+    pipe = pdal.Pipeline(
+        json.dumps(
+            [
+                {"type": "readers.las", "filename": job["laz"]},
+                {"type": "filters.range", "limits": "ReturnNumber[1:1]"},
+                {"type": "filters.crop", "bounds": f"([{x0},{x1}],[{y1},{y0}])"},
+            ]
+        )
+    )
+    for a in pipe.iterator(chunk_size=2_000_000):
+        if not len(a):
+            continue
+        c = np.floor((a["X"] - x0) / cell).astype(np.int64)
+        r = np.floor((y0 - a["Y"]) / cell).astype(np.int64)
+        ok = (r >= 0) & (r < rows) & (c >= 0) & (c < cols)
+        flat = r[ok] * cols + c[ok]
+        total += np.bincount(flat, minlength=rows * cols).reshape(rows, cols).astype(np.int32)
+        w = flat[np.asarray(a["Classification"])[ok] == 9]
+        c9 += np.bincount(w, minlength=rows * cols).reshape(rows, cols).astype(np.int32)
+    out = Path(job["out"])
+    out.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(out, total=total, c9=c9)
+    return {"points": int(total.sum()), "class9": int(c9.sum())}
+
+
+def _blurred_ortho(path: Path, sigma_m: float) -> tuple[npt.NDArray[np.uint8], Any]:
+    """The prepared ortho, Gaussian-blurred by ``sigma_m`` (bed colour, not detail)."""
+    from rasterio.enums import Resampling
+    from scipy import ndimage
+
+    with rasterio.open(path) as src:  # at 1 m: the bed colour needs no more
+        f = max(1.0, 1.0 / abs(src.transform.a))
+        shape = (3, max(1, round(src.height / f)), max(1, round(src.width / f)))
+        img = src.read([1, 2, 3], out_shape=shape, resampling=Resampling.average)
+        tf = src.transform * src.transform.scale(src.width / shape[2], src.height / shape[1])
+    sigma = sigma_m / abs(tf.a)
+    out = np.stack([ndimage.gaussian_filter(b.astype(np.float32), sigma) for b in img])
+    return np.clip(np.rint(out), 0, 255).astype(np.uint8), tf
 
 
 def water_level(
@@ -276,7 +334,7 @@ class WaterStage:
     # 2: never under the terrain; 3: level normals (ADR 0017); 4: style; 5: channels;
     # 6: shore-to-deep colour gradient and a ripple texture (review on #13);
     # 7: far colour and river-mouth sediment (#52)
-    algorithm_version = "8"  # 8: licence_refs list every source (provenance, #62)
+    algorithm_version = "9"  # 9: dry beds (ADR 0066); 8: licence_refs list every source (#62)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "water"
@@ -326,6 +384,8 @@ class WaterStage:
         parts = [np.load(j["out"]) for j in jobs.values()]
         c9 = np.concatenate(parts) if parts else np.zeros((0, 3))
         c9 = c9[shapely.contains_xy(aoi, c9[:, 0], c9[:, 1])] if len(c9) else c9
+
+        states = self._states(ctx, prep, recs, surfaces, ws) if cfg.get("dry") else {}
 
         anchor = anchor_for(ctx)
         transformer = vertical_transformer()
@@ -387,6 +447,20 @@ class WaterStage:
                 uv = uv - np.floor(uv.min(axis=0)) if len(uv) else uv
             return vrgba, uv
 
+        bed_cfg = cfg.get("dry_bed") or {}
+        bed_material = MaterialSpec(
+            "dry_bed", roughness=float(bed_cfg.get("roughness", 1.0)), double_sided=False
+        )
+        bed_rgb = hex_rgba(bed_cfg.get("colour", "#c9b38a"))[:3]
+        bed_weight = float(bed_cfg.get("ortho_weight", 0.8))
+        ortho, ortho_tf = (
+            _blurred_ortho(
+                prep.dir / prep.outputs["ortho"]["file"], float(bed_cfg.get("blur_m", 2.0))
+            )
+            if any(st["state"] == DRY for st in states.values()) and "ortho" in prep.outputs
+            else (None, None)
+        )
+
         off = float(cfg["surface_offset_m"])
         drape_cfg = {
             "drape_offset_m": off,
@@ -398,12 +472,20 @@ class WaterStage:
         coverage = []
         n_mouths = 0
         dem_path = prep.dir / prep.outputs["dem"]["file"]
-        dem_bilinear = DemSampler(dem_path, tuple(aoi.bounds)) if lines else None
+        any_dry = any(st["state"] == DRY for st in states.values())
+        dem_bilinear = DemSampler(dem_path, tuple(aoi.bounds)) if lines or any_dry else None
         with rasterio.open(dem_path) as dem:
             for fid, geom in surfaces:
                 rec = recs[fid]
                 channel = fid in is_channel
-                if channel:
+                state: dict[str, Any] = states.get(fid) or {}
+                dry = state.get("state") == DRY
+                if dry:
+                    level, source = float("nan"), "dry_bed"
+                    n9 = state["lidar"]["class9_points"] if state.get("lidar") else 0
+                    assert dem_bilinear is not None
+                    flat = dem_bilinear
+                elif channel:
                     assert dem_bilinear is not None
                     level, source, n9 = float("nan"), "dem_drape", 0
                     flat = dem_bilinear
@@ -411,7 +493,10 @@ class WaterStage:
                     level, source, n9 = water_level(geom, c9, dem, int(cfg["min_class9_points"]))
                     flat = _constant(level)
                 width = channel_width(rec.get("class"), widths) if channel else None
-                row = self._row(rec, level, source, cfg["style_profile"], width)
+                row = self._row(
+                    rec, level, source, cfg["style_profile"], width,
+                    state["confidence"] if dry else None,
+                )  # fmt: skip
                 pieces = split_by_cells(geom, grid, LEVEL)
                 mouths = (
                     outlets(recs, geom)
@@ -429,13 +514,25 @@ class WaterStage:
                         continue
                     total_v += len(xyz)
                     zs.append(xyz[:, 2])
+                    if dry:
+                        bed = bed_colours(xyz[:, :2], ortho, ortho_tf, bed_rgb, bed_weight)
+                        by_cell.setdefault(cell, []).append(
+                            FeatureMesh(
+                                row, xyz, tris, (*bed_rgb, 255),
+                                vertex_rgba=bed, material=bed_material,
+                            )
+                        )  # fmt: skip
+                        continue
                     if not channel:
                         draped_v += int((xyz[:, 2] > level + off + 1e-3).sum())
                     vrgba, uv = shade(geom, xyz, channel, mouths)
                     by_cell.setdefault(cell, []).append(
                         FeatureMesh(row, xyz, tris, rgba, vertex_rgba=vrgba, uv=uv)
                     )
-                if channel:
+                if dry:
+                    level = float("nan")
+                    draped_v = total_v
+                elif channel:
                     # A channel's "level" is the median of its draped surface.
                     level = float(np.median(np.concatenate(zs))) - off if zs else float("nan")
                     draped_v = total_v
@@ -445,7 +542,7 @@ class WaterStage:
                 t = t[np.isfinite(t)]
                 hidden = float((t > z).mean()) if len(t) else None
                 near = float((np.abs(t - z) < off).mean()) if len(t) else None
-                if not channel:  # draped channels sit at the offset by construction
+                if not channel and not dry:  # draped surfaces sit at the offset
                     coverage.append((fid, len(t), hidden, near))
                 rp = geom.representative_point()
                 companion.append(
@@ -453,13 +550,13 @@ class WaterStage:
                         **row,
                         "geometry": geom,
                         "tile_ids": sorted(grid.tile_id(c) for c in pieces),
-                        "surface_elev_at_point_m": None if channel else round(z, 3),
-                        "water_level_m": round(level, 3),
+                        "surface_elev_at_point_m": None if channel or dry else round(z, 3),
+                        "water_level_m": None if dry else round(level, 3),
                         "level_source": source,
                         "class9_points": n9,
-                        "confidence_level": CONFIDENCE[source],
+                        "confidence_level": state["confidence"] if dry else CONFIDENCE[source],
                         "terrain_above_share": None
-                        if hidden is None or channel  # a single level means nothing here
+                        if hidden is None or channel or dry  # no single level here
                         else round(hidden, 4),
                         "draped_vertex_share": round(draped_v / total_v, 4) if total_v else None,
                         "is_intermittent": rec.get("is_intermittent"),
@@ -471,11 +568,21 @@ class WaterStage:
                             rec.get("licence_refs"),
                             provenance.role_ids(ctx.lock, "dem"),
                             provenance.role_ids(ctx.lock, "lidar")
-                            if source == "lidar_class9_median"
+                            if source == "lidar_class9_median" or (dry and state.get("lidar"))
+                            else None,
+                            provenance.role_ids(ctx.lock, "imagery")
+                            if dry and (state.get("imagery") or ortho is not None)
                             else None,
                         ),
                         "reconstruction_params": json.dumps(
-                            {"surface_offset_m": off, "channel_width_m": width}
+                            {
+                                "surface_offset_m": off,
+                                "channel_width_m": width,
+                                "state": state,
+                                "rule": {k: cfg["dry"][k] for k in sorted(cfg["dry"])},
+                            }
+                            if dry
+                            else {"surface_offset_m": off, "channel_width_m": width}
                             if channel
                             else {
                                 "surface_offset_m": off,
@@ -486,6 +593,13 @@ class WaterStage:
                         "algorithm_version": self.algorithm_version,
                         "style_choices": json.dumps(
                             {
+                                "dry_bed": {
+                                    "colour": "#{:02x}{:02x}{:02x}".format(*bed_rgb),
+                                    "ortho_weight": bed_weight,
+                                }
+                            }
+                            if dry
+                            else {
                                 "colour": cfg["colour"],
                                 "alpha": cfg["alpha"],
                                 **(
@@ -504,7 +618,7 @@ class WaterStage:
                             sort_keys=True,
                         ),
                         "fallback_reason": ""
-                        if source in ("lidar_class9_median", "dem_drape")
+                        if source in ("lidar_class9_median", "dem_drape", "dry_bed")
                         else f"{n9} class-9 points (< {cfg['min_class9_points']})",
                         "subtype": rec.get("subtype"),
                         "area_m2": round(float(geom.area), 3),
@@ -540,6 +654,8 @@ class WaterStage:
 
         qa = self._qa(recs, surfaces, companion, coverage, c9, aoi, cfg, sizes)
         qa["sediment"] = {"enabled": sed is not None, "bodies_with_mouths": n_mouths}
+        # Every wet-or-dry decision with its evidence (ADR 0066), wet ones included.
+        qa["wet_or_dry"] = [{"feature_id": fid, **st} for fid, st in sorted(states.items())]
         write_json(ws.path / "water_qa.json", qa)
         layer_box = Box.union(c.box for c in contents.values())
         log.info("water done", **qa["summary"])
@@ -552,6 +668,71 @@ class WaterStage:
             **qa["summary"],
         }
 
+    def _states(
+        self,
+        ctx: BuildContext,
+        prep: StageResult,
+        recs: Mapping[str, Mapping[str, Any]],
+        surfaces: list[tuple[str, BaseGeometry]],
+        ws: Workspace,
+    ) -> dict[str, dict[str, Any]]:
+        """Wet or dry for every surface, from the NDWI raster and the LiDAR point counts
+        (ADR 0066); one resumable count step per LAZ tile."""
+        dc = ctx.config["water"]["dry"]
+        aoi = ctx.aoi.nztm
+        cell = float(dc["cell_m"])
+        ring = float(dc["ring_m"])
+        x0, y0, x1, y1 = aoi.buffer(ring + cell).bounds
+        x0, y1 = np.floor(x0 / cell) * cell, np.ceil(y1 / cell) * cell
+        shape = (int(np.ceil((y1 - y0) / cell)), int(np.ceil((x1 - x0) / cell)))
+        lidar = prep.outputs["lidar"]
+        jobs: dict[str, dict[str, Any]] = {
+            f"first_returns/{Path(n).stem}": {
+                "laz": str(prep.dir / lidar["dir"] / n),
+                "origin": [float(x0), float(y1)],
+                "shape": list(shape),
+                "cell_m": cell,
+                "out": str(ws.path / "_first_returns" / f"{Path(n).stem}.npz"),
+            }
+            for n in sorted(lidar["tiles"])
+        }
+        ws.parallel_steps(jobs, point_counts, ctx.workers)
+        total = np.zeros(shape, np.int32)
+        c9 = np.zeros(shape, np.int32)
+        for j in jobs.values():
+            with np.load(j["out"]) as z:
+                total += z["total"]
+                c9 += z["c9"]
+        from affine import Affine
+
+        counts = PointCounts(total, c9, Affine(cell, 0, float(x0), 0, -cell, float(y1)))
+        ndwi = (
+            rasterio.open(prep.dir / prep.outputs["ndwi"]["file"])
+            if "ndwi" in prep.outputs
+            else None
+        )
+        out: dict[str, dict[str, Any]] = {}
+        try:
+            for fid, geom in surfaces:
+                img = (
+                    imagery_evidence(geom, ndwi, dc["ndwi_threshold"], int(dc["min_pixels"]))
+                    if ndwi is not None
+                    else None
+                )
+                lid = counts.evidence(geom, ring, int(dc["min_points"]))
+                state, conf, basis = decide(img, lid, recs[fid].get("is_intermittent"), dc)
+                out[fid] = {
+                    "state": state,
+                    "confidence": conf,
+                    "basis": basis,
+                    "imagery": img,
+                    "lidar": lid,
+                }
+        finally:
+            if ndwi is not None:
+                ndwi.close()
+        return out
+
     @staticmethod
     def _row(
         rec: Mapping[str, Any],
@@ -559,6 +740,7 @@ class WaterStage:
         source: str,
         style_ref: str,
         width: float | None = None,
+        confidence: float | None = None,
     ) -> dict[str, Any]:
         def s(v: Any) -> str | None:
             return None if v is None or (isinstance(v, float) and np.isnan(v)) else str(v)
@@ -571,10 +753,13 @@ class WaterStage:
             "source_provider": s(rec.get("source_provider")),
             "source_record_id": s(rec.get("source_record_id")),
             "height_m": None,
-            "height_confidence": CONFIDENCE[source],
+            "height_confidence": CONFIDENCE[source] if confidence is None else confidence,
             "lod": "n/a",
             "reconstruction_method": (
-                f"channel {width:g} m wide from the water line, draped on the terrain + 0.05 m"
+                "dry bed (measured, ADR 0066): draped on the terrain + 0.05 m, "
+                "coloured from the ortho"
+                if source == "dry_bed"
+                else f"channel {width:g} m wide from the water line, draped on the terrain + 0.05 m"
                 if width is not None
                 else f"flat at {source.replace('_', ' ')} level + 0.05 m"
             ),
@@ -640,7 +825,13 @@ class WaterStage:
         )
         gap_lines = [x for x in lines if x["uncovered_m"] > 0]
         summary = {
-            "water_polygons": sum(c["level_source"] != "dem_drape" for c in companion),
+            "water_polygons": sum(
+                c["level_source"] not in ("dem_drape", "dry_bed") for c in companion
+            ),
+            "dry_beds": by_source.get("dry_bed", 0),
+            "dry_bed_area_m2": round(
+                sum(c["area_m2"] for c in companion if c["level_source"] == "dry_bed"), 1
+            ),
             "channels": by_source.get("dem_drape", 0),
             "channel_area_m2": round(
                 sum(c["area_m2"] for c in companion if c["level_source"] == "dem_drape"), 1
