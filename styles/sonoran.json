@@ -2,95 +2,104 @@
   "id": "sonoran",
   "version": "0.1.0",
   "scope": [
+    "US",
     "US-AZ"
   ],
   "provisional": true,
-  "description": "Provisional Sonoran Desert profile (ADR 0068). Measured from NAIP 2023 and 3DEP LiDAR over central Tucson (following ADR 0027): roof fallback, road surface and tree crown colours. Arid tree forms (palm, desert broadleaf, desert shrub, columnar succulent) with a shape rule for palms, and desert yards (block and low walls; hedges only where the photo and nDSM show them). Water and facades are the default's: the measured water colour was the dry washes'.",
+  "description": "Provisional Sonoran Desert profile (ADR 0068). Measured from NAIP 2023 and 3DEP LiDAR over central Tucson (following ADR 0027): roof fallback, road surface and tree crown colours. Arid tree forms (palm, desert broadleaf, desert shrub, columnar succulent) with a shape rule for palms, and desert yards (block and low walls; hedges only where the photo and nDSM show them). Facades are stucco, adobe and brick, set by hand (ADR 0070). Water is the default's: the measured water colour was the dry washes'.",
   "global_seed": 0,
   "building": {
     "facade_palette": {
       "residential": [
         {
-          "colour": "#e4e0d5",
-          "weight": 0.22
+          "colour": "#e8dcc4",
+          "weight": 0.16
         },
         {
-          "colour": "#d6d0c2",
-          "weight": 0.08
+          "colour": "#d9c4a0",
+          "weight": 0.14
         },
         {
-          "colour": "#3b3d40",
-          "weight": 0.18
+          "colour": "#c9a77c",
+          "weight": 0.12
         },
         {
-          "colour": "#2b2e31",
+          "colour": "#e9e3d6",
+          "weight": 0.1
+        },
+        {
+          "colour": "#b9805c",
+          "weight": 0.09
+        },
+        {
+          "colour": "#c98f6f",
           "weight": 0.07
         },
         {
-          "colour": "#696d70",
+          "colour": "#a86b4f",
+          "weight": 0.05
+        },
+        {
+          "colour": "#d8b99a",
           "weight": 0.07
         },
         {
-          "colour": "#c3b384",
+          "colour": "#bfae94",
           "weight": 0.06
         },
         {
-          "colour": "#7c8d70",
-          "weight": 0.05
-        },
-        {
-          "colour": "#8098a8",
-          "weight": 0.05
-        },
-        {
-          "colour": "#6a4031",
-          "weight": 0.08
-        },
-        {
-          "colour": "#5b493a",
-          "weight": 0.05
-        },
-        {
-          "colour": "#8f5e46",
+          "colour": "#9c8a72",
           "weight": 0.04
         },
         {
-          "colour": "#4d5a46",
-          "weight": 0.05
+          "colour": "#8e4a36",
+          "weight": 0.04
+        },
+        {
+          "colour": "#d98c6a",
+          "weight": 0.02
+        },
+        {
+          "colour": "#7fa3b5",
+          "weight": 0.02
+        },
+        {
+          "colour": "#e0c060",
+          "weight": 0.02
         }
       ],
       "commercial": [
         {
-          "colour": "#c1bdb5",
+          "colour": "#d8ccb4",
           "weight": 0.22
         },
         {
-          "colour": "#b8b5ae",
-          "weight": 0.2
-        },
-        {
-          "colour": "#a3a19a",
+          "colour": "#c4b294",
           "weight": 0.18
         },
         {
-          "colour": "#918e88",
-          "weight": 0.12
+          "colour": "#b9b2a6",
+          "weight": 0.16
         },
         {
-          "colour": "#b7aa93",
+          "colour": "#e3ddd1",
+          "weight": 0.14
+        },
+        {
+          "colour": "#a98f72",
           "weight": 0.1
         },
         {
-          "colour": "#885e4d",
+          "colour": "#8e5a44",
           "weight": 0.08
         },
         {
-          "colour": "#6e7277",
-          "weight": 0.06
+          "colour": "#9fa3a5",
+          "weight": 0.07
         },
         {
-          "colour": "#dad4c3",
-          "weight": 0.04
+          "colour": "#6f6a63",
+          "weight": 0.05
         }
       ],
       "industrial": [
@@ -119,23 +128,23 @@
       ],
       "other": [
         {
-          "colour": "#ded9ce",
+          "colour": "#ddd0b6",
           "weight": 0.3
         },
         {
-          "colour": "#3f4144",
+          "colour": "#c7ad86",
           "weight": 0.25
         },
         {
-          "colour": "#74797d",
+          "colour": "#e8e2d6",
           "weight": 0.2
         },
         {
-          "colour": "#a59d8d",
+          "colour": "#b07a5c",
           "weight": 0.15
         },
         {
-          "colour": "#6a4031",
+          "colour": "#9c8a72",
           "weight": 0.1
         }
       ]
@@ -218,8 +227,8 @@
         "gravel": 0.3
       },
       "pitched": {
-        "corrugated": 0.65,
-        "tile": 0.35
+        "tile": 0.6,
+        "corrugated": 0.4
       },
       "by_group": {
         "stadium": {
@@ -256,38 +265,30 @@
       "seed": 0,
       "bay_m": 3.0,
       "storey_m": 3.0,
-      "window": 0.57,
+      "window": 0.45,
       "contrast": 0.5,
       "variants": [
         {
-          "weight": 0.35
+          "weight": 0.4
         },
         {
-          "weight": 0.2,
-          "window": 0.82,
-          "window_h": 0.45,
+          "weight": 0.25,
+          "window": 0.35,
+          "window_h": 0.4,
           "bay_m": 3.6
         },
         {
           "weight": 0.2,
-          "window": 0.42,
-          "window_h": 0.55,
-          "bay_m": 2.6,
-          "storey_m": 2.8
+          "window": 0.55,
+          "window_h": 0.5,
+          "bay_m": 3.0
         },
         {
           "weight": 0.15,
-          "window": 0.63,
+          "window": 0.3,
           "window_h": 0.35,
-          "bay_m": 3.2,
+          "bay_m": 4.2,
           "contrast": 0.45
-        },
-        {
-          "weight": 0.1,
-          "window": 0.85,
-          "window_h": 0.55,
-          "bay_m": 4.0,
-          "contrast": 0.55
         }
       ],
       "by_group": {
@@ -1320,7 +1321,9 @@
     "not_observed": [
       "building.facade_palette: facades are not visible from above",
       "tree.archetype_weights: crown shape is not classified",
-      "road.width_by_class: widths stay the base profile's"
+      "road.width_by_class: widths stay the base profile's",
+      "building.facade_palette: stucco, adobe and brick colours set by hand (not measured). OSM tags 30 of 4,442 Tucson buildings with a facade material (14 brick, 14 plaster) and 12 with a colour, too few to fit (ADR 0070)",
+      "building.facade_texture and roof_texture.pitched: fewer, smaller windows and more concrete tile, set by hand (ADR 0070)"
     ],
     "confidence": "low",
     "limits": [
