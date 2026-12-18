@@ -602,6 +602,9 @@ class WaterStage:
                             provenance.role_ids(ctx.lock, "imagery")
                             if dry and (state.get("imagery") or ortho is not None)
                             else None,
+                            provenance.role_ids(ctx.lock, "satellite_series")
+                            if dry and "sentinel2" in str(state.get("basis", ""))
+                            else None,
                         ),
                         "reconstruction_params": json.dumps(
                             {
