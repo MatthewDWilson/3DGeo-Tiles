@@ -296,3 +296,27 @@ def test_canopy_patch_keeps_building_holes(textured: bool) -> None:
     left = on_hole & (centroids[:, 0] < 10)
     right = on_hole & (centroids[:, 0] > 10)
     assert (n[left, 0] > 0).all() and (n[right, 0] < 0).all()
+
+
+def test_shape_rules_pick_palms_by_measured_shape() -> None:
+    rules = [{"archetype": "palm", "min_height_m": 8.0, "max_crown_ratio": 0.15}]
+    assert arch.shape_rule(15.0, 1.5, rules) == "palm"  # ratio 0.1
+    assert arch.shape_rule(15.0, 3.0, rules) is None  # ratio 0.2: a broad crown
+    assert arch.shape_rule(6.0, 0.5, rules) is None  # too short
+    assert arch.shape_rule(15.0, 1.5, None) is None
+
+
+def test_columnar_succulent_is_narrow() -> None:
+    m = arch.place("columnar_succulent", "high", 0.0, 0.0, 0.0, 8.0, 2.5)
+    crown = m.xyz[m.part == arch.CROWN]
+    # column radius 0.035 x 8 m = 0.28 m; the arms stand 1.9 radii out, 0.8 wide
+    assert np.hypot(crown[:, 0], crown[:, 1]).max() == pytest.approx(0.28 * 2.7, rel=1e-6)
+    assert m.xyz[:, 2].max() == pytest.approx(8.0)
+
+
+def test_every_shipped_style_loads() -> None:
+    from three_dgeo_tiles.style import default_style_path, load_style
+
+    for p in sorted(default_style_path().parent.glob("*.json")):
+        if p.name != "schema.json":
+            load_style(p)

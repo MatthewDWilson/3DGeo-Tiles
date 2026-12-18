@@ -294,7 +294,7 @@
           "propertyNames": {"pattern": "^([0-9]+(\\.[0-9]+)?|inf)$"},
           "additionalProperties": {
             "type": "object",
-            "propertyNames": {"enum": ["round_broadleaf", "conifer", "columnar", "mangrove"]},
+            "propertyNames": {"enum": ["round_broadleaf", "conifer", "columnar", "mangrove", "palm", "desert_broadleaf", "desert_shrub", "columnar_succulent"]},
             "additionalProperties": {"type": "number", "minimum": 0}
           }
         },
@@ -302,8 +302,25 @@
         "crown_palette_by_archetype": {
           "description": "Crown palettes per archetype (issue #31: darker greens for conifers, lighter for round broadleaf); archetypes not listed use crown_palette. mangrove (#52) is for trees inside mapped mangrove polygons.",
           "type": "object",
-          "propertyNames": {"enum": ["round_broadleaf", "conifer", "columnar", "mangrove"]},
+          "propertyNames": {"enum": ["round_broadleaf", "conifer", "columnar", "mangrove", "palm", "desert_broadleaf", "desert_shrub", "columnar_succulent"]},
           "additionalProperties": {"$ref": "#/$defs/weightedColours"}
+        },
+        "shape_rules": {
+          "description": "Optional ordered rules (ADR 0068): the first rule whose bounds the tree's measured height and crown radius / height meet sets its archetype, overriding the height-band draw.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["archetype"],
+            "properties": {
+              "archetype": {"enum": ["round_broadleaf", "conifer", "columnar", "mangrove", "palm", "desert_broadleaf", "desert_shrub", "columnar_succulent"]},
+              "min_height_m": {"type": "number", "minimum": 0},
+              "max_height_m": {"type": "number", "exclusiveMinimum": 0},
+              "min_crown_ratio": {"type": "number", "minimum": 0},
+              "max_crown_ratio": {"type": "number", "exclusiveMinimum": 0},
+              "note": {"type": "string"}
+            }
+          }
         },
         "trunk_colour": {"$ref": "#/$defs/hex"},
         "canopy_colour": {"$ref": "#/$defs/hex"},

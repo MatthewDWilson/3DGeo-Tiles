@@ -72,6 +72,12 @@
 - **Sentinel-2 water evidence (ADR 0067; 0.6.0):** a 10 m water frequency from 59 clear 2023 scenes, as evidence where there is no NIR imagery. It confirms water but cannot rule it out (Christchurch: no water seen on the Avon or on 22 of 22 drains), so it makes a feature dry only with the intermittent tag.
   - **Against NAIP and LiDAR:** Tucson 84% agreement (S2 only), 89% (S2 + LiDAR); Catalina Foothills 92% and 93%. The errors are almost all dry channels left wet.
   - **Builds:** both QA pass, validator 0 errors and 0 warnings. One Tucson feature changes to dry (67 dry, 29 wet).
+- **Arid vegetation (ADR 0068; 0.7.0):** the LiDAR fallback drops wires, bridge decks and poles. Most Tucson "trees" over 20 m were wires and towers.
+  - **Archetypes:** palm, desert broadleaf, desert shrub and columnar succulent, with `tree.shape_rules` (palms from their measured shape).
+  - **Style:** a provisional `styles/sonoran.json`, measured from NAIP over Tucson; desert yards have walls, and hedges only from evidence.
+  - **Builds** (`--style styles/sonoran.json`): both QA pass, validator 0 errors and 0 warnings; viewer passes.
+    - Tucson: 21,049 trees (570 palms, 592 poles dropped).
+    - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
 - **Coordination:** from 19 December 2026 Matthew coordinates through his private agent hub; this agent is `3dgeo-tiles` there.
 - **ADR numbers:** M12 uses 0060–0064; Phase 2 uses 0053–0059, then 0065 onwards.
 

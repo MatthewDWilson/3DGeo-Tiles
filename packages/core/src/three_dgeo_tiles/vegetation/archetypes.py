@@ -23,7 +23,19 @@ FloatArray = npt.NDArray[np.float64]
 IndexArray = npt.NDArray[np.int64]
 
 TRUNK, CROWN = 0, 1
-KINDS = ("round_broadleaf", "conifer", "columnar", "mangrove")
+KINDS = (
+    "round_broadleaf",
+    "conifer",
+    "columnar",
+    "mangrove",
+    # Arid (Phase 2 D2, ADR 0068)
+    "palm",
+    "desert_broadleaf",
+    "desert_shrub",
+    "columnar_succulent",
+)
+#: Column radius of a columnar succulent relative to its height, with limits (m).
+SUCCULENT_REL, SUCCULENT_MIN_M, SUCCULENT_MAX_M = 0.035, 0.2, 0.4
 DETAILS = ("low", "high")
 #: Trees at least this tall get the high-detail archetype.
 HIGH_DETAIL_MIN_M = 8.0
@@ -216,6 +228,29 @@ def unit_archetype(kind: str, detail: str, textured: bool = False) -> Mesh:
         # that reaches nearly down to the water.
         trunk_top = 0.25
         crown = _ellipsoid(0.6, 0.4, 1.0, 4 if hi else 3, sides)
+    elif kind == "palm":
+        # A tall bare trunk under a drooping fan of fronds (Washingtonia, Phoenix).
+        trunk_top = 0.84
+        crown = [(0.0, 0.8), (1.0, 0.86), (0.75, 0.93), (0.3, 0.99), (0.0, 1.0)]
+    elif kind == "desert_broadleaf":
+        # Mesquite, palo verde: a short trunk under a wide, flat, open crown.
+        trunk_top = 0.4
+        crown = _ellipsoid(0.68, 0.32, 1.0, 4 if hi else 3, sides)
+    elif kind == "desert_shrub":
+        # Creosote, bursage, jojoba: a mound from the ground, no visible trunk.
+        trunk_top = 0.05
+        crown = _ellipsoid(0.5, 0.5, 1.0, 3 if hi else 2, sides)
+    elif kind == "columnar_succulent":
+        # Saguaro: one green column with two arms; all of it is "crown" (the style's
+        # palette colours it), with a token trunk at the base.
+        col = [(0.0, 0.02), (1.0, 0.03), (1.0, 0.94), (0.6, 0.99), (0.0, 1.0)]
+        arm = [(0.0, 0.45), (0.8, 0.47), (0.8, 0.8), (0.45, 0.84), (0.0, 0.85)]
+        s2 = 8 if hi else 6
+        parts = [_lathe([(1.0, 0.0), (1.0, 0.02)], 4, TRUNK), _lathe(col, s2, CROWN)]
+        for dx, top in ((1.9, 0.0), (-1.9, -0.08)):
+            a = _lathe([(r, z + top if z > 0.5 else z) for r, z in arm], s2, CROWN)
+            parts.append(Mesh(a.xyz + np.array([dx, 0.0, 0.0]), a.tris, a.part, a.ang))
+        return _concat(parts)
     else:
         raise ValueError(f"unknown archetype {kind!r}")
     trunk = _lathe([(1.0, 0.0), (1.0, trunk_top)], 5 if hi else 4, TRUNK)
@@ -241,6 +276,10 @@ def place(
         crown_r = crown_r * 0.6
     elif kind == "mangrove":
         crown_r = crown_r * 1.15  # crowns of neighbouring mangroves merge
+    elif kind == "columnar_succulent":
+        # The measured crown is the CHM's blur of a narrow column: use a column radius
+        # from the height instead (saguaros are about 0.3-0.4 m across, ADR 0068).
+        crown_r = float(np.clip(SUCCULENT_REL * h, SUCCULENT_MIN_M, SUCCULENT_MAX_M))
     scale_h = np.where(m.part == TRUNK, trunk_r, crown_r)
     xyz = np.column_stack(
         [x + m.xyz[:, 0] * scale_h, y + m.xyz[:, 1] * scale_h, base_z + m.xyz[:, 2] * h]
@@ -339,6 +378,21 @@ def _patch_wall(ring_geom: Any, ccw: bool, base_z: float, levels: Any, textured:
     j = i + 1
     t = np.vstack([np.column_stack([i, j, j + k]), np.column_stack([i, j + k, i + k])])
     return Mesh(v, t.astype(np.int64), np.full(len(v), CROWN, dtype=np.int8), uv=uv)
+
+
+def shape_rule(height: float, crown_r: float, rules: list[dict[str, Any]] | None) -> str | None:
+    """The archetype of the first ``shape_rules`` entry the tree's measured shape meets
+    (ADR 0068), or None. A rule may bound ``height`` (``min_height_m``,
+    ``max_height_m``) and the crown radius over the height (``min_crown_ratio``,
+    ``max_crown_ratio``): a palm is tall with a small crown."""
+    ratio = crown_r / max(height, 1e-6)
+    for r in rules or []:
+        if height < r.get("min_height_m", 0.0) or height >= r.get("max_height_m", np.inf):
+            continue
+        if ratio < r.get("min_crown_ratio", 0.0) or ratio >= r.get("max_crown_ratio", np.inf):
+            continue
+        return str(r["archetype"])
+    return None
 
 
 def choose(rng: Any, height: float, weights: dict[str, dict[str, float]]) -> str:

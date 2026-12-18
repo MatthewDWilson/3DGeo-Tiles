@@ -4,9 +4,13 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.7.0] — 2026-12-18
+
+- Arid vegetation (Phase 2 step 4, plan D2; asked for on #29; ADR 0068). The LiDAR class-1 fallback now drops wires and bridge decks (suspended points) and poles and masts (hollow crowns). In Tucson most "trees" taller than 20 m were wires and towers. Four arid archetypes (palm, desert broadleaf, desert shrub, columnar succulent), and `tree.shape_rules` in the style schema to choose an archetype from the measured shape. A provisional `styles/sonoran.json`: roof, road and crown colours measured from NAIP over Tucson; arid tree bands and a palm rule; desert yards with block and low walls (hedges only from evidence). Use it with `--style styles/sonoran.json`. Products change: the vegetation stage is algorithm version 11 at every site; only class-1 fallback sites (the US AOIs) change content.
+
 ## [0.6.0] — 2026-12-18
 
-- - Sentinel-2 water evidence (asked for on #29 and #33; ADR 0067): a `stac_series` adapter and a `satellite_series` role lock one clear 2023 Sentinel-2 L2A scene per date from Earth Search (no keys), and the water stage computes a 10 m water frequency. Where there is no NIR imagery, it can keep a feature wet, or (with the intermittent tag) make it dry; no water seen is never dry on its own. Each decision also records what Sentinel-2 alone and with the LiDAR would decide; `water_qa.json` gains a `sentinel2_check` table. Against NAIP and LiDAR: 84–89% agreement at Tucson and 92–93% in the Catalina Foothills, the errors almost all dry channels left wet. The US profiles opt in. The water layer now credits the imagery and the satellite series. Products change: the water stage is algorithm version 10 at every site; only one Tucson feature changes state.
+- Sentinel-2 water evidence (asked for on #29 and #33; ADR 0067): a `stac_series` adapter and a `satellite_series` role lock one clear 2023 Sentinel-2 L2A scene per date from Earth Search (no keys), and the water stage computes a 10 m water frequency. Where there is no NIR imagery, it can keep a feature wet, or (with the intermittent tag) make it dry; no water seen is never dry on its own. Each decision also records what Sentinel-2 alone and with the LiDAR would decide; `water_qa.json` gains a `sentinel2_check` table. Against NAIP and LiDAR: 84–89% agreement at Tucson and 92–93% in the Catalina Foothills, the errors almost all dry channels left wet. The US profiles opt in. The water layer now credits the imagery and the satellite series. Products change: the water stage is algorithm version 10 at every site; only one Tucson feature changes state.
 
 ## [0.5.0] — 2026-12-17
 
