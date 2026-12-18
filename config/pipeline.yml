@@ -118,6 +118,12 @@ water:              # plan §6.7; colour, alpha and roughness come from the styl
     density_dry_ratio: 0.8
     class9_wet_share: 0.2
     class9_dry_share: 0.02
+    # Sentinel-2 (ADR 0067), used only where there is no imagery evidence
+    s2_res_m: 10.0
+    s2_ndwi_threshold: 0.0  # per clear scene: NDWI above this is a water pixel
+    s2_min_clear: 5         # pixels with fewer clear scenes are ignored
+    s2_wet_freq: 0.15       # wet at or above this water frequency (any touched pixel)
+    s2_dry_freq: 0.05       # dry at or below, only with the intermittent tag
   # The bed's look until the arid style profile (step 4, D) takes it over: the colour
   # off the ortho, and how far the vertex colours move towards the blurred ortho.
   dry_bed: {colour: "#c9b38a", ortho_weight: 0.8, blur_m: 2.0, roughness: 1.0}

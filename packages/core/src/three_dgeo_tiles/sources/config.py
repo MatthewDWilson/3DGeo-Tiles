@@ -25,6 +25,7 @@ AdapterName = Literal[
     "http_bulk_tiles",
     "stac_static",
     "stac_api",
+    "stac_series",
     "udata",
     "tiles3d",
     "overture",
@@ -56,6 +57,8 @@ Role = Literal[
     "lcz_grid",
     #: Forest type (CGLS-LC100 Collection 3; ADR 0058).
     "forest_type_grid",
+    #: A time series of satellite scenes (Sentinel-2 L2A; ADR 0067): water evidence.
+    "satellite_series",
 ]
 
 

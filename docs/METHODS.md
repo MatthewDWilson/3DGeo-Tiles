@@ -1477,6 +1477,17 @@ Each water surface, polygon or channel, is first judged wet or dry from measured
   - `level_source = dry_bed`, no water level, and the evidence in `reconstruction_params`.
 - **QA:** every decision is listed in `water_qa.json` under `wet_or_dry`.
 
+#### Sentinel-2 water evidence (ADR 0067)
+
+Where the profile locks a `satellite_series` source (`copernicus.sentinel2_l2a_2023`; at present only the two US profiles), the water stage adds a third kind of evidence (`water/satellite.py`).
+- **Scenes:** one Sentinel-2 L2A scene per 2023 date with at most 30% cloud, whose granule contains the AOI. They come from Earth Search with no keys, and are read as AOI windows (one resumable step per scene).
+- **Water frequency:** on a 10 m grid in the region CRS. A pixel is clear where the scene classification is 2, 4, 5, 6, 7 or 11, and water where it is clear and NDWI (B03, B08) > 0. The frequency is water scenes / clear scenes. A feature's evidence is the highest frequency among the pixels it touches that have at least 5 clear scenes.
+- **Rule:** only where there is no imagery evidence.
+  - Wet if the frequency is ≥ 0.15, unless the LiDAR says dry.
+  - Dry only if the frequency is ≤ 0.05 **and** the feature is tagged intermittent (and the returns are not sparse).
+  - "No water seen" alone is never dry: at Christchurch, Sentinel-2 saw no water on the Avon River or on 22 of 22 drains.
+- **Comparison:** each decision also records `s2_only` and `s2_lidar`, what Sentinel-2 alone and with the LiDAR would decide. `water_qa.json` gains a `sentinel2_check` table of agreement with the build's decisions. Tucson: 84% (S2 only) and 89% (S2 + LiDAR). Catalina Foothills: 92% and 93%.
+
 #### Mesh and heights (ADR 0017)
 
 Water uses the transport `drape` function with its own settings:
@@ -1578,6 +1589,7 @@ The Canterbury style sets darker grey-green colours (`#41494c`, shore `#5e6d69`,
 - `three_dgeo_tiles/water/stage.py:class9_points`: PDAL worker that extracts class-9 points of one LAZ tile.
 - `three_dgeo_tiles/water/stage.py:water_level`: class-9 median level, else the DEM 5th percentile.
 - `three_dgeo_tiles/water/stage.py:point_counts`, `WaterStage._states`: first-return counts per tile, and the wet-or-dry decision per surface (ADR 0066).
+- `three_dgeo_tiles/water/satellite.py`, `WaterStage._water_frequency`, `sentinel2_check`; `three_dgeo_tiles/sources/stac_series.py`: Sentinel-2 water frequency and the comparison (ADR 0067).
 - `three_dgeo_tiles/water/dryness.py:decide`, `imagery_evidence`, `PointCounts`, `bed_colours`: the rule, its evidence and the dry-bed colours.
 - `three_dgeo_tiles/prepare/dsm.py:ndwi_raster`, `index_raster`: the NDWI raster from the imagery's green and NIR bands.
 - `three_dgeo_tiles/water/stage.py:shore_distance`, `graded_colours`: vertex distance to the banks; shore, deep and far colour ramp.

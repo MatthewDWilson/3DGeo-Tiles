@@ -25,6 +25,7 @@ from three_dgeo_tiles.sources.local_file import LocalFile
 from three_dgeo_tiles.sources.lock import LockEntry, SourceLock
 from three_dgeo_tiles.sources.overture import Overture
 from three_dgeo_tiles.sources.stac_api import StacApi
+from three_dgeo_tiles.sources.stac_series import StacSeries
 from three_dgeo_tiles.sources.stac_static import StacStatic
 from three_dgeo_tiles.sources.tiles3d import Tiles3d
 from three_dgeo_tiles.sources.tnm import Tnm
@@ -37,6 +38,7 @@ ADAPTERS: dict[str, Adapter] = {
     "http_bulk_tiles": HttpBulkTiles(),
     "stac_static": StacStatic(),
     "stac_api": StacApi(),
+    "stac_series": StacSeries(),
     "udata": Udata(),
     "tiles3d": Tiles3d(),
     "overture": Overture(),

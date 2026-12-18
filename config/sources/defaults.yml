@@ -712,6 +712,27 @@ sources:
       grid_deg: 3
       url_template: https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_{tile}_Map.tif
 
+  # Sentinel-2 L2A scenes of one year, via Earth Search (Element 84) on AWS: public COGs,
+  # no keys, no signing (ADR 0067). Copernicus Sentinel data are free and open under the
+  # Sentinel data legal notice, with attribution. Water evidence for the wet-or-dry
+  # decision where there is no near-infrared aerial imagery. Record-only: prepare reads
+  # AOI windows of the green, near-infrared and scene-classification bands.
+  - id: copernicus.sentinel2_l2a_2023
+    adapter: stac_series
+    role: satellite_series
+    title: "Copernicus Sentinel-2 L2A (2023), via Earth Search on AWS"
+    crs: EPSG:4326
+    licence: "Copernicus Sentinel data legal notice (free, full and open; attribution required)"
+    attribution: "Contains modified Copernicus Sentinel data (2023); via Earth Search (Element 84) and the AWS Registry of Open Data"
+    required: false
+    params:
+      api_url: https://earth-search.aws.element84.com/v1
+      collection: sentinel-2-l2a
+      datetime: 2023-01-01T00:00:00Z/2023-12-31T23:59:59Z
+      max_cloud: 30
+      min_scenes: 10
+      assets: [green, nir, scl]
+
   # Global map of Local Climate Zones v3.0.0 (Demuzere et al.; ADR 0058; approved in #16, P2-6).
   # CC BY 4.0 (Zenodo record 8419340, checked 2026-12-17). A single 1.4 GB global GeoTIFF,
   # tiled 256x256: only the AOI window is read (HTTP ranges). An independent check on the

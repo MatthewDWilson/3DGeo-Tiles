@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-12-18
+
+- - Sentinel-2 water evidence (asked for on #29 and #33; ADR 0067): a `stac_series` adapter and a `satellite_series` role lock one clear 2023 Sentinel-2 L2A scene per date from Earth Search (no keys), and the water stage computes a 10 m water frequency. Where there is no NIR imagery, it can keep a feature wet, or (with the intermittent tag) make it dry; no water seen is never dry on its own. Each decision also records what Sentinel-2 alone and with the LiDAR would decide; `water_qa.json` gains a `sentinel2_check` table. Against NAIP and LiDAR: 84–89% agreement at Tucson and 92–93% in the Catalina Foothills, the errors almost all dry channels left wet. The US profiles opt in. The water layer now credits the imagery and the satellite series. Products change: the water stage is algorithm version 10 at every site; only one Tucson feature changes state.
+
 ## [0.5.0] — 2026-12-17
 
 - Dry channels (Phase 2 step 4, asked for on #29; ADR 0066): every water feature is judged wet or dry from the imagery (NDWI, when the profile names the green and NIR bands) and the LiDAR (first-return density against the surroundings, class-9 share). A dry feature is drawn as an opaque bed draped on the terrain and coloured from the ortho, with `level_source = dry_bed` (a new value; Decisions batch 2, P2-15). Prepare writes `ndwi.tif` for the US profiles. Products change: the water stage is now algorithm version 9 at every site; the wet features keep their geometry and fields.

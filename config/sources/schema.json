@@ -107,6 +107,7 @@
             "http_bulk_tiles",
             "stac_static",
             "stac_api",
+            "stac_series",
             "udata",
             "tiles3d",
             "overture",
@@ -183,7 +184,8 @@
             "parcels",
             "land_cover_grid",
             "lcz_grid",
-            "forest_type_grid"
+            "forest_type_grid",
+            "satellite_series"
           ],
           "title": "Role",
           "type": "string"

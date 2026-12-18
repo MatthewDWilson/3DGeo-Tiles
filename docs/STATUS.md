@@ -69,6 +69,10 @@
   - **Tucson:** 66 dry and 30 wet (pools); 19.1 ha of dry bed.
   - **Catalina Foothills:** 79 dry and 28 wet; 4.9 ha of dry bed.
   - **Other sites:** they keep their wet water unless their LiDAR is dry and the source tags the feature intermittent.
+- **Sentinel-2 water evidence (ADR 0067; 0.6.0):** a 10 m water frequency from 59 clear 2023 scenes, as evidence where there is no NIR imagery. It confirms water but cannot rule it out (Christchurch: no water seen on the Avon or on 22 of 22 drains), so it makes a feature dry only with the intermittent tag.
+  - **Against NAIP and LiDAR:** Tucson 84% agreement (S2 only), 89% (S2 + LiDAR); Catalina Foothills 92% and 93%. The errors are almost all dry channels left wet.
+  - **Builds:** both QA pass, validator 0 errors and 0 warnings. One Tucson feature changes to dry (67 dry, 29 wet).
+- **Coordination:** from 19 December 2026 Matthew coordinates through his private agent hub; this agent is `3dgeo-tiles` there.
 - **ADR numbers:** M12 uses 0060–0064; Phase 2 uses 0053–0059, then 0065 onwards.
 
 ## Blocked
