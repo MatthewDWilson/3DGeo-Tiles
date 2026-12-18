@@ -97,13 +97,45 @@ def _by_point(units: gpd.GeoSeries, gdf: gpd.GeoDataFrame) -> pd.Series:
     return j[~j.index.duplicated()]["unit_id"]
 
 
+#: Footprint height from the nDSM: this percentile of (DSM - DEM) inside it. Against the
+#: built LoD2.2 heights, p95 is off by a median 0.16 m (MAE 0.42 m Tucson, 0.26 m
+#: Christchurch); p50 reads 1 m low (ADR 0071).
+FOOTPRINT_HEIGHT_PCT = 95.0
+
+
+def footprint_heights(footprints: gpd.GeoSeries, dem: Any, dsm: Any) -> pd.Series:
+    """Height of each footprint from the prepared 1 m DEM and DSM (ADR 0071): the
+    ``FOOTPRINT_HEIGHT_PCT`` percentile of the nDSM over its cells; NaN where fewer than
+    three cells have both rasters."""
+    from rasterio.features import rasterize
+    from rasterio.windows import from_bounds
+
+    out = pd.Series(np.nan, index=footprints.index, dtype=float)
+    for fid, g in footprints.items():
+        if g is None or g.is_empty:
+            continue
+        win = from_bounds(*g.bounds, transform=dem.transform).round_offsets().round_lengths()
+        if win.width < 1 or win.height < 1:
+            continue
+        z = dem.read(1, window=win, masked=True, boundless=True).astype(np.float64)
+        s = dsm.read(1, window=win, masked=True, boundless=True, out_shape=z.shape)
+        inside = rasterize([(g, 1)], out_shape=z.shape, transform=dem.window_transform(win))
+        v = (s.astype(np.float64) - z).filled(np.nan)[inside.astype(bool)]
+        v = v[np.isfinite(v)]
+        if v.size >= 3:
+            out[fid] = float(np.percentile(v, FOOTPRINT_HEIGHT_PCT))
+    return out
+
+
 def building_metrics(units: gpd.GeoSeries, b: gpd.GeoDataFrame) -> pd.DataFrame:
-    """Coverage, count, heights, footprint size, volume density, adjacency, LoD2.2 share."""
+    """Coverage, count, heights, footprint size, volume density and adjacency, from
+    footprints with a ``height_m`` (ADR 0071: the features' footprints, before buildings
+    are reconstructed)."""
     out = pd.DataFrame(index=units.index)
     out["bldg_coverage"] = _share(units, b.geometry)
     if len(b) == 0:
         for k in ("bldg_count", "bldg_density_per_ha", "bldg_volume_m3_per_m2",
-                  "bldg_adjacent_share", "bldg_lod22_share"):  # fmt: skip
+                  "bldg_adjacent_share"):  # fmt: skip
             out[k] = 0.0
         for k in ("bldg_height_median_m", "bldg_height_p90_m", "bldg_footprint_median_m2"):
             out[k] = np.nan
@@ -117,7 +149,6 @@ def building_metrics(units: gpd.GeoSeries, b: gpd.GeoDataFrame) -> pd.DataFrame:
     touching = np.zeros(len(b), dtype=bool)
     touching[pairs[0][pairs[0] != pairs[1]]] = True
     b["adjacent"] = touching
-    b["lod22"] = b["lod"].astype(str).eq("LoD2.2")
     g = b.dropna(subset=["unit_id"]).groupby("unit_id")
     area = pd.Series(shapely.area(units.values), index=units.index)
     out["bldg_count"] = g.size().reindex(units.index).fillna(0).astype(int)
@@ -128,24 +159,6 @@ def building_metrics(units: gpd.GeoSeries, b: gpd.GeoDataFrame) -> pd.DataFrame:
                                               include_groups=False).reindex(units.index)  # fmt: skip  # noqa: E501
     out["bldg_volume_m3_per_m2"] = g["volume"].sum().reindex(units.index).fillna(0.0) / area
     out["bldg_adjacent_share"] = g["adjacent"].mean().reindex(units.index).fillna(0.0)
-    out["bldg_lod22_share"] = g["lod22"].mean().reindex(units.index).fillna(0.0)
-    return out
-
-
-def tree_metrics(units: gpd.GeoSeries, veg: gpd.GeoDataFrame) -> pd.DataFrame:
-    """Tree count per hectare and median tree height (vegetation companion)."""
-    out = pd.DataFrame(index=units.index)
-    trees = veg[veg["feature_type"] == "tree"] if len(veg) else veg
-    area = pd.Series(shapely.area(units.values), index=units.index)
-    if len(trees) == 0:
-        out["tree_density_per_ha"] = 0.0
-        out["tree_height_median_m"] = np.nan
-        return out
-    t = trees.copy()
-    t["unit_id"] = _by_point(units, t)
-    g = t.dropna(subset=["unit_id"]).groupby("unit_id")
-    out["tree_density_per_ha"] = g.size().reindex(units.index).fillna(0) / (area / 10_000.0)
-    out["tree_height_median_m"] = g["height_m"].median().reindex(units.index)
     return out
 
 
@@ -319,7 +332,6 @@ def all_metrics(
     b = layers["buildings"]
     parts = [
         building_metrics(units, b),
-        tree_metrics(units, layers.get("vegetation", gpd.GeoDataFrame(geometry=[]))),
         land_metrics(units, layers.get("land", gpd.GeoDataFrame({"class": []}, geometry=[]))),
     ]
     roads = layers.get("roads")

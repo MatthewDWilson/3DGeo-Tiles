@@ -38,3 +38,8 @@ Builds with `--style styles/sonoran.json` (19 December 2026). Both pass QA, with
 ## Consequences
 - **A first guess, for review:** the palette should be judged at the US checkpoint. Street-level imagery would be the way to measure it, but none of the sources in plan §3 provides it.
 - **A per-context palette** (for example adobe in Barrio Viejo, stucco in the foothills) would need a style that varies by context label. No style does that yet.
+
+## Review (#40, 18 December 2026)
+- **Facades:** "good enough for now" (MatthewDWilson). Barrio Viejo stays as it is.
+- **Style selection:** opt-in. "As a general rule style should be opt-in and user configurable." A build without `--style` uses the default profile, and no region selects a style on its own.
+  - **Later:** a location-based style catalogue will supply the default when no style is given. A country spanning several climate zones, such as the US, will need several styles. It is recorded in `docs/STATUS.md` as future work, not started.
