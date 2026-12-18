@@ -27,7 +27,15 @@ Rule (all thresholds in ``water.dry``):
    the feature intermittent: a narrow channel under trees can look dry to the LiDAR.
 5. Otherwise wet, as before this ADR.
 
-Sentinel-2 colour, for places with neither imagery bands nor LiDAR, is a later step.
+**Sentinel-2** (ADR 0067; only where there is no imagery evidence): the highest water
+frequency among the 10 m pixels the feature touches (:mod:`.satellite`). The spike showed
+that it can confirm water but not rule it out: at Christchurch it saw no water on 22 of
+22 drains, 86 of 88 streams and the Avon River. So:
+
+- wet if the frequency is >= ``s2_wet_freq``, unless the LiDAR says dry (a 10 m pixel
+  at the edge of a wash can hold part of a pool);
+- dry only if the frequency is <= ``s2_dry_freq`` **and** the source tags the feature
+  intermittent (the analogue of rule 4), and the returns are not sparse.
 """
 
 from __future__ import annotations
@@ -118,6 +126,7 @@ def decide(
     lidar: Mapping[str, Any] | None,
     intermittent: bool | None,
     cfg: Mapping[str, Any],
+    satellite: Mapping[str, Any] | None = None,
 ) -> tuple[str, float, str]:
     """``(state, confidence, basis)`` by the module rule; ``basis`` names the evidence."""
     img_wet = imagery is not None and imagery["ndwi_water_share"] >= cfg["ndwi_wet_share"]
@@ -137,10 +146,19 @@ def decide(
         # between buildings are occluded at some scan angles (Tucson, ADR 0066).
         conf = 0.9 if lid_dry else 0.6 if sparse else 0.7
         return DRY, conf, "imagery+lidar" if lid_dry else "imagery"
+    s2 = satellite if imagery is None else None
+    s2_wet = s2 is not None and s2["s2_water_freq_max"] >= cfg["s2_wet_freq"]
+    s2_dry = s2 is not None and s2["s2_water_freq_max"] <= cfg["s2_dry_freq"]
+    if s2_wet and not lid_dry:
+        return WET, 0.8 if sparse else 0.7, "sentinel2"
     if sparse:
         return WET, 0.6, "lidar"
     if imagery is None and lid_dry and intermittent:
+        if s2_dry:
+            return DRY, 0.7, "lidar+sentinel2+intermittent"
         return DRY, 0.6, "lidar+intermittent"
+    if s2_dry and intermittent:
+        return DRY, 0.5, "sentinel2+intermittent"
     return WET, 0.5, "default"
 
 

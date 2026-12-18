@@ -22,6 +22,7 @@
 from __future__ import annotations
 
 import json
+from collections import Counter
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
@@ -78,6 +79,7 @@ from three_dgeo_tiles.water.dryness import (
     decide,
     imagery_evidence,
 )
+from three_dgeo_tiles.water.satellite import WaterFrequency, scene_jobs, scene_water
 
 log = get_logger(__name__)
 FloatArray = npt.NDArray[np.float64]
@@ -328,15 +330,42 @@ def sediment_tint(
     return out
 
 
+def sentinel2_check(states: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
+    """How the Sentinel-2 decisions (alone, and with the LiDAR) compare with the build's
+    own decisions (ADR 0067): agreement and the confusion counts, overall and for
+    features the build decided from the imagery (the reference where there is NAIP)."""
+
+    def table(rows: list[Mapping[str, Any]], key: str) -> dict[str, Any]:
+        pairs = Counter(f"{r['state']}->{r[key]}" for r in rows)
+        agree = pairs.get("wet->wet", 0) + pairs.get("dry->dry", 0)
+        return {
+            "features": len(rows),
+            "agree": agree,
+            "agree_share": round(agree / len(rows), 4) if rows else None,
+            **{k: pairs.get(k, 0) for k in ("wet->wet", "wet->dry", "dry->dry", "dry->wet")},
+        }
+
+    rows = [st for st in states.values() if "s2_only" in st]
+    ref = [r for r in rows if r["imagery"] is not None]
+    return {
+        "s2_only": table(rows, "s2_only"),
+        "s2_lidar": table(rows, "s2_lidar"),
+        "s2_only_vs_imagery": table(ref, "s2_only"),
+        "s2_lidar_vs_imagery": table(ref, "s2_lidar"),
+    }
+
+
 class WaterStage:
     name = "water"
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
     # 2: never under the terrain; 3: level normals (ADR 0017); 4: style; 5: channels;
     # 6: shore-to-deep colour gradient and a ripple texture (review on #13);
     # 7: far colour and river-mouth sediment (#52)
-    algorithm_version = "9"  # 9: dry beds (ADR 0066); 8: licence_refs list every source (#62)
+    # 10: Sentinel-2 water evidence (ADR 0067); 9: dry beds (ADR 0066);
+    # 8: licence_refs list every source (#62)
+    algorithm_version = "10"
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
-    lock_roles: tuple[str, ...] = ()
+    lock_roles: tuple[str, ...] = ("satellite_series",)
     config_key = "water"
     consumes_style = True
 
@@ -656,6 +685,8 @@ class WaterStage:
         qa["sediment"] = {"enabled": sed is not None, "bodies_with_mouths": n_mouths}
         # Every wet-or-dry decision with its evidence (ADR 0066), wet ones included.
         qa["wet_or_dry"] = [{"feature_id": fid, **st} for fid, st in sorted(states.items())]
+        if any("s2_only" in st for st in states.values()):
+            qa["sentinel2_check"] = sentinel2_check(states)
         write_json(ws.path / "water_qa.json", qa)
         layer_box = Box.union(c.box for c in contents.values())
         log.info("water done", **qa["summary"])
@@ -676,8 +707,9 @@ class WaterStage:
         surfaces: list[tuple[str, BaseGeometry]],
         ws: Workspace,
     ) -> dict[str, dict[str, Any]]:
-        """Wet or dry for every surface, from the NDWI raster and the LiDAR point counts
-        (ADR 0066); one resumable count step per LAZ tile."""
+        """Wet or dry for every surface, from the NDWI raster, the LiDAR point counts
+        (ADR 0066) and the Sentinel-2 water frequency (ADR 0067); one resumable step per
+        LAZ tile and per scene."""
         dc = ctx.config["water"]["dry"]
         aoi = ctx.aoi.nztm
         cell = float(dc["cell_m"])
@@ -685,7 +717,7 @@ class WaterStage:
         x0, y0, x1, y1 = aoi.buffer(ring + cell).bounds
         x0, y1 = np.floor(x0 / cell) * cell, np.ceil(y1 / cell) * cell
         shape = (int(np.ceil((y1 - y0) / cell)), int(np.ceil((x1 - x0) / cell)))
-        lidar = prep.outputs["lidar"]
+        lidar: dict[str, Any] = prep.outputs.get("lidar") or {}
         jobs: dict[str, dict[str, Any]] = {
             f"first_returns/{Path(n).stem}": {
                 "laz": str(prep.dir / lidar["dir"] / n),
@@ -694,18 +726,21 @@ class WaterStage:
                 "cell_m": cell,
                 "out": str(ws.path / "_first_returns" / f"{Path(n).stem}.npz"),
             }
-            for n in sorted(lidar["tiles"])
+            for n in sorted(lidar.get("tiles", []))
         }
         ws.parallel_steps(jobs, point_counts, ctx.workers)
-        total = np.zeros(shape, np.int32)
-        c9 = np.zeros(shape, np.int32)
-        for j in jobs.values():
-            with np.load(j["out"]) as z:
-                total += z["total"]
-                c9 += z["c9"]
         from affine import Affine
 
-        counts = PointCounts(total, c9, Affine(cell, 0, float(x0), 0, -cell, float(y1)))
+        counts: PointCounts | None = None
+        if jobs:
+            total = np.zeros(shape, np.int32)
+            c9 = np.zeros(shape, np.int32)
+            for j in jobs.values():
+                with np.load(j["out"]) as z:
+                    total += z["total"]
+                    c9 += z["c9"]
+            counts = PointCounts(total, c9, Affine(cell, 0, float(x0), 0, -cell, float(y1)))
+        s2 = self._water_frequency(ctx, ws)
         ndwi = (
             rasterio.open(prep.dir / prep.outputs["ndwi"]["file"])
             if "ndwi" in prep.outputs
@@ -719,8 +754,10 @@ class WaterStage:
                     if ndwi is not None
                     else None
                 )
-                lid = counts.evidence(geom, ring, int(dc["min_points"]))
-                state, conf, basis = decide(img, lid, recs[fid].get("is_intermittent"), dc)
+                lid = counts.evidence(geom, ring, int(dc["min_points"])) if counts else None
+                sat = s2.evidence(geom, int(dc["s2_min_clear"])) if s2 else None
+                inter = recs[fid].get("is_intermittent")
+                state, conf, basis = decide(img, lid, inter, dc, sat)
                 out[fid] = {
                     "state": state,
                     "confidence": conf,
@@ -728,10 +765,52 @@ class WaterStage:
                     "imagery": img,
                     "lidar": lid,
                 }
+                if sat is not None:
+                    # The comparison asked for on #33: what Sentinel-2 alone, and with
+                    # the LiDAR, would decide where the imagery is not available.
+                    out[fid]["sentinel2"] = sat
+                    out[fid]["s2_only"] = decide(None, None, inter, dc, sat)[0]
+                    out[fid]["s2_lidar"] = decide(None, lid, inter, dc, sat)[0]
         finally:
             if ndwi is not None:
                 ndwi.close()
         return out
+
+    def _water_frequency(self, ctx: BuildContext, ws: Workspace) -> WaterFrequency | None:
+        """The Sentinel-2 water frequency over the AOI (ADR 0067), or None without a
+        locked ``satellite_series``. One resumable step per scene."""
+        entry = ctx.entry_by_role("satellite_series", required=False)
+        if entry is None:
+            return None
+        from affine import Affine
+
+        dc = ctx.config["water"]["dry"]
+        res = float(dc["s2_res_m"])
+        x0, y0, x1, y1 = ctx.aoi.nztm.buffer(2 * res).bounds
+        x0, y0 = np.floor(x0 / res) * res, np.floor(y0 / res) * res
+        x1, y1 = np.ceil(x1 / res) * res, np.ceil(y1 / res) * res
+        jobs: dict[str, dict[str, Any]] = {
+            f"s2_scene/{sc['item']}": {
+                **sc,
+                "bounds": [float(x0), float(y0), float(x1), float(y1)],
+                "res_m": res,
+                "crs": crs.horizontal_crs(),
+                "ndwi_threshold": float(dc["s2_ndwi_threshold"]),
+                "out": str(ws.path / "_s2" / f"{sc['item']}.npz"),
+            }
+            for sc in scene_jobs(entry)
+        }
+        (ws.path / "_s2").mkdir(exist_ok=True)
+        ws.parallel_steps(jobs, scene_water, ctx.workers)
+        shape = (round((y1 - y0) / res), round((x1 - x0) / res))
+        clear = np.zeros(shape, np.int32)
+        water = np.zeros(shape, np.int32)
+        for j in jobs.values():
+            with np.load(j["out"]) as z:
+                clear += z["clear"]
+                water += z["water"]
+        transform = Affine(res, 0, float(x0), 0, -res, float(y1))
+        return WaterFrequency(clear, water, transform, len(jobs))
 
     @staticmethod
     def _row(

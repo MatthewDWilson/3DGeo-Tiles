@@ -46,7 +46,9 @@ LAYER_SOURCES: dict[str, tuple[str, ...]] = {
     ),
     "buildings": ("buildings", "buildings_3d", "lidar", "dem", "dsm", "imagery", "geoid"),
     "transport": ("transport", "dem", "geoid"),
-    "water": ("water", "lidar", "dem", "geoid"),
+    # ADR 0066/0067: the wet-or-dry decision and the dry-bed colour read the imagery
+    # and, where locked, the Sentinel-2 series.
+    "water": ("water", "lidar", "dem", "geoid", "imagery", "satellite_series"),
     "vegetation": ("lidar", "dem", "geoid"),
     # Fences, hedges and walls (issue #31, ADR 0038): mapped OSM barriers, and rule
     # lines from land use, footprints and streets, with photo and nDSM evidence.
