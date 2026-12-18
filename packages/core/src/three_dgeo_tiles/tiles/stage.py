@@ -62,7 +62,20 @@ LAYER_SOURCES: dict[str, tuple[str, ...]] = {
     # ADR 0066/0067: the wet-or-dry decision and the dry-bed colour read the imagery
     # and, where locked, the Sentinel-2 series.
     "water": ("water", "lidar", "dem", "geoid", "imagery", "satellite_series"),
-    "vegetation": ("lidar", "dem", "geoid"),
+    # ADR 0073: tree contexts read land use and cover (parks, woods, wetlands,
+    # mangroves), water, the roads and the context labels.
+    "vegetation": (
+        "lidar",
+        "dem",
+        "geoid",
+        "land_use",
+        "land_cover",
+        "water",
+        "transport",
+        "land_cover_grid",
+        "lcz_grid",
+        "forest_type_grid",
+    ),
     # Fences, hedges and walls (issue #31, ADR 0038): mapped OSM barriers, and rule
     # lines from land use, footprints and streets, with photo and nDSM evidence.
     "barriers": (

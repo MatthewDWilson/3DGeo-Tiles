@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.10.0] — 2026-12-18
+
+- Vegetation contexts (Phase 2 D1, part 1; ADR 0073). Every tree gets one context (mangrove, wetland, riparian, park, woodland, street tree, shelterbelt, garden or other) from mapped land use, water, carriageways, the context label and LiDAR crown rows (long, narrow, locally straight and tall), recorded as `vegetation_context` in `style_choices` and counted in `vegetation_qa.json`. Appearance is unchanged; styles that use the context come next. The vegetation layer now credits land use and cover, water, transport and the context grids. Products change: vegetation is algorithm version 12, with transport, water and context upstream.
+
 ## [0.9.0] — 2026-12-18
 
 - Context-conditioned building styles (Phase 2 C1, part 2; ADR 0072). The context stage now runs in every build, before buildings, and each building records its context label (street block, else 100 m cell) in `style_choices`. A style's optional `context_rules` override the building section (facade palettes, jitter, door, roof fallback, roof tone, roof-pattern weights) for given labels and facade groups; the merged section is validated, and the rule is recorded as `context_rule`. Styles without rules give the same colours as before. The Sonoran profile gets the first rule, `compact-adobe` (222 Tucson buildings). Products whose lock has WorldCover, LCZ or CGLS forest type now credit them on the buildings layer. Products change: buildings is algorithm version 22 and context version 9 (it kept overwriting its own output names with counts).

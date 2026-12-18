@@ -161,6 +161,23 @@ vegetation:         # plan §6.8; archetypes, colours and seeds come from the st
   trunk_sink_m: 0.3       # trunk base below the rendered terrain
   off_street: {max_move_m: 6.0}  # trunks on public streets move beside them (ADR 0035)
   canopy_relief: {res_m: 3.0}    # patch tops follow ground + smoothed CHM on this grid (#52); {} = flat
+  # Vegetation contexts (ADR 0073): where each tree stands, recorded in style_choices.
+  # Riparian and street reaches from water and carriageway edges; rows of touching crowns
+  # (edge gap <= row_gap_m) at least row_min_length_m long, at most row_max_width_m wide,
+  # locally straight (minor/major variance <= row_max_spread within row_window_m) and
+  # with a median height >= row_min_height_m are shelterbelts or, near roads, avenues.
+  context:
+    riparian_m: 15.0
+    street_m: 6.0
+    street_row_m: 12.0
+    wet_cell_share: 0.5
+    row_gap_m: 3.0
+    row_min_trees: 5
+    row_min_length_m: 50.0
+    row_max_width_m: 12.0
+    row_window_m: 25.0
+    row_max_spread: 0.1
+    row_min_height_m: 6.0
   # Mid-level canopy surfaces (#52, ADR 0049): a coarse 3D canopy at L1 and L2 that the
   # trees replace at L3 (the layer refines REPLACE). Errors keep the trees' load distance.
   mid_canopy:

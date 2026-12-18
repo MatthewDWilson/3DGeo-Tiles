@@ -43,6 +43,7 @@ from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles import crs, provenance
 from three_dgeo_tiles.buildings.roofer import laz_bounds
+from three_dgeo_tiles.context.lookup import labels_at
 from three_dgeo_tiles.crs import vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec, TextureSpec
@@ -80,6 +81,7 @@ from three_dgeo_tiles.tiles.tileset import (
 )
 from three_dgeo_tiles.transport.stage import terrain_meshes
 from three_dgeo_tiles.vegetation import archetypes as arch
+from three_dgeo_tiles.vegetation import contexts as vcx
 from three_dgeo_tiles.vegetation.chm import (
     CROWN_MASK_M,
     Raster,
@@ -577,8 +579,17 @@ class VegetationStage:
     # (#39); 7: mangroves, canopy relief (#52)
     # 8: mid-level canopy (ADR 0049); 9: tree colours, off roofs
     # 10: licence_refs as source IDs (#62); building holes kept in patches
-    algorithm_version = "11"  # 11: the class-1 fallback drops suspended points (ADR 0068)
-    upstream: tuple[str, ...] = ("prepare", "features", "terrain", "buildings")
+    # 11: the class-1 fallback drops suspended points (ADR 0068)
+    algorithm_version = "12"  # 12: vegetation contexts (ADR 0073)
+    upstream: tuple[str, ...] = (
+        "prepare",
+        "features",
+        "terrain",
+        "transport",
+        "water",
+        "context",
+        "buildings",
+    )
     lock_roles: tuple[str, ...] = ()
     config_key = "vegetation"
     consumes_style = True
@@ -704,8 +715,13 @@ class VegetationStage:
         companion: list[dict[str, Any]] = []
         tree_heights = []
         archetype_counts: dict[str, int] = {}
+        all_trees = [t for step in sorted(results) for t in results[step]["trees"]]
+        tree_ctx = iter(self._contexts(cfg.get("context") or {}, upstream, all_trees, mangrove))
+        context_counts: dict[str, int] = {}
         for step in sorted(results):
             for t in results[step]["trees"]:
+                vctx = next(tree_ctx)
+                context_counts[vctx] = context_counts.get(vctx, 0) + 1
                 fid = tree_id(lidar_src, t.get("peak_x", t["x"]), t.get("peak_y", t["y"]))
                 rng = style.rng(fid)
                 kind = arch.choose(rng, t["height"], tree_style["archetype_weights"])
@@ -775,6 +791,7 @@ class VegetationStage:
                                 "archetype": kind,
                                 "detail": detail,
                                 "crown_colour": crown_hex,
+                                "vegetation_context": vctx,
                             },
                             sort_keys=True,
                         ),
@@ -918,6 +935,7 @@ class VegetationStage:
             "crowns_below_4m2": sum(r["crowns_too_small"] for r in results.values()),
             "tree_crown_area_m2": round(crown_area, 1),
             "archetypes": dict(sorted(archetype_counts.items())),
+            "contexts": {k: context_counts.get(k, 0) for k in vcx.CONTEXTS},
             "in_building_dropped": sum(r.get("in_building", 0) for r in results.values()),
             "hollow_dropped": sum(r.get("hollow_dropped", 0) for r in results.values()),
             "off_street": {
@@ -1076,6 +1094,65 @@ class VegetationStage:
                 "canopy_area_m2": round(area, 1),
             }
         return out, qa
+
+    @staticmethod
+    def _contexts(
+        cfg: Mapping[str, Any],
+        upstream: Mapping[str, StageResult],
+        trees: list[dict[str, Any]],
+        mangrove: BaseGeometry | None,
+    ) -> list[str]:
+        """The vegetation context of each tree (ADR 0073), in the order given."""
+        if not trees:
+            return []
+        if not cfg:
+            return ["other"] * len(trees)
+        feats, ctx_res = upstream["features"], upstream.get("context")
+        xy = np.asarray(
+            [[t.get("peak_x", t["x"]), t.get("peak_y", t["y"])] for t in trees], dtype=float
+        )
+        radius = np.asarray([t["crown_radius"] for t in trees], dtype=float)
+        height = np.asarray([t["height"] for t in trees], dtype=float)
+
+        def records(res: StageResult | None, name: str | None) -> list[dict[str, Any]]:
+            if res is None or not name or not (res.dir / name).is_file():
+                return []
+            cols = ["class", "subtype", "geometry"]
+            df = gpd.read_parquet(res.dir / name)
+            rows: list[dict[str, Any]] = df[[c for c in cols if c in df.columns]].to_dict("records")
+            return rows
+
+        def feature_file(key: str) -> str | None:
+            out = feats.outputs.get(key)
+            return str(out["file"]) if isinstance(out, Mapping) else None
+
+        trans = upstream.get("transport")
+        roads = records(trans, str(trans.outputs.get("companion", "")) if trans else None)
+        labels = labels_at(ctx_res, shapely.points(xy).tolist())
+        wet_cell = None
+        if ctx_res is not None and (ctx_res.dir / str(ctx_res.outputs.get("cells", ""))).is_file():
+            cells = gpd.read_parquet(ctx_res.dir / str(ctx_res.outputs["cells"]))
+            # without WorldCover in the lock, the cells have no WorldCover shares
+            share = cells.get("wc_wetland_share")
+            wet = cells[share >= float(cfg["wet_cell_share"])] if share is not None else cells[:0]
+            if len(wet):
+                area = shapely.union_all(wet.geometry.values)
+                wet_cell = np.asarray(shapely.contains_xy(area, xy[:, 0], xy[:, 1]), dtype=bool)
+        return vcx.classify(
+            xy,
+            radius,
+            height,
+            labels,
+            mangrove=mangrove,
+            areas=vcx.mapped_areas(records(feats, feature_file("land"))),
+            riparian=vcx.water_reach(
+                records(feats, feature_file("water")), float(cfg["riparian_m"])
+            ),
+            street=vcx.street_reach(roads, float(cfg["street_m"])),
+            street_row=vcx.street_reach(roads, float(cfg["street_row_m"])),
+            wet_cell=wet_cell,
+            cfg=cfg,
+        )
 
     @staticmethod
     def _write_companion(path: Path, rows: list[dict[str, Any]]) -> None:
