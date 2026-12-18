@@ -1620,6 +1620,7 @@ From `config/pipeline.yml` → `vegetation`, and constants in `three_dgeo_tiles/
 | `trunk_sink_m` | 0.3 | Trunks and patch walls start this far below the ground, so nothing floats on sloping or coarser terrain. |
 | `off_street.max_move_m` | 6.0 | Largest move of a trunk off a public street ([ADR 0035](decisions/0035-m10-streets-guide-layout.md)). |
 | `canopy_relief.res_m` | 3.0 | Grid of the canopy-patch relief surface ([ADR 0047](decisions/0047-northland-rural-appearance.md)); `{}` gives flat patch tops. |
+| `context` | see §8.13 | Vegetation contexts ([ADR 0073](decisions/0073-vegetation-contexts.md)). |
 | `MIN_TREE_HEIGHT_M` | 3.0 | Lowest tree top (m above ground). |
 | `CROWN_MASK_M` | 2.0 | Smoothed CHM above this is vegetation (crown mask, patch mask). |
 | `WINDOW_BASE_M`, `WINDOW_PER_M` | 1.5, 0.1 | Tree-top window radius 1.5 m + 0.1 × h. |
@@ -1774,6 +1775,42 @@ The trunk shares the material; on the brown trunk colour the same texture reads 
   - both: `height_source` `lidar_percentile`, `height_confidence` 0.8, `lod` `n/a` and `synthetic_appearance` 1;
   - `reconstruction_method` names the method, and for trees the archetype and detail.
 
+#### 8.13 Vegetation contexts
+
+Each tree gets one context, recorded as `vegetation_context` in its `style_choices` and counted in `vegetation_qa.json` (`contexts`) ([ADR 0073](decisions/0073-vegetation-contexts.md)). The tree's position is its CHM peak (before any move off a street). The first rule that matches wins:
+
+| Order | Context | Rule |
+|---|---|---|
+| 1 | `mangrove` | inside the mapped mangrove area (§8.8) |
+| 2 | `wetland` | inside a land or land-use polygon of a wetland class (`wetland`, `marsh`, `swamp`, `bog`, `fen`, `reedbed`, `wet_meadow`, `saltmarsh`, or subtype `wetland`), or in a 100 m context cell with a WorldCover herbaceous-wetland share ≥ `wet_cell_share` (0.5) |
+| 3 | `riparian` | within `riparian_m` (15 m) of a mapped water feature, line or polygon, except swimming pools, fountains and reflecting pools |
+| 4 | `park` | inside a park, pitch, playground, recreation ground, golf course (fairway, green, tee, rough, bunker), cemetery, dog park, village green, common, zoo or botanical garden (Overture class), or subtype `park`, `golf` or `cemetery` |
+| 5 | `woodland` | inside a `wood` or `forest` polygon (or subtype `forest`), or where the context label is `woodland` |
+| 6 | `street_tree` | built context label, and within `street_m` (6 m) of a carriageway surface (motorway to living street and their links; not footways, cycleways or service lanes), or in a row (below) within `street_row_m` (12 m) of one |
+| 7 | `shelterbelt` | rural context label (`agricultural`, `green_open`, `scrub_bare`, `sparse_built`) and in a row |
+| 8 | `garden` | built context label |
+| 9 | `other` | anything else: paddock trees, trees in scrub, unlabelled ground |
+
+- **Context labels:** the street block's label at the tree, else the 100 m cell's (as for buildings, ADR 0072). Built labels are the seven urban LCZ-like labels plus `sparse_built`.
+- **Rows** (shelterbelts and avenues):
+  - **Linking:** crowns whose edges are at most `row_gap_m` (3 m) apart are linked into groups.
+  - **Group test:** a group of at least `row_min_trees` (5) is a row candidate when the union of its crowns, of area A and perimeter P, has an effective width 2A/P ≤ `row_max_width_m` (12 m), an effective length P/2 ≥ `row_min_length_m` (50 m), and a median tree height ≥ `row_min_height_m` (6 m).
+  - **Straightness:** within a candidate, a tree is in the row where the group is locally straight: at least three fellow members within `row_window_m` (25 m), whose minor/major principal variance ratio is ≤ `row_max_spread` (0.1).
+  - **Why:** the width and length tests follow L-shaped belts and paddock networks; the straightness test rejects meandering chains of bush and scrub along gullies; the height test rejects low hedges and short desert trees along driveways.
+- **Spike** (the same rules on cached stage outputs, 19 December 2026):
+
+  | AOI | Trees | Street | Garden | Park | Riparian | Woodland | Shelterbelt | Other |
+  |---|---|---|---|---|---|---|---|---|
+  | Kaiapoi | 16,761 | 9.7% | 52.7% | 9.1% | 12.3% | 6.2% | 2.1% | 8.0% |
+  | Christchurch | 68,001 | 17.8% | 59.8% | 13.9% | 6.8% | 1.2% | 0.1% | 0.6% |
+  | Northland rural | 297,952 | – | – | 0.0% | 2.5% | 69.2% | 0.4% | 22.4% |
+  | Tucson | 21,049 | 20.5% | 59.2% | 4.4% | 8.2% | 0.3% | 0.3% | 7.1% |
+  | Catalina Foothills | 47,565 | 10.1% | 65.7% | 9.2% | 11.0% | 2.3% | 0.5% | 1.1% |
+  | Zurich | 14,599 | 30.2% | 49.2% | 7.6% | 8.3% | 2.9% | 0.0% | 1.7% |
+
+  Northland also has 5.2% mangrove and 0.3% wetland; Kaiapoi has 2 wetland trees.
+- **Appearance is unchanged:** the context is recorded only. Styles that use it are a later step (plan D1, part 2).
+
 ### Inputs and outputs
 
 Inputs:
@@ -1808,6 +1845,11 @@ Outputs, in `work/vegetation/<fp16>/`:
 - **Street moves are geometric.** A trunk is pushed to the nearest edge of the street union. It can end up in a driveway, a neighbouring building's yard or across a median. Trees whose nearest edge is more than 6 m away are dropped.
 - **Coarse surfaces are approximate.** On a 4–8 m grid, a surface cell can still overlap the edge of a building footprint; the integration test allows at most 2% of the building area. They show canopy relief, not individual crowns.
 - **Patch levels.** Without relief, a patch has one flat top at median ground + P90 height, which is poor on slopes. With relief, the top follows the smoothed CHM on a 3 m grid and does not show individual crowns.
+- **Contexts follow mapped data and rules, not ground truth** ([ADR 0073](decisions/0073-vegetation-contexts.md)).
+  - **Mapping gaps:** parks, woods and wetlands are only as complete as OpenStreetMap.
+  - **Street trees:** without road-reserve boundaries, a street tree is any tree near a carriageway in built ground, so front-garden trees within 6 m of the road count too.
+  - **Shelterbelts:** within about 25 m of a sharp corner, a belt is not locally straight and is missed.
+  - **Not used:** canopy patches get no context, and leaf type (CGLS, Copernicus HRL) and the NZ LCDB are not used.
 - **No instancing.** Every tree is a full mesh in a merged primitive. This keeps picking simple but makes vegetation GLBs among the larger layers (Kaiapoi: 98 tiles, 36 MB textured; [ADR 0021](decisions/0021-m10-lit-layer-textures-and-foliage.md)).
 
 ### Implementation
@@ -2596,7 +2638,7 @@ The build is a fixed sequence of stages (`pipeline/build.py:default_pipeline`): 
 | water | prepare, features, terrain | 10 | whole profile |
 | context | prepare, features, terrain, transport, water | 9 | no |
 | buildings | prepare, features, terrain, context | 22 | whole profile |
-| vegetation | prepare, features, terrain, buildings | 11 | whole profile |
+| vegetation | prepare, features, terrain, transport, water, context, buildings | 12 | whole profile |
 | barriers | prepare, features, terrain | 4 | sections `barrier`, `road` |
 | citymodel | terrain, buildings, water | 2 | no |
 | tiles | terrain, buildings, transport, water, vegetation, barriers, citymodel | 9 | whole profile (it is copied into the product) |

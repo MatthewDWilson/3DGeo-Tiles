@@ -350,3 +350,19 @@ def test_buildings_record_their_context(built: dict[str, Any]) -> None:
     assert len(labelled) >= 0.9 * len(choices)
     assert set(labelled) <= {*LABELS, "unknown"}
     assert not any("context_rule" in c for c in choices)
+
+
+def test_trees_record_their_vegetation_context(built: dict[str, Any]) -> None:
+    """ADR 0073: each tree's style choices carry its vegetation context, and the QA
+    counts them."""
+    from three_dgeo_tiles.vegetation.contexts import CONTEXTS
+
+    v = built["res"]["vegetation"]
+    comp = gpd.read_parquet(v.dir / v.outputs["companion"])
+    trees = comp[comp["feature_type"] == "tree"]
+    got = [json.loads(s)["vegetation_context"] for s in trees["style_choices"]]
+    assert set(got) <= set(CONTEXTS)
+    counts = built["vqa"]["contexts"]
+    assert list(counts) == list(CONTEXTS)
+    assert sum(counts.values()) == len(trees) == built["vqa"]["summary"]["trees"]
+    assert counts["garden"] + counts["street_tree"] > 0  # Kaiapoi is suburban

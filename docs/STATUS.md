@@ -80,6 +80,12 @@
     - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
 - **Desert context label (ADR 0069; 0.7.1):** `scrub_bare` covers open desert scrub, bare ground and mapped scrub. Tucson: 96 cells (12%), 80 of them were `agricultural`. Northland mangroves stay `water`.
 - **Sonoran facades (ADR 0070; 0.8.0):** stucco, adobe and brick walls, set by hand (OSM tags too few facades to measure); fewer windows; more roof tile. Both US builds QA pass, validator 0/0.
+- **Vegetation contexts (ADR 0073; 0.10.0):** D1 part 1.
+  - **Contexts:** each tree gets one of mangrove, wetland, riparian, park, woodland, street tree, shelterbelt, garden or other, recorded in `style_choices`.
+  - **Kaiapoi:** garden 52.7%, riparian 12.3%, street 9.7%, park 9.1%, shelterbelt 2.0%.
+  - **Tucson:** garden 59.2%, street 20.5%.
+  - **Checks:** both pass QA, validator 0/0.
+  - **Next:** part 2, tree `context_rules`.
 - **Context rules (ADR 0072; 0.9.0):** C1 done.
   - **Build:** the context stage is in every build; buildings record their label.
   - **Styles:** a style's `context_rules` override building palettes per label and facade group.
