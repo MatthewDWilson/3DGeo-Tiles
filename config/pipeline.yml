@@ -153,6 +153,9 @@ vegetation:         # plan §6.8; archetypes, colours and seeds come from the st
     # Wires and bridge decks (ADR 0068): points above a vertical gap of gap_m in a cell_m
     # column, with fewer than max_neighbours such points in the 3 x 3 cells around them.
     suspended: {gap_m: 3.0, cell_m: 1.0, max_neighbours: 40}
+    # Poles and masts (ADR 0068): peaks whose points above half their height per m² of
+    # crown are below this share of the window's median are dropped.
+    min_relative_fill: 0.25
   chm_res_m: 0.5
   margin_m: 15            # CHM context around each L2 cell
   trunk_sink_m: 0.3       # trunk base below the rendered terrain

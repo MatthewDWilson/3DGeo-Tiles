@@ -57,7 +57,7 @@ def test_default_profile_is_valid_generic_and_global() -> None:
         ),
         (lambda d: d["tree"]["archetype_weights"].pop("inf"), "needs an 'inf' band"),
         (
-            lambda d: d["tree"]["archetype_weights"]["6"].__setitem__("palm", 1.0),
+            lambda d: d["tree"]["archetype_weights"]["6"].__setitem__("baobab", 1.0),
             "archetype_weights",
         ),
     ],

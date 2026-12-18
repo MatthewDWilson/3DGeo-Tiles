@@ -254,6 +254,40 @@ def _green(xyz: npt.NDArray[np.float64], ndvi_path: str, ndvi_min: float) -> npt
     return out
 
 
+def _hollow_crowns(
+    trees: list[Any],
+    tops: Any,
+    labels: npt.NDArray[np.int64],
+    hag: npt.NDArray[np.float64],
+    x0: float,
+    y1: float,
+    res: float,
+    min_relative_fill: float | None,
+) -> set[tuple[int, int]]:
+    """Peaks whose crown is hollow: poles, masts and lamp posts (ADR 0068).
+
+    The fill of a crown is its points above half the tree's height per m² of crown. A
+    tree crown is full of returns; a pole leaves a few on its shaft and top. A peak is
+    hollow if its fill is below ``min_relative_fill`` times the median fill of the
+    window's peaks (so it adapts to the survey's density). None: keep every peak.
+    """
+    if not min_relative_fill or not trees or not len(hag):
+        return set()
+    col = np.floor((hag[:, 0] - x0) / res).astype(np.int64)
+    row = np.floor((y1 - hag[:, 1]) / res).astype(np.int64)
+    ok = (col >= 0) & (col < labels.shape[1]) & (row >= 0) & (row < labels.shape[0])
+    lab = np.zeros(len(hag), dtype=np.int64)
+    lab[ok] = labels[row[ok], col[ok]]
+    label_of = {(int(r), int(c)): k + 1 for k, (r, c) in enumerate(tops)}
+    fills = {}
+    for t in trees:
+        k = label_of[(t.row, t.col)]
+        upper = np.count_nonzero((lab == k) & (hag[:, 2] > 0.5 * t.height))
+        fills[(t.row, t.col)] = upper / max(t.crown_area, 1e-6)
+    median = float(np.median(list(fills.values())))
+    return {rc for rc, f in fills.items() if f < min_relative_fill * median}
+
+
 def vegetation_mode(histogram: dict[str, int], cfg: dict[str, Any]) -> str:
     """``classes`` if any of the vegetation classes is in the AOI, else ``fallback``
     (plan §6.8 step 1; 3DEP Tucson has none, ADR 0065)."""
@@ -285,6 +319,7 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
     sm = smooth(raw)
     tops = tree_tops(sm)
     trees, labels = crowns(raw, sm, tops)
+    hollow = _hollow_crowns(trees, tops, labels, hag, wx0, wy1, res, job.get("min_relative_fill"))
 
     aoi = shapely.from_wkb(bytes.fromhex(job["aoi"]))
     core = shapely.box(cx0, cy0, cx1, cy1)
@@ -297,13 +332,16 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
     blds = shapely.from_wkb(bytes.fromhex(job["buildings"])) if job.get("buildings") else None
     if blds is not None:
         shapely.prepare(blds)
-    moved = dropped = in_building = 0
+    moved = dropped = in_building = poles = 0
     out_trees = []
     tree_labels = np.zeros(len(tops) + 1, dtype=bool)
     label_of = {(int(r), int(c)): k + 1 for k, (r, c) in enumerate(tops)}
     for t in trees:
         tree_labels[label_of[(t.row, t.col)]] = True
         if not (cx0 <= t.x < cx1 and cy0 <= t.y < cy1) or not shapely.contains_xy(aoi, t.x, t.y):
+            continue
+        if (t.row, t.col) in hollow:
+            poles += 1  # a pole or a mast, not a crown (ADR 0068)
             continue
         # Trunks never stand on a public street (ADR 0035); the ID stays on the peak.
         x, y = t.x, t.y
@@ -403,6 +441,7 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
         "patches": patches,
         "off_street": {"moved": moved, "dropped": dropped},
         "in_building": in_building,
+        "hollow_dropped": poles,
     }
 
 
@@ -637,6 +676,11 @@ class VegetationStage:
                 "relief_res_m": float((cfg.get("canopy_relief") or {}).get("res_m", 0.0)),
                 "mid_block_m": float(mid_cfg["block_res_m"]) if mid_on else 0.0,
                 "mid_min_height_m": float(mid_cfg.get("min_height_m", 2.0)),
+                **(
+                    {"min_relative_fill": float(cfg["fallback"]["min_relative_fill"])}
+                    if fallback and cfg["fallback"].get("min_relative_fill")
+                    else {}
+                ),
             }
         results = ws.parallel_steps(cjobs, vegetation_cell, ctx.workers)
 
@@ -665,7 +709,13 @@ class VegetationStage:
                 fid = tree_id(lidar_src, t.get("peak_x", t["x"]), t.get("peak_y", t["y"]))
                 rng = style.rng(fid)
                 kind = arch.choose(rng, t["height"], tree_style["archetype_weights"])
-                # After the draw, so other trees keep their choices (#52).
+                # After the draw, so other trees keep their choices (#52): the
+                # measured shape where the style has shape rules (ADR 0068), and
+                # mangrove inside mapped mangroves.
+                kind = (
+                    arch.shape_rule(t["height"], t["crown_radius"], tree_style.get("shape_rules"))
+                    or kind
+                )
                 if mangrove is not None and shapely.contains_xy(mangrove, t["x"], t["y"]):
                     kind = "mangrove"
                 palette = (tree_style.get("crown_palette_by_archetype") or {}).get(
@@ -869,6 +919,7 @@ class VegetationStage:
             "tree_crown_area_m2": round(crown_area, 1),
             "archetypes": dict(sorted(archetype_counts.items())),
             "in_building_dropped": sum(r.get("in_building", 0) for r in results.values()),
+            "hollow_dropped": sum(r.get("hollow_dropped", 0) for r in results.values()),
             "off_street": {
                 "moved": sum(r.get("off_street", {}).get("moved", 0) for r in results.values()),
                 "dropped": sum(r.get("off_street", {}).get("dropped", 0) for r in results.values()),
