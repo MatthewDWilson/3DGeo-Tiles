@@ -116,7 +116,8 @@
             "grid_tiles",
             "zenodo_cog",
             "ept",
-            "tnm"
+            "tnm",
+            "http_file"
           ],
           "title": "Adapter",
           "type": "string"
@@ -185,7 +186,8 @@
             "land_cover_grid",
             "lcz_grid",
             "forest_type_grid",
-            "satellite_series"
+            "satellite_series",
+            "building_register"
           ],
           "title": "Role",
           "type": "string"

@@ -22,4 +22,5 @@ sources:
   - esa.worldcover_2021   # optional: the context layer's land cover (ADR 0057)
   - demuzere.lcz_v3   # optional: LCZ check on the context labels (ADR 0058)
   - copernicus.cgls_lc100_forest_type_2019   # optional: forest type (ADR 0058)
+  - bfs.gwr_zh   # optional: the building register's use, storeys and period (ADR 0076)
 overrides: {}

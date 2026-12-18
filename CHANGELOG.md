@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.13.0] — 2026-12-18
+
+- The Swiss building register (GWR) as archetype evidence (ADR 0076, plan C4): new `http_file` adapter and `building_register` role; source `bfs.gwr_zh` (optional) in the `ch-zurich` profile. The register's class ranks first (evidence `register`, 0.95), its storeys replace the height-derived floors, and each building records `register_egid`, `register_class`, `register_storeys`, `built_period` and `built_year`. Buildings stage algorithm version 24.
+
 ## [0.12.0] — 2026-12-18
 
 - Building archetypes (Phase 2 C2, part 1; ADR 0075). Every building gets one of eleven archetypes (detached or attached house, apartment block, shop/office low-rise, commercial mid-rise, tower, industrial shed, farm building, civic, outbuilding, unknown) from its mapped class, the land use under it, its context label and its form (area, LiDAR height, floors, shared walls), with a confidence and the evidence used, recorded in `style_choices`. Building `context_rules` can match on `when.archetype`. Colours are unchanged. Products change: buildings is algorithm version 23; parameters in `buildings.archetypes`.

@@ -20,6 +20,7 @@ from three_dgeo_tiles.sources.ept import Ept
 from three_dgeo_tiles.sources.grid_tiles import GridTiles
 from three_dgeo_tiles.sources.http import MissingCredentialError
 from three_dgeo_tiles.sources.http_bulk_tiles import HttpBulkTiles
+from three_dgeo_tiles.sources.http_file import HttpFile
 from three_dgeo_tiles.sources.lds_wfs import LdsWfs
 from three_dgeo_tiles.sources.local_file import LocalFile
 from three_dgeo_tiles.sources.lock import LockEntry, SourceLock
@@ -48,6 +49,7 @@ ADAPTERS: dict[str, Adapter] = {
     "zenodo_cog": ZenodoCog(),
     "ept": Ept(),
     "tnm": Tnm(),
+    "http_file": HttpFile(),
 }
 
 

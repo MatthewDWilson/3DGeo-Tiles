@@ -114,3 +114,66 @@ def test_archetypes_and_schema_agree() -> None:
     assert set(ba.USE_OF_CLASS.values()) <= {
         "residential", "commercial", "industrial", "farm", "civic", "outbuilding"
     }  # fmt: skip
+
+
+# --- the building register (ADR 0076) -------------------------------------------
+
+
+def _reg(area: float, h: float, gklas: int | None, storeys: int | None = None, **kw: Any) -> Any:
+    form = ba.Form(area, h, kw.get("adj", 0.0), None)
+    reg = {"gklas": gklas, "storeys": storeys}
+    return ba.classify([form], [(None, None)], [kw.get("land")], [kw.get("label")], CFG, [reg])[0]
+
+
+def test_register_class_ranks_first() -> None:
+    # Mapped as retail land, but the register says offices: the register wins.
+    assert _reg(800, 20, 1220, 6, land="retail") == ("commercial_midrise", 0.95, "register")
+    assert _reg(800, 9, 1251) == ("industrial_shed", 0.95, "register")
+    assert _reg(30, 3, 1242) == ("outbuilding", 0.95, "register")
+    assert _reg(1500, 15, 1263)[0] == "civic"
+
+
+def test_register_dwellings_decide_house_or_flats() -> None:
+    # A large single-dwelling villa stays a house; a small block of three flats is flats.
+    assert _reg(600, 8, 1110) == ("detached_house", 0.95, "register")
+    assert _reg(200, 9, 1121, adj=0.3)[0] == "attached_house"
+    assert _reg(150, 9, 1122) == ("apartment_block", 0.95, "register")
+
+
+def test_register_storeys_override_the_height_estimate() -> None:
+    # 12 m tall offices: 4 storeys by height; the register's 2 storeys make it low-rise.
+    assert _reg(800, 12, 1220, 2)[0] == "shop_office_lowrise"
+
+
+def test_register_without_a_use_falls_back() -> None:
+    # 1274 (other) gives no use: the land use decides, as without a register.
+    assert _reg(800, 9, 1274, land="industrial")[0:3:2] == ("industrial_shed", "land")
+    assert _reg(150, 6, None) == ("unknown", 0.2, "none")
+    assert _reg(30, 3, None)[2] == "form"
+
+
+def test_register_records_join_points_to_footprints() -> None:
+    import pandas as pd
+
+    fps = [shapely.box(0, 0, 10, 10), shapely.box(20, 0, 30, 10), shapely.box(40, 0, 50, 10)]
+    table = pd.DataFrame(
+        {
+            "EGID": [1, 2, 3, 4],
+            "GSTAT": [1004, 1004, 1004, 1007],
+            "GKLAS": [1110, 1242, 1122, 1220],
+            "GASTW": [2, 1, 5, 9],
+            "GBAUP": [8011, 8023, 8015, 8015],
+            "GBAUJ": [None, 2019, None, None],
+            "GAREA": [90, 15, 100, 500],
+            "x": [5.0, 6.0, 25.0, 45.0],
+            "y": [5.0, 6.0, 5.0, 5.0],
+        }
+    )
+    recs = ba.register_records(fps, table)
+    # Two points in the first footprint: the larger GAREA wins; a demolished one is ignored.
+    assert recs[0] == {
+        "egid": 1, "gklas": 1110, "gkat": None, "storeys": 2, "period": "before 1919", "year": None,
+    }  # fmt: skip
+    assert recs[1] is not None and recs[1]["gklas"] == 1122 and recs[1]["period"] == "1971-1980"
+    assert recs[2] is None
+    assert ba.register_records(fps, None) == [None, None, None]

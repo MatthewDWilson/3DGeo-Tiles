@@ -160,7 +160,33 @@ USE_OF_LABEL: dict[str, str] = {
     "large_lowrise": "industrial",
     "agricultural": "farm",
 }
-CONFIDENCE = {"class": 0.9, "land": 0.7, "label": 0.5, "form": 0.5, "none": 0.2}
+#: Swiss GWR building classes (GKLAS, ADR 0076) per use. 1274 ("other buildings, not
+#: elsewhere classified") and unknown codes give no use.
+USE_OF_GKLAS: dict[int, str] = {
+    **dict.fromkeys((1110, 1121, 1122, 1130, 1275), "residential"),
+    **dict.fromkeys((1211, 1212, 1220, 1230, 1231), "commercial"),
+    **dict.fromkeys((1251, 1252), "industrial"),
+    **dict.fromkeys((1271, 1276, 1277, 1278), "farm"),
+    **dict.fromkeys((1241, 1261, 1262, 1263, 1264, 1265, 1272, 1273), "civic"),
+    1242: "outbuilding",
+}
+#: GKLAS codes of residential buildings with three or more dwellings, or communal ones.
+GKLAS_FLATS = frozenset({1122, 1130, 1275})
+#: GWR construction periods (GBAUP).
+GBAUP_PERIOD: dict[int, str] = {
+    8011: "before 1919", 8012: "1919-1945", 8013: "1946-1960", 8014: "1961-1970",
+    8015: "1971-1980", 8016: "1981-1985", 8017: "1986-1990", 8018: "1991-1995",
+    8019: "1996-2000", 8020: "2001-2005", 8021: "2006-2010", 8022: "2011-2015",
+    8023: "after 2015",
+}  # fmt: skip
+CONFIDENCE = {
+    "register": 0.95,
+    "class": 0.9,
+    "land": 0.7,
+    "label": 0.5,
+    "form": 0.5,
+    "none": 0.2,
+}
 
 
 @dataclass(frozen=True)
@@ -235,16 +261,39 @@ def classify(
     land_uses: Sequence[str | None],
     labels: Sequence[str | None],
     cfg: Mapping[str, Any],
+    registers: Sequence[Mapping[str, Any] | None] | None = None,
 ) -> list[tuple[str, float, str]]:
     """``(archetype, confidence, evidence)`` per building, where evidence is ``class``,
     ``land``, ``label``, ``form`` (a small building) or ``none``. ``classes`` are the
     mapped class and subtype (any may be None), ``land_uses`` the land-use class under
-    each footprint."""
+    each footprint. ``registers`` are building-register records (``gklas``,
+    ``storeys``) or None; a register class ranks first (evidence ``register``), and a
+    house class (one or two dwellings) stays a house whatever its size."""
     out: list[tuple[str, float, str]] = []
+    regs = list(registers) if registers is not None else [None] * len(forms)
     small_a, small_h = float(cfg["outbuilding_max_m2"]), float(cfg["outbuilding_max_h_m"])
-    for form, cls, land, label in zip(forms, classes, land_uses, labels, strict=True):
-        use = next((USE_OF_CLASS[c] for c in cls if c and c in USE_OF_CLASS), None)
-        evidence = "class" if use else "none"
+    for form, cls, land, label, reg in zip(forms, classes, land_uses, labels, regs, strict=True):
+        use, evidence = None, "none"
+        if reg is not None:
+            code = reg.get("gklas")
+            if reg.get("storeys"):
+                form = Form(form.area_m2, form.height_m, form.adjacency, int(reg["storeys"]))
+            if code in USE_OF_GKLAS:
+                use, evidence = USE_OF_GKLAS[int(code)], "register"
+                if use == "residential" and code not in GKLAS_FLATS:
+                    kind = (
+                        "attached_house"
+                        if form.adjacency >= float(cfg["attached_min_share"])
+                        else "detached_house"
+                    )
+                    out.append((kind, CONFIDENCE[evidence], evidence))
+                    continue
+                if code in GKLAS_FLATS:
+                    out.append(("apartment_block", CONFIDENCE[evidence], evidence))
+                    continue
+        if use is None:
+            use = next((USE_OF_CLASS[c] for c in cls if c and c in USE_OF_CLASS), None)
+            evidence = "class" if use else "none"
         small = form.area_m2 < small_a and form.height_m < small_h
         if use is None and small:
             use, evidence = "outbuilding", "form"
@@ -302,3 +351,48 @@ def floors_of(source_properties: str | None) -> int | None:
     except (ValueError, AttributeError):
         return None
     return int(v) if isinstance(v, int | float) and v > 0 else None
+
+
+def register_records(footprints: Sequence[BaseGeometry], table: Any) -> list[dict[str, Any] | None]:
+    """The building-register record of each footprint: the record with the largest
+    footprint area (``GAREA``) among the existing buildings (``GSTAT`` 1004) whose
+    coordinates (``x``, ``y`` in the processing CRS) fall inside it; None if none."""
+    out: list[dict[str, Any] | None] = [None] * len(footprints)
+    if table is None or not len(table) or not len(footprints):
+        return out
+    import pandas as pd
+
+    t = table[table["GSTAT"] == 1004] if "GSTAT" in table.columns else table
+    if not len(t):
+        return out
+    geoms = np.asarray(footprints, dtype=object)
+    tree = shapely.STRtree(geoms)
+    pts = shapely.points(t["x"].to_numpy(float), t["y"].to_numpy(float))
+    ip, ig = tree.query(pts, predicate="within")
+    area = (
+        pd.to_numeric(t["GAREA"], errors="coerce").fillna(0.0).to_numpy()
+        if "GAREA" in t
+        else (np.zeros(len(t)))
+    )
+    best: dict[int, int] = {}
+    for i, g in zip(ip.tolist(), ig.tolist(), strict=True):
+        if g not in best or area[i] > area[best[g]]:
+            best[g] = i
+    cols = {
+        c: t[c].to_numpy() for c in ("EGID", "GKLAS", "GKAT", "GASTW", "GBAUP", "GBAUJ") if c in t
+    }
+
+    def num(c: str, i: int) -> int | None:
+        v = cols[c][i] if c in cols else None
+        return int(v) if v is not None and v == v else None
+
+    for g, i in best.items():
+        out[g] = {
+            "egid": num("EGID", i),
+            "gklas": num("GKLAS", i),
+            "gkat": num("GKAT", i),
+            "storeys": num("GASTW", i),
+            "period": GBAUP_PERIOD.get(num("GBAUP", i) or 0),
+            "year": num("GBAUJ", i),
+        }
+    return out
