@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.8.1] — 2026-12-18
+
+- Screenshots of every viewpoint of both US AOIs at 0.8.0 with the Sonoran style, for the US review checkpoint (`docs/evidence/us-checkpoint/`). Docs only: products do not change.
+
 ## [0.8.0] — 2026-12-18
 
 - Sonoran facades (Phase 2 step 4, workstream C; ADR 0070): stucco, adobe and brick colours, set by hand (OSM tags too few facades in Tucson to measure: 30 of 4,442), fewer and smaller windows, and more tile on pitched roofs. The profile's scope is now `["US", "US-AZ"]`, so US builds no longer warn that the style excludes the AOI. Products built with `--style styles/sonoran.json` change; the default style's do not.
