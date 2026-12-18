@@ -39,7 +39,7 @@ def scene_water(job: dict[str, Any]) -> dict[str, Any]:
     def band(url: str, alg: str) -> npt.NDArray[np.float32]:
         ds = gdal.Warp(
             "",
-            f"/vsicurl/{url}",
+            f"/vsicurl/{url}" if url.startswith(("http://", "https://")) else url,
             options=gdal.WarpOptions(
                 format="MEM",
                 outputBounds=(x0, y0, x1, y1),
