@@ -68,7 +68,8 @@ def context_pipeline() -> Any:
 
 class ContextStage:
     name = "context"
-    algorithm_version = "6"  # 2: high-rise 25-35 m; 3-4: WorldCover; 5-6: LCZ, forest type
+    #: 2: high-rise 25-35 m; 3-4: WorldCover; 5-6: LCZ, forest type; 7: scrub_bare (ADR 0069)
+    algorithm_version = "7"
     upstream: tuple[str, ...] = (
         "prepare", "features", "terrain", "buildings", "transport", "water", "vegetation",
     )  # fmt: skip

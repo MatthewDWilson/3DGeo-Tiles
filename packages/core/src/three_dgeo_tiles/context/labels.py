@@ -32,6 +32,8 @@ LABELS = (
     "green_open",
     "woodland",
     "agricultural",
+    #: Open natural scrub and bare ground: desert scrub, scree, dunes (ADR 0069).
+    "scrub_bare",
     "water",
     "paved_open",
 )
@@ -151,14 +153,30 @@ def _(m: pd.DataFrame) -> Arr:
     park = np.clip(np.nan_to_num(_col(m, "land_green_share")), 0.0, 1.0)
     wc_open = _wc(m, "crop") + _wc(m, "grass")
     agri = np.maximum(agri, up(wc_open, 0.4, 0.7) * (1.0 - park))
-    open_ground = down(_col(m, "bldg_coverage"), 0.02, 0.06) * down(
+    # Wetland stays here at half weight; open scrub and bare ground are scrub_bare's
+    # (ADR 0069: in Tucson, the desert was 10% of the cells as "agricultural").
+    wet = up(_wc(m, "wetland"), 0.3, 0.6)
+    return _open_ground(m) * np.maximum(agri, 0.5 * wet)
+
+
+def _open_ground(m: pd.DataFrame) -> Arr:
+    return down(_col(m, "bldg_coverage"), 0.02, 0.06) * down(
         _col(m, "canopy_cover"), 0.25, 0.5, 1.0
     )
-    natural = np.maximum(
-        up(_col(m, "land_natural_share"), 0.3, 0.6),  # open scrub and grassland too
-        up(_wc(m, "shrub") + _wc(m, "bare") + _wc(m, "moss") + _wc(m, "wetland"), 0.3, 0.6),
+
+
+@_rule("scrub_bare")
+def _(m: pd.DataFrame) -> Arr:
+    """Open natural ground: WorldCover shrubland, bare or moss, or land mapped natural
+    where WorldCover does not say grass, crop, water, mangrove or wetland (ADR 0069:
+    in Northland rural, tidal mangroves are mapped natural too)."""
+    wc_scrub = up(_wc(m, "shrub") + _wc(m, "bare") + _wc(m, "moss"), 0.3, 0.6)
+    other = _wc(m, "grass") + _wc(m, "crop")
+    wet = _wc(m, "water") + _wc(m, "mangrove") + _wc(m, "wetland")
+    mapped = (
+        up(_col(m, "land_natural_share"), 0.3, 0.6) * down(other, 0.3, 0.6) * down(wet, 0.15, 0.3)
     )
-    return open_ground * np.maximum(agri, 0.5 * natural)
+    return _open_ground(m) * np.maximum(wc_scrub, mapped)
 
 
 @_rule("water")

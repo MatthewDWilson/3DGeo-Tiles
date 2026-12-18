@@ -23,6 +23,7 @@ COLOURS: dict[str, str] = {
     "green_open": "#a1d99b",
     "woodland": "#238b45",
     "agricultural": "#d9f0a3",
+    "scrub_bare": "#e3c99a",
     "water": "#4292c6",
     "paved_open": "#969696",
     "unknown": "#ffffff",

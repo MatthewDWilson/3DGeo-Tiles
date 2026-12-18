@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.7.1] — 2026-12-18
+
+- A `scrub_bare` context label (Phase 2 step 4; ADR 0069). It covers open desert scrub, bare ground and mapped scrub; before, these fell into `agricultural` through a fallback (Tucson: 80 cells). Tidal mangroves on mapped mud stay `water`. LCZ B, C and F accept the new label. The context stage is algorithm version 7. Analysis only: products do not change.
+
 ## [0.7.0] — 2026-12-18
 
 - Arid vegetation (Phase 2 step 4, plan D2; asked for on #29; ADR 0068). The LiDAR class-1 fallback now drops wires and bridge decks (suspended points) and poles and masts (hollow crowns). In Tucson most "trees" taller than 20 m were wires and towers. Four arid archetypes (palm, desert broadleaf, desert shrub, columnar succulent), and `tree.shape_rules` in the style schema to choose an archetype from the measured shape. A provisional `styles/sonoran.json`: roof, road and crown colours measured from NAIP over Tucson; arid tree bands and a palm rule; desert yards with block and low walls (hedges only from evidence). Use it with `--style styles/sonoran.json`. Products change: the vegetation stage is algorithm version 11 at every site; only class-1 fallback sites (the US AOIs) change content.
