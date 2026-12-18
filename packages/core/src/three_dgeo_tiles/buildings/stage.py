@@ -69,6 +69,7 @@ from three_dgeo_tiles.buildings.roofer import (
     roofer_version,
     run_batch,
 )
+from three_dgeo_tiles.context.lookup import labels_at
 from three_dgeo_tiles.crs import Anchor, enu_to_gltf, nztm_to_enu, vertical_transformer
 from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.gltf.metadata import build_property_table
@@ -136,16 +137,26 @@ def facade_group(subtype: str | None, cls: str | None) -> str:
 
 
 def appearance(
-    style: Style, feature_id: str, group: str, roof_rgba: tuple[int, ...], roof_observed: bool
+    style: Style,
+    feature_id: str,
+    group: str,
+    roof_rgba: tuple[int, ...],
+    roof_observed: bool,
+    context: str | None = None,
 ) -> tuple[tuple[int, int, int, int], tuple[int, int, int, int], dict[str, Any]]:
     """Facade colour from the style; the roof keeps its ortho colour when observed,
-    else a fallback from the style (§5.10 measured-first rule). Returns (facade, roof,
-    style_choices)."""
-    b = style.section("building")
+    else a fallback from the style (§5.10 measured-first rule). ``context`` is the
+    building's context label: a matching ``context_rules`` entry overrides the building
+    section (ADR 0072). Returns (facade, roof, style_choices)."""
+    b, rule = style.building_section(context, group)
     rng = style.rng(feature_id)
     pal = b["facade_palette"]
     facade = pick_colour(rng, pal.get(group) or pal["other"])
     choices: dict[str, Any] = {"facade_group": group}
+    if context is not None:
+        choices["context"] = context
+    if rule is not None:
+        choices["context_rule"] = rule
     if b.get("facade_jitter"):  # issue #31: no two houses quite the same colour
         choices["facade_palette_colour"] = facade
         facade = jitter_colour(rng, facade, b["facade_jitter"])
@@ -420,7 +431,9 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
         tall = h.roof - h.ground >= roofs_mod.TALL_M
         layover = tall and spread > roofs_mod.TALL_MAX_SPREAD
         roof_observed = n_px >= colour.MIN_PIXELS and not layover
-        facade_rgba, rgba, choices = appearance(style, fid, b["group"], rgba, roof_observed)
+        facade_rgba, rgba, choices = appearance(
+            style, fid, b["group"], rgba, roof_observed, b.get("context")
+        )
         feat = features.get(fid)
         attrs = feat.attributes if feat else {}
         # Wall base: our DEM ground, lowered to meet the rendered (L3) terrain wherever
@@ -491,7 +504,7 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
                         dsm_med = float(np.median(d))
         if layover:
             choices["roof_colour_rejected"] = f"tall building, luminance spread {spread:.3f}"
-        rt = style.section("building").get("roof_texture")
+        rt = style.building_section(b.get("context"), b["group"])[0].get("roof_texture")
         if rt:
             slope = roofs_mod.roof_slope_deg(chosen.xyz, chosen.tris, chosen.kind == ROOF)
             rng = np.random.Generator(np.random.PCG64([style.seed(fid), 31]))
@@ -1003,6 +1016,7 @@ def official_record(
     style: Any,
     dsm: Any = None,
     ortho: Any = None,
+    context: str | None = None,
 ) -> tuple[dict[str, Any], TriMesh, TriMesh, tuple[int, ...]]:
     """Companion row, L3 mesh, LoD1.2 block and roof colour of an official building.
 
@@ -1032,7 +1046,9 @@ def official_record(
             colour.roof_evidence(ortho, fp) if ortho else (colour.ROOF_FALLBACK_RGBA, 0, 0.0)
         )
         observed = n_px >= colour.MIN_PIXELS
-        wall, roof, choices = appearance(style, fid, facade_group(None, None), rgba, observed)
+        wall, roof, choices = appearance(
+            style, fid, facade_group(None, None), rgba, observed, context
+        )
     dsm_d = None
     inner = fp.buffer(-0.5)
     if dsm is not None and not inner.is_empty:
@@ -1194,8 +1210,10 @@ class BuildingsStage:
     # 3D buildings first, Overture footprints under them dropped (ADR 0042)
     # 19: merge of swissBUILDINGS3D (16, ADR 0044) with the #50 fixes (18, ADR 0045)
     # 20: stadium facade without windows (#28)
-    algorithm_version = "21"  # 21: licence_refs list every source (provenance, #62)
-    upstream: tuple[str, ...] = ("prepare", "features", "terrain")
+    # 21: licence_refs list every source (provenance, #62); 22: context rules (ADR 0072)
+    algorithm_version = "22"
+    # context (ADR 0072): each building's context label selects its style rule
+    upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
     lock_roles: tuple[str, ...] = ("buildings_3d",)
     config_key = "buildings"
     consumes_style = True
@@ -1270,6 +1288,18 @@ class BuildingsStage:
         )
         replaced_set = set(replaced)
         official = [o for o in official if aoi.contains(o[2].representative_point())]
+        # ADR 0072: the context label at each footprint (block, else cell).
+        context_res = upstream.get("context")
+        context_of = dict(
+            zip(
+                gdf["feature_id"],
+                labels_at(context_res, list(gdf.geometry.representative_point())),
+                strict=True,
+            )
+        )
+        official_context = labels_at(
+            context_res, [fp.representative_point() for *_, fp in official]
+        )
         on_street: list[str] = []
         owned: dict[Cell, list[dict[str, Any]]] = {}
         base_rows: dict[str, dict[str, Any]] = {}
@@ -1299,6 +1329,7 @@ class BuildingsStage:
                     "group": facade_group(
                         _str_or_none(row.get("subtype")), _str_or_none(row["class"])
                     ),
+                    "context": context_of.get(fid),
                 }
             )
             base_rows[fid] = {
@@ -1438,10 +1469,10 @@ class BuildingsStage:
         ortho_out = prep.outputs.get("ortho")
         off_ortho = rasterio.open(prep.dir / ortho_out["file"]) if official and ortho_out else None
         off_diffs: list[FloatArray] = []
-        for entry, b, fp in official:
+        for (entry, b, fp), label in zip(official, official_context, strict=True):
             row, m3, m1, roof = official_record(
                 entry, b, fp, off_images, grid.cell_at(leaf, *fp.representative_point().coords[0]),
-                door_terrain, style, off_dsm, off_ortho,
+                door_terrain, style, off_dsm, off_ortho, label,
             )  # fmt: skip
             dsm_d = row.pop("_dsm_d")
             if dsm_d is not None:

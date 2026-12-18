@@ -1243,6 +1243,125 @@
       }
     }
   },
+  "context_rules": [
+    {
+      "id": "compact-adobe",
+      "note": "Compact low-rise blocks (Barrio Viejo, Armory Park): adobe row houses, more of them painted. Set by hand (ADR 0072).",
+      "when": {
+        "context": [
+          "compact_lowrise"
+        ],
+        "facade_group": [
+          "residential",
+          "other"
+        ]
+      },
+      "building": {
+        "facade_palette": {
+          "residential": [
+            {
+              "colour": "#b9805c",
+              "weight": 0.16
+            },
+            {
+              "colour": "#c98f6f",
+              "weight": 0.12
+            },
+            {
+              "colour": "#a86b4f",
+              "weight": 0.1
+            },
+            {
+              "colour": "#d8b99a",
+              "weight": 0.1
+            },
+            {
+              "colour": "#9c8a72",
+              "weight": 0.08
+            },
+            {
+              "colour": "#e8dcc4",
+              "weight": 0.08
+            },
+            {
+              "colour": "#d98c6a",
+              "weight": 0.08
+            },
+            {
+              "colour": "#7fa3b5",
+              "weight": 0.07
+            },
+            {
+              "colour": "#e0c060",
+              "weight": 0.07
+            },
+            {
+              "colour": "#c96f8a",
+              "weight": 0.05
+            },
+            {
+              "colour": "#8e4a36",
+              "weight": 0.05
+            },
+            {
+              "colour": "#6f9c7a",
+              "weight": 0.04
+            }
+          ],
+          "other": [
+            {
+              "colour": "#b9805c",
+              "weight": 0.16
+            },
+            {
+              "colour": "#c98f6f",
+              "weight": 0.12
+            },
+            {
+              "colour": "#a86b4f",
+              "weight": 0.1
+            },
+            {
+              "colour": "#d8b99a",
+              "weight": 0.1
+            },
+            {
+              "colour": "#9c8a72",
+              "weight": 0.08
+            },
+            {
+              "colour": "#e8dcc4",
+              "weight": 0.08
+            },
+            {
+              "colour": "#d98c6a",
+              "weight": 0.08
+            },
+            {
+              "colour": "#7fa3b5",
+              "weight": 0.07
+            },
+            {
+              "colour": "#e0c060",
+              "weight": 0.07
+            },
+            {
+              "colour": "#c96f8a",
+              "weight": 0.05
+            },
+            {
+              "colour": "#8e4a36",
+              "weight": 0.05
+            },
+            {
+              "colour": "#6f9c7a",
+              "weight": 0.04
+            }
+          ]
+        }
+      }
+    }
+  ],
   "evidence": {
     "method": "Sunlit median orthophoto colour per feature (brighter 75% of pixels; tree crowns keep only excess-green > 0 pixels, roads drop excess-green > 20 verge pixels, water skips dry basins and pools), stratified sample thinned by feature-ID hash, 50/50 calibration/held-out split by feature-ID hash; palettes by deterministic k-means in CIELAB (three_dgeo_tiles.stylecal, ADR 0027).",
     "sources": [
@@ -1323,7 +1442,8 @@
       "tree.archetype_weights: crown shape is not classified",
       "road.width_by_class: widths stay the base profile's",
       "building.facade_palette: stucco, adobe and brick colours set by hand (not measured). OSM tags 30 of 4,442 Tucson buildings with a facade material (14 brick, 14 plaster) and 12 with a colour, too few to fit (ADR 0070)",
-      "building.facade_texture and roof_texture.pitched: fewer, smaller windows and more concrete tile, set by hand (ADR 0070)"
+      "building.facade_texture and roof_texture.pitched: fewer, smaller windows and more concrete tile, set by hand (ADR 0070)",
+      "context_rules.compact-adobe: adobe and painted colours for compact low-rise blocks, set by hand (ADR 0072)"
     ],
     "confidence": "low",
     "limits": [

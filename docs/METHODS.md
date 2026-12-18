@@ -2579,7 +2579,7 @@ All output vertices are local metres about one **anchor**, shared by every layer
 
 #### Stage runner, fingerprints and caching
 
-The build is a fixed sequence of stages (`pipeline/build.py:default_pipeline`): prepare, features, terrain, buildings, transport, water, vegetation, barriers, tiles. Each stage declares:
+The build is a fixed sequence of stages (`pipeline/build.py:default_pipeline`): prepare, features, terrain, transport, water, context, buildings, vegetation, barriers, citymodel, tiles. Context runs before buildings because building styles read its labels ([ADR 0072](decisions/0072-context-rules.md)). Each stage declares:
 
 - its upstream stages;
 - the lock roles it reads;
@@ -2590,14 +2590,16 @@ The build is a fixed sequence of stages (`pipeline/build.py:default_pipeline`): 
 | Stage | Upstream | Algorithm version | Style in fingerprint |
 |---|---|---|---|
 | prepare | – | 3 | no |
-| features | – | 6 | no |
-| terrain | prepare, features | 9 | section `ground` only |
-| buildings | prepare, features, terrain | 19 | whole profile |
-| transport | prepare, features, terrain | 9 | whole profile |
-| water | prepare, features, terrain | 7 | whole profile |
-| vegetation | prepare, features, terrain, buildings | 7 | whole profile |
-| barriers | prepare, features, terrain | 3 | sections `barrier`, `road` |
-| tiles | the six mesh stages | 8 | whole profile (it is copied into the product) |
+| features | – | 7 | no |
+| terrain | prepare, features | 10 | section `ground` only |
+| transport | prepare, features, terrain | 11 | whole profile |
+| water | prepare, features, terrain | 10 | whole profile |
+| context | prepare, features, terrain, transport, water | 9 | no |
+| buildings | prepare, features, terrain, context | 22 | whole profile |
+| vegetation | prepare, features, terrain, buildings | 11 | whole profile |
+| barriers | prepare, features, terrain | 4 | sections `barrier`, `road` |
+| citymodel | terrain, buildings, water | 2 | no |
+| tiles | terrain, buildings, transport, water, vegetation, barriers, citymodel | 9 | whole profile (it is copied into the product) |
 
 **Fingerprint inputs** (`fingerprint_inputs`; the fingerprint is the sha256 of the canonical JSON, with sorted keys and compact separators):
 
@@ -2640,6 +2642,12 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
   - every palette and weight group (facade palettes per group, the roof fallback palette, roof texture weights, the crown palette, tree archetype bands) must have a positive sum, and is normalised to 1;
   - `tree.archetype_weights` must have an `inf` band as the fallback.
 - **Sections:** the top-level keys are `id`, `version`, `scope`, `provisional`, `description` and `global_seed`. The content sections are `building`, `road`, `ground`, `tree`, `water`, `barrier`, and an optional `evidence`. What each section controls is described in the layer sections.
+- **Context rules** (optional, [ADR 0072](decisions/0072-context-rules.md)): `context_rules` is a list of rules.
+  - **Matching:** each rule has `when` (a list of context labels and/or facade groups) and a partial `building` section.
+  - **Applying:** for each building, the first rule matching its context label and facade group is merged over the base section. The label is that of the street block holding its representative point, else its 100 m cell.
+  - **What a rule may change:** facade palettes, jitter, door, roof fallback palette, roof tone and roof-pattern weights. Facade textures are shared per style and cannot change.
+  - **Validation:** each merged section is validated like the base.
+  - **Recording:** `style_choices` records `context` and, when a rule matched, `context_rule`. Without a matching rule the draws are those of the base section.
 - **Scope is advisory:** a profile whose scope excludes the region's country logs a warning and does not block.
 - **Default:** without `--style`, `styles/default.json` is used.
 - **Seeds:** every generated choice for a feature comes from its own generator: `seed = int(sha256(f"{feature_id}|{id}@{version}|{global_seed}")[:16], 16)`, used with NumPy PCG64 (`Style.rng`). The draws are made in a fixed order. So the result depends only on the feature ID and the profile, not on processing order.
@@ -2652,6 +2660,7 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
 | `canterbury.json` | 0.11.0 | NZ, NZ-CAN | yes | calibrated over Kaiapoi ([ADR 0027](decisions/0027-m10-canterbury-style.md)) |
 | `switzerland.json` | 0.3.1 | CH, CH-ZH | yes | [ADR 0040](decisions/0040-zurich-poc.md) |
 | `luxembourg.json` | 0.1.1 | LU | yes | calibrated over Luxembourg City with the Swiss profile as the base ([ADR 0048](decisions/0048-luxembourg-style.md)) |
+| `sonoran.json` | 0.1.0 | US, US-AZ | yes | roofs, roads and crowns measured over Tucson; arid trees ([ADR 0068](decisions/0068-arid-vegetation.md)), facades by hand ([ADR 0070](decisions/0070-sonoran-facades.md)), rule `compact-adobe` ([ADR 0072](decisions/0072-context-rules.md)) |
 
 #### Style calibration from open data (`stylecal`)
 

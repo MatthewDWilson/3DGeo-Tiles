@@ -68,8 +68,9 @@ def context_pipeline() -> Any:
 class ContextStage:
     name = "context"
     #: 2: high-rise 25-35 m; 3-4: WorldCover; 5-6: LCZ, forest type; 7: scrub_bare (ADR 0069);
-    #: 8: before buildings, from footprints and nDSM heights (ADR 0071)
-    algorithm_version = "8"
+    #: 8: before buildings, from footprints and nDSM heights (ADR 0071); 9: output
+    #: names kept (the QA summary no longer overwrites "cells" and "blocks"; ADR 0072)
+    algorithm_version = "9"
     # ADR 0071: no buildings or vegetation, so the styles of both can read the labels.
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "transport", "water")
     # optional: WorldCover (ADR 0057), LCZ and CGLS forest type (ADR 0058)
@@ -151,7 +152,7 @@ class ContextStage:
                 qa[kind]["lcz_agreement"] = metrics.lcz_agreement(gdf)
                 if qa[kind]["lcz_agreement"].get("units"):
                     qa["summary"][f"{kind}_lcz_top2"] = qa[kind]["lcz_agreement"]["top2"]
-                qa["summary"][f"{kind}"] = len(gdf)
+                qa["summary"][f"{kind}_units"] = len(gdf)  # not "{kind}": that is the file
                 qa["summary"][f"{kind}_unknown_share"] = qa[kind]["unknown_share"]
                 qa["summary"][f"{kind}_confidence_median"] = qa[kind]["confidence_median"]
         from three_dgeo_tiles.context.report import contact_sheet, report_markdown

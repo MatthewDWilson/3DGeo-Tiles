@@ -39,7 +39,10 @@ def test_outputs(built: dict[str, Any]) -> None:
                  "context_report.md", "context_sheet.png", "context_qa.json"):  # fmt: skip
         assert (d / name).is_file(), name
     qa = json.loads((d / "context_qa.json").read_text())
-    assert qa["summary"]["cells"] > 0
+    assert qa["summary"]["cells_units"] > 0
+    # ADR 0072: the output names survive the QA summary (they used to be overwritten)
+    assert built["res"]["context"].outputs["cells"] == "context_cells.parquet"
+    assert built["res"]["context"].outputs["blocks"] == "context_blocks.parquet"
 
 
 def test_cells_cover_aoi_and_mixtures_sum(built: dict[str, Any]) -> None:
@@ -54,10 +57,12 @@ def test_cells_cover_aoi_and_mixtures_sum(built: dict[str, Any]) -> None:
     assert set(cells["label"]) <= {*LABELS, "unknown"}
 
 
-def test_no_style_or_geometry_change(built: dict[str, Any]) -> None:
-    """Analysis only: re-running changes nothing, and it is not part of the product."""
+def test_in_the_build_before_buildings(built: dict[str, Any]) -> None:
+    """ADR 0072: the build runs context before buildings (whose styles read it), and
+    re-running the context pipeline changes nothing."""
     from three_dgeo_tiles.pipeline.build import default_pipeline
 
-    assert "context" not in [s.name for s in default_pipeline().stages]
+    names = [s.name for s in default_pipeline().stages]
+    assert names.index("context") < names.index("buildings")
     res = context_pipeline().run(built["ctx"])
     assert all(r.skipped for r in res.values())

@@ -44,7 +44,20 @@ LAYER_SOURCES: dict[str, tuple[str, ...]] = {
         "infrastructure",
         "water",
     ),
-    "buildings": ("buildings", "buildings_3d", "lidar", "dem", "dsm", "imagery", "geoid"),
+    # ADR 0072: building styles follow the context labels, which read WorldCover; LCZ
+    # and forest type are only checked, but the context stage reads them too.
+    "buildings": (
+        "buildings",
+        "buildings_3d",
+        "lidar",
+        "dem",
+        "dsm",
+        "imagery",
+        "geoid",
+        "land_cover_grid",
+        "lcz_grid",
+        "forest_type_grid",
+    ),
     "transport": ("transport", "dem", "geoid"),
     # ADR 0066/0067: the wet-or-dry decision and the dry-bed colour read the imagery
     # and, where locked, the Sentinel-2 series.

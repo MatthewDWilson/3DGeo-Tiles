@@ -270,3 +270,28 @@ def test_footprint_heights_from_ndsm(tmp_path: Path) -> None:
         h = metrics.footprint_heights(fps, d, s)
     assert h["roof"] == pytest.approx(6.0, abs=0.01)
     assert np.isnan(h["off"])
+
+
+def test_labels_at_prefers_block_then_cell(tmp_path: Path) -> None:
+    """ADR 0072: a building takes its street block's label, else its cell's."""
+    from types import SimpleNamespace
+
+    from three_dgeo_tiles.context.lookup import labels_at
+
+    cells = gpd.GeoDataFrame(
+        {"unit_id": ["c0", "c1"], "label": ["open_lowrise", "woodland"]},
+        geometry=[shapely.box(0, 0, 100, 100), shapely.box(100, 0, 200, 100)],
+        crs="EPSG:2193",
+    )
+    blocks = gpd.GeoDataFrame(
+        {"unit_id": ["b0"], "label": ["compact_lowrise"]},
+        geometry=[shapely.box(10, 10, 60, 60)],
+        crs="EPSG:2193",
+    )
+    cells.to_parquet(tmp_path / "c.parquet")
+    blocks.to_parquet(tmp_path / "b.parquet")
+    res = SimpleNamespace(dir=tmp_path, outputs={"cells": "c.parquet", "blocks": "b.parquet"})
+    pts = [shapely.Point(20, 20), shapely.Point(80, 80), shapely.Point(150, 50),
+           shapely.Point(500, 500)]  # fmt: skip
+    assert labels_at(res, pts) == ["compact_lowrise", "open_lowrise", "woodland", None]
+    assert labels_at(None, pts) == [None] * 4
