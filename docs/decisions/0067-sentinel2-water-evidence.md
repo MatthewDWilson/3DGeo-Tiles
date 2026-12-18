@@ -65,8 +65,21 @@ The modified NDWI (green and SWIR, B11) did no better on these.
    `sentinel2_check` tabulates agreement with the build's decisions. This is the test the human asked for, repeatable on any site that has NAIP.
 5. **Attribution:** the water layer now credits the imagery (which ADR 0066's dry beds already use) and the satellite series.
 
-## Results
-(Filled in from the Tucson and Catalina Foothills builds.)
+## Results (19 December 2026)
+Builds: 59 locked scenes per AOI. Water stage: 66 s at Tucson. Both builds pass QA, with 0 validator errors and 0 warnings. Every feature had Sentinel-2 evidence.
+
+The build's own decisions (NAIP and LiDAR, ADR 0066) are the reference. The table shows what Sentinel-2 would decide without NAIP:
+
+| | Features | S2 only: agree | S2 + LiDAR: agree | Wet called dry | Dry called wet |
+|---|---|---|---|---|---|
+| Tucson | 96 | 81 (84%) | 85 (89%) | 0 | 15 (S2 only), 11 (S2 + LiDAR) |
+| Catalina Foothills | 107 | 98 (92%) | 99 (93%) | 1 | 8, 7 |
+
+- **Errors fall almost all on the safe side.** A dry channel stays wet when the map does not tag it intermittent, or when a 10 m pixel catches a nearby pool.
+- **The one wet feature called dry** (Catalina) is a small intermittent stream. There, NAIP was ambiguous (NDWI water share between 0.1 and 0.3), so the build kept the default.
+- **Pools stay wet** because of the default, not because Sentinel-2 sees them. It sees water in about half of them.
+- **Product changes:** one Tucson feature, too small for the NAIP evidence (fewer than 20 pixels), changes from wet (default) to dry (`sentinel2+intermittent`). Tucson now has 67 dry beds and 29 wet features. Catalina's states are unchanged.
+- **Without NAIP or LiDAR:** at a site like Tucson, Sentinel-2 would get about 85–90% of the features right. The errors would be dry washes shown as water, not pools shown dry.
 
 ## Consequences
 - **Where there is no NIR imagery or LiDAR,** Sentinel-2 can keep a river or pond wet, and can dry a channel only where the map already says intermittent. Narrow features remain the map's call.
