@@ -118,8 +118,45 @@ class Style:
             return merged_building(self.doc["building"], rule), str(rule["id"])
         return self.doc["building"], None
 
+    def tree_section(
+        self, vegetation_context: str | None, context: str | None
+    ) -> tuple[Mapping[str, Any], str | None]:
+        """The tree section for a tree with ``vegetation_context`` (ADR 0073) in
+        ``context`` (a context label, or None): the first matching ``tree.context_rules``
+        entry merged over the base section, and that rule's ID; else the base section
+        and None (ADR 0074)."""
+        base = self.doc["tree"]
+        for rule in base.get("context_rules") or ():
+            when = rule["when"]
+            if (
+                "vegetation_context" in when
+                and vegetation_context not in when["vegetation_context"]
+            ):
+                continue
+            if "context" in when and context not in when["context"]:
+                continue
+            key = canonical([base, rule["tree"]])
+            if key not in _MERGED:
+                _MERGED[key] = merged_tree(base, rule["tree"])
+            return _MERGED[key], str(rule["id"])
+        return base, None
+
 
 _MERGED: dict[str, Mapping[str, Any]] = {}
+
+
+def merged_tree(base: Mapping[str, Any], over: Mapping[str, Any]) -> dict[str, Any]:
+    """The tree section with a rule's overrides (ADR 0074): archetype weights, crown
+    palette and shape rules replace the base's whole (a rule defines its own height
+    bands); crown palettes per archetype replace the base's archetype by archetype. The
+    result has no ``context_rules``."""
+    out = {k: v for k, v in base.items() if k != "context_rules"}
+    for k, v in over.items():
+        if k == "crown_palette_by_archetype":
+            out[k] = {**(base.get(k) or {}), **v}
+        else:
+            out[k] = v
+    return out
 
 
 def deep_merge(base: Mapping[str, Any], over: Mapping[str, Any]) -> dict[str, Any]:
@@ -209,12 +246,30 @@ def validate_style(doc: Mapping[str, Any], schema: Mapping[str, Any]) -> None:
     ids = [r["id"] for r in doc.get("context_rules") or ()]
     if len(ids) != len(set(ids)):
         raise StyleError("context_rules: rule IDs must be unique")
-    _normalise([p["weight"] for p in doc["tree"]["crown_palette"]], "tree.crown_palette")
-    bands = doc["tree"]["archetype_weights"]
+    _validate_tree(doc["tree"], "tree")
+    for rule in doc["tree"].get("context_rules") or ():
+        where = f"tree.context_rules.{rule['id']}"
+        merged = merged_tree(doc["tree"], rule["tree"])
+        try:
+            jsonschema.Draft202012Validator(schema).validate({**doc, "tree": merged})
+        except jsonschema.ValidationError as e:
+            loc = "/".join(str(p) for p in e.absolute_path) or "<root>"
+            raise StyleError(f"{where}: merged {loc}: {e.message}") from None
+        _validate_tree(merged, where)
+    tids = [r["id"] for r in doc["tree"].get("context_rules") or ()]
+    if len(tids) != len(set(tids)):
+        raise StyleError("tree.context_rules: rule IDs must be unique")
+
+
+def _validate_tree(t: Mapping[str, Any], where: str) -> None:
+    _normalise([p["weight"] for p in t["crown_palette"]], f"{where}.crown_palette")
+    for kind, palette in (t.get("crown_palette_by_archetype") or {}).items():
+        _normalise([p["weight"] for p in palette], f"{where}.crown_palette_by_archetype.{kind}")
+    bands = t["archetype_weights"]
     if "inf" not in bands:
-        raise StyleError("tree.archetype_weights: needs an 'inf' band (the fallback)")
+        raise StyleError(f"{where}.archetype_weights: needs an 'inf' band (the fallback)")
     for band, w in bands.items():
-        _normalise(list(w.values()), f"tree.archetype_weights.{band}")
+        _normalise(list(w.values()), f"{where}.archetype_weights.{band}")
 
 
 def _validate_building(b: Mapping[str, Any], where: str) -> None:

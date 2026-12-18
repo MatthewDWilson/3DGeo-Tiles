@@ -1,6 +1,6 @@
 {
   "id": "canterbury",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "scope": [
     "NZ",
     "NZ-CAN"
@@ -355,7 +355,20 @@
     },
     "trunk_colour": "#5b4636",
     "canopy_colour": "#4f6f3d",
-    "roughness": 0.9
+    "roughness": 0.9,
+    "context_rules": [
+      {
+        "id": "shelterbelt-conifers",
+        "note": "Canterbury Plains shelterbelts are mostly Monterey pine and macrocarpa, with some poplar: conifers, and columnar forms for the poplars. Set by hand (ADR 0074).",
+        "when": {"vegetation_context": ["shelterbelt"]},
+        "tree": {
+          "archetype_weights": {
+            "6": {"conifer": 0.7, "columnar": 0.3},
+            "inf": {"conifer": 0.85, "columnar": 0.15}
+          }
+        }
+      }
+    ]
   },
   "water": {
     "colour": "#41494c",
@@ -449,6 +462,7 @@
     "not_observed": [
       "building.facade_palette: facades are not visible from above",
       "tree.archetype_weights: crown shape is not classified",
+      "tree.context_rules.shelterbelt-conifers: conifer and columnar shelterbelts set by hand, not measured (ADR 0074)",
       "road.width_by_class: widths stay the base profile's",
       "road rail classes, rail_track and rail_sleeper: copied from default@1.5.0 (0.1.1), not measured",
       "road markings: copied from default@1.8.0 (0.3.0), not measured",

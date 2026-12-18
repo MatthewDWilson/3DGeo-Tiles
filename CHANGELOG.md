@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.11.0] — 2026-12-18
+
+- Context-conditioned tree styles (Phase 2 D1, part 2; ADR 0074). A style's optional `tree.context_rules` select archetype weights, crown palettes and shape rules by vegetation context and context label; the merged section is validated and the rule is recorded as `context_rule` (counted in `vegetation_qa.json`). Styles without rules are unchanged. The Canterbury profile (0.12.0) gets the first rule, `shelterbelt-conifers`: Kaiapoi's 343 shelterbelt trees become conifers and columnar trees. Products change: vegetation is algorithm version 13, and Canterbury's new version redraws its features.
+
 ## [0.10.0] — 2026-12-18
 
 - Vegetation contexts (Phase 2 D1, part 1; ADR 0073). Every tree gets one context (mangrove, wetland, riparian, park, woodland, street tree, shelterbelt, garden or other) from mapped land use, water, carriageways, the context label and LiDAR crown rows (long, narrow, locally straight and tall), recorded as `vegetation_context` in `style_choices` and counted in `vegetation_qa.json`. Appearance is unchanged; styles that use the context come next. The vegetation layer now credits land use and cover, water, transport and the context grids. Products change: vegetation is algorithm version 12, with transport, water and context upstream.

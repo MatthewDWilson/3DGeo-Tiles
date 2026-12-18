@@ -1704,6 +1704,7 @@ With `canopy_relief.res_m` = 3 m ([ADR 0047](decisions/0047-northland-rural-appe
 
 Each tree draws its appearance from the style's per-feature random generator (plan §5.10): PCG64 seeded with the first 16 hex digits of `sha256("<feature_id>|<style id>@<version>|<global_seed>")`. The draws are made in a fixed order:
 
+0. **Section** ([ADR 0074](decisions/0074-tree-context-rules.md)): the first of the style's `tree.context_rules` whose `when` matches the tree's vegetation context (§8.13) and context label gives the archetype weights, crown palettes and shape rules used below. The rule ID is recorded as `context_rule` in `style_choices`, and `vegetation_qa.json` counts the trees per rule (`context_rules`). Without a matching rule, the base section applies. This is a lookup, not a draw.
 1. **Archetype** from `tree.archetype_weights`, by height band. In `default@1.16.0` (and the other three shipped styles):
 
    | Height band | round_broadleaf | conifer | columnar |
@@ -1758,7 +1759,7 @@ With the style's optional `tree.foliage_texture` ([ADR 0021](decisions/0021-m10-
   - v is metres above the base.
   - Each ring repeats its seam vertex. Poles and cap centres get one vertex per segment, at the segment's middle angle, so a fan triangle never spans the whole texture.
   - Patch caps use plan x and y. Patch walls use arc length and height, keeping the closing vertex so u does not wrap.
-- **Without the key** (`canterbury@0.11.0`), the meshes use the original topology without seam or pole vertices, and the trees are vertex-coloured only.
+- **Without the key** (`canterbury@0.12.0`), the meshes use the original topology without seam or pole vertices, and the trees are vertex-coloured only.
 
 The trunk shares the material; on the brown trunk colour the same texture reads as bark.
 
@@ -1809,7 +1810,7 @@ Each tree gets one context, recorded as `vegetation_context` in its `style_choic
   | Zurich | 14,599 | 30.2% | 49.2% | 7.6% | 8.3% | 2.9% | 0.0% | 1.7% |
 
   Northland also has 5.2% mangrove and 0.3% wetland; Kaiapoi has 2 wetland trees.
-- **Appearance is unchanged:** the context is recorded only. Styles that use it are a later step (plan D1, part 2).
+- **Styles can use it** (opt-in, [ADR 0074](decisions/0074-tree-context-rules.md)): a style's `tree.context_rules` select the tree section by context (§8.8). Without rules, appearance is unchanged.
 
 ### Inputs and outputs
 
@@ -2684,6 +2685,10 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
   - every palette and weight group (facade palettes per group, the roof fallback palette, roof texture weights, the crown palette, tree archetype bands) must have a positive sum, and is normalised to 1;
   - `tree.archetype_weights` must have an `inf` band as the fallback.
 - **Sections:** the top-level keys are `id`, `version`, `scope`, `provisional`, `description` and `global_seed`. The content sections are `building`, `road`, `ground`, `tree`, `water`, `barrier`, and an optional `evidence`. What each section controls is described in the layer sections.
+- **Tree context rules** (optional, [ADR 0074](decisions/0074-tree-context-rules.md)): `tree.context_rules` work the same way for trees.
+  - **Matching:** a rule's `when` lists vegetation contexts (§8.13) and/or context labels.
+  - **What a rule may change:** archetype weights, the crown palette and shape rules are replaced whole (a rule defines its own height bands); crown palettes per archetype are replaced archetype by archetype. Trunk, canopy and foliage settings are shared.
+  - **Validation:** each merged section is validated like the base.
 - **Context rules** (optional, [ADR 0072](decisions/0072-context-rules.md)): `context_rules` is a list of rules.
   - **Matching:** each rule has `when` (a list of context labels and/or facade groups) and a partial `building` section.
   - **Applying:** for each building, the first rule matching its context label and facade group is merged over the base section. The label is that of the street block holding its representative point, else its 100 m cell.
@@ -2699,7 +2704,7 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
 | Profile | Version | Scope | Provisional | Notes |
 |---|---|---|---|---|
 | `default.json` | 1.16.0 | global | no | generic, no regional claims |
-| `canterbury.json` | 0.11.0 | NZ, NZ-CAN | yes | calibrated over Kaiapoi ([ADR 0027](decisions/0027-m10-canterbury-style.md)) |
+| `canterbury.json` | 0.12.0 | NZ, NZ-CAN | yes | calibrated over Kaiapoi ([ADR 0027](decisions/0027-m10-canterbury-style.md)); rule `shelterbelt-conifers` ([ADR 0074](decisions/0074-tree-context-rules.md)) |
 | `switzerland.json` | 0.3.1 | CH, CH-ZH | yes | [ADR 0040](decisions/0040-zurich-poc.md) |
 | `luxembourg.json` | 0.1.1 | LU | yes | calibrated over Luxembourg City with the Swiss profile as the base ([ADR 0048](decisions/0048-luxembourg-style.md)) |
 | `sonoran.json` | 0.1.0 | US, US-AZ | yes | roofs, roads and crowns measured over Tucson; arid trees ([ADR 0068](decisions/0068-arid-vegetation.md)), facades by hand ([ADR 0070](decisions/0070-sonoran-facades.md)), rule `compact-adobe` ([ADR 0072](decisions/0072-context-rules.md)) |
