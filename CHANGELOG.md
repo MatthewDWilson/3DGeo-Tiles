@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.8.2] — 2026-12-18
+
+- The context layer runs before buildings (Phase 2 C1, part 1; ADR 0071). It reads the features' footprints with heights from the nDSM (95th percentile, within 0.16 m median of the built heights), and no longer reads the buildings or vegetation outputs, so their styles can depend on it next. Labels are 96–100% unchanged in NZ and the US; Zurich (84%) and Luxembourg (88%) shift because their official heights were measured from the lowest base point. Agreement with the LCZ map improves there. Tree-count and LoD metrics are dropped (no label used them). The context stage is algorithm version 8. Analysis only: products do not change. Also records the decisions from the US review (#40): facades are good enough for now; styles stay opt-in.
+
 ## [0.8.1] — 2026-12-18
 
 - Screenshots of every viewpoint of both US AOIs at 0.8.0 with the Sonoran style, for the US review checkpoint (`docs/evidence/us-checkpoint/`). Docs only: products do not change.

@@ -15,9 +15,7 @@ from three_dgeo_tiles.context import labels, metrics
 
 
 def _buildings(polys: list[shapely.Polygon], height: float = 6.0) -> gpd.GeoDataFrame:
-    return gpd.GeoDataFrame(
-        {"height_m": [height] * len(polys), "lod": ["LoD2.2"] * len(polys)}, geometry=polys
-    )
+    return gpd.GeoDataFrame({"height_m": [height] * len(polys)}, geometry=polys)
 
 
 def test_units_grid_aligned_and_clipped() -> None:
@@ -246,3 +244,29 @@ def test_every_label_has_a_colour() -> None:
     from three_dgeo_tiles.context.report import COLOURS
 
     assert set(labels.LABELS) | {"unknown"} <= set(COLOURS)
+
+
+def test_footprint_heights_from_ndsm(tmp_path: Path) -> None:
+    """ADR 0071: a footprint's height is the p95 nDSM over its cells, before buildings
+    are reconstructed; a footprint off the rasters has none."""
+    import rasterio
+    from rasterio.transform import from_origin
+
+    tr = from_origin(0.0, 20.0, 1.0, 1.0)
+    dem = np.full((20, 20), 10.0, dtype="float32")
+    dsm = dem.copy()
+    dsm[5:15, 5:15] = 16.0  # a 6 m flat roof, x 5-15, y 5-15
+    dsm[8, 8] = 30.0  # one antenna cell does not lift p95 much over 100 cells
+    paths = {}
+    for name, arr in (("dem", dem), ("dsm", dsm)):
+        paths[name] = tmp_path / f"{name}.tif"
+        with rasterio.open(paths[name], "w", driver="GTiff", height=20, width=20, count=1,
+                           dtype="float32", transform=tr) as f:  # fmt: skip
+            f.write(arr, 1)
+    fps = gpd.GeoSeries(
+        [shapely.box(5, 5, 15, 15), shapely.box(100, 100, 110, 110)], index=["roof", "off"]
+    )
+    with rasterio.open(paths["dem"]) as d, rasterio.open(paths["dsm"]) as s:
+        h = metrics.footprint_heights(fps, d, s)
+    assert h["roof"] == pytest.approx(6.0, abs=0.01)
+    assert np.isnan(h["off"])

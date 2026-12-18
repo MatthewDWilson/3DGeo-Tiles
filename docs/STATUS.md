@@ -80,6 +80,11 @@
     - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
 - **Desert context label (ADR 0069; 0.7.1):** `scrub_bare` covers open desert scrub, bare ground and mapped scrub. Tucson: 96 cells (12%), 80 of them were `agricultural`. Northland mangroves stay `water`.
 - **Sonoran facades (ADR 0070; 0.8.0):** stucco, adobe and brick walls, set by hand (OSM tags too few facades to measure); fewer windows; more roof tile. Both US builds QA pass, validator 0/0.
+- **Context before buildings (ADR 0071; 0.8.2):** context reads features with p95 nDSM heights, so buildings and vegetation can use the labels (C1 part 1). Labels 96–100% unchanged in NZ/US; Zurich 84%, Luxembourg 88%; LCZ agreement improves there.
+- **US interim review (#40), 18 December 2026:**
+  - **Facades:** good enough for now.
+  - **Styles:** opt-in and user-configurable.
+  - **Future work:** a location-based style catalogue for the default when no style is given, with several styles per country where climates differ (e.g. US).
 - **Coordination:** from 19 December 2026 Matthew coordinates through his private agent hub; this agent is `3dgeo-tiles` there.
 - **ADR numbers:** M12 uses 0060–0064; Phase 2 uses 0053–0059, then 0065 onwards.
 

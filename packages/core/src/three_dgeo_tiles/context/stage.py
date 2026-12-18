@@ -2,7 +2,8 @@
 """The ``context`` stage (Phase 2 plan B1, ADR 0055): urban and land context per cell
 and per street block.
 
-Analysis only: it reads the canonical features, the stage companions and the
+Analysis only: it reads the canonical features (footprints with nDSM heights, ADR 0071),
+the transport and water companions and the
 prepared LiDAR rasters, and changes no geometry and no style. It is not part of the
 product; ``3dgeo-tiles analyze-context`` runs it (with the stages it needs) and copies
 its outputs out:
@@ -52,27 +53,25 @@ def _polygons(gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
 
 def context_pipeline() -> Any:
     """The stages the context layer reads, then the context stage."""
-    from three_dgeo_tiles.buildings.stage import BuildingsStage
     from three_dgeo_tiles.features.stage import FeaturesStage
     from three_dgeo_tiles.pipeline.runner import Pipeline
     from three_dgeo_tiles.prepare.stage import PrepareStage
     from three_dgeo_tiles.terrain.stage import TerrainStage
     from three_dgeo_tiles.transport.stage import TransportStage
-    from three_dgeo_tiles.vegetation.stage import VegetationStage
     from three_dgeo_tiles.water.stage import WaterStage
 
-    stages = [PrepareStage(), FeaturesStage(), TerrainStage(), BuildingsStage(),
-              TransportStage(), WaterStage(), VegetationStage(), ContextStage()]  # fmt: skip
+    stages = [PrepareStage(), FeaturesStage(), TerrainStage(), TransportStage(),
+              WaterStage(), ContextStage()]  # fmt: skip
     return Pipeline(stages)  # type: ignore[arg-type]
 
 
 class ContextStage:
     name = "context"
-    #: 2: high-rise 25-35 m; 3-4: WorldCover; 5-6: LCZ, forest type; 7: scrub_bare (ADR 0069)
-    algorithm_version = "7"
-    upstream: tuple[str, ...] = (
-        "prepare", "features", "terrain", "buildings", "transport", "water", "vegetation",
-    )  # fmt: skip
+    #: 2: high-rise 25-35 m; 3-4: WorldCover; 5-6: LCZ, forest type; 7: scrub_bare (ADR 0069);
+    #: 8: before buildings, from footprints and nDSM heights (ADR 0071)
+    algorithm_version = "8"
+    # ADR 0071: no buildings or vegetation, so the styles of both can read the labels.
+    upstream: tuple[str, ...] = ("prepare", "features", "terrain", "transport", "water")
     # optional: WorldCover (ADR 0057), LCZ and CGLS forest type (ADR 0058)
     lock_roles: tuple[str, ...] = ("land_cover_grid", "lcz_grid", "forest_type_grid")
     config_key = "context"
@@ -86,8 +85,7 @@ class ContextStage:
         prep, feats = upstream["prepare"], upstream["features"]
         aoi = ctx.aoi.nztm  # the processing CRS (the name predates regions)
         layers = {
-            "buildings": _read(upstream["buildings"], "companion"),
-            "vegetation": _read(upstream["vegetation"], "companion"),
+            "buildings": _polygons(_read(feats, "buildings")),
             "land": _polygons(_read(feats, "land")),
             "roads": _polygons(_read(upstream["transport"], "companion")),
             "water": _polygons(_read(upstream["water"], "companion")),
@@ -131,6 +129,14 @@ class ContextStage:
         dem_path = prep.dir / prep.outputs["dem"]["file"]
         dsm_path = prep.dir / prep.outputs["dsm"]["file"]
         with rasterio.open(dem_path) as dem, rasterio.open(dsm_path) as dsm:
+            b = layers["buildings"].copy()
+            b["height_m"] = metrics.footprint_heights(b.geometry, dem, dsm)
+            layers["buildings"] = b
+            qa["footprint_heights"] = {
+                "footprints": len(b),
+                "with_height": int(b["height_m"].notna().sum()),
+                "height_median_m": round(float(b["height_m"].median()), 2) if len(b) else None,
+            }
             for kind, geoms in units.items():
                 raw = metrics.all_metrics(geoms, layers, dem, dsm, landcover, grids)
                 mix = labels.mixture(raw)
