@@ -104,7 +104,7 @@ class Style:
         return sec
 
     def building_section(
-        self, context: str | None, group: str
+        self, context: str | None, group: str, archetype: str | None = None
     ) -> tuple[Mapping[str, Any], str | None]:
         """The building section for a building in ``context`` (a context label, or None)
         with facade ``group``: the first matching ``context_rules`` entry merged over the
@@ -114,6 +114,8 @@ class Style:
             if "context" in when and context not in when["context"]:
                 continue
             if "facade_group" in when and group not in when["facade_group"]:
+                continue
+            if "archetype" in when and archetype not in when["archetype"]:  # ADR 0075
                 continue
             return merged_building(self.doc["building"], rule), str(rule["id"])
         return self.doc["building"], None

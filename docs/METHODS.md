@@ -1061,6 +1061,36 @@ Appearance is drawn from the style profile (`styles/default.json`, `default@1.16
 
 Facades of reconstructed buildings are always style-inferred, so these buildings carry `synthetic_appearance` = 1.
 
+#### 5.8a Archetypes (ADR 0075)
+
+Each building gets an archetype, a confidence and the evidence behind it, recorded in `style_choices` as `archetype`, `archetype_confidence` and `archetype_evidence` ([ADR 0075](decisions/0075-building-archetypes.md)). Building `context_rules` can match on it (`when.archetype`, §12). Parameters are in `config/pipeline.yml` → `buildings.archetypes`.
+
+1. **Use.** The first of these gives the building's use (residential, commercial, industrial, farm, civic or outbuilding):
+
+   | Evidence | Source | Confidence |
+   |---|---|---|
+   | `class` | the footprint's mapped class or subtype (Overture, OSM `building=*`) | 0.9 |
+   | `form` | a small building, under 40 m² and 4.5 m: an outbuilding | 0.5 |
+   | `land` | the smallest Overture land-use polygon under the footprint's representative point (residential, commercial, retail, industrial, farmyard, farmland, education, religious, medical) | 0.7 |
+   | `label` | the context label (ADR 0072), for footprints up to 3,000 m² (a label describes the neighbourhood, not a station hall): `open_lowrise`, `compact_lowrise`, `sparse_built` and `open_midrise` give residential; `compact_midrise` and `compact_highrise` commercial; `large_lowrise` industrial; `agricultural` farm | 0.5 |
+   | `none` | none of these: `unknown` | 0.2 |
+
+2. **Form** then splits the use. The height is the LiDAR height (roof top above ground). Floors are the mapped `num_floors`, else height / 3 m.
+   - **Towers:** buildings of at least 40 m, except industrial buildings of 2,000 m² or more.
+   - **Residential:** `apartment_block` from 3.5 floors or 450 m² of footprint; `attached_house` where at least 10% of the outline is within 0.5 m of another footprint; otherwise `detached_house`.
+   - **Commercial:** `commercial_midrise` from 4 floors, otherwise `shop_office_lowrise`.
+   - **The other uses** map to one archetype each: `industrial_shed`, `farm_building`, `civic` and `outbuilding`.
+3. **Official buildings** (swissBUILDINGS3D) take their height from the mesh and have no mapped class.
+
+Spike (19 December 2026, cached stage outputs):
+
+| AOI | Buildings | Detached | Attached | Apartments | Shop/office | Midrise | Tower | Industrial | Civic | Outbuilding | Evidence |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Kaiapoi | 4,642 | 73.8% | 1.9% | 0.8% | 1.0% | 0.0% | – | 2.4% | 1.3% | 18.3% | land 76%, label 23% |
+| Christchurch | 22,209 | 58.3% | 6.8% | 4.8% | 6.1% | 0.6% | 0.0% | 4.9% | 1.9% | 16.3% | land 63%, class 19%, label 18% |
+| Tucson | 3,976 | 58.3% | 3.7% | 6.9% | 8.3% | 1.9% | 0.4% | 1.1% | 1.8% | 17.0% | class 73%, label 13%, land 13% |
+| Zurich | 5,121 | 3.7% | 7.8% | 76.5% | 0.9% | 2.8% | 0.6% | 0.3% | 4.1% | 2.6% | land 92%, label 6% |
+
 #### 5.9 Roofs: colour evidence and procedural textures
 
 The orthophoto is evidence for the roof colour only, never its texture ([ADR 0031](decisions/0031-m10-procedural-roofs.md), which removed the per-tile ortho roof atlas of [ADR 0022](decisions/0022-m10-building-and-roof-textures.md)).
@@ -1129,6 +1159,7 @@ Written to `work/buildings/<fp16>/`:
 - **Roof textures are generic.** The four patterns stand for materials; roof plant, skylights and solar panels are not modelled ([ADR 0031](decisions/0031-m10-procedural-roofs.md)). The orthophoto is not a true ortho, so roof colours of tall buildings can still be wrong when the spread test passes.
 - **Unobserved rules use simple tests.** `no_building` needs a DSM; `dsm_conflict` uses the per-building median and is off outside Luxembourg. Edit times in footprint records are edit dates, not survey dates, so `newer_footprint` only lets much taller records win; demolished buildings still in the LiDAR are only caught by the street-conflict rule, and only on public streets of the non-minor classes ([ADR 0035](decisions/0035-m10-streets-guide-layout.md)).
 - **Official buildings are kept as published.** They can disagree with the LiDAR (ACT roofs a median 0.36 m below the 2024 LiDAR roof points; ADR 0042) and the official source wins where they disagree, regardless of date. swissBUILDINGS3D bases lie 3–6 m below the terrain, so walls run into the ground, and official `height_m` is measured from that lowest vertex, not from `ground_elev_m`. Official ground surfaces are written with the rest of the mesh. swissBUILDINGS3D walls get plain style colours without facade textures ([ADR 0044](decisions/0044-swissbuildings3d-source.md)). The 0.5 share that removes a later official source's buildings under an earlier one is a constant, not configuration.
+- **Archetypes are rules over sparse evidence** ([ADR 0075](decisions/0075-building-archetypes.md)). Without a mapped class they rest on land use and the context label, so a shop in a residential zone is a house, and mixed use (shops under flats) is one or the other. There is no ground truth yet; the Swiss building register (C4) will give one for Zurich.
 - **Procedural and flagged buildings** keep the `height_confidence` of the record they replace.
 - **The LoD2.2 share counts official buildings**, so with an official source it mostly measures the official coverage rather than roofer's success.
 - **L1 blocks are not checked against the terrain**: base-gap QA covers L3 geometry only.
@@ -2638,7 +2669,7 @@ The build is a fixed sequence of stages (`pipeline/build.py:default_pipeline`): 
 | transport | prepare, features, terrain | 11 | whole profile |
 | water | prepare, features, terrain | 10 | whole profile |
 | context | prepare, features, terrain, transport, water | 9 | no |
-| buildings | prepare, features, terrain, context | 22 | whole profile |
+| buildings | prepare, features, terrain, context | 23 | whole profile |
 | vegetation | prepare, features, terrain, transport, water, context, buildings | 12 | whole profile |
 | barriers | prepare, features, terrain | 4 | sections `barrier`, `road` |
 | citymodel | terrain, buildings, water | 2 | no |
@@ -2690,7 +2721,7 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
   - **What a rule may change:** archetype weights, the crown palette and shape rules are replaced whole (a rule defines its own height bands); crown palettes per archetype are replaced archetype by archetype. Trunk, canopy and foliage settings are shared.
   - **Validation:** each merged section is validated like the base.
 - **Context rules** (optional, [ADR 0072](decisions/0072-context-rules.md)): `context_rules` is a list of rules.
-  - **Matching:** each rule has `when` (a list of context labels and/or facade groups) and a partial `building` section.
+  - **Matching:** each rule has `when` (lists of context labels, facade groups and/or archetypes, §5.8a) and a partial `building` section.
   - **Applying:** for each building, the first rule matching its context label and facade group is merged over the base section. The label is that of the street block holding its representative point, else its 100 m cell.
   - **What a rule may change:** facade palettes, jitter, door, roof fallback palette, roof tone and roof-pattern weights. Facade textures are shared per style and cannot change.
   - **Validation:** each merged section is validated like the base.
