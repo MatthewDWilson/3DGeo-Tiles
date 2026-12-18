@@ -145,7 +145,14 @@ vegetation:         # plan §6.8; archetypes, colours and seeds come from the st
   # Plan §6.8 step 1: without classes 3-5 in the AOI (3DEP Tucson; ADR 0065), class 1
   # points above hag_min_m and outside the footprints buffered by footprint_buffer_m.
   # ndvi_min applies where prepare has an NDVI raster (prepare.ortho.nir_band set).
-  fallback: {from_class: 1, hag_min_m: 2.0, footprint_buffer_m: 1.5, ndvi_min: 0.1}
+  fallback:
+    from_class: 1
+    hag_min_m: 2.0
+    footprint_buffer_m: 1.5
+    ndvi_min: 0.1
+    # Wires and bridge decks (ADR 0068): points above a vertical gap of gap_m in a cell_m
+    # column, with fewer than max_neighbours such points in the 3 x 3 cells around them.
+    suspended: {gap_m: 3.0, cell_m: 1.0, max_neighbours: 40}
   chm_res_m: 0.5
   margin_m: 15            # CHM context around each L2 cell
   trunk_sink_m: 0.3       # trunk base below the rendered terrain
