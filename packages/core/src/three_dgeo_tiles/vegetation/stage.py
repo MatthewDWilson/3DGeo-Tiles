@@ -580,7 +580,8 @@ class VegetationStage:
     # 8: mid-level canopy (ADR 0049); 9: tree colours, off roofs
     # 10: licence_refs as source IDs (#62); building holes kept in patches
     # 11: the class-1 fallback drops suspended points (ADR 0068)
-    algorithm_version = "12"  # 12: vegetation contexts (ADR 0073)
+    # 12: vegetation contexts (ADR 0073)
+    algorithm_version = "13"  # 13: tree context_rules (ADR 0074)
     upstream: tuple[str, ...] = (
         "prepare",
         "features",
@@ -716,26 +717,31 @@ class VegetationStage:
         tree_heights = []
         archetype_counts: dict[str, int] = {}
         all_trees = [t for step in sorted(results) for t in results[step]["trees"]]
-        tree_ctx = iter(self._contexts(cfg.get("context") or {}, upstream, all_trees, mangrove))
+        vctxs, vlabels = self._contexts(cfg.get("context") or {}, upstream, all_trees, mangrove)
+        tree_ctx = iter(zip(vctxs, vlabels, strict=True))
         context_counts: dict[str, int] = {}
+        rule_counts: dict[str, int] = {}
         for step in sorted(results):
             for t in results[step]["trees"]:
-                vctx = next(tree_ctx)
+                vctx, vlabel = next(tree_ctx)
                 context_counts[vctx] = context_counts.get(vctx, 0) + 1
+                # ADR 0074: the style's tree section for this context
+                sec, tree_rule = style.tree_section(vctx, vlabel)
+                if tree_rule:
+                    rule_counts[tree_rule] = rule_counts.get(tree_rule, 0) + 1
                 fid = tree_id(lidar_src, t.get("peak_x", t["x"]), t.get("peak_y", t["y"]))
                 rng = style.rng(fid)
-                kind = arch.choose(rng, t["height"], tree_style["archetype_weights"])
+                kind = arch.choose(rng, t["height"], sec["archetype_weights"])
                 # After the draw, so other trees keep their choices (#52): the
                 # measured shape where the style has shape rules (ADR 0068), and
                 # mangrove inside mapped mangroves.
                 kind = (
-                    arch.shape_rule(t["height"], t["crown_radius"], tree_style.get("shape_rules"))
-                    or kind
+                    arch.shape_rule(t["height"], t["crown_radius"], sec.get("shape_rules")) or kind
                 )
                 if mangrove is not None and shapely.contains_xy(mangrove, t["x"], t["y"]):
                     kind = "mangrove"
-                palette = (tree_style.get("crown_palette_by_archetype") or {}).get(
-                    kind, tree_style["crown_palette"]
+                palette = (sec.get("crown_palette_by_archetype") or {}).get(
+                    kind, sec["crown_palette"]
                 )  # issue #31: darker conifers, lighter round broadleaf
                 crown_hex = pick_colour(rng, palette)
                 crown = hex_rgba(crown_hex)
@@ -792,6 +798,7 @@ class VegetationStage:
                                 "detail": detail,
                                 "crown_colour": crown_hex,
                                 "vegetation_context": vctx,
+                                **({"context_rule": tree_rule} if tree_rule else {}),
                             },
                             sort_keys=True,
                         ),
@@ -936,6 +943,7 @@ class VegetationStage:
             "tree_crown_area_m2": round(crown_area, 1),
             "archetypes": dict(sorted(archetype_counts.items())),
             "contexts": {k: context_counts.get(k, 0) for k in vcx.CONTEXTS},
+            "context_rules": dict(sorted(rule_counts.items())),
             "in_building_dropped": sum(r.get("in_building", 0) for r in results.values()),
             "hollow_dropped": sum(r.get("hollow_dropped", 0) for r in results.values()),
             "off_street": {
@@ -1101,12 +1109,13 @@ class VegetationStage:
         upstream: Mapping[str, StageResult],
         trees: list[dict[str, Any]],
         mangrove: BaseGeometry | None,
-    ) -> list[str]:
-        """The vegetation context of each tree (ADR 0073), in the order given."""
+    ) -> tuple[list[str], list[str | None]]:
+        """The vegetation context (ADR 0073) and context label of each tree, in the
+        order given."""
         if not trees:
-            return []
+            return [], []
         if not cfg:
-            return ["other"] * len(trees)
+            return ["other"] * len(trees), [None] * len(trees)
         feats, ctx_res = upstream["features"], upstream.get("context")
         xy = np.asarray(
             [[t.get("peak_x", t["x"]), t.get("peak_y", t["y"])] for t in trees], dtype=float
@@ -1138,7 +1147,7 @@ class VegetationStage:
             if len(wet):
                 area = shapely.union_all(wet.geometry.values)
                 wet_cell = np.asarray(shapely.contains_xy(area, xy[:, 0], xy[:, 1]), dtype=bool)
-        return vcx.classify(
+        contexts = vcx.classify(
             xy,
             radius,
             height,
@@ -1153,6 +1162,7 @@ class VegetationStage:
             wet_cell=wet_cell,
             cfg=cfg,
         )
+        return contexts, labels
 
     @staticmethod
     def _write_companion(path: Path, rows: list[dict[str, Any]]) -> None:

@@ -251,3 +251,88 @@ def test_schema_context_enum_matches_labels() -> None:
     items = schema["properties"]["context_rules"]["items"]
     enum = items["properties"]["when"]["properties"]["context"]["items"]["enum"]
     assert set(enum) == {*LABELS, "unknown"}
+
+
+def _tree_rule(**over: Any) -> dict[str, Any]:
+    rule: dict[str, Any] = {
+        "id": "belts",
+        "when": {"vegetation_context": ["shelterbelt"]},
+        "tree": {"archetype_weights": {"inf": {"conifer": 1.0}}},
+    }
+    rule.update(over)
+    return rule
+
+
+def test_tree_context_rules_select_and_merge(tmp_path: Path) -> None:
+    """ADR 0074: the first tree rule matching the vegetation context and label replaces
+    the archetype weights whole and crown palettes per archetype."""
+    doc = _doc()
+    base = doc["tree"]
+    base["crown_palette_by_archetype"] = {
+        "conifer": [{"colour": "#223322", "weight": 1}],
+        "round_broadleaf": [{"colour": "#558855", "weight": 1}],
+    }
+    doc["tree"]["context_rules"] = [
+        _tree_rule(
+            id="farm-belts",
+            when={"vegetation_context": ["shelterbelt"], "context": ["agricultural"]},
+            tree={
+                "archetype_weights": {"inf": {"conifer": 1.0}},
+                "crown_palette_by_archetype": {"conifer": [{"colour": "#112211", "weight": 1}]},
+            },
+        ),
+        _tree_rule(id="other-belts"),
+    ]
+    style = load_style(_write(tmp_path, doc))
+    sec, rule = style.tree_section("shelterbelt", "agricultural")
+    assert rule == "farm-belts"
+    assert sec["archetype_weights"] == {"inf": {"conifer": 1.0}}  # bands replaced whole
+    assert sec["crown_palette_by_archetype"]["conifer"][0]["colour"] == "#112211"
+    assert sec["crown_palette_by_archetype"]["round_broadleaf"][0]["colour"] == "#558855"
+    assert sec["trunk_colour"] == base["trunk_colour"] and "context_rules" not in sec
+    assert style.tree_section("shelterbelt", "sparse_built")[1] == "other-belts"
+    sec, rule = style.tree_section("garden", "open_lowrise")
+    assert rule is None and sec is style.doc["tree"]
+    assert style.tree_section(None, None)[1] is None
+
+
+@pytest.mark.parametrize(
+    ("tree", "match"),
+    [
+        ({"archetype_weights": {"10": {"conifer": 1.0}}}, "'inf' band"),
+        ({"archetype_weights": {"inf": {"conifer": 0.0}}}, "inf: weights must not all be zero"),
+        ({"trunk_colour": "#000000"}, "Additional properties"),
+        ({"crown_palette": [{"colour": "#000000", "weight": 0}]}, "crown_palette: weights must"),
+    ],
+)
+def test_tree_context_rules_are_validated(tmp_path: Path, tree: dict[str, Any], match: str) -> None:
+    doc = _doc()
+    doc["tree"]["context_rules"] = [_tree_rule(tree=tree)]
+    with pytest.raises(StyleError, match=match):
+        load_style(_write(tmp_path, doc))
+
+
+def test_tree_context_rule_ids_are_unique(tmp_path: Path) -> None:
+    doc = _doc()
+    doc["tree"]["context_rules"] = [_tree_rule(), _tree_rule()]
+    with pytest.raises(StyleError, match="unique"):
+        load_style(_write(tmp_path, doc))
+
+
+def test_schema_vegetation_context_enum_matches_contexts() -> None:
+    from three_dgeo_tiles.vegetation.contexts import CONTEXTS
+
+    schema = json.loads((default_style_path().parent / "schema.json").read_text("utf-8"))
+    tree = schema["properties"]["tree"]["properties"]["context_rules"]["items"]["properties"]
+    assert tree["when"]["properties"]["vegetation_context"]["items"]["enum"] == list(CONTEXTS)
+    ctx = tree["when"]["properties"]["context"]["items"]["enum"]
+    top = schema["properties"]["context_rules"]["items"]["properties"]["when"]["properties"]
+    assert ctx == top["context"]["items"]["enum"]
+
+
+def test_canterbury_shelterbelts_are_conifers() -> None:
+    style = load_style(default_style_path().parent / "canterbury.json")
+    sec, rule = style.tree_section("shelterbelt", "agricultural")
+    assert rule == "shelterbelt-conifers"
+    assert set(sec["archetype_weights"]["inf"]) == {"conifer", "columnar"}
+    assert style.tree_section("garden", "open_lowrise")[1] is None

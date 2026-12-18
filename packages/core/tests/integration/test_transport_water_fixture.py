@@ -366,3 +366,6 @@ def test_trees_record_their_vegetation_context(built: dict[str, Any]) -> None:
     assert list(counts) == list(CONTEXTS)
     assert sum(counts.values()) == len(trees) == built["vqa"]["summary"]["trees"]
     assert counts["garden"] + counts["street_tree"] > 0  # Kaiapoi is suburban
+    # ADR 0074: the default style has no tree context rules
+    assert built["vqa"]["context_rules"] == {}
+    assert not any("context_rule" in json.loads(s) for s in trees["style_choices"])

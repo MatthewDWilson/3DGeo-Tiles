@@ -335,7 +335,40 @@
             "contrast": {"$ref": "#/$defs/unit"}
           }
         },
-        "roughness": {"$ref": "#/$defs/unit"}
+        "roughness": {"$ref": "#/$defs/unit"},
+        "context_rules": {
+          "description": "Context-conditioned tree styles (Phase 2 D1, ADR 0074). For each tree, the first rule whose 'when' matches its vegetation context (ADR 0073) and context label replaces these keys of the tree section: archetype_weights, crown_palette and shape_rules whole; crown_palette_by_archetype per archetype. The merged section must be valid. Trunk, canopy and foliage settings are shared.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "when", "tree"],
+            "properties": {
+              "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+              "note": {"type": "string"},
+              "when": {
+                "type": "object",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "properties": {
+                  "vegetation_context": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["mangrove", "wetland", "riparian", "park", "woodland", "street_tree", "shelterbelt", "garden", "other"]}},
+                  "context": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["compact_highrise", "compact_midrise", "compact_lowrise", "open_midrise", "open_lowrise", "large_lowrise", "sparse_built", "green_open", "woodland", "agricultural", "scrub_bare", "water", "paved_open", "unknown"]}}
+                }
+              },
+              "tree": {
+                "type": "object",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "properties": {
+                  "archetype_weights": {"$ref": "#/properties/tree/properties/archetype_weights"},
+                  "crown_palette": {"$ref": "#/$defs/weightedColours"},
+                  "crown_palette_by_archetype": {"$ref": "#/properties/tree/properties/crown_palette_by_archetype"},
+                  "shape_rules": {"$ref": "#/properties/tree/properties/shape_rules"}
+                }
+              }
+            }
+          }
+        }
       }
     },
     "water": {
