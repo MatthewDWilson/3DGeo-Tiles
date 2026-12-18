@@ -12,6 +12,7 @@ from three_dgeo_tiles.barriers.stage import BarriersStage
 from three_dgeo_tiles.buildings.stage import BuildingsStage
 from three_dgeo_tiles.citymodel.stage import CitymodelStage
 from three_dgeo_tiles.config import data_dir, repo_root
+from three_dgeo_tiles.context.stage import ContextStage
 from three_dgeo_tiles.features.stage import FeaturesStage
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -36,9 +37,10 @@ def default_pipeline() -> Pipeline:
             PrepareStage(),
             FeaturesStage(),
             TerrainStage(),
-            BuildingsStage(),
             TransportStage(),
             WaterStage(),
+            ContextStage(),  # ADR 0072: buildings read its labels
+            BuildingsStage(),
             VegetationStage(),
             BarriersStage(),
             CitymodelStage(),

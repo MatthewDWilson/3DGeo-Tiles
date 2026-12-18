@@ -39,7 +39,9 @@ def test_official_heights_are_not_counted_as_inferred(tmp_path) -> None:  # type
     assert b["height_inferred_share"] == 0.2
 
 
-def test_attribution_ignores_analysis_only_sources() -> None:
+def test_attribution_credits_context_sources() -> None:
+    """ADR 0072: building styles follow the context labels, so the sources the context
+    stage reads (WorldCover, LCZ) are credited like any other."""
     from three_dgeo_tiles.qa.report import missing_attribution
     from three_dgeo_tiles.tiles.stage import credited_roles
 
@@ -50,6 +52,9 @@ def test_attribution_ignores_analysis_only_sources() -> None:
         {"source_id": "demuzere.lcz_v3", "role": "lcz_grid"},
     ]
     credited = credited_roles()
-    assert "land_cover_grid" not in credited and "lcz_grid" not in credited
-    assert missing_attribution(sources, {"usgs.lidar", "overture.buildings"}, credited) == []
-    assert missing_attribution(sources, {"usgs.lidar"}, credited) == ["overture.buildings"]
+    assert {"land_cover_grid", "lcz_grid", "forest_type_grid"} <= credited
+    every = {"usgs.lidar", "overture.buildings", "esa.worldcover_2021", "demuzere.lcz_v3"}
+    assert missing_attribution(sources, every, credited) == []
+    assert missing_attribution(sources, every - {"esa.worldcover_2021"}, credited) == [
+        "esa.worldcover_2021"
+    ]

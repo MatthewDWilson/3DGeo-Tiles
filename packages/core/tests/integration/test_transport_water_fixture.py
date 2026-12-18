@@ -206,8 +206,11 @@ def test_style_change_reruns_only_style_stages(built: dict[str, Any], tmp_path: 
     ctx = dataclasses.replace(built["ctx"], style=style)
     res = default_pipeline().run(ctx)
     rebuilt = {n for n, r in res.items() if not r.skipped}
-    # citymodel (ADR 0054) follows its upstream stages, but is off by default: a no-op
-    assert rebuilt == {"buildings", "transport", "water", "vegetation", "citymodel", "tiles"}
+    # citymodel (ADR 0054) follows its upstream stages, but is off by default: a no-op.
+    # context (ADR 0072) reads the transport and water companions.
+    assert rebuilt == {
+        "transport", "water", "context", "buildings", "vegetation", "citymodel", "tiles"
+    }  # fmt: skip
     assert res["citymodel"].outputs["enabled"] is False
     for name in ("prepare", "features", "terrain"):
         assert res[name].fp == built["res"][name].fp
@@ -333,3 +336,17 @@ def test_mid_canopy_standard_and_off(built: dict[str, Any]) -> None:
     assert {n for n, r in res.items() if not r.skipped} == {"vegetation", "tiles"}
     off = json.loads((res["tiles"].dir / "layers/vegetation/tileset.json").read_text())
     assert off["root"]["refine"] == "ADD"
+
+
+def test_buildings_record_their_context(built: dict[str, Any]) -> None:
+    """ADR 0072: each building's style choices carry its context label (the default
+    style has no context rules, so none is recorded as applied)."""
+    from three_dgeo_tiles.context.labels import LABELS
+
+    b = built["res"]["buildings"]
+    comp = gpd.read_parquet(b.dir / b.outputs["companion"])
+    choices = [json.loads(s) for s in comp["style_choices"]]
+    labelled = [c["context"] for c in choices if "context" in c]
+    assert len(labelled) >= 0.9 * len(choices)
+    assert set(labelled) <= {*LABELS, "unknown"}
+    assert not any("context_rule" in c for c in choices)

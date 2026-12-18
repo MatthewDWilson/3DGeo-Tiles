@@ -103,6 +103,43 @@ class Style:
         sec: Mapping[str, Any] = self.doc[name]
         return sec
 
+    def building_section(
+        self, context: str | None, group: str
+    ) -> tuple[Mapping[str, Any], str | None]:
+        """The building section for a building in ``context`` (a context label, or None)
+        with facade ``group``: the first matching ``context_rules`` entry merged over the
+        base section, and that rule's ID; else the base section and None (ADR 0072)."""
+        for rule in self.doc.get("context_rules") or ():
+            when = rule["when"]
+            if "context" in when and context not in when["context"]:
+                continue
+            if "facade_group" in when and group not in when["facade_group"]:
+                continue
+            return merged_building(self.doc["building"], rule), str(rule["id"])
+        return self.doc["building"], None
+
+
+_MERGED: dict[str, Mapping[str, Any]] = {}
+
+
+def deep_merge(base: Mapping[str, Any], over: Mapping[str, Any]) -> dict[str, Any]:
+    """``over`` on ``base``: nested objects merge key by key; anything else replaces."""
+    out = dict(base)
+    for k, v in over.items():
+        if isinstance(v, Mapping) and isinstance(out.get(k), Mapping):
+            out[k] = deep_merge(out[k], v)
+        else:
+            out[k] = v
+    return out
+
+
+def merged_building(base: Mapping[str, Any], rule: Mapping[str, Any]) -> Mapping[str, Any]:
+    """The building section with ``rule``'s overrides (cached per base and rule)."""
+    key = canonical([base, rule["building"]])
+    if key not in _MERGED:
+        _MERGED[key] = deep_merge(base, rule["building"])
+    return _MERGED[key]
+
 
 def pick_colour(rng: np.random.Generator, palette: Sequence[Mapping[str, Any]]) -> str:
     """A weighted choice from ``[{colour, weight}]`` (weights already validated)."""
@@ -158,23 +195,39 @@ def validate_style(doc: Mapping[str, Any], schema: Mapping[str, Any]) -> None:
     except jsonschema.ValidationError as e:
         loc = "/".join(str(p) for p in e.absolute_path) or "<root>"
         raise StyleError(f"{loc}: {e.message}") from None
-    b = doc["building"]
-    for group, palette in b["facade_palette"].items():
-        _normalise([p["weight"] for p in palette], f"building.facade_palette.{group}")
-    _normalise([p["weight"] for p in b["roof_fallback_palette"]], "building.roof_fallback_palette")
-    rt = b.get("roof_texture")
-    if rt:
-        for kind in ("flat", "pitched"):
-            _normalise(list(rt[kind].values()), f"building.roof_texture.{kind}")
-        for group, over in (rt.get("by_group") or {}).items():
-            for kind, w in over.items():
-                _normalise(list(w.values()), f"building.roof_texture.by_group.{group}.{kind}")
+    _validate_building(doc["building"], "building")
+    for rule in doc.get("context_rules") or ():
+        where = f"context_rules.{rule['id']}"
+        merged = deep_merge(doc["building"], rule["building"])
+        try:
+            jsonschema.Draft202012Validator(schema).validate({**doc, "building": merged,
+                                                              "context_rules": []})  # fmt: skip
+        except jsonschema.ValidationError as e:
+            loc = "/".join(str(p) for p in e.absolute_path) or "<root>"
+            raise StyleError(f"{where}: merged {loc}: {e.message}") from None
+        _validate_building(merged, where)
+    ids = [r["id"] for r in doc.get("context_rules") or ()]
+    if len(ids) != len(set(ids)):
+        raise StyleError("context_rules: rule IDs must be unique")
     _normalise([p["weight"] for p in doc["tree"]["crown_palette"]], "tree.crown_palette")
     bands = doc["tree"]["archetype_weights"]
     if "inf" not in bands:
         raise StyleError("tree.archetype_weights: needs an 'inf' band (the fallback)")
     for band, w in bands.items():
         _normalise(list(w.values()), f"tree.archetype_weights.{band}")
+
+
+def _validate_building(b: Mapping[str, Any], where: str) -> None:
+    for group, palette in b["facade_palette"].items():
+        _normalise([p["weight"] for p in palette], f"{where}.facade_palette.{group}")
+    _normalise([p["weight"] for p in b["roof_fallback_palette"]], f"{where}.roof_fallback_palette")
+    rt = b.get("roof_texture")
+    if rt:
+        for kind in ("flat", "pitched"):
+            _normalise(list(rt[kind].values()), f"{where}.roof_texture.{kind}")
+        for group, over in (rt.get("by_group") or {}).items():
+            for kind, w in over.items():
+                _normalise(list(w.values()), f"{where}.roof_texture.by_group.{group}.{kind}")
 
 
 def load_style(path: Path | None = None, *, country: str | None = None) -> Style:

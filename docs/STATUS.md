@@ -80,6 +80,12 @@
     - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
 - **Desert context label (ADR 0069; 0.7.1):** `scrub_bare` covers open desert scrub, bare ground and mapped scrub. Tucson: 96 cells (12%), 80 of them were `agricultural`. Northland mangroves stay `water`.
 - **Sonoran facades (ADR 0070; 0.8.0):** stucco, adobe and brick walls, set by hand (OSM tags too few facades to measure); fewer windows; more roof tile. Both US builds QA pass, validator 0/0.
+- **Context rules (ADR 0072; 0.9.0):** C1 done.
+  - **Build:** the context stage is in every build; buildings record their label.
+  - **Styles:** a style's `context_rules` override building palettes per label and facade group.
+  - **Sonoran:** the profile has the first rule, `compact-adobe` (222 Tucson buildings).
+  - **Attribution:** WorldCover, LCZ and forest type are now credited.
+  - **Tucson:** QA pass, validator 0/0.
 - **Context before buildings (ADR 0071; 0.8.2):** context reads features with p95 nDSM heights, so buildings and vegetation can use the labels (C1 part 1). Labels 96–100% unchanged in NZ/US; Zurich 84%, Luxembourg 88%; LCZ agreement improves there.
 - **US interim review (#40), 18 December 2026:**
   - **Facades:** good enough for now.

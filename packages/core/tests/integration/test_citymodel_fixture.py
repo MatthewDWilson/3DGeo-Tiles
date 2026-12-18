@@ -19,10 +19,12 @@ from three_dgeo_tiles.buildings.roofer import RooferError, roofer_path
 from three_dgeo_tiles.buildings.stage import BuildingsStage
 from three_dgeo_tiles.citymodel import tools
 from three_dgeo_tiles.citymodel.stage import CitymodelStage
+from three_dgeo_tiles.context.stage import ContextStage
 from three_dgeo_tiles.features.stage import FeaturesStage
 from three_dgeo_tiles.pipeline.runner import Pipeline, run_stage, sha256_file
 from three_dgeo_tiles.prepare.stage import PrepareStage
 from three_dgeo_tiles.terrain.stage import TerrainStage
+from three_dgeo_tiles.transport.stage import TransportStage
 from three_dgeo_tiles.water.stage import WaterStage
 
 
@@ -48,8 +50,10 @@ def built(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
         PrepareStage(),
         FeaturesStage(),
         TerrainStage(),
-        BuildingsStage(),
+        TransportStage(),
         WaterStage(),
+        ContextStage(),  # ADR 0072: buildings read the context labels
+        BuildingsStage(),
         CitymodelStage(),
     ]
     res = Pipeline(stages).run(ctx)  # type: ignore[arg-type]

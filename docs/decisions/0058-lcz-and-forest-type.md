@@ -1,6 +1,7 @@
 # ADR 0058: Local Climate Zones and forest type for the context layer
 
 - **Status:** accepted. The human approved both sources in Decisions batch 1 (#16: P2-5 for CGLS-LC100, P2-6 for LCZ). This ADR records the implementation choices (Phase 2 plan, workstream B2).
+- **Amended by [ADR 0072](0072-context-rules.md):** the context labels now set building styles, so products credit these sources (and WorldCover) on the buildings layer.
 
 ## Context
 - **The two sources** (both CC BY 4.0, checked at the source 2026-12-17):

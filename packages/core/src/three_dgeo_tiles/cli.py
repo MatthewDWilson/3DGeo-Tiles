@@ -221,8 +221,9 @@ def build(
         typer.Option(
             "--until",
             help=(
-                "Stop after this stage (prepare, features, terrain, buildings, transport, "
-                "water, vegetation, barriers, citymodel, tiles); nothing is published."
+                "Stop after this stage (prepare, features, terrain, transport, water, "
+                "context, buildings, vegetation, barriers, citymodel, tiles); nothing is "
+                "published."
             ),
         ),
     ] = None,

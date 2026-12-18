@@ -172,3 +172,82 @@ def test_regional_scopes_name_their_country() -> None:
         scope = json.loads(path.read_text(encoding="utf-8"))["scope"]
         if scope != "global":
             assert any(len(s) == 2 for s in scope), path.name
+
+
+def _rule(**over: Any) -> dict[str, Any]:
+    rule: dict[str, Any] = {
+        "id": "adobe",
+        "when": {"context": ["compact_lowrise"], "facade_group": ["residential"]},
+        "building": {"facade_palette": {"residential": [{"colour": "#b9805c", "weight": 1}]}},
+    }
+    rule.update(over)
+    return rule
+
+
+def test_context_rules_select_and_merge(tmp_path: Path) -> None:
+    """ADR 0072: the first rule matching the context label and facade group replaces its
+    keys of the building section; other keys and other buildings keep the base."""
+    doc = _doc()
+    doc["context_rules"] = [
+        _rule(),
+        {"id": "any-lowrise", "when": {"context": ["compact_lowrise", "open_lowrise"]},
+         "building": {"roof_tone": {"lightness": 0.5, "saturation": 1.0}}},
+    ]  # fmt: skip
+    style = load_style(_write(tmp_path, doc))
+    sec, rule = style.building_section("compact_lowrise", "residential")
+    assert rule == "adobe"
+    assert sec["facade_palette"]["residential"] == [{"colour": "#b9805c", "weight": 1}]
+    assert sec["facade_palette"]["other"] == doc["building"]["facade_palette"]["other"]
+    assert sec["roof_fallback_palette"] == doc["building"]["roof_fallback_palette"]
+    assert style.building_section("compact_lowrise", "commercial")[1] == "any-lowrise"
+    assert style.building_section("open_lowrise", "residential")[1] == "any-lowrise"
+    base, none = style.building_section("woodland", "residential")
+    assert none is None and base == doc["building"]
+    assert style.building_section(None, "residential")[1] is None
+
+
+def test_appearance_records_context_and_rule(tmp_path: Path) -> None:
+    doc = _doc()
+    doc["context_rules"] = [_rule()]
+    style = load_style(_write(tmp_path, doc))
+    rgba = (100, 100, 100, 255)
+    _, _, ch = appearance(style, "bldg:x", "residential", rgba, True, "compact_lowrise")
+    assert ch["context"] == "compact_lowrise" and ch["context_rule"] == "adobe"
+    assert ch["facade_palette_colour"] == "#b9805c"
+    # no rule: the same draws as without context, so styles without rules are unchanged
+    plain = appearance(load_style(), "bldg:x", "residential", rgba, True)
+    ctx = appearance(load_style(), "bldg:x", "residential", rgba, True, "open_lowrise")
+    assert plain[0] == ctx[0] and ctx[2]["context"] == "open_lowrise"
+    assert "context_rule" not in ctx[2]
+
+
+@pytest.mark.parametrize(
+    ("rule", "match"),
+    [
+        (_rule(building={"facade_palette": {"residential": [{"colour": "#123456", "weight": 0}]}}),
+         "weights must not all be zero"),
+        (_rule(when={"context": ["desert"]}), "context_rules"),
+        (_rule(building={"facade_texture": {}}), "context_rules"),
+    ],
+)  # fmt: skip
+def test_context_rules_are_validated(tmp_path: Path, rule: dict[str, Any], match: str) -> None:
+    doc = _doc()
+    doc["context_rules"] = [rule]
+    with pytest.raises(StyleError, match=match):
+        load_style(_write(tmp_path, doc))
+
+
+def test_context_rule_ids_are_unique(tmp_path: Path) -> None:
+    doc = _doc()
+    doc["context_rules"] = [_rule(), _rule()]
+    with pytest.raises(StyleError, match="unique"):
+        load_style(_write(tmp_path, doc))
+
+
+def test_schema_context_enum_matches_labels() -> None:
+    from three_dgeo_tiles.context.labels import LABELS
+
+    schema = json.loads((default_style_path().parent / "schema.json").read_text("utf-8"))
+    items = schema["properties"]["context_rules"]["items"]
+    enum = items["properties"]["when"]["properties"]["context"]["items"]["enum"]
+    assert set(enum) == {*LABELS, "unknown"}

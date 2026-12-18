@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.9.0] — 2026-12-18
+
+- Context-conditioned building styles (Phase 2 C1, part 2; ADR 0072). The context stage now runs in every build, before buildings, and each building records its context label (street block, else 100 m cell) in `style_choices`. A style's optional `context_rules` override the building section (facade palettes, jitter, door, roof fallback, roof tone, roof-pattern weights) for given labels and facade groups; the merged section is validated, and the rule is recorded as `context_rule`. Styles without rules give the same colours as before. The Sonoran profile gets the first rule, `compact-adobe` (222 Tucson buildings). Products whose lock has WorldCover, LCZ or CGLS forest type now credit them on the buildings layer. Products change: buildings is algorithm version 22 and context version 9 (it kept overwriting its own output names with counts).
+
 ## [0.8.2] — 2026-12-18
 
 - The context layer runs before buildings (Phase 2 C1, part 1; ADR 0071). It reads the features' footprints with heights from the nDSM (95th percentile, within 0.16 m median of the built heights), and no longer reads the buildings or vegetation outputs, so their styles can depend on it next. Labels are 96–100% unchanged in NZ and the US; Zurich (84%) and Luxembourg (88%) shift because their official heights were measured from the lowest base point. Agreement with the LCZ map improves there. Tree-count and LoD metrics are dropped (no label used them). The context stage is algorithm version 8. Analysis only: products do not change. Also records the decisions from the US review (#40): facades are good enough for now; styles stay opt-in.
