@@ -49,8 +49,31 @@ A wire over a 6 m tree raised it to 26 m or more.
 
    Builds choose it with `--style styles/sonoran.json`.
 
-## Results
-(Filled in from the builds.)
+## Results (19 December 2026)
+Builds with `--style styles/sonoran.json`. Both pass QA, with 0 validator errors and 0 warnings. Viewer screenshots and tree close-ups pass. Integration tests: 71 passed.
+
+| | Tucson | Catalina Foothills |
+|---|---|---|
+| Trees before (0.6.0) | 21,747 | 47,612 |
+| Trees after | 21,049 | 47,565 |
+| Tall slim peaks (≥ 8 m, crown/height < 0.15) | 1,385 → 880 (filter 1 only) | 436 → 284 |
+| Peaks over 20 m | 729 → 436 (filter 1 only) | 11 → 6 |
+| Dropped as hollow (poles) | 592 | 396 |
+| Palms (shape rule) | 570 | 242 |
+| Desert broadleaf / shrub / saguaro | 11,712 / 598 / 1,006 | 28,876 / 2,319 / 2,542 |
+| Round broadleaf / conifer | 4,746 / 2,417 | 9,061 / 4,525 |
+| Barriers: wall / low wall / fence / hedge | 2,658 / 822 / 658 / 1,154 | 1,219 / 653 / 257 / 934 |
+
+**Before (0.6.0):** Tucson had 2,539 fences, 1,998 hedges and 450 low walls. The Catalina Foothills had 1,408 hedges.
+
+**Hedges that remain** all come from evidence (the photo and nDSM, ADR 0038): green growth 0.6–3.5 m tall along a plot line, for example oleander screens.
+
+**Screenshots** (`docs/evidence/arid-vegetation/`):
+- **Catalina Foothills:** saguaros with arms and flat, open desert-broadleaf crowns in grey-olive.
+- **Menlo Park:** wide desert crowns and tan block walls.
+- **Barrio Viejo:** keeps rounded street trees and pines, as its irrigated streets do.
+
+**Evidence images:** the spike chip sheets (`spike-*-slim-far.png`) show the wires and poles.
 
 ## Consequences
 - **Product changes:** the vegetation stage is algorithm version 11 at every site. Only fallback sites (the US AOIs) change content. Sites with vegetation classes keep the same trees.

@@ -1611,7 +1611,10 @@ From `config/pipeline.yml` → `vegetation`, and constants in `three_dgeo_tiles/
 
 | Parameter | Value | Meaning / reason |
 |---|---|---|
-| `classes` | `[3, 4, 5]` | ASPRS low, medium and high vegetation. These classes exist in all POC point clouds, so the class-1 fallback of plan §6.8 is not implemented ([ADR 0018](decisions/0018-m8-vegetation.md)). |
+| `classes` | `[3, 4, 5]` | ASPRS low, medium and high vegetation ([ADR 0018](decisions/0018-m8-vegetation.md)). Where none is in the AOI (3DEP Pima County), the class-1 fallback applies. |
+| `fallback` | class 1, HAG > 2 m, 1.5 m off footprints, NDVI ≥ 0.1 | Plan §6.8 step 1 ([ADR 0065](decisions/0065-us-region-and-tucson.md)). |
+| `fallback.suspended` | gap 3 m, 1 m cells, 40 neighbours | Wires and bridge decks dropped before the CHM ([ADR 0068](decisions/0068-arid-vegetation.md)). |
+| `fallback.min_relative_fill` | 0.25 | Peaks with a hollow crown (poles, masts) dropped ([ADR 0068](decisions/0068-arid-vegetation.md)). |
 | `chm_res_m` | 0.5 | CHM cell size (m). |
 | `margin_m` | 15 | Context around each L2 cell (and around the AOI for point extraction), so crowns crossing cell edges are segmented whole. |
 | `trunk_sink_m` | 0.3 | Trunks and patch walls start this far below the ground, so nothing floats on sloping or coarser terrain. |
@@ -1629,6 +1632,10 @@ From `config/pipeline.yml` → `vegetation`, and constants in `three_dgeo_tiles/
 #### 8.1 Vegetation points
 
 Each prepared LAZ tile is read with PDAL 2.10 (`readers.las`, `filters.range` on `Classification[3:5]`, `filters.crop` to the AOI bounds plus `margin_m`). The points of the configured classes are saved as an `(n, 3)` NumPy array per tile. Each tile is a resumable step, run in parallel.
+
+**Class-1 fallback** ([ADR 0065](decisions/0065-us-region-and-tucson.md), [ADR 0068](decisions/0068-arid-vegetation.md)). Where the survey has no vegetation classes, the points are class 1 above 2 m HAG, outside the footprints, on NDVI ≥ 0.1. Then:
+- **Suspended points are dropped:** in each 1 m column, the points above the highest vertical gap of more than 3 m, where the 3 × 3 cells around them hold fewer than 40 such points. These are wires and bridge decks. A wire over a tree no longer lifts the tree.
+- **Hollow peaks are dropped after detection:** a crown whose points above half the height per m² are below 0.25 of the window's median is a pole or a mast. Tucson: 592; Catalina Foothills: 396.
 
 #### 8.2 Canopy height model
 
@@ -1793,9 +1800,9 @@ Outputs, in `work/vegetation/<fp16>/`:
 ### Limitations
 
 - **No ground truth.** Detection is tested on synthetic data (recall ≥ 0.9, at most 10% extra tops) and by screenshot review ([ADR 0018](decisions/0018-m8-vegetation.md)). Plan §6.8 sets no accuracy threshold.
-- **Classified point clouds only.** The class-1 fallback of plan §6.8 is not implemented. A point cloud without classes 3–5 gives no vegetation, and a stage run that finds no vegetation in the AOI fails (`no vegetation inside the AOI`).
+- **The class-1 fallback is coarser.** Without vegetation classes, the trees are unclassified points on green NDVI, minus wires and poles (ADR 0065, ADR 0068). Shade sails over planting, or a pole in a hedge, can still pass.
 - **A single-scale detector.** Multi-stemmed trees and dense stands are split or merged according to the local-maximum window. Tall objects of classes 3–5 that are not trees (masts misclassified as vegetation) can become trees. In Kaiapoi only 6 objects over 20 m had crowns under 8 m² (`docs/STATUS.md`, M8).
-- **Generic shapes.** Trees are one of four archetypes, scaled to the crown height and the radius of an equal-area circle. Crown shape, asymmetry and species are not measured. The archetype and colour are random draws by height band, not a classification (`synthetic_appearance = 1`).
+- **Generic shapes.** Trees are one of eight archetypes, scaled to the crown height and the radius of an equal-area circle: round broadleaf, conifer, columnar, mangrove, and the arid palm, desert broadleaf, desert shrub and columnar succulent ([ADR 0068](decisions/0068-arid-vegetation.md)). Crown shape, asymmetry and species are not measured. The archetype and colour are random draws by height band, not a classification (`synthetic_appearance = 1`). The exception is a style's `shape_rules`: the Sonoran profile makes a tree at least 8 m tall with crown/height under 0.15 a palm. Saguaros (0.4 m wide) are rarely detected; where they appear, they are drawn.
 - **Crowns of at most the margin.** A crown that reaches more than 15 m beyond its L2 cell is cut at the window edge, so its area, and therefore its crown radius, is underestimated.
 - **Time mismatch.** Positions follow the LiDAR epoch, not the aerial photo or newer footprints. The building check removes trees where newer buildings stand, but not trees felled for other reasons.
 - **Street moves are geometric.** A trunk is pushed to the nearest edge of the street union. It can end up in a driveway, a neighbouring building's yard or across a median. Trees whose nearest edge is more than 6 m away are dropped.
