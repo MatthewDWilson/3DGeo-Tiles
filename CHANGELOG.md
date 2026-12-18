@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.8.0] — 2026-12-18
+
+- Sonoran facades (Phase 2 step 4, workstream C; ADR 0070): stucco, adobe and brick colours, set by hand (OSM tags too few facades in Tucson to measure: 30 of 4,442), fewer and smaller windows, and more tile on pitched roofs. The profile's scope is now `["US", "US-AZ"]`, so US builds no longer warn that the style excludes the AOI. Products built with `--style styles/sonoran.json` change; the default style's do not.
+
 ## [0.7.1] — 2026-12-18
 
 - A `scrub_bare` context label (Phase 2 step 4; ADR 0069). It covers open desert scrub, bare ground and mapped scrub; before, these fell into `agricultural` through a fallback (Tucson: 80 cells). Tidal mangroves on mapped mud stay `water`. LCZ B, C and F accept the new label. The context stage is algorithm version 7. Analysis only: products do not change.

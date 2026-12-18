@@ -160,3 +160,15 @@ def test_default_style_feedback_palettes() -> None:
     by = s.section("tree")["crown_palette_by_archetype"]
     assert mean_l(by["conifer"]) < mean_l(by["columnar"]) < mean_l(by["round_broadleaf"])
     assert s.section("building")["facade_texture"]["window"] == pytest.approx(0.38 * 1.5)
+
+
+def test_regional_scopes_name_their_country() -> None:
+    """The scope check compares the region's bare country code (``US``, ``CH``), so a
+    regional profile must list it, not only a subdivision (``US-AZ``)."""
+    styles = Path(__file__).resolve().parents[4] / "styles"
+    for path in sorted(styles.glob("*.json")):
+        if path.name == "schema.json":
+            continue
+        scope = json.loads(path.read_text(encoding="utf-8"))["scope"]
+        if scope != "global":
+            assert any(len(s) == 2 for s in scope), path.name
