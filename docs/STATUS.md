@@ -80,6 +80,11 @@
     - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
 - **Desert context label (ADR 0069; 0.7.1):** `scrub_bare` covers open desert scrub, bare ground and mapped scrub. Tucson: 96 cells (12%), 80 of them were `agricultural`. Northland mangroves stay `water`.
 - **Sonoran facades (ADR 0070; 0.8.0):** stucco, adobe and brick walls, set by hand (OSM tags too few facades to measure); fewer windows; more roof tile. Both US builds QA pass, validator 0/0.
+- **Building archetypes (ADR 0075; 0.12.0):** C2 part 1.
+  - **Archetypes:** eleven, from class, land use, context label and form, with a confidence and the evidence used.
+  - **Kaiapoi:** detached 73.6%, outbuilding 18.5%.
+  - **Zurich:** apartments 76.4%. The commercial centre reads as residential; C4 (GWR) is next.
+  - **Checks:** both pass QA, validator 0/0.
 - **Tree context rules (ADR 0074; 0.11.0):** D1 done.
   - **Styles:** `tree.context_rules` set archetypes and crown palettes per vegetation context.
   - **Canterbury 0.12.0:** shelterbelts become conifers (Kaiapoi: 343 trees; 295 conifer, 48 columnar).

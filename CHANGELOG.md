@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.12.0] — 2026-12-18
+
+- Building archetypes (Phase 2 C2, part 1; ADR 0075). Every building gets one of eleven archetypes (detached or attached house, apartment block, shop/office low-rise, commercial mid-rise, tower, industrial shed, farm building, civic, outbuilding, unknown) from its mapped class, the land use under it, its context label and its form (area, LiDAR height, floors, shared walls), with a confidence and the evidence used, recorded in `style_choices`. Building `context_rules` can match on `when.archetype`. Colours are unchanged. Products change: buildings is algorithm version 23; parameters in `buildings.archetypes`.
+
 ## [0.11.0] — 2026-12-18
 
 - Context-conditioned tree styles (Phase 2 D1, part 2; ADR 0074). A style's optional `tree.context_rules` select archetype weights, crown palettes and shape rules by vegetation context and context label; the merged section is validated and the rule is recorded as `context_rule` (counted in `vegetation_qa.json`). Styles without rules are unchanged. The Canterbury profile (0.12.0) gets the first rule, `shelterbelt-conifers`: Kaiapoi's 343 shelterbelt trees become conifers and columnar trees. Products change: vegetation is algorithm version 13, and Canterbury's new version redraws its features.

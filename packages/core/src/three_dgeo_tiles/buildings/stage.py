@@ -39,6 +39,7 @@ import shapely
 from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles import crs, provenance, textures
+from three_dgeo_tiles.buildings import archetypes as arch_mod
 from three_dgeo_tiles.buildings import colour
 from three_dgeo_tiles.buildings import roofs as roofs_mod
 from three_dgeo_tiles.buildings.cityjson import (
@@ -143,12 +144,14 @@ def appearance(
     roof_rgba: tuple[int, ...],
     roof_observed: bool,
     context: str | None = None,
+    archetype: tuple[str, float, str] | None = None,
 ) -> tuple[tuple[int, int, int, int], tuple[int, int, int, int], dict[str, Any]]:
     """Facade colour from the style; the roof keeps its ortho colour when observed,
     else a fallback from the style (§5.10 measured-first rule). ``context`` is the
     building's context label: a matching ``context_rules`` entry overrides the building
-    section (ADR 0072). Returns (facade, roof, style_choices)."""
-    b, rule = style.building_section(context, group)
+    section (ADR 0072). ``archetype`` is ``(archetype, confidence, evidence)`` (ADR 0075),
+    recorded and available to the rules. Returns (facade, roof, style_choices)."""
+    b, rule = style.building_section(context, group, archetype[0] if archetype else None)
     rng = style.rng(feature_id)
     pal = b["facade_palette"]
     facade = pick_colour(rng, pal.get(group) or pal["other"])
@@ -157,6 +160,10 @@ def appearance(
         choices["context"] = context
     if rule is not None:
         choices["context_rule"] = rule
+    if archetype is not None:
+        choices["archetype"] = archetype[0]
+        choices["archetype_confidence"] = archetype[1]
+        choices["archetype_evidence"] = archetype[2]
     if b.get("facade_jitter"):  # issue #31: no two houses quite the same colour
         choices["facade_palette_colour"] = facade
         facade = jitter_colour(rng, facade, b["facade_jitter"])
@@ -431,8 +438,15 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
         tall = h.roof - h.ground >= roofs_mod.TALL_M
         layover = tall and spread > roofs_mod.TALL_MAX_SPREAD
         roof_observed = n_px >= colour.MIN_PIXELS and not layover
+        arch = None
+        if b.get("arch") is not None:  # ADR 0075: archetype once the height is known
+            a = b["arch"]
+            form = arch_mod.Form(a["area_m2"], h.roof - h.ground, a["adjacency"], b["num_floors"])
+            arch = arch_mod.classify(
+                [form], [tuple(a["classes"])], [a["land"]], [b.get("context")], job["arch_cfg"]
+            )[0]
         facade_rgba, rgba, choices = appearance(
-            style, fid, b["group"], rgba, roof_observed, b.get("context")
+            style, fid, b["group"], rgba, roof_observed, b.get("context"), arch
         )
         feat = features.get(fid)
         attrs = feat.attributes if feat else {}
@@ -1017,6 +1031,7 @@ def official_record(
     dsm: Any = None,
     ortho: Any = None,
     context: str | None = None,
+    arch_in: Mapping[str, Any] | None = None,
 ) -> tuple[dict[str, Any], TriMesh, TriMesh, tuple[int, ...]]:
     """Companion row, L3 mesh, LoD1.2 block and roof colour of an official building.
 
@@ -1046,8 +1061,14 @@ def official_record(
             colour.roof_evidence(ortho, fp) if ortho else (colour.ROOF_FALLBACK_RGBA, 0, 0.0)
         )
         observed = n_px >= colour.MIN_PIXELS
+        arch = None
+        if arch_in is not None:  # ADR 0075
+            form = arch_mod.Form(arch_in["area_m2"], top - base, arch_in["adjacency"], None)
+            arch = arch_mod.classify(
+                [form], [tuple(arch_in["classes"])], [arch_in["land"]], [context], arch_in["cfg"]
+            )[0]
         wall, roof, choices = appearance(
-            style, fid, facade_group(None, None), rgba, observed, context
+            style, fid, facade_group(None, None), rgba, observed, context, arch
         )
     dsm_d = None
     inner = fp.buffer(-0.5)
@@ -1211,7 +1232,7 @@ class BuildingsStage:
     # 19: merge of swissBUILDINGS3D (16, ADR 0044) with the #50 fixes (18, ADR 0045)
     # 20: stadium facade without windows (#28)
     # 21: licence_refs list every source (provenance, #62); 22: context rules (ADR 0072)
-    algorithm_version = "22"
+    algorithm_version = "23"  # 23: archetypes (ADR 0075)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
     lock_roles: tuple[str, ...] = ("buildings_3d",)
@@ -1300,6 +1321,46 @@ class BuildingsStage:
         official_context = labels_at(
             context_res, [fp.representative_point() for *_, fp in official]
         )
+        # ADR 0075: archetype inputs known before the LiDAR heights: shared walls, the
+        # land use under each footprint, and the mapped class.
+        arch_cfg = cfg.get("archetypes")
+        arch_of: dict[str, dict[str, Any]] = {}
+        official_arch: list[dict[str, Any] | None] = [None] * len(official)
+        if arch_cfg:
+            all_fp = list(gdf.geometry.values) + [fp for *_, fp in official]
+            adj = arch_mod.adjacency_shares(all_fp, float(arch_cfg["adjacency_tol_m"]))
+            land = (
+                gpd.read_parquet(feats.dir / feats.outputs["land"]["file"])
+                if "land" in feats.outputs
+                else None
+            )
+            land_rows = (
+                []
+                if land is None
+                else land[
+                    [c for c in ("class", "subtype", "geometry") if c in land.columns]
+                ].to_dict("records")
+            )
+            uses = arch_mod.land_use_at([g.representative_point() for g in all_fp], land_rows)
+            n_g = len(gdf)
+            for i, (fid, g, c, st) in enumerate(
+                zip(gdf["feature_id"], gdf.geometry.values, gdf["class"],
+                    gdf["subtype"] if "subtype" in gdf.columns else [None] * n_g, strict=True)
+            ):  # fmt: skip
+                arch_of[fid] = {
+                    "area_m2": float(g.area),
+                    "adjacency": adj[i],
+                    "land": uses[i],
+                    "classes": [_str_or_none(c), _str_or_none(st)],
+                }
+            for k, (*_, fp) in enumerate(official):
+                official_arch[k] = {
+                    "area_m2": float(fp.area),
+                    "adjacency": adj[n_g + k],
+                    "land": uses[n_g + k],
+                    "classes": [None, None],
+                    "cfg": dict(arch_cfg),
+                }
         on_street: list[str] = []
         owned: dict[Cell, list[dict[str, Any]]] = {}
         base_rows: dict[str, dict[str, Any]] = {}
@@ -1330,6 +1391,7 @@ class BuildingsStage:
                         _str_or_none(row.get("subtype")), _str_or_none(row["class"])
                     ),
                     "context": context_of.get(fid),
+                    "arch": arch_of.get(fid),
                 }
             )
             base_rows[fid] = {
@@ -1380,6 +1442,7 @@ class BuildingsStage:
                 else "",
                 "terrain_meshes": terrain_meshes,
                 "l3_size": grid.cell_size(leaf),
+                "arch_cfg": dict(arch_cfg or {}),
             }
         # One roofer thread per batch, batches in parallel. roofer 1.0.0 is not
         # bit-reproducible even single-threaded: roofs differ by <= 1 mm between
@@ -1469,10 +1532,12 @@ class BuildingsStage:
         ortho_out = prep.outputs.get("ortho")
         off_ortho = rasterio.open(prep.dir / ortho_out["file"]) if official and ortho_out else None
         off_diffs: list[FloatArray] = []
-        for (entry, b, fp), label in zip(official, official_context, strict=True):
+        for (entry, b, fp), label, a_in in zip(
+            official, official_context, official_arch, strict=True
+        ):
             row, m3, m1, roof = official_record(
                 entry, b, fp, off_images, grid.cell_at(leaf, *fp.representative_point().coords[0]),
-                door_terrain, style, off_dsm, off_ortho, label,
+                door_terrain, style, off_dsm, off_ortho, label, a_in,
             )  # fmt: skip
             dsm_d = row.pop("_dsm_d")
             if dsm_d is not None:

@@ -350,6 +350,13 @@ def test_buildings_record_their_context(built: dict[str, Any]) -> None:
     assert len(labelled) >= 0.9 * len(choices)
     assert set(labelled) <= {*LABELS, "unknown"}
     assert not any("context_rule" in c for c in choices)
+    # ADR 0075: every building has an archetype with its confidence and evidence
+    from three_dgeo_tiles.buildings.archetypes import ARCHETYPES, CONFIDENCE
+
+    assert all(c["archetype"] in ARCHETYPES for c in choices)
+    assert all(CONFIDENCE[c["archetype_evidence"]] == c["archetype_confidence"] for c in choices)
+    kinds = {c["archetype"] for c in choices}
+    assert "detached_house" in kinds  # Kaiapoi is suburban
 
 
 def test_trees_record_their_vegetation_context(built: dict[str, Any]) -> None:
