@@ -378,11 +378,11 @@ LCZ_LABELS: dict[str, frozenset[str]] = {
         "9": {"sparse_built", "open_lowrise"},
         "10": {"large_lowrise"},
         "A": {"woodland"},
-        "B": {"woodland", "green_open", "agricultural"},
-        "C": {"agricultural", "woodland"},
+        "B": {"woodland", "green_open", "agricultural", "scrub_bare"},
+        "C": {"scrub_bare", "agricultural", "woodland"},
         "D": {"agricultural", "green_open"},
         "E": {"paved_open"},
-        "F": {"agricultural"},
+        "F": {"scrub_bare", "agricultural"},
         "G": {"water"},
     }.items()
 }

@@ -78,6 +78,7 @@
   - **Builds** (`--style styles/sonoran.json`): both QA pass, validator 0 errors and 0 warnings; viewer passes.
     - Tucson: 21,049 trees (570 palms, 592 poles dropped).
     - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
+- **Desert context label (ADR 0069; 0.7.1):** `scrub_bare` covers open desert scrub, bare ground and mapped scrub. Tucson: 96 cells (12%), 80 of them were `agricultural`. Northland mangroves stay `water`.
 - **Coordination:** from 19 December 2026 Matthew coordinates through his private agent hub; this agent is `3dgeo-tiles` there.
 - **ADR numbers:** M12 uses 0060–0064; Phase 2 uses 0053–0059, then 0065 onwards.
 

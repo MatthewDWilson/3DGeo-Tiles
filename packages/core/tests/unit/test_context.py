@@ -187,6 +187,28 @@ def test_pasture_from_worldcover() -> None:
     assert park.loc["u", "label"] == "green_open"
 
 
+def test_desert_scrub_is_scrub_bare() -> None:
+    """Open desert scrub and bare ground are ``scrub_bare``, not ``agricultural`` (ADR 0069)."""
+    mix = labels.mixture(_metrics(wc_shrub_share=0.6, wc_bare_share=0.2, wc_grass_share=0.1))
+    assert mix.loc["u", "label"] == "scrub_bare"
+    # mapped natural land (OSM scrub, scree) without WorldCover
+    assert labels.mixture(_metrics(land_natural_share=0.8)).loc["u", "label"] == "scrub_bare"
+    # mapped natural land that WorldCover sees as grassland is pasture
+    grass = labels.mixture(_metrics(land_natural_share=0.8, wc_grass_share=0.8))
+    assert grass.loc["u", "label"] == "agricultural"
+    # tidal mangroves on mapped mud stay water
+    tidal = labels.mixture(
+        _metrics(land_natural_share=1.0, water_share=1.0, wc_mangrove_share=0.6, wc_water_share=0.3)
+    )
+    assert tidal.loc["u", "label"] == "water"
+    # scattered desert trees stay open ground; a built-up block is not scrub
+    built = labels.mixture(
+        _metrics(wc_shrub_share=0.8, bldg_coverage=0.2, bldg_height_median_m=5.0,
+                 bldg_footprint_median_m2=200.0)
+    )  # fmt: skip
+    assert built.loc["u", "label"] == "open_lowrise"
+
+
 def test_lcz_agreement_uses_consistent_label_sets() -> None:
     names = list(metrics.LCZ.values())
 
@@ -218,3 +240,9 @@ def test_zenodo_window_names_are_stable() -> None:
     assert file_url("8419340", "lcz_filter_v3.tif") == (
         "https://zenodo.org/api/records/8419340/files/lcz_filter_v3.tif/content"
     )
+
+
+def test_every_label_has_a_colour() -> None:
+    from three_dgeo_tiles.context.report import COLOURS
+
+    assert set(labels.LABELS) | {"unknown"} <= set(COLOURS)
