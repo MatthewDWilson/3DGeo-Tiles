@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.18.0] — 2026-12-19
+
+- Seasonal tree palette (ADR 0081, plan D3): opt-in `tree.season` draws deciduous trees leaf-off by the imagery's capture date (calendar by hemisphere) or by a fixed mode; Canterbury 0.14.0 opts in. Sentinel-2 greenness tested and rejected (`scripts/spike_season_s2.py`).
+
 ## [0.17.0] — 2026-12-19
 
 - Franz Josef 10 × 10 km scale test for national planning (ADR 0080): new AOI `aois/franz-josef.geojson`, profile `nz-franz-josef`, West Coast descriptors, and viewpoints. `http_bulk_tiles` gains `url_field` for tiles in sub-folders. The QA report no longer counts the canopy twice: it gives the leaf patch area and the canopy-surface area per level. Measured: 45.5 s/km², 31.8 MB/km² of product, peak RSS 14.0 GB.

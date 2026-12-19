@@ -80,6 +80,10 @@
     - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
 - **Desert context label (ADR 0069; 0.7.1):** `scrub_bare` covers open desert scrub, bare ground and mapped scrub. Tucson: 96 cells (12%), 80 of them were `agricultural`. Northland mangroves stay `water`.
 - **Sonoran facades (ADR 0070; 0.8.0):** stucco, adobe and brick walls, set by hand (OSM tags too few facades to measure); fewer windows; more roof tile. Both US builds QA pass, validator 0/0.
+- **Seasonal tree palette (ADR 0081; 0.18.0):** plan D3, opt-in `tree.season`. With `mode: imagery`, deciduous trees are drawn leaf-off when the imagery was flown in a leaf-off month, judged from the lock's capture window by hemisphere. Canterbury 0.14.0 opts in: round broadleaf 60% deciduous, columnar 80%.
+  - **Kaiapoi, same seeds:** `imagery` (capture 2025-02-08 to 16) gives leaf-on, 0 trees changed, product `5a6f6a0c50886edf`. `leaf_off` changes 8,336 of 16,761 trees (8,269 expected from the shares), product `58c8924c60bb8d3a`. Both QA pass, validator 0/0; 3 min 26 s each, peak RSS 1.28 GB.
+  - **Spike [verify] (MODIS and Sentinel-2 phenology): not used.** MODIS needs an Earthdata login, or is listed as "proprietary" on the Planetary Computer. Sentinel-2 over Christchurch, 2023, 14 scenes: at 20 m the curve follows lawns (lowest in February); over LiDAR crowns at 10 m the winter ratio is 0.79-0.80, but at most 2 scenes fall near any date.
+  - **Every current NZ site was flown in summer.** Auckland's and Northland's windows span two summers.
 - **Franz Josef scale test (ADR 0080; 0.17.0):** 100 km², rural and mountainous. Product `00fbadab9a2341eb`: QA pass, validator 0/0.
   - **Cost:** build 4,551 s (45.5 s/km²); peak RSS 14.0 GB (86% of the budget, in `water`); sources 12.0 GB; work 34.3 GB; product 3.18 GB (31.8 MB/km²); 4,697 GLBs; 1.01 million trees.
   - **Fixed:** `http_bulk_tiles` `url_field`; QA canopy double counting.
