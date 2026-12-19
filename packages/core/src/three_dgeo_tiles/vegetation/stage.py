@@ -82,6 +82,7 @@ from three_dgeo_tiles.tiles.tileset import (
 from three_dgeo_tiles.transport.stage import terrain_meshes
 from three_dgeo_tiles.vegetation import archetypes as arch
 from three_dgeo_tiles.vegetation import contexts as vcx
+from three_dgeo_tiles.vegetation import season as season_mod
 from three_dgeo_tiles.vegetation.chm import (
     CROWN_MASK_M,
     Raster,
@@ -581,7 +582,7 @@ class VegetationStage:
     # 10: licence_refs as source IDs (#62); building holes kept in patches
     # 11: the class-1 fallback drops suspended points (ADR 0068)
     # 12: vegetation contexts (ADR 0073)
-    algorithm_version = "13"  # 13: tree context_rules (ADR 0074)
+    algorithm_version = "14"  # 14: seasonal palette, tree.season (ADR 0081)
     upstream: tuple[str, ...] = (
         "prepare",
         "features",
@@ -591,7 +592,8 @@ class VegetationStage:
         "context",
         "buildings",
     )
-    lock_roles: tuple[str, ...] = ()
+    # The Sentinel-2 series is read only for ``tree.season`` (mode imagery; ADR 0081).
+    lock_roles: tuple[str, ...] = ("satellite_series",)
     config_key = "vegetation"
     consumes_style = True
 
@@ -712,6 +714,12 @@ class VegetationStage:
         def uv_of(mesh: arch.Mesh) -> Any:
             return None if foliage_tex is None or mesh.uv is None else mesh.uv / repeat_m
 
+        # ADR 0081: the seasonal palette, where the style asks for one.
+        season_cfg = tree_style.get("season")
+        season = self._season(ctx, ws, season_cfg) if season_cfg else None
+        draw_off = season is not None and season["drawn"] == season_mod.LEAF_OFF
+        leaf_off_trees = 0
+
         by_l3: dict[Cell, list[FeatureMesh]] = {}
         companion: list[dict[str, Any]] = []
         tree_heights = []
@@ -744,6 +752,14 @@ class VegetationStage:
                     kind, sec["crown_palette"]
                 )  # issue #31: darker conifers, lighter round broadleaf
                 crown_hex = pick_colour(rng, palette)
+                leaf_off = False
+                if draw_off and season_cfg:
+                    # Its own draw, so the other choices of every tree stay as they were.
+                    srng = style.rng(f"{fid}/season")
+                    if season_mod.is_deciduous(srng, kind, season_cfg["deciduous_share"]):
+                        crown_hex = pick_colour(srng, season_cfg["leaf_off_palette"])
+                        leaf_off = True
+                        leaf_off_trees += 1
                 crown = hex_rgba(crown_hex)
                 detail = "high" if t["height"] >= arch.HIGH_DETAIL_MIN_M else "low"
                 mesh = arch.place(
@@ -799,6 +815,7 @@ class VegetationStage:
                                 "crown_colour": crown_hex,
                                 "vegetation_context": vctx,
                                 **({"context_rule": tree_rule} if tree_rule else {}),
+                                **({"leaf_off": True} if leaf_off else {}),
                             },
                             sort_keys=True,
                         ),
@@ -944,6 +961,7 @@ class VegetationStage:
             "archetypes": dict(sorted(archetype_counts.items())),
             "contexts": {k: context_counts.get(k, 0) for k in vcx.CONTEXTS},
             "context_rules": dict(sorted(rule_counts.items())),
+            **({"season": {**season, "leaf_off_trees": leaf_off_trees}} if season else {}),
             "in_building_dropped": sum(r.get("in_building", 0) for r in results.values()),
             "hollow_dropped": sum(r.get("hollow_dropped", 0) for r in results.values()),
             "off_street": {
@@ -1102,6 +1120,68 @@ class VegetationStage:
                 "canopy_area_m2": round(area, 1),
             }
         return out, qa
+
+    def _season(self, ctx: BuildContext, ws: Workspace, cfg: Mapping[str, Any]) -> dict[str, Any]:
+        """The leaf state to draw (ADR 0081), with its evidence."""
+        mode = str(cfg["mode"])
+        out: dict[str, Any] = {"mode": mode}
+        if mode != "imagery":
+            out["drawn"] = mode
+            return out
+        window = season_mod.capture_window(ctx.lock)
+        if window is None:
+            out.update(state=None, source="none", drawn=season_mod.LEAF_ON)
+            return out
+        day = season_mod.mid_date(window)
+        out["capture"] = [window[0].isoformat(), window[1].isoformat()]
+        params = {**season_mod.DEFAULTS, **(ctx.config.get("vegetation", {}).get("season") or {})}
+        if (window[1] - window[0]).days > int(params["max_window_days"]):
+            out.update(state=None, source="window_too_long", drawn=season_mod.LEAF_ON)
+            return out
+        found = self._series_state(ctx, ws, day, params)
+        if found is not None:
+            out.update(found, source="sentinel2")
+        else:
+            lat = float(ctx.aoi.crs84.centroid.y)
+            out.update(state=season_mod.calendar_state(day, lat), source="calendar")
+        state = out["state"]
+        if state == season_mod.TRANSITION:
+            state = str(cfg.get("transition_as", season_mod.LEAF_ON))
+        out["drawn"] = state
+        return out
+
+    def _series_state(
+        self, ctx: BuildContext, ws: Workspace, day: Any, params: Mapping[str, Any]
+    ) -> dict[str, Any] | None:
+        """The leaf state from the locked Sentinel-2 series, or None without one."""
+        entry = ctx.entry_by_role("satellite_series", required=False)
+        if entry is None:
+            return None
+        from three_dgeo_tiles.water.satellite import scene_jobs
+
+        res = 20.0
+        x0, y0, x1, y1 = ctx.aoi.nztm.bounds
+        jobs = {
+            f"s2_green/{sc['item']}": {
+                **sc,
+                "bounds": [
+                    float(np.floor(x0 / res) * res),
+                    float(np.floor(y0 / res) * res),
+                    float(np.ceil(x1 / res) * res),
+                    float(np.ceil(y1 / res) * res),
+                ],
+                "res_m": res,
+                "crs": crs.horizontal_crs(),
+            }
+            for sc in scene_jobs(entry)
+        }
+        results = ws.parallel_steps(jobs, season_mod.scene_greenness, ctx.workers)
+        samples = []
+        for step, r in sorted(results.items()):
+            d = season_mod.scene_date(step.split("/", 1)[1])
+            if d is not None and r["gndvi"] is not None:
+                samples.append((d, float(r["gndvi"]), int(r["pixels"])))
+        return season_mod.series_state(samples, day, params)
 
     @staticmethod
     def _contexts(

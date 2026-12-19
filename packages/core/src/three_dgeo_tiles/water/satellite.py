@@ -26,8 +26,10 @@ from shapely.geometry.base import BaseGeometry
 CLEAR_SCL = (2, 4, 5, 6, 7, 11)
 
 
-def scene_water(job: dict[str, Any]) -> dict[str, Any]:
-    """Clear and water masks of one scene on the job's grid, saved as an npz."""
+def read_bands(
+    job: dict[str, Any] | Any,
+) -> tuple[npt.NDArray[np.float32], npt.NDArray[np.float32], npt.NDArray[np.float32]]:
+    """The green, NIR and SCL bands of one scene, warped onto the job's grid."""
     from osgeo import gdal
 
     from three_dgeo_tiles.prepare.gdalenv import remote_reads
@@ -55,9 +57,16 @@ def scene_water(job: dict[str, Any]) -> dict[str, Any]:
         return a
 
     with remote_reads():
-        green = band(job["green"], "bilinear")
-        nir = band(job["nir"], "bilinear")
-        scl = band(job["scl"], "near")
+        return (
+            band(job["green"], "bilinear"),
+            band(job["nir"], "bilinear"),
+            band(job["scl"], "near"),
+        )
+
+
+def scene_water(job: dict[str, Any]) -> dict[str, Any]:
+    """Clear and water masks of one scene on the job's grid, saved as an npz."""
+    green, nir, scl = read_bands(job)
     clear = np.isin(scl, CLEAR_SCL) & (green > 0) & (nir > 0)
     with np.errstate(invalid="ignore", divide="ignore"):
         ndwi = (green - nir) / (green + nir)

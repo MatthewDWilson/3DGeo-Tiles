@@ -1,6 +1,6 @@
 {
   "id": "canterbury",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "scope": [
     "NZ",
     "NZ-CAN"
@@ -364,6 +364,17 @@
     "trunk_colour": "#5b4636",
     "canopy_colour": "#4f6f3d",
     "roughness": 0.9,
+    "season": {
+      "mode": "imagery",
+      "transition_as": "leaf_on",
+      "deciduous_share": {"round_broadleaf": 0.6, "columnar": 0.8},
+      "leaf_off_palette": [
+        {"colour": "#857a6a", "weight": 0.35},
+        {"colour": "#766c5e", "weight": 0.3},
+        {"colour": "#968c7b", "weight": 0.2},
+        {"colour": "#665e53", "weight": 0.15}
+      ]
+    },
     "context_rules": [
       {
         "id": "shelterbelt-conifers",

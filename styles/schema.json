@@ -315,6 +315,24 @@
           "propertyNames": {"enum": ["round_broadleaf", "conifer", "columnar", "mangrove", "palm", "desert_broadleaf", "desert_shrub", "columnar_succulent"]},
           "additionalProperties": {"$ref": "#/$defs/weightedColours"}
         },
+        "season": {
+          "description": "Optional seasonal palette (ADR 0081): deciduous trees drawn leaf-off in the imagery's season. mode imagery: the leaf state at the imagery capture date (Sentinel-2 greenness where a satellite_series is locked, otherwise the calendar); leaf_on or leaf_off: fixed.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "deciduous_share", "leaf_off_palette"],
+          "properties": {
+            "mode": {"enum": ["imagery", "leaf_on", "leaf_off"]},
+            "transition_as": {"enum": ["leaf_on", "leaf_off"], "description": "How an autumn or spring (transition) state is drawn; default leaf_on."},
+            "deciduous_share": {
+              "description": "Share of each archetype's trees that are deciduous (0-1); archetypes not listed are evergreen.",
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {"enum": ["round_broadleaf", "conifer", "columnar", "mangrove", "palm", "desert_broadleaf", "desert_shrub", "columnar_succulent"]},
+              "additionalProperties": {"$ref": "#/$defs/unit"}
+            },
+            "leaf_off_palette": {"$ref": "#/$defs/weightedColours"}
+          }
+        },
         "shape_rules": {
           "description": "Optional ordered rules (ADR 0068): the first rule whose bounds the tree's measured height and crown radius / height meet sets its archetype, overriding the height-band draw.",
           "type": "array",
