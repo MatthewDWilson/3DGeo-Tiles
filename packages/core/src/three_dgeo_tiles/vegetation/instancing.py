@@ -96,8 +96,9 @@ def _normalised(parts: Sequence[Part]) -> tuple[Part, ...]:
     return tuple(out)
 
 
-def load_eztree(directory: Path, name: str, leaf_kind: str) -> Model:
-    """A model exported by ``eztree_export.mjs`` (``<name>.json`` and its ``.bin`` files)."""
+def load_exported(directory: Path, name: str, leaf_kind: str) -> Model:
+    """A model in the spike layout (``<name>.json`` and its ``.bin`` files), written by
+    ``eztree_export.mjs`` or ``convert_gltf_tree.py``."""
     meta = json.loads((directory / f"{name}.json").read_text(encoding="utf-8"))
     parts = []
     for part, mat in (("branches", "bark"), ("leaves", f"leaves_{leaf_kind}")):
@@ -108,10 +109,11 @@ def load_eztree(directory: Path, name: str, leaf_kind: str) -> Model:
 
         idx = np.fromfile(directory / f["index"], dtype="<u4")
         parts.append(Part(mat, arr("position", 3), arr("normal", 3), arr("uv", 2), idx))
+    licence = meta.get("licence", "MIT (EZ-Tree code, generated geometry); textures generated here")
     return Model(
         name,
         _normalised(parts),
-        licence="MIT (EZ-Tree code, generated geometry); textures generated here",
+        licence=licence,
         source=f"{meta['generator']} preset {meta['preset']!r} seed {meta['seed']}",
     )
 
