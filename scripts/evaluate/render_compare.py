@@ -114,6 +114,33 @@ def sheet(rows: list[tuple[str, Path, Path]], labels: tuple[str, str], title: st
     img.save(path, quality=86)
 
 
+def write_report(out: Path, labels: tuple[str, str], report: dict[str, Any]) -> None:
+    (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    lines = [f"# Render comparison: {labels[0]} vs {labels[1]}", ""]
+    for lab in labels:
+        s = report["products"][lab]
+        size, secs = s["size_bytes"] / 1e6, s["build_seconds"]
+        lines.append(f"- **{lab}:** `{s['product']}`, style `{s['style_profile']}`, "
+                     f"{size:.1f} MB, build {secs:.0f} s")  # fmt: skip
+    head = (
+        "| Kind | Context | Features | Distinct variants (before → after) "
+        "| Fallbacks (before → after) |"
+    )
+    lines += ["", head, "|---|---|---|---|---|"]
+    pa, pb = report["products"][labels[0]]["contexts"], report["products"][labels[1]]["contexts"]
+    for kind in ("building", "tree"):
+        for ctx in sorted(set(pa.get(kind, {})) | set(pb.get(kind, {}))):
+            ea, eb = pa.get(kind, {}).get(ctx, {}), pb.get(kind, {}).get(ctx, {})
+            dv = ", ".join(f"{k} {ea.get('distinct_variants', {}).get(k, 0)}→{n}"
+                           for k, n in eb.get("distinct_variants", {}).items())  # fmt: skip
+            fb = ", ".join(f"{k} {ea.get('fallbacks', {}).get(k, 0)}→{n}"
+                           for k, n in eb.get("fallbacks", {}).items()) or "none"  # fmt: skip
+            lines.append(
+                f"| {kind} | {ctx} | {eb.get('features', ea.get('features', 0))} | {dv} | {fb} |"
+            )
+    (out / "report.md").write_text("\n".join(lines) + "\n")
+
+
 def main() -> None:
     from three_dgeo_tiles.stylecal.review import pick_views, summarise, views_json
 
@@ -123,6 +150,8 @@ def main() -> None:
     ap.add_argument("out", type=Path)
     ap.add_argument("--labels", nargs=2, default=("before", "after"))
     ap.add_argument("--per-context", type=int, default=2)
+    keep = "Keep the renders in <out>; recompute only the product summaries."
+    ap.add_argument("--report-only", action="store_true", help=keep)
     a = ap.parse_args()
     labels = (a.labels[0], a.labels[1])
     (a.out / "views").mkdir(parents=True, exist_ok=True)
@@ -130,6 +159,14 @@ def main() -> None:
 
     comp_a = gpd.read_parquet(a.before / "metadata" / "features.parquet")
     comp_b = gpd.read_parquet(a.after / "metadata" / "features.parquet")
+    if a.report_only:
+        report = json.loads((a.out / "report.json").read_text())
+        report["products"] = {
+            labels[0]: summarise(a.before, comp_a),
+            labels[1]: summarise(a.after, comp_b),
+        }
+        write_report(a.out, labels, report)
+        return
     views = pick_views(comp_a, a.per_context)
     targets = lonlat(a.before, views)
     shots_a, info_a = render(a.before, targets, views, a.out / "views", labels[0])
@@ -158,30 +195,7 @@ def main() -> None:
         "sheets": sheets,
         "products": {labels[0]: summarise(a.before, comp_a), labels[1]: summarise(a.after, comp_b)},
     }
-    (a.out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
-    lines = [f"# Render comparison: {labels[0]} vs {labels[1]}", ""]
-    for lab in labels:
-        s = report["products"][lab]
-        size, secs = s["size_bytes"] / 1e6, s["build_seconds"]
-        lines.append(f"- **{lab}:** `{s['product']}`, style `{s['style_profile']}`, "
-                     f"{size:.1f} MB, build {secs:.0f} s")  # fmt: skip
-    head = (
-        "| Kind | Context | Features | Distinct variants (before → after) "
-        "| Fallbacks (before → after) |"
-    )
-    lines += ["", head, "|---|---|---|---|---|"]
-    pa, pb = report["products"][labels[0]]["contexts"], report["products"][labels[1]]["contexts"]
-    for kind in ("building", "tree"):
-        for ctx in sorted(set(pa.get(kind, {})) | set(pb.get(kind, {}))):
-            ea, eb = pa.get(kind, {}).get(ctx, {}), pb.get(kind, {}).get(ctx, {})
-            dv = ", ".join(f"{k} {ea.get('distinct_variants', {}).get(k, 0)}→{n}"
-                           for k, n in eb.get("distinct_variants", {}).items())  # fmt: skip
-            fb = ", ".join(f"{k} {ea.get('fallbacks', {}).get(k, 0)}→{n}"
-                           for k, n in eb.get("fallbacks", {}).items()) or "none"  # fmt: skip
-            lines.append(
-                f"| {kind} | {ctx} | {eb.get('features', ea.get('features', 0))} | {dv} | {fb} |"
-            )
-    (a.out / "report.md").write_text("\n".join(lines) + "\n")
+    write_report(a.out, labels, report)
     _out(f"{len(views)} views, {len(sheets)} sheets -> {a.out}")
 
 
