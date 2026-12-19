@@ -592,8 +592,7 @@ class VegetationStage:
         "context",
         "buildings",
     )
-    # The Sentinel-2 series is read only for ``tree.season`` (mode imagery; ADR 0081).
-    lock_roles: tuple[str, ...] = ("satellite_series",)
+    lock_roles: tuple[str, ...] = ()
     config_key = "vegetation"
     consumes_style = True
 
@@ -716,7 +715,11 @@ class VegetationStage:
 
         # ADR 0081: the seasonal palette, where the style asks for one.
         season_cfg = tree_style.get("season")
-        season = self._season(ctx, ws, season_cfg) if season_cfg else None
+        season = (
+            season_mod.drawn_state(season_cfg, ctx.lock, float(ctx.aoi.crs84.centroid.y))
+            if season_cfg
+            else None
+        )
         draw_off = season is not None and season["drawn"] == season_mod.LEAF_OFF
         leaf_off_trees = 0
 
@@ -1120,68 +1123,6 @@ class VegetationStage:
                 "canopy_area_m2": round(area, 1),
             }
         return out, qa
-
-    def _season(self, ctx: BuildContext, ws: Workspace, cfg: Mapping[str, Any]) -> dict[str, Any]:
-        """The leaf state to draw (ADR 0081), with its evidence."""
-        mode = str(cfg["mode"])
-        out: dict[str, Any] = {"mode": mode}
-        if mode != "imagery":
-            out["drawn"] = mode
-            return out
-        window = season_mod.capture_window(ctx.lock)
-        if window is None:
-            out.update(state=None, source="none", drawn=season_mod.LEAF_ON)
-            return out
-        day = season_mod.mid_date(window)
-        out["capture"] = [window[0].isoformat(), window[1].isoformat()]
-        params = {**season_mod.DEFAULTS, **(ctx.config.get("vegetation", {}).get("season") or {})}
-        if (window[1] - window[0]).days > int(params["max_window_days"]):
-            out.update(state=None, source="window_too_long", drawn=season_mod.LEAF_ON)
-            return out
-        found = self._series_state(ctx, ws, day, params)
-        if found is not None:
-            out.update(found, source="sentinel2")
-        else:
-            lat = float(ctx.aoi.crs84.centroid.y)
-            out.update(state=season_mod.calendar_state(day, lat), source="calendar")
-        state = out["state"]
-        if state == season_mod.TRANSITION:
-            state = str(cfg.get("transition_as", season_mod.LEAF_ON))
-        out["drawn"] = state
-        return out
-
-    def _series_state(
-        self, ctx: BuildContext, ws: Workspace, day: Any, params: Mapping[str, Any]
-    ) -> dict[str, Any] | None:
-        """The leaf state from the locked Sentinel-2 series, or None without one."""
-        entry = ctx.entry_by_role("satellite_series", required=False)
-        if entry is None:
-            return None
-        from three_dgeo_tiles.water.satellite import scene_jobs
-
-        res = 20.0
-        x0, y0, x1, y1 = ctx.aoi.nztm.bounds
-        jobs = {
-            f"s2_green/{sc['item']}": {
-                **sc,
-                "bounds": [
-                    float(np.floor(x0 / res) * res),
-                    float(np.floor(y0 / res) * res),
-                    float(np.ceil(x1 / res) * res),
-                    float(np.ceil(y1 / res) * res),
-                ],
-                "res_m": res,
-                "crs": crs.horizontal_crs(),
-            }
-            for sc in scene_jobs(entry)
-        }
-        results = ws.parallel_steps(jobs, season_mod.scene_greenness, ctx.workers)
-        samples = []
-        for step, r in sorted(results.items()):
-            d = season_mod.scene_date(step.split("/", 1)[1])
-            if d is not None and r["gndvi"] is not None:
-                samples.append((d, float(r["gndvi"]), int(r["pixels"])))
-        return season_mod.series_state(samples, day, params)
 
     @staticmethod
     def _contexts(

@@ -45,37 +45,6 @@ def test_calendar_state(day: dt.date, lat: float, state: str) -> None:
     assert s.calendar_state(day, lat) == state
 
 
-def test_scene_date() -> None:
-    assert s.scene_date("S2B_59GPM_20230115_0_L2A") == D(2023, 1, 15)
-    assert s.scene_date("no-date") is None
-
-
-def _southern_year() -> list[tuple[dt.date, float, int]]:
-    """Greenness high in January, low in July, every 10 days."""
-    out = []
-    for k in range(37):
-        d = D(2023, 1, 1) + dt.timedelta(days=10 * k)
-        g = 0.45 + 0.25 * np.cos(2 * np.pi * (d.timetuple().tm_yday - 15) / 365)
-        out.append((d, float(g), 5000))
-    return out
-
-
-def test_series_state_follows_the_curve() -> None:
-    cfg = s.DEFAULTS
-    winter = s.series_state(_southern_year(), D(2025, 7, 20), cfg)
-    summer = s.series_state(_southern_year(), D(2025, 1, 20), cfg)
-    assert winter is not None and winter["state"] == s.LEAF_OFF
-    assert summer is not None and summer["state"] == s.LEAF_ON
-    assert winter["ratio"] < cfg["leaf_off_ratio"] <= summer["ratio"]
-
-
-def test_series_state_needs_scenes_near_the_date() -> None:
-    few = [x for x in _southern_year() if x[0].month in (1, 2)]
-    assert s.series_state(few, D(2025, 7, 20), s.DEFAULTS) is None
-    thin = [(d, g, 10) for d, g, _ in _southern_year()]  # too few vegetation pixels
-    assert s.series_state(thin, D(2025, 7, 20), s.DEFAULTS) is None
-
-
 def test_is_deciduous_follows_the_share() -> None:
     shares = {"round_broadleaf": 0.6}
     draws = [
@@ -125,21 +94,10 @@ def test_style_rejects_a_bad_season() -> None:
         )
 
 
-def _ctx(version: dict[str, str], lat: float) -> SimpleNamespace:
-    import shapely
-
-    return SimpleNamespace(
-        lock=_lock(version),
-        config={},
-        entry_by_role=lambda role, required=True: None,
-        aoi=SimpleNamespace(crs84=shapely.Point(172.6, lat).buffer(0.01)),
-    )
-
-
 @pytest.mark.parametrize(
     ("version", "lat", "source", "drawn"),
     [
-        # Christchurch 2020-21: summer, no Sentinel-2 locked: the calendar
+        # Christchurch 2020-21: summer
         (
             {"capture_start": "2020-12-14", "capture_end": "2021-02-11"},
             -43.5,
@@ -160,21 +118,27 @@ def _ctx(version: dict[str, str], lat: float) -> SimpleNamespace:
             "window_too_long",
             "leaf_on",
         ),
-        ({}, -43.5, "none", "leaf_on"),
+        # NAIP and SWISSIMAGE locks carry no capture window
+        ({}, 47.4, "no_capture_date", "leaf_on"),
     ],
 )
-def test_stage_season_state(version: dict[str, str], lat: float, source: str, drawn: str) -> None:
-    from three_dgeo_tiles.vegetation.stage import VegetationStage
-
-    cfg = {"mode": "imagery", "deciduous_share": {"round_broadleaf": 1}, "leaf_off_palette": []}
-    got = VegetationStage()._season(_ctx(version, lat), None, cfg)  # type: ignore[arg-type]
+def test_drawn_state_from_imagery(
+    version: dict[str, str], lat: float, source: str, drawn: str
+) -> None:
+    cfg = {"mode": "imagery", "deciduous_share": {"round_broadleaf": 1}}
+    got = s.drawn_state(cfg, _lock(version), lat)
     assert (got["source"], got["drawn"]) == (source, drawn)
 
 
-def test_stage_season_transition_drawn_as_style_says() -> None:
-    from three_dgeo_tiles.vegetation.stage import VegetationStage
-
-    cfg = {"mode": "imagery", "transition_as": "leaf_off", "deciduous_share": {"x": 1}}
+def test_transition_drawn_as_the_style_says() -> None:
     v = {"capture_start": "2024-04-10", "capture_end": "2024-04-30"}  # southern autumn
-    got = VegetationStage()._season(_ctx(v, -43.5), None, cfg)  # type: ignore[arg-type]
+    got = s.drawn_state({"mode": "imagery", "transition_as": "leaf_off"}, _lock(v), -43.5)
     assert (got["state"], got["drawn"]) == ("transition", "leaf_off")
+    assert s.drawn_state({"mode": "imagery"}, _lock(v), -43.5)["drawn"] == "leaf_on"
+
+
+def test_fixed_modes_ignore_the_imagery() -> None:
+    assert s.drawn_state({"mode": "leaf_off"}, _lock({}), -43.5) == {
+        "mode": "leaf_off",
+        "drawn": "leaf_off",
+    }

@@ -6,25 +6,22 @@ The orthophoto shows the trees in the season it was flown. Where a style asks fo
 
 1. **Capture date:** from the imagery entry of the source lock (``capture_start`` and
    ``capture_end``, as LINZ collections give them). The middle of the window is used.
-   A window longer than ``max_window_days`` (some regional surveys take two summers)
+   A window longer than ``MAX_WINDOW_DAYS`` (some regional surveys take two summers)
    spans seasons, so no state is read from it.
-2. **Leaf state at that date**, in order of evidence:
-   - **Sentinel-2** (where the profile locks a ``satellite_series``): the green NDVI
-     ``(NIR - green) / (NIR + green)`` of the vegetation pixels (SCL class 4), per
-     scene. The state is the ratio of the scenes near the capture day of year (within
-     ``window_days``) to the year's high (90th percentile).
-   - **Calendar**, otherwise: temperate leaf-off months by hemisphere, and always
-     leaf-on within the tropics.
+2. **Leaf state at that date:** temperate deciduous months by hemisphere, and always
+   leaf-on within the tropics.
 
-The Sentinel-2 series is of another year than the imagery, so it describes the usual
-seasonal cycle at the site (a climatology of one year), not the day itself.
+Why not a measured phenology: MODIS phenology needs an Earthdata login, and Sentinel-2
+greenness over the AOI was measured and rejected (the spike in ADR 0081;
+``scripts/spike_season_s2.py``). At 20 m it follows lawns, which brown in a Canterbury
+summer; over LiDAR crowns at 10 m the winter drop is real but weak, and 10 to 14
+cloud-free scenes a year are too few to date it.
 """
 
 from __future__ import annotations
 
 import datetime as dt
-import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Mapping
 from typing import Any
 
 import numpy as np
@@ -33,23 +30,14 @@ LEAF_ON = "leaf_on"
 TRANSITION = "transition"
 LEAF_OFF = "leaf_off"
 
-#: Months (1-12) by hemisphere for the calendar fallback.
+#: Months (1-12) of temperate deciduous trees by hemisphere.
 CALENDAR = {
     "north": {LEAF_OFF: (12, 1, 2, 3), TRANSITION: (4, 10, 11)},
     "south": {LEAF_OFF: (6, 7, 8, 9), TRANSITION: (4, 5, 10)},
 }
 TROPIC_DEG = 23.44
-
-DEFAULTS: dict[str, Any] = {
-    "max_window_days": 92,  # a longer capture window spans seasons: no single state
-    "window_days": 20,  # scenes within this many days of the capture day of year
-    "min_scenes": 2,  # near the capture date, with enough vegetation pixels
-    "min_pixels": 200,  # vegetation pixels for a scene to count
-    "leaf_on_ratio": 0.9,  # greenness / year high at or above: leaf-on
-    "leaf_off_ratio": 0.75,  # below: leaf-off; in between: transition
-}
-
-_DATE_IN_ID = re.compile(r"_(\d{8})(?:T\d{6})?_")
+#: A longer capture window spans seasons: no single state.
+MAX_WINDOW_DAYS = 92
 
 
 def capture_window(lock: Any) -> tuple[dt.date, dt.date] | None:
@@ -74,7 +62,7 @@ def mid_date(window: tuple[dt.date, dt.date]) -> dt.date:
 
 
 def calendar_state(day: dt.date, lat: float) -> str:
-    """Leaf state from the month and the hemisphere (the fallback)."""
+    """Leaf state of temperate deciduous trees from the month and the hemisphere."""
     if abs(lat) < TROPIC_DEG:
         return LEAF_ON
     months = CALENDAR["north" if lat >= 0 else "south"]
@@ -84,55 +72,28 @@ def calendar_state(day: dt.date, lat: float) -> str:
     return LEAF_ON
 
 
-def scene_date(item_id: str) -> dt.date | None:
-    """The acquisition date in a Sentinel-2 item ID (``..._20230115_...``)."""
-    m = _DATE_IN_ID.search(f"_{item_id}_")
-    return dt.datetime.strptime(m.group(1), "%Y%m%d").date() if m else None
+def imagery_state(lock: Any, lat: float) -> dict[str, Any]:
+    """The leaf state at the imagery's capture date, with its evidence. Without a usable
+    capture window the state is None and the trees are drawn leaf-on."""
+    window = capture_window(lock)
+    if window is None:
+        return {"state": None, "source": "no_capture_date"}
+    out: dict[str, Any] = {"capture": [window[0].isoformat(), window[1].isoformat()]}
+    if (window[1] - window[0]).days > MAX_WINDOW_DAYS:
+        return {**out, "state": None, "source": "window_too_long"}
+    return {**out, "state": calendar_state(mid_date(window), lat), "source": "calendar"}
 
 
-def scene_greenness(job: Mapping[str, Any]) -> dict[str, Any]:
-    """Median green NDVI of one scene's vegetation pixels over the AOI window."""
-    from three_dgeo_tiles.water.satellite import read_bands
-
-    green, nir, scl = read_bands(job)
-    veg = (scl == 4) & (green > 0) & (nir > 0)
-    n = int(veg.sum())
-    if n == 0:
-        return {"pixels": 0, "gndvi": None}
-    g = (nir[veg] - green[veg]) / (nir[veg] + green[veg])
-    return {"pixels": n, "gndvi": round(float(np.median(g)), 4)}
-
-
-def _doy_distance(a: int, b: int) -> int:
-    d = abs(a - b) % 365
-    return min(d, 365 - d)
-
-
-def series_state(
-    samples: Sequence[tuple[dt.date, float, int]], day: dt.date, cfg: Mapping[str, Any]
-) -> dict[str, Any] | None:
-    """Leaf state at ``day`` from ``(scene date, greenness, pixels)``, or None where too
-    few scenes are near that day of the year."""
-    good = [(d, g) for d, g, n in samples if g is not None and n >= int(cfg["min_pixels"])]
-    if not good:
-        return None
-    high = float(np.percentile([g for _, g in good], 90))
-    target = day.timetuple().tm_yday
-    near = [
-        g
-        for d, g in good
-        if _doy_distance(d.timetuple().tm_yday, target) <= int(cfg["window_days"])
-    ]
-    if len(near) < int(cfg["min_scenes"]) or high <= 0:
-        return None
-    ratio = float(np.median(near)) / high
-    if ratio >= float(cfg["leaf_on_ratio"]):
-        state = LEAF_ON
-    elif ratio < float(cfg["leaf_off_ratio"]):
-        state = LEAF_OFF
-    else:
-        state = TRANSITION
-    return {"state": state, "ratio": round(ratio, 3), "scenes_near": len(near), "scenes": len(good)}
+def drawn_state(cfg: Mapping[str, Any], lock: Any, lat: float) -> dict[str, Any]:
+    """What a style's ``tree.season`` draws (``drawn``: leaf-on or leaf-off), and why."""
+    mode = str(cfg["mode"])
+    if mode != "imagery":
+        return {"mode": mode, "drawn": mode}
+    out = {"mode": mode, **imagery_state(lock, lat)}
+    state = out["state"] or LEAF_ON
+    if state == TRANSITION:
+        state = str(cfg.get("transition_as", LEAF_ON))
+    return {**out, "drawn": state}
 
 
 def is_deciduous(rng: np.random.Generator, kind: str, shares: Mapping[str, float]) -> bool:
