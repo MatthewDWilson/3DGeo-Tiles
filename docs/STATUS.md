@@ -80,6 +80,14 @@
     - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
 - **Desert context label (ADR 0069; 0.7.1):** `scrub_bare` covers open desert scrub, bare ground and mapped scrub. Tucson: 96 cells (12%), 80 of them were `agricultural`. Northland mangroves stay `water`.
 - **Sonoran facades (ADR 0070; 0.8.0):** stucco, adobe and brick walls, set by hand (OSM tags too few facades to measure); fewer windows; more roof tile. Both US builds QA pass, validator 0/0.
+- **Instanced detail trees, phase 0 spike (ADR 0082, proposed; draft PR #52):** the owner's go-ahead on hub #9. It is opt-in (`vegetation.instancing`), and no default product changes. Christchurch, two L3 cells (Hagley Park edge; street trees), split into 128 m detail tiles with `EXT_mesh_gpu_instancing` and `EXT_instance_features`.
+  - **Models:** EZ-Tree (MIT, headless), a Poly Haven jacaranda (CC0, 3.9 M → 26 k triangles) and a cabbage tree generated in code. The library is shared by relative `uri`.
+  - **Results:**
+    - CesiumJS fetched each library file **once** (10 files, 5.2 MB).
+    - Detail trees tiles are 15-46 KB (41 MB in all when the models are embedded).
+    - Validator 0/0; QA pass; picking returns tree IDs.
+    - SwiftShader frame rate 0.91 → 0.40 (CPU only).
+  - **Not measured:** 30 fps on a GPU. Decisions go back to the owner.
 - **Seasonal tree palette (ADR 0081; 0.18.0):** plan D3, opt-in `tree.season`. With `mode: imagery`, deciduous trees are drawn leaf-off when the imagery was flown in a leaf-off month, judged from the lock's capture window by hemisphere. Canterbury 0.14.0 opts in: round broadleaf 60% deciduous, columnar 80%.
   - **Kaiapoi, same seeds:** `imagery` (capture 2025-02-08 to 16) gives leaf-on, 0 trees changed, product `5a6f6a0c50886edf`. `leaf_off` changes 8,336 of 16,761 trees (8,269 expected from the shares), product `58c8924c60bb8d3a`. Both QA pass, validator 0/0; 3 min 26 s each, peak RSS 1.28 GB.
   - **Spike [verify] (MODIS and Sentinel-2 phenology): not used.** MODIS needs an Earthdata login, or is listed as "proprietary" on the Planetary Computer. Sentinel-2 over Christchurch, 2023, 14 scenes: at 20 m the curve follows lawns (lowest in February); over LiDAR crowns at 10 m the winter ratio is 0.79-0.80, but at most 2 scenes fall near any date.
