@@ -499,6 +499,7 @@ def style_calibrate(
             trees=gpd.read_parquet(veg / "_companion.parquet"),
             water=gpd.read_parquet(feat / "water.parquet"),
             per_stratum=per_stratum,
+            units=_context_units(res.get("context")),
         )
         lock_doc = json.loads(ctx.lock.model_dump_json())
         roles = ("imagery", "dsm", "dem", "buildings", "transport", "water")
@@ -530,6 +531,21 @@ def style_calibrate(
         report.parent.mkdir(parents=True, exist_ok=True)
         report.write_text(json.dumps(rep, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     _echo(f"{_home(out)}: {len(samples.items)} features measured")
+
+
+def _context_units(res: Any) -> list[Any]:
+    """The context stage's cells and blocks (coarsest first) for the calibrator's block
+    split, or none when the stage has no outputs (ADR 0083)."""
+    import geopandas as gpd
+
+    out: list[Any] = []
+    for key in ("cells", "blocks"):
+        name = (getattr(res, "outputs", None) or {}).get(key)
+        if name and (res.dir / str(name)).is_file():
+            out.append(
+                gpd.read_parquet(res.dir / str(name), columns=["unit_id", "label", "geometry"])
+            )
+    return out
 
 
 def _home(p: Path) -> str:

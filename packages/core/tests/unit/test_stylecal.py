@@ -207,3 +207,60 @@ def test_shipped_luxembourg_profile() -> None:
     ]:
         assert lux.doc[section][key] == swiss.doc[section][key], (section, key)
     assert lux.doc["water"] == swiss.doc["water"]
+
+
+# ---------------------------------------------------------------- calibration v2 (ADR 0083)
+
+
+def test_block_keys_prefer_blocks_then_cells_then_grid() -> None:
+    import geopandas as gpd
+    from shapely.geometry import Point, box
+
+    from three_dgeo_tiles.stylecal import UNKNOWN, block_keys, grid_block
+
+    cells = gpd.GeoDataFrame(
+        {"unit_id": ["c1"], "label": ["open_low_rise"]}, geometry=[box(0, 0, 100, 100)], crs=CRS
+    )
+    blocks = gpd.GeoDataFrame(
+        {"unit_id": ["b7"], "label": ["compact_low_rise"]}, geometry=[box(0, 0, 40, 40)], crs=CRS
+    )
+    geoms = [Point(10, 10).buffer(2), Point(70, 70).buffer(2), Point(900, 900).buffer(2)]
+    keys, labels = block_keys(geoms, [cells, blocks])
+    assert keys == ["u1:b7", "u0:c1", grid_block(900, 900)]
+    assert labels == ["compact_low_rise", "open_low_rise", UNKNOWN]
+    assert block_keys(geoms)[1] == [UNKNOWN] * 3
+
+
+def _fake(ctx: str, block: str, split: str, rgb: tuple[float, float, float]) -> object:
+    from shapely.geometry import Point
+
+    from three_dgeo_tiles.stylecal import Sample
+
+    return Sample(f"f:{ctx}:{block}:{rgb}", "roof", "x", split, np.array(rgb), Point(0, 0), 50,
+                  block, ctx)  # fmt: skip
+
+
+def test_sparse_contexts_pool_as_unknown_and_scores_have_cis() -> None:
+    from three_dgeo_tiles.stylecal import UNKNOWN, Samples, by_context, context_groups
+
+    rng = np.random.default_rng(1)
+    items = []
+    for b in range(12):  # a well-sampled context: 12 blocks x 6 per split
+        for split in ("cal", "held"):
+            for _ in range(6):
+                c = (180 + rng.normal(0, 4), 60 + rng.normal(0, 4), 50 + rng.normal(0, 4))
+                items.append(_fake("compact", f"b{b}", split, c))
+    for b in range(2):  # a sparse one: 2 blocks
+        items += [_fake("industrial", f"i{b}", s, (90.0, 90.0, 95.0)) for s in ("cal", "held")]
+    groups = context_groups(items)
+    assert groups == {"compact": "compact", "industrial": UNKNOWN}
+    rep = by_context(Samples(items), "roof", ["#3060c0"], ["#b43c32"], 1)
+    assert set(rep) == {"compact", UNKNOWN}
+    assert rep[UNKNOWN]["pooled_labels"] == ["industrial"]
+    held = rep["compact"]["held_out"]
+    assert held["calibrated"]["n"] == 72 and held["calibrated"]["blocks"] == 12
+    lo, hi = held["calibrated"]["median_de_ci95"]
+    assert lo <= held["calibrated"]["median_de"] <= hi
+    assert held["calibrated"]["median_de"] < held["base"]["median_de"]
+    assert "context_fitted" in held  # 72 calibration samples: a context palette is fitted
+    assert rep == by_context(Samples(items), "roof", ["#3060c0"], ["#b43c32"], 1)  # seeded
