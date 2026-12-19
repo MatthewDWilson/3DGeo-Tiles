@@ -85,6 +85,16 @@
             "other": {"$ref": "#/$defs/weightedColours"}
           }
         },
+        "facade_group_from_archetype": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["map"],
+          "description": "Opt-in (ADR 0077): a building whose mapped class gives no facade group ('other') takes the group mapped from its archetype (ADR 0075), when the archetype's confidence is at least min_confidence. Base section only: context rules cannot override it, since they match on the group.",
+          "properties": {
+            "map": {"type": "object", "minProperties": 1, "propertyNames": {"enum": ["detached_house", "attached_house", "apartment_block", "shop_office_lowrise", "commercial_midrise", "tower", "industrial_shed", "farm_building", "civic", "outbuilding", "unknown"]}, "additionalProperties": {"enum": ["residential", "commercial", "industrial", "stadium", "other"]}},
+            "min_confidence": {"$ref": "#/$defs/unit"}
+          }
+        },
         "roof_fallback_palette": {"$ref": "#/$defs/weightedColours"},
         "door": {
           "description": "One door per building (issue #31), on the footprint edge facing a street (the longest such edge at a corner), from the DEM ground up; drawn on the finest tiles only.",

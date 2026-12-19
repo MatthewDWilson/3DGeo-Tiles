@@ -892,6 +892,8 @@ The remaining footprints are grouped into batches, one per L2 cell (the L2 ances
 | stadium, grandstand | stadium |
 | anything else or missing | other |
 
+A style can opt in to `building.facade_group_from_archetype` ([ADR 0077](decisions/0077-archetype-facade-groups.md); §12): a building in group `other` then takes the group its archetype (§5.8a) maps to, when the archetype's confidence is at least `min_confidence`. The group recorded in `style_choices.facade_group` is the one used, for the palette, the facade texture and the roof pattern.
+
 #### 5.2 LoD2.2 reconstruction with roofer
 
 roofer 1.0.0 (3DBAG, GPL-3.0) is a pinned release binary run as a separate program ([ADR 0005](decisions/0005-buildings-roofer.md), [ADR 0016](decisions/0016-m6-buildings-roofer.md)). `scripts/install_roofer.sh` downloads `roofer-linux-x86_64-v1.0.0.tar.gz`, checks its sha256 `85834b289467b0e583e2b9c59a725c97ef39dc03c0c0a12417a8a0666e1aa0a1` (GitHub's published asset digest) and links `tools/bin/roofer`. The binary is looked up in `$THREEDGEO_ROOFER`, then `tools/bin/roofer`, then `PATH`. The stage refuses to run unless `buildings.roofer_version` in the config is `1.0.0` and `roofer --version` reports `1.0.0`; the configured sha256 is copied into `buildings_qa.json`.
@@ -2677,7 +2679,7 @@ The build is a fixed sequence of stages (`pipeline/build.py:default_pipeline`): 
 | transport | prepare, features, terrain | 11 | whole profile |
 | water | prepare, features, terrain | 10 | whole profile |
 | context | prepare, features, terrain, transport, water | 9 | no |
-| buildings | prepare, features, terrain, context | 24 | whole profile |
+| buildings | prepare, features, terrain, context | 25 | whole profile |
 | vegetation | prepare, features, terrain, transport, water, context, buildings | 12 | whole profile |
 | barriers | prepare, features, terrain | 4 | sections `barrier`, `road` |
 | citymodel | terrain, buildings, water | 2 | no |
@@ -2734,6 +2736,10 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
   - **What a rule may change:** facade palettes, jitter, door, roof fallback palette, roof tone and roof-pattern weights. Facade textures are shared per style and cannot change.
   - **Validation:** each merged section is validated like the base.
   - **Recording:** `style_choices` records `context` and, when a rule matched, `context_rule`. Without a matching rule the draws are those of the base section.
+- **Facade group from the archetype** (optional, [ADR 0077](decisions/0077-archetype-facade-groups.md)): `building.facade_group_from_archetype` has a `map` (archetype → facade group) and an optional `min_confidence`.
+  - It applies only to buildings whose mapped class gives no group (`other`); a mapped class keeps its group.
+  - It is read from the base section only, since context rules match on the group.
+  - The Swiss (0.4.0) and Canterbury (0.13.0) styles map houses and apartments to residential, shop/office, mid-rise and towers to commercial, and industrial sheds and farm buildings to industrial, from confidence 0.5. Civic buildings, outbuildings and `unknown` stay `other`. The default style does not use it.
 - **Scope is advisory:** a profile whose scope excludes the region's country logs a warning and does not block.
 - **Default:** without `--style`, `styles/default.json` is used.
 - **Seeds:** every generated choice for a feature comes from its own generator: `seed = int(sha256(f"{feature_id}|{id}@{version}|{global_seed}")[:16], 16)`, used with NumPy PCG64 (`Style.rng`). The draws are made in a fixed order. So the result depends only on the feature ID and the profile, not on processing order.
@@ -2743,8 +2749,8 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
 | Profile | Version | Scope | Provisional | Notes |
 |---|---|---|---|---|
 | `default.json` | 1.16.0 | global | no | generic, no regional claims |
-| `canterbury.json` | 0.12.0 | NZ, NZ-CAN | yes | calibrated over Kaiapoi ([ADR 0027](decisions/0027-m10-canterbury-style.md)); rule `shelterbelt-conifers` ([ADR 0074](decisions/0074-tree-context-rules.md)) |
-| `switzerland.json` | 0.3.1 | CH, CH-ZH | yes | [ADR 0040](decisions/0040-zurich-poc.md) |
+| `canterbury.json` | 0.13.0 | NZ, NZ-CAN | yes | calibrated over Kaiapoi ([ADR 0027](decisions/0027-m10-canterbury-style.md)); rule `shelterbelt-conifers` ([ADR 0074](decisions/0074-tree-context-rules.md)); facade group from the archetype ([ADR 0077](decisions/0077-archetype-facade-groups.md)) |
+| `switzerland.json` | 0.4.0 | CH, CH-ZH | yes | [ADR 0040](decisions/0040-zurich-poc.md); facade group from the archetype ([ADR 0077](decisions/0077-archetype-facade-groups.md)) |
 | `luxembourg.json` | 0.1.1 | LU | yes | calibrated over Luxembourg City with the Swiss profile as the base ([ADR 0048](decisions/0048-luxembourg-style.md)) |
 | `sonoran.json` | 0.1.0 | US, US-AZ | yes | roofs, roads and crowns measured over Tucson; arid trees ([ADR 0068](decisions/0068-arid-vegetation.md)), facades by hand ([ADR 0070](decisions/0070-sonoran-facades.md)), rule `compact-adobe` ([ADR 0072](decisions/0072-context-rules.md)) |
 

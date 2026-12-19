@@ -336,3 +336,40 @@ def test_canterbury_shelterbelts_are_conifers() -> None:
     assert rule == "shelterbelt-conifers"
     assert set(sec["archetype_weights"]["inf"]) == {"conifer", "columnar"}
     assert style.tree_section("garden", "open_lowrise")[1] is None
+
+
+def test_facade_group_from_archetype_is_opt_in(tmp_path: Path) -> None:
+    """ADR 0077: without the option the group is the mapped class's; with it, buildings
+    without a group take the archetype's, above min_confidence, and record it."""
+    shop = ("commercial_midrise", 0.95, "register")
+    plain = load_style()
+    assert plain.facade_group("other", shop) == "other"
+    doc = _doc()
+    doc["building"]["facade_group_from_archetype"] = {
+        "map": {"commercial_midrise": "commercial", "detached_house": "residential"},
+        "min_confidence": 0.5,
+    }
+    style = load_style(_write(tmp_path, doc))
+    assert style.facade_group("other", shop) == "commercial"
+    assert style.facade_group("industrial", shop) == "industrial"  # a mapped class wins
+    assert style.facade_group("other", ("detached_house", 0.2, "none")) == "other"  # too weak
+    assert style.facade_group("other", ("civic", 0.9, "class")) == "other"  # not mapped
+    assert style.facade_group("other", None) == "other"
+    _, _, choices = appearance(style, "bldg:x:1", "other", (90, 90, 90, 255), True, None, shop)
+    assert choices["facade_group"] == "commercial"
+
+
+def test_facade_group_from_archetype_is_validated(tmp_path: Path) -> None:
+    doc = _doc()
+    doc["building"]["facade_group_from_archetype"] = {"map": {"castle": "commercial"}}
+    with pytest.raises(StyleError):
+        load_style(_write(tmp_path, doc))
+    doc["building"]["facade_group_from_archetype"] = {"map": {"tower": "offices"}}
+    with pytest.raises(StyleError):
+        load_style(_write(tmp_path, doc))
+
+
+def test_regional_styles_take_the_facade_group_from_the_archetype() -> None:
+    for name in ("switzerland.json", "canterbury.json"):
+        style = load_style(default_style_path().parent / name)
+        assert style.facade_group("other", ("tower", 0.95, "register")) == "commercial"
