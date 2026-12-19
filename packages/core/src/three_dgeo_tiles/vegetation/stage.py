@@ -958,6 +958,14 @@ class VegetationStage:
             detail_tiles, inst_qa = self._instanced_detail(
                 ws, inst_cfg, inst_trees, by_l3, grid, anchor, transformer, material, encoding
             )
+            extra: dict[str, list[str]] = {}
+            for kids in detail_tiles.values():
+                for k in kids:
+                    for fid in k["features"]:
+                        extra.setdefault(fid, []).append(k["tile_id"])
+            for c in companion:  # the detail tile holds the feature too
+                if c["feature_id"] in extra:
+                    c["tile_ids"] = sorted(set(c["tile_ids"]) | set(extra[c["feature_id"]]))
             for cell, kids in detail_tiles.items():  # the parent box must hold its children
                 contents[cell] = TileContent(
                     contents[cell].uri,
@@ -1213,8 +1221,12 @@ class VegetationStage:
         qa: dict[str, Any] = {"library_bytes": lib_bytes, "embed": embed, "tiles": {}}
         for cell in sorted(trees):
             kids = []
+            px0, py0, px1, _py1 = grid.bounds(cell)
+            half = (px1 - px0) / 2  # the grid stops at L3: quarters from the parent
             for q in cell.children():
-                x0, y0, x1, y1 = grid.bounds(q)
+                x0 = px0 + (q.ix - 2 * cell.ix) * half
+                y0 = py0 + (q.iy - 2 * cell.iy) * half
+                x1, y1 = x0 + half, y0 + half
                 inside = [t for t in trees[cell] if x0 <= t["x"] < x1 and y0 <= t["y"] < y1]
                 patches = [
                     fm for fm in by_l3.get(cell, ())
@@ -1274,7 +1286,10 @@ class VegetationStage:
                     sizes[uri] = size
                     qa["tiles"][uri] = {"trees": len(inside), "bytes": size}
                 if uris:
-                    kids.append({"uris": uris, "box": Box.union(boxes), "sizes": sizes})
+                    fids = {str(t["row"]["feature_id"]) for t in inside}
+                    fids |= {str(fm.row["feature_id"]) for fm in patches}
+                    kids.append({"uris": uris, "box": Box.union(boxes), "sizes": sizes,
+                                 "tile_id": grid.tile_id(q), "features": sorted(fids)})  # fmt: skip
             out[cell] = kids
         return out, qa
 
