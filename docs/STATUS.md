@@ -80,6 +80,10 @@
     - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
 - **Desert context label (ADR 0069; 0.7.1):** `scrub_bare` covers open desert scrub, bare ground and mapped scrub. Tucson: 96 cells (12%), 80 of them were `agricultural`. Northland mangroves stay `water`.
 - **Sonoran facades (ADR 0070; 0.8.0):** stucco, adobe and brick walls, set by hand (OSM tags too few facades to measure); fewer windows; more roof tile. Both US builds QA pass, validator 0/0.
+- **Franz Josef scale test (ADR 0080; 0.17.0):** 100 km², rural and mountainous. Product `00fbadab9a2341eb`: QA pass, validator 0/0.
+  - **Cost:** build 4,551 s (45.5 s/km²); peak RSS 14.0 GB (86% of the budget, in `water`); sources 12.0 GB; work 34.3 GB; product 3.18 GB (31.8 MB/km²); 4,697 GLBs; 1.01 million trees.
+  - **Fixed:** `http_bulk_tiles` `url_field`; QA canopy double counting.
+  - **Next:** D3.
 - **No silent NZ default (ADR 0079; 0.16.0):** the owner's "quick win" (hub #6, 2026-12-19), from the open3d-geo generalisation review. Required `region:`, `fetch-geoid --region`, `--aoi`/`--profile`; new `--aoi-id`; guide `docs/ADD-A-LOCATION.md`. No tile output changes.
   - **Next:** the Franz Josef 10 × 10 km test (national planning numbers), then D3.
 - **Wall fitting (ADR 0078; 0.15.0):** C3. Whole bays per wall face, whole storeys to the eaves, plain party walls; near-LOD textured tiles only.

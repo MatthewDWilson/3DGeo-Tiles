@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.17.0] — 2026-12-19
+
+- Franz Josef 10 × 10 km scale test for national planning (ADR 0080): new AOI `aois/franz-josef.geojson`, profile `nz-franz-josef`, West Coast descriptors, and viewpoints. `http_bulk_tiles` gains `url_field` for tiles in sub-folders. The QA report no longer counts the canopy twice: it gives the leaf patch area and the canopy-surface area per level. Measured: 45.5 s/km², 31.8 MB/km² of product, peak RSS 14.0 GB.
+
 ## [0.16.0] — 2026-12-19
 
 - No silent NZ default (ADR 0079): every source profile names its `region:` (a profile without one is refused), `crs.region()` has no default, `fetch-geoid --region` is required, and `acquire`/`build` require `--aoi` and `--profile` (`build --request` is unchanged). New `--aoi-id` on `acquire`, `sources`, `build`, `analyze-context` and `style-calibrate` names an AOI's work and product folders. New guide `docs/ADD-A-LOCATION.md`. Old NZ locks without `region` still build (read as `nz`, with a warning). No tile output changes.

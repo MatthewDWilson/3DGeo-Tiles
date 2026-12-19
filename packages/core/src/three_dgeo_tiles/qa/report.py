@@ -180,6 +180,15 @@ def _feature_licences(product: Path, lock_ids: set[str]) -> dict[str, Any]:
     }
 
 
+def _surface_area_by_level(surfaces: Any) -> dict[str, float]:
+    """Canopy-surface area per tile level (``L1``, ``L2``); each level covers the same
+    forest once."""
+    if not len(surfaces) or "tile_ids" not in surfaces:
+        return {}
+    level = surfaces["tile_ids"].map(lambda ids: f"L{str(next(iter(ids))).split('/')[1]}")
+    return {k: round(float(a), 1) for k, a in surfaces.groupby(level)["area_m2"].sum().items()}
+
+
 def _features(product: Path) -> dict[str, Any]:
     import geopandas as gpd
 
@@ -217,15 +226,19 @@ def _features(product: Path) -> dict[str, Any]:
     v = df[df["feature_type"].isin(["tree", "canopy"])]
     if len(v):
         trees = v[v["feature_type"] == "tree"]
+        canopy = v[v["feature_type"] == "canopy"]
+        surface = canopy["class"] == "canopy_surface" if "class" in canopy else canopy.index < 0
         out["vegetation"] = {
             "method": {
                 "individual_tree": len(trees),
                 "canopy_patch": int((v["feature_type"] == "canopy").sum()),
             },
             "archetypes": counts(trees, "class"),
-            "canopy_patch_area_m2": round(
-                float(v.loc[v["feature_type"] == "canopy", "area_m2"].sum()), 1
-            ),
+            # Leaf-level patches only: ``canopy_surface`` features repeat the same forest
+            # at each coarser level (L1, L2), so summing every canopy feature counts it
+            # more than once (ADR 0080).
+            "canopy_patch_area_m2": round(float(canopy.loc[~surface, "area_m2"].sum()), 1),
+            "canopy_surface_area_m2": _surface_area_by_level(canopy[surface]),
             "tree_height_median_m": round(float(trees["height_m"].median()), 2)
             if len(trees)
             else None,
@@ -699,7 +712,13 @@ def report_markdown(r: Mapping[str, Any]) -> str:
             "",
             "**Vegetation:**",
             f"- Representation: {g['method']}; archetypes {g['archetypes']}",
-            f"- Canopy patch area: {_fmt(g['canopy_patch_area_m2'])} m²",
+            f"- Canopy patch area (leaf level): {_fmt(g['canopy_patch_area_m2'])} m²",
+            "- Canopy surface area per level: "
+            + (
+                ", ".join(f"{k} {_fmt(a)} m²" for k, a in g["canopy_surface_area_m2"].items())
+                if g.get("canopy_surface_area_m2")
+                else "none"
+            ),
         ]
     lines += ["", "**Fallbacks:** " + f"{f['fallbacks']['count']:,} features"]
     lines += [f"- {k}: {n:,}" for k, n in f["fallbacks"]["top_reasons"].items()]
