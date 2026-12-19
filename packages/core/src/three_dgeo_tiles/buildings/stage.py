@@ -443,11 +443,14 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
             a = b["arch"]
             form = arch_mod.Form(a["area_m2"], h.roof - h.ground, a["adjacency"], b["num_floors"])
             arch = arch_mod.classify(
-                [form], [tuple(a["classes"])], [a["land"]], [b.get("context")], job["arch_cfg"]
-            )[0]
+                [form], [tuple(a["classes"])], [a["land"]], [b.get("context")], job["arch_cfg"],
+                [a.get("register")],
+            )[0]  # fmt: skip
         facade_rgba, rgba, choices = appearance(
             style, fid, b["group"], rgba, roof_observed, b.get("context"), arch
         )
+        if b.get("arch") is not None:
+            choices.update(register_choices(b["arch"].get("register")))
         feat = features.get(fid)
         attrs = feat.attributes if feat else {}
         # Wall base: our DEM ground, lowered to meet the rendered (L3) terrain wherever
@@ -1020,6 +1023,43 @@ def _licence_refs(r: Mapping[str, Any], lock: Any) -> str:
     return provenance.refs(ids)
 
 
+def register_choices(reg: Mapping[str, Any] | None) -> dict[str, Any]:
+    """The building-register fields a building records in ``style_choices`` (ADR 0076)."""
+    if not reg:
+        return {}
+    keys = {"egid": "register_egid", "gklas": "register_class", "storeys": "register_storeys",
+            "period": "built_period", "year": "built_year"}  # fmt: skip
+    return {out: reg[k] for k, out in keys.items() if reg.get(k) is not None}
+
+
+def _register_table(ctx: BuildContext) -> Any:
+    """The locked building register's points (``x``, ``y`` in the processing CRS, and
+    its attribute columns), or None without one (ADR 0076)."""
+    import zipfile
+
+    entry = ctx.entry_by_role("building_register", required=False)
+    if entry is None:
+        return None
+    pts = dict(entry.query.get("points") or {})
+    if not pts:
+        raise StageError(f"{entry.source_id}: building_register needs query.points")
+    path = ctx.asset_file(entry, 0)
+    cols = ["EGID", "GSTAT", "GKLAS", "GKAT", "GASTW", "GBAUP", "GBAUJ", "GAREA"]
+    with zipfile.ZipFile(path) as z, z.open(str(pts["member"])) as f:
+        head = pd.read_csv(f, sep=str(pts.get("sep", "\t")), nrows=0).columns
+    with zipfile.ZipFile(path) as z, z.open(str(pts["member"])) as f:
+        df = pd.read_csv(
+            f, sep=str(pts.get("sep", "\t")), low_memory=False,
+            usecols=[c for c in [*cols, str(pts["x"]), str(pts["y"])] if c in head],
+        )  # fmt: skip
+    df = df.rename(columns={str(pts["x"]): "x", str(pts["y"]): "y"}).dropna(subset=["x", "y"])
+    if entry.crs and entry.crs != crs.horizontal_crs():
+        t = crs.to_projected(entry.crs)
+        df["x"], df["y"] = t.transform(df["x"].to_numpy(float), df["y"].to_numpy(float))
+    x0, y0, x1, y1 = ctx.aoi.halo(ctx.halo_m).bounds
+    return df[df["x"].between(x0, x1) & df["y"].between(y0, y1)].reset_index(drop=True)
+
+
 def official_record(
     entry: Any,
     b: OfficialBuilding,
@@ -1065,11 +1105,14 @@ def official_record(
         if arch_in is not None:  # ADR 0075
             form = arch_mod.Form(arch_in["area_m2"], top - base, arch_in["adjacency"], None)
             arch = arch_mod.classify(
-                [form], [tuple(arch_in["classes"])], [arch_in["land"]], [context], arch_in["cfg"]
-            )[0]
+                [form], [tuple(arch_in["classes"])], [arch_in["land"]], [context], arch_in["cfg"],
+                [arch_in.get("register")],
+            )[0]  # fmt: skip
         wall, roof, choices = appearance(
             style, fid, facade_group(None, None), rgba, observed, context, arch
         )
+        if arch_in is not None:
+            choices.update(register_choices(arch_in.get("register")))
     dsm_d = None
     inner = fp.buffer(-0.5)
     if dsm is not None and not inner.is_empty:
@@ -1232,10 +1275,11 @@ class BuildingsStage:
     # 19: merge of swissBUILDINGS3D (16, ADR 0044) with the #50 fixes (18, ADR 0045)
     # 20: stadium facade without windows (#28)
     # 21: licence_refs list every source (provenance, #62); 22: context rules (ADR 0072)
-    algorithm_version = "23"  # 23: archetypes (ADR 0075)
+    # 23: archetypes (ADR 0075)
+    algorithm_version = "24"  # 24: the building register (ADR 0076)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
-    lock_roles: tuple[str, ...] = ("buildings_3d",)
+    lock_roles: tuple[str, ...] = ("buildings_3d", "building_register")
     config_key = "buildings"
     consumes_style = True
 
@@ -1329,6 +1373,7 @@ class BuildingsStage:
         if arch_cfg:
             all_fp = list(gdf.geometry.values) + [fp for *_, fp in official]
             adj = arch_mod.adjacency_shares(all_fp, float(arch_cfg["adjacency_tol_m"]))
+            regs = arch_mod.register_records(all_fp, _register_table(ctx))  # ADR 0076
             land = (
                 gpd.read_parquet(feats.dir / feats.outputs["land"]["file"])
                 if "land" in feats.outputs
@@ -1352,6 +1397,7 @@ class BuildingsStage:
                     "adjacency": adj[i],
                     "land": uses[i],
                     "classes": [_str_or_none(c), _str_or_none(st)],
+                    "register": regs[i],
                 }
             for k, (*_, fp) in enumerate(official):
                 official_arch[k] = {
@@ -1360,6 +1406,7 @@ class BuildingsStage:
                     "land": uses[n_g + k],
                     "classes": [None, None],
                     "cfg": dict(arch_cfg),
+                    "register": regs[n_g + k],
                 }
         on_street: list[str] = []
         owned: dict[Cell, list[dict[str, Any]]] = {}

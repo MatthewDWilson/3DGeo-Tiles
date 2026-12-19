@@ -751,6 +751,26 @@ sources:
     required: false
     params: {record: "8419340", file: lcz_filter_v3.tif}
 
+  # Swiss Federal Register of Buildings and Dwellings (GWR), canton of Zurich: the
+  # public (level A) extract, replaced daily by the FSO (ADR 0076; approved in #16, P2-7).
+  # Licence checked 2026-12-19 (license.txt of the FSO's data.geo.admin.ch package):
+  # "Freie Nutzung. Quellenangabe ist Pflicht" (free use, including commercial; the
+  # source must be cited). The cached zip and its sha256 are the replay record.
+  - id: bfs.gwr_zh
+    adapter: http_file
+    role: building_register
+    title: "Federal Register of Buildings and Dwellings (GWR), canton of Zurich, public extract"
+    crs: EPSG:2056
+    licence: "Open use; the source must be cited (FSO open-data terms)"
+    attribution: >-
+      Federal Statistical Office (FSO), Federal Register of Buildings and Dwellings (GWR),
+      public extract for the canton of Zurich, https://www.housing-stat.ch
+    required: false
+    params:
+      url: https://public.madd.bfs.admin.ch/zh.zip
+      points: {member: gebaeude_batiment_edificio.csv, x: GKODE, y: GKODN, sep: "\t"}
+      min_coverage: 0.9
+
   # Copernicus Global Land Service Land Cover 100 m, Collection 3, epoch 2019, V3.0.1:
   # the forest-type layer (ADR 0058; approved in #16, P2-5). CC BY 4.0 (Zenodo record
   # 3939050, checked 2026-12-17). Only the AOI window is read.

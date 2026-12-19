@@ -104,6 +104,7 @@ The one exception is `buildings_3d`. A lock may hold several such sources (offic
 | `transport`, `water` | features (required) | Overture segments and water |
 | `land_use`, `land_cover`, `infrastructure` | features (optional) | land polygons for the procedural ground texture, car parks |
 | `buildings_3d` | buildings (optional, several allowed) | official 3D Tiles buildings |
+| `building_register` | buildings (optional) | building-register attributes as archetype evidence (Swiss GWR; ADR 0076) |
 | `parcels` | barriers (optional) | fence lines ([ADR 0045](decisions/0045-review-fixes-from-50.md)) |
 | `geoid` | none (recorded only) | the region's geoid grid |
 | `building_outlines` | none | described (`linz.building_outlines`), in no profile, read by no stage |
@@ -136,6 +137,7 @@ The registry (`resolve_sources`) runs `resolve` for each descriptor in profile o
 | `overture` | Overture Maps themes | Takes the release from `params.release`, or from the Overture STAC catalogue's `latest`. Records the release's `schema:version`, the theme and type, the S3 glob and the CRS84 bounds of the halo. | DuckDB (`httpfs`, `spatial`) reads the release's GeoParquet from the anonymous S3 bucket (`us-west-2`). It keeps rows whose `bbox` struct overlaps the query box, orders them by `id`, and writes one zstd GeoParquet file. | sha256 of the extract |
 | `lds_wfs` | LINZ Data Service layers (parcels; building outlines described) | Records the query only: layer, SRS, and a CQL filter combining `BBOX(<geometry>, halo bounds rounded to 0.01)` with the descriptor's `where`. The LDS is live, so there is no release to pin. | Pages through WFS 2.0 `GetFeature` (`sortBy=id`, 1,000 features per page, at most 500 pages). Sorts features by id and writes compact, key-sorted GeoJSON. | sha256 of that file ([ADR 0045](decisions/0045-review-fixes-from-50.md)) |
 | `local_file` | geoid grids, offline overrides | Expands `~`, `${THREEDGEO_DATA_DIR}` and `${PROJ_GRID_DIR}` in each path, which must exist. Records the **unexpanded** template, size and sha256. | Only verifies presence and sha256. Never copies or downloads. | `local_file` |
+| `http_file` | the Swiss building register (GWR, canton extract; ADR 0076) | Downloads the file at `params.url` (the publisher replaces it in place) and locks its sha256 and size. With `params.points`, coverage is the convex hull of the points of a delimited table inside the zip, within the halo. | Reuses the cached file when its sha256 matches; otherwise downloads it again and checks it against the lock. | computed sha256 (`checksum_source: download`) |
 
 Notes on specific adapters:
 
@@ -246,7 +248,7 @@ The source profile's `region` selects `config/regions/<id>.yml`. That file sets 
 
 - **One source per role.** There is no ranked fallback, mosaicking of two imagery or DEM collections, or merging of two LiDAR surveys. A site whose data span two collections needs a profile change or a new source entry. Only `buildings_3d` supports several sources.
 - **Bounding-box queries.** Overture extracts use the `bbox` struct over the CRS84 bounds of the halo, and LDS queries use a CQL `BBOX`. Exact clipping to the halo polygon happens in the stages.
-- **Live sources.** The LDS layers (updated weekly for parcels) and udata datasets have no release to pin. The cached extract or file and its sha256 are the replay record. If the cache is lost and the data have changed, `acquire --lock` fails with a checksum error rather than rebuilding from different data.
+- **Live sources.** The LDS layers (updated weekly for parcels), udata datasets and `http_file` sources (the GWR, replaced daily) have no release to pin. The cached extract or file and its sha256 are the replay record. If the cache is lost and the data have changed, `acquire --lock` fails with a checksum error rather than rebuilding from different data.
 - **Overture expiry.** Overture keeps about two releases. A lock is replayable after expiry only while the cached extract exists.
 - **First-download checksums.** OpenTopography tiles and official 3D Tiles have no publisher checksum. Their sha256 comes from the first download, so the first download itself is not independently verified.
 - **Release pinned by URL.** The swissBUILDINGS3D release (2026-11-16) is fixed by the dated URL path. A new swisstopo release needs a new descriptor ([ADR 0044](decisions/0044-swissbuildings3d-source.md)).
@@ -1069,6 +1071,7 @@ Each building gets an archetype, a confidence and the evidence behind it, record
 
    | Evidence | Source | Confidence |
    |---|---|---|
+   | `register` | the building register's class (Swiss GWR `GKLAS`, below) | 0.95 |
    | `class` | the footprint's mapped class or subtype (Overture, OSM `building=*`) | 0.9 |
    | `form` | a small building, under 40 m² and 4.5 m: an outbuilding | 0.5 |
    | `land` | the smallest Overture land-use polygon under the footprint's representative point (residential, commercial, retail, industrial, farmyard, farmland, education, religious, medical) | 0.7 |
@@ -1081,6 +1084,11 @@ Each building gets an archetype, a confidence and the evidence behind it, record
    - **Commercial:** `commercial_midrise` from 4 floors, otherwise `shop_office_lowrise`.
    - **The other uses** map to one archetype each: `industrial_shed`, `farm_building`, `civic` and `outbuilding`.
 3. **Official buildings** (swissBUILDINGS3D) take their height from the mesh and have no mapped class.
+4. **The building register** (ADR 0076; optional, role `building_register`): in Switzerland the public extract of the Federal Register of Buildings and Dwellings (GWR, source `bfs.gwr_zh` for the canton of Zurich). Each existing building (`GSTAT` 1004) is a point; a footprint takes the record with the largest register footprint area (`GAREA`) among the points inside it.
+   - **Use:** `GKLAS` 1110–1130 and 1275 residential; 1211–1231 commercial; 1251–1252 industrial; 1271 and 1276–1278 farm; 1241, 1261–1265, 1272 and 1273 civic; 1242 (garages) outbuilding. 1274 ("other") gives no use, and the evidence below it decides.
+   - **Dwellings decide house or flats:** 1110 and 1121 (one or two dwellings) are houses (attached by the shared-wall rule) whatever their size; 1122, 1130 and 1275 (three or more dwellings, communal) are `apartment_block`.
+   - **Storeys:** the register's `GASTW` replaces the height-derived floor count.
+   - **Recorded** in `style_choices`: `register_egid`, `register_class`, `register_storeys`, `built_period` (from `GBAUP`, e.g. "1919-1945") and `built_year` (`GBAUJ`, where given).
 
 Spike (19 December 2026, cached stage outputs):
 
@@ -1159,7 +1167,7 @@ Written to `work/buildings/<fp16>/`:
 - **Roof textures are generic.** The four patterns stand for materials; roof plant, skylights and solar panels are not modelled ([ADR 0031](decisions/0031-m10-procedural-roofs.md)). The orthophoto is not a true ortho, so roof colours of tall buildings can still be wrong when the spread test passes.
 - **Unobserved rules use simple tests.** `no_building` needs a DSM; `dsm_conflict` uses the per-building median and is off outside Luxembourg. Edit times in footprint records are edit dates, not survey dates, so `newer_footprint` only lets much taller records win; demolished buildings still in the LiDAR are only caught by the street-conflict rule, and only on public streets of the non-minor classes ([ADR 0035](decisions/0035-m10-streets-guide-layout.md)).
 - **Official buildings are kept as published.** They can disagree with the LiDAR (ACT roofs a median 0.36 m below the 2024 LiDAR roof points; ADR 0042) and the official source wins where they disagree, regardless of date. swissBUILDINGS3D bases lie 3–6 m below the terrain, so walls run into the ground, and official `height_m` is measured from that lowest vertex, not from `ground_elev_m`. Official ground surfaces are written with the rest of the mesh. swissBUILDINGS3D walls get plain style colours without facade textures ([ADR 0044](decisions/0044-swissbuildings3d-source.md)). The 0.5 share that removes a later official source's buildings under an earlier one is a constant, not configuration.
-- **Archetypes are rules over sparse evidence** ([ADR 0075](decisions/0075-building-archetypes.md)). Without a mapped class they rest on land use and the context label, so a shop in a residential zone is a house, and mixed use (shops under flats) is one or the other. There is no ground truth yet; the Swiss building register (C4) will give one for Zurich.
+- **Archetypes are rules over sparse evidence** ([ADR 0075](decisions/0075-building-archetypes.md)). Without a mapped class they rest on land use and the context label, so a shop in a residential zone is a house, and mixed use (shops under flats) is one or the other. Measured against the Swiss building register in Zurich (ADR 0076), the rules without the register agree on the use of 56.6% of 4,578 buildings: 1,382 of 1,533 commercial buildings were called residential, because Overture's land use in the old town is residential. Where a register is available it now decides.
 - **Procedural and flagged buildings** keep the `height_confidence` of the record they replace.
 - **The LoD2.2 share counts official buildings**, so with an official source it mostly measures the official coverage rather than roofer's success.
 - **L1 blocks are not checked against the terrain**: base-gap QA covers L3 geometry only.
@@ -2669,7 +2677,7 @@ The build is a fixed sequence of stages (`pipeline/build.py:default_pipeline`): 
 | transport | prepare, features, terrain | 11 | whole profile |
 | water | prepare, features, terrain | 10 | whole profile |
 | context | prepare, features, terrain, transport, water | 9 | no |
-| buildings | prepare, features, terrain, context | 23 | whole profile |
+| buildings | prepare, features, terrain, context | 24 | whole profile |
 | vegetation | prepare, features, terrain, transport, water, context, buildings | 12 | whole profile |
 | barriers | prepare, features, terrain | 4 | sections `barrier`, `road` |
 | citymodel | terrain, buildings, water | 2 | no |

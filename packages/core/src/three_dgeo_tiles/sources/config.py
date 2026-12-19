@@ -35,6 +35,7 @@ AdapterName = Literal[
     "zenodo_cog",
     "ept",
     "tnm",
+    "http_file",
 ]
 Role = Literal[
     "lidar",
@@ -59,6 +60,8 @@ Role = Literal[
     "forest_type_grid",
     #: A time series of satellite scenes (Sentinel-2 L2A; ADR 0067): water evidence.
     "satellite_series",
+    #: A building register (Swiss GWR; ADR 0076): use, storeys and construction period.
+    "building_register",
 ]
 
 

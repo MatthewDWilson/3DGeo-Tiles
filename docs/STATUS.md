@@ -80,6 +80,10 @@
     - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
 - **Desert context label (ADR 0069; 0.7.1):** `scrub_bare` covers open desert scrub, bare ground and mapped scrub. Tucson: 96 cells (12%), 80 of them were `agricultural`. Northland mangroves stay `water`.
 - **Sonoran facades (ADR 0070; 0.8.0):** stucco, adobe and brick walls, set by hand (OSM tags too few facades to measure); fewer windows; more roof tile. Both US builds QA pass, validator 0/0.
+- **Swiss building register (ADR 0076; 0.13.0):** C4 (P2-7). New `http_file` adapter and `building_register` role; source `bfs.gwr_zh` (FSO, Zurich canton; licence "Freie Nutzung. Quellenangabe ist Pflicht", checked at the source 2026-12-19).
+  - **Baseline:** the 0.12.0 rules agree with the register's use on 56.6% of 4,578 Zurich buildings (1,382 of 1,533 commercial called residential).
+  - **Zurich** (`d6aace85cc22ce01`): 4,932 of 5,121 buildings carry register records; 4,578 take their use from it. Apartments 76.4% → 41.1%, mid-rise commercial 2.7% → 27.1%, civic 4.1% → 8.0%. QA pass, validator 0/0.
+  - **Tests:** 559 unit, 73 integration.
 - **Building archetypes (ADR 0075; 0.12.0):** C2 part 1.
   - **Archetypes:** eleven, from class, land use, context label and form, with a confidence and the evidence used.
   - **Kaiapoi:** detached 73.6%, outbuilding 18.5%.

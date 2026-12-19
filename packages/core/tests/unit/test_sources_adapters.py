@@ -476,3 +476,84 @@ def test_zenodo_cog_resolve_and_window_extract(tmp_path: Path) -> None:
     with rasterio.open(a) as r:
         assert r.bounds.left <= w[0] and r.bounds.right >= w[2]
         assert r.width < 200 and r.crs.to_epsg() == 4326
+
+
+# --- http_file (ADR 0076) ------------------------------------------------------
+
+
+def _register_zip(points: list[tuple[float, float]]) -> bytes:
+    import io
+
+    rows = "\n".join(f"{i}\t{x}\t{y}" for i, (x, y) in enumerate(points, 1))
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("gebaeude.csv", "EGID\tGKODE\tGKODN\n" + rows + "\n")
+    return buf.getvalue()
+
+
+def _register_desc(min_coverage: float = 0.9) -> SourceDescriptor:
+    return _desc(
+        "bfs.test_register",
+        "http_file",
+        "building_register",
+        {
+            "url": "https://register.example.org/zh.zip",
+            "points": {"member": "gebaeude.csv", "x": "GKODE", "y": "GKODN"},
+            "min_coverage": min_coverage,
+        },
+        crs="EPSG:2193",
+    )
+
+
+@respx.mock
+def test_http_file_resolve_and_acquire(tmp_path: Path) -> None:
+    xmin, ymin, xmax, ymax = SQUARE_NZTM
+    body = _register_zip(
+        [(xmin, ymin), (xmax, ymin), (xmax, ymax), (xmin, ymax), (xmin + 5, ymin + 5)]
+    )
+    route = respx.get("https://register.example.org/zh.zip").mock(
+        return_value=httpx.Response(200, content=body)
+    )
+    desc = _register_desc()
+    ctx = make_context(tmp_path)
+    entry = resolve_sources(_profile(desc.id), [desc], ctx).lock.entry(desc.id)
+    asset = entry.assets[0]
+    assert asset.sha256 == hashlib.sha256(body).hexdigest() and asset.size == len(body)
+    assert entry.coverage == pytest.approx(1.0) and entry.query["points"]["x"] == "GKODE"
+    lock = acquire_sources(
+        resolve_sources(_profile(desc.id), [desc], ctx).lock, {desc.id: desc}, ctx
+    )
+    n = route.call_count
+    acquire_sources(lock, {desc.id: desc}, ctx)  # cached and matching: no request
+    assert route.call_count == n
+
+
+@respx.mock
+def test_http_file_coverage_gap_fails(tmp_path: Path) -> None:
+    xmin, ymin, xmax, ymax = SQUARE_NZTM
+    mid = (xmin + xmax) / 2
+    body = _register_zip([(xmin, ymin), (mid, ymin), (mid, ymax), (xmin, ymax)])
+    respx.get("https://register.example.org/zh.zip").mock(
+        return_value=httpx.Response(200, content=body)
+    )
+    desc = _register_desc().model_copy(update={"required": True})
+    with pytest.raises(SourceError, match="covers"):
+        resolve_sources(_profile(desc.id), [desc], make_context(tmp_path))
+
+
+@respx.mock
+def test_http_file_changed_upstream_fails_loudly(tmp_path: Path) -> None:
+    xmin, ymin, xmax, ymax = SQUARE_NZTM
+    pts = [(xmin, ymin), (xmax, ymin), (xmax, ymax), (xmin, ymax)]
+    url = "https://register.example.org/zh.zip"
+    respx.get(url).mock(return_value=httpx.Response(200, content=_register_zip(pts)))
+    desc = _register_desc()
+    ctx = make_context(tmp_path)
+    lock = acquire_sources(
+        resolve_sources(_profile(desc.id), [desc], ctx).lock, {desc.id: desc}, ctx
+    )
+    cached = ctx.cache_root / str(lock.entry(desc.id).assets[0].path)
+    cached.unlink()
+    respx.get(url).mock(return_value=httpx.Response(200, content=_register_zip(pts[:3] + pts)))
+    with pytest.raises(Exception, match=r"sha256|size"):
+        acquire_sources(lock, {desc.id: desc}, ctx)
