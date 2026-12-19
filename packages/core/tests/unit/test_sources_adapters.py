@@ -44,7 +44,7 @@ def _desc(sid: str, adapter: str, role: str, params: dict[str, Any], **kw: Any) 
 
 
 def _profile(*ids: str) -> Profile:
-    return Profile(id="test", aoi_id="test-aoi", halo_m=10, sources=list(ids))
+    return Profile(id="test", aoi_id="test-aoi", region="nz", halo_m=10, sources=list(ids))
 
 
 def _mh(data: bytes) -> str:

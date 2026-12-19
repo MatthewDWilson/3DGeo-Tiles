@@ -79,7 +79,6 @@
           "type": "object"
         },
         "region": {
-          "default": "nz",
           "title": "Region",
           "type": "string"
         },
@@ -94,6 +93,7 @@
       "required": [
         "id",
         "aoi_id",
+        "region",
         "sources"
       ],
       "title": "Profile",

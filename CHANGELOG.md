@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.16.0] — 2026-12-19
+
+- No silent NZ default (ADR 0079): every source profile names its `region:` (a profile without one is refused), `crs.region()` has no default, `fetch-geoid --region` is required, and `acquire`/`build` require `--aoi` and `--profile` (`build --request` is unchanged). New `--aoi-id` on `acquire`, `sources`, `build`, `analyze-context` and `style-calibrate` names an AOI's work and product folders. New guide `docs/ADD-A-LOCATION.md`. Old NZ locks without `region` still build (read as `nz`, with a warning). No tile output changes.
+
 ## [0.15.0] — 2026-12-19
 
 - Facades fitted to the walls (ADR 0078, plan C3): on the near-LOD textured tiles, every wall face holds whole bays, every building whole storeys to its eaves, and party walls (shared with another footprint) have no openings. New module `buildings/walls.py`, config `buildings.walls`. Only wall texture coordinates change. Buildings stage algorithm version 26.

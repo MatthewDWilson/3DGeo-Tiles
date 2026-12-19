@@ -97,7 +97,7 @@ def resolve_sources(profile: Profile, descs: list[SourceDescriptor], ctx: Contex
         profile=profile.id,
         generator=f"3dgeo-tiles {__version__}",
         entries=entries,
-        region=None if profile.region == "nz" else profile.region,
+        region=profile.region,
     )
     return ResolveResult(lock, skipped)
 

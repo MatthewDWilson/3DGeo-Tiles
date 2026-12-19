@@ -2,14 +2,14 @@
 
 An open, reproducible pipeline that generates geolocated 3D environments as **OGC 3D Tiles 1.1** (glTF 2.0 / GLB with per-feature metadata). It builds them from open geospatial data: LiDAR, aerial imagery, elevation models and vector footprints and roads. It is intended for digital-twin work, including an optional plugin for EDDIE v5.
 
-![version](https://img.shields.io/badge/version-0.15.0-blue) ![licence](https://img.shields.io/badge/licence-AGPL--3.0--or--later-green)
+![version](https://img.shields.io/badge/version-0.16.0-blue) ![licence](https://img.shields.io/badge/licence-AGPL--3.0--or--later-green)
 
-**Status:** version 0.15.0 (`VERSIONING.md`, `CHANGELOG.md`; 0.1.0 was the first public release). The full pipeline, the CLI, the standalone service API and the viewer work, and the EDDIE v5 plugin (M12, `packages/eddie-plugin/`) builds and serves products from an EDDIE instance. How every stage works, and where in the code, is in **`docs/METHODS.md`**.
+**Status:** version 0.16.0 (`VERSIONING.md`, `CHANGELOG.md`; 0.1.0 was the first public release). The full pipeline, the CLI, the standalone service API and the viewer work, and the EDDIE v5 plugin (M12, `packages/eddie-plugin/`) builds and serves products from an EDDIE instance. How every stage works, and where in the code, is in **`docs/METHODS.md`**.
 
 ## Quick start (WSL2 Ubuntu 24.04 or Linux x86-64)
 ```bash
 pixi install              # Python 3.12, GDAL, PDAL, PROJ, Node 22 from conda-forge (pixi.lock)
-pixi run fetch-geoid      # one-off: NZGeoid2016 grid -> $THREEDGEO_DATA_DIR/proj (default ~/3dgeo-data/proj)
+pixi run fetch-geoid --region nz   # one-off per region (nz, ch, lu, us-utm12): geoid grid -> $THREEDGEO_DATA_DIR/proj
 pixi run node-install     # pinned 3d-tiles-validator and glTF Transform
 pixi run doctor           # environment check
 pixi run lint && pixi run test && pixi run test-integration
@@ -17,7 +17,11 @@ pixi run 3dgeo-tiles --help
 ```
 No API keys are needed. Optional keys go in `.env` (see `.env.example`).
 
-## Proof of concept
+**Building somewhere else?** See **`docs/ADD-A-LOCATION.md`**. It covers four cases: an AOI inside an existing site's data, a new area in a supported country, a new country, and places without LiDAR. Nothing assumes a country: every source profile names its region (`config/regions/`: CRS, height system, geoid).
+
+## Example: the proof-of-concept site
+The first site, and the one the tests use, is in New Zealand. The same commands work for every site.
+
 - **Area:** Kaiapoi, Waimakariri District, New Zealand (`aoi.geojson`, about 5.3 km²).
 - **Sources:**
   - OpenTopography / LINZ Canterbury 2020–2025 LiDAR
@@ -32,7 +36,7 @@ No API keys are needed. Optional keys go in `.env` (see `.env.example`).
   - A companion GeoParquet feature layer
   - A CesiumJS viewer with feature picking
 
-Build the POC (needs `pixi install`, `fetch-geoid`, `node-install` and `install-roofer` first):
+Build it (needs `pixi install`, `fetch-geoid --region nz`, `node-install` and `install-roofer` first):
 ```bash
 pixi run 3dgeo-tiles acquire --aoi aoi.geojson --profile config/sources/profiles/nz-poc.yml
 pixi run 3dgeo-tiles build --aoi aoi.geojson --profile config/sources/profiles/nz-poc.yml \
@@ -41,10 +45,11 @@ pixi run 3dgeo-tiles serve build/kaiapoi-poc     # follows latest.json; open htt
 ```
 - `build` writes the immutable product to `build/<aoi_id>/<fp16>/` with its QA report in `qa/qa-report.md`.
 - It moves `build/<aoi_id>/latest.json` to the new product only when QA has no blockers.
+- `--aoi-id <name>` on `acquire` and `build` names the work and product folders, so several AOIs can share one profile (default: the profile's `aoi_id`).
 - To repeat a build exactly, pass `--lock <source_lock.json>` to both `acquire` and `build`. `3dgeo-tiles qa <product>` re-creates the QA report.
 
 ## Other sites and options
-- **Sites:** each AOI in `aois/` has a source profile in `config/sources/profiles/` (Christchurch, Auckland, Northland rural, Zurich, Luxembourg). The profile names a region (`config/regions/<id>.yml`: CRS, height system, geoid grid, tile grid), so the same commands work in every region:
+- **Sites:** each AOI in `aois/` has a source profile in `config/sources/profiles/` (Christchurch, Auckland, Northland rural, Southland, Zurich, Luxembourg, Tucson, Catalina Foothills). The profile names a region (`config/regions/<id>.yml`: CRS, height system, geoid grid, tile grid), so the same commands work in every region:
   ```bash
   pixi run fetch-geoid --region lu
   pixi run 3dgeo-tiles acquire --aoi aois/luxembourg-central.geojson --profile config/sources/profiles/lu-luxembourg.yml
@@ -63,6 +68,7 @@ See `docs/IMPLEMENTATION-PLAN.md` §9.
 | Path | Purpose |
 |---|---|
 | `docs/METHODS.md` | Methods, parameters and the code that implements them |
+| `docs/ADD-A-LOCATION.md` | How to build for your own area |
 | `docs/API.md` | Standalone service API |
 | `docs/IMPLEMENTATION-PLAN.md` | Roadmap and technical contract |
 | `docs/STATUS.md` | Live progress log |

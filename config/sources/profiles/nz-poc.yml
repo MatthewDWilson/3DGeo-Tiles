@@ -2,6 +2,7 @@
 id: nz-poc
 description: Kaiapoi POC; anonymous sources only (no keys needed)
 aoi_id: kaiapoi-poc
+region: nz
 halo_m: 50
 sources:
   - opentopography.nz20_cant2

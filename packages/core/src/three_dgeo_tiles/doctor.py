@@ -14,6 +14,7 @@ import enum
 import hashlib
 import importlib.metadata as md
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -133,6 +134,34 @@ def check_proj() -> CheckResult:
 
 
 def check_geoid() -> CheckResult:
+    """The active region's grid (``$THREEDGEO_REGION``); with none set, every region
+    whose grid has been fetched (there is no default region, ADR 0079)."""
+    from three_dgeo_tiles import crs
+
+    if os.environ.get(crs.REGION_ENV):
+        return _check_region_geoid()
+    root = repo_root()
+    ids = sorted(p.stem for p in (root / "config" / "regions").glob("*.yml")) if root else ["nz"]
+    fetched = [i for i in ids if (proj_grid_dir() / crs.load_region(i).geoid_grid).is_file()]
+    if not fetched:
+        return CheckResult(
+            "geoid",
+            Status.FAIL,
+            f"no geoid grid in {proj_grid_dir()}; run `pixi run fetch-geoid --region <id>` "
+            f"({', '.join(ids)})",
+        )
+    results = []
+    try:
+        for i in fetched:
+            os.environ[crs.REGION_ENV] = i
+            results.append(_check_region_geoid())
+    finally:
+        os.environ.pop(crs.REGION_ENV, None)
+    worst = max(results, key=lambda r: list(Status).index(r.status))
+    return CheckResult("geoid", worst.status, " | ".join(r.detail for r in results))
+
+
+def _check_region_geoid() -> CheckResult:
     from three_dgeo_tiles import crs
 
     try:
@@ -317,8 +346,8 @@ def as_json(results: list[CheckResult]) -> str:
 
 
 def fetch_geoid(target: Path | None = None, region_id: str | None = None) -> Path:
-    """Download a region's geoid grid (default: the active region, ``nz`` unless set)
-    with ``projsync`` (explicit, network)."""
+    """Download a region's geoid grid (default: the active region) with ``projsync``
+    (explicit, network)."""
     from three_dgeo_tiles import crs
 
     grid_file = (crs.load_region(region_id) if region_id else crs.region()).geoid_grid

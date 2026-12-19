@@ -59,7 +59,7 @@ def _desc(sid: str, adapter: str, role: str, params: dict[str, Any], **kw: Any) 
 
 
 def _profile(*ids: str) -> Profile:
-    return Profile(id="t", aoi_id="tucson-central", halo_m=50, sources=list(ids))
+    return Profile(id="t", aoi_id="tucson-central", region="us-utm12", halo_m=50, sources=list(ids))
 
 
 def test_tiles_cover_the_bounds_half_open() -> None:

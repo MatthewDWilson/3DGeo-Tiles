@@ -57,7 +57,13 @@ DEFAULT_CHECK_POINT = (1571856.0, 5196643.5)
 FloatArray = npt.NDArray[np.float64]
 
 REGION_ENV = "THREEDGEO_REGION"
-DEFAULT_REGION = "nz"
+#: Locks written before 0.16.0 leave ``region`` out for NZ (ADR 0079); only those are
+#: read as ``nz``, with a warning. Nothing else defaults to a region.
+LEGACY_LOCK_REGION = "nz"
+
+
+class RegionNotSetError(RuntimeError):
+    """No region is active: profiles must name one (``region:``; ADR 0079)."""
 
 
 class Region(BaseModel):
@@ -112,11 +118,12 @@ NZ_REGION = Region(
 
 @functools.cache
 def load_region(region_id: str) -> Region:
-    """Read ``config/regions/<id>.yml``; ``nz`` falls back to :data:`NZ_REGION`."""
+    """Read ``config/regions/<id>.yml``; ``nz`` falls back to :data:`NZ_REGION` outside
+    a checkout (asked for by name, never as a default)."""
     root = repo_root()
     path = root / "config" / "regions" / f"{region_id}.yml" if root is not None else None
     if path is None or not path.is_file():
-        if region_id == DEFAULT_REGION:
+        if region_id == NZ_REGION.id:
             return NZ_REGION
         raise GeoidGridError(f"unknown region {region_id!r} (no config/regions/{region_id}.yml)")
     region = Region.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
@@ -126,8 +133,15 @@ def load_region(region_id: str) -> Region:
 
 
 def region() -> Region:
-    """The active region: ``$THREEDGEO_REGION``, default ``nz``."""
-    return load_region(os.environ.get(REGION_ENV) or DEFAULT_REGION)
+    """The active region (``$THREEDGEO_REGION``, set by :func:`set_region` from the
+    profile or the lock). There is no default (ADR 0079)."""
+    region_id = os.environ.get(REGION_ENV)
+    if not region_id:
+        raise RegionNotSetError(
+            "no region is set: the source profile must name one (region: nz, ch, lu, "
+            "us-utm12, ... see config/regions), or set THREEDGEO_REGION"
+        )
+    return load_region(region_id)
 
 
 def set_region(region_id: str) -> Region:
@@ -189,7 +203,7 @@ def vertical_transformer(grid_dir: Path | None = None) -> Transformer:
     if not group.best_available or not group.transformers:
         raise GeoidGridError(
             f"Geoid grid not available to PROJ (missing: {', '.join(missing) or 'unknown'}). "
-            f"Searched {path}. Run `pixi run fetch-geoid`."
+            f"Searched {path}. Run `pixi run fetch-geoid --region {reg.id}`."
         )
     transformer = group.transformers[0]
     definition = transformer.definition

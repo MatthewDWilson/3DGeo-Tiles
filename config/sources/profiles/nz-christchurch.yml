@@ -3,6 +3,7 @@
 id: nz-christchurch
 description: Christchurch central 20 km² AOI; anonymous sources only (no keys needed)
 aoi_id: christchurch-central
+region: nz
 halo_m: 50
 sources:
   - opentopography.nz20_canterbury

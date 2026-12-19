@@ -185,6 +185,7 @@ def test_profile_and_user_overrides_merge(tmp_path: Path) -> None:
             {
                 "id": "p",
                 "aoi_id": "a",
+                "region": "nz",
                 "sources": ["x.a"],
                 "overrides": {"x.a": {"params": {"min_coverage": 0.5}}},
             }
@@ -206,7 +207,7 @@ def test_profile_and_user_overrides_merge(tmp_path: Path) -> None:
 
 def test_profile_unknown_source_fails(tmp_path: Path) -> None:
     prof = tmp_path / "p.yml"
-    prof.write_text(yaml.safe_dump({"id": "p", "aoi_id": "a", "sources": ["nope"]}))
+    prof.write_text(yaml.safe_dump({"id": "p", "aoi_id": "a", "region": "nz", "sources": ["nope"]}))
     with pytest.raises(SourceConfigError):
         resolve_profile(prof, _defaults(tmp_path), tmp_path / "none.yml")
 

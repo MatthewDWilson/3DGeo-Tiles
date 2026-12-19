@@ -127,7 +127,7 @@ At the human's request (17 December 2026), **Phase 2 and M12 run in parallel**, 
 
 ## Commands
 - `pixi run doctor`: environment check (roofer shows `PENDING` until M6).
-- `pixi run fetch-geoid`: one-off download of the NZGeoid2016 grid to `$THREEDGEO_DATA_DIR/proj`.
+- `pixi run fetch-geoid --region <id>`: one-off download of a region's geoid grid (`nz`: NZGeoid2016) to `$THREEDGEO_DATA_DIR/proj`; `--region` is required (ADR 0079).
 - `pixi run node-install`: install the pinned Node tools.
 - `pixi run lint`, `pixi run test`, `pixi run test-integration`, `pixi run test-all`; `pixi run test-network` is opt-in.
 - `pixi run 3dgeo-tiles validate <tileset.json>`: validator, fails on any error.

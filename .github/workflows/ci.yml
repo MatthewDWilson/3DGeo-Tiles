@@ -44,7 +44,7 @@ jobs:
 
       - name: Fetch geoid grid (cache miss only)
         if: steps.geoid-cache.outputs.cache-hit != 'true'
-        run: pixi run fetch-geoid
+        run: pixi run fetch-geoid --region nz
 
       - name: Cache npm downloads
         uses: actions/cache@v6
@@ -102,7 +102,7 @@ jobs:
 
       - name: Fetch geoid grid (cache miss only)
         if: steps.geoid-cache.outputs.cache-hit != 'true'
-        run: pixi run fetch-geoid
+        run: pixi run fetch-geoid --region nz
 
       - name: Install Chromium and its system libraries
         run: |

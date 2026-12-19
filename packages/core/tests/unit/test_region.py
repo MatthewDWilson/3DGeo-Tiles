@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Region profiles (ADR 0039): NZ is unchanged, and the region reaches the build."""
+"""Region profiles (ADR 0039): no region is assumed (ADR 0079), NZ keeps its constants,
+and the region reaches the build."""
 
 from __future__ import annotations
 
@@ -16,7 +17,7 @@ from three_dgeo_tiles.sources.lock import SourceLock
 
 
 @pytest.fixture(autouse=True)
-def _nz(monkeypatch: pytest.MonkeyPatch) -> None:
+def _no_region(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv(crs.REGION_ENV, raising=False)
 
 
@@ -26,8 +27,13 @@ def test_nz_file_matches_builtin() -> None:
     assert crs.load_region("nz") == crs.NZ_REGION
 
 
-def test_nz_is_the_default_and_keeps_its_constants() -> None:
-    reg = crs.region()
+def test_there_is_no_default_region() -> None:
+    with pytest.raises(crs.RegionNotSetError, match="must name one"):
+        crs.region()
+
+
+def test_nz_keeps_its_constants() -> None:
+    reg = crs.set_region("nz")
     assert reg.id == "nz"
     assert reg.processing_crs == crs.PROCESSING_CRS == "EPSG:2193+7839"
     assert crs.horizontal_crs() == crs.NZTM
@@ -52,8 +58,8 @@ def test_set_region_reaches_spawned_processes(monkeypatch: pytest.MonkeyPatch) -
     assert out.stdout.strip() == "nz"
 
 
-def test_lock_leaves_out_the_nz_region(tmp_path: Path) -> None:
-    """NZ locks (and the products that publish them) are byte-for-byte unchanged."""
+def test_lock_region_is_optional_for_old_locks(tmp_path: Path) -> None:
+    """Locks before 0.16.0 left ``region`` out for NZ; they still read (as ``None``)."""
     base = {
         "aoi_id": "a",
         "aoi_sha256": "0" * 64,

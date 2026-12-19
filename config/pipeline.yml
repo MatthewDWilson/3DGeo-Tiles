@@ -1,6 +1,5 @@
 # Pipeline parameters (plan §5.2, §5.3, §5.8, §6). Starting values; consumed from M4.
 # Changing a stage's section changes that stage's fingerprint.
-aoi_id: kaiapoi-poc
 halo_m: 50
 
 # Budgets (plan §5.8; exceeding one by more than 2x is a blocker) are not read from

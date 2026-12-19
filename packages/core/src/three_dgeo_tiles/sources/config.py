@@ -104,13 +104,25 @@ class Profile(BaseModel):
     aoi_id: str
     halo_m: float = 50.0
     #: Region profile (``config/regions/<id>.yml``, ADR 0039): CRS, height system, grid.
-    region: str = "nz"
+    #: Required (ADR 0079): no region is assumed.
+    region: str
     sources: list[str]
     #: Per-source overrides, deep-merged onto the default descriptor.
     overrides: dict[str, dict[str, Any]] = Field(default_factory=dict)
     #: Pipeline settings for this site, deep-merged onto ``config/pipeline.yml`` when
     #: the build is given ``--profile`` (ADR 0042), e.g. ``buildings.unobserved``.
     pipeline: dict[str, Any] = Field(default_factory=dict)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _region_named(cls, data: Any) -> Any:
+        """A clear message for the most likely omission (ADR 0079)."""
+        if isinstance(data, dict) and not data.get("region"):
+            raise ValueError(
+                f"profile {data.get('id', '?')!r} has no `region:`; name one of "
+                "config/regions (nz, ch, lu, us-utm12, ...). No region is assumed."
+            )
+        return data
 
 
 class SourceConfigError(ValueError):
