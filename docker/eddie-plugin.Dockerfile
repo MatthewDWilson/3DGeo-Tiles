@@ -48,7 +48,7 @@ RUN pixi run --frozen node-install \
  && patchelf --set-interpreter /opt/3dgeo-tiles/tools/roofer-runtime/ld-linux-x86-64.so.2 \
       --set-rpath /opt/3dgeo-tiles/tools/roofer-runtime tools/roofer-v1.0.0/bin/roofer \
  && tools/bin/roofer --version \
- && THREEDGEO_PROJ_DIR=/opt/3dgeo-tiles/proj pixi run --frozen 3dgeo-tiles fetch-geoid \
+ && THREEDGEO_PROJ_DIR=/opt/3dgeo-tiles/proj pixi run --frozen 3dgeo-tiles fetch-geoid --region nz \
  && rm -rf /root/.npm /root/.cache
 COPY config config
 COPY styles styles
