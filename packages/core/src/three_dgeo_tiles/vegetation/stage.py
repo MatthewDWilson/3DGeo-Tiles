@@ -529,6 +529,31 @@ def mangrove_area(feats: StageResult) -> BaseGeometry | None:
     return area
 
 
+def _attach_detail(
+    doc: dict[str, Any], detail: Mapping[str, list[dict[str, Any]]], l3_error: float
+) -> None:
+    """ADR 0082 spike: hang the detail tiles under the L3 nodes whose content they
+    replace. The L3 node gets ``l3_error`` so that it refines near the camera."""
+
+    def walk(node: dict[str, Any]) -> None:
+        uri = (node.get("content") or {}).get("uri")
+        if isinstance(uri, str) and uri in detail:
+            node["geometricError"] = l3_error
+            node["children"] = [
+                {
+                    "boundingVolume": {"box": k["box"].to_3dtiles()},
+                    "geometricError": 0.0,
+                    "contents": [{"uri": u} for u in k["uris"]],
+                }
+                for k in detail[uri]
+            ]
+            return
+        for c in node.get("children", ()):
+            walk(c)
+
+    walk(doc["root"])
+
+
 def _tree_colours(companion: list[dict[str, Any]]) -> tuple[Any, Any, Any] | None:
     """Positions, crown colours (RGB) and crown areas of the trees in ``companion``."""
     xy, rgb, w = [], [], []
@@ -723,6 +748,11 @@ class VegetationStage:
         draw_off = season is not None and season["drawn"] == season_mod.LEAF_OFF
         leaf_off_trees = 0
 
+        # ADR 0082 spike: instanced detail trees below the listed L3 cells (off by default)
+        inst_cfg = cfg.get("instancing") or {}
+        inst_cells = set(inst_cfg.get("cells") or ()) if inst_cfg.get("enabled") else set()
+        inst_trees: dict[Cell, list[dict[str, Any]]] = {}
+
         by_l3: dict[Cell, list[FeatureMesh]] = {}
         companion: list[dict[str, Any]] = []
         tree_heights = []
@@ -796,6 +826,11 @@ class VegetationStage:
                         row, mesh.xyz, mesh.tris, crown, vertex_rgba=colours, uv=uv_of(mesh)
                     )
                 )
+                if inst_cells and grid.tile_id(cell) in inst_cells:
+                    inst_trees.setdefault(cell, []).append(
+                        {"row": row, "kind": kind, "x": t["x"], "y": t["y"], "base": t["base"],
+                         "height": t["top"] - t["base"], "crown_radius": t["crown_radius"]}
+                    )  # fmt: skip
                 archetype_counts[kind] = archetype_counts.get(kind, 0) + 1
                 tree_heights.append(t["height"])
                 companion.append(
@@ -917,6 +952,25 @@ class VegetationStage:
             )
             contents[cell] = TileContent(uri, box)
             sizes[uri] = size
+        detail_tiles: dict[Cell, list[dict[str, Any]]] = {}
+        inst_qa: dict[str, Any] = {}
+        if inst_trees:
+            detail_tiles, inst_qa = self._instanced_detail(
+                ws, inst_cfg, inst_trees, by_l3, grid, anchor, transformer, material, encoding
+            )
+            extra: dict[str, list[str]] = {}
+            for kids in detail_tiles.values():
+                for k in kids:
+                    for fid in k["features"]:
+                        extra.setdefault(fid, []).append(k["tile_id"])
+            for c in companion:  # the detail tile holds the feature too
+                if c["feature_id"] in extra:
+                    c["tile_ids"] = sorted(set(c["tile_ids"]) | set(extra[c["feature_id"]]))
+            for cell, kids in detail_tiles.items():  # the parent box must hold its children
+                contents[cell] = TileContent(
+                    contents[cell].uri,
+                    Box.union([contents[cell].box, *(k["box"] for k in kids)]),
+                )
         spec = LAYERS["vegetation"]
         if mid_on:  # coarse canopy at L1-L2, replaced by the trees at L3 (ADR 0049)
             levels = {int(k): float(v["geometric_error"]) for k, v in mid_cfg["levels"].items()}
@@ -924,6 +978,9 @@ class VegetationStage:
                 "vegetation", "REPLACE", float(mid_cfg["root_error"]), {**levels, leaf: 0.0}
             )
         doc = layer_tileset(spec, contents, grid, anchor)
+        if detail_tiles:
+            _attach_detail(doc, {content_uri(c): k for c, k in detail_tiles.items()},
+                           float(inst_cfg.get("l3_error", 2.0)))  # fmt: skip
         write_json(ws.path / "tileset.json", doc)
 
         for c in companion:
@@ -964,6 +1021,7 @@ class VegetationStage:
             "archetypes": dict(sorted(archetype_counts.items())),
             "contexts": {k: context_counts.get(k, 0) for k in vcx.CONTEXTS},
             "context_rules": dict(sorted(rule_counts.items())),
+            **({"instancing": inst_qa} if inst_qa else {}),
             **({"season": {**season, "leaf_off_trees": leaf_off_trees}} if season else {}),
             "in_building_dropped": sum(r.get("in_building", 0) for r in results.values()),
             "hollow_dropped": sum(r.get("hollow_dropped", 0) for r in results.values()),
@@ -1122,6 +1180,117 @@ class VegetationStage:
                 "triangles": n_tris,
                 "canopy_area_m2": round(area, 1),
             }
+        return out, qa
+
+    @staticmethod
+    def _instanced_detail(
+        ws: Workspace,
+        cfg: Mapping[str, Any],
+        trees: Mapping[Cell, list[dict[str, Any]]],
+        by_l3: Mapping[Cell, list[FeatureMesh]],
+        grid: Any,
+        anchor: Any,
+        transformer: Any,
+        material: MaterialSpec,
+        encoding: GltfEncoding,
+    ) -> tuple[dict[Cell, list[dict[str, Any]]], dict[str, Any]]:
+        """ADR 0082 spike: each listed L3 cell split in four detail tiles, each with the
+        cell's canopy patches in that quarter and its trees instanced from the library."""
+        from three_dgeo_tiles.crs import enu_to_gltf, nztm_to_enu
+        from three_dgeo_tiles.vegetation import instancing as inst
+
+        mdir = Path(str(cfg["models_dir"])).expanduser()
+        models = {
+            "oak_medium": inst.load_exported(mdir, "oak_medium", "broadleaf"),
+            "ash_medium": inst.load_exported(mdir, "ash_medium", "broadleaf"),
+            "aspen_medium": inst.load_exported(mdir, "aspen_medium", "broadleaf"),
+            "pine_medium": inst.load_exported(mdir, "pine_medium", "needle"),
+            "jacaranda": inst.load_exported(mdir, "jacaranda", "broadleaf"),
+            "cabbage_tree": inst.cabbage_tree(),
+        }
+        sets = {
+            "round_broadleaf": ["oak_medium", "ash_medium", "jacaranda", "cabbage_tree"],
+            "columnar": ["aspen_medium"],
+            "conifer": ["pine_medium"],
+        }
+        only = cfg.get("only")
+        lib = inst.write_library(list(models.values()), ws.path / "assets" / "spike")
+        lib_bytes = sum(f.stat().st_size for f in (ws.path / "assets" / "spike").iterdir())
+        embed = bool(cfg.get("embed", False))
+        out: dict[Cell, list[dict[str, Any]]] = {}
+        qa: dict[str, Any] = {"library_bytes": lib_bytes, "embed": embed, "tiles": {}}
+        for cell in sorted(trees):
+            kids = []
+            px0, py0, px1, _py1 = grid.bounds(cell)
+            half = (px1 - px0) / 2  # the grid stops at L3: quarters from the parent
+            for q in cell.children():
+                x0 = px0 + (q.ix - 2 * cell.ix) * half
+                y0 = py0 + (q.iy - 2 * cell.iy) * half
+                x1, y1 = x0 + half, y0 + half
+                inside = [t for t in trees[cell] if x0 <= t["x"] < x1 and y0 <= t["y"] < y1]
+                patches = [
+                    fm for fm in by_l3.get(cell, ())
+                    if fm.row["feature_type"] == "canopy"
+                    and x0 <= float(fm.xyz[:, 0].mean()) < x1
+                    and y0 <= float(fm.xyz[:, 1].mean()) < y1
+                ]  # fmt: skip
+                uris, boxes, sizes = [], [], {}
+                if patches:
+                    uri = f"tiles/{q.path}.patches.glb"
+                    box, size = surface_glb(
+                        ws.path / uri, patches, anchor, transformer, material,
+                        "vegetation", PROPERTY_KEYS, encoding=encoding,
+                    )  # fmt: skip
+                    uris.append(uri)
+                    boxes.append(box)
+                    sizes[uri] = size
+                if inside:
+                    inside.sort(key=lambda t: str(t["row"]["feature_id"]))
+                    base = nztm_to_enu(
+                        np.array([[t["x"], t["y"], t["base"]] for t in inside]),
+                        anchor, transformer,
+                    )  # fmt: skip
+                    pos = enu_to_gltf(base)
+                    placements = []
+                    for k, t in enumerate(inside):
+                        rng = np.random.default_rng(
+                            int.from_bytes(str(t["row"]["feature_id"]).encode()[-8:], "little")
+                        )
+                        names = sets.get(t["kind"], ["oak_medium"])
+                        name = str(only) if only else names[int(rng.integers(0, len(names)))]
+                        placements.append(
+                            inst.Placement(
+                                name,
+                                (float(pos[k, 0]), float(pos[k, 1]), float(pos[k, 2])),
+                                float(rng.uniform(0, 2 * np.pi)),
+                                inst.placement_scale(models[name], t["height"], t["crown_radius"]),
+                                k,
+                            )
+                        )
+                    rows = [
+                        {
+                            key: t["row"][key]
+                            for key in PROPERTY_KEYS
+                            if t["row"].get(key) is not None
+                        }
+                        for t in inside
+                    ]
+                    uri = f"tiles/{q.path}.trees.glb"
+                    depth = "../" * (len(Path(uri).parts) - 1)
+                    box, size = inst.instanced_glb(
+                        ws.path / uri, placements, rows, lib,
+                        library_uri=f"{depth}assets/spike/", embed=embed,
+                    )  # fmt: skip
+                    uris.append(uri)
+                    boxes.append(box)
+                    sizes[uri] = size
+                    qa["tiles"][uri] = {"trees": len(inside), "bytes": size}
+                if uris:
+                    fids = {str(t["row"]["feature_id"]) for t in inside}
+                    fids |= {str(fm.row["feature_id"]) for fm in patches}
+                    kids.append({"uris": uris, "box": Box.union(boxes), "sizes": sizes,
+                                 "tile_id": grid.tile_id(q), "features": sorted(fids)})  # fmt: skip
+            out[cell] = kids
         return out, qa
 
     @staticmethod

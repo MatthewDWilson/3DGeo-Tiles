@@ -243,8 +243,20 @@ def _tile_id(product: Path, glb: Path, grid_id: str = "nztm-q") -> str | None:
     rel = glb.relative_to(product)
     if len(rel.parts) != 5 or rel.parts[2] != "tiles":
         return None
-    ix, iy = rel.stem.split("_")
+    ix, iy = rel.name.split(".")[0].split("_")  # detail tiles: <ix>_<iy>.<part>.glb
     return f"{grid_id}/{rel.parts[3]}/{ix}/{iy}"
+
+
+def _external_buffers(glb: Path) -> list[tuple[Path, int]] | None:
+    """The external buffers of an instanced detail GLB (ADR 0082) as (file, byteLength),
+    or None for a self-contained GLB."""
+    import struct
+
+    data = glb.read_bytes()
+    (n,) = struct.unpack("<I", data[12:16])
+    doc = json.loads(data[20 : 20 + n])
+    ext = [(glb.parent / b["uri"], int(b["byteLength"])) for b in doc["buffers"] if "uri" in b]
+    return ext or None
 
 
 def _walk_tileset(path: Path, check: ProductCheck, product: Path, glbs: set[Path]) -> None:
@@ -282,7 +294,11 @@ def check_product(product: Path) -> ProductCheck:
         check.glbs += 1
         check.glb_bytes[rel] = glb.stat().st_size
         try:
-            read_glb(glb)  # parses every primitive and accessor
+            external = _external_buffers(glb)
+            if external is None:
+                read_glb(glb)  # parses every primitive and accessor
+            elif any(not f.is_file() or f.stat().st_size < n for f, n in external):
+                raise ValueError("external buffer missing or short")
             table = read_property_table(glb)
         except Exception:  # any parse failure is reported, never raised
             check.unreadable_glbs.append(rel)

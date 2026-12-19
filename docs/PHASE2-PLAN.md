@@ -214,6 +214,24 @@ Both recommended sites are in the US. They use **public-domain USGS 3DEP LiDAR**
 - **M13 coastal bathymetry site:** unchanged. A natural pair with FloodA5 (water depth).
 - **M14 international fallback:** now well informed by section 4. D4 and F3 make a running start on it.
 - **LLM profile drafting:** after C and E have settled the schema; not in Phase 2.
+- **Instanced detail trees (ADR 0082, accepted 20 December 2026):** the phase 0 spike passed its go/no-go, including about 70 fps on an RTX 5070. Phase 1 follows the owner's decisions:
+  - one shared, versioned tree library with a `bundle` option;
+  - EZ-Tree with the pine retuned;
+  - open, licence-checked NZ leaf and bark textures;
+  - per-tree tint from the style palette;
+  - variants chosen by crown shape;
+  - a triangle budget per detail tile.
+
+  It runs alongside step 5.
+- **Own flown data (deferred; owner, hub #6, 20 December 2026):** bring in user-flown data (drone LiDAR, photogrammetry, local surveys) once the full pipeline is complete, probably January or later. It needs a plan and a test dataset first (the owner can likely get LiDAR test data). Scope (open3d-geo's option A):
+  - an `add-data <files>` tool that reads the headers, detects role, CRS and datum, and writes the source descriptor and profile;
+  - reprojection of local point clouds and rasters, including ellipsoidal to orthometric heights;
+  - SMRF ground classification when class 2 is missing;
+  - a DEM from the LiDAR ground;
+  - thinning of dense clouds;
+  - a priority mosaic: own data inside its footprint, national data around it;
+  - a surface-only mode for photogrammetry;
+  - user data treated as "own, not redistributed" by default.
 
 ## 6. Suggested sequence and checkpoints
 

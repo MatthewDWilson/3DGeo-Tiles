@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.22.0] — 2026-12-20
+
+- Instanced detail trees, phase 0 spike (ADR 0082, accepted): opt-in `vegetation.instancing` splits listed L3 vegetation cells into 128 m detail tiles of `EXT_mesh_gpu_instancing` trees (EZ-Tree, a CC0 Poly Haven jacaranda, a generated cabbage tree) from a shared library. QA reads GLBs with external buffers. Measurement scripts for headless Chromium and for Windows Edge on the GPU. Default products are unchanged. Phase 2 plan: the instancing phase 1 and own-flown-data (deferred) roadmap entries.
+
 ## [0.21.0] — 2026-12-19
 
 - Render comparisons per context (ADR 0085, plan E3): `scripts/evaluate/render_compare.py` renders two products from the same per-context cameras under the viewer's fixed sun, writes a contact sheet per context, and reports per-context style variants, fallbacks, product size and build time (`stylecal.review`).

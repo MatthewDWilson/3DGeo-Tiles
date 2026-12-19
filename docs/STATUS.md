@@ -97,6 +97,15 @@
   - **Context-fitted roof palettes** roughly halve the ΔE in compact low-rise (5.0 → 2.6), compact mid-rise and large low-rise, with no change in open low-rise.
   - **Memory:** the colour sampler now bounds its windows, and Christchurch calibrates at 2.8 GB peak; it reached about 20 GB before and had to be stopped.
   - **Blocked:** the external review's seven acceptance criteria are not in either repository; asked in the decisions batch.
+- **Instanced detail trees, phase 0 spike (ADR 0082, accepted; 0.22.0; PR #52, replaced by PR #57):** the owner's go-ahead on hub #9. It is opt-in (`vegetation.instancing`), and no default product changes. Christchurch, two L3 cells (Hagley Park edge; street trees), split into 128 m detail tiles with `EXT_mesh_gpu_instancing` and `EXT_instance_features`.
+  - **Models:** EZ-Tree (MIT, headless), a Poly Haven jacaranda (CC0, 3.9 M → 26 k triangles) and a cabbage tree generated in code. The library is shared by relative `uri`.
+  - **Results:**
+    - CesiumJS fetched each library file **once** (10 files, 5.2 MB).
+    - Detail trees tiles are 15-46 KB (41 MB in all when the models are embedded).
+    - Validator 0/0; QA pass; picking returns tree IDs.
+    - SwiftShader frame rate 0.91 → 0.40 (CPU only).
+  - **GPU check (Windows Edge, RTX 5070, uncapped):** instanced trees median 70.6 fps (minimum 65.6), against 77.3 for the archetypes. The go/no-go is met.
+  - **Owner's decisions** (hub #9) are in ADR 0082; phase 1 follows them.
 - **Seasonal tree palette (ADR 0081; 0.18.0):** plan D3, opt-in `tree.season`. With `mode: imagery`, deciduous trees are drawn leaf-off when the imagery was flown in a leaf-off month, judged from the lock's capture window by hemisphere. Canterbury 0.14.0 opts in: round broadleaf 60% deciduous, columnar 80%.
   - **Kaiapoi, same seeds:** `imagery` (capture 2025-02-08 to 16) gives leaf-on, 0 trees changed, product `5a6f6a0c50886edf`. `leaf_off` changes 8,336 of 16,761 trees (8,269 expected from the shares), product `58c8924c60bb8d3a`. Both QA pass, validator 0/0; 3 min 26 s each, peak RSS 1.28 GB.
   - **Spike [verify] (MODIS and Sentinel-2 phenology): not used.** MODIS needs an Earthdata login, or is listed as "proprietary" on the Planetary Computer. Sentinel-2 over Christchurch, 2023, 14 scenes: at 20 m the curve follows lawns (lowest in February); over LiDAR crowns at 10 m the winter ratio is 0.79-0.80, but at most 2 scenes fall near any date.

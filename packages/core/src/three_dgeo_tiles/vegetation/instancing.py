@@ -1,0 +1,555 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Instanced detail trees: the phase 0 spike (ADR 0082). Opt-in; off by default.
+
+A small library of tree models is stored once, as external glTF buffers and textures.
+Detail tiles below L3 (each L3 cell split in four) hold one node per model with
+``EXT_mesh_gpu_instancing`` (TRANSLATION, ROTATION, SCALE) and
+``EXT_instance_features`` (``_FEATURE_ID_0`` into the tile's property table, the same
+schema and rows as the merged trees). The models are referenced by relative ``uri``, so a
+client that caches by URL fetches each model once; ``embed`` writes the same models into
+every tile instead, for comparison.
+
+Models (each with a licence record):
+
+- ``ez-tree``: generated headless by ``scripts/spike_instancing/eztree_export.mjs`` from
+  EZ-Tree presets (MIT). Its bundled textures have no stated source or licence, so they
+  are not used: leaf and bark textures are generated here.
+- ``cabbage_tree``: tī kōuka, generated here (a forked trunk with rosettes of strap
+  leaves).
+- ``gltf``: a CC0 model converted to the same layout (``scripts/spike_instancing``).
+
+Coordinates: models are glTF (y-up), the trunk base at the origin, normalised to a
+``REF_HEIGHT_M`` tree. Instances are placed in the layer frame (ENU at the anchor,
+converted to glTF axes), as the merged trees are, never in ECEF.
+"""
+
+from __future__ import annotations
+
+import io
+import json
+import math
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import numpy.typing as npt
+
+from three_dgeo_tiles import __version__
+from three_dgeo_tiles.gltf.metadata import build_property_table, feature_schema
+from three_dgeo_tiles.gltf.writer import _pack_glb
+from three_dgeo_tiles.tiles.bounds import Box
+
+REF_HEIGHT_M = 10.0
+#: Horizontal stretch allowed against the model's own crown/height ratio.
+MAX_STRETCH = 0.3
+
+F32 = 5126
+U32 = 5125
+ARRAY_BUFFER = 34962
+ELEMENT_ARRAY_BUFFER = 34963
+
+
+@dataclass(frozen=True)
+class Part:
+    name: str  # material key: "bark", "leaves_<kind>"
+    positions: npt.NDArray[np.float32]
+    normals: npt.NDArray[np.float32]
+    uvs: npt.NDArray[np.float32]
+    indices: npt.NDArray[np.uint32]
+
+
+@dataclass(frozen=True)
+class Model:
+    name: str
+    parts: tuple[Part, ...]
+    licence: str
+    source: str
+
+    @property
+    def bounds(self) -> tuple[npt.NDArray[np.float64], npt.NDArray[np.float64]]:
+        p = np.concatenate([q.positions for q in self.parts]).astype(np.float64)
+        return p.min(axis=0), p.max(axis=0)
+
+    @property
+    def crown_radius_m(self) -> float:
+        leaves = [q for q in self.parts if q.name.startswith("leaves")]
+        p = np.concatenate([q.positions for q in leaves or self.parts])
+        return float(np.percentile(np.hypot(p[:, 0], p[:, 2]), 95))
+
+    @property
+    def triangles(self) -> int:
+        return sum(len(q.indices) // 3 for q in self.parts)
+
+
+def _normalised(parts: Sequence[Part]) -> tuple[Part, ...]:
+    """Parts scaled so the model is ``REF_HEIGHT_M`` tall, base at y = 0."""
+    p = np.concatenate([q.positions for q in parts])
+    y0, y1 = float(p[:, 1].min()), float(p[:, 1].max())
+    k = REF_HEIGHT_M / (y1 - y0)
+    out = []
+    for q in parts:
+        pos = q.positions.astype(np.float64)
+        pos[:, 1] -= y0
+        out.append(Part(q.name, (pos * k).astype(np.float32), q.normals, q.uvs, q.indices))
+    return tuple(out)
+
+
+def load_exported(directory: Path, name: str, leaf_kind: str) -> Model:
+    """A model in the spike layout (``<name>.json`` and its ``.bin`` files), written by
+    ``eztree_export.mjs`` or ``convert_gltf_tree.py``."""
+    meta = json.loads((directory / f"{name}.json").read_text(encoding="utf-8"))
+    parts = []
+    for part, mat in (("branches", "bark"), ("leaves", f"leaves_{leaf_kind}")):
+        f = meta["parts"][part]["files"]
+
+        def arr(key: str, n: int, files: Mapping[str, str] = f) -> npt.NDArray[np.float32]:
+            return np.fromfile(directory / files[key], dtype="<f4").reshape(-1, n)
+
+        idx = np.fromfile(directory / f["index"], dtype="<u4")
+        parts.append(Part(mat, arr("position", 3), arr("normal", 3), arr("uv", 2), idx))
+    licence = meta.get("licence", "MIT (EZ-Tree code, generated geometry); textures generated here")
+    return Model(
+        name,
+        _normalised(parts),
+        licence=licence,
+        source=f"{meta['generator']} preset {meta['preset']!r} seed {meta['seed']}",
+    )
+
+
+def cabbage_tree(seed: int = 7) -> Model:
+    """Tī kōuka: a trunk that forks once or twice, each branch ending in a rosette of
+    long strap leaves (crossed quads, drooping outward)."""
+    rng = np.random.default_rng(seed)
+    pos: list[npt.NDArray[np.float64]] = []
+    nrm: list[npt.NDArray[np.float64]] = []
+    uv: list[npt.NDArray[np.float64]] = []
+    idx: list[npt.NDArray[np.int64]] = []
+    lpos: list[npt.NDArray[np.float64]] = []
+    lnrm: list[npt.NDArray[np.float64]] = []
+    luv: list[npt.NDArray[np.float64]] = []
+    lidx: list[npt.NDArray[np.int64]] = []
+
+    def cylinder(a: npt.NDArray[np.float64], b: npt.NDArray[np.float64], r0: float,
+                 r1: float, sides: int = 8) -> None:  # fmt: skip
+        axis = b - a
+        length = float(np.linalg.norm(axis))
+        w = axis / length
+        u = np.cross(w, [0.0, 0.0, 1.0] if abs(w[2]) < 0.9 else [1.0, 0.0, 0.0])
+        u /= np.linalg.norm(u)
+        v = np.cross(w, u)
+        base = sum(len(x) for x in pos)
+        ring = []
+        for k in range(sides + 1):
+            t = 2 * math.pi * k / sides
+            d = math.cos(t) * u + math.sin(t) * v
+            ring.append((a + r0 * d, b + r1 * d, d, k / sides))
+        pos.append(np.array([p for q in ring for p in q[:2]]))
+        nrm.append(np.array([q[2] for q in ring for _ in range(2)]))
+        uv.append(np.array([[q[3] * 2, s * length / 2] for q in ring for s in (0, 1)]))
+        tris = []
+        for k in range(sides):
+            i0, i1, i2, i3 = base + 2 * k, base + 2 * k + 1, base + 2 * k + 2, base + 2 * k + 3
+            tris += [[i0, i2, i1], [i1, i2, i3]]
+        idx.append(np.array(tris))
+
+    def rosette(c: npt.NDArray[np.float64], n: int = 40, length: float = 0.9) -> None:
+        for _ in range(n):
+            az = rng.uniform(0, 2 * math.pi)
+            el = rng.uniform(-0.9, 1.2)  # radians above horizontal: some up, some drooping
+            d = np.array([math.cos(az) * math.cos(el), math.sin(el), math.sin(az) * math.cos(el)])
+            side = np.cross(d, [0.0, 1.0, 0.0])
+            if np.linalg.norm(side) < 1e-6:
+                side = np.array([1.0, 0.0, 0.0])
+            side = side / np.linalg.norm(side) * 0.035
+            tip = c + d * length * rng.uniform(0.8, 1.1) + np.array([0, -0.15, 0]) * max(0.0, -el)
+            base = sum(len(x) for x in lpos)
+            quad = np.array([c - side, c + side, tip + side * 0.3, tip - side * 0.3])
+            lpos.append(quad)
+            nn = np.cross(side, tip - c)
+            nn = nn / (np.linalg.norm(nn) or 1.0)
+            lnrm.append(np.tile(nn, (4, 1)))
+            luv.append(np.array([[0, 0], [1, 0], [1, 1], [0, 1]], dtype=np.float64))
+            lidx.append(np.array([[base, base + 1, base + 2], [base, base + 2, base + 3]]))
+
+    fork = np.array([0.0, 3.0, 0.0])
+    cylinder(np.zeros(3), fork, 0.18, 0.13)
+    for _k in range(int(rng.integers(2, 4))):
+        az = rng.uniform(0, 2 * math.pi)
+        tip = fork + np.array([math.cos(az) * 1.0, rng.uniform(2.2, 3.2), math.sin(az) * 1.0])
+        cylinder(fork, tip, 0.1, 0.07)
+        rosette(tip)
+    parts = [
+        Part("bark", np.concatenate(pos).astype(np.float32), np.concatenate(nrm).astype(np.float32),
+             np.concatenate(uv).astype(np.float32), np.concatenate(idx).ravel().astype(np.uint32)),
+        Part("leaves_strap", np.concatenate(lpos).astype(np.float32),
+             np.concatenate(lnrm).astype(np.float32), np.concatenate(luv).astype(np.float32),
+             np.concatenate(lidx).ravel().astype(np.uint32)),
+    ]  # fmt: skip
+    return Model(
+        "cabbage_tree",
+        _normalised(parts),
+        licence="AGPL-3.0-or-later (generated here)",
+        source=f"three_dgeo_tiles.vegetation.instancing.cabbage_tree(seed={seed})",
+    )
+
+
+# -- textures (generated, so their licence is ours) -----------------------------------
+
+
+def _png(rgba: npt.NDArray[np.uint8]) -> bytes:
+    from PIL import Image
+
+    b = io.BytesIO()
+    Image.fromarray(rgba).save(b, format="PNG", optimize=True)
+    return b.getvalue()
+
+
+def leaf_texture(kind: str, seed: int = 1, size: int = 256) -> bytes:
+    """An alpha-masked leaf cluster: broadleaf ovals, pine needles or a single strap."""
+    from PIL import Image, ImageDraw
+
+    rng = np.random.default_rng(seed)
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    greens = {
+        "broadleaf": [(70, 102, 48), (88, 120, 58), (60, 90, 44), (104, 132, 66)],
+        "needle": [(46, 72, 46), (56, 84, 50), (40, 64, 42)],
+        "strap": [(108, 128, 70), (96, 118, 62), (122, 140, 80)],
+    }[kind]
+    if kind == "strap":
+        d.rectangle([0, 0, size, size], fill=(*greens[0], 255))
+        for _ in range(40):
+            x = int(rng.integers(0, size))
+            d.line([x, 0, x, size], fill=(*greens[int(rng.integers(0, len(greens)))], 255), width=2)
+    elif kind == "needle":
+        for _ in range(220):
+            x0, y0 = rng.uniform(0.15, 0.85, 2) * size
+            ang = rng.uniform(0, 2 * math.pi)
+            ln = rng.uniform(0.12, 0.25) * size
+            c = greens[int(rng.integers(0, len(greens)))]
+            d.line(
+                [x0, y0, x0 + math.cos(ang) * ln, y0 + math.sin(ang) * ln], fill=(*c, 255), width=2
+            )
+    else:
+        for _ in range(14):
+            cx, cy = rng.uniform(0.2, 0.8, 2) * size
+            ang = rng.uniform(0, 180)
+            w, h = rng.uniform(0.12, 0.2) * size, rng.uniform(0.25, 0.38) * size
+            leaf = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+            ImageDraw.Draw(leaf).ellipse(
+                [size / 2 - w / 2, size / 2 - h / 2, size / 2 + w / 2, size / 2 + h / 2],
+                fill=(*greens[int(rng.integers(0, len(greens)))], 255),
+            )
+            leaf = leaf.rotate(ang, center=(size / 2, size / 2))
+            im.alpha_composite(leaf, (int(cx - size / 2), int(cy - size / 2)))
+    return _png(np.asarray(im, dtype=np.uint8))
+
+
+def bark_texture(seed: int = 2, size: int = 128) -> bytes:
+    """Tileable grey-brown bark: vertical streaks plus noise."""
+    rng = np.random.default_rng(seed)
+    cols = rng.normal(0, 1, size)
+    cols = np.convolve(np.tile(cols, 3), np.ones(5) / 5, mode="same")[size : 2 * size]
+    noise = rng.normal(0, 0.35, (size, size))
+    v = 0.5 + 0.18 * cols[None, :] + 0.1 * noise
+    base = np.array([92, 76, 60], dtype=np.float64)
+    rgb = np.clip(base[None, None, :] * (0.6 + 0.8 * v[..., None]), 0, 255)
+    rgba = np.concatenate([rgb, np.full((size, size, 1), 255.0)], axis=-1)
+    return _png(rgba.astype(np.uint8))
+
+
+MATERIALS: dict[str, dict[str, Any]] = {
+    "bark": {"texture": "bark.png", "alpha": False, "color": [1, 1, 1, 1]},
+    "leaves_broadleaf": {"texture": "leaf_broadleaf.png", "alpha": True, "color": [1, 1, 1, 1]},
+    "leaves_needle": {"texture": "leaf_needle.png", "alpha": True, "color": [1, 1, 1, 1]},
+    "leaves_strap": {"texture": "leaf_strap.png", "alpha": True, "color": [1, 1, 1, 1]},
+}
+
+
+def texture_files() -> dict[str, bytes]:
+    return {
+        "bark.png": bark_texture(),
+        "leaf_broadleaf.png": leaf_texture("broadleaf"),
+        "leaf_needle.png": leaf_texture("needle"),
+        "leaf_strap.png": leaf_texture("strap"),
+    }
+
+
+# -- library --------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class LibraryModel:
+    model: Model
+    bin_name: str
+    blob: bytes
+    #: Per part: (material, [(attribute, offset, length, count, type)], index view)
+    views: tuple[tuple[str, tuple[tuple[str, int, int, int, str], ...]], ...]
+
+
+def _aligned(chunks: list[bytes], data: bytes) -> int:
+    off = sum(len(c) for c in chunks)
+    chunks.append(data)
+    pad = (-len(data)) % 4
+    if pad:
+        chunks.append(b"\0" * pad)
+    return off
+
+
+def library_model(m: Model) -> LibraryModel:
+    chunks: list[bytes] = []
+    views = []
+    for q in m.parts:
+        entries = []
+        for attr, a, typ in (
+            ("POSITION", q.positions, "VEC3"),
+            ("NORMAL", q.normals, "VEC3"),
+            ("TEXCOORD_0", q.uvs, "VEC2"),
+            ("indices", q.indices, "SCALAR"),
+        ):
+            data = np.ascontiguousarray(a).tobytes()
+            entries.append((attr, _aligned(chunks, data), len(data), len(a), typ))
+        views.append((q.name, tuple(entries)))
+    return LibraryModel(m, f"{m.name}.bin", b"".join(chunks), tuple(views))
+
+
+def write_library(models: Sequence[Model], directory: Path) -> dict[str, LibraryModel]:
+    """Model buffers, textures and a manifest with each model's licence."""
+    directory.mkdir(parents=True, exist_ok=True)
+    lib = {m.name: library_model(m) for m in models}
+    for lm in lib.values():
+        (directory / lm.bin_name).write_bytes(lm.blob)
+    for name, data in texture_files().items():
+        (directory / name).write_bytes(data)
+    manifest = {
+        "library": "vegetation-spike",
+        "generator": f"3dgeo-tiles {__version__}",
+        "reference_height_m": REF_HEIGHT_M,
+        "models": {
+            n: {
+                "file": lm.bin_name,
+                "bytes": len(lm.blob),
+                "triangles": lm.model.triangles,
+                "crown_radius_m": round(lm.model.crown_radius_m, 3),
+                "licence": lm.model.licence,
+                "source": lm.model.source,
+            }
+            for n, lm in sorted(lib.items())
+        },
+        "textures": {"licence": "AGPL-3.0-or-later (generated here)"},
+    }
+    (directory / "library.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+    return lib
+
+
+# -- instanced tiles -------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Placement:
+    model: str
+    translation: tuple[float, float, float]  # glTF axes, layer frame
+    yaw: float  # radians about +y
+    scale: tuple[float, float, float]
+    feature: int  # row in the tile's property table
+
+
+def placement_scale(
+    model: Model, height_m: float, crown_radius_m: float
+) -> tuple[float, float, float]:
+    """Uniform scale to the tree's height, then the crown stretched toward its measured
+    radius by at most ``MAX_STRETCH``."""
+    s = height_m / REF_HEIGHT_M
+    want = crown_radius_m / max(model.crown_radius_m * s, 1e-6)
+    k = float(np.clip(want, 1 - MAX_STRETCH, 1 + MAX_STRETCH))
+    return (s * k, s, s * k)
+
+
+def _quat_y(yaw: float) -> tuple[float, float, float, float]:
+    return (0.0, math.sin(yaw / 2), 0.0, math.cos(yaw / 2))
+
+
+def instanced_glb(
+    path: Path,
+    placements: Sequence[Placement],
+    rows: Sequence[Mapping[str, Any]],
+    library: Mapping[str, LibraryModel],
+    *,
+    library_uri: str,
+    embed: bool = False,
+) -> tuple[Box, int]:
+    """One node per model used, instanced; models and textures by ``uri`` under
+    ``library_uri`` (or embedded with ``embed``). Returns the content box (ENU) and the
+    file size."""
+    by_model: dict[str, list[Placement]] = {}
+    for p in placements:
+        by_model.setdefault(p.model, []).append(p)
+    names = sorted(by_model)
+    chunks: list[bytes] = []
+    buffers: list[dict[str, Any]] = [{}]  # 0 = the GLB BIN chunk
+    views: list[dict[str, Any]] = []
+    accessors: list[dict[str, Any]] = []
+
+    def view(buffer: int, offset: int, length: int, target: int | None = None) -> int:
+        v: dict[str, Any] = {"buffer": buffer, "byteOffset": offset, "byteLength": length}
+        if target is not None:
+            v["target"] = target
+        views.append(v)
+        return len(views) - 1
+
+    def local(data: bytes, target: int | None = None) -> int:
+        return view(0, _aligned(chunks, data), len(data), target)
+
+    def accessor(v: int, ctype: int, count: int, typ: str, **kw: Any) -> int:
+        accessors.append(
+            {"bufferView": v, "componentType": ctype, "count": count, "type": typ, **kw}
+        )
+        return len(accessors) - 1
+
+    # Materials and textures (only those used)
+    used_mats = sorted({part for n in names for part, _ in library[n].views})
+    images: list[dict[str, Any]] = []
+    textures: list[dict[str, Any]] = []
+    materials: list[dict[str, Any]] = []
+    tex_files = texture_files() if embed else {}
+    mat_index: dict[str, int] = {}
+    for m in used_mats:
+        spec = MATERIALS[m]
+        if embed:
+            images.append(
+                {"bufferView": local(tex_files[spec["texture"]]), "mimeType": "image/png"}
+            )
+        else:
+            images.append({"uri": f"{library_uri}{spec['texture']}"})
+        textures.append({"sampler": 0, "source": len(images) - 1})
+        mat: dict[str, Any] = {
+            "name": m,
+            "pbrMetallicRoughness": {
+                "baseColorTexture": {"index": len(textures) - 1},
+                "baseColorFactor": spec["color"],
+                "metallicFactor": 0.0,
+                "roughnessFactor": 0.9,
+            },
+            "doubleSided": bool(spec["alpha"]),
+        }
+        if spec["alpha"]:
+            mat["alphaMode"] = "MASK"
+            mat["alphaCutoff"] = 0.5
+        materials.append(mat)
+        mat_index[m] = len(materials) - 1
+
+    meshes: list[dict[str, Any]] = []
+    nodes: list[dict[str, Any]] = []
+    corners_enu: list[npt.NDArray[np.float64]] = []
+    for n in names:
+        lm = library[n]
+        if embed:
+            buf, base = 0, _aligned(chunks, lm.blob)
+        else:
+            buffers.append({"uri": f"{library_uri}{lm.bin_name}", "byteLength": len(lm.blob)})
+            buf, base = len(buffers) - 1, 0
+        prims = []
+        for part, entries in lm.views:
+            acc: dict[str, int] = {}
+            for attr, off, length, count, typ in entries:
+                tgt = ELEMENT_ARRAY_BUFFER if attr == "indices" else ARRAY_BUFFER
+                v = view(buf, base + off, length, tgt)
+                if attr == "POSITION":
+                    q = next(p for p in lm.model.parts if p.name == part).positions
+                    acc[attr] = accessor(
+                        v, F32, count, typ, min=q.min(0).tolist(), max=q.max(0).tolist()
+                    )
+                elif attr == "indices":
+                    acc[attr] = accessor(v, U32, count, typ)
+                else:
+                    acc[attr] = accessor(v, F32, count, typ)
+            prims.append(
+                {
+                    "attributes": {k: acc[k] for k in ("POSITION", "NORMAL", "TEXCOORD_0")},
+                    "indices": acc["indices"],
+                    "material": mat_index[part],
+                    "mode": 4,
+                }
+            )
+        meshes.append({"name": n, "primitives": prims})
+        ps = by_model[n]
+        t = np.array([p.translation for p in ps], dtype=np.float32)
+        r = np.array([_quat_y(p.yaw) for p in ps], dtype=np.float32)
+        s = np.array([p.scale for p in ps], dtype=np.float32)
+        f = np.array([p.feature for p in ps], dtype=np.float32)
+        inst = {
+            "TRANSLATION": accessor(local(t.tobytes()), F32, len(ps), "VEC3"),
+            "ROTATION": accessor(local(r.tobytes()), F32, len(ps), "VEC4"),
+            "SCALE": accessor(local(s.tobytes()), F32, len(ps), "VEC3"),
+            "_FEATURE_ID_0": accessor(local(f.tobytes()), F32, len(ps), "SCALAR"),
+        }
+        nodes.append(
+            {
+                "name": n,
+                "mesh": len(meshes) - 1,
+                "extensions": {
+                    "EXT_mesh_gpu_instancing": {"attributes": inst},
+                    "EXT_instance_features": {
+                        "featureIds": [
+                            {"featureCount": len(rows), "attribute": 0, "propertyTable": 0}
+                        ]
+                    },
+                },
+            }
+        )
+        # Content box: each instance's scaled model box (yaw-rotated corners)
+        lo, hi = lm.model.bounds
+        box = np.array(
+            [[x, y, z] for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
+        )
+        for p in ps:
+            c, sn = math.cos(p.yaw), math.sin(p.yaw)
+            b = box * np.array(p.scale)
+            rot = np.stack(
+                [c * b[:, 0] + sn * b[:, 2], b[:, 1], -sn * b[:, 0] + c * b[:, 2]], axis=1
+            )
+            g = rot + np.array(p.translation)
+            corners_enu.append(np.stack([g[:, 0], -g[:, 2], g[:, 1]], axis=1))  # glTF -> ENU
+
+    table = build_property_table(list(rows))
+    props: dict[str, Any] = {}
+    for col in table.columns:
+        e: dict[str, Any] = {"values": local(col.values)}
+        if col.string_offsets is not None:
+            e["stringOffsets"] = local(col.string_offsets)
+            e["stringOffsetType"] = "UINT32"
+        props[col.name] = e
+    blob = b"".join(chunks)
+    buffers[0] = {"byteLength": len(blob)}
+    doc: dict[str, Any] = {
+        "asset": {"version": "2.0", "generator": f"3dgeo-tiles {__version__}"},
+        "extensionsUsed": sorted(
+            ["EXT_mesh_gpu_instancing", "EXT_instance_features", "EXT_structural_metadata"]
+        ),
+        "extensionsRequired": ["EXT_mesh_gpu_instancing"],
+        "scene": 0,
+        "scenes": [{"nodes": list(range(len(nodes)))}],
+        "nodes": nodes,
+        "meshes": meshes,
+        "materials": materials,
+        "textures": textures,
+        "images": images,
+        "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 10497, "wrapT": 10497}],
+        "accessors": accessors,
+        "bufferViews": views,
+        "buffers": buffers,
+        "extensions": {
+            "EXT_structural_metadata": {
+                "schema": feature_schema(),
+                "propertyTables": [
+                    {"class": table.class_name, "count": table.count, "properties": props}
+                ],
+            }
+        },
+    }
+    data = _pack_glb(json.dumps(doc, separators=(",", ":"), sort_keys=True), blob)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    return Box.from_points(np.concatenate(corners_enu)), len(data)

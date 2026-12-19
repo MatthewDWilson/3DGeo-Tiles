@@ -1,0 +1,12 @@
+{
+  "name": "3dgeo-tiles-instancing-spike",
+  "private": true,
+  "description": "Headless EZ-Tree export for the instancing spike (ADR 0082). EZ-Tree and three.js are MIT.",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "engines": {"node": ">=22 <23"},
+  "dependencies": {
+    "@dgreenheck/ez-tree": "1.1.0",
+    "three": "0.187.0"
+  }
+}

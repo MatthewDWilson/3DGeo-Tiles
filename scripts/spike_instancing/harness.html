@@ -1,0 +1,65 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- ADR 0082 GPU check: drives the viewer (same origin, in an iframe) through the
+     measure views in a real desktop browser and POSTs the results to /__report. -->
+<html><head><meta charset="utf-8"><title>3DGeo-Tiles instancing GPU check</title>
+<style>html,body{margin:0;height:100%;background:#222;color:#ddd;font:12px sans-serif}
+#v{border:0;width:1280px;height:800px;display:block}#s{padding:4px}</style></head>
+<body><div id="s">loading…</div><iframe id="v"></iframe>
+<script>
+const say = (t) => { document.getElementById("s").textContent = t; };
+const post = (path, body) => fetch(path, { method: "POST", body: JSON.stringify(body) });
+async function main() {
+  const cfg = await (await fetch("/__views.json")).json();
+  const fr = document.getElementById("v");
+  fr.src = "/?test=1";
+  await new Promise((r) => (fr.onload = r));
+  const w = fr.contentWindow;
+  while (!(w.__test && w.__test.ready)) await new Promise((r) => setTimeout(r, 200));
+  const T = w.__test, scene = T.viewer.scene;
+  const gl = scene.context._gl;
+  const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+  const renderer = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+  const out = { renderer, userAgent: navigator.userAgent, canvas: [scene.canvas.width, scene.canvas.height],
+                devicePixelRatio: w.devicePixelRatio, views: [] };
+  await T.waitForTiles(600000);
+  for (let k = 0; k < cfg.views.length; k++) {
+    const t = cfg.views[k];
+    say(`view ${k + 1}/${cfg.views.length}: loading`);
+    T.lookAt(t.lon, t.lat, t.crown_h, cfg.range, cfg.pitch);
+    const t0 = performance.now();
+    const loaded = await T.waitForTiles(600000);
+    const loadS = (performance.now() - t0) / 1000;
+    say(`view ${k + 1}: measuring`);
+    // Frame rate: continuous rendering, as when the camera moves, for fps_seconds.
+    const times = [];
+    const f = () => times.push(performance.now());
+    scene.postRender.addEventListener(f);
+    const s0 = performance.now();
+    while (performance.now() - s0 < cfg.fps_seconds * 1000) {
+      scene.requestRender();
+      await new Promise((r) => w.requestAnimationFrame(r));
+    }
+    scene.postRender.removeEventListener(f);
+    const dts = times.slice(1).map((x, i) => x - times[i]).sort((a, b) => a - b);
+    const fps = (times.length - 1) / ((times[times.length - 1] - times[0]) / 1000);
+    const p95 = dts.length ? dts[Math.floor(0.95 * (dts.length - 1))] : null;
+    const mem = { tileset: T.tileset.totalMemoryUsageInBytes,
+                  heap: w.performance.memory ? w.performance.memory.usedJSHeapSize : null };
+    const pick = await T.pick(t.lon, t.lat, t.crown_h);
+    const got = pick && pick.properties ? pick.properties.feature_id : null;
+    // Screenshot: read the canvas straight after a render.
+    const shot = await new Promise((res) => {
+      const g = () => { scene.postRender.removeEventListener(g); res(scene.canvas.toDataURL("image/png")); };
+      scene.postRender.addEventListener(g); scene.requestRender();
+    });
+    await post("/__shot", { k, png: shot });
+    out.views.push({ ...t, loaded, load_s: +loadS.toFixed(1), fps: +fps.toFixed(1),
+                     frame_ms_p95: p95 && +p95.toFixed(1), frames: times.length,
+                     memory: mem, picked: got, pick_ok: got === t.feature_id });
+  }
+  await post("/__report", out);
+  say("done: " + out.views.map((v) => v.fps).join(" / ") + " fps");
+}
+main().catch((e) => { say("error: " + e); post("/__report", { error: String(e && e.stack || e) }); });
+</script></body></html>
