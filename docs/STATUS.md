@@ -97,7 +97,7 @@
   - **Context-fitted roof palettes** roughly halve the ΔE in compact low-rise (5.0 → 2.6), compact mid-rise and large low-rise, with no change in open low-rise.
   - **Memory:** the colour sampler now bounds its windows, and Christchurch calibrates at 2.8 GB peak; it reached about 20 GB before and had to be stopped.
   - **Blocked:** the external review's seven acceptance criteria are not in either repository; asked in the decisions batch.
-- **Instanced detail trees, phase 0 spike (ADR 0082, accepted; 0.22.0; PR #52, replaced by PR #NEWPR):** the owner's go-ahead on hub #9. It is opt-in (`vegetation.instancing`), and no default product changes. Christchurch, two L3 cells (Hagley Park edge; street trees), split into 128 m detail tiles with `EXT_mesh_gpu_instancing` and `EXT_instance_features`.
+- **Instanced detail trees, phase 0 spike (ADR 0082, accepted; 0.22.0; PR #52, replaced by PR #57):** the owner's go-ahead on hub #9. It is opt-in (`vegetation.instancing`), and no default product changes. Christchurch, two L3 cells (Hagley Park edge; street trees), split into 128 m detail tiles with `EXT_mesh_gpu_instancing` and `EXT_instance_features`.
   - **Models:** EZ-Tree (MIT, headless), a Poly Haven jacaranda (CC0, 3.9 M → 26 k triangles) and a cabbage tree generated in code. The library is shared by relative `uri`.
   - **Results:**
     - CesiumJS fetched each library file **once** (10 files, 5.2 MB).
