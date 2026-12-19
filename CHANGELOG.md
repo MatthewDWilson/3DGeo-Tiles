@@ -4,6 +4,8 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.20.0] — 2026-12-19
+
 - Structural distributions by context (ADR 0084, plan E2): new `3dgeo-tiles evaluate-structure` compares context-conditioned and generic distributions of observed building and tree attributes with held-out blocks (Wasserstein and Jensen-Shannon distances, block-bootstrap intervals, sparse contexts as `unknown`, unobserved attributes listed and not scored).
 
 ## [0.19.0] — 2026-12-19
