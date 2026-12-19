@@ -80,6 +80,9 @@
     - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
 - **Desert context label (ADR 0069; 0.7.1):** `scrub_bare` covers open desert scrub, bare ground and mapped scrub. Tucson: 96 cells (12%), 80 of them were `agricultural`. Northland mangroves stay `water`.
 - **Sonoran facades (ADR 0070; 0.8.0):** stucco, adobe and brick walls, set by hand (OSM tags too few facades to measure); fewer windows; more roof tile. Both US builds QA pass, validator 0/0.
+- **Wall fitting (ADR 0078; 0.15.0):** C3. Whole bays per wall face, whole storeys to the eaves, plain party walls; near-LOD textured tiles only.
+  - **Kaiapoi** `586ab0eaa4219850`: 392 of 4,642 buildings have a party wall. **Christchurch** `8531ae6d3598a744`: 4,531 of 22,209 (20.4%). Both QA pass, validator 0/0.
+  - **Next (owner, hub #6, 2026-12-19):** the "no silent NZ default" quick win, then a 10 × 10 km Franz Josef test for national planning; then D3.
 - **Facade groups from the archetype (ADR 0077; 0.14.0):** C2 follow-up, opt-in per style (`building.facade_group_from_archetype`), on in the Swiss (0.4.0) and Canterbury (0.13.0) styles.
   - **Group `other`:** Kaiapoi 99.8% → 20.2% (residential 76.1%); Zurich 99.8% → 13.6% (residential 52.8%, commercial 30.5%).
   - **Products:** Kaiapoi `a6f330f07dcc2ae8`, Zurich `623a585cd80677c6`; QA pass, validator 0/0. On screen the change is modest in Kaiapoi and small in Zurich, where the Swiss palettes per group overlap.
