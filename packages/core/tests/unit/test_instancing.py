@@ -126,3 +126,25 @@ def test_attach_detail() -> None:
     assert node["geometricError"] == 2.0
     assert node["children"][0]["contents"] == [{"uri": "a.glb"}, {"uri": "b.glb"}]
     assert node["children"][0]["geometricError"] == 0.0
+
+
+def test_detail_tile_ids_parse(tmp_path: Path) -> None:
+    from three_dgeo_tiles.companion import _tile_id
+
+    p = tmp_path / "layers" / "vegetation" / "tiles" / "4" / "12260_40468.trees.glb"
+    assert _tile_id(tmp_path, p) == "nztm-q/4/12260/40468"
+    assert _tile_id(tmp_path, p.with_name("12260_40468.glb")) == "nztm-q/4/12260/40468"
+
+
+def test_external_buffers_are_checked(tmp_path: Path) -> None:
+    from three_dgeo_tiles.companion import _external_buffers
+
+    write_model(tmp_path, "m")
+    lib = inst.write_library([inst.load_exported(tmp_path, "m", "broadleaf")], tmp_path / "a")
+    pl = [inst.Placement("m", (0.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 0)]
+    rows = [{"feature_id": "tree:t:0", "feature_type": "tree"}]
+    inst.instanced_glb(tmp_path / "t" / "x.glb", pl, rows, lib, library_uri="../a/")
+    ext = _external_buffers(tmp_path / "t" / "x.glb")
+    assert ext is not None and all(f.is_file() and f.stat().st_size >= n for f, n in ext)
+    inst.instanced_glb(tmp_path / "t" / "y.glb", pl, rows, lib, library_uri="../a/", embed=True)
+    assert _external_buffers(tmp_path / "t" / "y.glb") is None
