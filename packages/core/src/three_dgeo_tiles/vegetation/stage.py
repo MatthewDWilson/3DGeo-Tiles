@@ -82,6 +82,7 @@ from three_dgeo_tiles.tiles.tileset import (
 from three_dgeo_tiles.transport.stage import terrain_meshes
 from three_dgeo_tiles.vegetation import archetypes as arch
 from three_dgeo_tiles.vegetation import contexts as vcx
+from three_dgeo_tiles.vegetation import season as season_mod
 from three_dgeo_tiles.vegetation.chm import (
     CROWN_MASK_M,
     Raster,
@@ -581,7 +582,7 @@ class VegetationStage:
     # 10: licence_refs as source IDs (#62); building holes kept in patches
     # 11: the class-1 fallback drops suspended points (ADR 0068)
     # 12: vegetation contexts (ADR 0073)
-    algorithm_version = "13"  # 13: tree context_rules (ADR 0074)
+    algorithm_version = "14"  # 14: seasonal palette, tree.season (ADR 0081)
     upstream: tuple[str, ...] = (
         "prepare",
         "features",
@@ -712,6 +713,16 @@ class VegetationStage:
         def uv_of(mesh: arch.Mesh) -> Any:
             return None if foliage_tex is None or mesh.uv is None else mesh.uv / repeat_m
 
+        # ADR 0081: the seasonal palette, where the style asks for one.
+        season_cfg = tree_style.get("season")
+        season = (
+            season_mod.drawn_state(season_cfg, ctx.lock, float(ctx.aoi.crs84.centroid.y))
+            if season_cfg
+            else None
+        )
+        draw_off = season is not None and season["drawn"] == season_mod.LEAF_OFF
+        leaf_off_trees = 0
+
         by_l3: dict[Cell, list[FeatureMesh]] = {}
         companion: list[dict[str, Any]] = []
         tree_heights = []
@@ -744,6 +755,14 @@ class VegetationStage:
                     kind, sec["crown_palette"]
                 )  # issue #31: darker conifers, lighter round broadleaf
                 crown_hex = pick_colour(rng, palette)
+                leaf_off = False
+                if draw_off and season_cfg:
+                    # Its own draw, so the other choices of every tree stay as they were.
+                    srng = style.rng(f"{fid}/season")
+                    if season_mod.is_deciduous(srng, kind, season_cfg["deciduous_share"]):
+                        crown_hex = pick_colour(srng, season_cfg["leaf_off_palette"])
+                        leaf_off = True
+                        leaf_off_trees += 1
                 crown = hex_rgba(crown_hex)
                 detail = "high" if t["height"] >= arch.HIGH_DETAIL_MIN_M else "low"
                 mesh = arch.place(
@@ -799,6 +818,7 @@ class VegetationStage:
                                 "crown_colour": crown_hex,
                                 "vegetation_context": vctx,
                                 **({"context_rule": tree_rule} if tree_rule else {}),
+                                **({"leaf_off": True} if leaf_off else {}),
                             },
                             sort_keys=True,
                         ),
@@ -944,6 +964,7 @@ class VegetationStage:
             "archetypes": dict(sorted(archetype_counts.items())),
             "contexts": {k: context_counts.get(k, 0) for k in vcx.CONTEXTS},
             "context_rules": dict(sorted(rule_counts.items())),
+            **({"season": {**season, "leaf_off_trees": leaf_off_trees}} if season else {}),
             "in_building_dropped": sum(r.get("in_building", 0) for r in results.values()),
             "hollow_dropped": sum(r.get("hollow_dropped", 0) for r in results.values()),
             "off_street": {

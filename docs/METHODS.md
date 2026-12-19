@@ -1763,6 +1763,12 @@ Each tree draws its appearance from the style's per-feature random generator (pl
 2. **Mangrove override** ([ADR 0047](decisions/0047-northland-rural-appearance.md)): if the trunk lies in a land polygon tagged `wetland=mangrove` or `natural=mangrove` (from the feature's `source_properties`), the archetype becomes `mangrove`. The override comes after the draw, so the random sequence, and every other tree's choices, are unchanged.
 3. **Crown colour**: a weighted pick from `tree.crown_palette_by_archetype[<archetype>]` where present, else `tree.crown_palette`. In `default`, conifers draw from darker greens (`#263d26`–`#3b5636`), round broadleaf trees from lighter greens (`#4f7a3c`–`#86a85c`), columnar trees from mid greens and mangroves from grey-greens (`#56603f`–`#77805a`).
 4. **Detail**: `high` for trees of 8 m or more, otherwise `low` (not random).
+5. **Season** ([ADR 0081](decisions/0081-seasonal-tree-palette.md)), only where the style has `tree.season`:
+   - **The state drawn:** `leaf_on` or `leaf_off` by `mode`. With `mode: imagery` it is read from the calendar at the middle of the imagery's capture window, from the lock. The calendar is temperate deciduous, by hemisphere: leaf-off from June to September in the south and from December to March in the north; tropics always leaf-on. A transition month is drawn as `transition_as` (leaf-on by default). A missing window, or one over 92 days, means leaf-on.
+   - **Leaf-off draw:** with a leaf-off state, each tree draws from its own generator, seeded with `<feature_id>/season`. It is deciduous with its archetype's `deciduous_share`, and then takes a colour from `leaf_off_palette` in place of step 3's.
+   - **No other draw changes,** so leaf-on output is the same as without the option.
+   - **Recorded:** `leaf_off: true` in `style_choices`, and a `season` block in `vegetation_qa.json` (capture window, state, source, `leaf_off_trees`).
+   - **Not measured phenology:** Sentinel-2 greenness was tested and rejected (the ADR gives the numbers).
 
 The archetypes are surfaces of revolution (lathed profiles), closed and wound outwards, built in a unit frame (trunk base at the origin, top at z = 1, crown radius 1):
 

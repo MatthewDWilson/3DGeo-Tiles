@@ -280,6 +280,11 @@ def _validate_tree(t: Mapping[str, Any], where: str) -> None:
     _normalise([p["weight"] for p in t["crown_palette"]], f"{where}.crown_palette")
     for kind, palette in (t.get("crown_palette_by_archetype") or {}).items():
         _normalise([p["weight"] for p in palette], f"{where}.crown_palette_by_archetype.{kind}")
+    season = t.get("season")
+    if season:
+        _normalise(
+            [p["weight"] for p in season["leaf_off_palette"]], f"{where}.season.leaf_off_palette"
+        )
     bands = t["archetype_weights"]
     if "inf" not in bands:
         raise StyleError(f"{where}.archetype_weights: needs an 'inf' band (the fallback)")

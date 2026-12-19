@@ -376,3 +376,46 @@ def test_trees_record_their_vegetation_context(built: dict[str, Any]) -> None:
     # ADR 0074: the default style has no tree context rules
     assert built["vqa"]["context_rules"] == {}
     assert not any("context_rule" in json.loads(s) for s in trees["style_choices"])
+
+
+def test_leaf_off_season_recolours_only_deciduous_trees(
+    built: dict[str, Any], tmp_path: Path
+) -> None:
+    """ADR 0081: with ``tree.season`` leaf-off, the deciduous archetype takes the leaf-off
+    palette; every other tree keeps its colour, and no tree moves."""
+    import dataclasses
+
+    from three_dgeo_tiles.style import default_style_path, load_style
+
+    doc = json.loads(default_style_path().read_text(encoding="utf-8"))
+    palette = [{"colour": "#7a6e60", "weight": 1}]
+    doc["tree"]["season"] = {
+        "mode": "leaf_off",
+        "deciduous_share": {"round_broadleaf": 1.0},
+        "leaf_off_palette": palette,
+    }
+    (tmp_path / "schema.json").write_bytes(
+        (default_style_path().parent / "schema.json").read_bytes()
+    )
+    (tmp_path / "season.json").write_text(json.dumps(doc))
+    ctx = dataclasses.replace(built["ctx"], style=load_style(tmp_path / "season.json"))
+    res = default_pipeline().run(ctx, until="vegetation")
+    v = res["vegetation"]
+    vqa = json.loads((v.dir / "vegetation_qa.json").read_text())
+    comp = gpd.read_parquet(v.dir / v.outputs["companion"])
+    trees = comp[comp["feature_type"] == "tree"].set_index("feature_id")
+    old = built["companion"]
+    old = old[old["feature_type"] == "tree"].set_index("feature_id")
+    assert list(trees.index) == list(old.index)
+    new_c = trees["style_choices"].map(json.loads)
+    old_c = old["style_choices"].map(json.loads)
+    broad = trees["class"] == "round_broadleaf"
+    assert broad.any() and (~broad).any()
+    assert all(c["crown_colour"] == "#7a6e60" and c["leaf_off"] for c in new_c[broad])
+    for fid in trees.index[~broad]:
+        assert new_c[fid] == old_c[fid]
+    assert vqa["season"] == {
+        "mode": "leaf_off",
+        "drawn": "leaf_off",
+        "leaf_off_trees": int(broad.sum()),
+    }
