@@ -44,6 +44,16 @@ buildings:          # plan §6.5, §6.6; roofer pinned in ADR 0016
     midrise_min_floors: 4
     tower_min_h_m: 40.0
     label_max_m2: 3000.0       # a context label alone decides footprints up to this
+  # Facades fitted to the walls (ADR 0078, plan C3; near-LOD textured tiles only): whole
+  # bays per wall face, whole storeys to the eaves, and no openings on party walls.
+  walls:
+    fit: true
+    party_tol_m: 0.5           # footprints this close share a wall
+    party_reach_m: 0.75        # a wall triangle this close to a shared outline is plain
+    face_angle_deg: 2.0        # wall triangles in one face: direction within this ...
+    face_offset_m: 0.25        # ... and plane offset within this
+    min_bay_share: 0.5         # faces shorter than this share of a bay are plain
+    vertical_max_nz: 0.3       # |normal z| above this is not a wall
   roofer_version: 1.0.0
   roofer_sha256: 85834b289467b0e583e2b9c59a725c97ef39dc03c0c0a12417a8a0666e1aa0a1
   # Footprints the LiDAR does not confirm (ADR 0016 item 14, ADR 0042, #54):
