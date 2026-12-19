@@ -1,6 +1,7 @@
 # ADR 0082: Instanced detail trees: phase 0 spike
 
-- **Status:** proposed. This is the spike the owner approved on hub #9 (2026-12-19), from open3d-geo's vegetation-instancing plan (phase 0).
+- **Status:** accepted (2026-12-20). The spike the owner approved on hub #9 (2026-12-19), from open3d-geo's vegetation-instancing plan (phase 0).
+  - The GPU check passed (§GPU check), and the owner answered the four questions on hub #9 (12:41 UTC, 2026-12-19; §Decisions), so phase 1 goes ahead.
   - It is opt-in (`vegetation.instancing`, off by default), and no default product changes.
   - The decisions in §Questions go back to the owner.
 
@@ -77,10 +78,9 @@ All models are normalised to a 10 m tree, trunk base at the origin.
   - Embedding is not viable: 5.2 MB per tile.
 - **Picking: yes.** Picks on instances return tree IDs from the property table.
   - The misses hit a nearer tree, the terrain or a building. In the baseline the archetype solids are bigger targets, and picks hit the aimed tree more often.
-- **Rendering: not decided here.**
+- **Rendering (CPU proxy; see §GPU check for the GPU):**
   - **Load:** the nearest four detail tiles hold 0.1-1.5 M triangles each, so a street view draws several million instanced triangles with alpha-masked leaves. The pine (19,872 triangles, 28-34 per tile in Hagley) and the jacaranda are the heaviest.
   - **This machine:** it renders on the CPU (SwiftShader, no GPU in WSL). The median frame rate fell from 0.91 to 0.40 fps, so instancing costs about 2.3× here. CPU frame rates say nothing reliable about 30 fps on a GPU.
-  - **Next:** run the same `measure.py` views on a machine with a mid-range GPU (a FloodA5 browser, for example).
 - **Look** (`docs/evidence/instancing/`, archetypes left, instanced right):
   - **Better:** the instanced trees read as trees: trunks, branches and leaf clusters, against smooth solids.
   - **Worse in places:** the crowns carry less visual mass than the measured crown volumes. They are also darker than the style palette, because colour comes from the texture and is not tinted per style or per tree.
@@ -91,20 +91,35 @@ All models are normalised to a 10 m tree, trunk base at the origin.
 - **Shared files once:** go.
 - **Near-tile download:** go. Under 0.3 MB of tiles plus a 5.2 MB library, once.
 - **Picking:** go.
-- **30 fps on a mid-range GPU:** **not measured** (no GPU here). The triangle budget per detail tile is the open risk.
+- **30 fps on a mid-range GPU:** **met.** 70.6 fps median and 65.6 minimum, uncapped, on an RTX 5070 (§GPU check). The triangle budget per detail tile stays, for lower-end GPUs.
 
-So: go for phase 1, on two conditions:
-1. a GPU frame-rate check of these views;
-2. a triangle budget per detail tile, as the plan suggests (LOD1 models at 2-5 k triangles, or fewer instances per tile).
+So: **go for phase 1** (the GPU check is done), with a triangle budget per detail tile, as the plan suggests (LOD1 models at 2-5 k triangles, or fewer instances per tile).
 
-## Questions for the owner
-1. Run the GPU check: which machine or client (FloodA5 in a browser on a laptop with a GPU)?
-2. **Library location:** one shared library for all products (cached across AOIs), or a copy inside each product (self-contained, as in this spike)?
+## GPU check (2026-12-20)
+- **Set-up:** `scripts/spike_instancing/measure_windows.py`. The product is served from WSL, and the Windows Edge on the development workstation is driven by `harness.html`.
+  - **Views:** the same 8 views as `measure.py`, at 1280×800, with a fresh browser profile.
+  - **Renderer:** WebGL reported "ANGLE (NVIDIA GeForce RTX 5070, Direct3D11)".
+  - **Uncapped runs:** Edge was started with `--disable-gpu-vsync --disable-frame-rate-limit`.
+- **Results:**
+
+| | Vsync on | Uncapped median / min fps | Worst p95 frame time |
+|---|---|---|---|
+| Instanced trees, shared library | 60 / 59.9 (display cap) | **70.6 / 65.6** | 16.8 ms |
+| Baseline archetypes | not run | 77.3 / 69.3 | 15.9 ms |
+
+- **Cost:** instancing costs about 8% of frame rate here.
+- **Where the limit is:** even the baseline tops out near 80 fps, so the limit is Cesium's per-frame CPU and JavaScript work, not the GPU.
+- **Same as on the CPU:** library fetched once (10 files); 4 of 8 picks on the aimed tree.
+- **Go/no-go: met** (about 30 fps needed). This is an upper-mid-range GPU and there was no lower-end one to test, so phase 1 keeps a triangle budget per detail tile.
+
+## Decisions (owner, hub #9, 2026-12-19)
+1. **GPU check:** on the workstation's RTX 5070 (done, above).
+2. **Library:** one shared, versioned library, so other repositories (FloodA5, for example) can cache it across sites, plus a `bundle` option that copies it into a product.
 3. **Models:**
-   - Keep EZ-Tree as the generator, as you preferred? Its pine needs tuning or replacing.
-   - The jacaranda shows that a CC0 scan reduced to cards works, at 26 k triangles.
-   - Should we photograph NZ leaves and bark for the textures?
-4. **Crown colour:** tint the instanced leaves per tree from the style palette (the archetype colours), or keep the texture's own colour?
+   - EZ-Tree, with the pine retuned.
+   - NZ leaf and bark textures from open images (Wikimedia Commons, iNaturalist, museum herbarium scans), with each image's licence and author recorded.
+   - CC BY-SA only if the owner accepts share-alike on the texture library; ask first.
+4. **Tint:** per tree, from the style palette, so the seasonal palettes (ADR 0081) apply. Crown mass is fixed by choosing model variants by crown shape.
 
 ## Not done in the spike
 - **Untested clients:** FloodA5, Cesium for Unreal and Unity, and EDDIE.
