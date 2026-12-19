@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Small static server for the viewer and a product directory (plan §5.9).
 
-- ``/`` serves the viewer (``viewer/``); ``/tiles/`` serves the product directory.
+- ``/`` serves the viewer (``viewer/``); ``/tiles/`` serves the product directory;
+  ``/libraries/`` serves the shared model libraries published beside it
+  (``<output>/libraries``, ADR 0086), which the product's tiles reach as
+  ``../../libraries/``.
 - Explicit MIME types (``.glb`` -> ``model/gltf-binary``; Python <= 3.13 lacks it, C11).
 - ``Access-Control-Allow-Origin: *``.
 - Never cached: ``Cache-Control: no-store``, no ``Last-Modified``, and conditional
@@ -62,6 +65,8 @@ class _Handler(http.server.SimpleHTTPRequestHandler):
         p = unquote(urlsplit(path).path)
         if p == "/tiles" or p.startswith("/tiles/"):
             base, rel = self.product_dir, p[len("/tiles") :]
+        elif p.startswith("/libraries/"):
+            base, rel = self.product_dir.parent.parent / "libraries", p[len("/libraries") :]
         else:
             base, rel = self.viewer_dir, p
         target = (base / rel.lstrip("/")).resolve()

@@ -148,3 +148,111 @@ def test_external_buffers_are_checked(tmp_path: Path) -> None:
     assert ext is not None and all(f.is_file() and f.stat().st_size >= n for f, n in ext)
     inst.instanced_glb(tmp_path / "t" / "y.glb", pl, rows, lib, library_uri="../a/", embed=True)
     assert _external_buffers(tmp_path / "t" / "y.glb") is None
+
+
+# -- phase 1 (ADR 0086) -----------------------------------------------------------------
+
+
+def test_leaf_textures_are_neutral_with_a_known_mean() -> None:
+    import io
+
+    from PIL import Image
+
+    for kind in ("broadleaf", "needle", "strap"):
+        im = np.asarray(Image.open(io.BytesIO(inst.leaf_texture(kind))).convert("RGBA"))
+        opaque = im[..., 3] > 0
+        rgb = im[..., :3][opaque].astype(float) / 255
+        assert np.allclose(rgb[:, 0], rgb[:, 1]) and np.allclose(rgb[:, 1], rgb[:, 2])
+        assert rgb.mean() == pytest.approx(inst.LEAF_TEXTURE_MEAN, abs=0.01)
+
+
+def test_tint_factor_averages_the_crown_colour() -> None:
+    f = inst.tint_factor("#4a6b3a")
+    assert f[3] == 1.0
+    assert f[0] * inst.LEAF_TEXTURE_MEAN == pytest.approx(0x4A / 255, abs=1e-3)
+
+
+def test_library_is_versioned_and_written_once(tmp_path: Path) -> None:
+    write_model(tmp_path, "m")
+    m = inst.load_exported(tmp_path, "m", "broadleaf")
+    _lib, d1 = inst.store_library([m], tmp_path / "store" / "1.0.0", "1.0.0")
+    doc = json.loads((tmp_path / "store" / "1.0.0" / "library.json").read_text())
+    assert doc["version"] == "1.0.0" and doc["library"] == inst.LIBRARY_ID
+    assert set(doc["files"]) >= {"m.bin", "bark.png", "leaf_broadleaf.png"}
+    _lib, d2 = inst.store_library([m], tmp_path / "store" / "1.0.0", "1.0.0")  # same: fine
+    assert d1 == d2 == inst.library_digest(tmp_path / "store" / "1.0.0")
+    with pytest.raises(inst.LibraryMismatchError):  # other models, same version
+        inst.store_library([m, inst.cabbage_tree()], tmp_path / "store" / "1.0.0", "1.0.0")
+
+
+def test_choose_model_follows_the_crown_shape(tmp_path: Path) -> None:
+    write_model(tmp_path, "m")  # crown radius 1.6 m per 10 m: narrow
+    lib = inst.write_library(
+        [inst.load_exported(tmp_path, "m", "broadleaf"), inst.cabbage_tree()], tmp_path / "a"
+    )
+    wide = lib["cabbage_tree"].model.crown_radius_m > lib["m"].model.crown_radius_m
+    rng = np.random.default_rng(1)
+    narrow_pick = inst.choose_model(["m", "cabbage_tree"], lib, 10.0, 1.6, rng)
+    assert narrow_pick == ("m" if wide else "cabbage_tree")
+    r = lib["cabbage_tree" if wide else "m"].model.crown_radius_m
+    assert inst.choose_model(["m", "cabbage_tree"], lib, 10.0, r, rng) == (
+        "cabbage_tree" if wide else "m"
+    )
+
+
+def test_tints_and_leaf_off_in_the_tile(tmp_path: Path) -> None:
+    write_model(tmp_path, "m")
+    lib = inst.write_library([inst.load_exported(tmp_path, "m", "broadleaf")], tmp_path / "a")
+    pl = [
+        inst.Placement("m", (0.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 0, tint="#4a6b3a"),
+        inst.Placement("m", (5.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 1, tint="#62803f"),
+        inst.Placement("m", (9.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 2, tint="#4a6b3a"),
+        inst.Placement("m", (12.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 3, leaf_off=True),
+    ]
+    rows = [{"feature_id": f"tree:t:{k}", "feature_type": "tree"} for k in range(4)]
+    inst.instanced_glb(tmp_path / "t" / "x.glb", pl, rows, lib, library_uri="../a/")
+    doc = _glb_json(tmp_path / "t" / "x.glb")
+    assert len(doc["nodes"]) == 3  # two tints and one leaf-off group
+    counts = sorted(
+        doc["accessors"][n["extensions"]["EXT_mesh_gpu_instancing"]["attributes"]["SCALE"]]["count"]
+        for n in doc["nodes"]
+    )
+    assert counts == [1, 1, 2]
+    leafoff = next(n for n in doc["nodes"] if n["name"].endswith("_leafoff"))
+    prims = doc["meshes"][leafoff["mesh"]]["primitives"]
+    assert [doc["materials"][p["material"]]["name"] for p in prims] == ["bark"]
+    leaf_mats = [m for m in doc["materials"] if m["name"].startswith("leaves")]
+    assert len(leaf_mats) == 2 and len(doc["images"]) == 2  # one texture per kind
+    assert doc["buffers"][1]["uri"] == "../a/m.bin" and len(doc["buffers"]) == 2
+    assert inst.tile_triangles(pl, lib) == 3 * 4 + 2  # three trees with leaves, one bare
+
+
+def test_publish_libraries(tmp_path: Path) -> None:
+    from three_dgeo_tiles.publish import PublishError, publish_libraries
+
+    write_model(tmp_path, "m")
+    m = inst.load_exported(tmp_path, "m", "broadleaf")
+    _lib, digest = inst.store_library([m], tmp_path / "store" / "trees" / "1.0.0", "1.0.0")
+    product = tmp_path / "out" / "aoi" / "fp"
+    product.mkdir(parents=True)
+    libs = [{"id": "trees", "version": "1.0.0", "sha256": digest}]
+    (product / "manifest.json").write_text(json.dumps({"libraries": libs}))
+    out = tmp_path / "out" / "libraries"
+    (dest,) = publish_libraries(product, tmp_path / "store", out)
+    assert (dest / "m.bin").is_file() and dest == out / "trees" / "1.0.0"
+    assert publish_libraries(product, tmp_path / "store", out) == [dest]  # again: no-op
+    (product / "manifest.json").write_text(json.dumps({"libraries": [{**libs[0], "sha256": "0"}]}))
+    with pytest.raises(PublishError):
+        publish_libraries(product, tmp_path / "store", out)
+
+
+def test_serve_routes_libraries(tmp_path: Path) -> None:
+    from three_dgeo_tiles.serve import _Handler
+
+    product = tmp_path / "out" / "aoi" / "fp"
+    product.mkdir(parents=True)
+    h = _Handler.__new__(_Handler)
+    h.product_dir, h.viewer_dir = product, tmp_path / "viewer"
+    want = tmp_path / "out" / "libraries" / "trees" / "1.0.0" / "m.bin"
+    assert Path(h.translate_path("/libraries/trees/1.0.0/m.bin")) == want.resolve()
+    assert "__forbidden__" in h.translate_path("/libraries/../aoi/fp/tileset.json")
