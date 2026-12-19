@@ -80,6 +80,12 @@
     - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
 - **Desert context label (ADR 0069; 0.7.1):** `scrub_bare` covers open desert scrub, bare ground and mapped scrub. Tucson: 96 cells (12%), 80 of them were `agricultural`. Northland mangroves stay `water`.
 - **Sonoran facades (ADR 0070; 0.8.0):** stucco, adobe and brick walls, set by hand (OSM tags too few facades to measure); fewer windows; more roof tile. Both US builds QA pass, validator 0/0.
+- **Render comparisons per context, E3 (ADR 0085; 0.21.0):** `scripts/evaluate/render_compare.py` renders two products from the same per-context cameras under the fixed sun, with a contact sheet per context and a report of variants, fallbacks, size and build time.
+  - **Kaiapoi, default@1.16.0 against canterbury@0.14.0:** 21 views, 11 sheets.
+    - Canterbury's shelterbelt rule shows clearly as rows of conifers.
+    - Its orthophoto-measured crown colours render grey-blue and dull (lit twice). Recommendation: correct them for the viewer's lighting before relying on them.
+    - Fallbacks are the same in both products, since they come from the evidence.
+  - **Step 5 (E1–E3) is done;** next is P2-R3.
 - **Structural distributions by context, E2 (ADR 0084; 0.20.0; PR #55):** `3dgeo-tiles evaluate-structure` compares context-conditioned and generic distributions of observed attributes (footprint area, LiDAR building height, tree height, crown radius, height/crown ratio) with held-out blocks. It reports Wasserstein and Jensen-Shannon distances with block-bootstrap intervals over both calibration and held-out blocks.
   - **Christchurch:** context is closer for building heights and footprints in compact low-rise, compact mid-rise (height W1 8.5 → 2.1 m), large low-rise and open low-rise, and for garden and street trees. Other contexts show no clear difference.
   - **Kaiapoi:** one context gain (riparian tree form); the rest is no clear difference.

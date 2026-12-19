@@ -2811,6 +2811,17 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
 - **Intervals and verdict:** a block bootstrap (400 resamples, seeded) resamples held-out blocks and the context's calibration blocks. The verdict is "context closer" or "generic closer" when the 95% interval of the W1 difference excludes 0, and otherwise "no clear difference".
 - **Code:** `three_dgeo_tiles/stylecal/structure.py:evaluate`; `cli.py:evaluate_structure`.
 
+#### Render comparisons per context (`stylecal.review`, E3)
+
+`scripts/evaluate/render_compare.py <before> <after> <out> --labels A B` renders two products of the same AOI from the same cameras, under the same light, for human review ([ADR 0085](decisions/0085-render-comparisons-per-context.md)).
+
+- **Views:** `pick_views` chooses up to two places per building context and per vegetation context: 200 m cells with at least 8 features of the context, ranked by a hash of kind, context and cell. Buildings are seen from 260 m at −35°, trees from 160 m at −30°, heading north, aimed at the features' mean position at their median ground (or base) elevation.
+- **Light:** the viewer's fixed sun (March equinox, 11:00 local solar time), no HDR, no shadows; headless Chromium at 1280×800. The sun time and HDR state are recorded per product.
+- **Outputs:**
+  - one contact sheet per context (rows are views, columns are products);
+  - `report.json` and `report.md`, with per product the style, size and build time (`qa/stages.json`), and per context the features, the style variants drawn, and the fallbacks taken (archetype without evidence, roof colour not observed, geometry fallback, catch-all context).
+- **Code:** `three_dgeo_tiles/stylecal/review.py:pick_views`, `summarise`; `scripts/evaluate/render_compare.py`.
+
 #### Logging and secrets
 
 - **Logging:** logs are structured with structlog, written to stderr, as console or JSON.
