@@ -29,7 +29,20 @@ Against the register (19 December 2026 extract), the 0.12.0 rules (no register) 
 - Within residential, house versus flats agrees for 86.4% (the register has 87% flats; the rules gave 97%).
 
 ## Results
-(Filled in after the full build.)
+Full Zurich build at 0.13.0 (19 December 2026; `d6aace85cc22ce01`, Swiss style): QA pass, validator 0 errors and 0 warnings; the register is credited in `ATTRIBUTION.md`. Map: `docs/evidence/building-register/zurich.png` (before: `docs/evidence/building-archetypes/zurich.png`, 0.12.0).
+
+- **Register records:** 4,932 of 5,121 buildings (96%) carry the register's EGID, class, storeys and construction period. 4,578 take their use from it (evidence `register`); the rest fall back to land use 317, class 73, label 69, form 63 and none 21.
+- **Archetypes:**
+
+  | | Apartments | Midrise commercial | Attached | Civic | Outbuilding | Shop/office | Industrial | Detached | Unknown | Tower | Farm |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | 0.12.0 | 76.4% | 2.7% | 10.8% | 4.1% | 2.6% | 0.8% | 0.3% | 0.9% | 0.9% | 0.6% | – |
+  | 0.13.0 | 41.1% | 27.1% | 10.8% | 8.0% | 5.2% | 3.1% | 2.9% | 0.8% | 0.4% | 0.3% | 0.3% |
+
+- **On the map:** the commercial city west of the Limmat, around Bahnhofstrasse, is now mid-rise commercial; the largest footprint (by its position the main station; register class 1241, transport) and the university district are civic; the old town east of the river is a mix of flats and shops.
+- **Construction period:** 3,017 buildings before 1919, 611 from 1919 to 1945, 364 from 1946 to 1960.
+- **Agreement with the register** is 100% for the buildings it decides, by construction; the measure of the rules without it is the spike above (56.6%).
+- **Towers** fall from 0.6% to 0.3%: the register's storeys replace estimates from height, which counted steep roofs as floors.
 
 ## Consequences
 - **Zurich products change** (buildings fingerprint, archetypes and `style_choices`). Other sites change only through the buildings algorithm version.
