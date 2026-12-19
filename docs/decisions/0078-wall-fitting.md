@@ -29,8 +29,8 @@ Full builds on 19 December 2026, Canterbury style. Both pass QA, with validator 
 | Christchurch | `8531ae6d3598a744` | 22,209 | 4,531 (20.4%) | 6.2% of all outline |
 
 - **Kaiapoi** (before: 0.14.0, `a6f330f07dcc2ae8`, same style): a house wall that showed irregular windows, one cut at the corner, now shows five evenly spaced whole windows; windows sit centred between corners.
-- **Christchurch** (before: the same build with `fit: false`, `82a5fdbee18c89bb`): a mid-rise block's wall that is shared with a lower neighbour is now plain over its whole height, as a blind party wall would be; the towers' storeys align with their tops.
-- **Build time:** the Christchurch buildings stage took 959 s, in line with earlier builds; finding the party walls of 22,209 footprints takes a few seconds.
+- **Christchurch** (before: the same build with `fit: false`, `82a5fdbee18c89bb`): a mid-rise block's wall that is shared with a lower neighbour is now plain over its whole height, as a blind party wall would be.
+- **Build time:** the Christchurch buildings stage took 959 s (not compared with a timed build without fitting).
 
 ## Consequences
 - **Every textured product changes** (buildings tiles), though only in texture coordinates.
