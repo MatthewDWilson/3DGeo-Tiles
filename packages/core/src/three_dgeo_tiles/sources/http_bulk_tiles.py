@@ -67,9 +67,21 @@ class HttpBulkTiles:
             )
         ]
         base = p["base_url"].rstrip("/") + "/"
-        for name in df[name_field]:
-            url = base + name
-            assets.append(LockedAsset(id=name, url=url, size=ctx.http.head_size(url), role="data"))
+        # ``url_field``: the index gives each tile's URL (collections whose tiles sit in
+        # sub-folders, e.g. OpenTopography addenda). It must lie under ``base_url``.
+        url_field = p.get("url_field")
+        for name, url in zip(
+            df[name_field],
+            df[url_field] if url_field else (base + n for n in df[name_field]),
+            strict=True,
+        ):
+            if not str(url).startswith(base):
+                raise CoverageError(f"{desc.id}: tile URL {url} is not under {base}")
+            if str(url).rsplit("/", 1)[-1] != name:
+                raise CoverageError(f"{desc.id}: tile URL {url} does not end in {name}")
+            assets.append(
+                LockedAsset(id=name, url=str(url), size=ctx.http.head_size(str(url)), role="data")
+            )
         version = {
             "collection": p["collection"],
             "tile_index_sha256": idx_sha,

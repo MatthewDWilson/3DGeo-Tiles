@@ -259,6 +259,47 @@ def test_http_bulk_tiles_missing_expected_tile(tmp_path: Path) -> None:
         resolve_sources(_profile(desc.id), [desc], make_context(tmp_path))
 
 
+def _mk(path: Path) -> Path:
+    path.mkdir()
+    return path
+
+
+@respx.mock
+def test_http_bulk_tiles_url_field(tmp_path: Path) -> None:
+    """Tiles in sub-folders: the index's URL column is used, and must stay under base_url."""
+    import io
+
+    xmin, ymin, xmax, ymax = SQUARE_NZTM
+    gdf = gpd.GeoDataFrame(
+        {"file_name": ["a.laz"], "URL": [OT + "Addendum3/a.laz"]},
+        geometry=[shapely.box(xmin - 100, ymin - 100, xmax + 100, ymax + 100)],
+        crs="EPSG:2193",
+    )
+    (tmp_path / "idx").mkdir()
+    gdf.to_file(tmp_path / "idx" / "TEST_TileIndex.shp")
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        for f in sorted((tmp_path / "idx").iterdir()):
+            z.write(f, f.name)
+    respx.get(OT + "TEST_TileIndex.zip").mock(
+        return_value=httpx.Response(200, content=buf.getvalue())
+    )
+    respx.head(OT + "Addendum3/a.laz").mock(
+        return_value=httpx.Response(200, headers={"content-length": "3"})
+    )
+    params = {"collection": "TEST", "index_url": OT + "TEST_TileIndex.zip", "url_field": "URL"}
+    desc = _desc("opentopography.test", "http_bulk_tiles", "lidar", {**params, "base_url": OT})
+    lock = resolve_sources(_profile(desc.id), [desc], make_context(_mk(tmp_path / "a"))).lock
+    assert [a.url for a in lock.entry(desc.id).assets if a.role == "data"] == [
+        OT + "Addendum3/a.laz"
+    ]
+    other = _desc(
+        "opentopography.test", "http_bulk_tiles", "lidar", {**params, "base_url": OT + "Other/"}
+    )
+    with pytest.raises(SourceError, match="not under"):
+        resolve_sources(_profile(other.id), [other], make_context(_mk(tmp_path / "b")))
+
+
 # --- overture ------------------------------------------------------------------
 
 

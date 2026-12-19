@@ -1,0 +1,27 @@
+# ADR 0080: Franz Josef/Waiau, West Coast, 100 km² (10 x 10 km in NZTM2000 around the
+# Gazetteer point): a national-planning test of a large rural and mountainous AOI (the
+# owner's request, 19 December 2026). West Coast LiDAR 2020-2024 for the point cloud, DEM
+# and DSM; rural imagery 2016-17 (the only set covering the whole square). Anonymous
+# sources, plus LINZ parcels when a LINZ key is set.
+id: nz-franz-josef
+description: Franz Josef/Waiau 100 km² rural and mountainous AOI; anonymous sources, optional LINZ parcels
+aoi_id: franz-josef
+region: nz
+halo_m: 50
+sources:
+  - opentopography.nz20_westcoast
+  - linz.elevation.west-coast_2020-2022_dem_1m
+  - linz.elevation.west-coast_2020-2022_dsm_1m
+  - linz.imagery.west-coast_2016-2017_0.3m
+  - overture.buildings
+  - overture.transportation
+  - overture.water
+  - overture.land_use
+  - overture.land_cover
+  - overture.infrastructure
+  - linz.parcels
+  - proj.nzgeoid2016
+  - esa.worldcover_2021   # optional: the context layer's land cover (ADR 0057)
+  - demuzere.lcz_v3   # optional: LCZ check on the context labels (ADR 0058)
+  - copernicus.cgls_lc100_forest_type_2019   # optional: forest type (ADR 0058)
+overrides: {}
