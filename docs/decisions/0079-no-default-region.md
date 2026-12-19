@@ -46,7 +46,7 @@ The generalisation review (open3d-geo, 19 December 2026) found these New Zealand
   - a script that ran `acquire` or `build` without `--aoi` and `--profile` now gets a usage error;
   - `pixi run fetch-geoid` without `--region` also fails.
 
-  CI, the README and `docs/CITYMODEL.md` are updated; the pixi `build-poc` task already passed both.
+  CI, the EDDIE image (`docker/eddie-plugin.Dockerfile`), the README and `docs/CITYMODEL.md` are updated; the pixi `build-poc` task already passed both.
 - **Tests:** the test session sets `THREEDGEO_REGION=nz` in `packages/core/tests/conftest.py`, because the fixtures are in Kaiapoi. Tests of other regions set their own.
 - **Not done here** (later steps of the review):
   - discovery adapters, so that a profile can ask for "the newest LINZ survey covering the AOI";
