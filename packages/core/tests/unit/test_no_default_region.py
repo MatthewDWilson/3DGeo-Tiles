@@ -5,6 +5,7 @@ the profile and the geoid region, and ``--aoi-id`` names an AOI's folders."""
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 import pytest
@@ -20,6 +21,13 @@ from three_dgeo_tiles.pipeline.runner import StageError
 from three_dgeo_tiles.sources.config import Profile
 
 runner = CliRunner()
+
+
+def _text(output: str) -> str:
+    """CLI output without colour codes or box borders (CI forces colour)."""
+    return " ".join(re.sub(r"\x1b\[[0-9;]*m", "", output).replace("│", " ").split())
+
+
 ROOT = repo_root()
 assert ROOT is not None
 
@@ -61,13 +69,13 @@ def test_build_context_needs_a_lock_or_an_aoi_id(tmp_path: Path) -> None:
 def test_cli_asks_instead_of_assuming(args: list[str]) -> None:
     result = runner.invoke(app, args)
     assert result.exit_code == 2  # usage error: a required option is missing
-    assert "Missing option" in result.output
+    assert "Missing option" in _text(result.output)
 
 
 def test_build_asks_for_the_aoi() -> None:
     result = runner.invoke(app, ["build"])
     assert result.exit_code == 2
-    assert "--aoi" in result.output
+    assert "--aoi" in _text(result.output)
 
 
 def test_aoi_id_renames_the_aoi(tmp_path: Path) -> None:
@@ -93,7 +101,7 @@ def test_aoi_id_must_be_a_slug(tmp_path: Path, bad: str) -> None:
         ],
     )
     assert result.exit_code == 2
-    assert "--aoi-id" in result.output
+    assert "--aoi-id" in _text(result.output)
 
 
 def test_doctor_checks_every_fetched_grid_without_a_region(
@@ -114,4 +122,4 @@ def test_cli_names_the_missing_region(tmp_path: Path) -> None:
         app, ["sources", "check", "--aoi", str(write_aoi(tmp_path)), "--profile", str(profile)]
     )
     assert result.exit_code == 2
-    assert "has no `region:`" in " ".join(result.output.replace("│", " ").split())
+    assert "has no `region:`" in _text(result.output)
