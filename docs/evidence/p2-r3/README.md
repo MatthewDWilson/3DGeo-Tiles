@@ -30,6 +30,8 @@ Builds ran on the development workstation, one at a time under the heavy-job loc
 4. **Luxembourg:** 96% of buildings (5,235 of 5,455) are the official LoD2 models, used as given. They carry no style choices and show as `unknown` / "style not applied". Only the 220 reconstructed buildings take the style.
    - The default render also shows black streaks on the Pétrusse valley cliffs: the default style's woodland `canopy_shade` (0.8) darkens the ground under woodland, which shows on steep slopes. The Luxembourg style does not set it.
 5. **Fallbacks come from the evidence, not the style:** the same in both products of each site. The exception is a few geometry fallbacks (Tucson 91 → 95 in open low-rise) that move because roofer is not run-to-run reproducible (ADR 0016); the buildings stage reruns for each style.
+6. **Feature IDs across styles:** every source-derived feature (buildings, trees, roads, water) keeps its ID. Only the procedural fences and hedges (`barrier:rule:*`) differ, because the style generates them (for example Christchurch: 3,085 only under default, 3,205 only under Canterbury).
+7. **Stage reuse after a style change (review criterion 3): not met.** The style enters the fingerprints of every stage except `prepare`, `features` and (except in Luxembourg) `terrain`. A style change therefore reruns roofer: Christchurch took 22.7 min with the default style, against 4.7 min for Canterbury from cache. Proposed fix: keep the style out of the geometry stages' fingerprints.
 
 ## Contact sheets (one per site; all sheets are in the run directories)
 ![Kaiapoi shelterbelt](kaiapoi-tree-shelterbelt.jpg)
