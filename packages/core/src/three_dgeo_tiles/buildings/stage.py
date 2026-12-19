@@ -151,6 +151,7 @@ def appearance(
     building's context label: a matching ``context_rules`` entry overrides the building
     section (ADR 0072). ``archetype`` is ``(archetype, confidence, evidence)`` (ADR 0075),
     recorded and available to the rules. Returns (facade, roof, style_choices)."""
+    group = style.facade_group(group, archetype)  # ADR 0077 (opt-in per style)
     b, rule = style.building_section(context, group, archetype[0] if archetype else None)
     rng = style.rng(feature_id)
     pal = b["facade_palette"]
@@ -521,11 +522,14 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
                         dsm_med = float(np.median(d))
         if layover:
             choices["roof_colour_rejected"] = f"tall building, luminance spread {spread:.3f}"
-        rt = style.building_section(b.get("context"), b["group"])[0].get("roof_texture")
+        group = str(choices.get("facade_group", b["group"]))  # ADR 0077
+        rt = style.building_section(b.get("context"), group, choices.get("archetype"))[0].get(
+            "roof_texture"
+        )
         if rt:
             slope = roofs_mod.roof_slope_deg(chosen.xyz, chosen.tris, chosen.kind == ROOF)
             rng = np.random.Generator(np.random.PCG64([style.seed(fid), 31]))
-            choices["roof_pattern"] = roofs_mod.roof_pattern(rng, rt, slope, b["group"], rgba)
+            choices["roof_pattern"] = roofs_mod.roof_pattern(rng, rt, slope, group, rgba)
         # Measured on the geometry written, not on ``base``: > 0 means it floats.
         gap = float(chosen.xyz[:, 2].min()) - terr
         gap_max = float(np.nanmax(gap)) if np.isfinite(gap).any() else None
@@ -1276,7 +1280,8 @@ class BuildingsStage:
     # 20: stadium facade without windows (#28)
     # 21: licence_refs list every source (provenance, #62); 22: context rules (ADR 0072)
     # 23: archetypes (ADR 0075)
-    algorithm_version = "24"  # 24: the building register (ADR 0076)
+    # 24: the building register (ADR 0076)
+    algorithm_version = "25"  # 25: roof texture rule matched with the archetype (ADR 0077)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
     lock_roles: tuple[str, ...] = ("buildings_3d", "building_register")

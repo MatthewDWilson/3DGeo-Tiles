@@ -1,6 +1,6 @@
 {
   "id": "switzerland",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "scope": [
     "CH",
     "CH-ZH"
@@ -127,6 +127,14 @@
           "weight": 0.1
         }
       ]
+    },
+    "facade_group_from_archetype": {
+      "map": {
+        "detached_house": "residential", "attached_house": "residential", "apartment_block": "residential",
+        "shop_office_lowrise": "commercial", "commercial_midrise": "commercial", "tower": "commercial",
+        "industrial_shed": "industrial", "farm_building": "industrial"
+      },
+      "min_confidence": 0.5
     },
     "roof_fallback_palette": [
       {

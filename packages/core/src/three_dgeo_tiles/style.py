@@ -120,6 +120,19 @@ class Style:
             return merged_building(self.doc["building"], rule), str(rule["id"])
         return self.doc["building"], None
 
+    def facade_group(self, group: str, archetype: tuple[str, float, str] | None) -> str:
+        """The facade group for a building whose mapped class gave ``group``: with the
+        base section's ``facade_group_from_archetype`` (ADR 0077), a building without a
+        group (``other``) takes the group mapped from its archetype when the archetype's
+        confidence reaches ``min_confidence``. Unchanged without the option."""
+        opt = self.doc["building"].get("facade_group_from_archetype")
+        if not opt or group != "other" or archetype is None:
+            return group
+        name, confidence, _ = archetype
+        if confidence < float(opt.get("min_confidence", 0.0)):
+            return group
+        return str(opt["map"].get(name, group))
+
     def tree_section(
         self, vegetation_context: str | None, context: str | None
     ) -> tuple[Mapping[str, Any], str | None]:
