@@ -2795,6 +2795,22 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
 - **Other outputs:** an optional contact sheet (`stylecal/sheet.py`) shows held-out orthophoto crops with the measured colour and the nearest palette colour. The written profile is validated again against the schema.
 - **Determinism:** a rerun writes byte-identical outputs (ADR 0027).
 
+#### Structural distributions by context (`stylecal.structure`, E2)
+
+`3dgeo-tiles evaluate-structure <product> --report <json> [--context-dir <dir>]` checks, per context, whether a distribution learnt in that context describes held-out local evidence better than the generic one ([ADR 0084](decisions/0084-structural-distributions-by-context.md)).
+
+- **Input:** the product's companion layer. Context labels come from each feature's `style_choices` (`context` for buildings, `vegetation_context` for trees).
+- **Attributes (observed only):**
+  - building footprint area (log10 m²);
+  - building height, where the height source is LiDAR or the DSM;
+  - tree height, crown radius, and the height to crown-width ratio.
+
+  Road width (from the style's class table) and roof form (not in the companion) are listed as not observed and are not scored.
+- **Split:** by block, as in calibration v2: street blocks or context cells with `--context-dir`, else 250 m grid cells. Labels with fewer than 30 held-out samples or 5 held-out blocks are pooled as `unknown` and scored against the generic model only.
+- **Distances:** the context model (calibration blocks of the context) and the generic model (calibration blocks of all contexts) are each compared with the context's held-out blocks by the 1-Wasserstein distance and the Jensen-Shannon distance between histograms on 20 fixed bins. There is no overall score.
+- **Intervals and verdict:** a block bootstrap (400 resamples, seeded) resamples held-out blocks and the context's calibration blocks. The verdict is "context closer" or "generic closer" when the 95% interval of the W1 difference excludes 0, and otherwise "no clear difference".
+- **Code:** `three_dgeo_tiles/stylecal/structure.py:evaluate`; `cli.py:evaluate_structure`.
+
 #### Logging and secrets
 
 - **Logging:** logs are structured with structlog, written to stderr, as console or JSON.

@@ -533,6 +533,47 @@ def style_calibrate(
     _echo(f"{_home(out)}: {len(samples.items)} features measured")
 
 
+@app.command("evaluate-structure")
+def evaluate_structure(
+    product: Annotated[Path, typer.Argument(help="Product dir, or build/<aoi_id>.")],
+    report: Annotated[Path, typer.Option("--report", help="Report JSON to write.")],
+    context_dir: Annotated[
+        Path | None,
+        typer.Option(
+            "--context-dir",
+            help="Context stage dir (context_cells/blocks.parquet) for street-block holdouts;"
+            " without it, 250 m grid blocks.",
+        ),
+    ] = None,
+) -> None:
+    """Structural distributions by context against held-out evidence (plan E2, ADR 0084).
+
+    Reads the product's companion layer and, per observed attribute and context, compares a
+    context-conditioned and a generic distribution with held-out blocks."""
+    import json
+
+    import geopandas as gpd
+
+    from three_dgeo_tiles.stylecal.structure import evaluate
+
+    prod = resolve_product(product)
+    comp = gpd.read_parquet(prod / "metadata" / "features.parquet")
+    units: list[Any] = []
+    if context_dir is not None:
+        for kind in ("cells", "blocks"):
+            f = context_dir / f"context_{kind}.parquet"
+            if f.is_file():
+                units.append(gpd.read_parquet(f, columns=["unit_id", "label", "geometry"]))
+    rep = evaluate(comp, units)
+    rep["product"] = prod.name
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text(json.dumps(rep, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
+    for name, att in rep["attributes"].items():
+        verdicts = {c: e.get("verdict", e.get("note", "")) for c, e in att["contexts"].items()}
+        _echo(f"{name}: {verdicts}")
+    _echo(f"{_home(report)}: written")
+
+
 def _context_units(res: Any) -> list[Any]:
     """The context stage's cells and blocks (coarsest first) for the calibrator's block
     split, or none when the stage has no outputs (ADR 0083)."""

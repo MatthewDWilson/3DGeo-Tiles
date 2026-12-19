@@ -80,6 +80,11 @@
     - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
 - **Desert context label (ADR 0069; 0.7.1):** `scrub_bare` covers open desert scrub, bare ground and mapped scrub. Tucson: 96 cells (12%), 80 of them were `agricultural`. Northland mangroves stay `water`.
 - **Sonoran facades (ADR 0070; 0.8.0):** stucco, adobe and brick walls, set by hand (OSM tags too few facades to measure); fewer windows; more roof tile. Both US builds QA pass, validator 0/0.
+- **Structural distributions by context, E2 (ADR 0084):** `3dgeo-tiles evaluate-structure` compares context-conditioned and generic distributions of observed attributes (footprint area, LiDAR building height, tree height, crown radius, height/crown ratio) with held-out blocks. It reports Wasserstein and Jensen-Shannon distances with block-bootstrap intervals over both calibration and held-out blocks.
+  - **Christchurch:** context is closer for building heights and footprints in compact low-rise, compact mid-rise (height W1 8.5 → 2.1 m), large low-rise and open low-rise, and for garden and street trees. Other contexts show no clear difference.
+  - **Kaiapoi:** one context gain (riparian tree form); the rest is no clear difference.
+  - **Rule for workstream C:** context values only where the verdict is "context closer"; otherwise generic, with the fallback recorded.
+  - **Blocked:** the force-push updating PR #52 (rebased spike, 0.20.0) waits for the owner's approval in the session (#54).
 - **Calibration v2, E1 (ADR 0083; 0.19.0; PR #53):** holdouts are split by street block or context cell, not by feature ID. Held-out ΔE is reported per context with block-bootstrap 95% intervals; sparse contexts are pooled as `unknown`.
   - **Kaiapoi:** roofs 7.2 → 5.7 calibrated; trees unchanged.
   - **Christchurch:** roofs 7.9 → 6.3; trees 15.7 → 4.7; residential roads 21.6 → 4.8. The Kaiapoi calibration does not carry to other imagery.

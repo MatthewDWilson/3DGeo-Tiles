@@ -4,6 +4,8 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+- Structural distributions by context (ADR 0084, plan E2): new `3dgeo-tiles evaluate-structure` compares context-conditioned and generic distributions of observed building and tree attributes with held-out blocks (Wasserstein and Jensen-Shannon distances, block-bootstrap intervals, sparse contexts as `unknown`, unobserved attributes listed and not scored).
+
 ## [0.19.0] — 2026-12-19
 
 - Calibration v2 (ADR 0083, plan E1): `style-calibrate` splits calibration and held-out samples by spatial block (street block, else context cell, else 250 m grid), reports held-out ΔE per context with block-bootstrap 95% intervals, pools sparse contexts as `unknown`, and scores a context-fitted palette alongside. The colour sampler bounds its windows (4 M pixels per feature, 100 m per road), which takes Christchurch from about 20 GB to 2.8 GB.
