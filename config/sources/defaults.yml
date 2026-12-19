@@ -157,6 +157,73 @@ sources:
       download: false
       min_coverage: 0.99
 
+  # ---- West Coast / Franz Josef (ADR 0080): national-planning test, 10 x 10 km. The
+  # OpenTopography collection named NZ20_Westport is the whole West Coast 2020-2025 survey;
+  # its newer tiles sit in sub-folders (Addendum*), so the index's URL column is used.
+  - id: opentopography.nz20_westcoast
+    adapter: http_bulk_tiles
+    role: lidar
+    title: "West Coast, New Zealand 2020-2025 LiDAR (NZ20_Westport)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: >-
+      West Coast Regional Council, Toitū Te Whenua Land Information New Zealand (LINZ)
+      (2025). West Coast, New Zealand 2020-2025. Collected by Aerial Surveys, distributed by
+      OpenTopography and LINZ. https://doi.org/10.5069/G9Z31WV0
+    params:
+      collection: NZ20_Westport
+      index_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ20_Westport/NZ20_Westport_TileIndex.zip
+      base_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ20_Westport/
+      name_field: file_name
+      url_field: URL
+
+  - id: linz.elevation.west-coast_2020-2022_dem_1m
+    adapter: stac_static
+    role: dem
+    title: "West Coast LiDAR 1m DEM (2020-2024)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "West Coast LiDAR 1m DEM (2020-2024), West Coast Regional Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/west-coast/west-coast_2020-2022/dem_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.elevation.west-coast_2020-2022_dsm_1m
+    adapter: stac_static
+    role: dsm
+    title: "West Coast LiDAR 1m DSM (2020-2024)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "West Coast LiDAR 1m DSM (2020-2024), West Coast Regional Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    required: false   # QA only
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/west-coast/west-coast_2020-2022/dsm_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  # The 2024-26 0.2 m rural set covers only 93% of the Franz Josef square; 2016-17 covers it all.
+  - id: linz.imagery.west-coast_2016-2017_0.3m
+    adapter: stac_static
+    role: imagery
+    title: "West Coast 0.3m Rural Aerial Photos (2016-2017)"
+    crs: EPSG:2193
+    licence: CC-BY-4.0
+    attribution: "West Coast 0.3m Rural Aerial Photos (2016-2017), West Coast Regional Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-imagery.s3.ap-southeast-2.amazonaws.com/west-coast/west-coast_2016-2017_0.3m/rgb/2193/collection.json
+      sheet_scale: 5000
+      asset_key: visual
+      download: false
+      min_coverage: 0.99
+
   # ---- Auckland (M10 item 9, ADR 0028): LiDAR Part 1, April to June 2024, for the point
   # cloud, DEM and DSM; urban imagery 2024-25. Verified 2026-12-11 against the LINZ STAC
   # catalogues, the OpenTopography bulk index and the OpenTopography catalogue API.

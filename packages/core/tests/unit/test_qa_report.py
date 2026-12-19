@@ -58,3 +58,19 @@ def test_attribution_credits_context_sources() -> None:
     assert missing_attribution(sources, every - {"esa.worldcover_2021"}, credited) == [
         "esa.worldcover_2021"
     ]
+
+
+def test_canopy_surface_area_is_counted_once_per_level() -> None:
+    """``canopy_surface`` repeats the forest at each coarser level (ADR 0080)."""
+    import pandas as pd
+
+    from three_dgeo_tiles.qa.report import _surface_area_by_level
+
+    s = pd.DataFrame(
+        {
+            "tile_ids": [["nztm-q/1/1/1"], ["nztm-q/1/1/2"], ["nztm-q/2/2/2"]],
+            "area_m2": [100.0, 50.0, 149.0],
+        }
+    )
+    assert _surface_area_by_level(s) == {"L1": 150.0, "L2": 149.0}
+    assert _surface_area_by_level(s.iloc[:0]) == {}
