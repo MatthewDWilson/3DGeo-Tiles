@@ -80,6 +80,12 @@
     - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
 - **Desert context label (ADR 0069; 0.7.1):** `scrub_bare` covers open desert scrub, bare ground and mapped scrub. Tucson: 96 cells (12%), 80 of them were `agricultural`. Northland mangroves stay `water`.
 - **Sonoran facades (ADR 0070; 0.8.0):** stucco, adobe and brick walls, set by hand (OSM tags too few facades to measure); fewer windows; more roof tile. Both US builds QA pass, validator 0/0.
+- **Calibration v2, E1 (ADR 0083; 0.19.0; PR #53):** holdouts are split by street block or context cell, not by feature ID. Held-out ΔE is reported per context with block-bootstrap 95% intervals; sparse contexts are pooled as `unknown`.
+  - **Kaiapoi:** roofs 7.2 → 5.7 calibrated; trees unchanged.
+  - **Christchurch:** roofs 7.9 → 6.3; trees 15.7 → 4.7; residential roads 21.6 → 4.8. The Kaiapoi calibration does not carry to other imagery.
+  - **Context-fitted roof palettes** roughly halve the ΔE in compact low-rise (5.0 → 2.6), compact mid-rise and large low-rise, with no change in open low-rise.
+  - **Memory:** the colour sampler now bounds its windows, and Christchurch calibrates at 2.8 GB peak; it reached about 20 GB before and had to be stopped.
+  - **Blocked:** the external review's seven acceptance criteria are not in either repository; asked in the decisions batch.
 - **Seasonal tree palette (ADR 0081; 0.18.0):** plan D3, opt-in `tree.season`. With `mode: imagery`, deciduous trees are drawn leaf-off when the imagery was flown in a leaf-off month, judged from the lock's capture window by hemisphere. Canterbury 0.14.0 opts in: round broadleaf 60% deciduous, columnar 80%.
   - **Kaiapoi, same seeds:** `imagery` (capture 2025-02-08 to 16) gives leaf-on, 0 trees changed, product `5a6f6a0c50886edf`. `leaf_off` changes 8,336 of 16,761 trees (8,269 expected from the shares), product `58c8924c60bb8d3a`. Both QA pass, validator 0/0; 3 min 26 s each, peak RSS 1.28 GB.
   - **Spike [verify] (MODIS and Sentinel-2 phenology): not used.** MODIS needs an Earthdata login, or is listed as "proprietary" on the Planetary Computer. Sentinel-2 over Christchurch, 2023, 14 scenes: at 20 m the curve follows lawns (lowest in February); over LiDAR crowns at 10 m the winter ratio is 0.79-0.80, but at most 2 scenes fall near any date.

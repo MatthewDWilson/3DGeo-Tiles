@@ -264,3 +264,65 @@ def test_sparse_contexts_pool_as_unknown_and_scores_have_cis() -> None:
     assert held["calibrated"]["median_de"] < held["base"]["median_de"]
     assert "context_fitted" in held  # 72 calibration samples: a context palette is fitted
     assert rep == by_context(Samples(items), "roof", ["#3060c0"], ["#b43c32"], 1)  # seeded
+
+
+def test_ndsm_lookup_matches_per_pixel_rowcol(tmp_path: Path) -> None:
+    import rasterio
+    from rasterio.transform import from_origin, rowcol, xy
+    from rasterio.windows import Window
+
+    from three_dgeo_tiles.stylecal import Rasters
+
+    rng = np.random.default_rng(3)
+
+    def tif(name: str, arr: np.ndarray, tf: object) -> Path:
+        p = tmp_path / name
+        c, h, w = arr.shape
+        meta = {"driver": "GTiff", "width": w, "height": h, "count": c, "dtype": arr.dtype}
+        with rasterio.open(p, "w", crs=CRS, transform=tf, **meta) as d:
+            d.write(arr)
+        return p
+
+    o = tif(
+        "o.tif",
+        rng.integers(0, 255, (3, 90, 110), dtype=np.uint8),
+        from_origin(1000, 2000, 0.16, 0.16),
+    )
+    dtf = from_origin(1003.3, 1998.7, 1.0, 1.0)  # coarser, offset, partly outside the ortho
+    dsm = tif("s.tif", rng.normal(5, 3, (1, 12, 10)).astype(np.float32), dtf)
+    dem = tif("e.tif", np.zeros((1, 12, 10), np.float32), dtf)
+    r = Rasters.open(o, dsm, dem)
+    try:
+        win = Window(7, 5, 80, 70)
+        tf = r.ortho.window_transform(win)
+        got = r._ndsm_on(win, tf, (70, 80))
+        nd = r.dsm.read(1).astype(np.float64)
+        rows, cols = np.mgrid[0:70, 0:80]
+        xs, ys = xy(tf, rows.ravel(), cols.ravel())
+        rr, cc = (np.asarray(v) for v in rowcol(dtf, xs, ys))
+        ok = (rr >= 0) & (rr < 12) & (cc >= 0) & (cc < 10)
+        want = np.full(rows.size, np.inf)
+        want[ok] = nd[rr[ok], cc[ok]]
+        assert np.allclose(got.ravel(), want, atol=1e-5)
+        assert np.isinf(got).any() and np.isfinite(got).any()
+    finally:
+        r.close()
+
+
+def test_big_features_are_sampled_on_a_bounded_window(scene: dict[str, object]) -> None:
+    from shapely.geometry import box
+
+    from three_dgeo_tiles import stylecal
+
+    d = scene["dir"]
+    assert isinstance(d, Path)
+    r = stylecal.Rasters.open(d / "ortho.tif", d / "dsm.tif", d / "dem.tif")
+    try:
+        g = r.bounded(box(-1e5, -1e5, 1e5, 1e5))
+        res = abs(r.ortho.transform.a)
+        x0, y0, x1, y1 = g.bounds
+        assert (x1 - x0) * (y1 - y0) / res**2 <= stylecal.MAX_WINDOW_PX * 1.001
+        small = box(0, 0, 5, 5)
+        assert r.bounded(small) is small
+    finally:
+        r.close()

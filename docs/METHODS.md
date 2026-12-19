@@ -2779,13 +2779,18 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
 | Trees | 60% of the LiDAR crown radius (1.5 m if unknown) | excess green > 0 only (the ortho is not true-ortho) | height bands < 6, 6–15, ≥ 15 m | `tree.crown_palette`, k = 6 |
 | Water polygons (not basins or swimming pools) | polygon shrunk by 2 m | nDSM ≤ 1.0 m | class | `water.colour`: median over all water bodies |
 
-- **Sampling and split:** each stratum is thinned to at most 600 features, ordered by the sha256 of the feature ID. Features are split 50/50 into calibration and held-out halves by the first byte of the sha256 of the feature ID.
+- **Sampling:** each stratum is thinned to at most 600 features, ordered by the sha256 of the feature ID.
+  - **Bounded windows:** a road is sampled on the 100 m of centreline around its middle. Any feature whose bounds exceed 4 M orthophoto pixels (a river, a stadium roof) is sampled on a square of that size around a point inside it. Before this, one Christchurch river polygon needed over 6 GB.
+- **Split by area (calibration v2, ADR 0083):** each feature takes the block key of a point inside it: its street block, else its 100 m context cell, else a 250 m grid cell. Blocks are split 50/50 into calibration and held-out halves by the first byte of the sha256 of the block key, so neighbouring features (often near-copies) never sit on both sides. Each feature also takes its context label (the block's, else the cell's, else `unknown`).
 - **Palette fitting (`fit_palette`):** palettes are fitted by k-means in CIELAB (sRGB D65), with at most 50 iterations.
   - **Initial centres:** samples at evenly spaced lightness quantiles, so there is no random start.
   - **Colours:** each palette colour is the per-channel *median* RGB of its cluster.
   - **Weights:** cluster shares rounded to 0.01, sorted by weight.
   - A layer with fewer calibration features than k keeps the base palette.
 - **Scoring:** both the base and the calibrated profile are scored on the held-out half, as the CIE76 ΔE from each feature to the nearest palette colour (median and P90). Water has too few bodies to hold out, so it is fitted and scored on all of them.
+  - **Intervals:** each median comes with sample and block counts and a 95% interval from a block bootstrap: 400 resamples of whole held-out blocks, seeded per layer and context.
+  - **Per context:** roofs, trees and each road class are also scored per context label. A context is reported on its own only with at least 30 held-out samples from at least 5 held-out blocks. Sparser contexts are pooled as `unknown` and listed in the report (`split.pooled_as_unknown`).
+  - **Context-fitted palette:** where a context has at least max(5k, 30) calibration samples, a palette fitted to that context alone is scored too (`context_fitted`). This measures whether conditioning on context helps; it does not change the profile written.
 - **What the output keeps:** the output is a deep copy of the base profile with only the measured keys replaced, `provisional: true`, and an `evidence` block. The block lists the method, the lock sources with licences, sample counts per stratum, what was measured, what was not observed (facades, tree archetypes, road widths), confidence `low`, and limits. The generators never read `evidence`.
 - **Other outputs:** an optional contact sheet (`stylecal/sheet.py`) shows held-out orthophoto crops with the measured colour and the nearest palette colour. The written profile is validated again against the schema.
 - **Determinism:** a rerun writes byte-identical outputs (ADR 0027).
@@ -2834,7 +2839,7 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
 - `three_dgeo_tiles/pipeline/runner.py:BuildContext.asset_file`: checks cached files against the lock.
 - `three_dgeo_tiles/style.py:load_style`, `validate_style`, `Style`: profile validation, hashes, section hashes, and per-feature seeds and generators.
 - `three_dgeo_tiles/style.py:pick_colour`, `pick_weighted`, `pick_variant`, `jitter_colour`, `tone_rgba`: deterministic style choices.
-- `three_dgeo_tiles/stylecal/__init__.py:collect`, `calibrate`, `fit_palette`, `nearest_delta_e`, `split_of`: calibration from the orthophoto.
+- `three_dgeo_tiles/stylecal/__init__.py:collect`, `calibrate`, `fit_palette`, `nearest_delta_e`, `split_of`, `block_keys`, `by_context`, `context_groups`: calibration from the orthophoto.
 - `three_dgeo_tiles/stylecal/sheet.py:contact_sheet`: the evidence contact sheet.
 - `three_dgeo_tiles/cli.py:style_calibrate`: the `style-calibrate` command.
 - `three_dgeo_tiles/logging.py:configure_logging`, `three_dgeo_tiles/secrets.py:redact`, `is_set`: structured logging with redaction, and secret presence checks.

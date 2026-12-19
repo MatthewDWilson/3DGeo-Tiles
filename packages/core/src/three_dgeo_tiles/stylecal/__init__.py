@@ -36,6 +36,7 @@ import numpy.typing as npt
 import rasterio
 from rasterio.features import geometry_mask
 from rasterio.windows import Window, from_bounds
+from shapely.geometry import box
 from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles.logging import get_logger
@@ -54,6 +55,11 @@ AREA_BINS: tuple[tuple[str, float, float], ...] = (
 )
 #: Excess-green above which a road pixel is taken as verge vegetation.
 VERGE_EXG = 20.0
+#: Largest ortho window read per feature (pixels): bigger features are sampled on a
+#: square of this size around a point inside them (ADR 0083).
+MAX_WINDOW_PX = 4_000_000
+#: Longest piece of a road centreline sampled (m), around its middle.
+ROAD_PIECE_M = 100.0
 #: Water classes that are often dry (stormwater basins): not sampled.
 DRY_WATER = frozenset({"basin", "swimming_pool"})
 #: Tree strata: the style's archetype height bands (m).
@@ -206,6 +212,9 @@ class Rasters:
         surface is at most that far above the ground (no canopy, no bridge deck)."""
         if geom.is_empty:
             return np.zeros((0, 3), np.uint8)
+        geom = self.bounded(geom)
+        if geom.is_empty:
+            return np.zeros((0, 3), np.uint8)
         win = _window(self.ortho, geom.bounds)
         if win is None:
             return np.zeros((0, 3), np.uint8)
@@ -217,23 +226,43 @@ class Rasters:
         out: npt.NDArray[np.uint8] = rgb[:, inside].T
         return out
 
+    def bounded(self, geom: BaseGeometry) -> BaseGeometry:
+        """``geom``, clipped to a square of at most ``MAX_WINDOW_PX`` ortho pixels around
+        a point inside it when its bounds are larger (rivers, large roofs, long roads):
+        a fixed-size sample of a big feature instead of a window of gigabytes."""
+        x0, y0, x1, y1 = geom.bounds
+        res = abs(self.ortho.transform.a)
+        if (x1 - x0) * (y1 - y0) / (res * res) <= MAX_WINDOW_PX:
+            return geom
+        p = geom.representative_point()
+        h = np.sqrt(MAX_WINDOW_PX) * res / 2
+        return geom.intersection(box(p.x - h, p.y - h, p.x + h, p.y + h))
+
     def _ndsm_on(self, win: Window, tf: Any, shape: tuple[int, int]) -> npt.NDArray[np.float64]:
-        """nDSM resampled (nearest) onto the ortho window's pixel centres."""
-        rows, cols = np.mgrid[0 : shape[0], 0 : shape[1]]
-        xs, ys = rasterio.transform.xy(tf, rows.ravel(), cols.ravel())
-        out = np.full(rows.size, np.inf)
-        r, c = rasterio.transform.rowcol(self.dsm.transform, xs, ys)
-        r, c = np.asarray(r), np.asarray(c)
-        ok = (r >= 0) & (r < self.dsm.height) & (c >= 0) & (c < self.dsm.width)
-        if ok.any():
-            r0, r1, c0, c1 = r[ok].min(), r[ok].max() + 1, c[ok].min(), c[ok].max() + 1
+        """nDSM resampled (nearest) onto the ortho window's pixel centres.
+
+        Both rasters are north-up, so the lookup is separable: one DSM row per ortho row
+        and one DSM column per ortho column (no per-pixel coordinate arrays, which ran
+        to gigabytes on long road windows)."""
+        d = self.dsm.transform
+        if tf.b or tf.d or d.b or d.d:
+            raise ValueError("rotated rasters are not supported")
+        ys = tf.f + (np.arange(shape[0]) + 0.5) * tf.e
+        xs = tf.c + (np.arange(shape[1]) + 0.5) * tf.a
+        r = np.floor((ys - d.f) / d.e).astype(np.int64)
+        c = np.floor((xs - d.c) / d.a).astype(np.int64)
+        okr = (r >= 0) & (r < self.dsm.height)
+        okc = (c >= 0) & (c < self.dsm.width)
+        out = np.full(shape, np.inf)
+        if okr.any() and okc.any():
+            r0, r1 = int(r[okr].min()), int(r[okr].max()) + 1
+            c0, c1 = int(c[okc].min()), int(c[okc].max()) + 1
             w = Window(c0, r0, c1 - c0, r1 - r0)
-            dsm = self.dsm.read(1, window=w).astype(np.float64)
-            dem = self.dem.read(1, window=w).astype(np.float64)
-            nd = dsm - dem
+            nd = self.dsm.read(1, window=w).astype(np.float32) - self.dem.read(1, window=w)
             nd[~np.isfinite(nd)] = np.inf
-            out[ok] = nd[r[ok] - r0, c[ok] - c0]
-        return out.reshape(shape)
+            ri, ci = np.flatnonzero(okr), np.flatnonzero(okc)
+            out[np.ix_(ri, ci)] = nd[np.ix_(r[ri] - r0, c[ci] - c0)]
+        return out
 
 
 def _window(src: Any, bounds: tuple[float, float, float, float]) -> Window | None:
@@ -393,7 +422,13 @@ def collect(
 
     def road_geom(row: Any) -> BaseGeometry:
         w = float(road_widths.get(row.stratum_, default_width))
-        return row.geometry.buffer(0.3 * w / 2, cap_style="flat")
+        g = row.geometry
+        if g.length > ROAD_PIECE_M:  # a bounded piece around the middle: small windows
+            p = g.interpolate(0.5, normalized=True) if g.geom_type == "LineString" else (
+                g.representative_point())  # fmt: skip
+            h = ROAD_PIECE_M / 2
+            g = g.intersection(box(p.x - h, p.y - h, p.x + h, p.y + h))
+        return g.buffer(0.3 * w / 2, cap_style="flat")
 
     # Centrelines can sit on a grass verge (footways especially): drop clearly green
     # pixels so the sample measures the paved surface.

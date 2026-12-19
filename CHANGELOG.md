@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.19.0] — 2026-12-19
+
+- Calibration v2 (ADR 0083, plan E1): `style-calibrate` splits calibration and held-out samples by spatial block (street block, else context cell, else 250 m grid), reports held-out ΔE per context with block-bootstrap 95% intervals, pools sparse contexts as `unknown`, and scores a context-fitted palette alongside. The colour sampler bounds its windows (4 M pixels per feature, 100 m per road), which takes Christchurch from about 20 GB to 2.8 GB.
+
 ## [0.18.0] — 2026-12-19
 
 - Seasonal tree palette (ADR 0081, plan D3): opt-in `tree.season` draws deciduous trees leaf-off by the imagery's capture date (calendar by hemisphere) or by a fixed mode; Canterbury 0.14.0 opts in. Sentinel-2 greenness tested and rejected (`scripts/spike_season_s2.py`).
