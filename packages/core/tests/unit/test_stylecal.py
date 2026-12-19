@@ -207,3 +207,122 @@ def test_shipped_luxembourg_profile() -> None:
     ]:
         assert lux.doc[section][key] == swiss.doc[section][key], (section, key)
     assert lux.doc["water"] == swiss.doc["water"]
+
+
+# ---------------------------------------------------------------- calibration v2 (ADR 0083)
+
+
+def test_block_keys_prefer_blocks_then_cells_then_grid() -> None:
+    import geopandas as gpd
+    from shapely.geometry import Point, box
+
+    from three_dgeo_tiles.stylecal import UNKNOWN, block_keys, grid_block
+
+    cells = gpd.GeoDataFrame(
+        {"unit_id": ["c1"], "label": ["open_low_rise"]}, geometry=[box(0, 0, 100, 100)], crs=CRS
+    )
+    blocks = gpd.GeoDataFrame(
+        {"unit_id": ["b7"], "label": ["compact_low_rise"]}, geometry=[box(0, 0, 40, 40)], crs=CRS
+    )
+    geoms = [Point(10, 10).buffer(2), Point(70, 70).buffer(2), Point(900, 900).buffer(2)]
+    keys, labels = block_keys(geoms, [cells, blocks])
+    assert keys == ["u1:b7", "u0:c1", grid_block(900, 900)]
+    assert labels == ["compact_low_rise", "open_low_rise", UNKNOWN]
+    assert block_keys(geoms)[1] == [UNKNOWN] * 3
+
+
+def _fake(ctx: str, block: str, split: str, rgb: tuple[float, float, float]) -> object:
+    from shapely.geometry import Point
+
+    from three_dgeo_tiles.stylecal import Sample
+
+    return Sample(f"f:{ctx}:{block}:{rgb}", "roof", "x", split, np.array(rgb), Point(0, 0), 50,
+                  block, ctx)  # fmt: skip
+
+
+def test_sparse_contexts_pool_as_unknown_and_scores_have_cis() -> None:
+    from three_dgeo_tiles.stylecal import UNKNOWN, Samples, by_context, context_groups
+
+    rng = np.random.default_rng(1)
+    items = []
+    for b in range(12):  # a well-sampled context: 12 blocks x 6 per split
+        for split in ("cal", "held"):
+            for _ in range(6):
+                c = (180 + rng.normal(0, 4), 60 + rng.normal(0, 4), 50 + rng.normal(0, 4))
+                items.append(_fake("compact", f"b{b}", split, c))
+    for b in range(2):  # a sparse one: 2 blocks
+        items += [_fake("industrial", f"i{b}", s, (90.0, 90.0, 95.0)) for s in ("cal", "held")]
+    groups = context_groups(items)
+    assert groups == {"compact": "compact", "industrial": UNKNOWN}
+    rep = by_context(Samples(items), "roof", ["#3060c0"], ["#b43c32"], 1)
+    assert set(rep) == {"compact", UNKNOWN}
+    assert rep[UNKNOWN]["pooled_labels"] == ["industrial"]
+    held = rep["compact"]["held_out"]
+    assert held["calibrated"]["n"] == 72 and held["calibrated"]["blocks"] == 12
+    lo, hi = held["calibrated"]["median_de_ci95"]
+    assert lo <= held["calibrated"]["median_de"] <= hi
+    assert held["calibrated"]["median_de"] < held["base"]["median_de"]
+    assert "context_fitted" in held  # 72 calibration samples: a context palette is fitted
+    assert rep == by_context(Samples(items), "roof", ["#3060c0"], ["#b43c32"], 1)  # seeded
+
+
+def test_ndsm_lookup_matches_per_pixel_rowcol(tmp_path: Path) -> None:
+    import rasterio
+    from rasterio.transform import from_origin, rowcol, xy
+    from rasterio.windows import Window
+
+    from three_dgeo_tiles.stylecal import Rasters
+
+    rng = np.random.default_rng(3)
+
+    def tif(name: str, arr: np.ndarray, tf: object) -> Path:
+        p = tmp_path / name
+        c, h, w = arr.shape
+        meta = {"driver": "GTiff", "width": w, "height": h, "count": c, "dtype": arr.dtype}
+        with rasterio.open(p, "w", crs=CRS, transform=tf, **meta) as d:
+            d.write(arr)
+        return p
+
+    o = tif(
+        "o.tif",
+        rng.integers(0, 255, (3, 90, 110), dtype=np.uint8),
+        from_origin(1000, 2000, 0.16, 0.16),
+    )
+    dtf = from_origin(1003.3, 1998.7, 1.0, 1.0)  # coarser, offset, partly outside the ortho
+    dsm = tif("s.tif", rng.normal(5, 3, (1, 12, 10)).astype(np.float32), dtf)
+    dem = tif("e.tif", np.zeros((1, 12, 10), np.float32), dtf)
+    r = Rasters.open(o, dsm, dem)
+    try:
+        win = Window(7, 5, 80, 70)
+        tf = r.ortho.window_transform(win)
+        got = r._ndsm_on(win, tf, (70, 80))
+        nd = r.dsm.read(1).astype(np.float64)
+        rows, cols = np.mgrid[0:70, 0:80]
+        xs, ys = xy(tf, rows.ravel(), cols.ravel())
+        rr, cc = (np.asarray(v) for v in rowcol(dtf, xs, ys))
+        ok = (rr >= 0) & (rr < 12) & (cc >= 0) & (cc < 10)
+        want = np.full(rows.size, np.inf)
+        want[ok] = nd[rr[ok], cc[ok]]
+        assert np.allclose(got.ravel(), want, atol=1e-5)
+        assert np.isinf(got).any() and np.isfinite(got).any()
+    finally:
+        r.close()
+
+
+def test_big_features_are_sampled_on_a_bounded_window(scene: dict[str, object]) -> None:
+    from shapely.geometry import box
+
+    from three_dgeo_tiles import stylecal
+
+    d = scene["dir"]
+    assert isinstance(d, Path)
+    r = stylecal.Rasters.open(d / "ortho.tif", d / "dsm.tif", d / "dem.tif")
+    try:
+        g = r.bounded(box(-1e5, -1e5, 1e5, 1e5))
+        res = abs(r.ortho.transform.a)
+        x0, y0, x1, y1 = g.bounds
+        assert (x1 - x0) * (y1 - y0) / res**2 <= stylecal.MAX_WINDOW_PX * 1.001
+        small = box(0, 0, 5, 5)
+        assert r.bounded(small) is small
+    finally:
+        r.close()

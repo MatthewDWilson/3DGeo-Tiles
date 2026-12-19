@@ -11,10 +11,14 @@ Measures what top-down open data can support and nothing else:
 Facades and tree archetypes are not observable from above; a calibrated profile keeps
 the base profile's values for them and says so in its ``evidence`` block.
 
-Every feature is put in a *calibration* or *held-out* half by a hash of its
-``feature_id``; palettes are fitted on the calibration half and scored (CIE76 ΔE to the
-nearest palette colour) on the held-out half, for both the base profile and the
-calibrated one. Everything is deterministic: no random initialisation, sorted inputs.
+Every feature is put in a *calibration* or *held-out* half by a hash of its spatial
+*block* (calibration v2, ADR 0083): the street block holding it, else its 100 m context
+cell, else a 250 m grid cell. Neighbouring features (often near-copies) therefore never
+fall on both sides. Palettes are fitted on the calibration half and scored (CIE76 ΔE to
+the nearest palette colour) on the held-out half, for both the base profile and the
+calibrated one, overall and per context label, with block-bootstrap confidence intervals.
+Contexts with too few samples or blocks are pooled as ``unknown``. Everything is
+deterministic: no random initialisation, sorted inputs, seeded bootstraps.
 """
 
 from __future__ import annotations
@@ -32,6 +36,7 @@ import numpy.typing as npt
 import rasterio
 from rasterio.features import geometry_mask
 from rasterio.windows import Window, from_bounds
+from shapely.geometry import box
 from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles.logging import get_logger
@@ -50,6 +55,11 @@ AREA_BINS: tuple[tuple[str, float, float], ...] = (
 )
 #: Excess-green above which a road pixel is taken as verge vegetation.
 VERGE_EXG = 20.0
+#: Largest ortho window read per feature (pixels): bigger features are sampled on a
+#: square of this size around a point inside them (ADR 0083).
+MAX_WINDOW_PX = 4_000_000
+#: Longest piece of a road centreline sampled (m), around its middle.
+ROAD_PIECE_M = 100.0
 #: Water classes that are often dry (stormwater basins): not sampled.
 DRY_WATER = frozenset({"basin", "swimming_pool"})
 #: Tree strata: the style's archetype height bands (m).
@@ -60,9 +70,54 @@ TREE_BANDS: tuple[tuple[str, float, float], ...] = (
 )
 
 
-def split_of(feature_id: str) -> str:
-    """``"cal"`` or ``"held"``: a stable 50/50 split on the feature ID."""
-    return "cal" if hashlib.sha256(feature_id.encode()).digest()[0] % 2 == 0 else "held"
+def split_of(key: str) -> str:
+    """``"cal"`` or ``"held"``: a stable 50/50 split on a key (a block ID in v2)."""
+    return "cal" if hashlib.sha256(key.encode()).digest()[0] % 2 == 0 else "held"
+
+
+#: Fallback block size (m) where no context block or cell covers a feature.
+GRID_BLOCK_M = 250.0
+#: Label for features outside every context unit, and for pooled sparse contexts.
+UNKNOWN = "unknown"
+#: A context is reported on its own only with at least this many held-out samples
+#: from at least this many held-out blocks; otherwise it is pooled into ``unknown``.
+MIN_CONTEXT_SAMPLES = 30
+MIN_CONTEXT_BLOCKS = 5
+#: Block-bootstrap resamples and seed for confidence intervals.
+BOOTSTRAP_N = 400
+BOOTSTRAP_SEED = 20261219
+
+
+def grid_block(x: float, y: float, size: float = GRID_BLOCK_M) -> str:
+    """The fallback block key of a point: its ``size`` m grid cell."""
+    return f"grid:{int(np.floor(x / size))}_{int(np.floor(y / size))}"
+
+
+def block_keys(
+    geoms: Sequence[BaseGeometry],
+    units: Sequence[gpd.GeoDataFrame | None] = (),
+) -> tuple[list[str], list[str]]:
+    """(block key, context label) per geometry, from its representative point.
+
+    ``units`` are context unit frames (``unit_id``, ``label``, geometry), coarsest first
+    (cells, then blocks): later ones win, as in ``context.lookup``. Points outside every
+    unit take a grid block and the ``unknown`` label."""
+    pts = [g.representative_point() for g in geoms]
+    keys = [grid_block(p.x, p.y) for p in pts]
+    labels = [UNKNOWN] * len(pts)
+    if not pts:
+        return keys, labels
+    frame = gpd.GeoDataFrame(geometry=np.asarray(pts, dtype=object))
+    for kind, u in enumerate(units):
+        if u is None or not len(u):
+            continue
+        f = frame.set_crs(u.crs, allow_override=True) if u.crs else frame
+        j = gpd.sjoin(f, u[["unit_id", "label", "geometry"]], how="inner", predicate="within")
+        j = j[~j.index.duplicated(keep="first")]
+        for i, uid, lab in zip(j.index, j["unit_id"], j["label"], strict=True):
+            keys[int(i)] = f"u{kind}:{uid}"
+            labels[int(i)] = str(lab) if lab is not None and str(lab) else UNKNOWN
+    return keys, labels
 
 
 # ---------------------------------------------------------------- colour science
@@ -157,6 +212,9 @@ class Rasters:
         surface is at most that far above the ground (no canopy, no bridge deck)."""
         if geom.is_empty:
             return np.zeros((0, 3), np.uint8)
+        geom = self.bounded(geom)
+        if geom.is_empty:
+            return np.zeros((0, 3), np.uint8)
         win = _window(self.ortho, geom.bounds)
         if win is None:
             return np.zeros((0, 3), np.uint8)
@@ -168,23 +226,43 @@ class Rasters:
         out: npt.NDArray[np.uint8] = rgb[:, inside].T
         return out
 
+    def bounded(self, geom: BaseGeometry) -> BaseGeometry:
+        """``geom``, clipped to a square of at most ``MAX_WINDOW_PX`` ortho pixels around
+        a point inside it when its bounds are larger (rivers, large roofs, long roads):
+        a fixed-size sample of a big feature instead of a window of gigabytes."""
+        x0, y0, x1, y1 = geom.bounds
+        res = abs(self.ortho.transform.a)
+        if (x1 - x0) * (y1 - y0) / (res * res) <= MAX_WINDOW_PX:
+            return geom
+        p = geom.representative_point()
+        h = np.sqrt(MAX_WINDOW_PX) * res / 2
+        return geom.intersection(box(p.x - h, p.y - h, p.x + h, p.y + h))
+
     def _ndsm_on(self, win: Window, tf: Any, shape: tuple[int, int]) -> npt.NDArray[np.float64]:
-        """nDSM resampled (nearest) onto the ortho window's pixel centres."""
-        rows, cols = np.mgrid[0 : shape[0], 0 : shape[1]]
-        xs, ys = rasterio.transform.xy(tf, rows.ravel(), cols.ravel())
-        out = np.full(rows.size, np.inf)
-        r, c = rasterio.transform.rowcol(self.dsm.transform, xs, ys)
-        r, c = np.asarray(r), np.asarray(c)
-        ok = (r >= 0) & (r < self.dsm.height) & (c >= 0) & (c < self.dsm.width)
-        if ok.any():
-            r0, r1, c0, c1 = r[ok].min(), r[ok].max() + 1, c[ok].min(), c[ok].max() + 1
+        """nDSM resampled (nearest) onto the ortho window's pixel centres.
+
+        Both rasters are north-up, so the lookup is separable: one DSM row per ortho row
+        and one DSM column per ortho column (no per-pixel coordinate arrays, which ran
+        to gigabytes on long road windows)."""
+        d = self.dsm.transform
+        if tf.b or tf.d or d.b or d.d:
+            raise ValueError("rotated rasters are not supported")
+        ys = tf.f + (np.arange(shape[0]) + 0.5) * tf.e
+        xs = tf.c + (np.arange(shape[1]) + 0.5) * tf.a
+        r = np.floor((ys - d.f) / d.e).astype(np.int64)
+        c = np.floor((xs - d.c) / d.a).astype(np.int64)
+        okr = (r >= 0) & (r < self.dsm.height)
+        okc = (c >= 0) & (c < self.dsm.width)
+        out = np.full(shape, np.inf)
+        if okr.any() and okc.any():
+            r0, r1 = int(r[okr].min()), int(r[okr].max()) + 1
+            c0, c1 = int(c[okc].min()), int(c[okc].max()) + 1
             w = Window(c0, r0, c1 - c0, r1 - r0)
-            dsm = self.dsm.read(1, window=w).astype(np.float64)
-            dem = self.dem.read(1, window=w).astype(np.float64)
-            nd = dsm - dem
+            nd = self.dsm.read(1, window=w).astype(np.float32) - self.dem.read(1, window=w)
             nd[~np.isfinite(nd)] = np.inf
-            out[ok] = nd[r[ok] - r0, c[ok] - c0]
-        return out.reshape(shape)
+            ri, ci = np.flatnonzero(okr), np.flatnonzero(okc)
+            out[np.ix_(ri, ci)] = nd[np.ix_(r[ri] - r0, c[ci] - c0)]
+        return out
 
 
 def _window(src: Any, bounds: tuple[float, float, float, float]) -> Window | None:
@@ -230,20 +308,38 @@ class Sample:
     rgb: Rgb
     geom: BaseGeometry
     pixels: int
+    block: str = ""
+    context: str = UNKNOWN
 
 
 @dataclass
 class Samples:
     items: list[Sample] = field(default_factory=list)
 
-    def select(self, layer: str, split: str | None = None, stratum: str | None = None) -> Rgb:
-        rows = [
-            s.rgb
+    def pick(
+        self,
+        layer: str,
+        split: str | None = None,
+        stratum: str | None = None,
+        context: str | None = None,
+    ) -> list[Sample]:
+        return [
+            s
             for s in self.items
             if s.layer == layer
             and (split is None or s.split == split)
             and (stratum is None or s.stratum == stratum)
+            and (context is None or s.context == context)
         ]
+
+    def select(
+        self,
+        layer: str,
+        split: str | None = None,
+        stratum: str | None = None,
+        context: str | None = None,
+    ) -> Rgb:
+        rows = [s.rgb for s in self.pick(layer, split, stratum, context)]
         return np.stack(rows) if rows else np.zeros((0, 3))
 
 
@@ -274,10 +370,13 @@ def collect(
     water: gpd.GeoDataFrame,
     per_stratum: int | None = 600,
     min_pixels: int = 40,
+    units: Sequence[gpd.GeoDataFrame | None] = (),
 ) -> Samples:
     """Measured colour per feature, for the features a stratified, hash-thinned sample
     keeps. ``roads`` are centrelines; they are buffered to 30% of the class width so the
-    sample stays on the carriageway."""
+    sample stays on the carriageway. ``units`` are the context stage's cells and blocks
+    (coarsest first) for the block split and context labels; without them every sample
+    takes a 250 m grid block and the ``unknown`` label."""
     out = Samples()
 
     def add(
@@ -288,7 +387,9 @@ def collect(
         green_only: bool = False,
         not_green: bool = False,
     ) -> None:
-        for row in _thin(frame, per_stratum).itertuples():
+        kept = _thin(frame, per_stratum)
+        keys, labels = block_keys(list(kept.geometry), units)
+        for row, key, label in zip(kept.itertuples(), keys, labels, strict=True):
             g = geom_of(row)
             px = rasters.pixels(g, max_ndsm=max_ndsm)
             if green_only:
@@ -302,10 +403,12 @@ def collect(
                         row.feature_id,
                         layer,
                         row.stratum_,
-                        split_of(row.feature_id),
+                        split_of(key),
                         rgb,
                         g,
                         len(px),
+                        key,
+                        label,
                     )
                 )
 
@@ -319,7 +422,13 @@ def collect(
 
     def road_geom(row: Any) -> BaseGeometry:
         w = float(road_widths.get(row.stratum_, default_width))
-        return row.geometry.buffer(0.3 * w / 2, cap_style="flat")
+        g = row.geometry
+        if g.length > ROAD_PIECE_M:  # a bounded piece around the middle: small windows
+            p = g.interpolate(0.5, normalized=True) if g.geom_type == "LineString" else (
+                g.representative_point())  # fmt: skip
+            h = ROAD_PIECE_M / 2
+            g = g.intersection(box(p.x - h, p.y - h, p.x + h, p.y + h))
+        return g.buffer(0.3 * w / 2, cap_style="flat")
 
     # Centrelines can sit on a grass verge (footways especially): drop clearly green
     # pixels so the sample measures the paved surface.
@@ -358,6 +467,93 @@ def _score(held: Rgb, palette: Sequence[str]) -> dict[str, float] | None:
     }
 
 
+def _bootstrap_ci(
+    d: npt.NDArray[np.float64], blocks: Sequence[str], seed: int
+) -> tuple[float, float] | None:
+    """95% interval of the median ΔE by resampling whole blocks (cluster bootstrap)."""
+    keys = sorted(set(blocks))
+    if len(keys) < 2:
+        return None
+    idx = {k: np.flatnonzero(np.asarray(blocks) == k) for k in keys}
+    rng = np.random.default_rng(seed)
+    meds = np.empty(BOOTSTRAP_N)
+    for i in range(BOOTSTRAP_N):
+        pick = rng.integers(0, len(keys), len(keys))
+        meds[i] = np.median(d[np.concatenate([idx[keys[j]] for j in pick])])
+    lo, hi = np.quantile(meds, [0.025, 0.975])
+    return round(float(lo), 1), round(float(hi), 1)
+
+
+def _score_ci(held: Sequence[Sample], palette: Sequence[str], seed: int) -> dict[str, Any] | None:
+    """Held-out ΔE with sample and block counts and a block-bootstrap 95% CI."""
+    if not held:
+        return None
+    d = nearest_delta_e(np.stack([s.rgb for s in held]), palette)
+    blocks = [s.block for s in held]
+    ci = _bootstrap_ci(d, blocks, seed)
+    return {
+        "n": len(d),
+        "blocks": len(set(blocks)),
+        "median_de": round(float(np.median(d)), 1),
+        "median_de_ci95": list(ci) if ci else None,
+        "p90_de": round(float(np.quantile(d, 0.9)), 1),
+    }
+
+
+def context_groups(samples: Sequence[Sample]) -> dict[str, str]:
+    """Reported context per raw label: the label itself when its held-out samples are
+    numerous and spread enough, else ``unknown`` (sparse strata are pooled, not scored
+    on a handful of blocks)."""
+    held: dict[str, list[Sample]] = {}
+    for s in samples:
+        if s.split == "held":
+            held.setdefault(s.context, []).append(s)
+    out: dict[str, str] = {}
+    for label in sorted({s.context for s in samples}):
+        h = held.get(label, [])
+        ok = len(h) >= MIN_CONTEXT_SAMPLES and len({s.block for s in h}) >= MIN_CONTEXT_BLOCKS
+        out[label] = label if ok and label != UNKNOWN else UNKNOWN
+    return out
+
+
+def _seed(*parts: str) -> int:
+    return BOOTSTRAP_SEED ^ int.from_bytes(hashlib.sha256("|".join(parts).encode()).digest()[:4])
+
+
+def by_context(
+    samples: Samples,
+    layer: str,
+    base_palette: Sequence[str],
+    palette: Sequence[str],
+    k: int,
+    stratum: str | None = None,
+) -> dict[str, Any]:
+    """Per-context held-out scores of the base palette, the region-wide calibrated one and
+    (where the context has enough calibration samples) a palette fitted to the context
+    alone, so the gain from conditioning on context is measured, not assumed."""
+    items = samples.pick(layer, stratum=stratum)
+    groups = context_groups(items)
+    out: dict[str, Any] = {}
+    for ctx in sorted(set(groups.values())):
+        members = [s for s in items if groups[s.context] == ctx]
+        cal = [s for s in members if s.split == "cal"]
+        held = [s for s in members if s.split == "held"]
+        entry: dict[str, Any] = {
+            "calibration": {"n": len(cal), "blocks": len({s.block for s in cal})},
+            "pooled_labels": sorted({s.context for s in members} - {ctx}),
+            "held_out": {
+                "base": _score_ci(held, base_palette, _seed(layer, ctx, "base")),
+                "calibrated": _score_ci(held, palette, _seed(layer, ctx, "cal")),
+            },
+        }
+        if ctx != UNKNOWN and len(cal) >= max(k * 5, MIN_CONTEXT_SAMPLES):
+            own = [p["colour"] for p in fit_palette(np.stack([s.rgb for s in cal]), k)]
+            entry["context_palette"] = own
+            entry["held_out"]["context_fitted"] = _score_ci(held, own, _seed(layer, ctx, "own"))
+        out[ctx] = entry
+    return out
+
+
 def lock_sources(lock: Mapping[str, Any], roles: Iterable[str]) -> list[dict[str, str]]:
     """The evidence sources of a source lock: ID, role, licence and attribution."""
     want = set(roles)
@@ -389,17 +585,34 @@ def calibrate(
     doc.update(
         id=profile_id, version=version, scope=list(scope), provisional=True, description=description
     )
-    report: dict[str, Any] = {"layers": {}}
+    groups = context_groups(samples.items)
+    report: dict[str, Any] = {
+        "split": {
+            "method": "spatial block (street block, else 100 m context cell, else 250 m grid)",
+            "blocks": {
+                sp: len({s.block for s in samples.items if s.split == sp}) for sp in ("cal", "held")
+            },
+            "min_context_samples": MIN_CONTEXT_SAMPLES,
+            "min_context_blocks": MIN_CONTEXT_BLOCKS,
+            "pooled_as_unknown": sorted(
+                k for k, v in groups.items() if v == UNKNOWN and k != UNKNOWN
+            ),
+        },
+        "layers": {},
+    }
 
     def palette_layer(layer: str, k: int, base_pal: list[dict[str, Any]]) -> list[dict[str, Any]]:
-        cal, held = samples.select(layer, "cal"), samples.select(layer, "held")
+        cal = samples.select(layer, "cal")
         pal = fit_palette(cal, k) if len(cal) >= k else base_pal
+        base_c, cal_c = [p["colour"] for p in base_pal], [p["colour"] for p in pal]
+        held_s = samples.pick(layer, "held")
         report["layers"][layer] = {
             "calibration_features": len(cal),
             "held_out": {
-                "base": _score(held, [p["colour"] for p in base_pal]),
-                "calibrated": _score(held, [p["colour"] for p in pal]),
+                "base": _score_ci(held_s, base_c, _seed(layer, "all", "base")),
+                "calibrated": _score_ci(held_s, cal_c, _seed(layer, "all", "cal")),
             },
+            "by_context": by_context(samples, layer, base_c, cal_c, k),
         }
         return pal
 
@@ -412,7 +625,6 @@ def calibrate(
     surface = doc["road"]["surface_by_class"]
     for cls in sorted(surface):
         cal = samples.select("road", "cal", cls)
-        held = samples.select("road", "held", cls)
         base_c = base["road"]["surface_by_class"][cls]["colour"]
         entry: dict[str, Any] = {"calibration_features": len(cal)}
         if len(cal) >= min_class_features:
@@ -420,10 +632,14 @@ def calibrate(
             entry["measured"] = True
         else:
             entry["measured"] = False
+        held_s = samples.pick("road", "held", cls)
         entry["held_out"] = {
-            "base": _score(held, [base_c]),
-            "calibrated": _score(held, [surface[cls]["colour"]]),
+            "base": _score_ci(held_s, [base_c], _seed("road", cls, "base")),
+            "calibrated": _score_ci(held_s, [surface[cls]["colour"]], _seed("road", cls, "cal")),
         }
+        entry["by_context"] = by_context(
+            samples, "road", [base_c], [surface[cls]["colour"]], 1, stratum=cls
+        )
         roads[cls] = entry
     report["layers"]["road"] = roads
 
@@ -450,8 +666,10 @@ def calibrate(
             "crowns keep only excess-green > 0 pixels, roads drop excess-green > 20 "
             "verge pixels, water skips dry basins and pools), "
             "stratified sample thinned by feature-ID hash, 50/50 calibration/held-out "
-            "split by feature-ID hash; palettes by deterministic k-means in CIELAB "
-            "(three_dgeo_tiles.stylecal, ADR 0027)."
+            "split by spatial block (street block, else context cell, else 250 m grid); "
+            "held-out ΔE per context with block-bootstrap 95% intervals, sparse contexts "
+            "pooled as unknown; palettes by deterministic k-means in CIELAB "
+            "(three_dgeo_tiles.stylecal, ADR 0027, ADR 0083)."
         ),
         "sources": [dict(s) for s in sources],
         "sample_counts": {k: dict(sorted(v.items())) for k, v in sorted(strata.items())},
