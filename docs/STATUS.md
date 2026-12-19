@@ -80,6 +80,8 @@
     - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
 - **Desert context label (ADR 0069; 0.7.1):** `scrub_bare` covers open desert scrub, bare ground and mapped scrub. Tucson: 96 cells (12%), 80 of them were `agricultural`. Northland mangroves stay `water`.
 - **Sonoran facades (ADR 0070; 0.8.0):** stucco, adobe and brick walls, set by hand (OSM tags too few facades to measure); fewer windows; more roof tile. Both US builds QA pass, validator 0/0.
+- **No silent NZ default (ADR 0079; 0.16.0):** the owner's "quick win" (hub #6, 2026-12-19), from the open3d-geo generalisation review. Required `region:`, `fetch-geoid --region`, `--aoi`/`--profile`; new `--aoi-id`; guide `docs/ADD-A-LOCATION.md`. No tile output changes.
+  - **Next:** the Franz Josef 10 × 10 km test (national planning numbers), then D3.
 - **Wall fitting (ADR 0078; 0.15.0):** C3. Whole bays per wall face, whole storeys to the eaves, plain party walls; near-LOD textured tiles only.
   - **Kaiapoi** `586ab0eaa4219850`: 392 of 4,642 buildings have a party wall. **Christchurch** `8531ae6d3598a744`: 4,531 of 22,209 (20.4%). Both QA pass, validator 0/0.
   - **Next (owner, hub #6, 2026-12-19):** the "no silent NZ default" quick win, then a 10 × 10 km Franz Josef test for national planning; then D3.

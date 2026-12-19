@@ -9,7 +9,7 @@ The pipeline builds **OGC 3D Tiles 1.1** products (glTF 2.0 binary content with 
 - **Code is authoritative.** Each section describes the code as it ships. Architecture decision records (ADRs) in [`decisions/`](decisions/) give the reasons. The technical specification is in [`IMPLEMENTATION-PLAN.md`](IMPLEMENTATION-PLAN.md) §5–§6.
 - **Parameter values** come from [`config/pipeline.yml`](../config/pipeline.yml), the style profiles in [`styles/`](../styles/), the region profiles in [`config/regions/`](../config/regions/) and constants in the code. A source profile may override parts of `pipeline.yml` through its `pipeline:` block. All values here are the shipped defaults.
 - **Code references** use the form `three_dgeo_tiles/<module>.py:<function>`, relative to `packages/core/src/`.
-- **Paths:** runtime data lives under `$THREEDGEO_DATA_DIR` (default `~/3dgeo-data`): `sources/` is the download cache, `work/<aoi_id>/<stage>/<fp16>/` holds each stage's results (`<fp16>` is the first 16 hex digits of the stage fingerprint), and `proj/` holds the geoid grids. In the sections below, `work/<stage>/<fp16>/` is short for `$THREEDGEO_DATA_DIR/work/<aoi_id>/<stage>/<fp16>/`. Products are written to `build/<aoi_id>/<fp16>/`.
+- **Paths:** runtime data lives under `$THREEDGEO_DATA_DIR` (default `~/3dgeo-data`): `sources/` is the download cache, `work/<aoi_id>/<stage>/<fp16>/` holds each stage's results (`<fp16>` is the first 16 hex digits of the stage fingerprint), and `proj/` holds the geoid grids. In the sections below, `work/<stage>/<fp16>/` is short for `$THREEDGEO_DATA_DIR/work/<aoi_id>/<stage>/<fp16>/`. Products are written to `build/<aoi_id>/<fp16>/`. `<aoi_id>` is `--aoi-id` on `acquire` and `build` when given, otherwise the source profile's `aoi_id` (ADR 0079).
 
 ## Pipeline overview
 
@@ -82,7 +82,7 @@ A build starts from three inputs: an AOI polygon, a **source profile** that list
 #### Descriptors, profiles and overrides
 
 - `config/sources/defaults.yml` holds one descriptor per source id. Each descriptor has an `adapter`, a `role`, a title, a licence, an attribution text, an optional horizontal and vertical CRS, `required` (default true), an optional `credential` and adapter-specific `params`. Descriptors are validated by pydantic models (`extra="forbid"`). `config/sources/schema.json` is the JSON Schema generated from these models.
-- A profile (`config/sources/profiles/<name>.yml`) gives `id`, `aoi_id`, `halo_m`, `region` (default `nz`), the list of `sources`, per-source `overrides` and an optional `pipeline:` block.
+- A profile (`config/sources/profiles/<name>.yml`) gives `id`, `aoi_id`, `halo_m`, `region` (required; ADR 0079), the list of `sources`, per-source `overrides` and an optional `pipeline:` block.
 - The descriptor that applies is merged in three layers: `defaults.yml` ← profile `overrides` ← `config/sources/user.yml`. `user.yml` is git-ignored and optional. It is meant for machine-local changes, for example replacing a network source with a `local_file` for offline work. The merge is a recursive dictionary merge. If `user.yml` changes a source's adapter, the source's `params` are cleared before the user's are applied. An override for a source that is not in the profile is an error.
 - A profile's `pipeline:` block is merged onto `config/pipeline.yml` when `build` is given `--profile`. The merged config is part of each stage fingerprint, so the profile changes the product id rather than changing the product silently ([ADR 0042](decisions/0042-luxembourg-official-buildings.md)). Only the two Luxembourg profiles use it: they set `buildings.unobserved.dsm_conflict_m: 2.0`.
 
@@ -201,7 +201,7 @@ Notes on specific adapters:
 |---|---|
 | `$THREEDGEO_DATA_DIR` | data root; default `~/3dgeo-data` |
 | `$THREEDGEO_DATA_DIR/sources/<provider>/<source_id>/<version>/` | raw cache, shared by all AOIs. `<provider>` is the part of the source id before the first dot, and `/` in the version is replaced with `_`. `<version>` is the OpenTopography collection (`index/` and `tiles/` below it), the STAC collection id, the udata dataset slug, the tileset version, the Overture release, or `layer-<n>` for the LDS |
-| `$THREEDGEO_DATA_DIR/proj/` | geoid grids (`THREEDGEO_PROJ_DIR` overrides it); fetched by `3dgeo-tiles fetch-geoid [--region]` |
+| `$THREEDGEO_DATA_DIR/proj/` | geoid grids (`THREEDGEO_PROJ_DIR` overrides it); fetched by `3dgeo-tiles fetch-geoid --region <id>` (required) |
 | `$THREEDGEO_DATA_DIR/work/<aoi_id>/resolve/` | `source_lock.json`, `coverage.md` (default output of `sources resolve` and `acquire`) |
 | `$THREEDGEO_DATA_DIR/work/<aoi_id>/<stage>/<fp16>/` | stage outputs (section 2 onwards) |
 
@@ -2622,12 +2622,12 @@ Each profile also gives:
 
 **How the region is chosen:**
 
-1. The source profile's `region` key (default `nz`) is copied into the source lock by `resolve`.
+1. The source profile's `region` key is required (ADR 0079): a profile without one is refused, and nothing defaults to NZ. `resolve` copies it into the source lock. Locks written before 0.16.0 leave it out for NZ; `build_context` reads those as `nz` and logs a warning.
 2. `build_context` activates the lock's region with `crs.set_region` before the AOI is projected.
 3. The region also selects the tile grid file, and the `country` used for the advisory scope check of the style profile.
 4. Stage workers are spawned processes, so `set_region` exports `$THREEDGEO_REGION` for them to inherit.
 
-`crs.NZ_REGION` is a built-in copy of `nz.yml`, used outside a checkout; a test keeps the two equal. Names such as `nztm_to_enu` and `Aoi.nztm` predate regions and mean "the processing CRS".
+`crs.region()` raises `RegionNotSetError` when no region is active. `crs.NZ_REGION` is a built-in copy of `nz.yml`, used outside a checkout when `nz` is asked for by name; a test keeps the two equal. Names such as `nztm_to_enu` and `Aoi.nztm` predate regions and mean "the processing CRS".
 
 #### Vertical transform and the geoid guard
 

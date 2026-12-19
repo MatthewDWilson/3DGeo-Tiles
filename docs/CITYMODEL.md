@@ -6,8 +6,9 @@ A product can also carry its buildings, water and terrain as a semantic 3D city 
 
 ```bash
 pixi run install-citymodel-tools        # once: val3dity, cjval, citygml-tools (pinned; ADR 0054)
-pixi run 3dgeo-tiles build --aoi aoi.geojson --citymodel            # CityJSON
-pixi run 3dgeo-tiles build --aoi aoi.geojson --citymodel-xml        # CityJSON and CityGML 3.0
+P=config/sources/profiles/nz-poc.yml                # any source profile
+pixi run 3dgeo-tiles build --aoi aoi.geojson --profile $P --citymodel        # CityJSON
+pixi run 3dgeo-tiles build --aoi aoi.geojson --profile $P --citymodel-xml    # CityJSON and CityGML 3.0
 ```
 
 `pixi run doctor` reports whether the tools are installed. The settings are in the `citymodel:` block of `config/pipeline.yml`:

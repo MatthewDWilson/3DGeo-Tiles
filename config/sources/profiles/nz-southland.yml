@@ -5,6 +5,7 @@
 id: nz-southland
 description: Southland user AOIs (Southland LiDAR 2020-2024, rural imagery 0.25 m); anonymous sources, optional LINZ parcels
 aoi_id: southland
+region: nz
 halo_m: 50
 sources:
   - opentopography.nz21_south

@@ -84,8 +84,8 @@ class SourceLock(BaseModel):
     profile: str
     generator: str
     entries: list[LockEntry]
-    #: Region profile (``config/regions``, ADR 0039); unset means ``nz``, and is left
-    #: out of the file so NZ locks and products are unchanged.
+    #: Region profile (``config/regions``, ADR 0039). Written for every region since
+    #: 0.16.0 (ADR 0079); older NZ locks leave it out and are read as ``nz``.
     region: str | None = None
 
     def entry(self, source_id: str) -> LockEntry:

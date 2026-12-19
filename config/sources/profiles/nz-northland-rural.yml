@@ -5,6 +5,7 @@
 id: nz-northland-rural
 description: Northland rural (Hokianga) 35 km² rural AOI; anonymous sources, optional LINZ parcels
 aoi_id: northland-rural
+region: nz
 halo_m: 50
 sources:
   - opentopography.nz18_north

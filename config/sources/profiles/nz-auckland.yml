@@ -3,6 +3,7 @@
 id: nz-auckland
 description: Auckland central 48 km² AOI; anonymous sources only (no keys needed)
 aoi_id: auckland-central
+region: nz
 halo_m: 50
 sources:
   - opentopography.nz24_auckland

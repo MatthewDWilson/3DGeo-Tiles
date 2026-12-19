@@ -56,16 +56,25 @@ def main(
 
 
 AoiOpt = Annotated[Path, typer.Option("--aoi", help="AOI GeoJSON (CRS84 polygon).")]
-ProfileOpt = Annotated[Path, typer.Option("--profile", help="Source profile YAML.")]
+ProfileOpt = Annotated[
+    Path,
+    typer.Option("--profile", help="Source profile YAML (config/sources/profiles/*.yml)."),
+]
+AoiIdOpt = Annotated[
+    str | None,
+    typer.Option(
+        "--aoi-id",
+        help="Name for this AOI's work and build folders (default: the profile's aoi_id). "
+        "Give one per AOI when several AOIs share a profile.",
+    ),
+]
 OutOpt = Annotated[
     Path | None,
     typer.Option("--out", help="Output dir (default $THREEDGEO_DATA_DIR/work/<aoi_id>/resolve)."),
 ]
-DEFAULT_AOI = Path("aoi.geojson")
-DEFAULT_PROFILE = Path("config/sources/profiles/nz-poc.yml")
 
 
-def _context(aoi_path: Path, profile_path: Path) -> tuple[Any, Any, Any]:
+def _context(aoi_path: Path, profile_path: Path, aoi_id: str | None = None) -> tuple[Any, Any, Any]:
     from three_dgeo_tiles import crs
     from three_dgeo_tiles.aoi import load_aoi
     from three_dgeo_tiles.config import data_dir
@@ -73,11 +82,38 @@ def _context(aoi_path: Path, profile_path: Path) -> tuple[Any, Any, Any]:
     from three_dgeo_tiles.sources.config import resolve_profile
     from three_dgeo_tiles.sources.http import HttpClient
 
+    _read_profile(profile_path)  # a clear usage error before resolving
     profile, descs = resolve_profile(profile_path)
+    if aoi_id is not None:
+        profile = profile.model_copy(update={"aoi_id": _slug(aoi_id)})
     crs.set_region(profile.region)  # before the AOI is projected (ADR 0039)
     aoi = load_aoi(aoi_path, profile.aoi_id)
     ctx = Context(aoi, profile.halo_m, data_dir() / "sources", HttpClient())
     return profile, descs, ctx
+
+
+def _read_profile(path: Path) -> Any:
+    """The profile model, or a usage error naming what is wrong (e.g. no region)."""
+    from pydantic import ValidationError
+
+    from three_dgeo_tiles.sources.config import Profile, _read_yaml
+
+    try:
+        return Profile.model_validate(_read_yaml(path))
+    except ValidationError as exc:
+        msg = "; ".join(str(e["msg"]).removeprefix("Value error, ") for e in exc.errors())
+        raise typer.BadParameter(f"{path}: {msg}", param_hint="--profile") from exc
+
+
+def _slug(aoi_id: str) -> str:
+    """``--aoi-id`` names folders, so it must be a lower-case slug (as the API's)."""
+    import re
+
+    if not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,63}", aoi_id):
+        raise typer.BadParameter(
+            "lower-case letters, digits, '-' and '_' (at most 64)", param_hint="--aoi-id"
+        )
+    return aoi_id
 
 
 def _out_dir(out: Path | None, aoi_id: str) -> Path:
@@ -87,11 +123,11 @@ def _out_dir(out: Path | None, aoi_id: str) -> Path:
 
 
 @sources_app.command("check")
-def sources_check(aoi: AoiOpt = DEFAULT_AOI, profile: ProfileOpt = DEFAULT_PROFILE) -> None:
+def sources_check(aoi: AoiOpt, profile: ProfileOpt, aoi_id: AoiIdOpt = None) -> None:
     """Resolve every source and print its coverage of the AOI (writes nothing)."""
     from three_dgeo_tiles.sources.registry import coverage_markdown, resolve_sources
 
-    prof, descs, ctx = _context(aoi, profile)
+    prof, descs, ctx = _context(aoi, profile, aoi_id)
     with ctx.http:
         result = resolve_sources(prof, descs, ctx)
     _echo(coverage_markdown(result))
@@ -99,12 +135,12 @@ def sources_check(aoi: AoiOpt = DEFAULT_AOI, profile: ProfileOpt = DEFAULT_PROFI
 
 @sources_app.command("resolve")
 def sources_resolve(
-    aoi: AoiOpt = DEFAULT_AOI, profile: ProfileOpt = DEFAULT_PROFILE, out: OutOpt = None
+    aoi: AoiOpt, profile: ProfileOpt, aoi_id: AoiIdOpt = None, out: OutOpt = None
 ) -> None:
     """Resolve sources to concrete versions; write source_lock.json and coverage.md."""
     from three_dgeo_tiles.sources.registry import resolve_sources, write_outputs
 
-    prof, descs, ctx = _context(aoi, profile)
+    prof, descs, ctx = _context(aoi, profile, aoi_id)
     with ctx.http:
         result = resolve_sources(prof, descs, ctx)
     lock_path, cov = write_outputs(result, _out_dir(out, prof.aoi_id))
@@ -115,8 +151,8 @@ def sources_resolve(
 def sources_add(
     source_ids: Annotated[list[str], typer.Argument(help="Source IDs to add (from the profile).")],
     lock: Annotated[Path, typer.Option("--lock", help="The source lock to extend in place.")],
-    aoi: AoiOpt = DEFAULT_AOI,
-    profile: ProfileOpt = DEFAULT_PROFILE,
+    aoi: AoiOpt,
+    profile: ProfileOpt,
 ) -> None:
     """Resolve and acquire new sources into an existing lock, leaving its other entries
     as they are (ADR 0033). Overture sources take the lock's Overture release."""
@@ -135,8 +171,9 @@ def sources_add(
 
 @app.command()
 def acquire(
-    aoi: AoiOpt = DEFAULT_AOI,
-    profile: ProfileOpt = DEFAULT_PROFILE,
+    aoi: AoiOpt,
+    profile: ProfileOpt,
+    aoi_id: AoiIdOpt = None,
     lock: Annotated[
         Path | None, typer.Option("--lock", help="Use this lock only; never re-resolve.")
     ] = None,
@@ -166,7 +203,7 @@ def acquire(
         write_outputs,
     )
 
-    prof, descs, ctx = _context(aoi, profile)
+    prof, descs, ctx = _context(aoi, profile, aoi_id)
     by_id = {d.id: d for d in descs}
     if only:
         unknown = sorted(set(only) - set(by_id))
@@ -196,11 +233,15 @@ def acquire(
 
 @app.command()
 def build(
-    aoi: AoiOpt = DEFAULT_AOI,
+    aoi: Annotated[
+        Path | None,
+        typer.Option("--aoi", help="AOI GeoJSON (CRS84 polygon). Required unless --request."),
+    ] = None,
     profile: Annotated[
         Path | None,
         typer.Option("--profile", help="Source profile; must match the one the lock records."),
     ] = None,
+    aoi_id: AoiIdOpt = None,
     lock: Annotated[
         Path | None,
         typer.Option(
@@ -276,6 +317,8 @@ def build(
     if request is not None:
         _build_request(request, job_dir, workers)
         return
+    if aoi is None:
+        raise typer.BadParameter("give the AOI GeoJSON", param_hint="--aoi")
 
     from three_dgeo_tiles.pipeline.build import build_context, default_pipeline
     from three_dgeo_tiles.publish import PublishError, publish
@@ -283,18 +326,20 @@ def build(
     t0 = time.monotonic()
     prof = None
     if profile is not None:
-        from three_dgeo_tiles.sources.config import Profile, _read_yaml
-
-        prof = Profile.model_validate(_read_yaml(profile))
+        prof = _read_profile(profile)
     ctx = build_context(
         aoi,
         lock,
         config,
         workers=workers,
         style_path=style,
-        aoi_id=prof.aoi_id if prof is not None else None,
+        aoi_id=_slug(aoi_id) if aoi_id else (prof.aoi_id if prof is not None else None),
         overrides=prof.pipeline if prof is not None else None,
     )
+    if aoi_id and ctx.lock.aoi_id != aoi_id:
+        raise typer.BadParameter(
+            f"--aoi-id {aoi_id!r} does not match the lock's AOI {ctx.lock.aoi_id!r}"
+        )
     if prof is not None and prof.id != ctx.lock.profile:
         raise typer.BadParameter(
             f"--profile {prof.id!r} does not match the lock's profile {ctx.lock.profile!r}"
@@ -325,10 +370,11 @@ def build(
 
 @app.command("analyze-context")
 def analyze_context(
-    aoi: AoiOpt = DEFAULT_AOI,
+    aoi: AoiOpt,
     profile: Annotated[
-        Path | None, typer.Option(help="Source profile (default: the POC lock).")
+        Path | None, typer.Option(help="Source profile (its aoi_id selects the lock).")
     ] = None,
+    aoi_id: AoiIdOpt = None,
     lock: Annotated[Path | None, typer.Option(help="Source lock (default: the AOI's).")] = None,
     output: Annotated[
         Path | None,
@@ -348,15 +394,13 @@ def analyze_context(
 
     prof = None
     if profile is not None:
-        from three_dgeo_tiles.sources.config import Profile, _read_yaml
-
-        prof = Profile.model_validate(_read_yaml(profile))
+        prof = _read_profile(profile)
     ctx = build_context(
         aoi,
         lock,
         None,
         workers=workers,
-        aoi_id=prof.aoi_id if prof is not None else None,
+        aoi_id=_slug(aoi_id) if aoi_id else (prof.aoi_id if prof is not None else None),
         overrides=prof.pipeline if prof is not None else None,
     )
     res = context_pipeline().run(ctx)["context"]
@@ -394,8 +438,12 @@ def _build_request(request: Path, job_dir: Path | None, workers: int | None) -> 
 
 @app.command("style-calibrate")
 def style_calibrate(
-    aoi: AoiOpt = DEFAULT_AOI,
-    lock: Annotated[Path | None, typer.Option("--lock", help="Source lock.")] = None,
+    aoi: AoiOpt,
+    lock: Annotated[
+        Path | None,
+        typer.Option("--lock", help="Source lock (default: the --aoi-id's)."),
+    ] = None,
+    aoi_id: AoiIdOpt = None,
     config: Annotated[Path | None, typer.Option("--config", help="Pipeline config.")] = None,
     base: Annotated[
         Path | None, typer.Option("--base", help="Base profile (default styles/default.json).")
@@ -433,7 +481,9 @@ def style_calibrate(
     from three_dgeo_tiles.stylecal import Rasters, calibrate, collect, lock_sources
     from three_dgeo_tiles.stylecal.sheet import contact_sheet
 
-    ctx = build_context(aoi, lock, config, style_path=base)
+    ctx = build_context(
+        aoi, lock, config, style_path=base, aoi_id=_slug(aoi_id) if aoi_id else None
+    )
     base_style = load_style(base)
     res = default_pipeline().run(ctx, until="vegetation")
     prep, feat, veg = res["prepare"].dir, res["features"].dir, res["vegetation"].dir
@@ -564,12 +614,15 @@ def skeleton(
         Path, typer.Option(help="Output root (never the real product root, build/).")
     ] = Path("build/skeleton"),
 ) -> None:
-    """Build the M2 synthetic walking-skeleton product (20 boxes in the AOI).
+    """Build the M2 synthetic walking-skeleton product (20 boxes in the AOI; NZ only).
 
     It refuses an output root whose AOI dir already holds a real product, so it can
     never repoint that product's ``latest.json``.
     """
+    from three_dgeo_tiles import crs
     from three_dgeo_tiles.synthetic import SkeletonError, build_skeleton
+
+    crs.set_region("nz")  # the skeleton is built in NZTM2000 (plan M2)
 
     try:
         _echo(_home(build_skeleton(aoi, output)))
@@ -585,7 +638,7 @@ def qa(
     ],
     aoi: Annotated[
         Path | None, typer.Option(help="AOI GeoJSON for the terrain area check.")
-    ] = DEFAULT_AOI,
+    ] = None,
     validate: Annotated[bool, typer.Option(help="Re-run the 3D Tiles validator.")] = False,
 ) -> None:
     """(Re)write qa/qa-report.json and qa/qa-report.md for a published product."""
@@ -599,6 +652,11 @@ def qa(
     manifest = json.loads((product_dir / "manifest.json").read_text(encoding="utf-8"))
     aoi_nztm = None
     if aoi is not None and aoi.is_file():
+        from three_dgeo_tiles import crs
+
+        lock_file = product_dir / "source_lock.json"
+        region = json.loads(lock_file.read_text()).get("region") if lock_file.is_file() else None
+        crs.set_region(region or crs.LEGACY_LOCK_REGION)  # the product's own region
         a = load_aoi(aoi, manifest["aoi_id"])
         if a.sha256 == manifest["aoi_sha256"]:
             aoi_nztm = a.nztm
@@ -647,8 +705,11 @@ def validate(
 @app.command("fetch-geoid")
 def fetch_geoid_cmd(
     region: Annotated[
-        str, typer.Option("--region", help="Region whose grid to fetch (config/regions).")
-    ] = "nz",
+        str,
+        typer.Option(
+            "--region", help="Region whose grid to fetch (config/regions: nz, ch, lu, ...)."
+        ),
+    ],
 ) -> None:
     """Download a region's geoid grid into the data dir (network; run once per region)."""
     path = doctor.fetch_geoid(region_id=region)

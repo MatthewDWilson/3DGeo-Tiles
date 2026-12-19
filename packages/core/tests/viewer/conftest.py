@@ -64,7 +64,7 @@ def product(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
         lock = path / "source_lock.json"
         region = json.loads(lock.read_text()).get("region") if lock.is_file() else None
-        crs.set_region(region or crs.DEFAULT_REGION)
+        crs.set_region(region or crs.LEGACY_LOCK_REGION)
         return path
     from three_dgeo_tiles.synthetic import build_skeleton
 

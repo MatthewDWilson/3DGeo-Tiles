@@ -14,6 +14,7 @@ from three_dgeo_tiles.citymodel.stage import CitymodelStage
 from three_dgeo_tiles.config import data_dir, repo_root
 from three_dgeo_tiles.context.stage import ContextStage
 from three_dgeo_tiles.features.stage import FeaturesStage
+from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
     Pipeline,
@@ -29,6 +30,8 @@ from three_dgeo_tiles.tiles.stage import TilesStage
 from three_dgeo_tiles.transport.stage import TransportStage
 from three_dgeo_tiles.vegetation.stage import VegetationStage
 from three_dgeo_tiles.water.stage import WaterStage
+
+log = get_logger(__name__)
 
 
 def default_pipeline() -> Pipeline:
@@ -67,8 +70,8 @@ def build_context(
     aoi_id: str | None = None,
     overrides: dict[str, Any] | None = None,
 ) -> BuildContext:
-    """``aoi_id`` (from the source profile) selects the default lock; it falls back to
-    ``pipeline.yml``'s ``aoi_id`` (the POC)."""
+    """``aoi_id`` (``--aoi-id``, or the source profile's) selects the default lock,
+    ``work/<aoi_id>/resolve/source_lock.json``; give it or ``lock_path`` (ADR 0079)."""
     config = load_pipeline_config(config_path)
     if overrides:  # the source profile's pipeline: block (ADR 0042)
         from three_dgeo_tiles.sources.config import _deep_merge
@@ -76,12 +79,19 @@ def build_context(
         config = _deep_merge(config, overrides)
     if workers is not None:
         config = {**config, "runtime": {**config.get("runtime", {}), "workers": workers}}
-    aoi_id = aoi_id or str(config["aoi_id"])
-    lock_path = lock_path or data_dir() / "work" / aoi_id / "resolve" / "source_lock.json"
+    if lock_path is None:
+        if not aoi_id:
+            raise StageError("no source lock: give --lock, --aoi-id or --profile")
+        lock_path = data_dir() / "work" / aoi_id / "resolve" / "source_lock.json"
     lock = SourceLock.read(lock_path)
     # The region fixes the processing CRS; set it before the AOI is projected. Worker
     # processes inherit it through the environment (ADR 0039).
-    region = crs.set_region(lock.region or crs.DEFAULT_REGION)
+    if lock.region is None:
+        log.warning(
+            "lock without a region: read as nz (locks before 0.16.0 left it out)",
+            lock=str(lock_path),
+        )
+    region = crs.set_region(lock.region or crs.LEGACY_LOCK_REGION)
     aoi = load_aoi(aoi_path, lock.aoi_id)
     if aoi.sha256 != lock.aoi_sha256:
         raise StageError("the lock was made for a different AOI (sha256 mismatch)")
