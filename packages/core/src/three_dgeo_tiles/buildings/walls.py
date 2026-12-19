@@ -1,0 +1,187 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Facade templates fitted to the walls (Phase 2 plan C3, ADR 0078).
+
+The facade texture is one bay by one storey. Before this module, ``u`` ran in metres
+along each wall from an arbitrary origin, so windows were cut at corners and walls
+ended in part-bays. Here each wall face gets a whole number of bays and each building
+a whole number of storeys up to its eaves, and party walls (within reach of another
+footprint) get no openings: their texture coordinates sit on a plain patch of the
+texture.
+
+Everything works in the building's local region-CRS frame (metres), on wall triangles
+``(k, 3, 3)``. Pure functions; the caller decides which tiles are textured (near LOD).
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping, Sequence
+from typing import Any
+
+import numpy as np
+import numpy.typing as npt
+import shapely
+from shapely.geometry.base import BaseGeometry
+
+FloatArray = npt.NDArray[np.float64]
+
+#: Defaults of ``buildings.walls`` in config/pipeline.yml.
+DEFAULTS: Mapping[str, Any] = {
+    "fit": True,
+    "party_tol_m": 0.5,  # footprints this close share a wall (as the archetypes' adjacency)
+    "party_reach_m": 0.75,  # a wall triangle this close to a shared outline is a party wall
+    "face_angle_deg": 2.0,  # wall triangles in one face: direction within this
+    "face_offset_m": 0.25,  # ... and plane offset within this
+    "min_bay_share": 0.5,  # faces shorter than this share of a bay have no window
+    "vertical_max_nz": 0.3,  # |normal z| above this is not a wall (floors, roof slivers)
+}
+
+
+def blank_uv(pattern: str, window: float, window_h: float = 0.5) -> tuple[float, float]:
+    """A (u, v) texture coordinate on plain wall of a facade texture (no window, rib or
+    line), as used by the mesh (v negated: ``v_mesh = -v_texture``)."""
+    if pattern == "punched":
+        u, v = max(0.02, (1 - window) / 4), 0.12  # left margin, below the sill
+    elif pattern == "glazed":
+        u, v = 0.25, max(0.02, (0.55 - window / 2) / 2)  # spandrel below the band
+    elif pattern == "cladding":
+        u, v = 1 / 16, 0.45  # between two ribs, above the base course, below the windows
+    elif pattern == "stands":
+        u, v = 0.5, 0.25  # above the plinth, below the slab line
+    else:
+        raise ValueError(f"unknown facade pattern {pattern!r}")
+    return float(u), float(-v)
+
+
+def party_lines(footprints: Sequence[BaseGeometry], tol_m: float) -> list[BaseGeometry | None]:
+    """For each footprint, the part of its outline within ``tol_m`` of another
+    footprint (its party walls), or None."""
+    n = len(footprints)
+    out: list[BaseGeometry | None] = [None] * n
+    if not n:
+        return out
+    geoms = np.asarray(footprints, dtype=object)
+    tree = shapely.STRtree(geoms)
+    pairs = tree.query(geoms, predicate="dwithin", distance=tol_m)
+    nbrs: dict[int, list[int]] = {}
+    for i, j in zip(pairs[0].tolist(), pairs[1].tolist(), strict=True):
+        if i != j:
+            nbrs.setdefault(i, []).append(j)
+    for i, js in nbrs.items():
+        ring = geoms[i].boundary
+        if ring.length <= 0:
+            continue
+        near = shapely.union_all([shapely.buffer(geoms[j], tol_m) for j in js])
+        shared = shapely.intersection(ring, near)
+        out[i] = None if shared.is_empty else shared
+    return out
+
+
+def _faces(
+    tri: FloatArray, t: FloatArray, angle_deg: float, offset_m: float, gap_m: float = 0.05
+) -> npt.NDArray[np.int64]:
+    """A face label per wall triangle: triangles whose horizontal direction and plane
+    offset agree within the tolerances, and that touch along the wall (within
+    ``gap_m``), share a label."""
+    ang = np.degrees(np.arctan2(t[:, 1], t[:, 0])) % 360.0
+    nh = np.column_stack([t[:, 1], -t[:, 0]])  # horizontal normal
+    off = np.einsum("ki,ki->k", tri[:, 0, :2], nh)
+    keys = np.column_stack([np.round(ang / angle_deg), np.round(off / offset_m)])
+    keys[keys[:, 0] == round(360.0 / angle_deg), 0] = 0  # 360 deg is 0 deg
+    _, plane = np.unique(keys, axis=0, return_inverse=True)
+    plane = np.asarray(plane).reshape(-1)
+    # Split each plane where its triangles leave a gap along the wall (two collinear
+    # walls of one building, e.g. either side of a recess, are two faces).
+    s = np.einsum("kvi,ki->kv", tri[:, :, :2], t)
+    lo, hi = s.min(axis=1), s.max(axis=1)
+    label = np.empty(len(tri), dtype=np.int64)
+    nxt = 0
+    for p in range(int(plane.max()) + 1):
+        members = np.flatnonzero(plane == p)
+        members = members[np.argsort(lo[members], kind="stable")]
+        reach = -np.inf
+        for m in members:
+            if lo[m] > reach + gap_m:
+                nxt += 1
+            label[m] = nxt - 1
+            reach = max(reach, hi[m])
+    return label
+
+
+def fitted_wall_uv(
+    tri: FloatArray,
+    base: float,
+    bay_m: float,
+    storey_m: float,
+    *,
+    party: BaseGeometry | None = None,
+    blank: tuple[float, float] | None = None,
+    cfg: Mapping[str, Any] = DEFAULTS,
+) -> tuple[FloatArray, dict[str, int]]:
+    """(k, 3, 2) texture coordinates of a building's wall triangles ``tri`` (k, 3, 3),
+    fitted to its walls, and counts for the QA.
+
+    - **Bays:** each face (triangles in one plane) spans ``round(length / bay_m)``
+      whole bays, at least one; a face shorter than ``min_bay_share`` of a bay is plain.
+    - **Storeys:** the building's eaves height (the lowest top of its faces at least a
+      bay long) holds ``round(height / storey_m)`` whole storeys, at least one; the
+      same scale continues above the eaves (gables).
+    - **Party walls:** triangles whose centre is within ``party_reach_m`` of ``party``
+      (the shared outline) are plain.
+    - Non-vertical triangles keep metre-based coordinates.
+    """
+    k = len(tri)
+    out = np.zeros((k, 3, 2))
+    counts = {"faces": 0, "plain_narrow": 0, "plain_party": 0}
+    if not k:
+        return out, counts
+    n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    norm = np.linalg.norm(n, axis=1)
+    nz = np.abs(n[:, 2]) / np.where(norm > 1e-12, norm, 1.0)
+    t = np.column_stack([-n[:, 1], n[:, 0]])
+    tl = np.linalg.norm(t, axis=1, keepdims=True)
+    t = np.where(tl > 1e-9, t / np.where(tl > 1e-9, tl, 1.0), [1.0, 0.0])
+    s = np.einsum("kvi,ki->kv", tri[:, :, :2], t)
+    z = tri[:, :, 2]
+    vertical = (nz <= float(cfg["vertical_max_nz"])) & (norm > 1e-12)
+    # Fallback (non-vertical): metres, as before ADR 0078.
+    out[..., 0] = s / bay_m
+    out[..., 1] = -(z - base) / storey_m
+    if not vertical.any():
+        return out, counts
+    idx = np.flatnonzero(vertical)
+    label = _faces(tri[idx], t[idx], float(cfg["face_angle_deg"]), float(cfg["face_offset_m"]))
+    counts["faces"] = int(label.max()) + 1
+    tops, lengths = [], []
+    span: dict[int, tuple[float, float]] = {}
+    for f in range(counts["faces"]):
+        sel = idx[label == f]
+        lo, hi = float(s[sel].min()), float(s[sel].max())
+        span[f] = (lo, hi)
+        lengths.append(hi - lo)
+        tops.append(float(z[sel].max()))
+    long_tops = [tp for tp, ln in zip(tops, lengths, strict=True) if ln >= bay_m] or tops
+    eaves = max(min(long_tops) - base, 1e-6)
+    storeys = max(1, round(eaves / storey_m))
+    v_scale = storeys / eaves
+    min_len = float(cfg["min_bay_share"]) * bay_m
+    plain = np.zeros(k, dtype=bool)
+    for f in range(counts["faces"]):
+        sel = idx[label == f]
+        lo, hi = span[f]
+        length = hi - lo
+        if length < min_len:
+            plain[sel] = True
+            counts["plain_narrow"] += len(sel)
+            continue
+        bays = max(1, round(length / bay_m))
+        out[sel, :, 0] = (s[sel] - lo) / length * bays
+        out[sel, :, 1] = -(z[sel] - base) * v_scale
+    if party is not None and not party.is_empty:
+        centres = tri[idx, :, :2].mean(axis=1)
+        d = shapely.distance(party, shapely.points(centres))
+        near = idx[d <= float(cfg["party_reach_m"])]
+        counts["plain_party"] = int((~plain[near]).sum())
+        plain[near] = True
+    if blank is not None and plain.any():
+        out[plain] = blank
+    return out, counts

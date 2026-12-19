@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.15.0] — 2026-12-19
+
+- Facades fitted to the walls (ADR 0078, plan C3): on the near-LOD textured tiles, every wall face holds whole bays, every building whole storeys to its eaves, and party walls (shared with another footprint) have no openings. New module `buildings/walls.py`, config `buildings.walls`. Only wall texture coordinates change. Buildings stage algorithm version 26.
+
 ## [0.14.0] — 2026-12-19
 
 - Facade groups from the archetype, opt-in per style (ADR 0077, the C2 follow-up): `building.facade_group_from_archetype` (`map` and `min_confidence`) gives buildings without a mapped class (group `other`) the facade group of their archetype. Enabled in the Swiss (0.4.0) and Canterbury (0.13.0) styles; the default style is unchanged. The roof-pattern section now matches context rules on the archetype too. Buildings stage algorithm version 25.

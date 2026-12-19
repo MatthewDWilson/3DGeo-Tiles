@@ -36,12 +36,14 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import rasterio
 import shapely
+import shapely.affinity
 from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles import crs, provenance, textures
 from three_dgeo_tiles.buildings import archetypes as arch_mod
 from three_dgeo_tiles.buildings import colour
 from three_dgeo_tiles.buildings import roofs as roofs_mod
+from three_dgeo_tiles.buildings import walls as walls_mod
 from three_dgeo_tiles.buildings.cityjson import (
     ROOF,
     WALL,
@@ -590,6 +592,8 @@ class WallTexture:
     material: MaterialSpec
     bay_m: float
     storey_m: float
+    #: A texture coordinate on plain wall (ADR 0078): party walls and narrow faces.
+    blank: tuple[float, float] | None = None
 
 
 @dataclass(frozen=True)
@@ -614,6 +618,9 @@ class Texturing:
     storey_m: float
     groups: Mapping[str, WallTexture] = field(default_factory=dict)
     roofs: Mapping[str, RoofTexture] = field(default_factory=dict)
+    blank: tuple[float, float] | None = None  # of the shared facade texture (ADR 0078)
+    #: ``buildings.walls`` (ADR 0078): fit the facade to the walls; None = metres.
+    walls_cfg: Mapping[str, Any] | None = None
 
     def wall_for(self, group: str | None, variant: int | None = None) -> tuple[str, WallTexture]:
         """(primitive key, texture) of a building's walls: its group's variant (issue
@@ -623,7 +630,7 @@ class Texturing:
             return f"walls-{key}", self.groups[key]
         if group is not None and group in self.groups:
             return f"walls-{group}", self.groups[group]
-        return "walls", WallTexture(self.walls, self.bay_m, self.storey_m)
+        return "walls", WallTexture(self.walls, self.bay_m, self.storey_m, self.blank)
 
 
 def roof_textures(rt: Mapping[str, Any] | None, roughness: float) -> dict[str, RoofTexture]:
@@ -696,7 +703,10 @@ def wall_textures(
             int(p["seed"]), window=float(p["window"]), contrast=float(p["contrast"]), **extra
         )
         mat = MaterialSpec(name, roughness=roughness, texture=TextureSpec(tex, repeat=True))
-        return WallTexture(mat, float(p["bay_m"]), float(p["storey_m"]))
+        blank = walls_mod.blank_uv(
+            str(p.get("pattern", "punched")), float(p["window"]), float(p.get("window_h", 0.5))
+        )
+        return WallTexture(mat, float(p["bay_m"]), float(p["storey_m"]), blank)
 
     base = {k: v for k, v in ft.items() if k not in ("by_group", "variants")}
     groups: dict[str, WallTexture] = {}
@@ -906,7 +916,8 @@ def _textured_tile_glb(
         length = np.linalg.norm(n, axis=1, keepdims=True)
         n = np.where(length > 0, n / np.where(length > 0, length, 1), [0.0, 0.0, 1.0])
         # Region CRS relative to the building (float32 UVs lose precision at projected magnitudes).
-        local = mesh.xyz - np.array([*mesh.xyz[:, :2].min(axis=0), 0.0])
+        origin = mesh.xyz[:, :2].min(axis=0)
+        local = mesh.xyz - np.array([*origin, 0.0])
         q = local[mesh.tris]
         is_roof = mesh.kind == ROOF
         variant = _style_choice(row, "facade_variant")
@@ -926,7 +937,17 @@ def _textured_tile_glb(
             d["fid"].append(np.full(3 * k, i, dtype=np.int64))
             if name == wall_key:
                 rgba = np.asarray(row.get("facade_rgba") or colour.FACADE_RGBA)
-                uv = _wall_uv(q[sel], float(mesh.xyz[:, 2].min()), wall.bay_m, wall.storey_m)
+                base = float(mesh.xyz[:, 2].min())
+                if tx.walls_cfg is not None:  # ADR 0078: whole bays and storeys, plain party walls
+                    party = row.get("_party")
+                    if party is not None:
+                        party = shapely.affinity.translate(party, -origin[0], -origin[1])
+                    uv, _ = walls_mod.fitted_wall_uv(
+                        q[sel], base, wall.bay_m, wall.storey_m,
+                        party=party, blank=wall.blank, cfg=tx.walls_cfg,
+                    )  # fmt: skip
+                else:
+                    uv = _wall_uv(q[sel], base, wall.bay_m, wall.storey_m)
                 d["uv"].append(uv.reshape(-1, 2))
             elif roof_tex is not None:
                 rgb = np.minimum(np.rint(np.asarray(roof[:3]) / roof_tex.mean), 255)
@@ -1281,7 +1302,8 @@ class BuildingsStage:
     # 21: licence_refs list every source (provenance, #62); 22: context rules (ADR 0072)
     # 23: archetypes (ADR 0075)
     # 24: the building register (ADR 0076)
-    algorithm_version = "25"  # 25: roof texture rule matched with the archetype (ADR 0077)
+    # 25: roof texture rule matched with the archetype (ADR 0077)
+    algorithm_version = "26"  # 26: facades fitted to the walls (ADR 0078)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
     lock_roles: tuple[str, ...] = ("buildings_3d", "building_register")
@@ -1638,12 +1660,26 @@ class BuildingsStage:
         wall_tex = wall_textures(ft, float(bstyle["facade_roughness"])) if ft else None
         roof_tex = roof_textures(bstyle.get("roof_texture"), float(bstyle["roof_roughness"]))
         roof_plain = MaterialSpec("buildings-roofs", roughness=float(bstyle["roof_roughness"]))
+        # ADR 0078: facades fitted to the walls, with plain party walls (near LOD only).
+        walls_cfg: dict[str, Any] | None = {**walls_mod.DEFAULTS, **(cfg.get("walls") or {})}
+        if textured and walls_cfg is not None and walls_cfg["fit"]:
+            shared = walls_mod.party_lines(
+                [r["geometry"] for r in records], float(walls_cfg["party_tol_m"])
+            )
+            for r, line in zip(records, shared, strict=True):
+                if line is not None:
+                    r["_party"] = line
+        else:
+            walls_cfg = None
 
         def texturing(cell: Cell) -> Texturing | None:
             if wall_tex is None or cell.level != leaf:
                 return None
             wall, groups = wall_tex
-            return Texturing(wall.material, roof_plain, wall.bay_m, wall.storey_m, groups, roof_tex)
+            return Texturing(
+                wall.material, roof_plain, wall.bay_m, wall.storey_m, groups, roof_tex,
+                wall.blank, walls_cfg,
+            )  # fmt: skip
 
         for tiles in (by_l1, by_l3):
             for cell in sorted(tiles):
