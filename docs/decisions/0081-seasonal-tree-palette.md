@@ -83,7 +83,9 @@ Two Kaiapoi builds with the Canterbury style, and the same seeds:
 - **Build A:** capture 2025-02-08 to 2025-02-16, calendar leaf-on, 0 trees leaf-off.
 - **Build B:** 8,336 of 16,761 trees leaf-off. The shares predict 0.6 × 10,092 round broadleaf + 0.8 × 2,768 columnar ≈ 8,269. The 3,901 conifers are unchanged.
 - **Cost:** a style change re-runs the style stages only. Each build took 3 min 26 s wall, vegetation 16.4-16.6 s, peak RSS 1.28 GB. QA passed on both.
-- **Screenshots:** `docs/evidence/season/` (see STATUS).
+- **Screenshots** (`docs/evidence/season/`: leaf-on on the left, leaf-off on the right):
+  - **Kaiapoi Domain:** about half the broadleaf crowns turn grey-brown, while the conifers stay dark green. The park reads as winter.
+  - **Forrest Lane:** the change is subtler. The street and garden trees go greyer, and the crowns stay solid shapes.
 
 ## Limits
 - **The calendar is temperate:** Mediterranean, monsoon and desert cycles are not modelled; a style for those sites should not opt in.
