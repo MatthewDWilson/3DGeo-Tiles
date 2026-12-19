@@ -2820,6 +2820,7 @@ A style profile is a data-only JSON document (`styles/*.json`). It holds the app
 - **Outputs:**
   - one contact sheet per context (rows are views, columns are products);
   - `report.json` and `report.md`, with per product the style, size and build time (`qa/stages.json`), and per context the features, the style variants drawn, and the fallbacks taken (archetype without evidence, roof colour not observed, geometry fallback, catch-all context).
+- **Notes:** buildings with no style choices (official 3D models used as given) count as "style not applied", not as fallbacks. `--report-only` recomputes the summaries without rendering again.
 - **Code:** `three_dgeo_tiles/stylecal/review.py:pick_views`, `summarise`; `scripts/evaluate/render_compare.py`.
 
 #### Logging and secrets

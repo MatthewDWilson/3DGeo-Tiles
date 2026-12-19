@@ -71,6 +71,13 @@ def _choices(value: Any) -> dict[str, Any]:
     return dict(value) if isinstance(value, Mapping) else {}
 
 
+def _text(value: Any) -> str:
+    """A text column's value, with None and NaN (missing in parquet) as empty."""
+    if value is None or (isinstance(value, float) and value != value):
+        return ""
+    return str(value)
+
+
 def _labelled(companion: gpd.GeoDataFrame, kind: str) -> gpd.GeoDataFrame:
     f = companion[(companion["feature_type"] == kind) & companion.geometry.notna()].copy()
     f["ctx_"] = [context_of(c, CONTEXT_KEY[kind]) for c in f["style_choices"]]
@@ -143,11 +150,14 @@ def summarise(product: Path, companion: gpd.GeoDataFrame | None = None) -> dict[
                 if k in ch:
                     e["variants"][k][str(ch[k])] += 1
             if kind == "building":
-                if ch.get("archetype_evidence") in (None, "none"):
+                if not ch:
+                    # No style drawn at all, e.g. official 3D building models used as given.
+                    e["fallbacks"]["style_not_applied"] += 1
+                elif ch.get("archetype_evidence") in (None, "none"):
                     e["fallbacks"]["archetype_without_evidence"] += 1
                 if "roof_fallback_colour" in ch:
                     e["fallbacks"]["roof_colour_not_observed"] += 1
-                if str(row.get("fallback_reason") or ""):
+                if _text(row.get("fallback_reason")):
                     e["fallbacks"]["geometry_fallback"] += 1
             if ctx in CATCH_ALL:
                 e["fallbacks"]["catch_all_context"] += 1

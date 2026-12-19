@@ -65,3 +65,17 @@ def test_summary_counts_variants_fallbacks_size_and_time(tmp_path: Path) -> None
     assert open_lr["distinct_variants"] == {"archetype": 2, "facade_variant": 3}
     assert open_lr["fallbacks"] == {"archetype_without_evidence": 2}
     assert rep["contexts"]["tree"]["street_tree"]["variants"]["archetype"] == {"conifer": 9}
+
+
+def test_summary_ignores_missing_reasons_and_marks_unstyled_buildings(tmp_path: Path) -> None:
+    rows = [
+        {"feature_id": "bldg:a", "feature_type": "building", "style_choices": "{}",
+         "fallback_reason": float("nan"), "geometry": Point(0, 0).buffer(3)},
+        {"feature_id": "bldg:b", "feature_type": "building", "style_choices": "{}",
+         "fallback_reason": None, "geometry": Point(9, 0).buffer(3)},
+    ]  # fmt: skip
+    rep = summarise(tmp_path, gpd.GeoDataFrame(rows, crs=CRS))
+    assert rep["contexts"]["building"]["unknown"]["fallbacks"] == {
+        "catch_all_context": 2,
+        "style_not_applied": 2,
+    }

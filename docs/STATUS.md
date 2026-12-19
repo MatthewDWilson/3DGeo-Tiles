@@ -80,6 +80,13 @@
     - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
 - **Desert context label (ADR 0069; 0.7.1):** `scrub_bare` covers open desert scrub, bare ground and mapped scrub. Tucson: 96 cells (12%), 80 of them were `agricultural`. Northland mangroves stay `water`.
 - **Sonoran facades (ADR 0070; 0.8.0):** stucco, adobe and brick walls, set by hand (OSM tags too few facades to measure); fewer windows; more roof tile. Both US builds QA pass, validator 0/0.
+- **P2-R3 evidence (0.22.1):** default against regional style, both built from 0.21.0, for Kaiapoi, Christchurch, Zurich, Luxembourg and Tucson, with E1, E2 and E3 for each. Details: `docs/evidence/p2-r3/README.md`.
+  - **E2:** 29 context closer, 89 no clear difference, 0 generic closer; sparse contexts fall back to generic.
+  - **E1 against E3:** measured crown colours match the imagery but render grey (lit twice). Canterbury's palette is worse than the default in Christchurch (15.7 against 10.1).
+  - **Luxembourg:** 96% of buildings are official LoD2 models with no style.
+  - **Default style:** woodland `canopy_shade` streaks on steep slopes.
+  - **Fix:** `summarise` counted missing reasons (NaN) and unstyled buildings as fallbacks.
+  - **Build peaks:** Luxembourg 14.4 GB (default style), 13.8 GB in calibration.
 - **Render comparisons per context, E3 (ADR 0085; 0.21.0):** `scripts/evaluate/render_compare.py` renders two products from the same per-context cameras under the fixed sun, with a contact sheet per context and a report of variants, fallbacks, size and build time.
   - **Kaiapoi, default@1.16.0 against canterbury@0.14.0:** 21 views, 11 sheets.
     - Canterbury's shelterbelt rule shows clearly as rows of conifers.

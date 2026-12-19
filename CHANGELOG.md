@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.22.1] — 2026-12-19
+
+- P2-R3 evidence (`docs/evidence/p2-r3/`): default against regional style for Kaiapoi, Christchurch, Zurich, Luxembourg and Tucson with E1–E3. Fixed: the E3 summary counted missing fallback reasons and unstyled official buildings as fallbacks; `render_compare.py --report-only` recomputes the summaries without rendering.
+
 ## [0.22.0] — 2026-12-20
 
 - Instanced detail trees, phase 0 spike (ADR 0082, accepted): opt-in `vegetation.instancing` splits listed L3 vegetation cells into 128 m detail tiles of `EXT_mesh_gpu_instancing` trees (EZ-Tree, a CC0 Poly Haven jacaranda, a generated cabbage tree) from a shared library. QA reads GLBs with external buffers. Measurement scripts for headless Chromium and for Windows Edge on the GPU. Default products are unchanged. Phase 2 plan: the instancing phase 1 and own-flown-data (deferred) roadmap entries.
