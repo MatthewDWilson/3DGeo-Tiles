@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.14.0] — 2026-12-19
+
+- Facade groups from the archetype, opt-in per style (ADR 0077, the C2 follow-up): `building.facade_group_from_archetype` (`map` and `min_confidence`) gives buildings without a mapped class (group `other`) the facade group of their archetype. Enabled in the Swiss (0.4.0) and Canterbury (0.13.0) styles; the default style is unchanged. The roof-pattern section now matches context rules on the archetype too. Buildings stage algorithm version 25.
+
 ## [0.13.0] — 2026-12-18
 
 - The Swiss building register (GWR) as archetype evidence (ADR 0076, plan C4): new `http_file` adapter and `building_register` role; source `bfs.gwr_zh` (optional) in the `ch-zurich` profile. The register's class ranks first (evidence `register`, 0.95), its storeys replace the height-derived floors, and each building records `register_egid`, `register_class`, `register_storeys`, `built_period` and `built_year`. Buildings stage algorithm version 24.
