@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.21.0] — 2026-12-19
+
+- Render comparisons per context (ADR 0085, plan E3): `scripts/evaluate/render_compare.py` renders two products from the same per-context cameras under the viewer's fixed sun, writes a contact sheet per context, and reports per-context style variants, fallbacks, product size and build time (`stylecal.review`).
+
 ## [0.20.0] — 2026-12-19
 
 - Structural distributions by context (ADR 0084, plan E2): new `3dgeo-tiles evaluate-structure` compares context-conditioned and generic distributions of observed building and tree attributes with held-out blocks (Wasserstein and Jensen-Shannon distances, block-bootstrap intervals, sparse contexts as `unknown`, unobserved attributes listed and not scored).
