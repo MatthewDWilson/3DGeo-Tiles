@@ -101,3 +101,13 @@ def is_deciduous(rng: np.random.Generator, kind: str, shares: Mapping[str, float
     for that archetype (0 where the style names none)."""
     share = float(shares.get(kind, 0.0))
     return share > 0 and float(rng.random()) < share
+
+
+def deciduous_of(
+    rng: np.random.Generator, kind: str, shares: Mapping[str, float], leaf: str = ""
+) -> bool:
+    """Whether a tree is deciduous, the same in every season (so its model is too): a
+    drawn taxon's leaf habit (``"D"`` or ``"E"``, ADR 0091 §1) where known, else the
+    archetype's share. The share is drawn either way, so the stream stays where it was."""
+    drawn = is_deciduous(rng, kind, shares)
+    return leaf == "D" if leaf else drawn

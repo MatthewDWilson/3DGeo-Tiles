@@ -25,7 +25,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
-from collections.abc import Mapping, Sequence
+from collections.abc import Container, Mapping, Sequence
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -604,6 +604,28 @@ def _weighted(weights: Mapping[str, float]) -> tuple[taxa.Weighted, ...]:
     return _weighted_of(json.dumps(weights, sort_keys=True))
 
 
+@lru_cache(maxsize=16)
+def _leaf_of_key(key: str) -> dict[str, str]:
+    return {w.name: w.resolution.leaf for w in _weighted_of(key)}
+
+
+def _leaf_of(weights: Mapping[str, float]) -> dict[str, str]:
+    """Each weighted taxon's leaf habit ("E", "D" or "" unknown), cached per set."""
+    return _leaf_of_key(json.dumps(weights, sort_keys=True))
+
+
+def candidate_models(
+    tree: Mapping[str, Any], sets: Mapping[str, Sequence[str]], lib: Container[str]
+) -> list[str]:
+    """The models a detail tree is chosen among: a drawn taxon's (ADR 0091), else its
+    archetype's; no evergreen model for a deciduous tree. Deciduous is the same in every
+    season, so a tree's model is the same leaf-on and leaf-off: only the leaves differ."""
+    names = [n for n in tree.get("models") or () if n in lib] or list(sets[tree["kind"]])
+    if tree.get("deciduous"):
+        names = [n for n in names if n not in EVERGREEN] or names
+    return names
+
+
 #: The exported models in ``models_dir``: (name, leaf kind, bark kind).
 EXPORTED_MODELS: tuple[tuple[str, str, str], ...] = tuple(
     (m["name"], m["leaf"], m["bark"]) for m in TREE_MODELS if m["source"] == "exported"
@@ -719,7 +741,7 @@ class VegetationStage:
     # 11: the class-1 fallback drops suspended points (ADR 0068)
     # 12: vegetation contexts (ADR 0073)
     # 14: seasonal palette, tree.season (ADR 0081)
-    algorithm_version = "16"  # 16: style species weights (ADR 0091)
+    algorithm_version = "17"  # 16: style species weights (ADR 0091); 17: deciduous in every season
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = (
         "prepare",
@@ -909,6 +931,7 @@ class VegetationStage:
                 # archetype; its own stream, so every other choice stays as it was.
                 taxon: str | None = None
                 taxon_models: tuple[str, ...] = ()
+                taxon_leaf = ""
                 if sec.get("species_weights"):
                     pick = taxa.draw(
                         style.rng(f"{fid}/species"), kind, t["height"],
@@ -917,15 +940,23 @@ class VegetationStage:
                     if pick is not None:
                         taxon, taxon_models = pick
                         taxa_drawn[taxon] = taxa_drawn.get(taxon, 0) + 1
+                        taxon_leaf = _leaf_of(sec["species_weights"]).get(taxon, "")
                 palette = (sec.get("crown_palette_by_archetype") or {}).get(
                     kind, sec["crown_palette"]
                 )  # issue #31: darker conifers, lighter round broadleaf
                 crown_hex = pick_colour(rng, palette)
                 leaf_off = False
-                if draw_off and season_cfg:
+                deciduous = False
+                if season_cfg:
                     # Its own draw, so the other choices of every tree stay as they were.
+                    # Drawn in every season, so a tree is deciduous (and its model the
+                    # same) whether the build draws it bare or in leaf; a drawn taxon's
+                    # leaf habit decides where the table knows it (ADR 0091 §1).
                     srng = style.rng(f"{fid}/season")
-                    if season_mod.is_deciduous(srng, kind, season_cfg["deciduous_share"]):
+                    deciduous = season_mod.deciduous_of(
+                        srng, kind, season_cfg["deciduous_share"], taxon_leaf
+                    )
+                    if draw_off and deciduous:
                         crown_hex = pick_colour(srng, season_cfg["leaf_off_palette"])
                         leaf_off = True
                         leaf_off_trees += 1
@@ -966,7 +997,8 @@ class VegetationStage:
                     inst_trees.setdefault(cell, []).append(
                         {"row": row, "kind": kind, "x": t["x"], "y": t["y"], "base": t["base"],
                          "height": t["top"] - t["base"], "crown_radius": t["crown_radius"],
-                         "crown": crown_hex, "leaf_off": leaf_off, "models": taxon_models}
+                         "crown": crown_hex, "leaf_off": leaf_off, "deciduous": deciduous,
+                         "models": taxon_models}
                     )  # fmt: skip
                 archetype_counts[kind] = archetype_counts.get(kind, 0) + 1
                 tree_heights.append(t["height"])
@@ -1409,10 +1441,7 @@ class VegetationStage:
                 rng = np.random.default_rng(
                     int.from_bytes(str(t["row"]["feature_id"]).encode()[-8:], "little")
                 )
-                # a drawn taxon's models (ADR 0091), else the archetype's
-                names = [n for n in t.get("models") or () if n in lib] or sets[t["kind"]]
-                if t.get("leaf_off"):  # a bare tree is deciduous: not an evergreen model
-                    names = [n for n in names if n not in EVERGREEN] or names
+                names = candidate_models(t, sets, lib)
                 name = str(only) if only else inst.choose_model(
                     names, lib, t["height"], t["crown_radius"], rng, heights
                 )  # fmt: skip
