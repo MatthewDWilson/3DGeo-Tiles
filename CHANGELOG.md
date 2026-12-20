@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.25.0] — 2026-12-20
+
+- Instanced detail trees, phase 1 part A2 (ADR 0088), still opt-in: a mature Monterey pine beside the narrow one; photo textures from NZ open images (pine needles from an Auckland Museum herbarium scan; pine, tī kōuka and broadleaf bark; CC BY 4.0 or public domain), credited in each product's ATTRIBUTION.md; detail models as data (vegetation/tree_models.json: shapes, species, leaf and bark kinds, optional height range); tī kōuka rebuilt (branching trunk, rounded tufts, dead-leaf skirt); tree library 1.1.0. Fix: with instancing on, the vegetation fingerprint now includes the tree library's inputs, so a new library no longer reuses old detail tiles. Vegetation catalogue: textures, seasons.
+
 ## [0.24.0] — 2026-12-20
 
 - Instanced detail trees, phase 1 part A1 (ADR 0086; still opt-in). A versioned tree library (`trees` 1.0.0, sha256 per file, written once), bundled in the product or shared beside the products (`libraries` in the manifest, `/libraries/` in `serve`); per-tree tint from the style palette on neutral leaf textures, seasonal palettes and leaf-off included; models chosen by crown shape; at most 2 M triangles per detail tile (quarter splits); every L3 cell (`cells: []`). Archetypes without a model (mangrove, palm, arid forms) stay merged in detail tiles. `style_choices.detail_model` records the model drawn. Vegetation algorithm version 15. New vegetation catalogue `docs/catalogue/vegetation.md` with renders (`scripts/evaluate/catalogue_renders.py`, `vegetation_catalogue.py`).

@@ -1,4 +1,4 @@
-# ADR 0088: Instanced detail trees, phase 1 (part A2): retuned pine, photo textures from NZ open images
+# ADR 0088: Instanced detail trees, phase 1 (part A2): retuned pine, photo textures from NZ open images, models as data
 
 - **Status:** accepted (Phase 2 next step A, part A2; the owner's decisions are recorded in ADR 0082, hub #9).
 - **Builds on:** ADR 0086 (part A1) and ADR 0082 (the spike).
@@ -10,6 +10,10 @@ ADR 0082 left two items for A2:
 - **NZ leaf and bark textures** from licence-clean open images. Each image needs a record of its source, author and licence, and CC BY-SA images go to the owner first.
 
 The leaf and bark textures in A1 were generated, because the textures bundled with EZ-Tree have no stated source or licence.
+
+During A2 the owner added two points (hub #9, 2026-12-20):
+- **Structure first.** Species within one crown shape can look very different, so the pipeline must be extensible: species, then shape, then several model variants per shape, with tint and size per species. New species and models should be data, not code. Later inputs must fit without a redesign: optional user species points matched to crowns, and per-context species weights in the style. Beyond this, A2's scope does not grow.
+- **Cabbage tree.** The tī kōuka "doesn't look quite right".
 
 Building A2 also exposed a cache fault. The vegetation stage's fingerprint did not include the tree library, so a build with library 1.1.0 silently reused A1's detail tiles, which reference 1.0.0.
 
@@ -43,10 +47,27 @@ Building A2 also exposed a cache fault. The vegetation stage's fingerprint did n
    - The tiles stage adds them to `attribution.json` (`assets`) and to a "Tree library textures" section in `ATTRIBUTION.md`.
    - Products without photo textures get neither, so they are unchanged.
 5. **Library 1.1.0.**
-6. **Fingerprint (the fix).** When instancing is on, the vegetation stage's `extra_fingerprint` (ADR 0054) adds what the library is made from:
+6. **Models as data** (`vegetation/tree_models.json`). Each entry gives:
+   - `name` and `source`: `exported` (from `models_dir`) or `generated` (`instancing.GENERATED_MODELS`);
+   - `leaf` and `bark` kinds;
+   - `shapes`: the archetypes (crown shapes) it stands in for;
+   - `species`: informational for now, and the key for species input later;
+   - optional `height_m` [min, max].
+
+   `DETAIL_MODELS` and `EXPORTED_MODELS` are derived from the file. A new model or species is an entry, not a code change.
+
+   `choose_model` keeps the crown-shape choice and also respects a model's height range: a model whose range excludes the tree is chosen only when no model fits. No current entry has a range, so choices are unchanged.
+7. **Tī kōuka rebuilt** (`cabbage_tree`):
+   - a stout trunk that branches twice into a candelabra;
+   - at each tip, a dense, rounded tuft of about 110 arching strap leaves (bent ribbons that droop outward);
+   - a skirt of dead leaves hanging below, as its own material `skirt_cabbage`: straw-coloured and not tinted by the palette.
+
+   It has 6,336 triangles (was 304). A photo strap-leaf texture is a follow-up; the candidates are Te Papa scans.
+8. **Fingerprint (the fix).** When instancing is on, the vegetation stage's `extra_fingerprint` (ADR 0054) adds what the library is made from:
    - the resolved version;
    - the sha256 of every model file;
    - the `textures.json` digest;
+   - the `tree_models.json` digest;
    - an outputs marker.
 
    With instancing off it adds nothing, so default fingerprints are unchanged. The algorithm version stays at 15.
@@ -58,6 +79,16 @@ Christchurch, whole AOI, shared library 1.1.0 with photo textures:
 - at most 1,983,136 triangles per tile, none over budget.
 
 Renders, the seasonal comparison and GPU numbers are in the PR (#63).
+
+## Layering for later (not built in A2)
+How the structure extends, so that the owner's later inputs need no redesign:
+1. **A tree gets a species,** from the first of these that applies:
+   1. a user species point matched to its crown (new input);
+   2. per-context species weights in the style (new style section);
+   3. none: the shape alone decides, as now.
+2. **The species picks its models:** the `tree_models.json` entries listing it, filtered by shape and height. With no entry for the species, the shape's models are used.
+3. **Tint and size per species:** an optional species table (palette, height range), consulted before the archetype palette.
+4. **Coverage:** the m12 data scan (hub #22: ALTO, CCC trees, tropical sources) decides which species get models first.
 
 ## Consequences
 - Tree textures can now come from open images, with the credit carried into every product that uses them.
