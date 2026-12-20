@@ -13,6 +13,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
   - measured and generated colours;
   - official buildings (Luxembourg against reconstructed, Zurich);
   - limits.
+- The index also links the vegetation catalogue and says how to keep the catalogues current as new sites are built.
 - New scripts:
   - `scripts/catalogue/render_buildings.py`, fixed-camera renders, reusing the E3 renderer (ADR 0085);
   - `scripts/catalogue/building_stats.py`, the share tables.
