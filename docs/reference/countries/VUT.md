@@ -1,0 +1,34 @@
+# Vanuatu (VUT)
+
+[Country data availability](../countries.md) · Tier 2 · checked 2026-12-20
+
+**Route C.** Topo-bathymetric LiDAR exists for priority areas: Efate (including Port Vila), Malekula and Espiritu Santo (including Luganville). It was flown in 2012-2013 under PACCSAP with the National Advisory Board on Climate Change. SPC commissioned a further acquisition from Woolpert in 2022 under the World Bank-funded Pacific Resilience Program. Neither survey is openly downloadable and no licence is published. Access is by contacting the data holder. Use the global layers. For buildings, OSM (HOT/HDX, ODbL) or Overture.
+
+## Layers
+
+| Layer | Coverage | Resolution | Years | Access | Key | Licence | Derived tiles | Reader | Verify |
+|---|---|---|---|---|---|---|---|---|---|
+| LiDAR point clouds | partial |  | 2012 (Efate, Malekula, Sep-Nov 2012); 2013 (Espiritu Santo, May 2013); 2022 SPC/Woolpert acquisition (areas not stated) | request | yes | [No published licence. The NAB dataset page lists no licence and says to contact the PACCSAP/PICCAP contact for access to the LiDAR data.](https://www.nab.vu/dataset/407) | unknown | manual | check |
+| DEM | national | 30 m (Copernicus GLO-30, global); LiDAR-derived DEMs exist for Efate/Malekula/Santo but are not open | 2011-2015 (GLO-30) | bulk | no | Copernicus DEM licence (global layer) | yes | existing:grid_tiles |  |
+| DSM | none found |  |  |  |  |  |  |  |  |
+| Orthophoto | partial |  | 2022 (SPC/Woolpert aerial imagery) | request | yes | [No published licence](https://www.prnewswire.com/in/news-releases/woolpert-selected-by-pacific-community-spc-for-topo-bathy-lidar-aerial-imagery-in-vanuatu-819488051.html) | unknown | manual | check |
+| 3D buildings | none found |  |  |  |  |  |  |  |  |
+| Building footprints | national |  | continuous (OSM export) | bulk | no | [ODbL (HDX licence id hdx-odc-odbl)](https://data.humdata.org/dataset/hotosm_vut_buildings) | conditional | existing:overture |  |
+| Cadastre | none |  |  | request | yes |  | unknown | manual | check |
+| Geoid / height system | none |  |  |  | no |  | unknown | existing:local_file | check |
+| Land cover | none found |  |  |  |  |  |  |  |  |
+
+### Layer details
+
+- **LiDAR point clouds:** formats LAS; [source](https://www.nab.vu/dataset/407); attribution: Government of Vanuatu / National Advisory Board on Climate Change and Disaster Risk Reduction; PACCSAP (Australian Government). 2022 survey: Pacific Community (SPC), Pacific Resilience Program (World Bank), acquired by Woolpert.; **to check:** Re-checked 2026-12-19: the NAB page (modified 2016-11-15) still lists no licence and says 'for more information on accessing the LiDAR data, please contact ... the Vanuatu Meteorology and Geo-Hazards Department, piccap@vanuatu.com.vu'. The NAB-hosted factsheet (LiDAR-Vanuatu.pdf, text extracted) lists deliverables: classified 3D point cloud in LAS with reflectivity, DEM/CHM/FCM ESRI grids, coincident aerial photography in ECW and TIFF; collected with Geoscience Australia and CRCSI; it gives no licence or access terms. No Vanuatu LiDAR record in GA eCat (public search) or in SPC GeoNode; pacificgeoportal.com fails TLS verification. The NAB page (released 2014-03-10) offers only a KML viewer and a PDF flyer, not the point cloud. The 2022 SPC/Woolpert press release (2022-05-23) says nothing about access or licence. Point density, CRS and the 2022 coverage are unknown: the flyer PDF could not be text-extracted here, spc.int returned 403, and nab.vu without www did not resolve. OpenTopography has only a small 2016 Yasur crater DEM (not a national product). Web search ran out..
+- **DEM:** formats GeoTIFF; CRS EPSG:4326 + EGM2008; [source](https://portal.opentopography.org/API/otCatalog?productFormat=Raster&minx=166.4&miny=-20.4&maxx=170.4&maxy=-13.0&outputFormat=json&include_federated=true); attribution: Copernicus DEM GLO-30, (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; **to check:** Global layer, already in the project defaults. The 2022 SPC/Woolpert work includes integrated DEMs and derived products, but they are not openly published..
+- **Orthophoto:** [source](https://www.prnewswire.com/in/news-releases/woolpert-selected-by-pacific-community-spc-for-topo-bathy-lidar-aerial-imagery-in-vanuatu-819488051.html); attribution: Pacific Community (SPC), Pacific Resilience Program; **to check:** The press release is not a licence page. It states aerial imagery is part of the contract but gives no resolution, coverage or access. Use Sentinel-2..
+- **Building footprints:** formats GeoJSON, Shapefile, GPKG; CRS EPSG:4326; [source](https://data.humdata.org/dataset/hotosm_vut_buildings); attribution: (c) OpenStreetMap contributors (HOT export via HDX); **to check:** This is OSM data, which Overture already covers, so no new adapter is needed. ODbL share-alike applies to derived databases, not to produced works such as rendered tiles. No official government footprint layer was found..
+- **Cadastre:** **to check:** The Department of Lands, Survey and Records holds the lease and cadastre records. lands.gov.vu, data.gov.vu and geohub.gov.vu did not respond (connection failure). The Department of Climate Change publishes only a GIS data request form (docc.gov.vu, seen in search results and not opened). No open cadastre found..
+- **Geoid / height system:** CRS Local MSL datums from levelling (Port Vila tide gauge, Australian Pacific Sea Level and Geodetic Monitoring Project); use EGM2008; [source](https://data.gov.au/data/dataset/6d16b745-1635-4c85-a577-7bbdea95a76c); **to check:** No national geoid grid found. The source URL is the 2008 Vanuatu levelling survey report on data.gov.au (seen in search results, not opened)..
+
+## Notes
+
+Reached: www.nab.vu dataset 407 (LiDAR Maps - Vanuatu Globe), the Woolpert/SPC press release (PR Newswire), pacific-data.sprep.org (only small SPREP-licensed survey datasets such as Port Vila GIS Survey June 2024, not LiDAR), HDX CKAN (OSM/HOT buildings, UNOSAT damage assessments CC BY-SA), data.gov.au CKAN (no Vanuatu LiDAR), OpenTopography catalogue (global rasters plus a 2016 Yasur crater DEM), and ArcGIS Online search (nothing official). Not reachable: data.gov.vu, lands.gov.vu, geohub.gov.vu, pcrafi.spc.int, pacificgeoportal.com (connection failure), pacificdata.org and spc.int (Cloudflare/403), vanuatu-data.sprep.org (526). The SPREP Public Licence is CC BY-NC-SA 4.0 (non-commercial, per the coordinator), so SPREP-portal Vanuatu data is derived_redistribution: no or conditional. Next step: ask SPC (Pacific Resilience Program) and the Vanuatu Meteorology and Geo-Hazards Department or NAB about access and licence terms for the 2012-13 and 2022 LiDAR.
+
+Corrections are welcome: see [How to help](../countries.md#how-to-help). Nothing here is legal advice; check the cited licence page before relying on a call.

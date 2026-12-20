@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.29.1] — 2026-12-21
+
+- Documentation: a data availability reference, docs/reference/, to serve as a reference and to invite corrections through GitHub issues. Country data availability (countries.md): routes, LiDAR, imagery, 3D buildings and licences for 87 countries and territories, one page per country, and the global fallback datasets. 3D building reference (3d-buildings.md, 3d-buildings-landmarks.md): 88 existing 3D building datasets and 396 landmark models, with licences and whether derived 3D Tiles may be published. Metadata only (CSV files in docs/reference/data/); checked on 19–20 December 2026 and not yet verified by a person. Linked from the README and the buildings catalogue. No code or product change.
+
 ## [0.29.0] — 2026-12-21
 
 - Species input, step 2 (ADR 0091): style species weights. A style's tree.species_weights (genus or species → weight) draws a taxon per tree within its archetype, from its own seeded stream, and the detail model is chosen among that taxon's models; style_choices.taxon_drawn records the draw. canterbury 0.15.0 carries Christchurch City Council tree counts and sonoran 0.2.0 City of Tempe counts (scripts/evaluate/species_weights.py). In Tucson, cabbage trees and pōhutukawa disappear and feather palms appear; in Christchurch, pōhutukawa falls from 11.9% to 0.5% of trees. Vegetation algorithm 16.
