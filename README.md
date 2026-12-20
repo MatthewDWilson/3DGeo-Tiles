@@ -69,6 +69,7 @@ See `docs/IMPLEMENTATION-PLAN.md` §9.
 |---|---|
 | `docs/METHODS.md` | Methods, parameters and the code that implements them |
 | `docs/ADD-A-LOCATION.md` | How to build for your own area |
+| `docs/catalogue/` | What a product contains, layer by layer, with example renders (buildings, vegetation) |
 | `docs/API.md` | Standalone service API |
 | `docs/IMPLEMENTATION-PLAN.md` | Roadmap and technical contract |
 | `docs/STATUS.md` | Live progress log |
