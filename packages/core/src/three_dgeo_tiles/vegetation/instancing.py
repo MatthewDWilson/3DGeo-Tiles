@@ -61,7 +61,7 @@ from three_dgeo_tiles.tiles.bounds import Box
 REF_HEIGHT_M = 10.0
 LIBRARY_ID = "trees"
 #: Bump whenever any model, texture or the layout changes (ADR 0086).
-LIBRARY_VERSION = "1.1.0"  # 1.1.0: pine_mature, tufted needles (ADR 0088)
+LIBRARY_VERSION = "1.2.0"  # 1.1.0: A2 (ADR 0088); 1.2.0: desert plants (A3, ADR 0089)
 #: Mean of the opaque texels of each leaf texture (0-1); the tint divides by it.
 LEAF_TEXTURE_MEAN = 0.85
 #: Models whose crown/height ratio is within this (log) distance of the best are drawn.
@@ -291,12 +291,55 @@ def leaf_texture(kind: str, seed: int = 1, size: int = 256) -> bytes:
         "broadleaf": [(70, 102, 48), (88, 120, 58), (60, 90, 44), (104, 132, 66)],
         "needle": [(46, 72, 46), (56, 84, 50), (40, 64, 42)],
         "strap": [(108, 128, 70), (96, 118, 62), (122, 140, 80)],
+        "fine": [(88, 112, 60), (104, 126, 70), (76, 100, 54)],
+        "succulent": [(96, 122, 84), (84, 110, 74), (108, 132, 92)],
+        "pad": [(104, 136, 80), (92, 124, 72), (116, 146, 88)],
     }[kind]
     if kind == "strap":
         d.rectangle([0, 0, size, size], fill=(*greens[0], 255))
         for _ in range(40):
             x = int(rng.integers(0, size))
             d.line([x, 0, x, size], fill=(*greens[int(rng.integers(0, len(greens)))], 255), width=2)
+    elif kind == "succulent":
+        # Saguaro skin (A3): opaque, faint vertical grooves (the ribs are geometry) and
+        # rows of pale areoles with spines along each rib crest.
+        d.rectangle([0, 0, size, size], fill=(*greens[0], 255))
+        for x in range(0, size, size // 8):
+            d.line([x, 0, x, size], fill=(*greens[1], 255), width=3)
+            for y in range(int(rng.integers(0, 12)), size, 22):
+                cx = x + size // 16
+                d.ellipse([cx - 3, y - 3, cx + 3, y + 3], fill=(196, 190, 170, 255))
+                for a in rng.uniform(0, 2 * math.pi, 4):
+                    d.line([cx, y, cx + 9 * math.cos(a), y + 9 * math.sin(a)],
+                           fill=(214, 208, 190, 255), width=1)  # fmt: skip
+    elif kind == "pad":
+        # Prickly pear pad (A3): opaque, mottled, with a grid of areoles and spines.
+        d.rectangle([0, 0, size, size], fill=(*greens[0], 255))
+        for _ in range(300):
+            x, y = rng.uniform(0, size, 2)
+            c = greens[int(rng.integers(0, len(greens)))]
+            d.ellipse([x - 6, y - 6, x + 6, y + 6], fill=(*c, 255))
+        for gx in range(16, size, 32):
+            for gy in range(16, size, 32):
+                x, y = gx + (gy // 32 % 2) * 16, gy
+                d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(150, 120, 80, 255))
+                for a in rng.uniform(0, 2 * math.pi, 3):
+                    d.line([x, y, x + 10 * math.cos(a), y + 10 * math.sin(a)],
+                           fill=(222, 214, 190, 255), width=1)  # fmt: skip
+    elif kind == "fine":
+        # Small leaflets (palo verde, mesquite, creosote, ocotillo; A3): many small ovals
+        # along a few midribs.
+        for _ in range(9):
+            x0, y0 = rng.uniform(0.15, 0.85, 2) * size
+            a = rng.uniform(0, 2 * math.pi)
+            ln = rng.uniform(0.3, 0.5) * size
+            for f in np.linspace(0.05, 1.0, 14):
+                cx, cy = x0 + math.cos(a) * ln * f, y0 + math.sin(a) * ln * f
+                for side in (-1, 1):
+                    lx = cx + math.cos(a + side * math.pi / 2) * 9
+                    ly = cy + math.sin(a + side * math.pi / 2) * 9
+                    c = greens[int(rng.integers(0, len(greens)))]
+                    d.ellipse([lx - 6, ly - 3.5, lx + 6, ly + 3.5], fill=(*c, 255))
     elif kind == "needle":
         # Tufts (ADR 0088): twigs from the card's edge toward its centre, each with
         # forward-swept needles, as on a radiata pine shoot.
@@ -368,6 +411,13 @@ MATERIALS: dict[str, dict[str, Any]] = {
     "bark": {"texture": "bark.png", "alpha": False, "color": [1, 1, 1, 1]},
     "bark_pine": {"texture": "bark_pine.png", "alpha": False, "color": [1, 1, 1, 1]},
     "bark_cabbage": {"texture": "bark_cabbage.png", "alpha": False, "color": [1, 1, 1, 1]},
+    # desert plants (A3, ADR 0089): closed succulent surfaces are opaque and tinted
+    "leaves_succulent": {"texture": "leaf_succulent.png", "alpha": False, "color": [1, 1, 1, 1]},
+    "leaves_pad": {"texture": "leaf_pad.png", "alpha": False, "color": [1, 1, 1, 1]},
+    "leaves_fine": {"texture": "leaf_fine.png", "alpha": True, "color": [1, 1, 1, 1]},
+    "bark_paloverde": {"texture": "bark_paloverde.png", "alpha": False, "color": [1, 1, 1, 1]},
+    "bark_mesquite": {"texture": "bark_mesquite.png", "alpha": False, "color": [1, 1, 1, 1]},
+    "bark_ocotillo": {"texture": "bark_ocotillo.png", "alpha": False, "color": [1, 1, 1, 1]},
     # tī kōuka's dead-leaf skirt: straw, not the crown colour (ADR 0088)
     "skirt_cabbage": {"texture": "leaf_strap.png", "alpha": True, "color": [0.72, 0.62, 0.45, 1]},
     "leaves_broadleaf": {"texture": "leaf_broadleaf.png", "alpha": True, "color": [1, 1, 1, 1]},
@@ -398,6 +448,12 @@ def texture_files(textures_dir: Path | None = None) -> TextureSet:
         "leaf_broadleaf.png": leaf_texture("broadleaf"),
         "leaf_needle.png": leaf_texture("needle"),
         "leaf_strap.png": leaf_texture("strap"),
+        "leaf_succulent.png": leaf_texture("succulent"),
+        "leaf_pad.png": leaf_texture("pad"),
+        "leaf_fine.png": leaf_texture("fine"),
+        "bark_paloverde.png": bark_texture(seed=5, base=(128, 146, 92)),
+        "bark_mesquite.png": bark_texture(seed=6, base=(74, 60, 50)),
+        "bark_ocotillo.png": bark_texture(seed=7, base=(122, 116, 104)),
     }
     records: dict[str, Mapping[str, Any]] = {n: {"licence": GENERATED_TEXTURES} for n in files}
     if textures_dir is not None:
@@ -452,7 +508,19 @@ def library_model(m: Model) -> LibraryModel:
 
 
 #: Models generated here, by name (``tree_models.json`` source ``generated``).
-GENERATED_MODELS: dict[str, Any] = {"cabbage_tree": cabbage_tree}
+def _desert(name: str) -> Any:
+    def make() -> Model:
+        from three_dgeo_tiles.vegetation import desert_models
+
+        return getattr(desert_models, name)()  # type: ignore[no-any-return]
+
+    return make
+
+
+GENERATED_MODELS: dict[str, Any] = {
+    "cabbage_tree": cabbage_tree,
+    **{n: _desert(n) for n in ("saguaro", "prickly_pear", "ocotillo")},
+}
 
 
 def texture_credits(textures: TextureSet) -> list[dict[str, Any]]:
@@ -610,11 +678,14 @@ def tint_factor(colour: str) -> list[float]:
 
 
 def placement_scale(
-    model: Model, height_m: float, crown_radius_m: float
+    model: Model, height_m: float, crown_radius_m: float, stretch: bool = True
 ) -> tuple[float, float, float]:
     """Uniform scale to the tree's height, then the crown stretched toward its measured
-    radius by at most ``MAX_STRETCH``."""
+    radius by at most ``MAX_STRETCH``; not with ``stretch`` False (a saguaro: its
+    measured crown is the CHM's blur of a narrow column, ADR 0089)."""
     s = height_m / REF_HEIGHT_M
+    if not stretch:
+        return (s, s, s)
     want = crown_radius_m / max(model.crown_radius_m * s, 1e-6)
     k = float(np.clip(want, 1 - MAX_STRETCH, 1 + MAX_STRETCH))
     return (s * k, s, s * k)

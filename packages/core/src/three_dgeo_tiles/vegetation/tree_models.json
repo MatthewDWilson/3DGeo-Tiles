@@ -1,5 +1,5 @@
 {
-  "_note": "The instanced detail models (ADR 0086, 0088): data, so a new model or species is an entry here, not a code change. source: exported (models_dir, <name>.json) or generated (a function in vegetation/instancing.py). shapes: the archetypes (crown shapes) it stands in for; among a shape's models the crown radius/height ratio chooses. species: what the model represents (informational now; the key for species input later). height_m: optional [min, max]; evergreen: never chosen for a leaf-off tree; outside it the model is chosen only when no model fits.",
+  "_note": "The instanced detail models (ADR 0086, 0088): data, so a new model or species is an entry here, not a code change. source: exported (models_dir, <name>.json) or generated (a function in vegetation/instancing.py). shapes: the archetypes (crown shapes) it stands in for; among a shape's models the crown radius/height ratio chooses. species: what the model represents (informational now; the key for species input later). height_m: optional [min, max]; evergreen: never chosen for a leaf-off tree; stretch false: drawn at its own proportions, not stretched to the measured crown; outside it the model is chosen only when no model fits.",
   "models": [
     {"name": "oak_medium", "source": "exported", "leaf": "broadleaf", "bark": "broadleaf",
      "shapes": ["round_broadleaf"], "species": ["Quercus robur"]},
@@ -14,6 +14,19 @@
     {"name": "pine_medium", "source": "exported", "leaf": "needle", "bark": "pine",
      "shapes": ["conifer"], "species": ["Pinus"], "evergreen": true},
     {"name": "pine_mature", "source": "exported", "leaf": "needle", "bark": "pine",
-     "shapes": ["conifer"], "species": ["Pinus radiata"], "evergreen": true}
+     "shapes": ["conifer"], "species": ["Pinus radiata"], "evergreen": true},
+    {"name": "palo_verde", "source": "exported", "leaf": "fine", "bark": "paloverde",
+     "shapes": ["desert_broadleaf"], "species": ["Parkinsonia"], "evergreen": true},
+    {"name": "mesquite", "source": "exported", "leaf": "fine", "bark": "mesquite",
+     "shapes": ["desert_broadleaf"], "species": ["Prosopis"], "evergreen": true},
+    {"name": "creosote", "source": "exported", "leaf": "fine", "bark": "mesquite",
+     "shapes": ["desert_shrub"], "species": ["Larrea tridentata"], "evergreen": true},
+    {"name": "prickly_pear", "source": "generated", "leaf": "pad", "bark": "mesquite",
+     "shapes": ["desert_shrub"], "species": ["Opuntia"], "evergreen": true},
+    {"name": "ocotillo", "source": "generated", "leaf": "fine", "bark": "ocotillo",
+     "shapes": ["desert_shrub"], "species": ["Fouquieria splendens"], "evergreen": true},
+    {"name": "saguaro", "source": "generated", "leaf": "succulent", "bark": "mesquite",
+     "shapes": ["columnar_succulent"], "species": ["Carnegiea gigantea"], "evergreen": true,
+     "stretch": false}
   ]
 }
