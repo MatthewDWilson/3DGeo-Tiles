@@ -193,10 +193,17 @@ class HttpClient:
     ) -> tuple[str, int]:
         """Download ``url`` to ``dest`` (resuming a ``.part`` file). Returns (sha256, size).
 
-        An existing ``dest`` whose checksum matches is reused without a request.
+        An existing ``dest`` whose checksum matches is reused without a request. With no
+        checksum yet (a first acquire interrupted after this file), an existing ``dest``
+        whose size equals the caller's ``size`` is reused too: ``dest`` only appears after
+        a complete download.
         """
         if dest.is_file() and sha256 is not None and sha256_file(dest) == sha256:
             return sha256, dest.stat().st_size
+        if dest.is_file() and sha256 is None and size is not None:
+            if dest.stat().st_size == size:
+                log.info("reused", url=strip_credentials(url), bytes=size)
+                return sha256_file(dest), size
         dest.parent.mkdir(parents=True, exist_ok=True)
         part = dest.with_name(dest.name + ".part")
         have = part.stat().st_size if part.is_file() else 0
