@@ -103,6 +103,7 @@ from three_dgeo_tiles.tiles.tileset import (
     TileContent,
     content_uri,
     layer_tileset,
+    tiles_version,
     write_json,
 )
 
@@ -1304,6 +1305,7 @@ class BuildingsStage:
     # 24: the building register (ADR 0076)
     # 25: roof texture rule matched with the archetype (ADR 0077)
     algorithm_version = "26"  # 26: facades fitted to the walls (ADR 0078)
+    writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # context (ADR 0072): each building's context label selects its style rule
     upstream: tuple[str, ...] = ("prepare", "features", "terrain", "context")
     lock_roles: tuple[str, ...] = ("buildings_3d", "building_register")
@@ -1691,7 +1693,7 @@ class BuildingsStage:
                 )  # fmt: skip
                 contents[cell] = TileContent(uri, box)
                 sizes[uri] = size
-        doc = layer_tileset(LAYERS["buildings"], contents, grid, anchor)
+        doc = layer_tileset(LAYERS["buildings"], contents, grid, anchor, tiles_version(ctx.config))
         write_json(ws.path / "tileset.json", doc)
 
         self._write_companion(ws.path / "_companion.parquet", records, grid, ctx.lock)

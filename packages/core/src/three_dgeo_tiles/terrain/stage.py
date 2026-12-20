@@ -57,6 +57,7 @@ from three_dgeo_tiles.tiles.tileset import (
     TileContent,
     content_uri,
     layer_tileset,
+    tiles_version,
     write_json,
 )
 
@@ -460,6 +461,7 @@ class TerrainStage:
     # 6: neutral anchor name in terrain_qa.json (ADR 0041); 9: canopy hillshade on
     # woodland ground (#52)
     algorithm_version = "10"  # 10: bus and lorry bays unsplit (#43)
+    writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     #: Only this style section reaches the fingerprint: the mesh, which every draped
     #: layer depends on, is not rebuilt for other style changes (``ground.seed``, not
     #: ``global_seed``, seeds the ground noise).
@@ -600,7 +602,9 @@ class TerrainStage:
             c: TileContent(r["uri"], Box(tuple(r["box"][0]), tuple(r["box"][1])), used[c])
             for c, r in tiles.items()
         }
-        doc = layer_tileset(LAYERS["terrain"], contents, ctx.grid, anchor)
+        doc = layer_tileset(
+            LAYERS["terrain"], contents, ctx.grid, anchor, tiles_version(ctx.config)
+        )
         write_json(ws.path / "tileset.json", doc)
 
         # QA: L3 meshes against LiDAR ground points (independent of the DEM).
