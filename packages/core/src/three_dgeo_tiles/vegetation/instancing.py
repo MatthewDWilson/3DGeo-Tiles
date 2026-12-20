@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Instanced detail trees: the phase 0 spike (ADR 0082). Opt-in; off by default.
+"""Instanced detail trees (ADR 0082; phase 1, ADR 0086). Opt-in; off by default.
 
 A small library of tree models is stored once, as external glTF buffers and textures.
 Detail tiles below L3 (each L3 cell split in four) hold one node per model with
@@ -18,6 +18,18 @@ Models (each with a licence record):
   leaves).
 - ``gltf``: a CC0 model converted to the same layout (``scripts/spike_instancing``).
 
+Phase 1 (ADR 0086):
+
+- The library is versioned (``LIBRARY_ID``, ``LIBRARY_VERSION``): ``library.json`` lists
+  every file's sha256, and its own sha256 is the library digest. A version is written once;
+  the same version with other content is an error.
+- Leaf textures are near-white luminance (mean ``LEAF_TEXTURE_MEAN``), so each tree's
+  leaves take its crown colour from the style palette, as the merged trees do: a
+  ``baseColorFactor`` per (part, colour), grouped per tile. Leaf-off trees draw the bark
+  parts only.
+- The model is chosen by crown shape: among the archetype's models, those whose
+  crown-radius/height ratio is closest to the tree's (``choose_model``).
+
 Coordinates: models are glTF (y-up), the trunk base at the origin, normalised to a
 ``REF_HEIGHT_M`` tree. Instances are placed in the layer frame (ENU at the anchor,
 converted to glTF axes), as the merged trees are, never in ECEF.
@@ -25,9 +37,12 @@ converted to glTF axes), as the merged trees are, never in ECEF.
 
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import math
+import os
+import shutil
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -42,6 +57,13 @@ from three_dgeo_tiles.gltf.writer import _pack_glb
 from three_dgeo_tiles.tiles.bounds import Box
 
 REF_HEIGHT_M = 10.0
+LIBRARY_ID = "trees"
+#: Bump whenever any model, texture or the layout changes (ADR 0086).
+LIBRARY_VERSION = "1.0.0"
+#: Mean of the opaque texels of each leaf texture (0-1); the tint divides by it.
+LEAF_TEXTURE_MEAN = 0.85
+#: Models whose crown/height ratio is within this (log) distance of the best are drawn.
+SHAPE_TOLERANCE = 0.15
 #: Horizontal stretch allowed against the model's own crown/height ratio.
 MAX_STRETCH = 0.3
 
@@ -244,7 +266,23 @@ def leaf_texture(kind: str, seed: int = 1, size: int = 256) -> bytes:
             )
             leaf = leaf.rotate(ang, center=(size / 2, size / 2))
             im.alpha_composite(leaf, (int(cx - size / 2), int(cy - size / 2)))
-    return _png(np.asarray(im, dtype=np.uint8))
+    return _png(_neutral(np.asarray(im, dtype=np.uint8)))
+
+
+def _neutral(rgba: npt.NDArray[np.uint8]) -> npt.NDArray[np.uint8]:
+    """Near-white luminance with the same pattern, the opaque texels' mean at
+    ``LEAF_TEXTURE_MEAN``, so ``baseColorFactor`` (the crown colour) sets the colour."""
+    rgb = rgba[..., :3].astype(np.float64) / 255
+    lum = rgb @ np.array([0.2126, 0.7152, 0.0722])
+    opaque = rgba[..., 3] > 0
+    if not opaque.any():
+        return rgba
+    v = lum / lum[opaque].mean() * LEAF_TEXTURE_MEAN
+    v = np.clip(v, 0, 1)
+    v = v / v[opaque].mean() * LEAF_TEXTURE_MEAN  # once more after the clip
+    out = rgba.copy()
+    out[..., :3] = np.clip(np.round(v * 255), 0, 255).astype(np.uint8)[..., None]
+    return out
 
 
 def bark_texture(seed: int = 2, size: int = 128) -> bytes:
@@ -315,18 +353,22 @@ def library_model(m: Model) -> LibraryModel:
     return LibraryModel(m, f"{m.name}.bin", b"".join(chunks), tuple(views))
 
 
-def write_library(models: Sequence[Model], directory: Path) -> dict[str, LibraryModel]:
-    """Model buffers, textures and a manifest with each model's licence."""
+def write_library(
+    models: Sequence[Model], directory: Path, version: str = LIBRARY_VERSION
+) -> dict[str, LibraryModel]:
+    """Model buffers, textures and ``library.json`` (each model's licence, every file's
+    sha256). The content depends only on the models and ``version``."""
     directory.mkdir(parents=True, exist_ok=True)
     lib = {m.name: library_model(m) for m in models}
-    for lm in lib.values():
-        (directory / lm.bin_name).write_bytes(lm.blob)
-    for name, data in texture_files().items():
+    blobs = {lm.bin_name: lm.blob for lm in lib.values()} | texture_files()
+    for name, data in blobs.items():
         (directory / name).write_bytes(data)
     manifest = {
-        "library": "vegetation-spike",
-        "generator": f"3dgeo-tiles {__version__}",
+        "library": LIBRARY_ID,
+        "version": version,
+        "files": {n: hashlib.sha256(d).hexdigest() for n, d in sorted(blobs.items())},
         "reference_height_m": REF_HEIGHT_M,
+        "leaf_texture_mean": LEAF_TEXTURE_MEAN,
         "models": {
             n: {
                 "file": lm.bin_name,
@@ -344,6 +386,61 @@ def write_library(models: Sequence[Model], directory: Path) -> dict[str, Library
     return lib
 
 
+def library_digest(directory: Path) -> str:
+    """The library's identity: the sha256 of its ``library.json`` (which lists the sha256
+    of every other file)."""
+    return hashlib.sha256((directory / "library.json").read_bytes()).hexdigest()
+
+
+class LibraryMismatchError(RuntimeError):
+    """The same library version already exists with other content."""
+
+
+def store_library(
+    models: Sequence[Model], directory: Path, version: str = LIBRARY_VERSION
+) -> tuple[dict[str, LibraryModel], str]:
+    """Write the library once into ``directory`` (a shared store, ``<root>/<version>``);
+    if it is already there, check that it is the same. Returns the models and digest."""
+    tmp = directory.with_name(f".{directory.name}-{os.getpid()}")
+    if tmp.exists():
+        shutil.rmtree(tmp)
+    lib = write_library(models, tmp, version)
+    digest = library_digest(tmp)
+    if directory.exists():
+        have = library_digest(directory)
+        shutil.rmtree(tmp)
+        if have != digest:
+            raise LibraryMismatchError(
+                f"library {LIBRARY_ID} {version} at {directory} differs ({have[:12]} != "
+                f"{digest[:12]}): bump LIBRARY_VERSION when the models change"
+            )
+    else:
+        directory.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            tmp.rename(directory)
+        except OSError:  # another build wrote it first
+            shutil.rmtree(tmp, ignore_errors=True)
+            if library_digest(directory) != digest:
+                raise LibraryMismatchError(f"library {LIBRARY_ID} {version} differs") from None
+    return lib, digest
+
+
+def choose_model(
+    names: Sequence[str],
+    library: Mapping[str, LibraryModel],
+    height_m: float,
+    crown_radius_m: float,
+    rng: np.random.Generator,
+) -> str:
+    """Among ``names``, a model whose crown radius/height ratio is close to the tree's:
+    every model within ``SHAPE_TOLERANCE`` (log ratio) of the closest is equally likely."""
+    want = math.log(max(crown_radius_m, 0.1) / max(height_m, 0.5))
+    dist = {n: abs(want - math.log(library[n].model.crown_radius_m / REF_HEIGHT_M)) for n in names}
+    best = min(dist.values())
+    near = sorted(n for n, d in dist.items() if d <= best + SHAPE_TOLERANCE)
+    return near[int(rng.integers(0, len(near)))]
+
+
 # -- instanced tiles -------------------------------------------------------------------
 
 
@@ -354,6 +451,36 @@ class Placement:
     yaw: float  # radians about +y
     scale: tuple[float, float, float]
     feature: int  # row in the tile's property table
+    #: Crown colour (``#rrggbb``, from the style palette); None: the texture as it is.
+    tint: str | None = None
+    #: Leaf-off (ADR 0081): the bark parts only.
+    leaf_off: bool = False
+
+
+def _parts(lm: LibraryModel, leaf_off: bool) -> list[tuple[str, Any]]:
+    return [(part, e) for part, e in lm.views if not (leaf_off and part.startswith("leaves"))]
+
+
+def tile_triangles(placements: Sequence[Placement], library: Mapping[str, LibraryModel]) -> int:
+    """Triangles drawn for these instances (leaf-off trees: bark only)."""
+    per: dict[tuple[str, bool], int] = {}
+    total = 0
+    for p in placements:
+        key = (p.model, p.leaf_off)
+        if key not in per:
+            parts = dict(_parts(library[p.model], p.leaf_off))
+            per[key] = sum(len(q.indices) // 3 for q in library[p.model].model.parts
+                           if q.name in parts)  # fmt: skip
+        total += per[key]
+    return total
+
+
+def tint_factor(colour: str) -> list[float]:
+    """``baseColorFactor`` for a leaf texture of mean ``LEAF_TEXTURE_MEAN`` so the leaves
+    average the crown colour, as ``COLOR_0`` does on the merged trees."""
+    c = colour.lstrip("#")
+    rgb = [int(c[i : i + 2], 16) / 255 / LEAF_TEXTURE_MEAN for i in (0, 2, 4)]
+    return [round(min(v, 1.0), 4) for v in rgb] + [1.0]
 
 
 def placement_scale(
@@ -383,10 +510,11 @@ def instanced_glb(
     """One node per model used, instanced; models and textures by ``uri`` under
     ``library_uri`` (or embedded with ``embed``). Returns the content box (ENU) and the
     file size."""
-    by_model: dict[str, list[Placement]] = {}
+    groups: dict[tuple[str, str, bool], list[Placement]] = {}
     for p in placements:
-        by_model.setdefault(p.model, []).append(p)
-    names = sorted(by_model)
+        groups.setdefault((p.model, p.tint or "", p.leaf_off), []).append(p)
+    keys = sorted(groups)
+    names = sorted({k[0] for k in keys})
     chunks: list[bytes] = []
     buffers: list[dict[str, Any]] = [{}]  # 0 = the GLB BIN chunk
     views: list[dict[str, Any]] = []
@@ -408,27 +536,33 @@ def instanced_glb(
         )
         return len(accessors) - 1
 
-    # Materials and textures (only those used)
-    used_mats = sorted({part for n in names for part, _ in library[n].views})
+    # Textures (one per material kind used) and materials (one per part and tint)
     images: list[dict[str, Any]] = []
     textures: list[dict[str, Any]] = []
     materials: list[dict[str, Any]] = []
     tex_files = texture_files() if embed else {}
-    mat_index: dict[str, int] = {}
-    for m in used_mats:
-        spec = MATERIALS[m]
-        if embed:
-            images.append(
-                {"bufferView": local(tex_files[spec["texture"]]), "mimeType": "image/png"}
-            )
-        else:
-            images.append({"uri": f"{library_uri}{spec['texture']}"})
-        textures.append({"sampler": 0, "source": len(images) - 1})
+    tex_index: dict[str, int] = {}
+    mat_index: dict[tuple[str, str], int] = {}
+
+    def material(part: str, tint: str) -> int:
+        key = (part, tint if part.startswith("leaves") else "")
+        if key in mat_index:
+            return mat_index[key]
+        spec = MATERIALS[part]
+        if spec["texture"] not in tex_index:
+            if embed:
+                images.append(
+                    {"bufferView": local(tex_files[spec["texture"]]), "mimeType": "image/png"}
+                )
+            else:
+                images.append({"uri": f"{library_uri}{spec['texture']}"})
+            textures.append({"sampler": 0, "source": len(images) - 1})
+            tex_index[spec["texture"]] = len(textures) - 1
         mat: dict[str, Any] = {
-            "name": m,
+            "name": f"{part}{'_' + key[1].lstrip('#') if key[1] else ''}",
             "pbrMetallicRoughness": {
-                "baseColorTexture": {"index": len(textures) - 1},
-                "baseColorFactor": spec["color"],
+                "baseColorTexture": {"index": tex_index[spec["texture"]]},
+                "baseColorFactor": tint_factor(key[1]) if key[1] else spec["color"],
                 "metallicFactor": 0.0,
                 "roughnessFactor": 0.9,
             },
@@ -438,11 +572,13 @@ def instanced_glb(
             mat["alphaMode"] = "MASK"
             mat["alphaCutoff"] = 0.5
         materials.append(mat)
-        mat_index[m] = len(materials) - 1
+        mat_index[key] = len(materials) - 1
+        return mat_index[key]
 
     meshes: list[dict[str, Any]] = []
     nodes: list[dict[str, Any]] = []
     corners_enu: list[npt.NDArray[np.float64]] = []
+    part_acc: dict[tuple[str, str], dict[str, int]] = {}
     for n in names:
         lm = library[n]
         if embed:
@@ -450,7 +586,6 @@ def instanced_glb(
         else:
             buffers.append({"uri": f"{library_uri}{lm.bin_name}", "byteLength": len(lm.blob)})
             buf, base = len(buffers) - 1, 0
-        prims = []
         for part, entries in lm.views:
             acc: dict[str, int] = {}
             for attr, off, length, count, typ in entries:
@@ -465,16 +600,23 @@ def instanced_glb(
                     acc[attr] = accessor(v, U32, count, typ)
                 else:
                     acc[attr] = accessor(v, F32, count, typ)
-            prims.append(
-                {
-                    "attributes": {k: acc[k] for k in ("POSITION", "NORMAL", "TEXCOORD_0")},
-                    "indices": acc["indices"],
-                    "material": mat_index[part],
-                    "mode": 4,
-                }
-            )
-        meshes.append({"name": n, "primitives": prims})
-        ps = by_model[n]
+            part_acc[(n, part)] = acc
+    for n, tint, leaf_off in keys:
+        lm = library[n]
+        prims = [
+            {
+                "attributes": {
+                    k: part_acc[(n, part)][k] for k in ("POSITION", "NORMAL", "TEXCOORD_0")
+                },
+                "indices": part_acc[(n, part)]["indices"],
+                "material": material(part, tint),
+                "mode": 4,
+            }
+            for part, _ in _parts(lm, leaf_off)
+        ]
+        label = f"{n}{'_' + tint.lstrip('#') if tint else ''}{'_leafoff' if leaf_off else ''}"
+        meshes.append({"name": label, "primitives": prims})
+        ps = groups[(n, tint, leaf_off)]
         t = np.array([p.translation for p in ps], dtype=np.float32)
         r = np.array([_quat_y(p.yaw) for p in ps], dtype=np.float32)
         s = np.array([p.scale for p in ps], dtype=np.float32)
@@ -487,7 +629,7 @@ def instanced_glb(
         }
         nodes.append(
             {
-                "name": n,
+                "name": label,
                 "mesh": len(meshes) - 1,
                 "extensions": {
                     "EXT_mesh_gpu_instancing": {"attributes": inst},

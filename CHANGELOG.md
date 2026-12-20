@@ -4,7 +4,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
-## [0.23.1] — 2026-12-20
+## [0.24.1] — 2026-12-20
 
 - Buildings catalogue (`docs/catalogue/buildings.md`, index `docs/catalogue/README.md`). It lists everything the buildings layer can contain, each entry with an example render and links to METHODS and the ADRs:
   - reconstruction levels and their shares at ten products;
@@ -17,6 +17,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
   - `scripts/catalogue/render_buildings.py`, fixed-camera renders, reusing the E3 renderer (ADR 0085);
   - `scripts/catalogue/building_stats.py`, the share tables.
 - Documentation only; products are unchanged.
+
+## [0.24.0] — 2026-12-20
+
+- Instanced detail trees, phase 1 part A1 (ADR 0086; still opt-in). A versioned tree library (`trees` 1.0.0, sha256 per file, written once), bundled in the product or shared beside the products (`libraries` in the manifest, `/libraries/` in `serve`); per-tree tint from the style palette on neutral leaf textures, seasonal palettes and leaf-off included; models chosen by crown shape; at most 2 M triangles per detail tile (quarter splits); every L3 cell (`cells: []`). Archetypes without a model (mangrove, palm, arid forms) stay merged in detail tiles. `style_choices.detail_model` records the model drawn. Vegetation algorithm version 15. New vegetation catalogue `docs/catalogue/vegetation.md` with renders (`scripts/evaluate/catalogue_renders.py`, `vegetation_catalogue.py`).
 
 ## [0.23.0] — 2026-12-20
 

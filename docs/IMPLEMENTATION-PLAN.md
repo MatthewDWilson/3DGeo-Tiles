@@ -353,6 +353,8 @@ Use the tested spike `reference/spikes/make_glb_with_metadata.py` as the startin
 - **Writer API:** `write_glb(path, primitives: list[PrimitiveSpec], property_table: pa.Table | None, schema: dict, texture: bytes | None)`. Validate every output in unit tests with the Node validator (`--tileContentFile`).
 - **Never** pass final GLBs through trimesh export or gltfpack.
 
+(Amendment, 0.24.0, approved in Decisions batch 2, P2-17 (the owner on hub #9, 2026-12-20 01:31 UTC): when vegetation instancing is enabled (opt-in, ADR 0082 and 0086), the instanced detail tiles (`*.trees.glb`) use `EXT_mesh_gpu_instancing` and reference the tree library's buffers and textures as external files (`layers/vegetation/assets/trees/<version>/`, or `<output>/libraries/trees/<version>/` in shared mode) instead of one embedded buffer. All other GLBs are unchanged.)
+
 ### 5.5 Feature identity
 
 | Feature | `feature_id` | Notes |
@@ -388,6 +390,8 @@ build/<aoi_id>/latest.json                # mutable pointer, written atomically 
 ```
 
 (Amendment, 0.4.0, design approved in Decisions batch 1, P2-1; merge pending in batch 2: the `citymodel/` folder and the manifest's `citymodel` block exist only when the city model is enabled; see `docs/CITYMODEL.md`.)
+
+(Amendment, 0.24.0, approved in Decisions batch 2, P2-17 (the owner on hub #9, 2026-12-20 01:31 UTC): with vegetation instancing in `shared` library mode, publish places the tree library once at `<output>/libraries/trees/<version>/`, beside the products, and the manifest gains `libraries: [{id, version, sha256}]`. Instanced trees' `style_choices` gain `detail_model`. Nothing changes when instancing is off; see ADR 0086.)
 
 (As built: publish writes `qa/qa-report.{json,md}`, `qa/validator-report.json`, `qa/stages.json` and `qa/stages/<stage>_qa.json`, but no `qa/screenshots/`. Screenshots come from the Playwright viewer suite (§5.9) and are kept outside the product.)
 

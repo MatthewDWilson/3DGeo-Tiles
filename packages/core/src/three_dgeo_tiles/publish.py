@@ -5,6 +5,9 @@
 2. Add ``qa/``: ``stages.json`` (fingerprint, seconds, peak RSS per stage),
    ``stages/<stage>_qa.json``, ``validator-report.json``, ``qa-report.{json,md}``.
 3. Move it to ``<output>/<aoi_id>/<fp16>/`` (an immutable product dir).
+   Shared model libraries the manifest lists (ADR 0086) are copied first from the data
+   dir's store to ``<output>/libraries/<id>/<version>/`` (written once, checked by
+   digest), where the tiles reference them, so the validator and QA can read them.
 4. Only when the QA report has no blockers (integrity and join, validator errors,
    failed thresholds, budgets over 2×), replace ``latest.json`` atomically (tmp +
    ``os.replace``). A failed build leaves the pointer on the previous product.
@@ -64,6 +67,37 @@ def run_validation(product: Path) -> dict[str, Any]:
     return result
 
 
+def publish_libraries(product: Path, store: Path, dest_root: Path) -> list[Path]:
+    """Copy the shared libraries ``product/manifest.json`` lists from ``store`` to
+    ``dest_root`` (``<id>/<version>``), unless the same digest is already there."""
+    import hashlib
+
+    manifest = json.loads((product / "manifest.json").read_text(encoding="utf-8"))
+    out = []
+    for lib in manifest.get("libraries", ()):
+        rel = Path(lib["id"]) / lib["version"]
+        src, dest = store / rel, dest_root / rel
+
+        def digest(d: Path) -> str:
+            return hashlib.sha256((d / "library.json").read_bytes()).hexdigest()
+
+        if not (src / "library.json").is_file() or digest(src) != lib["sha256"]:
+            raise PublishError(f"library {rel} not in the store or changed: {src}")
+        if dest.exists():
+            if digest(dest) != lib["sha256"]:
+                raise PublishError(f"library {rel} already published with other content")
+        else:
+            tmp = dest.with_name(f".{dest.name}-{os.getpid()}")
+            shutil.copytree(src, tmp, dirs_exist_ok=True)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                tmp.rename(dest)
+            except OSError:  # published meanwhile by another build
+                shutil.rmtree(tmp, ignore_errors=True)
+        out.append(dest)
+    return out
+
+
 def read_latest(aoi_dir: Path) -> str | None:
     p = aoi_dir / "latest.json"
     if not p.is_file():
@@ -93,6 +127,7 @@ def publish(
     if staging.exists():
         shutil.rmtree(staging)
     _link_tree(tiles.dir, staging)
+    publish_libraries(staging, ctx.cache_root.parent / "libraries", output_root / "libraries")
 
     qa = staging / "qa"
     (qa / "stages").mkdir(parents=True, exist_ok=True)
