@@ -13,6 +13,11 @@
 - The label alias reaches the shader as `fsInput.featureIds.phenology`.
 - The 3D Tiles validator reports 0 errors and 0 warnings on the tileset.
 
-So a tree's phenology code can travel as a second instance feature-ID set.
+**Second test, the same day:**
+- A plain, non-instanced copy of the cube sits beside the three.
+- The shader body is wrapped in `#ifdef HAS_INSTANCING`, which CesiumJS defines only for instanced models.
+- **Result:** the plain cube renders grey and untouched, with no shader error. Without the guard, a primitive that lacks the `phenology` set would fail to compile. CesiumJS checks metadata use per primitive, but not feature-ID use (`CustomShaderPipelineStage.js`).
+
+So a tree's phenology code can travel as a second instance feature-ID set, and the shader can sit on the product's root tileset.
 
 Run it as `3dgeo-heavy pixi run python reference/spikes/phenology-feature-id/render.py <dir> <png>`, after `make_tileset.py <dir>` and copying `index.html` into `<dir>`.

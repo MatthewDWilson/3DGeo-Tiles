@@ -51,3 +51,15 @@ north = [-math.sin(lat) * math.cos(lon), -math.sin(lat) * math.sin(lon), math.co
 m = east + [0] + north + [0] + up + [0] + [X, Y, Z, 1]
 ts = {"asset": {"version": "1.1"}, "geometricError": 100, "root": {"transform": m, "boundingVolume": {"sphere": [0, 0, 0, 30]}, "geometricError": 0, "refine": "ADD", "content": {"uri": "cubes.glb"}}}
 (out / "tileset.json").write_text(json.dumps(ts))
+# A plain (not instanced) copy of the cube beside them: the shader must leave it alone.
+import struct as _st
+_b = (out / "cubes.glb").read_bytes()
+_jl = _st.unpack("<I", _b[12:16])[0]
+_j = json.loads(_b[20:20 + _jl]); _rest = _b[20 + _jl:]
+_j["nodes"][0].pop("extensions"); _j["nodes"][0]["translation"] = [0, 0, -12]
+_j["extensionsUsed"] = []; _j.pop("extensionsRequired")
+_jb = json.dumps(_j).encode(); _jb += b" " * (-len(_jb) % 4)
+(out / "plain.glb").write_bytes(_st.pack("<III", 0x46546C67, 2, 12 + 8 + len(_jb) + len(_rest)) + _st.pack("<II", len(_jb), 0x4E4F534A) + _jb + _rest)
+ts["root"]["contents"] = [ts["root"].pop("content"), {"uri": "plain.glb"}]
+(out / "tileset.json").write_text(json.dumps(ts))
+
