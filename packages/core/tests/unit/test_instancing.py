@@ -370,3 +370,23 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
     assert extra() != base
     off = SimpleNamespace(config={"vegetation": {"instancing": {"enabled": False}}})
     assert stage.extra_fingerprint(off) == {}
+
+
+def test_photo_textures_are_credited_in_the_product_attribution(tmp_path: Path) -> None:
+    """ADR 0088: CC BY textures in the tree library are credited in ATTRIBUTION.md (and
+    attribution.json); generated textures are not listed, and products without photo
+    textures keep their attribution unchanged."""
+    from three_dgeo_tiles.tiles.stage import asset_credits, attribution_md
+
+    credits = inst.texture_credits(inst.texture_files(_photo_dir(tmp_path)))
+    assert [c["file"] for c in credits] == ["bark_pine.png"]
+    assert credits[0]["author"] == "A. Person" and credits[0]["licence"] == "CC BY 4.0"
+    assert inst.texture_credits(inst.texture_files()) == []
+    merged = asset_credits([{"asset_credits": credits}, {}, {"asset_credits": credits}])
+    assert merged == credits  # once each
+    src = {"title": "T", "licence": "L", "attribution": "A"}
+    plain = attribution_md({"sources": [src]})
+    md = attribution_md({"sources": [src], "assets": merged})
+    assert md.startswith(plain.rstrip("\n"))
+    assert "## Tree library textures" in md and "A. Person; CC BY 4.0" in md
+    assert "https://example.org/file" in md

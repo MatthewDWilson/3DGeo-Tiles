@@ -403,6 +403,17 @@ def library_model(m: Model) -> LibraryModel:
     return LibraryModel(m, f"{m.name}.bin", b"".join(chunks), tuple(views))
 
 
+def texture_credits(textures: TextureSet) -> list[dict[str, Any]]:
+    """The textures that are not generated here, with what their licences ask to be
+    credited (source, author, licence), sorted by file."""
+    keys = ("description", "author", "licence", "licence_url", "source")
+    return [
+        {"file": n, **{k: r.get(k) for k in keys}}
+        for n, r in sorted(textures.records.items())
+        if r.get("licence") != GENERATED_TEXTURES
+    ]
+
+
 def write_library(
     models: Sequence[Model],
     directory: Path,

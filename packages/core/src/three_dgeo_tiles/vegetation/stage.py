@@ -599,6 +599,8 @@ def library_inputs(inst_cfg: Mapping[str, Any]) -> dict[str, Any]:
         else "generated"
     )
     return {
+        # what the stage writes about the library: 2 adds the texture credits (ADR 0088)
+        "outputs": 2,
         "version": str(lib_cfg.get("version") or inst.LIBRARY_VERSION),
         "models": dict(sorted(files.items())),
         "textures": textures,
@@ -1138,6 +1140,12 @@ class VegetationStage:
             "companion": "_companion.parquet",
             "qa": "vegetation_qa.json",
             **summary,
+            # Photo textures in the tree library, credited in ATTRIBUTION.md (ADR 0088)
+            **(
+                {"asset_credits": inst_qa["texture_credits"]}
+                if inst_qa and inst_qa.get("texture_credits")
+                else {}
+            ),
             # A shared library is published beside the product (ADR 0086)
             **(
                 {"libraries": [{**inst_qa["library"], "store": str(_library_store(ctx))}]}
@@ -1327,6 +1335,8 @@ class VegetationStage:
             "library": {"id": inst.LIBRARY_ID, "version": version, "sha256": digest,
                         "mode": "shared" if shared else "bundle"},
             "embed": embed, "max_triangles": budget, "tiles": {}, "over_budget": [],
+            # Photo textures to credit with the product (CC BY, ADR 0088)
+            "texture_credits": inst.texture_credits(textures),
         }  # fmt: skip
 
         def placements_of(inside: list[dict[str, Any]]) -> list[inst.Placement]:
