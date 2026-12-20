@@ -562,11 +562,19 @@ TREE_MODELS: list[dict[str, Any]] = json.loads(
 )["models"]
 
 #: The detail models that stand in for each archetype (crown shape), in file order.
-#: Archetypes not listed keep their merged mesh in the detail tiles.
+#: Archetypes not listed keep their merged mesh in the detail tiles. Models with
+#: ``"by_shape": false`` are in the library but not here: only species input (a later
+#: ADR) selects them (ADR 0090).
 DETAIL_MODELS: dict[str, list[str]] = {}
 for _m in TREE_MODELS:
-    for _shape in _m["shapes"]:
-        DETAIL_MODELS.setdefault(_shape, []).append(_m["name"])
+    if _m.get("by_shape", True):
+        for _shape in _m["shapes"]:
+            DETAIL_MODELS.setdefault(_shape, []).append(_m["name"])
+
+#: Models chosen only by species (``"by_shape": false``, ADR 0090).
+SPECIES_ONLY: frozenset[str] = frozenset(
+    m["name"] for m in TREE_MODELS if m.get("by_shape", True) is False
+)
 
 
 #: Evergreen models (``"evergreen": true``): never chosen for a leaf-off tree (ADR 0088).
@@ -583,8 +591,9 @@ EXPORTED_MODELS: tuple[tuple[str, str, str], ...] = tuple(
 
 def library_inputs(inst_cfg: Mapping[str, Any]) -> dict[str, Any]:
     """What the tree library is made from (ADR 0088): its version, the sha256 of every
-    model file and the texture records. In the fingerprint when instancing is on, so a
-    new library version, model or texture rebuilds the detail tiles."""
+    model file and the texture records, and of the code that generates models and
+    textures (ADR 0090). In the fingerprint when instancing is on, so a new library
+    version, model, texture or generator rebuilds the detail tiles."""
     from three_dgeo_tiles.vegetation import instancing as inst
 
     lib_cfg = inst_cfg.get("library") or {}
@@ -596,6 +605,8 @@ def library_inputs(inst_cfg: Mapping[str, Any]) -> dict[str, Any]:
         for part in json.loads(meta.read_text(encoding="utf-8"))["parts"].values():
             for f in part["files"].values():
                 files[f] = hashlib.sha256((mdir / f).read_bytes()).hexdigest()
+    here = Path(__file__).parent
+    generators = [*sorted(here.glob("*_models.py")), here / "instancing.py"]
     tdir = inst_cfg.get("textures_dir")
     textures = (
         hashlib.sha256((Path(str(tdir)).expanduser() / "textures.json").read_bytes()).hexdigest()
@@ -611,6 +622,8 @@ def library_inputs(inst_cfg: Mapping[str, Any]) -> dict[str, Any]:
         ).hexdigest(),
         "models": dict(sorted(files.items())),
         "textures": textures,
+        # generated models and textures: a change to their code is a new library content
+        "generators": {m.name: hashlib.sha256(m.read_bytes()).hexdigest() for m in generators},
     }
 
 

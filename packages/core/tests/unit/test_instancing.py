@@ -260,20 +260,20 @@ def test_serve_routes_libraries(tmp_path: Path) -> None:
 
 
 def test_archetypes_without_a_model_stay_merged() -> None:
-    """ADR 0086: archetypes without a model (palms and mangroves; the arid forms until
-    A3, ADR 0089) are not drawn as a broadleaf model; they keep their archetype."""
+    """ADR 0086: archetypes without a model (mangroves; the arid forms until A3, palms
+    until ADR 0090) are not drawn as a broadleaf model; they keep their archetype."""
     from three_dgeo_tiles.vegetation.archetypes import KINDS
     from three_dgeo_tiles.vegetation.stage import DETAIL_MODELS, kept_archetype
 
     assert set(DETAIL_MODELS) <= set(KINDS)
-    assert {"palm", "mangrove"}.isdisjoint(DETAIL_MODELS)
+    assert {"mangrove"}.isdisjoint(DETAIL_MODELS)
     trees = {
         "a": [{"row": {"feature_id": "t1"}, "kind": "round_broadleaf"},
               {"row": {"feature_id": "t2"}, "kind": "palm"}],
         "b": [{"row": {"feature_id": "t3"}, "kind": "mangrove"},
               {"row": {"feature_id": "t4"}, "kind": "conifer"}],
     }  # fmt: skip
-    assert kept_archetype(trees, DETAIL_MODELS) == {"t2", "t3"}
+    assert kept_archetype(trees, DETAIL_MODELS) == {"t3"}  # palms have models (ADR 0090)
 
 
 def test_needle_tufts_cover_more_of_the_card() -> None:
@@ -329,7 +329,7 @@ def test_photo_textures_are_checked(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="sha256"):
         inst.texture_files(_photo_dir(tmp_path, sha="0" * 64))
     with pytest.raises(ValueError, match="unknown texture"):
-        inst.texture_files(_photo_dir(tmp_path / "b", name="leaf_fern.png"))
+        inst.texture_files(_photo_dir(tmp_path / "b", name="leaf_unknown.png"))
 
 
 def test_bark_material_per_kind() -> None:
@@ -368,6 +368,12 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
     assert extra(textures_dir=str(_photo_dir(tmp_path))) != base
     (mdir / "pine_mature.p.bin").write_bytes(b"retuned")
     assert extra() != base
+    # ADR 0090: the generators' code is in it too (a texture fix reused stale tiles)
+    assert set(base["tree_library"]["generators"]) == {
+        "instancing.py",
+        "desert_models.py",
+        "rosette_models.py",
+    }
     off = SimpleNamespace(config={"vegetation": {"instancing": {"enabled": False}}})
     assert stage.extra_fingerprint(off) == {}
 
@@ -406,7 +412,7 @@ def test_detail_models_are_data() -> None:
         assert f"leaves_{m['leaf']}" in inst.MATERIALS
         assert ("bark" if m["bark"] == "broadleaf" else f"bark_{m['bark']}") in inst.MATERIALS
         assert m["shapes"] and m["species"]
-    assert DETAIL_MODELS["round_broadleaf"][-1] == "cabbage_tree"
+    assert "cabbage_tree" in DETAIL_MODELS["round_broadleaf"]
     assert ("pine_mature", "needle", "pine") in EXPORTED_MODELS
 
 
@@ -439,7 +445,7 @@ def test_evergreen_models_are_marked_in_the_data() -> None:
 
     assert {"cabbage_tree", "pine_medium", "pine_mature", "saguaro"} <= EVERGREEN
     deciduous = [n for n in DETAIL_MODELS["round_broadleaf"] if n not in EVERGREEN]
-    assert deciduous == ["oak_medium", "ash_medium", "jacaranda"]
+    assert deciduous == ["oak_medium", "ash_medium", "jacaranda", "multistem"]
 
 
 def test_desert_plants_are_in_the_library() -> None:
@@ -471,3 +477,36 @@ def test_every_material_has_a_generated_texture() -> None:
         assert mat["texture"] in files, name
     for kind in ("oak", "aspen", "pinnate"):
         assert f"leaves_{kind}" in inst.MATERIALS
+
+
+def test_species_only_models_are_never_chosen_by_shape() -> None:
+    """ADR 0090: weeping, rain tree, crownshaft palm and tree fern are in the library but
+    not among any shape's models; species input (later) selects them."""
+    from three_dgeo_tiles.vegetation import rosette_models as rm
+    from three_dgeo_tiles.vegetation.stage import DETAIL_MODELS, SPECIES_ONLY, TREE_MODELS
+
+    assert {"weeping", "raintree", "crownshaft_palm", "tree_fern"} == SPECIES_ONLY
+    assert not SPECIES_ONLY & {n for ms in DETAIL_MODELS.values() for n in ms}
+    assert {m["name"] for m in TREE_MODELS} >= SPECIES_ONLY
+    assert DETAIL_MODELS["palm"] == ["fan_palm", "feather_palm"]
+    for m in (rm.palm("fan"), rm.palm("feather"), rm.palm("crownshaft"), rm.tree_fern()):
+        assert m.triangles < 3000  # lean: the leaf detail is in the textures
+        assert abs(m.bounds[1][1] - inst.REF_HEIGHT_M) < 1e-3
+        for q in m.parts:
+            assert q.name in inst.MATERIALS
+    with pytest.raises(ValueError, match="unknown palm"):
+        rm.palm("coconut")
+
+
+def test_leaf_textures_survive_mipmapping() -> None:
+    """ADR 0090: leaves drawn as thin lines vanish at distance (the GPU samples a small
+    mip level, the averaged alpha falls under the 0.5 cutoff), as the first palm fronds
+    did. Every generated leaf texture keeps at least 25% coverage at 16 px."""
+    import io
+
+    from PIL import Image
+
+    for kind in ("broadleaf", "needle", "fine", "fan", "frond", "fern", "strap"):
+        a = Image.open(io.BytesIO(inst.leaf_texture(kind))).getchannel("A")
+        small = np.asarray(a.resize((16, 16), Image.Resampling.BOX), dtype=float) / 255
+        assert (small >= 0.5).mean() >= 0.25, kind

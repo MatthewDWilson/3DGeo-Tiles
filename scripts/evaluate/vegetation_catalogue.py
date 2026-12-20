@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from three_dgeo_tiles.vegetation import archetypes as arch
-from three_dgeo_tiles.vegetation.stage import DETAIL_MODELS
+from three_dgeo_tiles.vegetation.stage import DETAIL_MODELS, SPECIES_ONLY, TREE_MODELS
 
 REPO = Path(__file__).resolve().parents[2]
 DOC = REPO / "docs" / "catalogue" / "vegetation.md"
@@ -75,6 +75,14 @@ MODELS: dict[str, str] = {
     "creosote": "Creosote bush (EZ-Tree, retuned)",
     "palo_verde": "Palo verde (EZ-Tree, retuned)",
     "mesquite": "Mesquite (EZ-Tree, retuned)",
+    "pohutukawa": "Pōhutukawa, spreading dome (EZ-Tree, retuned)",
+    "multistem": "Small multi-stem tree (EZ-Tree, retuned)",
+    "weeping": "Weeping tree (EZ-Tree, retuned)",
+    "raintree": "Rain tree / flame tree umbrella (EZ-Tree, retuned)",
+    "fan_palm": "Fan palm (generated)",
+    "feather_palm": "Feather palm (generated)",
+    "crownshaft_palm": "Crownshaft palm (generated)",
+    "tree_fern": "Tree fern (generated)",
 }
 TEXTURE_USE: dict[str, str] = {
     "bark.png": "bark of the broadleaf and columnar models",
@@ -91,6 +99,13 @@ TEXTURE_USE: dict[str, str] = {
     "bark_paloverde.png": "palo verde bark (green)",
     "bark_mesquite.png": "mesquite and creosote bark",
     "bark_ocotillo.png": "ocotillo stems",
+    "leaf_fan.png": "fan palm blades",
+    "leaf_frond.png": "feather and crownshaft palm fronds",
+    "leaf_fern.png": "tree fern fronds",
+    "bark_palm.png": "fan and crownshaft palm trunks",
+    "bark_phoenix.png": "feather palm trunk",
+    "bark_crownshaft.png": "the green crownshaft",
+    "bark_fern.png": "tree fern trunk",
     "leaf_needle.png": "pine needle cards",
     "leaf_strap.png": "tī kōuka strap leaves",
 }
@@ -206,7 +221,10 @@ def main() -> None:
         if (key, v) not in shots:
             return "(no render yet)"
         name, p = shots[(key, v)]
-        return f"![{v}](vegetation/{name})<br>{p['site']}, {p['height_m']:.1f} m"
+        note = ""
+        if name.startswith("show-"):  # a showcase build: every tree drawn as this model
+            note = "<br>showcase build (every tree drawn as this model)"
+        return f"![{v}](vegetation/{name})<br>{p['site']}, {p['height_m']:.1f} m{note}"
 
     md = [
         "# Vegetation catalogue",
@@ -267,6 +285,9 @@ def main() -> None:
     for n, m in sorted(lib["models"].items()):
         title = MODELS.get(n, n)
         kind = ", ".join(f"`{k}`" for k, ms in DETAIL_MODELS.items() if n in ms) or "–"
+        if n in SPECIES_ONLY:
+            shapes = next(m["shapes"] for m in TREE_MODELS if m["name"] == n)
+            kind = "species input only (" + ", ".join(f"`{k}`" for k in shapes) + ")"
         md.append(
             f"| **{title}** (`{n}`) | {kind} | {m['source']} | {_licence(m['licence'])} | "
             f"{m['triangles']:,} | {img('detail_model', n)} |"
