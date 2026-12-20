@@ -34,26 +34,33 @@ def _unit(v: F) -> F:
     return v / n if n > 1e-9 else np.array([1.0, 0.0, 0.0])
 
 
-def ribbon(b: Builder, mat: str, pts: F, width: npt.ArrayLike) -> None:
+def ribbon(b: Builder, mat: str, pts: F, width: npt.ArrayLike, keel: float = 0.0) -> None:
     """A leaf as a ribbon along ``pts`` (n x 3), lying across the horizontal (its normal
-    near up), ``width`` per point. UV: u across (0..1, midrib at 0.5), v along (0 at the
-    base, 1 at the tip)."""
+    near up), ``width`` per point. With ``keel`` (radians), the two halves rise from the
+    midrib in a V, as palm and fern leaflets do, so the leaf shows from the side too
+    (ADR 0090). UV: u across (0..1, midrib at 0.5), v along (0 at the base, 1 at the
+    tip)."""
     n = len(pts)
     w = np.broadcast_to(np.asarray(width, dtype=np.float64), (n,))
     tang = np.gradient(pts, axis=0)
+    ca, sa = math.cos(keel), math.sin(keel)
     pos, nrm, uv = [], [], []
     for k in range(n):
         t = _unit(tang[k])
         side = np.cross(t, UP)
         side = _unit(side) if np.linalg.norm(side) > 1e-6 else np.array([1.0, 0.0, 0.0])
         nn = _unit(np.cross(side, t))
-        pos += [pts[k] - side * w[k] / 2, pts[k] + side * w[k] / 2]
-        nrm += [nn, nn]
-        uv += [[0.0, k / (n - 1)], [1.0, k / (n - 1)]]
+        half = w[k] / 2
+        pos += [pts[k] - side * half * ca + nn * half * sa, pts[k],
+                pts[k] + side * half * ca + nn * half * sa]  # fmt: skip
+        nrm += [_unit(nn * ca + side * sa), nn, _unit(nn * ca - side * sa)]
+        v = k / (n - 1)
+        uv += [[0.0, v], [0.5, v], [1.0, v]]
     tris = []
     for k in range(n - 1):
-        a, c = 2 * k, 2 * k + 2
-        tris += [[a, a + 1, c + 1], [a, c + 1, c]]
+        a, c = 3 * k, 3 * k + 3
+        for j in range(2):
+            tris += [[a + j, a + j + 1, c + j + 1], [a + j, c + j + 1, c + j]]
     b.add(mat, np.array(pos), np.array(nrm), np.array(uv), np.array(tris))
 
 
@@ -151,7 +158,7 @@ def palm(kind: str = "fan", seed: int = 21) -> Model:
             ln = rng.uniform(4.2, 5.2)
             sag = ln * (0.25 + 0.25 * (1 - d[1]))
             pts = arch(top, d, ln, sag)
-            ribbon(b, "leaves_frond", pts, np.linspace(0.6, 0.25, len(pts)) * ln / 4.5)
+            ribbon(b, "leaves_frond", pts, np.linspace(0.6, 0.25, len(pts)) * ln / 4.5, keel=0.6)
     else:
         top = _trunk(b, "bark_palm", 11.0, 0.3, 0.2, lean)
         shaft = np.array([top + UP * t for t in np.linspace(0.0, 1.6, 5)])
@@ -160,7 +167,7 @@ def palm(kind: str = "fan", seed: int = 21) -> Model:
         for d in _directions(rng, 11, 70.0, 5.0):
             ln = rng.uniform(3.0, 3.6)
             pts = arch(top, d, ln, ln * 0.6, 9)
-            ribbon(b, "leaves_frond", pts, np.linspace(0.9, 0.3, len(pts)))
+            ribbon(b, "leaves_frond", pts, np.linspace(0.9, 0.3, len(pts)), keel=0.6)
     source = f"three_dgeo_tiles.vegetation.rosette_models.palm({kind!r}, seed={seed})"
     return b.model(f"{kind}_palm", source)
 
@@ -177,7 +184,7 @@ def tree_fern(seed: int = 22) -> Model:
         ln = rng.uniform(2.4, 3.0)
         pts = arch(top, d, ln, ln * 0.35, 8)
         ribbon(b, "leaves_fern", pts, np.linspace(0.45, 0.9, len(pts)) * np.r_[
-            np.linspace(1.0, 1.0, len(pts) - 2), [0.6, 0.15]])  # fmt: skip
+            np.linspace(1.0, 1.0, len(pts) - 2), [0.6, 0.15]], keel=0.35)  # fmt: skip
     return b.model(
         "tree_fern", f"three_dgeo_tiles.vegetation.rosette_models.tree_fern(seed={seed})"
     )
