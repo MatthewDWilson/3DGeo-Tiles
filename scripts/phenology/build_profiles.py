@@ -91,7 +91,7 @@ def build(rows: list[dict[str, str]]) -> dict[str, Any]:
 
 
 def main() -> int:
-    with open(sys.argv[1], newline="", encoding="utf-8") as f:
+    with Path(sys.argv[1]).open(newline="", encoding="utf-8") as f:
         doc = build(list(csv.DictReader(f)))
     OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     sys.stdout.write(f"wrote {OUT.name}: {len(doc['profiles'])} profiles\n")
