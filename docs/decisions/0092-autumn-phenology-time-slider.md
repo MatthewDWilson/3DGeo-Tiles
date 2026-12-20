@@ -48,10 +48,11 @@ The observed dates are anecdotal (tourism and news pages), as the M12 scan recor
 
 ### 2. Normals: twelve cited values per site
 
-- A `phenology:` block goes in the source profile, with the region profile as a fallback.
-- It holds `monthly_c` (twelve means, °C) and `source` (the citation).
+- A `vegetation.phenology` block goes in the build config: in practice the source profile's `pipeline:` block, which is deep-merged into the config (ADR 0042), so the normals enter the vegetation fingerprint.
+- It holds `monthly_c` (twelve means, °C) and `source` (the citation). Optional overrides: `threshold` (`a`, `b`), `spring_c`, and fixed `peak_day` and `spring_day` (0-based).
+- **Without a block:** a latitude-only model (the M12 scan's eastern North America fit: peak 288 − 2.1 (lat − 45), north-equivalent), flagged "low confidence" in the source text and in `vegetation_qa.json`.
 - **Source:** ERA5 1991–2020 daily mean 2 m temperature from the Open-Meteo archive API. The licence was checked on 2026-12-21: "API data are offered under Attribution 4.0 International (CC BY 4.0)"; the reanalysis is credited to the Copernicus Climate Change Service. Only the twelve derived numbers are stored, not any grid.
-- **Where the plan is silent:** the owner said "per region config". A region profile covers a whole country, so the site's source profile carries the values, and the region gives the fallback.
+- **Where the plan is silent:** the owner said "per region config". A region profile covers a whole country, so the site's source profile carries the values, and latitude gives the fallback.
 
 ### 3. Per-genus profiles as data
 
@@ -64,11 +65,14 @@ The observed dates are anecdotal (tourism and news pages), as the M12 scan recor
 
 ### 4. One tileset, the season in the viewer (the spike)
 
-- **Leaves:** already a separate primitive in every detail model (ADR 0086). In a seasonal build they are always written.
+- **Mode:** `tree.season.mode: time_slider` in the style. Trees are drawn in leaf, and deciduousness is drawn as in every other mode (0.30.0), so the models are the same as in a leaf-on build.
+- **Leaves:** already a separate primitive in every detail model (ADR 0086). In a seasonal tile each model's leaves and bark are separate nodes sharing the instance transforms, because a CustomShader applies to every primitive. Bark and evergreen trees carry code 0, which the shader leaves alone.
+- **The code:** (profile index + 1) × 64 + jitter + 32, with profiles in code order (generic first, then sorted ids) and a per-tree jitter of ±6 days from its own stream (`<feature id>/phenology`), so nothing else about a tree moves.
 - **Per-instance phenology:** CesiumJS 1.148 passes only TRANSLATION, ROTATION, SCALE and `_FEATURE_ID_n` instance attributes to shaders; custom instance attributes are dropped (checked in `InstancingPipelineStage.js`). So the profile and a per-tree jitter go in a second feature-ID set, `_FEATURE_ID_1`, labelled `phenology`, with no property table. In a CustomShader it reads as `fsInput.featureIds.phenology` (the label alias, `FeatureIdPipelineStage.js`). **Verified on 2026-12-21** ([spike](../../reference/spikes/phenology-feature-id/README.md)): three instances with values 10, 20 and 30 render in three distinct reds in headless CesiumJS 1.148.1, and the validator reports 0 errors and 0 warnings.
 - **Profiles and site dates:** the tileset carries them (`extras.phenology`). The viewer packs them into a texture uniform.
-- **Viewer:** the shader takes the day of year from the Cesium clock (a slider) and does the same sum as `phenology.tree_state`. It colours the leaves and fades them by leaf cover (alpha; bare trees keep their triangles).
-- **Build-time control:** a fixed date gives static tiles with the colours baked in, as `tree.season` does today.
+- **Viewer (`viewer/season.js`):** a CustomShader on the root tileset, wrapped in `#ifdef HAS_INSTANCING` so that non-instanced layers are untouched (verified: without the guard a primitive lacking the set fails to compile, because CesiumJS checks metadata use per primitive but not feature-ID use). It does the same sum as `phenology.tree_state`: it colours the leaves (keeping the model's light and shade) and thins them by leaf cover with a hashed discard; bare trees keep their triangles. A Season panel (a day slider, "follow clock") appears only for such products. URL parameters: `season=MM-DD|clock|off`, and `peak=` and `spring=` to override the site's dates.
+- **Live hook (not built):** `window.ThreeDGeoSeason.daySource`, a function from the clock's date to a day of year (or `{day, peak, spring}`), can drive the shader from observed weather instead of normals.
+- **Build-time control:** the override keys above, and the existing fixed modes (`leaf_on`, `leaf_off`, `imagery`). Baking a date's colours into static tiles is left for later.
 - **Fallback, if the shader route fails:** separate seasonal tilesets (one per chosen date).
 
 ### 5. Contract
@@ -77,14 +81,17 @@ The `phenology` feature-ID set and `extras.phenology` add to the output contract
 
 ## Steps
 
-1. Phenology core and tests (this PR, first commit).
-2. Instancing: keep the leaves, write `_FEATURE_ID_1`, and add the tileset extras; a viewer CustomShader and slider. Proven on Christchurch, already built: a southern site, so the opposite-hemisphere case is real.
-3. Ottawa Rockcliffe: a Canadian region (CRS and CGVD2013 heights [verify]), LiDAR (OGL-Canada), leaf-off orthophoto (OGL-Ontario), the city's tree inventory (OGL-Ottawa) as species points (ADR 0091 step 3).
-4. Burlington: a US UTM 18 region. The city's tree layer states no licence, so it is for analysis only (the owner asks the city).
-5. Catalogue: seasonal exemplars.
+1. Phenology core and tests. **Done.**
+2. Instancing: leaves and bark apart, `_FEATURE_ID_1`, and the tileset extras. **Done** (unit tests).
+3. The viewer's shader and slider. **Done**; a viewer test checks colour at the peak, bare trees in winter, and an unchanged evergreen. Proven on Christchurch: a southern site, so the opposite-hemisphere case is real.
+4. Ottawa Rockcliffe: a Canadian region (CRS and CGVD2013 heights [verify]), LiDAR (OGL-Canada), leaf-off orthophoto (OGL-Ontario), the city's tree inventory (OGL-Ottawa) as species points (ADR 0091 step 3).
+5. Burlington: a US UTM 18 region. The city's tree layer states no licence, so it is for analysis only (the owner asks the city).
+6. Catalogue: seasonal exemplars.
 
 ## Consequences
 
 - Dates are climatology, not a particular year: year-to-year variation is about ±1–2 weeks.
 - Bare trees in the viewer still cost their leaf triangles; the shader hides them.
+- Only instanced detail trees change. Far trees (merged meshes) and the mid-level canopy stay as built.
+- Christchurch's coldest month (5.9 °C) falls just under the maritime line (6 °C), so it is treated as continental (full colour). That is a property of the rule, not a tuning.
 - The offsets are estimates until checked against observations. A MODIS check could be done once, later, after the tiles exist.

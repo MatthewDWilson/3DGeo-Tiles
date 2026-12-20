@@ -12,7 +12,8 @@ const post = (path, body) => fetch(path, { method: "POST", body: JSON.stringify(
 async function main() {
   const cfg = await (await fetch("/__views.json")).json();
   const fr = document.getElementById("v");
-  fr.src = "/?test=1";
+  // Viewer options pass through (e.g. ?season=05-01 or ?season=off, ADR 0092).
+  fr.src = "/?test=1" + (location.search ? "&" + location.search.slice(1) : "");
   await new Promise((r) => (fr.onload = r));
   const w = fr.contentWindow;
   while (!(w.__test && w.__test.ready)) await new Promise((r) => setTimeout(r, 200));
