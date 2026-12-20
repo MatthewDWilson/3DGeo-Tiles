@@ -297,6 +297,8 @@ The only input route today is the `tiles3d` adapter (b3dm or GLB 3D Tiles, inclu
 
 Both profiles have a `-roofer` variant that leaves the official source out, for comparison.
 
+For other 3D building datasets and landmark models that could be used, with their licences, see the [3D building reference](../reference/3d-buildings.md).
+
 ### Luxembourg: official against reconstructed
 
 | Official (BD-L-BATI3D, `lu-luxembourg`) | Reconstructed (roofer, `lu-luxembourg-roofer`) |

@@ -7,6 +7,9 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.30.0] — 2026-12-21
 
 - Deciduous in every season (follow-up to ADR 0091 §1): a tree's deciduousness is drawn in every season, so its detail model is the same leaf-on and leaf-off and only its leaves change (Christchurch: 0 of 68,001 trees change model, against 10,340 before). Where a taxon is drawn from the style's species weights, its leaf habit (`tree_taxa.json` D/E) decides: oaks, maples, planes and birches are bare in a leaf-off build; pittosporum and eucalyptus never are. Leaf-off builds without species weights are unchanged. Vegetation algorithm 17. Catalogue: Christchurch detail views from a build with species weights; seasons pairs from the new builds.
+## [0.29.1] — 2026-12-21
+
+- Documentation: a data availability reference, docs/reference/, to serve as a reference and to invite corrections through GitHub issues. Country data availability (countries.md): routes, LiDAR, imagery, 3D buildings and licences for 87 countries and territories, one page per country, and the global fallback datasets. 3D building reference (3d-buildings.md, 3d-buildings-landmarks.md): 88 existing 3D building datasets and 396 landmark models, with licences and whether derived 3D Tiles may be published. Metadata only (CSV files in docs/reference/data/); checked on 19–20 December 2026 and not yet verified by a person. Linked from the README and the buildings catalogue. No code or product change.
 
 ## [0.29.0] — 2026-12-21
 
