@@ -461,3 +461,13 @@ def test_desert_plants_are_in_the_library() -> None:
             assert len(q.indices) % 3 == 0 and q.indices.max() < len(q.positions)
     s = dm.saguaro()
     assert inst.placement_scale(s, 6.0, 3.0, stretch=False) == (0.6, 0.6, 0.6)
+
+
+def test_every_material_has_a_generated_texture() -> None:
+    """ADR 0089: each material's texture has a generated default, so a library builds with
+    no photo textures, and a photo set may replace any subset."""
+    files = inst.texture_files().files
+    for name, mat in inst.MATERIALS.items():
+        assert mat["texture"] in files, name
+    for kind in ("oak", "aspen", "pinnate"):
+        assert f"leaves_{kind}" in inst.MATERIALS

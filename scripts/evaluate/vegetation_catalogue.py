@@ -69,12 +69,28 @@ MODELS: dict[str, str] = {
     "aspen_medium": "Aspen (EZ-Tree)",
     "pine_medium": "Narrow pine (EZ-Tree)",
     "pine_mature": "Mature Monterey pine (EZ-Tree, retuned)",
+    "saguaro": "Saguaro (generated)",
+    "prickly_pear": "Prickly pear (generated)",
+    "ocotillo": "Ocotillo (generated)",
+    "creosote": "Creosote bush (EZ-Tree, retuned)",
+    "palo_verde": "Palo verde (EZ-Tree, retuned)",
+    "mesquite": "Mesquite (EZ-Tree, retuned)",
 }
 TEXTURE_USE: dict[str, str] = {
     "bark.png": "bark of the broadleaf and columnar models",
     "bark_pine.png": "pine bark",
     "bark_cabbage.png": "tī kōuka bark",
-    "leaf_broadleaf.png": "broadleaf leaf cards",
+    "leaf_broadleaf.png": "broadleaf leaf cards (no model uses it since A3; kept for "
+    "exported models with no leaf of their own)",
+    "leaf_oak.png": "oak leaf cards",
+    "leaf_aspen.png": "aspen leaf cards",
+    "leaf_pinnate.png": "ash leaf cards",
+    "leaf_fine.png": "fine leaflet cards: palo verde, mesquite, creosote, ocotillo, jacaranda",
+    "leaf_succulent.png": "saguaro skin",
+    "leaf_pad.png": "prickly pear pads",
+    "bark_paloverde.png": "palo verde bark (green)",
+    "bark_mesquite.png": "mesquite and creosote bark",
+    "bark_ocotillo.png": "ocotillo stems",
     "leaf_needle.png": "pine needle cards",
     "leaf_strap.png": "tī kōuka strap leaves",
 }
@@ -96,6 +112,14 @@ def _swatch(src: Path, dest: Path) -> None:
         bg.alpha_composite(im)
         im = bg
     im.convert("RGB").resize((160, 160), Image.Resampling.LANCZOS).save(dest, quality=85)
+
+
+def _licence(text: str) -> str:
+    """The model's own licence; its textures are listed (and credited) in Textures."""
+    for old in ("; textures generated here", "; simplified and leaf cards generated here"):
+        text = text.replace(old, "; textures: see Textures" if "cards" not in old else
+                            "; simplified here; textures: see Textures")  # fmt: skip
+    return text
 
 
 def _triangles() -> dict[str, tuple[int, int]]:
@@ -196,7 +220,8 @@ def main() -> None:
         "tree's ID, so every build draws the same.",
         "- **Detail models** (ADR 0086): among the archetype's models, those whose "
         "crown-to-height ratio is closest to the tree's, scaled to its height, with the crown "
-        "stretched by at most 30% toward its measured radius, and tinted with the same crown "
+        "stretched by at most 30% toward its measured radius (not the saguaro, whose "
+        "measured crown is the CHM's blur of a narrow column), and tinted with the same crown "
         "colour as the archetype. Archetypes without a detail model keep their merged mesh "
         "near the camera.",
         "- **Renders** (`scripts/evaluate/catalogue_renders.py`): one representative tree per "
@@ -236,14 +261,14 @@ def main() -> None:
         title = MODELS.get(n, n)
         kind = ", ".join(f"`{k}`" for k, ms in DETAIL_MODELS.items() if n in ms) or "–"
         md.append(
-            f"| **{title}** (`{n}`) | {kind} | {m['source']} | {m['licence']} | "
+            f"| **{title}** (`{n}`) | {kind} | {m['source']} | {_licence(m['licence'])} | "
             f"{m['triangles']:,} | {img('detail_model', n)} |"
         )
     md += [
         "",
         "### Textures",
         "",
-        "Photo textures come from open images (ADR 0088; `scripts/spike_instancing/"
+        "Photo textures come from open images (ADR 0088 and 0089; `scripts/spike_instancing/"
         "make_textures.py`), the others are generated. Leaf textures are neutral (mean "
         f"{lib['leaf_texture_mean']}): each tree's crown colour from the style palette tints "
         "them. Products credit the photo textures in `ATTRIBUTION.md`.",
@@ -266,8 +291,10 @@ def main() -> None:
         md.append(f"| `{n}` | {TEXTURE_USE.get(n, '')} | {src} | {lic} | ![{n}](vegetation/{sw}) |")
     md += [
         "",
-        "Broadleaf and strap leaves are still generated: the best open candidates (Te Papa "
-        "herbarium scans, CC BY 4.0) could not be fetched automatically.",
+        "Still generated (ADR 0089): the tī kōuka's strap leaves (the open herbarium sheets "
+        "show dried brown leaves), and the palo verde and ocotillo bark (no open photo shows "
+        "a frontal, uncluttered stem). Photo sources are from anywhere, not only New Zealand; "
+        "share-alike images are not used without the owner's approval.",
         "",
     ]
     if a.leaf_off:
