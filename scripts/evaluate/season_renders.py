@@ -9,7 +9,7 @@ fall, winter, spring.
 CPU-rendered (SwiftShader, as the viewer tests), so pictures, not frame rates.
 
     pixi run python scripts/evaluate/season_renders.py <product-dir> <out-dir> \\
-        [--days 15 110 121 128 140 200 290] [--range 70] [--pitch -14]
+        [--days 15 110 121 128 140 200 290] [--range 70] [--pitch -14] [--reuse]
 """
 
 from __future__ import annotations
@@ -80,6 +80,7 @@ def main() -> None:
     ap.add_argument("--range", type=float, default=70.0)
     ap.add_argument("--heading", type=float, default=0.0)
     ap.add_argument("--pitch", type=float, default=-14.0)
+    ap.add_argument("--reuse", action="store_true", help="keep frames already in <out-dir>")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     veg = json.loads((a.product / "layers" / "vegetation" / "tileset.json").read_text())
@@ -118,6 +119,10 @@ def main() -> None:
         )
         page.evaluate("window.__test.waitForTiles(900000)")
         for d in days:
+            done = a.out / f"day{d:03d}.png"
+            if a.reuse and done.is_file():
+                frames.append((d, Image.open(done).convert("RGB")))
+                continue
             page.evaluate(f"window.__test.setSeasonDay({d})")
             page.evaluate("window.__test.waitForTiles(900000)")
             png = page.locator("#cesiumContainer canvas").first.screenshot()
