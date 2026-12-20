@@ -74,6 +74,7 @@ from three_dgeo_tiles.tiles.tileset import (
     TileContent,
     content_uri,
     layer_tileset,
+    tiles_version,
     write_json,
 )
 from three_dgeo_tiles.transport.bridges import (
@@ -397,6 +398,7 @@ class TransportStage:
     # DEM dips under the abutment (#18)
     # 10: licence_refs as source IDs (#62); give-way side per region
     algorithm_version = "11"  # 11: every style roughness used, one primitive each (issue 5)
+    writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ()
     config_key = "transport"
@@ -626,7 +628,7 @@ class TransportStage:
             )  # fmt: skip
             contents[cell] = TileContent(uri, box)
             sizes[uri] = size
-        doc = layer_tileset(LAYERS["transport"], contents, grid, anchor)
+        doc = layer_tileset(LAYERS["transport"], contents, grid, anchor, tiles_version(ctx.config))
         write_json(ws.path / "tileset.json", doc)
 
         bridges = self._bridges(deck_rows, profiles, deck_surfaces, placed, cfg)

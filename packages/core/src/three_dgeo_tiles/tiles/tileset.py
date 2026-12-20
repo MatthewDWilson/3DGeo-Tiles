@@ -33,7 +33,26 @@ from three_dgeo_tiles.gltf.metadata import tileset_schema
 from three_dgeo_tiles.tiles.bounds import Box, region_from_box
 from three_dgeo_tiles.tiles.grid import Cell, Grid
 
-TILES_VERSION = "1.1"
+#: The 3D Tiles version written by default, and the versions this writer supports
+#: (``tiles.version`` in the pipeline config). 2.0 output waits for the conditions in
+#: ADR 0087.
+DEFAULT_TILES_VERSION = "1.1"
+SUPPORTED_TILES_VERSIONS = ("1.1",)
+TILES_VERSION = DEFAULT_TILES_VERSION  # the default; builds read tiles_version(config)
+
+
+def tiles_version(config: Mapping[str, Any] | None) -> str:
+    """The configured output ``asset.version`` (``tiles.version``), checked."""
+    v = str(((config or {}).get("tiles") or {}).get("version", DEFAULT_TILES_VERSION))
+    if v not in SUPPORTED_TILES_VERSIONS:
+        raise ValueError(
+            f"tiles.version {v!r} is not supported: this release writes 3D Tiles "
+            f"{', '.join(SUPPORTED_TILES_VERSIONS)} only. 3D Tiles 2.0 output waits for the "
+            "conditions in ADR 0087 (docs/decisions/0087-3d-tiles-2-0-position.md)."
+        )
+    return v
+
+
 ROOT_GEOMETRIC_ERROR = 1000.0
 
 
@@ -137,7 +156,11 @@ def _node_json(
 
 
 def layer_tileset(
-    spec: LayerSpec, contents: Mapping[Cell, TileContent], grid: Grid, anchor: Anchor
+    spec: LayerSpec,
+    contents: Mapping[Cell, TileContent],
+    grid: Grid,
+    anchor: Anchor,
+    version: str = DEFAULT_TILES_VERSION,
 ) -> dict[str, Any]:
     """Build a layer tileset dict. ``contents`` maps each content cell to its file."""
     if not contents:
@@ -159,7 +182,7 @@ def layer_tileset(
         root_error = ROOT_GEOMETRIC_ERROR
     children = [j for c in sorted(roots) for j in _node_json(roots[c], spec, root_error, grid)]
     return {
-        "asset": {"version": TILES_VERSION, "extras": {"generator": _generator()}},
+        "asset": {"version": version, "extras": {"generator": _generator()}},
         "schema": tileset_schema(),
         "geometricError": root_error,
         "root": {
@@ -181,7 +204,9 @@ class LayerRef:
     geometric_error: float
 
 
-def root_tileset(layers: list[LayerRef], anchor: Anchor) -> dict[str, Any]:
+def root_tileset(
+    layers: list[LayerRef], anchor: Anchor, version: str = DEFAULT_TILES_VERSION
+) -> dict[str, Any]:
     """The product's root ``tileset.json`` referencing each layer as external content."""
     if not layers:
         raise ValueError("no layers")
@@ -197,7 +222,7 @@ def root_tileset(layers: list[LayerRef], anchor: Anchor) -> dict[str, Any]:
         )
     whole = Box.union(r.box for r in layers)
     return {
-        "asset": {"version": TILES_VERSION, "extras": {"generator": _generator()}},
+        "asset": {"version": version, "extras": {"generator": _generator()}},
         "schema": tileset_schema(),
         "geometricError": ROOT_GEOMETRIC_ERROR,
         "root": {

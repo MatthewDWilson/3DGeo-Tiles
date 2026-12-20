@@ -43,6 +43,7 @@ from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.sources.lock import LockEntry, SourceLock
 from three_dgeo_tiles.style import Style, load_style
 from three_dgeo_tiles.tiles.grid import Grid
+from three_dgeo_tiles.tiles.tileset import DEFAULT_TILES_VERSION, tiles_version
 
 log = get_logger(__name__)
 
@@ -301,7 +302,7 @@ def fingerprint_inputs(
         "algorithm_version": stage.algorithm_version,
         "upstream": {n: upstream[n].fp for n in stage.upstream},
         "lock": _lock_inputs(ctx, stage.lock_roles),
-        "config": ctx.config.get(stage.config_key, {}),
+        "config": _stage_config(stage, ctx),
         "aoi": {"sha256": ctx.aoi.sha256, "halo_m": ctx.halo_m},
         "grid": ctx.grid.fingerprint(),
         # §5.8: the style profile hash, only for stages that consume style; a stage
@@ -323,6 +324,14 @@ def fingerprint_inputs(
             if (extra := getattr(stage, "extra_fingerprint", lambda _c: None)(ctx))
             else {}
         ),
+        # ADR 0087: the 3D Tiles version written, for stages that write tilesets; only
+        # when it is not the default, so default products keep their fingerprints.
+        **(
+            {"tiles_version": v}
+            if getattr(stage, "writes_tileset", False)
+            and (v := tiles_version(ctx.config)) != DEFAULT_TILES_VERSION
+            else {}
+        ),
         # ADR 0026: how GLBs are encoded, only for stages that write them.
         # Effective: meshopt off when the library cannot be used (#24). Each GLB
         # embeds the metadata schema version, so a new one rebuilds them (ADR 0046).
@@ -335,6 +344,20 @@ def fingerprint_inputs(
             else {}
         ),
     }
+
+
+def _stage_config(stage: Stage, ctx: BuildContext) -> Any:
+    """The stage's config section as fingerprinted. ``tiles.version`` at its default is
+    left out, so adding the setting kept existing fingerprints (ADR 0087); any other
+    value is fingerprinted, here and through ``writes_tileset``."""
+    section = ctx.config.get(stage.config_key, {})
+    if (
+        stage.config_key == "tiles"
+        and isinstance(section, Mapping)
+        and str(section.get("version", DEFAULT_TILES_VERSION)) == DEFAULT_TILES_VERSION
+    ):
+        return {k: v for k, v in section.items() if k != "version"}
+    return section
 
 
 def style_of(ctx: BuildContext) -> Style:
@@ -424,6 +447,7 @@ class Pipeline:
         """Run the stages in order. ``before_stage(name)`` is called before each one; a
         job raises from it to cancel between stages (M11)."""
         names = [s.name for s in self.stages]
+        tiles_version(ctx.config)  # an unsupported tiles.version fails before any stage
         if until is not None and until not in names:
             raise StageError(f"unknown stage {until!r}; known: {names}")
         for stage in self.stages:

@@ -8,4 +8,4 @@ optional contributions as submodules: :mod:`.tasks` (the Celery build task),
 Importing the package itself has no side effects.
 """
 
-__version__ = "0.22.2"
+__version__ = "0.23.1"

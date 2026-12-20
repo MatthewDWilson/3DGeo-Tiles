@@ -54,6 +54,7 @@ from three_dgeo_tiles.tiles.tileset import (
     TileContent,
     content_uri,
     layer_tileset,
+    tiles_version,
     write_json,
 )
 from three_dgeo_tiles.transport.stage import terrain_meshes
@@ -181,6 +182,7 @@ class BarriersStage:
     writes_glb = True
     # 2: straight side lines (#46); 3: parcel boundaries, when a parcels source is set
     algorithm_version = "4"  # 4: licence_refs as source IDs (#62); ground_elev_m is the ground
+    writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ("infrastructure", "parcels")
     config_key = "barriers"
@@ -400,7 +402,7 @@ class BarriersStage:
             sizes[uri] = size
         if not contents:
             return {"barriers": 0}
-        doc = layer_tileset(LAYERS["barriers"], contents, grid, anchor)
+        doc = layer_tileset(LAYERS["barriers"], contents, grid, anchor, tiles_version(ctx.config))
         write_json(ws.path / "tileset.json", doc)
 
         # provenance: mapped barriers come from their source, rule barriers from the

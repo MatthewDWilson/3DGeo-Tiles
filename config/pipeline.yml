@@ -249,6 +249,7 @@ features:           # plan §6.3
 
 tiles:              # plan §5.6
   gpkg: false         # also write metadata/features.gpkg (build --gpkg)
+  version: "1.1"      # asset.version of every tileset written; only 1.1 for now (ADR 0087)
 
 citymodel:          # ADR 0053, ADR 0054: CityJSON 2.0 (+ CityGML 3.0) per level-1 tile, opt-in
   enabled: false      # build --citymodel turns it on

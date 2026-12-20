@@ -37,6 +37,9 @@ from urllib.parse import quote
 
 import httpx
 
+from three_dgeo_tiles.pipeline.runner import load_pipeline_config
+from three_dgeo_tiles.tiles.tileset import tiles_version
+
 REPO = Path(__file__).resolve().parents[1]
 EDDIE_DIR = Path(os.environ.get("EDDIE_DIR", "~/src/eddie")).expanduser()
 BASE = os.environ.get("EDDIE_BACKEND_URL", "http://localhost:5000")
@@ -268,7 +271,7 @@ def main() -> None:
     check(
         "tileset, layer and GLB served through /3dgeo-tiles",
         ts.status_code == 200
-        and tileset["asset"]["version"] == "1.1"
+        and tileset["asset"]["version"] == tiles_version(load_pipeline_config())
         and glb.status_code == 206
         and glb.content[:4] == b"glTF"
         and glb.headers["content-type"] == "model/gltf-binary",
