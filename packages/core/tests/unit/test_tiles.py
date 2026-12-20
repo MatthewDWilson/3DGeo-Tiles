@@ -12,6 +12,7 @@ from three_dgeo_tiles.crs import Anchor, geodetic_to_ecef
 from three_dgeo_tiles.tiles.bounds import Box, region_from_box
 from three_dgeo_tiles.tiles.grid import Cell, Grid, GridConfig
 from three_dgeo_tiles.tiles.tileset import (
+    DEFAULT_TILES_VERSION,
     LAYERS,
     LayerRef,
     TileContent,
@@ -107,7 +108,7 @@ def _walk(node: dict) -> list[dict]:  # type: ignore[type-arg]
 def test_layer_tileset_structure(grid: Grid, anchor: Anchor) -> None:
     doc = layer_tileset(LAYERS["buildings"], _contents(grid), grid, anchor)
     root = doc["root"]
-    assert doc["asset"]["version"] == "1.1"
+    assert doc["asset"]["version"] == DEFAULT_TILES_VERSION
     assert doc["schema"]["id"] == "three_dgeo_tiles"
     assert len(root["transform"]) == 16 and root["transform"][15] == 1.0
     assert "content" not in root and root["refine"] == "REPLACE"

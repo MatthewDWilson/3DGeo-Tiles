@@ -103,9 +103,26 @@ def _accessor(gltf: Mapping[str, Any], binary: bytes, index: int) -> npt.NDArray
     return np.asarray(out)
 
 
+class UnsupportedContentError(ValueError):
+    """Content this release cannot read, e.g. a glTF 2.1 64-bit GLB (ADR 0087)."""
+
+
+#: GLB container versions read. glTF 2.1 adds a 64-bit GLB (version 3) whose header the
+#: 32-bit parsing below would misread (ADR 0087).
+GLB_VERSIONS = (2,)
+
+
 def _glb(data: bytes) -> tuple[dict[str, Any], bytes]:
     if data[:4] != b"glTF":
         raise ValueError("not a GLB")
+    if len(data) < 20:
+        raise ValueError("truncated GLB")
+    version = struct.unpack("<I", data[4:8])[0]
+    if version not in GLB_VERSIONS:
+        raise UnsupportedContentError(
+            f"GLB container version {version} is not supported (version 2 only; a 64-bit "
+            "glTF 2.1 GLB is version 3; ADR 0087)"
+        )
     jlen = struct.unpack("<I", data[12:16])[0]
     gltf = json.loads(data[20 : 20 + jlen])
     rest = data[20 + jlen :]
@@ -310,7 +327,10 @@ def load_entry(
     images: dict[str, tuple[bytes, str]] = {}
     buildings: dict[str, OfficialBuilding] = {}
     for asset_id, path in sorted(files):
-        tile = decode_tile(path.read_bytes(), asset_id, id_property, orthometric, vertical)
+        try:
+            tile = decode_tile(path.read_bytes(), asset_id, id_property, orthometric, vertical)
+        except UnsupportedContentError as e:
+            raise UnsupportedContentError(f"{asset_id}: {e}") from e
         images.update(tile.images)
         for b in tile.buildings:
             if b.building_id in buildings:

@@ -77,6 +77,7 @@ from three_dgeo_tiles.tiles.tileset import (
     TileContent,
     content_uri,
     layer_tileset,
+    tiles_version,
     write_json,
 )
 from three_dgeo_tiles.transport.stage import terrain_meshes
@@ -608,6 +609,7 @@ class VegetationStage:
     # 11: the class-1 fallback drops suspended points (ADR 0068)
     # 12: vegetation contexts (ADR 0073)
     algorithm_version = "14"  # 14: seasonal palette, tree.season (ADR 0081)
+    writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = (
         "prepare",
         "features",
@@ -977,7 +979,7 @@ class VegetationStage:
             spec = LayerSpec(
                 "vegetation", "REPLACE", float(mid_cfg["root_error"]), {**levels, leaf: 0.0}
             )
-        doc = layer_tileset(spec, contents, grid, anchor)
+        doc = layer_tileset(spec, contents, grid, anchor, tiles_version(ctx.config))
         if detail_tiles:
             _attach_detail(doc, {content_uri(c): k for c, k in detail_tiles.items()},
                            float(inst_cfg.get("l3_error", 2.0)))  # fmt: skip

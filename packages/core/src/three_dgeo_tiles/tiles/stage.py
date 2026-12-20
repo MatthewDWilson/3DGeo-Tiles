@@ -27,7 +27,7 @@ from three_dgeo_tiles.gltf.metadata import SCHEMA_ID, SCHEMA_VERSION
 from three_dgeo_tiles.pipeline.runner import BuildContext, StageResult, Workspace, style_of
 from three_dgeo_tiles.terrain.stage import anchor_for
 from three_dgeo_tiles.tiles.bounds import Box
-from three_dgeo_tiles.tiles.tileset import LayerRef, root_tileset, write_json
+from three_dgeo_tiles.tiles.tileset import LayerRef, root_tileset, tiles_version, write_json
 
 #: Mesh stages that produce a layer, in product order, with the lock roles they draw on.
 LAYER_SOURCES: dict[str, tuple[str, ...]] = {
@@ -186,6 +186,7 @@ class TilesStage:
     algorithm_version = (
         "9"  # 9: the opt-in city model (ADR 0054); 8: sources of empty layers credited (#52)
     )
+    writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # ADR 0054: the opt-in city model is copied in as ``citymodel/``.
     upstream: tuple[str, ...] = (*LAYER_SOURCES, "citymodel")
     # ADR 0051: the product's lock copy and attribution come from these entries, so a
@@ -211,7 +212,7 @@ class TilesStage:
             refs.append(
                 LayerRef(layer, f"layers/{layer}/tileset.json", box, res.outputs["root_error"])
             )
-        write_json(ws.path / "tileset.json", root_tileset(refs, anchor))
+        write_json(ws.path / "tileset.json", root_tileset(refs, anchor, tiles_version(ctx.config)))
         city = upstream["citymodel"].outputs if "citymodel" in upstream else {}
         if city.get("enabled"):
             _link_tree(upstream["citymodel"].dir / city["dir"], ws.path / "citymodel")

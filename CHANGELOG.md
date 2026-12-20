@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.23.0] — 2026-12-20
+
+- 3D Tiles 2.0 readiness (ADR 0087; hub #20). Output stays 3D Tiles 1.1, now the setting `tiles.version` (default "1.1", only 1.1 accepted; fingerprinted by every stage that writes a tileset when not the default, so default products and IDs are unchanged). Input guard for official 3D Tiles: tileset `asset.version` 1.0 or 1.1 only; a 2.0 tileset, a glTF entry document, implicit tiling, or a leaf of a type not read (`.gltf`, `.pnts`, ...) is a clear `CoverageError` instead of a silent gap; 1.1 multiple `contents` and URIs with query strings are now read. GLB container version must be 2 (a 64-bit glTF 2.1 GLB fails clearly). Tests and scripts read the version from the code instead of a hard-coded "1.1".
+
 ## [0.22.1] — 2026-12-19
 
 - P2-R3 evidence (`docs/evidence/p2-r3/`): default against regional style for Kaiapoi, Christchurch, Zurich, Luxembourg and Tucson with E1–E3. Fixed: the E3 summary counted missing fallback reasons and unstyled official buildings as fallbacks; `render_compare.py --report-only` recomputes the summaries without rendering.

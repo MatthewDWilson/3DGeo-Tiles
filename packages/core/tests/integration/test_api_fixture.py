@@ -16,6 +16,7 @@ from fixture_ctx import FIX, fixture_lock
 from three_dgeo_tiles.api.app import Settings, create_app
 from three_dgeo_tiles.buildings.roofer import RooferError, roofer_path
 from three_dgeo_tiles.config import data_dir, repo_root
+from three_dgeo_tiles.tiles.tileset import DEFAULT_TILES_VERSION
 
 
 def _have_roofer() -> bool:
@@ -77,7 +78,7 @@ def test_fixture_build_through_the_api(tmp_path: Path, monkeypatch: pytest.Monke
         env = client.get(res["environment_url"], headers=AUTH).json()
         assert env["manifest"]["aoi_id"] == "kaiapoi-small"
         ts = client.get(res["tileset_url"], headers=AUTH)
-        assert ts.status_code == 200 and ts.json()["asset"]["version"] == "1.1"
+        assert ts.status_code == 200 and ts.json()["asset"]["version"] == DEFAULT_TILES_VERSION
         child = ts.json()["root"]["children"][0]["content"]["uri"]
         sub = client.get(res["tileset_url"].rsplit("/", 1)[0] + "/" + child, headers=AUTH)
         assert sub.status_code == 200
