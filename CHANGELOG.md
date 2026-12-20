@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.29.0] — 2026-12-21
+
+- Species input, step 2 (ADR 0091): style species weights. A style's tree.species_weights (genus or species → weight) draws a taxon per tree within its archetype, from its own seeded stream, and the detail model is chosen among that taxon's models; style_choices.taxon_drawn records the draw. canterbury 0.15.0 carries Christchurch City Council tree counts and sonoran 0.2.0 City of Tempe counts (scripts/evaluate/species_weights.py). In Tucson, cabbage trees and pōhutukawa disappear and feather palms appear; in Christchurch, pōhutukawa falls from 11.9% to 0.5% of trees. Vegetation algorithm 16.
+
 ## [0.28.0] — 2026-12-21
 
 - Species input for detail trees, step 1 (ADR 0091, a plan in three steps): a taxon resolver, vegetation/taxa.py with tree_taxa.json 1.0.0, that turns a recorded tree name into a crown form, archetype and model (species → form → model), from data only; built from the M12 tree scan, plus 13 subtropical genera. A coverage report on five open inventories (docs/assessments/taxa-coverage.md). Silver birch is no longer listed as weeping. No product change.
