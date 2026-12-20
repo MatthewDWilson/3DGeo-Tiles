@@ -1,0 +1,40 @@
+{
+  "type": "FeatureCollection",
+  "name": "burlington-new-north-end",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "aoi_id": "burlington-new-north-end",
+        "note": "Autumn spike, second site (ADR 0092, 0094): the New North End of Burlington, Vermont, 3.5 km2, on the Lake Champlain shore (residential streets with maples; 36.8% of the City's 842 trees here are Acer). Chosen in the M12 season scan."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.26,
+              44.494
+            ],
+            [
+              -73.238,
+              44.494
+            ],
+            [
+              -73.238,
+              44.512
+            ],
+            [
+              -73.26,
+              44.512
+            ],
+            [
+              -73.26,
+              44.494
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
