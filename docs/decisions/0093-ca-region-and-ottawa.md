@@ -59,7 +59,10 @@ The autumn spike (ADR 0092) needs a northern site with strong autumn colour. The
    - the LiDAR, HRDEM, DRAPE, Overture, CGG2013 and the context grids, with no keys;
    - the ERA5 normals in `pipeline.vegetation.phenology` (ADR 0092);
    - NIR band 4 for NDVI, as for NAIP.
-7. **Trees:** the inventory gives species weights for an Ottawa style, as the Christchurch counts did (ADR 0091 step 2). The step-3 point adapter (trees at their surveyed positions) stays separate.
+7. **Trees:** the inventory gives species weights for the new style `eastern-ontario`, as the Christchurch counts did (ADR 0091 step 2).
+   - **Names:** the inventory's common names are mapped to scientific names in `scripts/evaluate/aliases/ottawa.json` (82 names, 97% of the trees). The counts are the City's 303,049 active trees, fetched with a statistics query; they are not committed.
+   - **Weights:** 23 keys cover 95.4% of the resolved trees. `species_weights.py` now keeps a species as its own key when its autumn profile differs from its genus's. So Norway, silver and Manitoba maples (yellow) are drawn apart from sugar, red and Freeman maples (`Acer`, red-orange).
+   - **Later:** the step-3 point adapter (trees at their surveyed positions) stays separate.
 
 ## Consequences
 - The autumn time slider can be shown on a northern site with real maples.
