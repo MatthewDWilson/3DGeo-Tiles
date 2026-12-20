@@ -117,7 +117,9 @@
             "zenodo_cog",
             "ept",
             "tnm",
-            "http_file"
+            "http_file",
+            "cog_window",
+            "arcgis_image"
           ],
           "title": "Adapter",
           "type": "string"

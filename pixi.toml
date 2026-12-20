@@ -80,7 +80,7 @@ playwright-install = { cmd = "python -m playwright install chromium", descriptio
 skeleton = { cmd = "3dgeo-tiles skeleton --aoi aoi.geojson --output build/skeleton", description = "Build the M2 synthetic product into build/skeleton/ (never next to real products)" }
 test-all = { cmd = "pytest packages/core/tests/unit packages/core/tests/integration -n auto && pytest packages/core/tests/viewer", description = "Full test suite except network tests" }
 doctor = { cmd = "3dgeo-tiles doctor", description = "Check the environment" }
-fetch-geoid = { cmd = "3dgeo-tiles fetch-geoid", description = "Download a region's geoid grid into the data dir (--region nz, ch, lu, us-utm12)" }
+fetch-geoid = { cmd = "3dgeo-tiles fetch-geoid", description = "Download a region's geoid grid into the data dir (--region nz, ch, lu, us-utm12, ca-utm18)" }
 install-roofer = { cmd = "scripts/install_roofer.sh", description = "Install the pinned roofer release binary (ADR 0016)" }
 install-citymodel-tools = { cmd = "scripts/install_citymodel_tools.sh", description = "Build or download the pinned city-model QA tools: val3dity, cjval, citygml-tools (ADR 0054)" }
 node-install = { cmd = "npm ci --no-audit --no-fund", cwd = "tools/node", description = "Install pinned Node tools" }

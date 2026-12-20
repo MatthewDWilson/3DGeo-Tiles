@@ -1,0 +1,21 @@
+# Region profile (ADR 0093): Canada, UTM zone 18N (Ottawa, Ontario).
+# One region per UTM zone (ADR 0065). NRCan's CanElevation LiDAR and HRDEM are delivered
+# in NAD83(CSRS) / UTM with CGVD2013 heights (EPSG:6647, the CGG2013 realisation), as the
+# CanElevation product specification (edition 1.1, §6) states.
+id: ca-utm18
+country: CA
+horizontal_crs: EPSG:2959
+horizontal_name: NAD83(CSRS) / UTM zone 18N
+vertical_crs: EPSG:6647   # CGVD2013(CGG2013) height
+vertical_name: CGVD2013
+geoid_grid: ca_nrc_CGG2013n83.tif   # CGG2013 on NAD83(CSRS), PROJ-data
+# PROJ's best operation to WGS 84 uses the CGG2013 grid (best_available: true), so the
+# compound CRS goes through PROJ itself. NAD83(CSRS) to WGS 84 is a ballpark (null)
+# step there, as NAD83(2011) is for us-utm12: about 1-2 m horizontally (ADR 0093).
+geoid_operation: proj
+# sha256 of the grid fetched from cdn.proj.org on 2026-12-21 (11,030,895 bytes).
+geoid_sha256: 9c3e31dceb26b999131d55d396c46af0b153489e3b42a4273f565d1bdefd059c
+separation_range: [-33.5, -31.5]   # h - H; -32.51 to -32.56 m over Rockcliffe (ADR 0093)
+check_point: [447022.0, 5033053.0]   # Ottawa, Rockcliffe Park
+grid: config/tiling/ca-utm18n-quadtree.yml
+traffic_side: right

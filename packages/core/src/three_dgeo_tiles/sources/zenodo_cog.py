@@ -38,15 +38,27 @@ def bbox_key(bounds: tuple[float, float, float, float]) -> str:
     return "_".join(f"{v:.5f}" for v in bounds).replace("-", "m")
 
 
-def extract_window(url: str, bounds: tuple[float, float, float, float], dest: Path) -> None:
-    """Write the window of the remote GeoTIFF covering ``bounds`` (CRS84) to ``dest``,
-    snapped outwards to the source grid and padded by two pixels."""
+def extract_window(
+    url: str,
+    bounds: tuple[float, float, float, float],
+    dest: Path,
+    bounds_crs: str = "OGC:CRS84",
+) -> None:
+    """Write the window of the remote GeoTIFF covering ``bounds`` (in ``bounds_crs``;
+    transformed to the raster's CRS when it differs) to ``dest``, snapped outwards to the
+    source grid and padded by two pixels."""
     import rasterio
+    from rasterio.crs import CRS
+    from rasterio.warp import transform_bounds
     from rasterio.windows import Window, from_bounds
 
     env = {"GDAL_HTTP_USERAGENT": USER_AGENT, "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR"}
     path = "/vsicurl/" + url if url.startswith(("http://", "https://")) else url  # tests: a file
     with rasterio.Env(**env), rasterio.open(path) as src:
+        if src.crs is not None and CRS.from_user_input(bounds_crs) != src.crs:
+            bounds = transform_bounds(
+                CRS.from_user_input(bounds_crs), src.crs, *bounds, densify_pts=21
+            )
         w = from_bounds(*bounds, transform=src.transform)
         c0 = max(0, math.floor(w.col_off) - 2)
         r0 = max(0, math.floor(w.row_off) - 2)

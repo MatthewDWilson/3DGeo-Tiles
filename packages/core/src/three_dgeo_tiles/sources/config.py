@@ -36,6 +36,8 @@ AdapterName = Literal[
     "ept",
     "tnm",
     "http_file",
+    "cog_window",
+    "arcgis_image",
 ]
 Role = Literal[
     "lidar",
