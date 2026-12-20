@@ -59,7 +59,7 @@ from three_dgeo_tiles.tiles.bounds import Box
 REF_HEIGHT_M = 10.0
 LIBRARY_ID = "trees"
 #: Bump whenever any model, texture or the layout changes (ADR 0086).
-LIBRARY_VERSION = "1.0.0"
+LIBRARY_VERSION = "1.1.0"  # 1.1.0: pine_mature, tufted needles (ADR 0088)
 #: Mean of the opaque texels of each leaf texture (0-1); the tint divides by it.
 LEAF_TEXTURE_MEAN = 0.85
 #: Models whose crown/height ratio is within this (log) distance of the best are drawn.
@@ -246,14 +246,26 @@ def leaf_texture(kind: str, seed: int = 1, size: int = 256) -> bytes:
             x = int(rng.integers(0, size))
             d.line([x, 0, x, size], fill=(*greens[int(rng.integers(0, len(greens)))], 255), width=2)
     elif kind == "needle":
-        for _ in range(220):
-            x0, y0 = rng.uniform(0.15, 0.85, 2) * size
-            ang = rng.uniform(0, 2 * math.pi)
-            ln = rng.uniform(0.12, 0.25) * size
-            c = greens[int(rng.integers(0, len(greens)))]
-            d.line(
-                [x0, y0, x0 + math.cos(ang) * ln, y0 + math.sin(ang) * ln], fill=(*c, 255), width=2
-            )
+        # Tufts (ADR 0088): twigs from the card's edge toward its centre, each with
+        # forward-swept needles, as on a radiata pine shoot.
+        for _ in range(7):
+            a = rng.uniform(0, 2 * math.pi)
+            x0, y0 = size / 2 + math.cos(a) * size * 0.42, size / 2 + math.sin(a) * size * 0.42
+            tw = a + math.pi + rng.uniform(-0.5, 0.5)
+            tl = rng.uniform(0.35, 0.55) * size
+            tx, ty = math.cos(tw) * tl, math.sin(tw) * tl
+            d.line([x0, y0, x0 + tx, y0 + ty], fill=(70, 60, 45, 255), width=3)
+            for _ in range(110):
+                t = rng.uniform(0.1, 1.0)
+                px, py = x0 + tx * t, y0 + ty * t
+                na = tw + float(rng.choice([-1, 1])) * rng.uniform(0.35, 0.95)
+                nl = rng.uniform(0.12, 0.2) * size
+                c = greens[int(rng.integers(0, len(greens)))]
+                d.line(
+                    [px, py, px + math.cos(na) * nl, py + math.sin(na) * nl],
+                    fill=(*c, 255),
+                    width=2,
+                )
     else:
         for _ in range(14):
             cx, cy = rng.uniform(0.2, 0.8, 2) * size

@@ -273,3 +273,20 @@ def test_archetypes_without_a_model_stay_merged() -> None:
               {"row": {"feature_id": "t4"}, "kind": "conifer"}],
     }  # fmt: skip
     assert kept_archetype(trees, DETAIL_MODELS) == {"t2", "t3"}
+
+
+def test_needle_tufts_cover_more_of_the_card() -> None:
+    """ADR 0088: the scattered needles covered 22.5% of the card and the pine read as
+    sparse; the tufts cover about 30%."""
+    import io
+
+    from PIL import Image
+
+    alpha = np.asarray(Image.open(io.BytesIO(inst.leaf_texture("needle"))))[..., 3]
+    assert 0.27 < float((alpha > 0).mean()) < 0.4
+
+
+def test_conifers_choose_between_a_narrow_and_a_mature_pine() -> None:
+    from three_dgeo_tiles.vegetation.stage import DETAIL_MODELS
+
+    assert DETAIL_MODELS["conifer"] == ["pine_medium", "pine_mature"]

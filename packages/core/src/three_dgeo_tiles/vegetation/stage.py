@@ -560,7 +560,7 @@ def _attach_detail(
 DETAIL_MODELS: dict[str, list[str]] = {
     "round_broadleaf": ["oak_medium", "ash_medium", "jacaranda", "cabbage_tree"],
     "columnar": ["aspen_medium"],
-    "conifer": ["pine_medium"],
+    "conifer": ["pine_medium", "pine_mature"],
 }
 
 
@@ -1254,6 +1254,7 @@ class VegetationStage:
             inst.load_exported(mdir, "ash_medium", "broadleaf"),
             inst.load_exported(mdir, "aspen_medium", "broadleaf"),
             inst.load_exported(mdir, "pine_medium", "needle"),
+            inst.load_exported(mdir, "pine_mature", "needle"),
             inst.load_exported(mdir, "jacaranda", "broadleaf"),
             inst.cabbage_tree(),
         ]

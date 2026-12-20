@@ -1,0 +1,26 @@
+{
+  "_note": "Pine Medium retuned toward a mature Monterey pine (Pinus radiata): lifted, broad, domed crown (A2, ADR 0088). Merged over EZ-Tree's 'Pine Medium' preset.",
+  "branch": {
+    "angle": {
+      "1": 70
+    },
+    "length": {
+      "0": 46,
+      "1": 32
+    },
+    "start": {
+      "1": 0.42
+    },
+    "children": {
+      "0": 60
+    },
+    "force": {
+      "strength": 0.004
+    }
+  },
+  "leaves": {
+    "size": 2.1,
+    "count": 36,
+    "angle": 30
+  }
+}

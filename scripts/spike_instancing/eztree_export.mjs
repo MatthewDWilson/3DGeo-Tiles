@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Export EZ-Tree geometry (branches and leaves) for the instancing spike (ADR 0082).
-// Usage: node export.mjs <out-dir> <seed> <preset> [<preset> ...]
+// Usage: node export.mjs <out-dir> <seed> <preset>[=<overrides.json>[:<name>]] [...]
+// An overrides file holds a partial EZ-Tree options object merged over the preset
+// (A2, ADR 0088: the retuned pine); <name> names the output (default: the preset).
 // Writes <name>.json (counts, bounds) and <name>.<part>.<attr>.bin (little-endian).
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 globalThis.document = {
@@ -12,13 +14,29 @@ const { Tree } = await import('@dgreenheck/ez-tree');
 
 const [outDir, seedArg, ...presets] = process.argv.slice(2);
 mkdirSync(outDir, { recursive: true });
-for (const preset of presets) {
+function merge(target, src) {
+  for (const [k, v] of Object.entries(src)) {
+    if (v && typeof v === 'object' && !Array.isArray(v) && target[k] && typeof target[k] === 'object') {
+      merge(target[k], v);
+    } else {
+      target[k] = v;
+    }
+  }
+  return target;
+}
+
+for (const arg of presets) {
+  const [preset, spec] = arg.split('=');
+  const [overridesFile, outName] = spec ? spec.split(':') : [null, null];
+  const overrides = overridesFile ? JSON.parse(readFileSync(overridesFile, 'utf8')) : null;
   const t = new Tree();
   t.loadPreset(preset);
+  if (overrides) merge(t.options, Object.fromEntries(Object.entries(overrides).filter(([k]) => !k.startsWith('_'))));
   t.options.seed = Number(seedArg);
   t.generate();
-  const name = preset.toLowerCase().replace(/\s+/g, '_');
+  const name = outName || preset.toLowerCase().replace(/\s+/g, '_');
   const meta = { preset, seed: Number(seedArg), generator: '@dgreenheck/ez-tree@1.1.0', parts: {} };
+  if (overrides) meta.overrides = overrides;
   const meshes = [];
   t.traverse((o) => { if (o.isMesh) meshes.push(o); });
   // The first mesh is the branches, the second the leaves (Tree adds them in that order).
