@@ -53,7 +53,8 @@ class HttpBulkTiles:
 
             region = crs_mod.horizontal_crs()
             t = Transformer.from_crs(CRS(region), CRS(str(index_crs)), always_xy=True)
-            df = read_index(index, t.transform_bounds(*halo.bounds, densify_pts=21))
+            hb = halo.bounds
+            df = read_index(index, t.transform_bounds(hb[0], hb[1], hb[2], hb[3], densify_pts=21))
             df = df.set_crs(str(index_crs), allow_override=True).to_crs(region)
         else:
             df = read_index(index, halo.bounds)
