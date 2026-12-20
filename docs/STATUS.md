@@ -88,6 +88,20 @@
     - leaf-off: 23:59 (buildings re-ran: style change), validator 0/0, QA pass, 1,309 detail tiles, max 1,361,907, none over budget, 44,247 trees bare.
   - **Check:** 0 of 68,001 trees differ in detail model between the two builds. Bare: every *Quercus*, *Acer*, *Platanus* and *Betula* tree. Never bare: *Pittosporum*, *Eucalyptus*, pōhutukawa, tī kōuka.
   - **Gap:** 734 deciduous conifers (*Taxodium* 448, *Metasequoia* 286) are bare pines: there is no deciduous-conifer model.
+- **Ottawa, the autumn spike's main site (ADR 0093, proposed; 0.32.0; PR #71, stacked on #70):** Rockcliffe Park and New Edinburgh, 3.9 km², the first Canadian site.
+  - **Spikes (verified 2026-12-21):**
+    - **LiDAR:** CanElevation COPC in EPSG:2959 with CGVD2013 heights (product specification §6.2; water at 42.26 m).
+    - **DEM and DSM:** the HRDEM project COGs in EPSG:3979.
+    - **Imagery:** DRAPE 2024 through Ontario's ImageServer, flown 20 May 2024 (in leaf, not leaf-off).
+    - **Geoid:** CGG2013 (`ca_nrc_CGG2013n83.tif`, not CGG2013a); h − H = −32.54 m.
+    - **Licences:** OGL-Canada, OGL-Ontario and OGL – City of Ottawa.
+  - **Acquire:** 41 downloads, all sources at 100% of the AOI, except the LiDAR index at 99.92%.
+  - **Fix found by the first build:** prepare read every DEM as the region's CRS, so the HRDEM window fell outside the AOI (nodata 100%). A DEM in another map projection now keeps its own CRS and nodata; Tucson's EPSG:26912 is read as before.
+  - **Build** (eastern-ontario 0.1.0, the instanced detail trees as in the Christchurch demo): 2:43 with the earlier stages cached (8:38 for the first full build), peak RSS 3.2 GB, QA pass, validator 0 errors and 0 warnings, product `90486792836e7715`, 85 MB.
+    - **Trees:** 23,682 (median 15.2 m; 13,163 round broadleaf, 7,467 conifer, 3,052 columnar) in 430 detail tiles (max 1,994,376 triangles).
+    - **Phenology codes:** 15,929 trees: red-orange maples 3,304, yellow maples 2,095, generic 4,184.
+    - **Site:** peak 10 Oct (day 283), spring base 10 May, continental, T* 10.41 °C.
+  - **Renders** (`~/3dgeo-data/catalogue/season-ottawa/rockcliffe`): at the peak, sugar and red maples are red-orange, Norway and silver maples yellow, spruces and pines dark green; far trees stay green (ADR 0092).
 - **Autumn phenology and the seasons time slider (ADR 0092, proposed; 0.31.0; PR #70):** the owner's go-ahead on hub #24 (2026-12-20). One seasonal tileset; the viewer draws the season.
   - **Rule (Model T):** peak of colour where ERA5 1991–2020 daily normals fall to T* = 10.5 + 0.2 (45 − |lat|) °C; spring where they rise through 10 °C, plus 7 days. Predicted peaks against observed: Burlington 14 Oct (12 Oct), Montréal 10 Oct (12 Oct), Toronto 19 Oct (20 Oct), New York 26 Oct (1 Nov), Washington 1 Nov (28 Oct), Atlanta 9 Nov (5 Nov), London 4 Nov (31 Oct), Berlin 23 Oct (20 Oct), Christchurch 1 May (about 25 Apr), Arrowtown 7 Apr (25 Apr), Tempe 7 Dec (10 Dec); Ottawa Rockcliffe 11 Oct.
   - **Normals licence (checked 2026-12-21):** Open-Meteo archive API, CC BY 4.0; ERA5 credited to Copernicus C3S. Only the twelve monthly means are stored.

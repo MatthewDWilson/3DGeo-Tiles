@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.32.0] — 2026-12-21
+
+- Autumn spike, main site (ADR 0093): Ottawa, Rockcliffe Park and New Edinburgh (3.9 km²), the first Canadian site. A new region, ca-utm18 (NAD83(CSRS) / UTM 18N, CGVD2013 heights through the CGG2013 grid). Sources, all without keys: City of Ottawa LiDAR on NRCan CanElevation (http_bulk_tiles now reads national indexes: index_crs, filter, suffix), NRCan HRDEM 1 m DTM and DSM through a new cog_window adapter, and Ontario DRAPE 2024 16 cm imagery through a new arcgis_image adapter. Prepare warps a DEM in another map projection with its own CRS and nodata (existing sites unchanged). A new style, eastern-ontario 0.1.0: species weights from the City of Ottawa inventory (303,049 trees; species_weights.py keeps species whose autumn colour differs from their genus's) and the seasons time slider. Six viewpoints. Build: QA pass, validator 0/0, 23,682 trees, 15,929 coded for autumn, peak 10 October.
+
 ## [0.31.0] — 2026-12-21
 
 - Autumn phenology and the seasons time slider (ADR 0092, a spike; opt-in): a new style mode, tree.season.mode time_slider, writes one seasonal tileset whose instanced detail trees the viewer colours and thins by date. Site dates from ERA5 1991-2020 monthly normals (vegetation.phenology; a temperature-threshold rule that depends on latitude, with a latitude-only fallback), 32 genus profiles as data (phenology_profiles.json 1.0.0), and a per-tree jitter. Leaves and bark are separate instanced nodes; a second feature-ID set (_FEATURE_ID_1, label phenology) carries each tree's code, and the vegetation layer's extras.phenology carries the site and profiles. Viewer: a Season panel (slider, follow clock), season=MM-DD|clock|off, peak= and spring= overrides, and a hook for a future weather-driven view. Christchurch: peak 1 May, bare by late June, 44,247 trees coded; validator 0/0; GPU cost about 6% (median 78.3 against 83.1 fps). Other products are unchanged. Vegetation algorithm 18.
