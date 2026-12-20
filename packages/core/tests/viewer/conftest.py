@@ -20,7 +20,20 @@ from typing import Any
 
 import pytest
 
+from three_dgeo_tiles.crs import anchor_from_aoi, vertical_transformer
 from three_dgeo_tiles.serve import make_server
+from three_dgeo_tiles.tiles.grid import Grid
+from three_dgeo_tiles.tiles.tileset import (
+    LAYERS,
+    LayerRef,
+    TileContent,
+    content_uri,
+    layer_tileset,
+    root_tileset,
+    write_json,
+)
+from three_dgeo_tiles.vegetation import instancing as inst
+from three_dgeo_tiles.vegetation import phenology as ph
 
 REPO = Path(__file__).resolve().parents[4]
 VIEWER = REPO / "viewer"
@@ -130,3 +143,74 @@ def viewer(base_url: str) -> Iterator[ViewerPage]:
         page.wait_for_function("window.__test && window.__test.ready")
         yield vp
         browser.close()
+
+
+# -- the seasons time slider (ADR 0092; test_season.py) ---------------------------------
+
+#: ERA5 1991-2020 monthly means, Christchurch (as in test_phenology).
+CHRISTCHURCH = [16.76, 16.67, 14.83, 12.04, 9.48, 6.7, 5.94, 7.11, 9.15, 11.14, 13.05, 15.42]
+LAT = -43.55
+#: Left to right: two deciduous trees, then an evergreen (code 0).
+TREES = [("acer-red-orange", -10.0), ("quercus-red-oak", 0.0), (None, 10.0)]
+
+
+def season_product(out: Path) -> Path:
+    """One vegetation layer, one tile of procedural cabbage trees in seasonal mode, with
+    Christchurch's normals in ``extras.phenology``."""
+    grid = Grid.load()
+    anchor = anchor_from_aoi(REPO / "aoi.geojson", vertical_transformer())
+    layer = out / "layers" / "vegetation"
+    lib = inst.write_library([inst.cabbage_tree()], out / "lib")
+    pl = [
+        inst.Placement(
+            "cabbage_tree", (x, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), k, phenology=ph.code(pid)
+        )
+        for k, (pid, x) in enumerate(TREES)
+    ]
+    rows = [{"feature_id": f"tree:season:{k}", "feature_type": "tree"} for k in range(len(pl))]
+    cell = grid.cell_at(grid.max_level, anchor.x, anchor.y)
+    uri = content_uri(cell)
+    box, _ = inst.instanced_glb(
+        layer / uri, pl, rows, lib, library_uri="", embed=True, seasonal=True
+    )
+    spec = LAYERS["vegetation"]
+    doc = layer_tileset(spec, {cell: TileContent(uri, box)}, grid, anchor)
+    doc["extras"]["phenology"] = ph.viewer_table(ph.site({"monthly_c": CHRISTCHURCH}, LAT))
+    write_json(layer / "tileset.json", doc)
+    ref = LayerRef("vegetation", "layers/vegetation/tileset.json", box, spec.root_error)
+    write_json(out / "tileset.json", root_tileset([ref], anchor))
+    return out
+
+
+@pytest.fixture(scope="module")
+def season_page(tmp_path_factory: pytest.TempPathFactory) -> Iterator[ViewerPage]:
+    from playwright.sync_api import sync_playwright
+
+    product = season_product(tmp_path_factory.mktemp("season"))
+    srv = make_server(product, VIEWER, port=0)
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(args=CHROMIUM_ARGS, env=BROWSER_ENV)
+            page = browser.new_page(viewport={"width": 800, "height": 500})
+            page.set_default_timeout(LOAD_TIMEOUT_MS)
+            vp = ViewerPage(page)
+            page.goto(
+                f"http://127.0.0.1:{srv.server_address[1]}/?test=1", wait_until="domcontentloaded"
+            )
+            page.wait_for_function("window.__test && window.__test.ready")
+            assert vp.wait_tiles(), "tiles did not load"
+            page.evaluate("""() => {
+                const t = window.__test, v = t.viewer, c = t.tileset.boundingSphere.center;
+                const carto = Cesium.Cartographic.fromCartesian(c);
+                const target = Cesium.Cartesian3.fromRadians(
+                    carto.longitude, carto.latitude, carto.height + 4);
+                v.camera.lookAt(target, new Cesium.HeadingPitchRange(0, -0.12, 34));
+            }""")
+            assert vp.wait_tiles()
+            yield vp
+            browser.close()
+    finally:
+        srv.shutdown()
+        srv.server_close()
