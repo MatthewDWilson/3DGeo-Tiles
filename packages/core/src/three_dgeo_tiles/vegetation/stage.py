@@ -702,6 +702,38 @@ def _tree_colours(companion: list[dict[str, Any]]) -> tuple[Any, Any, Any] | Non
     return np.asarray(xy), np.asarray(rgb, dtype=np.float64), np.asarray(w)
 
 
+def _season_kw() -> dict[str, Any]:
+    """``surface_glb`` arguments for the season set on merged vegetation (ADR 0095)."""
+    return {
+        "extra_label": phenology.LABEL,
+        "extra_table": phenology.season_table,
+        "schema": phenology.season_schema(),
+    }
+
+
+def season_codes_at(
+    pheno: Sequence[tuple[float, float, float, int]], points: Any, res_m: float
+) -> Any:
+    """The season code (ADR 0092) of the nearest tree whose crown, widened by half a
+    grid step, reaches each of ``points``; 0 (never changes) where none does (ADR 0095).
+    The same code as that tree's instanced model, so its colour holds across the switch
+    from far to near."""
+    from scipy.spatial import cKDTree
+
+    pts = np.asarray(points, dtype=np.float64)
+    if not pheno:
+        return np.zeros(len(pts), dtype=np.int64)
+    a = np.asarray(pheno, dtype=np.float64)
+    reach = a[:, 2] + 0.5 * res_m
+    d, i = cKDTree(a[:, :2]).query(pts, k=1, distance_upper_bound=float(reach.max()))
+    hit = np.isfinite(d)
+    ok = np.zeros(len(pts), dtype=bool)
+    ok[hit] = d[hit] <= reach[i[hit]]
+    out = np.zeros(len(pts), dtype=np.int64)
+    out[ok] = a[i[ok], 3].astype(np.int64)
+    return out
+
+
 def tree_mean_colour(trees: tuple[Any, Any, Any], points: Any, res_m: float) -> tuple[Any, Any]:
     """Crown-area-weighted mean tree colour around each of ``points``: the trees in
     the point's ``res_m`` grid cell and its eight neighbours. Returns the colours
@@ -904,6 +936,10 @@ class VegetationStage:
         # or only the listed ones
         inst_cfg = cfg.get("instancing") or {}
         inst_on = bool(inst_cfg.get("enabled"))
+        # ADR 0095: in a seasonal product every vegetation primitive carries the season
+        # set, so the far surfaces and merged trees change with the instanced ones
+        far = slider and inst_on
+        pheno_pts: list[tuple[float, float, float, int]] = []
         inst_cells = set(inst_cfg.get("cells") or ())
         inst_trees: dict[Cell, list[dict[str, Any]]] = {}
 
@@ -989,6 +1025,10 @@ class VegetationStage:
                     trunk_rgba,
                     np.asarray(crown, dtype=np.uint8),
                 ).astype(np.uint8)
+                codes = None
+                if far:  # crown vertices carry the tree's code, the trunk 0 (as bark)
+                    codes = np.where(mesh.part == arch.TRUNK, 0, pheno_code).astype(np.int64)
+                    pheno_pts.append((t["x"], t["y"], t["crown_radius"], pheno_code))
                 cell = grid.cell_at(leaf, t["x"], t["y"])
                 row = {
                     "feature_id": fid,
@@ -1008,7 +1048,13 @@ class VegetationStage:
                 }
                 by_l3.setdefault(cell, []).append(
                     FeatureMesh(
-                        row, mesh.xyz, mesh.tris, crown, vertex_rgba=colours, uv=uv_of(mesh)
+                        row,
+                        mesh.xyz,
+                        mesh.tris,
+                        crown,
+                        vertex_rgba=colours,
+                        uv=uv_of(mesh),
+                        season_codes=codes,
                     )
                 )
                 if inst_on and (not inst_cells or grid.tile_id(cell) in inst_cells):
@@ -1113,6 +1159,7 @@ class VegetationStage:
                 mangrove,
                 _tree_colours(companion),
                 footprints,
+                pheno_pts if far else None,
             )
             if mid_on
             else ({}, {})
@@ -1139,6 +1186,7 @@ class VegetationStage:
                 "vegetation",
                 PROPERTY_KEYS,
                 encoding=encoding,
+                **(_season_kw() if far else {}),
             )
             contents[cell] = TileContent(uri, box)
             sizes[uri] = size
@@ -1279,9 +1327,12 @@ class VegetationStage:
         mangrove: BaseGeometry | None,
         trees: tuple[Any, Any, Any] | None = None,
         footprints: BaseGeometry | None = None,
+        pheno: Sequence[tuple[float, float, float, int]] | None = None,
     ) -> tuple[dict[Cell, tuple[FeatureMesh, dict[str, Any]]], dict[str, Any]]:
         """Canopy height fields per L1/L2 cell (#52, ADR 0049): one feature per tile,
-        ``canopy:<lidar>:<tile id>:0``."""
+        ``canopy:<lidar>:<tile id>:0``. With ``pheno`` (tree x, y, crown radius, season
+        code), each vertex carries the code of the nearest tree whose crown reaches it
+        (ADR 0095)."""
         grid, aoi = ctx.grid, ctx.aoi.nztm
         style = style_of(ctx)
         tree_style = style.section("tree")
@@ -1374,7 +1425,15 @@ class VegetationStage:
                 ]
                 geom = shapely.union_all(polys)
                 uv = sm.xyz[:, :2] / repeat_m if repeat_m else None
-                fm = FeatureMesh(row, sm.xyz, sm.tris, rgba[0].tolist(), vertex_rgba=rgba, uv=uv)
+                codes = (
+                    season_codes_at(pheno, sm.xyz[:, :2], float(lv["res_m"]))
+                    if pheno is not None
+                    else None
+                )
+                fm = FeatureMesh(
+                    row, sm.xyz, sm.tris, rgba[0].tolist(), vertex_rgba=rgba, uv=uv,
+                    season_codes=codes,
+                )  # fmt: skip
                 ground = float(np.nanmean(m.ground)) if np.isfinite(m.ground).any() else 0.0
                 out[cell] = (
                     fm,
@@ -1529,6 +1588,7 @@ class VegetationStage:
                 box, size = surface_glb(
                     ws.path / uri, patches, anchor, transformer, material,
                     "vegetation", PROPERTY_KEYS, encoding=encoding,
+                    **(_season_kw() if seasonal else {}),
                 )  # fmt: skip
                 uris.append(uri)
                 boxes.append(box)

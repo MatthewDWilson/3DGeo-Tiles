@@ -46,13 +46,16 @@
     return { typedArray: data, width: n, height: ROWS };
   }
 
+  // Instanced trees carry the phenology set per instance (ADR 0092), merged vegetation
+  // per vertex as _FEATURE_ID_1 (ADR 0095); every other primitive (buildings, terrain,
+  // and products before 0.33) skips the code, which would not compile there.
   const FRAGMENT = `
     vec4 prof(float i, float row) {
       return texture(u_profiles, vec2((i + 0.5) / u_n, (row + 0.5) / ${ROWS}.0));
     }
     float wrapDay(float x) { return mod(x, ${YEAR}.0); }
     void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
-    #ifdef HAS_INSTANCING
+    #if defined(HAS_INSTANCING) || defined(HAS_FEATURE_ID_1)
       float code = float(fsInput.featureIds.phenology);
       if (u_enabled < 0.5 || code < 0.5 || u_peak < 0.0) return;
       float idx = floor(code / u_base) - 1.0;

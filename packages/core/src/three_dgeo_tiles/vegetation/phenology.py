@@ -36,6 +36,14 @@ from typing import Any
 
 import numpy as np
 
+from three_dgeo_tiles.gltf.metadata import (
+    SEASON_SCHEMA_VERSION,
+    PropertyTable,
+    PropertyType,
+    build_property_table,
+    feature_schema,
+)
+
 #: Days in the (non-leap) year used for climatology.
 YEAR = 365
 #: Day of year (0-based) of the middle of each month, non-leap year.
@@ -265,6 +273,8 @@ def tree_state(
 
 # -- the viewer's encoding (ADR 0092) ---------------------------------------------------
 
+#: The feature-ID label of the season set (= instancing.PHENOLOGY_LABEL; ADR 0092, 0095).
+LABEL = "phenology"
 #: A tree's phenology code: (profile index + 1) * CODE_BASE + jitter + JITTER_OFFSET; 0 is
 #: a tree that never changes (evergreen). Integers below 2^24, exact as float feature IDs.
 CODE_BASE = 64
@@ -285,6 +295,45 @@ def code(pid: str | None, jitter: int = 0) -> int:
     if not -JITTER_OFFSET <= jitter < CODE_BASE - JITTER_OFFSET:
         raise ValueError(f"jitter {jitter} out of range")
     return (profile_ids().index(pid) + 1) * CODE_BASE + jitter + JITTER_OFFSET
+
+
+#: The class of the season set's property table on merged vegetation (ADR 0095).
+TABLE_CLASS = "phenology"
+TABLE_COLUMNS: dict[str, PropertyType] = {"profile": "UINT8", "jitter_days": "INT8"}
+
+
+def season_table(max_code: int) -> PropertyTable:
+    """Property table of the season set on merged vegetation (ADR 0095): row ``c``
+    decodes code ``c``, so any code up to ``max_code`` is a valid feature ID. Cesium
+    needs a table behind every per-vertex feature-ID set once a custom shader is set."""
+    rows = []
+    for c in range(max(0, int(max_code)) + 1):
+        p = c // CODE_BASE
+        rows.append({"profile": p, "jitter_days": c % CODE_BASE - JITTER_OFFSET if p else 0})
+    return build_property_table(rows, TABLE_COLUMNS, class_name=TABLE_CLASS)
+
+
+def season_schema() -> dict[str, Any]:
+    """The feature schema plus the season table's class (schema 1.3.0, ADR 0095)."""
+    schema = feature_schema()
+    schema["version"] = SEASON_SCHEMA_VERSION
+    schema["classes"][TABLE_CLASS] = {
+        "description": "A season code (ADR 0092): row c decodes code c.",
+        "properties": {
+            "profile": {
+                "type": "SCALAR",
+                "componentType": "UINT8",
+                "description": "0: never changes; else 1 + the index into the layer's "
+                "extras.phenology.profiles",
+            },
+            "jitter_days": {
+                "type": "SCALAR",
+                "componentType": "INT8",
+                "description": "This code's shift of the profile's dates, in days",
+            },
+        },
+    }
+    return schema
 
 
 def decode(c: int) -> tuple[str | None, int]:

@@ -268,8 +268,14 @@ def build_glb(
     texture: bytes | None = None,
     texture_mime: str = "image/jpeg",
     encoding: GltfEncoding | None = None,
+    extra_table: PropertyTable | None = None,
 ) -> bytes:
-    """Return GLB bytes. See :func:`write_glb`."""
+    """Return GLB bytes. See :func:`write_glb`.
+
+    ``extra_table`` is property table 1, the one the primitives' extra feature-ID set
+    points to (ADR 0095; ``schema`` must declare its class). Without it the extra set
+    has no property table.
+    """
     enc = encoding or GltfEncoding()
     if not primitives:
         raise GlbError("at least one primitive is required")
@@ -457,9 +463,19 @@ def build_glb(
                         "SCALAR",
                     )
                 attrs._FEATURE_ID_1 = x_acc
-                prim_ext["EXT_mesh_features"]["featureIds"].append(
-                    {"featureCount": max(1, len(np.unique(xv))), "attribute": 1, "label": xlabel}
-                )
+                xset: dict[str, Any] = {
+                    "featureCount": max(1, len(np.unique(xv))),
+                    "attribute": 1,
+                    "label": xlabel,
+                }
+                if extra_table is not None:
+                    if xv.size and (xv.min() < 0 or xv.max() >= extra_table.count):
+                        raise GlbError(
+                            f"{xlabel}: feature id outside its property table "
+                            f"(0..{extra_table.count - 1})"
+                        )
+                    xset["propertyTable"] = 1
+                prim_ext["EXT_mesh_features"]["featureIds"].append(xset)
         idx = p.indices.ravel()
         if n < 65536:
             idx_blob, idx_type, isize = idx.astype("<u2").tobytes(), UNSIGNED_SHORT, 2
@@ -499,6 +515,17 @@ def build_glb(
                 {"class": property_table.class_name, "count": count, "properties": props}
             ],
         }
+        if extra_table is not None:
+            xprops: dict[str, Any] = {}
+            for pcol in extra_table.columns:
+                xentry: dict[str, Any] = {"values": buf.add(pcol.values)}
+                if pcol.string_offsets is not None:
+                    xentry["stringOffsets"] = buf.add(pcol.string_offsets)
+                    xentry["stringOffsetType"] = "UINT32"
+                xprops[pcol.name] = xentry
+            root_ext["EXT_structural_metadata"]["propertyTables"].append(
+                {"class": extra_table.class_name, "count": extra_table.count, "properties": xprops}
+            )
         extensions_used.add("EXT_structural_metadata")
 
     blob = buf.finish()
@@ -560,9 +587,12 @@ def write_glb(
     schema: dict[str, Any] | None = None,
     texture: bytes | None = None,
     encoding: GltfEncoding | None = None,
+    extra_table: PropertyTable | None = None,
 ) -> int:
     """Write a GLB atomically (tmp + ``os.replace``). Returns its size in bytes."""
-    data = build_glb(primitives, property_table, schema, texture, encoding=encoding)
+    data = build_glb(
+        primitives, property_table, schema, texture, encoding=encoding, extra_table=extra_table
+    )
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".tmp-", suffix=".glb")
     try:
