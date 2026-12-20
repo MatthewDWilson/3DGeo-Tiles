@@ -204,7 +204,14 @@ def main() -> None:
     ap.add_argument("library", type=Path)
     ap.add_argument("renders", type=Path, nargs="+")
     ap.add_argument(
-        "--leaf-off", type=Path, help="Detail renders of a leaf-off build, same cameras (--picks)."
+        "--leaf-off",
+        type=Path,
+        help="Detail renders of a leaf-off build, on trees drawn bare (--where leaf_off=true).",
+    )
+    ap.add_argument(
+        "--leaf-on",
+        type=Path,
+        help="The same cameras (--picks) on the leaf-on build: the seasons pair shows one tree.",
     )
     a = ap.parse_args()
     lib = json.loads((a.library / "library.json").read_text(encoding="utf-8"))
@@ -322,9 +329,11 @@ def main() -> None:
         md += [
             "## Seasons",
             "",
-            "The same cameras on a build whose style draws the deciduous share leaf-off "
-            "(`tree.season.mode: leaf_off`, ADR 0081): leaf-off trees draw only their bark "
-            "parts; conifers and tī kōuka stay in leaf.",
+            "One tree per deciduous model, seen from the same camera in two builds of the same "
+            "site: leaf-on, and with a style that draws the deciduous share leaf-off "
+            "(`tree.season.mode: leaf_off`, ADR 0081). The camera is chosen on a tree drawn "
+            "bare: in a leaf-off build, part of the broadleaves stay in leaf as the evergreen "
+            "share, and conifers and tī kōuka are never bare.",
             "",
             "| Model | Leaf-on | Leaf-off |",
             "|---|---|---|",
@@ -332,12 +341,19 @@ def main() -> None:
         for j in sorted(a.leaf_off.glob("*.json")):
             doc = json.loads(j.read_text(encoding="utf-8"))
             for v, p in sorted(doc["picks"].items()):
-                if (doc["key"], v) not in shots or "image" not in p:
+                if "image" not in p:
                     continue
                 name = f"leafoff-{p['image']}"
                 shutil.copyfile(a.leaf_off / p["image"], IMG / name)
+                if a.leaf_on and (a.leaf_on / p["image"]).exists():
+                    on = f"leafon-{p['image']}"
+                    shutil.copyfile(a.leaf_on / p["image"], IMG / on)
+                elif (doc["key"], v) in shots:
+                    on = shots[(doc["key"], v)][0]
+                else:
+                    continue
                 md.append(
-                    f"| {MODELS.get(v, v)} | ![{v}](vegetation/{shots[(doc['key'], v)][0]}) | "
+                    f"| {MODELS.get(v, v)} | ![{v}](vegetation/{on}) | "
                     f"![{v} leaf-off](vegetation/{name}) |"
                 )
         md.append("")

@@ -87,14 +87,12 @@ Still generated (ADR 0089): the tī kōuka's strap leaves (the open herbarium sh
 
 ## Seasons
 
-The same cameras on a build whose style draws the deciduous share leaf-off (`tree.season.mode: leaf_off`, ADR 0081): leaf-off trees draw only their bark parts; conifers and tī kōuka stay in leaf.
+One tree per deciduous model, seen from the same camera in two builds of the same site: leaf-on, and with a style that draws the deciduous share leaf-off (`tree.season.mode: leaf_off`, ADR 0081). The camera is chosen on a tree drawn bare: in a leaf-off build, part of the broadleaves stay in leaf as the evergreen share, and conifers and tī kōuka are never bare.
 
 | Model | Leaf-on | Leaf-off |
 |---|---|---|
-| Ash (EZ-Tree) | ![ash_medium](vegetation/detail-detail_model-ash_medium.jpg) | ![ash_medium leaf-off](vegetation/leafoff-detail_model-ash_medium.jpg) |
-| Aspen (EZ-Tree) | ![aspen_medium](vegetation/detail-detail_model-aspen_medium.jpg) | ![aspen_medium leaf-off](vegetation/leafoff-detail_model-aspen_medium.jpg) |
-| Tī kōuka, cabbage tree (generated) | ![cabbage_tree](vegetation/detail-detail_model-cabbage_tree.jpg) | ![cabbage_tree leaf-off](vegetation/leafoff-detail_model-cabbage_tree.jpg) |
-| Jacaranda (Poly Haven) | ![jacaranda](vegetation/detail-detail_model-jacaranda.jpg) | ![jacaranda leaf-off](vegetation/leafoff-detail_model-jacaranda.jpg) |
-| Oak (EZ-Tree) | ![oak_medium](vegetation/detail-detail_model-oak_medium.jpg) | ![oak_medium leaf-off](vegetation/leafoff-detail_model-oak_medium.jpg) |
-| Mature Monterey pine (EZ-Tree, retuned) | ![pine_mature](vegetation/detail-detail_model-pine_mature.jpg) | ![pine_mature leaf-off](vegetation/leafoff-detail_model-pine_mature.jpg) |
-| Narrow pine (EZ-Tree) | ![pine_medium](vegetation/detail-detail_model-pine_medium.jpg) | ![pine_medium leaf-off](vegetation/leafoff-detail_model-pine_medium.jpg) |
+| Ash (EZ-Tree) | ![ash_medium](vegetation/leafon-detail_model-ash_medium.jpg) | ![ash_medium leaf-off](vegetation/leafoff-detail_model-ash_medium.jpg) |
+| Aspen (EZ-Tree) | ![aspen_medium](vegetation/leafon-detail_model-aspen_medium.jpg) | ![aspen_medium leaf-off](vegetation/leafoff-detail_model-aspen_medium.jpg) |
+| Jacaranda (Poly Haven) | ![jacaranda](vegetation/leafon-detail_model-jacaranda.jpg) | ![jacaranda leaf-off](vegetation/leafoff-detail_model-jacaranda.jpg) |
+| Small multi-stem tree (EZ-Tree, retuned) | ![multistem](vegetation/leafon-detail_model-multistem.jpg) | ![multistem leaf-off](vegetation/leafoff-detail_model-multistem.jpg) |
+| Oak (EZ-Tree) | ![oak_medium](vegetation/leafon-detail_model-oak_medium.jpg) | ![oak_medium leaf-off](vegetation/leafoff-detail_model-oak_medium.jpg) |

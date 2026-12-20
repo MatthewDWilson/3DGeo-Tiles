@@ -58,10 +58,16 @@ def clear_view(
 
 
 def pick(
-    companion: gpd.GeoDataFrame, key: str, range_k: float = 3.2, pitch: float = -12.0
+    companion: gpd.GeoDataFrame,
+    key: str,
+    range_k: float = 3.2,
+    pitch: float = -12.0,
+    where: dict[str, Any] | None = None,
+    same_as: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """One representative tree per value of ``style_choices[key]``, seen clear of
-    buildings."""
+    buildings; with ``where``, only among trees whose ``style_choices`` have those
+    values (``{"leaf_off": True}``: a tree drawn bare in a leaf-off build)."""
     buildings = companion[companion["feature_type"] == "building"].geometry.sindex
     every = companion[companion["feature_type"] == "tree"]
     radius = every["crown_radius_m"].fillna(2.0).to_numpy()
@@ -71,10 +77,18 @@ def pick(
     trees["v_"] = [json.loads(c).get(key) if isinstance(c, str) else None
                    for c in trees["style_choices"]]  # fmt: skip
     trees = trees[trees["v_"].notna()]
+    if where:
+        keep = [all(json.loads(c).get(k) == v for k, v in where.items())
+                for c in trees["style_choices"]]  # fmt: skip
+        trees = trees[keep]
+    if same_as is not None:  # the same value in another build (a seasons pair)
+        ids, vals = trees["feature_id"], trees["v_"]
+        trees = trees[[same_as.get(f) == v for f, v in zip(ids, vals, strict=True)]]
     xy = np.c_[trees.geometry.x.to_numpy(), trees.geometry.y.to_numpy()]
     from scipy.spatial import cKDTree
 
-    kd = cKDTree(xy)
+    # neighbours among all trees, not only the picked kind: any tree can stand in the view
+    kd = cKDTree(np.c_[every.geometry.x.to_numpy(), every.geometry.y.to_numpy()])
     trees["nb_"] = [len(n) - 1 for n in kd.query_ball_point(xy, NEIGHBOUR_M)]
     out = {}
     for v, g in sorted(trees.groupby("v_"), key=lambda kv: str(kv[0])):
@@ -112,7 +126,26 @@ def main() -> None:
         type=Path,
         help="Reuse an earlier run's picks (the same cameras, another product).",
     )
+    ap.add_argument(
+        "--where",
+        action="append",
+        default=[],
+        help="Pick only trees whose style_choices have KEY=VALUE (JSON value), e.g. "
+        "leaf_off=true: the seasons pair is chosen on a tree drawn bare (ADR 0088).",
+    )
+    ap.add_argument(
+        "--same-as",
+        type=Path,
+        help="Pick only trees with the same value of --key in this other product.",
+    )
     a = ap.parse_args()
+    where = {k: json.loads(v) for k, v in (w.split("=", 1) for w in a.where)}
+    same_as = None
+    if a.same_as:
+        other = gpd.read_parquet(a.same_as / "metadata" / "features.parquet")
+        other = other[other["feature_type"] == "tree"]
+        pairs = zip(other["feature_id"], other["style_choices"], strict=True)
+        same_as = {f: json.loads(c).get(a.key) for f, c in pairs}
     a.out.mkdir(parents=True, exist_ok=True)
     comp = gpd.read_parquet(a.product / "metadata" / "features.parquet")
     if a.picks:
@@ -120,7 +153,7 @@ def main() -> None:
         for p in picks.values():
             p.pop("image", None)
     else:
-        picks = pick(comp, a.key, a.range_k, a.pitch)
+        picks = pick(comp, a.key, a.range_k, a.pitch, where, same_as)
     views = [
         View(
             "tree",

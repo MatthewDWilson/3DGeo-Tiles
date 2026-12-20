@@ -87,7 +87,7 @@
   - **Christchurch:** 33:33 (buildings re-ran), validator 0/0, QA pass, 1,333 detail tiles, max 1,991,432, none over budget. Pōhutukawa 11.9% → 0.5%, cabbage tree 10.8% → 2.0%, oak 11.6% → 19.1%, ash 10.0% → 17.9%, weeping 0 → 0.2%.
   - A fixture test checks that adding weights changes no other choice.
 - **Species input, step 1: plan and taxon resolver (ADR 0091; 0.28.0; PR #66):** no product change.
-  - **Plan (ADR 0091, proposed):** species points (`tree_points`, an `arcgis_feature` adapter, one-to-one matching to crowns) and style species weights (`tree.species_weights`), in three PRs; model choice only, no contract change.
+  - **Plan (ADR 0091, accepted on hub #22, 2026-12-20):** species points (`tree_points`, an `arcgis_feature` adapter, one-to-one matching to crowns) and style species weights (`tree.species_weights`), in three PRs; model choice only, no contract change.
   - **Resolver:** `vegetation/taxa.py` and `tree_taxa.json` 1.0.0 (species → crown form → archetype → model). It is built from the M12 tree scan: 328 genera, 31 forms, species and cultivar rules. Silver birch is not weeping.
   - **Coverage** (`docs/assessments/taxa-coverage.md`): Christchurch, Tempe and Auckland resolve 100%, but by construction, since the table was built from them. Gold Coast is the independent check: 94.6% of named trees resolve (66.3% before 13 subtropical genera were added; 66% of its records have no name). Taipei has common names only: 0% without an alias table, 74% with 15 unverified translations.
   - **Bogotá:** the JBB ArcGIS server timed out on every query on 2026-12-21; retry off-peak.
