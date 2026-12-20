@@ -80,6 +80,16 @@
     - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
 - **Desert context label (ADR 0069; 0.7.1):** `scrub_bare` covers open desert scrub, bare ground and mapped scrub. Tucson: 96 cells (12%), 80 of them were `agricultural`. Northland mangroves stay `water`.
 - **Sonoran facades (ADR 0070; 0.8.0):** stucco, adobe and brick walls, set by hand (OSM tags too few facades to measure); fewer windows; more roof tile. Both US builds QA pass, validator 0/0.
+- **Instanced detail trees: the approved model batch (ADR 0090; 0.27.0; PR #65):** still opt-in. Library 1.3.0 (43 files, 17 MB).
+  - **EZ-Tree presets:** pōhutukawa spreading dome (16,780 triangles), small multi-stem to 8 m (12,588), weeping (20,280), rain tree umbrella (10,360; evergreen mode, so no leader spikes through the crown).
+  - **Generated** (`vegetation/rosette_models.py`): fan palm with petticoat (2,404), feather palm (1,160), crownshaft palm (612), tree fern (740). Fronds are V-keeled ribbons with alpha-cut textures.
+  - **`"by_shape": false`:** weeping, rain tree, crownshaft palm and tree fern are chosen only by species input (planned); catalogue images come from showcase builds (`instancing.only`).
+  - **Two faults found and fixed:**
+    - thin frond leaflets vanished at small mip levels (the crownshaft palm rendered as a bare pole); a test now requires 25% leaf coverage at 16 px;
+    - the library fingerprint missed the generator code, so a texture fix reused stale detail tiles; it now includes it (tested).
+  - **Tucson:** 3:22, validator 0/0, QA pass, 438 detail tiles, 24,628 trees, max 1,935,424 triangles per tile, none over budget. Every palm is now instanced (970 fan palms).
+  - **Christchurch:** 9:34, validator 0/0, QA pass, 1,327 detail tiles, max 1,919,850, none over budget. Pōhutukawa 8,115, multi-stem 3,875.
+  - **Limitations:** shape-only choice puts pōhutukawa in Christchurch and Tucson, and never picks the feather palm; species weights are next.
 - **Instanced detail trees, phase 1 part A3 (ADR 0089; 0.26.0; PR #64):** still opt-in. Library 1.2.0.
   - **Desert plants for Tucson** (owner, hub #9), as `tree_models.json` entries:
     - generated: saguaro (16 ribs, two or three elbowed arms; never stretched to the CHM crown), prickly pear (chains of pads), ocotillo (whip stems);
