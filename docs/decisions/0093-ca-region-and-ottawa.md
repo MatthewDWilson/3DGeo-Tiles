@@ -21,7 +21,7 @@ The autumn spike (ADR 0092) needs a northern site with strong autumn colour. The
 - **Imagery: Ontario DRAPE 2024** (OGL-Ontario).
   - The province's ImageServer `GEO_Imagery_Data_Service_2023to2027` serves it at 16 cm, 4 bands (RGB and near-infrared), U8, with `Pixels` export allowed (up to 30,000 px).
   - Its catalogue lists the 1 km tiles of project `DRAPE2024` under the AOI.
-  - **Flown on 20 May 2024 over the whole AOI** (frame index `DRAPE2024_`, UltraCam Eagle). That is just after Ottawa's leaf-out (the Model T spring base is 12 May), so the trees are in early leaf, not leaf-off as the scan said. Roofs and streets are unaffected.
+  - **Flown on 20 May 2024 over the whole AOI** (frame index `DRAPE2024_`, UltraCam Eagle). That is just after Ottawa's leaf-out (the Model T spring base is 11 May), so the trees are in early leaf, not leaf-off as the scan said. Roofs and streets are unaffected.
 - **Geoid: CGG2013** (`ca_nrc_CGG2013n83.tif`, PROJ-data, 11.0 MB).
   - EPSG:6647 is CGVD2013 realised with CGG2013. The later CGG2013a grid (`ca_nrc_CGG2013an83.tif`) belongs to EPSG:9245, and PROJ does not use it for 6647.
   - With CGG2013, PROJ's best operation from EPSG:2959+6647 to WGS 84 is available and grid-based (`vgridshift`).
