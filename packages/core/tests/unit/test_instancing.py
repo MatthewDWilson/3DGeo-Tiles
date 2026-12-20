@@ -588,3 +588,20 @@ def test_seasonal_glb_splits_leaves_and_carries_phenology(tmp_path: Path) -> Non
         "_FEATURE_ID_1"
         not in plain["nodes"][0]["extensions"]["EXT_mesh_gpu_instancing"]["attributes"]
     )
+
+
+def test_instanced_materials_take_the_style_roughness(tmp_path: Path) -> None:
+    """ADR 0095 (owner, hub #24): the instanced leaves and bark use the style's tree
+    roughness, as the merged crowns do, so the switch from far to near stays seamless;
+    the default (0.9, every style's value before) keeps the output byte-identical."""
+    write_model(tmp_path, "m")
+    lib = inst.write_library([inst.load_exported(tmp_path, "m", "broadleaf")], tmp_path / "a")
+    pl = [inst.Placement("m", (0.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 0)]
+    rows = [{"feature_id": "tree:t:0", "feature_type": "tree"}]
+    base, same, rough = (tmp_path / "t" / f"{n}.glb" for n in ("base", "same", "rough"))
+    inst.instanced_glb(base, pl, rows, lib, library_uri="../a/")
+    inst.instanced_glb(same, pl, rows, lib, library_uri="../a/", roughness=0.9)
+    inst.instanced_glb(rough, pl, rows, lib, library_uri="../a/", roughness=1.0)
+    assert base.read_bytes() == same.read_bytes()
+    mats = _glb_json(rough)["materials"]
+    assert mats and all(m["pbrMetallicRoughness"]["roughnessFactor"] == 1.0 for m in mats)

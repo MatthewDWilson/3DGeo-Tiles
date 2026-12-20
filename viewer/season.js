@@ -77,7 +77,7 @@
         vec3 c0 = prof(idx, i).rgb;
         vec3 c1 = prof(idx, min(i + 1.0, nc - 1.0)).rgb;
         vec3 c = mix(c0, c1, clamp(x - i, 0.0, 1.0));
-        c = c * u_intensity + u_summer * (1.0 - u_intensity);
+        c = c * u_value * u_intensity + u_summer * (1.0 - u_intensity);  // autumn tones only
         vec3 w = vec3(0.2126, 0.7152, 0.0722);
         float ratio = dot(material.diffuse, w) / max(dot(czm_srgbToLinear(u_summer), w), 1e-3);
         material.diffuse = czm_srgbToLinear(c) * clamp(ratio, 0.4, 1.6);
@@ -132,6 +132,9 @@
         u_peak: { type: Cesium.UniformType.FLOAT, value: peak },
         u_spring: { type: Cesium.UniformType.FLOAT, value: spring },
         u_intensity: { type: Cesium.UniformType.FLOAT, value: site.intensity },
+        // the style's dimming of autumn colours; ?autumn=0.8 overrides (ADR 0095)
+        u_value: { type: Cesium.UniformType.FLOAT,
+                   value: num("autumn", table.autumn_value == null ? 1.0 : table.autumn_value) },
         u_spread: { type: Cesium.UniformType.FLOAT, value: site.spread },
         u_mildBare: { type: Cesium.UniformType.FLOAT, value: table.mild_bare_days },
         u_base: { type: Cesium.UniformType.FLOAT, value: table.code.base },

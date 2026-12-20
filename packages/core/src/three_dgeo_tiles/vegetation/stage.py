@@ -1233,6 +1233,10 @@ class VegetationStage:
         doc = layer_tileset(spec, contents, grid, anchor, tiles_version(ctx.config))
         if pheno_site is not None and detail_tiles:
             doc["extras"]["phenology"] = phenology.viewer_table(pheno_site)
+            # the style's dimming of autumn colours (owner, hub #24); absent at 1.0
+            value = float((season_cfg or {}).get("autumn_value", 1.0))
+            if value != 1.0:
+                doc["extras"]["phenology"]["autumn_value"] = value
         if detail_tiles:
             _attach_detail(doc, {content_uri(c): k for c, k in detail_tiles.items()},
                            float(inst_cfg.get("l3_error", 2.0)))  # fmt: skip
@@ -1611,7 +1615,7 @@ class VegetationStage:
                 box, size = inst.instanced_glb(
                     ws.path / uri, placements, rows, lib,
                     library_uri=f"{depth_up}{lib_dir_uri}", embed=embed, texture_set=textures,
-                    seasonal=seasonal,
+                    seasonal=seasonal, roughness=material.roughness,
                 )  # fmt: skip
                 uris.append(uri)
                 boxes.append(box)

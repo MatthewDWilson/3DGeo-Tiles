@@ -323,6 +323,7 @@
           "properties": {
             "mode": {"enum": ["imagery", "leaf_on", "leaf_off", "time_slider"], "description": "imagery: the state at the imagery capture date; leaf_on or leaf_off: fixed; time_slider: one seasonal tileset whose leaves the viewer colours and fades by date (ADR 0092; needs instancing)."},
             "transition_as": {"enum": ["leaf_on", "leaf_off"], "description": "How an autumn or spring (transition) state is drawn; default leaf_on."},
+            "autumn_value": {"type": "number", "minimum": 0.2, "maximum": 1.5, "description": "time_slider only: multiplies the brightness of the autumn colours in the viewer, greens unchanged; default 1.0 (ADR 0095)."},
             "deciduous_share": {
               "description": "Share of each archetype's trees that are deciduous (0-1); archetypes not listed are evergreen.",
               "type": "object",

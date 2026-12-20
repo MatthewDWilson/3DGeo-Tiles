@@ -784,6 +784,7 @@ def instanced_glb(
     embed: bool = False,
     texture_set: TextureSet | None = None,
     seasonal: bool = False,
+    roughness: float = 0.9,
 ) -> tuple[Box, int]:
     """One node per model used, instanced; models and textures by ``uri`` under
     ``library_uri`` (or embedded with ``embed``). Returns the content box (ENU) and the
@@ -847,7 +848,7 @@ def instanced_glb(
                 "baseColorTexture": {"index": tex_index[spec["texture"]]},
                 "baseColorFactor": tint_factor(key[1]) if key[1] else spec["color"],
                 "metallicFactor": 0.0,
-                "roughnessFactor": 0.9,
+                "roughnessFactor": roughness,  # the style's tree roughness (as merged)
             },
             "doubleSided": bool(spec["alpha"]),
         }

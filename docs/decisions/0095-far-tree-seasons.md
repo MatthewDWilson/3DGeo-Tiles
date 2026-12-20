@@ -39,7 +39,13 @@ The table also makes the code readable from the metadata alone. `_FEATURE_ID_0` 
 
 The season code in `viewer/season.js` runs where `HAS_INSTANCING` or `HAS_FEATURE_ID_1` is defined. Cesium defines `HAS_FEATURE_ID_1` on exactly the primitives that carry the second set, so buildings, terrain and products from before this change still skip it. The colour mix and the hashed leaf-off discard are the same code for near and far, so the far canopy thins as the instanced crowns do.
 
-### 4. What does not change
+### 4. Softer autumn colours (owner, hub #24, 2026-12-20 23:25 UTC)
+
+The owner found the far autumn colours very bright, and suggested a combination of higher surface roughness and lower brightness on the yellow and orange tones, but not the greens. Both are in the style, not the code:
+- **Roughness:** the instanced leaves and bark now take the style's `tree.roughness`, as the merged crowns already did. Before, it was fixed at 0.9, so near and far always match now. Every style had 0.9, so other products are unchanged. `eastern-ontario` 0.2.0 sets 1.0.
+- **`tree.season.autumn_value`** (time_slider only, default 1.0): the viewer multiplies the autumn colours by it before blending with the summer colour, so greens are unchanged. It reaches the viewer as `extras.phenology.autumn_value`, written only when it is not 1.0. `eastern-ontario` 0.2.0 sets 0.7. The URL parameter `autumn=` overrides it, alongside `peak=` and `spring=` (ADR 0092).
+
+### 5. What does not change
 
 - Products without seasons are byte-identical: the new arguments default to off, and unit tests check that the writer's and `surface_glb`'s output is unchanged without them.
 - 0.31.0 and 0.32.0 products still work in the new viewer (their non-instanced primitives have no `_FEATURE_ID_1`).
@@ -54,4 +60,4 @@ The season code in `viewer/season.js` runs where `HAS_INSTANCING` or `HAS_FEATUR
 ## Consequences
 
 - Seasonal tiles grow by one `<u2` attribute per vertex and a table of a few kilobytes.
-- The plan needs amendments to §5.4 (the per-vertex set and table 1) and §5.5 (schema 1.3.0, the `phenology` class) once approved.
+- The plan needs amendments to §5.4 (the per-vertex set and table 1), §5.5 (schema 1.3.0, the `phenology` class) and §5.6 (`extras.phenology.autumn_value`) once approved.
