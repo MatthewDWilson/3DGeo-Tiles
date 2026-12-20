@@ -26,6 +26,7 @@ import base64
 import hashlib
 import json
 from collections.abc import Mapping, Sequence
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -85,6 +86,7 @@ from three_dgeo_tiles.transport.stage import terrain_meshes
 from three_dgeo_tiles.vegetation import archetypes as arch
 from three_dgeo_tiles.vegetation import contexts as vcx
 from three_dgeo_tiles.vegetation import season as season_mod
+from three_dgeo_tiles.vegetation import taxa
 from three_dgeo_tiles.vegetation.chm import (
     CROWN_MASK_M,
     Raster,
@@ -583,6 +585,25 @@ EVERGREEN: frozenset[str] = frozenset(m["name"] for m in TREE_MODELS if m.get("e
 #: Models drawn at their own proportions, not stretched to the measured crown (ADR 0089).
 NO_STRETCH: frozenset[str] = frozenset(m["name"] for m in TREE_MODELS if m.get("stretch") is False)
 
+#: Height ranges [min, max] (m) of the models that have one (ADR 0088).
+MODEL_HEIGHTS: dict[str, list[float]] = {
+    m["name"]: m["height_m"] for m in TREE_MODELS if m.get("height_m")
+}
+
+
+@lru_cache(maxsize=32)
+def _weighted_of(key: str) -> tuple[taxa.Weighted, ...]:
+    return taxa.weighted(
+        json.loads(key), taxa.load_table(), taxa.model_index(TREE_MODELS),
+        {m["name"]: tuple(m["shapes"]) for m in TREE_MODELS},
+    )  # fmt: skip
+
+
+def _weighted(weights: Mapping[str, float]) -> tuple[taxa.Weighted, ...]:
+    """A style's species weights resolved (ADR 0091), cached per distinct set."""
+    return _weighted_of(json.dumps(weights, sort_keys=True))
+
+
 #: The exported models in ``models_dir``: (name, leaf kind, bark kind).
 EXPORTED_MODELS: tuple[tuple[str, str, str], ...] = tuple(
     (m["name"], m["leaf"], m["bark"]) for m in TREE_MODELS if m["source"] == "exported"
@@ -698,7 +719,7 @@ class VegetationStage:
     # 11: the class-1 fallback drops suspended points (ADR 0068)
     # 12: vegetation contexts (ADR 0073)
     # 14: seasonal palette, tree.season (ADR 0081)
-    algorithm_version = "15"  # 15: instanced detail trees, phase 1 (ADR 0086)
+    algorithm_version = "16"  # 16: style species weights (ADR 0091)
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = (
         "prepare",
@@ -864,6 +885,7 @@ class VegetationStage:
         tree_ctx = iter(zip(vctxs, vlabels, strict=True))
         context_counts: dict[str, int] = {}
         rule_counts: dict[str, int] = {}
+        taxa_drawn: dict[str, int] = {}
         for step in sorted(results):
             for t in results[step]["trees"]:
                 vctx, vlabel = next(tree_ctx)
@@ -883,6 +905,18 @@ class VegetationStage:
                 )
                 if mangrove is not None and shapely.contains_xy(mangrove, t["x"], t["y"]):
                     kind = "mangrove"
+                # ADR 0091: a taxon drawn from the style's species weights, within the
+                # archetype; its own stream, so every other choice stays as it was.
+                taxon: str | None = None
+                taxon_models: tuple[str, ...] = ()
+                if sec.get("species_weights"):
+                    pick = taxa.draw(
+                        style.rng(f"{fid}/species"), kind, t["height"],
+                        _weighted(sec["species_weights"]), MODEL_HEIGHTS,
+                    )  # fmt: skip
+                    if pick is not None:
+                        taxon, taxon_models = pick
+                        taxa_drawn[taxon] = taxa_drawn.get(taxon, 0) + 1
                 palette = (sec.get("crown_palette_by_archetype") or {}).get(
                     kind, sec["crown_palette"]
                 )  # issue #31: darker conifers, lighter round broadleaf
@@ -932,7 +966,7 @@ class VegetationStage:
                     inst_trees.setdefault(cell, []).append(
                         {"row": row, "kind": kind, "x": t["x"], "y": t["y"], "base": t["base"],
                          "height": t["top"] - t["base"], "crown_radius": t["crown_radius"],
-                         "crown": crown_hex, "leaf_off": leaf_off}
+                         "crown": crown_hex, "leaf_off": leaf_off, "models": taxon_models}
                     )  # fmt: skip
                 archetype_counts[kind] = archetype_counts.get(kind, 0) + 1
                 tree_heights.append(t["height"])
@@ -957,6 +991,8 @@ class VegetationStage:
                                 "vegetation_context": vctx,
                                 **({"context_rule": tree_rule} if tree_rule else {}),
                                 **({"leaf_off": True} if leaf_off else {}),
+                                # drawn from the style's weights, not observed (ADR 0091)
+                                **({"taxon_drawn": taxon} if taxon else {}),
                             },
                             sort_keys=True,
                         ),
@@ -1131,6 +1167,7 @@ class VegetationStage:
             "archetypes": dict(sorted(archetype_counts.items())),
             "contexts": {k: context_counts.get(k, 0) for k in vcx.CONTEXTS},
             "context_rules": dict(sorted(rule_counts.items())),
+            **({"taxa_drawn": dict(sorted(taxa_drawn.items()))} if taxa_drawn else {}),
             **({"instancing": inst_qa} if inst_qa else {}),
             **({"season": {**season, "leaf_off_trees": leaf_off_trees}} if season else {}),
             "in_building_dropped": sum(r.get("in_building", 0) for r in results.values()),
@@ -1332,7 +1369,7 @@ class VegetationStage:
             else inst.GENERATED_MODELS[m["name"]]()
             for m in TREE_MODELS
         ]
-        heights = {m["name"]: m["height_m"] for m in TREE_MODELS if m.get("height_m")}
+        heights = MODEL_HEIGHTS
         sets = DETAIL_MODELS
         tdir = cfg.get("textures_dir")  # photo textures (A2, ADR 0088); None: generated
         textures = inst.texture_files(Path(str(tdir)).expanduser() if tdir else None)
@@ -1372,7 +1409,8 @@ class VegetationStage:
                 rng = np.random.default_rng(
                     int.from_bytes(str(t["row"]["feature_id"]).encode()[-8:], "little")
                 )
-                names = sets[t["kind"]]
+                # a drawn taxon's models (ADR 0091), else the archetype's
+                names = [n for n in t.get("models") or () if n in lib] or sets[t["kind"]]
                 if t.get("leaf_off"):  # a bare tree is deciduous: not an evergreen model
                     names = [n for n in names if n not in EVERGREEN] or names
                 name = str(only) if only else inst.choose_model(

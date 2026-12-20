@@ -180,3 +180,60 @@ def resolve(
     if genus:
         return by_form(str(genus["form"]), "form")
     return NONE
+
+
+# -- style species weights (ADR 0091, step 2) --------------------------------------------
+
+
+@dataclass(frozen=True)
+class Weighted:
+    """A taxon of a style's ``species_weights`` with its weight and resolution."""
+
+    name: str
+    weight: float
+    resolution: Resolution
+
+
+def weighted(
+    weights: Mapping[str, float],
+    table: TaxaTable,
+    index: Mapping[str, str],
+    shapes: Mapping[str, Sequence[str]],
+) -> tuple[Weighted, ...]:
+    """The style's weighted taxa that resolve to an archetype, sorted by name. A name
+    that does not resolve is an error: the style should not carry it."""
+    out = []
+    for name in sorted(weights):
+        r = resolve(parse(name, fixes=table.fixes), table, index, shapes)
+        if r.archetype is None:
+            raise ValueError(f"species_weights: {name!r} does not resolve to an archetype")
+        out.append(Weighted(name, float(weights[name]), r))
+    return tuple(out)
+
+
+def draw(
+    rng: Any,
+    archetype: str,
+    height_m: float,
+    candidates: Sequence[Weighted],
+    heights: Mapping[str, Sequence[float]] | None = None,
+) -> tuple[str, tuple[str, ...]] | None:
+    """A taxon for a tree of ``archetype`` and ``height_m``, drawn by weight among the
+    candidates of that archetype: its name and the models to choose among by shape
+    (empty: the archetype's own). A taxon whose models all have a height range the tree
+    is outside is left out. None when no candidate fits: the model is then chosen by
+    shape as without weights."""
+
+    def fits(w: Weighted) -> bool:
+        ms = w.resolution.models
+        if not ms or not heights:
+            return True
+        return any(m not in heights or heights[m][0] <= height_m <= heights[m][1] for m in ms)
+
+    pool = [w for w in candidates if w.resolution.archetype == archetype and fits(w)]
+    if not pool:
+        return None
+    p = [w.weight for w in pool]
+    total = sum(p)
+    k = int(rng.choice(len(pool), p=[x / total for x in p]))
+    return pool[k].name, pool[k].resolution.models
