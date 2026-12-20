@@ -4,6 +4,20 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.22.2] — 2026-12-20
+
+- Buildings catalogue (`docs/catalogue/buildings.md`, index `docs/catalogue/README.md`). It lists everything the buildings layer can contain, each entry with an example render and links to METHODS and the ADRs:
+  - reconstruction levels and their shares at ten products;
+  - roof forms, from roofer's attributes;
+  - facade groups, archetypes, wall fitting and the Sonoran set;
+  - measured and generated colours;
+  - official buildings (Luxembourg against reconstructed, Zurich);
+  - limits.
+- New scripts:
+  - `scripts/catalogue/render_buildings.py`, fixed-camera renders, reusing the E3 renderer (ADR 0085);
+  - `scripts/catalogue/building_stats.py`, the share tables.
+- Documentation only; products are unchanged.
+
 ## [0.22.1] — 2026-12-19
 
 - P2-R3 evidence (`docs/evidence/p2-r3/`): default against regional style for Kaiapoi, Christchurch, Zurich, Luxembourg and Tucson with E1–E3. Fixed: the E3 summary counted missing fallback reasons and unstyled official buildings as fallbacks; `render_compare.py --report-only` recomputes the summaries without rendering.
