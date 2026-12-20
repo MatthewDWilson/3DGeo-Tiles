@@ -1,0 +1,85 @@
+{
+  "_note": "Photo textures for the tree library (A2, ADR 0088). Processed by make_textures.py (EXIF orientation applied first; crop as fractions of the upright image); each source file is checked against its Commons sha1 before it is opened. Licences read from each file's own Commons page.",
+  "textures": [
+    {
+      "file": "leaf_needle.png",
+      "kind": "needle",
+      "description": "Pinus radiata, Auckland Museum Herbarium AK251283 (One Tree Hill, Auckland, 2000); collector Ewen Cameron. Image: Auckland Museum",
+      "title": "Pinus radiata D.Don (AM AK251283-1).jpg",
+      "crop": [
+        0.18,
+        0.02,
+        0.68,
+        0.5
+      ],
+      "page": "https://commons.wikimedia.org/wiki/File:Pinus_radiata_D.Don_(AM_AK251283-1).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Pinus_radiata_D.Don_%28AM_AK251283-1%29.jpg",
+      "sha1": "8d41a697d738aee70b963ce7055c10dfb7aad11b",
+      "width": 5224,
+      "height": 7424,
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "author": "Ewen Cameron (collector); Auckland Museum"
+    },
+    {
+      "file": "bark_pine.png",
+      "kind": "bark",
+      "description": "Monterey pine (Pinus radiata) trunk, Burnside Escarpment, Albany, Auckland (2024)",
+      "title": "Monterey pine trunk, Burnside Escarpment.jpg",
+      "crop": [
+        0.22,
+        0.08,
+        0.78,
+        0.45
+      ],
+      "page": "https://commons.wikimedia.org/wiki/File:Monterey_pine_trunk,_Burnside_Escarpment.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Monterey_pine_trunk%2C_Burnside_Escarpment.jpg",
+      "sha1": "8f0a11203997cf73b8fb8bc4e1fc69b87158b49b",
+      "width": 4000,
+      "height": 6000,
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "author": "Bjankuloski06"
+    },
+    {
+      "file": "bark_cabbage.png",
+      "kind": "bark",
+      "description": "Cabbage tree (Cordyline australis) bark, Auckland Botanic Gardens",
+      "title": "Cabbagetreebark2.jpg",
+      "crop": [
+        0.15,
+        0.02,
+        0.65,
+        0.85
+      ],
+      "page": "https://commons.wikimedia.org/wiki/File:Cabbagetreebark2.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Cabbagetreebark2.jpg",
+      "sha1": "7b28dfc54f09131892035d2ea68f30618844f75c",
+      "width": 2592,
+      "height": 1555,
+      "licence": "Public domain",
+      "licence_url": null,
+      "author": "Kahuroa"
+    },
+    {
+      "file": "bark.png",
+      "kind": "bark",
+      "description": "English oak (Quercus robur) bark, Weimar, Germany (used for the broadleaf models)",
+      "title": "Bark of European oak (Quercus robur) in winter, Woodland south of Schlosspark Belvedere, Weimar, Germany 01.jpg",
+      "crop": [
+        0.42,
+        0.05,
+        0.88,
+        0.66
+      ],
+      "page": "https://commons.wikimedia.org/wiki/File:Bark_of_European_oak_(Quercus_robur)_in_winter,_Woodland_south_of_Schlosspark_Belvedere,_Weimar,_Germany_01.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Bark_of_European_oak_%28Quercus_robur%29_in_winter%2C_Woodland_south_of_Schlosspark_Belvedere%2C_Weimar%2C_Germany_01.jpg",
+      "sha1": "ceff1975ff33bf56d42b964c516b3a02854c4255",
+      "width": 4032,
+      "height": 3024,
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "author": "KaiKemmann"
+    }
+  ]
+}

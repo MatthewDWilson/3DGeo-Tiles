@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import struct
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pytest
@@ -290,3 +291,82 @@ def test_conifers_choose_between_a_narrow_and_a_mature_pine() -> None:
     from three_dgeo_tiles.vegetation.stage import DETAIL_MODELS
 
     assert DETAIL_MODELS["conifer"] == ["pine_medium", "pine_mature"]
+
+
+def _photo_dir(tmp_path: Path, name: str = "bark_pine.png", sha: str | None = None) -> Path:
+    import hashlib
+
+    d = tmp_path / "tex"
+    d.mkdir(parents=True)
+    data = inst.bark_texture(seed=9)
+    (d / name).write_bytes(data)
+    rec = {
+        "sha256": sha or hashlib.sha256(data).hexdigest(),
+        "source": "https://example.org/file",
+        "author": "A. Person",
+        "licence": "CC BY 4.0",
+    }
+    (d / "textures.json").write_text(json.dumps({"textures": {name: rec}}))
+    return d
+
+
+def test_photo_textures_replace_generated_ones_with_their_records(tmp_path: Path) -> None:
+    """ADR 0088: a texture from textures_dir replaces the generated one, and its source,
+    author and licence go into library.json; the others stay generated."""
+    d = _photo_dir(tmp_path)
+    ts = inst.texture_files(d)
+    assert ts.files["bark_pine.png"] == (d / "bark_pine.png").read_bytes()
+    assert ts.files["bark.png"] == inst.texture_files().files["bark.png"]
+    m = inst.cabbage_tree()
+    inst.write_library([m], tmp_path / "lib", "9.9.9", ts)
+    doc = json.loads((tmp_path / "lib" / "library.json").read_text())
+    assert doc["textures"]["bark_pine.png"]["licence"] == "CC BY 4.0"
+    assert doc["textures"]["bark_pine.png"]["author"] == "A. Person"
+    assert doc["textures"]["bark.png"]["licence"] == inst.GENERATED_TEXTURES
+
+
+def test_photo_textures_are_checked(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="sha256"):
+        inst.texture_files(_photo_dir(tmp_path, sha="0" * 64))
+    with pytest.raises(ValueError, match="unknown texture"):
+        inst.texture_files(_photo_dir(tmp_path / "b", name="leaf_fern.png"))
+
+
+def test_bark_material_per_kind() -> None:
+    assert [q.name for q in inst.cabbage_tree().parts] == ["bark_cabbage", "leaves_strap"]
+    for part in ("bark", "bark_pine", "bark_cabbage"):
+        assert inst.MATERIALS[part]["texture"] in inst.texture_files().files
+
+
+def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
+    tmp_path: Path,
+) -> None:
+    """ADR 0088: a new model file, texture set or library version changes the vegetation
+    fingerprint when instancing is on (A1's detail tiles were otherwise reused); with
+    instancing off the stage adds nothing."""
+    from types import SimpleNamespace
+
+    from three_dgeo_tiles.vegetation.stage import EXPORTED_MODELS, VegetationStage
+
+    mdir = tmp_path / "models"
+    mdir.mkdir()
+    for name, _leaf, _bark in EXPORTED_MODELS:
+        files = {"position": f"{name}.p.bin", "index": f"{name}.i.bin"}
+        (mdir / f"{name}.json").write_text(json.dumps({"parts": {"b": {"files": files}}}))
+        for f in files.values():
+            (mdir / f).write_bytes(name.encode())
+    stage = VegetationStage()
+
+    def extra(**inst_cfg: Any) -> dict[str, Any]:
+        cfg = {"enabled": True, "models_dir": str(mdir), **inst_cfg}
+        return stage.extra_fingerprint(SimpleNamespace(config={"vegetation": {"instancing": cfg}}))
+
+    base = extra()
+    assert base["tree_library"]["version"] == inst.LIBRARY_VERSION
+    assert base["tree_library"]["textures"] == "generated"
+    assert extra(library={"version": "9.0.0"}) != base
+    assert extra(textures_dir=str(_photo_dir(tmp_path))) != base
+    (mdir / "pine_mature.p.bin").write_bytes(b"retuned")
+    assert extra() != base
+    off = SimpleNamespace(config={"vegetation": {"instancing": {"enabled": False}}})
+    assert stage.extra_fingerprint(off) == {}

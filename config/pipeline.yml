@@ -225,6 +225,7 @@ vegetation:         # plan §6.8; archetypes, colours and seeds come from the st
     embed: false          # true: models in every tile (comparison)
     only: null            # one model for every tree (comparison screenshots)
     models_dir: null
+    textures_dir: null    # photo textures (make_textures.py, ADR 0088); null: generated
 
 # Not fingerprinted: how a run executes, never what it produces.
 runtime:

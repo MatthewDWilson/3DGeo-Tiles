@@ -13,7 +13,9 @@ Models (each with a licence record):
 
 - ``ez-tree``: generated headless by ``scripts/spike_instancing/eztree_export.mjs`` from
   EZ-Tree presets (MIT). Its bundled textures have no stated source or licence, so they
-  are not used: leaf and bark textures are generated here.
+  are not used: leaf and bark textures are generated here, or (A2, ADR 0088) photo
+  textures from ``textures_dir`` (``scripts/spike_instancing/make_textures.py``: NZ
+  open images, each with its source, author and licence in ``library.json``).
 - ``cabbage_tree``: tī kōuka, generated here (a forked trunk with rosettes of strap
   leaves).
 - ``gltf``: a CC0 model converted to the same layout (``scripts/spike_instancing``).
@@ -75,7 +77,7 @@ ELEMENT_ARRAY_BUFFER = 34963
 
 @dataclass(frozen=True)
 class Part:
-    name: str  # material key: "bark", "leaves_<kind>"
+    name: str  # material key: "bark" (broadleaf), "bark_<kind>", "leaves_<kind>"
     positions: npt.NDArray[np.float32]
     normals: npt.NDArray[np.float32]
     uvs: npt.NDArray[np.float32]
@@ -118,12 +120,15 @@ def _normalised(parts: Sequence[Part]) -> tuple[Part, ...]:
     return tuple(out)
 
 
-def load_exported(directory: Path, name: str, leaf_kind: str) -> Model:
+def load_exported(
+    directory: Path, name: str, leaf_kind: str, bark_kind: str = "broadleaf"
+) -> Model:
     """A model in the spike layout (``<name>.json`` and its ``.bin`` files), written by
     ``eztree_export.mjs`` or ``convert_gltf_tree.py``."""
     meta = json.loads((directory / f"{name}.json").read_text(encoding="utf-8"))
     parts = []
-    for part, mat in (("branches", "bark"), ("leaves", f"leaves_{leaf_kind}")):
+    bark = "bark" if bark_kind == "broadleaf" else f"bark_{bark_kind}"
+    for part, mat in (("branches", bark), ("leaves", f"leaves_{leaf_kind}")):
         f = meta["parts"][part]["files"]
 
         def arr(key: str, n: int, files: Mapping[str, str] = f) -> npt.NDArray[np.float32]:
@@ -203,8 +208,9 @@ def cabbage_tree(seed: int = 7) -> Model:
         cylinder(fork, tip, 0.1, 0.07)
         rosette(tip)
     parts = [
-        Part("bark", np.concatenate(pos).astype(np.float32), np.concatenate(nrm).astype(np.float32),
-             np.concatenate(uv).astype(np.float32), np.concatenate(idx).ravel().astype(np.uint32)),
+        Part("bark_cabbage", np.concatenate(pos).astype(np.float32),
+             np.concatenate(nrm).astype(np.float32), np.concatenate(uv).astype(np.float32),
+             np.concatenate(idx).ravel().astype(np.uint32)),
         Part("leaves_strap", np.concatenate(lpos).astype(np.float32),
              np.concatenate(lnrm).astype(np.float32), np.concatenate(luv).astype(np.float32),
              np.concatenate(lidx).ravel().astype(np.uint32)),
@@ -297,34 +303,66 @@ def _neutral(rgba: npt.NDArray[np.uint8]) -> npt.NDArray[np.uint8]:
     return out
 
 
-def bark_texture(seed: int = 2, size: int = 128) -> bytes:
-    """Tileable grey-brown bark: vertical streaks plus noise."""
+def bark_texture(
+    seed: int = 2, size: int = 128, base: tuple[int, int, int] = (92, 76, 60)
+) -> bytes:
+    """Tileable bark: vertical streaks plus noise (grey-brown by default)."""
     rng = np.random.default_rng(seed)
     cols = rng.normal(0, 1, size)
     cols = np.convolve(np.tile(cols, 3), np.ones(5) / 5, mode="same")[size : 2 * size]
     noise = rng.normal(0, 0.35, (size, size))
     v = 0.5 + 0.18 * cols[None, :] + 0.1 * noise
-    base = np.array([92, 76, 60], dtype=np.float64)
-    rgb = np.clip(base[None, None, :] * (0.6 + 0.8 * v[..., None]), 0, 255)
+    base_rgb = np.array(base, dtype=np.float64)
+    rgb = np.clip(base_rgb[None, None, :] * (0.6 + 0.8 * v[..., None]), 0, 255)
     rgba = np.concatenate([rgb, np.full((size, size, 1), 255.0)], axis=-1)
     return _png(rgba.astype(np.uint8))
 
 
 MATERIALS: dict[str, dict[str, Any]] = {
     "bark": {"texture": "bark.png", "alpha": False, "color": [1, 1, 1, 1]},
+    "bark_pine": {"texture": "bark_pine.png", "alpha": False, "color": [1, 1, 1, 1]},
+    "bark_cabbage": {"texture": "bark_cabbage.png", "alpha": False, "color": [1, 1, 1, 1]},
     "leaves_broadleaf": {"texture": "leaf_broadleaf.png", "alpha": True, "color": [1, 1, 1, 1]},
     "leaves_needle": {"texture": "leaf_needle.png", "alpha": True, "color": [1, 1, 1, 1]},
     "leaves_strap": {"texture": "leaf_strap.png", "alpha": True, "color": [1, 1, 1, 1]},
 }
 
 
-def texture_files() -> dict[str, bytes]:
-    return {
+GENERATED_TEXTURES = "AGPL-3.0-or-later (generated here)"
+
+
+@dataclass(frozen=True)
+class TextureSet:
+    """The library's texture files and, per file, where it came from."""
+
+    files: Mapping[str, bytes]
+    records: Mapping[str, Mapping[str, Any]]
+
+
+def texture_files(textures_dir: Path | None = None) -> TextureSet:
+    """Generated textures, with the photo textures in ``textures_dir`` (its
+    ``textures.json``, written by ``make_textures.py``) in place of the generated ones.
+    Each listed file is checked against its sha256."""
+    files = {
         "bark.png": bark_texture(),
+        "bark_pine.png": bark_texture(seed=3, base=(84, 72, 66)),
+        "bark_cabbage.png": bark_texture(seed=4, base=(120, 114, 104)),
         "leaf_broadleaf.png": leaf_texture("broadleaf"),
         "leaf_needle.png": leaf_texture("needle"),
         "leaf_strap.png": leaf_texture("strap"),
     }
+    records: dict[str, Mapping[str, Any]] = {n: {"licence": GENERATED_TEXTURES} for n in files}
+    if textures_dir is not None:
+        doc = json.loads((textures_dir / "textures.json").read_text(encoding="utf-8"))
+        for name, rec in sorted(doc["textures"].items()):
+            if name not in files:
+                raise ValueError(f"{textures_dir}: unknown texture {name!r}")
+            data = (textures_dir / name).read_bytes()
+            if hashlib.sha256(data).hexdigest() != rec["sha256"]:
+                raise ValueError(f"{textures_dir / name}: sha256 differs from textures.json")
+            files[name] = data
+            records[name] = {k: v for k, v in rec.items() if k != "sha256"}
+    return TextureSet(files, records)
 
 
 # -- library --------------------------------------------------------------------------
@@ -366,13 +404,17 @@ def library_model(m: Model) -> LibraryModel:
 
 
 def write_library(
-    models: Sequence[Model], directory: Path, version: str = LIBRARY_VERSION
+    models: Sequence[Model],
+    directory: Path,
+    version: str = LIBRARY_VERSION,
+    textures: TextureSet | None = None,
 ) -> dict[str, LibraryModel]:
     """Model buffers, textures and ``library.json`` (each model's licence, every file's
     sha256). The content depends only on the models and ``version``."""
     directory.mkdir(parents=True, exist_ok=True)
     lib = {m.name: library_model(m) for m in models}
-    blobs = {lm.bin_name: lm.blob for lm in lib.values()} | texture_files()
+    textures = textures or texture_files()
+    blobs = {lm.bin_name: lm.blob for lm in lib.values()} | dict(textures.files)
     for name, data in blobs.items():
         (directory / name).write_bytes(data)
     manifest = {
@@ -392,7 +434,7 @@ def write_library(
             }
             for n, lm in sorted(lib.items())
         },
-        "textures": {"licence": "AGPL-3.0-or-later (generated here)"},
+        "textures": {n: dict(r) for n, r in sorted(textures.records.items())},
     }
     (directory / "library.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     return lib
@@ -409,14 +451,17 @@ class LibraryMismatchError(RuntimeError):
 
 
 def store_library(
-    models: Sequence[Model], directory: Path, version: str = LIBRARY_VERSION
+    models: Sequence[Model],
+    directory: Path,
+    version: str = LIBRARY_VERSION,
+    textures: TextureSet | None = None,
 ) -> tuple[dict[str, LibraryModel], str]:
     """Write the library once into ``directory`` (a shared store, ``<root>/<version>``);
     if it is already there, check that it is the same. Returns the models and digest."""
     tmp = directory.with_name(f".{directory.name}-{os.getpid()}")
     if tmp.exists():
         shutil.rmtree(tmp)
-    lib = write_library(models, tmp, version)
+    lib = write_library(models, tmp, version, textures)
     digest = library_digest(tmp)
     if directory.exists():
         have = library_digest(directory)
@@ -518,6 +563,7 @@ def instanced_glb(
     *,
     library_uri: str,
     embed: bool = False,
+    texture_set: TextureSet | None = None,
 ) -> tuple[Box, int]:
     """One node per model used, instanced; models and textures by ``uri`` under
     ``library_uri`` (or embedded with ``embed``). Returns the content box (ENU) and the
@@ -552,7 +598,7 @@ def instanced_glb(
     images: list[dict[str, Any]] = []
     textures: list[dict[str, Any]] = []
     materials: list[dict[str, Any]] = []
-    tex_files = texture_files() if embed else {}
+    tex_files = (texture_set or texture_files()).files if embed else {}
     tex_index: dict[str, int] = {}
     mat_index: dict[tuple[str, str], int] = {}
 
