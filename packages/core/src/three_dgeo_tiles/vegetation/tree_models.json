@@ -1,5 +1,5 @@
 {
-  "_note": "The instanced detail models (ADR 0086, 0088): data, so a new model or species is an entry here, not a code change. source: exported (models_dir, <name>.json) or generated (a function in vegetation/instancing.py). shapes: the archetypes (crown shapes) it stands in for; among a shape's models the crown radius/height ratio chooses. species: what the model represents (informational now; the key for species input later). height_m: optional [min, max]; evergreen: never chosen for a leaf-off tree; stretch false: drawn at its own proportions, not stretched to the measured crown; outside it the model is chosen only when no model fits.",
+  "_note": "The instanced detail models (ADR 0086, 0088, 0089, 0090): data, so a new model or species is an entry here, not a code change. source: exported (models_dir, <name>.json) or generated (GENERATED_MODELS in vegetation/instancing.py). shapes: the archetypes (crown shapes) it stands in for; among a shape's models the crown radius/height ratio chooses. species: what the model represents (the key for species input later). height_m: optional [min, max]; outside it the model is chosen only when no model fits. evergreen: never chosen for a leaf-off tree. stretch false: drawn at its own proportions, not stretched to the measured crown. by_shape false: in the library, but never chosen by crown shape alone; only species input (later) selects it.",
   "models": [
     {"name": "oak_medium", "source": "exported", "leaf": "oak", "bark": "broadleaf",
      "shapes": ["round_broadleaf"], "species": ["Quercus robur"]},
@@ -27,6 +27,31 @@
      "shapes": ["desert_shrub"], "species": ["Fouquieria splendens"], "evergreen": true},
     {"name": "saguaro", "source": "generated", "leaf": "succulent", "bark": "mesquite",
      "shapes": ["columnar_succulent"], "species": ["Carnegiea gigantea"], "evergreen": true,
-     "stretch": false}
+     "stretch": false},
+    {"name": "pohutukawa", "source": "exported", "leaf": "broadleaf", "bark": "broadleaf",
+     "shapes": ["round_broadleaf"], "species": ["Metrosideros excelsa", "Metrosideros robusta"],
+     "evergreen": true},
+    {"name": "multistem", "source": "exported", "leaf": "broadleaf", "bark": "broadleaf",
+     "shapes": ["round_broadleaf"], "species": ["Sophora", "Pittosporum", "Magnolia"],
+     "height_m": [0, 8]},
+    {"name": "weeping", "source": "exported", "leaf": "aspen", "bark": "broadleaf",
+     "shapes": ["round_broadleaf"],
+     "species": ["Salix babylonica", "Betula pendula", "Schinus molle", "Agonis flexuosa"],
+     "by_shape": false},
+    {"name": "raintree", "source": "exported", "leaf": "fine", "bark": "broadleaf",
+     "shapes": ["round_broadleaf"],
+     "species": ["Samanea saman", "Albizia", "Delonix regia", "Peltophorum"],
+     "evergreen": true, "by_shape": false},
+    {"name": "fan_palm", "source": "generated", "leaf": "fan", "bark": "palm",
+     "shapes": ["palm"], "species": ["Washingtonia"], "evergreen": true},
+    {"name": "feather_palm", "source": "generated", "leaf": "frond", "bark": "phoenix",
+     "shapes": ["palm"], "species": ["Phoenix canariensis", "Phoenix dactylifera"],
+     "evergreen": true},
+    {"name": "crownshaft_palm", "source": "generated", "leaf": "frond", "bark": "crownshaft",
+     "shapes": ["palm"], "species": ["Archontophoenix", "Roystonea"], "evergreen": true,
+     "by_shape": false},
+    {"name": "tree_fern", "source": "generated", "leaf": "fern", "bark": "fern",
+     "shapes": ["palm"], "species": ["Cyathea", "Dicksonia"], "evergreen": true,
+     "by_shape": false}
   ]
 }

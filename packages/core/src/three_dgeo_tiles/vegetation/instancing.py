@@ -61,7 +61,7 @@ from three_dgeo_tiles.tiles.bounds import Box
 REF_HEIGHT_M = 10.0
 LIBRARY_ID = "trees"
 #: Bump whenever any model, texture or the layout changes (ADR 0086).
-LIBRARY_VERSION = "1.2.0"  # 1.1.0: A2 (ADR 0088); 1.2.0: desert plants (A3, ADR 0089)
+LIBRARY_VERSION = "1.3.0"  # 1.1.0: A2 (ADR 0088); 1.2.0: A3 (ADR 0089); 1.3.0: batch (0090)
 #: Mean of the opaque texels of each leaf texture (0-1); the tint divides by it.
 LEAF_TEXTURE_MEAN = 0.85
 #: Models whose crown/height ratio is within this (log) distance of the best are drawn.
@@ -294,6 +294,9 @@ def leaf_texture(kind: str, seed: int = 1, size: int = 256) -> bytes:
         "fine": [(88, 112, 60), (104, 126, 70), (76, 100, 54)],
         "succulent": [(96, 122, 84), (84, 110, 74), (108, 132, 92)],
         "pad": [(104, 136, 80), (92, 124, 72), (116, 146, 88)],
+        "fan": [(92, 120, 70), (104, 132, 80), (84, 110, 64)],
+        "frond": [(84, 112, 58), (96, 124, 66), (76, 104, 52)],
+        "fern": [(80, 112, 52), (92, 124, 60), (70, 100, 46)],
     }[kind]
     if kind == "strap":
         d.rectangle([0, 0, size, size], fill=(*greens[0], 255))
@@ -361,6 +364,42 @@ def leaf_texture(kind: str, seed: int = 1, size: int = 256) -> bytes:
                     fill=(*c, 255),
                     width=2,
                 )
+    elif kind == "fan":
+        # Palmate blade (ADR 0090): pleated segments radiating from the top centre over
+        # 160 degrees (the geometry's planar UV), with split tips.
+        for j in range(44):
+            a = math.radians(-80 + 160 * (j + 0.5) / 44)
+            half = math.radians(160 / 44 / 2) * 0.8
+            r_tip = size * rng.uniform(0.86, 0.99)
+            pts = [(size / 2, 0.0)]
+            for aa, rr in ((a - half, r_tip * 0.92), (a, r_tip), (a + half, r_tip * 0.92)):
+                pts.append((size / 2 + rr * math.sin(aa), rr * math.cos(aa)))
+            c = greens[j % len(greens)]
+            d.polygon(pts, fill=(*c, 255))
+        d.ellipse([size / 2 - 10, -10, size / 2 + 10, 10], fill=(*greens[0], 255))
+    elif kind in ("frond", "fern"):
+        # Pinnate frond (palm) or bipinnate frond (fern), ADR 0090: a midrib down the
+        # middle (u = 0.5) from the base (v = 0, top) to the tip, leaflets angled toward
+        # the tip on both sides, longest in the middle.
+        fern = kind == "fern"
+        d.line([size / 2, 0, size / 2, size], fill=(*greens[0], 255), width=3)
+        step = 9 if fern else 8
+        for y in range(8, size - 4, step):
+            t = y / size
+            reach = (size / 2 - 4) * (math.sin(math.pi * min(t * 1.15, 1.0)) ** 0.6)
+            for sgn in (-1, 1):
+                c = greens[int(rng.integers(0, len(greens)))]
+                x1 = size / 2 + sgn * reach
+                y1 = y + reach * (0.35 if fern else 0.55)
+                if fern:  # pinnules along each pinna
+                    d.line([size / 2, y, x1, y1], fill=(*c, 255), width=1)
+                    for f in np.linspace(0.08, 0.92, 11):
+                        px, py = size / 2 + (x1 - size / 2) * f, y + (y1 - y) * f
+                        ln = 7.0 * (1.15 - f)
+                        d.line([px, py, px - sgn * ln * 0.3, py + ln * 1.2], fill=(*c, 255),
+                               width=3)  # fmt: skip
+                else:
+                    d.line([size / 2, y, x1, y1], fill=(*c, 255), width=3)
     else:
         for _ in range(14):
             cx, cy = rng.uniform(0.2, 0.8, 2) * size
@@ -418,6 +457,14 @@ MATERIALS: dict[str, dict[str, Any]] = {
     "bark_paloverde": {"texture": "bark_paloverde.png", "alpha": False, "color": [1, 1, 1, 1]},
     "bark_mesquite": {"texture": "bark_mesquite.png", "alpha": False, "color": [1, 1, 1, 1]},
     "bark_ocotillo": {"texture": "bark_ocotillo.png", "alpha": False, "color": [1, 1, 1, 1]},
+    # palms and tree fern (model batch, ADR 0090)
+    "leaves_fan": {"texture": "leaf_fan.png", "alpha": True, "color": [1, 1, 1, 1]},
+    "leaves_frond": {"texture": "leaf_frond.png", "alpha": True, "color": [1, 1, 1, 1]},
+    "leaves_fern": {"texture": "leaf_fern.png", "alpha": True, "color": [1, 1, 1, 1]},
+    "bark_palm": {"texture": "bark_palm.png", "alpha": False, "color": [1, 1, 1, 1]},
+    "bark_phoenix": {"texture": "bark_phoenix.png", "alpha": False, "color": [1, 1, 1, 1]},
+    "bark_crownshaft": {"texture": "bark_crownshaft.png", "alpha": False, "color": [1, 1, 1, 1]},
+    "bark_fern": {"texture": "bark_fern.png", "alpha": False, "color": [1, 1, 1, 1]},
     # tī kōuka's dead-leaf skirt: straw, not the crown colour (ADR 0088)
     "skirt_cabbage": {"texture": "leaf_strap.png", "alpha": True, "color": [0.72, 0.62, 0.45, 1]},
     "leaves_broadleaf": {"texture": "leaf_broadleaf.png", "alpha": True, "color": [1, 1, 1, 1]},
@@ -461,6 +508,13 @@ def texture_files(textures_dir: Path | None = None) -> TextureSet:
         "bark_paloverde.png": bark_texture(seed=5, base=(128, 146, 92)),
         "bark_mesquite.png": bark_texture(seed=6, base=(74, 60, 50)),
         "bark_ocotillo.png": bark_texture(seed=7, base=(122, 116, 104)),
+        "leaf_fan.png": leaf_texture("fan"),
+        "leaf_frond.png": leaf_texture("frond"),
+        "leaf_fern.png": leaf_texture("fern"),
+        "bark_palm.png": bark_texture(seed=8, base=(128, 120, 108)),
+        "bark_phoenix.png": bark_texture(seed=9, base=(110, 88, 64)),
+        "bark_crownshaft.png": bark_texture(seed=10, base=(112, 140, 92)),
+        "bark_fern.png": bark_texture(seed=11, base=(66, 50, 40)),
     }
     records: dict[str, Mapping[str, Any]] = {n: {"licence": GENERATED_TEXTURES} for n in files}
     if textures_dir is not None:
@@ -524,9 +578,21 @@ def _desert(name: str) -> Any:
     return make
 
 
+def _rosette(name: str) -> Any:
+    def make() -> Model:
+        from three_dgeo_tiles.vegetation import rosette_models
+
+        if name == "tree_fern":
+            return rosette_models.tree_fern()
+        return rosette_models.palm(name.removesuffix("_palm"))
+
+    return make
+
+
 GENERATED_MODELS: dict[str, Any] = {
     "cabbage_tree": cabbage_tree,
     **{n: _desert(n) for n in ("saguaro", "prickly_pear", "ocotillo")},
+    **{n: _rosette(n) for n in ("fan_palm", "feather_palm", "crownshaft_palm", "tree_fern")},
 }
 
 

@@ -562,11 +562,19 @@ TREE_MODELS: list[dict[str, Any]] = json.loads(
 )["models"]
 
 #: The detail models that stand in for each archetype (crown shape), in file order.
-#: Archetypes not listed keep their merged mesh in the detail tiles.
+#: Archetypes not listed keep their merged mesh in the detail tiles. Models with
+#: ``"by_shape": false`` are in the library but not here: only species input (a later
+#: ADR) selects them (ADR 0090).
 DETAIL_MODELS: dict[str, list[str]] = {}
 for _m in TREE_MODELS:
-    for _shape in _m["shapes"]:
-        DETAIL_MODELS.setdefault(_shape, []).append(_m["name"])
+    if _m.get("by_shape", True):
+        for _shape in _m["shapes"]:
+            DETAIL_MODELS.setdefault(_shape, []).append(_m["name"])
+
+#: Models chosen only by species (``"by_shape": false``, ADR 0090).
+SPECIES_ONLY: frozenset[str] = frozenset(
+    m["name"] for m in TREE_MODELS if m.get("by_shape", True) is False
+)
 
 
 #: Evergreen models (``"evergreen": true``): never chosen for a leaf-off tree (ADR 0088).
