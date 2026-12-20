@@ -260,13 +260,13 @@ def test_serve_routes_libraries(tmp_path: Path) -> None:
 
 
 def test_archetypes_without_a_model_stay_merged() -> None:
-    """ADR 0086: palms, mangroves and the arid forms are not drawn as a broadleaf model;
-    they keep their archetype in the detail tiles."""
+    """ADR 0086: archetypes without a model (palms and mangroves; the arid forms until
+    A3, ADR 0089) are not drawn as a broadleaf model; they keep their archetype."""
     from three_dgeo_tiles.vegetation.archetypes import KINDS
     from three_dgeo_tiles.vegetation.stage import DETAIL_MODELS, kept_archetype
 
     assert set(DETAIL_MODELS) <= set(KINDS)
-    assert {"palm", "mangrove", "desert_shrub", "columnar_succulent"}.isdisjoint(DETAIL_MODELS)
+    assert {"palm", "mangrove"}.isdisjoint(DETAIL_MODELS)
     trees = {
         "a": [{"row": {"feature_id": "t1"}, "kind": "round_broadleaf"},
               {"row": {"feature_id": "t2"}, "kind": "palm"}],
@@ -437,6 +437,37 @@ def test_evergreen_models_are_marked_in_the_data() -> None:
     (the leaf-off render showed a bare tī kōuka); the evergreen flag is data."""
     from three_dgeo_tiles.vegetation.stage import DETAIL_MODELS, EVERGREEN
 
-    assert {"cabbage_tree", "pine_medium", "pine_mature"} == EVERGREEN
+    assert {"cabbage_tree", "pine_medium", "pine_mature", "saguaro"} <= EVERGREEN
     deciduous = [n for n in DETAIL_MODELS["round_broadleaf"] if n not in EVERGREEN]
     assert deciduous == ["oak_medium", "ash_medium", "jacaranda"]
+
+
+def test_desert_plants_are_in_the_library() -> None:
+    """ADR 0089 (A3): every arid archetype has detail models; the saguaro is drawn at its
+    own proportions (its measured crown is the CHM's blur of a narrow column)."""
+    from three_dgeo_tiles.vegetation import desert_models as dm
+    from three_dgeo_tiles.vegetation.stage import DETAIL_MODELS, NO_STRETCH
+
+    assert DETAIL_MODELS["columnar_succulent"] == ["saguaro"]
+    assert set(DETAIL_MODELS["desert_shrub"]) == {"creosote", "prickly_pear", "ocotillo"}
+    assert set(DETAIL_MODELS["desert_broadleaf"]) == {"palo_verde", "mesquite"}
+    assert {"saguaro"} == NO_STRETCH
+    for make in (dm.saguaro, dm.prickly_pear, dm.ocotillo):
+        m = make()
+        lo, hi = m.bounds
+        assert abs(hi[1] - inst.REF_HEIGHT_M) < 1e-3 and abs(lo[1]) < 1e-3
+        for q in m.parts:
+            assert q.name in inst.MATERIALS
+            assert len(q.indices) % 3 == 0 and q.indices.max() < len(q.positions)
+    s = dm.saguaro()
+    assert inst.placement_scale(s, 6.0, 3.0, stretch=False) == (0.6, 0.6, 0.6)
+
+
+def test_every_material_has_a_generated_texture() -> None:
+    """ADR 0089: each material's texture has a generated default, so a library builds with
+    no photo textures, and a photo set may replace any subset."""
+    files = inst.texture_files().files
+    for name, mat in inst.MATERIALS.items():
+        assert mat["texture"] in files, name
+    for kind in ("oak", "aspen", "pinnate"):
+        assert f"leaves_{kind}" in inst.MATERIALS

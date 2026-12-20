@@ -80,6 +80,18 @@
     - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
 - **Desert context label (ADR 0069; 0.7.1):** `scrub_bare` covers open desert scrub, bare ground and mapped scrub. Tucson: 96 cells (12%), 80 of them were `agricultural`. Northland mangroves stay `water`.
 - **Sonoran facades (ADR 0070; 0.8.0):** stucco, adobe and brick walls, set by hand (OSM tags too few facades to measure); fewer windows; more roof tile. Both US builds QA pass, validator 0/0.
+- **Instanced detail trees, phase 1 part A3 (ADR 0089; 0.26.0; PR #64):** still opt-in. Library 1.2.0.
+  - **Desert plants for Tucson** (owner, hub #9), as `tree_models.json` entries:
+    - generated: saguaro (16 ribs, two or three elbowed arms; never stretched to the CHM crown), prickly pear (chains of pads), ocotillo (whip stems);
+    - EZ-Tree with committed presets: palo verde and mesquite (`desert_tree.json`, two seeds), creosote (`creosote.json`).
+  - **Photo textures from anywhere:** seven more Commons sources (CC BY 2.0/2.5, CC0, public domain; no share-alike): saguaro skin, prickly pear pad, mesquite bark, a velvet mesquite leaf (fine leaflets), and oak, aspen and ash leaves. A2's four textures are byte-identical.
+  - **One leaf per broadleaf model:** oak, aspen, ash (`pinnate`); jacaranda uses the fine leaflets.
+  - **Tucson** (instancing on, shared library): 3:12, validator 0/0, QA pass, 438 detail tiles, 23,658 trees, max 1,988,407 triangles per tile, none over budget.
+    - Model use: palo verde 12,487, mesquite 984, saguaro 1,192, prickly pear 350, creosote 327, ocotillo 143; 970 palms keep their archetype.
+  - **Christchurch:** 8:26, validator 0/0, QA pass, 1,342 detail tiles, max 1,989,271 triangles (as A2), 11 texture credits.
+  - **Renders:** all picks clear (`docs/catalogue/vegetation.md`). Mesquite and creosote first rendered nearly bare; the fine leaf card was made denser (18% to 46% coverage) with fewer, larger cards.
+  - **Limitations:** shape-only choice gives palo verde 13 times mesquite's count, and puts tī kōuka in Tucson (1,165 trees). Species weights fix both. Tucson's busiest tile is at 1.99 M of the 2 M budget.
+  - **Commands:** `make_textures.py ~/3dgeo-data/textures/trees-a3`; builds with `vegetation.instancing` enabled, shared library, `textures_dir` set; renders with `catalogue_renders.py --key detail_model --range-k 2.4 --pitch -8`.
 - **Instanced detail trees, phase 1 part A2 (ADR 0088; 0.25.0; PR #63):** still opt-in.
   - **Pine:** a mature Monterey pine (`pine_mature`, EZ-Tree with committed overrides) beside the narrow one. The 13,866 conifers now split 7,010 narrow and 6,856 mature.
   - **Photo textures** (`make_textures.py`, `texture_sources.json`; `vegetation.instancing.textures_dir`). Each licence was read from the file's own Commons page, and each file is checked against its sha1 before it is opened. No CC BY-SA.

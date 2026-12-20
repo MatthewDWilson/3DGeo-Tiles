@@ -572,6 +572,9 @@ for _m in TREE_MODELS:
 #: Evergreen models (``"evergreen": true``): never chosen for a leaf-off tree (ADR 0088).
 EVERGREEN: frozenset[str] = frozenset(m["name"] for m in TREE_MODELS if m.get("evergreen"))
 
+#: Models drawn at their own proportions, not stretched to the measured crown (ADR 0089).
+NO_STRETCH: frozenset[str] = frozenset(m["name"] for m in TREE_MODELS if m.get("stretch") is False)
+
 #: The exported models in ``models_dir``: (name, leaf kind, bark kind).
 EXPORTED_MODELS: tuple[tuple[str, str, str], ...] = tuple(
     (m["name"], m["leaf"], m["bark"]) for m in TREE_MODELS if m["source"] == "exported"
@@ -1369,7 +1372,9 @@ class VegetationStage:
                         name,
                         (float(pos[k, 0]), float(pos[k, 1]), float(pos[k, 2])),
                         float(rng.uniform(0, 2 * np.pi)),
-                        inst.placement_scale(lib[name].model, t["height"], t["crown_radius"]),
+                        inst.placement_scale(
+                            lib[name].model, t["height"], t["crown_radius"], name not in NO_STRETCH
+                        ),
                         k,
                         tint=t.get("crown"),
                         leaf_off=bool(t.get("leaf_off")),

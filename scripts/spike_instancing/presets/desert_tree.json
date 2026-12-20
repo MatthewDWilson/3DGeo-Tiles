@@ -1,0 +1,43 @@
+{
+  "_note": "Desert broadleaf (palo verde, mesquite): EZ-Tree 'Oak Medium' made low, wide and open, with small leaves (A3, ADR 0089). Palo verde and mesquite use different seeds and barks.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 14,
+      "1": 16,
+      "2": 8,
+      "3": 3
+    },
+    "radius": {
+      "0": 0.9
+    },
+    "angle": {
+      "1": 70,
+      "2": 50,
+      "3": 40
+    },
+    "start": {
+      "1": 0.3,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "children": {
+      "0": 6,
+      "1": 5,
+      "2": 4
+    },
+    "gnarliness": {
+      "0": 0.2,
+      "1": 0.25,
+      "2": 0.25,
+      "3": 0.2
+    },
+    "force": {
+      "strength": 0.01
+    }
+  },
+  "leaves": {
+    "size": 1.9,
+    "count": 12
+  }
+}
