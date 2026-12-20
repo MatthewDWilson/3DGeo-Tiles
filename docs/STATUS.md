@@ -88,6 +88,18 @@
     - leaf-off: 23:59 (buildings re-ran: style change), validator 0/0, QA pass, 1,309 detail tiles, max 1,361,907, none over budget, 44,247 trees bare.
   - **Check:** 0 of 68,001 trees differ in detail model between the two builds. Bare: every *Quercus*, *Acer*, *Platanus* and *Betula* tree. Never bare: *Pittosporum*, *Eucalyptus*, pōhutukawa, tī kōuka.
   - **Gap:** 734 deciduous conifers (*Taxodium* 448, *Metasequoia* 286) are bare pines: there is no deciduous-conifer model.
+- **Autumn phenology and the seasons time slider (ADR 0092, proposed; 0.31.0; PR #70):** the owner's go-ahead on hub #24 (2026-12-20). One seasonal tileset; the viewer draws the season.
+  - **Rule (Model T):** peak of colour where ERA5 1991–2020 daily normals fall to T* = 10.5 + 0.2 (45 − |lat|) °C; spring where they rise through 10 °C, plus 7 days. Predicted peaks against observed: Burlington 14 Oct (12 Oct), Montréal 10 Oct (12 Oct), Toronto 19 Oct (20 Oct), New York 26 Oct (1 Nov), Washington 1 Nov (28 Oct), Atlanta 9 Nov (5 Nov), London 4 Nov (31 Oct), Berlin 23 Oct (20 Oct), Christchurch 1 May (about 25 Apr), Arrowtown 7 Apr (25 Apr), Tempe 7 Dec (10 Dec); Ottawa Rockcliffe 11 Oct.
+  - **Normals licence (checked 2026-12-21):** Open-Meteo archive API, CC BY 4.0; ERA5 credited to Copernicus C3S. Only the twelve monthly means are stored.
+  - **Spikes (verified 2026-12-21, `reference/spikes/phenology-feature-id`):** a labelled instance feature-ID set reaches a CesiumJS 1.148.1 CustomShader (`fsInput.featureIds.phenology`); `#ifdef HAS_INSTANCING` keeps non-instanced layers out of the shader (without it they fail to compile). Validator 0/0.
+  - **Christchurch central** (canterbury 0.15.0 with `mode: time_slider`, Christchurch normals): 34:17 (all stages re-ran in a fresh output folder), peak RSS 3.3 GB, validator 0 errors and 0 warnings, QA pass, product `cff8f6ea09d8d3a3`.
+    - Site: peak 1 May, spring base 6 Oct, continental (coldest month 5.9 °C, just under the 6 °C maritime line).
+    - 44,247 trees carry a phenology code (28 profiles; generic 10,850), the same number drawn bare in #68's leaf-off build. 1,333 detail tiles, max 1,991,432 triangles, as in the leaf-on build (the same models).
+    - Detail tiles 23.9 MB against 16.6 MB leaf-on (+44%: leaves and bark apart, the second set); vegetation layer +5%.
+    - **Renders** (`scripts/evaluate/season_renders.py`, `docs/evidence/seasons/`): green on 16 Jan; first yellows by 11 Apr; orange and red from 1 to 17 May, thinning after the peak; bare on 30 Jun; in leaf again on 26 Oct. Evergreens never change. Far trees (merged meshes) stay green.
+    - **GPU (RTX 5070, Edge, uncapped; 16 views, the four densest cells):** shader on (8 May) median 78.3 fps, minimum 64; `season=off` median 83.1, minimum 64.5. About 6% median.
+  - **Viewer test:** `test_season.py` builds its own three-tree product; maple and oak go red at the peak and bare in winter, the evergreen and the bark never change.
+  - **Next:** Ottawa Rockcliffe as its own PR (spikes done: CanElevation COPC in NAD83(CSRS) / UTM 18N with CGVD2013 heights, OGL-Canada, 9 tiles; DRAPE 2024 16 cm through the Ontario image service, flown 20 May 2024, so early leaf-on; the City's tree inventory, 3,702 trees with common names). Then Burlington (analysis only) and the catalogue exemplars.
 - **Species input, step 2: style species weights (ADR 0091; 0.29.0; PR #67):** opt-in through the style.
   - `tree.species_weights` (schema; per context rule too): a taxon is drawn per tree within its archetype, from its own stream; the model is chosen among that taxon's models; `style_choices.taxon_drawn` records it (drawn, not observed). Vegetation algorithm 16.
   - Weights: `sonoran` 0.2.0 from City of Tempe counts (29 keys), `canterbury` 0.15.0 from CCC counts (64 keys), by `scripts/evaluate/species_weights.py`.
@@ -231,6 +243,7 @@
 - **ADR numbers:** M12 uses 0060–0064; Phase 2 uses 0053–0059, then 0065 onwards.
 
 ## Blocked
+- **Asked (P2-19 on #23):** may PR #70 (seasons time slider) add the `phenology` feature-ID set and `extras.phenology` to the output contract (§5.4–5.5), in seasonal products only? Recommended: yes. Meanwhile: Ottawa and Burlington.
 - **Resolved (P2-15 on #23):** the companion value `level_source = dry_bed` (plan §5.6): approved on PR #33; merged in 0.5.0 (ADR 0066). Next: a Sentinel-2 wet/dry pipeline, tested against the NAIP and LiDAR results at Tucson and the Catalina Foothills.
 - **Resolved (issue 5):** unused style roughness values: the human chose option A (honour them); done in 0.2.0 (ADR 0052).
 - **Resolved:** output contract (dev PR 54): schema 1.2.0 adds `official` and `procedural` (option A, ADR 0046, dev PR 59); Luxembourg republished.
