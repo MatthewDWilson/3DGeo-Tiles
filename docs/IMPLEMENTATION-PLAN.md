@@ -393,6 +393,8 @@ build/<aoi_id>/latest.json                # mutable pointer, written atomically 
 
 (Amendment, 0.24.0, approved in Decisions batch 2, P2-17 (the owner on hub #9, 2026-12-20 01:31 UTC): with vegetation instancing in `shared` library mode, publish places the tree library once at `<output>/libraries/trees/<version>/`, beside the products, and the manifest gains `libraries: [{id, version, sha256}]`. Instanced trees' `style_choices` gain `detail_model`. Nothing changes when instancing is off; see ADR 0086.)
 
+(Amendment, 0.25.0, merge pending in Decisions batch 2, P2-18: when instancing uses photo textures (`vegetation.instancing.textures_dir`), `attribution.json` gains `assets: [{file, description, author, licence, licence_url, source}]` and `ATTRIBUTION.md` a "Tree library textures" section, the credits CC BY requires. Nothing changes otherwise; see ADR 0088.)
+
 (As built: publish writes `qa/qa-report.{json,md}`, `qa/validator-report.json`, `qa/stages.json` and `qa/stages/<stage>_qa.json`, but no `qa/screenshots/`. Screenshots come from the Playwright viewer suite (§5.9) and are kept outside the product.)
 
 Companion columns:
