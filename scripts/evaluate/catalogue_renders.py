@@ -58,10 +58,15 @@ def clear_view(
 
 
 def pick(
-    companion: gpd.GeoDataFrame, key: str, range_k: float = 3.2, pitch: float = -12.0
+    companion: gpd.GeoDataFrame,
+    key: str,
+    range_k: float = 3.2,
+    pitch: float = -12.0,
+    where: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """One representative tree per value of ``style_choices[key]``, seen clear of
-    buildings."""
+    buildings; with ``where``, only among trees whose ``style_choices`` have those
+    values (``{"leaf_off": True}``: a tree drawn bare in a leaf-off build)."""
     buildings = companion[companion["feature_type"] == "building"].geometry.sindex
     every = companion[companion["feature_type"] == "tree"]
     radius = every["crown_radius_m"].fillna(2.0).to_numpy()
@@ -71,6 +76,10 @@ def pick(
     trees["v_"] = [json.loads(c).get(key) if isinstance(c, str) else None
                    for c in trees["style_choices"]]  # fmt: skip
     trees = trees[trees["v_"].notna()]
+    if where:
+        keep = [all(json.loads(c).get(k) == v for k, v in where.items())
+                for c in trees["style_choices"]]  # fmt: skip
+        trees = trees[keep]
     xy = np.c_[trees.geometry.x.to_numpy(), trees.geometry.y.to_numpy()]
     from scipy.spatial import cKDTree
 
@@ -112,7 +121,15 @@ def main() -> None:
         type=Path,
         help="Reuse an earlier run's picks (the same cameras, another product).",
     )
+    ap.add_argument(
+        "--where",
+        action="append",
+        default=[],
+        help="Pick only trees whose style_choices have KEY=VALUE (JSON value), e.g. "
+        "leaf_off=true: the seasons pair is chosen on a tree drawn bare (ADR 0088).",
+    )
     a = ap.parse_args()
+    where = {k: json.loads(v) for k, v in (w.split("=", 1) for w in a.where)}
     a.out.mkdir(parents=True, exist_ok=True)
     comp = gpd.read_parquet(a.product / "metadata" / "features.parquet")
     if a.picks:
@@ -120,7 +137,7 @@ def main() -> None:
         for p in picks.values():
             p.pop("image", None)
     else:
-        picks = pick(comp, a.key, a.range_k, a.pitch)
+        picks = pick(comp, a.key, a.range_k, a.pitch, where)
     views = [
         View(
             "tree",
