@@ -23,6 +23,7 @@ mid-level canopy surfaces at L1 and L2 (ADR 0049).
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 from collections.abc import Mapping, Sequence
 from pathlib import Path
@@ -555,13 +556,59 @@ def _attach_detail(
     walk(doc["root"])
 
 
-#: The detail models that stand in for each archetype (ADR 0086). Archetypes not listed
-#: keep their merged mesh in the detail tiles.
-DETAIL_MODELS: dict[str, list[str]] = {
-    "round_broadleaf": ["oak_medium", "ash_medium", "jacaranda", "cabbage_tree"],
-    "columnar": ["aspen_medium"],
-    "conifer": ["pine_medium"],
-}
+#: The detail models, as data (``vegetation/tree_models.json``, ADR 0088).
+TREE_MODELS: list[dict[str, Any]] = json.loads(
+    (Path(__file__).with_name("tree_models.json")).read_text(encoding="utf-8")
+)["models"]
+
+#: The detail models that stand in for each archetype (crown shape), in file order.
+#: Archetypes not listed keep their merged mesh in the detail tiles.
+DETAIL_MODELS: dict[str, list[str]] = {}
+for _m in TREE_MODELS:
+    for _shape in _m["shapes"]:
+        DETAIL_MODELS.setdefault(_shape, []).append(_m["name"])
+
+
+#: Evergreen models (``"evergreen": true``): never chosen for a leaf-off tree (ADR 0088).
+EVERGREEN: frozenset[str] = frozenset(m["name"] for m in TREE_MODELS if m.get("evergreen"))
+
+#: The exported models in ``models_dir``: (name, leaf kind, bark kind).
+EXPORTED_MODELS: tuple[tuple[str, str, str], ...] = tuple(
+    (m["name"], m["leaf"], m["bark"]) for m in TREE_MODELS if m["source"] == "exported"
+)
+
+
+def library_inputs(inst_cfg: Mapping[str, Any]) -> dict[str, Any]:
+    """What the tree library is made from (ADR 0088): its version, the sha256 of every
+    model file and the texture records. In the fingerprint when instancing is on, so a
+    new library version, model or texture rebuilds the detail tiles."""
+    from three_dgeo_tiles.vegetation import instancing as inst
+
+    lib_cfg = inst_cfg.get("library") or {}
+    mdir = Path(str(inst_cfg["models_dir"])).expanduser()
+    files: dict[str, str] = {}
+    for name, _leaf, _bark in EXPORTED_MODELS:
+        meta = mdir / f"{name}.json"
+        files[meta.name] = hashlib.sha256(meta.read_bytes()).hexdigest()
+        for part in json.loads(meta.read_text(encoding="utf-8"))["parts"].values():
+            for f in part["files"].values():
+                files[f] = hashlib.sha256((mdir / f).read_bytes()).hexdigest()
+    tdir = inst_cfg.get("textures_dir")
+    textures = (
+        hashlib.sha256((Path(str(tdir)).expanduser() / "textures.json").read_bytes()).hexdigest()
+        if tdir
+        else "generated"
+    )
+    return {
+        # what the stage writes about the library: 2 adds the texture credits (ADR 0088)
+        "outputs": 2,
+        "version": str(lib_cfg.get("version") or inst.LIBRARY_VERSION),
+        "tree_models": hashlib.sha256(
+            Path(__file__).with_name("tree_models.json").read_bytes()
+        ).hexdigest(),
+        "models": dict(sorted(files.items())),
+        "textures": textures,
+    }
 
 
 def kept_archetype(
@@ -649,6 +696,14 @@ class VegetationStage:
     lock_roles: tuple[str, ...] = ()
     config_key = "vegetation"
     consumes_style = True
+
+    def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any]:
+        """The tree library's inputs when instancing is on (ADR 0088); nothing when it is
+        off, so default products keep their fingerprints."""
+        inst_cfg = ctx.config["vegetation"].get("instancing") or {}
+        if not inst_cfg.get("enabled"):
+            return {}
+        return {"tree_library": library_inputs(inst_cfg)}
 
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
@@ -1089,6 +1144,12 @@ class VegetationStage:
             "companion": "_companion.parquet",
             "qa": "vegetation_qa.json",
             **summary,
+            # Photo textures in the tree library, credited in ATTRIBUTION.md (ADR 0088)
+            **(
+                {"asset_credits": inst_qa["texture_credits"]}
+                if inst_qa and inst_qa.get("texture_credits")
+                else {}
+            ),
             # A shared library is published beside the product (ADR 0086)
             **(
                 {"libraries": [{**inst_qa["library"], "store": str(_library_store(ctx))}]}
@@ -1250,25 +1311,26 @@ class VegetationStage:
 
         mdir = Path(str(cfg["models_dir"])).expanduser()
         models = [
-            inst.load_exported(mdir, "oak_medium", "broadleaf"),
-            inst.load_exported(mdir, "ash_medium", "broadleaf"),
-            inst.load_exported(mdir, "aspen_medium", "broadleaf"),
-            inst.load_exported(mdir, "pine_medium", "needle"),
-            inst.load_exported(mdir, "jacaranda", "broadleaf"),
-            inst.cabbage_tree(),
+            inst.load_exported(mdir, m["name"], m["leaf"], m["bark"])
+            if m["source"] == "exported"
+            else inst.GENERATED_MODELS[m["name"]]()
+            for m in TREE_MODELS
         ]
+        heights = {m["name"]: m["height_m"] for m in TREE_MODELS if m.get("height_m")}
         sets = DETAIL_MODELS
+        tdir = cfg.get("textures_dir")  # photo textures (A2, ADR 0088); None: generated
+        textures = inst.texture_files(Path(str(tdir)).expanduser() if tdir else None)
         lib_cfg = cfg.get("library") or {}
         version = str(lib_cfg.get("version") or inst.LIBRARY_VERSION)
         shared = lib_cfg.get("mode", "bundle") == "shared"
         if shared:  # one copy per data dir, published beside the products (ADR 0086)
             store = _library_store(ctx) / version
-            lib, digest = inst.store_library(models, store, version)
+            lib, digest = inst.store_library(models, store, version, textures)
             # from the layer dir (<product>/layers/vegetation) up to <output>
             lib_dir_uri = f"../../../../libraries/{inst.LIBRARY_ID}/{version}/"
         else:
             lib_dir = ws.path / "assets" / inst.LIBRARY_ID / version
-            lib = inst.write_library(models, lib_dir, version)
+            lib = inst.write_library(models, lib_dir, version, textures)
             digest = inst.library_digest(lib_dir)
             lib_dir_uri = f"assets/{inst.LIBRARY_ID}/{version}/"
         only = cfg.get("only")
@@ -1280,6 +1342,8 @@ class VegetationStage:
             "library": {"id": inst.LIBRARY_ID, "version": version, "sha256": digest,
                         "mode": "shared" if shared else "bundle"},
             "embed": embed, "max_triangles": budget, "tiles": {}, "over_budget": [],
+            # Photo textures to credit with the product (CC BY, ADR 0088)
+            "texture_credits": inst.texture_credits(textures),
         }  # fmt: skip
 
         def placements_of(inside: list[dict[str, Any]]) -> list[inst.Placement]:
@@ -1293,8 +1357,10 @@ class VegetationStage:
                     int.from_bytes(str(t["row"]["feature_id"]).encode()[-8:], "little")
                 )
                 names = sets[t["kind"]]
+                if t.get("leaf_off"):  # a bare tree is deciduous: not an evergreen model
+                    names = [n for n in names if n not in EVERGREEN] or names
                 name = str(only) if only else inst.choose_model(
-                    names, lib, t["height"], t["crown_radius"], rng
+                    names, lib, t["height"], t["crown_radius"], rng, heights
                 )  # fmt: skip
                 if chosen is not None:
                     chosen[str(t["row"]["feature_id"])] = name
@@ -1363,7 +1429,7 @@ class VegetationStage:
                 depth_up = "../" * (len(Path(uri).parts) - 1)
                 box, size = inst.instanced_glb(
                     ws.path / uri, placements, rows, lib,
-                    library_uri=f"{depth_up}{lib_dir_uri}", embed=embed,
+                    library_uri=f"{depth_up}{lib_dir_uri}", embed=embed, texture_set=textures,
                 )  # fmt: skip
                 uris.append(uri)
                 boxes.append(box)

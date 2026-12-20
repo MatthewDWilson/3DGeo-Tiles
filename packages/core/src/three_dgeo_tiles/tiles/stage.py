@@ -14,7 +14,7 @@ import hashlib
 import json
 import os
 import shutil
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -155,7 +155,22 @@ def attribution_md(doc: Mapping[str, Any]) -> str:
     lines = ["# Attribution", ""]
     for s in doc["sources"]:
         lines += [f"## {s['title']}", "", f"- Licence: {s['licence']}", f"- {s['attribution']}", ""]
+    if doc.get("assets"):  # photo textures in a model library (ADR 0088)
+        lines += ["## Tree library textures", ""]
+        for a in doc["assets"]:
+            licence = a["licence"] + (f" ({a['licence_url']})" if a.get("licence_url") else "")
+            lines += [
+                f"- `{a['file']}`: {a['description']}. {a['author']}; {licence}; "
+                f"{a['source']}. Cropped and processed for this product.",
+            ]
+        lines.append("")
     return "\n".join(lines)
+
+
+def asset_credits(outputs: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Every layer's ``asset_credits`` (photo textures, ADR 0088), once each by file."""
+    seen = {a["file"]: dict(a) for o in outputs for a in o.get("asset_credits", ())}
+    return [seen[k] for k in sorted(seen)]
 
 
 def credited_roles() -> set[str]:
@@ -233,6 +248,8 @@ class TilesStage:
         # Every layer's sources, even an empty layer's: the product's lock lists every
         # source the build read (Northland rural: parcels, but no barriers in the AOI, #52).
         attr = attribution(ctx, credited_roles())
+        if assets := asset_credits([upstream[layer].outputs for layer in layers]):
+            attr["assets"] = assets  # only when present: other products are unchanged
         write_json(ws.path / "attribution.json", attr)
         (ws.path / "ATTRIBUTION.md").write_text(attribution_md(attr), encoding="utf-8")
         libraries = sorted(

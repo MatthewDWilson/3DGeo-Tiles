@@ -1,0 +1,141 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Photo textures for the tree library (A2, ADR 0088).
+
+Usage: python make_textures.py <out-dir> [--cache <dir>]
+
+Reads ``texture_sources.json`` (beside this script): for each texture, a Wikimedia
+Commons file, its sha1, licence and author (read from the file's own Commons page),
+and a crop. Downloads each file into the cache (default
+``$THREEDGEO_DATA_DIR/sources/textures``), checks the sha1 before opening it, and
+writes into ``<out-dir>``:
+
+- ``leaf_needle.png``: an alpha mask from the herbarium sheet (texels that differ from
+  the sheet), luminance made near-white (``instancing._neutral``) so the style palette
+  sets the colour, as the generated leaf textures do;
+- ``bark*.png``: the crop with its lighting gradient removed, made tileable (half-offset
+  and cross-faded seams), 512 px;
+- ``textures.json``: every file's sha256 with its source, author and licence. The library
+  copies these records into ``library.json``.
+
+Point ``vegetation.instancing.textures_dir`` at ``<out-dir>``; without it the library
+keeps its generated textures.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import sys
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageFilter, ImageOps
+
+from three_dgeo_tiles.vegetation import instancing as inst
+
+HERE = Path(__file__).resolve().parent
+SIZE = 512
+Image.MAX_IMAGE_PIXELS = 60_000_000
+
+
+def fetch(url: str, sha1: str, cache: Path) -> Path:
+    cache.mkdir(parents=True, exist_ok=True)
+    path = cache / f"{sha1}{Path(urllib.parse.urlsplit(url).path).suffix.lower()}"
+    if not path.exists():
+        req = urllib.request.Request(url, headers={"User-Agent": "3d-tiles-texture-fetch/0.1"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            data = r.read()
+        got = hashlib.sha1(data).hexdigest()
+        if got != sha1:
+            raise SystemExit(f"{url}: sha1 {got} != {sha1}")
+        path.write_bytes(data)
+        time.sleep(5)  # Commons rate-limits bursts of full-size downloads
+    elif hashlib.sha1(path.read_bytes()).hexdigest() != sha1:
+        raise SystemExit(f"{path}: sha1 mismatch")
+    return path
+
+
+def crop(path: Path, box: list[float]) -> Image.Image:
+    im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+    w, h = im.size
+    return im.crop((round(box[0] * w), round(box[1] * h), round(box[2] * w), round(box[3] * h)))
+
+
+def flatten(rgb: np.ndarray) -> np.ndarray:
+    """Divide out the low-frequency lighting, keeping the mean colour."""
+    im = Image.fromarray(np.clip(rgb * 255, 0, 255).astype(np.uint8))
+    low = np.asarray(im.filter(ImageFilter.GaussianBlur(SIZE / 6)), dtype=np.float64) / 255
+    lum = low @ np.array([0.2126, 0.7152, 0.0722])
+    return np.clip(rgb * (lum.mean() / np.maximum(lum, 0.02))[..., None], 0, 1)
+
+
+def tileable(rgb: np.ndarray) -> np.ndarray:
+    """Half-offset copy cross-faded over the seams (a quarter of the size each side)."""
+    n = rgb.shape[0]
+    shifted = np.roll(rgb, (n // 2, n // 2), axis=(0, 1))
+    t = np.abs(np.arange(n) - (n - 1) / 2) / ((n - 1) / 2)  # 0 centre, 1 edges
+    w1 = np.clip((t - 0.5) / 0.5, 0, 1)  # weight of the shifted copy near the edges
+    w = np.maximum(w1[:, None], w1[None, :])[..., None]
+    return rgb * (1 - w) + shifted * w
+
+
+def bark(im: Image.Image) -> bytes:
+    side = min(im.size)
+    im = im.crop((0, 0, side, side)).resize((SIZE, SIZE), Image.Resampling.LANCZOS)
+    rgb = np.asarray(im, dtype=np.float64) / 255
+    rgb = tileable(flatten(rgb))
+    rgba = np.concatenate([rgb, np.ones((SIZE, SIZE, 1))], axis=-1)
+    return inst._png(np.round(rgba * 255).astype(np.uint8))
+
+
+def needle(im: Image.Image) -> bytes:
+    im.thumbnail((SIZE, SIZE), Image.Resampling.LANCZOS)
+    rgb = np.asarray(im, dtype=np.float64) / 255
+    # The sheet: the brightest, least saturated texels; foliage differs from it.
+    lum = rgb @ np.array([0.2126, 0.7152, 0.0722])
+    sheet = np.median(rgb[lum > np.quantile(lum, 0.6)], axis=0)
+    dist = np.linalg.norm(rgb - sheet, axis=-1)
+    alpha = (dist > 0.18).astype(np.uint8) * 255
+    canvas = np.zeros((SIZE, SIZE, 4), dtype=np.uint8)
+    h, w = alpha.shape
+    y0, x0 = (SIZE - h) // 2, (SIZE - w) // 2
+    canvas[y0 : y0 + h, x0 : x0 + w, :3] = np.round(rgb * 255).astype(np.uint8)
+    canvas[y0 : y0 + h, x0 : x0 + w, 3] = alpha
+    canvas[canvas[..., 3] == 0, :3] = 0
+    return inst._png(inst._neutral(canvas))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("out", type=Path)
+    data = Path(os.environ.get("THREEDGEO_DATA_DIR", "~/3dgeo-data")).expanduser()
+    ap.add_argument("--cache", type=Path, default=data / "sources" / "textures")
+    a = ap.parse_args()
+    spec = json.loads((HERE / "texture_sources.json").read_text(encoding="utf-8"))
+    a.out.mkdir(parents=True, exist_ok=True)
+    records = {}
+    for t in spec["textures"]:
+        src = crop(fetch(t["url"], t["sha1"], a.cache), t["crop"])
+        blob = needle(src) if t["kind"] == "needle" else bark(src)
+        (a.out / t["file"]).write_bytes(blob)
+        records[t["file"]] = {
+            "sha256": hashlib.sha256(blob).hexdigest(),
+            "description": t["description"],
+            "source": t["page"],
+            "author": t["author"],
+            "licence": t["licence"],
+            "licence_url": t["licence_url"],
+            "processing": f"crop {t['crop']} of the upright image; make_textures.py ({t['kind']})",
+        }
+        sys.stdout.write(f"{t['file']} {records[t['file']]['sha256'][:12]} {len(blob)}\n")
+    doc = {"textures": dict(sorted(records.items()))}
+    (a.out / "textures.json").write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+
+
+if __name__ == "__main__":
+    main()

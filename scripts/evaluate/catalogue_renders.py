@@ -41,33 +41,45 @@ def clear_view(
     crowns: Any = None,
     own_radius_m: float = 0.0,
 ) -> bool:
-    """No building footprint, and no other tree's crown, on the ground line from the
-    camera (heading north, so to the south) to the tree, 5 m either side and 20% beyond."""
+    """No building footprint, and no other tree's crown or canopy patch, on the ground
+    band from just outside the tree's own crown to 20% beyond the camera (heading north,
+    so to the south), 5 m either side. Flat ends: a round end reached back into the
+    tree's own crown, so the crown check never passed (A2)."""
     import math
 
     from shapely.geometry import LineString
 
     back = range_m * math.cos(math.radians(pitch_deg))
     start = own_radius_m + 1.0  # outside the tree's own crown
-    line = LineString([(x, y - start), (x, y - 1.2 * back)]).buffer(5.0)
+    line = LineString([(x, y - start), (x, y - 1.2 * back)]).buffer(5.0, cap_style="flat")
     if len(buildings.query(line, predicate="intersects")):
         return False
     return crowns is None or not len(crowns.query(line, predicate="intersects"))
 
 
 def pick(
-    companion: gpd.GeoDataFrame, key: str, range_k: float = 3.2, pitch: float = -12.0
+    companion: gpd.GeoDataFrame,
+    key: str,
+    range_k: float = 3.2,
+    pitch: float = -12.0,
+    where: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """One representative tree per value of ``style_choices[key]``, seen clear of
-    buildings."""
+    buildings; with ``where``, only among trees whose ``style_choices`` have those
+    values (``{"leaf_off": True}``: a tree drawn bare in a leaf-off build)."""
     buildings = companion[companion["feature_type"] == "building"].geometry.sindex
     every = companion[companion["feature_type"] == "tree"]
     radius = every["crown_radius_m"].fillna(2.0).to_numpy()
-    crowns = gpd.GeoSeries(every.geometry.buffer(radius), crs=companion.crs).sindex
+    canopy = companion[companion["feature_type"] == "canopy"].geometry
+    crowns = gpd.GeoSeries([*every.geometry.buffer(radius), *canopy], crs=companion.crs).sindex
     trees = companion[companion["feature_type"] == "tree"].copy()
     trees["v_"] = [json.loads(c).get(key) if isinstance(c, str) else None
                    for c in trees["style_choices"]]  # fmt: skip
     trees = trees[trees["v_"].notna()]
+    if where:
+        keep = [all(json.loads(c).get(k) == v for k, v in where.items())
+                for c in trees["style_choices"]]  # fmt: skip
+        trees = trees[keep]
     xy = np.c_[trees.geometry.x.to_numpy(), trees.geometry.y.to_numpy()]
     from scipy.spatial import cKDTree
 
@@ -104,10 +116,28 @@ def main() -> None:
     ap.add_argument("--key", default="archetype")
     ap.add_argument("--range-k", type=float, default=3.2, help="Range as a multiple of height.")
     ap.add_argument("--pitch", type=float, default=-12.0)
+    ap.add_argument(
+        "--picks",
+        type=Path,
+        help="Reuse an earlier run's picks (the same cameras, another product).",
+    )
+    ap.add_argument(
+        "--where",
+        action="append",
+        default=[],
+        help="Pick only trees whose style_choices have KEY=VALUE (JSON value), e.g. "
+        "leaf_off=true: the seasons pair is chosen on a tree drawn bare (ADR 0088).",
+    )
     a = ap.parse_args()
+    where = {k: json.loads(v) for k, v in (w.split("=", 1) for w in a.where)}
     a.out.mkdir(parents=True, exist_ok=True)
     comp = gpd.read_parquet(a.product / "metadata" / "features.parquet")
-    picks = pick(comp, a.key, a.range_k, a.pitch)
+    if a.picks:
+        picks = json.loads(a.picks.read_text(encoding="utf-8"))["picks"]
+        for p in picks.values():
+            p.pop("image", None)
+    else:
+        picks = pick(comp, a.key, a.range_k, a.pitch, where)
     views = [
         View(
             "tree",

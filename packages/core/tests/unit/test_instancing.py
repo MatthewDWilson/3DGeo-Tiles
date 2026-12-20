@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import struct
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pytest
@@ -273,3 +274,169 @@ def test_archetypes_without_a_model_stay_merged() -> None:
               {"row": {"feature_id": "t4"}, "kind": "conifer"}],
     }  # fmt: skip
     assert kept_archetype(trees, DETAIL_MODELS) == {"t2", "t3"}
+
+
+def test_needle_tufts_cover_more_of_the_card() -> None:
+    """ADR 0088: the scattered needles covered 22.5% of the card and the pine read as
+    sparse; the tufts cover about 30%."""
+    import io
+
+    from PIL import Image
+
+    alpha = np.asarray(Image.open(io.BytesIO(inst.leaf_texture("needle"))))[..., 3]
+    assert 0.27 < float((alpha > 0).mean()) < 0.4
+
+
+def test_conifers_choose_between_a_narrow_and_a_mature_pine() -> None:
+    from three_dgeo_tiles.vegetation.stage import DETAIL_MODELS
+
+    assert DETAIL_MODELS["conifer"] == ["pine_medium", "pine_mature"]
+
+
+def _photo_dir(tmp_path: Path, name: str = "bark_pine.png", sha: str | None = None) -> Path:
+    import hashlib
+
+    d = tmp_path / "tex"
+    d.mkdir(parents=True)
+    data = inst.bark_texture(seed=9)
+    (d / name).write_bytes(data)
+    rec = {
+        "sha256": sha or hashlib.sha256(data).hexdigest(),
+        "source": "https://example.org/file",
+        "author": "A. Person",
+        "licence": "CC BY 4.0",
+    }
+    (d / "textures.json").write_text(json.dumps({"textures": {name: rec}}))
+    return d
+
+
+def test_photo_textures_replace_generated_ones_with_their_records(tmp_path: Path) -> None:
+    """ADR 0088: a texture from textures_dir replaces the generated one, and its source,
+    author and licence go into library.json; the others stay generated."""
+    d = _photo_dir(tmp_path)
+    ts = inst.texture_files(d)
+    assert ts.files["bark_pine.png"] == (d / "bark_pine.png").read_bytes()
+    assert ts.files["bark.png"] == inst.texture_files().files["bark.png"]
+    m = inst.cabbage_tree()
+    inst.write_library([m], tmp_path / "lib", "9.9.9", ts)
+    doc = json.loads((tmp_path / "lib" / "library.json").read_text())
+    assert doc["textures"]["bark_pine.png"]["licence"] == "CC BY 4.0"
+    assert doc["textures"]["bark_pine.png"]["author"] == "A. Person"
+    assert doc["textures"]["bark.png"]["licence"] == inst.GENERATED_TEXTURES
+
+
+def test_photo_textures_are_checked(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="sha256"):
+        inst.texture_files(_photo_dir(tmp_path, sha="0" * 64))
+    with pytest.raises(ValueError, match="unknown texture"):
+        inst.texture_files(_photo_dir(tmp_path / "b", name="leaf_fern.png"))
+
+
+def test_bark_material_per_kind() -> None:
+    assert inst.cabbage_tree().parts[0].name == "bark_cabbage"
+    for part in ("bark", "bark_pine", "bark_cabbage"):
+        assert inst.MATERIALS[part]["texture"] in inst.texture_files().files
+
+
+def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
+    tmp_path: Path,
+) -> None:
+    """ADR 0088: a new model file, texture set or library version changes the vegetation
+    fingerprint when instancing is on (A1's detail tiles were otherwise reused); with
+    instancing off the stage adds nothing."""
+    from types import SimpleNamespace
+
+    from three_dgeo_tiles.vegetation.stage import EXPORTED_MODELS, VegetationStage
+
+    mdir = tmp_path / "models"
+    mdir.mkdir()
+    for name, _leaf, _bark in EXPORTED_MODELS:
+        files = {"position": f"{name}.p.bin", "index": f"{name}.i.bin"}
+        (mdir / f"{name}.json").write_text(json.dumps({"parts": {"b": {"files": files}}}))
+        for f in files.values():
+            (mdir / f).write_bytes(name.encode())
+    stage = VegetationStage()
+
+    def extra(**inst_cfg: Any) -> dict[str, Any]:
+        cfg = {"enabled": True, "models_dir": str(mdir), **inst_cfg}
+        return stage.extra_fingerprint(SimpleNamespace(config={"vegetation": {"instancing": cfg}}))
+
+    base = extra()
+    assert base["tree_library"]["version"] == inst.LIBRARY_VERSION
+    assert base["tree_library"]["textures"] == "generated"
+    assert extra(library={"version": "9.0.0"}) != base
+    assert extra(textures_dir=str(_photo_dir(tmp_path))) != base
+    (mdir / "pine_mature.p.bin").write_bytes(b"retuned")
+    assert extra() != base
+    off = SimpleNamespace(config={"vegetation": {"instancing": {"enabled": False}}})
+    assert stage.extra_fingerprint(off) == {}
+
+
+def test_photo_textures_are_credited_in_the_product_attribution(tmp_path: Path) -> None:
+    """ADR 0088: CC BY textures in the tree library are credited in ATTRIBUTION.md (and
+    attribution.json); generated textures are not listed, and products without photo
+    textures keep their attribution unchanged."""
+    from three_dgeo_tiles.tiles.stage import asset_credits, attribution_md
+
+    credits = inst.texture_credits(inst.texture_files(_photo_dir(tmp_path)))
+    assert [c["file"] for c in credits] == ["bark_pine.png"]
+    assert credits[0]["author"] == "A. Person" and credits[0]["licence"] == "CC BY 4.0"
+    assert inst.texture_credits(inst.texture_files()) == []
+    merged = asset_credits([{"asset_credits": credits}, {}, {"asset_credits": credits}])
+    assert merged == credits  # once each
+    src = {"title": "T", "licence": "L", "attribution": "A"}
+    plain = attribution_md({"sources": [src]})
+    md = attribution_md({"sources": [src], "assets": merged})
+    assert md.startswith(plain.rstrip("\n"))
+    assert "## Tree library textures" in md and "A. Person; CC BY 4.0" in md
+    assert "https://example.org/file" in md
+
+
+def test_detail_models_are_data() -> None:
+    """ADR 0088: the models and the shapes they stand in for come from tree_models.json;
+    every entry names a source the stage can load and known leaf and bark kinds."""
+    from three_dgeo_tiles.vegetation.stage import DETAIL_MODELS, EXPORTED_MODELS, TREE_MODELS
+
+    names = [m["name"] for m in TREE_MODELS]
+    assert len(set(names)) == len(names)
+    for m in TREE_MODELS:
+        assert m["source"] in ("exported", "generated")
+        if m["source"] == "generated":
+            assert m["name"] in inst.GENERATED_MODELS
+        assert f"leaves_{m['leaf']}" in inst.MATERIALS
+        assert ("bark" if m["bark"] == "broadleaf" else f"bark_{m['bark']}") in inst.MATERIALS
+        assert m["shapes"] and m["species"]
+    assert DETAIL_MODELS["round_broadleaf"][-1] == "cabbage_tree"
+    assert ("pine_mature", "needle", "pine") in EXPORTED_MODELS
+
+
+def test_height_range_limits_a_model_unless_none_fits() -> None:
+    small, big = inst.cabbage_tree(), inst.cabbage_tree(seed=8)
+    lib = {
+        "small": inst.library_model(inst.Model("small", small.parts, licence="x", source="x")),
+        "big": inst.library_model(inst.Model("big", big.parts, licence="x", source="x")),
+    }
+    heights = {"small": (0.0, 6.0), "big": (6.0, 40.0)}
+    rng = np.random.default_rng(1)
+    picks = {inst.choose_model(["small", "big"], lib, 12.0, 3.0, rng, heights) for _ in range(20)}
+    assert picks == {"big"}
+    only_small = {"small": (0.0, 6.0)}
+    pick = inst.choose_model(["small"], lib, 12.0, 3.0, rng, only_small)
+    assert pick == "small"  # nothing fits: the range is ignored
+
+
+def test_cabbage_tree_has_tufts_and_a_straw_skirt() -> None:
+    m = inst.cabbage_tree()
+    assert [q.name for q in m.parts] == ["bark_cabbage", "leaves_strap", "skirt_cabbage"]
+    assert inst.MATERIALS["skirt_cabbage"]["color"][:3] != [1, 1, 1]  # not palette-tinted
+    assert 4000 < m.triangles < 10000
+
+
+def test_evergreen_models_are_marked_in_the_data() -> None:
+    """ADR 0088: a leaf-off tree is deciduous, so it is never drawn as tī kōuka or a pine
+    (the leaf-off render showed a bare tī kōuka); the evergreen flag is data."""
+    from three_dgeo_tiles.vegetation.stage import DETAIL_MODELS, EVERGREEN
+
+    assert {"cabbage_tree", "pine_medium", "pine_mature"} == EVERGREEN
+    deciduous = [n for n in DETAIL_MODELS["round_broadleaf"] if n not in EVERGREEN]
+    assert deciduous == ["oak_medium", "ash_medium", "jacaranda"]

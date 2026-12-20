@@ -1,0 +1,19 @@
+{
+  "_note": "The instanced detail models (ADR 0086, 0088): data, so a new model or species is an entry here, not a code change. source: exported (models_dir, <name>.json) or generated (a function in vegetation/instancing.py). shapes: the archetypes (crown shapes) it stands in for; among a shape's models the crown radius/height ratio chooses. species: what the model represents (informational now; the key for species input later). height_m: optional [min, max]; evergreen: never chosen for a leaf-off tree; outside it the model is chosen only when no model fits.",
+  "models": [
+    {"name": "oak_medium", "source": "exported", "leaf": "broadleaf", "bark": "broadleaf",
+     "shapes": ["round_broadleaf"], "species": ["Quercus robur"]},
+    {"name": "ash_medium", "source": "exported", "leaf": "broadleaf", "bark": "broadleaf",
+     "shapes": ["round_broadleaf"], "species": ["Fraxinus excelsior"]},
+    {"name": "jacaranda", "source": "exported", "leaf": "broadleaf", "bark": "broadleaf",
+     "shapes": ["round_broadleaf"], "species": ["Jacaranda mimosifolia"]},
+    {"name": "cabbage_tree", "source": "generated", "leaf": "strap", "bark": "cabbage",
+     "shapes": ["round_broadleaf"], "species": ["Cordyline australis"], "evergreen": true},
+    {"name": "aspen_medium", "source": "exported", "leaf": "broadleaf", "bark": "broadleaf",
+     "shapes": ["columnar"], "species": ["Populus tremula"]},
+    {"name": "pine_medium", "source": "exported", "leaf": "needle", "bark": "pine",
+     "shapes": ["conifer"], "species": ["Pinus"], "evergreen": true},
+    {"name": "pine_mature", "source": "exported", "leaf": "needle", "bark": "pine",
+     "shapes": ["conifer"], "species": ["Pinus radiata"], "evergreen": true}
+  ]
+}
