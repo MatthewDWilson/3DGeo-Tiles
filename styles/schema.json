@@ -350,6 +350,13 @@
             }
           }
         },
+        "species_weights": {
+          "description": "Optional taxon weights (ADR 0091): for each tree, a taxon (genus, or 'Genus epithet') is drawn by weight among those that resolve to the tree's archetype (tree_taxa.json), and the tree's detail model is chosen among that taxon's models. Steers composition within an archetype only; recorded in style_choices as taxon_drawn (drawn, not observed). Every name must resolve to an archetype.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"pattern": "^[A-Z][a-z-]+( [a-z-]+)?$"},
+          "additionalProperties": {"type": "number", "exclusiveMinimum": 0}
+        },
         "trunk_colour": {"$ref": "#/$defs/hex"},
         "canopy_colour": {"$ref": "#/$defs/hex"},
         "foliage_texture": {
@@ -365,7 +372,7 @@
         },
         "roughness": {"$ref": "#/$defs/unit"},
         "context_rules": {
-          "description": "Context-conditioned tree styles (Phase 2 D1, ADR 0074). For each tree, the first rule whose 'when' matches its vegetation context (ADR 0073) and context label replaces these keys of the tree section: archetype_weights, crown_palette and shape_rules whole; crown_palette_by_archetype per archetype. The merged section must be valid. Trunk, canopy and foliage settings are shared.",
+          "description": "Context-conditioned tree styles (Phase 2 D1, ADR 0074). For each tree, the first rule whose 'when' matches its vegetation context (ADR 0073) and context label replaces these keys of the tree section: archetype_weights, crown_palette, shape_rules and species_weights whole; crown_palette_by_archetype per archetype. The merged section must be valid. Trunk, canopy and foliage settings are shared.",
           "type": "array",
           "items": {
             "type": "object",
@@ -391,7 +398,8 @@
                   "archetype_weights": {"$ref": "#/properties/tree/properties/archetype_weights"},
                   "crown_palette": {"$ref": "#/$defs/weightedColours"},
                   "crown_palette_by_archetype": {"$ref": "#/properties/tree/properties/crown_palette_by_archetype"},
-                  "shape_rules": {"$ref": "#/properties/tree/properties/shape_rules"}
+                  "shape_rules": {"$ref": "#/properties/tree/properties/shape_rules"},
+                  "species_weights": {"$ref": "#/properties/tree/properties/species_weights"}
                 }
               }
             }

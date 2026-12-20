@@ -80,6 +80,12 @@
     - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
 - **Desert context label (ADR 0069; 0.7.1):** `scrub_bare` covers open desert scrub, bare ground and mapped scrub. Tucson: 96 cells (12%), 80 of them were `agricultural`. Northland mangroves stay `water`.
 - **Sonoran facades (ADR 0070; 0.8.0):** stucco, adobe and brick walls, set by hand (OSM tags too few facades to measure); fewer windows; more roof tile. Both US builds QA pass, validator 0/0.
+- **Species input, step 2: style species weights (ADR 0091; 0.29.0; PR #67):** opt-in through the style.
+  - `tree.species_weights` (schema; per context rule too): a taxon is drawn per tree within its archetype, from its own stream; the model is chosen among that taxon's models; `style_choices.taxon_drawn` records it (drawn, not observed). Vegetation algorithm 16.
+  - Weights: `sonoran` 0.2.0 from City of Tempe counts (29 keys), `canterbury` 0.15.0 from CCC counts (64 keys), by `scripts/evaluate/species_weights.py`.
+  - **Tucson:** 9:07 (buildings re-ran: style change), validator 0/0, QA pass, 447 detail tiles, max 1,984,114 triangles, none over budget. Cabbage tree 4.2% → 0, pōhutukawa 3.8% → 0, feather palm 0 → 0.6%, weeping 0 → 1.7%, palo verde : mesquite 48.7 : 6.0 → 33.0 : 21.8 (%).
+  - **Christchurch:** 33:33 (buildings re-ran), validator 0/0, QA pass, 1,333 detail tiles, max 1,991,432, none over budget. Pōhutukawa 11.9% → 0.5%, cabbage tree 10.8% → 2.0%, oak 11.6% → 19.1%, ash 10.0% → 17.9%, weeping 0 → 0.2%.
+  - A fixture test checks that adding weights changes no other choice.
 - **Species input, step 1: plan and taxon resolver (ADR 0091; 0.28.0; PR #66):** no product change.
   - **Plan (ADR 0091, accepted on hub #22, 2026-12-20):** species points (`tree_points`, an `arcgis_feature` adapter, one-to-one matching to crowns) and style species weights (`tree.species_weights`), in three PRs; model choice only, no contract change.
   - **Resolver:** `vegetation/taxa.py` and `tree_taxa.json` 1.0.0 (species → crown form → archetype → model). It is built from the M12 tree scan: 328 genera, 31 forms, species and cultivar rules. Silver birch is not weeping.

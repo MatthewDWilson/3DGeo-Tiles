@@ -118,8 +118,13 @@ Each style's `evidence` block cites its source and date, as for the existing pal
 Inventory extracts are never committed. Unit tests use a synthetic inventory. Integration tests use a small synthetic `tree_points` file beside the `kaiapoi_small` fixture. The fixture budget applies.
 
 ## Plan of PRs
-1. **Resolver and `tree_taxa.json`**, with unit tests and the resolver-coverage report for the five test sets (§5.3). No product change.
-2. **`tree.species_weights` in the style schema and `choose`**, with `sonoran` and `canterbury` weights. Evidence: Tucson and Christchurch builds (validator, QA, budget, renders), §5.2.
+1. **Resolver and `tree_taxa.json`**, with unit tests and the resolver-coverage report for the five test sets (§5.3). No product change. *Done in 0.28.0 (PR #66): `docs/assessments/taxa-coverage.md`.*
+2. **`tree.species_weights` in the style schema and `choose`**, with `sonoran` and `canterbury` weights. Evidence: Tucson and Christchurch builds (validator, QA, budget, renders), §5.2. *Done in 0.29.0 (PR #67):*
+   - weights come from `scripts/evaluate/species_weights.py`: a species is a key only where it draws differently from its genus; keys up to 95% of trees, per thousand (`sonoran` 0.2.0: 29 keys from Tempe; `canterbury` 0.15.0: 64 keys from CCC);
+   - the draw uses its own `species` stream; a fixture test checks that, with the same style id and version, archetypes, colours and contexts are unchanged and every drawn taxon matches its tree's archetype;
+   - **Tucson** (sonoran 0.2.0): validator 0/0, QA pass, 447 detail tiles, max 1,984,114 triangles, none over budget; 23,785 of 24,628 trees drew a taxon. Cabbage tree 4.2% → 0, pōhutukawa 3.8% → 0, feather palm 0 → 0.6%, weeping 0 → 1.7% (desert-willow acacias), palo verde : mesquite 48.7% : 6.0% → 33.0% : 21.8%;
+   - **Christchurch** (canterbury 0.15.0): validator 0/0, QA pass, 1,333 detail tiles, max 1,991,432, none over budget; 56,797 of 68,001 trees drew a taxon (the 11,204 others are columnar: no columnar taxon made the 95% cut). Pōhutukawa 11.9% → 0.5%, cabbage tree 10.8% → 2.0%, oak 11.6% → 19.1%, ash 10.0% → 17.9%, multi-stem 5.7% → 9.2%, weeping 0 → 0.2%;
+   - **not yet done:** the "with points vs with weights" comparison (§5.1) needs step 3.
 3. **The `arcgis_feature` adapter, role `tree_points`, matching and match-rate QA.** Evidence: Christchurch with CCC points, §5.1. Ask P2-19 here.
 
 Each PR bumps the version and is reported on #38 and hub #7.

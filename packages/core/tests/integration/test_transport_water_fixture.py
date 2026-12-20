@@ -227,6 +227,46 @@ def test_style_change_reruns_only_style_stages(built: dict[str, Any], tmp_path: 
     assert (trees["style_seed"] != old.loc[trees.index, "style_seed"]).all()
 
 
+def test_species_weights_draw_a_taxon_and_change_nothing_else(
+    built: dict[str, Any], tmp_path: Path
+) -> None:
+    """ADR 0091: species weights draw a taxon per tree within its archetype, from their
+    own stream: with the same style id and version, archetypes and colours stay."""
+    import dataclasses
+
+    from three_dgeo_tiles.style import default_style_path, load_style
+
+    doc = json.loads(default_style_path().read_text(encoding="utf-8"))
+    doc["tree"]["species_weights"] = {"Quercus robur": 3, "Metrosideros": 1, "Pinus": 1}
+    (tmp_path / "schema.json").write_bytes(
+        (default_style_path().parent / "schema.json").read_bytes()
+    )
+    (tmp_path / "weights.json").write_text(json.dumps(doc))
+    ctx = dataclasses.replace(built["ctx"], style=load_style(tmp_path / "weights.json"))
+    res = default_pipeline().run(ctx)
+    comp = gpd.read_parquet(res["tiles"].dir / "metadata" / "features.parquet")
+    trees = comp[comp["feature_type"] == "tree"].set_index("feature_id")
+    old = built["companion"].set_index("feature_id")
+    assert list(trees.index) == list(old[old["feature_type"] == "tree"].index)
+    new_c = trees["style_choices"].map(json.loads)
+    old_c = old.loc[trees.index, "style_choices"].map(json.loads)
+    drawn: dict[str, int] = {}
+    for fid in trees.index:
+        n, o = dict(new_c[fid]), old_c[fid]
+        taxon = n.pop("taxon_drawn", None)
+        assert n == o, fid  # archetype, colour, context: unchanged
+        if taxon:
+            drawn[taxon] = drawn.get(taxon, 0) + 1
+            want = {"Quercus robur": "round_broadleaf", "Metrosideros": "round_broadleaf",
+                    "Pinus": "conifer"}[taxon]  # fmt: skip
+            assert o["archetype"] == want, (fid, taxon)
+        else:
+            assert o["archetype"] not in {"round_broadleaf", "conifer"}, fid
+    vqa = json.loads((res["vegetation"].dir / "vegetation_qa.json").read_text())
+    assert vqa["taxa_drawn"] == dict(sorted(drawn.items()))
+    assert drawn.get("Quercus robur", 0) > drawn.get("Metrosideros", 0)
+
+
 def _validator() -> bool:
     from three_dgeo_tiles.validator import validator_main
 
