@@ -41,16 +41,18 @@ All were read and their licences checked in the scan (SUPPLEMENT S2, S3.5).
 ## Decision
 
 ### 1. One taxon resolver, data-driven
-A tree's taxon is resolved to a model in this order:
+A tree's taxon is resolved through three layers, species → crown form → model, as the owner set out (hub #9): `tree_taxa.json` maps each genus (with species and cultivar rules) to one of the scan's 31 crown **forms**; a form names its archetype and the models to choose among by shape. The order:
+0. **A cultivar rule:** a fastigiate cultivar is `columnar`, a pendulous one `weeping`, whatever its species ('Fastigiata' oaks are not drawn as oaks).
 1. **Exact species**, in a model's `species` list in `tree_models.json`.
    - The field exists today and becomes the matching key. Names are normalised: genus capitalised, epithet lower case, author and cultivar dropped, `×` kept.
    - This is where `"by_shape": false` models are reached (*Salix babylonica* → `weeping`, *Cyathea* → `tree_fern`).
 2. **Genus**, in a model's `species` list (a bare genus such as `Archontophoenix`).
-3. **Genus → archetype**, in a new table `vegetation/tree_taxa.json`. The model is then chosen within that archetype by shape, as today. The table:
+3. **Genus → form → archetype**, in a new table `vegetation/tree_taxa.json` (with species rules such as *Pinus radiata* and *Cupressus sempervirens*, checked after step 1's exact species). The model is then chosen by shape among the form's models (all of the archetype's if it names none). The table:
    - is seeded from the scan's `archetypes.csv` and `genus_counts.csv`;
    - holds genus-level rules, with species overrides where a genus spans forms (*Phoenix* vs *Washingtonia*; *Cupressus sempervirens* columnar);
    - maps the scan's 31 form classes to our archetypes (`broad_round` → `round_broadleaf`, `palm_fan` → `palm`, `columnar_cactus` → `columnar_succulent`, …);
-   - leaves a form with no archetype yet (`banyan`, `bamboo_clump`) unmapped: such a tree keeps its shape-rule archetype.
+   - leaves a form with no archetype yet (`bamboo_clump`) unmapped: such a tree keeps its shape-rule archetype;
+   - does not call *Betula pendula* (silver birch) weeping, unlike the scan: its twigs hang but its crown is upright, and 4,015 Christchurch birches would otherwise be drawn as willows.
 4. **Unknown taxon:** the tree is treated as having no taxon.
 
 Common names (Taipei, Bogotá) go through a per-source `aliases` table that maps a name to a taxon, kept with the source descriptor. They are never guessed.

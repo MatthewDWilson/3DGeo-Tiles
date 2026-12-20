@@ -36,7 +36,7 @@
      "height_m": [0, 8]},
     {"name": "weeping", "source": "exported", "leaf": "aspen", "bark": "broadleaf",
      "shapes": ["round_broadleaf"],
-     "species": ["Salix babylonica", "Betula pendula", "Schinus molle", "Agonis flexuosa"],
+     "species": ["Salix babylonica", "Schinus molle", "Agonis flexuosa"],
      "by_shape": false},
     {"name": "raintree", "source": "exported", "leaf": "fine", "bark": "broadleaf",
      "shapes": ["round_broadleaf"],
