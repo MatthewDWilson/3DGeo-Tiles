@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.33.0] — 2026-12-21
+
+- Autumn spike, second site (ADR 0094): Burlington, Vermont, New North End (3.5 km²), and a new region, us-utm18 (NAD83(2011) / UTM 18N, NAVD88 heights through GEOID18). Sources, all public domain and without keys: USGS 3DEP LiDAR VT_Statewide_1_A23 (QL1, April 2023, EPT on AWS), the 3DEP 1 m DEM and NAIP 2023 (0.3 m, RGBN). ERA5 1991-2020 normals in the profile: peak colour 14 Oct, leaf-out 12 May. Built with the eastern-ontario style. Acquire: a re-run after an interrupted first acquire reuses complete files instead of downloading them again.
+
 ## [0.32.0] — 2026-12-21
 
 - Autumn spike, main site (ADR 0093): Ottawa, Rockcliffe Park and New Edinburgh (3.9 km²), the first Canadian site. A new region, ca-utm18 (NAD83(CSRS) / UTM 18N, CGVD2013 heights through the CGG2013 grid). Sources, all without keys: City of Ottawa LiDAR on NRCan CanElevation (http_bulk_tiles now reads national indexes: index_crs, filter, suffix), NRCan HRDEM 1 m DTM and DSM through a new cog_window adapter, and Ontario DRAPE 2024 16 cm imagery through a new arcgis_image adapter. Prepare warps a DEM in another map projection with its own CRS and nodata (existing sites unchanged). A new style, eastern-ontario 0.1.0: species weights from the City of Ottawa inventory (303,049 trees; species_weights.py keeps species whose autumn colour differs from their genus's) and the seasons time slider. Six viewpoints. Build: QA pass, validator 0/0, 23,682 trees, 15,929 coded for autumn, peak 11 October.
