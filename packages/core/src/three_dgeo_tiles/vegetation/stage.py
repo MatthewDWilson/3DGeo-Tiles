@@ -591,8 +591,9 @@ EXPORTED_MODELS: tuple[tuple[str, str, str], ...] = tuple(
 
 def library_inputs(inst_cfg: Mapping[str, Any]) -> dict[str, Any]:
     """What the tree library is made from (ADR 0088): its version, the sha256 of every
-    model file and the texture records. In the fingerprint when instancing is on, so a
-    new library version, model or texture rebuilds the detail tiles."""
+    model file and the texture records, and of the code that generates models and
+    textures (ADR 0090). In the fingerprint when instancing is on, so a new library
+    version, model, texture or generator rebuilds the detail tiles."""
     from three_dgeo_tiles.vegetation import instancing as inst
 
     lib_cfg = inst_cfg.get("library") or {}
@@ -604,6 +605,8 @@ def library_inputs(inst_cfg: Mapping[str, Any]) -> dict[str, Any]:
         for part in json.loads(meta.read_text(encoding="utf-8"))["parts"].values():
             for f in part["files"].values():
                 files[f] = hashlib.sha256((mdir / f).read_bytes()).hexdigest()
+    here = Path(__file__).parent
+    generators = [*sorted(here.glob("*_models.py")), here / "instancing.py"]
     tdir = inst_cfg.get("textures_dir")
     textures = (
         hashlib.sha256((Path(str(tdir)).expanduser() / "textures.json").read_bytes()).hexdigest()
@@ -619,6 +622,8 @@ def library_inputs(inst_cfg: Mapping[str, Any]) -> dict[str, Any]:
         ).hexdigest(),
         "models": dict(sorted(files.items())),
         "textures": textures,
+        # generated models and textures: a change to their code is a new library content
+        "generators": {m.name: hashlib.sha256(m.read_bytes()).hexdigest() for m in generators},
     }
 
 

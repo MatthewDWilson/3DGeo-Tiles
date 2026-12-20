@@ -368,6 +368,12 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
     assert extra(textures_dir=str(_photo_dir(tmp_path))) != base
     (mdir / "pine_mature.p.bin").write_bytes(b"retuned")
     assert extra() != base
+    # ADR 0090: the generators' code is in it too (a texture fix reused stale tiles)
+    assert set(base["tree_library"]["generators"]) == {
+        "instancing.py",
+        "desert_models.py",
+        "rosette_models.py",
+    }
     off = SimpleNamespace(config={"vegetation": {"instancing": {"enabled": False}}})
     assert stage.extra_fingerprint(off) == {}
 
