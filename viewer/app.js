@@ -5,6 +5,7 @@
 //   view=<id>      start at a viewpoint from viewpoints.json
 //   test=1         expose window.__test for Playwright (plan §5.9)
 //   time=<ISO 8601> sun time for lighting (default: a fixed time, see SUN_*)
+//   season=...     seasons time slider, when the product has one (see season.js)
 "use strict";
 
 (function () {
@@ -292,8 +293,23 @@
     } else {
       await viewer.zoomTo(tileset);
     }
+    await attachSeason(rootJson);
     status("Loading tiles…");
     test.ready = true;
+  }
+
+  // ADR 0092: a time_slider product carries extras.phenology in its vegetation layer.
+  async function attachSeason(rootJson) {
+    const veg = (rootJson.root.children || []).find(
+      (c) => c.extras && c.extras.layer === "vegetation" && c.content);
+    if (!veg || !window.ThreeDGeoSeason) return;
+    try {
+      const doc = await (await fetch(new URL(veg.content.uri, baseUrl))).json();
+      const table = doc.extras && doc.extras.phenology;
+      if (table) window.ThreeDGeoSeason.attach(viewer, tileset, table, params, test);
+    } catch (e) {
+      test.errors.push(`season: ${e}`);
+    }
   }
   main();
 })();

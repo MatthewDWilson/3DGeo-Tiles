@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""The seasons time slider in the viewer (ADR 0092).
+
+A small product of its own: one vegetation layer, one tile of procedural cabbage trees
+written in seasonal mode (leaves and bark apart, the phenology feature-ID set), with
+Christchurch's ERA5 normals in ``extras.phenology``. The viewer's shader must compile,
+and the leaves must colour at the peak and fall away in winter, while the evergreen and
+the bark never change.
+"""
+
+from __future__ import annotations
+
+import os
+from io import BytesIO
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+from PIL import Image
+
+from three_dgeo_tiles.vegetation import phenology as ph
+
+ViewerPage = Any  # conftest.ViewerPage (conftest modules are not importable)
+#: As in conftest's season product.
+CHRISTCHURCH = [16.76, 16.67, 14.83, 12.04, 9.48, 6.7, 5.94, 7.11, 9.15, 11.14, 13.05, 15.42]
+LAT = -43.55
+
+
+def _frame(vp: ViewerPage, day: int) -> np.ndarray:
+    vp.page.evaluate(f"window.__test.setSeasonDay({day})")
+    vp.wait_tiles()
+    png = vp.page.locator("#cesiumContainer canvas").first.screenshot()
+    shots = os.environ.get("THREEDGEO_SCREENSHOT_DIR")
+    if shots:
+        Path(shots).expanduser().mkdir(parents=True, exist_ok=True)
+        (Path(shots).expanduser() / f"season-day{day:03d}.png").write_bytes(png)
+    return np.asarray(Image.open(BytesIO(png)).convert("RGB")).astype(int)
+
+
+def _changed(a: np.ndarray, b: np.ndarray) -> list[dict[str, Any]]:
+    """Per third of the frame (one tree each): how many pixels differ between two frames,
+    and the mean red-minus-green shift there (b against a)."""
+    _, w, _ = a.shape
+    out = []
+    for k in range(3):
+        pa, pb = a[:, k * w // 3 : (k + 1) * w // 3], b[:, k * w // 3 : (k + 1) * w // 3]
+        diff = np.abs(pa - pb).sum(axis=-1) > 40
+        n = int(diff.sum())
+        shift = 0.0
+        if n:
+            ra, rb = pa[diff], pb[diff]
+            shift = float(((rb[:, 0] - rb[:, 1]) - (ra[:, 0] - ra[:, 1])).mean())
+        out.append({"n": n, "red_shift": shift})
+    return out
+
+
+def test_season_slider(season_page: ViewerPage) -> None:
+    vp = season_page
+    t = vp.page.evaluate("window.__test.season")
+    site = ph.site({"monthly_c": CHRISTCHURCH}, LAT)
+    assert t["peak"] == site.peak and t["profiles"] == len(ph.profile_ids())
+    assert vp.page.is_visible("#season")
+    vp.page.evaluate("document.getElementById('panel').style.display = 'none'")
+
+    summer = _frame(vp, 15)  # mid-January: summer in Christchurch
+    autumn = _frame(vp, site.peak + 3)  # just after the peak
+    winter = _frame(vp, 200)  # mid-July: bare
+    errors = vp.page.evaluate("window.__test.errors")
+    assert not errors and not [e for e in vp.console_errors if "shader" in e.lower()]
+
+    a, w = _changed(summer, autumn), _changed(summer, winter)
+    for k in range(2):  # deciduous: red at the peak, bare in winter
+        assert a[k]["n"] > 500 and a[k]["red_shift"] > 25, f"tree {k} autumn: {a[k]}"
+        assert w[k]["n"] > 500, f"tree {k} kept its leaves in winter: {w[k]}"
+    # the evergreen and the bark never change
+    assert a[2]["n"] < 50 and w[2]["n"] < 50, (a[2], w[2])

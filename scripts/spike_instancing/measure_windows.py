@@ -64,6 +64,7 @@ def main() -> None:
     ap.add_argument("--port", type=int, default=8790)
     ap.add_argument("--timeout", type=float, default=1800.0)
     ap.add_argument("--uncapped", action="store_true", help="No vsync or frame-rate limit.")
+    ap.add_argument("--query", default="", help="Viewer URL options, e.g. season=off.")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     views = {"views": targets(a.product, a.cells, a.per_cell), "range": a.range,
@@ -100,7 +101,7 @@ def main() -> None:
 
     tmp_win = _win([CMD, "/c", "echo %TEMP%"]).splitlines()[-1]
     profile = f"{tmp_win}\\3dgeo-gpu-check-{int(time.time())}"
-    url = f"http://localhost:{a.port}/harness.html"
+    url = f"http://localhost:{a.port}/harness.html" + (f"?{a.query}" if a.query else "")
     extra = ("--disable-gpu-vsync", "--disable-frame-rate-limit") if a.uncapped else ()
     subprocess.Popen([EDGE, f"--user-data-dir={profile}", *EDGE_ARGS, *extra, url],
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)  # fmt: skip

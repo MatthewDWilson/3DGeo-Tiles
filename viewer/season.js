@@ -1,0 +1,184 @@
+// 3DGeo-Tiles viewer: seasons time slider (ADR 0092). SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// A product built with `tree.season.mode: time_slider` writes each instanced tree's
+// phenology code in a second feature-ID set (label "phenology") and the site's dates and
+// genus profiles in the vegetation layer tileset (extras.phenology). This file colours
+// and thins the leaves by day of year with a CustomShader that does the same sum as
+// three_dgeo_tiles.vegetation.phenology.tree_state.
+//
+// URL parameters (all optional):
+//   season=MM-DD   start on this day (default: the site's peak colour)
+//   season=clock   follow the Cesium clock's day of year
+//   season=off     no seasonal shader
+//   peak=<day>     override the site's peak day (0-based day of year)
+//   spring=<day>   override the site's spring base (0-based; -1: none)
+//
+// Hook for a future live view: set window.ThreeDGeoSeason.daySource to a function
+// (JulianDate) -> day of year (or {day, peak, spring}) to drive the shader from
+// observed weather instead of climate normals. Not used by default.
+"use strict";
+
+(function () {
+  const YEAR = 365;
+  const ROWS = 6; // 4 colour rows, offsets, flags
+  const DAY0 = Date.UTC(2001, 0, 1);
+
+  function hexRgb(h) {
+    const c = h.replace("#", "");
+    return [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16));
+  }
+
+  // Profiles as an N x 6 RGBA8 texture: rows 0-3 colours, row 4 offsets (+128), row 5
+  // flags (autumn window, colour count).
+  function profileTexture(table) {
+    const n = table.profiles.length;
+    const data = new Uint8Array(n * ROWS * 4);
+    const set = (x, y, v) => data.set(v, (y * n + x) * 4);
+    const b = (v) => Math.max(0, Math.min(255, Math.round((v == null ? 0 : v) + 128)));
+    const fallback = table.profiles[0].colours;  // generic, as tree_state falls back
+    table.profiles.forEach((p, i) => {
+      const cols = (p.colours.length ? p.colours : fallback).slice(0, 4);
+      cols.forEach((c, r) => set(i, r, [...hexRgb(c), 255]));
+      set(i, 4, [b(p.colour_start), b(p.peak), b(p.fall_end), b(p.leafout)]);
+      const windowed = p.colour_start != null && p.fall_end != null;
+      set(i, 5, [windowed ? 255 : 0, cols.length, 0, 255]);
+    });
+    return { typedArray: data, width: n, height: ROWS };
+  }
+
+  const FRAGMENT = `
+    vec4 prof(float i, float row) {
+      return texture(u_profiles, vec2((i + 0.5) / u_n, (row + 0.5) / ${ROWS}.0));
+    }
+    float wrapDay(float x) { return mod(x, ${YEAR}.0); }
+    void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
+    #ifdef HAS_INSTANCING
+      float code = float(fsInput.featureIds.phenology);
+      if (u_enabled < 0.5 || code < 0.5 || u_peak < 0.0) return;
+      float idx = floor(code / u_base) - 1.0;
+      float jit = mod(code, u_base) - u_joff;
+      vec4 off = floor(prof(idx, 4.0) * 255.0 + 0.5) - 128.0;
+      vec4 meta = floor(prof(idx, 5.0) * 255.0 + 0.5);
+      if (meta.r < 0.5) return;  // no autumn window (e.g. jacaranda)
+      float k = u_spread;
+      float start = u_peak + jit + floor(k * off.r + 0.5);
+      float pk = u_peak + jit + floor(k * off.g + 0.5);
+      float end = u_peak + jit + floor(k * off.b + 0.5);
+      float span = max(1.0, wrapDay(end - start));
+      float t = wrapDay(u_day - start);
+      float cover = 1.0;
+      if (t <= span) {
+        float nc = max(1.0, meta.g);
+        float x = t / span * (nc - 1.0);
+        float i = min(floor(x), max(0.0, nc - 2.0));
+        vec3 c0 = prof(idx, i).rgb;
+        vec3 c1 = prof(idx, min(i + 1.0, nc - 1.0)).rgb;
+        vec3 c = mix(c0, c1, clamp(x - i, 0.0, 1.0));
+        c = c * u_intensity + u_summer * (1.0 - u_intensity);
+        vec3 w = vec3(0.2126, 0.7152, 0.0722);
+        float ratio = dot(material.diffuse, w) / max(dot(czm_srgbToLinear(u_summer), w), 1e-3);
+        material.diffuse = czm_srgbToLinear(c) * clamp(ratio, 0.4, 1.6);
+        float toPeak = min(wrapDay(pk - start), span);
+        cover = t <= toPeak ? 1.0 : max(0.0, 1.0 - (t - toPeak) / max(1.0, span - toPeak));
+      } else {
+        float leafout = u_spring >= 0.0 ? u_spring + jit + off.a : end + u_mildBare;
+        float since = wrapDay(u_day - end);
+        if (since > 0.0 && since < wrapDay(leafout - end)) cover = 0.0;
+      }
+      if (cover < 0.999) {
+        vec3 cell = floor(fsInput.attributes.positionMC * 4.0) + jit;
+        float h = fract(sin(dot(cell, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+        if (h >= cover) discard;
+      }
+    #endif
+    }`;
+
+  function dayOf(julian) {
+    const ms = Cesium.JulianDate.toDate(julian).getTime();
+    const d = new Date(ms);
+    return Math.floor((Date.UTC(2001, d.getUTCMonth(), d.getUTCDate()) - DAY0) / 86400000);
+  }
+
+  function dateLabel(day) {
+    return new Date(DAY0 + day * 86400000)
+      .toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+  }
+
+  function parseDay(s) {
+    const m = /^(\d{1,2})-(\d{1,2})$/.exec(s || "");
+    if (!m) return null;
+    return Math.floor((Date.UTC(2001, Number(m[1]) - 1, Number(m[2])) - DAY0) / 86400000);
+  }
+
+  const api = { daySource: null, shader: null, table: null };
+
+  api.attach = function (viewer, tileset, table, params, test) {
+    const mode = params.get("season") || "";
+    if (mode === "off") return null;
+    const site = table.site;
+    const num = (k, d) => (params.has(k) ? Number(params.get(k)) : d);
+    const peak = num("peak", site.peak_day == null ? -1 : site.peak_day);
+    const spring = num("spring", site.spring_day == null ? -1 : site.spring_day);
+    const summer = hexRgb(table.summer).map((v) => v / 255);
+    const shader = new Cesium.CustomShader({
+      uniforms: {
+        u_profiles: { type: Cesium.UniformType.SAMPLER_2D,
+                      value: new Cesium.TextureUniform(profileTexture(table)) },
+        u_n: { type: Cesium.UniformType.FLOAT, value: table.profiles.length },
+        u_day: { type: Cesium.UniformType.FLOAT, value: Math.max(0, peak) },
+        u_peak: { type: Cesium.UniformType.FLOAT, value: peak },
+        u_spring: { type: Cesium.UniformType.FLOAT, value: spring },
+        u_intensity: { type: Cesium.UniformType.FLOAT, value: site.intensity },
+        u_spread: { type: Cesium.UniformType.FLOAT, value: site.spread },
+        u_mildBare: { type: Cesium.UniformType.FLOAT, value: table.mild_bare_days },
+        u_base: { type: Cesium.UniformType.FLOAT, value: table.code.base },
+        u_joff: { type: Cesium.UniformType.FLOAT, value: table.code.jitter_offset },
+        u_summer: { type: Cesium.UniformType.VEC3, value: new Cesium.Cartesian3(...summer) },
+        u_enabled: { type: Cesium.UniformType.FLOAT, value: 1.0 },
+      },
+      fragmentShaderText: FRAGMENT,
+    });
+    tileset.customShader = shader;
+    api.shader = shader;
+    api.table = table;
+
+    const section = document.getElementById("season");
+    const slider = document.getElementById("seasonDay");
+    const label = document.getElementById("seasonDate");
+    const follow = document.getElementById("seasonClock");
+    section.hidden = false;
+    document.getElementById("seasonSite").textContent =
+      `Peak ${peak >= 0 ? dateLabel(peak) : "none"} (${site.regime})` +
+      (site.source ? `. Climate: ${site.source}` : "");
+
+    function setDay(day) {
+      const d = ((Math.round(day) % YEAR) + YEAR) % YEAR;
+      shader.setUniform("u_day", d);
+      slider.value = String(d);
+      label.textContent = dateLabel(d);
+      if (test) test.seasonDay = d;
+    }
+    slider.addEventListener("input", () => { follow.checked = false; setDay(Number(slider.value)); });
+    viewer.scene.preRender.addEventListener(() => {
+      if (!follow.checked) return;
+      const src = api.daySource;
+      const got = src ? src(viewer.clock.currentTime) : dayOf(viewer.clock.currentTime);
+      if (got && typeof got === "object") {
+        if (got.peak != null) shader.setUniform("u_peak", got.peak);
+        if (got.spring != null) shader.setUniform("u_spring", got.spring);
+        setDay(got.day);
+      } else {
+        setDay(got);
+      }
+    });
+    follow.checked = mode === "clock";
+    setDay(parseDay(mode) ?? Math.max(0, peak));
+    if (test) {
+      test.setSeasonDay = (d) => { follow.checked = false; setDay(d); };
+      test.season = { peak, spring, regime: site.regime, profiles: table.profiles.length };
+    }
+    return shader;
+  };
+
+  window.ThreeDGeoSeason = api;
+})();

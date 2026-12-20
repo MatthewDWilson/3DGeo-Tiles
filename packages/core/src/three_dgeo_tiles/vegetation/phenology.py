@@ -1,0 +1,336 @@
+"""Autumn phenology for the time slider (ADR 0092).
+
+A site's dates come from twelve monthly mean temperatures (climate normals, cited in the
+source or region profile) and its latitude:
+
+* **Peak colour** (the temperature-threshold rule, "Model T"): the first day after
+  midsummer on which the climatological daily mean falls to
+  ``T* = a + b * (45 - |lat|)`` (°C; a = 10.5, b = 0.2 fitted on ERA5 1991-2020 normals
+  at ten temperate sites, RMSE 6.4 days). Daily values are interpolated linearly
+  between mid-month normals. Southern sites are computed on the series shifted by half
+  a year, so their dates fall in the opposite months.
+* **Spring base** (leaf-out of the earliest genera; lower confidence): the day the
+  daily mean rises through 10 °C, plus seven days.
+* **Regime**, by the coldest month: ``continental`` (full colour), ``maritime``
+  (weaker), ``mild`` (weak, drawn out) or ``tropical`` (no autumn colour).
+
+Each deciduous genus has a profile (``phenology_profiles.json``): colours, and day
+offsets from the site's dates. :func:`tree_state` gives a tree's leaf colour and leaf
+cover on a day of the year; the viewer's shader does the same sum, so a build-time
+date and the viewer's slider agree. Evergreen trees never change.
+
+Everything here is a pure function of the normals, the latitude and the parameters, so
+a user can override any of them (dates, thresholds, a fixed day) at build time or in
+the viewer. A future "live" view would pass observed temperatures in place of normals
+(:func:`peak_day` takes any 365-day series); that is a hook, not built.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from functools import lru_cache
+from importlib import resources
+from typing import Any
+
+import numpy as np
+
+#: Days in the (non-leap) year used for climatology.
+YEAR = 365
+#: Day of year (0-based) of the middle of each month, non-leap year.
+MID_MONTH = np.array(
+    [15.0, 45.0, 74.0, 105.0, 135.0, 166.0, 196.0, 227.0, 258.0, 288.0, 319.0, 349.0]
+)
+#: Half a year: southern sites are computed on the series shifted by this.
+HALF_YEAR = 182
+#: Threshold rule, T* = A + B * (45 - |lat|) (°C), fitted on ERA5 1991-2020 normals.
+THRESHOLD_A = 10.5
+THRESHOLD_B = 0.2
+#: Spring base: the daily mean rises through this (°C), plus SPRING_LAG days.
+SPRING_C = 10.0
+SPRING_LAG = 7
+#: Search for the autumn crossing from this north-equivalent day (mid July).
+SEARCH_FROM = 200
+
+#: Regimes by the coldest month's mean (°C): (lower bound, name, colour intensity, spread).
+REGIMES: tuple[tuple[float, str, float, float], ...] = (
+    (18.0, "tropical", 0.0, 1.0),
+    (10.0, "mild", 0.3, 2.0),
+    (6.0, "maritime", 0.7, 1.0),
+    (-273.15, "continental", 1.0, 1.0),
+)
+
+
+def daily(monthly: Sequence[float]) -> np.ndarray:
+    """A 365-day series from twelve monthly means, linear between mid-month days
+    (periodic, so December joins January)."""
+    if len(monthly) != 12:
+        raise ValueError(f"need 12 monthly means, got {len(monthly)}")
+    x = np.concatenate([MID_MONTH - YEAR, MID_MONTH, MID_MONTH + YEAR])
+    y = np.tile(np.asarray(monthly, dtype=float), 3)
+    out: np.ndarray = np.interp(np.arange(YEAR, dtype=float), x, y)
+    return out
+
+
+def threshold(lat: float, a: float = THRESHOLD_A, b: float = THRESHOLD_B) -> float:
+    """The autumn threshold T* (°C) at latitude ``lat``."""
+    return a + b * (45.0 - abs(lat))
+
+
+def _north(series: np.ndarray, lat: float) -> np.ndarray:
+    """The series as a northern site sees it: southern sites shifted by half a year."""
+    return np.roll(series, -HALF_YEAR) if lat < 0 else series
+
+
+def _calendar(day_n: int, lat: float) -> int:
+    return (day_n + (HALF_YEAR if lat < 0 else 0)) % YEAR
+
+
+def peak_day(
+    series: np.ndarray, lat: float, a: float = THRESHOLD_A, b: float = THRESHOLD_B
+) -> int | None:
+    """The day of year (0-based) of peak colour: the first day from mid-July
+    (north-equivalent) on which ``series`` falls to the threshold. None where it never
+    does (no autumn: the tropics)."""
+    t_star = threshold(lat, a, b)
+    s = _north(series, lat)
+    days = (SEARCH_FROM + np.arange(YEAR)) % YEAR  # may run past the year's end
+    below = np.nonzero(s[days] <= t_star)[0]
+    return None if below.size == 0 else _calendar(int(days[below[0]]), lat)
+
+
+def spring_day(series: np.ndarray, lat: float, celsius: float = SPRING_C) -> int | None:
+    """The spring base (0-based day): the daily mean rises through ``celsius``, plus
+    SPRING_LAG days. None where it never crosses (always above or always below)."""
+    s = _north(series, lat)
+    days = (SEARCH_FROM + np.arange(YEAR)) % YEAR  # from midsummer: winter, then spring
+    v = s[days]
+    up = np.nonzero((v[:-1] < celsius) & (v[1:] >= celsius))[0]
+    if up.size == 0:
+        return None
+    return _calendar((int(days[up[0] + 1]) + SPRING_LAG) % YEAR, lat)
+
+
+def regime(monthly: Sequence[float]) -> tuple[str, float, float]:
+    """(name, colour intensity, spread factor) from the coldest month."""
+    cold = min(monthly)
+    for lower, name, intensity, spread in REGIMES:
+        if cold >= lower:
+            return name, intensity, spread
+    raise AssertionError("unreachable")
+
+
+@dataclass(frozen=True)
+class Site:
+    """A site's phenology: what the viewer and the build need, all in days of year."""
+
+    lat: float
+    peak: int | None
+    spring: int | None
+    regime: str
+    intensity: float
+    spread: float
+    threshold_c: float
+    source: str
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "lat": round(self.lat, 4),
+            "peak_day": self.peak,
+            "spring_day": self.spring,
+            "regime": self.regime,
+            "intensity": self.intensity,
+            "spread": self.spread,
+            "threshold_c": round(self.threshold_c, 2),
+            "source": self.source,
+        }
+
+
+def site(cfg: Mapping[str, Any], lat: float) -> Site:
+    """A site from a ``phenology`` block: ``monthly_c`` (twelve means, °C) and
+    ``source`` (the citation), with optional overrides: ``threshold`` (``a``, ``b``),
+    ``spring_c``, and ``peak_day`` / ``spring_day`` (0-based) to fix the dates."""
+    monthly = [float(v) for v in cfg["monthly_c"]]
+    series = daily(monthly)
+    th = cfg.get("threshold") or {}
+    a = float(th.get("a", THRESHOLD_A))
+    b = float(th.get("b", THRESHOLD_B))
+    name, intensity, spread = regime(monthly)
+    peak = cfg.get("peak_day")
+    if peak is not None:
+        peak = int(peak)
+    elif name != "tropical":
+        peak = peak_day(series, lat, a, b)
+    spring = cfg.get("spring_day")
+    if spring is None:
+        spring = spring_day(series, lat, float(cfg.get("spring_c", SPRING_C)))
+    return Site(
+        lat=lat,
+        peak=peak,
+        spring=None if spring is None else int(spring),
+        regime=name,
+        intensity=intensity,
+        spread=spread,
+        threshold_c=threshold(lat, a, b),
+        source=str(cfg.get("source", "")),
+    )
+
+
+@lru_cache(maxsize=1)
+def profiles() -> dict[str, Any]:
+    """The genus phenology profiles (``phenology_profiles.json``)."""
+    text = resources.files(__package__).joinpath("phenology_profiles.json").read_text("utf-8")
+    return dict(json.loads(text))
+
+
+#: Summer leaf colour the intensity blends towards (a mild site's colour is weak).
+SUMMER = np.array([0x4A, 0x6B, 0x35], dtype=float) / 255.0
+#: Bare days after leaf fall where the site has no spring crossing (always above 10 °C).
+MILD_BARE_DAYS = 60
+
+#: The profile for a deciduous tree with no known genus (a share-drawn archetype).
+GENERIC = "generic"
+GENERIC_PROFILE: dict[str, Any] = {
+    "habit": "deciduous",
+    "colours": ["#B8B44A", "#D8B840", "#A8803A"],
+    "leafout": 0,
+    "colour_start": -7,
+    "peak": 3,
+    "fall_end": 18,
+}
+
+
+def profile_of(taxon: str | None) -> str:
+    """The profile id for a taxon name (``Genus`` or ``Genus species``): the species
+    group where named, else the genus, else GENERIC."""
+    doc = profiles()
+    if taxon:
+        if taxon in doc["species"]:
+            return str(doc["species"][taxon])
+        genus = taxon.split()[0]
+        if genus in doc["genera"]:
+            return str(doc["genera"][genus])
+    return GENERIC
+
+
+def profile(pid: str) -> Mapping[str, Any]:
+    return GENERIC_PROFILE if pid == GENERIC else profiles()["profiles"][pid]
+
+
+def _hex(c: str) -> np.ndarray:
+    c = c.lstrip("#")
+    return np.array([int(c[i : i + 2], 16) for i in (0, 2, 4)], dtype=float) / 255.0
+
+
+def tree_state(
+    day: int, s: Site, pid: str | None, jitter: int = 0
+) -> tuple[np.ndarray | None, float]:
+    """A tree's leaves on ``day`` (0-based), with ``pid`` its profile (None: evergreen):
+    (colour as RGB 0-1, or None for summer green; leaf cover 0-1). ``jitter`` (days)
+    shifts this tree's dates.
+
+    Autumn runs from the profile's colour start to the end of leaf fall around the
+    site's peak (offsets stretched by the regime's spread); colours blend through the
+    profile's list by the regime's intensity, and cover falls from the peak to zero at
+    the end of leaf fall. Leaves are back from the spring base plus the profile's
+    leaf-out offset. Without a site peak (tropics) the tree stays green."""
+    if pid is None or s.peak is None:
+        return None, 1.0  # evergreen, or no autumn (the tropics): never changes
+    p = profile(pid)
+    if p.get("colour_start") is None or p.get("fall_end") is None:
+        return None, 1.0  # no autumn window (e.g. jacaranda: spring thinning only)
+    k = s.spread
+    start = s.peak + jitter + round(k * p["colour_start"])
+    peak = s.peak + jitter + round(k * (p.get("peak") or 0))
+    end = s.peak + jitter + round(k * p["fall_end"])
+    span = max(1, (end - start) % YEAR)
+    t = (day - start) % YEAR
+    if t <= span:  # autumn: colour, then leaf fall from the peak
+        cols = [_hex(c) for c in p["colours"]] or [_hex(GENERIC_PROFILE["colours"][0])]
+        x = t / span * (len(cols) - 1)
+        i = min(int(x), max(0, len(cols) - 2))
+        c = cols[i] if len(cols) == 1 else cols[i] * (1 - (x - i)) + cols[i + 1] * (x - i)
+        to_peak = min((peak - start) % YEAR, span)
+        cover = 1.0 if t <= to_peak else max(0.0, 1.0 - (t - to_peak) / max(1, span - to_peak))
+        return c * s.intensity + SUMMER * (1 - s.intensity), cover
+    if s.spring is not None:
+        leafout = s.spring + jitter + int(p.get("leafout") or 0)
+    else:
+        leafout = end + MILD_BARE_DAYS
+    if 0 < (day - end) % YEAR < (leafout - end) % YEAR:
+        return None, 0.0  # winter: bare until leaf-out
+    return None, 1.0
+
+
+# -- the viewer's encoding (ADR 0092) ---------------------------------------------------
+
+#: A tree's phenology code: (profile index + 1) * CODE_BASE + jitter + JITTER_OFFSET; 0 is
+#: a tree that never changes (evergreen). Integers below 2^24, exact as float feature IDs.
+CODE_BASE = 64
+JITTER_OFFSET = 32
+#: A tree's own shift of its dates (days), drawn uniformly in ±JITTER_DAYS.
+JITTER_DAYS = 6
+
+
+def profile_ids() -> list[str]:
+    """Profiles in code order: GENERIC first, then the table's ids sorted."""
+    return [GENERIC, *sorted(profiles()["profiles"])]
+
+
+def code(pid: str | None, jitter: int = 0) -> int:
+    """The phenology code for a profile (None: evergreen, 0) and a jitter in days."""
+    if pid is None:
+        return 0
+    if not -JITTER_OFFSET <= jitter < CODE_BASE - JITTER_OFFSET:
+        raise ValueError(f"jitter {jitter} out of range")
+    return (profile_ids().index(pid) + 1) * CODE_BASE + jitter + JITTER_OFFSET
+
+
+def decode(c: int) -> tuple[str | None, int]:
+    """(profile id or None, jitter) from a code."""
+    if c == 0:
+        return None, 0
+    return profile_ids()[c // CODE_BASE - 1], c % CODE_BASE - JITTER_OFFSET
+
+
+def latitude_site(lat: float) -> dict[str, Any]:
+    """A ``phenology`` block from latitude alone, where a site has no normals: the M12
+    scan's eastern North America fit (peak 288.3 - 2.1 (lat - 45) north-equivalent,
+    spring 125 + 3 (lat - 45)). Continental climates only; flagged as low confidence."""
+    a = abs(lat)
+    peak_n = round(288.3 - 2.1 * (a - 45.0)) - 1  # 0-based
+    spring_n = max(74, round(125 + 3 * (a - 45.0))) - 1
+    shift = HALF_YEAR if lat < 0 else 0
+    return {
+        "monthly_c": [0.0, 0.0, 5.0, 10.0, 15.0, 20.0, 22.0, 21.0, 16.0, 10.0, 4.0, 0.0],
+        "peak_day": (peak_n + shift) % YEAR,
+        "spring_day": (spring_n + shift) % YEAR,
+        "source": "latitude only (no normals for this site): low confidence",
+    }
+
+
+def viewer_table(s: Site) -> dict[str, Any]:
+    """What the viewer's shader needs (``extras.phenology`` of the vegetation layer
+    tileset): the site's dates, the code layout, and every profile in code order."""
+    rows = []
+    for pid in profile_ids():
+        p = profile(pid)
+        rows.append(
+            {
+                "id": pid,
+                "colours": [c.upper() for c in p.get("colours") or []],
+                "leafout": p.get("leafout"),
+                "colour_start": p.get("colour_start"),
+                "peak": p.get("peak"),
+                "fall_end": p.get("fall_end"),
+            }
+        )
+    return {
+        "version": str(profiles()["version"]),
+        "site": s.as_dict(),
+        "summer": "#4A6B35",
+        "mild_bare_days": MILD_BARE_DAYS,
+        "code": {"base": CODE_BASE, "jitter_offset": JITTER_OFFSET},
+        "profiles": rows,
+    }

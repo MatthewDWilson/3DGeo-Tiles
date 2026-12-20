@@ -711,6 +711,10 @@ def choose_model(
 # -- instanced tiles -------------------------------------------------------------------
 
 
+#: Label of the phenology feature-ID set (ADR 0092): ``fsInput.featureIds.phenology``.
+PHENOLOGY_LABEL = "phenology"
+
+
 @dataclass(frozen=True)
 class Placement:
     model: str
@@ -722,6 +726,8 @@ class Placement:
     tint: str | None = None
     #: Leaf-off (ADR 0081): the bark parts only.
     leaf_off: bool = False
+    #: Phenology code for the seasons time slider (ADR 0092; 0: never changes).
+    phenology: int = 0
 
 
 def _parts(lm: LibraryModel, leaf_off: bool) -> list[tuple[str, Any]]:
@@ -777,10 +783,16 @@ def instanced_glb(
     library_uri: str,
     embed: bool = False,
     texture_set: TextureSet | None = None,
+    seasonal: bool = False,
 ) -> tuple[Box, int]:
     """One node per model used, instanced; models and textures by ``uri`` under
     ``library_uri`` (or embedded with ``embed``). Returns the content box (ENU) and the
-    file size."""
+    file size.
+
+    ``seasonal`` (ADR 0092): each model's leaves and bark are separate nodes sharing the
+    instance transforms, and a second feature-ID set (``_FEATURE_ID_1``, label
+    ``phenology``) carries each tree's phenology code on the leaves (0 on the bark), for
+    the viewer's shader."""
     groups: dict[tuple[str, str, bool], list[Placement]] = {}
     for p in placements:
         groups.setdefault((p.model, p.tint or "", p.leaf_off), []).append(p)
@@ -874,6 +886,7 @@ def instanced_glb(
             part_acc[(n, part)] = acc
     for n, tint, leaf_off in keys:
         lm = library[n]
+        parts = _parts(lm, leaf_off)
         prims = [
             {
                 "attributes": {
@@ -883,10 +896,9 @@ def instanced_glb(
                 "material": material(part, tint),
                 "mode": 4,
             }
-            for part, _ in _parts(lm, leaf_off)
+            for part, _ in parts
         ]
         label = f"{n}{'_' + tint.lstrip('#') if tint else ''}{'_leafoff' if leaf_off else ''}"
-        meshes.append({"name": label, "primitives": prims})
         ps = groups[(n, tint, leaf_off)]
         t = np.array([p.translation for p in ps], dtype=np.float32)
         r = np.array([_quat_y(p.yaw) for p in ps], dtype=np.float32)
@@ -898,20 +910,55 @@ def instanced_glb(
             "SCALE": accessor(local(s.tobytes()), F32, len(ps), "VEC3"),
             "_FEATURE_ID_0": accessor(local(f.tobytes()), F32, len(ps), "SCALAR"),
         }
-        nodes.append(
-            {
-                "name": label,
-                "mesh": len(meshes) - 1,
-                "extensions": {
-                    "EXT_mesh_gpu_instancing": {"attributes": inst},
-                    "EXT_instance_features": {
-                        "featureIds": [
-                            {"featureCount": len(rows), "attribute": 0, "propertyTable": 0}
-                        ]
+        tree_ids = {"featureCount": len(rows), "attribute": 0, "propertyTable": 0}
+        if not seasonal:
+            meshes.append({"name": label, "primitives": prims})
+            nodes.append(
+                {
+                    "name": label,
+                    "mesh": len(meshes) - 1,
+                    "extensions": {
+                        "EXT_mesh_gpu_instancing": {"attributes": inst},
+                        "EXT_instance_features": {"featureIds": [tree_ids]},
                     },
-                },
-            }
-        )
+                }
+            )
+        else:
+            # Leaves and bark apart, sharing the transforms: the shader changes leaves only.
+            codes = np.array([p.phenology for p in ps], dtype=np.float32)
+            for kind, keep in (("leaves", True), ("bark", False)):
+                sel = [q for (part, _), q in zip(parts, prims, strict=True)
+                       if part.startswith("leaves") is keep]  # fmt: skip
+                if not sel:
+                    continue
+                pc = codes if keep else np.zeros(len(ps), dtype=np.float32)
+                meshes.append({"name": f"{label}_{kind}", "primitives": sel})
+                nodes.append(
+                    {
+                        "name": f"{label}_{kind}",
+                        "mesh": len(meshes) - 1,
+                        "extensions": {
+                            "EXT_mesh_gpu_instancing": {
+                                "attributes": {
+                                    **inst,
+                                    "_FEATURE_ID_1": accessor(
+                                        local(pc.tobytes()), F32, len(ps), "SCALAR"
+                                    ),
+                                }
+                            },
+                            "EXT_instance_features": {
+                                "featureIds": [
+                                    tree_ids,
+                                    {
+                                        "featureCount": max(1, len(set(pc.tolist()))),
+                                        "attribute": 1,
+                                        "label": PHENOLOGY_LABEL,
+                                    },
+                                ]
+                            },
+                        },
+                    }
+                )
         # Content box: each instance's scaled model box (yaw-rotated corners)
         lo, hi = lm.model.bounds
         box = np.array(

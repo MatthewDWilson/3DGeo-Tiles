@@ -29,6 +29,8 @@ import numpy as np
 LEAF_ON = "leaf_on"
 TRANSITION = "transition"
 LEAF_OFF = "leaf_off"
+#: One seasonal tileset: the viewer draws the season (ADR 0092).
+TIME_SLIDER = "time_slider"
 
 #: Months (1-12) of temperate deciduous trees by hemisphere.
 CALENDAR = {

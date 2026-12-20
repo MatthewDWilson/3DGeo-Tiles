@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.31.0] — 2026-12-21
+
+- Autumn phenology and the seasons time slider (ADR 0092, a spike; opt-in): a new style mode, tree.season.mode time_slider, writes one seasonal tileset whose instanced detail trees the viewer colours and thins by date. Site dates from ERA5 1991-2020 monthly normals (vegetation.phenology; a temperature-threshold rule that depends on latitude, with a latitude-only fallback), 32 genus profiles as data (phenology_profiles.json 1.0.0), and a per-tree jitter. Leaves and bark are separate instanced nodes; a second feature-ID set (_FEATURE_ID_1, label phenology) carries each tree's code, and the vegetation layer's extras.phenology carries the site and profiles. Viewer: a Season panel (slider, follow clock), season=MM-DD|clock|off, peak= and spring= overrides, and a hook for a future weather-driven view. Christchurch: peak 1 May, bare by late June, 44,247 trees coded; validator 0/0; GPU cost about 6% (median 78.3 against 83.1 fps). Other products are unchanged. Vegetation algorithm 18.
+
 ## [0.30.0] — 2026-12-21
 
 - Deciduous in every season (follow-up to ADR 0091 §1): a tree's deciduousness is drawn in every season, so its detail model is the same leaf-on and leaf-off and only its leaves change (Christchurch: 0 of 68,001 trees change model, against 10,340 before). Where a taxon is drawn from the style's species weights, its leaf habit (`tree_taxa.json` D/E) decides: oaks, maples, planes and birches are bare in a leaf-off build; pittosporum and eucalyptus never are. Leaf-off builds without species weights are unchanged. Vegetation algorithm 17. Catalogue: Christchurch detail views from a build with species weights; seasons pairs from the new builds.
