@@ -121,7 +121,8 @@ def main() -> None:
         sys.stderr.write(f"harness error: {result['error']}\n")
         sys.exit(3)
 
-    lib = {u: n for u, n in requests.items() if "/assets/spike/" in u}
+    lib_paths = ("/assets/spike/", "/assets/trees/", "/libraries/")  # spike, ADR 0086
+    lib = {u: n for u, n in requests.items() if any(k in u for k in lib_paths)}
     result["product"] = a.product.name
     result["uncapped"] = a.uncapped
     result["library_requests"] = dict(sorted(lib.items()))

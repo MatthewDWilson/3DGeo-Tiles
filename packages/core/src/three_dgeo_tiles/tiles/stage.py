@@ -235,6 +235,14 @@ class TilesStage:
         attr = attribution(ctx, credited_roles())
         write_json(ws.path / "attribution.json", attr)
         (ws.path / "ATTRIBUTION.md").write_text(attribution_md(attr), encoding="utf-8")
+        libraries = sorted(
+            (
+                {k: lib[k] for k in ("id", "version", "sha256")}
+                for layer in layers
+                for lib in upstream[layer].outputs.get("libraries", ())
+            ),
+            key=lambda d: (d["id"], d["version"]),
+        )
         files = {
             str(p.relative_to(ws.path)): _sha256(p)
             for p in sorted(ws.path.rglob("*"))
@@ -265,6 +273,9 @@ class TilesStage:
                 if name != "citymodel" or city.get("enabled")
             },
             **({"citymodel": _citymodel_manifest(city)} if city.get("enabled") else {}),
+            # Shared model libraries the tiles reference, published beside the product
+            # (``<output>/libraries/<id>/<version>/``, ADR 0086); only when used.
+            **({"libraries": libraries} if libraries else {}),
             "files": files,
         }
         write_json(ws.path / "manifest.json", manifest)

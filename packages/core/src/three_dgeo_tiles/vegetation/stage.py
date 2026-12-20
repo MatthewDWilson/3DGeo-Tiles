@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import base64
 import json
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -555,6 +555,32 @@ def _attach_detail(
     walk(doc["root"])
 
 
+#: The detail models that stand in for each archetype (ADR 0086). Archetypes not listed
+#: keep their merged mesh in the detail tiles.
+DETAIL_MODELS: dict[str, list[str]] = {
+    "round_broadleaf": ["oak_medium", "ash_medium", "jacaranda", "cabbage_tree"],
+    "columnar": ["aspen_medium"],
+    "conifer": ["pine_medium"],
+}
+
+
+def kept_archetype(
+    trees: Mapping[Any, Sequence[Mapping[str, Any]]], sets: Mapping[str, Sequence[str]]
+) -> set[str]:
+    """Feature IDs of the trees whose archetype has no detail model."""
+    return {
+        str(t["row"]["feature_id"]) for ts in trees.values() for t in ts
+        if t["kind"] not in sets
+    }  # fmt: skip
+
+
+def _library_store(ctx: BuildContext) -> Path:
+    """Where shared model libraries are kept: ``$THREEDGEO_DATA_DIR/libraries/trees``."""
+    from three_dgeo_tiles.vegetation.instancing import LIBRARY_ID
+
+    return ctx.cache_root.parent / "libraries" / LIBRARY_ID
+
+
 def _tree_colours(companion: list[dict[str, Any]]) -> tuple[Any, Any, Any] | None:
     """Positions, crown colours (RGB) and crown areas of the trees in ``companion``."""
     xy, rgb, w = [], [], []
@@ -608,7 +634,8 @@ class VegetationStage:
     # 10: licence_refs as source IDs (#62); building holes kept in patches
     # 11: the class-1 fallback drops suspended points (ADR 0068)
     # 12: vegetation contexts (ADR 0073)
-    algorithm_version = "14"  # 14: seasonal palette, tree.season (ADR 0081)
+    # 14: seasonal palette, tree.season (ADR 0081)
+    algorithm_version = "15"  # 15: instanced detail trees, phase 1 (ADR 0086)
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = (
         "prepare",
@@ -750,9 +777,11 @@ class VegetationStage:
         draw_off = season is not None and season["drawn"] == season_mod.LEAF_OFF
         leaf_off_trees = 0
 
-        # ADR 0082 spike: instanced detail trees below the listed L3 cells (off by default)
+        # ADR 0082/0086: instanced detail trees below L3 (off by default); every L3 cell,
+        # or only the listed ones
         inst_cfg = cfg.get("instancing") or {}
-        inst_cells = set(inst_cfg.get("cells") or ()) if inst_cfg.get("enabled") else set()
+        inst_on = bool(inst_cfg.get("enabled"))
+        inst_cells = set(inst_cfg.get("cells") or ())
         inst_trees: dict[Cell, list[dict[str, Any]]] = {}
 
         by_l3: dict[Cell, list[FeatureMesh]] = {}
@@ -828,10 +857,11 @@ class VegetationStage:
                         row, mesh.xyz, mesh.tris, crown, vertex_rgba=colours, uv=uv_of(mesh)
                     )
                 )
-                if inst_cells and grid.tile_id(cell) in inst_cells:
+                if inst_on and (not inst_cells or grid.tile_id(cell) in inst_cells):
                     inst_trees.setdefault(cell, []).append(
                         {"row": row, "kind": kind, "x": t["x"], "y": t["y"], "base": t["base"],
-                         "height": t["top"] - t["base"], "crown_radius": t["crown_radius"]}
+                         "height": t["top"] - t["base"], "crown_radius": t["crown_radius"],
+                         "crown": crown_hex, "leaf_off": leaf_off}
                     )  # fmt: skip
                 archetype_counts[kind] = archetype_counts.get(kind, 0) + 1
                 tree_heights.append(t["height"])
@@ -957,9 +987,16 @@ class VegetationStage:
         detail_tiles: dict[Cell, list[dict[str, Any]]] = {}
         inst_qa: dict[str, Any] = {}
         if inst_trees:
+            chosen: dict[str, str] = {}
             detail_tiles, inst_qa = self._instanced_detail(
-                ws, inst_cfg, inst_trees, by_l3, grid, anchor, transformer, material, encoding
-            )
+                ctx, ws, inst_cfg, inst_trees, by_l3, grid, anchor, transformer, material,
+                encoding, chosen,
+            )  # fmt: skip
+            for c in companion:  # the detail model drawn, queryable (ADR 0086)
+                if c["feature_id"] in chosen:
+                    ch = json.loads(c["style_choices"])
+                    ch["detail_model"] = chosen[c["feature_id"]]
+                    c["style_choices"] = json.dumps(ch, sort_keys=True)
             extra: dict[str, list[str]] = {}
             for kids in detail_tiles.values():
                 for k in kids:
@@ -1052,6 +1089,12 @@ class VegetationStage:
             "companion": "_companion.parquet",
             "qa": "vegetation_qa.json",
             **summary,
+            # A shared library is published beside the product (ADR 0086)
+            **(
+                {"libraries": [{**inst_qa["library"], "store": str(_library_store(ctx))}]}
+                if inst_qa and inst_qa["library"]["mode"] == "shared"
+                else {}
+            ),
         }
 
     @staticmethod
@@ -1186,6 +1229,7 @@ class VegetationStage:
 
     @staticmethod
     def _instanced_detail(
+        ctx: BuildContext,
         ws: Workspace,
         cfg: Mapping[str, Any],
         trees: Mapping[Cell, list[dict[str, Any]]],
@@ -1195,104 +1239,159 @@ class VegetationStage:
         transformer: Any,
         material: MaterialSpec,
         encoding: GltfEncoding,
+        chosen: dict[str, str] | None = None,
     ) -> tuple[dict[Cell, list[dict[str, Any]]], dict[str, Any]]:
-        """ADR 0082 spike: each listed L3 cell split in four detail tiles, each with the
-        cell's canopy patches in that quarter and its trees instanced from the library."""
+        """Instanced detail tiles below each L3 cell (ADR 0082, 0086): its quarters, each
+        with the cell's canopy patches there and its trees instanced from the library. A
+        quarter over ``max_triangles`` is replaced by its own quarters, down to
+        ``max_depth`` levels below L3."""
         from three_dgeo_tiles.crs import enu_to_gltf, nztm_to_enu
         from three_dgeo_tiles.vegetation import instancing as inst
 
         mdir = Path(str(cfg["models_dir"])).expanduser()
-        models = {
-            "oak_medium": inst.load_exported(mdir, "oak_medium", "broadleaf"),
-            "ash_medium": inst.load_exported(mdir, "ash_medium", "broadleaf"),
-            "aspen_medium": inst.load_exported(mdir, "aspen_medium", "broadleaf"),
-            "pine_medium": inst.load_exported(mdir, "pine_medium", "needle"),
-            "jacaranda": inst.load_exported(mdir, "jacaranda", "broadleaf"),
-            "cabbage_tree": inst.cabbage_tree(),
-        }
-        sets = {
-            "round_broadleaf": ["oak_medium", "ash_medium", "jacaranda", "cabbage_tree"],
-            "columnar": ["aspen_medium"],
-            "conifer": ["pine_medium"],
-        }
+        models = [
+            inst.load_exported(mdir, "oak_medium", "broadleaf"),
+            inst.load_exported(mdir, "ash_medium", "broadleaf"),
+            inst.load_exported(mdir, "aspen_medium", "broadleaf"),
+            inst.load_exported(mdir, "pine_medium", "needle"),
+            inst.load_exported(mdir, "jacaranda", "broadleaf"),
+            inst.cabbage_tree(),
+        ]
+        sets = DETAIL_MODELS
+        lib_cfg = cfg.get("library") or {}
+        version = str(lib_cfg.get("version") or inst.LIBRARY_VERSION)
+        shared = lib_cfg.get("mode", "bundle") == "shared"
+        if shared:  # one copy per data dir, published beside the products (ADR 0086)
+            store = _library_store(ctx) / version
+            lib, digest = inst.store_library(models, store, version)
+            # from the layer dir (<product>/layers/vegetation) up to <output>
+            lib_dir_uri = f"../../../../libraries/{inst.LIBRARY_ID}/{version}/"
+        else:
+            lib_dir = ws.path / "assets" / inst.LIBRARY_ID / version
+            lib = inst.write_library(models, lib_dir, version)
+            digest = inst.library_digest(lib_dir)
+            lib_dir_uri = f"assets/{inst.LIBRARY_ID}/{version}/"
         only = cfg.get("only")
-        lib = inst.write_library(list(models.values()), ws.path / "assets" / "spike")
-        lib_bytes = sum(f.stat().st_size for f in (ws.path / "assets" / "spike").iterdir())
         embed = bool(cfg.get("embed", False))
+        budget = int(cfg.get("max_triangles", 2_000_000))
+        max_depth = int(cfg.get("max_depth", 2))
         out: dict[Cell, list[dict[str, Any]]] = {}
-        qa: dict[str, Any] = {"library_bytes": lib_bytes, "embed": embed, "tiles": {}}
+        qa: dict[str, Any] = {
+            "library": {"id": inst.LIBRARY_ID, "version": version, "sha256": digest,
+                        "mode": "shared" if shared else "bundle"},
+            "embed": embed, "max_triangles": budget, "tiles": {}, "over_budget": [],
+        }  # fmt: skip
+
+        def placements_of(inside: list[dict[str, Any]]) -> list[inst.Placement]:
+            base = nztm_to_enu(
+                np.array([[t["x"], t["y"], t["base"]] for t in inside]), anchor, transformer
+            )
+            pos = enu_to_gltf(base)
+            out_p = []
+            for k, t in enumerate(inside):
+                rng = np.random.default_rng(
+                    int.from_bytes(str(t["row"]["feature_id"]).encode()[-8:], "little")
+                )
+                names = sets[t["kind"]]
+                name = str(only) if only else inst.choose_model(
+                    names, lib, t["height"], t["crown_radius"], rng
+                )  # fmt: skip
+                if chosen is not None:
+                    chosen[str(t["row"]["feature_id"])] = name
+                out_p.append(
+                    inst.Placement(
+                        name,
+                        (float(pos[k, 0]), float(pos[k, 1]), float(pos[k, 2])),
+                        float(rng.uniform(0, 2 * np.pi)),
+                        inst.placement_scale(lib[name].model, t["height"], t["crown_radius"]),
+                        k,
+                        tint=t.get("crown"),
+                        leaf_off=bool(t.get("leaf_off")),
+                    )
+                )
+            return out_p
+
+        # Archetypes without a detail model (mangrove, palm, the arid forms) keep their
+        # merged mesh in the detail tiles.
+        kept = kept_archetype(trees, sets)
+        qa["kept_archetype"] = len(kept)
+
+        def detail(
+            cell: Cell, q: Cell, bounds: tuple[float, float, float, float], depth: int
+        ) -> list[dict[str, Any]]:
+            x0, y0, x1, y1 = bounds
+            inside = [
+                t for t in trees[cell]
+                if t["kind"] in sets and x0 <= t["x"] < x1 and y0 <= t["y"] < y1
+            ]  # fmt: skip
+            inside.sort(key=lambda t: str(t["row"]["feature_id"]))
+            placements = placements_of(inside) if inside else []
+            tris = inst.tile_triangles(placements, lib)
+            if tris > budget and depth < max_depth:
+                hx, hy = (x1 - x0) / 2, (y1 - y0) / 2
+                kids = []
+                for c in q.children():
+                    cx = x0 + (c.ix - 2 * q.ix) * hx
+                    cy = y0 + (c.iy - 2 * q.iy) * hy
+                    kids += detail(cell, c, (cx, cy, cx + hx, cy + hy), depth + 1)
+                return kids
+            if tris > budget:
+                qa["over_budget"].append({"tile": grid.tile_id(q), "triangles": tris})
+            # canopy patches, and trees whose archetype has no model, stay merged
+            patches = [
+                fm for fm in by_l3.get(cell, ())
+                if (fm.row["feature_type"] == "canopy" or str(fm.row["feature_id"]) in kept)
+                and x0 <= float(fm.xyz[:, 0].mean()) < x1
+                and y0 <= float(fm.xyz[:, 1].mean()) < y1
+            ]  # fmt: skip
+            uris, boxes, sizes = [], [], {}
+            if patches:
+                uri = f"tiles/{q.path}.patches.glb"
+                box, size = surface_glb(
+                    ws.path / uri, patches, anchor, transformer, material,
+                    "vegetation", PROPERTY_KEYS, encoding=encoding,
+                )  # fmt: skip
+                uris.append(uri)
+                boxes.append(box)
+                sizes[uri] = size
+            if inside:
+                rows = [
+                    {key: t["row"][key] for key in PROPERTY_KEYS if t["row"].get(key) is not None}
+                    for t in inside
+                ]
+                uri = f"tiles/{q.path}.trees.glb"
+                depth_up = "../" * (len(Path(uri).parts) - 1)
+                box, size = inst.instanced_glb(
+                    ws.path / uri, placements, rows, lib,
+                    library_uri=f"{depth_up}{lib_dir_uri}", embed=embed,
+                )  # fmt: skip
+                uris.append(uri)
+                boxes.append(box)
+                sizes[uri] = size
+                qa["tiles"][uri] = {"trees": len(inside), "bytes": size, "triangles": tris}
+            if not uris:
+                return []
+            fids = {str(t["row"]["feature_id"]) for t in inside}
+            fids |= {str(fm.row["feature_id"]) for fm in patches}
+            return [{"uris": uris, "box": Box.union(boxes), "sizes": sizes,
+                     "tile_id": grid.tile_id(q), "features": sorted(fids)}]  # fmt: skip
+
         for cell in sorted(trees):
-            kids = []
             px0, py0, px1, _py1 = grid.bounds(cell)
             half = (px1 - px0) / 2  # the grid stops at L3: quarters from the parent
+            kids = []
             for q in cell.children():
                 x0 = px0 + (q.ix - 2 * cell.ix) * half
                 y0 = py0 + (q.iy - 2 * cell.iy) * half
-                x1, y1 = x0 + half, y0 + half
-                inside = [t for t in trees[cell] if x0 <= t["x"] < x1 and y0 <= t["y"] < y1]
-                patches = [
-                    fm for fm in by_l3.get(cell, ())
-                    if fm.row["feature_type"] == "canopy"
-                    and x0 <= float(fm.xyz[:, 0].mean()) < x1
-                    and y0 <= float(fm.xyz[:, 1].mean()) < y1
-                ]  # fmt: skip
-                uris, boxes, sizes = [], [], {}
-                if patches:
-                    uri = f"tiles/{q.path}.patches.glb"
-                    box, size = surface_glb(
-                        ws.path / uri, patches, anchor, transformer, material,
-                        "vegetation", PROPERTY_KEYS, encoding=encoding,
-                    )  # fmt: skip
-                    uris.append(uri)
-                    boxes.append(box)
-                    sizes[uri] = size
-                if inside:
-                    inside.sort(key=lambda t: str(t["row"]["feature_id"]))
-                    base = nztm_to_enu(
-                        np.array([[t["x"], t["y"], t["base"]] for t in inside]),
-                        anchor, transformer,
-                    )  # fmt: skip
-                    pos = enu_to_gltf(base)
-                    placements = []
-                    for k, t in enumerate(inside):
-                        rng = np.random.default_rng(
-                            int.from_bytes(str(t["row"]["feature_id"]).encode()[-8:], "little")
-                        )
-                        names = sets.get(t["kind"], ["oak_medium"])
-                        name = str(only) if only else names[int(rng.integers(0, len(names)))]
-                        placements.append(
-                            inst.Placement(
-                                name,
-                                (float(pos[k, 0]), float(pos[k, 1]), float(pos[k, 2])),
-                                float(rng.uniform(0, 2 * np.pi)),
-                                inst.placement_scale(models[name], t["height"], t["crown_radius"]),
-                                k,
-                            )
-                        )
-                    rows = [
-                        {
-                            key: t["row"][key]
-                            for key in PROPERTY_KEYS
-                            if t["row"].get(key) is not None
-                        }
-                        for t in inside
-                    ]
-                    uri = f"tiles/{q.path}.trees.glb"
-                    depth = "../" * (len(Path(uri).parts) - 1)
-                    box, size = inst.instanced_glb(
-                        ws.path / uri, placements, rows, lib,
-                        library_uri=f"{depth}assets/spike/", embed=embed,
-                    )  # fmt: skip
-                    uris.append(uri)
-                    boxes.append(box)
-                    sizes[uri] = size
-                    qa["tiles"][uri] = {"trees": len(inside), "bytes": size}
-                if uris:
-                    fids = {str(t["row"]["feature_id"]) for t in inside}
-                    fids |= {str(fm.row["feature_id"]) for fm in patches}
-                    kids.append({"uris": uris, "box": Box.union(boxes), "sizes": sizes,
-                                 "tile_id": grid.tile_id(q), "features": sorted(fids)})  # fmt: skip
+                kids += detail(cell, q, (x0, y0, x0 + half, y0 + half), 0)
             out[cell] = kids
+        tiles = qa["tiles"].values()
+        qa["summary"] = {
+            "detail_tiles": len(qa["tiles"]),
+            "trees": sum(t["trees"] for t in tiles),
+            "max_triangles_per_tile": max((t["triangles"] for t in tiles), default=0),
+            "max_bytes_per_tile": max((t["bytes"] for t in tiles), default=0),
+        }
         return out, qa
 
     @staticmethod

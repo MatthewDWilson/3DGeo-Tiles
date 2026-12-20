@@ -211,12 +211,17 @@ vegetation:         # plan §6.8; archetypes, colours and seeds come from the st
     levels:
       1: {res_m: 8.0, geometric_error: 100}
       2: {res_m: 4.0, geometric_error: 40}
-  # ADR 0082 spike (off): instanced detail trees below the listed L3 cells, models
-  # from models_dir (scripts/spike_instancing). Not part of any default product.
+  # Instanced detail trees (ADR 0082, 0086; off): below every L3 cell, or the listed ones,
+  # models from models_dir (scripts/spike_instancing). Not part of any default product.
   instancing:
     enabled: false
-    cells: []             # L3 tile IDs, e.g. nztm-q/3/6130/20234
-    l3_error: 2.0         # the listed L3 tiles refine to the detail tiles near the camera
+    cells: []             # L3 tile IDs, e.g. nztm-q/3/6130/20234; empty: every cell
+    l3_error: 2.0         # L3 tiles refine to the detail tiles near the camera
+    max_triangles: 2000000  # per detail tile; a fuller quarter is split again
+    max_depth: 2          # splits below the L3 quarters
+    library:
+      mode: bundle        # bundle: in the product; shared: <output>/libraries (ADR 0086)
+      version: null       # null: the code's LIBRARY_VERSION
     embed: false          # true: models in every tile (comparison)
     only: null            # one model for every tree (comparison screenshots)
     models_dir: null
