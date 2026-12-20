@@ -78,7 +78,7 @@ Christchurch, whole AOI, Canterbury style, shared library 1.1.0 with the photo t
 | Build | Time | Peak memory | Detail tiles | Trees | Max triangles per tile |
 |---|---|---|---|---|---|
 | Leaf-on | 8:23 | 2.3 GB | 1,342 | 68,001 | 1,989,271 |
-| Leaf-off (`tree.season.mode: leaf_off`; 34,543 trees bare) | 12:20 | 3.3 GB | 1,309 | 68,001 | 1,777,616 |
+| Leaf-off (`tree.season.mode: leaf_off`; 34,543 trees bare; evergreen models excluded) | 8:23 | 3.3 GB | 1,309 | 68,001 | 1,823,807 |
 
 - **Model use (leaf-on):**
 

@@ -93,7 +93,7 @@
   - **Fix:** with instancing on, the vegetation fingerprint now includes the tree library's inputs. Before, a new library silently reused A1's detail tiles. Default fingerprints are unchanged.
   - **Christchurch, whole AOI, shared library 1.1.0:**
     - leaf-on: 8:23, 1,342 detail tiles, at most 1,989,271 triangles per tile;
-    - leaf-off: 12:20, 34,543 trees bare;
+    - leaf-off: 8:23, 34,543 trees bare, never as an evergreen model;
     - both: validator 0/0, QA pass, none over budget.
   - **GPU (RTX 5070, Edge, uncapped):** 16 views over the four cells with the most trees. Median 77.9 fps, minimum 61.8 fps; each of the 13 library files was fetched once. (A first run without `--uncapped` measured at the 60 fps vsync cap; not comparable.)
   - **Limitation:** tī kōuka now matches 8,793 trees (was 6,800), too many for Christchurch. Species weights (after the model batch) fix it.
