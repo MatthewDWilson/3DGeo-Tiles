@@ -200,10 +200,9 @@ class HttpClient:
         """
         if dest.is_file() and sha256 is not None and sha256_file(dest) == sha256:
             return sha256, dest.stat().st_size
-        if dest.is_file() and sha256 is None and size is not None:
-            if dest.stat().st_size == size:
-                log.info("reused", url=strip_credentials(url), bytes=size)
-                return sha256_file(dest), size
+        if dest.is_file() and sha256 is None and dest.stat().st_size == size:
+            log.info("reused", url=strip_credentials(url), bytes=size)
+            return sha256_file(dest), size
         dest.parent.mkdir(parents=True, exist_ok=True)
         part = dest.with_name(dest.name + ".part")
         have = part.stat().st_size if part.is_file() else 0
