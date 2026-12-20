@@ -67,8 +67,35 @@ MODELS: dict[str, str] = {
     "jacaranda": "Jacaranda (Poly Haven)",
     "cabbage_tree": "Tī kōuka, cabbage tree (generated)",
     "aspen_medium": "Aspen (EZ-Tree)",
-    "pine_medium": "Pine (EZ-Tree)",
+    "pine_medium": "Narrow pine (EZ-Tree)",
+    "pine_mature": "Mature Monterey pine (EZ-Tree, retuned)",
 }
+TEXTURE_USE: dict[str, str] = {
+    "bark.png": "bark of the broadleaf and columnar models",
+    "bark_pine.png": "pine bark",
+    "bark_cabbage.png": "tī kōuka bark",
+    "leaf_broadleaf.png": "broadleaf leaf cards",
+    "leaf_needle.png": "pine needle cards",
+    "leaf_strap.png": "tī kōuka strap leaves",
+}
+
+
+def _swatch(src: Path, dest: Path) -> None:
+    """A 160 px swatch: bark tiled 2 x 2 (to show it repeats), leaves on dark green."""
+    from PIL import Image
+
+    im = Image.open(src).convert("RGBA")
+    if src.name.startswith("bark"):
+        t = Image.new("RGBA", (im.width * 2, im.height * 2))
+        for x in (0, im.width):
+            for y in (0, im.height):
+                t.paste(im, (x, y))
+        im = t
+    else:
+        bg = Image.new("RGBA", im.size, (52, 78, 52, 255))
+        bg.alpha_composite(im)
+        im = bg
+    im.convert("RGB").resize((160, 160), Image.Resampling.LANCZOS).save(dest, quality=85)
 
 
 def _triangles() -> dict[str, tuple[int, int]]:
@@ -137,6 +164,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("library", type=Path)
     ap.add_argument("renders", type=Path, nargs="+")
+    ap.add_argument(
+        "--leaf-off", type=Path, help="Detail renders of a leaf-off build, same cameras (--picks)."
+    )
     a = ap.parse_args()
     lib = json.loads((a.library / "library.json").read_text(encoding="utf-8"))
     tris, use, shots = _triangles(), _usage(), _renders(a.renders)
@@ -211,12 +241,58 @@ def main() -> None:
         )
     md += [
         "",
-        f"- **Textures:** {lib['textures']['licence']}. Leaf textures are neutral (mean",
-        f"  {lib['leaf_texture_mean']}); each tree's crown colour tints them.",
-        "- **NZ leaf, frond and bark textures** from open images, each with its own",
-        "  licence record, come in phase 1 part A2.",
+        "### Textures",
+        "",
+        "Photo textures come from open images (ADR 0088; `scripts/spike_instancing/"
+        "make_textures.py`), the others are generated. Leaf textures are neutral (mean "
+        f"{lib['leaf_texture_mean']}): each tree's crown colour from the style palette tints "
+        "them. Products credit the photo textures in `ATTRIBUTION.md`.",
+        "",
+        "| Texture | Used for | Source | Licence | Swatch |",
+        "|---|---|---|---|---|",
+    ]
+    for n, rec in sorted(lib["textures"].items()):
+        sw = f"tex-{Path(n).stem}.jpg"
+        _swatch(a.library / n, IMG / sw)
+        if "source" in rec:
+            src = f"{rec['description']}. {rec['author']}; [file page]({rec['source']})"
+            lic = (
+                f"[{rec['licence']}]({rec['licence_url']})"
+                if rec.get("licence_url")
+                else rec["licence"]
+            )
+        else:
+            src, lic = "generated here", rec["licence"]
+        md.append(f"| `{n}` | {TEXTURE_USE.get(n, '')} | {src} | {lic} | ![{n}](vegetation/{sw}) |")
+    md += [
+        "",
+        "Broadleaf and strap leaves are still generated: the best open candidates (Te Papa "
+        "herbarium scans, CC BY 4.0) could not be fetched automatically.",
         "",
     ]
+    if a.leaf_off:
+        md += [
+            "## Seasons",
+            "",
+            "The same cameras on a build whose style draws the deciduous share leaf-off "
+            "(`tree.season.mode: leaf_off`, ADR 0081): leaf-off trees draw only their bark "
+            "parts; conifers and tī kōuka stay in leaf.",
+            "",
+            "| Model | Leaf-on | Leaf-off |",
+            "|---|---|---|",
+        ]
+        for j in sorted(a.leaf_off.glob("*.json")):
+            doc = json.loads(j.read_text(encoding="utf-8"))
+            for v, p in sorted(doc["picks"].items()):
+                if (doc["key"], v) not in shots or "image" not in p:
+                    continue
+                name = f"leafoff-{p['image']}"
+                shutil.copyfile(a.leaf_off / p["image"], IMG / name)
+                md.append(
+                    f"| {MODELS.get(v, v)} | ![{v}](vegetation/{shots[(doc['key'], v)][0]}) | "
+                    f"![{v} leaf-off](vegetation/{name}) |"
+                )
+        md.append("")
     DOC.parent.mkdir(parents=True, exist_ok=True)
     DOC.write_text("\n".join(md), encoding="utf-8")
     sys.stdout.write(f"wrote {DOC.relative_to(REPO)} ({len(shots)} renders)\n")

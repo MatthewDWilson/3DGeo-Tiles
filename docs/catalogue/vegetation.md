@@ -18,7 +18,7 @@ All are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-later). Trees
 | Archetype | Form | Where it is used | Triangles (low / high detail) | Detail model | Example |
 |---|---|---|---|---|---|
 | **Round broadleaf** (`round_broadleaf`) | Most broadleaf trees: a trunk to 0.45 of the height under an ellipsoid crown. | `canterbury`, `default`, `luxembourg`, `switzerland`: 0–6 m 70%, 6–15 m 60%, ≥15 m 50%<br>`sonoran`: 0–4 m 5%, 4–10 m 20%, ≥10 m 50% | 52 / 120 | `oak_medium`, `ash_medium`, `jacaranda`, `cabbage_tree` | ![round_broadleaf](vegetation/christchurch-archetype-round_broadleaf.jpg)<br>christchurch-central, 6.5 m |
-| **Conifer** (`conifer`) | Pines and other conifers: one cone (two stacked cones in high detail). | `canterbury`, `default`, `luxembourg`, `switzerland`: 0–6 m 10%, 6–15 m 25%, ≥15 m 40%<br>`sonoran`: 4–10 m 10%, ≥10 m 30%<br>`canterbury` context rule `shelterbelt-conifers` (shelterbelt) | 28 / 80 | `pine_medium` | ![conifer](vegetation/christchurch-archetype-conifer.jpg)<br>christchurch-central, 7.7 m |
+| **Conifer** (`conifer`) | Pines and other conifers: one cone (two stacked cones in high detail). | `canterbury`, `default`, `luxembourg`, `switzerland`: 0–6 m 10%, 6–15 m 25%, ≥15 m 40%<br>`sonoran`: 4–10 m 10%, ≥10 m 30%<br>`canterbury` context rule `shelterbelt-conifers` (shelterbelt) | 28 / 80 | `pine_medium`, `pine_mature` | ![conifer](vegetation/christchurch-archetype-conifer.jpg)<br>christchurch-central, 7.7 m |
 | **Columnar** (`columnar`) | Narrow trees such as poplars: an ellipsoid at 0.6 of the crown radius. | `canterbury`, `default`, `luxembourg`, `switzerland`: 0–6 m 20%, 6–15 m 15%, ≥15 m 10%<br>`canterbury` context rule `shelterbelt-conifers` (shelterbelt) | 52 / 120 | `aspen_medium` | ![columnar](vegetation/christchurch-archetype-columnar.jpg)<br>christchurch-central, 6.6 m |
 | **Mangrove** (`mangrove`) | Mānawa (grey mangrove), inside mapped mangrove areas only: a low, wide ellipsoid; neighbouring crowns merge. | every style: trees inside mapped mangrove areas | 52 / 100 | none: stays merged | ![mangrove](vegetation/northland-archetype-mangrove.jpg)<br>northland-rural, 6.1 m |
 | **Palm** (`palm`) | Washingtonia and Phoenix palms: a bare trunk to 0.84 of the height under a drooping frond fan. | `sonoran` shape rule: ≥8 m and crown/height ≤0.15 | 52 / 80 | none: stays merged | ![palm](vegetation/tucson-archetype-palm.jpg)<br>tucson-central, 11.5 m |
@@ -26,7 +26,7 @@ All are generated in code (`vegetation/archetypes.py`, AGPL-3.0-or-later). Trees
 | **Desert shrub** (`desert_shrub`) | A mound from the ground. | `sonoran`: 0–4 m 45% | 40 / 80 | none: stays merged | ![desert_shrub](vegetation/tucson-archetype-desert_shrub.jpg)<br>tucson-central, 3.3 m |
 | **Columnar succulent** (`columnar_succulent`) | Saguaro: a green column with two arms, 0.035 × height wide (0.2–0.4 m). | `sonoran`: 0–4 m 10%, 4–10 m 5% | 124 / 160 | none: stays merged | ![columnar_succulent](vegetation/tucson-archetype-columnar_succulent.jpg)<br>tucson-central, 5.3 m |
 
-## Instanced detail models (library `trees` 1.0.0)
+## Instanced detail models (library `trees` 1.1.0)
 
 All are normalised to a 10 m tree with the trunk base at the origin.
 
@@ -37,9 +37,34 @@ All are normalised to a 10 m tree with the trunk base at the origin.
 | **Tī kōuka, cabbage tree (generated)** (`cabbage_tree`) | `round_broadleaf` | three_dgeo_tiles.vegetation.instancing.cabbage_tree(seed=7) | AGPL-3.0-or-later (generated here) | 304 | ![cabbage_tree](vegetation/detail-detail_model-cabbage_tree.jpg)<br>christchurch-central, 6.9 m |
 | **Jacaranda (Poly Haven)** (`jacaranda`) | `round_broadleaf` | Poly Haven jacaranda_tree (1k glTF), Rico Cilliers, CC0 preset 'jacaranda' seed 0 | CC0-1.0 (Poly Haven); simplified and leaf cards generated here | 26,471 | ![jacaranda](vegetation/detail-detail_model-jacaranda.jpg)<br>christchurch-central, 6.8 m |
 | **Oak (EZ-Tree)** (`oak_medium`) | `round_broadleaf` | @dgreenheck/ez-tree@1.1.0 preset 'Oak Medium' seed 12345 | MIT (EZ-Tree code, generated geometry); textures generated here | 13,806 | ![oak_medium](vegetation/detail-detail_model-oak_medium.jpg)<br>christchurch-central, 6.5 m |
-| **Pine (EZ-Tree)** (`pine_medium`) | `conifer` | @dgreenheck/ez-tree@1.1.0 preset 'Pine Medium' seed 12345 | MIT (EZ-Tree code, generated geometry); textures generated here | 19,872 | ![pine_medium](vegetation/detail-detail_model-pine_medium.jpg)<br>christchurch-central, 7.7 m |
+| **Mature Monterey pine (EZ-Tree, retuned)** (`pine_mature`) | `conifer` | @dgreenheck/ez-tree@1.1.0 preset 'Pine Medium' seed 12345 | MIT (EZ-Tree code, generated geometry); textures generated here | 16,032 | ![pine_mature](vegetation/detail-detail_model-pine_mature.jpg)<br>christchurch-central, 8.3 m |
+| **Narrow pine (EZ-Tree)** (`pine_medium`) | `conifer` | @dgreenheck/ez-tree@1.1.0 preset 'Pine Medium' seed 12345 | MIT (EZ-Tree code, generated geometry); textures generated here | 19,872 | ![pine_medium](vegetation/detail-detail_model-pine_medium.jpg)<br>christchurch-central, 7.7 m |
 
-- **Textures:** AGPL-3.0-or-later (generated here). Leaf textures are neutral (mean
-  0.85); each tree's crown colour tints them.
-- **NZ leaf, frond and bark textures** from open images, each with its own
-  licence record, come in phase 1 part A2.
+### Textures
+
+Photo textures come from open images (ADR 0088; `scripts/spike_instancing/make_textures.py`), the others are generated. Leaf textures are neutral (mean 0.85): each tree's crown colour from the style palette tints them. Products credit the photo textures in `ATTRIBUTION.md`.
+
+| Texture | Used for | Source | Licence | Swatch |
+|---|---|---|---|---|
+| `bark.png` | bark of the broadleaf and columnar models | English oak (Quercus robur) bark, Weimar, Germany (used for the broadleaf models). KaiKemmann; [file page](https://commons.wikimedia.org/wiki/File:Bark_of_European_oak_(Quercus_robur)_in_winter,_Woodland_south_of_Schlosspark_Belvedere,_Weimar,_Germany_01.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | ![bark.png](vegetation/tex-bark.jpg) |
+| `bark_cabbage.png` | tī kōuka bark | Cabbage tree (Cordyline australis) bark, Auckland Botanic Gardens. Kahuroa; [file page](https://commons.wikimedia.org/wiki/File:Cabbagetreebark2.jpg) | Public domain | ![bark_cabbage.png](vegetation/tex-bark_cabbage.jpg) |
+| `bark_pine.png` | pine bark | Monterey pine (Pinus radiata) trunk, Burnside Escarpment, Albany, Auckland (2024). Bjankuloski06; [file page](https://commons.wikimedia.org/wiki/File:Monterey_pine_trunk,_Burnside_Escarpment.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | ![bark_pine.png](vegetation/tex-bark_pine.jpg) |
+| `leaf_broadleaf.png` | broadleaf leaf cards | generated here | AGPL-3.0-or-later (generated here) | ![leaf_broadleaf.png](vegetation/tex-leaf_broadleaf.jpg) |
+| `leaf_needle.png` | pine needle cards | Pinus radiata, Auckland Museum Herbarium AK251283 (One Tree Hill, Auckland, 2000); collector Ewen Cameron. Image: Auckland Museum. Ewen Cameron (collector); Auckland Museum; [file page](https://commons.wikimedia.org/wiki/File:Pinus_radiata_D.Don_(AM_AK251283-1).jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | ![leaf_needle.png](vegetation/tex-leaf_needle.jpg) |
+| `leaf_strap.png` | tī kōuka strap leaves | generated here | AGPL-3.0-or-later (generated here) | ![leaf_strap.png](vegetation/tex-leaf_strap.jpg) |
+
+Broadleaf and strap leaves are still generated: the best open candidates (Te Papa herbarium scans, CC BY 4.0) could not be fetched automatically.
+
+## Seasons
+
+The same cameras on a build whose style draws the deciduous share leaf-off (`tree.season.mode: leaf_off`, ADR 0081): leaf-off trees draw only their bark parts; conifers and tī kōuka stay in leaf.
+
+| Model | Leaf-on | Leaf-off |
+|---|---|---|
+| Ash (EZ-Tree) | ![ash_medium](vegetation/detail-detail_model-ash_medium.jpg) | ![ash_medium leaf-off](vegetation/leafoff-detail_model-ash_medium.jpg) |
+| Aspen (EZ-Tree) | ![aspen_medium](vegetation/detail-detail_model-aspen_medium.jpg) | ![aspen_medium leaf-off](vegetation/leafoff-detail_model-aspen_medium.jpg) |
+| Tī kōuka, cabbage tree (generated) | ![cabbage_tree](vegetation/detail-detail_model-cabbage_tree.jpg) | ![cabbage_tree leaf-off](vegetation/leafoff-detail_model-cabbage_tree.jpg) |
+| Jacaranda (Poly Haven) | ![jacaranda](vegetation/detail-detail_model-jacaranda.jpg) | ![jacaranda leaf-off](vegetation/leafoff-detail_model-jacaranda.jpg) |
+| Oak (EZ-Tree) | ![oak_medium](vegetation/detail-detail_model-oak_medium.jpg) | ![oak_medium leaf-off](vegetation/leafoff-detail_model-oak_medium.jpg) |
+| Mature Monterey pine (EZ-Tree, retuned) | ![pine_mature](vegetation/detail-detail_model-pine_mature.jpg) | ![pine_mature leaf-off](vegetation/leafoff-detail_model-pine_mature.jpg) |
+| Narrow pine (EZ-Tree) | ![pine_medium](vegetation/detail-detail_model-pine_medium.jpg) | ![pine_medium leaf-off](vegetation/leafoff-detail_model-pine_medium.jpg) |

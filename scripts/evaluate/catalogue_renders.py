@@ -104,10 +104,20 @@ def main() -> None:
     ap.add_argument("--key", default="archetype")
     ap.add_argument("--range-k", type=float, default=3.2, help="Range as a multiple of height.")
     ap.add_argument("--pitch", type=float, default=-12.0)
+    ap.add_argument(
+        "--picks",
+        type=Path,
+        help="Reuse an earlier run's picks (the same cameras, another product).",
+    )
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     comp = gpd.read_parquet(a.product / "metadata" / "features.parquet")
-    picks = pick(comp, a.key, a.range_k, a.pitch)
+    if a.picks:
+        picks = json.loads(a.picks.read_text(encoding="utf-8"))["picks"]
+        for p in picks.values():
+            p.pop("image", None)
+    else:
+        picks = pick(comp, a.key, a.range_k, a.pitch)
     views = [
         View(
             "tree",
