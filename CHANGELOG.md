@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.28.0] — 2026-12-21
+
+- Species input for detail trees, step 1 (ADR 0091, a plan in three steps): a taxon resolver, vegetation/taxa.py with tree_taxa.json 1.0.0, that turns a recorded tree name into a crown form, archetype and model (species → form → model), from data only; built from the M12 tree scan, plus 13 subtropical genera. A coverage report on five open inventories (docs/assessments/taxa-coverage.md). Silver birch is no longer listed as weeping. No product change.
+
 ## [0.27.0] — 2026-12-21
 
 - Instanced detail trees: the approved model batch (ADR 0090), still opt-in. EZ-Tree presets for a pōhutukawa spreading dome, a small multi-stem tree, a weeping tree and a rain tree umbrella; one palm generator (fan, feather, crownshaft) and a tree fern in code. tree_models.json entries may say "by_shape": false (weeping, rain tree, crownshaft palm, tree fern): in the library, chosen only by species input later. Palms are now instanced. Fixes: frond leaflets that vanished in small mip levels (tested); the tree-library fingerprint now includes the generator code. Tree library 1.3.0. The vegetation catalogue shows every new model (species-only ones from showcase builds).

@@ -80,6 +80,11 @@
     - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
 - **Desert context label (ADR 0069; 0.7.1):** `scrub_bare` covers open desert scrub, bare ground and mapped scrub. Tucson: 96 cells (12%), 80 of them were `agricultural`. Northland mangroves stay `water`.
 - **Sonoran facades (ADR 0070; 0.8.0):** stucco, adobe and brick walls, set by hand (OSM tags too few facades to measure); fewer windows; more roof tile. Both US builds QA pass, validator 0/0.
+- **Species input, step 1: plan and taxon resolver (ADR 0091; 0.28.0; PR #66):** no product change.
+  - **Plan (ADR 0091, accepted on hub #22, 2026-12-20):** species points (`tree_points`, an `arcgis_feature` adapter, one-to-one matching to crowns) and style species weights (`tree.species_weights`), in three PRs; model choice only, no contract change.
+  - **Resolver:** `vegetation/taxa.py` and `tree_taxa.json` 1.0.0 (species → crown form → archetype → model). It is built from the M12 tree scan: 328 genera, 31 forms, species and cultivar rules. Silver birch is not weeping.
+  - **Coverage** (`docs/assessments/taxa-coverage.md`): Christchurch, Tempe and Auckland resolve 100%, but by construction, since the table was built from them. Gold Coast is the independent check: 94.6% of named trees resolve (66.3% before 13 subtropical genera were added; 66% of its records have no name). Taipei has common names only: 0% without an alias table, 74% with 15 unverified translations.
+  - **Bogotá:** the JBB ArcGIS server timed out on every query on 2026-12-21; retry off-peak.
 - **Instanced detail trees: the approved model batch (ADR 0090; 0.27.0; PR #65):** still opt-in. Library 1.3.0 (43 files, 17 MB).
   - **EZ-Tree presets:** pōhutukawa spreading dome (16,780 triangles), small multi-stem to 8 m (12,588), weeping (20,280), rain tree umbrella (10,360; evergreen mode, so no leader spikes through the crown).
   - **Generated** (`vegetation/rosette_models.py`): fan palm with petticoat (2,404), feather palm (1,160), crownshaft palm (612), tree fern (740). Fronds are V-keeled ribbons with alpha-cut textures.
