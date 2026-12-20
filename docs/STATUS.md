@@ -80,6 +80,14 @@
     - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
 - **Desert context label (ADR 0069; 0.7.1):** `scrub_bare` covers open desert scrub, bare ground and mapped scrub. Tucson: 96 cells (12%), 80 of them were `agricultural`. Northland mangroves stay `water`.
 - **Sonoran facades (ADR 0070; 0.8.0):** stucco, adobe and brick walls, set by hand (OSM tags too few facades to measure); fewer windows; more roof tile. Both US builds QA pass, validator 0/0.
+- **Deciduous in every season (ADR 0091 §1 follow-up; 0.30.0; PR #68):** a tree's model is the same leaf-on and leaf-off.
+  - **Fault:** the evergreen filter on detail models applied only to trees drawn bare, so in a leaf-on build a tree that is bare in winter could be an evergreen model (found in #65's seasons pictures: a tī kōuka in summer, an ash in winter). Christchurch with species weights: 10,340 of 68,001 trees changed model between the two builds.
+  - **Fix:** `season.deciduous_of` is drawn in every season; a drawn taxon's leaf habit (`tree_taxa.json`) decides; `stage.candidate_models` filters on it. Vegetation algorithm 17.
+  - **Christchurch, canterbury 0.15.0:**
+    - leaf-on: 5:25 (cached stages), validator 0/0, QA pass, 1,333 detail tiles, max 1,991,432 triangles, none over budget;
+    - leaf-off: 23:59 (buildings re-ran: style change), validator 0/0, QA pass, 1,309 detail tiles, max 1,361,907, none over budget, 44,247 trees bare.
+  - **Check:** 0 of 68,001 trees differ in detail model between the two builds. Bare: every *Quercus*, *Acer*, *Platanus* and *Betula* tree. Never bare: *Pittosporum*, *Eucalyptus*, pōhutukawa, tī kōuka.
+  - **Gap:** 734 deciduous conifers (*Taxodium* 448, *Metasequoia* 286) are bare pines: there is no deciduous-conifer model.
 - **Species input, step 2: style species weights (ADR 0091; 0.29.0; PR #67):** opt-in through the style.
   - `tree.species_weights` (schema; per context rule too): a taxon is drawn per tree within its archetype, from its own stream; the model is chosen among that taxon's models; `style_choices.taxon_drawn` records it (drawn, not observed). Vegetation algorithm 16.
   - Weights: `sonoran` 0.2.0 from City of Tempe counts (29 keys), `canterbury` 0.15.0 from CCC counts (64 keys), by `scripts/evaluate/species_weights.py`.

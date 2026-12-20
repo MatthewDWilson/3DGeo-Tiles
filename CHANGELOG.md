@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.30.0] — 2026-12-21
+
+- Deciduous in every season (follow-up to ADR 0091 §1): a tree's deciduousness is drawn in every season, so its detail model is the same leaf-on and leaf-off and only its leaves change (Christchurch: 0 of 68,001 trees change model, against 10,340 before). Where a taxon is drawn from the style's species weights, its leaf habit (`tree_taxa.json` D/E) decides: oaks, maples, planes and birches are bare in a leaf-off build; pittosporum and eucalyptus never are. Leaf-off builds without species weights are unchanged. Vegetation algorithm 17. Catalogue: Christchurch detail views from a build with species weights; seasons pairs from the new builds.
+
 ## [0.29.0] — 2026-12-21
 
 - Species input, step 2 (ADR 0091): style species weights. A style's tree.species_weights (genus or species → weight) draws a taxon per tree within its archetype, from its own seeded stream, and the detail model is chosen among that taxon's models; style_choices.taxon_drawn records the draw. canterbury 0.15.0 carries Christchurch City Council tree counts and sonoran 0.2.0 City of Tempe counts (scripts/evaluate/species_weights.py). In Tucson, cabbage trees and pōhutukawa disappear and feather palms appear; in Christchurch, pōhutukawa falls from 11.9% to 0.5% of trees. Vegetation algorithm 16.
