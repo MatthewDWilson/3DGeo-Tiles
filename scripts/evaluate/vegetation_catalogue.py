@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from three_dgeo_tiles.vegetation import archetypes as arch
-from three_dgeo_tiles.vegetation.stage import DETAIL_MODELS, SPECIES_ONLY, TREE_MODELS
+from three_dgeo_tiles.vegetation.stage import DETAIL_MODELS, EVERGREEN, SPECIES_ONLY, TREE_MODELS
 
 REPO = Path(__file__).resolve().parents[2]
 DOC = REPO / "docs" / "catalogue" / "vegetation.md"
@@ -332,8 +332,10 @@ def main() -> None:
             "One tree per deciduous model, seen from the same camera in two builds of the same "
             "site: leaf-on, and with a style that draws the deciduous share leaf-off "
             "(`tree.season.mode: leaf_off`, ADR 0081). The camera is chosen on a tree drawn "
-            "bare: in a leaf-off build, part of the broadleaves stay in leaf as the evergreen "
-            "share, and conifers and tī kōuka are never bare.",
+            "bare. A tree is deciduous, and its model the same, in both builds (0.30.0): with "
+            "species weights a taxon's leaf habit decides, else the archetype's deciduous "
+            "share. Evergreen models are left out. Deciduous conifers (swamp cypress, dawn "
+            "redwood, larch) have no model of their own yet, so they are drawn as bare pines.",
             "",
             "| Model | Leaf-on | Leaf-off |",
             "|---|---|---|",
@@ -341,7 +343,7 @@ def main() -> None:
         for j in sorted(a.leaf_off.glob("*.json")):
             doc = json.loads(j.read_text(encoding="utf-8"))
             for v, p in sorted(doc["picks"].items()):
-                if "image" not in p:
+                if "image" not in p or v in EVERGREEN:
                     continue
                 name = f"leafoff-{p['image']}"
                 shutil.copyfile(a.leaf_off / p["image"], IMG / name)

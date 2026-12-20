@@ -510,3 +510,25 @@ def test_leaf_textures_survive_mipmapping() -> None:
         a = Image.open(io.BytesIO(inst.leaf_texture(kind))).getchannel("A")
         small = np.asarray(a.resize((16, 16), Image.Resampling.BOX), dtype=float) / 255
         assert (small >= 0.5).mean() >= 0.25, kind
+
+
+def test_candidate_models_depend_on_deciduous_not_on_the_season() -> None:
+    """A deciduous tree never gets an evergreen model, leaf-on or leaf-off, so the same
+    tree has the same model in both builds (the catalogue's seasons pair, #65)."""
+    from three_dgeo_tiles.vegetation.stage import EVERGREEN, candidate_models
+
+    sets = {"round_broadleaf": ["oak_medium", "ash_medium", "jacaranda", "cabbage_tree"]}
+    lib = set(sets["round_broadleaf"])
+    assert "cabbage_tree" in EVERGREEN
+    base = {"kind": "round_broadleaf", "models": ()}
+    for leaf_off in (False, True):
+        deciduous = candidate_models({**base, "deciduous": True, "leaf_off": leaf_off}, sets, lib)
+        assert deciduous == ["oak_medium", "ash_medium", "jacaranda"]
+        evergreen = candidate_models({**base, "deciduous": False, "leaf_off": leaf_off}, sets, lib)
+        assert evergreen == sets["round_broadleaf"]
+    # a drawn taxon's models, filtered the same way; unknown models fall back to the set
+    taxon = {**base, "models": ("cabbage_tree", "oak_medium"), "deciduous": True}
+    assert candidate_models(taxon, sets, lib) == ["oak_medium"]
+    only_ever = {**base, "models": ("cabbage_tree",), "deciduous": True}
+    assert candidate_models(only_ever, sets, lib) == ["cabbage_tree"]  # nothing else fits
+    assert candidate_models({**base, "models": ("nope",)}, sets, lib) == sets["round_broadleaf"]

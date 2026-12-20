@@ -1765,8 +1765,10 @@ Each tree draws its appearance from the style's per-feature random generator (pl
 4. **Detail**: `high` for trees of 8 m or more, otherwise `low` (not random).
 5. **Season** ([ADR 0081](decisions/0081-seasonal-tree-palette.md)), only where the style has `tree.season`:
    - **The state drawn:** `leaf_on` or `leaf_off` by `mode`. With `mode: imagery` it is read from the calendar at the middle of the imagery's capture window, from the lock. The calendar is temperate deciduous, by hemisphere: leaf-off from June to September in the south and from December to March in the north; tropics always leaf-on. A transition month is drawn as `transition_as` (leaf-on by default). A missing window, or one over 92 days, means leaf-on.
-   - **Leaf-off draw:** with a leaf-off state, each tree draws from its own generator, seeded with `<feature_id>/season`. It is deciduous with its archetype's `deciduous_share`, and then takes a colour from `leaf_off_palette` in place of step 3's.
-   - **No other draw changes,** so leaf-on output is the same as without the option.
+   - **Deciduous, in every season** (0.30.0): each tree draws from its own generator, seeded with `<feature_id>/season`, whatever the state drawn. It is deciduous with its archetype's `deciduous_share`. Where a taxon is drawn from the style's species weights (§8.14), the taxon's leaf habit in `tree_taxa.json` (`D` or `E`) decides instead; the share is drawn either way, so the stream is the same. A tree is therefore deciduous, and its detail model the same, in a leaf-on and a leaf-off build: a deciduous tree never gets an evergreen model (`"evergreen": true` in `tree_models.json`), in either season.
+   - **Leaf-off draw:** with a leaf-off state, a deciduous tree is bare and takes a colour from `leaf_off_palette` in place of step 3's, from the same generator.
+   - **No other draw changes,** so merged-mesh leaf-on output is the same as without the option; with instancing on, only the choice among detail models differs.
+   - **Known gap:** deciduous conifers (*Taxodium*, *Metasequoia*, *Larix*) have no model of their own, so they are bare pines in a leaf-off build.
    - **Recorded:** `leaf_off: true` in `style_choices`, and a `season` block in `vegetation_qa.json` (capture window, state, source, `leaf_off_trees`).
    - **Not measured phenology:** Sentinel-2 greenness was tested and rejected (the ADR gives the numbers).
 

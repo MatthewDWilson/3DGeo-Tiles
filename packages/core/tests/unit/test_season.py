@@ -142,3 +142,24 @@ def test_fixed_modes_ignore_the_imagery() -> None:
         "mode": "leaf_off",
         "drawn": "leaf_off",
     }
+
+
+def test_deciduous_is_the_same_in_every_season_and_follows_the_taxon() -> None:
+    """A tree's deciduousness is drawn in every season (so its model is the same leaf-on
+    and leaf-off); a drawn taxon's leaf habit decides, and the draw is made either way."""
+    from three_dgeo_tiles.vegetation.season import deciduous_of
+
+    shares = {"round_broadleaf": 0.6}
+    for seed in range(50):
+        plain = deciduous_of(np.random.default_rng(seed), "round_broadleaf", shares)
+        again = deciduous_of(np.random.default_rng(seed), "round_broadleaf", shares)
+        assert plain == again
+        for leaf, want in (("D", True), ("E", False), ("", plain)):
+            rng = np.random.default_rng(seed)
+            assert deciduous_of(rng, "round_broadleaf", shares, leaf) is want
+            ref = np.random.default_rng(seed)
+            ref.random()  # the share's draw: the stream moves the same with or without
+            assert rng.random() == ref.random()
+    # a deciduous taxon in an archetype with no share (a larch drawn as a conifer)
+    assert deciduous_of(np.random.default_rng(0), "conifer", shares, "D") is True
+    assert deciduous_of(np.random.default_rng(0), "conifer", shares) is False
