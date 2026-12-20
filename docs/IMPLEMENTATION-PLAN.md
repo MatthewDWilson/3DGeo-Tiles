@@ -355,6 +355,8 @@ Use the tested spike `reference/spikes/make_glb_with_metadata.py` as the startin
 
 (Amendment, 0.24.0, approved in Decisions batch 2, P2-17 (the owner on hub #9, 2026-12-20 01:31 UTC): when vegetation instancing is enabled (opt-in, ADR 0082 and 0086), the instanced detail tiles (`*.trees.glb`) use `EXT_mesh_gpu_instancing` and reference the tree library's buffers and textures as external files (`layers/vegetation/assets/trees/<version>/`, or `<output>/libraries/trees/<version>/` in shared mode) instead of one embedded buffer. All other GLBs are unchanged.)
 
+(Amendment, 0.31.0, approved in Decisions batch 2, P2-19 (the owner on #23, 2026-12-20 21:32 UTC, option A): when a style sets `tree.season.mode: time_slider` (opt-in, ADR 0092), each instanced tree model in the detail tiles is written as two nodes, leaves and bark, sharing the instance transforms. Both carry a second instance feature-ID set, `_FEATURE_ID_1`, labelled `phenology`, with no property table: the tree's phenology code (profile and jitter) on leaves, 0 on bark and evergreens. All other products are unchanged.)
+
 ### 5.5 Feature identity
 
 | Feature | `feature_id` | Notes |
@@ -367,6 +369,8 @@ Use the tested spike `reference/spikes/make_glb_with_metadata.py` as the startin
 | Canopy patch | `canopy:<lidar source id>:<cell id>:<n>` | `n` = index after sorting by centroid. |
 | Terrain | `terrain:<tile id>` | |
 | Barrier (fence, hedge, wall; added in M10, ADR 0038) | `barrier:overture:<GERS id>` for a mapped OSM barrier; `barrier:rule:<E>_<N>` for a rule line, from its midpoint rounded to 0.5 m (`:<k>` added when two lines share one) | Mapped IDs are stable. Rule IDs are deterministic given the lock, the style profile and the algorithm. A line crossing cells repeats its ID in each tile; the companion layer has one row with `tile_ids`. |
+
+(Amendment, 0.31.0, approved in Decisions batch 2, P2-19 (the owner on #23, 2026-12-20 21:32 UTC, option A): the `phenology` feature-ID set of §5.4 is not a feature identity. Instances keep their tree `feature_id` in `_FEATURE_ID_0`.)
 
 ### 5.6 Companion layer and product layout
 
@@ -406,6 +410,8 @@ Companion columns:
 - `style_seed`, `style_choices` (JSON).
 - `confidence_*`.
 - `fallback_reason`.
+
+(Amendment, 0.31.0, approved in Decisions batch 2, P2-19 (the owner on #23, 2026-12-20 21:32 UTC, option A): in a seasonal product, the vegetation layer's `tileset.json` gains `extras.phenology` (the site's dates and regime, the climate citation, the code layout and the genus colour profiles), and `vegetation_qa.json` a `phenology` block. Other products are unchanged.)
 
 ### 5.7 Source registry, lock and secrets
 
