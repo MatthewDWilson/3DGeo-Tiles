@@ -1,6 +1,6 @@
 # ADR 0091: Species-point input and style species weights for detail trees (plan)
 
-- **Status:** proposed: a plan, as the owner asked on hub #22 (2026-12-20 04:18 UTC). The implementation follows in its own PRs.
+- **Status:** accepted: the owner approved the plan on hub #22 (2026-12-20 13:32 UTC, "good to go exactly as outlined"), after asking for it there (04:18 UTC). The implementation follows in its own PRs.
 - **Builds on:**
   - ADR 0088: models as data;
   - ADR 0090: `"by_shape": false`;
