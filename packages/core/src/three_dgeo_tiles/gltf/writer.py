@@ -156,6 +156,9 @@ class PrimitiveSpec:
     """One triangle primitive in glTF space (y-up, metres about the anchor).
 
     ``feature_ids`` holds, per vertex, the row index into the GLB's property table.
+    ``extra_feature_ids`` (label, per-vertex values) adds a second set, ``_FEATURE_ID_1``,
+    with no property table: the season code of ADR 0092 on the vegetation layer's
+    non-instanced primitives (ADR 0095). ``None`` (the default) writes nothing more.
     """
 
     positions: npt.NDArray[np.floating[Any]]
@@ -168,6 +171,7 @@ class PrimitiveSpec:
     texcoords: npt.NDArray[np.floating[Any]] | None = None
     name: str | None = None
     extras: dict[str, Any] = field(default_factory=dict)
+    extra_feature_ids: tuple[str, npt.NDArray[np.integer[Any]]] | None = None
 
 
 class _BufferBuilder:
@@ -429,6 +433,33 @@ def build_glb(
                 ]
             }
             extensions_used.add("EXT_mesh_features")
+            if p.extra_feature_ids is not None:
+                xlabel, xvals = p.extra_feature_ids
+                xv = np.asarray(xvals).ravel()
+                if xv.shape[0] != n:
+                    raise ValueError(f"extra feature IDs: {xv.shape[0]} values for {n} vertices")
+                if use_float_ids:
+                    x_acc = accessor(
+                        buf.add(
+                            xv.astype("<f4").tobytes(), target=ARRAY_BUFFER, element=4, count=n
+                        ),
+                        FLOAT,
+                        n,
+                        "SCALAR",
+                    )
+                else:
+                    xf = np.zeros((n, 2), dtype="<u2")
+                    xf[:, 0] = xv
+                    x_acc = accessor(
+                        buf.add(xf.tobytes(), target=ARRAY_BUFFER, stride=4, element=4, count=n),
+                        UNSIGNED_SHORT,
+                        n,
+                        "SCALAR",
+                    )
+                attrs._FEATURE_ID_1 = x_acc
+                prim_ext["EXT_mesh_features"]["featureIds"].append(
+                    {"featureCount": max(1, len(np.unique(xv))), "attribute": 1, "label": xlabel}
+                )
         idx = p.indices.ravel()
         if n < 65536:
             idx_blob, idx_type, isize = idx.astype("<u2").tobytes(), UNSIGNED_SHORT, 2
