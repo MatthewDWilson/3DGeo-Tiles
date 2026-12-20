@@ -94,4 +94,5 @@ One tree per deciduous model, seen from the same camera in two builds of the sam
 | Ash (EZ-Tree) | ![ash_medium](vegetation/leafon-detail_model-ash_medium.jpg) | ![ash_medium leaf-off](vegetation/leafoff-detail_model-ash_medium.jpg) |
 | Aspen (EZ-Tree) | ![aspen_medium](vegetation/leafon-detail_model-aspen_medium.jpg) | ![aspen_medium leaf-off](vegetation/leafoff-detail_model-aspen_medium.jpg) |
 | Jacaranda (Poly Haven) | ![jacaranda](vegetation/leafon-detail_model-jacaranda.jpg) | ![jacaranda leaf-off](vegetation/leafoff-detail_model-jacaranda.jpg) |
+| Small multi-stem tree (EZ-Tree, retuned) | ![multistem](vegetation/leafon-detail_model-multistem.jpg) | ![multistem leaf-off](vegetation/leafoff-detail_model-multistem.jpg) |
 | Oak (EZ-Tree) | ![oak_medium](vegetation/leafon-detail_model-oak_medium.jpg) | ![oak_medium leaf-off](vegetation/leafoff-detail_model-oak_medium.jpg) |
