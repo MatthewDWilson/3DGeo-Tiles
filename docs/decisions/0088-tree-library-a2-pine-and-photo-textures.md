@@ -73,12 +73,30 @@ Building A2 also exposed a cache fault. The vegetation stage's fingerprint did n
    With instancing off it adds nothing, so default fingerprints are unchanged. The algorithm version stays at 15.
 
 ## Evidence
-Christchurch, whole AOI, shared library 1.1.0 with photo textures:
-- validator 0 errors and 0 warnings; QA pass;
-- 1,363 detail tiles holding 68,001 trees;
-- at most 1,983,136 triangles per tile, none over budget.
+Christchurch, whole AOI, Canterbury style, shared library 1.1.0 with the photo textures. Both builds pass the validator (0 errors, 0 warnings) and QA, with no tile over budget.
 
-Renders, the seasonal comparison and GPU numbers are in the PR (#63).
+| Build | Time | Peak memory | Detail tiles | Trees | Max triangles per tile |
+|---|---|---|---|---|---|
+| Leaf-on | 8:23 | 2.3 GB | 1,342 | 68,001 | 1,989,271 |
+| Leaf-off (`tree.season.mode: leaf_off`; 34,543 trees bare) | 12:20 | 3.3 GB | 1,309 | 68,001 | 1,777,616 |
+
+- **Model use (leaf-on):**
+
+  | Model | Trees |
+  |---|---|
+  | jacaranda | 16,438 |
+  | aspen | 11,212 |
+  | oak | 9,665 |
+  | tī kōuka | 8,793 |
+  | ash | 8,027 |
+  | narrow pine | 7,010 |
+  | mature pine | 6,856 |
+
+  In A1 the 13,866 conifers all used the narrow pine; now they split about evenly.
+- **GPU:** Windows Edge on the RTX 5070, uncapped (`measure_windows.py --uncapped`), 16 views over the four L3 cells with the most trees. Median 77.9 fps, minimum 61.8 fps. Each of the library's 13 files was fetched once. A1 had a median of 69.5 and a minimum of 62.7 fps, over cells chosen differently.
+- **Attribution:** the product's `ATTRIBUTION.md` has a "Tree library textures" section that credits the four photo textures.
+- **Renders:** the catalogue has every detail model, the texture swatches, and leaf-on/leaf-off pairs from the same cameras. Oak, ash, aspen and jacaranda go bare; the pines and tī kōuka stay in leaf.
+- **Limitation:** because its crown is now rounder, tī kōuka matches more round broadleaf trees (8,793, up from 6,800). That is more than Christchurch has. Species weights per site (after the approved model batch, hub #22) are the fix; until then the choice is by crown shape alone.
 
 ## Layering for later (not built in A2)
 How the structure extends, so that the owner's later inputs need no redesign:

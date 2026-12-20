@@ -569,6 +569,9 @@ for _m in TREE_MODELS:
         DETAIL_MODELS.setdefault(_shape, []).append(_m["name"])
 
 
+#: Evergreen models (``"evergreen": true``): never chosen for a leaf-off tree (ADR 0088).
+EVERGREEN: frozenset[str] = frozenset(m["name"] for m in TREE_MODELS if m.get("evergreen"))
+
 #: The exported models in ``models_dir``: (name, leaf kind, bark kind).
 EXPORTED_MODELS: tuple[tuple[str, str, str], ...] = tuple(
     (m["name"], m["leaf"], m["bark"]) for m in TREE_MODELS if m["source"] == "exported"
@@ -1354,6 +1357,8 @@ class VegetationStage:
                     int.from_bytes(str(t["row"]["feature_id"]).encode()[-8:], "little")
                 )
                 names = sets[t["kind"]]
+                if t.get("leaf_off"):  # a bare tree is deciduous: not an evergreen model
+                    names = [n for n in names if n not in EVERGREEN] or names
                 name = str(only) if only else inst.choose_model(
                     names, lib, t["height"], t["crown_radius"], rng, heights
                 )  # fmt: skip

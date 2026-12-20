@@ -430,3 +430,13 @@ def test_cabbage_tree_has_tufts_and_a_straw_skirt() -> None:
     assert [q.name for q in m.parts] == ["bark_cabbage", "leaves_strap", "skirt_cabbage"]
     assert inst.MATERIALS["skirt_cabbage"]["color"][:3] != [1, 1, 1]  # not palette-tinted
     assert 4000 < m.triangles < 10000
+
+
+def test_evergreen_models_are_marked_in_the_data() -> None:
+    """ADR 0088: a leaf-off tree is deciduous, so it is never drawn as tī kōuka or a pine
+    (the leaf-off render showed a bare tī kōuka); the evergreen flag is data."""
+    from three_dgeo_tiles.vegetation.stage import DETAIL_MODELS, EVERGREEN
+
+    assert {"cabbage_tree", "pine_medium", "pine_mature"} == EVERGREEN
+    deciduous = [n for n in DETAIL_MODELS["round_broadleaf"] if n not in EVERGREEN]
+    assert deciduous == ["oak_medium", "ash_medium", "jacaranda"]

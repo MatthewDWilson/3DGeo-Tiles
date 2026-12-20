@@ -41,15 +41,17 @@ def clear_view(
     crowns: Any = None,
     own_radius_m: float = 0.0,
 ) -> bool:
-    """No building footprint, and no other tree's crown, on the ground line from the
-    camera (heading north, so to the south) to the tree, 5 m either side and 20% beyond."""
+    """No building footprint, and no other tree's crown or canopy patch, on the ground
+    band from just outside the tree's own crown to 20% beyond the camera (heading north,
+    so to the south), 5 m either side. Flat ends: a round end reached back into the
+    tree's own crown, so the crown check never passed (A2)."""
     import math
 
     from shapely.geometry import LineString
 
     back = range_m * math.cos(math.radians(pitch_deg))
     start = own_radius_m + 1.0  # outside the tree's own crown
-    line = LineString([(x, y - start), (x, y - 1.2 * back)]).buffer(5.0)
+    line = LineString([(x, y - start), (x, y - 1.2 * back)]).buffer(5.0, cap_style="flat")
     if len(buildings.query(line, predicate="intersects")):
         return False
     return crowns is None or not len(crowns.query(line, predicate="intersects"))
@@ -63,7 +65,8 @@ def pick(
     buildings = companion[companion["feature_type"] == "building"].geometry.sindex
     every = companion[companion["feature_type"] == "tree"]
     radius = every["crown_radius_m"].fillna(2.0).to_numpy()
-    crowns = gpd.GeoSeries(every.geometry.buffer(radius), crs=companion.crs).sindex
+    canopy = companion[companion["feature_type"] == "canopy"].geometry
+    crowns = gpd.GeoSeries([*every.geometry.buffer(radius), *canopy], crs=companion.crs).sindex
     trees = companion[companion["feature_type"] == "tree"].copy()
     trees["v_"] = [json.loads(c).get(key) if isinstance(c, str) else None
                    for c in trees["style_choices"]]  # fmt: skip
