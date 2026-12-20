@@ -69,6 +69,7 @@ from three_dgeo_tiles.tiles.tileset import (
     TileContent,
     content_uri,
     layer_tileset,
+    tiles_version,
     write_json,
 )
 from three_dgeo_tiles.transport.stage import drape, terrain_meshes
@@ -364,6 +365,7 @@ class WaterStage:
     # 10: Sentinel-2 water evidence (ADR 0067); 9: dry beds (ADR 0066);
     # 8: licence_refs list every source (#62)
     algorithm_version = "10"
+    writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ("satellite_series",)
     config_key = "water"
@@ -678,7 +680,7 @@ class WaterStage:
             )
             contents[cell] = TileContent(uri, box)
             sizes[uri] = size
-        doc = layer_tileset(LAYERS["water"], contents, grid, anchor)
+        doc = layer_tileset(LAYERS["water"], contents, grid, anchor, tiles_version(ctx.config))
         write_json(ws.path / "tileset.json", doc)
         for c in companion:
             del c["rep_x"], c["rep_y"]

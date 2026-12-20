@@ -39,7 +39,11 @@ def seed(data: Path, registry: Path) -> dict[str, Any]:
 
 
 def test_fixture_build_eager(
-    data_dir: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, flask_client: Any
+    data_dir: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    flask_client: Any,
+    tiles_version: str,
 ) -> None:
     import eddie.tasks
     from eddie_3dgeo_tiles import catalog, tasks
@@ -64,7 +68,7 @@ def test_fixture_build_eager(
 
     path = result["tileset_url"].split("localhost:5000", 1)[1]
     ts = flask_client.get(path)
-    assert ts.status_code == 200 and ts.get_json()["asset"]["version"] == "1.1"
+    assert ts.status_code == 200 and ts.get_json()["asset"]["version"] == tiles_version
     child = ts.get_json()["root"]["children"][0]["content"]["uri"]
     sub = flask_client.get(path.rsplit("/", 1)[0] + "/" + child)
     assert sub.status_code == 200

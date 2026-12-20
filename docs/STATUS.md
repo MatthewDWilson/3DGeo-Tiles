@@ -80,13 +80,15 @@
     - Catalina Foothills: 47,565 trees (242 palms, 396 poles dropped).
 - **Desert context label (ADR 0069; 0.7.1):** `scrub_bare` covers open desert scrub, bare ground and mapped scrub. Tucson: 96 cells (12%), 80 of them were `agricultural`. Northland mangroves stay `water`.
 - **Sonoran facades (ADR 0070; 0.8.0):** stucco, adobe and brick walls, set by hand (OSM tags too few facades to measure); fewer windows; more roof tile. Both US builds QA pass, validator 0/0.
-- **Instanced detail trees, phase 1 part A1 (ADR 0086; 0.23.0; PR #60):** approved as step A on #59. Still opt-in.
+- **Instanced detail trees, phase 1 part A1 (ADR 0086; 0.24.0; PR #60):** approved as step A on #59. Still opt-in.
   - **Christchurch central, whole AOI, Canterbury style:** 1,372 detail tiles holding 68,001 trees, at most 1,991,953 triangles per tile, none over budget. Shared mode: 7:47, peak 2.31 GB, 540.3 MB plus the 5.0 MB library once. Bundle mode: 545.3 MB. Validator 0/0 and QA pass in both.
   - **GPU (RTX 5070, Edge, shared mode):** 16 views over the four densest cells, median 69.5 fps, minimum 62.7 fps. Each of the library's 10 files was fetched once.
   - **Fix found on the way:** trees whose archetype has no detail model (mangrove, palm, arid forms) were drawn as an oak; they now stay merged in the detail tiles. Tucson check: see PR #60.
   - **Default products:** tile content unchanged; on the fixture every non-buildings file is byte-identical to `main` (buildings differ run to run, ADR 0016).
   - **Vegetation catalogue** (`docs/catalogue/vegetation.md`, asked for by the owner on hub #9): 8 archetypes and 6 detail models, each with where it is used, source, licence, triangles and a fixed-camera render.
-  - **Next:** hub #20 (3D Tiles 2.0 readiness, ADR 0087), then A2 (retuned pine, NZ leaf and bark textures).
+  - **Next:** A2 (retuned pine, NZ leaf and bark textures).
+- **3D Tiles 2.0 readiness (ADR 0087; 0.23.0; hub #20, the owner's task):** output stays 1.1, now `tiles.version` (only 1.1 accepted; fingerprinted only when not the default, so default fingerprints and products are unchanged: checked on the fixture against `main`). Official 3D Tiles inputs: 1.0 and 1.1 only; 2.0, glTF entry documents, implicit tiling and unread leaf types fail clearly instead of leaving a silent gap; GLB container version 2 only.
+  - **Checked:** our viewer's CesiumJS 1.148.1 and EDDIE's Terria (`terriajs-cesium` 23.0.2) both reject a `tileset.json` with `asset.version` "2.0"; CesiumJS reads 2.0 only through a glTF 2.1 entry document. Validator 0.6.1 reports `ASSET_VERSION_UNKNOWN` for 2.0. So a 2.0 output mode needs a glTF entry document, not just a version switch.
 - **P2-R3 evidence (0.22.1):** default against regional style, both built from 0.21.0, for Kaiapoi, Christchurch, Zurich, Luxembourg and Tucson, with E1, E2 and E3 for each. Details: `docs/evidence/p2-r3/README.md`.
   - **E2:** 29 context closer, 89 no clear difference, 0 generic closer; sparse contexts fall back to generic.
   - **E1 against E3:** measured crown colours match the imagery but render grey (lit twice). Canterbury's palette is worse than the default in Christchurch (15.7 against 10.1).

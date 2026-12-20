@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import threading
 import urllib.error
 import urllib.request
@@ -13,6 +14,7 @@ from pathlib import Path
 import pytest
 
 from three_dgeo_tiles.serve import make_server
+from three_dgeo_tiles.tiles.tileset import DEFAULT_TILES_VERSION as TILES_VERSION
 
 
 @pytest.fixture
@@ -20,7 +22,7 @@ def base(tmp_path: Path) -> Iterator[str]:
     prod, view = tmp_path / "prod", tmp_path / "viewer"
     (prod / "layers").mkdir(parents=True)
     view.mkdir()
-    (prod / "tileset.json").write_text('{"asset": {"version": "1.1"}}')
+    (prod / "tileset.json").write_text(json.dumps({"asset": {"version": TILES_VERSION}}))
     (prod / "layers" / "a.glb").write_bytes(bytes(range(100)))
     (view / "index.html").write_text("<html></html>")
     (tmp_path / "secret.txt").write_text("nope")

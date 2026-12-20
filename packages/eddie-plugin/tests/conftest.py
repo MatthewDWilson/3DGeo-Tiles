@@ -42,6 +42,14 @@ def data_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 
 
 FP = "0123456789abcdef"
+#: The core's default output version (three_dgeo_tiles.tiles.tileset.DEFAULT_TILES_VERSION).
+#: The plugin does not import the core (ADR 0060); a core test checks that they agree.
+TILES_VERSION = "1.1"
+
+
+@pytest.fixture
+def tiles_version() -> str:
+    return TILES_VERSION
 
 
 def make_product(data: Path, aoi_id: str = "test-aoi", fp: str = FP, latest: bool = True) -> Path:
@@ -51,7 +59,7 @@ def make_product(data: Path, aoi_id: str = "test-aoi", fp: str = FP, latest: boo
     (d / "manifest.json").write_text(
         json.dumps({"aoi_id": aoi_id, "generator": "3dgeo-tiles 0.3.0"})
     )
-    (d / "tileset.json").write_text(json.dumps({"asset": {"version": "1.1"}, "root": {}}))
+    (d / "tileset.json").write_text(json.dumps({"asset": {"version": TILES_VERSION}, "root": {}}))
     (d / "layers" / "terrain" / "tiles" / "0" / "0_0.glb").write_bytes(b"glTF" + bytes(range(60)))
     (d / "ATTRIBUTION.md").write_text("# Attribution\n")
     if latest:

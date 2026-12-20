@@ -4,9 +4,13 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
-## [0.23.0] — 2026-12-20
+## [0.24.0] — 2026-12-20
 
 - Instanced detail trees, phase 1 part A1 (ADR 0086; still opt-in). A versioned tree library (`trees` 1.0.0, sha256 per file, written once), bundled in the product or shared beside the products (`libraries` in the manifest, `/libraries/` in `serve`); per-tree tint from the style palette on neutral leaf textures, seasonal palettes and leaf-off included; models chosen by crown shape; at most 2 M triangles per detail tile (quarter splits); every L3 cell (`cells: []`). Archetypes without a model (mangrove, palm, arid forms) stay merged in detail tiles. `style_choices.detail_model` records the model drawn. Vegetation algorithm version 15. New vegetation catalogue `docs/catalogue/vegetation.md` with renders (`scripts/evaluate/catalogue_renders.py`, `vegetation_catalogue.py`).
+
+## [0.23.0] — 2026-12-20
+
+- 3D Tiles 2.0 readiness (ADR 0087; hub #20). Output stays 3D Tiles 1.1, now the setting `tiles.version` (default "1.1", only 1.1 accepted; fingerprinted by every stage that writes a tileset when not the default, so default products and IDs are unchanged). Input guard for official 3D Tiles: tileset `asset.version` 1.0 or 1.1 only; a 2.0 tileset, a glTF entry document, implicit tiling, or a leaf of a type not read (`.gltf`, `.pnts`, ...) is a clear `CoverageError` instead of a silent gap; 1.1 multiple `contents` and URIs with query strings are now read. GLB container version must be 2 (a 64-bit glTF 2.1 GLB fails clearly). Tests and scripts read the version from the code instead of a hard-coded "1.1".
 
 ## [0.22.1] — 2026-12-19
 
