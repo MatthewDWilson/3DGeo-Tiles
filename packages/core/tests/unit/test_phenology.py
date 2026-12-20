@@ -13,7 +13,7 @@ from three_dgeo_tiles.vegetation import phenology as ph
 # (CC BY 4.0; contains modified Copernicus Climate Change Service information).
 BURLINGTON = (
     44.464,
-    [-6.78, -5.74, -1.09, 5.73, 12.81, 18.06, 21.24, 20.72, 16.77, 9.96, 3.66, -2.93],
+    [-6.78, -5.74, -1.09, 5.73, 12.81, 18.06, 21.24, 20.72, 16.77, 9.96, 3.66, -2.24],
 )
 OTTAWA = (45.448, [-9.49, -8.08, -2.44, 5.38, 13.14, 18.37, 21.02, 20.13, 16.04, 9.01, 2.22, -4.53])
 CHRISTCHURCH = (

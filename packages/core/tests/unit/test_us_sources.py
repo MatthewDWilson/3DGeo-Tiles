@@ -261,3 +261,16 @@ def test_green_keeps_points_on_high_ndvi_cells(tmp_path: Path) -> None:
         d.write(data[None])
     xyz = np.array([[0.2, 0.8, 1], [0.7, 0.8, 1], [0.2, 0.2, 1], [0.7, 0.2, 1], [5.0, 5.0, 1]])
     assert _green(xyz.astype(float), str(path), 0.1).tolist() == [True, False, False, True, False]
+
+
+def test_burlington_heights_use_geoid18_in_zone_18(monkeypatch: pytest.MonkeyPatch) -> None:
+    """us-utm18 (ADR 0094): the same height system as us-utm12, in zone 18N."""
+    monkeypatch.setenv(crs.REGION_ENV, "us-utm18")
+    reg = crs.region()
+    assert reg.horizontal_crs == "EPSG:6347" and reg.vertical_crs == "EPSG:5703"
+    if not (crs.proj_grid_dir() / reg.geoid_grid).is_file():
+        pytest.skip("GEOID18 grid not fetched (pixi run fetch-geoid --region us-utm18)")
+    lon, lat, h = crs.vertical_transformer().transform(*reg.check_point, 0.0)
+    assert reg.separation_range[0] < h < reg.separation_range[1]
+    assert h == pytest.approx(-29.10, abs=0.05)  # GEOID18 in the New North End (ADR 0094)
+    assert shapely.Point(lon, lat).within(shapely.box(-73.26, 44.49, -73.23, 44.52))

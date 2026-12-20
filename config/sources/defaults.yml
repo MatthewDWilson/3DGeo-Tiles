@@ -664,6 +664,55 @@ sources:
       paths: ["${PROJ_GRID_DIR}/us_noaa_g2018u0.tif"]
       version: us_noaa_g2018u0
 
+  # Vermont, Burlington (ADR 0094), the autumn spike's second site. Spikes on 2026-12-21:
+  # the 2023 statewide QL1 LiDAR is two EPTs on AWS; VT_Statewide_1_A23 covers Burlington
+  # (Lake Champlain water at 30.0 m: NAVD88; classes 1, 2, 7, 9, 18, 20, no vegetation
+  # classes, so the class-1 fallback with NDVI applies, as in Tucson). Flown in April 2023.
+  - id: usgs.3dep_vt_statewide_1_a23
+    adapter: ept
+    role: lidar
+    title: "USGS 3DEP LiDAR, Vermont Statewide 2023 (VT_Statewide_1_A23), QL1, as EPT on AWS"
+    crs: EPSG:6347
+    vertical_crs: EPSG:5703   # NAVD88 (GEOID18), metres: the EPT keeps the delivered heights
+    licence: "Public domain (USGS)"
+    attribution: >-
+      U.S. Geological Survey, 3D Elevation Program (3DEP): Vermont Statewide 2023
+      (VT_Statewide_A23); Entwine Point Tiles from the USGS 3DEP public dataset on AWS
+      (usgs-lidar-public)
+    params:
+      ept_url: https://s3-us-west-2.amazonaws.com/usgs-lidar-public/VT_Statewide_1_A23/ept.json
+      tile_m: 1000
+
+  - id: usgs.3dep_dem_1m_vt_statewide_a23
+    adapter: tnm
+    role: dem
+    title: "USGS 3DEP 1 m DEM, Vermont Statewide 2023 (10 km UTM tiles)"
+    crs: EPSG:6347
+    vertical_crs: EPSG:5703
+    licence: "Public domain (USGS)"
+    attribution: "U.S. Geological Survey, 3D Elevation Program (3DEP), 1 m DEM: Vermont Statewide 2023"
+    params:
+      dataset: "Digital Elevation Model (DEM) 1 meter"
+      title_regex: 'VT_Statewide_A23$'
+      min_coverage: 0.99
+
+  - id: usda.naip_vt
+    adapter: stac_api
+    role: imagery
+    title: "USDA NAIP aerial imagery, Vermont (RGBN; 0.3 m, 20 June 2023), via Microsoft Planetary Computer"
+    crs: EPSG:26918
+    licence: "Public domain (USDA)"
+    attribution: "National Agriculture Imagery Program (NAIP), USDA Farm Production and Conservation Business Center; via Microsoft Planetary Computer"
+    params:
+      api_url: https://planetarycomputer.microsoft.com/api/stac/v1
+      collection: naip
+      # vt_m_4407330_se_18_030_20230620_20231113: quarter quad and acquisition year
+      tile_pattern: '^[a-z]{2}_m_(?P<tile>\d{7}_[A-Za-z]{2})_\d+_[^_]+_(?P<year>\d{4})'
+      max_year: 2023   # 0.3 m; New York's 2022 tiles over the lake share the keys and lose
+      asset_regex: '^image$'
+      download: true
+      min_coverage: 0.99
+
   # Canada, Ottawa (ADR 0093). Spikes on 2026-12-21: CanElevation COPC tiles in
   # NAD83(CSRS) / UTM 18N with CGVD2013 heights (product specification, edition 1.1, §6);
   # the HRDEM 1 m DTM and DSM of the same project on NRCan's Datacube STAC; DRAPE 2024

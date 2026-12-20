@@ -1,0 +1,56 @@
+{
+  "aoi_id": "burlington-new-north-end",
+  "height_reference": "ellipsoidal (WGS84), metres",
+  "status": "proposed by the agent (ADR 0094); the maple target is the densest cluster of drawn red and yellow maples in the product, ground from the product's own trees",
+  "version": 1,
+  "viewpoints": [
+    {
+      "id": "overview",
+      "name": "Burlington New North End, 3.5 km² (ADR 0094)",
+      "type": "overview",
+      "lon": -73.249,
+      "lat": 44.4839,
+      "height": 1800.0,
+      "heading": 0,
+      "pitch": -40,
+      "target": {
+        "lon": -73.249,
+        "lat": 44.503,
+        "h": 19.3
+      },
+      "note": "The New North End above Lake Champlain"
+    },
+    {
+      "id": "maple-ridge",
+      "name": "New North End: maples on the ridge",
+      "type": "vegetation",
+      "lon": -73.24166,
+      "lat": 44.50545,
+      "height": 166.5,
+      "heading": 30,
+      "pitch": -30,
+      "target": {
+        "lon": -73.2404,
+        "lat": 44.507,
+        "h": 51.5
+      },
+      "note": "Drawn red and yellow maples (eastern-ontario weights); try the seasons slider around 14 October"
+    },
+    {
+      "id": "autumn-far",
+      "name": "New North End: the canopy from 700 m",
+      "type": "vegetation",
+      "lon": -73.2442,
+      "lat": 44.5023,
+      "height": 401.5,
+      "heading": 30,
+      "pitch": -30,
+      "target": {
+        "lon": -73.2404,
+        "lat": 44.507,
+        "h": 51.5
+      },
+      "note": "The far canopy: merged trees and the mid-canopy surfaces"
+    }
+  ]
+}

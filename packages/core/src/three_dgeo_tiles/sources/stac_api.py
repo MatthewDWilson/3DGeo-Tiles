@@ -166,6 +166,11 @@ class StacApi:
                 out.append(a)
                 continue
             dest = folder / a.url.rsplit("/", 1)[-1]
-            sha, size = ensure_cached(a.url, dest, ctx, sha256=a.sha256, size=a.size)
+            size_hint = a.size
+            if size_hint is None and a.sha256 is None and dest.is_file():
+                # an earlier acquire stopped after this file: a dated, immutable asset, so
+                # the server's size is enough to reuse it (no second multi-GB download)
+                size_hint = ctx.http.head_size(a.url)
+            sha, size = ensure_cached(a.url, dest, ctx, sha256=a.sha256, size=size_hint)
             out.append(a.model_copy(update={"path": ctx.rel(dest), "sha256": sha, "size": size}))
         return entry.model_copy(update={"assets": out})
