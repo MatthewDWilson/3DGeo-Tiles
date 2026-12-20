@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import base64
 import json
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -554,6 +554,25 @@ def _attach_detail(
     walk(doc["root"])
 
 
+#: The detail models that stand in for each archetype (ADR 0086). Archetypes not listed
+#: keep their merged mesh in the detail tiles.
+DETAIL_MODELS: dict[str, list[str]] = {
+    "round_broadleaf": ["oak_medium", "ash_medium", "jacaranda", "cabbage_tree"],
+    "columnar": ["aspen_medium"],
+    "conifer": ["pine_medium"],
+}
+
+
+def kept_archetype(
+    trees: Mapping[Any, Sequence[Mapping[str, Any]]], sets: Mapping[str, Sequence[str]]
+) -> set[str]:
+    """Feature IDs of the trees whose archetype has no detail model."""
+    return {
+        str(t["row"]["feature_id"]) for ts in trees.values() for t in ts
+        if t["kind"] not in sets
+    }  # fmt: skip
+
+
 def _library_store(ctx: BuildContext) -> Path:
     """Where shared model libraries are kept: ``$THREEDGEO_DATA_DIR/libraries/trees``."""
     from three_dgeo_tiles.vegetation.instancing import LIBRARY_ID
@@ -614,7 +633,7 @@ class VegetationStage:
     # 10: licence_refs as source IDs (#62); building holes kept in patches
     # 11: the class-1 fallback drops suspended points (ADR 0068)
     # 12: vegetation contexts (ADR 0073)
-    algorithm_version = "14"  # 14: seasonal palette, tree.season (ADR 0081)
+    algorithm_version = "15"  # 15: instanced detail trees, phase 1 (ADR 0086)
     upstream: tuple[str, ...] = (
         "prepare",
         "features",
@@ -965,10 +984,16 @@ class VegetationStage:
         detail_tiles: dict[Cell, list[dict[str, Any]]] = {}
         inst_qa: dict[str, Any] = {}
         if inst_trees:
+            chosen: dict[str, str] = {}
             detail_tiles, inst_qa = self._instanced_detail(
                 ctx, ws, inst_cfg, inst_trees, by_l3, grid, anchor, transformer, material,
-                encoding,
+                encoding, chosen,
             )  # fmt: skip
+            for c in companion:  # the detail model drawn, queryable (ADR 0086)
+                if c["feature_id"] in chosen:
+                    ch = json.loads(c["style_choices"])
+                    ch["detail_model"] = chosen[c["feature_id"]]
+                    c["style_choices"] = json.dumps(ch, sort_keys=True)
             extra: dict[str, list[str]] = {}
             for kids in detail_tiles.values():
                 for k in kids:
@@ -1211,6 +1236,7 @@ class VegetationStage:
         transformer: Any,
         material: MaterialSpec,
         encoding: GltfEncoding,
+        chosen: dict[str, str] | None = None,
     ) -> tuple[dict[Cell, list[dict[str, Any]]], dict[str, Any]]:
         """Instanced detail tiles below each L3 cell (ADR 0082, 0086): its quarters, each
         with the cell's canopy patches there and its trees instanced from the library. A
@@ -1228,11 +1254,7 @@ class VegetationStage:
             inst.load_exported(mdir, "jacaranda", "broadleaf"),
             inst.cabbage_tree(),
         ]
-        sets = {
-            "round_broadleaf": ["oak_medium", "ash_medium", "jacaranda", "cabbage_tree"],
-            "columnar": ["aspen_medium"],
-            "conifer": ["pine_medium"],
-        }
+        sets = DETAIL_MODELS
         lib_cfg = cfg.get("library") or {}
         version = str(lib_cfg.get("version") or inst.LIBRARY_VERSION)
         shared = lib_cfg.get("mode", "bundle") == "shared"
@@ -1267,10 +1289,12 @@ class VegetationStage:
                 rng = np.random.default_rng(
                     int.from_bytes(str(t["row"]["feature_id"]).encode()[-8:], "little")
                 )
-                names = sets.get(t["kind"], ["oak_medium"])
+                names = sets[t["kind"]]
                 name = str(only) if only else inst.choose_model(
                     names, lib, t["height"], t["crown_radius"], rng
                 )  # fmt: skip
+                if chosen is not None:
+                    chosen[str(t["row"]["feature_id"])] = name
                 out_p.append(
                     inst.Placement(
                         name,
@@ -1284,11 +1308,19 @@ class VegetationStage:
                 )
             return out_p
 
+        # Archetypes without a detail model (mangrove, palm, the arid forms) keep their
+        # merged mesh in the detail tiles.
+        kept = kept_archetype(trees, sets)
+        qa["kept_archetype"] = len(kept)
+
         def detail(
             cell: Cell, q: Cell, bounds: tuple[float, float, float, float], depth: int
         ) -> list[dict[str, Any]]:
             x0, y0, x1, y1 = bounds
-            inside = [t for t in trees[cell] if x0 <= t["x"] < x1 and y0 <= t["y"] < y1]
+            inside = [
+                t for t in trees[cell]
+                if t["kind"] in sets and x0 <= t["x"] < x1 and y0 <= t["y"] < y1
+            ]  # fmt: skip
             inside.sort(key=lambda t: str(t["row"]["feature_id"]))
             placements = placements_of(inside) if inside else []
             tris = inst.tile_triangles(placements, lib)
@@ -1302,9 +1334,10 @@ class VegetationStage:
                 return kids
             if tris > budget:
                 qa["over_budget"].append({"tile": grid.tile_id(q), "triangles": tris})
+            # canopy patches, and trees whose archetype has no model, stay merged
             patches = [
                 fm for fm in by_l3.get(cell, ())
-                if fm.row["feature_type"] == "canopy"
+                if (fm.row["feature_type"] == "canopy" or str(fm.row["feature_id"]) in kept)
                 and x0 <= float(fm.xyz[:, 0].mean()) < x1
                 and y0 <= float(fm.xyz[:, 1].mean()) < y1
             ]  # fmt: skip

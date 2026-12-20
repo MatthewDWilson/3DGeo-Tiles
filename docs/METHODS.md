@@ -1648,7 +1648,7 @@ The Canterbury style sets darker grey-green colours (`#41494c`, shore `#5e6d69`,
 
 ## 8. Vegetation
 
-The `vegetation` stage turns the classified LiDAR into individual trees and canopy patches, places them on the rendered terrain, and writes the `vegetation` layer: coarse canopy surfaces at L1 and L2, replaced by the trees and patches at L3 (REPLACE refinement, §8.10). Trees are low-poly archetypes generated in code; nothing is taken from third-party model libraries. The stage's algorithm version is `10`. The decisions are in [ADR 0018](decisions/0018-m8-vegetation.md), with later changes in [ADR 0021](decisions/0021-m10-lit-layer-textures-and-foliage.md) (foliage texture), [ADR 0035](decisions/0035-m10-streets-guide-layout.md) (trunks off public streets), [ADR 0045](decisions/0045-review-fixes-from-50.md) (no trees in buildings) and [ADR 0047](decisions/0047-northland-rural-appearance.md) (mangroves, canopy relief) and [ADR 0049](decisions/0049-mid-canopy-option.md) (mid-level canopy).
+The `vegetation` stage turns the classified LiDAR into individual trees and canopy patches, places them on the rendered terrain, and writes the `vegetation` layer: coarse canopy surfaces at L1 and L2, replaced by the trees and patches at L3 (REPLACE refinement, §8.10). Trees are low-poly archetypes generated in code; nothing is taken from third-party model libraries. The stage's algorithm version is `15`. The decisions are in [ADR 0018](decisions/0018-m8-vegetation.md), with later changes in [ADR 0021](decisions/0021-m10-lit-layer-textures-and-foliage.md) (foliage texture), [ADR 0035](decisions/0035-m10-streets-guide-layout.md) (trunks off public streets), [ADR 0045](decisions/0045-review-fixes-from-50.md) (no trees in buildings) and [ADR 0047](decisions/0047-northland-rural-appearance.md) (mangroves, canopy relief) and [ADR 0049](decisions/0049-mid-canopy-option.md) (mid-level canopy).
 
 ### Method
 
@@ -1865,6 +1865,14 @@ Each tree gets one context, recorded as `vegetation_context` in its `style_choic
   Northland also has 5.2% mangrove and 0.3% wetland; Kaiapoi has 2 wetland trees.
 - **Styles can use it** (opt-in, [ADR 0074](decisions/0074-tree-context-rules.md)): a style's `tree.context_rules` select the tree section by context (§8.8). Without rules, appearance is unchanged.
 
+#### 8.14 Instanced detail trees (opt-in)
+Off by default (`vegetation.instancing.enabled: false`). The spike is in [ADR 0082](decisions/0082-instanced-detail-trees-spike.md); phase 1 is in [ADR 0086](decisions/0086-instancing-phase1-library-tint.md). Every model, with its source, licence and an example render, is in the [vegetation catalogue](catalogue/vegetation.md).
+- **Detail tiles:** below each L3 cell (or the listed `cells`), the L3 tile refines (REPLACE, `l3_error` 2 m) to detail tiles. Each holds the cell's canopy patches and the trees of archetypes without a model, as merged meshes, plus one `EXT_mesh_gpu_instancing` GLB of every other tree.
+- **Models:** `vegetation/stage.py:DETAIL_MODELS` maps `round_broadleaf` to oak, ash, jacaranda and cabbage tree, `columnar` to aspen and `conifer` to pine. `choose_model` picks among them by crown-radius-to-height ratio: every model within 0.15 (log) of the closest is equally likely, drawn from the tree's seed. The model is scaled to the tree's height, and the crown is stretched toward its measured radius by at most 30%. `style_choices.detail_model` records the model.
+- **Tint:** leaf textures are neutral (mean 0.85). Each crown colour gets one leaf material with `baseColorFactor = colour / 0.85`, so a detail tree has its merged tree's colour, seasonal palettes included. Leaf-off trees draw their bark only.
+- **Budget:** at most `max_triangles` (2 M) per detail tile. A quarter over budget is split into its quarters, up to `max_depth` 2. Tiles still over budget are listed in the QA.
+- **Library:** the models and textures are a versioned library (`trees` 1.0.0) with a sha256 per file; a version is written once. `bundle` mode copies it into the layer (`assets/trees/<version>/`). `shared` mode keeps one copy per data directory, which publish places at `<output>/libraries/trees/<version>/`; the manifest lists it under `libraries`.
+
 ### Inputs and outputs
 
 Inputs:
@@ -1904,7 +1912,7 @@ Outputs, in `work/vegetation/<fp16>/`:
   - **Street trees:** without road-reserve boundaries, a street tree is any tree near a carriageway in built ground, so front-garden trees within 6 m of the road count too.
   - **Shelterbelts:** within about 25 m of a sharp corner, a belt is not locally straight and is missed.
   - **Not used:** canopy patches get no context, and leaf type (CGLS, Copernicus HRL) and the NZ LCDB are not used.
-- **No instancing.** Every tree is a full mesh in a merged primitive. This keeps picking simple but makes vegetation GLBs among the larger layers (Kaiapoi: 98 tiles, 36 MB textured; [ADR 0021](decisions/0021-m10-lit-layer-textures-and-foliage.md)).
+- **Instancing is opt-in** (§8.14). By default every tree is a full mesh in a merged primitive. This keeps picking simple but makes vegetation GLBs among the larger layers (Kaiapoi: 98 tiles, 36 MB textured; [ADR 0021](decisions/0021-m10-lit-layer-textures-and-foliage.md)). Detail models exist only for the round broadleaf, columnar and conifer archetypes; NZ leaf and bark textures come in A2.
 
 ### Implementation
 

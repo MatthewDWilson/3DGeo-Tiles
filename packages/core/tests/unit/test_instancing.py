@@ -256,3 +256,20 @@ def test_serve_routes_libraries(tmp_path: Path) -> None:
     want = tmp_path / "out" / "libraries" / "trees" / "1.0.0" / "m.bin"
     assert Path(h.translate_path("/libraries/trees/1.0.0/m.bin")) == want.resolve()
     assert "__forbidden__" in h.translate_path("/libraries/../aoi/fp/tileset.json")
+
+
+def test_archetypes_without_a_model_stay_merged() -> None:
+    """ADR 0086: palms, mangroves and the arid forms are not drawn as a broadleaf model;
+    they keep their archetype in the detail tiles."""
+    from three_dgeo_tiles.vegetation.archetypes import KINDS
+    from three_dgeo_tiles.vegetation.stage import DETAIL_MODELS, kept_archetype
+
+    assert set(DETAIL_MODELS) <= set(KINDS)
+    assert {"palm", "mangrove", "desert_shrub", "columnar_succulent"}.isdisjoint(DETAIL_MODELS)
+    trees = {
+        "a": [{"row": {"feature_id": "t1"}, "kind": "round_broadleaf"},
+              {"row": {"feature_id": "t2"}, "kind": "palm"}],
+        "b": [{"row": {"feature_id": "t3"}, "kind": "mangrove"},
+              {"row": {"feature_id": "t4"}, "kind": "conifer"}],
+    }  # fmt: skip
+    assert kept_archetype(trees, DETAIL_MODELS) == {"t2", "t3"}
