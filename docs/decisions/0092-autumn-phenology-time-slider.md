@@ -1,6 +1,6 @@
 # ADR 0092: Autumn phenology and the seasons time slider
 
-- **Status:** proposed: a spike. The owner approved the approach on hub #9 (2026-12-20 13:40 UTC: one tileset, leaves as a separate primitive, a per-instance phase, a CustomShader driven by the Cesium clock; fallback: separate seasonal tilesets), and the sites and rule on hub #24 (2026-12-20 15:26 UTC).
+- **Status:** accepted. The output contract addition was approved in Decisions batch 2, P2-19 (the owner on #23, 2026-12-20 21:32 UTC, option A). It started as a spike: the owner approved the approach on hub #9 (2026-12-20 13:40 UTC: one tileset, leaves as a separate primitive, a per-instance phase, a CustomShader driven by the Cesium clock; fallback: separate seasonal tilesets), and the sites and rule on hub #24 (2026-12-20 15:26 UTC).
 - **Date:** 2026-12-21
 - **Context:** ADR 0081 (`tree.season`), ADR 0086/0088 (instanced detail trees), ADR 0091 (species, leaf habit), 0.30.0 (a tree's model is the same in every season).
 
