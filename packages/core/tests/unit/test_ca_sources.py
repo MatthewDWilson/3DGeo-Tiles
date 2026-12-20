@@ -178,3 +178,48 @@ def test_ottawa_heights_use_cgg2013() -> None:
     assert reg.separation_range[0] < h < reg.separation_range[1]
     assert h == pytest.approx(-32.54, abs=0.05)  # CGG2013 at Rockcliffe (ADR 0093)
     assert shapely.Point(lon, lat).within(shapely.box(-75.7, 45.43, -75.65, 45.47))
+
+
+@pytest.mark.usefixtures("ca")
+def test_dem_in_another_projection_is_warped_with_its_own_crs_and_nodata(
+    tmp_path: Path,
+) -> None:
+    """HRDEM is in EPSG:3979 with nodata -32767: prepare must read it as such, not as the
+    region's UTM CRS (which put the window far outside the AOI)."""
+    import rasterio
+    from rasterio.transform import from_origin
+    from rasterio.warp import transform_bounds
+
+    from three_dgeo_tiles.prepare.rasters import NODATA, _foreign_source, warp_elevation
+
+    x0, y0, x1, y1 = transform_bounds("EPSG:2959", "EPSG:3979", 447000, 5032000, 447200, 5032200)
+    w, h = int(x1 - x0) + 40, int(y1 - y0) + 40
+    a = np.full((1, h, w), 60.0, dtype="float32")
+    a[0, :5, :] = -32767.0
+    src = tmp_path / "hrdem.tif"
+    with rasterio.open(
+        src, "w", driver="GTiff", width=w, height=h, count=1, dtype="float32",
+        crs="EPSG:3979", transform=from_origin(x0 - 20, y1 + 20, 1.0, 1.0), nodata=-32767.0,
+    ) as dst:  # fmt: skip
+        dst.write(a)
+    assert _foreign_source(str(src)) is not None
+    out = tmp_path / "dem.tif"
+    warp_elevation([str(src)], out, (447050.0, 5032050.0, 447150.0, 5032150.0), 1.0)
+    with rasterio.open(out) as r:
+        d = r.read(1)
+    assert r.nodata == NODATA and np.all(d == pytest.approx(60.0))
+
+    utm = tmp_path / "utm.tif"
+    with rasterio.open(
+        utm,
+        "w",
+        driver="GTiff",
+        width=4,
+        height=4,
+        count=1,
+        dtype="float32",
+        crs="EPSG:26918",
+        transform=from_origin(447000, 5032004, 1.0, 1.0),
+    ) as dst:  # fmt: skip  (NAD83 / UTM 18N: the same projection as the region's)
+        dst.write(np.zeros((1, 4, 4), dtype="float32"))
+    assert _foreign_source(str(utm)) is None

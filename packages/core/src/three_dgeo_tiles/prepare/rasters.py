@@ -36,17 +36,26 @@ def aligned_bounds(
 def warp_elevation(
     sources: list[str], dest: Path, bounds: tuple[float, float, float, float], res: float
 ) -> None:
-    """Mosaic and warp ``sources`` onto the aligned grid as an LZW float32 COG."""
+    """Mosaic and warp ``sources`` onto the aligned grid as an LZW float32 COG.
+
+    Sources are read as in the region's horizontal CRS with nodata -9999 (some carry
+    compound or no CRS), unless the first one is in another projected CRS: then its
+    own CRS and nodata are used (NRCan HRDEM, EPSG:3979, nodata -32767; ADR 0093).
+    """
+    src_srs, src_nodata = crs.horizontal_crs(), NODATA
+    foreign = _foreign_source(sources[0]) if sources else None
+    if foreign is not None:
+        src_srs, src_nodata = foreign
     opts = gdal.WarpOptions(
         format="COG",
         outputBounds=bounds,
         xRes=res,
         yRes=res,
-        srcSRS=crs.horizontal_crs(),
+        srcSRS=src_srs,
         dstSRS=crs.region().processing_crs,
         outputType=gdal.GDT_Float32,
         resampleAlg="bilinear",
-        srcNodata=NODATA,
+        srcNodata=src_nodata,
         dstNodata=NODATA,
         multithread=True,
         creationOptions=["COMPRESS=LZW", "PREDICTOR=3", "BLOCKSIZE=512", "OVERVIEWS=NONE"],
@@ -56,6 +65,30 @@ def warp_elevation(
     if ds is None:
         raise RuntimeError(f"gdal.Warp failed for {dest.name}")
     ds = None
+
+
+def _foreign_source(path: str) -> tuple[str, float] | None:
+    """The CRS (WKT) and nodata of ``path`` if it is in another map projection than the
+    region's; ``None`` otherwise. Only the projection counts, not the datum realisation:
+    3DEP's NAD83 / UTM 12N (EPSG:26912) stays read as the region's NAD83(2011) / UTM 12N,
+    as before."""
+    from pyproj import CRS
+
+    with remote_reads():
+        ds = gdal.Open(path)
+    if ds is None:
+        return None
+    wkt = ds.GetProjection()
+    nodata = ds.GetRasterBand(1).GetNoDataValue()
+    ds = None
+    if not wkt:
+        return None
+    src = CRS.from_wkt(wkt)
+    horiz = src.sub_crs_list[0] if src.is_compound else src
+    region = CRS(crs.horizontal_crs())
+    if not horiz.is_projected or horiz.coordinate_operation == region.coordinate_operation:
+        return None
+    return horiz.to_wkt(), float(nodata) if nodata is not None else NODATA
 
 
 def nodata_share(path: Path, area: BaseGeometry) -> float:
