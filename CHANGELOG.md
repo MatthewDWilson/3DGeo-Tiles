@@ -18,7 +18,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [0.25.0] — 2026-12-20
 
-- Instanced detail trees, phase 1 part A2 (ADR 0088), still opt-in: a mature Monterey pine beside the narrow one; photo textures from NZ open images (pine needles from an Auckland Museum herbarium scan; pine, tī kōuka and broadleaf bark; CC BY 4.0 or public domain), credited in each product's ATTRIBUTION.md; detail models as data (vegetation/tree_models.json: shapes, species, leaf and bark kinds, optional height range); tī kōuka rebuilt (branching trunk, rounded tufts, dead-leaf skirt); tree library 1.1.0. Fix: with instancing on, the vegetation fingerprint now includes the tree library's inputs, so a new library no longer reuses old detail tiles. Vegetation catalogue: textures, seasons.
+- Instanced detail trees, phase 1 part A2 (ADR 0088), still opt-in: a mature Monterey pine beside the narrow one; photo textures from NZ open images (pine needles from an Auckland Museum herbarium scan; pine, tī kōuka and broadleaf bark; CC BY 4.0 or public domain), credited in each product's ATTRIBUTION.md; detail models as data (vegetation/tree_models.json: shapes, species, leaf and bark kinds, optional height range); tī kōuka rebuilt (branching trunk, rounded tufts, dead-leaf skirt); tree library 1.1.0. Fix: with instancing on, the vegetation fingerprint now includes the tree library's inputs, so a new library no longer reuses old detail tiles. Vegetation catalogue: textures, seasons (each deciduous model shown as one tree drawn bare, from the same camera in the leaf-on and leaf-off builds; `catalogue_renders.py --where`).
 
 ## [0.24.1] — 2026-12-20
 
