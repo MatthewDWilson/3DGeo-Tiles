@@ -357,9 +357,12 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
             (mdir / f).write_bytes(name.encode())
     stage = VegetationStage()
 
-    def extra(**inst_cfg: Any) -> dict[str, Any]:
+    def extra(season: str | None = None, **inst_cfg: Any) -> dict[str, Any]:
         cfg = {"enabled": True, "models_dir": str(mdir), **inst_cfg}
-        return stage.extra_fingerprint(SimpleNamespace(config={"vegetation": {"instancing": cfg}}))
+        tree = {"season": {"mode": season}} if season else {}
+        style = SimpleNamespace(section=lambda name: tree if name == "tree" else {})
+        ctx = SimpleNamespace(config={"vegetation": {"instancing": cfg}}, style=style)
+        return stage.extra_fingerprint(ctx)
 
     base = extra()
     assert base["tree_library"]["version"] == inst.LIBRARY_VERSION
@@ -374,6 +377,9 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
         "desert_models.py",
         "rosette_models.py",
     }
+    # ADR 0095: the far season codes re-run seasonal products only
+    assert "far_seasons" not in base and "far_seasons" not in extra("leaf_on")
+    assert extra("time_slider")["far_seasons"] == "1"
     off = SimpleNamespace(config={"vegetation": {"instancing": {"enabled": False}}})
     assert stage.extra_fingerprint(off) == {}
 

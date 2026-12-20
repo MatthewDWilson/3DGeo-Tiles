@@ -702,6 +702,10 @@ def _tree_colours(companion: list[dict[str, Any]]) -> tuple[Any, Any, Any] | Non
     return np.asarray(xy), np.asarray(rgb, dtype=np.float64), np.asarray(w)
 
 
+#: The season codes on merged vegetation (ADR 0095); enters seasonal fingerprints only.
+FAR_SEASONS_VERSION = "1"
+
+
 def _season_kw() -> dict[str, Any]:
     """``surface_glb`` arguments for the season set on merged vegetation (ADR 0095)."""
     return {
@@ -795,7 +799,11 @@ class VegetationStage:
         inst_cfg = ctx.config["vegetation"].get("instancing") or {}
         if not inst_cfg.get("enabled"):
             return {}
-        return {"tree_library": library_inputs(inst_cfg)}
+        out: dict[str, Any] = {"tree_library": library_inputs(inst_cfg)}
+        season_cfg = style_of(ctx).section("tree").get("season") or {}
+        if season_cfg.get("mode") == season_mod.TIME_SLIDER:
+            out["far_seasons"] = FAR_SEASONS_VERSION  # ADR 0095: seasonal products only
+        return out
 
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
