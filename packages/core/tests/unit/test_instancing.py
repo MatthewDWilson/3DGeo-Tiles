@@ -490,3 +490,17 @@ def test_species_only_models_are_never_chosen_by_shape() -> None:
             assert q.name in inst.MATERIALS
     with pytest.raises(ValueError, match="unknown palm"):
         rm.palm("coconut")
+
+
+def test_leaf_textures_survive_mipmapping() -> None:
+    """ADR 0090: leaves drawn as thin lines vanish at distance (the GPU samples a small
+    mip level, the averaged alpha falls under the 0.5 cutoff), as the first palm fronds
+    did. Every generated leaf texture keeps at least 25% coverage at 16 px."""
+    import io
+
+    from PIL import Image
+
+    for kind in ("broadleaf", "needle", "fine", "fan", "frond", "fern", "strap"):
+        a = Image.open(io.BytesIO(inst.leaf_texture(kind))).getchannel("A")
+        small = np.asarray(a.resize((16, 16), Image.Resampling.BOX), dtype=float) / 255
+        assert (small >= 0.5).mean() >= 0.25, kind

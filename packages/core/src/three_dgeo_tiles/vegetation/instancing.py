@@ -383,7 +383,7 @@ def leaf_texture(kind: str, seed: int = 1, size: int = 256) -> bytes:
         # the tip on both sides, longest in the middle.
         fern = kind == "fern"
         d.line([size / 2, 0, size / 2, size], fill=(*greens[0], 255), width=3)
-        step = 9 if fern else 8
+        step = 8 if fern else 9
         for y in range(8, size - 4, step):
             t = y / size
             reach = (size / 2 - 4) * (math.sin(math.pi * min(t * 1.15, 1.0)) ** 0.6)
@@ -392,14 +392,14 @@ def leaf_texture(kind: str, seed: int = 1, size: int = 256) -> bytes:
                 x1 = size / 2 + sgn * reach
                 y1 = y + reach * (0.35 if fern else 0.55)
                 if fern:  # pinnules along each pinna
-                    d.line([size / 2, y, x1, y1], fill=(*c, 255), width=1)
+                    d.line([size / 2, y, x1, y1], fill=(*c, 255), width=3)
                     for f in np.linspace(0.08, 0.92, 11):
                         px, py = size / 2 + (x1 - size / 2) * f, y + (y1 - y) * f
                         ln = 7.0 * (1.15 - f)
                         d.line([px, py, px - sgn * ln * 0.3, py + ln * 1.2], fill=(*c, 255),
-                               width=3)  # fmt: skip
-                else:
-                    d.line([size / 2, y, x1, y1], fill=(*c, 255), width=3)
+                               width=4)  # fmt: skip
+                else:  # wide leaflets: thin ones vanish in the smaller mip levels
+                    d.line([size / 2, y, x1, y1], fill=(*c, 255), width=6)
     else:
         for _ in range(14):
             cx, cy = rng.uniform(0.2, 0.8, 2) * size
