@@ -14,7 +14,9 @@ from pathlib import Path
 from three_dgeo_tiles import __version__
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.secrets import redact
+from three_dgeo_tiles.sources.arcgis_image import ArcgisImage
 from three_dgeo_tiles.sources.base import Adapter, Context
+from three_dgeo_tiles.sources.cog_window import CogWindow
 from three_dgeo_tiles.sources.config import Profile, SourceDescriptor
 from three_dgeo_tiles.sources.ept import Ept
 from three_dgeo_tiles.sources.grid_tiles import GridTiles
@@ -50,6 +52,8 @@ ADAPTERS: dict[str, Adapter] = {
     "ept": Ept(),
     "tnm": Tnm(),
     "http_file": HttpFile(),
+    "cog_window": CogWindow(),
+    "arcgis_image": ArcgisImage(),
 }
 
 

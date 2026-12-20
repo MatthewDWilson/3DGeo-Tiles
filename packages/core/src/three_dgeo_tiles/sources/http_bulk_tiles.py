@@ -4,6 +4,11 @@
 resolve: download the tile-index zip (shapefile), keep tiles that intersect the AOI
 plus halo, cross-check the AOI tiles against ``expected_aoi_tiles``, HEAD every tile
 for its size. acquire: download each tile, checking size and (once known) sha256.
+
+Optional params for national indexes (NRCan CanElevation, ADR 0093): ``index_crs`` (the
+index is not in the region's CRS: the bbox is transformed for the read and the tiles
+back), ``filter`` (field -> value; keep only matching rows, e.g. one project) and
+``suffix`` (a tile's file name is its name plus this, e.g. ``.copc.laz``).
 """
 
 from __future__ import annotations
@@ -40,7 +45,20 @@ class HttpBulkTiles:
         index = _index_path(desc, ctx)
         idx_sha, idx_size = ensure_cached(p["index_url"], index, ctx, sha256=None)
         halo = ctx.aoi.halo(ctx.halo_m)
-        df = read_index(index, halo.bounds)
+        index_crs = p.get("index_crs")
+        if index_crs:
+            from pyproj import CRS, Transformer
+
+            from three_dgeo_tiles import crs as crs_mod
+
+            region = crs_mod.horizontal_crs()
+            t = Transformer.from_crs(CRS(region), CRS(str(index_crs)), always_xy=True)
+            df = read_index(index, t.transform_bounds(*halo.bounds, densify_pts=21))
+            df = df.set_crs(str(index_crs), allow_override=True).to_crs(region)
+        else:
+            df = read_index(index, halo.bounds)
+        for field, value in (p.get("filter") or {}).items():
+            df = df[df[field].astype(str) == str(value)]
         df = df[df.intersects(halo)].sort_values(p.get("name_field", "file_name"))
         if df.empty:
             raise CoverageError(f"{desc.id}: no tiles intersect the AOI")
@@ -70,9 +88,10 @@ class HttpBulkTiles:
         # ``url_field``: the index gives each tile's URL (collections whose tiles sit in
         # sub-folders, e.g. OpenTopography addenda). It must lie under ``base_url``.
         url_field = p.get("url_field")
+        suffix = str(p.get("suffix", ""))
         for name, url in zip(
-            df[name_field],
-            df[url_field] if url_field else (base + n for n in df[name_field]),
+            (f"{n}{suffix}" for n in df[name_field]),
+            df[url_field] if url_field else (base + f"{n}{suffix}" for n in df[name_field]),
             strict=True,
         ):
             if not str(url).startswith(base):

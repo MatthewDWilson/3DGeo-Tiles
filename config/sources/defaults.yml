@@ -664,6 +664,88 @@ sources:
       paths: ["${PROJ_GRID_DIR}/us_noaa_g2018u0.tif"]
       version: us_noaa_g2018u0
 
+  # Canada, Ottawa (ADR 0093). Spikes on 2026-12-21: CanElevation COPC tiles in
+  # NAD83(CSRS) / UTM 18N with CGVD2013 heights (product specification, edition 1.1, §6);
+  # the HRDEM 1 m DTM and DSM of the same project on NRCan's Datacube STAC; DRAPE 2024
+  # through Ontario's ImageServer (flown 20 May 2024 over Rockcliffe: early leaf-on).
+  - id: nrcan.canelevation_ottawa_gatineau_2020
+    adapter: http_bulk_tiles
+    role: lidar
+    title: "City of Ottawa LiDAR, Ottawa_Gatineau_2020 (18 Apr to 21 May 2020), via NRCan CanElevation (COPC)"
+    crs: EPSG:2959
+    vertical_crs: EPSG:6647
+    licence: "Open Government Licence - Canada"
+    attribution: >-
+      Contains information licensed under the Open Government Licence - Canada. LiDAR point
+      clouds, CanElevation Series, Natural Resources Canada; data from the City of Ottawa
+      (Ottawa_Gatineau_2020).
+    params:
+      collection: Ottawa_Gatineau_2020
+      index_url: https://canelevation-lidar-point-clouds.s3-ca-central-1.amazonaws.com/pointclouds_nuagespoints/Index_LiDARtiles_tuileslidar.zip
+      index_crs: EPSG:4617
+      filter: {Project: Ottawa_Gatineau_2020}
+      name_field: Tile_name
+      suffix: .copc.laz
+      url_field: URL
+      base_url: https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/VILLE_OTTAWA/Ottawa_Gatineau_2020/
+
+  - id: nrcan.hrdem_ottawa_gatineau_2020_dtm
+    adapter: cog_window
+    role: dem
+    title: "NRCan HRDEM 1 m DTM, project Ottawa_Gatineau_2020 (window of the project COG)"
+    crs: EPSG:3979
+    vertical_crs: EPSG:6647
+    licence: "Open Government Licence - Canada"
+    attribution: >-
+      Contains information licensed under the Open Government Licence - Canada. High
+      Resolution Digital Elevation Model (HRDEM), CanElevation Series, Natural Resources
+      Canada.
+    params:
+      item_url: https://datacube.services.geo.ca/stac/api/collections/hrdem-lidar/items/VILLE_OTTAWA-Ottawa_Gatineau_2020-1m
+      asset: dtm
+
+  - id: nrcan.hrdem_ottawa_gatineau_2020_dsm
+    adapter: cog_window
+    role: dsm
+    title: "NRCan HRDEM 1 m DSM, project Ottawa_Gatineau_2020 (window of the project COG)"
+    crs: EPSG:3979
+    vertical_crs: EPSG:6647
+    licence: "Open Government Licence - Canada"
+    attribution: >-
+      Contains information licensed under the Open Government Licence - Canada. High
+      Resolution Digital Elevation Model (HRDEM), CanElevation Series, Natural Resources
+      Canada.
+    params:
+      item_url: https://datacube.services.geo.ca/stac/api/collections/hrdem-lidar/items/VILLE_OTTAWA-Ottawa_Gatineau_2020-1m
+      asset: dsm
+
+  - id: ontario.drape_2024
+    adapter: arcgis_image
+    role: imagery
+    title: "Ontario DRAPE 2024 orthoimagery, 16 cm RGB and near-infrared (Ontario GeoHub ImageServer)"
+    crs: EPSG:2959
+    licence: "Open Government Licence - Ontario"
+    attribution: >-
+      Contains information licensed under the Open Government Licence - Ontario. Digital
+      Raster Acquisition Project Eastern Ontario (DRAPE) 2024, Ontario Ministry of Natural
+      Resources.
+    params:
+      service_url: https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/AerialImagery/GEO_Imagery_Data_Service_2023to2027/ImageServer
+      where: "Project = 'DRAPE2024'"
+      res_m: 0.16
+      min_coverage: 0.99
+
+  - id: proj.cgg2013
+    adapter: local_file
+    role: geoid
+    title: "CGG2013 geoid (PROJ-data ca_nrc_CGG2013n83.tif), CGVD2013 heights"
+    licence: "Open Government Licence - Canada"
+    attribution: "Canadian Gravimetric Geoid model 2013 (CGG2013), Natural Resources Canada, via PROJ-data"
+    params:
+      # provisioned by `3dgeo-tiles fetch-geoid --region ca-utm18`
+      paths: ["${PROJ_GRID_DIR}/ca_nrc_CGG2013n83.tif"]
+      version: ca_nrc_CGG2013n83
+
   - id: overture.buildings
     adapter: overture
     role: buildings
