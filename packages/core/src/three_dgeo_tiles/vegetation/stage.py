@@ -85,8 +85,8 @@ from three_dgeo_tiles.tiles.tileset import (
 from three_dgeo_tiles.transport.stage import terrain_meshes
 from three_dgeo_tiles.vegetation import archetypes as arch
 from three_dgeo_tiles.vegetation import contexts as vcx
+from three_dgeo_tiles.vegetation import phenology, taxa
 from three_dgeo_tiles.vegetation import season as season_mod
-from three_dgeo_tiles.vegetation import taxa
 from three_dgeo_tiles.vegetation.chm import (
     CROWN_MASK_M,
     Raster,
@@ -741,7 +741,8 @@ class VegetationStage:
     # 11: the class-1 fallback drops suspended points (ADR 0068)
     # 12: vegetation contexts (ADR 0073)
     # 14: seasonal palette, tree.season (ADR 0081)
-    algorithm_version = "17"  # 16: style species weights (ADR 0091); 17: deciduous in every season
+    # 16: species weights (ADR 0091); 17: deciduous in every season; 18: time slider (0092)
+    algorithm_version = "18"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = (
         "prepare",
@@ -890,6 +891,14 @@ class VegetationStage:
         )
         draw_off = season is not None and season["drawn"] == season_mod.LEAF_OFF
         leaf_off_trees = 0
+        # ADR 0092: one seasonal tileset; the viewer draws the season from each tree's code
+        slider = season is not None and season["drawn"] == season_mod.TIME_SLIDER
+        pheno_site: phenology.Site | None = None
+        if slider:
+            lat = float(ctx.aoi.crs84.centroid.y)
+            pcfg = cfg.get("phenology") or phenology.latitude_site(lat)
+            pheno_site = phenology.site(pcfg, lat)
+        pheno_counts: dict[str, int] = {}
 
         # ADR 0082/0086: instanced detail trees below L3 (off by default); every L3 cell,
         # or only the listed ones
@@ -960,6 +969,15 @@ class VegetationStage:
                         crown_hex = pick_colour(srng, season_cfg["leaf_off_palette"])
                         leaf_off = True
                         leaf_off_trees += 1
+                pheno_code = 0
+                if slider and deciduous:
+                    # its own stream: a tree's dates shift by a few days, nothing else moves
+                    pid = phenology.profile_of(taxon)
+                    jit = style.rng(f"{fid}/phenology").integers(
+                        -phenology.JITTER_DAYS, phenology.JITTER_DAYS + 1
+                    )
+                    pheno_code = phenology.code(pid, int(jit))
+                    pheno_counts[pid] = pheno_counts.get(pid, 0) + 1
                 crown = hex_rgba(crown_hex)
                 detail = "high" if t["height"] >= arch.HIGH_DETAIL_MIN_M else "low"
                 mesh = arch.place(
@@ -998,6 +1016,7 @@ class VegetationStage:
                         {"row": row, "kind": kind, "x": t["x"], "y": t["y"], "base": t["base"],
                          "height": t["top"] - t["base"], "crown_radius": t["crown_radius"],
                          "crown": crown_hex, "leaf_off": leaf_off, "deciduous": deciduous,
+                         "phenology": pheno_code,
                          "models": taxon_models}
                     )  # fmt: skip
                 archetype_counts[kind] = archetype_counts.get(kind, 0) + 1
@@ -1129,7 +1148,7 @@ class VegetationStage:
             chosen: dict[str, str] = {}
             detail_tiles, inst_qa = self._instanced_detail(
                 ctx, ws, inst_cfg, inst_trees, by_l3, grid, anchor, transformer, material,
-                encoding, chosen,
+                encoding, chosen, seasonal=slider,
             )  # fmt: skip
             for c in companion:  # the detail model drawn, queryable (ADR 0086)
                 if c["feature_id"] in chosen:
@@ -1156,6 +1175,8 @@ class VegetationStage:
                 "vegetation", "REPLACE", float(mid_cfg["root_error"]), {**levels, leaf: 0.0}
             )
         doc = layer_tileset(spec, contents, grid, anchor, tiles_version(ctx.config))
+        if pheno_site is not None and detail_tiles:
+            doc["extras"]["phenology"] = phenology.viewer_table(pheno_site)
         if detail_tiles:
             _attach_detail(doc, {content_uri(c): k for c, k in detail_tiles.items()},
                            float(inst_cfg.get("l3_error", 2.0)))  # fmt: skip
@@ -1202,6 +1223,11 @@ class VegetationStage:
             **({"taxa_drawn": dict(sorted(taxa_drawn.items()))} if taxa_drawn else {}),
             **({"instancing": inst_qa} if inst_qa else {}),
             **({"season": {**season, "leaf_off_trees": leaf_off_trees}} if season else {}),
+            **(
+                {"phenology": {**pheno_site.as_dict(), "trees": dict(sorted(pheno_counts.items()))}}
+                if pheno_site is not None
+                else {}
+            ),
             "in_building_dropped": sum(r.get("in_building", 0) for r in results.values()),
             "hollow_dropped": sum(r.get("hollow_dropped", 0) for r in results.values()),
             "off_street": {
@@ -1386,6 +1412,7 @@ class VegetationStage:
         material: MaterialSpec,
         encoding: GltfEncoding,
         chosen: dict[str, str] | None = None,
+        seasonal: bool = False,
     ) -> tuple[dict[Cell, list[dict[str, Any]]], dict[str, Any]]:
         """Instanced detail tiles below each L3 cell (ADR 0082, 0086): its quarters, each
         with the cell's canopy patches there and its trees instanced from the library. A
@@ -1458,6 +1485,7 @@ class VegetationStage:
                         k,
                         tint=t.get("crown"),
                         leaf_off=bool(t.get("leaf_off")),
+                        phenology=int(t.get("phenology") or 0),
                     )
                 )
             return out_p
@@ -1515,6 +1543,7 @@ class VegetationStage:
                 box, size = inst.instanced_glb(
                     ws.path / uri, placements, rows, lib,
                     library_uri=f"{depth_up}{lib_dir_uri}", embed=embed, texture_set=textures,
+                    seasonal=seasonal,
                 )  # fmt: skip
                 uris.append(uri)
                 boxes.append(box)

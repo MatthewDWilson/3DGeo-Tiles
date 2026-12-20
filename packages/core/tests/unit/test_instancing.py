@@ -532,3 +532,53 @@ def test_candidate_models_depend_on_deciduous_not_on_the_season() -> None:
     only_ever = {**base, "models": ("cabbage_tree",), "deciduous": True}
     assert candidate_models(only_ever, sets, lib) == ["cabbage_tree"]  # nothing else fits
     assert candidate_models({**base, "models": ("nope",)}, sets, lib) == sets["round_broadleaf"]
+
+
+def test_seasonal_glb_splits_leaves_and_carries_phenology(tmp_path: Path) -> None:
+    """ADR 0092: in a seasonal tile each model's leaves and bark are separate nodes that
+    share the transforms; the leaves carry each tree's phenology code in a second
+    feature-ID set labelled ``phenology``, the bark carries 0 (never changes)."""
+    write_model(tmp_path, "m")
+    lib = inst.write_library([inst.load_exported(tmp_path, "m", "broadleaf")], tmp_path / "a")
+    pl = [
+        inst.Placement("m", (0.0, 0.0, 0.0), 0.5, (1.0, 1.0, 1.0), 0, phenology=130),
+        inst.Placement("m", (9.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 1, phenology=0),
+    ]
+    rows = [{"feature_id": f"tree:t:{k}", "feature_type": "tree"} for k in range(2)]
+    path = tmp_path / "t" / "s.glb"
+    inst.instanced_glb(path, pl, rows, lib, library_uri="../a/", seasonal=True)
+    doc = _glb_json(path)
+    data = path.read_bytes()
+    (n,) = struct.unpack("<I", data[12:16])
+    blob = data[20 + n + 8 :]
+    names = [nd["name"] for nd in doc["nodes"]]
+    assert names == ["m_leaves", "m_bark"]
+    leaves, bark = doc["nodes"]
+    la = leaves["extensions"]["EXT_mesh_gpu_instancing"]["attributes"]
+    ba = bark["extensions"]["EXT_mesh_gpu_instancing"]["attributes"]
+    assert la["TRANSLATION"] == ba["TRANSLATION"]  # the same instances
+    assert la["_FEATURE_ID_0"] == ba["_FEATURE_ID_0"]
+
+    def values(acc: int) -> list[float]:
+        a = doc["accessors"][acc]
+        v = doc["bufferViews"][a["bufferView"]]
+        return np.frombuffer(blob, "<f4", a["count"], v["byteOffset"]).tolist()
+
+    assert values(la["_FEATURE_ID_1"]) == [130.0, 0.0]
+    assert values(ba["_FEATURE_ID_1"]) == [0.0, 0.0]
+    for node in (leaves, bark):
+        sets = node["extensions"]["EXT_instance_features"]["featureIds"]
+        assert sets[0]["propertyTable"] == 0 and sets[1]["label"] == inst.PHENOLOGY_LABEL
+        assert "propertyTable" not in sets[1]
+    leaf_mats = {doc["materials"][p["material"]]["name"] for p in doc["meshes"][0]["primitives"]}
+    bark_mats = {doc["materials"][p["material"]]["name"] for p in doc["meshes"][1]["primitives"]}
+    assert all(m.startswith("leaves") for m in leaf_mats)
+    assert not any(m.startswith("leaves") for m in bark_mats)
+    # without seasonal, one node per model and no second set (products unchanged)
+    inst.instanced_glb(tmp_path / "t" / "p.glb", pl, rows, lib, library_uri="../a/")
+    plain = _glb_json(tmp_path / "t" / "p.glb")
+    assert [nd["name"] for nd in plain["nodes"]] == ["m"]
+    assert (
+        "_FEATURE_ID_1"
+        not in plain["nodes"][0]["extensions"]["EXT_mesh_gpu_instancing"]["attributes"]
+    )

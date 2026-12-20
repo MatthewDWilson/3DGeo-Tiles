@@ -140,3 +140,31 @@ def test_daily_series_is_periodic_and_hits_the_normals() -> None:
     with pytest.raises(ValueError):
         ph.daily(monthly[:11])
     assert np.all(np.isfinite(s))
+
+
+def test_codes_round_trip_and_evergreen_is_zero() -> None:
+    assert ph.code(None) == 0 and ph.decode(0) == (None, 0)
+    for pid in ph.profile_ids():
+        for j in (-ph.JITTER_DAYS, 0, ph.JITTER_DAYS):
+            c = ph.code(pid, j)
+            assert c >= ph.CODE_BASE and c < 2**24
+            assert ph.decode(c) == (pid, j)
+    with pytest.raises(ValueError):
+        ph.code("ulmus", 40)
+
+
+def test_viewer_table_lists_profiles_in_code_order() -> None:
+    t = ph.viewer_table(_site(BURLINGTON))
+    ids = [p["id"] for p in t["profiles"]]
+    assert ids == ph.profile_ids() and ids[0] == ph.GENERIC
+    assert t["site"]["peak_day"] == _site(BURLINGTON).peak
+    assert t["code"] == {"base": ph.CODE_BASE, "jitter_offset": ph.JITTER_OFFSET}
+    c = ph.code("acer-red-orange", 3)
+    assert t["profiles"][c // ph.CODE_BASE - 1]["id"] == "acer-red-orange"
+
+
+def test_latitude_fallback_is_opposite_by_hemisphere() -> None:
+    n = ph.site(ph.latitude_site(45.0), 45.0)
+    s = ph.site(ph.latitude_site(-45.0), -45.0)
+    assert _date(n.peak).month == 10 and _date(s.peak).month == 4  # type: ignore[arg-type]
+    assert "low confidence" in n.source

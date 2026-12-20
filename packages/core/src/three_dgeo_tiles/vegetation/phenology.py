@@ -261,3 +261,76 @@ def tree_state(
     if 0 < (day - end) % YEAR < (leafout - end) % YEAR:
         return None, 0.0  # winter: bare until leaf-out
     return None, 1.0
+
+
+# -- the viewer's encoding (ADR 0092) ---------------------------------------------------
+
+#: A tree's phenology code: (profile index + 1) * CODE_BASE + jitter + JITTER_OFFSET; 0 is
+#: a tree that never changes (evergreen). Integers below 2^24, exact as float feature IDs.
+CODE_BASE = 64
+JITTER_OFFSET = 32
+#: A tree's own shift of its dates (days), drawn uniformly in ±JITTER_DAYS.
+JITTER_DAYS = 6
+
+
+def profile_ids() -> list[str]:
+    """Profiles in code order: GENERIC first, then the table's ids sorted."""
+    return [GENERIC, *sorted(profiles()["profiles"])]
+
+
+def code(pid: str | None, jitter: int = 0) -> int:
+    """The phenology code for a profile (None: evergreen, 0) and a jitter in days."""
+    if pid is None:
+        return 0
+    if not -JITTER_OFFSET <= jitter < CODE_BASE - JITTER_OFFSET:
+        raise ValueError(f"jitter {jitter} out of range")
+    return (profile_ids().index(pid) + 1) * CODE_BASE + jitter + JITTER_OFFSET
+
+
+def decode(c: int) -> tuple[str | None, int]:
+    """(profile id or None, jitter) from a code."""
+    if c == 0:
+        return None, 0
+    return profile_ids()[c // CODE_BASE - 1], c % CODE_BASE - JITTER_OFFSET
+
+
+def latitude_site(lat: float) -> dict[str, Any]:
+    """A ``phenology`` block from latitude alone, where a site has no normals: the M12
+    scan's eastern North America fit (peak 288.3 - 2.1 (lat - 45) north-equivalent,
+    spring 125 + 3 (lat - 45)). Continental climates only; flagged as low confidence."""
+    a = abs(lat)
+    peak_n = round(288.3 - 2.1 * (a - 45.0)) - 1  # 0-based
+    spring_n = max(74, round(125 + 3 * (a - 45.0))) - 1
+    shift = HALF_YEAR if lat < 0 else 0
+    return {
+        "monthly_c": [0.0, 0.0, 5.0, 10.0, 15.0, 20.0, 22.0, 21.0, 16.0, 10.0, 4.0, 0.0],
+        "peak_day": (peak_n + shift) % YEAR,
+        "spring_day": (spring_n + shift) % YEAR,
+        "source": "latitude only (no normals for this site): low confidence",
+    }
+
+
+def viewer_table(s: Site) -> dict[str, Any]:
+    """What the viewer's shader needs (``extras.phenology`` of the vegetation layer
+    tileset): the site's dates, the code layout, and every profile in code order."""
+    rows = []
+    for pid in profile_ids():
+        p = profile(pid)
+        rows.append(
+            {
+                "id": pid,
+                "colours": [c.upper() for c in p.get("colours") or []],
+                "leafout": p.get("leafout"),
+                "colour_start": p.get("colour_start"),
+                "peak": p.get("peak"),
+                "fall_end": p.get("fall_end"),
+            }
+        )
+    return {
+        "version": str(profiles()["version"]),
+        "site": s.as_dict(),
+        "summer": "#4A6B35",
+        "mild_bare_days": MILD_BARE_DAYS,
+        "code": {"base": CODE_BASE, "jitter_offset": JITTER_OFFSET},
+        "profiles": rows,
+    }
