@@ -333,7 +333,7 @@ def test_photo_textures_are_checked(tmp_path: Path) -> None:
 
 
 def test_bark_material_per_kind() -> None:
-    assert [q.name for q in inst.cabbage_tree().parts] == ["bark_cabbage", "leaves_strap"]
+    assert inst.cabbage_tree().parts[0].name == "bark_cabbage"
     for part in ("bark", "bark_pine", "bark_cabbage"):
         assert inst.MATERIALS[part]["texture"] in inst.texture_files().files
 
@@ -390,3 +390,43 @@ def test_photo_textures_are_credited_in_the_product_attribution(tmp_path: Path) 
     assert md.startswith(plain.rstrip("\n"))
     assert "## Tree library textures" in md and "A. Person; CC BY 4.0" in md
     assert "https://example.org/file" in md
+
+
+def test_detail_models_are_data() -> None:
+    """ADR 0088: the models and the shapes they stand in for come from tree_models.json;
+    every entry names a source the stage can load and known leaf and bark kinds."""
+    from three_dgeo_tiles.vegetation.stage import DETAIL_MODELS, EXPORTED_MODELS, TREE_MODELS
+
+    names = [m["name"] for m in TREE_MODELS]
+    assert len(set(names)) == len(names)
+    for m in TREE_MODELS:
+        assert m["source"] in ("exported", "generated")
+        if m["source"] == "generated":
+            assert m["name"] in inst.GENERATED_MODELS
+        assert f"leaves_{m['leaf']}" in inst.MATERIALS
+        assert ("bark" if m["bark"] == "broadleaf" else f"bark_{m['bark']}") in inst.MATERIALS
+        assert m["shapes"] and m["species"]
+    assert DETAIL_MODELS["round_broadleaf"][-1] == "cabbage_tree"
+    assert ("pine_mature", "needle", "pine") in EXPORTED_MODELS
+
+
+def test_height_range_limits_a_model_unless_none_fits() -> None:
+    small, big = inst.cabbage_tree(), inst.cabbage_tree(seed=8)
+    lib = {
+        "small": inst.library_model(inst.Model("small", small.parts, licence="x", source="x")),
+        "big": inst.library_model(inst.Model("big", big.parts, licence="x", source="x")),
+    }
+    heights = {"small": (0.0, 6.0), "big": (6.0, 40.0)}
+    rng = np.random.default_rng(1)
+    picks = {inst.choose_model(["small", "big"], lib, 12.0, 3.0, rng, heights) for _ in range(20)}
+    assert picks == {"big"}
+    only_small = {"small": (0.0, 6.0)}
+    pick = inst.choose_model(["small"], lib, 12.0, 3.0, rng, only_small)
+    assert pick == "small"  # nothing fits: the range is ignored
+
+
+def test_cabbage_tree_has_tufts_and_a_straw_skirt() -> None:
+    m = inst.cabbage_tree()
+    assert [q.name for q in m.parts] == ["bark_cabbage", "leaves_strap", "skirt_cabbage"]
+    assert inst.MATERIALS["skirt_cabbage"]["color"][:3] != [1, 1, 1]  # not palette-tinted
+    assert 4000 < m.triangles < 10000

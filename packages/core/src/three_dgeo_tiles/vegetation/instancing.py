@@ -146,17 +146,20 @@ def load_exported(
 
 
 def cabbage_tree(seed: int = 7) -> Model:
-    """Tī kōuka: a trunk that forks once or twice, each branch ending in a rosette of
-    long strap leaves (crossed quads, drooping outward)."""
+    """Tī kōuka (A2, ADR 0088): a stout trunk that branches twice, each branch ending in
+    a dense, rounded tuft of long arching strap leaves, with a skirt of dead leaves
+    hanging below (``skirt_cabbage``: straw-coloured, not tinted by the palette)."""
     rng = np.random.default_rng(seed)
     pos: list[npt.NDArray[np.float64]] = []
     nrm: list[npt.NDArray[np.float64]] = []
     uv: list[npt.NDArray[np.float64]] = []
     idx: list[npt.NDArray[np.int64]] = []
-    lpos: list[npt.NDArray[np.float64]] = []
-    lnrm: list[npt.NDArray[np.float64]] = []
-    luv: list[npt.NDArray[np.float64]] = []
-    lidx: list[npt.NDArray[np.int64]] = []
+    #: leaf strips per material: positions, normals, uvs, indices
+    strips: dict[str, list[list[npt.NDArray[Any]]]] = {
+        "leaves_strap": [[], [], [], []],
+        "skirt_cabbage": [[], [], [], []],
+    }
+    up = np.array([0.0, 1.0, 0.0])
 
     def cylinder(a: npt.NDArray[np.float64], b: npt.NDArray[np.float64], r0: float,
                  r1: float, sides: int = 8) -> None:  # fmt: skip
@@ -181,40 +184,83 @@ def cabbage_tree(seed: int = 7) -> Model:
             tris += [[i0, i2, i1], [i1, i2, i3]]
         idx.append(np.array(tris))
 
-    def rosette(c: npt.NDArray[np.float64], n: int = 40, length: float = 0.9) -> None:
+    def strip(mat: str, points: npt.NDArray[np.float64], width: float) -> None:
+        """A leaf as a ribbon along ``points``, ``width`` wide, narrowing to the tip."""
+        out = strips[mat]
+        n = len(points)
+        d = points[-1] - points[0]
+        side = np.cross(d, up)
+        if np.linalg.norm(side) < 1e-6:
+            side = np.array([1.0, 0.0, 0.0])
+        side = side / np.linalg.norm(side)
+        base = sum(len(x) for x in out[0])
+        verts, uvs = [], []
+        for k, p in enumerate(points):
+            t = k / (n - 1)
+            w = width * (1.0 - 0.7 * t) / 2
+            verts += [p - side * w, p + side * w]
+            uvs += [[0.0, t], [1.0, t]]
+        nn = np.cross(side, d)
+        nn = nn / (np.linalg.norm(nn) or 1.0)
+        out[0].append(np.array(verts))
+        out[1].append(np.tile(nn, (2 * n, 1)))
+        out[2].append(np.array(uvs, dtype=np.float64))
+        tris = []
+        for k in range(n - 1):
+            a, b = base + 2 * k, base + 2 * k + 2
+            tris += [[a, a + 1, b + 1], [a, b + 1, b]]
+        out[3].append(np.array(tris))
+
+    def tuft(c: npt.NDArray[np.float64], n: int = 110, length: float = 0.9) -> None:
+        """Strap leaves in every direction from ``c``, arching under their weight; the
+        lower ones droop, so the tuft reads as a rounded head."""
         for _ in range(n):
             az = rng.uniform(0, 2 * math.pi)
-            el = rng.uniform(-0.9, 1.2)  # radians above horizontal: some up, some drooping
+            el = math.asin(rng.uniform(-0.75, 1.0))  # uniform over most of the sphere
             d = np.array([math.cos(az) * math.cos(el), math.sin(el), math.sin(az) * math.cos(el)])
-            side = np.cross(d, [0.0, 1.0, 0.0])
-            if np.linalg.norm(side) < 1e-6:
-                side = np.array([1.0, 0.0, 0.0])
-            side = side / np.linalg.norm(side) * 0.035
-            tip = c + d * length * rng.uniform(0.8, 1.1) + np.array([0, -0.15, 0]) * max(0.0, -el)
-            base = sum(len(x) for x in lpos)
-            quad = np.array([c - side, c + side, tip + side * 0.3, tip - side * 0.3])
-            lpos.append(quad)
-            nn = np.cross(side, tip - c)
-            nn = nn / (np.linalg.norm(nn) or 1.0)
-            lnrm.append(np.tile(nn, (4, 1)))
-            luv.append(np.array([[0, 0], [1, 0], [1, 1], [0, 1]], dtype=np.float64))
-            lidx.append(np.array([[base, base + 1, base + 2], [base, base + 2, base + 3]]))
+            ln = length * rng.uniform(0.75, 1.1)
+            sag = 0.35 * ln * (1.2 - math.sin(el))  # more droop for the outward leaves
+            pts = np.array([c + d * ln * t - up * sag * t * t for t in (0.0, 0.35, 0.7, 1.0)])
+            strip("leaves_strap", pts, 0.06)
+        for _ in range(n // 4):  # the skirt of dead leaves
+            az = rng.uniform(0, 2 * math.pi)
+            out = np.array([math.cos(az), 0.0, math.sin(az)])
+            top = c - up * 0.1 + out * 0.08
+            ln = length * rng.uniform(0.6, 0.9)
+            pts = np.array([top + out * 0.12 * t - up * ln * t for t in (0.0, 0.5, 1.0)])
+            strip("skirt_cabbage", pts, 0.05)
 
-    fork = np.array([0.0, 3.0, 0.0])
-    cylinder(np.zeros(3), fork, 0.18, 0.13)
-    for _k in range(int(rng.integers(2, 4))):
-        az = rng.uniform(0, 2 * math.pi)
-        tip = fork + np.array([math.cos(az) * 1.0, rng.uniform(2.2, 3.2), math.sin(az) * 1.0])
-        cylinder(fork, tip, 0.1, 0.07)
-        rosette(tip)
+    def branch(a: npt.NDArray[np.float64], d: npt.NDArray[np.float64], length: float,
+               r: float, depth: int) -> None:  # fmt: skip
+        b = a + d * length
+        cylinder(a, b, r, r * 0.85)
+        if depth == 0:
+            tuft(b + d * 0.05)
+            return
+        k = int(rng.integers(2, 4))
+        az0 = rng.uniform(0, 2 * math.pi)
+        for j in range(k):
+            az = az0 + 2 * math.pi * j / k + rng.uniform(-0.3, 0.3)
+            tilt = rng.uniform(0.45, 0.8)  # radians from vertical
+            nd = np.array(
+                [math.sin(tilt) * math.cos(az), math.cos(tilt), math.sin(tilt) * math.sin(az)]
+            )
+            nd = nd + d * 0.15
+            branch(b, nd / np.linalg.norm(nd), length * rng.uniform(0.75, 0.95), r * 0.7, depth - 1)
+
+    branch(np.zeros(3), up, 2.6, 0.24, 2)
     parts = [
         Part("bark_cabbage", np.concatenate(pos).astype(np.float32),
              np.concatenate(nrm).astype(np.float32), np.concatenate(uv).astype(np.float32),
              np.concatenate(idx).ravel().astype(np.uint32)),
-        Part("leaves_strap", np.concatenate(lpos).astype(np.float32),
-             np.concatenate(lnrm).astype(np.float32), np.concatenate(luv).astype(np.float32),
-             np.concatenate(lidx).ravel().astype(np.uint32)),
     ]  # fmt: skip
+    for mat in ("leaves_strap", "skirt_cabbage"):
+        p_, n_, u_, i_ = strips[mat]
+        parts.append(
+            Part(mat, np.concatenate(p_).astype(np.float32), np.concatenate(n_).astype(np.float32),
+                 np.concatenate(u_).astype(np.float32),
+                 np.concatenate(i_).ravel().astype(np.uint32))
+        )  # fmt: skip
     return Model(
         "cabbage_tree",
         _normalised(parts),
@@ -322,6 +368,8 @@ MATERIALS: dict[str, dict[str, Any]] = {
     "bark": {"texture": "bark.png", "alpha": False, "color": [1, 1, 1, 1]},
     "bark_pine": {"texture": "bark_pine.png", "alpha": False, "color": [1, 1, 1, 1]},
     "bark_cabbage": {"texture": "bark_cabbage.png", "alpha": False, "color": [1, 1, 1, 1]},
+    # tī kōuka's dead-leaf skirt: straw, not the crown colour (ADR 0088)
+    "skirt_cabbage": {"texture": "leaf_strap.png", "alpha": True, "color": [0.72, 0.62, 0.45, 1]},
     "leaves_broadleaf": {"texture": "leaf_broadleaf.png", "alpha": True, "color": [1, 1, 1, 1]},
     "leaves_needle": {"texture": "leaf_needle.png", "alpha": True, "color": [1, 1, 1, 1]},
     "leaves_strap": {"texture": "leaf_strap.png", "alpha": True, "color": [1, 1, 1, 1]},
@@ -401,6 +449,10 @@ def library_model(m: Model) -> LibraryModel:
             entries.append((attr, _aligned(chunks, data), len(data), len(a), typ))
         views.append((q.name, tuple(entries)))
     return LibraryModel(m, f"{m.name}.bin", b"".join(chunks), tuple(views))
+
+
+#: Models generated here, by name (``tree_models.json`` source ``generated``).
+GENERATED_MODELS: dict[str, Any] = {"cabbage_tree": cabbage_tree}
 
 
 def texture_credits(textures: TextureSet) -> list[dict[str, Any]]:
@@ -499,9 +551,15 @@ def choose_model(
     height_m: float,
     crown_radius_m: float,
     rng: np.random.Generator,
+    heights: Mapping[str, Sequence[float]] | None = None,
 ) -> str:
     """Among ``names``, a model whose crown radius/height ratio is close to the tree's:
-    every model within ``SHAPE_TOLERANCE`` (log ratio) of the closest is equally likely."""
+    every model within ``SHAPE_TOLERANCE`` (log ratio) of the closest is equally likely.
+    A model with a ``heights`` range [min, max] is considered only for trees in it,
+    unless no model fits (ADR 0088)."""
+    if heights:
+        fit = [n for n in names if n not in heights or heights[n][0] <= height_m <= heights[n][1]]
+        names = fit or names
     want = math.log(max(crown_radius_m, 0.1) / max(height_m, 0.5))
     dist = {n: abs(want - math.log(library[n].model.crown_radius_m / REF_HEIGHT_M)) for n in names}
     best = min(dist.values())

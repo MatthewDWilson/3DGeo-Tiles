@@ -556,24 +556,22 @@ def _attach_detail(
     walk(doc["root"])
 
 
-#: The detail models that stand in for each archetype (ADR 0086). Archetypes not listed
-#: keep their merged mesh in the detail tiles.
-DETAIL_MODELS: dict[str, list[str]] = {
-    "round_broadleaf": ["oak_medium", "ash_medium", "jacaranda", "cabbage_tree"],
-    "columnar": ["aspen_medium"],
-    "conifer": ["pine_medium", "pine_mature"],
-}
+#: The detail models, as data (``vegetation/tree_models.json``, ADR 0088).
+TREE_MODELS: list[dict[str, Any]] = json.loads(
+    (Path(__file__).with_name("tree_models.json")).read_text(encoding="utf-8")
+)["models"]
+
+#: The detail models that stand in for each archetype (crown shape), in file order.
+#: Archetypes not listed keep their merged mesh in the detail tiles.
+DETAIL_MODELS: dict[str, list[str]] = {}
+for _m in TREE_MODELS:
+    for _shape in _m["shapes"]:
+        DETAIL_MODELS.setdefault(_shape, []).append(_m["name"])
 
 
-#: The exported models in ``models_dir``: (name, leaf kind, bark kind). The generated
-#: ``cabbage_tree`` is added in code.
-EXPORTED_MODELS: tuple[tuple[str, str, str], ...] = (
-    ("oak_medium", "broadleaf", "broadleaf"),
-    ("ash_medium", "broadleaf", "broadleaf"),
-    ("aspen_medium", "broadleaf", "broadleaf"),
-    ("pine_medium", "needle", "pine"),
-    ("pine_mature", "needle", "pine"),
-    ("jacaranda", "broadleaf", "broadleaf"),
+#: The exported models in ``models_dir``: (name, leaf kind, bark kind).
+EXPORTED_MODELS: tuple[tuple[str, str, str], ...] = tuple(
+    (m["name"], m["leaf"], m["bark"]) for m in TREE_MODELS if m["source"] == "exported"
 )
 
 
@@ -602,6 +600,9 @@ def library_inputs(inst_cfg: Mapping[str, Any]) -> dict[str, Any]:
         # what the stage writes about the library: 2 adds the texture credits (ADR 0088)
         "outputs": 2,
         "version": str(lib_cfg.get("version") or inst.LIBRARY_VERSION),
+        "tree_models": hashlib.sha256(
+            Path(__file__).with_name("tree_models.json").read_bytes()
+        ).hexdigest(),
         "models": dict(sorted(files.items())),
         "textures": textures,
     }
@@ -1307,9 +1308,12 @@ class VegetationStage:
 
         mdir = Path(str(cfg["models_dir"])).expanduser()
         models = [
-            *(inst.load_exported(mdir, n, leaf, bark) for n, leaf, bark in EXPORTED_MODELS),
-            inst.cabbage_tree(),
+            inst.load_exported(mdir, m["name"], m["leaf"], m["bark"])
+            if m["source"] == "exported"
+            else inst.GENERATED_MODELS[m["name"]]()
+            for m in TREE_MODELS
         ]
+        heights = {m["name"]: m["height_m"] for m in TREE_MODELS if m.get("height_m")}
         sets = DETAIL_MODELS
         tdir = cfg.get("textures_dir")  # photo textures (A2, ADR 0088); None: generated
         textures = inst.texture_files(Path(str(tdir)).expanduser() if tdir else None)
@@ -1351,7 +1355,7 @@ class VegetationStage:
                 )
                 names = sets[t["kind"]]
                 name = str(only) if only else inst.choose_model(
-                    names, lib, t["height"], t["crown_radius"], rng
+                    names, lib, t["height"], t["crown_radius"], rng, heights
                 )  # fmt: skip
                 if chosen is not None:
                     chosen[str(t["row"]["feature_id"])] = name
