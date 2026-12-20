@@ -3,7 +3,8 @@
 
 Each row's name is resolved (``vegetation/taxa.py``). A species is kept as its own key
 only where it resolves differently from its genus (``Pinus radiata`` vs ``Pinus``,
-``Salix babylonica`` vs ``Salix``); otherwise it counts towards its genus. Keys that
+``Salix babylonica`` vs ``Salix``), or has another autumn profile (ADR 0092: ``Acer
+platanoides`` turns yellow, ``Acer`` red-orange); otherwise it counts towards its genus. Keys that
 resolve to no archetype are dropped. The commonest keys up to ``--share`` of the
 resolved trees are kept, with weights in trees per thousand (at least 1).
 
@@ -21,7 +22,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from three_dgeo_tiles.vegetation import taxa
+from three_dgeo_tiles.vegetation import phenology, taxa
 from three_dgeo_tiles.vegetation.stage import TREE_MODELS
 
 
@@ -58,7 +59,9 @@ def main(argv: list[str] | None = None) -> int:
         g = taxa.resolve(taxa.Taxon(t.genus), table, index, shapes)
         # A cultivar rule is not a style key: such trees count towards their species.
         plain = taxa.resolve(taxa.Taxon(t.genus, t.epithet), table, index, shapes)
-        k = t.species if t.epithet and key(plain) != key(g) else t.genus
+        autumn = phenology.profile_of(t.species) != phenology.profile_of(t.genus)
+        own = key(plain) != key(g) or autumn
+        k = t.species if t.epithet and own else t.genus
         if k == t.genus and g.archetype is None:
             dropped += int(row["n"])
             continue

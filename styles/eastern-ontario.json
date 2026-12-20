@@ -1,0 +1,1216 @@
+{
+  "id": "eastern-ontario",
+  "version": "0.1.0",
+  "scope": [
+    "CA",
+    "CA-ON"
+  ],
+  "provisional": true,
+  "description": "Provisional eastern Ontario profile for the autumn spike (ADR 0092, 0093): the default's colours and forms, with species weights from the City of Ottawa tree inventory (303,049 trees, OGL - City of Ottawa v2.0) and the seasons time slider on. Nearly all broadleaf trees here are deciduous.",
+  "global_seed": 0,
+  "building": {
+    "facade_palette": {
+      "residential": [
+        {
+          "colour": "#e4e0d5",
+          "weight": 0.22
+        },
+        {
+          "colour": "#d6d0c2",
+          "weight": 0.08
+        },
+        {
+          "colour": "#3b3d40",
+          "weight": 0.18
+        },
+        {
+          "colour": "#2b2e31",
+          "weight": 0.07
+        },
+        {
+          "colour": "#696d70",
+          "weight": 0.07
+        },
+        {
+          "colour": "#c3b384",
+          "weight": 0.06
+        },
+        {
+          "colour": "#7c8d70",
+          "weight": 0.05
+        },
+        {
+          "colour": "#8098a8",
+          "weight": 0.05
+        },
+        {
+          "colour": "#6a4031",
+          "weight": 0.08
+        },
+        {
+          "colour": "#5b493a",
+          "weight": 0.05
+        },
+        {
+          "colour": "#8f5e46",
+          "weight": 0.04
+        },
+        {
+          "colour": "#4d5a46",
+          "weight": 0.05
+        }
+      ],
+      "commercial": [
+        {
+          "colour": "#c1bdb5",
+          "weight": 0.22
+        },
+        {
+          "colour": "#b8b5ae",
+          "weight": 0.2
+        },
+        {
+          "colour": "#a3a19a",
+          "weight": 0.18
+        },
+        {
+          "colour": "#918e88",
+          "weight": 0.12
+        },
+        {
+          "colour": "#b7aa93",
+          "weight": 0.1
+        },
+        {
+          "colour": "#885e4d",
+          "weight": 0.08
+        },
+        {
+          "colour": "#6e7277",
+          "weight": 0.06
+        },
+        {
+          "colour": "#dad4c3",
+          "weight": 0.04
+        }
+      ],
+      "industrial": [
+        {
+          "colour": "#898f94",
+          "weight": 0.5
+        },
+        {
+          "colour": "#898f94",
+          "weight": 0.3
+        },
+        {
+          "colour": "#ada99f",
+          "weight": 0.2
+        }
+      ],
+      "stadium": [
+        {
+          "colour": "#d9d6cf",
+          "weight": 0.6
+        },
+        {
+          "colour": "#c4c1b9",
+          "weight": 0.4
+        }
+      ],
+      "other": [
+        {
+          "colour": "#ded9ce",
+          "weight": 0.3
+        },
+        {
+          "colour": "#3f4144",
+          "weight": 0.25
+        },
+        {
+          "colour": "#74797d",
+          "weight": 0.2
+        },
+        {
+          "colour": "#a59d8d",
+          "weight": 0.15
+        },
+        {
+          "colour": "#6a4031",
+          "weight": 0.1
+        }
+      ]
+    },
+    "roof_fallback_palette": [
+      {
+        "colour": "#4b494c",
+        "weight": 0.4
+      },
+      {
+        "colour": "#37383b",
+        "weight": 0.3
+      },
+      {
+        "colour": "#633d31",
+        "weight": 0.15
+      },
+      {
+        "colour": "#313c44",
+        "weight": 0.15
+      }
+    ],
+    "facade_jitter": {
+      "lightness": 0.08,
+      "saturation": 0.06,
+      "hue_deg": 10
+    },
+    "door": {
+      "width_m": 1.0,
+      "height_m": 2.1,
+      "offset_m": 0.05,
+      "street_reach_m": 40.0,
+      "palette": [
+        {
+          "colour": "#2f3133",
+          "weight": 0.25
+        },
+        {
+          "colour": "#f2f0ea",
+          "weight": 0.2
+        },
+        {
+          "colour": "#6b4a32",
+          "weight": 0.2
+        },
+        {
+          "colour": "#7a2a26",
+          "weight": 0.12
+        },
+        {
+          "colour": "#243a55",
+          "weight": 0.12
+        },
+        {
+          "colour": "#2f4a3a",
+          "weight": 0.11
+        }
+      ]
+    },
+    "roof_tone": {
+      "lightness": 0.6,
+      "saturation": 1.2
+    },
+    "roof_roughness": 0.8,
+    "facade_roughness": 0.9,
+    "roof_texture": {
+      "seed": 0,
+      "tile_m": {
+        "corrugated": 1.2,
+        "tile": 1.2,
+        "membrane": 4.0,
+        "gravel": 2.0
+      },
+      "flat": {
+        "membrane": 0.7,
+        "gravel": 0.3
+      },
+      "pitched": {
+        "corrugated": 0.65,
+        "tile": 0.35
+      },
+      "by_group": {
+        "stadium": {
+          "flat": {
+            "membrane": 1.0
+          },
+          "pitched": {
+            "membrane": 0.6,
+            "corrugated": 0.4
+          }
+        },
+        "commercial": {
+          "flat": {
+            "membrane": 0.6,
+            "gravel": 0.4
+          },
+          "pitched": {
+            "corrugated": 0.9,
+            "tile": 0.1
+          }
+        },
+        "industrial": {
+          "flat": {
+            "membrane": 0.5,
+            "corrugated": 0.5
+          },
+          "pitched": {
+            "corrugated": 1.0
+          }
+        }
+      }
+    },
+    "facade_texture": {
+      "seed": 0,
+      "bay_m": 3.0,
+      "storey_m": 3.0,
+      "window": 0.57,
+      "contrast": 0.5,
+      "variants": [
+        {
+          "weight": 0.35
+        },
+        {
+          "weight": 0.2,
+          "window": 0.82,
+          "window_h": 0.45,
+          "bay_m": 3.6
+        },
+        {
+          "weight": 0.2,
+          "window": 0.42,
+          "window_h": 0.55,
+          "bay_m": 2.6,
+          "storey_m": 2.8
+        },
+        {
+          "weight": 0.15,
+          "window": 0.63,
+          "window_h": 0.35,
+          "bay_m": 3.2,
+          "contrast": 0.45
+        },
+        {
+          "weight": 0.1,
+          "window": 0.85,
+          "window_h": 0.55,
+          "bay_m": 4.0,
+          "contrast": 0.55
+        }
+      ],
+      "by_group": {
+        "stadium": {
+          "pattern": "stands",
+          "bay_m": 8.0,
+          "storey_m": 12.0,
+          "window": 0.7,
+          "contrast": 0.6,
+          "variants": [
+            {
+              "weight": 1.0
+            }
+          ]
+        },
+        "commercial": {
+          "pattern": "glazed",
+          "bay_m": 3.6,
+          "storey_m": 3.6,
+          "window": 0.55,
+          "contrast": 0.55,
+          "variants": [
+            {
+              "weight": 0.4
+            },
+            {
+              "weight": 0.25,
+              "window": 0.7,
+              "bay_m": 3.0,
+              "storey_m": 3.8
+            },
+            {
+              "weight": 0.2,
+              "window": 0.42,
+              "bay_m": 4.5,
+              "storey_m": 3.4,
+              "contrast": 0.5
+            },
+            {
+              "weight": 0.15,
+              "pattern": "punched",
+              "window": 0.45,
+              "window_h": 0.5,
+              "bay_m": 3.0,
+              "storey_m": 3.5
+            }
+          ]
+        },
+        "industrial": {
+          "pattern": "cladding",
+          "bay_m": 6.0,
+          "storey_m": 6.0,
+          "window": 0.5,
+          "contrast": 0.5,
+          "variants": [
+            {
+              "weight": 0.5
+            },
+            {
+              "weight": 0.3,
+              "window": 0.0,
+              "bay_m": 5.0
+            },
+            {
+              "weight": 0.2,
+              "window": 0.3,
+              "bay_m": 7.5,
+              "storey_m": 7.0,
+              "contrast": 0.6
+            }
+          ]
+        }
+      }
+    }
+  },
+  "road": {
+    "surface_by_class": {
+      "motorway": {
+        "colour": "#4f5052",
+        "roughness": 0.95
+      },
+      "trunk": {
+        "colour": "#4f5052",
+        "roughness": 0.95
+      },
+      "primary": {
+        "colour": "#545557",
+        "roughness": 0.95
+      },
+      "secondary": {
+        "colour": "#56575a",
+        "roughness": 0.95
+      },
+      "tertiary": {
+        "colour": "#5a5b5d",
+        "roughness": 0.95
+      },
+      "residential": {
+        "colour": "#5e5f61",
+        "roughness": 0.95
+      },
+      "living_street": {
+        "colour": "#6a6a6a",
+        "roughness": 0.95
+      },
+      "unclassified": {
+        "colour": "#5e5f61",
+        "roughness": 0.95
+      },
+      "service": {
+        "colour": "#666769",
+        "roughness": 0.95
+      },
+      "track": {
+        "colour": "#8a7b62",
+        "roughness": 0.95
+      },
+      "cycleway": {
+        "colour": "#6f6a68",
+        "roughness": 0.95
+      },
+      "pedestrian": {
+        "colour": "#9a958c",
+        "roughness": 0.95
+      },
+      "footway": {
+        "colour": "#9a958c",
+        "roughness": 0.95
+      },
+      "path": {
+        "colour": "#8f8676",
+        "roughness": 0.95
+      },
+      "steps": {
+        "colour": "#9a958c",
+        "roughness": 0.95
+      },
+      "standard_gauge": {
+        "colour": "#a39684",
+        "roughness": 0.95
+      },
+      "narrow_gauge": {
+        "colour": "#a39684",
+        "roughness": 0.95
+      }
+    },
+    "default": {
+      "colour": "#5e5f61",
+      "roughness": 0.95
+    },
+    "unpaved": {
+      "colour": "#8a7b62",
+      "roughness": 0.95
+    },
+    "width_by_class": {
+      "motorway": 14,
+      "trunk": 12,
+      "primary": 12,
+      "secondary": 10,
+      "tertiary": 8,
+      "residential": 7,
+      "living_street": 6,
+      "unclassified": 6,
+      "service": 4,
+      "cycleway": 2,
+      "footway": 1.8,
+      "path": 1.8,
+      "pedestrian": 1.8,
+      "steps": 1.5,
+      "track": 3,
+      "standard_gauge": 3.6,
+      "narrow_gauge": 3.2
+    },
+    "default_width_m": 4.0,
+    "bridge_structure": {
+      "colour": "#9c9a93",
+      "roughness": 0.9
+    },
+    "rail_track": {
+      "colour": "#4a4643",
+      "roughness": 0.6
+    },
+    "rail_sleeper": {
+      "colour": "#8b877f",
+      "roughness": 0.9
+    },
+    "markings": {
+      "colour": "#e6e4dc",
+      "by_class": {
+        "motorway": "divided",
+        "trunk": "arterial",
+        "primary": "arterial",
+        "secondary": "arterial",
+        "tertiary": "collector",
+        "residential": "local",
+        "unclassified": "local"
+      },
+      "line_width_m": 0.15,
+      "min_width_m": 5.5,
+      "edge_inset_m": 0.35,
+      "lane_width_m": 3.5,
+      "dash_m": 3.0,
+      "gap_m": 7.0,
+      "lane_dash_m": 3.0,
+      "lane_gap_m": 9.0,
+      "collector_edges_min_m": 9.0,
+      "local_edges_min_m": 5.5,
+      "junctions": {
+        "mouth_clearance_m": 1.0,
+        "give_way": {
+          "setback_m": 0.6,
+          "dash_m": 0.6,
+          "gap_m": 0.6,
+          "width_m": 0.3
+        }
+      },
+      "lift_m": 0.04
+    }
+  },
+  "ground": {
+    "seed": 0,
+    "evidence_res_m": 0.5,
+    "evidence_sigma_m": 4.0,
+    "fill_sigma_m": 12.0,
+    "green_sigma_m": 1.5,
+    "green_threshold": 0.04,
+    "green_soft": 0.03,
+    "shadow_ratio": 0.7,
+    "blue_max": 18,
+    "mask_footprint_m": 1.5,
+    "mask_road_m": 4.0,
+    "ndsm_mask_m": 1.5,
+    "ndsm_grow_m": 1.0,
+    "layover_min_m": 15.0,
+    "layover_ratio": 0.2,
+    "layover_max_m": 25.0,
+    "parking": {
+      "colour": "#e8e6df",
+      "opacity": 0.85,
+      "line_width_m": 0.12,
+      "bay_w_m": 2.5,
+      "bay_d_m": 5.0,
+      "aisle_m": 6.0,
+      "edge_m": 0.5,
+      "obstacle_m": 1.0,
+      "min_area_m2": 300,
+      "max_px_m": 0.25
+    },
+    "priority": [
+      "garden",
+      "pasture",
+      "paved",
+      "grass",
+      "bare",
+      "woodland",
+      "gravel",
+      "sand",
+      "wetland",
+      "asphalt",
+      "water"
+    ],
+    "materials": {
+      "grass": {
+        "colour": "#6f8a4a",
+        "evidence": 0.9,
+        "detail": 0.6,
+        "noise": [
+          [
+            6.0,
+            0.06
+          ],
+          [
+            1.5,
+            0.05
+          ],
+          [
+            0.4,
+            0.06
+          ],
+          [
+            0.12,
+            0.05
+          ]
+        ]
+      },
+      "pasture": {
+        "colour": "#7f8c52",
+        "evidence": 0.9,
+        "detail": 0.5,
+        "noise": [
+          [
+            20.0,
+            0.06
+          ],
+          [
+            4.0,
+            0.05
+          ],
+          [
+            0.8,
+            0.04
+          ],
+          [
+            0.2,
+            0.04
+          ]
+        ]
+      },
+      "paved": {
+        "colour": "#8a8781",
+        "evidence": 0.8,
+        "detail": 0.3,
+        "noise": [
+          [
+            8.0,
+            0.04
+          ],
+          [
+            1.0,
+            0.03
+          ],
+          [
+            0.15,
+            0.06
+          ]
+        ]
+      },
+      "asphalt": {
+        "colour": "#4a4b4d",
+        "evidence": 0.5,
+        "detail": 0.1,
+        "noise": [
+          [
+            6.0,
+            0.04
+          ],
+          [
+            0.8,
+            0.03
+          ],
+          [
+            0.12,
+            0.05
+          ]
+        ]
+      },
+      "bare": {
+        "colour": "#8a7a62",
+        "evidence": 0.9,
+        "detail": 0.5,
+        "noise": [
+          [
+            5.0,
+            0.08
+          ],
+          [
+            0.8,
+            0.06
+          ],
+          [
+            0.15,
+            0.06
+          ]
+        ]
+      },
+      "woodland": {
+        "colour": "#4a5a34",
+        "evidence": 0.8,
+        "detail": 0.5,
+        "canopy_shade": 0.8,
+        "noise": [
+          [
+            8.0,
+            0.1
+          ],
+          [
+            3.0,
+            0.1
+          ],
+          [
+            0.6,
+            0.08
+          ],
+          [
+            0.15,
+            0.05
+          ]
+        ]
+      },
+      "wetland": {
+        "colour": "#5f6b4a",
+        "evidence": 0.8,
+        "detail": 0.5,
+        "canopy_shade": 0.4,
+        "noise": [
+          [
+            10.0,
+            0.08
+          ],
+          [
+            1.0,
+            0.06
+          ]
+        ]
+      },
+      "sand": {
+        "colour": "#c9b88f",
+        "evidence": 0.8,
+        "detail": 0.4,
+        "noise": [
+          [
+            4.0,
+            0.04
+          ],
+          [
+            0.3,
+            0.04
+          ]
+        ]
+      },
+      "gravel": {
+        "colour": "#8f8b84",
+        "evidence": 0.8,
+        "detail": 0.4,
+        "noise": [
+          [
+            2.0,
+            0.05
+          ],
+          [
+            0.25,
+            0.08
+          ],
+          [
+            0.08,
+            0.06
+          ]
+        ]
+      },
+      "water": {
+        "colour": "#3d4a4e",
+        "evidence": 0.6,
+        "detail": 0.0,
+        "noise": [
+          [
+            10.0,
+            0.03
+          ]
+        ]
+      }
+    },
+    "land": {
+      "by_class": {
+        "grass": "grass",
+        "park": "grass",
+        "pitch": "grass",
+        "playground": "grass",
+        "recreation_ground": "grass",
+        "village_green": "grass",
+        "dog_park": "grass",
+        "cemetery": "grass",
+        "golf_course": "grass",
+        "fairway": "grass",
+        "tee": "grass",
+        "green": "grass",
+        "rough": "grass",
+        "grassland": "grass",
+        "meadow": "pasture",
+        "farmland": "pasture",
+        "farmyard": "bare",
+        "orchard": "pasture",
+        "vineyard": "pasture",
+        "garden": "garden",
+        "allotments": "garden",
+        "residential": "garden",
+        "school": "garden",
+        "kindergarten": "garden",
+        "university": "garden",
+        "college": "garden",
+        "hospital": "garden",
+        "industrial": "paved",
+        "commercial": "paved",
+        "retail": "paved",
+        "railway": "gravel",
+        "parking": "asphalt",
+        "parking_space": "asphalt",
+        "parking_unpaved": "gravel",
+        "pedestrian": "paved",
+        "plaza": "paved",
+        "garages": "paved",
+        "depot": "paved",
+        "port": "paved",
+        "track": "bare",
+        "construction": "bare",
+        "brownfield": "bare",
+        "landfill": "bare",
+        "quarry": "gravel",
+        "bunker": "sand",
+        "sand": "sand",
+        "beach": "sand",
+        "dune": "sand",
+        "shingle": "gravel",
+        "scree": "gravel",
+        "bare_rock": "gravel",
+        "rock": "gravel",
+        "forest": "woodland",
+        "wood": "woodland",
+        "scrub": "woodland",
+        "heath": "woodland",
+        "wetland": "wetland",
+        "marsh": "wetland",
+        "swamp": "wetland",
+        "reedbed": "wetland"
+      },
+      "by_subtype": {
+        "developed": "paved",
+        "residential": "garden",
+        "agriculture": "pasture",
+        "park": "grass",
+        "recreation": "grass",
+        "golf": "grass",
+        "education": "garden",
+        "horticulture": "garden",
+        "managed": "grass",
+        "cemetery": "grass",
+        "construction": "bare",
+        "medical": "garden",
+        "forest": "woodland",
+        "tree": "woodland",
+        "shrub": "woodland",
+        "wetland": "wetland",
+        "rock": "gravel",
+        "sand": "sand",
+        "grass": "grass"
+      }
+    }
+  },
+  "tree": {
+    "archetype_weights": {
+      "6": {
+        "round_broadleaf": 0.7,
+        "columnar": 0.2,
+        "conifer": 0.1
+      },
+      "15": {
+        "round_broadleaf": 0.6,
+        "conifer": 0.25,
+        "columnar": 0.15
+      },
+      "inf": {
+        "round_broadleaf": 0.5,
+        "conifer": 0.4,
+        "columnar": 0.1
+      }
+    },
+    "crown_palette": [
+      {
+        "colour": "#4a6b3a",
+        "weight": 0.25
+      },
+      {
+        "colour": "#557a3f",
+        "weight": 0.2
+      },
+      {
+        "colour": "#3f5e34",
+        "weight": 0.2
+      },
+      {
+        "colour": "#62803f",
+        "weight": 0.15
+      },
+      {
+        "colour": "#4d6e45",
+        "weight": 0.1
+      },
+      {
+        "colour": "#6b7f45",
+        "weight": 0.1
+      }
+    ],
+    "crown_palette_by_archetype": {
+      "mangrove": [
+        {
+          "colour": "#6b7550",
+          "weight": 0.35
+        },
+        {
+          "colour": "#5f6a47",
+          "weight": 0.3
+        },
+        {
+          "colour": "#77805a",
+          "weight": 0.2
+        },
+        {
+          "colour": "#56603f",
+          "weight": 0.15
+        }
+      ],
+      "conifer": [
+        {
+          "colour": "#2f4a2c",
+          "weight": 0.3
+        },
+        {
+          "colour": "#34502f",
+          "weight": 0.25
+        },
+        {
+          "colour": "#263d26",
+          "weight": 0.2
+        },
+        {
+          "colour": "#3b5636",
+          "weight": 0.15
+        },
+        {
+          "colour": "#2b4536",
+          "weight": 0.1
+        }
+      ],
+      "round_broadleaf": [
+        {
+          "colour": "#5f8a42",
+          "weight": 0.25
+        },
+        {
+          "colour": "#6d9447",
+          "weight": 0.2
+        },
+        {
+          "colour": "#78a04f",
+          "weight": 0.15
+        },
+        {
+          "colour": "#567f3c",
+          "weight": 0.15
+        },
+        {
+          "colour": "#86a85c",
+          "weight": 0.1
+        },
+        {
+          "colour": "#4f7a3c",
+          "weight": 0.15
+        }
+      ],
+      "columnar": [
+        {
+          "colour": "#46693a",
+          "weight": 0.35
+        },
+        {
+          "colour": "#3f6136",
+          "weight": 0.3
+        },
+        {
+          "colour": "#557a40",
+          "weight": 0.2
+        },
+        {
+          "colour": "#4b6e46",
+          "weight": 0.15
+        }
+      ]
+    },
+    "species_weights": {
+      "Acer": 187,
+      "Acer negundo": 17,
+      "Acer platanoides": 67,
+      "Acer saccharinum": 30,
+      "Amelanchier": 29,
+      "Betula": 7,
+      "Celtis": 35,
+      "Cercidiphyllum": 7,
+      "Fraxinus": 39,
+      "Ginkgo": 16,
+      "Gleditsia": 58,
+      "Malus": 40,
+      "Picea": 116,
+      "Pinus": 52,
+      "Populus": 18,
+      "Prunus": 8,
+      "Pyrus": 6,
+      "Quercus": 55,
+      "Sorbus": 7,
+      "Syringa": 46,
+      "Thuja": 16,
+      "Tilia": 55,
+      "Ulmus": 43
+    },
+    "trunk_colour": "#5b4636",
+    "canopy_colour": "#4f6f3d",
+    "roughness": 0.9,
+    "season": {
+      "mode": "time_slider",
+      "transition_as": "leaf_on",
+      "deciduous_share": {
+        "round_broadleaf": 0.95,
+        "columnar": 0.9
+      },
+      "leaf_off_palette": [
+        {
+          "colour": "#857a6a",
+          "weight": 0.35
+        },
+        {
+          "colour": "#766c5e",
+          "weight": 0.3
+        },
+        {
+          "colour": "#968c7b",
+          "weight": 0.2
+        },
+        {
+          "colour": "#665e53",
+          "weight": 0.15
+        }
+      ]
+    },
+    "foliage_texture": {
+      "seed": 0,
+      "repeat_m": 2.0,
+      "contrast": 0.45
+    }
+  },
+  "water": {
+    "colour": "#3d5f73",
+    "alpha": 0.85,
+    "roughness": 0.35,
+    "shore_colour": "#6a8f8c",
+    "gradient_m": 30.0,
+    "ripple": {
+      "seed": 0,
+      "tile_m": 24.0,
+      "contrast": 0.25
+    },
+    "far_colour": "#2b4d66",
+    "far_gradient_m": 400.0,
+    "sediment": {
+      "colour": "#9a8a62",
+      "reach_m": 400.0,
+      "strength": 0.7
+    }
+  },
+  "barrier": {
+    "description": "Fences, hedges and walls (issue #31, ADR 0038). Mapped OSM barriers keep their class's type; elsewhere rule lines around the plots of houses in residential land use. Front lines take a type per plot from front_weights (none leaves the front open), side and edge lines from side_weights; the photo and nDSM can make any rule line a hedge.",
+    "roughness": 0.9,
+    "types": {
+      "paling_fence": {
+        "kind": "fence",
+        "height_m": 1.8,
+        "width_m": 0.06,
+        "palette": [
+          {
+            "colour": "#a8957c",
+            "weight": 0.35
+          },
+          {
+            "colour": "#968670",
+            "weight": 0.25
+          },
+          {
+            "colour": "#b5afa3",
+            "weight": 0.25
+          },
+          {
+            "colour": "#7a6a58",
+            "weight": 0.15
+          }
+        ]
+      },
+      "picket_fence": {
+        "kind": "fence",
+        "height_m": 1.0,
+        "width_m": 0.05,
+        "palette": [
+          {
+            "colour": "#e8e6df",
+            "weight": 0.6
+          },
+          {
+            "colour": "#3b3d40",
+            "weight": 0.2
+          },
+          {
+            "colour": "#8a7560",
+            "weight": 0.2
+          }
+        ]
+      },
+      "low_wall": {
+        "kind": "wall",
+        "height_m": 0.9,
+        "width_m": 0.2,
+        "palette": [
+          {
+            "colour": "#d9d6cc",
+            "weight": 0.35
+          },
+          {
+            "colour": "#a9a49a",
+            "weight": 0.3
+          },
+          {
+            "colour": "#8c5a46",
+            "weight": 0.2
+          },
+          {
+            "colour": "#5e5f60",
+            "weight": 0.15
+          }
+        ]
+      },
+      "wall": {
+        "kind": "wall",
+        "height_m": 1.8,
+        "width_m": 0.25,
+        "palette": [
+          {
+            "colour": "#cfcbc0",
+            "weight": 0.4
+          },
+          {
+            "colour": "#9c978d",
+            "weight": 0.35
+          },
+          {
+            "colour": "#8c5a46",
+            "weight": 0.25
+          }
+        ]
+      },
+      "retaining_wall": {
+        "kind": "wall",
+        "height_m": 1.0,
+        "width_m": 0.3,
+        "palette": [
+          {
+            "colour": "#8f8a80",
+            "weight": 0.6
+          },
+          {
+            "colour": "#6f6a62",
+            "weight": 0.4
+          }
+        ]
+      },
+      "hedge": {
+        "kind": "hedge",
+        "height_m": 1.5,
+        "width_m": 0.8,
+        "palette": [
+          {
+            "colour": "#3f5a32",
+            "weight": 0.4
+          },
+          {
+            "colour": "#4a6b3a",
+            "weight": 0.35
+          },
+          {
+            "colour": "#2f4528",
+            "weight": 0.25
+          }
+        ]
+      },
+      "guard_rail": {
+        "kind": "rail",
+        "height_m": 0.75,
+        "width_m": 0.1,
+        "palette": [
+          {
+            "colour": "#a3a6a8",
+            "weight": 1.0
+          }
+        ]
+      }
+    },
+    "textures": {
+      "fence": {
+        "seed": 31,
+        "repeat_m": 1.5
+      },
+      "wall": {
+        "seed": 32,
+        "repeat_m": 3.2
+      },
+      "hedge": {
+        "seed": 33,
+        "repeat_m": 2.0
+      }
+    },
+    "mapped": {
+      "fence": "paling_fence",
+      "wall": "wall",
+      "city_wall": "wall",
+      "retaining_wall": "retaining_wall",
+      "hedge": "hedge",
+      "guard_rail": "guard_rail"
+    },
+    "rules": {
+      "residential_classes": [
+        "residential"
+      ],
+      "house_area_m2": [
+        60,
+        400
+      ],
+      "front_setback_m": 2.5,
+      "front_max_m": 8.0,
+      "reach_m": 30,
+      "clearance_m": 0.4,
+      "mapped_clear_m": 1.5,
+      "driveway_gap_m": 3.0,
+      "front_weights": {
+        "none": 0.3,
+        "low_wall": 0.25,
+        "hedge": 0.2,
+        "picket_fence": 0.25
+      },
+      "side_weights": {
+        "paling_fence": 0.85,
+        "hedge": 0.15
+      }
+    }
+  }
+}
