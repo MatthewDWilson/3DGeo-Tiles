@@ -1,0 +1,711 @@
+{
+ "version": "1.0.0",
+ "_note": "Autumn phenology by genus (ADR 0092), from the M12 agent's table of 21 Dec 2026 (scripts/phenology/build_profiles.py). Offsets are days: leafout from the spring base, the others from the site's peak. Colours run from first turning to peak to late; summer green is the renderer's own. Colour words are sourced; hex colours and offsets are estimates, marked [U] in the notes where unverified. A genus maps to its first group; species named in a group map to that group.",
+ "profiles": {
+  "acer-red-orange": {
+   "genus": "Acer",
+   "group": "red-orange (A. rubrum; A. saccharum; A. palmatum; A. x freemanii)",
+   "habit": "deciduous",
+   "colours": [
+    "#D9A13B",
+    "#E0661F",
+    "#C0281E",
+    "#7A1F1F"
+   ],
+   "leafout": 0,
+   "colour_start": -14,
+   "peak": 0,
+   "fall_end": 14,
+   "colour_words": "red, orange, yellow (A. rubrum: Gold/Yellow, Red/Burgundy; A. saccharum: Gold/Yellow, Orange, Red/Burgundy; A. x freemanii: Orange, Red/Burgundy; A. palmatum: + Purple/Lavender)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "base date P is this group's peak; A. rubrum often starts earliest (swamp/stressed trees from -21); A. palmatum ~+7",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/acer-rubrum/",
+    "https://plants.ces.ncsu.edu/plants/acer-saccharum/",
+    "https://plants.ces.ncsu.edu/plants/acer-x-freemanii/",
+    "https://plants.ces.ncsu.edu/plants/acer-palmatum/"
+   ]
+  },
+  "acer-yellow": {
+   "genus": "Acer",
+   "group": "yellow (A. platanoides; A. saccharinum; A. negundo; A. pseudoplatanus)",
+   "habit": "deciduous",
+   "colours": [
+    "#B9B24A",
+    "#E2C23A",
+    "#B58A3A"
+   ],
+   "leafout": -3,
+   "colour_start": -7,
+   "peak": 5,
+   "fall_end": 21,
+   "colour_words": "yellow; A. platanoides 'an unremarkable yellow'; A. saccharinum 'yellow, brown, green combination'; A. negundo Brown/Copper, Gold/Yellow 'not showy'; A. pseudoplatanus 'Insignificant'",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "A. platanoides late (peak +7, holds leaves to +25); A. saccharinum and A. negundo earlier (peak -3, drop +10); A. pseudoplatanus dull yellow-brown, late (+10), often drops brown",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/acer-platanoides/",
+    "https://plants.ces.ncsu.edu/plants/acer-saccharinum/",
+    "https://plants.ces.ncsu.edu/plants/acer-negundo/",
+    "https://plants.ces.ncsu.edu/plants/acer-pseudoplatanus/"
+   ]
+  },
+  "aesculus": {
+   "genus": "Aesculus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#B8A848",
+    "#C89A38",
+    "#8E6436"
+   ],
+   "leafout": -7,
+   "colour_start": -21,
+   "peak": -5,
+   "fall_end": 10,
+   "colour_words": "Gold/Yellow; 'non-showy… yellow' (A. hippocastanum)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "early browning in Europe from leaf-miner (Cameraria) damage — 'almost all horse chestnuts are affected' in Berlin (berlin.de, V-s)",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/aesculus-hippocastanum/"
+   ]
+  },
+  "alnus": {
+   "genus": "Alnus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#6E7A3A",
+    "#7A6A3A",
+    "#6A5434"
+   ],
+   "leafout": -7,
+   "colour_start": 10,
+   "peak": 20,
+   "fall_end": 30,
+   "colour_words": "Brown/Copper; 'either remain green or turn brown' (A. glutinosa)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "drops largely green — render as density loss, little hue shift",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/alnus-glutinosa/"
+   ]
+  },
+  "betula": {
+   "genus": "Betula",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#C9C24E",
+    "#E8C832",
+    "#C9A23A"
+   ],
+   "leafout": -7,
+   "colour_start": -10,
+   "peak": 0,
+   "fall_end": 14,
+   "colour_words": "Gold/Yellow; 'rich yellow to golden yellow' (B. papyrifera)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "early leaf-out",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/betula-papyrifera/"
+   ]
+  },
+  "carpinus": {
+   "genus": "Carpinus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#BCB444",
+    "#E0C038",
+    "#A07A3A"
+   ],
+   "leafout": 0,
+   "colour_start": 0,
+   "peak": 10,
+   "fall_end": 28,
+   "colour_words": "Gold/Yellow; 'bright yellow' (C. betulus)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "young trees/hedges marcescent [U]",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/carpinus-betulus/"
+   ]
+  },
+  "cornus": {
+   "genus": "Cornus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#A8402A",
+    "#8E2232",
+    "#5E1E36"
+   ],
+   "leafout": 0,
+   "colour_start": -14,
+   "peak": -3,
+   "fall_end": 10,
+   "colour_words": "Purple/Lavender, Red/Burgundy (C. florida)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/cornus-florida/"
+   ]
+  },
+  "fagus": {
+   "genus": "Fagus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#B8A03A",
+    "#C08A30",
+    "#9A6A34",
+    "#8A6A44"
+   ],
+   "leafout": 3,
+   "colour_start": 3,
+   "peak": 14,
+   "fall_end": 30,
+   "colour_words": "Brown/Copper, Gold/Yellow (F. sylvatica; F. grandifolia)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "late; marcescent juveniles/hedges keep tan leaves to spring (F. grandifolia 'leaves often last into winter')",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/fagus-sylvatica/",
+    "https://plants.ces.ncsu.edu/plants/fagus-grandifolia/"
+   ]
+  },
+  "fraxinus": {
+   "genus": "Fraxinus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#C2B84A",
+    "#D9B43A",
+    "#7A3A5A"
+   ],
+   "leafout": 14,
+   "colour_start": -21,
+   "peak": -10,
+   "fall_end": 0,
+   "colour_words": "F. americana Gold/Yellow, Purple/Lavender, Red/Burgundy; F. pennsylvanica Brown/Copper, Gold/Yellow",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "late leaf-out, EARLY drop (leaflets fall green-yellow); white ash purple tint optional",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/fraxinus-americana/",
+    "https://plants.ces.ncsu.edu/plants/fraxinus-pennsylvanica/"
+   ]
+  },
+  "ginkgo": {
+   "genus": "Ginkgo",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#C8C040",
+    "#F2C21A",
+    "#E8B417"
+   ],
+   "leafout": 3,
+   "colour_start": 0,
+   "peak": 10,
+   "fall_end": 14,
+   "colour_words": "'turn golden yellow'",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "SUDDEN drop: whole canopy falls within ~3 days after first hard frost [U, widely reported]; set fall window peak+11..peak+14",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/ginkgo-biloba/",
+    "https://www.purdue.edu/fnr/extension/?p=18626"
+   ]
+  },
+  "gleditsia": {
+   "genus": "Gleditsia",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#C8C050",
+    "#E4CC4A",
+    "#D8C08A"
+   ],
+   "leafout": 14,
+   "colour_start": -14,
+   "peak": -5,
+   "fall_end": 5,
+   "colour_words": "Cream/Tan, Gold/Yellow",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "late leaf-out, early drop; tiny leaflets so canopy thins fast",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/gleditsia-triacanthos/"
+   ]
+  },
+  "jacaranda": {
+   "genus": "Jacaranda",
+   "group": "",
+   "habit": "semi",
+   "colours": [
+    "#9AA048",
+    "#B0A858"
+   ],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "none (UF 'fall color: none' V-s)",
+   "colour_source": "UF/IFAS Gardening Solutions [V] (deciduous)",
+   "notes": "NO autumn colour; leaf drop late winter–early spring: render thinning from L-45 to L-5 (Sep–Oct S / Mar–Apr N) then re-leafing during bloom [U]",
+   "sources": [
+    "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/jacaranda",
+    "https://plants.ces.ncsu.edu/plants/jacaranda-mimosifolia/"
+   ]
+  },
+  "juglans": {
+   "genus": "Juglans",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#B8B048",
+    "#D0B83A"
+   ],
+   "leafout": 14,
+   "colour_start": -28,
+   "peak": -18,
+   "fall_end": -7,
+   "colour_words": "Gold/Yellow, Insignificant (J. nigra)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "'Leaves emerge late and drop early' — earliest to bare",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/juglans-nigra/"
+   ]
+  },
+  "larix": {
+   "genus": "Larix",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#B8B040",
+    "#E0B030",
+    "#C08A30"
+   ],
+   "leafout": -10,
+   "colour_start": 7,
+   "peak": 14,
+   "fall_end": 28,
+   "colour_words": "Gold/Yellow; 'yellow-amber color in the fall' (L. decidua)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "deciduous conifer; needles drop after gold peak",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/larix-decidua/"
+   ]
+  },
+  "liquidambar": {
+   "genus": "Liquidambar",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#D8A03A",
+    "#C8402A",
+    "#7A2448",
+    "#5A2440"
+   ],
+   "leafout": 5,
+   "colour_start": 0,
+   "peak": 14,
+   "fall_end": 35,
+   "colour_words": "Gold/Yellow, Orange, Purple/Lavender, Red/Burgundy",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "late; mixed colours on one tree (per-instance random pick); semi-persistent in mild climates [U]",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/liquidambar-styraciflua/"
+   ]
+  },
+  "liriodendron": {
+   "genus": "Liriodendron",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#C4C048",
+    "#E8C431",
+    "#C8A03A"
+   ],
+   "leafout": 3,
+   "colour_start": -10,
+   "peak": 0,
+   "fall_end": 14,
+   "colour_words": "Gold/Yellow",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/liriodendron-tulipifera/"
+   ]
+  },
+  "malus": {
+   "genus": "Malus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#B8B048",
+    "#D0B040",
+    "#A08A3A"
+   ],
+   "leafout": -5,
+   "colour_start": -7,
+   "peak": 5,
+   "fall_end": 20,
+   "colour_words": "'leaves turn yellow in autumn' (M. sargentii)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "weak colour",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/malus-sargentii/"
+   ]
+  },
+  "melia": {
+   "genus": "Melia",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#C0B848",
+    "#E0C440",
+    "#C8A83A"
+   ],
+   "leafout": 14,
+   "colour_start": 7,
+   "peak": 20,
+   "fall_end": 35,
+   "colour_words": "Gold/Yellow; 'yellow fall color'",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "late; evergreen-ish in frost-free climates [U]",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/melia-azedarach/"
+   ]
+  },
+  "metasequoia": {
+   "genus": "Metasequoia",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#B08A3A",
+    "#B0602E",
+    "#8A4630"
+   ],
+   "leafout": -3,
+   "colour_start": 7,
+   "peak": 18,
+   "fall_end": 30,
+   "colour_words": "Brown/Copper; 'turns red-bronze in fall'",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "deciduous conifer",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/metasequoia-glyptostroboides/"
+   ]
+  },
+  "nyssa": {
+   "genus": "Nyssa",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#C8502A",
+    "#B0202A",
+    "#6A1E3A"
+   ],
+   "leafout": 10,
+   "colour_start": -21,
+   "peak": -7,
+   "fall_end": 7,
+   "colour_words": "Gold/Yellow, Orange, Purple/Lavender, Red/Burgundy",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "one of the earliest to colour [U]",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/nyssa-sylvatica/"
+   ]
+  },
+  "platanus": {
+   "genus": "Platanus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#A8A040",
+    "#C29A3E",
+    "#8E6A3C"
+   ],
+   "leafout": 10,
+   "colour_start": 0,
+   "peak": 14,
+   "fall_end": 35,
+   "colour_words": "Brown/Copper, Gold/Yellow (P. x acerifolia)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "dull; protracted piecemeal drop; London plane holds leaves into late Nov in maritime sites",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/platanus-x-acerifolia/"
+   ]
+  },
+  "populus": {
+   "genus": "Populus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#C8C84A",
+    "#F0C419",
+    "#D4A62A"
+   ],
+   "leafout": -5,
+   "colour_start": -10,
+   "peak": -2,
+   "fall_end": 10,
+   "colour_words": "Gold/Yellow (P. tremuloides)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "aspen/cottonwood; colour fast, drop fairly quick",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/populus-tremuloides/"
+   ]
+  },
+  "prunus": {
+   "genus": "Prunus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#D0A040",
+    "#D2642A",
+    "#A8322A"
+   ],
+   "leafout": -10,
+   "colour_start": -18,
+   "peak": -5,
+   "fall_end": 10,
+   "colour_words": "Brown/Copper, Gold/Yellow, Red/Burgundy (P. serrulata)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "early leaf-out and early colour (cherries among first to turn)",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/prunus-serrulata/"
+   ]
+  },
+  "pyrus-callery": {
+   "genus": "Pyrus",
+   "group": "Callery pear (P. calleryana)",
+   "habit": "deciduous",
+   "colours": [
+    "#D0802A",
+    "#B0302A",
+    "#6E1E34"
+   ],
+   "leafout": -7,
+   "colour_start": 7,
+   "peak": 20,
+   "fall_end": 35,
+   "colour_words": "Gold/Yellow, Orange, Purple/Lavender, Red/Burgundy",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "late; holds leaves into early winter in mild climates [U]",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/pyrus-calleryana/"
+   ]
+  },
+  "quercus-red-oak": {
+   "genus": "Quercus",
+   "group": "red-oak group (Q. rubra; Q. coccinea; Q. palustris)",
+   "habit": "deciduous",
+   "colours": [
+    "#A86A3A",
+    "#B0352A",
+    "#7A2E22",
+    "#7A5A3A"
+   ],
+   "leafout": 10,
+   "colour_start": 0,
+   "peak": 14,
+   "fall_end": 40,
+   "colour_words": "Q. rubra 'brownish-red to scarlet'; Q. coccinea 'scarlet, showy and occurs late'",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "late; marcescent: young trees and lower crown keep brown leaves through winter (render 20-40% density of #7A5A3A until next leaf-out)",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/quercus-rubra/",
+    "https://plants.ces.ncsu.edu/plants/quercus-coccinea/"
+   ]
+  },
+  "quercus-white": {
+   "genus": "Quercus",
+   "group": "white/English oak group (Q. alba; Q. robur; Q. petraea)",
+   "habit": "deciduous",
+   "colours": [
+    "#9A8A3E",
+    "#A0723A",
+    "#7E5A34",
+    "#6E5232"
+   ],
+   "leafout": 7,
+   "colour_start": 5,
+   "peak": 18,
+   "fall_end": 40,
+   "colour_words": "Q. alba 'purplish brown to reddish-brown'; Q. robur Brown/Copper, Gold/Yellow",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "latest colour; Q. robur 'persist through the winter months' (marcescent); DWD: Q. robur colours ~mid Oct, leaf fall ends ~7 Nov in Germany (~3 weeks)",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/quercus-alba/",
+    "https://plants.ces.ncsu.edu/plants/quercus-robur/",
+    "https://www.wetterdienst.de/Deutschlandwetter/Thema_des_Tages/4340/laubfaerbung-und-laubfall"
+   ]
+  },
+  "robinia": {
+   "genus": "Robinia",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#B8B448",
+    "#D4C040",
+    "#B09A44"
+   ],
+   "leafout": 14,
+   "colour_start": -14,
+   "peak": -3,
+   "fall_end": 10,
+   "colour_words": "Gold/Yellow",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "late leaf-out",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/robinia-pseudoacacia/"
+   ]
+  },
+  "salix": {
+   "genus": "Salix",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#A8B44A",
+    "#CCC03A",
+    "#C8A83A"
+   ],
+   "leafout": -14,
+   "colour_start": 0,
+   "peak": 14,
+   "fall_end": 35,
+   "colour_words": "Gold/Yellow; 'greenish-yellow or sometimes golden yellow' (S. babylonica)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "earliest leaf-out, late drop",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/salix-babylonica/"
+   ]
+  },
+  "sorbus": {
+   "genus": "Sorbus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#C8A040",
+    "#C8602A",
+    "#7A3046"
+   ],
+   "leafout": -5,
+   "colour_start": -14,
+   "peak": -3,
+   "fall_end": 10,
+   "colour_words": "Gold/Yellow, Purple/Lavender (S. aucuparia)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "orange-red tint common in Europe [U]",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/sorbus-aucuparia/"
+   ]
+  },
+  "taxodium": {
+   "genus": "Taxodium",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#A87A3A",
+    "#B8642A",
+    "#8A4A2A"
+   ],
+   "leafout": 14,
+   "colour_start": 7,
+   "peak": 21,
+   "fall_end": 35,
+   "colour_words": "Brown/Copper; 'orange/cinnamon-brown in the fall'",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "deciduous conifer; late",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/taxodium-distichum/"
+   ]
+  },
+  "tilia": {
+   "genus": "Tilia",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#B4BC48",
+    "#D2C23E",
+    "#B89A3A"
+   ],
+   "leafout": 3,
+   "colour_start": -7,
+   "peak": 3,
+   "fall_end": 18,
+   "colour_words": "Gold/Yellow; 'chartreuse colored in the fall' (T. cordata)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/tilia-cordata/"
+   ]
+  },
+  "ulmus": {
+   "genus": "Ulmus",
+   "group": "",
+   "habit": "deciduous",
+   "colours": [
+    "#B8B44A",
+    "#D8C040",
+    "#B89A3A"
+   ],
+   "leafout": 3,
+   "colour_start": -5,
+   "peak": 5,
+   "fall_end": 20,
+   "colour_words": "Gold/Yellow; 'an undistinguished yellow' (U. americana)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/ulmus-americana/"
+   ]
+  }
+ },
+ "genera": {
+  "Acer": "acer-red-orange",
+  "Aesculus": "aesculus",
+  "Alnus": "alnus",
+  "Betula": "betula",
+  "Carpinus": "carpinus",
+  "Cornus": "cornus",
+  "Fagus": "fagus",
+  "Fraxinus": "fraxinus",
+  "Ginkgo": "ginkgo",
+  "Gleditsia": "gleditsia",
+  "Jacaranda": "jacaranda",
+  "Juglans": "juglans",
+  "Larix": "larix",
+  "Liquidambar": "liquidambar",
+  "Liriodendron": "liriodendron",
+  "Malus": "malus",
+  "Melia": "melia",
+  "Metasequoia": "metasequoia",
+  "Nyssa": "nyssa",
+  "Platanus": "platanus",
+  "Populus": "populus",
+  "Prunus": "prunus",
+  "Pyrus": "pyrus-callery",
+  "Quercus": "quercus-red-oak",
+  "Robinia": "robinia",
+  "Salix": "salix",
+  "Sorbus": "sorbus",
+  "Taxodium": "taxodium",
+  "Tilia": "tilia",
+  "Ulmus": "ulmus"
+ },
+ "species": {
+  "Acer freemanii": "acer-red-orange",
+  "Acer negundo": "acer-yellow",
+  "Acer palmatum": "acer-red-orange",
+  "Acer platanoides": "acer-yellow",
+  "Acer pseudoplatanus": "acer-yellow",
+  "Acer rubrum": "acer-red-orange",
+  "Acer saccharinum": "acer-yellow",
+  "Acer saccharum": "acer-red-orange",
+  "Pyrus calleryana": "pyrus-callery",
+  "Quercus alba": "quercus-white",
+  "Quercus coccinea": "quercus-red-oak",
+  "Quercus palustris": "quercus-red-oak",
+  "Quercus petraea": "quercus-white",
+  "Quercus robur": "quercus-white",
+  "Quercus rubra": "quercus-red-oak"
+ }
+}
