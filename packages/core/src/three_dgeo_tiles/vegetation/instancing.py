@@ -329,17 +329,17 @@ def leaf_texture(kind: str, seed: int = 1, size: int = 256) -> bytes:
     elif kind == "fine":
         # Small leaflets (palo verde, mesquite, creosote, ocotillo; A3): many small ovals
         # along a few midribs.
-        for _ in range(9):
+        for _ in range(16):
             x0, y0 = rng.uniform(0.15, 0.85, 2) * size
             a = rng.uniform(0, 2 * math.pi)
             ln = rng.uniform(0.3, 0.5) * size
-            for f in np.linspace(0.05, 1.0, 14):
+            for f in np.linspace(0.05, 1.0, 16):
                 cx, cy = x0 + math.cos(a) * ln * f, y0 + math.sin(a) * ln * f
                 for side in (-1, 1):
                     lx = cx + math.cos(a + side * math.pi / 2) * 9
                     ly = cy + math.sin(a + side * math.pi / 2) * 9
                     c = greens[int(rng.integers(0, len(greens)))]
-                    d.ellipse([lx - 6, ly - 3.5, lx + 6, ly + 3.5], fill=(*c, 255))
+                    d.ellipse([lx - 8, ly - 5, lx + 8, ly + 5], fill=(*c, 255))
     elif kind == "needle":
         # Tufts (ADR 0088): twigs from the card's edge toward its centre, each with
         # forward-swept needles, as on a radiata pine shoot.
@@ -421,6 +421,9 @@ MATERIALS: dict[str, dict[str, Any]] = {
     # tī kōuka's dead-leaf skirt: straw, not the crown colour (ADR 0088)
     "skirt_cabbage": {"texture": "leaf_strap.png", "alpha": True, "color": [0.72, 0.62, 0.45, 1]},
     "leaves_broadleaf": {"texture": "leaf_broadleaf.png", "alpha": True, "color": [1, 1, 1, 1]},
+    "leaves_oak": {"texture": "leaf_oak.png", "alpha": True, "color": [1, 1, 1, 1]},
+    "leaves_aspen": {"texture": "leaf_aspen.png", "alpha": True, "color": [1, 1, 1, 1]},
+    "leaves_pinnate": {"texture": "leaf_pinnate.png", "alpha": True, "color": [1, 1, 1, 1]},
     "leaves_needle": {"texture": "leaf_needle.png", "alpha": True, "color": [1, 1, 1, 1]},
     "leaves_strap": {"texture": "leaf_strap.png", "alpha": True, "color": [1, 1, 1, 1]},
 }
@@ -446,6 +449,10 @@ def texture_files(textures_dir: Path | None = None) -> TextureSet:
         "bark_pine.png": bark_texture(seed=3, base=(84, 72, 66)),
         "bark_cabbage.png": bark_texture(seed=4, base=(120, 114, 104)),
         "leaf_broadleaf.png": leaf_texture("broadleaf"),
+        # one leaf per broadleaf model (A3, ADR 0089); generated: the broadleaf card
+        "leaf_oak.png": leaf_texture("broadleaf"),
+        "leaf_aspen.png": leaf_texture("broadleaf"),
+        "leaf_pinnate.png": leaf_texture("broadleaf"),
         "leaf_needle.png": leaf_texture("needle"),
         "leaf_strap.png": leaf_texture("strap"),
         "leaf_succulent.png": leaf_texture("succulent"),

@@ -9,9 +9,12 @@ and a crop. Downloads each file into the cache (default
 ``$THREEDGEO_DATA_DIR/sources/textures``), checks the sha1 before opening it, and
 writes into ``<out-dir>``:
 
-- ``leaf_needle.png``: an alpha mask from the herbarium sheet (texels that differ from
-  the sheet), luminance made near-white (``instancing._neutral``) so the style palette
-  sets the colour, as the generated leaf textures do;
+- ``leaf_*.png`` (kind ``needle`` or ``cutout``): an alpha mask from a herbarium sheet or
+  a leaf on a plain background (texels that differ from the background), luminance made
+  near-white (``instancing._neutral``) so the style palette sets the colour, as the
+  generated leaf textures do;
+- kind ``skin`` (saguaro skin, prickly pear pads; A3, ADR 0089): opaque and tileable like
+  bark, then made neutral, since these are tinted ``leaves_*`` materials;
 - ``bark*.png``: the crop with its lighting gradient removed, made tileable (half-offset
   and cross-faded seams), 512 px;
 - ``textures.json``: every file's sha256 with its source, author and licence. The library
@@ -40,7 +43,7 @@ from three_dgeo_tiles.vegetation import instancing as inst
 
 HERE = Path(__file__).resolve().parent
 SIZE = 512
-Image.MAX_IMAGE_PIXELS = 60_000_000
+Image.MAX_IMAGE_PIXELS = 100_000_000  # the BM aspen sheet is 80 Mpx
 
 
 def fetch(url: str, sha1: str, cache: Path) -> Path:
@@ -84,6 +87,16 @@ def tileable(rgb: np.ndarray) -> np.ndarray:
     return rgb * (1 - w) + shifted * w
 
 
+def skin(im: Image.Image, contrast: float = 1.0) -> bytes:
+    side = min(im.size)
+    im = im.crop((0, 0, side, side)).resize((SIZE, SIZE), Image.Resampling.LANCZOS)
+    rgb = tileable(flatten(np.asarray(im, dtype=np.float64) / 255))
+    mean = rgb.mean(axis=(0, 1))
+    rgb = np.clip(mean + (rgb - mean) * contrast, 0, 1)  # spines and shadows toned down
+    rgba = np.concatenate([rgb, np.ones((SIZE, SIZE, 1))], axis=-1)
+    return inst._png(inst._neutral(np.round(rgba * 255).astype(np.uint8)))
+
+
 def bark(im: Image.Image) -> bytes:
     side = min(im.size)
     im = im.crop((0, 0, side, side)).resize((SIZE, SIZE), Image.Resampling.LANCZOS)
@@ -93,12 +106,15 @@ def bark(im: Image.Image) -> bytes:
     return inst._png(np.round(rgba * 255).astype(np.uint8))
 
 
-def needle(im: Image.Image) -> bytes:
+def needle(im: Image.Image, border: bool = False) -> bytes:
     im.thumbnail((SIZE, SIZE), Image.Resampling.LANCZOS)
     rgb = np.asarray(im, dtype=np.float64) / 255
-    # The sheet: the brightest, least saturated texels; foliage differs from it.
-    lum = rgb @ np.array([0.2126, 0.7152, 0.0722])
-    sheet = np.median(rgb[lum > np.quantile(lum, 0.6)], axis=0)
+    if border:  # a leaf on a dark or coloured background: the crop's edge texels
+        edge = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
+        sheet = np.median(edge, axis=0)
+    else:  # the sheet: the brightest, least saturated texels; foliage differs from it
+        lum = rgb @ np.array([0.2126, 0.7152, 0.0722])
+        sheet = np.median(rgb[lum > np.quantile(lum, 0.6)], axis=0)
     dist = np.linalg.norm(rgb - sheet, axis=-1)
     alpha = (dist > 0.18).astype(np.uint8) * 255
     canvas = np.zeros((SIZE, SIZE, 4), dtype=np.uint8)
@@ -121,7 +137,12 @@ def main() -> None:
     records = {}
     for t in spec["textures"]:
         src = crop(fetch(t["url"], t["sha1"], a.cache), t["crop"])
-        blob = needle(src) if t["kind"] == "needle" else bark(src)
+        if t["kind"] in ("needle", "cutout"):
+            blob = needle(src, border=t.get("background") == "border")
+        elif t["kind"] == "skin":
+            blob = skin(src, t.get("contrast", 1.0))
+        else:
+            blob = bark(src)
         (a.out / t["file"]).write_bytes(blob)
         records[t["file"]] = {
             "sha256": hashlib.sha256(blob).hexdigest(),
@@ -130,7 +151,9 @@ def main() -> None:
             "author": t["author"],
             "licence": t["licence"],
             "licence_url": t["licence_url"],
-            "processing": f"crop {t['crop']} of the upright image; make_textures.py ({t['kind']})",
+            "processing": f"crop {t['crop']} of the upright image; make_textures.py ({t['kind']}"
+            + (f", contrast {t['contrast']}" if "contrast" in t else "")
+            + ")",
         }
         sys.stdout.write(f"{t['file']} {records[t['file']]['sha256'][:12]} {len(blob)}\n")
     doc = {"textures": dict(sorted(records.items()))}

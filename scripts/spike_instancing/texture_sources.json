@@ -1,85 +1,228 @@
 {
-  "_note": "Photo textures for the tree library (A2, ADR 0088). Processed by make_textures.py (EXIF orientation applied first; crop as fractions of the upright image); each source file is checked against its Commons sha1 before it is opened. Licences read from each file's own Commons page.",
-  "textures": [
-    {
-      "file": "leaf_needle.png",
-      "kind": "needle",
-      "description": "Pinus radiata, Auckland Museum Herbarium AK251283 (One Tree Hill, Auckland, 2000); collector Ewen Cameron. Image: Auckland Museum",
-      "title": "Pinus radiata D.Don (AM AK251283-1).jpg",
-      "crop": [
-        0.18,
-        0.02,
-        0.68,
-        0.5
-      ],
-      "page": "https://commons.wikimedia.org/wiki/File:Pinus_radiata_D.Don_(AM_AK251283-1).jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Pinus_radiata_D.Don_%28AM_AK251283-1%29.jpg",
-      "sha1": "8d41a697d738aee70b963ce7055c10dfb7aad11b",
-      "width": 5224,
-      "height": 7424,
-      "licence": "CC BY 4.0",
-      "licence_url": "https://creativecommons.org/licenses/by/4.0",
-      "author": "Ewen Cameron (collector); Auckland Museum"
-    },
-    {
-      "file": "bark_pine.png",
-      "kind": "bark",
-      "description": "Monterey pine (Pinus radiata) trunk, Burnside Escarpment, Albany, Auckland (2024)",
-      "title": "Monterey pine trunk, Burnside Escarpment.jpg",
-      "crop": [
-        0.22,
-        0.08,
-        0.78,
-        0.45
-      ],
-      "page": "https://commons.wikimedia.org/wiki/File:Monterey_pine_trunk,_Burnside_Escarpment.jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Monterey_pine_trunk%2C_Burnside_Escarpment.jpg",
-      "sha1": "8f0a11203997cf73b8fb8bc4e1fc69b87158b49b",
-      "width": 4000,
-      "height": 6000,
-      "licence": "CC BY 4.0",
-      "licence_url": "https://creativecommons.org/licenses/by/4.0",
-      "author": "Bjankuloski06"
-    },
-    {
-      "file": "bark_cabbage.png",
-      "kind": "bark",
-      "description": "Cabbage tree (Cordyline australis) bark, Auckland Botanic Gardens",
-      "title": "Cabbagetreebark2.jpg",
-      "crop": [
-        0.15,
-        0.02,
-        0.65,
-        0.85
-      ],
-      "page": "https://commons.wikimedia.org/wiki/File:Cabbagetreebark2.jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Cabbagetreebark2.jpg",
-      "sha1": "7b28dfc54f09131892035d2ea68f30618844f75c",
-      "width": 2592,
-      "height": 1555,
-      "licence": "Public domain",
-      "licence_url": null,
-      "author": "Kahuroa"
-    },
-    {
-      "file": "bark.png",
-      "kind": "bark",
-      "description": "English oak (Quercus robur) bark, Weimar, Germany (used for the broadleaf models)",
-      "title": "Bark of European oak (Quercus robur) in winter, Woodland south of Schlosspark Belvedere, Weimar, Germany 01.jpg",
-      "crop": [
-        0.42,
-        0.05,
-        0.88,
-        0.66
-      ],
-      "page": "https://commons.wikimedia.org/wiki/File:Bark_of_European_oak_(Quercus_robur)_in_winter,_Woodland_south_of_Schlosspark_Belvedere,_Weimar,_Germany_01.jpg",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Bark_of_European_oak_%28Quercus_robur%29_in_winter%2C_Woodland_south_of_Schlosspark_Belvedere%2C_Weimar%2C_Germany_01.jpg",
-      "sha1": "ceff1975ff33bf56d42b964c516b3a02854c4255",
-      "width": 4032,
-      "height": 3024,
-      "licence": "CC BY 4.0",
-      "licence_url": "https://creativecommons.org/licenses/by/4.0",
-      "author": "KaiKemmann"
-    }
-  ]
+ "_note": "Photo textures for the tree library (A2, ADR 0088; A3, ADR 0089). Processed by make_textures.py (EXIF orientation applied first; crop as fractions of the upright image); each source file is checked against its Commons sha1 before it is opened. Licences read from each file's own Commons page.",
+ "textures": [
+  {
+   "file": "leaf_needle.png",
+   "kind": "needle",
+   "description": "Pinus radiata, Auckland Museum Herbarium AK251283 (One Tree Hill, Auckland, 2000); collector Ewen Cameron. Image: Auckland Museum",
+   "title": "Pinus radiata D.Don (AM AK251283-1).jpg",
+   "crop": [
+    0.18,
+    0.02,
+    0.68,
+    0.5
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Pinus_radiata_D.Don_(AM_AK251283-1).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Pinus_radiata_D.Don_%28AM_AK251283-1%29.jpg",
+   "sha1": "8d41a697d738aee70b963ce7055c10dfb7aad11b",
+   "width": 5224,
+   "height": 7424,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Ewen Cameron (collector); Auckland Museum"
+  },
+  {
+   "file": "bark_pine.png",
+   "kind": "bark",
+   "description": "Monterey pine (Pinus radiata) trunk, Burnside Escarpment, Albany, Auckland (2024)",
+   "title": "Monterey pine trunk, Burnside Escarpment.jpg",
+   "crop": [
+    0.22,
+    0.08,
+    0.78,
+    0.45
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Monterey_pine_trunk,_Burnside_Escarpment.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Monterey_pine_trunk%2C_Burnside_Escarpment.jpg",
+   "sha1": "8f0a11203997cf73b8fb8bc4e1fc69b87158b49b",
+   "width": 4000,
+   "height": 6000,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Bjankuloski06"
+  },
+  {
+   "file": "bark_cabbage.png",
+   "kind": "bark",
+   "description": "Cabbage tree (Cordyline australis) bark, Auckland Botanic Gardens",
+   "title": "Cabbagetreebark2.jpg",
+   "crop": [
+    0.15,
+    0.02,
+    0.65,
+    0.85
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Cabbagetreebark2.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Cabbagetreebark2.jpg",
+   "sha1": "7b28dfc54f09131892035d2ea68f30618844f75c",
+   "width": 2592,
+   "height": 1555,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Kahuroa"
+  },
+  {
+   "file": "bark.png",
+   "kind": "bark",
+   "description": "English oak (Quercus robur) bark, Weimar, Germany (used for the broadleaf models)",
+   "title": "Bark of European oak (Quercus robur) in winter, Woodland south of Schlosspark Belvedere, Weimar, Germany 01.jpg",
+   "crop": [
+    0.42,
+    0.05,
+    0.88,
+    0.66
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Bark_of_European_oak_(Quercus_robur)_in_winter,_Woodland_south_of_Schlosspark_Belvedere,_Weimar,_Germany_01.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Bark_of_European_oak_%28Quercus_robur%29_in_winter%2C_Woodland_south_of_Schlosspark_Belvedere%2C_Weimar%2C_Germany_01.jpg",
+   "sha1": "ceff1975ff33bf56d42b964c516b3a02854c4255",
+   "width": 4032,
+   "height": 3024,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "KaiKemmann"
+  },
+  {
+   "file": "leaf_succulent.png",
+   "kind": "skin",
+   "description": "Saguaro (Carnegiea gigantea) trunk close up, Tucson, Arizona",
+   "title": "Carnegiea gigantea trunk - close up (6989395593).jpg",
+   "crop": [
+    0.1,
+    0.05,
+    0.7,
+    0.95
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Carnegiea_gigantea_trunk_-_close_up_(6989395593).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Carnegiea_gigantea_trunk_-_close_up_%286989395593%29.jpg",
+   "sha1": "43cb0238418a674f67e22c2a05c4c9f3e4f749c0",
+   "width": 3872,
+   "height": 2592,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "author": "Daniel Ramirez",
+   "contrast": 0.55
+  },
+  {
+   "file": "leaf_pad.png",
+   "kind": "skin",
+   "description": "Prickly pear (Opuntia) cladode, Parc Olbius Riquier, Hyères, France",
+   "title": "Parc Olbius Riquier - Opuntia (cladode).jpg",
+   "crop": [
+    0.2,
+    0.12,
+    0.8,
+    0.57
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Parc_Olbius_Riquier_-_Opuntia_(cladode).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Parc_Olbius_Riquier_-_Opuntia_%28cladode%29.jpg",
+   "sha1": "59f69ff431e63382a912fd2c07150dab0ee6e9bd",
+   "width": 2112,
+   "height": 2816,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Tangopaso",
+   "contrast": 0.8
+  },
+  {
+   "file": "bark_mesquite.png",
+   "kind": "bark",
+   "description": "Honey mesquite (Prosopis glandulosa) bark",
+   "title": "Prosopis-glandulosa-bark.jpg",
+   "crop": [
+    0.33,
+    0.2,
+    0.62,
+    0.8
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Prosopis-glandulosa-bark.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Prosopis-glandulosa-bark.jpg",
+   "sha1": "840a4db1e762ad9c52830a035cf47aaf017ecf2c",
+   "width": 2048,
+   "height": 1536,
+   "licence": "CC BY 2.5",
+   "licence_url": "https://creativecommons.org/licenses/by/2.5",
+   "author": "Don A.W. Carlson"
+  },
+  {
+   "file": "leaf_fine.png",
+   "kind": "cutout",
+   "description": "Velvet mesquite (Prosopis velutina) leaf, first frame of a night-folding sequence",
+   "title": "Mesquite-leaves-fold.jpg",
+   "crop": [
+    0.0,
+    0.0,
+    0.142,
+    0.78
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Mesquite-leaves-fold.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Mesquite-leaves-fold.jpg",
+   "sha1": "325775aca0aa9181b8889d35da1a7cca5d0eaf25",
+   "width": 7272,
+   "height": 1304,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Sue in az",
+   "background": "border"
+  },
+  {
+   "file": "leaf_oak.png",
+   "kind": "cutout",
+   "description": "English oak (Quercus robur), Erbario Frizzi, Perugia, sheet 1518 (detail)",
+   "title": "Dettaglio - Cupuliferae Quercus robur Lin. - Erbario Frizzi Perugia n. 1518.jpg",
+   "crop": [
+    0.08,
+    0.55,
+    0.62,
+    0.98
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Dettaglio_-_Cupuliferae_Quercus_robur_Lin._-_Erbario_Frizzi_Perugia_n._1518.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Dettaglio_-_Cupuliferae_Quercus_robur_Lin._-_Erbario_Frizzi_Perugia_n._1518.jpg",
+   "sha1": "b5485f6cb0b8a12bed0012d299c15c75c9944655",
+   "width": 1705,
+   "height": 2656,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Giuseppe Frizzi"
+  },
+  {
+   "file": "leaf_aspen.png",
+   "kind": "cutout",
+   "description": "Aspen (Populus tremula), Natural History Museum herbarium sheet BM001161323",
+   "title": "BM001161323 Populus tremula L. (15466635916).jpg",
+   "crop": [
+    0.14,
+    0.04,
+    0.34,
+    0.22
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:BM001161323_Populus_tremula_L._(15466635916).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/BM001161323_Populus_tremula_L._%2815466635916%29.jpg",
+   "sha1": "ae62065da8abd81deac7a358b6eab83b235a862e",
+   "width": 7760,
+   "height": 10328,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "author": "NATT-at-NKM"
+  },
+  {
+   "file": "leaf_pinnate.png",
+   "kind": "cutout",
+   "description": "European ash (Fraxinus excelsior) leaf, botanical plate L.2096588",
+   "title": "Naturalis Biodiversity Center - L.2096588 - Anoniem - Fraxinus excelsior Linnaeus - Artwork.jpeg",
+   "crop": [
+    0.14,
+    0.47,
+    0.75,
+    0.68
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_L.2096588_-_Anoniem_-_Fraxinus_excelsior_Linnaeus_-_Artwork.jpeg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Naturalis_Biodiversity_Center_-_L.2096588_-_Anoniem_-_Fraxinus_excelsior_Linnaeus_-_Artwork.jpeg",
+   "sha1": "2802e4cc6647f14488775d48dacc289897bcb30b",
+   "width": 1103,
+   "height": 1920,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "Anonymous; Naturalis Biodiversity Center"
+  }
+ ]
 }
