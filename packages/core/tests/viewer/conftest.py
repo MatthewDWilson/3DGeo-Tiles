@@ -182,11 +182,57 @@ def season_product(out: Path) -> Path:
     return out
 
 
-@pytest.fixture(scope="module")
-def season_page(tmp_path_factory: pytest.TempPathFactory) -> Iterator[ViewerPage]:
+def season_far_product(out: Path) -> Path:
+    """As :func:`season_product`, but the one tile is a merged canopy surface (as the
+    mid-canopy levels and merged trees are written, ADR 0095): three raised squares with
+    TREES' codes per vertex, the season set and its property table on the primitive."""
+    import numpy as np
+
+    from three_dgeo_tiles.gltf.writer import MaterialSpec
+    from three_dgeo_tiles.surfaces import FeatureMesh, hex_rgba, surface_glb
+
+    grid = Grid.load()
+    tr = vertical_transformer()
+    anchor = anchor_from_aoi(REPO / "aoi.geojson", tr)
+    layer = out / "layers" / "vegetation"
+    items = []
+    n = 13  # 12 x 12 quads of 0.5 m per square
+    g = np.linspace(-3.0, 3.0, n)
+    gx, gy = np.meshgrid(g, g)
+    k = np.arange(n * n).reshape(n, n)
+    a, b, c, d = k[:-1, :-1].ravel(), k[:-1, 1:].ravel(), k[1:, :-1].ravel(), k[1:, 1:].ravel()
+    tris = np.vstack([np.column_stack([a, b, d]), np.column_stack([a, d, c])])
+    for j, (pid, x) in enumerate(TREES):
+        xyz = np.column_stack(
+            [anchor.x + x + gx.ravel(), anchor.y + gy.ravel(), np.full(n * n, 3.0)]
+        )
+        code = ph.code(pid) if pid else 0
+        items.append(
+            FeatureMesh(
+                # dark, so that leaf fall stands out against the globe
+                {"feature_id": f"tree:far:{j}", "feature_type": "tree"}, xyz, tris,
+                hex_rgba("#1E3612"), season_codes=np.full(n * n, code),
+            )
+        )  # fmt: skip
+    cell = grid.cell_at(grid.max_level, anchor.x, anchor.y)
+    uri = content_uri(cell)
+    box, _ = surface_glb(
+        layer / uri, items, anchor, tr, MaterialSpec("vegetation", roughness=0.9),
+        "vegetation", ["feature_id", "feature_type"], extra_label=ph.LABEL,
+        extra_table=ph.season_table, schema=ph.season_schema(),
+    )  # fmt: skip
+    spec = LAYERS["vegetation"]
+    doc = layer_tileset(spec, {cell: TileContent(uri, box)}, grid, anchor)
+    doc["extras"]["phenology"] = ph.viewer_table(ph.site({"monthly_c": CHRISTCHURCH}, LAT))
+    write_json(layer / "tileset.json", doc)
+    ref = LayerRef("vegetation", "layers/vegetation/tileset.json", box, spec.root_error)
+    write_json(out / "tileset.json", root_tileset([ref], anchor))
+    return out
+
+
+def _season_viewer(product: Path) -> Iterator[ViewerPage]:
     from playwright.sync_api import sync_playwright
 
-    product = season_product(tmp_path_factory.mktemp("season"))
     srv = make_server(product, VIEWER, port=0)
     t = threading.Thread(target=srv.serve_forever, daemon=True)
     t.start()
@@ -214,3 +260,13 @@ def season_page(tmp_path_factory: pytest.TempPathFactory) -> Iterator[ViewerPage
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+@pytest.fixture  # one test each; a second sync Playwright cannot nest
+def season_page(tmp_path: Path) -> Iterator[ViewerPage]:
+    yield from _season_viewer(season_product(tmp_path))
+
+
+@pytest.fixture  # one test each; a second sync Playwright cannot nest
+def season_far_page(tmp_path: Path) -> Iterator[ViewerPage]:
+    yield from _season_viewer(season_far_product(tmp_path))

@@ -357,9 +357,12 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
             (mdir / f).write_bytes(name.encode())
     stage = VegetationStage()
 
-    def extra(**inst_cfg: Any) -> dict[str, Any]:
+    def extra(season: str | None = None, **inst_cfg: Any) -> dict[str, Any]:
         cfg = {"enabled": True, "models_dir": str(mdir), **inst_cfg}
-        return stage.extra_fingerprint(SimpleNamespace(config={"vegetation": {"instancing": cfg}}))
+        tree = {"season": {"mode": season}} if season else {}
+        style = SimpleNamespace(section=lambda name: tree if name == "tree" else {})
+        ctx = SimpleNamespace(config={"vegetation": {"instancing": cfg}}, style=style)
+        return stage.extra_fingerprint(ctx)
 
     base = extra()
     assert base["tree_library"]["version"] == inst.LIBRARY_VERSION
@@ -375,6 +378,9 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
         "rosette_models.py",
         "amazon_models.py",
     }
+    # ADR 0095: the far season codes re-run seasonal products only
+    assert "far_seasons" not in base and "far_seasons" not in extra("leaf_on")
+    assert extra("time_slider")["far_seasons"] == "1"
     off = SimpleNamespace(config={"vegetation": {"instancing": {"enabled": False}}})
     assert stage.extra_fingerprint(off) == {}
 
@@ -588,6 +594,23 @@ def test_seasonal_glb_splits_leaves_and_carries_phenology(tmp_path: Path) -> Non
         "_FEATURE_ID_1"
         not in plain["nodes"][0]["extensions"]["EXT_mesh_gpu_instancing"]["attributes"]
     )
+
+
+def test_instanced_materials_take_the_style_roughness(tmp_path: Path) -> None:
+    """ADR 0095 (owner, hub #24): the instanced leaves and bark use the style's tree
+    roughness, as the merged crowns do, so the switch from far to near stays seamless;
+    the default (0.9, every style's value before) keeps the output byte-identical."""
+    write_model(tmp_path, "m")
+    lib = inst.write_library([inst.load_exported(tmp_path, "m", "broadleaf")], tmp_path / "a")
+    pl = [inst.Placement("m", (0.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 0)]
+    rows = [{"feature_id": "tree:t:0", "feature_type": "tree"}]
+    base, same, rough = (tmp_path / "t" / f"{n}.glb" for n in ("base", "same", "rough"))
+    inst.instanced_glb(base, pl, rows, lib, library_uri="../a/")
+    inst.instanced_glb(same, pl, rows, lib, library_uri="../a/", roughness=0.9)
+    inst.instanced_glb(rough, pl, rows, lib, library_uri="../a/", roughness=1.0)
+    assert base.read_bytes() == same.read_bytes()
+    mats = _glb_json(rough)["materials"]
+    assert mats and all(m["pbrMetallicRoughness"]["roughnessFactor"] == 1.0 for m in mats)
 
 
 def test_leaf_gain_keeps_the_hue_when_it_clips() -> None:

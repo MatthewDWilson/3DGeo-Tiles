@@ -1,6 +1,6 @@
 {
   "id": "eastern-ontario",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "scope": [
     "CA",
     "CA-ON"
@@ -979,9 +979,10 @@
     },
     "trunk_colour": "#5b4636",
     "canopy_colour": "#4f6f3d",
-    "roughness": 0.9,
+    "roughness": 1.0,
     "season": {
       "mode": "time_slider",
+      "autumn_value": 0.7,
       "transition_as": "leaf_on",
       "deciduous_share": {
         "round_broadleaf": 0.95,

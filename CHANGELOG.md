@@ -4,9 +4,13 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
-## [0.47.0] — 2026-12-22
+## [0.48.0] — 2026-12-22
 
 - Roof tone no longer turns white roofs yellow (owner, hub #32). The roof tone (HLS lightness × 0.6, saturation × 1.2) kept the high HLS saturation of near-white roofs while darkening them, so white roofs rendered khaki, yellow or lime (North City, Porirua: ortho (245, 242, 234) → #bfa560). The toned chroma is now capped at the measured chroma × saturation; it binds only above HLS lightness 0.625, so darker roofs are unchanged. Roofs whose colour changes (observed in the ortho; textured official roofs are not toned): Auckland 18,732, Christchurch 6,915, Kaiapoi 2,641, Tucson 2,244, Luxembourg 60 (of its non-official roofs), Catalina Foothills 1,019, Porirua 877, Franz Josef 315, Ottawa 210, Burlington 184, Northland rural 129, Zurich 112. Products change at every site.
+
+## [0.47.0] — 2026-12-22
+
+- Seasons for the far trees (ADR 0095; owner, hub #24): in a seasonal product every merged vegetation vertex (merged trees and the mid-canopy L1/L2 surfaces) carries a season code, the same code as the tree's instanced model, so the far canopy colours, thins and goes bare with the close-up trees, and colour and phase match across the switch. The per-vertex set points to a small phenology property table (schema 1.3.0, seasonal tiles only), because CesiumJS 1.148 does not load a per-vertex feature-ID set without one once a custom shader is set. Softer autumn colours: the instanced leaves take the style's tree roughness, and tree.season.autumn_value scales the autumn tones in the viewer (URL autumn=); eastern-ontario 0.2.0 sets roughness 1.0 and autumn_value 0.7. Products without seasons are unchanged.
 
 ## [0.46.0] — 2026-12-22
 
