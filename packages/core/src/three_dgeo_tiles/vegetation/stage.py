@@ -786,7 +786,8 @@ class VegetationStage:
     # 12: vegetation contexts (ADR 0073)
     # 14: seasonal palette, tree.season (ADR 0081)
     # 16: species weights (ADR 0091); 17: deciduous in every season; 18: time slider (0092)
-    algorithm_version = "18"
+    # 19: leaf-card gain, so detailed and far trees match (ADR 0101)
+    algorithm_version = "19"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = (
         "prepare",

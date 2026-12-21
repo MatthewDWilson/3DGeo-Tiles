@@ -432,14 +432,10 @@ def _neutral(rgba: npt.NDArray[np.uint8]) -> npt.NDArray[np.uint8]:
     return out
 
 
-#: The detailed crowns' mean screen brightness against an opaque crown of the same
-#: tint, measured on the same Ottawa trees at 150-250 m (ADR 0101: luminance 0.211
-#: against 0.294): the leaf cards' cutout shows shaded interior and gaps.
-MID_SCREEN_BRIGHTNESS = 0.72
-#: The texture factor that gives it: the viewer reads the texture as linear and writes
-#: sRGB, so screen brightness goes as texture ** (1 / 2.2) (measured: a 0.74 texture
-#: gave 0.88 on screen).
-MID_BRIGHTNESS = round(MID_SCREEN_BRIGHTNESS**2.2, 3)
+#: The twins' texture brightness against the leaves' (ADR 0101): 1, the palette colour,
+#: as on the far form; the leaf cards get ``LEAF_GAIN`` instead. (Matching the twins to
+#: the darker leaf cards, 0.72 ** 2.2, moved the step to the far switch at 1 km.)
+MID_BRIGHTNESS = 1.0
 
 
 def mid_texture(seed: int = 5, size: int = 128) -> bytes:
@@ -470,7 +466,7 @@ def with_mid_texture(textures: TextureSet) -> TextureSet:
 MID_SUFFIX = "_mid"
 #: Bump whenever ``mid_model`` changes: a library with the twins is version
 #: ``<LIBRARY_VERSION>-mid<MID_VERSION>``, so a stored library never mismatches.
-MID_VERSION = "2"
+MID_VERSION = "3"
 
 
 def mid_model(m: Model) -> Model:
@@ -867,12 +863,21 @@ def tile_triangles(placements: Sequence[Placement], library: Mapping[str, Librar
     return total
 
 
-def tint_factor(colour: str) -> list[float]:
+#: Gain on the leaf cards' tint (ADR 0101): their cutout shows shaded interior and gaps,
+#: so on screen a detailed crown came out at 0.72 of an opaque crown of the same tint
+#: (Ottawa) and about 0.65 of the far form (Tapajós). The viewer writes sRGB, so the
+#: screen gain 1 / 0.72 needs a linear factor of (1 / 0.72) ** 2.2.
+LEAF_GAIN = round((1 / 0.72) ** 2.2, 3)
+
+
+def tint_factor(colour: str, gain: float = 1.0) -> list[float]:
     """``baseColorFactor`` for a leaf texture of mean ``LEAF_TEXTURE_MEAN`` so the leaves
-    average the crown colour, as ``COLOR_0`` does on the merged trees."""
+    average the crown colour, as ``COLOR_0`` does on the merged trees. ``gain``
+    brightens it; a channel over 1 scales all three down, keeping the hue."""
     c = colour.lstrip("#")
-    rgb = [int(c[i : i + 2], 16) / 255 / LEAF_TEXTURE_MEAN for i in (0, 2, 4)]
-    return [round(min(v, 1.0), 4) for v in rgb] + [1.0]
+    rgb = [gain * int(c[i : i + 2], 16) / 255 / LEAF_TEXTURE_MEAN for i in (0, 2, 4)]
+    top = max(max(rgb), 1.0)
+    return [round(v / top, 4) for v in rgb] + [1.0]
 
 
 def placement_scale(
@@ -960,11 +965,13 @@ def instanced_glb(
                 images.append({"uri": f"{library_uri}{spec['texture']}"})
             textures.append({"sampler": 0, "source": len(images) - 1})
             tex_index[spec["texture"]] = len(textures) - 1
+        gain = LEAF_GAIN if spec["alpha"] else 1.0
+        leaf_factor = tint_factor(key[1], gain) if key[1] else spec["color"]
         mat: dict[str, Any] = {
             "name": f"{part}{'_' + key[1].lstrip('#') if key[1] else ''}",
             "pbrMetallicRoughness": {
                 "baseColorTexture": {"index": tex_index[spec["texture"]]},
-                "baseColorFactor": tint_factor(key[1]) if key[1] else spec["color"],
+                "baseColorFactor": leaf_factor,
                 "metallicFactor": 0.0,
                 "roughnessFactor": 0.9,
             },
