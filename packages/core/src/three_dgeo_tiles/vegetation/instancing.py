@@ -432,6 +432,55 @@ def _neutral(rgba: npt.NDArray[np.uint8]) -> npt.NDArray[np.uint8]:
     return out
 
 
+def mid_texture(seed: int = 5, size: int = 128) -> bytes:
+    """The mid-range crowns' texture (ADR 0101): opaque, neutral, smooth noise around
+    ``LEAF_TEXTURE_MEAN``, so the tint gives the crown colour as on the leaves."""
+    rng = np.random.default_rng(seed)
+    n = rng.normal(0.0, 1.0, (size, size))
+    for _ in range(2):  # a little smoothing, wrapped so the texture tiles
+        n = (n + np.roll(n, 1, 0) + np.roll(n, -1, 0) + np.roll(n, 1, 1) + np.roll(n, -1, 1)) / 5
+    v = LEAF_TEXTURE_MEAN + 0.12 * n / max(float(n.std()), 1e-9)
+    g = np.clip(np.rint(v * 255), 0, 255).astype(np.uint8)
+    rgba = np.dstack([g, g, g, np.full_like(g, 255)])
+    return _png(rgba)
+
+
+#: Suffix of a model's mid-range twin (ADR 0101).
+MID_SUFFIX = "_mid"
+
+
+def mid_model(m: Model) -> Model:
+    """A model's low-poly mid-range twin (ADR 0101): one opaque crown ellipsoid fitted to
+    its leaves (48 triangles) on a five-sided trunk (10 triangles), at the model's own
+    scale, so it stands in the same place at the same size."""
+    from three_dgeo_tiles.vegetation.amazon_models import lobe
+    from three_dgeo_tiles.vegetation.desert_models import Builder
+
+    leaves = [q for q in m.parts if q.name.startswith("leaves")] or list(m.parts)
+    bark = next((q.name for q in m.parts if q.name.startswith("bark")), "bark")
+    p = np.concatenate([q.positions for q in leaves]).astype(np.float64)
+    lo, hi = np.percentile(p, 2, axis=0), np.percentile(p, 98, axis=0)
+    centre = (lo + hi) / 2
+    centre[0] = centre[2] = 0.0  # on the trunk axis
+    r_xz = max(m.crown_radius_m, 0.2)
+    radii = (r_xz, max((hi[1] - lo[1]) / 2, 0.2), r_xz)
+    b = Builder()
+    lobe(b, centre, radii, nu=8, nv=4, mat="leaves_mid")
+    top = max(float(lo[1]) + 0.3 * radii[1], 0.5)
+    r0 = max(0.02 * REF_HEIGHT_M, 0.08)
+    b.tube(bark, np.array([[0.0, 0.0, 0.0], [0.0, top, 0.0]]), np.array([r0, r0 * 0.7]), 5)
+    parts = tuple(
+        Part(mat, np.concatenate(q[0]).astype(np.float32),
+             np.concatenate(q[1]).astype(np.float32),
+             np.concatenate(q[2]).astype(np.float32),
+             np.concatenate(q[3]).ravel().astype(np.uint32))
+        for mat, q in sorted(b.parts.items())
+    )  # fmt: skip
+    return Model(
+        m.name + MID_SUFFIX, parts, licence=m.licence, source=f"mid-range twin of {m.name}"
+    )
+
+
 def bark_texture(
     seed: int = 2, size: int = 128, base: tuple[int, int, int] = (92, 76, 60)
 ) -> bytes:
@@ -469,6 +518,8 @@ MATERIALS: dict[str, dict[str, Any]] = {
     # tī kōuka's dead-leaf skirt: straw, not the crown colour (ADR 0088)
     "skirt_cabbage": {"texture": "leaf_strap.png", "alpha": True, "color": [0.72, 0.62, 0.45, 1]},
     "leaves_broadleaf": {"texture": "leaf_broadleaf.png", "alpha": True, "color": [1, 1, 1, 1]},
+    # the mid-range crowns (ADR 0101): opaque, a neutral noise of mean LEAF_TEXTURE_MEAN
+    "leaves_mid": {"texture": "leaf_mid.png", "alpha": False, "color": [1, 1, 1, 1]},
     "leaves_oak": {"texture": "leaf_oak.png", "alpha": True, "color": [1, 1, 1, 1]},
     "leaves_aspen": {"texture": "leaf_aspen.png", "alpha": True, "color": [1, 1, 1, 1]},
     "leaves_pinnate": {"texture": "leaf_pinnate.png", "alpha": True, "color": [1, 1, 1, 1]},
@@ -497,6 +548,7 @@ def texture_files(textures_dir: Path | None = None) -> TextureSet:
         "bark_pine.png": bark_texture(seed=3, base=(84, 72, 66)),
         "bark_cabbage.png": bark_texture(seed=4, base=(120, 114, 104)),
         "leaf_broadleaf.png": leaf_texture("broadleaf"),
+        "leaf_mid.png": mid_texture(),
         # one leaf per broadleaf model (A3, ADR 0089); generated: the broadleaf card
         "leaf_oak.png": leaf_texture("broadleaf"),
         "leaf_aspen.png": leaf_texture("broadleaf"),

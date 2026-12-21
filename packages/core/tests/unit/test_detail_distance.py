@@ -21,3 +21,47 @@ def test_the_setting_overrides_l3_error_and_null_keeps_it() -> None:
     assert detail_l3_error({"l3_error": 2.0, "detail_distance_m": 1000}) == pytest.approx(
         17.1, abs=0.05
     )
+
+
+def test_mid_twin_is_low_poly_at_the_same_size() -> None:
+    from three_dgeo_tiles.vegetation import instancing as inst
+
+    m = inst.GENERATED_MODELS["canopy_filler_0"]()
+    mid = inst.mid_model(m)
+    assert mid.name == "canopy_filler_0" + inst.MID_SUFFIX
+    assert mid.triangles == 58 < m.triangles
+    assert {q.name for q in mid.parts} == {"bark", "leaves_mid"}
+    assert mid.crown_radius_m == pytest.approx(m.crown_radius_m, rel=0.1)
+    assert float(mid.bounds[1][1]) == pytest.approx(float(m.bounds[1][1]), rel=0.05)
+    assert inst.MATERIALS["leaves_mid"]["alpha"] is False  # an opaque crown
+
+
+def test_mid_range_level_sits_between_l3_and_the_detail_tiles() -> None:
+    from three_dgeo_tiles.tiles.bounds import Box
+    from three_dgeo_tiles.vegetation.stage import _attach_detail
+
+    def doc() -> dict:  # type: ignore[type-arg]
+        return {"root": {"geometricError": 40.0, "children": [
+            {"geometricError": 0.0, "content": {"uri": "tiles/3/1/1.glb"}}]}}  # fmt: skip
+
+    a, b = Box((0, 0, 0), (10, 10, 5)), Box((10, 0, 0), (20, 10, 9))
+    detail = [
+        {"uris": ["tiles/4/2/2.trees.glb"], "box": a},
+        {"uris": ["tiles/4/3/2.trees.glb"], "box": b},
+    ]
+    plain = doc()
+    _attach_detail(plain, {"tiles/3/1/1.glb": detail}, 2.0)
+    l3 = plain["root"]["children"][0]
+    assert l3["geometricError"] == 2.0 and len(l3["children"]) == 2
+    mid = {"uris": ["tiles/3/1/1.mid.trees.glb"], "box": Box((0, 0, 0), (20, 10, 8)), "mid": True}
+    nested = doc()
+    _attach_detail(nested, {"tiles/3/1/1.glb": [*detail, mid]}, 17.1, 4.27)
+    l3 = nested["root"]["children"][0]
+    assert l3["geometricError"] == 17.1 and len(l3["children"]) == 1
+    m = l3["children"][0]
+    assert m["geometricError"] == 4.27
+    assert m["contents"] == [{"uri": "tiles/3/1/1.mid.trees.glb"}]
+    assert [c["contents"][0]["uri"] for c in m["children"]] == [
+        "tiles/4/2/2.trees.glb", "tiles/4/3/2.trees.glb"]  # fmt: skip
+    # the mid node's box holds its children (the 9 m tall tree tile)
+    assert m["boundingVolume"]["box"] == Box((0, 0, 0), (20, 10, 9)).to_3dtiles()
