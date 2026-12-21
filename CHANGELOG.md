@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.50.0] — 2026-12-22
+
+- Species priors: a stable city key. `shares_by_city.csv` is keyed by `city_slug`; `city_sources.csv` is the city table (`city_slug, city, country, lat, lon`, sources and licences, `centre_source`), so a reader can pick the nearest city to an AOI without matching names. Centres from the GBIF city list or GeoNames cities500 (CC BY 4.0); council areas use a named representative town. Docs and data only.
+
 ## [0.49.0] — 2026-12-22
 
 - Open urban-tree species priors (owner, hub #22; docs and data only): `docs/reference/species-priors/`, genus and species shares per city from 82 open city tree inventories (8.80 M trees, 17 countries; CC0, CC BY, public domain and attribution-only government licences, each checked on the publisher's page and credited in ATTRIBUTION.md), a registry of all 244 datasets checked with the reason for each decision, and separate GBIF (derived dataset DOI 10.15468/dd.m3dvkv), OpenStreetMap (ODbL) and TreeGOER/CHELSA layers. GUTI was used only to find sources; no GUTI data is included. No code or product change.
