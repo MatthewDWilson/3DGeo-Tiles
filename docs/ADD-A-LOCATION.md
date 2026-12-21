@@ -103,6 +103,8 @@ Each survey area has its own LiDAR, DEM, DSM and imagery collections. Copy the d
    The global sources (Overture, ESA WorldCover, Sentinel-2, LCZ) work anywhere. Copy the optional ones from a neighbouring profile.
 4. **Build:** run `sources check`, then `acquire` and `build`, as in case A.
 
+**Worked example: Porirua** (`aois/porirua.geojson`, `nz-porirua`). No existing profile covered it, so it needed the four Porirua descriptors (NZ23_Porirua LiDAR, the 2023 DEM and DSM, the 2025 0.075 m imagery; found in the LINZ STAC catalogues and OpenTopography) and a profile copied from Southland's. Nothing else changed.
+
 ## C. A new country with open LiDAR
 This is developer work. The Swiss, Luxembourg and US regions each took one to three days, fixes included. Read ADR 0039 (regions), then ADR 0042 (Luxembourg) and ADR 0065 (US) as worked examples.
 

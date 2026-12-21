@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.37.0] — 2026-12-21
+
+- Porirua as a standard test site (owner, hub #32): aois/porirua.geojson, the source profile nz-porirua and four Porirua source descriptors (Porirua 2023 LiDAR from OpenTopography, the LINZ 2023 1 m DEM and DSM, the 2025 0.075 m urban imagery; CC BY 4.0, anonymous), viewpoints, and a worked example in ADD-A-LOCATION. Default build: QA pass, validator 0 errors, 88 MB; with detailed vegetation, 131 MB. Roadmap: an "Install generalisation" line under the Phase 2 plan's continuing milestones. No change to other products.
+
 ## [0.35.0] — 2026-12-21
 
 - **The first Amazon model batch (ADR 0096):** 17 generated tree models in 8 forms (canopy fillers under 600 triangles; the Brazil nut alive, dying and dead; the umbrella emergent with buttress fins; *Euterpe*, *Oenocarpus*, *Attalea*, babaçu, açaí and buriti palms; *Cecropia*; snag and stump), chosen by species or by the new `state` field only, so existing products keep their trees. Tree library 1.4.0.
