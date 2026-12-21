@@ -120,7 +120,8 @@
             "http_file",
             "cog_window",
             "arcgis_image",
-            "url_cog"
+            "url_cog",
+            "modelled_terrain"
           ],
           "title": "Adapter",
           "type": "string"

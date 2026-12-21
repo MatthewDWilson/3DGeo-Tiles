@@ -39,6 +39,7 @@ AdapterName = Literal[
     "cog_window",
     "arcgis_image",
     "url_cog",
+    "modelled_terrain",
 ]
 Role = Literal[
     "lidar",

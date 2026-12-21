@@ -990,20 +990,6 @@ sources:
 
   # Tapajós TAP_A03, the first site without LiDAR (plan M14, ADR 0097): global open
   # rasters read as AOI windows (url_cog), no keys. GLO-30 redistribution: [verify].
-  - id: copernicus.glo30_s04_w055
-    adapter: url_cog
-    role: dsm
-    title: "Copernicus DEM GLO-30 (surface model), tile S04 W055"
-    crs: EPSG:4326
-    vertical_crs: EPSG:3855
-    licence: "Copernicus DEM licence (free; redistribution terms [verify], ADR 0097)"
-    attribution: >-
-      Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and
-      Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all
-      rights reserved.
-    params:
-      url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W055_00_DEM/Copernicus_DSM_COG_10_S04_00_W055_00_DEM.tif
-
   - id: meta.canopy_height_210110201
     adapter: url_cog
     role: canopy_height_grid
@@ -1017,3 +1003,54 @@ sources:
       CC BY 4.0.
     params:
       url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210110201.tif
+
+  - id: model.tap_a03_dtm
+    adapter: modelled_terrain
+    role: dem
+    title: "Modelled terrain (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, TAP_A03"
+    crs: EPSG:31981
+    vertical_crs: EPSG:3855
+    licence: "Derived from the Copernicus DEM licence (redistribution [verify]) and CC BY 4.0"
+    attribution: >-
+      Modelled from: Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. Meta and World Resources Institute global canopy height,
+      1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+    params:
+      output: dtm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W055_00_DEM/Copernicus_DSM_COG_10_S04_00_W055_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210110201.tif
+
+  - id: model.tap_a03_dsm
+    adapter: modelled_terrain
+    role: dsm
+    title: "Modelled surface (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, TAP_A03"
+    crs: EPSG:31981
+    vertical_crs: EPSG:3855
+    licence: "Derived from the Copernicus DEM licence (redistribution [verify]) and CC BY 4.0"
+    attribution: >-
+      Modelled from: Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. Meta and World Resources Institute global canopy height,
+      1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+    params:
+      output: dsm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W055_00_DEM/Copernicus_DSM_COG_10_S04_00_W055_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210110201.tif
+
+  - id: model.tap_a03_points
+    adapter: modelled_terrain
+    role: lidar
+    title: "Modelled classified point cloud (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, TAP_A03"
+    crs: EPSG:31981
+    vertical_crs: EPSG:3855
+    licence: "Derived from the Copernicus DEM licence (redistribution [verify]) and CC BY 4.0"
+    attribution: >-
+      Modelled from: Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. Meta and World Resources Institute global canopy height,
+      1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+    params:
+      output: points
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W055_00_DEM/Copernicus_DSM_COG_10_S04_00_W055_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210110201.tif

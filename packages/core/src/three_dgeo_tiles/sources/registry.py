@@ -26,6 +26,7 @@ from three_dgeo_tiles.sources.http_file import HttpFile
 from three_dgeo_tiles.sources.lds_wfs import LdsWfs
 from three_dgeo_tiles.sources.local_file import LocalFile
 from three_dgeo_tiles.sources.lock import LockEntry, SourceLock
+from three_dgeo_tiles.sources.modelled_terrain import ModelledTerrain
 from three_dgeo_tiles.sources.overture import Overture
 from three_dgeo_tiles.sources.stac_api import StacApi
 from three_dgeo_tiles.sources.stac_series import StacSeries
@@ -56,6 +57,7 @@ ADAPTERS: dict[str, Adapter] = {
     "cog_window": CogWindow(),
     "arcgis_image": ArcgisImage(),
     "url_cog": UrlCog(),
+    "modelled_terrain": ModelledTerrain(),
 }
 
 
