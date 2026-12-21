@@ -467,7 +467,7 @@ def with_mid_texture(textures: TextureSet) -> TextureSet:
 MID_SUFFIX = "_mid"
 #: Bump whenever ``mid_model`` changes: a library with the twins is version
 #: ``<LIBRARY_VERSION>-mid<MID_VERSION>``, so a stored library never mismatches.
-MID_VERSION = "4"
+MID_VERSION = "5"
 
 
 def mid_model(m: Model) -> Model:
@@ -512,7 +512,19 @@ def mid_model(m: Model) -> Model:
     return _mid(m, b)
 
 
+#: The twins' crown normals are bent towards up by this much (ADR 0101): an opaque
+#: ellipsoid's shaded sides took the blue sky light and read blue-grey against the far
+#: form, whose merged crowns face up.
+MID_NORMAL_LIFT = 1.0
+
+
 def _mid(m: Model, b: Any) -> Model:
+    for mat, q in b.parts.items():
+        if mat == "leaves_mid":
+            n = np.concatenate(q[1]).astype(np.float64)
+            n[:, 1] += MID_NORMAL_LIFT
+            n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+            q[1][:] = [n]
     parts = tuple(
         Part(mat, np.concatenate(q[0]).astype(np.float32),
              np.concatenate(q[1]).astype(np.float32),
