@@ -61,7 +61,8 @@ from three_dgeo_tiles.tiles.bounds import Box
 REF_HEIGHT_M = 10.0
 LIBRARY_ID = "trees"
 #: Bump whenever any model, texture or the layout changes (ADR 0086).
-LIBRARY_VERSION = "1.3.0"  # 1.1.0: A2 (ADR 0088); 1.2.0: A3 (ADR 0089); 1.3.0: batch (0090)
+LIBRARY_VERSION = "1.4.0"  # 1.1.0: A2 (ADR 0088); 1.2.0: A3 (0089); 1.3.0: batch (0090);
+#   1.4.0: the first Amazon batch (ADR 0096)
 #: Mean of the opaque texels of each leaf texture (0-1); the tint divides by it.
 LEAF_TEXTURE_MEAN = 0.85
 #: Models whose crown/height ratio is within this (log) distance of the best are drawn.
@@ -568,6 +569,25 @@ def library_model(m: Model) -> LibraryModel:
     return LibraryModel(m, f"{m.name}.bin", b"".join(chunks), tuple(views))
 
 
+def _amazon() -> dict[str, Any]:
+    """The first Amazon batch (ADR 0096), by model name."""
+    from three_dgeo_tiles.vegetation import amazon_models as am
+
+    def make(fn: Any, *args: Any) -> Any:
+        return lambda: fn(*args)
+
+    out: dict[str, Any] = {}
+    for v in range(am.FILLER_VARIANTS):
+        out[f"canopy_filler_{v}"] = make(am.canopy_filler, v)
+    for st in am.BRAZIL_NUT_STATES:
+        out[f"brazil_nut_{st}"] = make(am.brazil_nut, st)
+    for k in am.AMAZON_PALMS:
+        out[f"{k}_palm"] = make(am.amazon_palm, k)
+    for name in ("umbrella_emergent", "cecropia", "snag", "stump"):
+        out[name] = make(getattr(am, name))
+    return out
+
+
 #: Models generated here, by name (``tree_models.json`` source ``generated``).
 def _desert(name: str) -> Any:
     def make() -> Model:
@@ -593,6 +613,7 @@ GENERATED_MODELS: dict[str, Any] = {
     "cabbage_tree": cabbage_tree,
     **{n: _desert(n) for n in ("saguaro", "prickly_pear", "ocotillo")},
     **{n: _rosette(n) for n in ("fan_palm", "feather_palm", "crownshaft_palm", "tree_fern")},
+    **_amazon(),
 }
 
 

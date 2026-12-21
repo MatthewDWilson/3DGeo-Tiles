@@ -98,6 +98,12 @@
     - with a modelled point cloud, the QA checks against LiDAR ground and roofs are info.
   - **Renders inspected** (`docs/evidence/amazon/tapajos-first-build.jpg`): the forest and clearing pattern and the road are right. The clearings are bare brown (no imagery yet), and the default style draws temperate trees (54,638 conifers). Next: ground colour from Sentinel-2 or WorldCover, and an Amazon style with the 0.35.0 models.
   - **Not published:** GLO-30 redistribution is unverified, and `height_source` still says `lidar_percentile`/`dsm` (P2-23).
+- **The first Amazon model batch (ADR 0096; 0.35.0):** 17 generated models in 8 forms, the third step of the owner's work plan (hub #24).
+  - **Budget check first (posted on hub #24):** at 100–120 crowns/ha a 128 m detail tile holds 165–200 fillers and 8–41 emergents; with fillers under 600 triangles that is 0.18–0.53 M, under the 2 M limit. Full-weight models in the far L1 tiles would be 5–26 M, so the canopy design needs a low-poly emergent level (about 120 triangles at L1, about 1 k at L2).
+  - **Models:** canopy fillers 526–568 triangles; Brazil nut alive / dying / dead 1,196 / 980 / 684; umbrella emergent with buttress fins 894; palms 336–2,544 (*Euterpe*, *Oenocarpus*, *Attalea*, babaçu, the açaí clump, buriti); *Cecropia* 1,420; snag 300; stump 60.
+  - **Selection:** species or state only (`by_shape: false`; the new `state` field: dying, dead, cut), so no existing product changes its trees. Library 1.4.0.
+  - **Fault found:** flat bark parts must wind like `Builder.tube`, or the lit face is culled (the first buttress fins rendered black). A test checks it.
+  - **Checks:** unit suite 746 passed; lint and mypy clean; the line-up (`docs/evidence/amazon/amazon-models-lineup.jpg`) inspected: crowns, states, palms and the lit fins as intended.
 - **Burlington, the autumn spike's second site (ADR 0094, proposed; 0.33.0; PR #73):** New North End, 3.5 km², and the `us-utm18` region.
   - **Spikes (verified 2026-12-21):**
     - **LiDAR:** USGS 3DEP `VT_Statewide_1_A23` (QL1, flown April 2023, EPT on AWS) covers the AOI; `VT_Statewide_2_A23` does not. Classes 1, 2, 7, 9, 18 and 20, with no vegetation classes, so the class-1 fallback with NDVI applies (as in Tucson). Lake Champlain at 30.0 m (NAVD88).
@@ -280,6 +286,8 @@
 - **ADR numbers:** M12 uses 0060–0064; Phase 2 uses 0053–0059, then 0065 onwards.
 
 ## Blocked
+- **Asked (P2-21 on #23, 2026-12-21):** a free NASA Earthdata login (`EARTHDATA_TOKEN` in `.env`) for the Tapajós LiDAR (ORNL DAAC) and GEDI ground returns, to check the no-LiDAR Amazon build. Recommended: yes. It blocks only the comparison; the build uses GLO-30, the Meta/WRI canopy heights and Sentinel-2, which need no login.
+  - **Spike (TAP_A03, 2026-12-21):** the Meta/WRI CHM window-reads in 26 s for 5 km² (EPSG:3857 tiles of 870 MB, Byte metres). Median 8 m; p99 26 m, low for Tapajós. GLO-30 minus CHM is 9 m higher under forest than in the open, so the terrain needs the LiDAR check.
 - **Asked (P2-19 on #23):** may PR #70 (seasons time slider) add the `phenology` feature-ID set and `extras.phenology` to the output contract (§5.4–5.5), in seasonal products only? Recommended: yes. Meanwhile: Ottawa and Burlington.
 - **Resolved (P2-15 on #23):** the companion value `level_source = dry_bed` (plan §5.6): approved on PR #33; merged in 0.5.0 (ADR 0066). Next: a Sentinel-2 wet/dry pipeline, tested against the NAIP and LiDAR results at Tucson and the Catalina Foothills.
 - **Resolved (issue 5):** unused style roughness values: the human chose option A (honour them); done in 0.2.0 (ADR 0052).

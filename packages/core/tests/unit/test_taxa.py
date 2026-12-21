@@ -113,9 +113,11 @@ def test_tables_are_consistent() -> None:
         assert e["form"] in TABLE.forms, s
     for s in INDEX:  # every name a model lists is readable and unique (model_index)
         assert taxa.parse(s) is not None
-    # Every model is reachable from some taxon or form
+    # Every model is reachable from some taxon or form, or is a state of a tree (dying,
+    # dead, cut; ADR 0096), chosen by its state rather than a taxon
     reach = set(INDEX.values()) | {m for f in TABLE.forms.values() for m in f["models"]}
-    assert reach == names
+    states = {m["name"] for m in TREE_MODELS if m.get("state")}
+    assert reach | states == names and not reach & states
 
 
 def test_a_name_listed_by_two_models_is_an_error() -> None:
