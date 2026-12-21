@@ -11,6 +11,7 @@ sources:
   - model.tap_a03_dtm
   - model.tap_a03_dsm
   - model.tap_a03_points
+  - copernicus.sentinel2_tci_21mys_20240714   # ground colour evidence (10 m)
   - overture.buildings
   - overture.transportation
   - overture.water
@@ -20,3 +21,6 @@ sources:
   - proj.egm2008
   - esa.worldcover_2021   # optional: the context layer's land cover (ADR 0057)
 overrides: {}
+pipeline:
+  prepare:
+    ortho: {res_m: 2.0}   # a 10 m source: no finer ortho

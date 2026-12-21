@@ -1054,3 +1054,13 @@ sources:
       output: points
       dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W055_00_DEM/Copernicus_DSM_COG_10_S04_00_W055_00_DEM.tif
       chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210110201.tif
+
+  - id: copernicus.sentinel2_tci_21mys_20240714
+    adapter: url_cog
+    role: imagery
+    title: "Copernicus Sentinel-2 L2A true colour (10 m), S2B 21MYS 2024-07-14 (0.05% cloud)"
+    crs: EPSG:32721
+    licence: "Copernicus Sentinel data legal notice (free, full and open; attribution required)"
+    attribution: "Contains modified Copernicus Sentinel data (2024); via Earth Search (Element 84) and the AWS Registry of Open Data"
+    params:
+      url: https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2024/7/S2B_21MYS_20240714_0_L2A/TCI.tif
