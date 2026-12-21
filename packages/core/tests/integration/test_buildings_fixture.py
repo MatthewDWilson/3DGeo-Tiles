@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import dataclasses
 import json
+import re
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -326,3 +327,61 @@ def test_no_base_gaps_read_back_from_glbs(built: dict[str, Any]) -> None:
                 gaps.append(float(np.nanmax(floor[:, 2] - ground)))
     assert len(gaps) >= 0.9 * len(built["companion"])
     assert max(gaps) <= 0.3, max(gaps)
+
+
+def test_restricted_licence_is_gated_and_marked(built: dict[str, Any], tmp_path: Path) -> None:
+    """ADR 0105: a non-commercial user file is refused unless accepted; accepted, it
+    marks attribution.json, ATTRIBUTION.md, the manifest and QA. Unmarked, QA blocks."""
+    from fixture_ctx import FIX
+
+    from three_dgeo_tiles import licences
+    from three_dgeo_tiles.publish import PublishError, publish
+
+    window = json.loads((FIX / "window.geojson").read_text())
+    geom = window["features"][0]["geometry"] if "features" in window else window
+    areas = tmp_path / "nc-areas.geojson"
+    areas.write_text(
+        json.dumps(
+            {
+                "type": "FeatureCollection",
+                "features": [
+                    {
+                        "type": "Feature",
+                        "properties": {"name": "all", "species_weights": {"Quercus robur": 1}},
+                        "geometry": geom,
+                    }
+                ],
+            }
+        )
+    )
+    ctx = built["ctx"]
+    veg = {
+        **ctx.config["vegetation"],
+        "species_areas": {
+            "path": str(areas),
+            "licence": "CC-BY-NC-4.0",
+            "attribution": "Test areas",
+        },
+    }
+    nc = dataclasses.replace(ctx, config={**ctx.config, "vegetation": veg})
+    refused = re.escape("--accept-licence 'CC-BY-NC-4.0'")
+    with pytest.raises(licences.LicenceGateError, match=refused):
+        licences.gate(nc, [])
+
+    gated = licences.gate(nc, ["cc-by-nc-4.0"])
+    res = default_pipeline().run(gated)
+    product, report = publish(gated, res, tmp_path / "out", wall_seconds=1.0, validate=False)
+    attr = json.loads((product / "attribution.json").read_text())
+    mark = attr["output_licence"]
+    assert mark["licences"] == ["CC-BY-NC-4.0"]
+    assert mark["sources"] == ["user.species_areas.nc-areas"]
+    assert json.loads((product / "manifest.json").read_text())["output_licence"] == mark
+    assert "## Output licence" in (product / "ATTRIBUTION.md").read_text()
+    assert report["attribution"]["output_licence"] == mark
+    assert report["attribution"]["unmarked_restricted"] == []
+    assert report["status"] != "fail"
+
+    # Built around the gate, the product is refused at publish.
+    res = default_pipeline().run(nc)
+    with pytest.raises(PublishError, match="restricted licence not marked"):
+        publish(nc, res, tmp_path / "out2", wall_seconds=1.0, validate=False)

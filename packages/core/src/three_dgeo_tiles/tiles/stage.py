@@ -153,6 +153,17 @@ def attribution(ctx: BuildContext, roles: set[str]) -> dict[str, Any]:
 
 def attribution_md(doc: Mapping[str, Any]) -> str:
     lines = ["# Attribution", ""]
+    if mark := doc.get("output_licence"):  # ADR 0105
+        lines += [
+            "## Output licence",
+            "",
+            f"**{mark['notice']}**",
+            "",
+            f"- Licences: {', '.join(mark['licences'])}",
+            f"- Restrictions: {', '.join(mark['reasons'])}",
+            f"- Sources: {', '.join(mark['sources'])}",
+            "",
+        ]
     for s in doc["sources"]:
         lines += [f"## {s['title']}", "", f"- Licence: {s['licence']}", f"- {s['attribution']}", ""]
     if doc.get("assets"):  # photo textures in a model library (ADR 0088)
@@ -260,6 +271,9 @@ class TilesStage:
             attr["sources"] = sorted(
                 [*attr["sources"], *user.values()], key=lambda u: u["source_id"]
             )
+        # ADR 0105: a restricted licence the user accepted marks the product
+        if mark := ctx.config.get("tiles", {}).get("output_licence"):
+            attr["output_licence"] = dict(mark)
         write_json(ws.path / "attribution.json", attr)
         (ws.path / "ATTRIBUTION.md").write_text(attribution_md(attr), encoding="utf-8")
         libraries = sorted(
@@ -303,6 +317,8 @@ class TilesStage:
             # Shared model libraries the tiles reference, published beside the product
             # (``<output>/libraries/<id>/<version>/``, ADR 0086); only when used.
             **({"libraries": libraries} if libraries else {}),
+            # ADR 0105: the restricted licence the user accepted; only when there is one.
+            **({"output_licence": attr["output_licence"]} if "output_licence" in attr else {}),
             "files": files,
         }
         write_json(ws.path / "manifest.json", manifest)

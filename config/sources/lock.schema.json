@@ -1,5 +1,28 @@
 {
   "$defs": {
+    "LicenceTerms": {
+      "additionalProperties": false,
+      "description": "What a licence restricts. Declared on a source descriptor where its ``licence``\nis free text the gate cannot read.",
+      "properties": {
+        "no_derivatives": {
+          "default": false,
+          "title": "No Derivatives",
+          "type": "boolean"
+        },
+        "non_commercial": {
+          "default": false,
+          "title": "Non Commercial",
+          "type": "boolean"
+        },
+        "share_alike": {
+          "default": false,
+          "title": "Share Alike",
+          "type": "boolean"
+        }
+      },
+      "title": "LicenceTerms",
+      "type": "object"
+    },
     "LockEntry": {
       "additionalProperties": false,
       "properties": {
@@ -45,6 +68,17 @@
         "licence": {
           "title": "Licence",
           "type": "string"
+        },
+        "licence_terms": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LicenceTerms"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "query": {
           "additionalProperties": true,
