@@ -393,3 +393,98 @@ def test_image_has_system_ca_bundle() -> None:
     """DuckDB's httpfs (live Overture reads) only reads the system CA paths; the EDDIE
     runtime image ships none, so the plugin image installs ca-certificates (#21)."""
     assert Path("/etc/ssl/certs/ca-certificates.crt").is_file()
+
+
+# --- restricted licences (ADR 0105) --------------------------------------------------
+
+MARK = {
+    "restricted": True,
+    "licences": ["CC-BY-NC-4.0"],
+    "reasons": ["non-commercial"],
+    "sources": ["guti"],
+    "notice": "Non-commercial use only (CC-BY-NC-4.0).",
+}
+
+
+def test_submit_passes_accept_licences(
+    data_dir: Path, flask_client: Any, fake_celery: FakeCelery
+) -> None:
+    body = {"aoi": AOI, "aoi_id": "test-aoi", "accept_licences": ["CC-BY-NC-4.0"]}
+    assert flask_client.post("/3dgeo-tiles/jobs", json=body).status_code == 202
+    ((_, (sent,)),) = fake_celery.sent
+    assert sent["accept_licences"] == ["CC-BY-NC-4.0"]
+
+
+def test_write_request_keeps_accept_licences(data_dir: Path) -> None:
+    from eddie_3dgeo_tiles import tasks
+
+    req = {"aoi": AOI, "aoi_id": "x", "accept_licences": ["CC-BY-NC-4.0"]}
+    path = tasks.write_request(data_dir / "j", req)
+    assert json.loads(path.read_text())["accept_licences"] == ["CC-BY-NC-4.0"]
+
+
+def _wps(extra: str) -> str:
+    from urllib.parse import quote
+
+    return (
+        "/wps?service=WPS&version=1.0.0&request=Execute&identifier=3dgeo_tiles.build"
+        f"&DataInputs=aoi={quote(json.dumps(AOI))}@mimeType=application/geo%2Bjson;"
+        f"aoi_id=test-aoi{extra}"
+    )
+
+
+def test_wps_execute_passes_accept_licences(
+    data_dir: Path, flask_client: Any, fake_celery: FakeCelery
+) -> None:
+    url = _wps(";accept_licences=CC-BY-NC-4.0;accept_licences=CC-BY-SA-4.0")
+    text = flask_client.get(url).get_data(as_text=True)
+    assert "ExceptionReport" not in text, text
+    ((_, (body,)),) = fake_celery.sent
+    assert body["accept_licences"] == ["CC-BY-NC-4.0", "CC-BY-SA-4.0"]
+
+
+def test_wps_execute_without_licences_sends_none(
+    data_dir: Path, flask_client: Any, fake_celery: FakeCelery
+) -> None:
+    flask_client.get(_wps(""))
+    ((_, (body,)),) = fake_celery.sent
+    assert "accept_licences" not in body
+
+
+def test_wps_execute_rejects_a_bad_licence_id(
+    data_dir: Path, flask_client: Any, fake_celery: FakeCelery
+) -> None:
+    text = flask_client.get(_wps(";accept_licences=CC%20BY%3Bx")).get_data(as_text=True)
+    assert "Exception" in text and not fake_celery.sent
+
+
+def test_catalog_shows_the_output_licence(data_dir: Path) -> None:
+    from eddie_3dgeo_tiles import catalog
+
+    d = make_product(data_dir)
+    m = json.loads((d / "manifest.json").read_text())
+    (d / "manifest.json").write_text(json.dumps(m | {"output_licence": MARK}))
+    (group,) = catalog.catalog()
+    (item,) = group["members"]
+    assert MARK["notice"] in item["description"]
+    assert item["info"][0]["name"] == "Licence" and "CC-BY-NC-4.0" in item["info"][0]["content"]
+    assert item["info"][1]["name"] == "Attribution"
+
+
+def test_catalog_without_output_licence_is_unchanged(data_dir: Path) -> None:
+    from eddie_3dgeo_tiles import catalog
+
+    make_product(data_dir)
+    (group,) = catalog.catalog()
+    (item,) = group["members"]
+    assert [i["name"] for i in item["info"]] == ["Attribution"]
+    assert "licence only" not in item["description"].lower()
+
+
+def test_public_result_keeps_output_licence() -> None:
+    from eddie_3dgeo_tiles import products
+
+    out = products.public_result(
+        {"environment_id": PID, "product_dir": "/srv/x", "output_licence": MARK}
+    )
+    assert out["output_licence"] == MARK and "product_dir" not in out

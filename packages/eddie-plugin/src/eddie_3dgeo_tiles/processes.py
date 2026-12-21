@@ -19,6 +19,8 @@ from pywps import ComplexInput, ComplexOutput, Format, LiteralInput, LiteralOutp
 from eddie_3dgeo_tiles import __version__, config
 
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}$")
+LICENCE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.+-]{0,63}$")
+MAX_LICENCES = 16
 GEOJSON = Format("application/geo+json", extension=".geojson")
 GEOJSON_LEGACY = Format("application/vnd.geo+json", extension=".geojson")
 JSON = Format("application/json", extension=".json")
@@ -45,7 +47,14 @@ def build_request(request: Any) -> dict[str, Any]:
     for name, value in (("profile", profile), ("style", style)):
         if not SLUG_RE.match(value):
             raise ValueError(f"{name} must be a registered ID")
-    return {"aoi": aoi, "aoi_id": aoi_id, "profile": profile, "style": style}
+    req: dict[str, Any] = {"aoi": aoi, "aoi_id": aoi_id, "profile": profile, "style": style}
+    accepted = [str(v.data).strip() for v in request.inputs.get("accept_licences") or []]
+    accepted = [a for a in accepted if a]
+    if len(accepted) > MAX_LICENCES or not all(LICENCE_RE.match(a) for a in accepted):
+        raise ValueError(f"accept_licences must be up to {MAX_LICENCES} licence IDs")
+    if accepted:
+        req["accept_licences"] = sorted(set(accepted))
+    return req
 
 
 def _handler(request: Any, response: Any) -> Any:
@@ -88,6 +97,14 @@ def build_process() -> Process:
             ),
             LiteralInput(
                 "style", "Style profile ID", data_type="string", min_occurs=0, default="default"
+            ),
+            LiteralInput(
+                "accept_licences",
+                "Restricted licence accepted for this product, e.g. CC-BY-NC-4.0 (repeat for "
+                "several); a build that needs one not listed fails",
+                data_type="string",
+                min_occurs=0,
+                max_occurs=MAX_LICENCES,
             ),
         ],
         outputs=[

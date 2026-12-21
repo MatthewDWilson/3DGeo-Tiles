@@ -27,6 +27,17 @@ def _item(p: products.Product) -> dict[str, Any]:
     name = p.aoi_id.replace("-", " ").title()
     generator = manifest.get("generator")
     attribution = config.plugin_url(f"/products/{p.id}/ATTRIBUTION.md")
+    mark = manifest.get("output_licence") or {}  # ADR 0105: set only when restricted
+    info = [{"name": "Attribution", "content": f"[ATTRIBUTION.md]({attribution})"}]
+    if mark:
+        info.insert(
+            0,
+            {
+                "name": "Licence",
+                "content": f"**{mark.get('notice', 'Restricted licence')}** "
+                f"({', '.join(mark.get('licences', []))})",
+            },
+        )
     return {
         "type": "3d-tiles",
         "id": f"3dgeo-tiles-{p.id}",
@@ -35,14 +46,11 @@ def _item(p: products.Product) -> dict[str, Any]:
         "description": (
             f"3DGeo-Tiles product {p.id}"
             + (f", built with {generator}" if generator else "")
-            + ". Attribution and licences: ATTRIBUTION.md in the product."
+            + ". "
+            + (f"{mark['notice']} " if mark.get("notice") else "")
+            + "Attribution and licences: ATTRIBUTION.md in the product."
         ),
-        "info": [
-            {
-                "name": "Attribution",
-                "content": f"[ATTRIBUTION.md]({attribution})",
-            }
-        ],
+        "info": info,
     }
 
 

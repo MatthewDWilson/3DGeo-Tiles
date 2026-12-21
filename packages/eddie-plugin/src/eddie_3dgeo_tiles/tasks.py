@@ -28,8 +28,9 @@ log = get_logger(__name__)
 
 TASK_NAME = "eddie_3dgeo_tiles.build"
 #: Request fields the core accepts (``three_dgeo_tiles.jobs.BuildRequest``); the core
-#: validates them fully.
-REQUEST_FIELDS = ("aoi", "aoi_id", "profile", "style", "options")
+#: validates them fully. ``accept_licences`` lists the restricted licences the requester
+#: accepts (ADR 0105); a build that needs another fails with "licence not accepted: ...".
+REQUEST_FIELDS = ("aoi", "aoi_id", "profile", "style", "options", "accept_licences")
 #: Environment passed to the core: nothing else from the worker's environment (which
 #: holds EDDIE's database, broker and GeoServer credentials) reaches the subprocess.
 PASS_ENV = ("PATH", "LANG", "LC_ALL", "TZ", "TMPDIR")
