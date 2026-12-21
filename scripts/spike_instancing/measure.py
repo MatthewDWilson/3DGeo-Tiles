@@ -32,6 +32,29 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "packages" / "core" / "tests" / "viewer"))
 
 
+def hedge_targets(product: Path, cells: list[str], per_cell: int) -> list[dict[str, Any]]:
+    """Per L3 cell, the midpoints of its longest hedges (ADR 0102: street-level views)."""
+    from three_dgeo_tiles import crs
+
+    lock = json.loads((product / "source_lock.json").read_text())
+    crs.set_region(lock.get("region") or "nz")
+    comp = gpd.read_parquet(product / "metadata" / "features.parquet")
+    hedges = comp[(comp["feature_type"] == "barrier") & (comp["class"] == "hedge")]
+    tf = crs.vertical_transformer()
+    out = []
+    for cell in cells:
+        sub = hedges[hedges["tile_ids"].map(lambda t, c=cell: c in list(t))]
+        sub = sub.assign(length=sub.geometry.length).sort_values(["length", "feature_id"])
+        for t in list(sub.iloc[::-1].itertuples())[:per_cell]:
+            mid = t.geometry.interpolate(0.5, normalized=True)
+            base = float(t.ground_elev_m)
+            lon, lat, h = tf.transform(mid.x, mid.y, base + 0.6 * float(t.height_m))
+            _, _, hb = tf.transform(mid.x, mid.y, base)
+            out.append({"cell": cell, "feature_id": t.feature_id, "lon": lon, "lat": lat,
+                        "crown_h": h, "base_h": hb, "height_m": float(t.height_m)})  # fmt: skip
+    return out
+
+
 def targets(product: Path, cells: list[str], per_cell: int) -> list[dict[str, Any]]:
     """Per L3 cell, trees spread over its four quarters (tallest in each quarter first)."""
     from three_dgeo_tiles import crs
