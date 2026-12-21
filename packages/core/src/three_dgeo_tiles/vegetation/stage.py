@@ -302,6 +302,16 @@ def vegetation_mode(histogram: dict[str, int], cfg: dict[str, Any]) -> str:
     return "classes" if present or not cfg.get("fallback") else "fallback"
 
 
+def closed_canopy_split(trees: list[Any], closed: Mapping[str, Any]) -> tuple[list[Any], int]:
+    """Closed canopy (ADR 0099): the trees of at least ``emergent_min_m`` stay trees;
+    the rest join the canopy surface. Returns the kept trees and how many merged."""
+    if not closed:
+        return trees, 0
+    m = float(closed.get("emergent_min_m", 0.0))
+    kept = [t for t in trees if t.height >= m]
+    return kept, len(trees) - len(kept)
+
+
 def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
     """One L2 cell (worker): CHM, trees and patches owned by the cell."""
     cx0, cy0, cx1, cy1 = job["cell"]
@@ -343,6 +353,10 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
     out_trees = []
     tree_labels = np.zeros(len(tops) + 1, dtype=bool)
     label_of = {(int(r), int(c)): k + 1 for k, (r, c) in enumerate(tops)}
+    # Closed canopy (ADR 0099): only emergents are trees, standing in a canopy surface
+    # whose relief follows the CHM; low patches are dropped.
+    closed = job.get("closed_canopy") or {}
+    trees, merged = closed_canopy_split(trees, closed)
     for t in trees:
         tree_labels[label_of[(t.row, t.col)]] = True
         if not (cx0 <= t.x < cx1 and cy0 <= t.y < cy1) or not shapely.contains_xy(aoi, t.x, t.y):
@@ -381,7 +395,9 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
                 "top": round(ground + t.height, 3),
             }
         )
-    in_tree = tree_labels[labels]
+    # In closed canopy the surface also runs under the emergents, so no ground shows
+    # between their crowns.
+    in_tree = tree_labels[labels] if not closed else np.zeros(labels.shape, dtype=bool)
     patches = []
     relief_res = float(job.get("relief_res_m") or 0.0)
     relief_chm = (
@@ -392,7 +408,10 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
     region = polygonal(shapely.intersection(core, aoi))
     if blds is not None:
         region = polygonal(shapely.difference(region, blds))
+    patch_min = float(closed.get("patch_min_m", 0.0))
     for p in canopy_patches(raw, sm, in_tree):
+        if p.height < patch_min:
+            continue
         clipped = polygonal(shapely.intersection(p.polygon, region))
         if clipped.is_empty:
             continue
@@ -449,6 +468,7 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
         "off_street": {"moved": moved, "dropped": dropped},
         "in_building": in_building,
         "hollow_dropped": poles,
+        "merged_into_canopy": merged,
     }
 
 
@@ -856,6 +876,11 @@ class VegetationStage:
                 "max_move_m": float(off.get("max_move_m", 0.0)),
                 "buildings": "" if local_b.is_empty else shapely.to_wkb(local_b, hex=True),
                 "relief_res_m": float((cfg.get("canopy_relief") or {}).get("res_m", 0.0)),
+                **(
+                    {"closed_canopy": dict(cfg["closed_canopy"])}
+                    if cfg.get("closed_canopy")
+                    else {}
+                ),
                 "mid_block_m": float(mid_cfg["block_res_m"]) if mid_on else 0.0,
                 "mid_min_height_m": float(mid_cfg.get("min_height_m", 2.0)),
                 **(
@@ -1230,6 +1255,7 @@ class VegetationStage:
             ),
             "in_building_dropped": sum(r.get("in_building", 0) for r in results.values()),
             "hollow_dropped": sum(r.get("hollow_dropped", 0) for r in results.values()),
+            "merged_into_canopy": sum(r.get("merged_into_canopy", 0) for r in results.values()),
             "off_street": {
                 "moved": sum(r.get("off_street", {}).get("moved", 0) for r in results.values()),
                 "dropped": sum(r.get("off_street", {}).get("dropped", 0) for r in results.values()),
