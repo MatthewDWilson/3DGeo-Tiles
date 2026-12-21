@@ -88,6 +88,19 @@
     - leaf-off: 23:59 (buildings re-ran: style change), validator 0/0, QA pass, 1,309 detail tiles, max 1,361,907, none over budget, 44,247 trees bare.
   - **Check:** 0 of 68,001 trees differ in detail model between the two builds. Bare: every *Quercus*, *Acer*, *Platanus* and *Betula* tree. Never bare: *Pittosporum*, *Eucalyptus*, pōhutukawa, tī kōuka.
   - **Gap:** 734 deciduous conifers (*Taxodium* 448, *Metasequoia* 286) are bare pines: there is no deciduous-conifer model.
+- **Burlington, the autumn spike's second site (ADR 0094, proposed; 0.33.0; PR #73):** New North End, 3.5 km², and the `us-utm18` region.
+  - **Spikes (verified 2026-12-21):**
+    - **LiDAR:** USGS 3DEP `VT_Statewide_1_A23` (QL1, flown April 2023, EPT on AWS) covers the AOI; `VT_Statewide_2_A23` does not. Classes 1, 2, 7, 9, 18 and 20, with no vegetation classes, so the class-1 fallback with NDVI applies (as in Tucson). Lake Champlain at 30.0 m (NAVD88).
+    - **Geoid:** GEOID18, as in `us-utm12`; h − H = −29.10 m at the check point.
+    - **Imagery:** NAIP 2023 for Vermont (0.3 m, RGBN) through the Planetary Computer.
+    - **Licences:** all public domain (USGS, USDA).
+  - **Climate normals:** ERA5 1991–2020 monthly means at 44.46 N, 73.16 W (Open-Meteo archive API, CC BY 4.0; Copernicus C3S). Peak 14 Oct (day 286, 0-based; T* 10.6 °C); spring base 12 May (day 131).
+  - **Acquire:** every source at 100% of the AOI. The first acquire hit its time limit after the four NAIP tiles (6 GB) but before writing the lock; a re-run now reuses complete files (`download` with the caller's size; `stac_api` asks the server for it).
+  - **Build** (eastern-ontario 0.1.0, Ottawa's species weights; instanced detail trees): 462 s, peak RSS 4,575 MB, 126 MB, QA pass, validator 0 errors and 0 warnings.
+    - **Trees:** 18,608 (9,948 round broadleaf, 6,344 conifer, 2,316 columnar) and 76 canopy patches.
+    - **Buildings:** 1,424; 97.4% of those over 30 m² at LoD2.2.
+    - **Phenology codes:** 12,018 trees: red-orange maples 2,536, yellow maples 1,603, red oak 788, generic 3,114.
+  - **The City's tree layer:** it has no licence, so it informed only a check kept off GitHub (ADR 0094). A Burlington style needs open counts.
 - **Ottawa, the autumn spike's main site (ADR 0093, proposed; 0.32.0; PR #71, stacked on #70):** Rockcliffe Park and New Edinburgh, 3.9 km², the first Canadian site.
   - **Spikes (verified 2026-12-21):**
     - **LiDAR:** CanElevation COPC in EPSG:2959 with CGVD2013 heights (product specification §6.2; water at 42.26 m).

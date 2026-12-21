@@ -70,6 +70,24 @@ def test_download_verifies_and_reuses(client: HttpClient, tmp_path: Path) -> Non
 
 
 @respx.mock
+def test_download_reuses_a_complete_file_without_checksum(
+    client: HttpClient, tmp_path: Path
+) -> None:
+    """An acquire interrupted after this file: no checksum in the lock yet, but the file
+    has the size the caller expects, so it is not fetched again."""
+    get = respx.get(URL).mock(return_value=httpx.Response(200, content=BODY))
+    dest = tmp_path / "a.laz"
+    dest.write_bytes(BODY)
+    assert client.download(URL, dest, size=len(BODY)) == (SHA, len(BODY))
+    assert get.call_count == 0
+    client.download(URL, dest)  # no size known: fetched, as before
+    assert get.call_count == 1
+    dest.write_bytes(BODY[:-10])  # wrong size: fetched again
+    assert client.download(URL, dest, size=len(BODY)) == (SHA, len(BODY))
+    assert get.call_count == 2 and dest.read_bytes() == BODY
+
+
+@respx.mock
 def test_download_resumes_with_range(client: HttpClient, tmp_path: Path) -> None:
     dest = tmp_path / "a.laz"
     (tmp_path / "a.laz.part").write_bytes(BODY[:1000])
