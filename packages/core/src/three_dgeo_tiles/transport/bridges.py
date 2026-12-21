@@ -37,9 +37,10 @@ import numpy.typing as npt
 import pandas as pd
 import rasterio
 import shapely
-from rasterio.windows import Window, from_bounds
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import substring
+
+from three_dgeo_tiles.surfaces import clamped_window
 
 FloatArray = npt.NDArray[np.float64]
 IndexArray = npt.NDArray[np.int64]
@@ -116,19 +117,7 @@ class RasterProbe:
     def __init__(self, path: Path | str, bounds: tuple[float, float, float, float]) -> None:
         with rasterio.open(path) as ds:
             self.res = float(ds.transform.a)
-            pad = 2 * self.res
-            win = (
-                from_bounds(
-                    bounds[0] - pad,
-                    bounds[1] - pad,
-                    bounds[2] + pad,
-                    bounds[3] + pad,
-                    ds.transform,
-                )
-                .round_lengths()
-                .round_offsets()
-                .intersection(Window(0, 0, ds.width, ds.height))
-            )
+            win = clamped_window(ds, bounds, 2 * self.res)
             z = ds.read(1, masked=True, window=win)
             t = ds.window_transform(win)
         self.z = np.ma.filled(z.astype(np.float64), np.nan)
