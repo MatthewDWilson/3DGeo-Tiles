@@ -217,13 +217,25 @@ def jitter_colour(rng: np.random.Generator, colour: str, spec: Mapping[str, Any]
 
 def tone_rgba(rgba: Sequence[int], spec: Mapping[str, Any]) -> tuple[int, ...]:
     """``rgba`` with its HLS lightness and saturation multiplied by ``spec``'s
-    ``lightness`` and ``saturation`` (issue #31: measured roof colours read pale)."""
+    ``lightness`` and ``saturation`` (issue #31: measured roof colours read pale).
+
+    The toned chroma never exceeds the measured chroma times ``saturation`` (hub #32).
+    A near-white roof has little chroma but a high HLS saturation, so darkening it
+    with its saturation kept turned it khaki, yellow or lime. The cap binds only for
+    light colours, HLS lightness above 1 / (1 + ``lightness``) (0.625 for the default
+    0.6); darker roofs tone exactly as before.
+    """
     import colorsys
 
     r, g, b = (float(v) / 255 for v in rgba[:3])
     hue, light, sat = colorsys.rgb_to_hls(r, g, b)
+    k_sat = float(spec.get("saturation", 1.0))
     light = min(max(light * float(spec.get("lightness", 1.0)), 0.0), 1.0)
-    sat = min(max(sat * float(spec.get("saturation", 1.0)), 0.0), 1.0)
+    sat = min(max(sat * k_sat, 0.0), 1.0)
+    span = 1.0 - abs(2.0 * light - 1.0)  # chroma = span * HLS saturation
+    if span > 0.0:
+        chroma = max(r, g, b) - min(r, g, b)
+        sat = min(sat, chroma * max(k_sat, 0.0) / span)
     out = colorsys.hls_to_rgb(hue, light, sat)
     return (*(round(v * 255) for v in out), *(int(v) for v in rgba[3:]))
 

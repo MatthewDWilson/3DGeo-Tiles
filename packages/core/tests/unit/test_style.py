@@ -131,13 +131,54 @@ def test_tone_rgba_darkens_and_saturates() -> None:
 
     from three_dgeo_tiles.style import tone_rgba
 
-    out = tone_rgba((200, 150, 120, 255), {"lightness": 0.72, "saturation": 1.2})
+    out = tone_rgba((160, 110, 80, 255), {"lightness": 0.72, "saturation": 1.2})
     assert out[3] == 255
-    _, l0, s0 = colorsys.rgb_to_hls(200 / 255, 150 / 255, 120 / 255)
+    _, l0, s0 = colorsys.rgb_to_hls(160 / 255, 110 / 255, 80 / 255)
     _, l1, s1 = colorsys.rgb_to_hls(*(v / 255 for v in out[:3]))
     assert l1 == pytest.approx(l0 * 0.72, abs=0.005)
     assert s1 == pytest.approx(min(s0 * 1.2, 1.0), abs=0.01)
     assert tone_rgba((10, 20, 30, 255), {}) == (10, 20, 30, 255)
+
+
+def _chroma(rgb: tuple[int, ...]) -> int:
+    return max(rgb[:3]) - min(rgb[:3])
+
+
+@pytest.mark.parametrize(
+    "rgba",
+    [(245, 242, 234, 255), (249, 249, 247, 255), (253, 253, 251, 255), (251, 180, 155, 255)],
+)
+def test_tone_rgba_never_adds_chroma_to_light_roofs(rgba: tuple[int, ...]) -> None:
+    """Hub #32: a white roof (North City, ortho median 245/242/234) toned khaki #bfa560.
+    The toned chroma stays within the measured chroma x saturation (+1 for rounding)."""
+    from three_dgeo_tiles.style import tone_rgba
+
+    tone = {"lightness": 0.6, "saturation": 1.2}
+    out = tone_rgba(rgba, tone)
+    assert _chroma(out) <= _chroma(rgba) * 1.2 + 1
+    assert sum(out[:3]) < sum(rgba[:3])  # still darkened
+
+
+def test_tone_rgba_white_roof_reads_grey_not_yellow() -> None:
+    from three_dgeo_tiles.style import tone_rgba
+
+    out = tone_rgba((245, 242, 234, 255), {"lightness": 0.6, "saturation": 1.2})
+    assert out[:3] == (150, 147, 137)  # was (191, 165, 96), #bfa560
+
+
+@pytest.mark.parametrize("rgb", [(160, 110, 80), (120, 60, 40), (90, 95, 100), (180, 150, 70)])
+def test_tone_rgba_dark_and_mid_roofs_unchanged_by_the_cap(rgb: tuple[int, int, int]) -> None:
+    """Below HLS lightness 1 / (1 + 0.6) the cap never binds: plain lightness/saturation."""
+    import colorsys
+
+    from three_dgeo_tiles.style import tone_rgba
+
+    h, l0, s0 = colorsys.rgb_to_hls(*(v / 255 for v in rgb))
+    assert l0 < 1 / 1.6
+    want = colorsys.hls_to_rgb(h, l0 * 0.6, min(s0 * 1.2, 1.0))
+    assert tone_rgba((*rgb, 255), {"lightness": 0.6, "saturation": 1.2})[:3] == tuple(
+        round(v * 255) for v in want
+    )
 
 
 def test_default_style_feedback_palettes() -> None:
