@@ -276,6 +276,8 @@
 - **ADR numbers:** M12 uses 0060–0064; Phase 2 uses 0053–0059, then 0065 onwards.
 
 ## Blocked
+- **Asked (P2-21 on #23, 2026-12-21):** a free NASA Earthdata login (`EARTHDATA_TOKEN` in `.env`) for the Tapajós LiDAR (ORNL DAAC) and GEDI ground returns, to check the no-LiDAR Amazon build. Recommended: yes. It blocks only the comparison; the build uses GLO-30, the Meta/WRI canopy heights and Sentinel-2, which need no login.
+  - **Spike (TAP_A03, 2026-12-21):** the Meta/WRI CHM window-reads in 26 s for 5 km² (EPSG:3857 tiles of 870 MB, Byte metres). Median 8 m; p99 26 m, low for Tapajós. GLO-30 minus CHM is 9 m higher under forest than in the open, so the terrain needs the LiDAR check.
 - **Asked (P2-19 on #23):** may PR #70 (seasons time slider) add the `phenology` feature-ID set and `extras.phenology` to the output contract (§5.4–5.5), in seasonal products only? Recommended: yes. Meanwhile: Ottawa and Burlington.
 - **Resolved (P2-15 on #23):** the companion value `level_source = dry_bed` (plan §5.6): approved on PR #33; merged in 0.5.0 (ADR 0066). Next: a Sentinel-2 wet/dry pipeline, tested against the NAIP and LiDAR results at Tucson and the Catalina Foothills.
 - **Resolved (issue 5):** unused style roughness values: the human chose option A (honour them); done in 0.2.0 (ADR 0052).
