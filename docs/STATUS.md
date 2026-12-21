@@ -88,6 +88,10 @@
     - leaf-off: 23:59 (buildings re-ran: style change), validator 0/0, QA pass, 1,309 detail tiles, max 1,361,907, none over budget, 44,247 trees bare.
   - **Check:** 0 of 68,001 trees differ in detail model between the two builds. Bare: every *Quercus*, *Acer*, *Platanus* and *Betula* tree. Never bare: *Pittosporum*, *Eucalyptus*, pōhutukawa, tī kōuka.
   - **Gap:** 734 deciduous conifers (*Taxodium* 448, *Metasequoia* 286) are bare pines: there is no deciduous-conifer model.
+- **Vegetation detail distance (ADR 0101, proposed; PR p2-veg-lod, draft; the owner on hub #24 and #32):** the switch from merged far-form trees to instanced trees is at about 117 m today (L3 error 2.0).
+  - **Measured** (Edge on the RTX 5070, densest cell, 300 / 700 / 1,200 m): with the switch at about 1 km (error 17), Ottawa drops from 60 to 20.2 / 19.8 / 24.9 fps (tileset memory 0.26–0.41 → 0.75–0.89 GB), and Tapajós from 60 to 33.1 / 29.4 / 31.2 fps (0.27–0.33 → 0.38–0.41 GB).
+  - **Inspected** (`docs/evidence/vegetation-lod/switch-117m-vs-1km.jpg`): the detailed trees look far better at 700 m, but full detail to 1 km halves the frame rate. The instanced Amazon trees render dark blue-grey against a green far form.
+  - **Next:** a `detail_distance_m` setting (default 1000) and a low-poly mid-range instanced form with matched colours, targeting at least 45 fps. Waits for approval (§5.4–5.6).
 - **The first Amazon model batch (ADR 0096; 0.35.0):** 17 generated models in 8 forms, the third step of the owner's work plan (hub #24).
   - **Budget check first (posted on hub #24):** at 100–120 crowns/ha a 128 m detail tile holds 165–200 fillers and 8–41 emergents; with fillers under 600 triangles that is 0.18–0.53 M, under the 2 M limit. Full-weight models in the far L1 tiles would be 5–26 M, so the canopy design needs a low-poly emergent level (about 120 triangles at L1, about 1 k at L2).
   - **Models:** canopy fillers 526–568 triangles; Brazil nut alive / dying / dead 1,196 / 980 / 684; umbrella emergent with buttress fins 894; palms 336–2,544 (*Euterpe*, *Oenocarpus*, *Attalea*, babaçu, the açaí clump, buriti); *Cecropia* 1,420; snag 300; stump 60.

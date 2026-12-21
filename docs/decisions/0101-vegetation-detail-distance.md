@@ -1,0 +1,68 @@
+# ADR 0101: Vegetation detail distance, a user setting with a mid-range form
+
+- **Status:** proposed (the measurements below; the change waits for the owner's approval,
+  plan §5.4–5.6)
+- **Date:** 2026-12-21
+- **Context:**
+  - **The owner's requests:** on hub #24 (2026-12-21): "the generalised views of
+    vegetation are only really effective at ~1 km distance, and the transition between
+    generalised and detailed is also abrupt if it happens too close". On hub #32 (the
+    Porirua laptop test): "the distance at which the detailed vegetation is shown needs
+    to increase substantially, perhaps to about 1 km. I think this could also be a
+    user-configurable value."
+  - **The constraint:** if instanced trees out to about 1 km don't fit the GPU budget, use
+    a cheaper tree form at mid-range rather than surfaces.
+
+## Where the switch is today
+
+- **The L3 vegetation tiles** (merged far-form trees) refine to the instanced detail
+  tiles with a geometric error of 2.0 (`vegetation.instancing.l3_error`).
+- **What that means on screen:** with CesiumJS's default maximum screen-space error of
+  16, a 1080 px viewport and a 60° field of view, a tile refines at about 58 × its
+  geometric error. That is about 117 m, so the switch happens close to the camera.
+- **Shape and colour change at the switch:** the far form (pale green blobs and cones)
+  looks very different from the detailed trees.
+
+## Measurements (Windows Edge on the development workstation, RTX 5070, D3D11)
+
+The same product was measured twice: as built, and with the L3 errors raised from 2.0 to
+17.0 (about 1 km). Each run used the same camera, pitch −20°, in the densest L3 cell, at
+three ranges. Frames are capped at 60 fps by vsync.
+
+| Site, range | fps, switch at 117 m | fps, switch at ~1 km | Tileset memory (MB), 117 m → 1 km |
+|---|---|---|---|
+| Ottawa Rockcliffe (23,682 trees), 300 m | 60 | 20.2 | 407 → 891 |
+| Ottawa, 700 m | 60 | 19.8 | 289 → 893 |
+| Ottawa, 1,200 m | 60 | 24.9 | 257 → 754 |
+| Tapajós TAP_A03 (50,555 trees), 300 m | 60 | 33.1 | 325 → 411 |
+| Tapajós, 700 m | 60 | 29.4 | 289 → 396 |
+| Tapajós, 1,200 m | 60 | 31.2 | 266 → 381 |
+
+`docs/evidence/vegetation-lod/switch-117m-vs-1km.jpg` shows the 700 m views. The detailed
+trees look far better at 700 m. But full detail out to 1 km roughly halves the frame rate
+on the owner's GPU class (P95 frame times 31–52 ms). The instanced Amazon trees also render
+dark blue-grey, while their far form is green, so the colours don't match across the
+switch.
+
+## Decision (proposed)
+
+1. **A user setting, `vegetation.detail_distance_m`, default 1000,** in the pipeline config
+   and fingerprinted. It replaces setting `instancing.l3_error` by hand. The geometric
+   errors are derived from it, and documented, for the default viewer (maximum
+   screen-space error 16).
+2. **Three forms instead of two:**
+   - **Near (up to about 250 m):** today's instanced models.
+   - **Mid-range (about 250 m to the detail distance):** a low-poly instanced variant
+     of each model (about 60–120 triangles: a crown hull and a trunk), with the same
+     colours and size, from the same library.
+   - **Far (beyond the detail distance):** today's merged trees and canopy surfaces.
+3. **Matched colours across the switch:** the far and mid forms take each tree's crown
+   colour from the same per-tree choice as the near form. The dark Amazon instanced
+   trees get fixed first.
+4. **Acceptance:**
+   - at least 45 fps at 300 m, 700 m and 1.2 km on the RTX 5070, in Ottawa and Tapajós;
+   - before-and-after views from the same cameras;
+   - a viewer test that the geometric errors follow the setting.
+5. **This changes the vegetation layer's geometric errors and adds a tile level in every
+   product with instancing on.** That is the output contract (plan §5.4–5.6), so the PR
+   waits for the owner's approval before merging.
