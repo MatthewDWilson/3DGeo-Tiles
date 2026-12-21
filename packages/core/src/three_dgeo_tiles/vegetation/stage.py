@@ -317,7 +317,7 @@ CROWN_FILL_ALGORITHM = "3"
 PATCH_SMOOTH_ALGORITHM = "1"
 #: ADR 0107: patches drawn as instanced shrubs in the near tiles; in the fingerprint only
 #: where ``vegetation.instancing.patch_shrubs`` is set.
-PATCH_SHRUBS_ALGORITHM = "1"
+PATCH_SHRUBS_ALGORITHM = "2"  # 2: low-poly twins by default
 #: Closed canopy colour (ADR 0099): one palette colour per cell of this size, and the
 #: lowest vertex of a patch shaded to this share of its colour.
 CANOPY_COLOUR_CELL_M = 6.0
@@ -1826,6 +1826,18 @@ class VegetationStage:
         # ADR 0107: low-vegetation patches drawn as instanced shrubs in the near tiles
         shrub_cfg = dict(cfg.get("patch_shrubs") or {})
         shrub_models = [str(m) for m in shrub_cfg.get("models") or ()]
+        # ADR 0107: by default a shrub is its model's opaque low-poly twin (ADR 0101), whose
+        # colour matches the far form; "detail" draws the full model (sparse leaf cards,
+        # which at shrub size read dark: mostly bark and shaded interior)
+        shrub_form = str(shrub_cfg.get("form", "twin"))
+        if shrub_form not in ("twin", "detail"):
+            raise ValueError("vegetation.instancing.patch_shrubs.form: twin or detail")
+        if shrub_form == "twin" and shrub_models:
+            if not mid_range:
+                raise ValueError(
+                    "vegetation.instancing.patch_shrubs: form twin needs mid_range enabled"
+                )
+            shrub_models = [m + inst.MID_SUFFIX for m in shrub_models]
         missing = [m for m in shrub_models if m not in lib]
         if missing:
             raise ValueError(f"vegetation.instancing.patch_shrubs: unknown models {missing}")
@@ -1841,7 +1853,7 @@ class VegetationStage:
         shapes = patch_shapes or {}
         if shrub_models:
             qa["patch_shrubs"] = {"models": shrub_models, "spacing_m": shrub_spacing,
-                                  "shrubs": 0}  # fmt: skip
+                                  "form": shrub_form, "shrubs": 0}  # fmt: skip
 
         def shrub_patch(fm: FeatureMesh) -> bool:
             return (
