@@ -150,7 +150,7 @@ def model_terrain(dsm: F32, chm: F32, p: dict[str, float]) -> F32:
     if not ok.any():
         log.warning("modelled terrain: no open ground; surface minus canopy height")
         out = np.where(np.isfinite(dsm), dsm - chm, np.nanmedian(dsm))
-        return gaussian_filter(out, p["smooth_m"] / res).astype(np.float32)
+        return np.asarray(gaussian_filter(out, p["smooth_m"] / res), dtype=np.float32)
     b = max(1, round(p["block_m"] / res))
     hb, wb = math.ceil(h / b), math.ceil(w / b)
     pad = ((0, hb * b - h), (0, wb * b - w))
@@ -172,7 +172,7 @@ def model_terrain(dsm: F32, chm: F32, p: dict[str, float]) -> F32:
 
     fy, fx = np.meshgrid(yy, xx, indexing="ij")
     fine = map_coordinates(coarse, [fy, fx], order=1, mode="nearest")
-    return gaussian_filter(fine, p["smooth_m"] / res).astype(np.float32)
+    return np.asarray(gaussian_filter(fine, p["smooth_m"] / res), dtype=np.float32)
 
 
 def write_points(
