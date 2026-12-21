@@ -161,6 +161,10 @@ barriers:           # ADR 0038 (issue #31); types, rules and colours come from t
     exg_min: 0.04         # excess green (2G - R - B) / (R + G + B)
     share_min: 0.6        # share of samples that must agree
     hedge_height_m: [0.8, 3.0]
+  # ADR 0102: leaf cards over each hedge (cut-out broadleaf cards from the tree library,
+  # per_m2 per square metre of hedge surface, size_m across) around an inset box core, so
+  # up close a hedge reads as foliage rather than a green wall.
+  hedge_cards: {enabled: true, per_m2: 3.0, size_m: 0.6}
 
 vegetation:         # plan §6.8; archetypes, colours and seeds come from the style profile
   classes: [3, 4, 5]

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import io
+import json
 from pathlib import Path
 
 import numpy as np
@@ -14,13 +15,14 @@ from PIL import Image
 from rasterio.transform import from_origin
 
 from three_dgeo_tiles.barriers import rules
-from three_dgeo_tiles.barriers.mesh import SINK_M, wall_mesh
+from three_dgeo_tiles.barriers.mesh import SINK_M, hedge_cards, wall_mesh
 from three_dgeo_tiles.barriers.stage import KINDS, _texture, _write_tile, barrier_evidence
 from three_dgeo_tiles.crs import Anchor, geodetic_to_ecef, vertical_transformer
 from three_dgeo_tiles.gltf.writer import MaterialSpec, TextureSpec
 from three_dgeo_tiles.style import load_style
 from three_dgeo_tiles.textures import masonry, paling
 from three_dgeo_tiles.validator import run_validator, validator_main
+from three_dgeo_tiles.vegetation.instancing import leaf_texture
 
 SPEC = load_style().section("barrier")
 X0, Y0 = 1570000.0, 5190000.0
@@ -240,7 +242,8 @@ needs_node = pytest.mark.skipif(validator_main() is None, reason="run `pixi run 
 @needs_node
 def test_barriers_tile_validates(tmp_path: Path) -> None:
     """One GLB with a primitive per material kind (fence, wall, hedge, rail), textured
-    where the style has a texture, and one property-table row per feature."""
+    where the style has a texture, the hedge's leaf cards cut out (ADR 0102), and one
+    property-table row per feature."""
     lon, lat, h = 172.652590, -43.382565, 12.168
     e = geodetic_to_ecef(lon, lat, h)
     anchor = Anchor(1571859.47, 5196641.98, 0.0, lon, lat, h, (e[0], e[1], e[2]))
@@ -252,6 +255,10 @@ def test_barriers_tile_validates(tmp_path: Path) -> None:
         )
         for k in KINDS
     }
+    materials["hedge_leaves"] = MaterialSpec(
+        "barriers-hedge-leaves", double_sided=True, alpha_cutoff=0.5,
+        texture=TextureSpec(leaf_texture("broadleaf"), "image/png"),
+    )  # fmt: skip
     flat = lambda x, y: np.full(len(x), 5.0)  # noqa: E731
     items, rows, decided = [], {}, {}
     for i, (typ, kind) in enumerate(
@@ -265,7 +272,11 @@ def test_barriers_tile_validates(tmp_path: Path) -> None:
         fid = f"barrier:rule:{i}"
         line = shapely.LineString([(1571859 + 10 * i, 5196640), (1571865 + 10 * i, 5196650)])
         ts = SPEC["types"][typ]
-        items.append((fid, wall_mesh(line, ts["height_m"], ts["width_m"], flat)))
+        items.append((fid, wall_mesh(line, ts["height_m"], ts["width_m"], flat), kind))
+        if kind == "hedge":
+            rng = np.random.default_rng(1)
+            cards = hedge_cards(line, ts["height_m"], ts["width_m"], flat, rng)
+            items.append((fid, cards, "hedge_leaves"))
         decided[fid] = {"kind": kind, "colour": ts["palette"][0]["colour"]}
         rows[fid] = {
             "feature_id": fid, "feature_type": "barrier", "class": typ, "height_m": 1.0,
@@ -275,6 +286,29 @@ def test_barriers_tile_validates(tmp_path: Path) -> None:
     _write_tile(path, items, rows, decided, materials, tex, anchor, vertical_transformer(), None)
     rep = run_validator(path, content=True)
     assert rep["numErrors"] == 0, rep
+    doc = json.loads(
+        path.read_bytes()[20 : 20 + int.from_bytes(path.read_bytes()[12:16], "little")]
+    )
+    leaves = [m for m in doc["materials"] if m["name"] == "barriers-hedge-leaves"]
+    assert leaves and leaves[0]["alphaMode"] == "MASK" and leaves[0]["doubleSided"]
+
+
+def test_hedge_cards_cover_the_hedge_and_face_out() -> None:
+    """ADR 0102: per_m2 cards per square metre of sides and top, wound with their
+    normals, on the hedge (not floating off it), whole-card texture coordinates."""
+    line = shapely.LineString([(0, 0), (10, 0), (10, 5)])
+    flat = lambda x, y: np.full(len(x), 5.0)  # noqa: E731
+    m = hedge_cards(line, 1.5, 0.8, flat, np.random.default_rng(3), per_m2=3.0, size_m=0.6)
+    assert len(m.xyz) // 4 == round(3.0 * 15 * (2 * 1.5 + 0.8))
+    p, t = m.xyz, m.tris
+    g = np.cross(p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]])
+    assert (np.einsum("ij,ij->i", g, m.normals[t[:, 0]]) > 0).all()
+    assert p[:, 2].min() > 5.0 - 0.6 and p[:, 2].max() < 5.0 + 1.5 + 0.6
+    d = shapely.distance(shapely.points(p[:, :2]), line)
+    assert d.max() < 0.8 / 2 + 0.12 + 0.6
+    assert set(map(tuple, m.uv)) == {(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)}
+    again = hedge_cards(line, 1.5, 0.8, flat, np.random.default_rng(3), per_m2=3.0, size_m=0.6)
+    assert np.array_equal(m.xyz, again.xyz)  # seeded
 
 
 def test_side_lines_are_straight_between_l_shaped_houses() -> None:
