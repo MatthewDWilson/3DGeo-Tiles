@@ -302,6 +302,48 @@ def vegetation_mode(histogram: dict[str, int], cfg: dict[str, Any]) -> str:
     return "classes" if present or not cfg.get("fallback") else "fallback"
 
 
+#: The closed-canopy code's version (ADR 0099), in the stage fingerprint when it is on.
+CLOSED_CANOPY_ALGORITHM = "3"
+#: Closed canopy colour (ADR 0099): one palette colour per cell of this size, and the
+#: lowest vertex of a patch shaded to this share of its colour.
+CANOPY_COLOUR_CELL_M = 6.0
+CANOPY_LOW_SHADE = 0.7
+
+
+def canopy_vertex_colours(
+    xyz: npt.NDArray[np.float64], palette: Sequence[Mapping[str, Any]], seed: int
+) -> npt.NDArray[np.uint8]:
+    """Per-vertex RGBA for a closed-canopy patch (ADR 0099): crown-palette colours at the
+    corners of ``CANOPY_COLOUR_CELL_M`` cells, drawn by weight from a hash of the corner
+    and ``seed`` and blended bilinearly,
+    darkened towards ``CANOPY_LOW_SHADE`` where the surface lies low in the patch."""
+    cols = np.array([hex_rgba(c["colour"]) for c in palette], dtype=np.float64)
+    w = np.array([float(c["weight"]) for c in palette])
+    cw = np.cumsum(w) / w.sum()
+
+    def corner(ix: npt.NDArray[np.int64], iy: npt.NDArray[np.int64]) -> npt.NDArray[np.float64]:
+        h = (ix * 73856093) ^ (iy * 19349663) ^ seed
+        u = ((h * 2654435761) % 2**32) / 2**32
+        return cols[np.minimum(np.searchsorted(cw, u), len(cols) - 1)]
+
+    # Colours at the cell corners, blended bilinearly, so the cells don't show as tiles.
+    g = xyz[:, :2] / CANOPY_COLOUR_CELL_M
+    i = np.floor(g).astype(np.int64)
+    f = (g - i)[:, :, None]
+    ix, iy = i[:, 0], i[:, 1]
+    rgba = (
+        corner(ix, iy) * (1 - f[:, 0]) * (1 - f[:, 1])
+        + corner(ix + 1, iy) * f[:, 0] * (1 - f[:, 1])
+        + corner(ix, iy + 1) * (1 - f[:, 0]) * f[:, 1]
+        + corner(ix + 1, iy + 1) * f[:, 0] * f[:, 1]
+    )
+    z = xyz[:, 2]
+    span = float(z.max() - z.min()) if len(z) else 0.0
+    lift = (z - z.min()) / span if span > 0 else np.ones(len(z))
+    rgba[:, :3] *= (CANOPY_LOW_SHADE + (1 - CANOPY_LOW_SHADE) * lift)[:, None]
+    return np.clip(np.rint(rgba), 0, 255).astype(np.uint8)
+
+
 def closed_canopy_split(trees: list[Any], closed: Mapping[str, Any]) -> tuple[list[Any], int]:
     """Closed canopy (ADR 0099): the trees of at least ``emergent_min_m`` stay trees;
     the rest join the canopy surface. Returns the kept trees and how many merged."""
@@ -778,12 +820,17 @@ class VegetationStage:
     consumes_style = True
 
     def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any]:
-        """The tree library's inputs when instancing is on (ADR 0088); nothing when it is
-        off, so default products keep their fingerprints."""
+        """The tree library's inputs when instancing is on (ADR 0088) and the closed-canopy
+        version when that is on (ADR 0099); nothing when both are off, so default products
+        keep their fingerprints."""
+        out: dict[str, Any] = {}
         inst_cfg = ctx.config["vegetation"].get("instancing") or {}
-        if not inst_cfg.get("enabled"):
-            return {}
-        return {"tree_library": library_inputs(inst_cfg)}
+        if inst_cfg.get("enabled"):
+            out["tree_library"] = library_inputs(inst_cfg)
+        # ADR 0099: the closed-canopy code's own version, only where the setting is on.
+        if ctx.config["vegetation"].get("closed_canopy"):
+            out["closed_canopy"] = CLOSED_CANOPY_ALGORITHM
+        return out
 
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
@@ -896,6 +943,7 @@ class VegetationStage:
         mangrove = mangrove_area(feats)
         trunk_rgba = np.asarray(hex_rgba(tree_style["trunk_colour"]), dtype=np.uint8)
         canopy_rgba = hex_rgba(tree_style["canopy_colour"])
+        closed_cfg = cfg.get("closed_canopy") or {}
         ft = tree_style.get("foliage_texture")
         repeat_m = float(ft["repeat_m"]) if ft else arch.TEXTURE_M
         foliage_tex = (
@@ -1110,8 +1158,17 @@ class VegetationStage:
                     "synthetic_appearance": 1,
                     "style_profile": style.ref,
                 }
+                vrgba = (
+                    canopy_vertex_colours(
+                        mesh.xyz, tree_style["crown_palette"], style.seed(fid) % 2**31
+                    )
+                    if closed_cfg
+                    else None
+                )
                 by_l3.setdefault(cell, []).append(
-                    FeatureMesh(row, mesh.xyz, mesh.tris, canopy_rgba, uv=uv_of(mesh))
+                    FeatureMesh(
+                        row, mesh.xyz, mesh.tris, canopy_rgba, uv=uv_of(mesh), vertex_rgba=vrgba
+                    )
                 )
                 patch_area += geom.area
                 n_patches += 1

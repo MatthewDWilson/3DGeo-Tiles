@@ -24,8 +24,3 @@ overrides: {}
 pipeline:
   prepare:
     ortho: {res_m: 2.0}   # a 10 m source: no finer ortho
-  vegetation:
-    # Closed forest from a 1 m modelled canopy (ADR 0099): a canopy surface over all the
-    # canopy, with crowns of 25 m and over (about the canopy's P90) as emergent models;
-    # patches under 5 m (pasture noise in the canopy raster) are dropped.
-    closed_canopy: {emergent_min_m: 25.0, patch_min_m: 5.0}

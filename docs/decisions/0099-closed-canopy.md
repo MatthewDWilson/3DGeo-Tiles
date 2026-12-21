@@ -1,6 +1,6 @@
 # ADR 0099: Closed canopy, a surface with emergents (spike)
 
-- **Status:** proposed (spike)
+- **Status:** proposed (spike); amended 2026-12-21 after the owner's review
 - **Date:** 2026-12-21
 - **Context:**
   - **The plan:** the owner's work plan (hub #24) has a canopy REPLACE spike after the
@@ -42,3 +42,18 @@
   - emergent crowns capped by an allometric radius.
 - Whether this becomes the standard for no-LiDAR forest, and for LiDAR forest too, waits
   for the LiDAR comparison (P2-21).
+
+## Amendment: the owner's review (hub #24, 2026-12-21)
+
+The owner preferred individual trees close up: "the generalised views of vegetation are
+only really effective at ~1 km distance, and the transition between generalised and
+detailed is also abrupt if it happens too close". So:
+
+- **Closed canopy is the far view only.** It is not the close or mid-range view at
+  Tapajós. The surface keeps its per-vertex colour: crown-palette colours blended
+  between the corners of 6 m cells, and shaded to 0.7 at the lowest point of a patch.
+  This stops it reading as one flat tone from far away.
+- **Gaps in dense forest are filled with individual crowns,** sized allometrically.
+- **The switch from detailed to generalised moves out to about 1 km for every site,**
+  after a budget check, with a gradual transition. It changes the geometric errors in
+  every product, so it goes in its own PR and waits for approval.
