@@ -399,6 +399,8 @@ build/<aoi_id>/latest.json                # mutable pointer, written atomically 
 
 (Amendment, 0.25.0, approved in Decisions batch 2, P2-18 (the owner on hub #9, 2026-12-20 13:40 UTC): when instancing uses photo textures (`vegetation.instancing.textures_dir`), `attribution.json` gains `assets: [{file, description, author, licence, licence_url, source}]` and `ATTRIBUTION.md` a "Tree library textures" section, the credits CC BY requires. Nothing changes otherwise; see ADR 0088.)
 
+(Amendment, 0.48.0, proposed in Decisions batch 2, P2-26, pending the owner's approval: a user species-area file (`vegetation.species_areas`, ADR 0104) is a source of the product. `attribution.json` lists it in `sources` with `kind: "user_file"`, its licence and attribution, `ATTRIBUTION.md` gets its section, and every tree drawn inside it has its id (`user.species_areas.<name>`) in `licence_refs`. Lock sources are unchanged.)
+
 (As built: publish writes `qa/qa-report.{json,md}`, `qa/validator-report.json`, `qa/stages.json` and `qa/stages/<stage>_qa.json`, but no `qa/screenshots/`. Screenshots come from the Playwright viewer suite (§5.9) and are kept outside the product.)
 
 Companion columns:
