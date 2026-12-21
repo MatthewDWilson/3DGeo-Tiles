@@ -81,7 +81,7 @@ KINDS = ("fence", "wall", "hedge", "rail")
 PRIMITIVES = (*KINDS, "hedge_leaves")
 #: A hedge with leaf cards has its box core inset by these factors (width, height), so
 #: the cards break its outline (ADR 0102).
-HEDGE_CORE = (0.7, 0.9)
+HEDGE_CORE = (0.6, 0.85)
 #: Transport classes whose surfaces a boundary must not cross (driveways, yards).
 SERVICE_CLASSES = frozenset({"service", "driveway", "unknown"})
 
@@ -385,8 +385,9 @@ class BarriersStage:
                     )
                     meshes += [
                         (hedge_cards(p, d["height"], d["width"], ground, rng,
-                                     float(cards_cfg.get("per_m2", 3.0)),
-                                     float(cards_cfg.get("size_m", 0.6))), "hedge_leaves")
+                                     float(cards_cfg.get("per_m2", 8.0)),
+                                     float(cards_cfg.get("size_m", 0.4)),
+                                     float(cards_cfg.get("push_m", 0.25))), "hedge_leaves")
                         for p in parts
                     ]  # fmt: skip
                 meshes = [(m, k) for m, k in meshes if len(m.tris)]
@@ -412,7 +413,7 @@ class BarriersStage:
                 roughness=roughness,
                 texture=TextureSpec(img, repeat=True) if img is not None else None,
             )
-        if cards_on:  # ADR 0102: the broadleaf card of the tree library, cut out
+        if cards_on:  # ADR 0102: the tree library's fine-leaved card, cut out
             from three_dgeo_tiles.vegetation.instancing import leaf_texture
 
             materials["hedge_leaves"] = MaterialSpec(
@@ -420,7 +421,7 @@ class BarriersStage:
                 roughness=roughness,
                 double_sided=True,
                 alpha_cutoff=0.5,
-                texture=TextureSpec(leaf_texture("broadleaf"), "image/png", repeat=False),
+                texture=TextureSpec(leaf_texture("fine"), "image/png", repeat=False),
             )
         rows = {fid: self._row(lines[fid], decided[fid], style.ref) for fid in decided}
         contents: dict[Cell, TileContent] = {}

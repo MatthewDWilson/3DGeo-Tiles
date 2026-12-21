@@ -88,6 +88,10 @@
     - leaf-off: 23:59 (buildings re-ran: style change), validator 0/0, QA pass, 1,309 detail tiles, max 1,361,907, none over budget, 44,247 trees bare.
   - **Check:** 0 of 68,001 trees differ in detail model between the two builds. Bare: every *Quercus*, *Acer*, *Platanus* and *Betula* tree. Never bare: *Pittosporum*, *Eucalyptus*, pōhutukawa, tī kōuka.
   - **Gap:** 734 deciduous conifers (*Taxodium* 448, *Metasequoia* 286) are bare pines: there is no deciduous-conifer model.
+- **Hedges as foliage (ADR 0102; PR #80, draft; the owner on hub #32):** a hedge was a box with a foliage texture, "a green wall" up close.
+  - **Built:** cut-out leaf cards (the tree library's fine-leaved card) over each hedge's sides and top, 8 per m², 0.4 m, pushed up to 0.25 m out and tilted, around a box core inset to 0.6 × 0.85. One more primitive per barrier tile (`alphaMode: MASK`); `barriers.hedge_cards`, on by default; barriers algorithm 5.
+  - **Measured (Kaiapoi, 1,612 hedges, 27 km):** about 1.6 M more triangles in the barrier tiles; 60 fps at 12 m and 30 m from two hedges (Edge on the RTX 5070), with and without cards. QA pass, validator 0 errors.
+  - **Inspected** (`docs/evidence/hedges/kaiapoi-hedges-before-after.jpg`): the first settings (broadleaf card, 3 per m²) still read as a wall with a few large leaves; the final ones read as a leafy mass with a broken outline.
 - **The first Amazon model batch (ADR 0096; 0.35.0):** 17 generated models in 8 forms, the third step of the owner's work plan (hub #24).
   - **Budget check first (posted on hub #24):** at 100–120 crowns/ha a 128 m detail tile holds 165–200 fillers and 8–41 emergents; with fillers under 600 triangles that is 0.18–0.53 M, under the 2 M limit. Full-weight models in the far L1 tiles would be 5–26 M, so the canopy design needs a low-poly emergent level (about 120 triangles at L1, about 1 k at L2).
   - **Models:** canopy fillers 526–568 triangles; Brazil nut alive / dying / dead 1,196 / 980 / 684; umbrella emergent with buttress fins 894; palms 336–2,544 (*Euterpe*, *Oenocarpus*, *Attalea*, babaçu, the açaí clump, buriti); *Cecropia* 1,420; snag 300; stump 60.

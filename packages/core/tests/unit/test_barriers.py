@@ -257,7 +257,7 @@ def test_barriers_tile_validates(tmp_path: Path) -> None:
     }
     materials["hedge_leaves"] = MaterialSpec(
         "barriers-hedge-leaves", double_sided=True, alpha_cutoff=0.5,
-        texture=TextureSpec(leaf_texture("broadleaf"), "image/png"),
+        texture=TextureSpec(leaf_texture("fine"), "image/png"),
     )  # fmt: skip
     flat = lambda x, y: np.full(len(x), 5.0)  # noqa: E731
     items, rows, decided = [], {}, {}
@@ -305,7 +305,7 @@ def test_hedge_cards_cover_the_hedge_and_face_out() -> None:
     assert (np.einsum("ij,ij->i", g, m.normals[t[:, 0]]) > 0).all()
     assert p[:, 2].min() > 5.0 - 0.6 and p[:, 2].max() < 5.0 + 1.5 + 0.6
     d = shapely.distance(shapely.points(p[:, :2]), line)
-    assert d.max() < 0.8 / 2 + 0.12 + 0.6
+    assert d.max() < 0.8 / 2 + 0.25 + 0.6
     assert set(map(tuple, m.uv)) == {(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)}
     again = hedge_cards(line, 1.5, 0.8, flat, np.random.default_rng(3), per_m2=3.0, size_m=0.6)
     assert np.array_equal(m.xyz, again.xyz)  # seeded

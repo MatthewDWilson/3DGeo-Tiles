@@ -135,12 +135,13 @@ def hedge_cards(
     width: float,
     ground: Ground,
     rng: np.random.Generator,
-    per_m2: float = 3.0,
-    size_m: float = 0.6,
+    per_m2: float = 8.0,
+    size_m: float = 0.4,
+    push_m: float = 0.25,
 ) -> WallMesh:
     """Leaf cards over a hedge's sides and top (ADR 0102): square quads about ``size_m``
-    across, ``per_m2`` per square metre of hedge surface, pushed a little outward and
-    tilted at random, so up close the hedge reads as foliage rather than a wall. Each
+    across, ``per_m2`` per square metre of hedge surface, pushed up to ``push_m`` outward
+    and tilted at random, so up close the hedge reads as foliage rather than a wall. Each
     card's corners run counter-clockwise seen from outside, with texture coordinates
     0-1 (a whole leaf-card texture)."""
     length = float(line.length)
@@ -161,7 +162,7 @@ def hedge_cards(
     nrm = np.column_stack([-t[:, 1], t[:, 0]])
     g = ground(xy[:, 0], xy[:, 1])
     g = np.where(np.isfinite(g), g, np.nanmedian(g) if np.isfinite(g).any() else 0.0)
-    out = rng.uniform(0.0, 0.12, n)  # pushed outward from the face
+    out = rng.uniform(0.0, push_m, n)  # pushed outward from the face
     sign = np.where(face == 1, -1.0, 1.0)
     across = np.where(face == 2, rng.uniform(-width / 2, width / 2, n), sign * (width / 2 + out))
     centre_xy = xy + nrm * across[:, None]
