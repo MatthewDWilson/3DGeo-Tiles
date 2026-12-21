@@ -88,6 +88,16 @@
     - leaf-off: 23:59 (buildings re-ran: style change), validator 0/0, QA pass, 1,309 detail tiles, max 1,361,907, none over budget, 44,247 trees bare.
   - **Check:** 0 of 68,001 trees differ in detail model between the two builds. Bare: every *Quercus*, *Acer*, *Platanus* and *Betula* tree. Never bare: *Pittosporum*, *Eucalyptus*, pōhutukawa, tī kōuka.
   - **Gap:** 734 deciduous conifers (*Taxodium* 448, *Metasequoia* 286) are bare pines: there is no deciduous-conifer model.
+- **Tapajós TAP_A03 without LiDAR (ADR 0097, proposed; PR #75, draft; plan M14 and D4):** the first build from modelled sources.
+  - **Region `br-utm21`:** SIRGAS 2000 / UTM 21S, EGM2008 heights; h − H = −17.81 m at the check point.
+  - **Sources:** the `url_cog` and `modelled_terrain` adapters read GLO-30 and the Meta/WRI canopy height as AOI windows and write terrain, surface and 35 classified LAZ tiles. The terrain is GLO-30 over open ground, filled under the forest by a plane trend plus normalised convolution.
+  - **Build:** 1:44 (vegetation 79 s, peak RSS 2.2 GB); validator 0/0; QA pass. It holds 151,563 trees, 356 canopy patches, 6 buildings (LoD1) and 1 road; water and barriers are empty layers.
+  - **Fixes on the way:**
+    - samplers clamp their window into the raster (a road left the prepared DEM);
+    - an AOI without water gets an empty water layer;
+    - with a modelled point cloud, the QA checks against LiDAR ground and roofs are info.
+  - **Renders inspected** (`docs/evidence/amazon/tapajos-first-build.jpg`): the forest and clearing pattern and the road are right. The clearings are bare brown (no imagery yet), and the default style draws temperate trees (54,638 conifers). Next: ground colour from Sentinel-2 or WorldCover, and an Amazon style with the 0.35.0 models.
+  - **Not published:** GLO-30 redistribution is unverified, and `height_source` still says `lidar_percentile`/`dsm` (P2-23).
 - **Burlington, the autumn spike's second site (ADR 0094, proposed; 0.33.0; PR #73):** New North End, 3.5 km², and the `us-utm18` region.
   - **Spikes (verified 2026-12-21):**
     - **LiDAR:** USGS 3DEP `VT_Statewide_1_A23` (QL1, flown April 2023, EPT on AWS) covers the AOI; `VT_Statewide_2_A23` does not. Classes 1, 2, 7, 9, 18 and 20, with no vegetation classes, so the class-1 fallback with NDVI applies (as in Tucson). Lake Champlain at 30.0 m (NAVD88).
