@@ -88,6 +88,20 @@ def test_loads_without_errors(viewer: ViewerPage, product: Path) -> None:
     assert sorted(info["layers"]) == layers
 
 
+def test_season_panel_is_disabled_without_seasonal_data(viewer: ViewerPage) -> None:
+    """The fixture has no seasonal data: the Season panel shows, disabled, with how to
+    build one (the owner on hub #32)."""
+    assert viewer.wait_tiles(), "tiles did not finish loading"
+    state = viewer.page.evaluate(
+        "({hidden: document.getElementById('season').hidden,"
+        " disabled: document.getElementById('seasonDay').disabled,"
+        " hint: document.getElementById('seasonSite').textContent,"
+        " season: window.__test.season})"
+    )
+    assert state["hidden"] is False and state["disabled"] is True
+    assert "docs/seasons.md" in state["hint"] and state["season"] is None
+
+
 def test_sun_time_is_fixed(viewer: ViewerPage) -> None:
     """Lit layers are shaded by a fixed sun, not the wall clock: 11:00 local solar
     time on the March equinox at the tileset's longitude, with the clock stopped."""
