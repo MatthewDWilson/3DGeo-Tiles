@@ -17,3 +17,4 @@ body { font: 13px/1.4 system-ui, sans-serif; background: #000; }
 @media (max-width: 600px) { #panel { width: calc(100% - 16px); max-height: 40%; } }
 #panel input[type=range] { width: 100%; }
 #panel label.inline { display: inline; margin-left: 6px; }
+#season.disabled input[type="range"] { opacity: 0.4; }

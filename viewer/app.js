@@ -302,14 +302,19 @@
   async function attachSeason(rootJson) {
     const veg = (rootJson.root.children || []).find(
       (c) => c.extras && c.extras.layer === "vegetation" && c.content);
-    if (!veg || !window.ThreeDGeoSeason) return;
-    try {
-      const doc = await (await fetch(new URL(veg.content.uri, baseUrl))).json();
-      const table = doc.extras && doc.extras.phenology;
-      if (table) window.ThreeDGeoSeason.attach(viewer, tileset, table, params, test);
-    } catch (e) {
-      test.errors.push(`season: ${e}`);
+    if (!window.ThreeDGeoSeason) return;
+    let table = null;
+    if (veg) {
+      try {
+        const doc = await (await fetch(new URL(veg.content.uri, baseUrl))).json();
+        table = doc.extras && doc.extras.phenology;
+      } catch (e) {
+        test.errors.push(`season: ${e}`);
+        return;
+      }
     }
+    if (table) window.ThreeDGeoSeason.attach(viewer, tileset, table, params, test);
+    else window.ThreeDGeoSeason.unavailable(test);
   }
   main();
 })();
