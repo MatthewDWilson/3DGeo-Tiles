@@ -432,6 +432,112 @@ def _neutral(rgba: npt.NDArray[np.uint8]) -> npt.NDArray[np.uint8]:
     return out
 
 
+#: The twins' texture brightness against the leaves' (ADR 0101). The leaf cards get
+#: ``LEAF_GAIN``; at a factor of 1 the twins measured 1.29 (Ottawa) and 1.09 (Tapajós) x
+#: the detailed trees on screen, and 1.03 and 1.2 x the far form, so they are set to 0.9
+#: on screen (the viewer writes sRGB: factor 0.9 ** 2.2), within about 16% of both.
+MID_BRIGHTNESS = round(0.9**2.2, 3)
+
+
+def mid_texture(seed: int = 5, size: int = 128) -> bytes:
+    """The mid-range crowns' texture (ADR 0101): opaque, neutral, clumped noise (leaf
+    clusters with darker gaps) of mean ``LEAF_TEXTURE_MEAN x MID_BRIGHTNESS``, so a twin
+    is as bright on screen as its detailed tree under the same tint."""
+    rng = np.random.default_rng(seed)
+    n = rng.normal(0.0, 1.0, (size, size))
+    for _ in range(6):  # smoothing to clumps a few texels across, wrapped so it tiles
+        n = (n + np.roll(n, 1, 0) + np.roll(n, -1, 0) + np.roll(n, 1, 1) + np.roll(n, -1, 1)) / 5
+    n /= max(float(n.std()), 1e-9)
+    v = np.tanh(1.5 * n) * 0.22  # clusters and gaps, not a smooth wash
+    v = LEAF_TEXTURE_MEAN * MID_BRIGHTNESS + v - float(v.mean())
+    g = np.clip(np.rint(v * 255), 0, 255).astype(np.uint8)
+    rgba = np.dstack([g, g, g, np.full_like(g, 255)])
+    return _png(rgba)
+
+
+def with_mid_texture(textures: TextureSet) -> TextureSet:
+    """``textures`` plus the mid-range crowns' texture, for a library with the twins
+    only, so a plain library stays byte for byte as it was (ADR 0101)."""
+    files = dict(textures.files) | {"leaf_mid.png": mid_texture()}
+    records = dict(textures.records) | {"leaf_mid.png": {"licence": GENERATED_TEXTURES}}
+    return TextureSet(files, records)
+
+
+#: Suffix of a model's mid-range twin (ADR 0101).
+MID_SUFFIX = "_mid"
+#: Bump whenever ``mid_model`` changes: a library with the twins is version
+#: ``<LIBRARY_VERSION>-mid<MID_VERSION>``, so a stored library never mismatches.
+MID_VERSION = "6"
+
+
+def mid_model(m: Model) -> Model:
+    """A model's low-poly mid-range twin (ADR 0101), at the model's own scale, so it stands
+    in the same place at the same size, on a five-sided trunk (10 triangles):
+
+    - needle leaves (conifers): an opaque cone fitted to the leaves (16 triangles);
+    - succulent (columnar cacti): an opaque column (16 triangles), no trunk;
+    - no leaves (snags, stumps, dead trees): the model itself, already low-poly;
+    - otherwise: an opaque crown ellipsoid fitted to the leaves (48 triangles)."""
+    from three_dgeo_tiles.vegetation.amazon_models import lobe
+    from three_dgeo_tiles.vegetation.desert_models import Builder
+
+    leaves = [q for q in m.parts if q.name.startswith("leaves")]
+    if not leaves:
+        return Model(m.name + MID_SUFFIX, m.parts, licence=m.licence,
+                     source=f"mid-range twin of {m.name}")  # fmt: skip
+    bark = next((q.name for q in m.parts if q.name.startswith("bark")), "bark")
+    p = np.concatenate([q.positions for q in leaves]).astype(np.float64)
+    lo, hi = np.percentile(p, 2, axis=0), np.percentile(p, 98, axis=0)
+    hi[1] = p[:, 1].max()  # the full height: a shorter twin would shrink at the switch
+    centre = (lo + hi) / 2
+    centre[0] = centre[2] = 0.0  # on the trunk axis
+    r_xz = max(m.crown_radius_m, 0.2)
+    radii = (r_xz, max((hi[1] - lo[1]) / 2, 0.2), r_xz)
+    b = Builder()
+    names = {q.name for q in leaves}
+    if names == {"leaves_succulent"}:
+        y0, y1 = max(float(lo[1]), 0.0), float(hi[1])
+        b.tube("leaves_mid", np.array([[0.0, y0, 0.0], [0.0, y1, 0.0]]),
+               np.array([r_xz, r_xz * 0.8]), 8)  # fmt: skip
+        return _mid(m, b)
+    if "leaves_needle" in names:
+        b.tube("leaves_mid", np.array([[0.0, float(lo[1]), 0.0], [0.0, float(hi[1]), 0.0]]),
+               np.array([r_xz * 1.1, r_xz * 0.05]), 8)  # fmt: skip
+        top = float(lo[1]) + 0.1 * (float(hi[1]) - float(lo[1]))
+    else:
+        lobe(b, centre, radii, nu=8, nv=4, mat="leaves_mid")
+        top = max(float(lo[1]) + 0.3 * radii[1], 0.5)
+    r0 = max(0.02 * REF_HEIGHT_M, 0.08)
+    b.tube(bark, np.array([[0.0, 0.0, 0.0], [0.0, top, 0.0]]), np.array([r0, r0 * 0.7]), 5)
+    return _mid(m, b)
+
+
+#: The twins' crown normals are bent towards up by this much (ADR 0101): an opaque
+#: ellipsoid's shaded sides took the blue sky light and read blue-grey against the far
+#: form, whose merged crowns face up.
+MID_NORMAL_LIFT = 1.0
+
+
+def _mid(m: Model, b: Any) -> Model:
+    for mat, q in b.parts.items():
+        if mat == "leaves_mid":
+            n = np.concatenate(q[1]).astype(np.float64)
+            n[:, 1] += MID_NORMAL_LIFT
+            norm = np.linalg.norm(n, axis=1, keepdims=True)
+            n = np.where(norm > 1e-6, n / np.maximum(norm, 1e-9), [0.0, 1.0, 0.0])  # the pole
+            q[1][:] = [n]
+    parts = tuple(
+        Part(mat, np.concatenate(q[0]).astype(np.float32),
+             np.concatenate(q[1]).astype(np.float32),
+             np.concatenate(q[2]).astype(np.float32),
+             np.concatenate(q[3]).ravel().astype(np.uint32))
+        for mat, q in sorted(b.parts.items())
+    )  # fmt: skip
+    return Model(
+        m.name + MID_SUFFIX, parts, licence=m.licence, source=f"mid-range twin of {m.name}"
+    )
+
+
 def bark_texture(
     seed: int = 2, size: int = 128, base: tuple[int, int, int] = (92, 76, 60)
 ) -> bytes:
@@ -469,6 +575,8 @@ MATERIALS: dict[str, dict[str, Any]] = {
     # tī kōuka's dead-leaf skirt: straw, not the crown colour (ADR 0088)
     "skirt_cabbage": {"texture": "leaf_strap.png", "alpha": True, "color": [0.72, 0.62, 0.45, 1]},
     "leaves_broadleaf": {"texture": "leaf_broadleaf.png", "alpha": True, "color": [1, 1, 1, 1]},
+    # the mid-range crowns (ADR 0101): opaque, a neutral noise of mean LEAF_TEXTURE_MEAN
+    "leaves_mid": {"texture": "leaf_mid.png", "alpha": False, "color": [1, 1, 1, 1]},
     "leaves_oak": {"texture": "leaf_oak.png", "alpha": True, "color": [1, 1, 1, 1]},
     "leaves_aspen": {"texture": "leaf_aspen.png", "alpha": True, "color": [1, 1, 1, 1]},
     "leaves_pinnate": {"texture": "leaf_pinnate.png", "alpha": True, "color": [1, 1, 1, 1]},
@@ -769,12 +877,21 @@ def tile_triangles(placements: Sequence[Placement], library: Mapping[str, Librar
     return total
 
 
-def tint_factor(colour: str) -> list[float]:
+#: Gain on the leaf cards' tint (ADR 0101): their cutout shows shaded interior and gaps,
+#: so on screen a detailed crown came out at 0.72 of an opaque crown of the same tint
+#: (Ottawa) and about 0.65 of the far form (Tapajós). The viewer writes sRGB, so the
+#: screen gain 1 / 0.72 needs a linear factor of (1 / 0.72) ** 2.2.
+LEAF_GAIN = round((1 / 0.72) ** 2.2, 3)
+
+
+def tint_factor(colour: str, gain: float = 1.0) -> list[float]:
     """``baseColorFactor`` for a leaf texture of mean ``LEAF_TEXTURE_MEAN`` so the leaves
-    average the crown colour, as ``COLOR_0`` does on the merged trees."""
+    average the crown colour, as ``COLOR_0`` does on the merged trees. ``gain``
+    brightens it; a channel over 1 scales all three down, keeping the hue."""
     c = colour.lstrip("#")
-    rgb = [int(c[i : i + 2], 16) / 255 / LEAF_TEXTURE_MEAN for i in (0, 2, 4)]
-    return [round(min(v, 1.0), 4) for v in rgb] + [1.0]
+    rgb = [gain * int(c[i : i + 2], 16) / 255 / LEAF_TEXTURE_MEAN for i in (0, 2, 4)]
+    top = max(max(rgb), 1.0)
+    return [round(v / top, 4) for v in rgb] + [1.0]
 
 
 def placement_scale(
@@ -862,11 +979,13 @@ def instanced_glb(
                 images.append({"uri": f"{library_uri}{spec['texture']}"})
             textures.append({"sampler": 0, "source": len(images) - 1})
             tex_index[spec["texture"]] = len(textures) - 1
+        gain = LEAF_GAIN if spec["alpha"] else 1.0
+        leaf_factor = tint_factor(key[1], gain) if key[1] else spec["color"]
         mat: dict[str, Any] = {
             "name": f"{part}{'_' + key[1].lstrip('#') if key[1] else ''}",
             "pbrMetallicRoughness": {
                 "baseColorTexture": {"index": tex_index[spec["texture"]]},
-                "baseColorFactor": tint_factor(key[1]) if key[1] else spec["color"],
+                "baseColorFactor": leaf_factor,
                 "metallicFactor": 0.0,
                 "roughnessFactor": 0.9,
             },

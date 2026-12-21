@@ -23,8 +23,10 @@ mid-level canopy surfaces at L1 and L2 (ADR 0049).
 from __future__ import annotations
 
 import base64
+import dataclasses
 import hashlib
 import json
+import math
 from collections.abc import Container, Mapping, Sequence
 from functools import lru_cache
 from pathlib import Path
@@ -533,24 +535,66 @@ def mangrove_area(feats: StageResult) -> BaseGeometry | None:
     return area
 
 
+#: The default viewer (ADR 0101): CesiumJS's maximum screen-space error, and the
+#: viewport height and vertical field of view the detail distance is stated for.
+VIEWER_MAX_SSE = 16.0
+VIEWER_HEIGHT_PX = 1080.0
+VIEWER_FOV_DEG = 60.0
+
+
+def distance_to_error(distance_m: float) -> float:
+    """The geometric error at which a tile refines at ``distance_m`` from the camera in the
+    default viewer (ADR 0101): CesiumJS refines when error x height / (distance x 2
+    tan(fov / 2)) exceeds the maximum screen-space error."""
+    k = VIEWER_HEIGHT_PX / (VIEWER_MAX_SSE * 2 * math.tan(math.radians(VIEWER_FOV_DEG) / 2))
+    return round(distance_m / k, 3)
+
+
+def detail_l3_error(inst_cfg: Mapping[str, Any]) -> float:
+    """The L3 vegetation tiles' geometric error: from ``detail_distance_m`` when it is set
+    (ADR 0101), otherwise ``l3_error`` (2.0, about 117 m)."""
+    d = inst_cfg.get("detail_distance_m")
+    return distance_to_error(float(d)) if d else float(inst_cfg.get("l3_error", 2.0))
+
+
 def _attach_detail(
-    doc: dict[str, Any], detail: Mapping[str, list[dict[str, Any]]], l3_error: float
+    doc: dict[str, Any],
+    detail: Mapping[str, list[dict[str, Any]]],
+    l3_error: float,
+    mid_error: float | None = None,
 ) -> None:
     """ADR 0082 spike: hang the detail tiles under the L3 nodes whose content they
-    replace. The L3 node gets ``l3_error`` so that it refines near the camera."""
+    replace. The L3 node gets ``l3_error`` so that it refines near the camera. With a
+    mid-range level (ADR 0101), the L3 node refines to it at ``l3_error``, and it to the
+    detail tiles at ``mid_error``."""
 
     def walk(node: dict[str, Any]) -> None:
         uri = (node.get("content") or {}).get("uri")
         if isinstance(uri, str) and uri in detail:
             node["geometricError"] = l3_error
-            node["children"] = [
+            kids = [k for k in detail[uri] if not k.get("mid")]
+            mids = [k for k in detail[uri] if k.get("mid")]
+            nodes = [
                 {
                     "boundingVolume": {"box": k["box"].to_3dtiles()},
                     "geometricError": 0.0,
                     "contents": [{"uri": u} for u in k["uris"]],
                 }
-                for k in detail[uri]
+                for k in kids
             ]
+            if mids:
+                m = mids[0]
+                nodes = [
+                    {
+                        "boundingVolume": {
+                            "box": Box.union([m["box"], *(k["box"] for k in kids)]).to_3dtiles()
+                        },
+                        "geometricError": float(mid_error if mid_error is not None else l3_error),
+                        "contents": [{"uri": u} for u in m["uris"]],
+                        "children": nodes,
+                    }
+                ]
+            node["children"] = nodes
             return
         for c in node.get("children", ()):
             walk(c)
@@ -742,7 +786,8 @@ class VegetationStage:
     # 12: vegetation contexts (ADR 0073)
     # 14: seasonal palette, tree.season (ADR 0081)
     # 16: species weights (ADR 0091); 17: deciduous in every season; 18: time slider (0092)
-    algorithm_version = "18"
+    # 19: leaf-card gain, so detailed and far trees match (ADR 0101)
+    algorithm_version = "19"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = (
         "prepare",
@@ -1178,8 +1223,13 @@ class VegetationStage:
         if pheno_site is not None and detail_tiles:
             doc["extras"]["phenology"] = phenology.viewer_table(pheno_site)
         if detail_tiles:
-            _attach_detail(doc, {content_uri(c): k for c, k in detail_tiles.items()},
-                           float(inst_cfg.get("l3_error", 2.0)))  # fmt: skip
+            mr = inst_cfg.get("mid_range") or {}
+            _attach_detail(
+                doc, {content_uri(c): k for c, k in detail_tiles.items()},
+                detail_l3_error(inst_cfg),
+                distance_to_error(float(mr.get("near_distance_m", 150.0)))
+                if mr.get("enabled") else None,
+            )  # fmt: skip
         write_json(ws.path / "tileset.json", doc)
 
         for c in companion:
@@ -1428,12 +1478,20 @@ class VegetationStage:
             else inst.GENERATED_MODELS[m["name"]]()
             for m in TREE_MODELS
         ]
+        mr_cfg = cfg.get("mid_range") or {}
+        mid_range = bool(mr_cfg.get("enabled"))
+        if mid_range:  # low-poly twins for the mid-range level (ADR 0101)
+            models = models + [inst.mid_model(m) for m in models]
         heights = MODEL_HEIGHTS
         sets = DETAIL_MODELS
         tdir = cfg.get("textures_dir")  # photo textures (A2, ADR 0088); None: generated
         textures = inst.texture_files(Path(str(tdir)).expanduser() if tdir else None)
+        if mid_range:
+            textures = inst.with_mid_texture(textures)
         lib_cfg = cfg.get("library") or {}
         version = str(lib_cfg.get("version") or inst.LIBRARY_VERSION)
+        if mid_range:  # a different library: the plain one stays as it was
+            version += f"-mid{inst.MID_VERSION}"
         shared = lib_cfg.get("mode", "bundle") == "shared"
         if shared:  # one copy per data dir, published beside the products (ADR 0086)
             store = _library_store(ctx) / version
@@ -1556,6 +1614,55 @@ class VegetationStage:
             return [{"uris": uris, "box": Box.union(boxes), "sizes": sizes,
                      "tile_id": grid.tile_id(q), "features": sorted(fids)}]  # fmt: skip
 
+        def mid_content(cell: Cell) -> dict[str, Any]:
+            """The mid-range level of an L3 cell (ADR 0101): all its trees as low-poly
+            twins, with its canopy patches and the trees kept merged."""
+            inside = sorted(
+                (t for t in trees[cell] if t["kind"] in sets),
+                key=lambda t: str(t["row"]["feature_id"]),
+            )
+            placements = [
+                dataclasses.replace(p, model=p.model + inst.MID_SUFFIX)
+                for p in placements_of(inside)
+            ]
+            patches = [
+                fm for fm in by_l3.get(cell, ())
+                if fm.row["feature_type"] == "canopy" or str(fm.row["feature_id"]) in kept
+            ]  # fmt: skip
+            uris, boxes, sizes = [], [], {}
+            if patches:
+                uri = f"tiles/{cell.path}.mid.patches.glb"
+                box, size = surface_glb(
+                    ws.path / uri, patches, anchor, transformer, material,
+                    "vegetation", PROPERTY_KEYS, encoding=encoding,
+                )  # fmt: skip
+                uris.append(uri)
+                boxes.append(box)
+                sizes[uri] = size
+            if inside:
+                rows = [
+                    {key: t["row"][key] for key in PROPERTY_KEYS if t["row"].get(key) is not None}
+                    for t in inside
+                ]
+                uri = f"tiles/{cell.path}.mid.trees.glb"
+                depth_up = "../" * (len(Path(uri).parts) - 1)
+                box, size = inst.instanced_glb(
+                    ws.path / uri, placements, rows, lib,
+                    library_uri=f"{depth_up}{lib_dir_uri}", embed=embed, texture_set=textures,
+                    seasonal=seasonal,
+                )  # fmt: skip
+                uris.append(uri)
+                boxes.append(box)
+                sizes[uri] = size
+                qa["tiles"][uri] = {
+                    "trees": len(inside), "bytes": size, "mid": True,
+                    "triangles": inst.tile_triangles(placements, lib),
+                }  # fmt: skip
+            fids = {str(t["row"]["feature_id"]) for t in inside}
+            fids |= {str(fm.row["feature_id"]) for fm in patches}
+            return {"uris": uris, "box": Box.union(boxes), "sizes": sizes, "mid": True,
+                    "tile_id": grid.tile_id(cell), "features": sorted(fids)}  # fmt: skip
+
         for cell in sorted(trees):
             px0, py0, px1, _py1 = grid.bounds(cell)
             half = (px1 - px0) / 2  # the grid stops at L3: quarters from the parent
@@ -1564,11 +1671,14 @@ class VegetationStage:
                 x0 = px0 + (q.ix - 2 * cell.ix) * half
                 y0 = py0 + (q.iy - 2 * cell.iy) * half
                 kids += detail(cell, q, (x0, y0, x0 + half, y0 + half), 0)
+            if mid_range and kids:
+                kids.append(mid_content(cell))
             out[cell] = kids
         tiles = qa["tiles"].values()
         qa["summary"] = {
             "detail_tiles": len(qa["tiles"]),
-            "trees": sum(t["trees"] for t in tiles),
+            "trees": sum(t["trees"] for t in tiles if not t.get("mid")),
+            "mid_tiles": sum(1 for t in tiles if t.get("mid")),
             "max_triangles_per_tile": max((t["triangles"] for t in tiles), default=0),
             "max_bytes_per_tile": max((t["bytes"] for t in tiles), default=0),
         }

@@ -1,0 +1,123 @@
+# ADR 0101: Vegetation detail distance, a user setting with a mid-range form
+
+- **Status:** accepted (the owner on hub #32, 2026-12-21: "yes, approval including the
+  detailed trees, #79"; plan §5.4–5.6)
+- **Date:** 2026-12-21
+- **Context:**
+  - **The owner's requests:** on hub #24 (2026-12-21): "the generalised views of
+    vegetation are only really effective at ~1 km distance, and the transition between
+    generalised and detailed is also abrupt if it happens too close". On hub #32 (the
+    Porirua laptop test): "the distance at which the detailed vegetation is shown needs
+    to increase substantially, perhaps to about 1 km. I think this could also be a
+    user-configurable value."
+  - **The constraint:** if instanced trees out to about 1 km don't fit the GPU budget, use
+    a cheaper tree form at mid-range rather than surfaces.
+
+## Where the switch is today
+
+- **The L3 vegetation tiles** (merged far-form trees) refine to the instanced detail
+  tiles with a geometric error of 2.0 (`vegetation.instancing.l3_error`).
+- **What that means on screen:** with CesiumJS's default maximum screen-space error of
+  16, a 1080 px viewport and a 60° field of view, a tile refines at about 58 × its
+  geometric error. That is about 117 m, so the switch happens close to the camera.
+- **Shape and colour change at the switch:** the far form (pale green blobs and cones)
+  looks very different from the detailed trees.
+
+## Measurements (Windows Edge on the development workstation, RTX 5070, D3D11)
+
+The same product was measured twice: as built, and with the L3 errors raised from 2.0 to
+17.0 (about 1 km). Each run used the same camera, pitch −20°, in the densest L3 cell, at
+three ranges. Frames are capped at 60 fps by vsync.
+
+| Site, range | fps, switch at 117 m | fps, switch at ~1 km | Tileset memory (MB), 117 m → 1 km |
+|---|---|---|---|
+| Ottawa Rockcliffe (23,682 trees), 300 m | 60 | 20.2 | 407 → 891 |
+| Ottawa, 700 m | 60 | 19.8 | 289 → 893 |
+| Ottawa, 1,200 m | 60 | 24.9 | 257 → 754 |
+| Tapajós TAP_A03 (50,555 trees), 300 m | 60 | 33.1 | 325 → 411 |
+| Tapajós, 700 m | 60 | 29.4 | 289 → 396 |
+| Tapajós, 1,200 m | 60 | 31.2 | 266 → 381 |
+
+`docs/evidence/vegetation-lod/switch-117m-vs-1km.jpg` shows the 700 m views. The detailed
+trees look far better at 700 m. But full detail out to 1 km roughly halves the frame rate
+on the owner's GPU class (P95 frame times 31–52 ms). The instanced Amazon trees also render
+dark blue-grey, while their far form is green, so the colours don't match across the
+switch.
+
+## Decision (proposed)
+
+1. **A user setting, `vegetation.detail_distance_m`, default 1000,** in the pipeline config
+   and fingerprinted. It replaces setting `instancing.l3_error` by hand. The geometric
+   errors are derived from it, and documented, for the default viewer (maximum
+   screen-space error 16).
+2. **Three forms instead of two:**
+   - **Near (up to about 250 m):** today's instanced models.
+   - **Mid-range (about 250 m to the detail distance):** a low-poly instanced variant
+     of each model (about 60–120 triangles: a crown hull and a trunk), with the same
+     colours and size, from the same library.
+   - **Far (beyond the detail distance):** today's merged trees and canopy surfaces.
+3. **Matched colours across the switch:** the far and mid forms take each tree's crown
+   colour from the same per-tree choice as the near form. The dark Amazon instanced
+   trees get fixed first.
+4. **Acceptance:**
+   - at least 45 fps at 300 m, 700 m and 1.2 km on the RTX 5070, in Ottawa and Tapajós;
+   - before-and-after views from the same cameras;
+   - a viewer test that the geometric errors follow the setting.
+5. **Implemented (PR #79), on by default once approved:**
+   - `vegetation.instancing.detail_distance_m`, default 1000 (null: `l3_error` as before). The error is
+     distance ÷ 58.5 (1080 px viewport, 60° field of view, maximum screen-space error 16),
+     so 1,000 m gives 17.1.
+   - `vegetation.instancing.mid_range: {enabled: true, near_distance_m: 150}`. Each library
+     model gets a twin, `<name>_mid`, at the model's own height and crown radius: an
+     opaque crown ellipsoid fitted to its leaves (48 triangles) on a five-sided trunk (10
+     triangles); a cone for needle leaves (26 in all), so conifers keep their shape; a
+     column for columnar cacti (16); and the model itself when it has no leaves (snags,
+     stumps, dead trees: at most 684). Crowns use an opaque neutral texture
+     (`leaf_mid.png`) tinted like the leaves. Each L3 cell gets a
+     `.mid.trees.glb` (and `.mid.patches.glb`) node that refines to the detail tiles at
+     `near_distance_m`. A library with the twins is `1.4.0-mid6` and alone carries
+     `leaf_mid.png`, so the plain library stays byte for byte as it was; `MID_VERSION` is
+     bumped whenever the twins change, so a stored shared library never mismatches.
+   - **Colour match, measured:** the same Ottawa trees at 150–250 m from a 300 m camera,
+     rendered detailed and then as twins, average luminance 0.211 and 0.294 (0.72): the
+     leaf cards' cutout shows shaded interior and gaps. The viewer reads the texture as
+     linear and writes sRGB, so screen brightness goes as factor^(1/2.2) (a 0.74 texture
+     gave 0.88 on screen). Darkening the twins to 0.72^2.2 matched them to the detailed
+     trees, but moved the step to the far switch: in Tapajós the twins at 1.0–1.4 km
+     came out at 0.65 of the far form. So the detailed leaf cards are brightened instead
+     (`LEAF_GAIN` = (1/0.72)^2.2 = 2.06 on the tint, all channels scaled down together
+     when one passes 1, so the hue is kept), and the twins keep the palette brightness,
+     like the far form. Vegetation algorithm 19. The season shader's brightness clamp
+     widens from 0.4–1.6 to 0.4–2.5 to pass it.
+   - **Measured after the gain** (real builds; screen luminance of the trees that change
+     between two builds with the switch moved; twins at a factor of 1):
+
+     | Switch | Ottawa | Tapajós |
+     |---|---|---|
+     | Detailed → mid (150–250 m, camera at 300 m) | 1.29 | 1.09 |
+     | Far → mid (1.0–1.4 km, camera at 1.2 km) | 1.03 | 1.2 |
+
+     The rest of the Ottawa gap at 150 m is the dark conifer cards and bright autumn
+     colours that clip under the gain; at the far switch Ottawa's hue differs too (the
+     far form has no seasons yet, PR #72). The twins are set to 0.9 on screen (`mid4`),
+     which puts every step within about 16%. Their crown normals are lifted towards up (`MID_NORMAL_LIFT`), as the opaque ellipsoids' shaded sides read blue-grey against the far form in Tapajós. (Editing the geometric errors in a
+     hard-linked copy of a product broke the seasonal renders, so only real builds count.)
+   - **Switch to full detail at 150 m** (`near_distance_m`): at 250 m, the 300 m camera
+     ran at 41 fps (P95 25.6 ms); at 150 m, 59.5 fps (P95 18.1 ms).
+   - The colour finding: the dark detailed crowns come from the leaf cards' alpha cutout
+     (30–46% opaque), not from the textures or the winding.
+6. **This changes the vegetation layer's geometric errors and adds a tile level in every
+   product with instancing on.** That is the output contract (plan §5.4–5.6), so the PR
+   waits for the owner's approval before merging.
+
+## Result
+
+| | 300 m | 700 m | 1,200 m |
+|---|---|---|---|
+| Ottawa, fps, before → after | 60 → 59.9 | 60 → 59.9 | 60 → 59.4 |
+| Tapajós, fps, before → after | 60 → 59.9 | 60 → 60 | 60 → 59.6 |
+
+Before: detailed trees from 117 m. After: detailed from 150 m, twins to 1 km, the far
+form beyond. The frame rate is capped at 60 by vsync; one earlier Ottawa 300 m run gave
+49.6. Tileset memory is unchanged in Ottawa and up 6–13% in Tapajós. Evidence:
+`docs/evidence/vegetation-lod/ottawa-before-after.jpg` and `tapajos-before-after.jpg`.
