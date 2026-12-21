@@ -824,8 +824,7 @@
   "tree": {
     "archetype_weights": {
       "inf": {
-        "round_broadleaf": 0.86,
-        "columnar": 0.07,
+        "round_broadleaf": 0.93,
         "palm": 0.07
       }
     },
@@ -872,24 +871,6 @@
         {
           "colour": "#2e4a26",
           "weight": 0.1
-        }
-      ],
-      "columnar": [
-        {
-          "colour": "#46693a",
-          "weight": 0.35
-        },
-        {
-          "colour": "#3f6136",
-          "weight": 0.3
-        },
-        {
-          "colour": "#557a40",
-          "weight": 0.2
-        },
-        {
-          "colour": "#4b6e46",
-          "weight": 0.15
         }
       ],
       "palm": [

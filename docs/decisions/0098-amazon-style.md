@@ -13,8 +13,9 @@
    default style and changes only the tree section. Building, road, ground and water stay
    as in the default.
 2. **No conifers:**
-   - Archetype weights are round broadleaf 0.86, columnar 0.07 and palm 0.07 at every
-     height. Taxa are drawn within the tree's archetype, so the palm share decides how
+   - Archetype weights are round broadleaf 0.93 and palm 0.07 at every height. Columnar
+     (0.07 at first) is dropped: no Amazon model has that form, so with instanced trees
+     3,474 Tapajós trees drew the temperate `aspen_medium`. Taxa are drawn within the tree's archetype, so the palm share decides how
      many palms there are; palms are 5–10% of stems in terra firme plots.
    - **No shape rule.** Palms come from the species weights only. In the first try, a
      Sonoran-style rule (≥ 6 m, crown radius over height ≤ 0.18) turned 137,071 of 151,563
