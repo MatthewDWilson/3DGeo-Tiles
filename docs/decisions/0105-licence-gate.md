@@ -50,7 +50,13 @@ QA lists the restricted sources in the product's lock and user files. Any that t
 
 - **The data:** GUTI v1.0 (Ossola et al. 2020, *Global Ecology and Biogeography*, doi:10.1111/geb.13169; figshare doi:10.6084/m9.figshare.12062634.v1) is one spreadsheet of tree species recorded per city (473 cities, 4,734 species). It gives presence, not proportions.
 - **Its licence:** CC BY-NC 4.0, which the owner confirmed in the Wiley published version (hub #22, 2026-12-21). The figshare record's licence field is empty (API checked 2026-12-22), so the add-in states the licence itself and cites the paper.
-- **The add-in:** a script that writes a species-area file for an AOI from its city's list (equal weights, only the species the taxa table knows), carrying GUTI's licence. The gate then asks the user to accept it. It is off by default and never in a registered profile.
+- **The add-in** (`scripts/guti_species_areas.py`, `vegetation/guti.py`): it writes a species-area file covering the AOI from the nearest GUTI city's list (within 50 km, or a city named with `--city`).
+  - **Weights:** each species is weighted by the number of GUTI cities it is recorded in, a proxy for how commonly it is planted. GUTI gives presence, not counts.
+  - **Species kept:** only those the taxa table knows; the rest are listed.
+  - **Reading the file:** it uses the standard library (no new dependency) and checks the file's md5 against figshare's.
+  - **The config:** it prints the snippet, with `CC-BY-NC-4.0` and the citation, so the gate asks the user to accept the licence.
+  - **Availability:** off by default, never in a registered profile, and the user downloads GUTI.
+  - **Tried 2026-12-22:** Christchurch is 1.6 km from its GUTI city, and 415 of its 420 species resolve. Porirua is refused: the nearest GUTI city, Christchurch, is 322 km away. Without acceptance, the Christchurch build stops before any stage with exit 2. Typing the licence id on a terminal accepts it, and Enter refuses.
 
 ## Consequences
 

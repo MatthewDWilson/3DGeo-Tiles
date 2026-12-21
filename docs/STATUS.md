@@ -92,6 +92,10 @@
   - **The marking:** an accepted product carries `output_licence` in `attribution.json`, `manifest.json`, the QA report, the build result and the viewer's attribution, and an "Output licence" section in ATTRIBUTION.md. QA blocks a product whose restricted sources aren't marked.
   - **Free-text licences:** a descriptor may declare `licence_terms`. It's written to the lock only when declared, so existing locks, fingerprints and products are unchanged.
   - **Tests:** 13 unit; one integration (an NC species-area file on the Kaiapoi fixture is refused, accepted and marked, and published without marking it is blocked).
+  - **The GUTI add-in** (`scripts/guti_species_areas.py`): it writes a species-area file for an AOI from the nearest GUTI city's species, weighted by how many cities each is in. It reads the spreadsheet with the standard library and checks its md5.
+    - **Christchurch:** its GUTI city is 1.6 km away, and 415 of 420 species resolve. The build is refused (exit 2) until CC-BY-NC-4.0 is accepted; typing the id on a terminal works.
+    - **Porirua:** refused, because the nearest GUTI city is 322 km away.
+    - **Not built:** a Christchurch product, because disk is at 79% and its vegetation work is 141 GB. The integration test covers an accepted, marked build.
   - **Asked:** P2-27 (the contract fields). GUTI is CC BY-NC 4.0: the owner confirmed it in the Wiley published version (hub #22); its figshare record states no licence.
 - **Deciduous or evergreen from land cover, and user species areas (ADR 0104; PR p2-leaf-habit; the owner on hub #32, P2-25):** a tree's leaf habit comes from the first that knows: its drawn taxon, a user species area, the Copernicus forest type (for trees of its leaf type), or the style.
   - **Species areas:** a GeoJSON (CRS84) of polygons with `species_weights`, `deciduous_share` or both (`vegetation.species_areas`, with licence and attribution). They are fingerprinted, credited in ATTRIBUTION and `licence_refs`, and recorded in QA. The QA rule on `licence_refs` now also accepts user files the product credits.
