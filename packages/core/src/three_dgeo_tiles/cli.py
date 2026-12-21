@@ -282,6 +282,17 @@ def build(
         bool,
         typer.Option("--citymodel-xml", help="With --citymodel, also CityGML 3.0 XML."),
     ] = False,
+    season: Annotated[
+        str | None,
+        typer.Option(
+            "--season",
+            help=(
+                "time-slider: the viewer's Season slider. Turns on the detailed trees, sets "
+                "the style's season mode and finds the site's monthly temperatures "
+                "(ADR 0103; docs/seasons.md)."
+            ),
+        ),
+    ] = None,
     validate: Annotated[
         bool, typer.Option(help="Run the 3D Tiles validator before publishing.")
     ] = True,
@@ -352,6 +363,8 @@ def build(
         if citymodel_xml:
             cm["xml"] = True
         ctx = dataclasses.replace(ctx, config={**ctx.config, "citymodel": cm})
+    if season is not None:
+        ctx = _season_context(ctx, season)
     results = default_pipeline().run(ctx, until=until)
     for name, r in results.items():
         state = "up to date" if r.skipped else "built"
@@ -411,6 +424,25 @@ def analyze_context(
             shutil.copyfile(p, dest / p.name)
     _echo(f"context {res.fp16}: {res.outputs['cells']} cells, {res.outputs['blocks']} blocks")
     _echo(f"written {_home(dest)}")
+
+
+def _season_context(ctx: Any, mode: str) -> Any:
+    """The build context for ``--season`` (ADR 0103)."""
+    import dataclasses
+
+    from three_dgeo_tiles.pipeline.runner import style_of
+    from three_dgeo_tiles.vegetation import slider
+
+    if mode not in slider.MODES:
+        raise typer.BadParameter(f"one of {', '.join(slider.MODES)}", param_hint="--season")
+    centre = ctx.aoi.crs84.centroid
+    try:
+        config, how = slider.slider_config(ctx.config, float(centre.y), float(centre.x))
+    except slider.SeasonSetupError as exc:
+        raise typer.BadParameter(str(exc), param_hint="--season") from exc
+    source = (config["vegetation"].get("phenology") or {}).get("source", "latitude only")
+    _echo(f"season    time slider; site temperatures: {how} ({source})")
+    return dataclasses.replace(ctx, config=config, style=slider.slider_style(style_of(ctx)))
 
 
 def _build_request(request: Path, job_dir: Path | None, workers: int | None) -> None:

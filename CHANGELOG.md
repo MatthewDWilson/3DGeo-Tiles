@@ -4,9 +4,13 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
-## [0.40.0] — 2026-12-21
+## [0.44.0] — 2026-12-21
 
 - Porirua as a standard test site (owner, hub #32): aois/porirua.geojson, the source profile nz-porirua and four Porirua source descriptors (Porirua 2023 LiDAR from OpenTopography, the LINZ 2023 1 m DEM and DSM, the 2025 0.075 m urban imagery; CC BY 4.0, anonymous), viewpoints, and a worked example in ADD-A-LOCATION. Default build: QA pass, validator 0 errors, 88 MB; with detailed vegetation, 131 MB. Roadmap: an "Install generalisation" line under the Phase 2 plan's continuing milestones. No change to other products.
+
+## [0.43.0] — 2026-12-21
+
+- `build --season time-slider` (ADR 0103): the season slider from one switch. It turns on the detailed trees, sets the style's season mode, and finds the site's monthly temperatures, using the first that exists: the profile, a cache, a bundled ERA5 table of the test sites, one Open-Meteo fetch (cached), or latitude. The viewer's hint and `docs/seasons.md` name the switch.
 
 ## [0.39.0] — 2026-12-21
 
