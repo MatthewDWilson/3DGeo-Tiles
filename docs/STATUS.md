@@ -96,6 +96,7 @@
     - **Christchurch:** its GUTI city is 1.6 km away, and 415 of 420 species resolve. The build is refused (exit 2) until CC-BY-NC-4.0 is accepted; typing the id on a terminal works.
     - **Porirua:** refused, because the nearest GUTI city is 322 km away.
     - **Not built:** a Christchurch product, because disk is at 79% and its vegetation work is 141 GB. The integration test covers an accepted, marked build.
+  - **Viewer:** the notice is the first line of the attribution panel, in bold amber (`docs/evidence/licences/viewer-output-licence.jpg`: a Porirua product served with a marked `attribution.json`, checked 2026-12-22).
   - **Asked:** P2-27 (the contract fields). GUTI is CC BY-NC 4.0: the owner confirmed it in the Wiley published version (hub #22); its figshare record states no licence.
 - **Deciduous or evergreen from land cover, and user species areas (ADR 0104; PR p2-leaf-habit; the owner on hub #32, P2-25):** a tree's leaf habit comes from the first that knows: its drawn taxon, a user species area, the Copernicus forest type (for trees of its leaf type), or the style.
   - **Species areas:** a GeoJSON (CRS84) of polygons with `species_weights`, `deciduous_share` or both (`vegetation.species_areas`, with licence and attribution). They are fingerprinted, credited in ATTRIBUTION and `licence_refs`, and recorded in QA. The QA rule on `licence_refs` now also accepts user files the product credits.
