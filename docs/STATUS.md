@@ -92,7 +92,7 @@
   - **The marking:** an accepted product carries `output_licence` in `attribution.json`, `manifest.json`, the QA report, the build result and the viewer's attribution, and an "Output licence" section in ATTRIBUTION.md. QA blocks a product whose restricted sources aren't marked.
   - **Free-text licences:** a descriptor may declare `licence_terms`. It's written to the lock only when declared, so existing locks, fingerprints and products are unchanged.
   - **Tests:** 13 unit; one integration (an NC species-area file on the Kaiapoi fixture is refused, accepted and marked, and published without marking it is blocked).
-  - **Asked:** P2-27 (the contract fields) and P2-28 (GUTI's licence: the figshare record has none, not the CC BY-NC 4.0 in the brief; no GUTI code until answered).
+  - **Asked:** P2-27 (the contract fields). GUTI is CC BY-NC 4.0: the owner confirmed it in the Wiley published version (hub #22); its figshare record states no licence.
 - **Deciduous or evergreen from land cover, and user species areas (ADR 0104; PR p2-leaf-habit; the owner on hub #32, P2-25):** a tree's leaf habit comes from the first that knows: its drawn taxon, a user species area, the Copernicus forest type (for trees of its leaf type), or the style.
   - **Species areas:** a GeoJSON (CRS84) of polygons with `species_weights`, `deciduous_share` or both (`vegetation.species_areas`, with licence and attribution). They are fingerprinted, credited in ATTRIBUTION and `licence_refs`, and recorded in QA. The QA rule on `licence_refs` now also accepts user files the product credits.
   - **Porirua, three builds** (`--season time-slider`; QA pass, validator 0 errors):
@@ -323,9 +323,9 @@
 - **ADR numbers:** M12 uses 0060–0064; Phase 2 uses 0053–0059, then 0065 onwards.
 
 ## Blocked
-- **Asked (P2-26 on #23, 2026-12-22):** may PR #83 credit a user species-area file in `attribution.json` (`kind: "user_file"`) and in tree `licence_refs` (plan §5.6)? Recommended yes. #83 waits.
+- **Resolved (P2-26 on #23):** a user species-area file credited in `attribution.json` (`kind: "user_file"`) and in tree `licence_refs` (plan §5.6): approved by the owner on hub #32 ("#83: approve"); merged in 0.48.0 (ADR 0104).
 - **Asked (P2-27 on #23, 2026-12-22):** may the licence gate add `output_licence` to `attribution.json`, `manifest.json` and the build result (plan §5.6)? Recommended yes. The PR waits.
-- **Asked (P2-28 on #23, 2026-12-22, licence question):** GUTI's figshare record states no licence; the brief said CC BY-NC 4.0. What licence should GUTI be used under, and is a written confirmation from the authors needed? No GUTI code until answered.
+- **Withdrawn (P2-28):** GUTI's licence. The figshare record states none, but the owner had already confirmed CC BY-NC 4.0 in the Wiley published version (hub #22, 2026-12-21 13:07 UTC).
 - **Resolved (P2-20 on #23, approved on hub #32, 2026-12-21):** may PR #72 (seasons for the far trees) add the per-vertex `phenology` set with its property table (schema 1.3.0) and `extras.phenology.autumn_value` to the output contract (§5.4–5.6), in seasonal products only? Recommended: option A. Meanwhile: the Amazon spikes.
 - **Asked (P2-21 on #23, 2026-12-21):** a free NASA Earthdata login (`EARTHDATA_TOKEN` in `.env`) for the Tapajós LiDAR (ORNL DAAC) and GEDI ground returns, to check the no-LiDAR Amazon build. Recommended: yes. It blocks only the comparison; the build uses GLO-30, the Meta/WRI canopy heights and Sentinel-2, which need no login.
   - **Spike (TAP_A03, 2026-12-21):** the Meta/WRI CHM window-reads in 26 s for 5 km² (EPSG:3857 tiles of 870 MB, Byte metres). Median 8 m; p99 26 m, low for Tapajós. GLO-30 minus CHM is 9 m higher under forest than in the open, so the terrain needs the LiDAR check.

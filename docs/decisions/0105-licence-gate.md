@@ -1,6 +1,6 @@
 # ADR 0105: The licence gate for restricted sources
 
-- **Status:** proposed. The mechanism follows the owner's decision on hub #22 (2026-12-21). The output-contract fields wait for P2-27, and GUTI for P2-28 (Decisions batch 2, #23).
+- **Status:** proposed. The mechanism follows the owner's decision on hub #22 (2026-12-21). The output-contract fields wait for P2-27 (Decisions batch 2, #23).
 - **Date:** 2026-12-22
 - **Context:** the owner, verbatim: "use GUTI only as a finding aid, but build the general mechanism for users to add NC data in themselves, with GUTI as an optional add in. We need to make it clear to users the change in output license - I would suggest asking for a confirmation on the command line or similar." Every source in the registry today is CC BY, CC0, ODbL, public domain or government open-data terms. None restricts the output.
 
@@ -49,8 +49,8 @@ QA lists the restricted sources in the product's lock and user files. Any that t
 ### 5. GUTI (P2-28)
 
 - **The data:** GUTI v1.0 (Ossola et al. 2020, *Global Ecology and Biogeography*, doi:10.1111/geb.13169; figshare doi:10.6084/m9.figshare.12062634.v1) is one spreadsheet of tree species recorded per city (473 cities, 4,734 species). It gives presence, not proportions.
-- **Its licence is not confirmed:** the brief named CC BY-NC 4.0, but the figshare record's licence field is empty (API checked 2026-12-22). This is asked as P2-28, and no GUTI code is written until it is answered.
-- **The add-in, once the licence is settled:** a script that writes a species-area file for an AOI from its city's list (equal weights, only the species the taxa table knows), carrying GUTI's licence. The gate then asks the user to accept it. It is off by default and never in a registered profile.
+- **Its licence:** CC BY-NC 4.0, which the owner confirmed in the Wiley published version (hub #22, 2026-12-21). The figshare record's licence field is empty (API checked 2026-12-22), so the add-in states the licence itself and cites the paper.
+- **The add-in:** a script that writes a species-area file for an AOI from its city's list (equal weights, only the species the taxa table knows), carrying GUTI's licence. The gate then asks the user to accept it. It is off by default and never in a registered profile.
 
 ## Consequences
 
