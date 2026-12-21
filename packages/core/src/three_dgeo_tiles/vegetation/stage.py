@@ -25,6 +25,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+from collections import Counter
 from collections.abc import Container, Mapping, Sequence
 from functools import lru_cache
 from pathlib import Path
@@ -93,6 +94,7 @@ from three_dgeo_tiles.vegetation.chm import (
     build_chm,
     canopy_patches,
     crowns,
+    fill_crowns,
     smooth,
     tree_tops,
 )
@@ -304,6 +306,8 @@ def vegetation_mode(histogram: dict[str, int], cfg: dict[str, Any]) -> str:
 
 #: The closed-canopy code's version (ADR 0099), in the stage fingerprint when it is on.
 CLOSED_CANOPY_ALGORITHM = "3"
+#: The crown-fill code's version (ADR 0100), in the stage fingerprint when it is on.
+CROWN_FILL_ALGORITHM = "3"
 #: Closed canopy colour (ADR 0099): one palette colour per cell of this size, and the
 #: lowest vertex of a patch shaded to this share of its colour.
 CANOPY_COLOUR_CELL_M = 6.0
@@ -378,6 +382,11 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
     sm = smooth(raw)
     tops = tree_tops(sm)
     trees, labels = crowns(raw, sm, tops)
+    if job.get("crown_fill"):  # ADR 0100: closed forest from a smooth canopy raster
+        cf = job["crown_fill"]
+        trees = fill_crowns(
+            trees, labels, raw, sm, float(cf["radius_per_m"]), float(cf.get("spacing_m", 8.0))
+        )
     hollow = _hollow_crowns(trees, tops, labels, hag, wx0, wy1, res, job.get("min_relative_fill"))
 
     aoi = shapely.from_wkb(bytes.fromhex(job["aoi"]))
@@ -394,13 +403,12 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
     moved = dropped = in_building = poles = 0
     out_trees = []
     tree_labels = np.zeros(len(tops) + 1, dtype=bool)
-    label_of = {(int(r), int(c)): k + 1 for k, (r, c) in enumerate(tops)}
     # Closed canopy (ADR 0099): only emergents are trees, standing in a canopy surface
     # whose relief follows the CHM; low patches are dropped.
     closed = job.get("closed_canopy") or {}
     trees, merged = closed_canopy_split(trees, closed)
     for t in trees:
-        tree_labels[label_of[(t.row, t.col)]] = True
+        tree_labels[labels[t.row, t.col]] = True
         if not (cx0 <= t.x < cx1 and cy0 <= t.y < cy1) or not shapely.contains_xy(aoi, t.x, t.y):
             continue
         if (t.row, t.col) in hollow:
@@ -830,6 +838,8 @@ class VegetationStage:
         # ADR 0099: the closed-canopy code's own version, only where the setting is on.
         if ctx.config["vegetation"].get("closed_canopy"):
             out["closed_canopy"] = CLOSED_CANOPY_ALGORITHM
+        if ctx.config["vegetation"].get("crown_fill"):
+            out["crown_fill"] = CROWN_FILL_ALGORITHM
         return out
 
     def run(
@@ -928,6 +938,7 @@ class VegetationStage:
                     if cfg.get("closed_canopy")
                     else {}
                 ),
+                **({"crown_fill": dict(cfg["crown_fill"])} if cfg.get("crown_fill") else {}),
                 "mid_block_m": float(mid_cfg["block_res_m"]) if mid_on else 0.0,
                 "mid_min_height_m": float(mid_cfg.get("min_height_m", 2.0)),
                 **(
@@ -1279,7 +1290,8 @@ class VegetationStage:
         companion.sort(key=lambda c: c["feature_id"])
         ids = [c["feature_id"] for c in companion]
         if len(set(ids)) != len(ids):
-            raise StageError("duplicate vegetation feature ids")
+            dup = sorted(i for i, n in Counter(ids).items() if n > 1)
+            raise StageError(f"duplicate vegetation feature ids: {len(dup)}, e.g. {dup[:3]}")
         self._write_companion(ws.path / "_companion.parquet", companion)
 
         h = np.asarray(tree_heights)

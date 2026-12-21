@@ -193,3 +193,64 @@ def canopy_patches(raw: Raster, smoothed: Raster, tree_mask: npt.NDArray[np.bool
             continue
         out.append(Patch(poly, float(np.percentile(vals, 90)), float(counts[k] * cell)))
     return out
+
+
+def fill_crowns(
+    trees: list[Tree],
+    labels: npt.NDArray[np.int64],
+    raw: Raster,
+    smoothed: Raster,
+    radius_per_m: float,
+    spacing_m: float = 8.0,
+    min_height_m: float = MIN_TREE_HEIGHT_M,
+) -> list[Tree]:
+    """Individual crowns for closed forest from a smooth canopy raster (ADR 0100).
+
+    Watershed crowns larger than 1.5 x an allometric crown (radius ``radius_per_m`` x
+    height) are replaced by trees on a global lattice of ``spacing_m``, each point
+    jittered by up to 0.3 x the spacing by a hash of its lattice index. The lattice is
+    in world coordinates, so neighbouring cells place the same trees along their seam.
+    A point becomes a tree where it falls in such a crown with the smoothed CHM at least
+    ``min_height_m`` and no kept tree within 1.5 m. The tree's height is the raw CHM
+    maximum within its allometric radius, and its crown is that radius."""
+    big = {
+        int(labels[t.row, t.col])
+        for t in trees
+        if labels[t.row, t.col] and t.crown_area > 1.5 * np.pi * (radius_per_m * t.height) ** 2
+    }
+    if not big:
+        return trees
+    keep = [t for t in trees if int(labels[t.row, t.col]) not in big]
+    res, (rows, cols) = raw.res, raw.z.shape
+    x0, y1 = raw.x0, raw.y1
+    i0, i1 = int(np.floor(x0 / spacing_m)) - 1, int(np.ceil((x0 + cols * res) / spacing_m)) + 1
+    j0, j1 = int(np.floor((y1 - rows * res) / spacing_m)) - 1, int(np.ceil(y1 / spacing_m)) + 1
+    gi, gj = np.meshgrid(np.arange(i0, i1), np.arange(j0, j1))
+    ii, jj = gi.ravel().astype(np.int64), gj.ravel().astype(np.int64)
+
+    def unit(k: int) -> npt.NDArray[np.float64]:
+        h = (ii * 73856093) ^ (jj * 19349663) ^ k
+        return ((h * 2654435761) % 2**32) / 2**32
+
+    x = (ii + 0.5 + 0.6 * (unit(1) - 0.5)) * spacing_m
+    y = (jj + 0.5 + 0.6 * (unit(2) - 0.5)) * spacing_m
+    c = np.floor((x - x0) / res).astype(np.int64)
+    r = np.floor((y1 - y) / res).astype(np.int64)
+    ok = (r >= 0) & (r < rows) & (c >= 0) & (c < cols)
+    r, c = r[ok], c[ok]
+    sel = np.isin(labels[r, c], list(big)) & (smoothed.z[r, c] >= min_height_m)
+    r, c = r[sel], c[sel]
+    order = np.lexsort((c, r))
+    out = list(keep)
+    taken = np.array([[t.x, t.y] for t in keep]) if keep else np.zeros((0, 2))
+    for k in order:
+        rk, ck = int(r[k]), int(c[k])
+        xk, yk = raw.centre(rk, ck)
+        if len(taken) and (((taken - (xk, yk)) ** 2).sum(1) < 1.5**2).any():
+            continue
+        h0 = float(smoothed.z[rk, ck])
+        n = int(np.ceil(radius_per_m * h0 / res))
+        h = float(raw.z[max(0, rk - n) : rk + n + 1, max(0, ck - n) : ck + n + 1].max())
+        rad = radius_per_m * h
+        out.append(Tree(rk, ck, float(xk), float(yk), h, float(np.pi * rad**2), rad))
+    return out
