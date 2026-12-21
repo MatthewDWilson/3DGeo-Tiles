@@ -401,6 +401,8 @@ build/<aoi_id>/latest.json                # mutable pointer, written atomically 
 
 (Amendment, 0.48.0, approved in Decisions batch 2, P2-26 (the owner on hub #32, 2026-12-21 14:57 UTC: "#83: approve"): a user species-area file (`vegetation.species_areas`, ADR 0104) is a source of the product. `attribution.json` lists it in `sources` with `kind: "user_file"`, its licence and attribution, `ATTRIBUTION.md` gets its section, and every tree drawn inside it has its id (`user.species_areas.<name>`) in `licence_refs`. Lock sources are unchanged.)
 
+(Amendment, 0.52.0, approved in Decisions batch 2, P2-27 (the owner on #23, 2026-12-21 21:59 UTC: "Approved - go ahead and merge"): when the user accepts a restricted licence (non-commercial, share-alike other than ODbL, or no-derivatives; ADR 0105), `attribution.json` and `manifest.json` gain `output_licence: {restricted, licences, reasons, sources, notice}` and `ATTRIBUTION.md` an "Output licence" section first. Products with no restricted source are unchanged.)
+
 (As built: publish writes `qa/qa-report.{json,md}`, `qa/validator-report.json`, `qa/stages.json` and `qa/stages/<stage>_qa.json`, but no `qa/screenshots/`. Screenshots come from the Playwright viewer suite (§5.9) and are kept outside the product.)
 
 Companion columns:

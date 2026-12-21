@@ -1,6 +1,6 @@
 # ADR 0105: The licence gate for restricted sources
 
-- **Status:** proposed. The mechanism follows the owner's decision on hub #22 (2026-12-21). The output-contract fields wait for P2-27 (Decisions batch 2, #23).
+- **Status:** accepted. The mechanism follows the owner's decision on hub #22 (2026-12-21); the output-contract fields were approved as P2-27 (Decisions batch 2, #23, 2026-12-21 21:59 UTC).
 - **Date:** 2026-12-22
 - **Context:** the owner, verbatim: "use GUTI only as a finding aid, but build the general mechanism for users to add NC data in themselves, with GUTI as an optional add in. We need to make it clear to users the change in output license - I would suggest asking for a confirmation on the command line or similar." Every source in the registry today is CC BY, CC0, ODbL, public domain or government open-data terms. None restricts the output.
 
@@ -24,7 +24,7 @@
   - **Service:** `accept_licences: ["CC-BY-NC-4.0"]` in the build request. A missing one fails the job with the same message.
 - **Matching:** ids are compared case-insensitively, with spaces and underscores as hyphens.
 
-### 3. The marking (output contract, plan §5.6; P2-27)
+### 3. The marking (output contract, plan §5.6; approved as P2-27)
 
 An accepted restriction puts `output_licence` into the tiles config, so the product's fingerprint changes. The marking is:
 

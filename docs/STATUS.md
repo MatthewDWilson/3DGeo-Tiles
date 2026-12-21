@@ -97,7 +97,7 @@
     - **Porirua:** refused, because the nearest GUTI city is 322 km away.
     - **Not built:** a Christchurch product, because disk is at 79% and its vegetation work is 141 GB. The integration test covers an accepted, marked build.
   - **Viewer:** the notice is the first line of the attribution panel, in bold amber (`docs/evidence/licences/viewer-output-licence.jpg`: a Porirua product served with a marked `attribution.json`, checked 2026-12-22).
-  - **Asked:** P2-27 (the contract fields). GUTI is CC BY-NC 4.0: the owner confirmed it in the Wiley published version (hub #22); its figshare record states no licence.
+  - **Approved:** P2-27 (the contract fields). GUTI is CC BY-NC 4.0: the owner confirmed it in the Wiley published version (hub #22); its figshare record states no licence.
 - **Deciduous or evergreen from land cover, and user species areas (ADR 0104; PR p2-leaf-habit; the owner on hub #32, P2-25):** a tree's leaf habit comes from the first that knows: its drawn taxon, a user species area, the Copernicus forest type (for trees of its leaf type), or the style.
   - **Species areas:** a GeoJSON (CRS84) of polygons with `species_weights`, `deciduous_share` or both (`vegetation.species_areas`, with licence and attribution). They are fingerprinted, credited in ATTRIBUTION and `licence_refs`, and recorded in QA. The QA rule on `licence_refs` now also accepts user files the product credits.
   - **Porirua, three builds** (`--season time-slider`; QA pass, validator 0 errors):
@@ -329,7 +329,7 @@
 
 ## Blocked
 - **Resolved (P2-26 on #23):** a user species-area file credited in `attribution.json` (`kind: "user_file"`) and in tree `licence_refs` (plan §5.6): approved by the owner on hub #32 ("#83: approve"); merged in 0.48.0 (ADR 0104).
-- **Asked (P2-27 on #23, 2026-12-22):** may the licence gate add `output_licence` to `attribution.json`, `manifest.json` and the build result (plan §5.6)? Recommended yes. The PR waits.
+- **Resolved (P2-27 on #23):** the licence gate's `output_licence` in `attribution.json`, `manifest.json` and the build result (plan §5.6): approved by the owner ("Approved - go ahead and merge", 2026-12-21 21:59 UTC); merged in 0.52.0 (ADR 0105).
 - **Withdrawn (P2-28):** GUTI's licence. The figshare record states none, but the owner had already confirmed CC BY-NC 4.0 in the Wiley published version (hub #22, 2026-12-21 13:07 UTC).
 - **Resolved (P2-20 on #23, approved on hub #32, 2026-12-21):** may PR #72 (seasons for the far trees) add the per-vertex `phenology` set with its property table (schema 1.3.0) and `extras.phenology.autumn_value` to the output contract (§5.4–5.6), in seasonal products only? Recommended: option A. Meanwhile: the Amazon spikes.
 - **Asked (P2-21 on #23, 2026-12-21):** a free NASA Earthdata login (`EARTHDATA_TOKEN` in `.env`) for the Tapajós LiDAR (ORNL DAAC) and GEDI ground returns, to check the no-LiDAR Amazon build. Recommended: yes. It blocks only the comparison; the build uses GLO-30, the Meta/WRI canopy heights and Sentinel-2, which need no login.
