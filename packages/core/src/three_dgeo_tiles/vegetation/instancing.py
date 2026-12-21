@@ -433,9 +433,13 @@ def _neutral(rgba: npt.NDArray[np.uint8]) -> npt.NDArray[np.uint8]:
 
 
 #: The detailed crowns' mean screen brightness against an opaque crown of the same
-#: tint, measured on the same Ottawa trees at 150-250 m (ADR 0101: luminance 0.232
-#: against 0.313): the leaf cards' cutout shows shaded interior and gaps.
-MID_BRIGHTNESS = 0.74
+#: tint, measured on the same Ottawa trees at 150-250 m (ADR 0101: luminance 0.211
+#: against 0.294): the leaf cards' cutout shows shaded interior and gaps.
+MID_SCREEN_BRIGHTNESS = 0.72
+#: The texture factor that gives it: the viewer reads the texture as linear and writes
+#: sRGB, so screen brightness goes as texture ** (1 / 2.2) (measured: a 0.74 texture
+#: gave 0.88 on screen).
+MID_BRIGHTNESS = round(MID_SCREEN_BRIGHTNESS**2.2, 3)
 
 
 def mid_texture(seed: int = 5, size: int = 128) -> bytes:
@@ -466,7 +470,7 @@ def with_mid_texture(textures: TextureSet) -> TextureSet:
 MID_SUFFIX = "_mid"
 #: Bump whenever ``mid_model`` changes: a library with the twins is version
 #: ``<LIBRARY_VERSION>-mid<MID_VERSION>``, so a stored library never mismatches.
-MID_VERSION = "1"
+MID_VERSION = "2"
 
 
 def mid_model(m: Model) -> Model:
