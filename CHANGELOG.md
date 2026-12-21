@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.52.0] — 2026-12-22
+
+- Licence gate (ADR 0105, P2-27): a source or user file with a non-commercial, share-alike (other than ODbL) or no-derivatives licence stops the build until the user accepts it (typed on a terminal, `--accept-licence <id>`, or `accept_licences` in a service request). An accepted product carries `output_licence` in attribution.json, manifest.json, QA, the build result and the viewer's attribution panel, and an Output licence section in ATTRIBUTION.md; QA blocks an unmarked restricted source. Descriptors may declare `licence_terms` for free-text licences. GUTI add-in (`scripts/guti_species_areas.py`, CC BY-NC 4.0, off by default): a species-area file for an AOI from its GUTI city. Existing products are unchanged.
+
 ## [0.51.0] — 2026-12-22
 
 - Roof tone no longer turns white roofs yellow (owner, hub #32). The roof tone (HLS lightness × 0.6, saturation × 1.2) kept the high HLS saturation of near-white roofs while darkening them, so white roofs rendered khaki, yellow or lime (North City, Porirua: ortho (245, 242, 234) → #bfa560). The toned chroma is now capped at the measured chroma × saturation; it binds only above HLS lightness 0.625, so darker roofs are unchanged. Roofs whose colour changes (observed in the ortho; textured official roofs are not toned): Auckland 18,732, Christchurch 6,915, Kaiapoi 2,641, Tucson 2,244, Luxembourg 60 (of its non-official roofs), Catalina Foothills 1,019, Porirua 877, Franz Josef 315, Ottawa 210, Burlington 184, Northland rural 129, Zurich 112. Products change at every site.

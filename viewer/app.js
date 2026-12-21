@@ -112,6 +112,13 @@
     try {
       const res = await fetch(new URL("attribution.json", baseUrl));
       const doc = await res.json();
+      if (doc.output_licence) {
+        // ADR 0105: a restricted licence the builder accepted binds this product
+        const w = document.createElement("p");
+        w.className = "output-licence";
+        w.textContent = `Output licence: ${doc.output_licence.notice}`;
+        el.append(w);
+      }
       for (const s of doc.sources || []) {
         const p = document.createElement("p");
         p.textContent = `${s.title || s.source_id}: ${s.attribution} (${s.licence})`;

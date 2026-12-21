@@ -88,6 +88,16 @@
     - leaf-off: 23:59 (buildings re-ran: style change), validator 0/0, QA pass, 1,309 detail tiles, max 1,361,907, none over budget, 44,247 trees bare.
   - **Check:** 0 of 68,001 trees differ in detail model between the two builds. Bare: every *Quercus*, *Acer*, *Platanus* and *Betula* tree. Never bare: *Pittosporum*, *Eucalyptus*, pōhutukawa, tī kōuka.
   - **Gap:** 734 deciduous conifers (*Taxodium* 448, *Metasequoia* 286) are bare pines: there is no deciduous-conifer model.
+- **Licence gate (ADR 0105; PR p2-licence-gate, stacked on #83; the owner on hub #22):** a source or user file with a non-commercial, share-alike (not ODbL) or no-derivatives licence stops the build until the user accepts it: `--accept-licence <id>`, a typed confirmation on a terminal, or `accept_licences` in a service request.
+  - **The marking:** an accepted product carries `output_licence` in `attribution.json`, `manifest.json`, the QA report, the build result and the viewer's attribution, and an "Output licence" section in ATTRIBUTION.md. QA blocks a product whose restricted sources aren't marked.
+  - **Free-text licences:** a descriptor may declare `licence_terms`. It's written to the lock only when declared, so existing locks, fingerprints and products are unchanged.
+  - **Tests:** 13 unit; one integration (an NC species-area file on the Kaiapoi fixture is refused, accepted and marked, and published without marking it is blocked).
+  - **The GUTI add-in** (`scripts/guti_species_areas.py`): it writes a species-area file for an AOI from the nearest GUTI city's species, weighted by how many cities each is in. It reads the spreadsheet with the standard library and checks its md5.
+    - **Christchurch:** its GUTI city is 1.6 km away, and 415 of 420 species resolve. The build is refused (exit 2) until CC-BY-NC-4.0 is accepted; typing the id on a terminal works.
+    - **Porirua:** refused, because the nearest GUTI city is 322 km away.
+    - **Not built:** a Christchurch product, because disk is at 79% and its vegetation work is 141 GB. The integration test covers an accepted, marked build.
+  - **Viewer:** the notice is the first line of the attribution panel, in bold amber (`docs/evidence/licences/viewer-output-licence.jpg`: a Porirua product served with a marked `attribution.json`, checked 2026-12-22).
+  - **Approved:** P2-27 (the contract fields). GUTI is CC BY-NC 4.0: the owner confirmed it in the Wiley published version (hub #22); its figshare record states no licence.
 - **Deciduous or evergreen from land cover, and user species areas (ADR 0104; PR p2-leaf-habit; the owner on hub #32, P2-25):** a tree's leaf habit comes from the first that knows: its drawn taxon, a user species area, the Copernicus forest type (for trees of its leaf type), or the style.
   - **Species areas:** a GeoJSON (CRS84) of polygons with `species_weights`, `deciduous_share` or both (`vegetation.species_areas`, with licence and attribution). They are fingerprinted, credited in ATTRIBUTION and `licence_refs`, and recorded in QA. The QA rule on `licence_refs` now also accepts user files the product credits.
   - **Porirua, three builds** (`--season time-slider`; QA pass, validator 0 errors):
@@ -318,6 +328,9 @@
 - **ADR numbers:** M12 uses 0060–0064; Phase 2 uses 0053–0059, then 0065 onwards.
 
 ## Blocked
+- **Resolved (P2-26 on #23):** a user species-area file credited in `attribution.json` (`kind: "user_file"`) and in tree `licence_refs` (plan §5.6): approved by the owner on hub #32 ("#83: approve"); merged in 0.48.0 (ADR 0104).
+- **Resolved (P2-27 on #23):** the licence gate's `output_licence` in `attribution.json`, `manifest.json` and the build result (plan §5.6): approved by the owner ("Approved - go ahead and merge", 2026-12-21 21:59 UTC); merged in 0.52.0 (ADR 0105).
+- **Withdrawn (P2-28):** GUTI's licence. The figshare record states none, but the owner had already confirmed CC BY-NC 4.0 in the Wiley published version (hub #22, 2026-12-21 13:07 UTC).
 - **Resolved (P2-20 on #23, approved on hub #32, 2026-12-21):** may PR #72 (seasons for the far trees) add the per-vertex `phenology` set with its property table (schema 1.3.0) and `extras.phenology.autumn_value` to the output contract (§5.4–5.6), in seasonal products only? Recommended: option A. Meanwhile: the Amazon spikes.
 - **Asked (P2-21 on #23, 2026-12-21):** a free NASA Earthdata login (`EARTHDATA_TOKEN` in `.env`) for the Tapajós LiDAR (ORNL DAAC) and GEDI ground returns, to check the no-LiDAR Amazon build. Recommended: yes. It blocks only the comparison; the build uses GLO-30, the Meta/WRI canopy heights and Sentinel-2, which need no login.
   - **Spike (TAP_A03, 2026-12-21):** the Meta/WRI CHM window-reads in 26 s for 5 km² (EPSG:3857 tiles of 870 MB, Byte metres). Median 8 m; p99 26 m, low for Tapajós. GLO-30 minus CHM is 9 m higher under forest than in the open, so the terrain needs the LiDAR check.

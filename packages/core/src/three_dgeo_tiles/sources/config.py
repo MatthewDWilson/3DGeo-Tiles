@@ -20,6 +20,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from three_dgeo_tiles.config import repo_root
+from three_dgeo_tiles.licences import LicenceTerms
 
 AdapterName = Literal[
     "http_bulk_tiles",
@@ -91,6 +92,9 @@ class SourceDescriptor(BaseModel):
     role: Role
     title: str
     licence: str
+    #: What the licence restricts, where ``licence`` is free text the gate can't read
+    #: (ADR 0105). Creative Commons ids are read without it.
+    licence_terms: LicenceTerms | None = None
     attribution: str
     crs: str | None = None
     vertical_crs: str | None = None
