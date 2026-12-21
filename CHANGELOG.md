@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.49.0] — 2026-12-22
+
+- Open urban-tree species priors (owner, hub #22; docs and data only): `docs/reference/species-priors/`, genus and species shares per city from 82 open city tree inventories (8.80 M trees, 17 countries; CC0, CC BY, public domain and attribution-only government licences, each checked on the publisher's page and credited in ATTRIBUTION.md), a registry of all 244 datasets checked with the reason for each decision, and separate GBIF (derived dataset DOI 10.15468/dd.m3dvkv), OpenStreetMap (ODbL) and TreeGOER/CHELSA layers. GUTI was used only to find sources; no GUTI data is included. No code or product change.
+
 ## [0.48.0] — 2026-12-22
 
 - Deciduous or evergreen from Copernicus land cover and user species areas (ADR 0104, P2-25). Each tree's leaf habit comes from its species, else a user species area (a GeoJSON of polygons with species weights or a deciduous share, `vegetation.species_areas`, credited as a source), else the CGLS forest type for trees of its leaf type, else the style. QA counts each source. Tree fuchsia (*Fuchsia excorticata*) is now deciduous (`tree_taxa.json` 1.1.0).
