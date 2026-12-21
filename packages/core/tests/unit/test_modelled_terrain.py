@@ -69,7 +69,14 @@ def test_points_are_classified_and_deterministic(br: None, tmp_path: Path) -> No
     pipe.execute()
     a = pipe.arrays[0]
     veg = a["Classification"] == 5
-    assert int(veg.sum()) == int((chm >= 2.0).sum())
+    assert int(veg.sum()) == 4 * int((chm >= 2.0).sum())  # 2 x 2 returns per cell
+    # every 0.5 m cell under the canopy has a return, so no lone return makes a tree top
+    x0, y0 = window[0], window[1]
+    cells = {
+        (int((x - x0) // 0.5), int((y - y0) // 0.5))
+        for x, y in zip(a["X"][veg], a["Y"][veg], strict=True)
+    }
+    assert len(cells) == int(veg.sum())
     assert int((a["Classification"] == 2).sum()) == 60 * 60  # every 2 m
     assert a["Z"][veg].max() == pytest.approx(ground[chm >= 2.0].max() + 30.0, abs=0.01)
     assert "SIRGAS 2000" in pipe.metadata["metadata"]["readers.las"][0]["srs"]["horizontal"]

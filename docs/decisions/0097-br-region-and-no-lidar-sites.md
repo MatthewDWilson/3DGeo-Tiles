@@ -57,3 +57,13 @@ measures the result.
 - **A raster-only path** (DEM, CHM rasters) through prepare, vegetation and buildings:
   more code in four stages for the same result.
 - **FABDEM** (forest and buildings removed from GLO-30): CC BY-NC-SA, so not usable.
+
+## Amendment: algorithm 4 (2026-12-21)
+
+The modelled point cloud gives each vegetated 1 m cell 2 × 2 returns, one per 0.5 m
+sub-cell, jittered within ±0.4 of it (clear of the LAZ 0.01 m scale). With one return per
+cell, most cells of the vegetation stage's 0.5 m CHM were empty and every lone return was
+a tree top: 151,563 trees (~300/ha) where the canopy raster has ~20 peaks/ha. With
+algorithm 4 the build has 19,578 trees with merged, flat crowns, so tree detection on the
+1 m modelled canopy is not good enough for closed forest; the canopy REPLACE spike (hub
+#24) follows.

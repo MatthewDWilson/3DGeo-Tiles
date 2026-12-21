@@ -16,9 +16,9 @@ stage runs unchanged:
   open ground at all it falls back to surface minus canopy height.
 - **Surface (``output: dsm``):** terrain plus canopy height.
 - **Points (``output: points``):** LAZ tiles of ``tile_m``, in the region's CRS: ground
-  (class 2) on a 2 m grid, and one vegetation point (class 5) per 1 m cell with canopy
-  of at least ``open_max_m``, at terrain plus canopy height, jittered within its cell by
-  a seed from the tile's position.
+  (class 2) on a 2 m grid, and ``veg_per_axis``² vegetation points (class 5) per 1 m
+  cell with canopy of at least ``open_max_m``, at terrain plus canopy height, one in
+  each sub-cell, jittered within it by a seed from the tile's position.
 
 Everything derived here is modelled, not observed: the descriptor's title says so, and
 the lock records ``modelled: true`` with the algorithm version.
@@ -44,10 +44,11 @@ from three_dgeo_tiles.sources.zenodo_cog import bbox_key, extract_window
 
 log = get_logger(__name__)
 
-ALGORITHM = "3"  # 3: plane trend + heavy-tailed normalised convolution; outliers dropped
+ALGORITHM = "4"  # 3: plane trend + heavy-tailed normalised convolution; outliers dropped
 OUTPUTS = ("dtm", "dsm", "points")
 DEFAULTS: dict[str, float] = {
     "res_m": 1.0,
+    "veg_per_axis": 2,
     "open_max_m": 2.0,
     "edge_m": 30.0,
     "block_m": 10.0,
@@ -207,17 +208,26 @@ def write_points(
             veg = chm[r0:r1, c0:c1] >= p["open_max_m"]
             seed = int.from_bytes(hashlib.sha256(f"{tx}_{ty}".encode()).digest()[:8], "little")
             rng = np.random.default_rng(seed)
-            jx = rng.uniform(-0.5, 0.5, veg.sum()) * res
-            jy = rng.uniform(-0.5, 0.5, veg.sum()) * res
-            n_g, n_v = int(g.sum()), int(veg.sum())
+            # k x k returns per vegetated cell, one jittered inside each sub-cell, so the
+            # 0.5 m CHM of the vegetation stage has no empty cells (one return per 1 m
+            # cell made every lone return a tree top: 300 tops/ha against the canopy
+            # raster's ~20; ADR 0097). Jitter stays 0.1 sub-cell off the edges, clear of
+            # the LAZ 0.01 m coordinate scale.
+            k = int(p["veg_per_axis"])
+            sub = res / k
+            offs = (np.arange(k) + 0.5) * sub - res / 2
+            ox, oy = (m.ravel() for m in np.meshgrid(offs, offs))
+            n_g, n_v = int(g.sum()), int(veg.sum()) * k * k
+            jx = np.repeat(ox[None, :], veg.sum(), 0).ravel() + rng.uniform(-0.4, 0.4, n_v) * sub
+            jy = np.repeat(oy[None, :], veg.sum(), 0).ravel() + rng.uniform(-0.4, 0.4, n_v) * sub
             a = np.zeros(n_g + n_v, dtype=[("X", "f8"), ("Y", "f8"), ("Z", "f8"),
                                            ("Classification", "u1")])  # fmt: skip
             t = dtm[r0:r1, c0:c1]
             a["X"][:n_g], a["Y"][:n_g], a["Z"][:n_g] = xs[g], ys[g], t[g]
             a["Classification"][:n_g] = 2
-            a["X"][n_g:] = xs[veg] + jx
-            a["Y"][n_g:] = ys[veg] + jy
-            a["Z"][n_g:] = t[veg] + chm[r0:r1, c0:c1][veg]
+            a["X"][n_g:] = np.repeat(xs[veg], k * k) + jx
+            a["Y"][n_g:] = np.repeat(ys[veg], k * k) + jy
+            a["Z"][n_g:] = np.repeat(t[veg] + chm[r0:r1, c0:c1][veg], k * k)
             a["Classification"][n_g:] = 5
             dest = dest_dir / f"modelled_{tx}_{ty}.laz"
             tmp = dest.with_suffix(".part.laz")
