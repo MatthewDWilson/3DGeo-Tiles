@@ -660,8 +660,9 @@ class WaterStage:
                         "rep_y": rp.y,
                     }
                 )
-        if not by_cell:
-            raise StageError("no water surfaces inside the AOI")
+        if not by_cell:  # an inland AOI (Tapajós TAP_A03, ADR 0097): an empty layer
+            log.info("no water surfaces inside the AOI; the water layer is empty")
+            return {"water": 0}
 
         contents: dict[Cell, TileContent] = {}
         sizes: dict[str, int] = {}
