@@ -4,9 +4,13 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
-## [0.37.0] — 2026-12-21
+## [0.40.0] — 2026-12-21
 
 - Porirua as a standard test site (owner, hub #32): aois/porirua.geojson, the source profile nz-porirua and four Porirua source descriptors (Porirua 2023 LiDAR from OpenTopography, the LINZ 2023 1 m DEM and DSM, the 2025 0.075 m urban imagery; CC BY 4.0, anonymous), viewpoints, and a worked example in ADD-A-LOCATION. Default build: QA pass, validator 0 errors, 88 MB; with detailed vegetation, 131 MB. Roadmap: an "Install generalisation" line under the Phase 2 plan's continuing milestones. No change to other products.
+## [0.39.0] — 2026-12-21
+
+- Hedges as foliage (ADR 0102): cut-out fine-leaved cards over an inset box core, so up close a hedge reads as a leafy mass, not a green wall (`barriers.hedge_cards`, on by default; barriers algorithm 5). The measuring harness can aim at hedges (`--hedges`).
+
 ## [0.35.1] — 2026-12-21
 
 - Viewer: a product without seasonal data shows the Season panel disabled, with a one-line hint on how to build with it (the owner on hub #32); docs/seasons.md, how to build a product with the seasons time slider.
