@@ -49,7 +49,7 @@ pixi run 3dgeo-tiles serve build/kaiapoi-poc     # follows latest.json; open htt
 - To repeat a build exactly, pass `--lock <source_lock.json>` to both `acquire` and `build`. `3dgeo-tiles qa <product>` re-creates the QA report.
 
 ## Other sites and options
-- **Sites:** each AOI in `aois/` has a source profile in `config/sources/profiles/` (Christchurch, Auckland, Northland rural, Southland, Zurich, Luxembourg, Tucson, Catalina Foothills). The profile names a region (`config/regions/<id>.yml`: CRS, height system, geoid grid, tile grid), so the same commands work in every region:
+- **Sites:** each AOI in `aois/` has a source profile in `config/sources/profiles/` (Christchurch, Auckland, Northland rural, Southland, Porirua, Zurich, Luxembourg, Tucson, Catalina Foothills, Ottawa, Burlington). The profile names a region (`config/regions/<id>.yml`: CRS, height system, geoid grid, tile grid), so the same commands work in every region:
   ```bash
   pixi run fetch-geoid --region lu
   pixi run 3dgeo-tiles acquire --aoi aois/luxembourg-central.geojson --profile config/sources/profiles/lu-luxembourg.yml
