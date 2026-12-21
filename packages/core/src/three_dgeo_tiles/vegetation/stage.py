@@ -1488,7 +1488,7 @@ class VegetationStage:
         lib_cfg = cfg.get("library") or {}
         version = str(lib_cfg.get("version") or inst.LIBRARY_VERSION)
         if mid_range:  # a different library: the plain one stays as it was
-            version += inst.MID_SUFFIX.replace("_", "-")
+            version += f"-mid{inst.MID_VERSION}"
         shared = lib_cfg.get("mode", "bundle") == "shared"
         if shared:  # one copy per data dir, published beside the products (ADR 0086)
             store = _library_store(ctx) / version

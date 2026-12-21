@@ -75,8 +75,9 @@ switch.
      stumps, dead trees: at most 684). Crowns use an opaque neutral texture
      (`leaf_mid.png`) tinted like the leaves. Each L3 cell gets a
      `.mid.trees.glb` (and `.mid.patches.glb`) node that refines to the detail tiles at
-     `near_distance_m`. The library version gets a `-mid` suffix, so a plain library
-     stays as it was.
+     `near_distance_m`. The library becomes 1.5.0 (it gains `leaf_mid.png`), and with
+     the twins `1.5.0-mid1`; `MID_VERSION` is bumped whenever the twins change, so a stored
+     shared library never mismatches.
    - The colour finding: the dark detailed crowns come from the leaf cards' alpha cutout
      (30–46% opaque), not from the textures or the winding.
 6. **This changes the vegetation layer's geometric errors and adds a tile level in every

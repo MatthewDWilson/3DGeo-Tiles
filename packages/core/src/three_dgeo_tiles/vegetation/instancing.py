@@ -61,8 +61,8 @@ from three_dgeo_tiles.tiles.bounds import Box
 REF_HEIGHT_M = 10.0
 LIBRARY_ID = "trees"
 #: Bump whenever any model, texture or the layout changes (ADR 0086).
-LIBRARY_VERSION = "1.4.0"  # 1.1.0: A2 (ADR 0088); 1.2.0: A3 (0089); 1.3.0: batch (0090);
-#   1.4.0: the first Amazon batch (ADR 0096)
+LIBRARY_VERSION = "1.5.0"  # 1.1.0: A2 (ADR 0088); 1.2.0: A3 (0089); 1.3.0: batch (0090);
+#   1.4.0: the first Amazon batch (ADR 0096); 1.5.0: leaf_mid.png (ADR 0101)
 #: Mean of the opaque texels of each leaf texture (0-1); the tint divides by it.
 LEAF_TEXTURE_MEAN = 0.85
 #: Models whose crown/height ratio is within this (log) distance of the best are drawn.
@@ -447,6 +447,9 @@ def mid_texture(seed: int = 5, size: int = 128) -> bytes:
 
 #: Suffix of a model's mid-range twin (ADR 0101).
 MID_SUFFIX = "_mid"
+#: Bump whenever ``mid_model`` changes: a library with the twins is version
+#: ``<LIBRARY_VERSION>-mid<MID_VERSION>``, so a stored library never mismatches.
+MID_VERSION = "1"
 
 
 def mid_model(m: Model) -> Model:
