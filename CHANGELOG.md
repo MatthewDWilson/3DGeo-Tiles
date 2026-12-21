@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.47.0] — 2026-12-22
+
+- Seasons for the far trees (ADR 0095; owner, hub #24): in a seasonal product every merged vegetation vertex (merged trees and the mid-canopy L1/L2 surfaces) carries a season code, the same code as the tree's instanced model, so the far canopy colours, thins and goes bare with the close-up trees, and colour and phase match across the switch. The per-vertex set points to a small phenology property table (schema 1.3.0, seasonal tiles only), because CesiumJS 1.148 does not load a per-vertex feature-ID set without one once a custom shader is set. Softer autumn colours: the instanced leaves take the style's tree roughness, and tree.season.autumn_value scales the autumn tones in the viewer (URL autumn=); eastern-ontario 0.2.0 sets roughness 1.0 and autumn_value 0.7. Products without seasons are unchanged.
+
 ## [0.46.0] — 2026-12-22
 
 - Vegetation detail distance (ADR 0101): individual trees out to about 1 km. The setting is `vegetation.instancing.detail_distance_m` (default 1000). From 150 m there is a mid-range form: each tree as a low-poly twin of 16–58 triangles in the same place, size and colour. Detailed crowns are brightened to match. Frame rate stays at about 60 fps at 300 m, 700 m and 1.2 km in Ottawa and Tapajós.
