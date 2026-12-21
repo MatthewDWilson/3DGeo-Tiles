@@ -15,6 +15,8 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from three_dgeo_tiles.licences import LicenceTerms
+
 LOCK_VERSION = 1
 #: Query parameters that may carry credentials; always removed from stored URLs.
 CREDENTIAL_PARAMS = frozenset({"key", "api_key", "apikey", "token", "access_token", "sig"})
@@ -67,6 +69,8 @@ class LockEntry(BaseModel):
     crs: str | None = None
     vertical_crs: str | None = None
     licence: str
+    #: Copied from the descriptor when it declares them (ADR 0105); absent otherwise.
+    licence_terms: LicenceTerms | None = None
     attribution: str
     query: dict[str, Any] = Field(default_factory=dict)
     #: Share of the AOI area covered by this source, 0..1 (None if not computed).
@@ -100,6 +104,8 @@ class SourceLock(BaseModel):
         if doc.get("region") is None:
             doc.pop("region", None)
         for e in doc["entries"]:
+            if e.get("licence_terms") is None:  # only where declared (ADR 0105)
+                e.pop("licence_terms", None)
             e["assets"] = sorted(e["assets"], key=lambda a: (a["role"], a["id"]))
         return json.dumps(doc, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
 

@@ -46,13 +46,16 @@
     return { typedArray: data, width: n, height: ROWS };
   }
 
+  // Instanced trees carry the phenology set per instance (ADR 0092), merged vegetation
+  // per vertex as _FEATURE_ID_1 (ADR 0095); every other primitive (buildings, terrain,
+  // and products before 0.33) skips the code, which would not compile there.
   const FRAGMENT = `
     vec4 prof(float i, float row) {
       return texture(u_profiles, vec2((i + 0.5) / u_n, (row + 0.5) / ${ROWS}.0));
     }
     float wrapDay(float x) { return mod(x, ${YEAR}.0); }
     void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
-    #ifdef HAS_INSTANCING
+    #if defined(HAS_INSTANCING) || defined(HAS_FEATURE_ID_1)
       float code = float(fsInput.featureIds.phenology);
       if (u_enabled < 0.5 || code < 0.5 || u_peak < 0.0) return;
       float idx = floor(code / u_base) - 1.0;
@@ -74,10 +77,10 @@
         vec3 c0 = prof(idx, i).rgb;
         vec3 c1 = prof(idx, min(i + 1.0, nc - 1.0)).rgb;
         vec3 c = mix(c0, c1, clamp(x - i, 0.0, 1.0));
-        c = c * u_intensity + u_summer * (1.0 - u_intensity);
+        c = c * u_value * u_intensity + u_summer * (1.0 - u_intensity);  // autumn tones only
         vec3 w = vec3(0.2126, 0.7152, 0.0722);
         float ratio = dot(material.diffuse, w) / max(dot(czm_srgbToLinear(u_summer), w), 1e-3);
-        material.diffuse = czm_srgbToLinear(c) * clamp(ratio, 0.4, 1.6);
+        material.diffuse = czm_srgbToLinear(c) * clamp(ratio, 0.4, 2.5);
         float toPeak = min(wrapDay(pk - start), span);
         cover = t <= toPeak ? 1.0 : max(0.0, 1.0 - (t - toPeak) / max(1.0, span - toPeak));
       } else {
@@ -129,6 +132,9 @@
         u_peak: { type: Cesium.UniformType.FLOAT, value: peak },
         u_spring: { type: Cesium.UniformType.FLOAT, value: spring },
         u_intensity: { type: Cesium.UniformType.FLOAT, value: site.intensity },
+        // the style's dimming of autumn colours; ?autumn=0.8 overrides (ADR 0095)
+        u_value: { type: Cesium.UniformType.FLOAT,
+                   value: num("autumn", table.autumn_value == null ? 1.0 : table.autumn_value) },
         u_spread: { type: Cesium.UniformType.FLOAT, value: site.spread },
         u_mildBare: { type: Cesium.UniformType.FLOAT, value: table.mild_bare_days },
         u_base: { type: Cesium.UniformType.FLOAT, value: table.code.base },
@@ -178,6 +184,22 @@
       test.season = { peak, spring, regime: site.regime, profiles: table.profiles.length };
     }
     return shader;
+  };
+
+  // A product without seasonal data shows the panel disabled, with how to build one, so
+  // the slider can be found (the owner on hub #32).
+  api.unavailable = function (test) {
+    const section = document.getElementById("season");
+    const slider = document.getElementById("seasonDay");
+    section.hidden = false;
+    section.classList.add("disabled");
+    slider.disabled = true;
+    document.getElementById("seasonClock").disabled = true;
+    document.getElementById("seasonDate").textContent = "";
+    document.getElementById("seasonSite").textContent =
+      "No seasonal data in this product. To add the slider, build with " +
+      "--season time-slider (see docs/seasons.md).";
+    if (test) test.season = null;
   };
 
   window.ThreeDGeoSeason = api;

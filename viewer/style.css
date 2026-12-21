@@ -13,7 +13,9 @@ body { font: 13px/1.4 system-ui, sans-serif; background: #000; }
 #pick td { vertical-align: top; padding: 1px 4px 1px 0; word-break: break-all; }
 #pick td:first-child { color: #9ab; white-space: nowrap; word-break: normal; }
 #attribution p { margin: 2px 0 6px; font-size: 12px; }
+#attribution p.output-licence { font-weight: 600; color: #ffd27a; }
 .hint { color: #9ab; font-size: 12px; }
 @media (max-width: 600px) { #panel { width: calc(100% - 16px); max-height: 40%; } }
 #panel input[type=range] { width: 100%; }
 #panel label.inline { display: inline; margin-left: 6px; }
+#season.disabled input[type="range"] { opacity: 0.4; }

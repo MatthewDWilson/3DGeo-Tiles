@@ -161,6 +161,10 @@ barriers:           # ADR 0038 (issue #31); types, rules and colours come from t
     exg_min: 0.04         # excess green (2G - R - B) / (R + G + B)
     share_min: 0.6        # share of samples that must agree
     hedge_height_m: [0.8, 3.0]
+  # ADR 0102: leaf cards over each hedge (cut-out fine-leaved cards from the tree library,
+  # per_m2 per square metre of hedge surface, size_m across, up to push_m out) around an
+  # inset box core, so up close a hedge reads as foliage rather than a green wall.
+  hedge_cards: {enabled: true, per_m2: 8.0, size_m: 0.4, push_m: 0.25}
 
 vegetation:         # plan §6.8; archetypes, colours and seeds come from the style profile
   classes: [3, 4, 5]
@@ -213,10 +217,26 @@ vegetation:         # plan §6.8; archetypes, colours and seeds come from the st
       2: {res_m: 4.0, geometric_error: 40}
   # Instanced detail trees (ADR 0082, 0086; off): below every L3 cell, or the listed ones,
   # models from models_dir (scripts/spike_instancing). Not part of any default product.
+  # ADR 0104: which trees are deciduous, where the style has a season block. In order: a
+  # drawn taxon's leaf habit, a species area's deciduous_share, the Copernicus forest
+  # type (for trees of its leaf type; mixed and unknown say nothing), the style's share.
+  leaf_habit: {land_cover: true}
+  # A user GeoJSON (CRS84) of polygons, each with species_weights (as in a style),
+  # deciduous_share (0-1) or both, for example native forest that land cover misses:
+  #   species_areas: {path: ~/areas.geojson, licence: CC-BY-4.0, attribution: "..."}
+  # (also id and title). It is a source of the product: fingerprinted and credited.
+  species_areas: null
   instancing:
     enabled: false
     cells: []             # L3 tile IDs, e.g. nztm-q/3/6130/20234; empty: every cell
     l3_error: 2.0         # L3 tiles refine to the detail tiles near the camera
+    # ADR 0101: the distance (m) at which the detailed trees replace the far form, in the
+    # default viewer (1080 px high, 60 degree field of view, maximum screen-space error
+    # 16); it sets the L3 error (distance / 58.5) and overrides l3_error. null: l3_error.
+    detail_distance_m: 1000
+    # ADR 0101: a mid-range level of low-poly twins (16-58 triangles each) between the far
+    # form and the detailed trees, which then take over at near_distance_m.
+    mid_range: {enabled: true, near_distance_m: 150}
     max_triangles: 2000000  # per detail tile; a fuller quarter is split again
     max_depth: 2          # splits below the L3 quarters
     library:

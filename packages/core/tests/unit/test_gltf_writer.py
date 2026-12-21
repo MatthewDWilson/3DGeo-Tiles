@@ -378,3 +378,33 @@ def test_metadata_schema_lists_every_height_source() -> None:
     desc = schema["classes"]["feature"]["properties"]["height_source"]["description"]
     assert set(desc.split("|")) == set(HEIGHT_SOURCES)
     assert {"not_observed", "official", "procedural"} <= set(HEIGHT_SOURCES)
+
+
+def test_extra_feature_id_set(tmp_path: Path) -> None:
+    """A second per-vertex set (ADR 0095): `_FEATURE_ID_1` with its label and no property
+    table; the values read back; without it the GLB is byte-identical to before."""
+    import dataclasses
+
+    spec, rows = boxes()
+    table = build_property_table(rows)
+    plain = build_glb([spec], table)
+    codes = (np.arange(len(spec.positions)) % 3 * 64 + 96).astype(np.uint16)
+    seasonal = dataclasses.replace(spec, extra_feature_ids=("phenology", codes))
+    data = build_glb([seasonal], table)
+    assert build_glb([dataclasses.replace(spec, extra_feature_ids=None)], table) == plain
+    doc, binary = parse_glb(data)
+    prim = doc["meshes"][0]["primitives"][0]
+    sets = prim["extensions"]["EXT_mesh_features"]["featureIds"]
+    assert sets[1] == {"featureCount": 3, "attribute": 1, "label": "phenology"}
+    acc = doc["accessors"][prim["attributes"]["_FEATURE_ID_1"]]
+    view = doc["bufferViews"][acc["bufferView"]]
+    assert acc["componentType"] == 5123 and view["byteStride"] == 4
+    raw = np.frombuffer(binary, dtype="<u2", count=acc["count"] * 2,
+                        offset=view.get("byteOffset", 0) + acc.get("byteOffset", 0))  # fmt: skip
+    assert np.array_equal(raw[::2], codes)
+    if validator_main() is not None:
+        p = tmp_path / "seasonal.glb"
+        p.write_bytes(data)
+        assert run_validator(p, content=True)["numErrors"] == 0
+    with pytest.raises(ValueError, match="extra feature IDs"):
+        build_glb([dataclasses.replace(spec, extra_feature_ids=("phenology", codes[:5]))], table)

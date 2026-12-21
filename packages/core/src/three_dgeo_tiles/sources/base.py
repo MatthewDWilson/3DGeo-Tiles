@@ -74,6 +74,7 @@ def base_entry(
         "crs": desc.crs,
         "vertical_crs": desc.vertical_crs,
         "licence": desc.licence,
+        **({"licence_terms": desc.licence_terms} if desc.licence_terms is not None else {}),
         "attribution": " ".join(desc.attribution.split()),
         "retrieved_at": ctx.now(),
     }

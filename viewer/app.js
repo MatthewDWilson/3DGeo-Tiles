@@ -112,6 +112,13 @@
     try {
       const res = await fetch(new URL("attribution.json", baseUrl));
       const doc = await res.json();
+      if (doc.output_licence) {
+        // ADR 0105: a restricted licence the builder accepted binds this product
+        const w = document.createElement("p");
+        w.className = "output-licence";
+        w.textContent = `Output licence: ${doc.output_licence.notice}`;
+        el.append(w);
+      }
       for (const s of doc.sources || []) {
         const p = document.createElement("p");
         p.textContent = `${s.title || s.source_id}: ${s.attribution} (${s.licence})`;
@@ -302,14 +309,19 @@
   async function attachSeason(rootJson) {
     const veg = (rootJson.root.children || []).find(
       (c) => c.extras && c.extras.layer === "vegetation" && c.content);
-    if (!veg || !window.ThreeDGeoSeason) return;
-    try {
-      const doc = await (await fetch(new URL(veg.content.uri, baseUrl))).json();
-      const table = doc.extras && doc.extras.phenology;
-      if (table) window.ThreeDGeoSeason.attach(viewer, tileset, table, params, test);
-    } catch (e) {
-      test.errors.push(`season: ${e}`);
+    if (!window.ThreeDGeoSeason) return;
+    let table = null;
+    if (veg) {
+      try {
+        const doc = await (await fetch(new URL(veg.content.uri, baseUrl))).json();
+        table = doc.extras && doc.extras.phenology;
+      } catch (e) {
+        test.errors.push(`season: ${e}`);
+        return;
+      }
     }
+    if (table) window.ThreeDGeoSeason.attach(viewer, tileset, table, params, test);
+    else window.ThreeDGeoSeason.unavailable(test);
   }
   main();
 })();

@@ -1,0 +1,26 @@
+# Porirua city centre (hub #32): a standard test site, 2 km x 2 km centred on NZTM
+# E 1754470, N 5444760. Porirua 2023 LiDAR for the point cloud, DEM and DSM; the 2025
+# urban imagery at 0.075 m. Anonymous sources, plus LINZ parcels when a LINZ key is set
+# (optional: skipped without one).
+id: nz-porirua
+description: Porirua city centre 4 km² test site (Porirua LiDAR 2023, urban imagery 2025 0.075 m); anonymous sources, optional LINZ parcels
+aoi_id: porirua
+region: nz
+halo_m: 50
+sources:
+  - opentopography.nz23_porirua
+  - linz.elevation.porirua_2023_dem_1m
+  - linz.elevation.porirua_2023_dsm_1m
+  - linz.imagery.porirua_2025_0.075m
+  - overture.buildings
+  - overture.transportation
+  - overture.water
+  - overture.land_use
+  - overture.land_cover
+  - overture.infrastructure
+  - proj.nzgeoid2016
+  - linz.parcels   # optional (#46): needs LINZ_DATA_SERVICE_API_KEY
+  - esa.worldcover_2021   # optional: the context layer's land cover (ADR 0057)
+  - demuzere.lcz_v3   # optional: LCZ check on the context labels (ADR 0058)
+  - copernicus.cgls_lc100_forest_type_2019   # optional: forest type (ADR 0058)
+overrides: {}

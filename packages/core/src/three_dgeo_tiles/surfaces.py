@@ -13,7 +13,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -27,7 +27,7 @@ from scipy import ndimage
 from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles.crs import Anchor, enu_to_gltf, nztm_to_enu
-from three_dgeo_tiles.gltf.metadata import build_property_table
+from three_dgeo_tiles.gltf.metadata import PropertyTable, build_property_table
 from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec, PrimitiveSpec, write_glb
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.terrain.mesh import MeshSampler, fill_nodata
@@ -370,6 +370,9 @@ class FeatureMesh:
     uv: FloatArray | None = None  # TEXCOORD_0, for a textured material
     #: This piece's material; None means the ``material`` given to :func:`surface_glb`.
     material: MaterialSpec | None = None
+    #: Per-vertex season codes (ADR 0092, 0095), written when :func:`surface_glb` gets
+    #: ``extra_label``; None writes zeros (never changes).
+    season_codes: npt.NDArray[np.integer[Any]] | None = None
 
 
 def _vertex_normals(p: FloatArray, tris: IndexArray) -> FloatArray:
@@ -392,8 +395,16 @@ def surface_glb(
     *,
     level_normals: bool = False,
     encoding: GltfEncoding | None = None,
+    extra_label: str | None = None,
+    extra_table: Callable[[int], PropertyTable] | None = None,
+    schema: dict[str, Any] | None = None,
 ) -> tuple[Box, int]:
     """Smooth-shaded GLB of ``items``, one property-table row per ``feature_id``.
+
+    ``extra_label`` gives every primitive a second feature-ID set with that label: the
+    pieces' ``season_codes``, or zeros (ADR 0095). ``None`` writes no second set.
+    ``extra_table(max value)`` builds the property table that set points to, declared
+    in ``schema``.
 
     ``level_normals`` points every normal straight up (the local ENU +Z), so a surface
     that is level in reality (water) shades as level even where its mesh follows the
@@ -415,7 +426,7 @@ def surface_glb(
             g = groups.setdefault(
                 mat.name,
                 {"material": mat, "pos": [], "nrm": [], "col": [], "ids": [], "idx": [],
-                 "uvs": [], "offset": 0},
+                 "uvs": [], "codes": [], "offset": 0},
             )  # fmt: skip
             if g["material"] != mat:
                 raise ValueError(f"{label}: two materials named {mat.name!r}")
@@ -432,6 +443,11 @@ def surface_glb(
                 else np.tile(np.asarray(it.rgba, dtype=np.uint8), (len(enu), 1))
             )
             g["ids"].append(np.full(len(enu), i, dtype=np.int64))
+            g["codes"].append(
+                np.zeros(len(enu), dtype=np.int64)
+                if it.season_codes is None
+                else np.asarray(it.season_codes, dtype=np.int64)
+            )
             if it.uv is not None:
                 g["uvs"].append(np.asarray(it.uv, dtype=np.float64))
             g["idx"].append(it.tris + g["offset"])
@@ -453,6 +469,9 @@ def surface_glb(
                 texcoords=np.concatenate(g["uvs"]) if g["uvs"] else None,
                 material=g["material"],
                 label=label,  # the layer's feature-ID label, as in buildings
+                extra_feature_ids=(
+                    (extra_label, np.concatenate(g["codes"])) if extra_label else None
+                ),
             )
         )
     enu_all = np.concatenate([p for n in order for p in groups[n]["pos"]])
@@ -460,7 +479,13 @@ def surface_glb(
         {k: by_fid[f][0].row[k] for k in property_keys if by_fid[f][0].row.get(k) is not None}
         for f in fids
     ]
-    size = write_glb(path, specs, build_property_table(rows), encoding=encoding)
+    xtable = None
+    if extra_label and extra_table is not None:
+        xmax = max(int(c.max()) for n in order for c in groups[n]["codes"] if c.size)
+        xtable = extra_table(xmax)
+    size = write_glb(
+        path, specs, build_property_table(rows), schema, encoding=encoding, extra_table=xtable
+    )
     return Box.from_points(enu_all), size
 
 

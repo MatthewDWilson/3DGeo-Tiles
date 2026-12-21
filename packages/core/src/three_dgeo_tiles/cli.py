@@ -231,6 +231,34 @@ def acquire(
     _echo(f"{lock_path}\n{cov}\n{len(ctx.downloads)} downloads")
 
 
+def _licence_gate(ctx: Any, accepted: list[str]) -> Any:
+    """ADR 0105: refuse a restricted licence the user hasn't accepted. On a terminal the
+    user may accept it by typing its id; otherwise ``--accept-licence`` is needed."""
+    import sys
+
+    from three_dgeo_tiles import licences
+
+    found = licences.restrictions(licences.build_sources(ctx.lock.entries, ctx.config))
+    missing = licences.unaccepted(found, accepted)
+    if missing and sys.stdin.isatty():
+        _echo(licences.notice(missing), err=True)
+        for lic in sorted({r.licence for r in missing}):
+            typed = typer.prompt(
+                f"Type {lic} to accept it for this product (Enter refuses)",
+                default="",
+                show_default=False,
+            )
+            if typed.strip().casefold() != lic.casefold():
+                _echo("not accepted; nothing was built", err=True)
+                raise typer.Exit(2)
+            accepted = [*accepted, lic]
+    try:
+        return licences.gate(ctx, accepted)
+    except licences.LicenceGateError as exc:
+        _echo(f"licence not accepted: {exc}", err=True)
+        raise typer.Exit(2) from exc
+
+
 @app.command()
 def build(
     aoi: Annotated[
@@ -282,6 +310,28 @@ def build(
         bool,
         typer.Option("--citymodel-xml", help="With --citymodel, also CityGML 3.0 XML."),
     ] = False,
+    season: Annotated[
+        str | None,
+        typer.Option(
+            "--season",
+            help=(
+                "time-slider: the viewer's Season slider. Turns on the detailed trees, sets "
+                "the style's season mode and finds the site's monthly temperatures "
+                "(ADR 0103; docs/seasons.md)."
+            ),
+        ),
+    ] = None,
+    accept_licence: Annotated[
+        list[str] | None,
+        typer.Option(
+            "--accept-licence",
+            help=(
+                "Accept a restricted licence (non-commercial, share-alike or no "
+                "derivatives) that a source or user file has, e.g. CC-BY-NC-4.0; the "
+                "product is then bound by it (ADR 0105). Repeat for each licence."
+            ),
+        ),
+    ] = None,
     validate: Annotated[
         bool, typer.Option(help="Run the 3D Tiles validator before publishing.")
     ] = True,
@@ -352,6 +402,9 @@ def build(
         if citymodel_xml:
             cm["xml"] = True
         ctx = dataclasses.replace(ctx, config={**ctx.config, "citymodel": cm})
+    if season is not None:
+        ctx = _season_context(ctx, season)
+    ctx = _licence_gate(ctx, accept_licence or [])
     results = default_pipeline().run(ctx, until=until)
     for name, r in results.items():
         state = "up to date" if r.skipped else "built"
@@ -411,6 +464,25 @@ def analyze_context(
             shutil.copyfile(p, dest / p.name)
     _echo(f"context {res.fp16}: {res.outputs['cells']} cells, {res.outputs['blocks']} blocks")
     _echo(f"written {_home(dest)}")
+
+
+def _season_context(ctx: Any, mode: str) -> Any:
+    """The build context for ``--season`` (ADR 0103)."""
+    import dataclasses
+
+    from three_dgeo_tiles.pipeline.runner import style_of
+    from three_dgeo_tiles.vegetation import slider
+
+    if mode not in slider.MODES:
+        raise typer.BadParameter(f"one of {', '.join(slider.MODES)}", param_hint="--season")
+    centre = ctx.aoi.crs84.centroid
+    try:
+        config, how = slider.slider_config(ctx.config, float(centre.y), float(centre.x))
+    except slider.SeasonSetupError as exc:
+        raise typer.BadParameter(str(exc), param_hint="--season") from exc
+    source = (config["vegetation"].get("phenology") or {}).get("source", "latitude only")
+    _echo(f"season    time slider; site temperatures: {how} ({source})")
+    return dataclasses.replace(ctx, config=config, style=slider.slider_style(style_of(ctx)))
 
 
 def _build_request(request: Path, job_dir: Path | None, workers: int | None) -> None:

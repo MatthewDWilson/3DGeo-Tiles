@@ -9,6 +9,7 @@ additions from people who know the data are very welcome.
 |---|---|
 | [Country data availability](countries.md) | 87 countries and territories: route (A: open LiDAR, B: open imagery and DEM, C: global data only), LiDAR, aerial imagery, 3D buildings and licences, with [one page per country](countries.md#all-countries) and the [global fallback datasets](countries/global.md). |
 | [3D building reference](3d-buildings.md) | 88 existing 3D building datasets and 396 [landmark building models](3d-buildings-landmarks.md), with licences and whether derived 3D Tiles may be published. |
+| [Open urban-tree species priors](species-priors/README.md) | Genus and species shares per city from 82 open city tree inventories (8.8 M trees), with the licence and attribution of every source, plus GBIF (DOI [10.15468/dd.m3dvkv](https://doi.org/10.15468/dd.m3dvkv)), OpenStreetMap and TreeGOER layers. |
 
 ## In short
 
@@ -35,5 +36,6 @@ Each page has a **How to help** section. In short: open a
 or `3D building reference: <name>`, say what should change, and link the publisher's own page
 that shows it, with the date you checked it.
 
-All files in this section hold metadata only: names, links, licences and notes. No third-party data
-is copied into the repository. The CSV files are in [`data/`](data/).
+The country and 3D building pages hold metadata only: names, links, licences and notes; their CSV
+files are in [`data/`](data/). The species priors hold derived counts and shares from open datasets,
+each used under its licence and credited in [`species-priors/ATTRIBUTION.md`](species-priors/ATTRIBUTION.md).

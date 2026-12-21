@@ -357,9 +357,12 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
             (mdir / f).write_bytes(name.encode())
     stage = VegetationStage()
 
-    def extra(**inst_cfg: Any) -> dict[str, Any]:
+    def extra(season: str | None = None, **inst_cfg: Any) -> dict[str, Any]:
         cfg = {"enabled": True, "models_dir": str(mdir), **inst_cfg}
-        return stage.extra_fingerprint(SimpleNamespace(config={"vegetation": {"instancing": cfg}}))
+        tree = {"season": {"mode": season}} if season else {}
+        style = SimpleNamespace(section=lambda name: tree if name == "tree" else {})
+        ctx = SimpleNamespace(config={"vegetation": {"instancing": cfg}}, style=style)
+        return stage.extra_fingerprint(ctx)
 
     base = extra()
     assert base["tree_library"]["version"] == inst.LIBRARY_VERSION
@@ -375,8 +378,16 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
         "rosette_models.py",
         "amazon_models.py",
     }
-    off = SimpleNamespace(config={"vegetation": {"instancing": {"enabled": False}}})
+    # ADR 0095: the far season codes re-run seasonal products only
+    assert "far_seasons" not in base and "far_seasons" not in extra("leaf_on")
+    assert extra("time_slider")["far_seasons"] == "1"
+    no_season = SimpleNamespace(section=lambda name: {})
+    off = SimpleNamespace(
+        config={"vegetation": {"instancing": {"enabled": False}}}, style=no_season
+    )
     assert stage.extra_fingerprint(off) == {}
+    # ADR 0104: leaf habit re-runs products with a season block only
+    assert "leaf_habit" not in base and extra("leaf_on")["leaf_habit"] == "1"
 
 
 def test_photo_textures_are_credited_in_the_product_attribution(tmp_path: Path) -> None:
@@ -474,7 +485,7 @@ def test_desert_plants_are_in_the_library() -> None:
 def test_every_material_has_a_generated_texture() -> None:
     """ADR 0089: each material's texture has a generated default, so a library builds with
     no photo textures, and a photo set may replace any subset."""
-    files = inst.texture_files().files
+    files = inst.with_mid_texture(inst.texture_files()).files  # the twins' too (ADR 0101)
     for name, mat in inst.MATERIALS.items():
         assert mat["texture"] in files, name
     for kind in ("oak", "aspen", "pinnate"):
@@ -587,4 +598,32 @@ def test_seasonal_glb_splits_leaves_and_carries_phenology(tmp_path: Path) -> Non
     assert (
         "_FEATURE_ID_1"
         not in plain["nodes"][0]["extensions"]["EXT_mesh_gpu_instancing"]["attributes"]
+    )
+
+
+def test_instanced_materials_take_the_style_roughness(tmp_path: Path) -> None:
+    """ADR 0095 (owner, hub #24): the instanced leaves and bark use the style's tree
+    roughness, as the merged crowns do, so the switch from far to near stays seamless;
+    the default (0.9, every style's value before) keeps the output byte-identical."""
+    write_model(tmp_path, "m")
+    lib = inst.write_library([inst.load_exported(tmp_path, "m", "broadleaf")], tmp_path / "a")
+    pl = [inst.Placement("m", (0.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 0)]
+    rows = [{"feature_id": "tree:t:0", "feature_type": "tree"}]
+    base, same, rough = (tmp_path / "t" / f"{n}.glb" for n in ("base", "same", "rough"))
+    inst.instanced_glb(base, pl, rows, lib, library_uri="../a/")
+    inst.instanced_glb(same, pl, rows, lib, library_uri="../a/", roughness=0.9)
+    inst.instanced_glb(rough, pl, rows, lib, library_uri="../a/", roughness=1.0)
+    assert base.read_bytes() == same.read_bytes()
+    mats = _glb_json(rough)["materials"]
+    assert mats and all(m["pbrMetallicRoughness"]["roughnessFactor"] == 1.0 for m in mats)
+
+
+def test_leaf_gain_keeps_the_hue_when_it_clips() -> None:
+    """ADR 0101: the leaf cards' gain scales every channel down together past 1."""
+    f = inst.tint_factor("#c8a030", inst.LEAF_GAIN)
+    assert max(f[:3]) == 1.0
+    plain = inst.tint_factor("#c8a030")
+    assert f[1] / f[0] == pytest.approx(plain[1] / plain[0], rel=1e-3)
+    assert inst.tint_factor("#203018", inst.LEAF_GAIN)[1] == pytest.approx(
+        inst.LEAF_GAIN * inst.tint_factor("#203018")[1], rel=1e-3
     )

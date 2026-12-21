@@ -2,7 +2,53 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [Unreleased]
+## [0.52.0] — 2026-12-22
+
+- Licence gate (ADR 0105, P2-27): a source or user file with a non-commercial, share-alike (other than ODbL) or no-derivatives licence stops the build until the user accepts it (typed on a terminal, `--accept-licence <id>`, or `accept_licences` in a service request). An accepted product carries `output_licence` in attribution.json, manifest.json, QA, the build result and the viewer's attribution panel, and an Output licence section in ATTRIBUTION.md; QA blocks an unmarked restricted source. Descriptors may declare `licence_terms` for free-text licences. GUTI add-in (`scripts/guti_species_areas.py`, CC BY-NC 4.0, off by default): a species-area file for an AOI from its GUTI city. Existing products are unchanged.
+
+## [0.51.0] — 2026-12-22
+
+- Roof tone no longer turns white roofs yellow (owner, hub #32). The roof tone (HLS lightness × 0.6, saturation × 1.2) kept the high HLS saturation of near-white roofs while darkening them, so white roofs rendered khaki, yellow or lime (North City, Porirua: ortho (245, 242, 234) → #bfa560). The toned chroma is now capped at the measured chroma × saturation; it binds only above HLS lightness 0.625, so darker roofs are unchanged. Roofs whose colour changes (observed in the ortho; textured official roofs are not toned): Auckland 18,732, Christchurch 6,915, Kaiapoi 2,641, Tucson 2,244, Luxembourg 60 (of its non-official roofs), Catalina Foothills 1,019, Porirua 877, Franz Josef 315, Ottawa 210, Burlington 184, Northland rural 129, Zurich 112. Products change at every site.
+
+## [0.50.0] — 2026-12-22
+
+- Species priors: a stable city key. `shares_by_city.csv` is keyed by `city_slug`; `city_sources.csv` is the city table (`city_slug, city, country, lat, lon`, sources and licences, `centre_source`), so a reader can pick the nearest city to an AOI without matching names. Centres from the GBIF city list or GeoNames cities500 (CC BY 4.0); council areas use a named representative town. Docs and data only.
+
+## [0.49.0] — 2026-12-22
+
+- Open urban-tree species priors (owner, hub #22; docs and data only): `docs/reference/species-priors/`, genus and species shares per city from 82 open city tree inventories (8.80 M trees, 17 countries; CC0, CC BY, public domain and attribution-only government licences, each checked on the publisher's page and credited in ATTRIBUTION.md), a registry of all 244 datasets checked with the reason for each decision, and separate GBIF (derived dataset DOI 10.15468/dd.m3dvkv), OpenStreetMap (ODbL) and TreeGOER/CHELSA layers. GUTI was used only to find sources; no GUTI data is included. No code or product change.
+
+## [0.48.0] — 2026-12-22
+
+- Deciduous or evergreen from Copernicus land cover and user species areas (ADR 0104, P2-25). Each tree's leaf habit comes from its species, else a user species area (a GeoJSON of polygons with species weights or a deciduous share, `vegetation.species_areas`, credited as a source), else the CGLS forest type for trees of its leaf type, else the style. QA counts each source. Tree fuchsia (*Fuchsia excorticata*) is now deciduous (`tree_taxa.json` 1.1.0).
+
+## [0.47.0] — 2026-12-22
+
+- Seasons for the far trees (ADR 0095; owner, hub #24): in a seasonal product every merged vegetation vertex (merged trees and the mid-canopy L1/L2 surfaces) carries a season code, the same code as the tree's instanced model, so the far canopy colours, thins and goes bare with the close-up trees, and colour and phase match across the switch. The per-vertex set points to a small phenology property table (schema 1.3.0, seasonal tiles only), because CesiumJS 1.148 does not load a per-vertex feature-ID set without one once a custom shader is set. Softer autumn colours: the instanced leaves take the style's tree roughness, and tree.season.autumn_value scales the autumn tones in the viewer (URL autumn=); eastern-ontario 0.2.0 sets roughness 1.0 and autumn_value 0.7. Products without seasons are unchanged.
+
+## [0.46.0] — 2026-12-22
+
+- Vegetation detail distance (ADR 0101): individual trees out to about 1 km. The setting is `vegetation.instancing.detail_distance_m` (default 1000). From 150 m there is a mid-range form: each tree as a low-poly twin of 16–58 triangles in the same place, size and colour. Detailed crowns are brightened to match. Frame rate stays at about 60 fps at 300 m, 700 m and 1.2 km in Ottawa and Tapajós.
+
+## [0.45.0] — 2026-12-21
+
+- Car-park bays on curves never overlap (owner, hub #32). A mapped one-bay `parking_space` whose drawn rectangle overlaps a neighbour's by more than 2 cm is drawn as a rectangle of its narrowest mapped width, anchored on the inner curve and clipped to the mapped polygon: neighbours meet on the inner curve and leave triangular gaps on the outer side. Straight rows and angled (parallelogram) bays are unchanged. Products change only where mapped bays overlapped: Auckland 1,197 of 5,658 mapped bays, Porirua 440 of 5,257, Tucson 49 of 596, Christchurch 38 of 493, Zurich 5 of 57; no other site.
+
+## [0.44.0] — 2026-12-21
+
+- Porirua as a standard test site (owner, hub #32): aois/porirua.geojson, the source profile nz-porirua and four Porirua source descriptors (Porirua 2023 LiDAR from OpenTopography, the LINZ 2023 1 m DEM and DSM, the 2025 0.075 m urban imagery; CC BY 4.0, anonymous), viewpoints, and a worked example in ADD-A-LOCATION. Default build: QA pass, validator 0 errors, 88 MB; with detailed vegetation, 131 MB. Roadmap: an "Install generalisation" line under the Phase 2 plan's continuing milestones. No change to other products.
+
+## [0.43.0] — 2026-12-21
+
+- `build --season time-slider` (ADR 0103): the season slider from one switch. It turns on the detailed trees, sets the style's season mode, and finds the site's monthly temperatures, using the first that exists: the profile, a cache, a bundled ERA5 table of the test sites, one Open-Meteo fetch (cached), or latitude. The viewer's hint and `docs/seasons.md` name the switch.
+
+## [0.39.0] — 2026-12-21
+
+- Hedges as foliage (ADR 0102): cut-out fine-leaved cards over an inset box core, so up close a hedge reads as a leafy mass, not a green wall (`barriers.hedge_cards`, on by default; barriers algorithm 5). The measuring harness can aim at hedges (`--hedges`).
+
+## [0.35.1] — 2026-12-21
+
+- Viewer: a product without seasonal data shows the Season panel disabled, with a one-line hint on how to build with it (the owner on hub #32); docs/seasons.md, how to build a product with the seasons time slider.
 
 ## [0.35.0] — 2026-12-21
 

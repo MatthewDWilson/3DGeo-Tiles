@@ -26,6 +26,7 @@ import shapely
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from pyproj import Geod
 
+from three_dgeo_tiles import licences
 from three_dgeo_tiles.config import data_dir, repo_root
 from three_dgeo_tiles.logging import get_logger
 
@@ -83,6 +84,15 @@ class BuildRequest(BaseModel):
     profile: str = Field(description="Registered source profile ID")
     style: str = Field("default", description="Registered style profile ID")
     options: BuildOptions = Field(default_factory=lambda: BuildOptions())
+    accept_licences: list[str] = Field(
+        default_factory=list,
+        max_length=16,
+        description=(
+            "Restricted licences (non-commercial, share-alike, no derivatives) the "
+            "requester accepts for this product, e.g. CC-BY-NC-4.0 (ADR 0105). A build "
+            "that would use one not listed fails."
+        ),
+    )
 
     @field_validator("aoi_id", "profile", "style")
     @classmethod
@@ -104,6 +114,8 @@ class BuildResult(BaseModel):
     validator: dict[str, Any]
     feature_counts: dict[str, int]
     attribution: list[dict[str, Any]]
+    #: The product's restricted output licence (ADR 0105), absent when there is none.
+    output_licence: dict[str, Any] | None = None
     warnings: list[str] = Field(default_factory=list)
 
 
@@ -249,6 +261,10 @@ def run_build(
         aoi_id=req.aoi_id,
         overrides=overrides,
     )
+    try:
+        bctx = licences.gate(bctx, req.accept_licences)
+    except licences.LicenceGateError as exc:
+        raise RequestError(f"licence not accepted: {exc}") from exc
     results = default_pipeline().run(bctx, before_stage=step)
     step("publish")
     product, report = publish(
@@ -273,6 +289,7 @@ def result_of(product: Path, report: dict[str, Any]) -> BuildResult:
         validator={k: val[k] for k in ("errors", "warnings", "infos") if k in val},
         feature_counts={str(k): int(v) for k, v in (features.get("by_type") or {}).items()},
         attribution=list(attribution.get("sources", [])),
+        output_licence=attribution.get("output_licence"),
         warnings=[
             f"{t['id']}: {t['value']} vs {t['limit']}"
             for t in report.get("thresholds", [])

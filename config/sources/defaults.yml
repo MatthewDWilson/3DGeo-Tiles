@@ -421,6 +421,71 @@ sources:
       download: false
       min_coverage: 0.99
 
+  # ---- Porirua (hub #32): standard test site, 2 x 2 km Porirua city centre. Porirua 2023
+  # LiDAR for the point cloud, DEM and DSM; the 2025 urban imagery (0.075 m). Anonymous
+  # sources, all CC BY 4.0 with Porirua City Council as licensor.
+  - id: opentopography.nz23_porirua
+    adapter: http_bulk_tiles
+    role: lidar
+    title: "Porirua, Wellington, New Zealand 2023 LiDAR (NZ23_Porirua)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: >-
+      Porirua City Council, Toitū Te Whenua Land Information New Zealand (LINZ) (2023).
+      Porirua, Wellington, New Zealand 2023. Collected by Landpro, distributed by
+      OpenTopography and LINZ. https://doi.org/10.5069/G94Q7S68
+    params:
+      collection: NZ23_Porirua
+      index_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ23_Porirua/NZ23_Porirua_TileIndex.zip
+      base_url: https://opentopography.s3.sdsc.edu/pc-bulk/NZ23_Porirua/
+      name_field: file_name
+
+  - id: linz.elevation.porirua_2023_dem_1m
+    adapter: stac_static
+    role: dem
+    title: "Wellington - Porirua LiDAR 1m DEM (2023)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Wellington - Porirua LiDAR 1m DEM (2023), Porirua City Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/wellington/porirua_2023/dem_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.elevation.porirua_2023_dsm_1m
+    adapter: stac_static
+    role: dsm
+    title: "Wellington - Porirua LiDAR 1m DSM (2023)"
+    crs: EPSG:2193
+    vertical_crs: EPSG:7839
+    licence: CC-BY-4.0
+    attribution: "Wellington - Porirua LiDAR 1m DSM (2023), Porirua City Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    required: false   # QA only
+    params:
+      collection_url: https://nz-elevation.s3.ap-southeast-2.amazonaws.com/wellington/porirua_2023/dsm_1m/2193/collection.json
+      sheet_scale: 10000
+      asset_key: visual
+      download: true
+      min_coverage: 0.99
+
+  - id: linz.imagery.porirua_2025_0.075m
+    adapter: stac_static
+    role: imagery
+    title: "Porirua 0.075m Urban Aerial Photos (2025)"
+    crs: EPSG:2193
+    licence: CC-BY-4.0
+    attribution: "Porirua 0.075m Urban Aerial Photos (2025), Porirua City Council (licensor), via Toitū Te Whenua LINZ, CC BY 4.0"
+    params:
+      collection_url: https://nz-imagery.s3.ap-southeast-2.amazonaws.com/wellington/porirua_2025_0.075m/rgb/2193/collection.json
+      sheet_scale: 1000
+      asset_key: visual
+      download: false
+      min_coverage: 0.99
+
   # swisstopo (Europe plan E2, ADR 0040). Keyless STAC API; free use, redistribution and
   # derivatives under the OGD terms (https://www.swisstopo.admin.ch/ogd-conditions,
   # read 2026-12-12), source credit mandatory. Bulk data come from the download
@@ -989,7 +1054,8 @@ sources:
       file: PROBAV_LC100_global_v3.0.1_2019-nrt_Forest-Type-layer_EPSG-4326.tif
 
   # Tapajós TAP_A03, the first site without LiDAR (plan M14, ADR 0097): global open
-  # rasters read as AOI windows (url_cog), no keys. GLO-30 redistribution: [verify].
+  # rasters read as AOI windows (url_cog), no keys. GLO-30 licence checked 2026-12-22:
+  # Art. 4 allows distribution and modification; Art. 6(b) and 6(c) notices below.
   - id: meta.canopy_height_210110201
     adapter: url_cog
     role: canopy_height_grid
@@ -1010,12 +1076,14 @@ sources:
     title: "Modelled terrain (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, TAP_A03"
     crs: EPSG:31981
     vertical_crs: EPSG:3855
-    licence: "Derived from the Copernicus DEM licence (redistribution [verify]) and CC BY 4.0"
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
     attribution: >-
-      Modelled from: Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
       and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
-      all rights reserved. Meta and World Resources Institute global canopy height,
-      1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
     params:
       output: dtm
       dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W055_00_DEM/Copernicus_DSM_COG_10_S04_00_W055_00_DEM.tif
@@ -1027,12 +1095,14 @@ sources:
     title: "Modelled surface (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, TAP_A03"
     crs: EPSG:31981
     vertical_crs: EPSG:3855
-    licence: "Derived from the Copernicus DEM licence (redistribution [verify]) and CC BY 4.0"
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
     attribution: >-
-      Modelled from: Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
       and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
-      all rights reserved. Meta and World Resources Institute global canopy height,
-      1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
     params:
       output: dsm
       dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W055_00_DEM/Copernicus_DSM_COG_10_S04_00_W055_00_DEM.tif
@@ -1044,12 +1114,14 @@ sources:
     title: "Modelled classified point cloud (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, TAP_A03"
     crs: EPSG:31981
     vertical_crs: EPSG:3855
-    licence: "Derived from the Copernicus DEM licence (redistribution [verify]) and CC BY 4.0"
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
     attribution: >-
-      Modelled from: Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
       and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
-      all rights reserved. Meta and World Resources Institute global canopy height,
-      1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
     params:
       output: points
       dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W055_00_DEM/Copernicus_DSM_COG_10_S04_00_W055_00_DEM.tif

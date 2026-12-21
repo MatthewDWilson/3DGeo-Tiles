@@ -28,7 +28,7 @@ from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles import crs, provenance
 from three_dgeo_tiles.barriers import rules
-from three_dgeo_tiles.barriers.mesh import WallMesh, wall_mesh
+from three_dgeo_tiles.barriers.mesh import WallMesh, hedge_cards, wall_mesh
 from three_dgeo_tiles.crs import Anchor, enu_to_gltf, nztm_to_enu, vertical_transformer
 from three_dgeo_tiles.features import overture as ov
 from three_dgeo_tiles.features.stage import geo_metadata
@@ -77,6 +77,11 @@ PROPERTY_KEYS = (
 )
 #: Material groups, in primitive order.
 KINDS = ("fence", "wall", "hedge", "rail")
+#: Primitives per tile: the kinds, and the hedges' leaf cards (ADR 0102).
+PRIMITIVES = (*KINDS, "hedge_leaves")
+#: A hedge with leaf cards has its box core inset by these factors (width, height), so
+#: the cards break its outline (ADR 0102).
+HEDGE_CORE = (0.6, 0.85)
 #: Transport classes whose surfaces a boundary must not cross (driveways, yards).
 SERVICE_CLASSES = frozenset({"service", "driveway", "unknown"})
 
@@ -181,7 +186,9 @@ class BarriersStage:
     name = "barriers"
     writes_glb = True
     # 2: straight side lines (#46); 3: parcel boundaries, when a parcels source is set
-    algorithm_version = "4"  # 4: licence_refs as source IDs (#62); ground_elev_m is the ground
+    # 4: licence_refs as source IDs (#62); ground_elev_m is the ground
+    # 5: hedge leaf cards (ADR 0102)
+    algorithm_version = "5"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ("infrastructure", "parcels")
@@ -354,7 +361,9 @@ class BarriersStage:
             return np.where(np.isfinite(z), z, dem(x, y))
 
         tex_specs = spec["textures"]
-        by_cell: dict[Cell, list[tuple[str, WallMesh]]] = {}
+        by_cell: dict[Cell, list[tuple[str, WallMesh, str]]] = {}
+        cards_cfg = cfg.get("hedge_cards") or {}
+        cards_on = bool(cards_cfg.get("enabled"))
         tile_ids: dict[str, list[str]] = {}
         ground_med: dict[str, float] = {}
         for fid in sorted(decided):
@@ -365,11 +374,26 @@ class BarriersStage:
             for cell in grid.cells_intersecting(leaf, line):
                 piece = rules.inter(line, grid.polygon(cell))
                 parts = rules.lines_of(piece)
-                meshes = [wall_mesh(p, d["height"], d["width"], ground, step) for p in parts]
-                meshes = [m for m in meshes if len(m.tris)]
+                leafy = cards_on and d["kind"] == "hedge"
+                w, h = d["width"], d["height"]
+                if leafy:  # an inset core; the cards make the outline (ADR 0102)
+                    w, h = w * HEDGE_CORE[0], h * HEDGE_CORE[1]
+                meshes = [(wall_mesh(p, h, w, ground, step), d["kind"]) for p in parts]
+                if leafy:
+                    rng = np.random.default_rng(
+                        int.from_bytes(f"{fid}|{grid.tile_id(cell)}".encode()[-8:], "little")
+                    )
+                    meshes += [
+                        (hedge_cards(p, d["height"], d["width"], ground, rng,
+                                     float(cards_cfg.get("per_m2", 8.0)),
+                                     float(cards_cfg.get("size_m", 0.4)),
+                                     float(cards_cfg.get("push_m", 0.25))), "hedge_leaves")
+                        for p in parts
+                    ]  # fmt: skip
+                meshes = [(m, k) for m, k in meshes if len(m.tris)]
                 if not meshes:
                     continue
-                by_cell.setdefault(cell, []).extend((fid, m) for m in meshes)
+                by_cell.setdefault(cell, []).extend((fid, m, k) for m, k in meshes)
                 tile_ids.setdefault(fid, []).append(grid.tile_id(cell))
                 zs += _ground_along(parts, ground, step)
             if zs:
@@ -388,6 +412,16 @@ class BarriersStage:
                 f"barriers-{kind}",
                 roughness=roughness,
                 texture=TextureSpec(img, repeat=True) if img is not None else None,
+            )
+        if cards_on:  # ADR 0102: the tree library's fine-leaved card, cut out
+            from three_dgeo_tiles.vegetation.instancing import leaf_texture
+
+            materials["hedge_leaves"] = MaterialSpec(
+                "barriers-hedge-leaves",
+                roughness=roughness,
+                double_sided=True,
+                alpha_cutoff=0.5,
+                texture=TextureSpec(leaf_texture("fine"), "image/png", repeat=False),
             )
         rows = {fid: self._row(lines[fid], decided[fid], style.ref) for fid in decided}
         contents: dict[Cell, TileContent] = {}
@@ -548,7 +582,7 @@ class BarriersStage:
 
 def _write_tile(
     path: Path,
-    items: list[tuple[str, WallMesh]],
+    items: list[tuple[str, WallMesh, str]],
     rows: Mapping[str, Mapping[str, Any]],
     decided: Mapping[str, Mapping[str, Any]],
     materials: Mapping[str, MaterialSpec],
@@ -558,14 +592,13 @@ def _write_tile(
     encoding: GltfEncoding | None,
 ) -> tuple[Box, int]:
     """One GLB: a primitive per material kind, one property-table row per feature."""
-    fids = sorted({fid for fid, _ in items})
+    fids = sorted({fid for fid, _, _ in items})
     index = {fid: i for i, fid in enumerate(fids)}
     parts: dict[str, dict[str, list[Any]]] = {
-        k: {"pos": [], "nrm": [], "col": [], "fid": [], "uv": [], "idx": []} for k in KINDS
+        k: {"pos": [], "nrm": [], "col": [], "fid": [], "uv": [], "idx": []} for k in PRIMITIVES
     }
-    for fid, m in sorted(items, key=lambda t: t[0]):
+    for fid, m, kind in sorted(items, key=lambda t: (t[0], t[2])):
         d = decided[fid]
-        kind = d["kind"]
         enu = nztm_to_enu(m.xyz, anchor, transformer)
         # Flat normals from the ENU positions (4 vertices per face).
         a, b, c = enu[0::4], enu[1::4], enu[2::4]
@@ -582,7 +615,7 @@ def _write_tile(
         p["uv"].append(m.uv / repeat)
         p["idx"].append(m.tris + base)
     specs, boxes = [], []
-    for kind in KINDS:
+    for kind in PRIMITIVES:
         p = parts[kind]
         if not p["pos"]:
             continue

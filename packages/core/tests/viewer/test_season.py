@@ -74,3 +74,22 @@ def test_season_slider(season_page: ViewerPage) -> None:
         assert w[k]["n"] > 500, f"tree {k} kept its leaves in winter: {w[k]}"
     # the evergreen and the bark never change
     assert a[2]["n"] < 50 and w[2]["n"] < 50, (a[2], w[2])
+
+
+def test_season_far_surfaces(season_far_page: ViewerPage) -> None:
+    """ADR 0095: a merged canopy surface carrying the season set per vertex: the shader
+    runs on a primitive without instancing (Cesium needs the set's property table), and
+    the surface colours and thins as the instanced trees do."""
+    vp = season_far_page
+    site = ph.site({"monthly_c": CHRISTCHURCH}, LAT)
+    vp.page.evaluate("document.getElementById('panel').style.display = 'none'")
+    summer = _frame(vp, 15)
+    autumn = _frame(vp, site.peak + 3)
+    winter = _frame(vp, 200)
+    errors = vp.page.evaluate("window.__test.errors")
+    assert not errors and not [e for e in vp.console_errors if "shader" in e.lower()]
+    a, w = _changed(summer, autumn), _changed(summer, winter)
+    for k in range(2):
+        assert a[k]["n"] > 500 and a[k]["red_shift"] > 25, f"square {k} autumn: {a[k]}"
+        assert w[k]["n"] > 500, f"square {k} kept its leaves in winter: {w[k]}"
+    assert a[2]["n"] < 50 and w[2]["n"] < 50, (a[2], w[2])  # code 0 never changes

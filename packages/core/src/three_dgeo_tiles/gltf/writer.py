@@ -148,6 +148,8 @@ class MaterialSpec:
     textured: bool = False
     double_sided: bool = False
     alpha_blend: bool = False
+    #: ``alphaMode: MASK`` with this cutoff (leaf cards); None: opaque or blend.
+    alpha_cutoff: float | None = None
     texture: TextureSpec | None = None
 
 
@@ -156,6 +158,9 @@ class PrimitiveSpec:
     """One triangle primitive in glTF space (y-up, metres about the anchor).
 
     ``feature_ids`` holds, per vertex, the row index into the GLB's property table.
+    ``extra_feature_ids`` (label, per-vertex values) adds a second set, ``_FEATURE_ID_1``,
+    with no property table: the season code of ADR 0092 on the vegetation layer's
+    non-instanced primitives (ADR 0095). ``None`` (the default) writes nothing more.
     """
 
     positions: npt.NDArray[np.floating[Any]]
@@ -168,6 +173,7 @@ class PrimitiveSpec:
     texcoords: npt.NDArray[np.floating[Any]] | None = None
     name: str | None = None
     extras: dict[str, Any] = field(default_factory=dict)
+    extra_feature_ids: tuple[str, npt.NDArray[np.integer[Any]]] | None = None
 
 
 class _BufferBuilder:
@@ -264,8 +270,14 @@ def build_glb(
     texture: bytes | None = None,
     texture_mime: str = "image/jpeg",
     encoding: GltfEncoding | None = None,
+    extra_table: PropertyTable | None = None,
 ) -> bytes:
-    """Return GLB bytes. See :func:`write_glb`."""
+    """Return GLB bytes. See :func:`write_glb`.
+
+    ``extra_table`` is property table 1, the one the primitives' extra feature-ID set
+    points to (ADR 0095; ``schema`` must declare its class). Without it the extra set
+    has no property table.
+    """
     enc = encoding or GltfEncoding()
     if not primitives:
         raise GlbError("at least one primitive is required")
@@ -331,6 +343,9 @@ def build_glb(
             doubleSided=m.double_sided,
             alphaMode="BLEND" if m.alpha_blend else "OPAQUE",
         )
+        if m.alpha_cutoff is not None:
+            mat.alphaMode = "MASK"
+            mat.alphaCutoff = m.alpha_cutoff
         if m.unlit:
             mat.extensions = {"KHR_materials_unlit": {}}
             extensions_used.add("KHR_materials_unlit")
@@ -429,6 +444,43 @@ def build_glb(
                 ]
             }
             extensions_used.add("EXT_mesh_features")
+            if p.extra_feature_ids is not None:
+                xlabel, xvals = p.extra_feature_ids
+                xv = np.asarray(xvals).ravel()
+                if xv.shape[0] != n:
+                    raise ValueError(f"extra feature IDs: {xv.shape[0]} values for {n} vertices")
+                if use_float_ids:
+                    x_acc = accessor(
+                        buf.add(
+                            xv.astype("<f4").tobytes(), target=ARRAY_BUFFER, element=4, count=n
+                        ),
+                        FLOAT,
+                        n,
+                        "SCALAR",
+                    )
+                else:
+                    xf = np.zeros((n, 2), dtype="<u2")
+                    xf[:, 0] = xv
+                    x_acc = accessor(
+                        buf.add(xf.tobytes(), target=ARRAY_BUFFER, stride=4, element=4, count=n),
+                        UNSIGNED_SHORT,
+                        n,
+                        "SCALAR",
+                    )
+                attrs._FEATURE_ID_1 = x_acc
+                xset: dict[str, Any] = {
+                    "featureCount": max(1, len(np.unique(xv))),
+                    "attribute": 1,
+                    "label": xlabel,
+                }
+                if extra_table is not None:
+                    if xv.size and (xv.min() < 0 or xv.max() >= extra_table.count):
+                        raise GlbError(
+                            f"{xlabel}: feature id outside its property table "
+                            f"(0..{extra_table.count - 1})"
+                        )
+                    xset["propertyTable"] = 1
+                prim_ext["EXT_mesh_features"]["featureIds"].append(xset)
         idx = p.indices.ravel()
         if n < 65536:
             idx_blob, idx_type, isize = idx.astype("<u2").tobytes(), UNSIGNED_SHORT, 2
@@ -468,6 +520,17 @@ def build_glb(
                 {"class": property_table.class_name, "count": count, "properties": props}
             ],
         }
+        if extra_table is not None:
+            xprops: dict[str, Any] = {}
+            for pcol in extra_table.columns:
+                xentry: dict[str, Any] = {"values": buf.add(pcol.values)}
+                if pcol.string_offsets is not None:
+                    xentry["stringOffsets"] = buf.add(pcol.string_offsets)
+                    xentry["stringOffsetType"] = "UINT32"
+                xprops[pcol.name] = xentry
+            root_ext["EXT_structural_metadata"]["propertyTables"].append(
+                {"class": extra_table.class_name, "count": extra_table.count, "properties": xprops}
+            )
         extensions_used.add("EXT_structural_metadata")
 
     blob = buf.finish()
@@ -529,9 +592,12 @@ def write_glb(
     schema: dict[str, Any] | None = None,
     texture: bytes | None = None,
     encoding: GltfEncoding | None = None,
+    extra_table: PropertyTable | None = None,
 ) -> int:
     """Write a GLB atomically (tmp + ``os.replace``). Returns its size in bytes."""
-    data = build_glb(primitives, property_table, schema, texture, encoding=encoding)
+    data = build_glb(
+        primitives, property_table, schema, texture, encoding=encoding, extra_table=extra_table
+    )
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".tmp-", suffix=".glb")
     try:

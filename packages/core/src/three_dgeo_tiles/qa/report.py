@@ -175,8 +175,8 @@ def terrain_area(product: Path) -> dict[str, float]:
 
 
 def _feature_licences(product: Path, lock_ids: set[str]) -> dict[str, Any]:
-    """Every feature's ``licence_refs`` is a JSON list of source IDs from the lock
-    (``three_dgeo_tiles.provenance``, #62)."""
+    """Every feature's ``licence_refs`` is a JSON list of source IDs from the lock, or of
+    user files the product credits (``three_dgeo_tiles.provenance``, #62; ADR 0104)."""
     import pandas as pd
 
     path = product / "metadata" / "features.parquet"
@@ -370,11 +370,29 @@ def build_report(
     credited = credited_roles()
     attr = _load(product / "attribution.json") or {"sources": []}
     attributed = {a["source_id"] for a in attr["sources"] if a.get("attribution")}
+    # ADR 0105: every restricted licence the product's sources carry must be marked
+    from three_dgeo_tiles import licences
+
+    restricted = licences.restrictions(
+        [*lock["entries"], *(a for a in attr["sources"] if a.get("kind") == "user_file")]
+    )
+    marked = set((attr.get("output_licence") or {}).get("sources", []))
     attribution: dict[str, Any] = {
+        "output_licence": attr.get("output_licence"),
+        "unmarked_restricted": sorted(r.source_id for r in restricted if r.source_id not in marked),
         "sources": len(attributed),
         "missing": missing_attribution(sources, attributed, credited),
         "markdown": (product / "ATTRIBUTION.md").is_file(),
-        "feature_refs": _feature_licences(product, {s["source_id"] for s in sources}),
+        # A user file the product credits with its licence (ADR 0104) is a known source
+        "feature_refs": _feature_licences(
+            product,
+            {s["source_id"] for s in sources}
+            | {
+                a["source_id"]
+                for a in attr["sources"]
+                if a.get("kind") == "user_file" and a.get("licence") and a.get("attribution")
+            },
+        ),
     }
 
     # output sizes
@@ -601,6 +619,11 @@ def build_report(
         blockers.append("product integrity or companion join check failed")
     if attribution["missing"] or not attribution["markdown"]:
         blockers.append(f"attribution missing for {attribution['missing'] or 'ATTRIBUTION.md'}")
+    if attribution["unmarked_restricted"]:
+        blockers.append(
+            "restricted licence not marked on the product: "
+            f"{attribution['unmarked_restricted']} (ADR 0105)"
+        )
     fr = attribution["feature_refs"]
     if fr["empty"] or fr["invalid"] or fr["unknown_ids"]:
         blockers.append(
@@ -699,6 +722,8 @@ def report_markdown(r: Mapping[str, Any]) -> str:
     lines.append(
         f"- Attribution: {a['sources']} sources attributed; missing: {a['missing'] or 'none'}"
     )
+    if ol := a.get("output_licence"):
+        lines.append(f"- **Output licence:** {ol['notice']}")
     fr = a.get("feature_refs")
     if fr:
         lines.append(

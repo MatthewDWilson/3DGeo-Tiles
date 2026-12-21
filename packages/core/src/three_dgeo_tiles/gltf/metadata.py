@@ -22,9 +22,11 @@ import numpy as np
 #: Plan §5.4 says `3dgeo_tiles`, but metadata ids must match ^[a-zA-Z_][a-zA-Z0-9_]*$ (ADR 0011).
 SCHEMA_ID = "three_dgeo_tiles"
 SCHEMA_VERSION = "1.2.0"  # 1.1.0: not_observed (ADR 0016); 1.2.0: official, procedural (ADR 0046)
+#: Seasonal vegetation tiles only: 1.2.0 plus the ``phenology`` class (ADR 0095).
+SEASON_SCHEMA_VERSION = "1.3.0"
 CLASS_NAME = "feature"
 
-PropertyType = Literal["STRING", "FLOAT32", "UINT32", "UINT8"]
+PropertyType = Literal["STRING", "FLOAT32", "UINT32", "UINT8", "INT8"]
 
 #: Column name -> type, in table order (plan §5.4).
 FEATURE_COLUMNS: dict[str, PropertyType] = {
@@ -69,7 +71,7 @@ _DESCRIPTIONS = {
 }
 
 #: Little-endian dtype strings for the integer property types.
-_INT_DTYPE: dict[PropertyType, str] = {"UINT32": "<u4", "UINT8": "u1"}
+_INT_DTYPE: dict[PropertyType, str] = {"UINT32": "<u4", "UINT8": "u1", "INT8": "i1"}
 
 
 def feature_schema(columns: Mapping[str, PropertyType] = FEATURE_COLUMNS) -> dict[str, Any]:
@@ -140,6 +142,7 @@ def _encode_scalar(values: Sequence[Any], ptype: PropertyType, name: str) -> byt
 def build_property_table(
     rows: Sequence[Mapping[str, Any]],
     columns: Mapping[str, PropertyType] = FEATURE_COLUMNS,
+    class_name: str = CLASS_NAME,
 ) -> PropertyTable:
     """Encode ``rows`` (one mapping per feature, in feature-index order).
 
@@ -171,7 +174,7 @@ def build_property_table(
                     name, ptype, _encode_scalar([r.get(name, default) for r in rows], ptype, name)
                 )
             )
-    return PropertyTable(count=len(rows), columns=tuple(cols))
+    return PropertyTable(count=len(rows), columns=tuple(cols), class_name=class_name)
 
 
 def tileset_schema() -> dict[str, Any]:

@@ -23,8 +23,10 @@ mid-level canopy surfaces at L1 and L2 (ADR 0049).
 from __future__ import annotations
 
 import base64
+import dataclasses
 import hashlib
 import json
+import math
 from collections import Counter
 from collections.abc import Container, Mapping, Sequence
 from functools import lru_cache
@@ -86,7 +88,7 @@ from three_dgeo_tiles.tiles.tileset import (
 from three_dgeo_tiles.transport.stage import terrain_meshes
 from three_dgeo_tiles.vegetation import archetypes as arch
 from three_dgeo_tiles.vegetation import contexts as vcx
-from three_dgeo_tiles.vegetation import phenology, taxa
+from three_dgeo_tiles.vegetation import leaf_habit, phenology, taxa
 from three_dgeo_tiles.vegetation import season as season_mod
 from three_dgeo_tiles.vegetation.chm import (
     CROWN_MASK_M,
@@ -603,24 +605,66 @@ def mangrove_area(feats: StageResult) -> BaseGeometry | None:
     return area
 
 
+#: The default viewer (ADR 0101): CesiumJS's maximum screen-space error, and the
+#: viewport height and vertical field of view the detail distance is stated for.
+VIEWER_MAX_SSE = 16.0
+VIEWER_HEIGHT_PX = 1080.0
+VIEWER_FOV_DEG = 60.0
+
+
+def distance_to_error(distance_m: float) -> float:
+    """The geometric error at which a tile refines at ``distance_m`` from the camera in the
+    default viewer (ADR 0101): CesiumJS refines when error x height / (distance x 2
+    tan(fov / 2)) exceeds the maximum screen-space error."""
+    k = VIEWER_HEIGHT_PX / (VIEWER_MAX_SSE * 2 * math.tan(math.radians(VIEWER_FOV_DEG) / 2))
+    return round(distance_m / k, 3)
+
+
+def detail_l3_error(inst_cfg: Mapping[str, Any]) -> float:
+    """The L3 vegetation tiles' geometric error: from ``detail_distance_m`` when it is set
+    (ADR 0101), otherwise ``l3_error`` (2.0, about 117 m)."""
+    d = inst_cfg.get("detail_distance_m")
+    return distance_to_error(float(d)) if d else float(inst_cfg.get("l3_error", 2.0))
+
+
 def _attach_detail(
-    doc: dict[str, Any], detail: Mapping[str, list[dict[str, Any]]], l3_error: float
+    doc: dict[str, Any],
+    detail: Mapping[str, list[dict[str, Any]]],
+    l3_error: float,
+    mid_error: float | None = None,
 ) -> None:
     """ADR 0082 spike: hang the detail tiles under the L3 nodes whose content they
-    replace. The L3 node gets ``l3_error`` so that it refines near the camera."""
+    replace. The L3 node gets ``l3_error`` so that it refines near the camera. With a
+    mid-range level (ADR 0101), the L3 node refines to it at ``l3_error``, and it to the
+    detail tiles at ``mid_error``."""
 
     def walk(node: dict[str, Any]) -> None:
         uri = (node.get("content") or {}).get("uri")
         if isinstance(uri, str) and uri in detail:
             node["geometricError"] = l3_error
-            node["children"] = [
+            kids = [k for k in detail[uri] if not k.get("mid")]
+            mids = [k for k in detail[uri] if k.get("mid")]
+            nodes = [
                 {
                     "boundingVolume": {"box": k["box"].to_3dtiles()},
                     "geometricError": 0.0,
                     "contents": [{"uri": u} for u in k["uris"]],
                 }
-                for k in detail[uri]
+                for k in kids
             ]
+            if mids:
+                m = mids[0]
+                nodes = [
+                    {
+                        "boundingVolume": {
+                            "box": Box.union([m["box"], *(k["box"] for k in kids)]).to_3dtiles()
+                        },
+                        "geometricError": float(mid_error if mid_error is not None else l3_error),
+                        "contents": [{"uri": u} for u in m["uris"]],
+                        "children": nodes,
+                    }
+                ]
+            node["children"] = nodes
             return
         for c in node.get("children", ()):
             walk(c)
@@ -772,6 +816,60 @@ def _tree_colours(companion: list[dict[str, Any]]) -> tuple[Any, Any, Any] | Non
     return np.asarray(xy), np.asarray(rgb, dtype=np.float64), np.asarray(w)
 
 
+#: The season codes on merged vegetation (ADR 0095); enters seasonal fingerprints only.
+FAR_SEASONS_VERSION = "1"
+#: ADR 0104: leaf habit from land cover and species areas (seasonal products only).
+LEAF_HABIT_VERSION = "1"
+
+
+def species_areas_of(ctx: BuildContext) -> leaf_habit.SpeciesAreas | None:
+    """The build's species areas (``vegetation.species_areas``), validated: every
+    ``species_weights`` name must resolve, as in a style (ADR 0091)."""
+    sa = ctx.config["vegetation"].get("species_areas")
+    if not sa:
+        return None
+    areas = leaf_habit.load_species_areas(sa, crs.region().horizontal_crs)
+    for area in areas.areas:
+        if area.species_weights:
+            try:
+                _weighted(area.species_weights)
+            except ValueError as e:
+                raise leaf_habit.SpeciesAreasError(f"{area.name}: {e}") from None
+    return areas
+
+
+def _season_kw() -> dict[str, Any]:
+    """``surface_glb`` arguments for the season set on merged vegetation (ADR 0095)."""
+    return {
+        "extra_label": phenology.LABEL,
+        "extra_table": phenology.season_table,
+        "schema": phenology.season_schema(),
+    }
+
+
+def season_codes_at(
+    pheno: Sequence[tuple[float, float, float, int]], points: Any, res_m: float
+) -> Any:
+    """The season code (ADR 0092) of the nearest tree whose crown, widened by half a
+    grid step, reaches each of ``points``; 0 (never changes) where none does (ADR 0095).
+    The same code as that tree's instanced model, so its colour holds across the switch
+    from far to near."""
+    from scipy.spatial import cKDTree
+
+    pts = np.asarray(points, dtype=np.float64)
+    if not pheno:
+        return np.zeros(len(pts), dtype=np.int64)
+    a = np.asarray(pheno, dtype=np.float64)
+    reach = a[:, 2] + 0.5 * res_m
+    d, i = cKDTree(a[:, :2]).query(pts, k=1, distance_upper_bound=float(reach.max()))
+    hit = np.isfinite(d)
+    ok = np.zeros(len(pts), dtype=bool)
+    ok[hit] = d[hit] <= reach[i[hit]]
+    out = np.zeros(len(pts), dtype=np.int64)
+    out[ok] = a[i[ok], 3].astype(np.int64)
+    return out
+
+
 def tree_mean_colour(trees: tuple[Any, Any, Any], points: Any, res_m: float) -> tuple[Any, Any]:
     """Crown-area-weighted mean tree colour around each of ``points``: the trees in
     the point's ``res_m`` grid cell and its eight neighbours. Returns the colours
@@ -812,7 +910,8 @@ class VegetationStage:
     # 12: vegetation contexts (ADR 0073)
     # 14: seasonal palette, tree.season (ADR 0081)
     # 16: species weights (ADR 0091); 17: deciduous in every season; 18: time slider (0092)
-    algorithm_version = "18"
+    # 19: leaf-card gain, so detailed and far trees match (ADR 0101)
+    algorithm_version = "20"
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = (
         "prepare",
@@ -828,14 +927,24 @@ class VegetationStage:
     consumes_style = True
 
     def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any]:
-        """The tree library's inputs when instancing is on (ADR 0088) and the closed-canopy
-        version when that is on (ADR 0099); nothing when both are off, so default products
-        keep their fingerprints."""
+        """The tree library's inputs when instancing is on (ADR 0088), the leaf-habit and
+        species-area inputs of seasonal products (ADR 0104), and the closed-canopy and
+        crown-fill versions when those are on (ADR 0099, 0100); nothing when all are off,
+        so default products keep their fingerprints."""
         out: dict[str, Any] = {}
+        season_cfg = style_of(ctx).section("tree").get("season") or {}
+        # ADR 0104: only products that draw seasons or name species areas change
+        if season_cfg:
+            out["leaf_habit"] = LEAF_HABIT_VERSION
+        sa = ctx.config["vegetation"].get("species_areas")
+        if sa:
+            out["species_areas"] = leaf_habit.file_sha256(Path(str(sa["path"])).expanduser())
         inst_cfg = ctx.config["vegetation"].get("instancing") or {}
         if inst_cfg.get("enabled"):
             out["tree_library"] = library_inputs(inst_cfg)
-        # ADR 0099: the closed-canopy code's own version, only where the setting is on.
+            if season_cfg.get("mode") == season_mod.TIME_SLIDER:
+                out["far_seasons"] = FAR_SEASONS_VERSION  # ADR 0095: seasonal products only
+        # ADR 0099, 0100: the closed-canopy and crown-fill code's own versions, only where on
         if ctx.config["vegetation"].get("closed_canopy"):
             out["closed_canopy"] = CLOSED_CANOPY_ALGORITHM
         if ctx.config["vegetation"].get("crown_fill"):
@@ -988,6 +1097,10 @@ class VegetationStage:
         # or only the listed ones
         inst_cfg = cfg.get("instancing") or {}
         inst_on = bool(inst_cfg.get("enabled"))
+        # ADR 0095: in a seasonal product every vegetation primitive carries the season
+        # set, so the far surfaces and merged trees change with the instanced ones
+        far = slider and inst_on
+        pheno_pts: list[tuple[float, float, float, int]] = []
         inst_cells = set(inst_cfg.get("cells") or ())
         inst_trees: dict[Cell, list[dict[str, Any]]] = {}
 
@@ -1001,9 +1114,30 @@ class VegetationStage:
         context_counts: dict[str, int] = {}
         rule_counts: dict[str, int] = {}
         taxa_drawn: dict[str, int] = {}
+        # ADR 0104: user species areas, and the Copernicus forest type for leaf habit
+        txs = np.array([t["x"] for t in all_trees], dtype=float)
+        tys = np.array([t["y"] for t in all_trees], dtype=float)
+        areas = species_areas_of(ctx)
+        tree_area = areas.at(txs, tys) if areas else [None] * len(all_trees)
+        forest_cls = None
+        if season_cfg and (cfg.get("leaf_habit") or {}).get("land_cover", True):
+            fe = ctx.entry_by_role("forest_type_grid", required=False)
+            if fe is not None:
+                fpaths = [
+                    ctx.asset_file(fe, i) for i, a in enumerate(fe.assets) if a.role == "data"
+                ]
+                forest_cls = leaf_habit.sample_classes(
+                    fpaths, crs.region().horizontal_crs, txs, tys
+                )
+        leaf_counts: dict[str, int] = {}
+        area_counts: dict[str, int] = {}
+        in_area: set[str] = set()
+        ti = -1
         for step in sorted(results):
             for t in results[step]["trees"]:
+                ti += 1
                 vctx, vlabel = next(tree_ctx)
+                area = tree_area[ti]
                 context_counts[vctx] = context_counts.get(vctx, 0) + 1
                 # ADR 0074: the style's tree section for this context
                 sec, tree_rule = style.tree_section(vctx, vlabel)
@@ -1025,15 +1159,23 @@ class VegetationStage:
                 taxon: str | None = None
                 taxon_models: tuple[str, ...] = ()
                 taxon_leaf = ""
-                if sec.get("species_weights"):
+                weights = (
+                    area.species_weights
+                    if area is not None and area.species_weights
+                    else sec.get("species_weights")
+                )
+                if area is not None:
+                    area_counts[area.name] = area_counts.get(area.name, 0) + 1
+                    in_area.add(fid)
+                if weights:
                     pick = taxa.draw(
                         style.rng(f"{fid}/species"), kind, t["height"],
-                        _weighted(sec["species_weights"]), MODEL_HEIGHTS,
+                        _weighted(weights), MODEL_HEIGHTS,
                     )  # fmt: skip
                     if pick is not None:
                         taxon, taxon_models = pick
                         taxa_drawn[taxon] = taxa_drawn.get(taxon, 0) + 1
-                        taxon_leaf = _leaf_of(sec["species_weights"]).get(taxon, "")
+                        taxon_leaf = _leaf_of(weights).get(taxon, "")
                 palette = (sec.get("crown_palette_by_archetype") or {}).get(
                     kind, sec["crown_palette"]
                 )  # issue #31: darker conifers, lighter round broadleaf
@@ -1046,9 +1188,18 @@ class VegetationStage:
                     # same) whether the build draws it bare or in leaf; a drawn taxon's
                     # leaf habit decides where the table knows it (ADR 0091 §1).
                     srng = style.rng(f"{fid}/season")
-                    deciduous = season_mod.deciduous_of(
-                        srng, kind, season_cfg["deciduous_share"], taxon_leaf
-                    )
+                    # ADR 0104: the share from a species area, else the forest type
+                    # where it knows this tree's leaf type, else the style
+                    share, how = float(season_cfg["deciduous_share"].get(kind, 0.0)), "style"
+                    if area is not None and area.deciduous_share is not None:
+                        share, how = area.deciduous_share, "species_area"
+                    elif forest_cls is not None:
+                        fs = leaf_habit.forest_share(int(forest_cls[ti]), kind)
+                        if fs is not None:
+                            share, how = fs, "land_cover"
+                    deciduous = season_mod.deciduous_of(srng, kind, {kind: share}, taxon_leaf)
+                    how = "taxon" if taxon_leaf else how
+                    leaf_counts[how] = leaf_counts.get(how, 0) + 1
                     if draw_off and deciduous:
                         crown_hex = pick_colour(srng, season_cfg["leaf_off_palette"])
                         leaf_off = True
@@ -1073,6 +1224,10 @@ class VegetationStage:
                     trunk_rgba,
                     np.asarray(crown, dtype=np.uint8),
                 ).astype(np.uint8)
+                codes = None
+                if far:  # crown vertices carry the tree's code, the trunk 0 (as bark)
+                    codes = np.where(mesh.part == arch.TRUNK, 0, pheno_code).astype(np.int64)
+                    pheno_pts.append((t["x"], t["y"], t["crown_radius"], pheno_code))
                 cell = grid.cell_at(leaf, t["x"], t["y"])
                 row = {
                     "feature_id": fid,
@@ -1092,7 +1247,13 @@ class VegetationStage:
                 }
                 by_l3.setdefault(cell, []).append(
                     FeatureMesh(
-                        row, mesh.xyz, mesh.tris, crown, vertex_rgba=colours, uv=uv_of(mesh)
+                        row,
+                        mesh.xyz,
+                        mesh.tris,
+                        crown,
+                        vertex_rgba=colours,
+                        uv=uv_of(mesh),
+                        season_codes=codes,
                     )
                 )
                 if inst_on and (not inst_cells or grid.tile_id(cell) in inst_cells):
@@ -1206,6 +1367,7 @@ class VegetationStage:
                 mangrove,
                 _tree_colours(companion),
                 footprints,
+                pheno_pts if far else None,
             )
             if mid_on
             else ({}, {})
@@ -1232,6 +1394,7 @@ class VegetationStage:
                 "vegetation",
                 PROPERTY_KEYS,
                 encoding=encoding,
+                **(_season_kw() if far else {}),
             )
             contents[cell] = TileContent(uri, box)
             sizes[uri] = size
@@ -1270,14 +1433,28 @@ class VegetationStage:
         doc = layer_tileset(spec, contents, grid, anchor, tiles_version(ctx.config))
         if pheno_site is not None and detail_tiles:
             doc["extras"]["phenology"] = phenology.viewer_table(pheno_site)
+            # the style's dimming of autumn colours (owner, hub #24); absent at 1.0
+            value = float((season_cfg or {}).get("autumn_value", 1.0))
+            if value != 1.0:
+                doc["extras"]["phenology"]["autumn_value"] = value
         if detail_tiles:
-            _attach_detail(doc, {content_uri(c): k for c, k in detail_tiles.items()},
-                           float(inst_cfg.get("l3_error", 2.0)))  # fmt: skip
+            mr = inst_cfg.get("mid_range") or {}
+            _attach_detail(
+                doc, {content_uri(c): k for c, k in detail_tiles.items()},
+                detail_l3_error(inst_cfg),
+                distance_to_error(float(mr.get("near_distance_m", 150.0)))
+                if mr.get("enabled") else None,
+            )  # fmt: skip
         write_json(ws.path / "tileset.json", doc)
 
         for c in companion:
             c["vertical_datum"] = crs.region().vertical_crs
-            c["licence_refs"] = provenance.refs(lidar_src, provenance.role_ids(ctx.lock, "dem"))
+            c["licence_refs"] = provenance.refs(
+                lidar_src,
+                provenance.role_ids(ctx.lock, "dem"),
+                # ADR 0104: a tree drawn inside a user species area credits it
+                areas.source_id if areas and c["feature_id"] in in_area else None,
+            )
             c["algorithm_version"] = self.algorithm_version
             params: dict[str, Any] = {
                 "chm_res_m": cfg["chm_res_m"],
@@ -1315,6 +1492,18 @@ class VegetationStage:
             "contexts": {k: context_counts.get(k, 0) for k in vcx.CONTEXTS},
             "context_rules": dict(sorted(rule_counts.items())),
             **({"taxa_drawn": dict(sorted(taxa_drawn.items()))} if taxa_drawn else {}),
+            **({"leaf_habit": dict(sorted(leaf_counts.items()))} if leaf_counts else {}),
+            **(
+                {
+                    "species_areas": {
+                        **areas.credit(),
+                        "sha256": areas.sha256,
+                        "trees": dict(sorted(area_counts.items())),
+                    }
+                }
+                if areas
+                else {}
+            ),
             **({"instancing": inst_qa} if inst_qa else {}),
             **({"season": {**season, "leaf_off_trees": leaf_off_trees}} if season else {}),
             **(
@@ -1356,6 +1545,8 @@ class VegetationStage:
                 if inst_qa and inst_qa.get("texture_credits")
                 else {}
             ),
+            # A user species-area file is a source of the product (ADR 0104)
+            **({"user_sources": [areas.credit()]} if areas else {}),
             # A shared library is published beside the product (ADR 0086)
             **(
                 {"libraries": [{**inst_qa["library"], "store": str(_library_store(ctx))}]}
@@ -1374,9 +1565,12 @@ class VegetationStage:
         mangrove: BaseGeometry | None,
         trees: tuple[Any, Any, Any] | None = None,
         footprints: BaseGeometry | None = None,
+        pheno: Sequence[tuple[float, float, float, int]] | None = None,
     ) -> tuple[dict[Cell, tuple[FeatureMesh, dict[str, Any]]], dict[str, Any]]:
         """Canopy height fields per L1/L2 cell (#52, ADR 0049): one feature per tile,
-        ``canopy:<lidar>:<tile id>:0``."""
+        ``canopy:<lidar>:<tile id>:0``. With ``pheno`` (tree x, y, crown radius, season
+        code), each vertex carries the code of the nearest tree whose crown reaches it
+        (ADR 0095)."""
         grid, aoi = ctx.grid, ctx.aoi.nztm
         style = style_of(ctx)
         tree_style = style.section("tree")
@@ -1469,7 +1663,15 @@ class VegetationStage:
                 ]
                 geom = shapely.union_all(polys)
                 uv = sm.xyz[:, :2] / repeat_m if repeat_m else None
-                fm = FeatureMesh(row, sm.xyz, sm.tris, rgba[0].tolist(), vertex_rgba=rgba, uv=uv)
+                codes = (
+                    season_codes_at(pheno, sm.xyz[:, :2], float(lv["res_m"]))
+                    if pheno is not None
+                    else None
+                )
+                fm = FeatureMesh(
+                    row, sm.xyz, sm.tris, rgba[0].tolist(), vertex_rgba=rgba, uv=uv,
+                    season_codes=codes,
+                )  # fmt: skip
                 ground = float(np.nanmean(m.ground)) if np.isfinite(m.ground).any() else 0.0
                 out[cell] = (
                     fm,
@@ -1523,12 +1725,20 @@ class VegetationStage:
             else inst.GENERATED_MODELS[m["name"]]()
             for m in TREE_MODELS
         ]
+        mr_cfg = cfg.get("mid_range") or {}
+        mid_range = bool(mr_cfg.get("enabled"))
+        if mid_range:  # low-poly twins for the mid-range level (ADR 0101)
+            models = models + [inst.mid_model(m) for m in models]
         heights = MODEL_HEIGHTS
         sets = DETAIL_MODELS
         tdir = cfg.get("textures_dir")  # photo textures (A2, ADR 0088); None: generated
         textures = inst.texture_files(Path(str(tdir)).expanduser() if tdir else None)
+        if mid_range:
+            textures = inst.with_mid_texture(textures)
         lib_cfg = cfg.get("library") or {}
         version = str(lib_cfg.get("version") or inst.LIBRARY_VERSION)
+        if mid_range:  # a different library: the plain one stays as it was
+            version += f"-mid{inst.MID_VERSION}"
         shared = lib_cfg.get("mode", "bundle") == "shared"
         if shared:  # one copy per data dir, published beside the products (ADR 0086)
             store = _library_store(ctx) / version
@@ -1624,6 +1834,7 @@ class VegetationStage:
                 box, size = surface_glb(
                     ws.path / uri, patches, anchor, transformer, material,
                     "vegetation", PROPERTY_KEYS, encoding=encoding,
+                    **(_season_kw() if seasonal else {}),
                 )  # fmt: skip
                 uris.append(uri)
                 boxes.append(box)
@@ -1638,7 +1849,7 @@ class VegetationStage:
                 box, size = inst.instanced_glb(
                     ws.path / uri, placements, rows, lib,
                     library_uri=f"{depth_up}{lib_dir_uri}", embed=embed, texture_set=textures,
-                    seasonal=seasonal,
+                    seasonal=seasonal, roughness=material.roughness,
                 )  # fmt: skip
                 uris.append(uri)
                 boxes.append(box)
@@ -1651,6 +1862,56 @@ class VegetationStage:
             return [{"uris": uris, "box": Box.union(boxes), "sizes": sizes,
                      "tile_id": grid.tile_id(q), "features": sorted(fids)}]  # fmt: skip
 
+        def mid_content(cell: Cell) -> dict[str, Any]:
+            """The mid-range level of an L3 cell (ADR 0101): all its trees as low-poly
+            twins, with its canopy patches and the trees kept merged."""
+            inside = sorted(
+                (t for t in trees[cell] if t["kind"] in sets),
+                key=lambda t: str(t["row"]["feature_id"]),
+            )
+            placements = [
+                dataclasses.replace(p, model=p.model + inst.MID_SUFFIX)
+                for p in placements_of(inside)
+            ]
+            patches = [
+                fm for fm in by_l3.get(cell, ())
+                if fm.row["feature_type"] == "canopy" or str(fm.row["feature_id"]) in kept
+            ]  # fmt: skip
+            uris, boxes, sizes = [], [], {}
+            if patches:
+                uri = f"tiles/{cell.path}.mid.patches.glb"
+                box, size = surface_glb(
+                    ws.path / uri, patches, anchor, transformer, material,
+                    "vegetation", PROPERTY_KEYS, encoding=encoding,
+                    **(_season_kw() if seasonal else {}),
+                )  # fmt: skip
+                uris.append(uri)
+                boxes.append(box)
+                sizes[uri] = size
+            if inside:
+                rows = [
+                    {key: t["row"][key] for key in PROPERTY_KEYS if t["row"].get(key) is not None}
+                    for t in inside
+                ]
+                uri = f"tiles/{cell.path}.mid.trees.glb"
+                depth_up = "../" * (len(Path(uri).parts) - 1)
+                box, size = inst.instanced_glb(
+                    ws.path / uri, placements, rows, lib,
+                    library_uri=f"{depth_up}{lib_dir_uri}", embed=embed, texture_set=textures,
+                    seasonal=seasonal, roughness=material.roughness,
+                )  # fmt: skip
+                uris.append(uri)
+                boxes.append(box)
+                sizes[uri] = size
+                qa["tiles"][uri] = {
+                    "trees": len(inside), "bytes": size, "mid": True,
+                    "triangles": inst.tile_triangles(placements, lib),
+                }  # fmt: skip
+            fids = {str(t["row"]["feature_id"]) for t in inside}
+            fids |= {str(fm.row["feature_id"]) for fm in patches}
+            return {"uris": uris, "box": Box.union(boxes), "sizes": sizes, "mid": True,
+                    "tile_id": grid.tile_id(cell), "features": sorted(fids)}  # fmt: skip
+
         for cell in sorted(trees):
             px0, py0, px1, _py1 = grid.bounds(cell)
             half = (px1 - px0) / 2  # the grid stops at L3: quarters from the parent
@@ -1659,11 +1920,14 @@ class VegetationStage:
                 x0 = px0 + (q.ix - 2 * cell.ix) * half
                 y0 = py0 + (q.iy - 2 * cell.iy) * half
                 kids += detail(cell, q, (x0, y0, x0 + half, y0 + half), 0)
+            if mid_range and kids:
+                kids.append(mid_content(cell))
             out[cell] = kids
         tiles = qa["tiles"].values()
         qa["summary"] = {
             "detail_tiles": len(qa["tiles"]),
-            "trees": sum(t["trees"] for t in tiles),
+            "trees": sum(t["trees"] for t in tiles if not t.get("mid")),
+            "mid_tiles": sum(1 for t in tiles if t.get("mid")),
             "max_triangles_per_tile": max((t["triangles"] for t in tiles), default=0),
             "max_bytes_per_tile": max((t["bytes"] for t in tiles), default=0),
         }
