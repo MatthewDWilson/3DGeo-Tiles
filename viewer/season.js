@@ -80,7 +80,7 @@
         c = c * u_value * u_intensity + u_summer * (1.0 - u_intensity);  // autumn tones only
         vec3 w = vec3(0.2126, 0.7152, 0.0722);
         float ratio = dot(material.diffuse, w) / max(dot(czm_srgbToLinear(u_summer), w), 1e-3);
-        material.diffuse = czm_srgbToLinear(c) * clamp(ratio, 0.4, 1.6);
+        material.diffuse = czm_srgbToLinear(c) * clamp(ratio, 0.4, 2.5);
         float toPeak = min(wrapDay(pk - start), span);
         cover = t <= toPeak ? 1.0 : max(0.0, 1.0 - (t - toPeak) / max(1.0, span - toPeak));
       } else {
@@ -184,6 +184,22 @@
       test.season = { peak, spring, regime: site.regime, profiles: table.profiles.length };
     }
     return shader;
+  };
+
+  // A product without seasonal data shows the panel disabled, with how to build one, so
+  // the slider can be found (the owner on hub #32).
+  api.unavailable = function (test) {
+    const section = document.getElementById("season");
+    const slider = document.getElementById("seasonDay");
+    section.hidden = false;
+    section.classList.add("disabled");
+    slider.disabled = true;
+    document.getElementById("seasonClock").disabled = true;
+    document.getElementById("seasonDate").textContent = "";
+    document.getElementById("seasonSite").textContent =
+      "No seasonal data in this product. To add the slider, build with " +
+      "--season time-slider (see docs/seasons.md).";
+    if (test) test.season = null;
   };
 
   window.ThreeDGeoSeason = api;

@@ -376,6 +376,7 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
         "instancing.py",
         "desert_models.py",
         "rosette_models.py",
+        "amazon_models.py",
     }
     # ADR 0095: the far season codes re-run seasonal products only
     assert "far_seasons" not in base and "far_seasons" not in extra("leaf_on")
@@ -417,7 +418,8 @@ def test_detail_models_are_data() -> None:
             assert m["name"] in inst.GENERATED_MODELS
         assert f"leaves_{m['leaf']}" in inst.MATERIALS
         assert ("bark" if m["bark"] == "broadleaf" else f"bark_{m['bark']}") in inst.MATERIALS
-        assert m["shapes"] and m["species"]
+        # a taxon, or a state of a tree (dying, dead, cut; ADR 0096)
+        assert m["shapes"] and (m.get("species") or m.get("state") in ("dying", "dead", "cut"))
     assert "cabbage_tree" in DETAIL_MODELS["round_broadleaf"]
     assert ("pine_mature", "needle", "pine") in EXPORTED_MODELS
 
@@ -478,7 +480,7 @@ def test_desert_plants_are_in_the_library() -> None:
 def test_every_material_has_a_generated_texture() -> None:
     """ADR 0089: each material's texture has a generated default, so a library builds with
     no photo textures, and a photo set may replace any subset."""
-    files = inst.texture_files().files
+    files = inst.with_mid_texture(inst.texture_files()).files  # the twins' too (ADR 0101)
     for name, mat in inst.MATERIALS.items():
         assert mat["texture"] in files, name
     for kind in ("oak", "aspen", "pinnate"):
@@ -491,7 +493,11 @@ def test_species_only_models_are_never_chosen_by_shape() -> None:
     from three_dgeo_tiles.vegetation import rosette_models as rm
     from three_dgeo_tiles.vegetation.stage import DETAIL_MODELS, SPECIES_ONLY, TREE_MODELS
 
-    assert {"weeping", "raintree", "crownshaft_palm", "tree_fern"} == SPECIES_ONLY
+    amazon = set(inst.GENERATED_MODELS) - {"cabbage_tree", "saguaro", "prickly_pear",
+                                            "ocotillo", "fan_palm", "feather_palm",
+                                            "crownshaft_palm", "tree_fern"}  # fmt: skip
+    assert len(amazon) == 17  # ADR 0096: in the library, chosen by species or state only
+    assert {"weeping", "raintree", "crownshaft_palm", "tree_fern"} | amazon == SPECIES_ONLY
     assert not SPECIES_ONLY & {n for ms in DETAIL_MODELS.values() for n in ms}
     assert {m["name"] for m in TREE_MODELS} >= SPECIES_ONLY
     assert DETAIL_MODELS["palm"] == ["fan_palm", "feather_palm"]
@@ -605,3 +611,14 @@ def test_instanced_materials_take_the_style_roughness(tmp_path: Path) -> None:
     assert base.read_bytes() == same.read_bytes()
     mats = _glb_json(rough)["materials"]
     assert mats and all(m["pbrMetallicRoughness"]["roughnessFactor"] == 1.0 for m in mats)
+
+
+def test_leaf_gain_keeps_the_hue_when_it_clips() -> None:
+    """ADR 0101: the leaf cards' gain scales every channel down together past 1."""
+    f = inst.tint_factor("#c8a030", inst.LEAF_GAIN)
+    assert max(f[:3]) == 1.0
+    plain = inst.tint_factor("#c8a030")
+    assert f[1] / f[0] == pytest.approx(plain[1] / plain[0], rel=1e-3)
+    assert inst.tint_factor("#203018", inst.LEAF_GAIN)[1] == pytest.approx(
+        inst.LEAF_GAIN * inst.tint_factor("#203018")[1], rel=1e-3
+    )

@@ -223,6 +223,7 @@ Both recommended sites are in the US. They use **public-domain USGS 3DEP LiDAR**
   - a triangle budget per detail tile.
 
   It runs alongside step 5.
+- **Install generalisation (owner, hub #32, 21 December 2026):** make the repository easier to install on other machines. The owner's independent install on his own laptop (by his own agent) produced suggestions; he will supply the list. To be picked up later.
 - **Own flown data (deferred; owner, hub #6, 20 December 2026):** bring in user-flown data (drone LiDAR, photogrammetry, local surveys) once the full pipeline is complete, probably January or later. It needs a plan and a test dataset first (the owner can likely get LiDAR test data). Scope (open3d-geo's option A):
   - an `add-data <files>` tool that reads the headers, detects role, CRS and datum, and writes the source descriptor and profile;
   - reprojection of local point clouds and rasters, including ellipsoidal to orthometric heights;

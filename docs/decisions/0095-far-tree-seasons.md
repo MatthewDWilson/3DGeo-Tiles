@@ -1,6 +1,6 @@
 # ADR 0095: Seasons for the far trees
 
-- **Status:** proposed. It adds to the output contract (plan §5.4–5.6), so it waits for the owner: Decisions batch 2, P2-20.
+- **Status:** accepted (the owner on hub #32, 2026-12-21: "#72, seasons for distant trees: also approved"). It adds to the output contract (plan §5.4–5.6; P2-20).
 - **Date:** 2026-12-21
 - **Context:** ADR 0049 (mid-canopy surfaces at L1 and L2), ADR 0082/0086 (instanced detail trees), ADR 0092 (the seasons time slider; P2-19, option A).
 
