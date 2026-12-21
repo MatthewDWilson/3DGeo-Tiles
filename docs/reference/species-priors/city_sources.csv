@@ -1,78 +1,78 @@
-city,country,sources
-Adelaide,Australia,au-adelaide-street-trees (CC-BY-4.0)
-Arnhem,Netherlands,nl-arnhem-bomenkaart (CC-BY-4.0)
-Ballarat,Australia,au-ballarat-trees (CC-BY-3.0-AU)
-Barcelona,Spain,es-barcelona-arbrat-parcs (CC-BY-4.0); es-barcelona-arbrat-viari (CC-BY-4.0); es-barcelona-arbrat-zona (CC-BY-4.0)
-Bayonne,France,fr-bayonne-arbres-alignement (etalab-2.0)
-Belfast,United Kingdom,gb-belfast-trees (OGL-UK-3.0)
-Bendigo,Australia,au-bendigo-trees (CC-BY-2.5-AU)
-Berlin,Germany,de-berlin-baumbestand (dl-de-zero-2.0)
-Bologna,Italy,it-bologna-alberi-manutenzioni (CC-BY-4.0)
-Bordeaux,France,fr-bordeaux-patrimoine-arbore (etalab-1.0 (Licence Ouverte))
-Boroondara,Australia,au-vic-boroondara-significant-trees (CC-BY-3.0-AU)
-Brimbank,Australia,au-brimbank-open-space-trees (CC-BY-2.5-AU); au-vic-brimbank-street-trees (CC-BY-2.5-AU)
-Buenos Aires,Argentina,ar-buenos-aires-arbolado-espacios-verdes (CC-BY-2.5-AR); ar-buenos-aires-arbolado-publico-lineal (CC-BY-2.5-AR)
-Buffalo,USA,us-ny-buffalo-tree-inventory (public-domain-us-gov)
-Burnside,Australia,au-sa-burnside-street-trees-2019 (CC-BY (version not stated))
-Calgary,Canada,ca-calgary-public-trees (OGL-Calgary)
-Cambridge,USA,us-ma-cambridge-street-trees (PDDL-1.0)
-Camden,United Kingdom,gb-camden-trees (OGL-UK-3.0)
-Chemnitz,Germany,de-chemnitz-baeume (DL-DE-BY-2.0)
-Christchurch,New Zealand,nz-christchurch-tree-opendata (CC-BY-4.0)
-Colac Otway Shire,Australia,au-vic-colac-otway-trees (CC-BY-3.0-AU)
-Copenhagen,Denmark,dk-copenhagen-gadetraeer (CC-BY-4.0)
-Corangamite Shire,Australia,au-vic-corangamite-street-and-park-trees (CC-BY-4.0)
-Delft,Netherlands,nl-delft-bomen (CC-BY-4.0)
-Eindhoven,Netherlands,nl-eindhoven-bomen (PDM-1.0)
-Fingal,Ireland,ie-fingal-trees (CC-BY-4.0)
-Fingal County,Ireland,ie-fingal-trees-fcc (CC-BY-4.0)
-Frankfurt am Main,Germany,de-frankfurt-baumkataster (dl-de-by-2.0)
-Geelong,Australia,au-geelong-trees (CC-BY-3.0)
-Glen Eira,Australia,au-glen-eira-trees (CC-BY-2.5-AU)
-Grand Paris Seine Ouest,France,fr-gpso-arbres (etalab-1.0)
-Grand Paris Sud,France,fr-grand-paris-sud-patrimoine-arbore (etalab-1.0)
-Greater Shepparton,Australia,au-vic-greater-shepparton-street-and-park-trees (CC-BY-4.0)
-Groningen,Netherlands,nl-groningen-bomen (CC-BY-4.0)
-Hamburg,Germany,de-hamburg-strassenbaumkataster (dl-de-by-2.0)
-Hamburg (Hafen),Germany,de-hamburg-hafen-strassenbaumkataster (DL-DE-BY-2.0)
-Hilversum,Netherlands,nl-hilversum-bomen (CC-BY-4.0)
-Hobsons Bay,Australia,au-vic-hobsons-bay-street-and-park-trees (CC-BY-2.5-AU)
-Honolulu,USA,us-hi-honolulu-exceptional-trees (CC0-1.0)
-Köln,Germany,de-koeln-baumkataster (DL-DE-ZERO-2.0)
-Leipzig,Germany,de-leipzig-baumkataster (DL-DE-BY-2.0)
-Linz,Austria,at-linz-baumkataster (CC-BY-4.0)
-Liège,Belgium,be-liege-arbustum (CC-BY-4.0)
-London,United Kingdom,gb-london-public-realm-trees (OGL-UK-3.0)
-Longueuil,Canada,ca-longueuil-arbres (CC-BY-4.0)
-Lyon,France,fr-lyon-arbres-alignement (etalab-2.0)
-Manningham,Australia,au-vic-manningham-street-trees (CC-BY-3.0-AU)
-Melbourne,Australia,au-melbourne-urban-forest (CC-BY-4.0)
-Montreal,Canada,ca-qc-montreal-arbres-publics (CC-BY-4.0)
-Mulhouse,France,fr-mulhouse-arbres-alignement (etalab-2.0)
-Namur,Belgium,be-namur-arbres-domaine-public (CC-BY-4.0)
-Nevers,France,fr-nevers-arbres-alignement (etalab-1.0)
-New Westminster,Canada,ca-bc-new-westminster-tree-inventory (LicenseRef-OGL-New-Westminster)
-Nijmegen,Netherlands,nl-nijmegen-bomen (CC-BY-4.0)
-Pittsburgh,USA,us-pittsburgh-city-trees (CC-BY-4.0)
-Port Phillip,Australia,au-vic-port-phillip-trees (CC-BY-2.5-AU)
-Prospect,Australia,au-prospect-reserve-trees (CC-BY-4.0)
-Quebec City,Canada,ca-qc-quebec-arbres-repertories (CC-BY-4.0)
-Repentigny,Canada,ca-repentigny-arbres (CC-BY-4.0)
-Rostock,Germany,de-rostock-baeume (CC0-1.0)
-San Francisco,USA,us-san-francisco-street-trees (PDDL-1.0)
-Southern Grampians Shire,Australia,au-vic-southern-grampians-street-and-park-trees (CC-BY-3.0-AU)
-Sydney,Australia,au-sydney-trees (CC-BY-4.0)
-Toulouse,France,fr-toulouse-arbres-urbains (etalab-2.0)
-Troisdorf,Germany,de-troisdorf-baumkataster (DL-DE-ZERO-2.0)
-Turin,Italy,it-torino-alberate (CC-BY (version not stated))
-Umeå,Sweden,se-umea-trad (CC0-1.0)
-Utrecht,Netherlands,nl-utrecht-bomenkaart (CC-BY-4.0)
-Valencia,Spain,es-valencia-arbolado (CC-BY-4.0)
-Vancouver,Canada,ca-bc-vancouver-public-trees (LicenseRef-OGL-Vancouver)
-Vienna,Austria,at-wien-baumkataster (CC-BY-4.0)
-Waite Arboretum (Adelaide),Australia,au-waite-arboretum-trees (CC-BY-4.0)
-Winnipeg,Canada,ca-mb-winnipeg-tree-inventory (OGL-Canada-2.0)
-Wyndham,Australia,au-wyndham-trees (CC-BY-2.5-AU)
-Yarra,Australia,au-yarra-street-park-trees (CC-BY-4.0)
-York,United Kingdom,gb-york-council-owned-trees (OGL-UK-3.0); uk-york-private-trees (OGL-UK-3.0)
-Zurich,Switzerland,ch-zuerich-baumkataster (CC0-1.0)
+city_slug,city,country,lat,lon,sources,centre_source
+adelaide-au,Adelaide,Australia,-34.92866,138.59863,au-adelaide-street-trees (CC-BY-4.0),geonames-cities500
+arnhem-nl,Arnhem,Netherlands,51.98,5.91111,nl-arnhem-bomenkaart (CC-BY-4.0),geonames-cities500
+ballarat-au,Ballarat,Australia,-37.56622,143.84957,au-ballarat-trees (CC-BY-3.0-AU),geonames-cities500
+barcelona-es,Barcelona,Spain,41.38524,2.18142,es-barcelona-arbrat-parcs (CC-BY-4.0); es-barcelona-arbrat-viari (CC-BY-4.0); es-barcelona-arbrat-zona (CC-BY-4.0),cities.csv (natural-earth-10m-populated-places-5.1.2)
+bayonne-fr,Bayonne,France,43.49316,-1.473,fr-bayonne-arbres-alignement (etalab-2.0),geonames-cities500
+belfast-gb,Belfast,United Kingdom,54.59682,-5.92541,gb-belfast-trees (OGL-UK-3.0),geonames-cities500
+bendigo-au,Bendigo,Australia,-36.75818,144.28024,au-bendigo-trees (CC-BY-2.5-AU),geonames-cities500
+berlin-de,Berlin,Germany,52.52376,13.3996,de-berlin-baumbestand (dl-de-zero-2.0),cities.csv (natural-earth-10m-populated-places-5.1.2)
+bologna-it,Bologna,Italy,44.50042,11.34002,it-bologna-alberi-manutenzioni (CC-BY-4.0),cities.csv (natural-earth-10m-populated-places-5.1.2)
+bordeaux-fr,Bordeaux,France,44.85196,-0.59696,fr-bordeaux-patrimoine-arbore (etalab-1.0 (Licence Ouverte)),cities.csv (natural-earth-10m-populated-places-5.1.2)
+boroondara-au,Boroondara,Australia,-37.84205,145.0694,au-vic-boroondara-significant-trees (CC-BY-3.0-AU),geonames-cities500 (representative place: Camberwell)
+brimbank-au,Brimbank,Australia,-37.78333,144.83333,au-brimbank-open-space-trees (CC-BY-2.5-AU); au-vic-brimbank-street-trees (CC-BY-2.5-AU),geonames-cities500 (representative place: Sunshine)
+buenos-aires-ar,Buenos Aires,Argentina,-34.60056,-58.39948,ar-buenos-aires-arbolado-espacios-verdes (CC-BY-2.5-AR); ar-buenos-aires-arbolado-publico-lineal (CC-BY-2.5-AR),cities.csv (natural-earth-10m-populated-places-5.1.2)
+buffalo-us,Buffalo,USA,42.88645,-78.87837,us-ny-buffalo-tree-inventory (public-domain-us-gov),geonames-cities500
+burnside-au,Burnside,Australia,-34.936,138.648,au-sa-burnside-street-trees-2019 (CC-BY (version not stated)),geonames-cities500 (representative place: Tusmore)
+calgary-ca,Calgary,Canada,51.05011,-114.08529,ca-calgary-public-trees (OGL-Calgary),geonames-cities500
+cambridge-us,Cambridge,USA,42.3751,-71.10561,us-ma-cambridge-street-trees (PDDL-1.0),geonames-cities500
+camden-gb,Camden,United Kingdom,51.54057,-0.14334,gb-camden-trees (OGL-UK-3.0),geonames-cities500 (representative place: Camden Town)
+chemnitz-de,Chemnitz,Germany,50.8357,12.92922,de-chemnitz-baeume (DL-DE-BY-2.0),geonames-cities500
+christchurch-nz,Christchurch,New Zealand,-43.53502,172.63002,nz-christchurch-tree-opendata (CC-BY-4.0),cities.csv (natural-earth-10m-populated-places-5.1.2)
+colac-otway-shire-au,Colac Otway Shire,Australia,-38.339,143.58489,au-vic-colac-otway-trees (CC-BY-3.0-AU),geonames-cities500 (representative place: Colac)
+copenhagen-dk,Copenhagen,Denmark,55.67594,12.56553,dk-copenhagen-gadetraeer (CC-BY-4.0),cities.csv (geonames-cities500)
+corangamite-shire-au,Corangamite Shire,Australia,-38.23392,143.14983,au-vic-corangamite-street-and-park-trees (CC-BY-4.0),geonames-cities500 (representative place: Camperdown)
+delft-nl,Delft,Netherlands,52.00667,4.35556,nl-delft-bomen (CC-BY-4.0),geonames-cities500
+eindhoven-nl,Eindhoven,Netherlands,51.44083,5.47778,nl-eindhoven-bomen (PDM-1.0),geonames-cities500
+fingal-ie,Fingal,Ireland,53.45972,-6.21806,ie-fingal-trees (CC-BY-4.0),geonames-cities500 (representative place: Swords)
+fingal-county-ie,Fingal County,Ireland,53.45972,-6.21806,ie-fingal-trees-fcc (CC-BY-4.0),geonames-cities500 (representative place: Swords)
+frankfurt-am-main-de,Frankfurt am Main,Germany,50.09998,8.67502,de-frankfurt-baumkataster (dl-de-by-2.0),cities.csv (natural-earth-10m-populated-places-5.1.2)
+geelong-au,Geelong,Australia,-38.14711,144.36069,au-geelong-trees (CC-BY-3.0),geonames-cities500
+glen-eira-au,Glen Eira,Australia,-37.88251,145.02288,au-glen-eira-trees (CC-BY-2.5-AU),geonames-cities500 (representative place: Caulfield)
+grand-paris-seine-ouest-fr,Grand Paris Seine Ouest,France,48.82104,2.27718,fr-gpso-arbres (etalab-1.0),geonames-cities500 (representative place: Issy-les-Moulineaux)
+grand-paris-sud-fr,Grand Paris Sud,France,48.6328,2.44049,fr-grand-paris-sud-patrimoine-arbore (etalab-1.0),geonames-cities500 (representative place: Évry)
+greater-shepparton-au,Greater Shepparton,Australia,-36.38047,145.39867,au-vic-greater-shepparton-street-and-park-trees (CC-BY-4.0),geonames-cities500 (representative place: Shepparton)
+groningen-nl,Groningen,Netherlands,53.21917,6.56667,nl-groningen-bomen (CC-BY-4.0),geonames-cities500
+hamburg-de,Hamburg,Germany,53.55197,9.99805,de-hamburg-strassenbaumkataster (dl-de-by-2.0),cities.csv (natural-earth-10m-populated-places-5.1.2)
+hamburg-hafen-de,Hamburg (Hafen),Germany,53.55073,9.99302,de-hamburg-hafen-strassenbaumkataster (DL-DE-BY-2.0),geonames-cities500 (representative place: Hamburg)
+hilversum-nl,Hilversum,Netherlands,52.22333,5.17639,nl-hilversum-bomen (CC-BY-4.0),geonames-cities500
+hobsons-bay-au,Hobsons Bay,Australia,-37.86349,144.899,au-vic-hobsons-bay-street-and-park-trees (CC-BY-2.5-AU),geonames-cities500 (representative place: Williamstown)
+honolulu-us,Honolulu,USA,21.30694,-157.85833,us-hi-honolulu-exceptional-trees (CC0-1.0),geonames-cities500
+koln-de,Köln,Germany,50.93333,6.95,de-koeln-baumkataster (DL-DE-ZERO-2.0),geonames-cities500
+leipzig-de,Leipzig,Germany,51.33962,12.37129,de-leipzig-baumkataster (DL-DE-BY-2.0),geonames-cities500
+linz-at,Linz,Austria,48.30639,14.28611,at-linz-baumkataster (CC-BY-4.0),geonames-cities500
+liege-be,Liège,Belgium,50.63373,5.56749,be-liege-arbustum (CC-BY-4.0),geonames-cities500
+london-gb,London,United Kingdom,51.50853,-0.12574,gb-london-public-realm-trees (OGL-UK-3.0),geonames-cities500
+longueuil-ca,Longueuil,Canada,45.5152,-73.46818,ca-longueuil-arbres (CC-BY-4.0),geonames-cities500
+lyon-fr,Lyon,France,45.77195,4.82808,fr-lyon-arbres-alignement (etalab-2.0),cities.csv (natural-earth-10m-populated-places-5.1.2)
+manningham-au,Manningham,Australia,-37.78828,145.12373,au-vic-manningham-street-trees (CC-BY-3.0-AU),geonames-cities500 (representative place: Doncaster)
+melbourne-au,Melbourne,Australia,-37.814,144.96332,au-melbourne-urban-forest (CC-BY-4.0),geonames-cities500
+montreal-ca,Montreal,Canada,45.50884,-73.58781,ca-qc-montreal-arbres-publics (CC-BY-4.0),geonames-cities500 (representative place: Montréal)
+mulhouse-fr,Mulhouse,France,47.7504,7.34998,fr-mulhouse-arbres-alignement (etalab-2.0),cities.csv (natural-earth-10m-populated-places-5.1.2)
+namur-be,Namur,Belgium,50.47039,4.87003,be-namur-arbres-domaine-public (CC-BY-4.0),cities.csv (natural-earth-10m-populated-places-5.1.2)
+nevers-fr,Nevers,France,46.98956,3.159,fr-nevers-arbres-alignement (etalab-1.0),geonames-cities500
+new-westminster-ca,New Westminster,Canada,49.20678,-122.91092,ca-bc-new-westminster-tree-inventory (LicenseRef-OGL-New-Westminster),geonames-cities500
+nijmegen-nl,Nijmegen,Netherlands,51.8425,5.85278,nl-nijmegen-bomen (CC-BY-4.0),geonames-cities500
+pittsburgh-us,Pittsburgh,USA,40.44062,-79.99589,us-pittsburgh-city-trees (CC-BY-4.0),geonames-cities500
+port-phillip-au,Port Phillip,Australia,-37.8676,144.98099,au-vic-port-phillip-trees (CC-BY-2.5-AU),geonames-cities500 (representative place: Saint Kilda)
+prospect-au,Prospect,Australia,-34.88241,138.5933,au-prospect-reserve-trees (CC-BY-4.0),geonames-cities500
+quebec-city-ca,Quebec City,Canada,46.81228,-71.21454,ca-qc-quebec-arbres-repertories (CC-BY-4.0),geonames-cities500 (representative place: Québec)
+repentigny-ca,Repentigny,Canada,45.74222,-73.45008,ca-repentigny-arbres (CC-BY-4.0),geonames-cities500
+rostock-de,Rostock,Germany,54.0887,12.14049,de-rostock-baeume (CC0-1.0),geonames-cities500
+san-francisco-us,San Francisco,USA,37.77493,-122.41942,us-san-francisco-street-trees (PDDL-1.0),geonames-cities500
+southern-grampians-shire-au,Southern Grampians Shire,Australia,-37.74425,142.02202,au-vic-southern-grampians-street-and-park-trees (CC-BY-3.0-AU),geonames-cities500 (representative place: Hamilton)
+sydney-au,Sydney,Australia,-33.86785,151.20732,au-sydney-trees (CC-BY-4.0),geonames-cities500
+toulouse-fr,Toulouse,France,43.60426,1.44367,fr-toulouse-arbres-urbains (etalab-2.0),geonames-cities500
+troisdorf-de,Troisdorf,Germany,50.80901,7.14968,de-troisdorf-baumkataster (DL-DE-ZERO-2.0),geonames-cities500
+turin-it,Turin,Italy,45.07233,7.66802,it-torino-alberate (CC-BY (version not stated)),cities.csv (natural-earth-10m-populated-places-5.1.2)
+umea-se,Umeå,Sweden,63.82842,20.25972,se-umea-trad (CC0-1.0),geonames-cities500
+utrecht-nl,Utrecht,Netherlands,52.09083,5.12222,nl-utrecht-bomenkaart (CC-BY-4.0),geonames-cities500
+valencia-es,Valencia,Spain,39.48696,-0.40196,es-valencia-arbolado (CC-BY-4.0),cities.csv (natural-earth-10m-populated-places-5.1.2)
+vancouver-ca,Vancouver,Canada,49.24966,-123.11934,ca-bc-vancouver-public-trees (LicenseRef-OGL-Vancouver),geonames-cities500
+vienna-at,Vienna,Austria,48.20196,16.36469,at-wien-baumkataster (CC-BY-4.0),cities.csv (natural-earth-10m-populated-places-5.1.2)
+waite-arboretum-adelaide-au,Waite Arboretum (Adelaide),Australia,-34.96628,138.64222,au-waite-arboretum-trees (CC-BY-4.0),geonames-cities500 (representative place: Urrbrae)
+winnipeg-ca,Winnipeg,Canada,49.8844,-97.14704,ca-mb-winnipeg-tree-inventory (OGL-Canada-2.0),geonames-cities500
+wyndham-au,Wyndham,Australia,-37.9,144.66667,au-wyndham-trees (CC-BY-2.5-AU),geonames-cities500 (representative place: Werribee)
+yarra-au,Yarra,Australia,-37.81819,145.00176,au-yarra-street-park-trees (CC-BY-4.0),geonames-cities500 (representative place: Richmond)
+york-gb,York,United Kingdom,53.95763,-1.08271,gb-york-council-owned-trees (OGL-UK-3.0); uk-york-private-trees (OGL-UK-3.0),geonames-cities500
+zurich-ch,Zurich,Switzerland,47.38193,8.54806,ch-zuerich-baumkataster (CC0-1.0),cities.csv (natural-earth-10m-populated-places-5.1.2)

@@ -8,8 +8,8 @@
 
 | File | Content |
 |---|---|
-| [`shares_by_city.csv`](shares_by_city.csv) | **Main table.** Genus and species shares per city from open city tree inventories. When a city publishes complementary datasets (street trees and park trees), they are added together. Columns: `city, country, taxon_rank (genus/species), taxon_clean, count, n_rank_total, share`. |
-| [`city_sources.csv`](city_sources.csv) | The sources behind each city's shares, each with its licence. |
+| [`shares_by_city.csv`](shares_by_city.csv) | **Main table.** Genus and species shares per city from open city tree inventories. When a city publishes complementary datasets (street trees and park trees), they are added together. Columns: `city_slug, taxon_rank (genus/species), taxon_clean, count, n_rank_total, share`. Join on `city_slug` to `city_sources.csv` for the city's name, country and centre. |
+| [`city_sources.csv`](city_sources.csv) | One row per inventory city: `city_slug, city, country, lat, lon` (WGS 84 centre), the `sources` behind its shares with their licences, and `centre_source`. Centres come from the GBIF city list (`cities.csv`) where the city is in it, otherwise from GeoNames cities500 (CC BY 4.0). For a council area or shire, the centre is a representative town, named in `centre_source` (for example Boroondara → Camberwell). |
 | [`shares_by_source.csv.gz`](shares_by_source.csv.gz) | The same per source dataset, with `licence_id, licence_url, landing_url, publisher`. |
 | [`sources.csv`](sources.csv) | One row per source: publisher, dataset, licence, the date checked, trees identified to genus, the top genera, and `sample_kind`. Two sources hold notable trees only and one is an arboretum; treat those as biased samples. |
 | [`registry.csv`](registry.csv) | **Every dataset checked (244)**, with `decision` (include / ask / exclude), the reason, the licence URL, a short quote of the licence statement, and the date checked. |
