@@ -30,7 +30,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from measure import REPO, targets
+from measure import REPO, hedge_targets, targets
 
 CMD = "/mnt/c/Windows/System32/cmd.exe"
 POWERSHELL = "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
@@ -65,9 +65,11 @@ def main() -> None:
     ap.add_argument("--timeout", type=float, default=1800.0)
     ap.add_argument("--uncapped", action="store_true", help="No vsync or frame-rate limit.")
     ap.add_argument("--query", default="", help="Viewer URL options, e.g. season=off.")
+    ap.add_argument("--hedges", action="store_true", help="Aim at hedges, not trees.")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
-    views = {"views": targets(a.product, a.cells, a.per_cell), "range": a.range,
+    pick = hedge_targets if a.hedges else targets
+    views = {"views": pick(a.product, a.cells, a.per_cell), "range": a.range,
              "pitch": a.pitch, "fps_seconds": a.fps_seconds}  # fmt: skip
 
     viewer = Path(tempfile.mkdtemp(prefix="gpu-viewer-"))
