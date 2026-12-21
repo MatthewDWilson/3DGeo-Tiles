@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.38.0] — 2026-12-21
+
+- Car-park bays on curves never overlap (owner, hub #32). A mapped one-bay `parking_space` whose drawn rectangle overlaps a neighbour's by more than 2 cm is drawn as a rectangle of its narrowest mapped width, anchored on the inner curve and clipped to the mapped polygon: neighbours meet on the inner curve and leave triangular gaps on the outer side. Straight rows and angled (parallelogram) bays are unchanged. Products change only where mapped bays overlapped: Auckland 1,197 of 5,658 mapped bays, Porirua 440 of 5,257, Tucson 49 of 596, Christchurch 38 of 493, Zurich 5 of 57; no other site.
+
 ## [0.35.0] — 2026-12-21
 
 - **The first Amazon model batch (ADR 0096):** 17 generated tree models in 8 forms (canopy fillers under 600 triangles; the Brazil nut alive, dying and dead; the umbrella emergent with buttress fins; *Euterpe*, *Oenocarpus*, *Attalea*, babaçu, açaí and buriti palms; *Cecropia*; snag and stump), chosen by species or by the new `state` field only, so existing products keep their trees. Tree library 1.4.0.

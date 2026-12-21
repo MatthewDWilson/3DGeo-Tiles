@@ -116,3 +116,75 @@ def test_large_vehicle_spaces_are_not_split() -> None:
     assert len(regular_spaces(bay, 2.5)) == 3
     (whole,) = regular_spaces(bay, 2.5, large=True)
     assert abs(whole.area - bay.area) < 1e-6
+
+
+def _curved_row(n: int = 8, r_in: float = 20.0, depth: float = 5.0, w_in: float = 2.4):
+    """Mapped bays around a curve: wedges between radii r_in and r_in + depth, each
+    w_in wide on the inner arc (so wider on the outer one), sharing their side edges."""
+    step = w_in / r_in
+    out = []
+    for i in range(n):
+        a0, a1 = i * step, (i + 1) * step
+        r_out = r_in + depth
+        out.append(
+            shapely.Polygon(
+                [
+                    (r_in * np.cos(a0), r_in * np.sin(a0)),
+                    (r_out * np.cos(a0), r_out * np.sin(a0)),
+                    (r_out * np.cos(a1), r_out * np.sin(a1)),
+                    (r_in * np.cos(a1), r_in * np.sin(a1)),
+                ]
+            )
+        )
+    return out
+
+
+def test_bays_on_a_curve_never_overlap_and_join_on_the_inner_curve() -> None:
+    from three_dgeo_tiles.terrain.parking import mapped_bays, regular_spaces
+
+    row = _curved_row()
+    w = SPEC["bay_w_m"]
+    before = [regular_spaces(g, w)[0] for g in row]
+    # The old rectangles overlap their neighbours (the reported bug).
+    assert max(before[i].intersection(before[i + 1]).area for i in range(len(row) - 1)) > 0.05
+    after = mapped_bays([(g, False) for g in row], w)
+    assert len(after) == len(row)
+    for i, (g, b) in enumerate(zip(row, after, strict=True)):
+        assert g.buffer(1e-6).covers(b)  # inside its mapped bay
+        assert b.area > 0.8 * 2.4 * 5.0
+        for j in range(i + 1, len(after)):
+            assert b.intersection(after[j]).area < 1e-6  # never overlap
+    # Neighbours meet on the inner curve and leave a gap on the outer one.
+    for i in range(len(row) - 1):
+        gap = after[i].distance(after[i + 1])
+        assert gap < 1e-6
+        ang = (i + 1) * 2.4 / 20.0
+        inner_pt = shapely.Point(20.0 * np.cos(ang), 20.0 * np.sin(ang))
+        assert after[i].distance(inner_pt) < 0.05 and after[i + 1].distance(inner_pt) < 0.05
+        outer_pt = shapely.Point(25.0 * np.cos(ang), 25.0 * np.sin(ang))
+        assert after[i].distance(outer_pt) > 0.2
+
+
+def test_straight_rows_of_mapped_bays_are_unchanged() -> None:
+    from three_dgeo_tiles.terrain.parking import mapped_bays, regular_spaces
+
+    row = [shapely.box(2.5 * i, 0, 2.5 * (i + 1), 5) for i in range(6)]
+    w = SPEC["bay_w_m"]
+    after = mapped_bays([(g, False) for g in row], w)
+    before = [r for g in row for r in regular_spaces(g, w)]
+    assert all(a.equals(b) for a, b in zip(after, before, strict=True))
+    lines = bay_lines([(g, "parking_space") for g in row], shapely.Polygon(), SPEC)
+    # Shared edges are drawn once: the union is no larger than the distinct edges.
+    edges = shapely.union_all([shapely.boundary(g) for g in row])
+    assert lines.area == pytest.approx(edges.length * SPEC["line_width_m"], rel=0.05)
+
+
+def test_angled_bays_keep_their_mapped_parallelogram() -> None:
+    from three_dgeo_tiles.terrain.parking import inner_anchored, regular_spaces
+
+    # An echelon bay is a parallelogram; when its rectangle overlaps a neighbour's, the
+    # replacement is the mapped parallelogram itself, not a sliver across its diagonal.
+    for shear in (1.0, 2.5, 4.0):
+        g = shapely.Polygon([(0, 0), (3.0, 0), (3.0 + shear, 4.5), (shear, 4.5)])
+        b = inner_anchored(g, regular_spaces(g, SPEC["bay_w_m"])[0])
+        assert b.symmetric_difference(g).area < 0.02
