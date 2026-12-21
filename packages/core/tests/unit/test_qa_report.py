@@ -74,3 +74,24 @@ def test_canopy_surface_area_is_counted_once_per_level() -> None:
     )
     assert _surface_area_by_level(s) == {"L1": 150.0, "L2": 149.0}
     assert _surface_area_by_level(s.iloc[:0]) == {}
+
+
+def test_modelled_point_clouds_make_lidar_checks_informative() -> None:
+    """ADR 0097: without LiDAR, the LoD2.2 share and the terrain-vs-ground checks compare
+    the model with itself; they are reported as info, never as blockers."""
+    from three_dgeo_tiles.qa.report import _threshold, mark_modelled
+
+    def ths() -> list[dict]:  # type: ignore[type-arg]
+        return [
+            _threshold("buildings.lod22_share", "m", 0.0, 0.8, upper=False, source="s"),
+            _threshold("roads.overlap", "m", 1.0, 0.0, source="s"),
+        ]
+
+    lidar = {"entries": [{"source_id": "nz.lidar", "version": {}}]}
+    t = ths()
+    assert mark_modelled(t, lidar) == [] and [x["status"] for x in t] == ["fail", "fail"]
+    model = {"entries": [{"source_id": "model.points", "version": {"modelled": True}}]}
+    t = ths()
+    assert mark_modelled(t, model) == ["model.points"]
+    assert [x["status"] for x in t] == ["info", "fail"]  # other checks still gate
+    assert "ADR 0097" in t[0]["note"]
