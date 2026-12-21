@@ -148,6 +148,8 @@ class MaterialSpec:
     textured: bool = False
     double_sided: bool = False
     alpha_blend: bool = False
+    #: ``alphaMode: MASK`` with this cutoff (leaf cards); None: opaque or blend.
+    alpha_cutoff: float | None = None
     texture: TextureSpec | None = None
 
 
@@ -331,6 +333,9 @@ def build_glb(
             doubleSided=m.double_sided,
             alphaMode="BLEND" if m.alpha_blend else "OPAQUE",
         )
+        if m.alpha_cutoff is not None:
+            mat.alphaMode = "MASK"
+            mat.alphaCutoff = m.alpha_cutoff
         if m.unlit:
             mat.extensions = {"KHR_materials_unlit": {}}
             extensions_used.add("KHR_materials_unlit")
