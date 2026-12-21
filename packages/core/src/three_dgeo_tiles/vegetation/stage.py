@@ -317,7 +317,7 @@ CROWN_FILL_ALGORITHM = "3"
 PATCH_SMOOTH_ALGORITHM = "1"
 #: ADR 0107: patches drawn as instanced shrubs in the near tiles; in the fingerprint only
 #: where ``vegetation.instancing.patch_shrubs`` is set.
-PATCH_SHRUBS_ALGORITHM = "2"  # 2: low-poly twins by default
+PATCH_SHRUBS_ALGORITHM = "3"  # 2: low-poly twins by default; 3: also at mid range
 #: Closed canopy colour (ADR 0099): one palette colour per cell of this size, and the
 #: lowest vertex of a patch shaded to this share of its colour.
 CANOPY_COLOUR_CELL_M = 6.0
@@ -1844,6 +1844,9 @@ class VegetationStage:
         shrub_spacing = float(shrub_cfg.get("spacing_m", 4.0))
         shrub_min_h = float(shrub_cfg.get("min_height_m", 1.5))
         shrub_overlap = float(shrub_cfg.get("crown_overlap", 0.6))
+        # the twins also stand in the mid-range level, so the switch to the slab moves out
+        # to the detail distance (ADR 0107); not with full models, which are too heavy
+        shrub_mid = shrub_form == "twin" and bool(shrub_cfg.get("mid_range", True))
 
         def shrub_scale(model: Any, h: float, rad: float) -> tuple[float, float, float]:
             s = h / inst.REF_HEIGHT_M
@@ -2000,9 +2003,18 @@ class VegetationStage:
                 dataclasses.replace(p, model=p.model + inst.MID_SUFFIX)
                 for p in placements_of(inside)
             ]
+            shrubs: list[inst.Placement] = []
+            shrub_rows: list[Mapping[str, Any]] = []
+            if shrub_mid:
+                shrub_fms = sorted(
+                    (fm for fm in by_l3.get(cell, ()) if shrub_patch(fm)),
+                    key=lambda fm: str(fm.row["feature_id"]),
+                )
+                shrubs, shrub_rows = shrubs_of(shrub_fms, grid.bounds(cell), len(inside))
             patches = [
                 fm for fm in by_l3.get(cell, ())
-                if fm.row["feature_type"] == "canopy" or str(fm.row["feature_id"]) in kept
+                if (fm.row["feature_type"] == "canopy" or str(fm.row["feature_id"]) in kept)
+                and not (shrub_mid and shrub_patch(fm))
             ]  # fmt: skip
             uris, boxes, sizes = [], [], {}
             if patches:
@@ -2015,15 +2027,15 @@ class VegetationStage:
                 uris.append(uri)
                 boxes.append(box)
                 sizes[uri] = size
-            if inside:
+            if inside or shrubs:
                 rows = [
-                    {key: t["row"][key] for key in PROPERTY_KEYS if t["row"].get(key) is not None}
-                    for t in inside
+                    {key: r[key] for key in PROPERTY_KEYS if r.get(key) is not None}
+                    for r in [t["row"] for t in inside] + list(shrub_rows)
                 ]
                 uri = f"tiles/{cell.path}.mid.trees.glb"
                 depth_up = "../" * (len(Path(uri).parts) - 1)
                 box, size = inst.instanced_glb(
-                    ws.path / uri, placements, rows, lib,
+                    ws.path / uri, placements + shrubs, rows, lib,
                     library_uri=f"{depth_up}{lib_dir_uri}", embed=embed, texture_set=textures,
                     seasonal=seasonal, roughness=material.roughness,
                 )  # fmt: skip
@@ -2032,10 +2044,16 @@ class VegetationStage:
                 sizes[uri] = size
                 qa["tiles"][uri] = {
                     "trees": len(inside), "bytes": size, "mid": True,
-                    "triangles": inst.tile_triangles(placements, lib),
+                    "triangles": inst.tile_triangles(placements + shrubs, lib),
                 }  # fmt: skip
+                if shrubs:
+                    qa["tiles"][uri]["shrubs"] = len(shrubs)
+                    qa["patch_shrubs"]["mid_shrubs"] = qa["patch_shrubs"].get(
+                        "mid_shrubs", 0
+                    ) + len(shrubs)
             fids = {str(t["row"]["feature_id"]) for t in inside}
             fids |= {str(fm.row["feature_id"]) for fm in patches}
+            fids |= {str(r["feature_id"]) for r in shrub_rows}
             return {"uris": uris, "box": Box.union(boxes), "sizes": sizes, "mid": True,
                     "tile_id": grid.tile_id(cell), "features": sorted(fids)}  # fmt: skip
 

@@ -11,7 +11,7 @@ Even with smoothed outlines (ADR 0106), low regrowth is drawn as flat slabs with
 ## Decision
 
 - **New setting:** `vegetation.instancing.patch_shrubs` (off unless `models` is set). It applies only when instancing is on.
-- **Where shrubs replace the slab:** in the near detail tiles (ADR 0101: within `near_distance_m`, 150 m by default), each `canopy_patch` is drawn as instanced shrubs instead of its slab. The mid and far levels keep the smoothed slab.
+- **Where shrubs replace the slab:** in the near detail tiles (ADR 0101: within `near_distance_m`, 150 m by default), each `canopy_patch` is drawn as instanced shrubs instead of its slab. With the twins (the default), the mid-range level carries the same shrubs (`mid_range`, default true), so the switch to the slab moves out to the detail distance (1 km by default), as for the trees. The far levels keep the smoothed slab.
 - **Placement:**
   - Shrubs stand on the global jittered lattice (ADR 0100, `chm.lattice`) at `spacing_m` (3 m on Tapajós), inside the patch outline.
   - Each point is taken by exactly one tile (half-open bounds), so a patch split across tiles has no doubles or gaps.
@@ -31,6 +31,7 @@ Even with smoothed outlines (ADR 0106), low regrowth is drawn as flat slabs with
 | shrubs (3 m lattice; the four canopy-filler twins) | 26,042 |
 | near detail tiles | 401; largest 0.20 M triangles (budget 2 M), none over |
 | near tiles, total | 56.8 MB |
+| mid-range tiles with the same shrubs | 88; largest 0.27 M triangles; 25.2 MB in all |
 | validator / QA | 0 errors / pass |
 
 `docs/evidence/amazon/tapajos-patch-shrubs.jpg` shows the same view at 140 m:
@@ -47,4 +48,4 @@ Even with smoothed outlines (ADR 0106), low regrowth is drawn as flat slabs with
 
 - Close up, regrowth is made of plants, at a small cost: the patches cover a small area.
 - **Colour:** settled for shrubs by using the twins. The full Amazon models still render darker close up, for the same reason (sparse leaf cards); that belongs to the models (ADR 0101, 0096).
-- **Open: the switch at 150 m** is still a jump from shrubs to slab. The mid level could carry low-poly shrubs as it does for trees (ADR 0101), at the cost of more instances out to the detail distance.
+- **The switch:** shrubs and slab now meet at the detail distance, as the trees do. `docs/evidence/amazon/tapajos-patch-shrubs-mid.jpg` shows 450 m: the slab's pale outlines (left) against shrubs continuous with the forest (right). The cost is about 26 k twins over the whole AOI.
