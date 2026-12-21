@@ -88,6 +88,22 @@
     - leaf-off: 23:59 (buildings re-ran: style change), validator 0/0, QA pass, 1,309 detail tiles, max 1,361,907, none over budget, 44,247 trees bare.
   - **Check:** 0 of 68,001 trees differ in detail model between the two builds. Bare: every *Quercus*, *Acer*, *Platanus* and *Betula* tree. Never bare: *Pittosporum*, *Eucalyptus*, pōhutukawa, tī kōuka.
   - **Gap:** 734 deciduous conifers (*Taxodium* 448, *Metasequoia* 286) are bare pines: there is no deciduous-conifer model.
+- **Seasons for the far trees (ADR 0095, proposed; 0.34.0; PR #72; waits for P2-20):** the owner's request on hub #24 (2026-12-20 21:35 UTC), then their colour feedback (23:25 UTC).
+  - **What:** in a seasonal product every merged vegetation vertex carries a season code (`_FEATURE_ID_1`, label `phenology`):
+    - merged trees: their own code, 0 on the trunk;
+    - mid-canopy L1/L2: the code of the nearest tree whose crown, widened by half a grid step, reaches the vertex;
+    - canopy patches: 0.
+  - **Finding (CesiumJS 1.148):** once a custom shader is set, a primitive-level feature-ID set without a property table fails to load (`CustomShaderPipelineStage.getAllPropertyIds` reads `propertyTables[id].class`). So the set points to a small `phenology` table (row c decodes code c), in schema 1.3.0, in seasonal tiles only. The shader guard is `HAS_INSTANCING || HAS_FEATURE_ID_1`, so buildings, terrain and older products are untouched.
+  - **Ottawa:**
+    - **Build:** QA pass, validator 0 errors and 0 warnings; the vegetation and tiles stages in 2:53.
+    - **Coded vertices:** L1 54,119 of 92,780 (58%), L2 146,859 of 284,476 (52%), merged L3 trees 1,064,937 of 1,965,132 (54%).
+    - **Renders from 700 m:** green on 17 Jul; red and yellow to the horizon on 11 Oct; thinning on 27 Oct; bare on 10 Dec, the conifers still green. In 0.32.0 the far canopy stayed green at the peak (`docs/evidence/seasons/ottawa-rockcliffe-far-*.jpg`).
+  - **Softer autumn colours (owner):**
+    - **Roughness:** the instanced leaves take the style's `tree.roughness` (fixed at 0.9 before; every style had 0.9).
+    - **`tree.season.autumn_value`:** scales only the autumn tones in the viewer; it reaches the viewer as `extras.phenology.autumn_value` when it is not 1.0, and the URL parameter `autumn=` overrides it.
+    - **Style:** `eastern-ontario` 0.2.0 sets roughness 1.0 and 0.7.
+    - **Before/after** (same trees, a copy of the style at 0.1.0, 11 Oct): yellows and oranges muted, greens unchanged, near and far matching (`docs/evidence/seasons/ottawa-rockcliffe-tone-{near,far}.jpg`; validator 0 errors).
+  - **Unchanged:** products without seasons (the writer's output is byte-identical without the set; unit tests), and 0.31/0.32 products in the new viewer.
 - **Burlington, the autumn spike's second site (ADR 0094, proposed; 0.33.0; PR #73):** New North End, 3.5 km², and the `us-utm18` region.
   - **Spikes (verified 2026-12-21):**
     - **LiDAR:** USGS 3DEP `VT_Statewide_1_A23` (QL1, flown April 2023, EPT on AWS) covers the AOI; `VT_Statewide_2_A23` does not. Classes 1, 2, 7, 9, 18 and 20, with no vegetation classes, so the class-1 fallback with NDVI applies (as in Tucson). Lake Champlain at 30.0 m (NAVD88).
@@ -270,7 +286,8 @@
 - **ADR numbers:** M12 uses 0060–0064; Phase 2 uses 0053–0059, then 0065 onwards.
 
 ## Blocked
-- **Asked (P2-19 on #23):** may PR #70 (seasons time slider) add the `phenology` feature-ID set and `extras.phenology` to the output contract (§5.4–5.5), in seasonal products only? Recommended: yes. Meanwhile: Ottawa and Burlington.
+- **Asked (P2-20 on #23):** may PR #72 (seasons for the far trees) add the per-vertex `phenology` set with its property table (schema 1.3.0) and `extras.phenology.autumn_value` to the output contract (§5.4–5.6), in seasonal products only? Recommended: option A. Meanwhile: the Amazon spikes.
+- **Resolved (P2-19 on #23):** the instance-level `phenology` set and `extras.phenology`: approved by the owner (option A, 2026-12-20 21:32 UTC); merged in 0.31.0 (ADR 0092).
 - **Resolved (P2-15 on #23):** the companion value `level_source = dry_bed` (plan §5.6): approved on PR #33; merged in 0.5.0 (ADR 0066). Next: a Sentinel-2 wet/dry pipeline, tested against the NAIP and LiDAR results at Tucson and the Catalina Foothills.
 - **Resolved (issue 5):** unused style roughness values: the human chose option A (honour them); done in 0.2.0 (ADR 0052).
 - **Resolved:** output contract (dev PR 54): schema 1.2.0 adds `official` and `procedural` (option A, ADR 0046, dev PR 59); Luxembourg republished.

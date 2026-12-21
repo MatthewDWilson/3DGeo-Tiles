@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.34.0] — 2026-12-21
+
+- Seasons for the far trees (ADR 0095; owner, hub #24): in a seasonal product every merged vegetation vertex (merged trees and the mid-canopy L1/L2 surfaces) carries a season code, the same code as the tree's instanced model, so the far canopy colours, thins and goes bare with the close-up trees, and colour and phase match across the switch. The per-vertex set points to a small phenology property table (schema 1.3.0, seasonal tiles only), because CesiumJS 1.148 does not load a per-vertex feature-ID set without one once a custom shader is set. Softer autumn colours: the instanced leaves take the style's tree roughness, and tree.season.autumn_value scales the autumn tones in the viewer (URL autumn=); eastern-ontario 0.2.0 sets roughness 1.0 and autumn_value 0.7. Products without seasons are unchanged.
+
 ## [0.33.0] — 2026-12-21
 
 - Autumn spike, second site (ADR 0094): Burlington, Vermont, New North End (3.5 km²), and a new region, us-utm18 (NAD83(2011) / UTM 18N, NAVD88 heights through GEOID18). Sources, all public domain and without keys: USGS 3DEP LiDAR VT_Statewide_1_A23 (QL1, April 2023, EPT on AWS), the 3DEP 1 m DEM and NAIP 2023 (0.3 m, RGBN). ERA5 1991-2020 normals in the profile: peak colour 14 Oct, leaf-out 12 May. Built with the eastern-ontario style. Acquire: a re-run after an interrupted first acquire reuses complete files instead of downloading them again.
