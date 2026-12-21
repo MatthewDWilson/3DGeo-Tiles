@@ -88,6 +88,14 @@
     - leaf-off: 23:59 (buildings re-ran: style change), validator 0/0, QA pass, 1,309 detail tiles, max 1,361,907, none over budget, 44,247 trees bare.
   - **Check:** 0 of 68,001 trees differ in detail model between the two builds. Bare: every *Quercus*, *Acer*, *Platanus* and *Betula* tree. Never bare: *Pittosporum*, *Eucalyptus*, pōhutukawa, tī kōuka.
   - **Gap:** 734 deciduous conifers (*Taxodium* 448, *Metasequoia* 286) are bare pines: there is no deciduous-conifer model.
+- **Deciduous or evergreen from land cover, and user species areas (ADR 0104; PR p2-leaf-habit; the owner on hub #32, P2-25):** a tree's leaf habit comes from the first that knows: its drawn taxon, a user species area, the Copernicus forest type (for trees of its leaf type), or the style.
+  - **Species areas:** a GeoJSON (CRS84) of polygons with `species_weights`, `deciduous_share` or both (`vegetation.species_areas`, with licence and attribution). They are fingerprinted, credited in ATTRIBUTION and `licence_refs`, and recorded in QA. The QA rule on `licence_refs` now also accepts user files the product credits.
+  - **Porirua, three builds** (`--season time-slider`; QA pass, validator 0 errors):
+    - **Land cover decides nothing:** every tree is in a "no forest" (5,349), "unknown" (3,821) or "mixed" (2,309) cell, so the land-cover build equals the style-only one.
+    - **With the example bush polygon** (`docs/examples/porirua-native-bush.geojson`): 737 trees inside, drawn as kānuka 146, māhoe 149, karamū 102 and pittosporum 52. 449 were decided by taxon and 288 by the area's share. Deciduous trees go from 5,989 to 5,597.
+  - **Ottawa (sampled, no rebuild):** land cover can decide up to 4,866 of 23,682 trees (deciduous broadleaf 5,383, evergreen needleleaf 4,480 and mixed 6,138 at the trees).
+  - **Renders, 20 July** (`docs/evidence/seasons/porirua-species-area-july.jpg`): the gully's lower and middle slopes keep their leaves. Trees outside the polygon (upper slopes, the second view's hillside) stay bare, as they should.
+  - **Fixed on the way:** the taxa table had *Fuchsia excorticata* as evergreen. A species rule may now set its own leaf habit (`tree_taxa.json` 1.1.0).
 - **Seasons for the far trees (ADR 0095; 0.47.0; PR #72; approved by the owner on hub #32, 2026-12-21, P2-20):** the owner's request on hub #24 (2026-12-20 21:35 UTC), then their colour feedback (23:25 UTC).
   - **What:** in a seasonal product every merged vegetation vertex carries a season code (`_FEATURE_ID_1`, label `phenology`):
     - merged trees: their own code, 0 on the trunk;
