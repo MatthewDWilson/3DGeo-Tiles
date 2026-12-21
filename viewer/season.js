@@ -180,5 +180,21 @@
     return shader;
   };
 
+  // A product without seasonal data shows the panel disabled, with how to build one, so
+  // the slider can be found (the owner on hub #32).
+  api.unavailable = function (test) {
+    const section = document.getElementById("season");
+    const slider = document.getElementById("seasonDay");
+    section.hidden = false;
+    section.classList.add("disabled");
+    slider.disabled = true;
+    document.getElementById("seasonClock").disabled = true;
+    document.getElementById("seasonDate").textContent = "";
+    document.getElementById("seasonSite").textContent =
+      "No seasonal data in this product. To add the slider, build with detailed trees " +
+      "and a style with tree.season.mode: time_slider (see docs/seasons.md).";
+    if (test) test.season = null;
+  };
+
   window.ThreeDGeoSeason = api;
 })();

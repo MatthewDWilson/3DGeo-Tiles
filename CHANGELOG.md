@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.35.1] — 2026-12-21
+
+- Viewer: a product without seasonal data shows the Season panel disabled, with a one-line hint on how to build with it (the owner on hub #32); docs/seasons.md, how to build a product with the seasons time slider.
+
 ## [0.35.0] — 2026-12-21
 
 - **The first Amazon model batch (ADR 0096):** 17 generated tree models in 8 forms (canopy fillers under 600 triangles; the Brazil nut alive, dying and dead; the umbrella emergent with buttress fins; *Euterpe*, *Oenocarpus*, *Attalea*, babaçu, açaí and buriti palms; *Cecropia*; snag and stump), chosen by species or by the new `state` field only, so existing products keep their trees. Tree library 1.4.0.
