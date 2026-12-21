@@ -61,8 +61,8 @@ from three_dgeo_tiles.tiles.bounds import Box
 REF_HEIGHT_M = 10.0
 LIBRARY_ID = "trees"
 #: Bump whenever any model, texture or the layout changes (ADR 0086).
-LIBRARY_VERSION = "1.5.0"  # 1.1.0: A2 (ADR 0088); 1.2.0: A3 (0089); 1.3.0: batch (0090);
-#   1.4.0: the first Amazon batch (ADR 0096); 1.5.0: leaf_mid.png (ADR 0101)
+LIBRARY_VERSION = "1.4.0"  # 1.1.0: A2 (ADR 0088); 1.2.0: A3 (0089); 1.3.0: batch (0090);
+#   1.4.0: the first Amazon batch (ADR 0096)
 #: Mean of the opaque texels of each leaf texture (0-1); the tint divides by it.
 LEAF_TEXTURE_MEAN = 0.85
 #: Models whose crown/height ratio is within this (log) distance of the best are drawn.
@@ -432,17 +432,34 @@ def _neutral(rgba: npt.NDArray[np.uint8]) -> npt.NDArray[np.uint8]:
     return out
 
 
+#: The detailed crowns' mean screen brightness against an opaque crown of the same
+#: tint, measured on the same Ottawa trees at 150-250 m (ADR 0101: luminance 0.232
+#: against 0.313): the leaf cards' cutout shows shaded interior and gaps.
+MID_BRIGHTNESS = 0.74
+
+
 def mid_texture(seed: int = 5, size: int = 128) -> bytes:
-    """The mid-range crowns' texture (ADR 0101): opaque, neutral, smooth noise around
-    ``LEAF_TEXTURE_MEAN``, so the tint gives the crown colour as on the leaves."""
+    """The mid-range crowns' texture (ADR 0101): opaque, neutral, clumped noise (leaf
+    clusters with darker gaps) of mean ``LEAF_TEXTURE_MEAN x MID_BRIGHTNESS``, so a twin
+    is as bright on screen as its detailed tree under the same tint."""
     rng = np.random.default_rng(seed)
     n = rng.normal(0.0, 1.0, (size, size))
-    for _ in range(2):  # a little smoothing, wrapped so the texture tiles
+    for _ in range(6):  # smoothing to clumps a few texels across, wrapped so it tiles
         n = (n + np.roll(n, 1, 0) + np.roll(n, -1, 0) + np.roll(n, 1, 1) + np.roll(n, -1, 1)) / 5
-    v = LEAF_TEXTURE_MEAN + 0.12 * n / max(float(n.std()), 1e-9)
+    n /= max(float(n.std()), 1e-9)
+    v = np.tanh(1.5 * n) * 0.22  # clusters and gaps, not a smooth wash
+    v = LEAF_TEXTURE_MEAN * MID_BRIGHTNESS + v - float(v.mean())
     g = np.clip(np.rint(v * 255), 0, 255).astype(np.uint8)
     rgba = np.dstack([g, g, g, np.full_like(g, 255)])
     return _png(rgba)
+
+
+def with_mid_texture(textures: TextureSet) -> TextureSet:
+    """``textures`` plus the mid-range crowns' texture, for a library with the twins
+    only, so a plain library stays byte for byte as it was (ADR 0101)."""
+    files = dict(textures.files) | {"leaf_mid.png": mid_texture()}
+    records = dict(textures.records) | {"leaf_mid.png": {"licence": GENERATED_TEXTURES}}
+    return TextureSet(files, records)
 
 
 #: Suffix of a model's mid-range twin (ADR 0101).
@@ -574,7 +591,6 @@ def texture_files(textures_dir: Path | None = None) -> TextureSet:
         "bark_pine.png": bark_texture(seed=3, base=(84, 72, 66)),
         "bark_cabbage.png": bark_texture(seed=4, base=(120, 114, 104)),
         "leaf_broadleaf.png": leaf_texture("broadleaf"),
-        "leaf_mid.png": mid_texture(),
         # one leaf per broadleaf model (A3, ADR 0089); generated: the broadleaf card
         "leaf_oak.png": leaf_texture("broadleaf"),
         "leaf_aspen.png": leaf_texture("broadleaf"),

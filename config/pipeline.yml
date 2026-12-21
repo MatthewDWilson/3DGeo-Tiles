@@ -223,7 +223,7 @@ vegetation:         # plan §6.8; archetypes, colours and seeds come from the st
     detail_distance_m: null
     # ADR 0101: a mid-range level of low-poly twins (58 triangles each) between the far
     # form and the detailed trees, which then take over at near_distance_m.
-    mid_range: {enabled: false, near_distance_m: 250}
+    mid_range: {enabled: false, near_distance_m: 150}
     max_triangles: 2000000  # per detail tile; a fuller quarter is split again
     max_depth: 2          # splits below the L3 quarters
     library:

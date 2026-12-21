@@ -474,7 +474,7 @@ def test_desert_plants_are_in_the_library() -> None:
 def test_every_material_has_a_generated_texture() -> None:
     """ADR 0089: each material's texture has a generated default, so a library builds with
     no photo textures, and a photo set may replace any subset."""
-    files = inst.texture_files().files
+    files = inst.with_mid_texture(inst.texture_files()).files  # the twins' too (ADR 0101)
     for name, mat in inst.MATERIALS.items():
         assert mat["texture"] in files, name
     for kind in ("oak", "aspen", "pinnate"):

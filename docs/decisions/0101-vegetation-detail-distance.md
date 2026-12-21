@@ -75,9 +75,15 @@ switch.
      stumps, dead trees: at most 684). Crowns use an opaque neutral texture
      (`leaf_mid.png`) tinted like the leaves. Each L3 cell gets a
      `.mid.trees.glb` (and `.mid.patches.glb`) node that refines to the detail tiles at
-     `near_distance_m`. The library becomes 1.5.0 (it gains `leaf_mid.png`), and with
-     the twins `1.5.0-mid1`; `MID_VERSION` is bumped whenever the twins change, so a stored
-     shared library never mismatches.
+     `near_distance_m`. A library with the twins is `1.4.0-mid1` and alone carries
+     `leaf_mid.png`, so the plain library stays byte for byte as it was; `MID_VERSION` is
+     bumped whenever the twins change, so a stored shared library never mismatches.
+   - **Colour match, measured:** the same Ottawa trees at 150–250 m from a 300 m camera,
+     rendered detailed and then as twins, average luminance 0.232 and 0.313: the leaf
+     cards' cutout shows shaded interior and gaps. The twins' texture is therefore
+     darker (`MID_BRIGHTNESS` 0.74) and clumped, so they match on screen.
+   - **Switch to full detail at 150 m** (`near_distance_m`): at 250 m, the 300 m camera
+     ran at 41 fps (P95 25.6 ms); at 150 m, 59.5 fps (P95 18.1 ms).
    - The colour finding: the dark detailed crowns come from the leaf cards' alpha cutout
      (30–46% opaque), not from the textures or the winding.
 6. **This changes the vegetation layer's geometric errors and adds a tile level in every

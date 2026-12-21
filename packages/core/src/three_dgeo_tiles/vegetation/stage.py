@@ -1226,7 +1226,7 @@ class VegetationStage:
             _attach_detail(
                 doc, {content_uri(c): k for c, k in detail_tiles.items()},
                 detail_l3_error(inst_cfg),
-                distance_to_error(float(mr.get("near_distance_m", 250.0)))
+                distance_to_error(float(mr.get("near_distance_m", 150.0)))
                 if mr.get("enabled") else None,
             )  # fmt: skip
         write_json(ws.path / "tileset.json", doc)
@@ -1485,6 +1485,8 @@ class VegetationStage:
         sets = DETAIL_MODELS
         tdir = cfg.get("textures_dir")  # photo textures (A2, ADR 0088); None: generated
         textures = inst.texture_files(Path(str(tdir)).expanduser() if tdir else None)
+        if mid_range:
+            textures = inst.with_mid_texture(textures)
         lib_cfg = cfg.get("library") or {}
         version = str(lib_cfg.get("version") or inst.LIBRARY_VERSION)
         if mid_range:  # a different library: the plain one stays as it was
