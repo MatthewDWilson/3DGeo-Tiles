@@ -56,6 +56,50 @@ pipeline:
 `--season`, a style whose `tree.season.mode` is `time_slider` (for example
 `styles/eastern-ontario.json`) with instancing enabled still builds the slider, as before.
 
+## Which trees lose their leaves
+
+Each tree is evergreen or deciduous, decided by the first of these that knows (ADR 0104):
+
+1. its species, where the build drew one and the species table knows its leaf habit;
+2. a **species area** you supply (below);
+3. the Copernicus forest map (evergreen or deciduous, broadleaf or needleleaf), for trees
+   of the map's leaf type;
+4. the style's share for the tree's shape (Canterbury's, if the style has none).
+
+The build's `vegetation_qa.json` counts how many trees each source decided.
+
+### Species areas
+
+Land cover often misses local forest types, for example NZ native bush, which is mostly
+evergreen. Draw polygons in any GIS and save them as GeoJSON (longitude, latitude). Each
+polygon gives `species_weights` (names and weights, as in a style), `deciduous_share`
+(0 to 1), or both:
+
+```json
+{"type": "FeatureCollection", "features": [{
+  "type": "Feature",
+  "properties": {"name": "hillside bush",
+                 "species_weights": {"Kunzea robusta": 3, "Melicytus ramiflorus": 3, "Coprosma": 2},
+                 "deciduous_share": 0.02},
+  "geometry": {"type": "Polygon", "coordinates": [[[174.848, -41.135], ...]]}}]}
+```
+
+Then name the file, its licence and its attribution in the source profile's `pipeline:`
+block or the `--config` file:
+
+```yaml
+vegetation:
+  species_areas:
+    path: ~/porirua-bush.geojson
+    licence: CC-BY-4.0
+    attribution: "Drawn by ... over the LINZ imagery"
+```
+
+- **Inside a polygon:** its species replace the style's, and its share decides any tree whose species doesn't. The first polygon in the file wins where polygons overlap.
+- **Credits:** the file is credited in the product's ATTRIBUTION.md, and in each tree's `licence_refs`.
+- **Errors:** a species name the table doesn't know stops the build, with the name shown.
+- **Example:** `docs/examples/porirua-native-bush.geojson`.
+
 ## Using the slider
 
 - Drag **Season** to a day of the year, or tick **follow clock** to follow the viewer's

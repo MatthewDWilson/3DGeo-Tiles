@@ -381,8 +381,13 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
     # ADR 0095: the far season codes re-run seasonal products only
     assert "far_seasons" not in base and "far_seasons" not in extra("leaf_on")
     assert extra("time_slider")["far_seasons"] == "1"
-    off = SimpleNamespace(config={"vegetation": {"instancing": {"enabled": False}}})
+    no_season = SimpleNamespace(section=lambda name: {})
+    off = SimpleNamespace(
+        config={"vegetation": {"instancing": {"enabled": False}}}, style=no_season
+    )
     assert stage.extra_fingerprint(off) == {}
+    # ADR 0104: leaf habit re-runs products with a season block only
+    assert "leaf_habit" not in base and extra("leaf_on")["leaf_habit"] == "1"
 
 
 def test_photo_textures_are_credited_in_the_product_attribution(tmp_path: Path) -> None:

@@ -153,8 +153,8 @@ def terrain_area(product: Path) -> dict[str, float]:
 
 
 def _feature_licences(product: Path, lock_ids: set[str]) -> dict[str, Any]:
-    """Every feature's ``licence_refs`` is a JSON list of source IDs from the lock
-    (``three_dgeo_tiles.provenance``, #62)."""
+    """Every feature's ``licence_refs`` is a JSON list of source IDs from the lock, or of
+    user files the product credits (``three_dgeo_tiles.provenance``, #62; ADR 0104)."""
     import pandas as pd
 
     path = product / "metadata" / "features.parquet"
@@ -352,7 +352,16 @@ def build_report(
         "sources": len(attributed),
         "missing": missing_attribution(sources, attributed, credited),
         "markdown": (product / "ATTRIBUTION.md").is_file(),
-        "feature_refs": _feature_licences(product, {s["source_id"] for s in sources}),
+        # A user file the product credits with its licence (ADR 0104) is a known source
+        "feature_refs": _feature_licences(
+            product,
+            {s["source_id"] for s in sources}
+            | {
+                a["source_id"]
+                for a in attr["sources"]
+                if a.get("kind") == "user_file" and a.get("licence") and a.get("attribution")
+            },
+        ),
     }
 
     # output sizes

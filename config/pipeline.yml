@@ -217,6 +217,15 @@ vegetation:         # plan §6.8; archetypes, colours and seeds come from the st
       2: {res_m: 4.0, geometric_error: 40}
   # Instanced detail trees (ADR 0082, 0086; off): below every L3 cell, or the listed ones,
   # models from models_dir (scripts/spike_instancing). Not part of any default product.
+  # ADR 0104: which trees are deciduous, where the style has a season block. In order: a
+  # drawn taxon's leaf habit, a species area's deciduous_share, the Copernicus forest
+  # type (for trees of its leaf type; mixed and unknown say nothing), the style's share.
+  leaf_habit: {land_cover: true}
+  # A user GeoJSON (CRS84) of polygons, each with species_weights (as in a style),
+  # deciduous_share (0-1) or both, for example native forest that land cover misses:
+  #   species_areas: {path: ~/areas.geojson, licence: CC-BY-4.0, attribution: "..."}
+  # (also id and title). It is a source of the product: fingerprinted and credited.
+  species_areas: null
   instancing:
     enabled: false
     cells: []             # L3 tile IDs, e.g. nztm-q/3/6130/20234; empty: every cell

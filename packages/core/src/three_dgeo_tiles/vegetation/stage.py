@@ -87,7 +87,7 @@ from three_dgeo_tiles.tiles.tileset import (
 from three_dgeo_tiles.transport.stage import terrain_meshes
 from three_dgeo_tiles.vegetation import archetypes as arch
 from three_dgeo_tiles.vegetation import contexts as vcx
-from three_dgeo_tiles.vegetation import phenology, taxa
+from three_dgeo_tiles.vegetation import leaf_habit, phenology, taxa
 from three_dgeo_tiles.vegetation import season as season_mod
 from three_dgeo_tiles.vegetation.chm import (
     CROWN_MASK_M,
@@ -748,6 +748,24 @@ def _tree_colours(companion: list[dict[str, Any]]) -> tuple[Any, Any, Any] | Non
 
 #: The season codes on merged vegetation (ADR 0095); enters seasonal fingerprints only.
 FAR_SEASONS_VERSION = "1"
+#: ADR 0104: leaf habit from land cover and species areas (seasonal products only).
+LEAF_HABIT_VERSION = "1"
+
+
+def species_areas_of(ctx: BuildContext) -> leaf_habit.SpeciesAreas | None:
+    """The build's species areas (``vegetation.species_areas``), validated: every
+    ``species_weights`` name must resolve, as in a style (ADR 0091)."""
+    sa = ctx.config["vegetation"].get("species_areas")
+    if not sa:
+        return None
+    areas = leaf_habit.load_species_areas(sa, crs.region().horizontal_crs)
+    for area in areas.areas:
+        if area.species_weights:
+            try:
+                _weighted(area.species_weights)
+            except ValueError as e:
+                raise leaf_habit.SpeciesAreasError(f"{area.name}: {e}") from None
+    return areas
 
 
 def _season_kw() -> dict[str, Any]:
@@ -841,11 +859,18 @@ class VegetationStage:
     def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any]:
         """The tree library's inputs when instancing is on (ADR 0088); nothing when it is
         off, so default products keep their fingerprints."""
+        out: dict[str, Any] = {}
+        season_cfg = style_of(ctx).section("tree").get("season") or {}
+        # ADR 0104: only products that draw seasons or name species areas change
+        if season_cfg:
+            out["leaf_habit"] = LEAF_HABIT_VERSION
+        sa = ctx.config["vegetation"].get("species_areas")
+        if sa:
+            out["species_areas"] = leaf_habit.file_sha256(Path(str(sa["path"])).expanduser())
         inst_cfg = ctx.config["vegetation"].get("instancing") or {}
         if not inst_cfg.get("enabled"):
-            return {}
-        out: dict[str, Any] = {"tree_library": library_inputs(inst_cfg)}
-        season_cfg = style_of(ctx).section("tree").get("season") or {}
+            return out
+        out["tree_library"] = library_inputs(inst_cfg)
         if season_cfg.get("mode") == season_mod.TIME_SLIDER:
             out["far_seasons"] = FAR_SEASONS_VERSION  # ADR 0095: seasonal products only
         return out
@@ -1006,9 +1031,30 @@ class VegetationStage:
         context_counts: dict[str, int] = {}
         rule_counts: dict[str, int] = {}
         taxa_drawn: dict[str, int] = {}
+        # ADR 0104: user species areas, and the Copernicus forest type for leaf habit
+        txs = np.array([t["x"] for t in all_trees], dtype=float)
+        tys = np.array([t["y"] for t in all_trees], dtype=float)
+        areas = species_areas_of(ctx)
+        tree_area = areas.at(txs, tys) if areas else [None] * len(all_trees)
+        forest_cls = None
+        if season_cfg and (cfg.get("leaf_habit") or {}).get("land_cover", True):
+            fe = ctx.entry_by_role("forest_type_grid", required=False)
+            if fe is not None:
+                fpaths = [
+                    ctx.asset_file(fe, i) for i, a in enumerate(fe.assets) if a.role == "data"
+                ]
+                forest_cls = leaf_habit.sample_classes(
+                    fpaths, crs.region().horizontal_crs, txs, tys
+                )
+        leaf_counts: dict[str, int] = {}
+        area_counts: dict[str, int] = {}
+        in_area: set[str] = set()
+        ti = -1
         for step in sorted(results):
             for t in results[step]["trees"]:
+                ti += 1
                 vctx, vlabel = next(tree_ctx)
+                area = tree_area[ti]
                 context_counts[vctx] = context_counts.get(vctx, 0) + 1
                 # ADR 0074: the style's tree section for this context
                 sec, tree_rule = style.tree_section(vctx, vlabel)
@@ -1030,15 +1076,23 @@ class VegetationStage:
                 taxon: str | None = None
                 taxon_models: tuple[str, ...] = ()
                 taxon_leaf = ""
-                if sec.get("species_weights"):
+                weights = (
+                    area.species_weights
+                    if area is not None and area.species_weights
+                    else sec.get("species_weights")
+                )
+                if area is not None:
+                    area_counts[area.name] = area_counts.get(area.name, 0) + 1
+                    in_area.add(fid)
+                if weights:
                     pick = taxa.draw(
                         style.rng(f"{fid}/species"), kind, t["height"],
-                        _weighted(sec["species_weights"]), MODEL_HEIGHTS,
+                        _weighted(weights), MODEL_HEIGHTS,
                     )  # fmt: skip
                     if pick is not None:
                         taxon, taxon_models = pick
                         taxa_drawn[taxon] = taxa_drawn.get(taxon, 0) + 1
-                        taxon_leaf = _leaf_of(sec["species_weights"]).get(taxon, "")
+                        taxon_leaf = _leaf_of(weights).get(taxon, "")
                 palette = (sec.get("crown_palette_by_archetype") or {}).get(
                     kind, sec["crown_palette"]
                 )  # issue #31: darker conifers, lighter round broadleaf
@@ -1051,9 +1105,18 @@ class VegetationStage:
                     # same) whether the build draws it bare or in leaf; a drawn taxon's
                     # leaf habit decides where the table knows it (ADR 0091 §1).
                     srng = style.rng(f"{fid}/season")
-                    deciduous = season_mod.deciduous_of(
-                        srng, kind, season_cfg["deciduous_share"], taxon_leaf
-                    )
+                    # ADR 0104: the share from a species area, else the forest type
+                    # where it knows this tree's leaf type, else the style
+                    share, how = float(season_cfg["deciduous_share"].get(kind, 0.0)), "style"
+                    if area is not None and area.deciduous_share is not None:
+                        share, how = area.deciduous_share, "species_area"
+                    elif forest_cls is not None:
+                        fs = leaf_habit.forest_share(int(forest_cls[ti]), kind)
+                        if fs is not None:
+                            share, how = fs, "land_cover"
+                    deciduous = season_mod.deciduous_of(srng, kind, {kind: share}, taxon_leaf)
+                    how = "taxon" if taxon_leaf else how
+                    leaf_counts[how] = leaf_counts.get(how, 0) + 1
                     if draw_off and deciduous:
                         crown_hex = pick_colour(srng, season_cfg["leaf_off_palette"])
                         leaf_off = True
@@ -1294,7 +1357,12 @@ class VegetationStage:
 
         for c in companion:
             c["vertical_datum"] = crs.region().vertical_crs
-            c["licence_refs"] = provenance.refs(lidar_src, provenance.role_ids(ctx.lock, "dem"))
+            c["licence_refs"] = provenance.refs(
+                lidar_src,
+                provenance.role_ids(ctx.lock, "dem"),
+                # ADR 0104: a tree drawn inside a user species area credits it
+                areas.source_id if areas and c["feature_id"] in in_area else None,
+            )
             c["algorithm_version"] = self.algorithm_version
             params: dict[str, Any] = {
                 "chm_res_m": cfg["chm_res_m"],
@@ -1331,6 +1399,18 @@ class VegetationStage:
             "contexts": {k: context_counts.get(k, 0) for k in vcx.CONTEXTS},
             "context_rules": dict(sorted(rule_counts.items())),
             **({"taxa_drawn": dict(sorted(taxa_drawn.items()))} if taxa_drawn else {}),
+            **({"leaf_habit": dict(sorted(leaf_counts.items()))} if leaf_counts else {}),
+            **(
+                {
+                    "species_areas": {
+                        **areas.credit(),
+                        "sha256": areas.sha256,
+                        "trees": dict(sorted(area_counts.items())),
+                    }
+                }
+                if areas
+                else {}
+            ),
             **({"instancing": inst_qa} if inst_qa else {}),
             **({"season": {**season, "leaf_off_trees": leaf_off_trees}} if season else {}),
             **(
@@ -1371,6 +1451,8 @@ class VegetationStage:
                 if inst_qa and inst_qa.get("texture_credits")
                 else {}
             ),
+            # A user species-area file is a source of the product (ADR 0104)
+            **({"user_sources": [areas.credit()]} if areas else {}),
             # A shared library is published beside the product (ADR 0086)
             **(
                 {"libraries": [{**inst_qa["library"], "store": str(_library_store(ctx))}]}
