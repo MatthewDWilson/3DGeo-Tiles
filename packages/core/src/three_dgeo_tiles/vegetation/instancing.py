@@ -450,25 +450,48 @@ MID_SUFFIX = "_mid"
 
 
 def mid_model(m: Model) -> Model:
-    """A model's low-poly mid-range twin (ADR 0101): one opaque crown ellipsoid fitted to
-    its leaves (48 triangles) on a five-sided trunk (10 triangles), at the model's own
-    scale, so it stands in the same place at the same size."""
+    """A model's low-poly mid-range twin (ADR 0101), at the model's own scale, so it stands
+    in the same place at the same size, on a five-sided trunk (10 triangles):
+
+    - needle leaves (conifers): an opaque cone fitted to the leaves (16 triangles);
+    - succulent (columnar cacti): an opaque column (16 triangles), no trunk;
+    - no leaves (snags, stumps, dead trees): the model itself, already low-poly;
+    - otherwise: an opaque crown ellipsoid fitted to the leaves (48 triangles)."""
     from three_dgeo_tiles.vegetation.amazon_models import lobe
     from three_dgeo_tiles.vegetation.desert_models import Builder
 
-    leaves = [q for q in m.parts if q.name.startswith("leaves")] or list(m.parts)
+    leaves = [q for q in m.parts if q.name.startswith("leaves")]
+    if not leaves:
+        return Model(m.name + MID_SUFFIX, m.parts, licence=m.licence,
+                     source=f"mid-range twin of {m.name}")  # fmt: skip
     bark = next((q.name for q in m.parts if q.name.startswith("bark")), "bark")
     p = np.concatenate([q.positions for q in leaves]).astype(np.float64)
     lo, hi = np.percentile(p, 2, axis=0), np.percentile(p, 98, axis=0)
+    hi[1] = p[:, 1].max()  # the full height: a shorter twin would shrink at the switch
     centre = (lo + hi) / 2
     centre[0] = centre[2] = 0.0  # on the trunk axis
     r_xz = max(m.crown_radius_m, 0.2)
     radii = (r_xz, max((hi[1] - lo[1]) / 2, 0.2), r_xz)
     b = Builder()
-    lobe(b, centre, radii, nu=8, nv=4, mat="leaves_mid")
-    top = max(float(lo[1]) + 0.3 * radii[1], 0.5)
+    names = {q.name for q in leaves}
+    if names == {"leaves_succulent"}:
+        y0, y1 = max(float(lo[1]), 0.0), float(hi[1])
+        b.tube("leaves_mid", np.array([[0.0, y0, 0.0], [0.0, y1, 0.0]]),
+               np.array([r_xz, r_xz * 0.8]), 8)  # fmt: skip
+        return _mid(m, b)
+    if "leaves_needle" in names:
+        b.tube("leaves_mid", np.array([[0.0, float(lo[1]), 0.0], [0.0, float(hi[1]), 0.0]]),
+               np.array([r_xz * 1.1, r_xz * 0.05]), 8)  # fmt: skip
+        top = float(lo[1]) + 0.1 * (float(hi[1]) - float(lo[1]))
+    else:
+        lobe(b, centre, radii, nu=8, nv=4, mat="leaves_mid")
+        top = max(float(lo[1]) + 0.3 * radii[1], 0.5)
     r0 = max(0.02 * REF_HEIGHT_M, 0.08)
     b.tube(bark, np.array([[0.0, 0.0, 0.0], [0.0, top, 0.0]]), np.array([r0, r0 * 0.7]), 5)
+    return _mid(m, b)
+
+
+def _mid(m: Model, b: Any) -> Model:
     parts = tuple(
         Part(mat, np.concatenate(q[0]).astype(np.float32),
              np.concatenate(q[1]).astype(np.float32),

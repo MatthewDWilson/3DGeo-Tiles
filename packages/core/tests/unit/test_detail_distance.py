@@ -36,6 +36,28 @@ def test_mid_twin_is_low_poly_at_the_same_size() -> None:
     assert inst.MATERIALS["leaves_mid"]["alpha"] is False  # an opaque crown
 
 
+def test_mid_twin_form_follows_the_model() -> None:
+    import numpy as np
+
+    from three_dgeo_tiles.vegetation import instancing as inst
+    from three_dgeo_tiles.vegetation.desert_models import Builder
+
+    # needle leaves: a cone, widest at the bottom
+    b = Builder()
+    for k in range(6):
+        y, r = 3.0 + k, 2.5 * (1 - k / 6)
+        b.tube("leaves_needle", np.array([[0, y, 0], [0, y + 0.5, 0.0]]), np.array([r, r]), 6)
+    b.tube("bark_pine", np.array([[0, 0, 0], [0, 9.0, 0]]), np.array([0.2, 0.1]), 5)
+    cone = inst.mid_model(b.model("conifer", "test"))
+    leaf = next(q for q in cone.parts if q.name == "leaves_mid").positions
+    low = np.hypot(leaf[:, 0], leaf[:, 2])[leaf[:, 1] < leaf[:, 1].mean()].max()
+    high = np.hypot(leaf[:, 0], leaf[:, 2])[leaf[:, 1] > leaf[:, 1].mean()].max()
+    assert high < 0.5 * low and cone.triangles == 26
+    # no leaves: the model itself
+    snag = inst.GENERATED_MODELS["snag"]()
+    assert inst.mid_model(snag).parts == snag.parts
+
+
 def test_mid_range_level_sits_between_l3_and_the_detail_tiles() -> None:
     from three_dgeo_tiles.tiles.bounds import Box
     from three_dgeo_tiles.vegetation.stage import _attach_detail

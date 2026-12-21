@@ -63,6 +63,22 @@ switch.
    - at least 45 fps at 300 m, 700 m and 1.2 km on the RTX 5070, in Ottawa and Tapajós;
    - before-and-after views from the same cameras;
    - a viewer test that the geometric errors follow the setting.
-5. **This changes the vegetation layer's geometric errors and adds a tile level in every
+5. **Implemented so far (PR #79), both off by default until the acceptance is met:**
+   - `vegetation.instancing.detail_distance_m` (null: `l3_error` as before). The error is
+     distance ÷ 58.5 (1080 px viewport, 60° field of view, maximum screen-space error 16),
+     so 1,000 m gives 17.1.
+   - `vegetation.instancing.mid_range: {enabled, near_distance_m: 250}`. Each library
+     model gets a twin, `<name>_mid`, at the model's own height and crown radius: an
+     opaque crown ellipsoid fitted to its leaves (48 triangles) on a five-sided trunk (10
+     triangles); a cone for needle leaves (26 in all), so conifers keep their shape; a
+     column for columnar cacti (16); and the model itself when it has no leaves (snags,
+     stumps, dead trees: at most 684). Crowns use an opaque neutral texture
+     (`leaf_mid.png`) tinted like the leaves. Each L3 cell gets a
+     `.mid.trees.glb` (and `.mid.patches.glb`) node that refines to the detail tiles at
+     `near_distance_m`. The library version gets a `-mid` suffix, so a plain library
+     stays as it was.
+   - The colour finding: the dark detailed crowns come from the leaf cards' alpha cutout
+     (30–46% opaque), not from the textures or the winding.
+6. **This changes the vegetation layer's geometric errors and adds a tile level in every
    product with instancing on.** That is the output contract (plan §5.4–5.6), so the PR
    waits for the owner's approval before merging.
