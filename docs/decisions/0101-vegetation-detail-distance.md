@@ -1,7 +1,7 @@
 # ADR 0101: Vegetation detail distance, a user setting with a mid-range form
 
-- **Status:** proposed (the measurements below; the change waits for the owner's approval,
-  plan §5.4–5.6)
+- **Status:** accepted (the owner on hub #32, 2026-12-21: "yes, approval including the
+  detailed trees, #79"; plan §5.4–5.6)
 - **Date:** 2026-12-21
 - **Context:**
   - **The owner's requests:** on hub #24 (2026-12-21): "the generalised views of

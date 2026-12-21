@@ -191,8 +191,8 @@
     document.getElementById("seasonClock").disabled = true;
     document.getElementById("seasonDate").textContent = "";
     document.getElementById("seasonSite").textContent =
-      "No seasonal data in this product. To add the slider, build with detailed trees " +
-      "and a style with tree.season.mode: time_slider (see docs/seasons.md).";
+      "No seasonal data in this product. To add the slider, build with " +
+      "--season time-slider (see docs/seasons.md).";
     if (test) test.season = null;
   };
 

@@ -4,6 +4,26 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.46.0] — 2026-12-22
+
+- Vegetation detail distance (ADR 0101): individual trees out to about 1 km. The setting is `vegetation.instancing.detail_distance_m` (default 1000). From 150 m there is a mid-range form: each tree as a low-poly twin of 16–58 triangles in the same place, size and colour. Detailed crowns are brightened to match. Frame rate stays at about 60 fps at 300 m, 700 m and 1.2 km in Ottawa and Tapajós.
+
+## [0.45.0] — 2026-12-21
+
+- Car-park bays on curves never overlap (owner, hub #32). A mapped one-bay `parking_space` whose drawn rectangle overlaps a neighbour's by more than 2 cm is drawn as a rectangle of its narrowest mapped width, anchored on the inner curve and clipped to the mapped polygon: neighbours meet on the inner curve and leave triangular gaps on the outer side. Straight rows and angled (parallelogram) bays are unchanged. Products change only where mapped bays overlapped: Auckland 1,197 of 5,658 mapped bays, Porirua 440 of 5,257, Tucson 49 of 596, Christchurch 38 of 493, Zurich 5 of 57; no other site.
+
+## [0.44.0] — 2026-12-21
+
+- Porirua as a standard test site (owner, hub #32): aois/porirua.geojson, the source profile nz-porirua and four Porirua source descriptors (Porirua 2023 LiDAR from OpenTopography, the LINZ 2023 1 m DEM and DSM, the 2025 0.075 m urban imagery; CC BY 4.0, anonymous), viewpoints, and a worked example in ADD-A-LOCATION. Default build: QA pass, validator 0 errors, 88 MB; with detailed vegetation, 131 MB. Roadmap: an "Install generalisation" line under the Phase 2 plan's continuing milestones. No change to other products.
+
+## [0.43.0] — 2026-12-21
+
+- `build --season time-slider` (ADR 0103): the season slider from one switch. It turns on the detailed trees, sets the style's season mode, and finds the site's monthly temperatures, using the first that exists: the profile, a cache, a bundled ERA5 table of the test sites, one Open-Meteo fetch (cached), or latitude. The viewer's hint and `docs/seasons.md` name the switch.
+
+## [0.39.0] — 2026-12-21
+
+- Hedges as foliage (ADR 0102): cut-out fine-leaved cards over an inset box core, so up close a hedge reads as a leafy mass, not a green wall (`barriers.hedge_cards`, on by default; barriers algorithm 5). The measuring harness can aim at hedges (`--hedges`).
+
 ## [0.35.1] — 2026-12-21
 
 - Viewer: a product without seasonal data shows the Season panel disabled, with a one-line hint on how to build with it (the owner on hub #32); docs/seasons.md, how to build a product with the seasons time slider.
