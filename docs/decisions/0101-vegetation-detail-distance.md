@@ -75,7 +75,7 @@ switch.
      stumps, dead trees: at most 684). Crowns use an opaque neutral texture
      (`leaf_mid.png`) tinted like the leaves. Each L3 cell gets a
      `.mid.trees.glb` (and `.mid.patches.glb`) node that refines to the detail tiles at
-     `near_distance_m`. A library with the twins is `1.4.0-mid5` and alone carries
+     `near_distance_m`. A library with the twins is `1.4.0-mid6` and alone carries
      `leaf_mid.png`, so the plain library stays byte for byte as it was; `MID_VERSION` is
      bumped whenever the twins change, so a stored shared library never mismatches.
    - **Colour match, measured:** the same Ottawa trees at 150–250 m from a 300 m camera,

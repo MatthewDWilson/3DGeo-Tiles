@@ -467,7 +467,7 @@ def with_mid_texture(textures: TextureSet) -> TextureSet:
 MID_SUFFIX = "_mid"
 #: Bump whenever ``mid_model`` changes: a library with the twins is version
 #: ``<LIBRARY_VERSION>-mid<MID_VERSION>``, so a stored library never mismatches.
-MID_VERSION = "5"
+MID_VERSION = "6"
 
 
 def mid_model(m: Model) -> Model:
@@ -523,7 +523,8 @@ def _mid(m: Model, b: Any) -> Model:
         if mat == "leaves_mid":
             n = np.concatenate(q[1]).astype(np.float64)
             n[:, 1] += MID_NORMAL_LIFT
-            n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+            norm = np.linalg.norm(n, axis=1, keepdims=True)
+            n = np.where(norm > 1e-6, n / np.maximum(norm, 1e-9), [0.0, 1.0, 0.0])  # the pole
             q[1][:] = [n]
     parts = tuple(
         Part(mat, np.concatenate(q[0]).astype(np.float32),

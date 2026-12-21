@@ -87,3 +87,15 @@ def test_mid_range_level_sits_between_l3_and_the_detail_tiles() -> None:
         "tiles/4/2/2.trees.glb", "tiles/4/3/2.trees.glb"]  # fmt: skip
     # the mid node's box holds its children (the 9 m tall tree tile)
     assert m["boundingVolume"]["box"] == Box((0, 0, 0), (20, 10, 9)).to_3dtiles()
+
+
+def test_every_twin_normal_is_unit_length() -> None:
+    """The validator rejects a zero normal (the lifted bottom pole, ADR 0101)."""
+    import numpy as np
+
+    from three_dgeo_tiles.vegetation import instancing as inst
+
+    for name, make in inst.GENERATED_MODELS.items():
+        for q in inst.mid_model(make()).parts:
+            n = np.linalg.norm(q.normals.astype(np.float64), axis=1)
+            assert np.allclose(n, 1.0, atol=1e-4), (name, q.name, float(n.min()))
