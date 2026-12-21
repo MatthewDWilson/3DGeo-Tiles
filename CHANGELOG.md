@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.48.0] — 2026-12-22
+
+- Deciduous or evergreen from Copernicus land cover and user species areas (ADR 0104, P2-25). Each tree's leaf habit comes from its species, else a user species area (a GeoJSON of polygons with species weights or a deciduous share, `vegetation.species_areas`, credited as a source), else the CGLS forest type for trees of its leaf type, else the style. QA counts each source. Tree fuchsia (*Fuchsia excorticata*) is now deciduous (`tree_taxa.json` 1.1.0).
+
 ## [0.47.0] — 2026-12-22
 
 - Seasons for the far trees (ADR 0095; owner, hub #24): in a seasonal product every merged vegetation vertex (merged trees and the mid-canopy L1/L2 surfaces) carries a season code, the same code as the tree's instanced model, so the far canopy colours, thins and goes bare with the close-up trees, and colour and phase match across the switch. The per-vertex set points to a small phenology property table (schema 1.3.0, seasonal tiles only), because CesiumJS 1.148 does not load a per-vertex feature-ID set without one once a custom shader is set. Softer autumn colours: the instanced leaves take the style's tree roughness, and tree.season.autumn_value scales the autumn tones in the viewer (URL autumn=); eastern-ontario 0.2.0 sets roughness 1.0 and autumn_value 0.7. Products without seasons are unchanged.

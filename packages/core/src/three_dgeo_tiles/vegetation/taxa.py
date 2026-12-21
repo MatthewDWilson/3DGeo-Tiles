@@ -157,6 +157,9 @@ def resolve(
         return NONE
     genus = table.genera.get(taxon.genus, {})
     leaf = str(genus.get("leaf", "")).replace("-", "")
+    rule = table.species.get(taxon.species, {}) if taxon.epithet else {}
+    if rule.get("leaf"):  # a species whose habit differs from its genus's (ADR 0104)
+        leaf = str(rule["leaf"])
 
     def by_model(name: str, via: str, form: str | None = None) -> Resolution:
         return Resolution(name, form, shapes[name][0], (name,), leaf, via)

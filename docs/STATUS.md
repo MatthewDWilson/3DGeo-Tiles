@@ -95,7 +95,7 @@
     - **With the example bush polygon** (`docs/examples/porirua-native-bush.geojson`): 737 trees inside, drawn as kānuka 146, māhoe 149, karamū 102 and pittosporum 52. 449 were decided by taxon and 288 by the area's share. Deciduous trees go from 5,989 to 5,597.
   - **Ottawa (sampled, no rebuild):** land cover can decide up to 4,866 of 23,682 trees (deciduous broadleaf 5,383, evergreen needleleaf 4,480 and mixed 6,138 at the trees).
   - **Renders, 20 July** (`docs/evidence/seasons/porirua-species-area-july.jpg`): the gully's lower and middle slopes keep their leaves. Trees outside the polygon (upper slopes, the second view's hillside) stay bare, as they should.
-  - **Found:** the taxa table has *Fuchsia excorticata* as evergreen; it is deciduous. To fix separately.
+  - **Fixed on the way:** the taxa table had *Fuchsia excorticata* as evergreen. A species rule may now set its own leaf habit (`tree_taxa.json` 1.1.0).
 - **Seasons for the far trees (ADR 0095; 0.47.0; PR #72; approved by the owner on hub #32, 2026-12-21, P2-20):** the owner's request on hub #24 (2026-12-20 21:35 UTC), then their colour feedback (23:25 UTC).
   - **What:** in a seasonal product every merged vegetation vertex carries a season code (`_FEATURE_ID_1`, label `phenology`):
     - merged trees: their own code, 0 on the trunk;

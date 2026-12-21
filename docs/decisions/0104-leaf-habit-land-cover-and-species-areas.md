@@ -66,4 +66,4 @@ vegetation:
 
 - Seasonal products follow the forest map where it is clear and the style elsewhere. Users can correct both with a polygon file and no code.
 - The Copernicus map is 100 m and from 2019: urban street trees mostly fall in "no forest" cells and keep the style's share.
-- Found on the way: the taxa table lists *Fuchsia excorticata* as evergreen. It is one of the few deciduous NZ natives, and the table will be corrected separately.
+- Found on the way: the taxa table took every *Fuchsia* as evergreen, but tree fuchsia (*F. excorticata*) is one of the few deciduous NZ natives. A species rule may now give its own `leaf` (`tree_taxa.json` 1.1.0), and *F. excorticata* is deciduous.

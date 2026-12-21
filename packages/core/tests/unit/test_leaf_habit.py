@@ -151,3 +151,20 @@ def test_a_known_share_keeps_the_draw_stream() -> None:
             old = season_mod.deciduous_of(a, kind, style_shares)
             new = season_mod.deciduous_of(b, kind, {kind: style_shares.get(kind, 0.0)})
             assert old == new and a.random() == b.random()
+
+
+def test_a_species_rule_can_differ_from_its_genus_leaf_habit() -> None:
+    """Tree fuchsia (Fuchsia excorticata) is deciduous; garden fuchsias stay evergreen."""
+    from three_dgeo_tiles.vegetation import taxa
+    from three_dgeo_tiles.vegetation.stage import TREE_MODELS
+
+    t = taxa.load_table()
+    idx = taxa.model_index(TREE_MODELS)
+    shapes = {m["name"]: tuple(m["shapes"]) for m in TREE_MODELS}
+
+    def leaf(name: str) -> str:
+        return taxa.weighted({name: 1}, t, idx, shapes)[0].resolution.leaf
+
+    assert leaf("Fuchsia excorticata") == "D"
+    assert leaf("Fuchsia") == "E"
+    assert leaf("Kunzea robusta") == "E"
