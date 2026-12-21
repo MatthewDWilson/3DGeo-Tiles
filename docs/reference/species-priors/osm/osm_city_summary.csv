@@ -1,0 +1,38 @@
+source_id,city_slug,city,n_trees,n_with_taxon_tag,n_genus_identified,n_species_identified,n_unidentified,via_species,via_genus,via_wikidata
+osm-trees-auckland-nz,auckland-nz,Auckland,7059,108,68,64,6991,58,1,9
+osm-trees-bangalore-in,bangalore-in,Bangalore,1293,131,114,101,1179,76,1,37
+osm-trees-bangkok-th,bangkok-th,Bangkok,12446,16,12,2,12434,1,10,1
+osm-trees-beijing-cn,beijing-cn,Beijing,969,2,2,1,967,2,0,0
+osm-trees-belo-horizonte-br,belo-horizonte-br,Belo Horizonte,678,0,0,0,678,0,0,0
+osm-trees-bogota-co,bogota-co,Bogotá,21020,176,174,162,20846,171,2,1
+osm-trees-buenos-aires-ar,buenos-aires-ar,Buenos Aires,4891,252,252,238,4639,239,12,1
+osm-trees-burlington-us-vermont,burlington-us-vermont,Burlington,869,217,139,130,730,134,5,0
+osm-trees-cairo-eg,cairo-eg,Cairo,2355,1,1,0,2354,0,1,0
+osm-trees-catalina-foothills-us-arizona,catalina-foothills-us-arizona,Catalina Foothills,1053,0,0,0,1053,0,0,0
+osm-trees-chennai-in,chennai-in,Chennai,822,0,0,0,822,0,0,0
+osm-trees-chicago-us-illinois,chicago-us-illinois,Chicago,1037,0,0,0,1037,0,0,0
+osm-trees-christchurch-nz,christchurch-nz,Christchurch,13985,74,74,71,13911,0,3,71
+osm-trees-guangzhou-cn,guangzhou-cn,Guangzhou,204,0,0,0,204,0,0,0
+osm-trees-hong-kong-hk,hong-kong-hk,Hong Kong,2615,297,297,297,2318,283,0,14
+osm-trees-kaiapoi-nz,kaiapoi-nz,Kaiapoi,1878,0,0,0,1878,0,0,0
+osm-trees-karachi-pk,karachi-pk,Karachi,66,0,0,0,66,0,0,0
+osm-trees-lima-pe,lima-pe,Lima,6030,26,2,2,6028,2,0,0
+osm-trees-london-gb,london-gb,London,55795,28408,26902,25054,28893,25591,1300,11
+osm-trees-los-angeles-us-california,los-angeles-us-california,Los Angeles,990,0,0,0,990,0,0,0
+osm-trees-luxembourg-city-lu,luxembourg-city-lu,Luxembourg City,12250,121,120,88,12130,95,25,0
+osm-trees-mataura-nz,mataura-nz,Mataura,345,0,0,0,345,0,0,0
+osm-trees-mexico-city-mx,mexico-city-mx,Mexico City,4937,296,296,289,4641,287,4,5
+osm-trees-new-york-us-new-york,new-york-us-new-york,New York,16253,231,231,28,16022,27,200,4
+osm-trees-ottawa-ca-ontario,ottawa-ca-ontario,Ottawa,49332,36693,36690,30648,12642,30693,5996,1
+osm-trees-paris-fr,paris-fr,Paris,114958,100676,100508,64979,14450,95885,4623,0
+osm-trees-porirua-nz,porirua-nz,Porirua,3187,389,389,389,2798,389,0,0
+osm-trees-rio-de-janeiro-br,rio-de-janeiro-br,Rio de Janeiro,3492,30,29,29,3463,23,0,6
+osm-trees-santiago-de-chile-cl,santiago-de-chile-cl,Santiago de Chile,12125,2778,2775,2672,9350,2668,88,19
+osm-trees-seoul-kr,seoul-kr,Seoul,2739,42,42,42,2697,41,0,1
+osm-trees-shanghai-cn,shanghai-cn,Shanghai,2790,0,0,0,2790,0,0,0
+osm-trees-taipei-tw,taipei-tw,Taipei,2221,258,225,214,1996,198,11,16
+osm-trees-tehran-ir,tehran-ir,Tehran,79,0,0,0,79,0,0,0
+osm-trees-tokyo-jp,tokyo-jp,Tokyo,6414,923,892,654,5522,717,168,7
+osm-trees-tucson-us-arizona,tucson-us-arizona,Tucson,3554,1,1,1,3553,1,0,0
+osm-trees-wuhan-cn,wuhan-cn,Wuhan,639,0,0,0,639,0,0,0
+osm-trees-zurich-ch,zurich-ch,Zurich,24392,1266,1246,944,23146,962,161,123
