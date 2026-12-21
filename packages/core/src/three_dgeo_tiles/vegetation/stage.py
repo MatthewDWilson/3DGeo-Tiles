@@ -98,6 +98,7 @@ from three_dgeo_tiles.vegetation.chm import (
     crowns,
     fill_crowns,
     smooth,
+    smooth_outline,
     tree_tops,
 )
 from three_dgeo_tiles.vegetation.midcanopy import Mosaic, cell_blocks, surface
@@ -310,6 +311,9 @@ def vegetation_mode(histogram: dict[str, int], cfg: dict[str, Any]) -> str:
 CLOSED_CANOPY_ALGORITHM = "3"
 #: The crown-fill code's version (ADR 0100), in the stage fingerprint when it is on.
 CROWN_FILL_ALGORITHM = "3"
+#: ADR 0106: smoothed patch outlines (``vegetation.patch_smooth_m``); in the fingerprint
+#: only where the setting is on.
+PATCH_SMOOTH_ALGORITHM = "1"
 #: Closed canopy colour (ADR 0099): one palette colour per cell of this size, and the
 #: lowest vertex of a patch shaded to this share of its colour.
 CANOPY_COLOUR_CELL_M = 6.0
@@ -461,10 +465,12 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
     if blds is not None:
         region = polygonal(shapely.difference(region, blds))
     patch_min = float(closed.get("patch_min_m", 0.0))
+    smooth_m = float(job.get("patch_smooth_m") or 0.0)
     for p in canopy_patches(raw, sm, in_tree):
         if p.height < patch_min:
             continue
-        clipped = polygonal(shapely.intersection(p.polygon, region))
+        outline = smooth_outline(p.polygon, smooth_m) if smooth_m else p.polygon  # ADR 0106
+        clipped = polygonal(shapely.intersection(outline, region))
         if clipped.is_empty:
             continue
         samples = interior_samples(clipped, 1.0)
@@ -481,6 +487,7 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
                 "ground": round(ground, 3),
                 "base": round(low - sink, 3),
                 "top": round(ground + p.height, 3),
+                **({"smooth_m": smooth_m} if smooth_m else {}),
                 **(
                     {"relief": relief_grid(clipped, relief_chm, dem, relief_res)}
                     if relief_res
@@ -949,6 +956,8 @@ class VegetationStage:
             out["closed_canopy"] = CLOSED_CANOPY_ALGORITHM
         if ctx.config["vegetation"].get("crown_fill"):
             out["crown_fill"] = CROWN_FILL_ALGORITHM
+        if ctx.config["vegetation"].get("patch_smooth_m"):
+            out["patch_smooth"] = PATCH_SMOOTH_ALGORITHM  # ADR 0106: only where on
         return out
 
     def run(
@@ -1042,6 +1051,7 @@ class VegetationStage:
                 "max_move_m": float(off.get("max_move_m", 0.0)),
                 "buildings": "" if local_b.is_empty else shapely.to_wkb(local_b, hex=True),
                 "relief_res_m": float((cfg.get("canopy_relief") or {}).get("res_m", 0.0)),
+                "patch_smooth_m": float(cfg.get("patch_smooth_m") or 0.0),
                 **(
                     {"closed_canopy": dict(cfg["closed_canopy"])}
                     if cfg.get("closed_canopy")
@@ -1326,7 +1336,8 @@ class VegetationStage:
                     "height_confidence": CONFIDENCE,
                     "height_source": "lidar_percentile",
                     "lod": "n/a",
-                    "reconstruction_method": "CHM region outside crowns, P90 height, rounded",
+                    "reconstruction_method": "CHM region outside crowns, P90 height, rounded"
+                    + (f", outline smoothed {p['smooth_m']:g} m" if p.get("smooth_m") else ""),
                     "synthetic_appearance": 1,
                     "style_profile": style.ref,
                 }

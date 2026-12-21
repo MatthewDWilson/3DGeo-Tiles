@@ -15,6 +15,7 @@ import shapely
 from rasterio.features import shapes
 from rasterio.transform import Affine
 from scipy import ndimage
+from shapely.geometry.base import BaseGeometry
 from skimage.feature import peak_local_max
 from skimage.segmentation import watershed
 
@@ -193,6 +194,21 @@ def canopy_patches(raw: Raster, smoothed: Raster, tree_mask: npt.NDArray[np.bool
             continue
         out.append(Patch(poly, float(np.percentile(vals, 90)), float(counts[k] * cell)))
     return out
+
+
+def smooth_outline(poly: BaseGeometry, radius_m: float) -> BaseGeometry:
+    """A patch outline without the raster's stair-steps (ADR 0106): a closing then an
+    opening by ``radius_m`` (round), then a simplify by a third of it. A patch narrower
+    than ``2 x radius_m`` keeps the closing alone rather than vanish."""
+    if radius_m <= 0 or poly.is_empty:
+        return poly
+    closed = poly.buffer(radius_m, quad_segs=4).buffer(-radius_m, quad_segs=4)
+    opened = closed.buffer(-radius_m, quad_segs=4).buffer(radius_m, quad_segs=4)
+    out = opened if opened.area >= 0.5 * poly.area else closed
+    out = shapely.make_valid(out.simplify(radius_m / 3))
+    return shapely.union_all(
+        [g for g in shapely.get_parts(out) if g.geom_type == "Polygon" and g.area > 0]
+    )
 
 
 def fill_crowns(

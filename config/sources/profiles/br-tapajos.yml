@@ -29,3 +29,5 @@ pipeline:
     # bigger than allometric is replaced by trees on a jittered 8 m lattice, with crown
     # radius 0.25 x height (about 150 crowns/ha).
     crown_fill: {radius_per_m: 0.25, spacing_m: 8.0}
+    # Low regrowth patches without the raster's stair-steps (ADR 0106).
+    patch_smooth_m: 2.0
