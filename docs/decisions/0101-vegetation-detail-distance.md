@@ -63,11 +63,11 @@ switch.
    - at least 45 fps at 300 m, 700 m and 1.2 km on the RTX 5070, in Ottawa and Tapajós;
    - before-and-after views from the same cameras;
    - a viewer test that the geometric errors follow the setting.
-5. **Implemented so far (PR #79), both off by default until the acceptance is met:**
-   - `vegetation.instancing.detail_distance_m` (null: `l3_error` as before). The error is
+5. **Implemented (PR #79), on by default once approved:**
+   - `vegetation.instancing.detail_distance_m`, default 1000 (null: `l3_error` as before). The error is
      distance ÷ 58.5 (1080 px viewport, 60° field of view, maximum screen-space error 16),
      so 1,000 m gives 17.1.
-   - `vegetation.instancing.mid_range: {enabled, near_distance_m: 250}`. Each library
+   - `vegetation.instancing.mid_range: {enabled: true, near_distance_m: 150}`. Each library
      model gets a twin, `<name>_mid`, at the model's own height and crown radius: an
      opaque crown ellipsoid fitted to its leaves (48 triangles) on a five-sided trunk (10
      triangles); a cone for needle leaves (26 in all), so conifers keep their shape; a
@@ -100,7 +100,7 @@ switch.
      The rest of the Ottawa gap at 150 m is the dark conifer cards and bright autumn
      colours that clip under the gain; at the far switch Ottawa's hue differs too (the
      far form has no seasons yet, PR #72). The twins are set to 0.9 on screen (`mid4`),
-     which puts every step within about 16%. (Editing the geometric errors in a
+     which puts every step within about 16%. Their crown normals are lifted towards up (`MID_NORMAL_LIFT`), as the opaque ellipsoids' shaded sides read blue-grey against the far form in Tapajós. (Editing the geometric errors in a
      hard-linked copy of a product broke the seasonal renders, so only real builds count.)
    - **Switch to full detail at 150 m** (`near_distance_m`): at 250 m, the 300 m camera
      ran at 41 fps (P95 25.6 ms); at 150 m, 59.5 fps (P95 18.1 ms).
@@ -109,3 +109,15 @@ switch.
 6. **This changes the vegetation layer's geometric errors and adds a tile level in every
    product with instancing on.** That is the output contract (plan §5.4–5.6), so the PR
    waits for the owner's approval before merging.
+
+## Result
+
+| | 300 m | 700 m | 1,200 m |
+|---|---|---|---|
+| Ottawa, fps, before → after | 60 → 59.9 | 60 → 59.9 | 60 → 59.4 |
+| Tapajós, fps, before → after | 60 → 59.9 | 60 → 60 | 60 → 59.6 |
+
+Before: detailed trees from 117 m. After: detailed from 150 m, twins to 1 km, the far
+form beyond. The frame rate is capped at 60 by vsync; one earlier Ottawa 300 m run gave
+49.6. Tileset memory is unchanged in Ottawa and up 6–13% in Tapajós. Evidence:
+`docs/evidence/vegetation-lod/ottawa-before-after.jpg` and `tapajos-before-after.jpg`.
