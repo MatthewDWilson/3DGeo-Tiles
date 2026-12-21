@@ -4,9 +4,13 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
-## [0.48.0] — 2026-12-22
+## [0.49.0] — 2026-12-22
 
 - Roof tone no longer turns white roofs yellow (owner, hub #32). The roof tone (HLS lightness × 0.6, saturation × 1.2) kept the high HLS saturation of near-white roofs while darkening them, so white roofs rendered khaki, yellow or lime (North City, Porirua: ortho (245, 242, 234) → #bfa560). The toned chroma is now capped at the measured chroma × saturation; it binds only above HLS lightness 0.625, so darker roofs are unchanged. Roofs whose colour changes (observed in the ortho; textured official roofs are not toned): Auckland 18,732, Christchurch 6,915, Kaiapoi 2,641, Tucson 2,244, Luxembourg 60 (of its non-official roofs), Catalina Foothills 1,019, Porirua 877, Franz Josef 315, Ottawa 210, Burlington 184, Northland rural 129, Zurich 112. Products change at every site.
+
+## [0.48.0] — 2026-12-22
+
+- Deciduous or evergreen from Copernicus land cover and user species areas (ADR 0104, P2-25). Each tree's leaf habit comes from its species, else a user species area (a GeoJSON of polygons with species weights or a deciduous share, `vegetation.species_areas`, credited as a source), else the CGLS forest type for trees of its leaf type, else the style. QA counts each source. Tree fuchsia (*Fuchsia excorticata*) is now deciduous (`tree_taxa.json` 1.1.0).
 
 ## [0.47.0] — 2026-12-22
 

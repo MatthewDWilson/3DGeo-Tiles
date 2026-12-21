@@ -250,6 +250,16 @@ class TilesStage:
         attr = attribution(ctx, credited_roles())
         if assets := asset_credits([upstream[layer].outputs for layer in layers]):
             attr["assets"] = assets  # only when present: other products are unchanged
+        # ADR 0104: user files a layer read (species areas), credited like lock sources
+        user = {
+            u["source_id"]: dict(u)
+            for layer in layers
+            for u in upstream[layer].outputs.get("user_sources", ())
+        }
+        if user:
+            attr["sources"] = sorted(
+                [*attr["sources"], *user.values()], key=lambda u: u["source_id"]
+            )
         write_json(ws.path / "attribution.json", attr)
         (ws.path / "ATTRIBUTION.md").write_text(attribution_md(attr), encoding="utf-8")
         libraries = sorted(
