@@ -88,7 +88,13 @@
     - leaf-off: 23:59 (buildings re-ran: style change), validator 0/0, QA pass, 1,309 detail tiles, max 1,361,907, none over budget, 44,247 trees bare.
   - **Check:** 0 of 68,001 trees differ in detail model between the two builds. Bare: every *Quercus*, *Acer*, *Platanus* and *Betula* tree. Never bare: *Pittosporum*, *Eucalyptus*, pōhutukawa, tī kōuka.
   - **Gap:** 734 deciduous conifers (*Taxodium* 448, *Metasequoia* 286) are bare pines: there is no deciduous-conifer model.
-- **Hedges as foliage (ADR 0102; PR #80, draft; the owner on hub #32):** a hedge was a box with a foliage texture, "a green wall" up close.
+- **The season slider from one switch (ADR 0103; PR #81; the owner on hub #32):** `build --season time-slider` turns on the detailed trees, sets the style's season mode and finds the site's monthly temperatures.
+  - The temperatures come from the first that exists: the profile, the cache, a bundled ERA5 table of the 12 test sites (within 25 km), one Open-Meteo fetch (cached), or latitude.
+  - The 12 EZ-Tree models were checked: they reproduce byte for byte from the committed presets (108 files).
+  - **Porirua** (M12's profile, AOI and lock from PR #77; sources hard-linked from M12's data folder into `~/3dgeo-data-season`): temperatures from the bundled table; maritime regime, colour peak 4 June, leaf-out 26 August. QA pass, validator 0 errors, 157 MB, 5,989 deciduous trees on the generic profile.
+  - Renders on 15 Jan, 1 May, 4 Jun, 20 Jul and 20 Sep (`docs/evidence/seasons/porirua-through-the-year.jpg`): green, then olive-yellow at the peak, bare in July, green in September; 52–60 fps.
+  - **Open:** the default deciduous share (Canterbury's 0.6) also strips native hillside bush in Porirua's winter. A lower NZ share, or one from land cover, is a follow-up.
+- **Hedges as foliage (ADR 0102; PR #80, merged as 0.39.0; the owner on hub #32):** a hedge was a box with a foliage texture, "a green wall" up close.
   - **Built:** cut-out leaf cards (the tree library's fine-leaved card) over each hedge's sides and top, 8 per m², 0.4 m, pushed up to 0.25 m out and tilted, around a box core inset to 0.6 × 0.85. One more primitive per barrier tile (`alphaMode: MASK`); `barriers.hedge_cards`, on by default; barriers algorithm 5.
   - **Measured (Kaiapoi, 1,612 hedges, 27 km):** about 1.6 M more triangles in the barrier tiles; 60 fps at 12 m and 30 m from two hedges (Edge on the RTX 5070), with and without cards. QA pass, validator 0 errors.
   - **Inspected** (`docs/evidence/hedges/kaiapoi-hedges-before-after.jpg`): the first settings (broadleaf card, 3 per m²) still read as a wall with a few large leaves; the final ones read as a leafy mass with a broken outline.
