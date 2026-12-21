@@ -255,6 +255,11 @@ class DemSampler:
             if bounds is not None:
                 window = clamped_window(ds, bounds, 2 * self.res)
             z = ds.read(1, masked=True, window=window)
+            if window is not None and np.ma.count(z) == 0:
+                # Outside the data (the nodata pad of a prepared raster): fill from the
+                # whole raster, so the nearest valid heights carry out (ADR 0097).
+                window = None
+                z = ds.read(1, masked=True)
             t = ds.window_transform(window) if window is not None else ds.transform
             self.left = float(t.c)
             self.top = float(t.f)

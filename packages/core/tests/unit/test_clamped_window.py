@@ -39,3 +39,16 @@ def test_windows_outside_read_the_nearest_edge(tmp_path: Path) -> None:
     assert np.allclose(west(np.array([305.0]), np.array([1955.0])), 0.0)  # the west edge
     probe = RasterProbe(path, (300.0, 1950.0, 314.0, 1960.0))
     assert np.isnan(probe(np.array([305.0]), np.array([1955.0]))).all()  # outside: NaN
+
+
+def test_a_window_in_the_nodata_pad_fills_from_the_whole_raster(tmp_path: Path) -> None:
+    a = np.full((100, 100), -9999.0, dtype="float32")
+    a[:, 30:] = 50.0  # the west 30 columns are a nodata pad, as in a prepared DEM
+    path = tmp_path / "pad.tif"
+    with rasterio.open(
+        path, "w", driver="GTiff", width=100, height=100, count=1, dtype="float32",
+        crs="EPSG:31981", transform=from_origin(1000.0, 2000.0, 1.0, 1.0), nodata=-9999.0,
+    ) as dst:  # fmt: skip
+        dst.write(a, 1)
+    west = DemSampler(path, (300.0, 1950.0, 314.0, 1960.0))
+    assert np.allclose(west(np.array([305.0]), np.array([1955.0])), 50.0)
