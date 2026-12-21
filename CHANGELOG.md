@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.35.0] — 2026-12-21
+
+- **The first Amazon model batch (ADR 0096):** 17 generated tree models in 8 forms (canopy fillers under 600 triangles; the Brazil nut alive, dying and dead; the umbrella emergent with buttress fins; *Euterpe*, *Oenocarpus*, *Attalea*, babaçu, açaí and buriti palms; *Cecropia*; snag and stump), chosen by species or by the new `state` field only, so existing products keep their trees. Tree library 1.4.0.
+
 ## [0.33.0] — 2026-12-21
 
 - Autumn spike, second site (ADR 0094): Burlington, Vermont, New North End (3.5 km²), and a new region, us-utm18 (NAD83(2011) / UTM 18N, NAVD88 heights through GEOID18). Sources, all public domain and without keys: USGS 3DEP LiDAR VT_Statewide_1_A23 (QL1, April 2023, EPT on AWS), the 3DEP 1 m DEM and NAIP 2023 (0.3 m, RGBN). ERA5 1991-2020 normals in the profile: peak colour 14 Oct, leaf-out 12 May. Built with the eastern-ontario style. Acquire: a re-run after an interrupted first acquire reuses complete files instead of downloading them again.

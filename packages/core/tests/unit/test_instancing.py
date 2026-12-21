@@ -373,6 +373,7 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
         "instancing.py",
         "desert_models.py",
         "rosette_models.py",
+        "amazon_models.py",
     }
     off = SimpleNamespace(config={"vegetation": {"instancing": {"enabled": False}}})
     assert stage.extra_fingerprint(off) == {}
@@ -411,7 +412,8 @@ def test_detail_models_are_data() -> None:
             assert m["name"] in inst.GENERATED_MODELS
         assert f"leaves_{m['leaf']}" in inst.MATERIALS
         assert ("bark" if m["bark"] == "broadleaf" else f"bark_{m['bark']}") in inst.MATERIALS
-        assert m["shapes"] and m["species"]
+        # a taxon, or a state of a tree (dying, dead, cut; ADR 0096)
+        assert m["shapes"] and (m.get("species") or m.get("state") in ("dying", "dead", "cut"))
     assert "cabbage_tree" in DETAIL_MODELS["round_broadleaf"]
     assert ("pine_mature", "needle", "pine") in EXPORTED_MODELS
 
@@ -485,7 +487,11 @@ def test_species_only_models_are_never_chosen_by_shape() -> None:
     from three_dgeo_tiles.vegetation import rosette_models as rm
     from three_dgeo_tiles.vegetation.stage import DETAIL_MODELS, SPECIES_ONLY, TREE_MODELS
 
-    assert {"weeping", "raintree", "crownshaft_palm", "tree_fern"} == SPECIES_ONLY
+    amazon = set(inst.GENERATED_MODELS) - {"cabbage_tree", "saguaro", "prickly_pear",
+                                            "ocotillo", "fan_palm", "feather_palm",
+                                            "crownshaft_palm", "tree_fern"}  # fmt: skip
+    assert len(amazon) == 17  # ADR 0096: in the library, chosen by species or state only
+    assert {"weeping", "raintree", "crownshaft_palm", "tree_fern"} | amazon == SPECIES_ONLY
     assert not SPECIES_ONLY & {n for ms in DETAIL_MODELS.values() for n in ms}
     assert {m["name"] for m in TREE_MODELS} >= SPECIES_ONLY
     assert DETAIL_MODELS["palm"] == ["fan_palm", "feather_palm"]

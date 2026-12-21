@@ -88,6 +88,12 @@
     - leaf-off: 23:59 (buildings re-ran: style change), validator 0/0, QA pass, 1,309 detail tiles, max 1,361,907, none over budget, 44,247 trees bare.
   - **Check:** 0 of 68,001 trees differ in detail model between the two builds. Bare: every *Quercus*, *Acer*, *Platanus* and *Betula* tree. Never bare: *Pittosporum*, *Eucalyptus*, pōhutukawa, tī kōuka.
   - **Gap:** 734 deciduous conifers (*Taxodium* 448, *Metasequoia* 286) are bare pines: there is no deciduous-conifer model.
+- **The first Amazon model batch (ADR 0096; 0.35.0):** 17 generated models in 8 forms, the third step of the owner's work plan (hub #24).
+  - **Budget check first (posted on hub #24):** at 100–120 crowns/ha a 128 m detail tile holds 165–200 fillers and 8–41 emergents; with fillers under 600 triangles that is 0.18–0.53 M, under the 2 M limit. Full-weight models in the far L1 tiles would be 5–26 M, so the canopy design needs a low-poly emergent level (about 120 triangles at L1, about 1 k at L2).
+  - **Models:** canopy fillers 526–568 triangles; Brazil nut alive / dying / dead 1,196 / 980 / 684; umbrella emergent with buttress fins 894; palms 336–2,544 (*Euterpe*, *Oenocarpus*, *Attalea*, babaçu, the açaí clump, buriti); *Cecropia* 1,420; snag 300; stump 60.
+  - **Selection:** species or state only (`by_shape: false`; the new `state` field: dying, dead, cut), so no existing product changes its trees. Library 1.4.0.
+  - **Fault found:** flat bark parts must wind like `Builder.tube`, or the lit face is culled (the first buttress fins rendered black). A test checks it.
+  - **Checks:** unit suite 746 passed; lint and mypy clean; the line-up (`docs/evidence/amazon/amazon-models-lineup.jpg`) inspected: crowns, states, palms and the lit fins as intended.
 - **Burlington, the autumn spike's second site (ADR 0094, proposed; 0.33.0; PR #73):** New North End, 3.5 km², and the `us-utm18` region.
   - **Spikes (verified 2026-12-21):**
     - **LiDAR:** USGS 3DEP `VT_Statewide_1_A23` (QL1, flown April 2023, EPT on AWS) covers the AOI; `VT_Statewide_2_A23` does not. Classes 1, 2, 7, 9, 18 and 20, with no vegetation classes, so the class-1 fallback with NDVI applies (as in Tucson). Lake Champlain at 30.0 m (NAVD88).
