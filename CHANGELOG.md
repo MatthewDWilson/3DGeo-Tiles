@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.53.0] — 2026-12-22
+
+- EDDIE plugin: restricted licences (ADR 0105, after #84). `accept_licences` is accepted in `POST /3dgeo-tiles/jobs` and as an optional repeatable WPS input (up to 16 licence IDs) and passed to the core, which refuses a build needing a licence not accepted ("licence not accepted: ..."). The Terria catalogue item of a restricted product shows the `output_licence` notice and a Licence entry; the job result carries `output_licence` unchanged. Products without a restricted licence are unchanged.
+
 ## [0.52.0] — 2026-12-22
 
 - Licence gate (ADR 0105, P2-27): a source or user file with a non-commercial, share-alike (other than ODbL) or no-derivatives licence stops the build until the user accepts it (typed on a terminal, `--accept-licence <id>`, or `accept_licences` in a service request). An accepted product carries `output_licence` in attribution.json, manifest.json, QA, the build result and the viewer's attribution panel, and an Output licence section in ATTRIBUTION.md; QA blocks an unmarked restricted source. Descriptors may declare `licence_terms` for free-text licences. GUTI add-in (`scripts/guti_species_areas.py`, CC BY-NC 4.0, off by default): a species-area file for an AOI from its GUTI city. Existing products are unchanged.
