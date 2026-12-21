@@ -1,0 +1,40 @@
+{
+  "type": "FeatureCollection",
+  "name": "tapajos-tap-a03",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "aoi_id": "tapajos-tap-a03",
+        "note": "The first site without LiDAR (plan M14, ADR 0097): Tapajós National Forest area near Santarém, Pará, Brazil, the ORNL DAAC Sustainable Landscapes AOI TAP_A03 (about 5 km2): intact forest, clearings of every age, regrowth and the BR-163 edge. Chosen in the M12 Amazon scan (hub #24)."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -54.962,
+              -3.137
+            ],
+            [
+              -54.946,
+              -3.137
+            ],
+            [
+              -54.946,
+              -3.112
+            ],
+            [
+              -54.962,
+              -3.112
+            ],
+            [
+              -54.962,
+              -3.137
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

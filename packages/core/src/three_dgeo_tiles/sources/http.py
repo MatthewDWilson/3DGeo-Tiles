@@ -177,6 +177,13 @@ class HttpClient:
     def get_bytes(self, url: str, *, credential: CredentialSpec | None = None) -> bytes:
         return self._request("GET", url, credential=credential).content
 
+    def head_headers(
+        self, url: str, names: tuple[str, ...], *, credential: CredentialSpec | None = None
+    ) -> dict[str, str | None]:
+        """The response headers ``names`` (lower case) of a HEAD request."""
+        resp = self._request("HEAD", url, credential=credential)
+        return {n: resp.headers.get(n) for n in names}
+
     def head_size(self, url: str, *, credential: CredentialSpec | None = None) -> int | None:
         resp = self._request("HEAD", url, credential=credential)
         n = resp.headers.get("content-length")

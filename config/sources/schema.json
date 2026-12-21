@@ -119,7 +119,8 @@
             "tnm",
             "http_file",
             "cog_window",
-            "arcgis_image"
+            "arcgis_image",
+            "url_cog"
           ],
           "title": "Adapter",
           "type": "string"
@@ -189,7 +190,8 @@
             "lcz_grid",
             "forest_type_grid",
             "satellite_series",
-            "building_register"
+            "building_register",
+            "canopy_height_grid"
           ],
           "title": "Role",
           "type": "string"

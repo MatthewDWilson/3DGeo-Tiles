@@ -38,6 +38,7 @@ AdapterName = Literal[
     "http_file",
     "cog_window",
     "arcgis_image",
+    "url_cog",
 ]
 Role = Literal[
     "lidar",
@@ -64,6 +65,8 @@ Role = Literal[
     "satellite_series",
     #: A building register (Swiss GWR; ADR 0076): use, storeys and construction period.
     "building_register",
+    #: A canopy-height raster (Meta/WRI 1 m; ADR 0097): vegetation where there is no LiDAR.
+    "canopy_height_grid",
 ]
 
 
