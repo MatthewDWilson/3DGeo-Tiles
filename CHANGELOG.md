@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.46.0] — 2026-12-22
+
+- Vegetation detail distance (ADR 0101): individual trees out to about 1 km. The setting is `vegetation.instancing.detail_distance_m` (default 1000). From 150 m there is a mid-range form: each tree as a low-poly twin of 16–58 triangles in the same place, size and colour. Detailed crowns are brightened to match. Frame rate stays at about 60 fps at 300 m, 700 m and 1.2 km in Ottawa and Tapajós.
+
 ## [0.45.0] — 2026-12-21
 
 - Car-park bays on curves never overlap (owner, hub #32). A mapped one-bay `parking_space` whose drawn rectangle overlaps a neighbour's by more than 2 cm is drawn as a rectangle of its narrowest mapped width, anchored on the inner curve and clipped to the mapped polygon: neighbours meet on the inner curve and leave triangular gaps on the outer side. Straight rows and angled (parallelogram) bays are unchanged. Products change only where mapped bays overlapped: Auckland 1,197 of 5,658 mapped bays, Porirua 440 of 5,257, Tucson 49 of 596, Christchurch 38 of 493, Zurich 5 of 57; no other site.

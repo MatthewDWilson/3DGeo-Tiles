@@ -474,7 +474,7 @@ def test_desert_plants_are_in_the_library() -> None:
 def test_every_material_has_a_generated_texture() -> None:
     """ADR 0089: each material's texture has a generated default, so a library builds with
     no photo textures, and a photo set may replace any subset."""
-    files = inst.texture_files().files
+    files = inst.with_mid_texture(inst.texture_files()).files  # the twins' too (ADR 0101)
     for name, mat in inst.MATERIALS.items():
         assert mat["texture"] in files, name
     for kind in ("oak", "aspen", "pinnate"):
@@ -587,4 +587,15 @@ def test_seasonal_glb_splits_leaves_and_carries_phenology(tmp_path: Path) -> Non
     assert (
         "_FEATURE_ID_1"
         not in plain["nodes"][0]["extensions"]["EXT_mesh_gpu_instancing"]["attributes"]
+    )
+
+
+def test_leaf_gain_keeps_the_hue_when_it_clips() -> None:
+    """ADR 0101: the leaf cards' gain scales every channel down together past 1."""
+    f = inst.tint_factor("#c8a030", inst.LEAF_GAIN)
+    assert max(f[:3]) == 1.0
+    plain = inst.tint_factor("#c8a030")
+    assert f[1] / f[0] == pytest.approx(plain[1] / plain[0], rel=1e-3)
+    assert inst.tint_factor("#203018", inst.LEAF_GAIN)[1] == pytest.approx(
+        inst.LEAF_GAIN * inst.tint_factor("#203018")[1], rel=1e-3
     )
