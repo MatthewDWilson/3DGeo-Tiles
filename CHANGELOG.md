@@ -4,6 +4,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [Unreleased]
 
+## [0.43.0] — 2026-12-21
+
+- `build --season time-slider` (ADR 0103): the season slider from one switch. It turns on the detailed trees, sets the style's season mode, and finds the site's monthly temperatures, using the first that exists: the profile, a cache, a bundled ERA5 table of the test sites, one Open-Meteo fetch (cached), or latitude. The viewer's hint and `docs/seasons.md` name the switch.
+
 ## [0.39.0] — 2026-12-21
 
 - Hedges as foliage (ADR 0102): cut-out fine-leaved cards over an inset box core, so up close a hedge reads as a leafy mass, not a green wall (`barriers.hedge_cards`, on by default; barriers algorithm 5). The measuring harness can aim at hedges (`--hedges`).
