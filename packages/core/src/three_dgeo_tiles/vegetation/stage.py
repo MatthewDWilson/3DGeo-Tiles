@@ -25,6 +25,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import math
 from collections.abc import Container, Mapping, Sequence
 from functools import lru_cache
 from pathlib import Path
@@ -531,6 +532,28 @@ def mangrove_area(feats: StageResult) -> BaseGeometry | None:
     area = shapely.union_all(land.geometry.values[np.asarray(sel)])
     shapely.prepare(area)
     return area
+
+
+#: The default viewer (ADR 0101): CesiumJS's maximum screen-space error, and the
+#: viewport height and vertical field of view the detail distance is stated for.
+VIEWER_MAX_SSE = 16.0
+VIEWER_HEIGHT_PX = 1080.0
+VIEWER_FOV_DEG = 60.0
+
+
+def distance_to_error(distance_m: float) -> float:
+    """The geometric error at which a tile refines at ``distance_m`` from the camera in the
+    default viewer (ADR 0101): CesiumJS refines when error x height / (distance x 2
+    tan(fov / 2)) exceeds the maximum screen-space error."""
+    k = VIEWER_HEIGHT_PX / (VIEWER_MAX_SSE * 2 * math.tan(math.radians(VIEWER_FOV_DEG) / 2))
+    return round(distance_m / k, 3)
+
+
+def detail_l3_error(inst_cfg: Mapping[str, Any]) -> float:
+    """The L3 vegetation tiles' geometric error: from ``detail_distance_m`` when it is set
+    (ADR 0101), otherwise ``l3_error`` (2.0, about 117 m)."""
+    d = inst_cfg.get("detail_distance_m")
+    return distance_to_error(float(d)) if d else float(inst_cfg.get("l3_error", 2.0))
 
 
 def _attach_detail(
@@ -1179,7 +1202,7 @@ class VegetationStage:
             doc["extras"]["phenology"] = phenology.viewer_table(pheno_site)
         if detail_tiles:
             _attach_detail(doc, {content_uri(c): k for c, k in detail_tiles.items()},
-                           float(inst_cfg.get("l3_error", 2.0)))  # fmt: skip
+                           detail_l3_error(inst_cfg))  # fmt: skip
         write_json(ws.path / "tileset.json", doc)
 
         for c in companion:

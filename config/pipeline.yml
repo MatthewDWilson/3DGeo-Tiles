@@ -217,6 +217,10 @@ vegetation:         # plan §6.8; archetypes, colours and seeds come from the st
     enabled: false
     cells: []             # L3 tile IDs, e.g. nztm-q/3/6130/20234; empty: every cell
     l3_error: 2.0         # L3 tiles refine to the detail tiles near the camera
+    # ADR 0101: the distance (m) at which the detailed trees replace the far form, in the
+    # default viewer (1080 px high, 60 degree field of view, maximum screen-space error
+    # 16); it sets the L3 error (distance / 58.5) and overrides l3_error. null: l3_error.
+    detail_distance_m: null
     max_triangles: 2000000  # per detail tile; a fuller quarter is split again
     max_depth: 2          # splits below the L3 quarters
     library:
