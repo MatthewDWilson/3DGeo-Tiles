@@ -75,7 +75,7 @@ switch.
      stumps, dead trees: at most 684). Crowns use an opaque neutral texture
      (`leaf_mid.png`) tinted like the leaves. Each L3 cell gets a
      `.mid.trees.glb` (and `.mid.patches.glb`) node that refines to the detail tiles at
-     `near_distance_m`. A library with the twins is `1.4.0-mid3` and alone carries
+     `near_distance_m`. A library with the twins is `1.4.0-mid4` and alone carries
      `leaf_mid.png`, so the plain library stays byte for byte as it was; `MID_VERSION` is
      bumped whenever the twins change, so a stored shared library never mismatches.
    - **Colour match, measured:** the same Ottawa trees at 150–250 m from a 300 m camera,
@@ -87,8 +87,21 @@ switch.
      came out at 0.65 of the far form. So the detailed leaf cards are brightened instead
      (`LEAF_GAIN` = (1/0.72)^2.2 = 2.06 on the tint, all channels scaled down together
      when one passes 1, so the hue is kept), and the twins keep the palette brightness,
-     like the far form: all three forms show the palette colour. Vegetation algorithm 19.
-     The season shader's brightness clamp widens from 0.4–1.6 to 0.4–2.5 to pass it.
+     like the far form. Vegetation algorithm 19. The season shader's brightness clamp
+     widens from 0.4–1.6 to 0.4–2.5 to pass it.
+   - **Measured after the gain** (real builds; screen luminance of the trees that change
+     between two builds with the switch moved; twins at a factor of 1):
+
+     | Switch | Ottawa | Tapajós |
+     |---|---|---|
+     | Detailed → mid (150–250 m, camera at 300 m) | 1.29 | 1.09 |
+     | Far → mid (1.0–1.4 km, camera at 1.2 km) | 1.03 | 1.2 |
+
+     The rest of the Ottawa gap at 150 m is the dark conifer cards and bright autumn
+     colours that clip under the gain; at the far switch Ottawa's hue differs too (the
+     far form has no seasons yet, PR #72). The twins are set to 0.9 on screen (`mid4`),
+     which puts every step within about 16%. (Editing the geometric errors in a
+     hard-linked copy of a product broke the seasonal renders, so only real builds count.)
    - **Switch to full detail at 150 m** (`near_distance_m`): at 250 m, the 300 m camera
      ran at 41 fps (P95 25.6 ms); at 150 m, 59.5 fps (P95 18.1 ms).
    - The colour finding: the dark detailed crowns come from the leaf cards' alpha cutout

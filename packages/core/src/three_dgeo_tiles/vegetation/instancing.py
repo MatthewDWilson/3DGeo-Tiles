@@ -432,10 +432,11 @@ def _neutral(rgba: npt.NDArray[np.uint8]) -> npt.NDArray[np.uint8]:
     return out
 
 
-#: The twins' texture brightness against the leaves' (ADR 0101): 1, the palette colour,
-#: as on the far form; the leaf cards get ``LEAF_GAIN`` instead. (Matching the twins to
-#: the darker leaf cards, 0.72 ** 2.2, moved the step to the far switch at 1 km.)
-MID_BRIGHTNESS = 1.0
+#: The twins' texture brightness against the leaves' (ADR 0101). The leaf cards get
+#: ``LEAF_GAIN``; at a factor of 1 the twins measured 1.29 (Ottawa) and 1.09 (Tapajós) x
+#: the detailed trees on screen, and 1.03 and 1.2 x the far form, so they are set to 0.9
+#: on screen (the viewer writes sRGB: factor 0.9 ** 2.2), within about 16% of both.
+MID_BRIGHTNESS = round(0.9**2.2, 3)
 
 
 def mid_texture(seed: int = 5, size: int = 128) -> bytes:
@@ -466,7 +467,7 @@ def with_mid_texture(textures: TextureSet) -> TextureSet:
 MID_SUFFIX = "_mid"
 #: Bump whenever ``mid_model`` changes: a library with the twins is version
 #: ``<LIBRARY_VERSION>-mid<MID_VERSION>``, so a stored library never mismatches.
-MID_VERSION = "3"
+MID_VERSION = "4"
 
 
 def mid_model(m: Model) -> Model:
