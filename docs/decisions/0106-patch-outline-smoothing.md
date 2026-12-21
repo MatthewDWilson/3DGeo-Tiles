@@ -30,12 +30,12 @@ and the steps show as blocky patches and chequered fields of small squares
 | | Before (0) | After (2 m) |
 |---|---|---|
 | canopy patches | 1,699 | 1,685 |
-| outline vertices (patches and surfaces) | 161,050 | 33,724 (−79%) |
-| patch area | 7.025 km² | 7.035 km² (+0.14%) |
+| patch outline vertices | 147,622 | 20,296 (−86%) |
+| patch area | 0.224 km² | 0.234 km² (+4.3%) |
 | validator / QA | 0 errors / pass | 0 errors / pass |
 
 ## Consequences
 
-- The stair-steps are gone, and the tiles carry about a fifth of the outline vertices.
-- **Gaps narrower than about 2 × the radius close.** Sparse regrowth that showed as a chequer of small blocks becomes a continuous patch. The area barely changes, but the near view loses that sparseness.
+- The stair-steps are gone, and the tiles carry about a seventh of the patch outline vertices.
+- **Gaps narrower than about 2 × the radius close.** Sparse regrowth that showed as a chequer of small blocks becomes a continuous patch. Patch area grows by 4.3%, and the near view loses that sparseness.
 - **Not solved here:** the patches are still flat-topped slabs with vertical sides. Softer edges, or individual shrubs close up (the owner's near/mid/far direction, ADR 0101), are the next step and need their own decision.

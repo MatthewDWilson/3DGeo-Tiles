@@ -31,3 +31,11 @@ pipeline:
     crown_fill: {radius_per_m: 0.25, spacing_m: 8.0}
     # Low regrowth patches without the raster's stair-steps (ADR 0106).
     patch_smooth_m: 2.0
+    # Close up, regrowth patches as instanced shrubs when instancing is on (ADR 0107);
+    # the smoothed patch from the mid distance. Ignored while instancing is off.
+    instancing:
+      patch_shrubs:
+        models: [canopy_filler_0, canopy_filler_1, canopy_filler_2, canopy_filler_3, acai_palm]
+        spacing_m: 3.0
+        min_height_m: 1.5
+        crown_overlap: 0.6
