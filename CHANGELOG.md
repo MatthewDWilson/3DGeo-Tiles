@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.60.0] — 2026-12-23
+
+- Ground: contact shadows can be baked into the generated terrain texture (workstream H, ADR 0110). The new style key `ground.contact_shadow` (`strength`, optional `radii_m` and `min_height_m`) darkens the ground at the foot of walls and under tree crowns, from the surface model's height above the ground. No style file sets it, so products are unchanged. Measured with strength 0.4 at Porirua, Christchurch and Kaiapoi: product size −0.3% to +1.3%, frame time 0% to +2.2% (`docs/evidence/street-realism/`). ADR 0110 also records the owner's approval of P2-30 (lit terrain with a tiling normal map as a style option; not built yet).
+
 ## [0.59.0] — 2026-12-23
 
 - glTF writer: opt-in normal and occlusion texture slots on materials (`TextureSlot`: UV set 0 or 1, an optional `KHR_texture_transform` scale, strength), a second UV set (`TEXCOORD_1`) and tangents (`TANGENT`) on primitives (workstream H, ADR 0109). No stage uses them yet: default output is byte-identical (pinned by SHA-256 in the writer tests), and products are unchanged.
