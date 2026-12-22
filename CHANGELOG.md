@@ -2,9 +2,15 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.64.0] — 2026-12-22
+## [0.65.0] — 2026-12-22
 
 - Tree library 1.5.0: models and textures made by this project's generators are licensed CC BY 4.0 (credit "3DGeo-Tiles tree library"), as the owner decided on hub #47 (ADR 0111). The model bytes are unchanged and `library.lock` is refreshed. Products with instanced trees rebuild their vegetation once, for the new library version.
+
+## [0.64.0] — 2026-12-23
+
+- Tree-instancing code: two optional parameters, so that another model library can use it (workstream H, ADR 0112; agreed with the Phase 2 agent). Tree output is byte-identical, pinned by a test.
+  - `instanced_glb(..., materials=None)`: a materials table in place of the trees'. An entry with no texture gets a flat colour, and its parts are written without `TEXCOORD_0`.
+  - `write_library` and `store_library(..., library_id=None)`: a library with its own id, only the textures it is given, and no tree-only fields in `library.json`.
 
 ## [0.63.0] — 2026-12-23
 
