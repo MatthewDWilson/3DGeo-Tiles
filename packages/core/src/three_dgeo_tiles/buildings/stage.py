@@ -541,7 +541,11 @@ def process_batch(job: dict[str, Any]) -> dict[str, Any]:
                 "feature_id": fid,
                 "lod": lod,
                 "reconstruction_method": method,
-                "height_source": source,
+                # P2-23, ADR 0108: heights measured on a modelled source say "model"
+                "height_source": provenance.height_source(
+                    source,
+                    bool(job.get("modelled_dsm" if source == "dsm" else "modelled_lidar")),
+                ),
                 "height_confidence": conf,
                 "fallback_reason": reason,
                 "ground_elev_m": round(h.ground, 3),
@@ -1513,6 +1517,8 @@ class BuildingsStage:
                 "style": dict(style.doc),
                 "dem": str(prep.dir / prep.outputs["dem"]["file"]),
                 "dsm": str(prep.dir / prep.outputs["dsm"]["file"]) if "dsm" in prep.outputs else "",
+                "modelled_lidar": provenance.is_modelled(ctx.lock, "lidar"),
+                "modelled_dsm": provenance.is_modelled(ctx.lock, "dsm"),
                 "ortho": str(prep.dir / prep.outputs["ortho"]["file"])
                 if "ortho" in prep.outputs
                 else "",

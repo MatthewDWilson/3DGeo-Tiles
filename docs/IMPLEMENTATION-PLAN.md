@@ -343,7 +343,7 @@ Use the tested spike `reference/spikes/make_glb_with_metadata.py` as the startin
 - **Property table columns** (class `feature`, shared by all layers; empty string or NaN when unknown):
   - `feature_id`, `feature_type`, `name`, `class`, `source_provider`, `source_record_id`, `product_version` (STRING)
   - `height_m`, `height_confidence` (FLOAT32)
-  - `height_source` (STRING: `lidar_roofer|lidar_percentile|dsm|overture|osm|default|not_observed|official|procedural`; `not_observed` from schema 1.1.0, ADR 0016; `official` and `procedural` from 1.2.0, ADR 0046)
+  - `height_source` (STRING: `lidar_roofer|lidar_percentile|dsm|overture|osm|default|not_observed|official|procedural|model`; `not_observed` from schema 1.1.0, ADR 0016; `official` and `procedural` from 1.2.0, ADR 0046; `model` from 1.4.0, ADR 0108)
   - `lod` (STRING: `LoD2.2|LoD1.2|LoD1|n/a`)
   - `reconstruction_method` (STRING)
   - `synthetic_appearance` (UINT8)
@@ -402,6 +402,8 @@ build/<aoi_id>/latest.json                # mutable pointer, written atomically 
 (Amendment, 0.48.0, approved in Decisions batch 2, P2-26 (the owner on hub #32, 2026-12-21 14:57 UTC: "#83: approve"): a user species-area file (`vegetation.species_areas`, ADR 0104) is a source of the product. `attribution.json` lists it in `sources` with `kind: "user_file"`, its licence and attribution, `ATTRIBUTION.md` gets its section, and every tree drawn inside it has its id (`user.species_areas.<name>`) in `licence_refs`. Lock sources are unchanged.)
 
 (Amendment, 0.52.0, approved in Decisions batch 2, P2-27 (the owner on #23, 2026-12-21 21:59 UTC: "Approved - go ahead and merge"): when the user accepts a restricted licence (non-commercial, share-alike other than ODbL, or no-derivatives; ADR 0105), `attribution.json` and `manifest.json` gain `output_licence: {restricted, licences, reasons, sources, notice}` and `ATTRIBUTION.md` an "Output licence" section first. Products with no restricted source are unchanged.)
+
+(Amendment, approved in Decisions batch 2, P2-23 (the owner on hub #24, 2026-12-22 03:55 UTC: "option A with the addition of the model source. Please go ahead."): `height_source` gains `model`, for heights measured on a modelled source (ADR 0097: no LiDAR; terrain and canopy from global rasters) where they would otherwise say `lidar_roofer`, `lidar_percentile` or `dsm`. The metadata schema goes from 1.2.0 to 1.4.0, and the seasonal variant from 1.3.0 to 1.5.0 (1.4.0 plus `phenology`). Products from observed sources have the same values; see ADR 0108.)
 
 (As built: publish writes `qa/qa-report.{json,md}`, `qa/validator-report.json`, `qa/stages.json` and `qa/stages/<stage>_qa.json`, but no `qa/screenshots/`. Screenshots come from the Playwright viewer suite (§5.9) and are kept outside the product.)
 

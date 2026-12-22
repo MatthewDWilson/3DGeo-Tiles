@@ -60,3 +60,21 @@ def parse(value: Any) -> list[str]:
 def role_ids(lock: Any, *roles: str) -> list[str]:
     """Source IDs of the lock entries with any of ``roles`` (sorted)."""
     return sorted(e.source_id for e in lock.entries if e.role in roles)
+
+
+#: Height sources that claim an observation (LiDAR or a surface model). A height taken
+#: from a modelled source (ADR 0097) is labelled ``model`` instead (P2-23, ADR 0108).
+OBSERVED_HEIGHT_SOURCES = frozenset({"lidar_roofer", "lidar_percentile", "dsm"})
+
+
+def is_modelled(lock: Any, *roles: str) -> bool:
+    """True when every lock entry with one of ``roles`` is modelled, not observed
+    (``version.modelled``, ADR 0097), and there is at least one."""
+    entries = [e for e in lock.entries if e.role in roles]
+    return bool(entries) and all((e.version or {}).get("modelled") is True for e in entries)
+
+
+def height_source(observed: str, modelled: bool) -> str:
+    """``observed`` (e.g. ``lidar_percentile``), or ``model`` when the heights it names
+    came from a modelled source (P2-23, ADR 0108)."""
+    return "model" if modelled and observed in OBSERVED_HEIGHT_SOURCES else observed

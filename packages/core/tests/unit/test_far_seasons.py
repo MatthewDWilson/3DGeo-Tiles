@@ -73,7 +73,7 @@ def test_surface_glb_gives_every_primitive_the_set(tmp_path: Path) -> None:
                 extra_label=phenology.LABEL, extra_table=phenology.season_table,
                 schema=phenology.season_schema())  # fmt: skip
     assert all(len(s) == 1 for s in _sets(plain))
-    assert _doc(plain)["extensions"]["EXT_structural_metadata"]["schema"]["version"] == "1.2.0"
+    assert _doc(plain)["extensions"]["EXT_structural_metadata"]["schema"]["version"] == "1.4.0"
     sets = _sets(seasonal)
     assert len(sets) == 2
     for s in sets:  # both primitives, the one without codes too (zeros)
@@ -81,7 +81,7 @@ def test_surface_glb_gives_every_primitive_the_set(tmp_path: Path) -> None:
         assert s[1]["propertyTable"] == 1  # Cesium needs one (ADR 0095)
     assert [s[1]["featureCount"] for s in sets] == [2, 1]
     meta = _doc(seasonal)["extensions"]["EXT_structural_metadata"]
-    assert meta["schema"]["version"] == "1.3.0" and "phenology" in meta["schema"]["classes"]
+    assert meta["schema"]["version"] == "1.5.0" and "phenology" in meta["schema"]["classes"]
     table = meta["propertyTables"][1]
     assert table["class"] == "phenology" and table["count"] == ACER + 1
     from three_dgeo_tiles.validator import run_validator, validator_main

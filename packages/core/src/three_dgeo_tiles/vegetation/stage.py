@@ -974,6 +974,10 @@ class VegetationStage:
         bldg = upstream["buildings"]
         grid, aoi = ctx.grid, ctx.aoi.nztm
         lidar_src = next((e.source_id for e in ctx.lock.entries if e.role == "lidar"), None)
+        # P2-23, ADR 0108: heights from a modelled point cloud are labelled "model"
+        veg_hs = provenance.height_source(
+            "lidar_percentile", provenance.is_modelled(ctx.lock, "lidar")
+        )
         if lidar_src is None:
             raise StageError("the lock has no lidar source")
         lidar = prep.outputs["lidar"]
@@ -1253,7 +1257,7 @@ class VegetationStage:
                     "source_record_id": "",
                     "height_m": t["height"],
                     "height_confidence": CONFIDENCE,
-                    "height_source": "lidar_percentile",
+                    "height_source": veg_hs,
                     "lod": "n/a",
                     "reconstruction_method": (
                         f"CHM peak + watershed crown; archetype {kind} ({detail})"
@@ -1342,7 +1346,7 @@ class VegetationStage:
                     "source_record_id": "",
                     "height_m": p["height"],
                     "height_confidence": CONFIDENCE,
-                    "height_source": "lidar_percentile",
+                    "height_source": veg_hs,
                     "lod": "n/a",
                     "reconstruction_method": "CHM region outside crowns, P90 height, rounded"
                     + (f", outline smoothed {p['smooth_m']:g} m" if p.get("smooth_m") else ""),
@@ -1598,6 +1602,9 @@ class VegetationStage:
         ``canopy:<lidar>:<tile id>:0``. With ``pheno`` (tree x, y, crown radius, season
         code), each vertex carries the code of the nearest tree whose crown reaches it
         (ADR 0095)."""
+        veg_hs = provenance.height_source(
+            "lidar_percentile", provenance.is_modelled(ctx.lock, "lidar")
+        )
         grid, aoi = ctx.grid, ctx.aoi.nztm
         style = style_of(ctx)
         tree_style = style.section("tree")
@@ -1672,7 +1679,7 @@ class VegetationStage:
                     "source_record_id": "",
                     "height_m": round(sm.mean_height, 3),
                     "height_confidence": CONFIDENCE,
-                    "height_source": "lidar_percentile",
+                    "height_source": veg_hs,
                     "lod": "n/a",
                     "reconstruction_method": (
                         f"smoothed CHM on a {lv['res_m']} m grid over the DEM (L{level})"

@@ -58,3 +58,24 @@ def test_restrictions_unaccepted_and_marking() -> None:
     assert mark["sources"] == ["a.guti", "d.user"]
     assert "GUTI (CC-BY-NC-4.0)" in mark["notice"]
     assert lic.output_licence([]) == {}
+
+
+def test_height_source_model_only_for_modelled_roles() -> None:
+    """P2-23, ADR 0108: observed labels become "model" only when every lock entry of the
+    role is modelled; other labels never change."""
+    from types import SimpleNamespace
+
+    from three_dgeo_tiles import provenance
+
+    def e(role: str, modelled: bool) -> SimpleNamespace:
+        return SimpleNamespace(role=role, source_id=f"{role}.x", version={"modelled": modelled})
+
+    lock = SimpleNamespace(entries=[e("lidar", True), e("dsm", False)])
+    assert provenance.is_modelled(lock, "lidar")
+    assert not provenance.is_modelled(lock, "dsm")
+    assert not provenance.is_modelled(lock, "dem")  # no entry: not modelled
+    assert provenance.height_source("lidar_percentile", True) == "model"
+    assert provenance.height_source("dsm", True) == "model"
+    assert provenance.height_source("lidar_percentile", False) == "lidar_percentile"
+    for other in ("overture", "official", "procedural", "default", "not_observed"):
+        assert provenance.height_source(other, True) == other
