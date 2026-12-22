@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.62.0] — 2026-12-23
+
+- Catalogue: vegetation model coverage (`docs/catalogue/vegetation-coverage.md`, the full table in `vegetation-coverage.csv`), the first step of the vegetation model library work (owner decisions, hub #47). For each of the 803 genera in the open species priors (8,796,918 genus-identified inventory trees in 77 cities), it gives the share of trees, the number of cities, the regions where the genus is common, the GBIF Backbone family, and how the library draws it: its own model (32 genera, 22.8% of trees), a stand-in through its crown form (269 genera, 76.4%), a form with no archetype (2) or unmapped (500 genera, 0.8%). Families are cached in `vegetation-genus-family.csv` (GBIF Backbone Taxonomy, CC BY 4.0). Regenerate with `scripts/catalogue/vegetation_coverage.py`. Docs only; products are unchanged.
+
 ## [0.61.0] — 2026-12-23
 
 - Ground and road detail as style options (workstream H, ADR 0110, decision P2-30). **Plan §5.4 is amended.** No style file sets the new keys, so products are unchanged.
