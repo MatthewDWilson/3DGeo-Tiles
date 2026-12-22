@@ -45,3 +45,24 @@ The default style with contact shadows switched on, against the before set. Code
 - **Car parks stay clean.** A first run with things from 1 m up casting shade put a dark blob under every parked car, because the surface model shows the cars and the product does not. The default now ignores anything under 2.5 m. One small dark patch remains at the Porirua car park's far corner, where something taller stands in the surface model.
 - **Roads are not shaded.** They are a separate layer above the terrain, so the shade stops at the road edge (Colombo Street). Shading the road layer is a follow-up.
 - **The effect is modest** at 1.7 m in open streets, where little ground lies near a wall or under a crown.
+
+## Ground and road detail (ADR 0110, P2-30; 23 December 2026)
+
+The default style with all three street-level options on, against the before set: `ground.contact_shadow` (strength 0.4), `ground.detail` (period 2 m, relief 5 mm, self-lit 0.39, 0.34, 0.27) and `road.detail` (period 1 m, relief 2 mm, speckle 0.06). Code as in PR #94.
+
+| Site | Product | Size | Mean frame time, 8 renders | QA / validator |
+|---|---|---|---|---|
+| Porirua | `6e110e95f1268a9b` | 117.7 MB (+1.6%) | 662 → 712 ms (+7.5%) | pass / 0 errors, 0 warnings |
+| Christchurch (500 m sub-area) | `a7a45db4f4ef3fcb` | 6.62 MB (+4.8%) | 285 → 308 ms (+8.0%) | pass / 0 errors, 0 warnings |
+| Kaiapoi | `48dc0f4b7bdf4990` | 163.0 MB (+2.6%) | 1,290 → 1,333 ms (+3.4%) | pass / 0 errors, 0 warnings |
+
+The sizes include the contact shadows (−0.3% to +1.3% of each). The frame times are from software rendering, which makes per-pixel shading dearer than a graphics card does; the check on a graphics card is part of the H1 exit.
+
+`detail/before-after-crops.jpg` shows five of the fixed views at full size, before on the left.
+
+**What the renders show:**
+- **Roads and footpaths** have a fine grey grain at 1.7 m, where they were flat colour. It reads as asphalt or chip seal. From 20 m it fades to an even tone, with no visible repeat.
+- **The ground** has a finer, fainter grain, clearest on bare and paved ground close to the camera. On grass it is hard to see.
+- **The tone is kept.** Ground and road patches measure 0.998 to 1.003 of their brightness without detail, and whole views 0.98 to 1.00.
+- **Limits:** the grain is the same on every surface (one map for all ground, one for all paved roads); there is still no kerb, so road and verge meet in a flat line.
+

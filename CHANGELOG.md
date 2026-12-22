@@ -2,6 +2,15 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.61.0] — 2026-12-23
+
+- Ground and road detail as style options (workstream H, ADR 0110, decision P2-30). **Plan §5.4 is amended.** No style file sets the new keys, so products are unchanged.
+  - `ground.detail`: the terrain is written lit, with a small generated normal map that repeats (`KHR_texture_transform`), level normals, tangents, and a self-lit share (`emissiveFactor` and the base-colour texture as `emissiveTexture`) that keeps the tone of unlit terrain.
+  - `road.detail`: paved roads get a repeating normal map and grey speckle, on a material named with the suffix `-detail`.
+  - glTF writer: `MaterialSpec.self_lit` (opt-in; output is byte-identical without it).
+  - The terrain and transport fingerprints include the detail and contact-shadow code versions only where a style switches them on.
+  - Measured with these and contact shadows on, at Porirua, Christchurch and Kaiapoi: product size +1.6% to +4.8%, frame time +3.4% to +8.0% in software rendering (`docs/evidence/street-realism/`).
+
 ## [0.60.0] — 2026-12-23
 
 - Ground: contact shadows can be baked into the generated terrain texture (workstream H, ADR 0110). The new style key `ground.contact_shadow` (`strength`, optional `radii_m` and `min_height_m`) darkens the ground at the foot of walls and under tree crowns, from the surface model's height above the ground. No style file sets it, so products are unchanged. Measured with strength 0.4 at Porirua, Christchurch and Kaiapoi: product size −0.3% to +1.3%, frame time 0% to +2.2% (`docs/evidence/street-realism/`). ADR 0110 also records the owner's approval of P2-30 (lit terrain with a tiling normal map as a style option; not built yet).
