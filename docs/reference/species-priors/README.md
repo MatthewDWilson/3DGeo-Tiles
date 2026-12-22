@@ -77,7 +77,7 @@ Twelve datasets are still undecided:
 | Layer | Licence | Coverage | Caveats |
 |---|---|---|---|
 | **GBIF** occurrences: CC0 and CC BY 4.0 records, kingdom Plantae, tree species only, within 5 km of each centre | Derived dataset **GBIF.org (22 December 2026), https://doi.org/10.15468/dd.m3dvkv**; records CC0 / CC BY 4.0 | 425 of 429 cities have records; 112 have 1,000 or more (812,410 unique records in all) | **Biodiversity records, not street trees:** observations and herbarium specimens. In Ottawa the top genus is *Rhamnus*, an invasive buckthorn. Use only where there is no inventory. |
-| **OpenStreetMap** `natural=tree` with species or genus tags, within 5 km | ODbL 1.0, © OpenStreetMap contributors | 37 cities so far (more to follow) | Tagging is very uneven: Ottawa has 36,690 identified trees, Christchurch 74, Kaiapoi none. A separate ODbL database: never merge it into the CC BY tables. |
+| **OpenStreetMap** `natural=tree` with species or genus tags, within 5 km | ODbL 1.0, © OpenStreetMap contributors | 220 of 429 cities so far (the rest to follow); 520,028 trees identified to genus; 144 cities have any, 27 have 1,000 or more | Tagging is very uneven: Paris has 100,508 identified trees, Bologna 61,709, Ottawa 36,690, but Christchurch 74, Auckland 68 and Kaiapoi none. A separate ODbL database: never merge it into the CC BY tables. |
 | **TreeGOER** v2024.07 (CHELSA variant) with CHELSA V2.1 climate | CC BY 4.0 (TreeGOER); CC0 (CHELSA) | 429 cities | **What the climate allows, not what is planted.** A species counts for a city when the city's mean annual temperature and rainfall both fall inside the species' 5–95% range. The median city gets 452 possible genera. Use it as a weak prior or a filter. TreeGOER's WorldClim variant is not used, because WorldClim is non-commercial. |
 
 ## Method
@@ -101,7 +101,7 @@ Twelve datasets are still undecided:
 
 - **Synonyms are not reconciled yet.** For example, *Platanus acerifolia* and *P. hispanica* appear separately.
 - **Common names or codes only:** Austin and Columbus (both open) need a checked name table before their shares can be computed.
-- **OSM** covers 37 cities so far.
+- **OSM** covers 220 of the 429 cities so far; the rest will be fetched in quiet hours.
 
 ## How to help
 
