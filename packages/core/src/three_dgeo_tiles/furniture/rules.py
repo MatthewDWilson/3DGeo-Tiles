@@ -1,0 +1,243 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Where street furniture goes (ADR 0112). Pure functions.
+
+Mapped objects (Overture ``base/infrastructure`` points, from OpenStreetMap) come first.
+Lamps are also placed by rule along streets that have no mapped lamp nearby. Every item
+says which it is (``source``: ``mapped`` or ``rule``).
+
+Directions are (east, north) unit vectors in the region's projected CRS; a model's front
+(+z) is turned to face that way.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import math
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass
+from typing import Any
+
+import numpy as np
+import pandas as pd
+import shapely
+from shapely.geometry.base import BaseGeometry
+
+from three_dgeo_tiles.layout import MINOR_CLASSES, at_grade_parts, off_street
+
+MAPPED = "mapped"
+RULE = "rule"
+
+
+@dataclass(frozen=True)
+class Item:
+    """One piece of furniture, on the ground at (x, y)."""
+
+    feature_id: str
+    cls: str  # the mapped class: street_lamp, bench, ...
+    model: str  # a model of the furniture library
+    x: float
+    y: float
+    facing: tuple[float, float]  # (east, north), unit length
+    source: str  # MAPPED or RULE
+    source_record_id: str = ""  # the Overture id of a mapped object
+    road_id: str = ""  # the street a rule item was placed along
+
+
+def yaw_towards(east: float, north: float) -> float:
+    """The rotation about glTF +y that turns a model's front (+z) to face
+    (``east``, ``north``). In the layer frame +x is east and +z is south."""
+    return math.atan2(east, -north)
+
+
+def _unit(dx: float, dy: float) -> tuple[float, float] | None:
+    d = math.hypot(dx, dy)
+    return None if d < 1e-9 else (dx / d, dy / d)
+
+
+def _stable(key: str) -> float:
+    """A number in [0, 1) that depends only on ``key``."""
+    return int(hashlib.sha256(key.encode()).hexdigest()[:12], 16) / float(1 << 48)
+
+
+def _tags(rec: Mapping[str, Any]) -> Mapping[str, Any]:
+    tags = rec.get("source_tags") or {}
+    if isinstance(tags, list | tuple):
+        tags = dict(tags)
+    return tags if isinstance(tags, Mapping) else {}
+
+
+def _direction(tags: Mapping[str, Any]) -> tuple[float, float] | None:
+    """OSM ``direction``: degrees clockwise from north, or a compass point."""
+    raw = tags.get("direction")
+    if raw is None:
+        return None
+    compass = {"N": 0.0, "NE": 45.0, "E": 90.0, "SE": 135.0,
+               "S": 180.0, "SW": 225.0, "W": 270.0, "NW": 315.0}  # fmt: skip
+    try:
+        deg = (
+            compass[str(raw).strip().upper()] if str(raw).strip().upper() in compass else float(raw)
+        )
+    except ValueError:
+        return None
+    a = math.radians(deg)
+    return (math.sin(a), math.cos(a))
+
+
+def street_lines(
+    transport: Iterable[Mapping[str, Any]],
+    width_by_class: Mapping[str, float],
+    default_width_m: float,
+    clip: BaseGeometry | None = None,
+) -> list[tuple[str, str, float, BaseGeometry]]:
+    """``(road feature_id, class, width, centreline)`` of each at-grade public street
+    part, sorted. The same roads as ``layout.street_pieces``."""
+    out = []
+    for row in transport:
+        if row.get("feature_type") != "road" or row.get("subtype") not in (None, "road"):
+            continue
+        cls = row.get("class")
+        if cls in MINOR_CLASSES:
+            continue
+        w = row.get("width_m")
+        if w is None or pd.isna(w) or float(w) <= 0:
+            w = width_by_class.get(str(cls), default_width_m)
+        for k, part in enumerate(at_grade_parts(row)):
+            if clip is not None and not part.intersects(clip):
+                continue
+            out.append((f"{row.get('feature_id')}#{k}", str(cls), float(w), part))
+    return sorted(out, key=lambda t: t[0])
+
+
+def _model_for(cls: str, spec: Mapping[str, Any], tags: Mapping[str, Any], near_road: bool) -> str:
+    entry = spec["classes"][cls]
+    if isinstance(entry, str):
+        return entry
+    if cls == "bus_stop" and str(tags.get("shelter", "")).lower() == "yes" and "shelter" in entry:
+        return str(entry["shelter"])
+    if cls == "street_lamp" and not near_road and "path" in entry:
+        return str(entry["path"])
+    return str(entry["default"])
+
+
+def mapped_items(
+    records: Iterable[Mapping[str, Any]],
+    spec: Mapping[str, Any],
+    within: BaseGeometry,
+    streets: BaseGeometry,
+    lines: Sequence[BaseGeometry],
+) -> list[Item]:
+    """Mapped points of a class in ``spec["classes"]``, inside ``within``.
+
+    - A point on a carriageway (``streets``) moves to its nearest edge, or is dropped
+      when that is more than ``spec["max_move_m"]`` away.
+    - It faces the way its ``direction`` tag says; otherwise the nearest street
+      centreline (``lines``) within ``spec["face_road_within_m"]``; otherwise a direction
+      fixed by its id.
+    """
+    classes: Mapping[str, Any] = spec["classes"]
+    reach = float(spec["face_road_within_m"])
+    tree = shapely.STRtree(list(lines)) if len(lines) else None
+    out = []
+    for rec in records:
+        cls = rec.get("class")
+        geom = rec.get("geometry")
+        if cls not in classes or geom is None or geom.geom_type != "Point":
+            continue
+        if not within.contains(geom):
+            continue
+        moved = off_street(float(geom.x), float(geom.y), streets, float(spec["max_move_m"]))
+        if moved is None:
+            continue
+        x, y = moved[0], moved[1]
+        tags = _tags(rec)
+        to_road = None
+        if tree is not None:
+            i = tree.nearest(shapely.Point(x, y))
+            line = lines[int(i)]
+            if line.distance(shapely.Point(x, y)) <= reach:
+                q = line.interpolate(line.project(shapely.Point(x, y)))
+                to_road = _unit(q.x - x, q.y - y)
+        fid = f"furniture:overture:{rec['id']}"
+        a = 2 * math.pi * _stable(fid)
+        facing = _direction(tags) or to_road or (math.sin(a), math.cos(a))
+        out.append(
+            Item(
+                feature_id=fid,
+                cls=str(cls),
+                model=_model_for(str(cls), spec, tags, to_road is not None),
+                x=x,
+                y=y,
+                facing=facing,
+                source=MAPPED,
+                source_record_id=str(rec["id"]),
+            )
+        )
+    return sorted(out, key=lambda it: it.feature_id)
+
+
+def rule_lamps(
+    streets: Sequence[tuple[str, str, float, BaseGeometry]],
+    spec: Mapping[str, Any],
+    within: BaseGeometry,
+    mapped_lamps: Sequence[tuple[float, float]],
+    obstacles: BaseGeometry,
+) -> list[Item]:
+    """Lamps along streets that have none mapped (``spec`` is the style's
+    ``furniture.rule_lamps``).
+
+    Along each street part of a class in ``classes``, one lamp every ``spacing_m``, on
+    one side, ``setback_m`` behind the carriageway edge, its arm towards the road. The
+    side and the first position come from the street's id. A position is left out when
+    it is outside ``within``, on ``obstacles`` (buildings, water, other carriageways),
+    within ``mapped_clear_m`` of a mapped lamp, or within ``min_gap_m`` of a lamp
+    already placed (at junctions)."""
+    classes = set(spec["classes"])
+    spacing = float(spec["spacing_m"])
+    setback = float(spec["setback_m"])
+    clear = float(spec["mapped_clear_m"])
+    gap = float(spec["min_gap_m"])
+    model = str(spec["model"])
+    mapped = np.asarray(mapped_lamps, dtype=np.float64).reshape(-1, 2)
+    shapely.prepare(obstacles)
+    shapely.prepare(within)
+    placed: list[tuple[float, float]] = []
+    out: list[Item] = []
+    for rid, cls, width, line in streets:
+        if cls not in classes or line.length < spacing / 2:
+            continue
+        side = 1.0 if _stable(f"{rid}|side") < 0.5 else -1.0
+        d = spacing * (0.25 + 0.5 * _stable(f"{rid}|start"))
+        k = 0
+        while d < line.length:
+            p = line.interpolate(d)
+            a = line.interpolate(max(d - 0.5, 0.0))
+            b = line.interpolate(min(d + 0.5, line.length))
+            along = _unit(b.x - a.x, b.y - a.y)
+            d += spacing
+            k += 1
+            if along is None:
+                continue
+            # the left normal of (dx, dy) is (-dy, dx)
+            nx, ny = -along[1] * side, along[0] * side
+            off = width / 2 + setback
+            x, y = p.x + nx * off, p.y + ny * off
+            if not shapely.contains_xy(within, x, y) or shapely.contains_xy(obstacles, x, y):
+                continue
+            if len(mapped) and float(np.hypot(mapped[:, 0] - x, mapped[:, 1] - y).min()) < clear:
+                continue
+            if any(math.hypot(px - x, py - y) < gap for px, py in placed):
+                continue
+            placed.append((x, y))
+            out.append(
+                Item(
+                    feature_id=f"furniture:rule:lamp:{rid}:{k}",
+                    cls="street_lamp",
+                    model=model,
+                    x=x,
+                    y=y,
+                    facing=(-nx, -ny),
+                    source=RULE,
+                    road_id=rid.split("#")[0],
+                )
+            )
+    return sorted(out, key=lambda it: it.feature_id)
