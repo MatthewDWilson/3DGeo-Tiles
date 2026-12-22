@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.61.0] — 2026-12-22
+
+- The tree library (`trees` 1.4.0) has its own folder, `vegetation/library/` (ADR 0111). It holds `VERSION`, `models.json` and `taxa.json` (moved, unchanged), a new `catalogue.json` and `library.lock` (sha256 of every built file; a unit test rebuilds the generated models against it), README, CHANGELOG and licence notes. Triangle budgets per model size are set. No output changes.
+
 ## [0.60.0] — 2026-12-23
 
 - Ground: contact shadows can be baked into the generated terrain texture (workstream H, ADR 0110). The new style key `ground.contact_shadow` (`strength`, optional `radii_m` and `min_height_m`) darkens the ground at the foot of walls and under tree crowns, from the surface model's height above the ground. No style file sets it, so products are unchanged. Measured with strength 0.4 at Porirua, Christchurch and Kaiapoi: product size −0.3% to +1.3%, frame time 0% to +2.2% (`docs/evidence/street-realism/`). ADR 0110 also records the owner's approval of P2-30 (lit terrain with a tiling normal map as a style option; not built yet).
