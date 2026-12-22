@@ -135,7 +135,9 @@ def fetch_families(genera: list[str], have: dict[str, dict[str, str]]) -> None:
             sys.stderr.write(f"GBIF: {i + 1}/{len(todo)}\n")
         time.sleep(0.2)
     with FAMILIES.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, ["genus", "family", "gbif_usage_key", "match_type"])
+        w = csv.DictWriter(
+            f, ["genus", "family", "gbif_usage_key", "match_type"], lineterminator="\n"
+        )
         w.writeheader()
         for g in sorted(have):
             w.writerow(have[g])
@@ -231,7 +233,7 @@ def main() -> None:
             }
         )
     with OUT_CSV.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, list(rows[0]))
+        w = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
     OUT_MD.write_text(markdown(rows, all_trees, len(trees), region, trees), encoding="utf-8")
