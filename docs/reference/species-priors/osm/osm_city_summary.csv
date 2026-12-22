@@ -1,38 +1,221 @@
 source_id,city_slug,city,n_trees,n_with_taxon_tag,n_genus_identified,n_species_identified,n_unidentified,via_species,via_genus,via_wikidata
+osm-trees-aarhus-dk,aarhus-dk,Aarhus,14436,739,739,121,13697,104,614,21
+osm-trees-addis-ababa-et,addis-ababa-et,Addis Ababa,38,0,0,0,38,0,0,0
+osm-trees-al-ain-ae,al-ain-ae,Al Ain,33,0,0,0,33,0,0,0
+osm-trees-albury-au-new-south-wales,albury-au-new-south-wales,Albury,574,5,5,2,569,2,3,0
+osm-trees-allentown-us-pennsylvania,allentown-us-pennsylvania,Allentown,2831,0,0,0,2831,0,0,0
+osm-trees-anaheim-us-california,anaheim-us-california,Anaheim,7975,676,676,19,7299,19,657,0
+osm-trees-antalya-tr,antalya-tr,Antalya,117,0,0,0,117,0,0,0
 osm-trees-auckland-nz,auckland-nz,Auckland,7059,108,68,64,6991,58,1,9
+osm-trees-augusta-us-georgia,augusta-us-georgia,Augusta,115,0,0,0,115,0,0,0
+osm-trees-aurora-us-colorado,aurora-us-colorado,Aurora,8302,2,2,2,8300,2,0,0
+osm-trees-austin-us-texas,austin-us-texas,Austin,5473,234,233,175,5240,18,58,157
+osm-trees-bahia-blanca-ar,bahia-blanca-ar,Bahia Blanca,246,11,11,11,235,11,0,0
+osm-trees-bahia-br,bahia-br,Bahia,1893,13,13,12,1880,0,1,12
+osm-trees-bandung-id,bandung-id,Bandung,4,0,0,0,4,0,0,0
 osm-trees-bangalore-in,bangalore-in,Bangalore,1293,131,114,101,1179,76,1,37
 osm-trees-bangkok-th,bangkok-th,Bangkok,12446,16,12,2,12434,1,10,1
+osm-trees-bauru-br,bauru-br,Bauru,186,0,0,0,186,0,0,0
 osm-trees-beijing-cn,beijing-cn,Beijing,969,2,2,1,967,2,0,0
+osm-trees-belfast-gb,belfast-gb,Belfast,12159,46,46,38,12113,38,8,0
 osm-trees-belo-horizonte-br,belo-horizonte-br,Belo Horizonte,678,0,0,0,678,0,0,0
+osm-trees-berkeley-us-california,berkeley-us-california,Berkeley,1108,126,126,39,982,124,1,1
+osm-trees-berlin-de,berlin-de,Berlin,67419,2353,2336,725,65083,716,1599,21
+osm-trees-bern-ch,bern-ch,Bern,14061,180,179,55,13882,59,119,1
+osm-trees-bhopal-in,bhopal-in,Bhopal,113,0,0,0,113,0,0,0
+osm-trees-birmingham-gb,birmingham-gb,Birmingham,19659,13940,13902,9900,5757,11165,2736,1
 osm-trees-bogota-co,bogota-co,Bogotá,21020,176,174,162,20846,171,2,1
+osm-trees-boise-us-idaho,boise-us-idaho,Boise,1263,1,1,1,1262,1,0,0
+osm-trees-bologna-it,bologna-it,Bologna,94744,62333,61709,55158,33035,60476,1224,9
+osm-trees-boston-us-massachusetts,boston-us-massachusetts,Boston,9416,77,71,65,9345,28,4,39
+osm-trees-boulder-us-colorado,boulder-us-colorado,Boulder,2955,28,28,28,2927,28,0,0
+osm-trees-bratislava-sk,bratislava-sk,Bratislava,4948,109,108,67,4840,67,41,0
+osm-trees-bristol-gb,bristol-gb,Bristol,5981,103,97,71,5884,54,26,17
+osm-trees-budapest-hu,budapest-hu,Budapest,12638,678,661,533,11977,175,96,390
 osm-trees-buenos-aires-ar,buenos-aires-ar,Buenos Aires,4891,252,252,238,4639,239,12,1
+osm-trees-buffalo-us-new-york,buffalo-us-new-york,Buffalo,10728,1,1,0,10727,0,1,0
 osm-trees-burlington-us-vermont,burlington-us-vermont,Burlington,869,217,139,130,730,134,5,0
+osm-trees-cairns-au-queensland,cairns-au-queensland,Cairns,2726,42,42,38,2684,38,4,0
 osm-trees-cairo-eg,cairo-eg,Cairo,2355,1,1,0,2354,0,1,0
+osm-trees-cambridge-us-massachusetts,cambridge-us-massachusetts,Cambridge,10765,115,109,98,10656,47,9,53
+osm-trees-canberra-au-australian-capital-territory,canberra-au-australian-capital-territory,Canberra,15294,587,586,557,14708,557,29,0
+osm-trees-cape-coral-us-florida,cape-coral-us-florida,Cape Coral,1737,0,0,0,1737,0,0,0
+osm-trees-casablanca-ma,casablanca-ma,Casablanca,1705,0,0,0,1705,0,0,0
 osm-trees-catalina-foothills-us-arizona,catalina-foothills-us-arizona,Catalina Foothills,1053,0,0,0,1053,0,0,0
+osm-trees-chandigarh-in,chandigarh-in,Chandigarh,118,14,14,14,104,14,0,0
+osm-trees-changsha-cn,changsha-cn,Changsha,123,2,2,2,121,0,0,2
+osm-trees-charleston-us-south-carolina,charleston-us-south-carolina,Charleston,3101,2388,2388,2384,713,2388,0,0
 osm-trees-chennai-in,chennai-in,Chennai,822,0,0,0,822,0,0,0
 osm-trees-chicago-us-illinois,chicago-us-illinois,Chicago,1037,0,0,0,1037,0,0,0
+osm-trees-chongqing-cn,chongqing-cn,Chongqing,35,0,0,0,35,0,0,0
 osm-trees-christchurch-nz,christchurch-nz,Christchurch,13985,74,74,71,13911,0,3,71
+osm-trees-columbus-us-ohio,columbus-us-ohio,Columbus,12258,1445,1445,1154,10813,1363,82,0
+osm-trees-compton-us-california,compton-us-california,Compton,186,0,0,0,186,0,0,0
+osm-trees-copenhagen-dk,copenhagen-dk,Copenhagen,25110,918,911,531,24199,490,327,94
+osm-trees-cork-ie,cork-ie,Cork,72462,3,3,2,72459,2,1,0
+osm-trees-curitiba-parana-br,curitiba-parana-br,"Curitiba, Paraná",163,7,7,7,156,7,0,0
+osm-trees-cusco-pe,cusco-pe,Cusco,517,2,2,2,515,2,0,0
+osm-trees-dammam-sa,dammam-sa,Dammam,53,0,0,0,53,0,0,0
+osm-trees-davenport-us-iowa,davenport-us-iowa,Davenport,156,0,0,0,156,0,0,0
+osm-trees-denver-us-colorado,denver-us-colorado,Denver,102486,0,0,0,102486,0,0,0
+osm-trees-dubai-ae,dubai-ae,Dubai,1253,57,57,57,1196,57,0,0
+osm-trees-dublin-ie,dublin-ie,Dublin,40891,2546,2455,1692,38436,1787,661,7
+osm-trees-durham-us-north-carolina,durham-us-north-carolina,Durham,758,17,17,17,741,17,0,0
+osm-trees-edmonton-ca-alberta,edmonton-ca-alberta,Edmonton,2162,738,318,309,1844,309,9,0
+osm-trees-el-monte-us-california,el-monte-us-california,El Monte,884,0,0,0,884,0,0,0
+osm-trees-erie-us-pennsylvania,erie-us-pennsylvania,Erie,150,0,0,0,150,0,0,0
+osm-trees-florence-it,florence-it,Florence,43261,37265,37066,35828,6195,36029,1029,8
+osm-trees-fortaleza-br,fortaleza-br,Fortaleza,12410,34,22,22,12388,6,0,16
+osm-trees-frankfurt-am-main-de,frankfurt-am-main-de,Frankfurt am Main,12921,625,576,218,12345,313,263,0
+osm-trees-fresno-us-california,fresno-us-california,Fresno,389,6,6,6,383,6,0,0
+osm-trees-gabarone-bw,gabarone-bw,Gabarone,320,0,0,0,320,0,0,0
+osm-trees-gaza-ps,gaza-ps,Gaza,227,0,0,0,227,0,0,0
+osm-trees-geneva-ch,geneva-ch,Geneva,28751,93,87,51,28664,52,35,0
+osm-trees-gold-coast-au-queensland,gold-coast-au-queensland,Gold Coast,1131,189,189,185,942,186,3,0
+osm-trees-grenoble-fr,grenoble-fr,Grenoble,61841,38693,38586,33311,23255,36132,2448,6
 osm-trees-guangzhou-cn,guangzhou-cn,Guangzhou,204,0,0,0,204,0,0,0
+osm-trees-guarapuava-br,guarapuava-br,Guarapuava,8,0,0,0,8,0,0,0
+osm-trees-guelph-ca-ontario,guelph-ca-ontario,Guelph,51247,14,14,12,51233,12,2,0
+osm-trees-hamburg-de,hamburg-de,Hamburg,65600,54919,54911,52535,10689,52540,2367,4
+osm-trees-hangzhou-cn,hangzhou-cn,Hangzhou,87,21,19,16,68,19,0,0
+osm-trees-harare-zw,harare-zw,Harare,56,0,0,0,56,0,0,0
+osm-trees-harrisburg-us-pennsylvania,harrisburg-us-pennsylvania,Harrisburg,128,0,0,0,128,0,0,0
+osm-trees-hefei-cn,hefei-cn,Hefei,65,0,0,0,65,0,0,0
+osm-trees-helsinki-fi,helsinki-fi,Helsinki,24944,4666,4648,4380,20296,4548,100,0
 osm-trees-hong-kong-hk,hong-kong-hk,Hong Kong,2615,297,297,297,2318,283,0,14
+osm-trees-honolulu-us-hawaii,honolulu-us-hawaii,Honolulu,2323,375,349,306,1974,322,26,1
+osm-trees-ibague-city-co,ibague-city-co,Ibague City,303,0,0,0,303,0,0,0
+osm-trees-inglewood-us-california,inglewood-us-california,Inglewood,2666,0,0,0,2666,0,0,0
+osm-trees-isfahan-ir,isfahan-ir,Isfahan,2,0,0,0,2,0,0,0
+osm-trees-jacarei-br,jacarei-br,Jacarei,7,2,1,0,6,0,0,1
+osm-trees-johannesburg-za,johannesburg-za,Johannesburg,596,2,2,2,594,1,0,1
 osm-trees-kaiapoi-nz,kaiapoi-nz,Kaiapoi,1878,0,0,0,1878,0,0,0
+osm-trees-kansas-city-us-kansas,kansas-city-us-kansas,Kansas City,8266,0,0,0,8266,0,0,0
 osm-trees-karachi-pk,karachi-pk,Karachi,66,0,0,0,66,0,0,0
+osm-trees-karsyaka-tr,karsyaka-tr,Karşıyaka,1968,1,1,1,1967,1,0,0
+osm-trees-kigali-rw,kigali-rw,Kigali,5606,3,2,2,5604,2,0,0
+osm-trees-kpalime-tg,kpalime-tg,Kpalimé,1609,0,0,0,1609,0,0,0
+osm-trees-kuala-lumpur-my,kuala-lumpur-my,Kuala Lumpur,11160,0,0,0,11160,0,0,0
+osm-trees-kumasi-gh,kumasi-gh,Kumasi,2856,0,0,0,2856,0,0,0
+osm-trees-kunming-cn,kunming-cn,Kunming,98,0,0,0,98,0,0,0
+osm-trees-lancaster-us-pennsylvania,lancaster-us-pennsylvania,Lancaster,878,0,0,0,878,0,0,0
+osm-trees-las-vegas-clark-county-us-nevada,las-vegas-clark-county-us-nevada,Las Vegas (Clark County),803,0,0,0,803,0,0,0
 osm-trees-lima-pe,lima-pe,Lima,6030,26,2,2,6028,2,0,0
+osm-trees-lisbon-pt,lisbon-pt,Lisbon,10945,3000,2998,2671,7947,2692,303,3
+osm-trees-logan-au-queensland,logan-au-queensland,Logan,110,5,4,0,106,0,4,0
+osm-trees-lome-tg,lome-tg,Lomé,4052,27,27,27,4025,27,0,0
 osm-trees-london-gb,london-gb,London,55795,28408,26902,25054,28893,25591,1300,11
 osm-trees-los-angeles-us-california,los-angeles-us-california,Los Angeles,990,0,0,0,990,0,0,0
 osm-trees-luxembourg-city-lu,luxembourg-city-lu,Luxembourg City,12250,121,120,88,12130,95,25,0
+osm-trees-lyon-fr,lyon-fr,Lyon,35695,7491,7369,2551,28326,4967,2386,16
+osm-trees-madison-us-wisconsin,madison-us-wisconsin,Madison,4999,7,7,4,4992,4,3,0
+osm-trees-malmo-se,malmo-se,Malmö,3646,20,19,19,3627,19,0,0
+osm-trees-manizales-co,manizales-co,Manizales,1039,11,10,10,1029,10,0,0
+osm-trees-maracaibo-ve,maracaibo-ve,Maracaibo,7,0,0,0,7,0,0,0
+osm-trees-maradi-ne,maradi-ne,Maradi,453,0,0,0,453,0,0,0
+osm-trees-mashhad-ir,mashhad-ir,Mashhad,328,0,0,0,328,0,0,0
 osm-trees-mataura-nz,mataura-nz,Mataura,345,0,0,0,345,0,0,0
+osm-trees-medellin-co,medellin-co,Medellin,9032,3713,3634,3338,5398,3566,68,0
+osm-trees-melbourne-au-victoria,melbourne-au-victoria,Melbourne,23915,1145,1141,841,22774,934,207,0
+osm-trees-mendoza-ar,mendoza-ar,Mendoza,316,36,36,36,280,36,0,0
+osm-trees-merida-mx,merida-mx,Merida,724,0,0,0,724,0,0,0
 osm-trees-mexico-city-mx,mexico-city-mx,Mexico City,4937,296,296,289,4641,287,4,5
+osm-trees-minneapolis-us-minnesota,minneapolis-us-minnesota,Minneapolis,8642,1,1,1,8641,0,0,1
+osm-trees-modesto-us-california,modesto-us-california,Modesto,1206,8,8,8,1198,7,0,1
+osm-trees-monterrey-mx,monterrey-mx,Monterrey,780,0,0,0,780,0,0,0
+osm-trees-montpellier-fr,montpellier-fr,Montpellier,20512,2546,2510,2314,18002,2471,39,0
+osm-trees-montreal-ca-quebec,montreal-ca-quebec,Montreal,109912,712,711,711,109201,711,0,0
+osm-trees-morelia-mx,morelia-mx,Morelia,447,0,0,0,447,0,0,0
+osm-trees-mulhouse-fr,mulhouse-fr,Mulhouse,7029,23,17,9,7012,10,7,0
+osm-trees-muscat-om,muscat-om,Muscat,774,0,0,0,774,0,0,0
+osm-trees-nairobi-ke,nairobi-ke,Nairobi,551,2,1,1,550,1,0,0
+osm-trees-namur-be,namur-be,Namur,1156,58,58,41,1098,42,16,0
+osm-trees-nanjing-cn,nanjing-cn,Nanjing,76,0,0,0,76,0,0,0
+osm-trees-national-city-us-california,national-city-us-california,National City,738,2,2,2,736,0,0,2
+osm-trees-new-delhi-in,new-delhi-in,New Delhi,1356,55,55,54,1301,55,0,0
+osm-trees-new-orleans-us-louisiana,new-orleans-us-louisiana,New Orleans,181,45,45,45,136,45,0,0
 osm-trees-new-york-us-new-york,new-york-us-new-york,New York,16253,231,231,28,16022,27,200,4
+osm-trees-niagara-falls-ca-ontario,niagara-falls-ca-ontario,Niagara Falls,18127,16657,14362,13238,3765,13890,472,0
+osm-trees-niamey-ne,niamey-ne,Niamey,3085,3,3,3,3082,3,0,0
+osm-trees-oakland-us-california,oakland-us-california,Oakland,345,44,44,44,301,44,0,0
+osm-trees-oakville-ca-ontario,oakville-ca-ontario,Oakville,528,0,0,0,528,0,0,0
+osm-trees-oklahoma-city-us-oklahoma,oklahoma-city-us-oklahoma,Oklahoma City,1467,1,1,1,1466,1,0,0
+osm-trees-ontario-us-california,ontario-us-california,Ontario,58,0,0,0,58,0,0,0
+osm-trees-oslo-no,oslo-no,Oslo,38195,16128,15997,9150,22198,9596,6399,2
 osm-trees-ottawa-ca-ontario,ottawa-ca-ontario,Ottawa,49332,36693,36690,30648,12642,30693,5996,1
+osm-trees-paraiba-br,paraiba-br,Paraiba,2935,28,26,26,2909,26,0,0
 osm-trees-paris-fr,paris-fr,Paris,114958,100676,100508,64979,14450,95885,4623,0
+osm-trees-pasadena-us-california,pasadena-us-california,Pasadena,7181,183,183,165,6998,168,15,0
+osm-trees-pereira-co,pereira-co,Pereira,3638,2087,2035,2035,1603,2035,0,0
+osm-trees-perth-au-western-australia,perth-au-western-australia,Perth,8530,259,249,131,8281,131,117,1
+osm-trees-philadelphia-us-pennsylvania,philadelphia-us-pennsylvania,Philadelphia,3489,1721,1721,1312,1768,1395,326,0
+osm-trees-phoenix-us-arizona,phoenix-us-arizona,Phoenix,3741,1,1,1,3740,1,0,0
+osm-trees-pittsburgh-us-pennsylvania,pittsburgh-us-pennsylvania,Pittsburgh,6970,23,23,21,6947,20,2,1
+osm-trees-piura-pe,piura-pe,Piura,115,0,0,0,115,0,0,0
+osm-trees-ponta-grossa-br,ponta-grossa-br,Ponta Grossa,10,0,0,0,10,0,0,0
 osm-trees-porirua-nz,porirua-nz,Porirua,3187,389,389,389,2798,389,0,0
+osm-trees-portland-us-oregon,portland-us-oregon,Portland,4560,11,10,6,4550,6,4,0
+osm-trees-porto-alegre-br,porto-alegre-br,Porto Alegre,1984,4,3,3,1981,3,0,0
+osm-trees-prague-cz,prague-cz,Prague,9737,200,195,105,9542,107,85,3
+osm-trees-pretoria-za,pretoria-za,Pretoria,2019,1,1,1,2018,1,0,0
+osm-trees-punta-arenas-cl,punta-arenas-cl,Punta Arenas,603,2,2,1,601,1,1,0
+osm-trees-quebec-city-ca-quebec,quebec-city-ca-quebec,Quebec City,31473,0,0,0,31473,0,0,0
+osm-trees-quito-ec,quito-ec,Quito,9565,5,5,5,9560,5,0,0
+osm-trees-rancho-cucamonga-us-california,rancho-cucamonga-us-california,Rancho Cucamonga,33,0,0,0,33,0,0,0
+osm-trees-rasht-ir,rasht-ir,Rasht,38,0,0,0,38,0,0,0
+osm-trees-reykjavik-is,reykjavik-is,Reykjavik,880,11,11,1,869,1,10,0
+osm-trees-rialto-us-california,rialto-us-california,Rialto,589,0,0,0,589,0,0,0
+osm-trees-richmond-us-california,richmond-us-california,Richmond,95,0,0,0,95,0,0,0
 osm-trees-rio-de-janeiro-br,rio-de-janeiro-br,Rio de Janeiro,3492,30,29,29,3463,23,0,6
+osm-trees-riverside-us-california,riverside-us-california,Riverside,1316,4,4,4,1312,3,0,1
+osm-trees-sacramento-us-california,sacramento-us-california,Sacramento,3921,5,5,5,3916,5,0,0
+osm-trees-salalah-om,salalah-om,Salalah,2691,0,0,0,2691,0,0,0
+osm-trees-san-diego-us-california,san-diego-us-california,San Diego,152,0,0,0,152,0,0,0
+osm-trees-san-francisco-us-california,san-francisco-us-california,San Francisco,6409,371,371,77,6038,363,8,0
+osm-trees-san-jose-cr,san-jose-cr,San Jose,2755,6,6,6,2749,5,1,0
+osm-trees-san-jose-us-california,san-jose-us-california,San Jose,528,20,20,20,508,20,0,0
+osm-trees-san-juan-pr,san-juan-pr,San Juan,2038,0,0,0,2038,0,0,0
+osm-trees-santa-cruz-de-tenerife-es,santa-cruz-de-tenerife-es,Santa Cruz de Tenerife,1301,265,265,265,1036,265,0,0
+osm-trees-santa-maria-br,santa-maria-br,Santa Maria,346,29,21,3,325,3,18,0
 osm-trees-santiago-de-chile-cl,santiago-de-chile-cl,Santiago de Chile,12125,2778,2775,2672,9350,2668,88,19
+osm-trees-sarasota-us-florida,sarasota-us-florida,Sarasota,463,0,0,0,463,0,0,0
+osm-trees-sari-ir,sari-ir,Sari,1,0,0,0,1,0,0,0
+osm-trees-seattle-us-washington,seattle-us-washington,Seattle,4480,85,84,26,4396,31,52,1
 osm-trees-seoul-kr,seoul-kr,Seoul,2739,42,42,42,2697,41,0,1
 osm-trees-shanghai-cn,shanghai-cn,Shanghai,2790,0,0,0,2790,0,0,0
+osm-trees-shiraz-ir,shiraz-ir,Shiraz,50,0,0,0,50,0,0,0
+osm-trees-singapore-sg,singapore-sg,Singapore,1350,43,42,40,1308,41,1,0
+osm-trees-sioux-falls-us-south-dakota,sioux-falls-us-south-dakota,Sioux Falls,4793,0,0,0,4793,0,0,0
+osm-trees-spokane-us-washington,spokane-us-washington,Spokane,2396,0,0,0,2396,0,0,0
+osm-trees-st-petersburg-ru,st-petersburg-ru,St Petersburg,9627,366,352,254,9275,242,92,18
+osm-trees-stockholm-se,stockholm-se,Stockholm,3614,806,802,69,2812,122,679,1
+osm-trees-stockton-us-california,stockton-us-california,Stockton,391,0,0,0,391,0,0,0
+osm-trees-sydney-au-new-south-wales,sydney-au-new-south-wales,Sydney,10103,11,10,7,10093,5,3,2
+osm-trees-tabriz-ir,tabriz-ir,Tabriz,118,0,0,0,118,0,0,0
 osm-trees-taipei-tw,taipei-tw,Taipei,2221,258,225,214,1996,198,11,16
+osm-trees-tampa-us-florida,tampa-us-florida,Tampa,1557,0,0,0,1557,0,0,0
+osm-trees-tbilisi-ge,tbilisi-ge,Tbilisi,1697,75,75,51,1622,51,24,0
 osm-trees-tehran-ir,tehran-ir,Tehran,79,0,0,0,79,0,0,0
+osm-trees-tel-aviv-il,tel-aviv-il,Tel Aviv,531,24,24,16,507,22,2,0
 osm-trees-tokyo-jp,tokyo-jp,Tokyo,6414,923,892,654,5522,717,168,7
+osm-trees-toronto-ca-ontario,toronto-ca-ontario,Toronto,7743,898,863,743,6880,810,53,0
+osm-trees-trabzon-tr,trabzon-tr,Trabzon,86,0,0,0,86,0,0,0
+osm-trees-trondheim-no,trondheim-no,Trondheim,6625,86,86,42,6539,42,44,0
 osm-trees-tucson-us-arizona,tucson-us-arizona,Tucson,3554,1,1,1,3553,1,0,0
+osm-trees-turin-it,turin-it,Turin,4608,102,102,33,4506,49,45,8
+osm-trees-urmia-ir,urmia-ir,Urmia,16,0,0,0,16,0,0,0
+osm-trees-valdivia-cl,valdivia-cl,Valdivia,16374,10102,10102,9606,6272,9618,473,11
+osm-trees-valencia-es,valencia-es,Valencia,48121,614,609,576,47512,607,0,2
+osm-trees-van-nuys-us-california,van-nuys-us-california,Van Nuys,2065,14,14,9,2051,9,5,0
+osm-trees-vancouver-ca-british-columbia,vancouver-ca-british-columbia,Vancouver,28378,32,32,29,28346,29,3,0
+osm-trees-victoria-ca-british-columbia,victoria-ca-british-columbia,Victoria,4993,88,80,55,4913,55,25,0
+osm-trees-vienna-at,vienna-at,Vienna,77296,52509,52473,48756,24823,48875,3593,5
+osm-trees-warsaw-pl,warsaw-pl,Warsaw,91229,1721,1719,1394,89510,1508,210,1
+osm-trees-washington-dc-us-district-of-columbia,washington-dc-us-district-of-columbia,Washington DC,16835,255,255,237,16580,221,33,1
+osm-trees-waterloo-ca-ontario,waterloo-ca-ontario,Waterloo,5023,57,57,55,4966,57,0,0
+osm-trees-winnipeg-ca-manitoba,winnipeg-ca-manitoba,Winnipeg,1102,5,5,4,1097,4,1,0
 osm-trees-wuhan-cn,wuhan-cn,Wuhan,639,0,0,0,639,0,0,0
+osm-trees-york-gb,york-gb,York,6314,63,62,38,6252,39,23,0
+osm-trees-york-us-pennsylvania,york-us-pennsylvania,York,872,0,0,0,872,0,0,0
+osm-trees-zagreb-hr,zagreb-hr,Zagreb,27544,704,703,507,26841,504,180,19
 osm-trees-zurich-ch,zurich-ch,Zurich,24392,1266,1246,944,23146,962,161,123
