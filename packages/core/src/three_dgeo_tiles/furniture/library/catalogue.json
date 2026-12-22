@@ -1,0 +1,135 @@
+{
+ "_note": "The furniture models, described for people (ADR 0112). Measured values (size, triangles) are checked against the generated models by a unit test.",
+ "models": {
+  "bench": {
+   "description": "A 1.8 m bench with a timber seat and back on two steel frames.",
+   "class": "bench",
+   "variant": "default",
+   "height_m": 0.9,
+   "width_m": 1.8,
+   "depth_m": 0.5,
+   "triangles": 96,
+   "materials": [
+    "steel",
+    "timber"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.1.0"
+  },
+  "bollard": {
+   "description": "A 0.9 m dark post, slightly tapered.",
+   "class": "bollard",
+   "variant": "default",
+   "height_m": 0.9,
+   "width_m": 0.17,
+   "depth_m": 0.17,
+   "triangles": 22,
+   "materials": [
+    "dark"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.1.0"
+  },
+  "bus_shelter": {
+   "description": "A three-sided bus shelter, 3.2 m by 1.5 m, with a roof, panels and a bench.",
+   "class": "bus_stop",
+   "variant": "shelter",
+   "height_m": 2.48,
+   "width_m": 3.4,
+   "depth_m": 1.75,
+   "triangles": 132,
+   "materials": [
+    "dark",
+    "panel",
+    "steel",
+    "timber"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.1.0"
+  },
+  "bus_stop": {
+   "description": "A bus-stop pole with a yellow flag sign.",
+   "class": "bus_stop",
+   "variant": "default",
+   "height_m": 2.7,
+   "width_m": 0.52,
+   "depth_m": 0.07,
+   "triangles": 34,
+   "materials": [
+    "sign",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.1.0"
+  },
+  "path_lamp": {
+   "description": "A 5 m post-top lamp for paths and squares.",
+   "class": "street_lamp",
+   "variant": "path",
+   "height_m": 5.0,
+   "width_m": 0.48,
+   "depth_m": 0.48,
+   "triangles": 78,
+   "materials": [
+    "dark",
+    "lamp"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.1.0"
+  },
+  "power_pole": {
+   "description": "A 9 m timber pole with one cross-arm and three insulators. No wires.",
+   "class": "power_pole",
+   "variant": "default",
+   "height_m": 9.0,
+   "width_m": 2.2,
+   "depth_m": 0.28,
+   "triangles": 70,
+   "materials": [
+    "steel",
+    "timber"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.1.0"
+  },
+  "street_lamp": {
+   "description": "An 8 m road lamp: a tapered steel post, a 1.5 m arm and a lantern.",
+   "class": "street_lamp",
+   "variant": "default",
+   "height_m": 8.0,
+   "width_m": 0.28,
+   "depth_m": 1.79,
+   "triangles": 58,
+   "materials": [
+    "dark",
+    "lamp",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.1.0"
+  },
+  "waste_basket": {
+   "description": "A round litter bin, 0.9 m tall.",
+   "class": "waste_basket",
+   "variant": "default",
+   "height_m": 0.9,
+   "width_m": 0.54,
+   "depth_m": 0.54,
+   "triangles": 56,
+   "materials": [
+    "dark",
+    "steel"
+   ],
+   "source": "generator",
+   "licence": "CC-BY-4.0",
+   "added_in": "0.1.0"
+  }
+ }
+}
