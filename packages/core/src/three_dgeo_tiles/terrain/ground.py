@@ -349,6 +349,11 @@ def above_ground(ndsm: FloatArray, spec: Mapping[str, Any], res_m: float) -> npt
     return np.asarray(out, dtype=bool)
 
 
+#: Version of :func:`contact_shadow`; in the terrain fingerprint only where a style
+#: sets ``ground.contact_shadow``. Bump it when the shading changes.
+CONTACT_SHADOW_VERSION = "1"
+
+
 def contact_shadow(ndsm: FloatArray, spec: Mapping[str, Any], res_m: float) -> FloatArray:
     """How much of the sky nearby things hide from the ground, 0-1 per pixel (ADR 0110).
 

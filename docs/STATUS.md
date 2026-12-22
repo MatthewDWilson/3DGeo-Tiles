@@ -443,7 +443,13 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
   - **Seen:** a soft dark band at the foot of buildings and darker ground under crowns; roads are not shaded (a separate layer). `docs/evidence/street-realism/contact-shadow/`.
   - **Scope changed after measuring** (ADR 0110): grain baked into the ground JPEG would grow a product by 33–63%, and the noise octaves that would alias are already skipped by `ground.fbm`. So no grain is baked.
 - **P2-30 (on #23): approved** by the owner on hub #41 (2026-12-22 19:26 UTC, "P2-30 A, roads too"): lit terrain with a small tiling normal map as a style option, off by default until the H1 review; the roads may carry a tiling normal map and an asphalt texture. Spike: `docs/evidence/street-realism/p2-30/`.
-- **Next:** PR 4, the normal maps (terrain and roads), within the +5% size budget. It amends plan §5.4, so its merge waits for the owner.
+- **H1 PR 4 (#94, 0.61.0): ground and road detail** (ADR 0110, P2-30), behind the style keys `ground.detail` and `road.detail`. No style file sets them. It amends plan §5.4, so its merge waits for the owner ("Merge PR #94?" on #23).
+  - **How:** the terrain is written lit, with a 64 px generated normal map that repeats every 2 m and a self-lit share that keeps the unlit tone. Paved roads get a normal map and a grey speckle that repeat every 1 m.
+  - **Measured with all three options on** (QA pass and validator 0 errors, 0 warnings on all three): Porirua `6e110e95f1268a9b` +1.6% size, +7.5% frame time; Christchurch sub-area `a7a45db4f4ef3fcb` +4.8%, +8.0%; Kaiapoi `48dc0f4b7bdf4990` +2.6%, +3.4%. Frame times are from software rendering.
+  - **First build was 18.6% larger at Christchurch.** Constant normals and tangents, rounded road UVs and the self-lit share (instead of a brighter JPEG) brought it to 4.8% (table in ADR 0110).
+  - **Default output unchanged:** on the `kaiapoi_small` fixture, the terrain, transport, water and vegetation files are byte-identical with main.
+  - **Seen:** a fine grain on roads and footpaths at 1.7 m; a fainter one on bare ground; tone within 0.98–1.00 of before. `docs/evidence/street-realism/detail/`.
+- **Next:** the H1 exit (the viewer suite on a product with the options on, a frame-rate check on a graphics card, and the review of whether any option becomes a default), then H2 (street furniture, kerbs).
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
 - **Superseded 2026-12-17 (ADR 0056):** the repository is public, and CI runs on pull requests and pushes to `main` again (#16, P2-11). The notes below are the record.

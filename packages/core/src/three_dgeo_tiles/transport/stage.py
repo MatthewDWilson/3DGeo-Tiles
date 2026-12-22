@@ -25,6 +25,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import json
 from collections.abc import Callable, Mapping
 from pathlib import Path
@@ -40,9 +41,10 @@ import shapely
 from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles import crs, provenance
-from three_dgeo_tiles.crs import vertical_transformer
+from three_dgeo_tiles.crs import Anchor, vertical_transformer
+from three_dgeo_tiles.detail import DETAIL_VERSION, normal_map_png, speckle_gain, speckle_png
 from three_dgeo_tiles.features.stage import geo_metadata
-from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec
+from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec, TextureSlot, TextureSpec
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -157,8 +159,62 @@ def style_config(cfg: Mapping[str, Any], style: Style) -> dict[str, Any]:
         "rail_colour": road.get("rail_track", {}).get("colour", "#4a4643"),
         "sleeper_colour": road.get("rail_sleeper", {}).get("colour", "#8b877f"),
         "markings": dict(road.get("markings") or {}),
+        "detail": dict(road.get("detail") or {}),
         "style_profile": style.ref,
     }
+
+
+def detail_material(mat: MaterialSpec, detail: Mapping[str, Any]) -> MaterialSpec:
+    """``mat`` with the style's tiling road grain (ADR 0110): a grey speckle that
+    multiplies the vertex colour, and a normal map. Both read UVs in units of
+    ``period_m`` (:func:`detail_uv`). The name gains ``-detail``, because the markings
+    keep the plain material."""
+    px, seed = int(detail.get("px", 64)), int(detail.get("seed", 0))
+    period = float(detail["period_m"])
+    speckle = float(detail.get("speckle", 0.0))
+    return dataclasses.replace(
+        mat,
+        name=f"{mat.name}-detail",
+        texture=(
+            TextureSpec(speckle_png(px, speckle, seed), "image/png", repeat=True)
+            if speckle > 0
+            else None
+        ),
+        normal_texture=TextureSlot(
+            TextureSpec(
+                normal_map_png(px, period, float(detail["relief_m"]), seed + 1),
+                "image/png",
+                repeat=True,
+            )
+        ),
+    )
+
+
+def detail_colour(
+    rgba: tuple[int, int, int, int], detail: Mapping[str, Any]
+) -> tuple[int, int, int, int]:
+    """``rgba`` made lighter by as much as the speckle darkens it on average, so a
+    road keeps the colour its style gives it."""
+    speckle = float(detail.get("speckle", 0.0))
+    if speckle <= 0:
+        return rgba
+    gain = speckle_gain(int(detail.get("px", 64)), speckle, int(detail.get("seed", 0)))
+    r, g, b = (min(255, round(c * gain)) for c in rgba[:3])
+    return (r, g, b, rgba[3])
+
+
+#: Road detail UVs are rounded to this fraction of the map's period (about 1.6 cm for
+#: a 1 m period). Rounded values leave the low bytes of each float zero, which roughly
+#: halves the compressed size of the UV set.
+DETAIL_UV_STEPS = 64
+
+
+def detail_uv(xyz: npt.NDArray[np.floating], anchor: Anchor, period_m: float) -> FloatArray:
+    """UVs of a draped surface for a map that repeats every ``period_m``: U east and V
+    south of the anchor, so the map runs on unbroken from tile to tile."""
+    uv = np.column_stack([(xyz[:, 0] - anchor.x) / period_m, (anchor.y - xyz[:, 1]) / period_m])
+    out: FloatArray = np.rint(uv * DETAIL_UV_STEPS) / DETAIL_UV_STEPS
+    return out
 
 
 def width_for(row: Mapping[str, Any], cfg: Mapping[str, Any]) -> float:
@@ -404,6 +460,14 @@ class TransportStage:
     config_key = "transport"
     consumes_style = True
 
+    def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any]:
+        """The road-detail code's version (ADR 0110), only where the style sets
+        ``road.detail``; nothing otherwise, so default products keep their
+        fingerprints."""
+        if style_of(ctx).section("road").get("detail"):
+            return {"road_detail": DETAIL_VERSION}
+        return {}
+
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
     ) -> dict[str, Any]:
@@ -556,6 +620,7 @@ class TransportStage:
         transformer = vertical_transformer()
         material = transport_material(None, cfg)
         structure_mat = transport_material(cfg.get("structure_roughness"), cfg)
+        detail = cfg.get("detail") or {}
         rail_mat = transport_material(cfg.get("rail_roughness"), cfg)
         sleeper_mat = transport_material(cfg.get("sleeper_roughness"), cfg)
         structure_rgba = hex_rgba(cfg["structure_colour"])
@@ -593,8 +658,14 @@ class TransportStage:
                         surface_at_point[fid] = float(z)
                 row = self._row(rows[fid], cfg, fid in deck_fids, fid in rail_profiles)
                 surface_mat = transport_material(roughness_for(rows[fid], cfg), cfg)
+                surface_uv = None
+                surface_rgba = colour_for(rows[fid], cfg)
+                if detail and rows[fid].get("road_surface") not in UNPAVED:
+                    surface_mat = detail_material(surface_mat, detail)
+                    surface_uv = detail_uv(xyz, anchor, float(detail["period_m"]))
+                    surface_rgba = detail_colour(surface_rgba, detail)
                 items.append(
-                    FeatureMesh(row, xyz, tris, colour_for(rows[fid], cfg), material=surface_mat)
+                    FeatureMesh(row, xyz, tris, surface_rgba, uv=surface_uv, material=surface_mat)
                 )
                 if f"stris{i}" in arr.files and len(arr[f"stris{i}"]):
                     items.append(
