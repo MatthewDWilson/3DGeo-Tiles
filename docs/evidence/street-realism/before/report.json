@@ -1,0 +1,433 @@
+{
+  "eye_heights": [
+    {
+      "eye_m": 1.7,
+      "pitch_deg": 0
+    },
+    {
+      "eye_m": 20,
+      "pitch_deg": -15
+    }
+  ],
+  "label": "before",
+  "render": {
+    "renderer": "headless Chromium (SwiftShader)",
+    "size": [
+      1280,
+      800
+    ]
+  },
+  "sites": {
+    "christchurch": {
+      "errors": [],
+      "hdr": false,
+      "poses": [
+        {
+          "eye_m": 1.7,
+          "heading_deg": 270.0,
+          "height": 18.06,
+          "lat": -43.529855,
+          "lon": 172.638114,
+          "name": "Gloucester Street, looking west",
+          "pitch_deg": 0.0,
+          "site": "christchurch",
+          "view": "gloucester"
+        },
+        {
+          "eye_m": 20.0,
+          "heading_deg": 270.0,
+          "height": 36.36,
+          "lat": -43.529855,
+          "lon": 172.638114,
+          "name": "Gloucester Street, looking west",
+          "pitch_deg": -15.0,
+          "site": "christchurch",
+          "view": "gloucester"
+        },
+        {
+          "eye_m": 1.7,
+          "heading_deg": 0.0,
+          "height": 19.5,
+          "lat": -43.532631,
+          "lon": 172.636635,
+          "name": "Colombo Street, looking north to the Square",
+          "pitch_deg": 0.0,
+          "site": "christchurch",
+          "view": "colombo"
+        },
+        {
+          "eye_m": 20.0,
+          "heading_deg": 0.0,
+          "height": 37.8,
+          "lat": -43.532631,
+          "lon": 172.636635,
+          "name": "Colombo Street, looking north to the Square",
+          "pitch_deg": -15.0,
+          "site": "christchurch",
+          "view": "colombo"
+        },
+        {
+          "eye_m": 1.7,
+          "heading_deg": 306.0,
+          "height": 18.93,
+          "lat": -43.53067,
+          "lon": 172.637391,
+          "name": "Cathedral Square",
+          "pitch_deg": 0.0,
+          "site": "christchurch",
+          "view": "square"
+        },
+        {
+          "eye_m": 20.0,
+          "heading_deg": 306.0,
+          "height": 37.230000000000004,
+          "lat": -43.53067,
+          "lon": 172.637391,
+          "name": "Cathedral Square",
+          "pitch_deg": -15.0,
+          "site": "christchurch",
+          "view": "square"
+        },
+        {
+          "eye_m": 1.7,
+          "heading_deg": 206.0,
+          "height": 17.84,
+          "lat": -43.529339,
+          "lon": 172.634818,
+          "name": "Oxford Terrace, by the Avon",
+          "pitch_deg": 0.0,
+          "site": "christchurch",
+          "view": "oxford"
+        },
+        {
+          "eye_m": 20.0,
+          "heading_deg": 206.0,
+          "height": 36.14,
+          "lat": -43.529339,
+          "lon": 172.634818,
+          "name": "Oxford Terrace, by the Avon",
+          "pitch_deg": -15.0,
+          "site": "christchurch",
+          "view": "oxford"
+        }
+      ],
+      "product": {
+        "files": 68,
+        "fingerprint": "f0e07bf33b66d797",
+        "generator": "3dgeo-tiles 0.56.0",
+        "size_bytes": 6315277,
+        "style_profile": "default@1.16.0"
+      },
+      "shadows": false,
+      "sun_time": "2026-03-19T23:29:27.247Z",
+      "views": {
+        "christchurch-colombo-1p7m": {
+          "frame_ms": 300,
+          "tiles_loaded": true
+        },
+        "christchurch-colombo-20m": {
+          "frame_ms": 366.6,
+          "tiles_loaded": true
+        },
+        "christchurch-gloucester-1p7m": {
+          "frame_ms": 233.4,
+          "tiles_loaded": true
+        },
+        "christchurch-gloucester-20m": {
+          "frame_ms": 283.3,
+          "tiles_loaded": true
+        },
+        "christchurch-oxford-1p7m": {
+          "frame_ms": 216.7,
+          "tiles_loaded": true
+        },
+        "christchurch-oxford-20m": {
+          "frame_ms": 316.7,
+          "tiles_loaded": true
+        },
+        "christchurch-square-1p7m": {
+          "frame_ms": 266.6,
+          "tiles_loaded": true
+        },
+        "christchurch-square-20m": {
+          "frame_ms": 299.9,
+          "tiles_loaded": true
+        }
+      }
+    },
+    "kaiapoi": {
+      "errors": [],
+      "hdr": false,
+      "poses": [
+        {
+          "eye_m": 1.7,
+          "heading_deg": 19.0,
+          "height": 15.959999999999999,
+          "lat": -43.386568,
+          "lon": 172.6536,
+          "name": "Hills Street, houses",
+          "pitch_deg": 0.0,
+          "site": "kaiapoi",
+          "view": "hills"
+        },
+        {
+          "eye_m": 20.0,
+          "heading_deg": 19.0,
+          "height": 34.26,
+          "lat": -43.386568,
+          "lon": 172.6536,
+          "name": "Hills Street, houses",
+          "pitch_deg": -15.0,
+          "site": "kaiapoi",
+          "view": "hills"
+        },
+        {
+          "eye_m": 1.7,
+          "heading_deg": 281.0,
+          "height": 17.1,
+          "lat": -43.378483,
+          "lon": 172.660362,
+          "name": "Smith Street, a main road with trees",
+          "pitch_deg": 0.0,
+          "site": "kaiapoi",
+          "view": "smith"
+        },
+        {
+          "eye_m": 20.0,
+          "heading_deg": 281.0,
+          "height": 35.4,
+          "lat": -43.378483,
+          "lon": 172.660362,
+          "name": "Smith Street, a main road with trees",
+          "pitch_deg": -15.0,
+          "site": "kaiapoi",
+          "view": "smith"
+        },
+        {
+          "eye_m": 1.7,
+          "heading_deg": 202.0,
+          "height": 15.41,
+          "lat": -43.382023,
+          "lon": 172.651267,
+          "name": "Akaroa Street, near the centre",
+          "pitch_deg": 0.0,
+          "site": "kaiapoi",
+          "view": "akaroa"
+        },
+        {
+          "eye_m": 20.0,
+          "heading_deg": 202.0,
+          "height": 33.71,
+          "lat": -43.382023,
+          "lon": 172.651267,
+          "name": "Akaroa Street, near the centre",
+          "pitch_deg": -15.0,
+          "site": "kaiapoi",
+          "view": "akaroa"
+        },
+        {
+          "eye_m": 1.7,
+          "heading_deg": 218.0,
+          "height": 16.32,
+          "lat": -43.374286,
+          "lon": 172.653535,
+          "name": "Bridge Street, by the river",
+          "pitch_deg": 0.0,
+          "site": "kaiapoi",
+          "view": "bridge"
+        },
+        {
+          "eye_m": 20.0,
+          "heading_deg": 218.0,
+          "height": 34.62,
+          "lat": -43.374286,
+          "lon": 172.653535,
+          "name": "Bridge Street, by the river",
+          "pitch_deg": -15.0,
+          "site": "kaiapoi",
+          "view": "bridge"
+        }
+      ],
+      "product": {
+        "files": 536,
+        "fingerprint": "6533ca03fe0c6691",
+        "generator": "3dgeo-tiles 0.56.0",
+        "size_bytes": 158906052,
+        "style_profile": "default@1.16.0"
+      },
+      "shadows": false,
+      "sun_time": "2026-03-19T23:29:23.373Z",
+      "views": {
+        "kaiapoi-akaroa-1p7m": {
+          "frame_ms": 1433.3,
+          "tiles_loaded": true
+        },
+        "kaiapoi-akaroa-20m": {
+          "frame_ms": 1350,
+          "tiles_loaded": true
+        },
+        "kaiapoi-bridge-1p7m": {
+          "frame_ms": 1466.5,
+          "tiles_loaded": true
+        },
+        "kaiapoi-bridge-20m": {
+          "frame_ms": 1449.9,
+          "tiles_loaded": true
+        },
+        "kaiapoi-hills-1p7m": {
+          "frame_ms": 1199.9,
+          "tiles_loaded": true
+        },
+        "kaiapoi-hills-20m": {
+          "frame_ms": 1150,
+          "tiles_loaded": true
+        },
+        "kaiapoi-smith-1p7m": {
+          "frame_ms": 1133.2,
+          "tiles_loaded": true
+        },
+        "kaiapoi-smith-20m": {
+          "frame_ms": 1133.3,
+          "tiles_loaded": true
+        }
+      }
+    },
+    "porirua": {
+      "errors": [],
+      "hdr": false,
+      "poses": [
+        {
+          "eye_m": 1.7,
+          "heading_deg": 195.0,
+          "height": 17.939999999999998,
+          "lat": -41.133269,
+          "lon": 174.841822,
+          "name": "Parumoana Street, city centre",
+          "pitch_deg": 0.0,
+          "site": "porirua",
+          "view": "parumoana"
+        },
+        {
+          "eye_m": 20.0,
+          "heading_deg": 195.0,
+          "height": 36.239999999999995,
+          "lat": -41.133269,
+          "lon": 174.841822,
+          "name": "Parumoana Street, city centre",
+          "pitch_deg": -15.0,
+          "site": "porirua",
+          "view": "parumoana"
+        },
+        {
+          "eye_m": 1.7,
+          "heading_deg": 205.0,
+          "height": 20.48,
+          "lat": -41.129632,
+          "lon": 174.832758,
+          "name": "Kahika Grove, houses",
+          "pitch_deg": 0.0,
+          "site": "porirua",
+          "view": "kahika"
+        },
+        {
+          "eye_m": 20.0,
+          "heading_deg": 205.0,
+          "height": 38.78,
+          "lat": -41.129632,
+          "lon": 174.832758,
+          "name": "Kahika Grove, houses",
+          "pitch_deg": -15.0,
+          "site": "porirua",
+          "view": "kahika"
+        },
+        {
+          "eye_m": 1.7,
+          "heading_deg": 3.0,
+          "height": 24.29,
+          "lat": -41.141826,
+          "lon": 174.845369,
+          "name": "Huanui Street, houses and trees",
+          "pitch_deg": 0.0,
+          "site": "porirua",
+          "view": "huanui"
+        },
+        {
+          "eye_m": 20.0,
+          "heading_deg": 3.0,
+          "height": 42.59,
+          "lat": -41.141826,
+          "lon": 174.845369,
+          "name": "Huanui Street, houses and trees",
+          "pitch_deg": -15.0,
+          "site": "porirua",
+          "view": "huanui"
+        },
+        {
+          "eye_m": 1.7,
+          "heading_deg": 2.0,
+          "height": 18.27,
+          "lat": -41.134173,
+          "lon": 174.842558,
+          "name": "Bullock Lane, by the stream",
+          "pitch_deg": 0.0,
+          "site": "porirua",
+          "view": "bullock"
+        },
+        {
+          "eye_m": 20.0,
+          "heading_deg": 2.0,
+          "height": 36.57,
+          "lat": -41.134173,
+          "lon": 174.842558,
+          "name": "Bullock Lane, by the stream",
+          "pitch_deg": -15.0,
+          "site": "porirua",
+          "view": "bullock"
+        }
+      ],
+      "product": {
+        "files": 463,
+        "fingerprint": "c44ed4736bdc0bf6",
+        "generator": "3dgeo-tiles 0.56.0",
+        "size_bytes": 115892707,
+        "style_profile": "default@1.16.0"
+      },
+      "shadows": false,
+      "sun_time": "2026-03-19T23:20:38.312Z",
+      "views": {
+        "porirua-bullock-1p7m": {
+          "frame_ms": 550,
+          "tiles_loaded": true
+        },
+        "porirua-bullock-20m": {
+          "frame_ms": 549.9,
+          "tiles_loaded": true
+        },
+        "porirua-huanui-1p7m": {
+          "frame_ms": 983.4,
+          "tiles_loaded": true
+        },
+        "porirua-huanui-20m": {
+          "frame_ms": 1116.6,
+          "tiles_loaded": true
+        },
+        "porirua-kahika-1p7m": {
+          "frame_ms": 466.7,
+          "tiles_loaded": true
+        },
+        "porirua-kahika-20m": {
+          "frame_ms": 483.4,
+          "tiles_loaded": true
+        },
+        "porirua-parumoana-1p7m": {
+          "frame_ms": 566.6,
+          "tiles_loaded": true
+        },
+        "porirua-parumoana-20m": {
+          "frame_ms": 583.4,
+          "tiles_loaded": true
+        }
+      }
+    }
+  }
+}

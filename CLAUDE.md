@@ -19,20 +19,23 @@
 - Run long work inside `tmux`. Runtime data goes under `$THREEDGEO_DATA_DIR` (default `~/3dgeo-data`), outside the repository.
 - Environment: `pixi` (conda-forge) and `pixi.lock`. Node tools are pinned in `tools/node/package.json`.
 
-## Two agents in parallel (from 17 December 2026)
-At the human's request (17 December 2026), **Phase 2 and M12 run in parallel**, in two Claude Code sessions. This is an exception to "Work milestone by milestone" (Git and GitHub, rule 1).
+## Agents in parallel (two from 17 December 2026, three from 23 December 2026)
+At the human's request, **Phase 2, M12 and workstream H run in parallel**, in three Claude Code sessions: Phase 2 and M12 from 17 December 2026, and workstream H (street-level realism, ADR 0109) from 23 December 2026. This is an exception to "Work milestone by milestone" (Git and GitHub, rule 1).
 
-| | Phase 2 agent | M12 agent |
-|---|---|---|
-| tmux session | `impl` | `m12` |
-| Folder | `~/src/3dgeo-tiles-public` (the working clone) | `~/src/3dgeo-tiles-m12` (a `git worktree` of the working clone) |
-| `THREEDGEO_DATA_DIR` | `~/3dgeo-data` (default) | `~/3dgeo-data-m12`; it may read sources cached in `~/3dgeo-data` but never writes there |
-| Work | Phase 2 (`docs/PHASE2-PLAN.md` once merged): the CityJSON product, the context layer, and so on | M12, the EDDIE v5 plugin, up to the R5 review checkpoint |
-| GitHub | everything that is not M12 | issues and PRs in the **M12** milestone or labelled `m12` |
+| | Phase 2 agent | M12 agent | Workstream H agent |
+|---|---|---|---|
+| tmux session | `impl` | `m12` | `procgen` |
+| Signs comments as | `[3dgeo-tiles]` | `[m12]` | `[procgen]` |
+| Folder | `~/src/3dgeo-tiles-public` (the working clone) | `~/src/3dgeo-tiles-m12` (a `git worktree` of the working clone) | `~/src/3dgeo-tiles-procgen` (a `git worktree` of the working clone) |
+| `THREEDGEO_DATA_DIR` | `~/3dgeo-data` (default) | `~/3dgeo-data-m12`; it may read sources cached in `~/3dgeo-data` but never writes there | `~/3dgeo-data-procgen`, at most 50 GB; it may read sources cached in `~/3dgeo-data` but never writes there |
+| Work | Phase 2 (`docs/PHASE2-PLAN.md`): vegetation, seasons, regions and profiles, new sites, performance | M12, the EDDIE v5 plugin; data scans; the catalogue | Workstream H (`docs/PHASE2-PLAN.md` section H): ground materials, the glTF writer's material additions, street furniture, kerbs, the water surface, facade detail |
+| GitHub | everything that is not M12 or H | issues and PRs in the **M12** milestone or labelled `m12` | issues and PRs labelled `procgen`, or in an **H** milestone |
 
-- **Separate branches:** never commit in the other agent's folder, and never check out its branch.
+- **Signing:** every agent starts its GitHub comments with its tag from the table, because all three post from the same account.
+- **Separate branches:** never commit in another agent's folder, and never check out its branch.
+- **Shared code:** the workstream H agent reuses the tree-instancing code without changing it. Any change to shared instancing code or to the core of the glTF writer is agreed with the Phase 2 agent first.
 - **Shared files** (`VERSION`, `CHANGELOG.md`, `docs/STATUS.md`): whoever merges second rebases and resolves the conflict. In `docs/STATUS.md`, each agent writes only in its own section.
-- **Heavy-job lock:** run every heavy job as `3dgeo-heavy <command ...>` (`~/.local/bin/3dgeo-heavy`, a workstation-wide `flock` wrapper that waits while the other agent holds the lock).
+- **Heavy-job lock:** run every heavy job as `3dgeo-heavy <command ...>` (`~/.local/bin/3dgeo-heavy`, a workstation-wide `flock` wrapper that waits while another agent holds the lock).
   - **Heavy jobs:**
     - `scripts/ci_local.sh`;
     - the Playwright viewer suite;
@@ -45,11 +48,12 @@ At the human's request (17 December 2026), **Phase 2 and M12 run in parallel**, 
 - **Ports:** EDDIE uses 3001, 5000, 5001, 5431, 6379 and 8088. Our own `serve`, API and viewer tests must use other ports.
 - **Watcher routing:**
   - The human's comments on issues and PRs in the M12 milestone, or labelled `m12` or `eddie`, go to `m12`.
-  - Comments on issues labelled `decisions` go to both sessions.
+  - Comments on issues and PRs labelled `procgen`, or in an H milestone, go to `procgen`.
+  - Comments on issues labelled `decisions` go to every session.
   - Everything else goes to `impl`.
-  - Assign every M12 issue and PR to the M12 milestone, or the human's replies reach the wrong agent.
+  - Assign every M12 issue and PR to the M12 milestone, and label every workstream H issue and PR `procgen`, or the human's replies reach the wrong agent.
 - **Decision batches:** to keep the human's input low, decisions go into one rolling issue, **"Decisions batch N"**, labelled `decisions` and `needs-human`.
-  - **Adding a decision:** one comment per decision, numbered `P2-n` (Phase 2) or `M12-n` (M12). Each comment gives:
+  - **Adding a decision:** one comment per decision, numbered `P2-n` (Phase 2 and workstream H) or `M12-n` (M12). Each comment gives:
     - the question and the options;
     - a recommendation, with the reason in one or two lines;
     - what it blocks, and what you will do meanwhile;
@@ -69,7 +73,7 @@ At the human's request (17 December 2026), **Phase 2 and M12 run in parallel**, 
 - **Agent account:** the agent acts on GitHub as the machine account **`MatthewDWilson-agent`**. It has write access to the repository and no admin rights, and authenticates with a classic token (`repo`, `workflow`, `read:org`).
 - **Git identity:** `MatthewDWilson-agent <366743598+MatthewDWilson-agent@users.noreply.github.com>`. The human is **`MatthewDWilson`**.
 - **Getting the human's attention:** **@-mention `@MatthewDWilson`** in every `review-checkpoint` issue, every `needs-human` issue, and every comment that needs an answer. The mention is what notifies them.
-- **How the human replies:** on GitHub. The watcher (`~/bootstrap/watch-human.py`, a systemd timer every 2 minutes) wakes the right tmux session (`impl` or `m12`; see "Two agents in parallel") with a `[watcher]` message when `MatthewDWilson` comments, opens an issue or leaves a PR review comment. Then:
+- **How the human replies:** on GitHub. The watcher (`~/bootstrap/watch-human.py`, a systemd timer every 2 minutes) wakes the right tmux session (`impl`, `m12` or `procgen`; see "Agents in parallel") with a `[watcher]` message when `MatthewDWilson` comments, opens an issue or leaves a PR review comment. Then:
   1. Read the comments yourself with `gh`.
   2. Act on them.
   3. Reply on GitHub.
@@ -100,7 +104,7 @@ At the human's request (17 December 2026), **Phase 2 and M12 run in parallel**, 
 7. Licence: AGPL-3.0-or-later. Never add the `triangle` package. Do not use gltfpack, trimesh GLB export or py3dtiles for output tiles (plan §2.1, C13–C16).
 
 ### Git and GitHub (§8.2, §7)
-1. Work milestone by milestone (plan §7). Do not start a milestone before the previous one meets its **Exit** criteria. (Exception: Phase 2 and M12 run in parallel; see "Two agents in parallel".)
+1. Work milestone by milestone (plan §7). Do not start a milestone before the previous one meets its **Exit** criteria. (Exception: Phase 2, M12 and workstream H run in parallel; see "Agents in parallel".)
 2. Use one branch per milestone (`m05-terrain`) and small commits with clear messages. Open a PR whose description lists every exit criterion with evidence (numbers, screenshot paths, CI run link) and the session's attribution lines. Assign it to the milestone.
 3. You may merge your own PR (squash) once CI is green and every exit criterion is evidenced. Then tag the merge commit `m<N>-done` (e.g. `m1-done`) and close the GitHub milestone.
 4. **Review checkpoints:** stop starting new milestones, open a GitHub issue labelled `review-checkpoint` (summary, screenshots, numbers), and wait for human approval after:
@@ -158,7 +162,7 @@ Stop and ask when any of these happens:
 - Disk use exceeds 80% of the WSL volume, or a single build exceeds 3× its budget (plan §5.8).
 - A destructive operation is needed outside `work/`, `build/` or the data cache.
 
-To ask, write the question under **Blocked** in `docs/STATUS.md`, add it to the current "Decisions batch" issue (urgent cases get their own `needs-human` issue; see "Two agents in parallel"), and continue with independent work.
+To ask, write the question under **Blocked** in `docs/STATUS.md`, add it to the current "Decisions batch" issue (urgent cases get their own `needs-human` issue; see "Agents in parallel"), and continue with independent work.
 
 ## Data files
 - `aoi.geojson` is the authoritative POC boundary. **Never modify it.** Its sha256 is recorded in `docs/STATUS.md`.

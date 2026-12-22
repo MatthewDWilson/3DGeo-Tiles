@@ -1,0 +1,24 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Christchurch, Cathedral Square (workstream H evidence)",
+    "note": "About 500 m x 500 m inside christchurch-central: the street-level evidence views (ADR 0109)"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [172.6334, -43.53315],
+      [172.6396, -43.53315],
+      [172.6396, -43.52865],
+      [172.6334, -43.52865],
+      [172.6334, -43.53315]
+     ]
+    ]
+   }
+  }
+ ]
+}
