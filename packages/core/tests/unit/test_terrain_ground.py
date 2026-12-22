@@ -11,6 +11,7 @@ from three_dgeo_tiles.terrain.ground import (
     MATERIALS,
     above_ground,
     class_raster,
+    contact_shadow,
     evidence,
     evidence_layers,
     fbm,
@@ -108,3 +109,49 @@ def test_canopy_hillshade_lights_north_slopes() -> None:
     north_facing = hillshade(50.0 + rows, 1.0)  # higher to the south: faces north
     south_facing = hillshade(50.0 - rows, 1.0)
     assert north_facing.mean() > 0.1 > -0.1 > south_facing.mean()
+
+
+def test_contact_shadow_at_a_wall_and_under_a_crown() -> None:
+    """ADR 0110: about half the sky is hidden at the foot of a tall wall, all of it under
+    a crown, none in the open; low things cast nothing."""
+    res = 0.5
+    ndsm = np.zeros((120, 120), dtype=np.float32)
+    ndsm[:, :40] = 12.0  # a building along the west side
+    ndsm[80:100, 80:100] = 0.6  # long grass: below min_height_m
+    hidden = contact_shadow(ndsm, {"strength": 0.4}, res)
+    assert hidden.min() >= 0 and hidden.max() <= 1
+    foot = hidden[60, 40]  # the first ground pixel beside the wall
+    assert 0.3 < foot < 0.6
+    assert hidden[60, 20] > 0.95  # inside the footprint (hidden by the building anyway)
+    profile = hidden[60, 40:80]
+    assert (np.diff(profile) <= 1e-6).all()  # fades away from the wall
+    assert hidden[60, 70] < 0.02  # 15 m out: open ground
+    assert hidden[90, 90] == 0  # nothing from the grass
+    crown = np.zeros((120, 120), dtype=np.float32)
+    crown[40:80, 40:80] = 9.0  # a 20 m crown
+    assert contact_shadow(crown, {"strength": 0.4}, res)[60, 60] > 0.95
+    assert not contact_shadow(np.zeros((8, 8), np.float32), {"strength": 0.4}, res).any()
+    one = contact_shadow(ndsm, {"strength": 0.4, "radii_m": [0.5]}, res)
+    assert one[60, 44] < hidden[60, 44]  # one small radius: a tighter line
+
+
+def test_style_schema_accepts_contact_shadow() -> None:
+    import copy
+    import json
+    from pathlib import Path
+
+    import jsonschema
+
+    root = Path(__file__).resolve().parents[4] / "styles"
+    schema = json.loads((root / "schema.json").read_text())
+    doc = json.loads((root / "default.json").read_text())
+    assert "contact_shadow" not in doc["ground"]  # off in the default style
+    on = copy.deepcopy(doc)
+    on["ground"]["contact_shadow"] = {"strength": 0.4, "radii_m": [0.5, 1.5, 4.0]}
+    jsonschema.validate(on, schema)
+    on["ground"]["contact_shadow"] = {"strength": 1.4}
+    try:
+        jsonschema.validate(on, schema)
+    except jsonschema.ValidationError:
+        return
+    raise AssertionError("strength above 1 was accepted")
