@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.61.1] — 2026-12-23
+
+- ADR 0111 (proposed): street furniture as an instanced layer, off unless the style asks, and kerbs (workstream H, milestone H2). Documentation only; decision P2-32 is open.
+
 ## [0.61.0] — 2026-12-23
 
 - Ground and road detail as style options (workstream H, ADR 0110, decision P2-30). **Plan §5.4 is amended.** No style file sets the new keys, so products are unchanged.
