@@ -4,7 +4,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [0.61.1] — 2026-12-23
 
-- ADR 0111 (proposed): street furniture as an instanced layer, off unless the style asks, and kerbs (workstream H, milestone H2). Documentation only; decision P2-32 is open.
+- ADR 0112 (proposed): street furniture as an instanced layer, off unless the style asks, and kerbs (workstream H, milestone H2). Documentation only; decision P2-32 is open.
 
 ## [0.61.0] — 2026-12-23
 

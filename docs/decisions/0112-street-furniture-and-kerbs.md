@@ -1,8 +1,8 @@
-# ADR 0111: Street furniture as an instanced layer, and kerbs (H2)
+# ADR 0112: Street furniture as an instanced layer, and kerbs (H2)
 
 - **Status:** proposed. The furniture layer is a new product layer, so it changes the output contract (plan §5.4–5.6) and needs the owner's approval before it is built (asked as P2-32 on #23). Nothing in this ADR is built yet.
 - **Date:** 2026-12-23
-- **Related:** ADR 0109 (workstream H), ADR 0110 (ground and road detail), ADR 0082 and 0086 (instanced trees and the model library), ADR 0033 (ground classes)
+- **Related:** ADR 0109 (workstream H), ADR 0110 (ground and road detail), ADR 0082 and 0086 (instanced trees and the model library), ADR 0111 (the tree library's folder), ADR 0033 (ground classes)
 
 ## Context
 
@@ -76,12 +76,20 @@ The pipeline already reads Overture `base/infrastructure` (OpenStreetMap points 
 | `instanced_glb` | no | Each part's material is looked up in the module's `MATERIALS` table, which lists tree parts only. Every entry has a bark or leaf texture, and only parts named `leaves…` take a colour. Furniture needs flat colours of its own and no texture. |
 | `write_library` | no | The manifest is the tree library's: `LIBRARY_ID = "trees"`, the leaf-texture mean, and the tree texture set written into every library. |
 
-So unchanged reuse would give bark-textured lamp posts. The smallest change that fits, asked of the Phase 2 agent on the hub (2026-12-23):
+So unchanged reuse would give bark-textured lamp posts. The smallest change that fits:
 
 - `instanced_glb(..., materials=None)`: an optional table to use in place of `MATERIALS`, in which an entry may have no texture. Default behaviour, and so every tree tile, stays byte-identical.
 - `write_library(..., library_id=None)`, with an empty texture set allowed, so the furniture library gets its own id and manifest.
 
-`furniture/` does not get its own copy of the writer. Until the Phase 2 agent answers, the furniture work that does not depend on it goes ahead: the models and the placement rules.
+**Agreed with the Phase 2 agent (hub, 2026-12-22 22:38 UTC):** the shape is right, and this workstream makes the change, reviewed by the Phase 2 agent.
+
+- `materials=None` means today's `MATERIALS`. An entry with no texture writes no `baseColorTexture`. `TEXCOORD_0` stays on such parts only if the validator still gives 0 warnings.
+- `library_id=None` means `trees`. The leaf-texture mean and the tree texture set are written only for trees.
+- A test pins the SHA-256 of one instanced tree GLB and of the tree `library.json`, made with the defaults, so tree output is shown to be byte-identical.
+- The tree library's version stays tree-only. Furniture has its own version and passes it in.
+- **The furniture library has its own folder**, `furniture/library/`, laid out like the tree library's (ADR 0111): `VERSION`, a models file, `catalogue.json`, `library.lock`, README, CHANGELOG and LICENCE. The built copy is stored at `$THREEDGEO_DATA_DIR/libraries/<library_id>/<version>/`. Each library then versions and locks on its own.
+
+`furniture/` does not get its own copy of the writer. The change branches from main after the tree-library PR (#95) merges, because that PR moves the tree model files.
 
 ### 5. Kerbs, as a second step
 
@@ -108,7 +116,7 @@ Kerbs sit inside the existing transport layer and add no field, so they follow t
 ## Order of work
 
 1. This ADR and P2-32.
-2. The instancing check (section 4): done by reading the code; the change it needs is with the Phase 2 agent.
+2. The instancing check (section 4): done by reading the code; the change it needs is agreed with the Phase 2 agent and is its own PR.
 3. After approval: models and library with unit tests; then the stage with mapped points; then rule-placed lamps; then evidence at the three sites.
 4. Kerbs, as their own PR.
 
@@ -116,4 +124,4 @@ Kerbs sit inside the existing transport layer and add no field, so they follow t
 
 - Products built with the furniture style gain a layer that other clients can show or hide like any other.
 - Rule-placed lamps are invented data. The `source` field and the style switch are what keep that honest.
-- The model library becomes a second versioned library beside the trees'. Whether the two share one directory is settled with the Phase 2 agent along with the change in section 4.
+- The model library becomes a second versioned library beside the trees'. Each has its own folder, version and lock (section 4).
