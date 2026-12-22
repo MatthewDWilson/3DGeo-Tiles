@@ -26,6 +26,7 @@ from three_dgeo_tiles.sources.http_file import HttpFile
 from three_dgeo_tiles.sources.lds_wfs import LdsWfs
 from three_dgeo_tiles.sources.local_file import LocalFile
 from three_dgeo_tiles.sources.lock import LockEntry, SourceLock
+from three_dgeo_tiles.sources.modelled_terrain import ModelledTerrain
 from three_dgeo_tiles.sources.overture import Overture
 from three_dgeo_tiles.sources.stac_api import StacApi
 from three_dgeo_tiles.sources.stac_series import StacSeries
@@ -33,6 +34,7 @@ from three_dgeo_tiles.sources.stac_static import StacStatic
 from three_dgeo_tiles.sources.tiles3d import Tiles3d
 from three_dgeo_tiles.sources.tnm import Tnm
 from three_dgeo_tiles.sources.udata import Udata
+from three_dgeo_tiles.sources.url_cog import UrlCog
 from three_dgeo_tiles.sources.zenodo_cog import ZenodoCog
 
 log = get_logger(__name__)
@@ -54,6 +56,8 @@ ADAPTERS: dict[str, Adapter] = {
     "http_file": HttpFile(),
     "cog_window": CogWindow(),
     "arcgis_image": ArcgisImage(),
+    "url_cog": UrlCog(),
+    "modelled_terrain": ModelledTerrain(),
 }
 
 

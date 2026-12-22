@@ -38,7 +38,7 @@ FIELDS: dict[str, tuple[str, str, str]] = {
         "string",
         "building, tree, canopy",
         "lidar_roofer, lidar_percentile, dsm, overture, osm, default, not_observed, "
-        "official or procedural.",
+        "official, procedural or model (measured on a modelled source, ADR 0108).",
     ),
     "lod": ("string", "*", "Level of detail delivered (LoD1, LoD1.2, LoD2.2, ...)."),
     "reconstruction_method": ("string", "*", "How the geometry was made, in words."),

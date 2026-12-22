@@ -2292,7 +2292,7 @@ All JSON is written by `write_json`: `indent=1`, `allow_nan=False`, UTF-8, keys 
 - **Primitive extension:** the primitive declares `EXT_mesh_features.featureIds = [{featureCount, attribute: 0, propertyTable: 0, label: <layer>}]`.
 - **Root extension:** the root `EXT_structural_metadata` embeds the schema and one property table of class `feature`.
 - **Schema id:** `three_dgeo_tiles`. The plan's `3dgeo_tiles` breaks the metadata id pattern `^[a-zA-Z_][a-zA-Z0-9_]*$`.
-- **Schema version:** `1.2.0`. Version 1.1.0 added `not_observed`; 1.2.0 added `official` and `procedural` as `height_source` values.
+- **Schema version:** `1.4.0`. Version 1.1.0 added `not_observed`; 1.2.0 added `official` and `procedural` as `height_source` values; 1.4.0 added `model` (ADR 0108). Seasonal vegetation tiles use `1.5.0`, which is 1.4.0 plus the `phenology` class (ADR 0095; 1.3.0 was 1.2.0 plus it).
 - **Columns, in order:** `feature_id`, `feature_type`, `name`, `class`, `source_provider`, `source_record_id`, `product_version`, `height_m`, `height_confidence`, `height_source`, `lod`, `reconstruction_method`, `synthetic_appearance`, `style_profile`.
 - **Types:** STRING columns are UTF-8 bytes plus UINT32 `stringOffsets`. `height_m` and `height_confidence` are FLOAT32, with NaN for unknown. `synthetic_appearance` is UINT8.
 - **Validation:** unknown keys in a row are an error. Integer values must fit their type.

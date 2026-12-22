@@ -8,6 +8,7 @@ is north-up: row 0 is the top, ``(x0, y1)`` the top-left corner, ``res`` the cel
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
 import numpy.typing as npt
@@ -15,6 +16,7 @@ import shapely
 from rasterio.features import shapes
 from rasterio.transform import Affine
 from scipy import ndimage
+from shapely.geometry.base import BaseGeometry
 from skimage.feature import peak_local_max
 from skimage.segmentation import watershed
 
@@ -192,4 +194,116 @@ def canopy_patches(raw: Raster, smoothed: Raster, tree_mask: npt.NDArray[np.bool
         if not len(vals):
             continue
         out.append(Patch(poly, float(np.percentile(vals, 90)), float(counts[k] * cell)))
+    return out
+
+
+def smooth_outline(poly: BaseGeometry, radius_m: float) -> BaseGeometry:
+    """A patch outline without the raster's stair-steps (ADR 0106): a closing then an
+    opening by ``radius_m`` (round), then a simplify by a third of it. A patch narrower
+    than ``2 x radius_m`` keeps the closing alone rather than vanish."""
+    if radius_m <= 0 or poly.is_empty:
+        return poly
+    closed = poly.buffer(radius_m, quad_segs=4).buffer(-radius_m, quad_segs=4)
+    opened = closed.buffer(-radius_m, quad_segs=4).buffer(radius_m, quad_segs=4)
+    out = opened if opened.area >= 0.5 * poly.area else closed
+    out = shapely.make_valid(out.simplify(radius_m / 3))
+    return shapely.union_all(
+        [g for g in shapely.get_parts(out) if g.geom_type == "Polygon" and g.area > 0]
+    )
+
+
+def _unit(ii: npt.NDArray[np.int64], jj: npt.NDArray[np.int64], k: int) -> Any:
+    """A hash of lattice index ``(ii, jj)`` and salt ``k`` in [0, 1)."""
+    h = (ii * 73856093) ^ (jj * 19349663) ^ k
+    return ((h * 2654435761) % 2**32) / 2**32
+
+
+def lattice(
+    i0: int, i1: int, j0: int, j1: int, spacing_m: float
+) -> tuple[npt.NDArray[np.float64], npt.NDArray[np.float64], npt.NDArray[np.int64]]:
+    """The global jittered lattice (ADR 0100) over index ranges ``[i0, i1) x [j0, j1)``:
+    each point moved by up to 0.3 x the spacing by a hash of its index, so neighbouring
+    tiles place the same points along their seam. Also returns a per-point hash key."""
+    gi, gj = np.meshgrid(np.arange(i0, i1), np.arange(j0, j1))
+    ii, jj = gi.ravel().astype(np.int64), gj.ravel().astype(np.int64)
+    x = (ii + 0.5 + 0.6 * (_unit(ii, jj, 1) - 0.5)) * spacing_m
+    y = (jj + 0.5 + 0.6 * (_unit(ii, jj, 2) - 0.5)) * spacing_m
+    key = ((ii * 73856093) ^ (jj * 19349663)) & 0x7FFFFFFF
+    return x, y, key
+
+
+def shrub_points(
+    poly: BaseGeometry, spacing_m: float, bounds: tuple[float, float, float, float]
+) -> tuple[npt.NDArray[np.float64], npt.NDArray[np.int64]]:
+    """Shrub positions for a low-vegetation patch drawn close up (ADR 0107): the global
+    lattice points inside ``poly`` and inside the half-open ``bounds`` (x0, y0, x1, y1),
+    so a patch split over tiles gets each point once. Returns ``(xy, key)``."""
+    if poly.is_empty:
+        return np.zeros((0, 2)), np.zeros(0, dtype=np.int64)
+    px0, py0, px1, py1 = poly.bounds
+    bx0, by0, bx1, by1 = bounds
+    x0, y0, x1, y1 = max(px0, bx0), max(py0, by0), min(px1, bx1), min(py1, by1)
+    if x0 >= x1 or y0 >= y1:
+        return np.zeros((0, 2)), np.zeros(0, dtype=np.int64)
+    i0, i1 = int(np.floor(x0 / spacing_m)) - 1, int(np.ceil(x1 / spacing_m)) + 1
+    j0, j1 = int(np.floor(y0 / spacing_m)) - 1, int(np.ceil(y1 / spacing_m)) + 1
+    x, y, key = lattice(i0, i1, j0, j1, spacing_m)
+    ok = (x >= bx0) & (x < bx1) & (y >= by0) & (y < by1)
+    x, y, key = x[ok], y[ok], key[ok]
+    inside = shapely.contains_xy(poly, x, y)
+    order = np.lexsort((x[inside], y[inside]))
+    xy = np.column_stack([x[inside], y[inside]])[order]
+    return xy, key[inside][order]
+
+
+def fill_crowns(
+    trees: list[Tree],
+    labels: npt.NDArray[np.int64],
+    raw: Raster,
+    smoothed: Raster,
+    radius_per_m: float,
+    spacing_m: float = 8.0,
+    min_height_m: float = MIN_TREE_HEIGHT_M,
+) -> list[Tree]:
+    """Individual crowns for closed forest from a smooth canopy raster (ADR 0100).
+
+    Watershed crowns larger than 1.5 x an allometric crown (radius ``radius_per_m`` x
+    height) are replaced by trees on a global lattice of ``spacing_m``, each point
+    jittered by up to 0.3 x the spacing by a hash of its lattice index. The lattice is
+    in world coordinates, so neighbouring cells place the same trees along their seam.
+    A point becomes a tree where it falls in such a crown with the smoothed CHM at least
+    ``min_height_m`` and no kept tree within 1.5 m. The tree's height is the raw CHM
+    maximum within its allometric radius, and its crown is that radius."""
+    big = {
+        int(labels[t.row, t.col])
+        for t in trees
+        if labels[t.row, t.col] and t.crown_area > 1.5 * np.pi * (radius_per_m * t.height) ** 2
+    }
+    if not big:
+        return trees
+    keep = [t for t in trees if int(labels[t.row, t.col]) not in big]
+    res, (rows, cols) = raw.res, raw.z.shape
+    x0, y1 = raw.x0, raw.y1
+    i0, i1 = int(np.floor(x0 / spacing_m)) - 1, int(np.ceil((x0 + cols * res) / spacing_m)) + 1
+    j0, j1 = int(np.floor((y1 - rows * res) / spacing_m)) - 1, int(np.ceil(y1 / spacing_m)) + 1
+    x, y, _ = lattice(i0, i1, j0, j1, spacing_m)
+    c = np.floor((x - x0) / res).astype(np.int64)
+    r = np.floor((y1 - y) / res).astype(np.int64)
+    ok = (r >= 0) & (r < rows) & (c >= 0) & (c < cols)
+    r, c = r[ok], c[ok]
+    sel = np.isin(labels[r, c], list(big)) & (smoothed.z[r, c] >= min_height_m)
+    r, c = r[sel], c[sel]
+    order = np.lexsort((c, r))
+    out = list(keep)
+    taken = np.array([[t.x, t.y] for t in keep]) if keep else np.zeros((0, 2))
+    for k in order:
+        rk, ck = int(r[k]), int(c[k])
+        xk, yk = raw.centre(rk, ck)
+        if len(taken) and (((taken - (xk, yk)) ** 2).sum(1) < 1.5**2).any():
+            continue
+        h0 = float(smoothed.z[rk, ck])
+        n = int(np.ceil(radius_per_m * h0 / res))
+        h = float(raw.z[max(0, rk - n) : rk + n + 1, max(0, ck - n) : ck + n + 1].max())
+        rad = radius_per_m * h
+        out.append(Tree(rk, ck, float(xk), float(yk), h, float(np.pi * rad**2), rad))
     return out

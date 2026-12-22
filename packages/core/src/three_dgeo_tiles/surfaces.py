@@ -222,6 +222,24 @@ def triangulate(
     return Surface(xy, tris[ok])
 
 
+def clamped_window(ds: Any, bounds: tuple[float, float, float, float], pad: float) -> Window:
+    """The window of ``ds`` covering ``bounds`` plus ``pad``, clamped into the raster and
+    never empty: features may run far outside a prepared raster (a road leaving the AOI
+    plus pad, ADR 0097), and a window wholly outside then reads the nearest edge."""
+    w = (
+        from_bounds(
+            bounds[0] - pad, bounds[1] - pad, bounds[2] + pad, bounds[3] + pad, ds.transform
+        )
+        .round_lengths()
+        .round_offsets()
+    )
+    c0 = min(max(int(w.col_off), 0), ds.width - 1)
+    r0 = min(max(int(w.row_off), 0), ds.height - 1)
+    c1 = max(min(int(w.col_off + w.width), ds.width), c0 + 1)
+    r1 = max(min(int(w.row_off + w.height), ds.height), r0 + 1)
+    return Window(c0, r0, c1 - c0, r1 - r0)
+
+
 class DemSampler:
     """Bilinear heights from a north-up DEM GeoTIFF, held in memory, gaps filled.
 
@@ -235,20 +253,13 @@ class DemSampler:
             self.res = float(ds.transform.a)
             window = None
             if bounds is not None:
-                pad = 2 * self.res
-                window = (
-                    from_bounds(
-                        bounds[0] - pad,
-                        bounds[1] - pad,
-                        bounds[2] + pad,
-                        bounds[3] + pad,
-                        ds.transform,
-                    )
-                    .round_lengths()
-                    .round_offsets()
-                    .intersection(Window(0, 0, ds.width, ds.height))
-                )
+                window = clamped_window(ds, bounds, 2 * self.res)
             z = ds.read(1, masked=True, window=window)
+            if window is not None and np.ma.count(z) == 0:
+                # Outside the data (the nodata pad of a prepared raster): fill from the
+                # whole raster, so the nearest valid heights carry out (ADR 0097).
+                window = None
+                z = ds.read(1, masked=True)
             t = ds.window_transform(window) if window is not None else ds.transform
             self.left = float(t.c)
             self.top = float(t.f)

@@ -27,6 +27,7 @@ import dataclasses
 import hashlib
 import json
 import math
+from collections import Counter
 from collections.abc import Container, Mapping, Sequence
 from functools import lru_cache
 from pathlib import Path
@@ -95,7 +96,10 @@ from three_dgeo_tiles.vegetation.chm import (
     build_chm,
     canopy_patches,
     crowns,
+    fill_crowns,
+    shrub_points,
     smooth,
+    smooth_outline,
     tree_tops,
 )
 from three_dgeo_tiles.vegetation.midcanopy import Mosaic, cell_blocks, surface
@@ -304,6 +308,66 @@ def vegetation_mode(histogram: dict[str, int], cfg: dict[str, Any]) -> str:
     return "classes" if present or not cfg.get("fallback") else "fallback"
 
 
+#: The closed-canopy code's version (ADR 0099), in the stage fingerprint when it is on.
+CLOSED_CANOPY_ALGORITHM = "3"
+#: The crown-fill code's version (ADR 0100), in the stage fingerprint when it is on.
+CROWN_FILL_ALGORITHM = "3"
+#: ADR 0106: smoothed patch outlines (``vegetation.patch_smooth_m``); in the fingerprint
+#: only where the setting is on.
+PATCH_SMOOTH_ALGORITHM = "1"
+#: ADR 0107: patches drawn as instanced shrubs in the near tiles; in the fingerprint only
+#: where ``vegetation.instancing.patch_shrubs`` is set.
+PATCH_SHRUBS_ALGORITHM = "3"  # 2: low-poly twins by default; 3: also at mid range
+#: Closed canopy colour (ADR 0099): one palette colour per cell of this size, and the
+#: lowest vertex of a patch shaded to this share of its colour.
+CANOPY_COLOUR_CELL_M = 6.0
+CANOPY_LOW_SHADE = 0.7
+
+
+def canopy_vertex_colours(
+    xyz: npt.NDArray[np.float64], palette: Sequence[Mapping[str, Any]], seed: int
+) -> npt.NDArray[np.uint8]:
+    """Per-vertex RGBA for a closed-canopy patch (ADR 0099): crown-palette colours at the
+    corners of ``CANOPY_COLOUR_CELL_M`` cells, drawn by weight from a hash of the corner
+    and ``seed`` and blended bilinearly,
+    darkened towards ``CANOPY_LOW_SHADE`` where the surface lies low in the patch."""
+    cols = np.array([hex_rgba(c["colour"]) for c in palette], dtype=np.float64)
+    w = np.array([float(c["weight"]) for c in palette])
+    cw = np.cumsum(w) / w.sum()
+
+    def corner(ix: npt.NDArray[np.int64], iy: npt.NDArray[np.int64]) -> npt.NDArray[np.float64]:
+        h = (ix * 73856093) ^ (iy * 19349663) ^ seed
+        u = ((h * 2654435761) % 2**32) / 2**32
+        return cols[np.minimum(np.searchsorted(cw, u), len(cols) - 1)]
+
+    # Colours at the cell corners, blended bilinearly, so the cells don't show as tiles.
+    g = xyz[:, :2] / CANOPY_COLOUR_CELL_M
+    i = np.floor(g).astype(np.int64)
+    f = (g - i)[:, :, None]
+    ix, iy = i[:, 0], i[:, 1]
+    rgba = (
+        corner(ix, iy) * (1 - f[:, 0]) * (1 - f[:, 1])
+        + corner(ix + 1, iy) * f[:, 0] * (1 - f[:, 1])
+        + corner(ix, iy + 1) * (1 - f[:, 0]) * f[:, 1]
+        + corner(ix + 1, iy + 1) * f[:, 0] * f[:, 1]
+    )
+    z = xyz[:, 2]
+    span = float(z.max() - z.min()) if len(z) else 0.0
+    lift = (z - z.min()) / span if span > 0 else np.ones(len(z))
+    rgba[:, :3] *= (CANOPY_LOW_SHADE + (1 - CANOPY_LOW_SHADE) * lift)[:, None]
+    return np.clip(np.rint(rgba), 0, 255).astype(np.uint8)
+
+
+def closed_canopy_split(trees: list[Any], closed: Mapping[str, Any]) -> tuple[list[Any], int]:
+    """Closed canopy (ADR 0099): the trees of at least ``emergent_min_m`` stay trees;
+    the rest join the canopy surface. Returns the kept trees and how many merged."""
+    if not closed:
+        return trees, 0
+    m = float(closed.get("emergent_min_m", 0.0))
+    kept = [t for t in trees if t.height >= m]
+    return kept, len(trees) - len(kept)
+
+
 def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
     """One L2 cell (worker): CHM, trees and patches owned by the cell."""
     cx0, cy0, cx1, cy1 = job["cell"]
@@ -328,6 +392,11 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
     sm = smooth(raw)
     tops = tree_tops(sm)
     trees, labels = crowns(raw, sm, tops)
+    if job.get("crown_fill"):  # ADR 0100: closed forest from a smooth canopy raster
+        cf = job["crown_fill"]
+        trees = fill_crowns(
+            trees, labels, raw, sm, float(cf["radius_per_m"]), float(cf.get("spacing_m", 8.0))
+        )
     hollow = _hollow_crowns(trees, tops, labels, hag, wx0, wy1, res, job.get("min_relative_fill"))
 
     aoi = shapely.from_wkb(bytes.fromhex(job["aoi"]))
@@ -344,9 +413,12 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
     moved = dropped = in_building = poles = 0
     out_trees = []
     tree_labels = np.zeros(len(tops) + 1, dtype=bool)
-    label_of = {(int(r), int(c)): k + 1 for k, (r, c) in enumerate(tops)}
+    # Closed canopy (ADR 0099): only emergents are trees, standing in a canopy surface
+    # whose relief follows the CHM; low patches are dropped.
+    closed = job.get("closed_canopy") or {}
+    trees, merged = closed_canopy_split(trees, closed)
     for t in trees:
-        tree_labels[label_of[(t.row, t.col)]] = True
+        tree_labels[labels[t.row, t.col]] = True
         if not (cx0 <= t.x < cx1 and cy0 <= t.y < cy1) or not shapely.contains_xy(aoi, t.x, t.y):
             continue
         if (t.row, t.col) in hollow:
@@ -383,7 +455,9 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
                 "top": round(ground + t.height, 3),
             }
         )
-    in_tree = tree_labels[labels]
+    # In closed canopy the surface also runs under the emergents, so no ground shows
+    # between their crowns.
+    in_tree = tree_labels[labels] if not closed else np.zeros(labels.shape, dtype=bool)
     patches = []
     relief_res = float(job.get("relief_res_m") or 0.0)
     relief_chm = (
@@ -394,8 +468,13 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
     region = polygonal(shapely.intersection(core, aoi))
     if blds is not None:
         region = polygonal(shapely.difference(region, blds))
+    patch_min = float(closed.get("patch_min_m", 0.0))
+    smooth_m = float(job.get("patch_smooth_m") or 0.0)
     for p in canopy_patches(raw, sm, in_tree):
-        clipped = polygonal(shapely.intersection(p.polygon, region))
+        if p.height < patch_min:
+            continue
+        outline = smooth_outline(p.polygon, smooth_m) if smooth_m else p.polygon  # ADR 0106
+        clipped = polygonal(shapely.intersection(outline, region))
         if clipped.is_empty:
             continue
         samples = interior_samples(clipped, 1.0)
@@ -412,6 +491,7 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
                 "ground": round(ground, 3),
                 "base": round(low - sink, 3),
                 "top": round(ground + p.height, 3),
+                **({"smooth_m": smooth_m} if smooth_m else {}),
                 **(
                     {"relief": relief_grid(clipped, relief_chm, dem, relief_res)}
                     if relief_res
@@ -451,6 +531,7 @@ def vegetation_cell(job: dict[str, Any]) -> dict[str, Any]:
         "off_street": {"moved": moved, "dropped": dropped},
         "in_building": in_building,
         "hollow_dropped": poles,
+        "merged_into_canopy": merged,
     }
 
 
@@ -857,8 +938,10 @@ class VegetationStage:
     consumes_style = True
 
     def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any]:
-        """The tree library's inputs when instancing is on (ADR 0088); nothing when it is
-        off, so default products keep their fingerprints."""
+        """The tree library's inputs when instancing is on (ADR 0088), the leaf-habit and
+        species-area inputs of seasonal products (ADR 0104), and the closed-canopy and
+        crown-fill versions when those are on (ADR 0099, 0100); nothing when all are off,
+        so default products keep their fingerprints."""
         out: dict[str, Any] = {}
         season_cfg = style_of(ctx).section("tree").get("season") or {}
         # ADR 0104: only products that draw seasons or name species areas change
@@ -868,11 +951,19 @@ class VegetationStage:
         if sa:
             out["species_areas"] = leaf_habit.file_sha256(Path(str(sa["path"])).expanduser())
         inst_cfg = ctx.config["vegetation"].get("instancing") or {}
-        if not inst_cfg.get("enabled"):
-            return out
-        out["tree_library"] = library_inputs(inst_cfg)
-        if season_cfg.get("mode") == season_mod.TIME_SLIDER:
-            out["far_seasons"] = FAR_SEASONS_VERSION  # ADR 0095: seasonal products only
+        if inst_cfg.get("enabled"):
+            out["tree_library"] = library_inputs(inst_cfg)
+            if (inst_cfg.get("patch_shrubs") or {}).get("models"):
+                out["patch_shrubs"] = PATCH_SHRUBS_ALGORITHM
+            if season_cfg.get("mode") == season_mod.TIME_SLIDER:
+                out["far_seasons"] = FAR_SEASONS_VERSION  # ADR 0095: seasonal products only
+        # ADR 0099, 0100: the closed-canopy and crown-fill code's own versions, only where on
+        if ctx.config["vegetation"].get("closed_canopy"):
+            out["closed_canopy"] = CLOSED_CANOPY_ALGORITHM
+        if ctx.config["vegetation"].get("crown_fill"):
+            out["crown_fill"] = CROWN_FILL_ALGORITHM
+        if ctx.config["vegetation"].get("patch_smooth_m"):
+            out["patch_smooth"] = PATCH_SMOOTH_ALGORITHM  # ADR 0106: only where on
         return out
 
     def run(
@@ -883,6 +974,10 @@ class VegetationStage:
         bldg = upstream["buildings"]
         grid, aoi = ctx.grid, ctx.aoi.nztm
         lidar_src = next((e.source_id for e in ctx.lock.entries if e.role == "lidar"), None)
+        # P2-23, ADR 0108: heights from a modelled point cloud are labelled "model"
+        veg_hs = provenance.height_source(
+            "lidar_percentile", provenance.is_modelled(ctx.lock, "lidar")
+        )
         if lidar_src is None:
             raise StageError("the lock has no lidar source")
         lidar = prep.outputs["lidar"]
@@ -966,6 +1061,13 @@ class VegetationStage:
                 "max_move_m": float(off.get("max_move_m", 0.0)),
                 "buildings": "" if local_b.is_empty else shapely.to_wkb(local_b, hex=True),
                 "relief_res_m": float((cfg.get("canopy_relief") or {}).get("res_m", 0.0)),
+                "patch_smooth_m": float(cfg.get("patch_smooth_m") or 0.0),
+                **(
+                    {"closed_canopy": dict(cfg["closed_canopy"])}
+                    if cfg.get("closed_canopy")
+                    else {}
+                ),
+                **({"crown_fill": dict(cfg["crown_fill"])} if cfg.get("crown_fill") else {}),
                 "mid_block_m": float(mid_cfg["block_res_m"]) if mid_on else 0.0,
                 "mid_min_height_m": float(mid_cfg.get("min_height_m", 2.0)),
                 **(
@@ -981,6 +1083,7 @@ class VegetationStage:
         mangrove = mangrove_area(feats)
         trunk_rgba = np.asarray(hex_rgba(tree_style["trunk_colour"]), dtype=np.uint8)
         canopy_rgba = hex_rgba(tree_style["canopy_colour"])
+        closed_cfg = cfg.get("closed_canopy") or {}
         ft = tree_style.get("foliage_texture")
         repeat_m = float(ft["repeat_m"]) if ft else arch.TEXTURE_M
         foliage_tex = (
@@ -1154,7 +1257,7 @@ class VegetationStage:
                     "source_record_id": "",
                     "height_m": t["height"],
                     "height_confidence": CONFIDENCE,
-                    "height_source": "lidar_percentile",
+                    "height_source": veg_hs,
                     "lod": "n/a",
                     "reconstruction_method": (
                         f"CHM peak + watershed crown; archetype {kind} ({detail})"
@@ -1221,6 +1324,8 @@ class VegetationStage:
                     pieces.setdefault(cell, []).append((piece, p))
         patch_area = 0.0
         n_patches = 0
+        # ADR 0107: each patch piece's outline, for shrubs in the near detail tiles
+        patch_shapes: dict[str, dict[str, Any]] = {}
         for cell in sorted(pieces):
             items = sorted(
                 pieces[cell], key=lambda t: (round(t[0].centroid.x, 3), round(t[0].centroid.y, 3))
@@ -1241,17 +1346,35 @@ class VegetationStage:
                     "source_record_id": "",
                     "height_m": p["height"],
                     "height_confidence": CONFIDENCE,
-                    "height_source": "lidar_percentile",
+                    "height_source": veg_hs,
                     "lod": "n/a",
-                    "reconstruction_method": "CHM region outside crowns, P90 height, rounded",
+                    "reconstruction_method": "CHM region outside crowns, P90 height, rounded"
+                    + (f", outline smoothed {p['smooth_m']:g} m" if p.get("smooth_m") else ""),
                     "synthetic_appearance": 1,
                     "style_profile": style.ref,
                 }
+                vrgba = (
+                    canopy_vertex_colours(
+                        mesh.xyz, tree_style["crown_palette"], style.seed(fid) % 2**31
+                    )
+                    if closed_cfg
+                    else None
+                )
                 by_l3.setdefault(cell, []).append(
-                    FeatureMesh(row, mesh.xyz, mesh.tris, canopy_rgba, uv=uv_of(mesh))
+                    FeatureMesh(
+                        row, mesh.xyz, mesh.tris, canopy_rgba, uv=uv_of(mesh), vertex_rgba=vrgba
+                    )
                 )
                 patch_area += geom.area
                 n_patches += 1
+                patch_shapes[fid] = {
+                    "geom": geom,
+                    "step": p,
+                    "palette": [
+                        str(c["colour"]) if isinstance(c, Mapping) else str(c)
+                        for c in tree_style["crown_palette"]
+                    ],
+                }
                 companion.append(
                     {
                         **row,
@@ -1312,7 +1435,7 @@ class VegetationStage:
             chosen: dict[str, str] = {}
             detail_tiles, inst_qa = self._instanced_detail(
                 ctx, ws, inst_cfg, inst_trees, by_l3, grid, anchor, transformer, material,
-                encoding, chosen, seasonal=slider,
+                encoding, chosen, seasonal=slider, patch_shapes=patch_shapes,
             )  # fmt: skip
             for c in companion:  # the detail model drawn, queryable (ADR 0086)
                 if c["feature_id"] in chosen:
@@ -1375,7 +1498,8 @@ class VegetationStage:
         companion.sort(key=lambda c: c["feature_id"])
         ids = [c["feature_id"] for c in companion]
         if len(set(ids)) != len(ids):
-            raise StageError("duplicate vegetation feature ids")
+            dup = sorted(i for i, n in Counter(ids).items() if n > 1)
+            raise StageError(f"duplicate vegetation feature ids: {len(dup)}, e.g. {dup[:3]}")
         self._write_companion(ws.path / "_companion.parquet", companion)
 
         h = np.asarray(tree_heights)
@@ -1420,6 +1544,7 @@ class VegetationStage:
             ),
             "in_building_dropped": sum(r.get("in_building", 0) for r in results.values()),
             "hollow_dropped": sum(r.get("hollow_dropped", 0) for r in results.values()),
+            "merged_into_canopy": sum(r.get("merged_into_canopy", 0) for r in results.values()),
             "off_street": {
                 "moved": sum(r.get("off_street", {}).get("moved", 0) for r in results.values()),
                 "dropped": sum(r.get("off_street", {}).get("dropped", 0) for r in results.values()),
@@ -1477,6 +1602,9 @@ class VegetationStage:
         ``canopy:<lidar>:<tile id>:0``. With ``pheno`` (tree x, y, crown radius, season
         code), each vertex carries the code of the nearest tree whose crown reaches it
         (ADR 0095)."""
+        veg_hs = provenance.height_source(
+            "lidar_percentile", provenance.is_modelled(ctx.lock, "lidar")
+        )
         grid, aoi = ctx.grid, ctx.aoi.nztm
         style = style_of(ctx)
         tree_style = style.section("tree")
@@ -1551,7 +1679,7 @@ class VegetationStage:
                     "source_record_id": "",
                     "height_m": round(sm.mean_height, 3),
                     "height_confidence": CONFIDENCE,
-                    "height_source": "lidar_percentile",
+                    "height_source": veg_hs,
                     "lod": "n/a",
                     "reconstruction_method": (
                         f"smoothed CHM on a {lv['res_m']} m grid over the DEM (L{level})"
@@ -1616,6 +1744,7 @@ class VegetationStage:
         encoding: GltfEncoding,
         chosen: dict[str, str] | None = None,
         seasonal: bool = False,
+        patch_shapes: Mapping[str, Mapping[str, Any]] | None = None,
     ) -> tuple[dict[Cell, list[dict[str, Any]]], dict[str, Any]]:
         """Instanced detail tiles below each L3 cell (ADR 0082, 0086): its quarters, each
         with the cell's canopy patches there and its trees instanced from the library. A
@@ -1701,6 +1830,98 @@ class VegetationStage:
                 )
             return out_p
 
+        # ADR 0107: low-vegetation patches drawn as instanced shrubs in the near tiles
+        shrub_cfg = dict(cfg.get("patch_shrubs") or {})
+        shrub_models = [str(m) for m in shrub_cfg.get("models") or ()]
+        # ADR 0107: by default a shrub is its model's opaque low-poly twin (ADR 0101), whose
+        # colour matches the far form; "detail" draws the full model (sparse leaf cards,
+        # which at shrub size read dark: mostly bark and shaded interior)
+        shrub_form = str(shrub_cfg.get("form", "twin"))
+        if shrub_form not in ("twin", "detail"):
+            raise ValueError("vegetation.instancing.patch_shrubs.form: twin or detail")
+        if shrub_form == "twin" and shrub_models:
+            if not mid_range:
+                raise ValueError(
+                    "vegetation.instancing.patch_shrubs: form twin needs mid_range enabled"
+                )
+            shrub_models = [m + inst.MID_SUFFIX for m in shrub_models]
+        missing = [m for m in shrub_models if m not in lib]
+        if missing:
+            raise ValueError(f"vegetation.instancing.patch_shrubs: unknown models {missing}")
+        shrub_spacing = float(shrub_cfg.get("spacing_m", 4.0))
+        shrub_min_h = float(shrub_cfg.get("min_height_m", 1.5))
+        shrub_overlap = float(shrub_cfg.get("crown_overlap", 0.6))
+        # the twins also stand in the mid-range level, so the switch to the slab moves out
+        # to the detail distance (ADR 0107); not with full models, which are too heavy
+        shrub_mid = shrub_form == "twin" and bool(shrub_cfg.get("mid_range", True))
+
+        def shrub_scale(model: Any, h: float, rad: float) -> tuple[float, float, float]:
+            s = h / inst.REF_HEIGHT_M
+            k = float(np.clip(rad / max(model.crown_radius_m * s, 1e-6), 0.7, 2.5))
+            return (s * k, s, s * k)
+
+        shapes = patch_shapes or {}
+        if shrub_models:
+            qa["patch_shrubs"] = {"models": shrub_models, "spacing_m": shrub_spacing,
+                                  "form": shrub_form, "shrubs": 0}  # fmt: skip
+
+        def shrub_patch(fm: FeatureMesh) -> bool:
+            return (
+                bool(shrub_models)
+                and fm.row.get("class") == "canopy_patch"
+                and (str(fm.row["feature_id"]) in shapes)
+            )
+
+        def shrubs_of(
+            fms: list[FeatureMesh], bounds: tuple[float, float, float, float], first: int
+        ) -> tuple[list[inst.Placement], list[Mapping[str, Any]]]:
+            """Shrubs on the global lattice inside each patch and ``bounds``; each carries
+            its patch's properties (row ``first + k`` of the tile's property table)."""
+            pts, rows, meta = [], [], []
+            for fm in fms:
+                info = shapes[str(fm.row["feature_id"])]
+                step = info["step"]
+                xy, key = shrub_points(info["geom"], shrub_spacing, bounds)
+                if not len(xy):
+                    continue
+                sample = relief_sampler(step.get("relief"))
+                if sample is not None:
+                    ground, hgt = sample(xy)
+                else:
+                    ground = np.full(len(xy), float(step["ground"]))
+                    hgt = np.full(len(xy), float(step["height"]))
+                keep = np.asarray(hgt) >= shrub_min_h
+                for (x, y), k, g, h in zip(
+                    xy[keep],
+                    key[keep],
+                    np.asarray(ground)[keep],
+                    np.asarray(hgt)[keep],
+                    strict=True,
+                ):
+                    pts.append((float(x), float(y), float(g) - 0.3))
+                    meta.append((int(k), float(h), info["palette"]))
+                    rows.append(fm.row)
+            if not pts:
+                return [], []
+            pos = enu_to_gltf(nztm_to_enu(np.array(pts), anchor, transformer))
+            out_p = []
+            for n, (k, h, palette) in enumerate(meta):
+                name = shrub_models[k % len(shrub_models)]
+                # crowns a little wider than the lattice, so the cover reads as the patch
+                # it stands in for; a shrub may be up to 2.5 x a tree's width at its height
+                rad = shrub_overlap * shrub_spacing
+                out_p.append(
+                    inst.Placement(
+                        name,
+                        (float(pos[n, 0]), float(pos[n, 1]), float(pos[n, 2])),
+                        float((k * 2654435761 % 2**32) / 2**32 * 2 * np.pi),
+                        shrub_scale(lib[name].model, h, rad),
+                        first + n,
+                        tint=palette[(k // 7) % len(palette)] if palette else None,
+                    )
+                )
+            return out_p, rows
+
         # Archetypes without a detail model (mangrove, palm, the arid forms) keep their
         # merged mesh in the detail tiles.
         kept = kept_archetype(trees, sets)
@@ -1716,7 +1937,12 @@ class VegetationStage:
             ]  # fmt: skip
             inside.sort(key=lambda t: str(t["row"]["feature_id"]))
             placements = placements_of(inside) if inside else []
-            tris = inst.tile_triangles(placements, lib)
+            shrub_fms = sorted(
+                (fm for fm in by_l3.get(cell, ()) if shrub_patch(fm)),
+                key=lambda fm: str(fm.row["feature_id"]),
+            )
+            shrubs, shrub_rows = shrubs_of(shrub_fms, bounds, len(inside))
+            tris = inst.tile_triangles(placements + shrubs, lib)
             if tris > budget and depth < max_depth:
                 hx, hy = (x1 - x0) / 2, (y1 - y0) / 2
                 kids = []
@@ -1731,6 +1957,7 @@ class VegetationStage:
             patches = [
                 fm for fm in by_l3.get(cell, ())
                 if (fm.row["feature_type"] == "canopy" or str(fm.row["feature_id"]) in kept)
+                and not shrub_patch(fm)
                 and x0 <= float(fm.xyz[:, 0].mean()) < x1
                 and y0 <= float(fm.xyz[:, 1].mean()) < y1
             ]  # fmt: skip
@@ -1745,15 +1972,15 @@ class VegetationStage:
                 uris.append(uri)
                 boxes.append(box)
                 sizes[uri] = size
-            if inside:
+            if inside or shrubs:
                 rows = [
-                    {key: t["row"][key] for key in PROPERTY_KEYS if t["row"].get(key) is not None}
-                    for t in inside
+                    {key: r[key] for key in PROPERTY_KEYS if r.get(key) is not None}
+                    for r in [t["row"] for t in inside] + list(shrub_rows)
                 ]
                 uri = f"tiles/{q.path}.trees.glb"
                 depth_up = "../" * (len(Path(uri).parts) - 1)
                 box, size = inst.instanced_glb(
-                    ws.path / uri, placements, rows, lib,
+                    ws.path / uri, placements + shrubs, rows, lib,
                     library_uri=f"{depth_up}{lib_dir_uri}", embed=embed, texture_set=textures,
                     seasonal=seasonal, roughness=material.roughness,
                 )  # fmt: skip
@@ -1761,10 +1988,14 @@ class VegetationStage:
                 boxes.append(box)
                 sizes[uri] = size
                 qa["tiles"][uri] = {"trees": len(inside), "bytes": size, "triangles": tris}
+                if shrubs:
+                    qa["tiles"][uri]["shrubs"] = len(shrubs)
+                    qa["patch_shrubs"]["shrubs"] += len(shrubs)
             if not uris:
                 return []
             fids = {str(t["row"]["feature_id"]) for t in inside}
             fids |= {str(fm.row["feature_id"]) for fm in patches}
+            fids |= {str(r["feature_id"]) for r in shrub_rows}
             return [{"uris": uris, "box": Box.union(boxes), "sizes": sizes,
                      "tile_id": grid.tile_id(q), "features": sorted(fids)}]  # fmt: skip
 
@@ -1779,9 +2010,18 @@ class VegetationStage:
                 dataclasses.replace(p, model=p.model + inst.MID_SUFFIX)
                 for p in placements_of(inside)
             ]
+            shrubs: list[inst.Placement] = []
+            shrub_rows: list[Mapping[str, Any]] = []
+            if shrub_mid:
+                shrub_fms = sorted(
+                    (fm for fm in by_l3.get(cell, ()) if shrub_patch(fm)),
+                    key=lambda fm: str(fm.row["feature_id"]),
+                )
+                shrubs, shrub_rows = shrubs_of(shrub_fms, grid.bounds(cell), len(inside))
             patches = [
                 fm for fm in by_l3.get(cell, ())
-                if fm.row["feature_type"] == "canopy" or str(fm.row["feature_id"]) in kept
+                if (fm.row["feature_type"] == "canopy" or str(fm.row["feature_id"]) in kept)
+                and not (shrub_mid and shrub_patch(fm))
             ]  # fmt: skip
             uris, boxes, sizes = [], [], {}
             if patches:
@@ -1794,15 +2034,15 @@ class VegetationStage:
                 uris.append(uri)
                 boxes.append(box)
                 sizes[uri] = size
-            if inside:
+            if inside or shrubs:
                 rows = [
-                    {key: t["row"][key] for key in PROPERTY_KEYS if t["row"].get(key) is not None}
-                    for t in inside
+                    {key: r[key] for key in PROPERTY_KEYS if r.get(key) is not None}
+                    for r in [t["row"] for t in inside] + list(shrub_rows)
                 ]
                 uri = f"tiles/{cell.path}.mid.trees.glb"
                 depth_up = "../" * (len(Path(uri).parts) - 1)
                 box, size = inst.instanced_glb(
-                    ws.path / uri, placements, rows, lib,
+                    ws.path / uri, placements + shrubs, rows, lib,
                     library_uri=f"{depth_up}{lib_dir_uri}", embed=embed, texture_set=textures,
                     seasonal=seasonal, roughness=material.roughness,
                 )  # fmt: skip
@@ -1811,10 +2051,16 @@ class VegetationStage:
                 sizes[uri] = size
                 qa["tiles"][uri] = {
                     "trees": len(inside), "bytes": size, "mid": True,
-                    "triangles": inst.tile_triangles(placements, lib),
+                    "triangles": inst.tile_triangles(placements + shrubs, lib),
                 }  # fmt: skip
+                if shrubs:
+                    qa["tiles"][uri]["shrubs"] = len(shrubs)
+                    qa["patch_shrubs"]["mid_shrubs"] = qa["patch_shrubs"].get(
+                        "mid_shrubs", 0
+                    ) + len(shrubs)
             fids = {str(t["row"]["feature_id"]) for t in inside}
             fids |= {str(fm.row["feature_id"]) for fm in patches}
+            fids |= {str(r["feature_id"]) for r in shrub_rows}
             return {"uris": uris, "box": Box.union(boxes), "sizes": sizes, "mid": True,
                     "tile_id": grid.tile_id(cell), "features": sorted(fids)}  # fmt: skip
 

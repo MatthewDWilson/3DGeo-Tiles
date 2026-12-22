@@ -21,9 +21,11 @@ import numpy as np
 
 #: Plan §5.4 says `3dgeo_tiles`, but metadata ids must match ^[a-zA-Z_][a-zA-Z0-9_]*$ (ADR 0011).
 SCHEMA_ID = "three_dgeo_tiles"
-SCHEMA_VERSION = "1.2.0"  # 1.1.0: not_observed (ADR 0016); 1.2.0: official, procedural (ADR 0046)
-#: Seasonal vegetation tiles only: 1.2.0 plus the ``phenology`` class (ADR 0095).
-SEASON_SCHEMA_VERSION = "1.3.0"
+SCHEMA_VERSION = "1.4.0"  # 1.1.0: not_observed (ADR 0016); 1.2.0: official, procedural (ADR 0046);
+#   1.4.0: model (P2-23, ADR 0108)
+#: Seasonal vegetation tiles only: the schema plus the ``phenology`` class (ADR 0095);
+#: 1.3.0 was 1.2.0 plus phenology, 1.5.0 is 1.4.0 plus phenology.
+SEASON_SCHEMA_VERSION = "1.5.0"
 CLASS_NAME = "feature"
 
 PropertyType = Literal["STRING", "FLOAT32", "UINT32", "UINT8", "INT8"]
@@ -56,6 +58,7 @@ HEIGHT_SOURCES = (
     "not_observed",
     "official",
     "procedural",
+    "model",
 )
 LODS = ("LoD2.2", "LoD1.2", "LoD1", "n/a")
 

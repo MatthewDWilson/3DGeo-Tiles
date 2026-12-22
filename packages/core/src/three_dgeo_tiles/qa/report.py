@@ -80,6 +80,28 @@ LIMITATIONS = [
 ]
 
 
+#: Thresholds that need observed LiDAR; with a modelled point cloud they are ``info``.
+NEEDS_OBSERVED_LIDAR = frozenset(
+    {"terrain.rmse", "terrain.p95", "terrain.outliers", "buildings.lod22_share",
+     "buildings.roof_dsm", "buildings.roof_dsm_official"}
+)  # fmt: skip
+
+
+def mark_modelled(thresholds: list[dict[str, Any]], lock: Mapping[str, Any]) -> list[str]:
+    """ADR 0097: with a modelled point cloud (no LiDAR), the checks against LiDAR ground
+    and roof returns compare the model with itself, so they inform but do not gate. Sets
+    those thresholds to ``info`` with a note; returns the lock's modelled source IDs."""
+    modelled = sorted(
+        e["source_id"] for e in lock["entries"] if (e.get("version") or {}).get("modelled") is True
+    )
+    if modelled:
+        for t in thresholds:
+            if t["id"] in NEEDS_OBSERVED_LIDAR:
+                t["status"] = "info"
+                t["note"] = "modelled point cloud (ADR 0097): not an observation"
+    return modelled
+
+
 def _load(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
 
@@ -590,6 +612,8 @@ def build_report(
             "infos": validator.get("numInfos"),
         }
     integrity = check.summary()
+    modelled = mark_modelled(thresholds, lock)
+
     blockers = []
     if not check.ok:
         blockers.append("product integrity or companion join check failed")
@@ -632,6 +656,7 @@ def build_report(
             "layers": manifest.get("layers"),
         },
         "sources": sources,
+        "modelled_sources": modelled,
         "source_bytes": int(sum(s["bytes"] for s in sources)),
         "missing_source_roles": sorted(set(EXPECTED_ROLES) - roles),
         "empty_layers": sorted(set(EXPECTED_LAYERS) - set(layer_out)),
@@ -679,6 +704,13 @@ def report_markdown(r: Mapping[str, Any]) -> str:
         f"- Product `{p.get('product_fp16')}`, {p.get('generator')}, schema "
         f"`{p.get('metadata_schema')}`, style `{style}`",
     ]
+    if r.get("modelled_sources"):
+        lines.append(
+            "- **Modelled, not observed (ADR 0097):** "
+            + ", ".join(f"`{m}`" for m in r["modelled_sources"])
+            + ". Terrain, surface and points are inferred from global rasters; the checks"
+            " against LiDAR ground and roofs are reported as info."
+        )
     v = r["validator"]
     lines.append(
         "- Validator: not run"

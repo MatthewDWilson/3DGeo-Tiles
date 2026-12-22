@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.56.0] — 2026-12-22
+
+- Tapajós (TAP_A03), the first no-LiDAR site (M14 items 1–2): region br-utm21, Copernicus GLO-30 terrain, the Meta/WRI canopy heights, Sentinel-2 colour, Overture/OSM; regrowth patch outlines smoothed (ADR 0106) and drawn as instanced shrubs up close (ADR 0107); `height_source: model` for heights measured on modelled sources, metadata schema 1.4.0 / seasonal 1.5.0 (P2-23, ADR 0108).
+
 ## [0.55.0] — 2026-12-22
 
 - Species priors, OpenStreetMap layer (ODbL): 220 of 429 cities (was 37), 520,028 trees identified to genus, 144 cities with any and 27 with 1,000 or more (`docs/reference/species-priors/osm/`). Docs and data only.

@@ -1,0 +1,41 @@
+# Tapajós TAP_A03 (ADR 0097): the first site without LiDAR (plan M14). Terrain, surface
+# and points are modelled from Copernicus GLO-30 and the Meta/WRI 1 m canopy height; no
+# keys needed. Products are not published until the GLO-30 redistribution terms are
+# verified (ADR 0097 [verify]).
+id: br-tapajos
+description: Tapajós TAP_A03, Pará, Brazil, about 5 km² AOI; modelled from GLO-30 and Meta/WRI canopy height (no LiDAR) and Overture
+aoi_id: tapajos-tap-a03
+region: br-utm21
+halo_m: 50
+sources:
+  - model.tap_a03_dtm
+  - model.tap_a03_dsm
+  - model.tap_a03_points
+  - copernicus.sentinel2_tci_21mys_20240714   # ground colour evidence (10 m)
+  - overture.buildings
+  - overture.transportation
+  - overture.water
+  - overture.land_use
+  - overture.land_cover
+  - overture.infrastructure
+  - proj.egm2008
+  - esa.worldcover_2021   # optional: the context layer's land cover (ADR 0057)
+overrides: {}
+pipeline:
+  prepare:
+    ortho: {res_m: 2.0}   # a 10 m source: no finer ortho
+  vegetation:
+    # Closed forest from the smooth 1 m modelled canopy (ADR 0100): a watershed crown
+    # bigger than allometric is replaced by trees on a jittered 8 m lattice, with crown
+    # radius 0.25 x height (about 150 crowns/ha).
+    crown_fill: {radius_per_m: 0.25, spacing_m: 8.0}
+    # Low regrowth patches without the raster's stair-steps (ADR 0106).
+    patch_smooth_m: 2.0
+    # Close up, regrowth patches as instanced shrubs when instancing is on (ADR 0107);
+    # the smoothed patch from the mid distance. Ignored while instancing is off.
+    instancing:
+      patch_shrubs:
+        models: [canopy_filler_0, canopy_filler_1, canopy_filler_2, canopy_filler_3]
+        spacing_m: 3.0
+        min_height_m: 1.5
+        crown_overlap: 0.6
