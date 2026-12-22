@@ -5,7 +5,7 @@ The `trees` library's own versions (see `README.md`). Package versions are in th
 ## [1.4.0]
 
 - The first Amazon batch: Brazil nut (three states), five Amazon palms, umbrella emergent, cecropia, snag and stump (ADR 0096).
-- From package 0.61.0 (ADR 0111), the library has its own folder (`vegetation/library/`), with `VERSION`, `catalogue.json`, `library.lock`, README and licence notes. The models and their bytes are unchanged.
+- From package 0.62.0 (ADR 0111), the library has its own folder (`vegetation/library/`), with `VERSION`, `catalogue.json`, `library.lock`, README and licence notes. The models and their bytes are unchanged.
 
 ## [1.3.0]
 

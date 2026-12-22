@@ -65,6 +65,24 @@ So grain has to come from a small tiling map that every tile shares or repeats, 
 2. **Option A as a style option (approved, P2-30):** when the style's ground detail is on, the terrain is written lit, with a small tiling normal map through `KHR_texture_transform`; the roads, which are lit already, get a tiling normal map and may get a tiling base-colour texture (asphalt). §5.4 gains: "terrain may be lit when ground detail is on; lit layers and lit terrain may carry a tiling `normalTexture`, scaled with `KHR_texture_transform` (in `extensionsUsed` only); the transport layer may carry a tiling base-colour texture, as buildings and trees do (ADR 0021)". Off by default until the H1 review shows the re-toned result.
 3. **Option B is not pursued.** It serves one client, and EDDIE's Terria would not show it.
 
+## As built (PR #94)
+
+Measuring the first build changed four details. The Christchurch 500 m sub-area is the hardest site for the size budget, because it is small and dense with roads; the first build was 18.6% larger than the before set.
+
+| What cost bytes (Christchurch) | First build | As built | How |
+|---|---|---|---|
+| Terrain normals and tangents | 248 KB | 7 KB | Normals point straight up and every tangent is east. Constant attributes compress to almost nothing. Slopes are then not shaded, as on unlit terrain. |
+| Brighter ground JPEG (a tone gain) | 265 KB | 0 | Lit terrain renders darker and cooler than unlit. Instead of brightening the texture, the material shows a share of it unshaded (`emissiveFactor`, with the base-colour texture reused as the emissive texture). |
+| Road tangents | 325 KB | 9 KB | The same east tangent at every vertex. On a sloping road it is off the surface by the slope, a few degrees. |
+| Road UVs | 157 KB | 101 KB | Rounded to 1/64 of the map's period (1.6 cm), which leaves the low bytes of each float zero. |
+| Normal maps and speckle (PNG, 64 px) | 79 KB | 83 KB | One copy per tile. |
+
+- **Tone:** `self_lit` of 0.39, 0.34 and 0.27 (red, green, blue) brings ground patches in the renders to 0.998–0.999 of their unlit brightness. The value depends on the viewer's light, so it belongs in the style.
+- **Road colour:** the speckle only darkens, so the road's vertex colour is raised by the speckle's mean. Road patches render at 0.999–1.003 of their plain brightness.
+- **Where it applies:** every terrain level is written lit, so levels of detail do not differ in tone. Unpaved roads, road markings, bridge structures and rails keep their plain material.
+- **Fingerprints:** `DETAIL_VERSION` and `CONTACT_SHADOW_VERSION` enter the terrain and transport fingerprints only where the style switches the feature on.
+- **Writer:** `MaterialSpec.self_lit` is the one addition. With it unset the writer's output is byte-identical (the pinned hashes of PR 2 still hold).
+
 ## Consequences
 
 - Part 1 can merge through the normal gate. It changes default products only if the style switch is on by default, which the H1 review decides.

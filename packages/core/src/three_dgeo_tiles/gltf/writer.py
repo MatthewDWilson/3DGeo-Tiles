@@ -172,6 +172,10 @@ class MaterialSpec:
     #: Tangent-space normal map and occlusion map (red channel); None writes nothing.
     normal_texture: TextureSlot | None = None
     occlusion_texture: TextureSlot | None = None
+    #: The share of the base colour shown whatever the light, per channel
+    #: (``emissiveFactor``; the base-colour texture, if any, is also the emissive
+    #: texture, at no cost in bytes). None writes nothing.
+    self_lit: tuple[float, float, float] | None = None
 
 
 @dataclass
@@ -303,6 +307,9 @@ def _check_primitive(p: PrimitiveSpec, feature_count: int) -> None:
             raise GlbError(f"{p.label}: {name} needs UV set {slot.texcoord}")
         if slot.scale is not None and not all(np.isfinite(v) and v > 0 for v in slot.scale):
             raise GlbError(f"{p.label}: {name} scale must be positive")
+    lit = p.material.self_lit
+    if lit is not None and not (len(lit) == 3 and all(0.0 <= float(v) <= 1.0 for v in lit)):
+        raise GlbError(f"{p.label}: self_lit must be three values in 0..1")
     if p.material.normal_texture is not None and p.normals is None:
         raise GlbError(f"{p.label}: a normal map needs normals")
     if p.tangents is not None:
@@ -416,6 +423,10 @@ def build_glb(
             mat.occlusionTexture = OcclusionTextureInfo(
                 index=add_texture(slot.texture), **slot_fields(slot, "strength")
             )
+        if m.self_lit is not None:
+            mat.emissiveFactor = list(m.self_lit)
+            if pbr.baseColorTexture is not None:
+                mat.emissiveTexture = TextureInfo(index=pbr.baseColorTexture.index)
         if m.alpha_cutoff is not None:
             mat.alphaMode = "MASK"
             mat.alphaCutoff = m.alpha_cutoff

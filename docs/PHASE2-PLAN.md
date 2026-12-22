@@ -230,6 +230,11 @@ Approved by the owner on hub #41 (P2-29 on #23). A third agent, `procgen`, runs 
 4. Normal maps: generated first, CC0 later.
 5. Ambient occlusion baked into the ground texture: contact shadows at walls, kerbs and under trees.
 
+**H1 as built (ADR 0110):** steps 3 to 5 changed after measuring.
+- **Step 5 came first** (0.60.0): contact shadows baked into the ground texture, behind `ground.contact_shadow`.
+- **Steps 3 and 4 became one** (P2-30): grain baked into the per-tile ground texture would grow a product by 33–63%, and the noise octaves below one texel were already skipped. So the grain is a small generated normal map that repeats, on terrain written lit (`ground.detail`) and on paved roads with a grey speckle (`road.detail`). No downloaded texture is used.
+- **All three are style options that no style file sets.** The H1 review decides whether any becomes a default.
+
 **H1 exit:**
 - before and after screenshots from the fixed viewpoints;
 - validator 0 errors, and the viewer suite green;
