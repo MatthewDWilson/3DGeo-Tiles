@@ -60,11 +60,12 @@ built with it is non-commercial. To use it:
 
 ## Generated assets (workstream H)
 
-The street-level options (ADR 0110) add images to a product. None of them brings in a new source.
+The street-level options (ADR 0110) add images to a product, and the furniture library (ADR 0112) adds models. None of them brings in a new source.
 
 | Asset | Where it is made | What it is made from | Licence |
 |---|---|---|---|
 | Tiling normal maps for ground and roads, and the road speckle | `detail.py` | value noise and the style's numbers; no third party's work | none applies |
 | Contact shadows in the ground texture | `terrain/ground.py` | the surface model's height above the ground | that of the elevation sources the product already uses and credits |
+| Street-furniture models (ADR 0112) | `furniture/models.py` | boxes and posts written in code; no third party's work | CC BY 4.0, credit "3DGeo-Tiles furniture library" (`furniture/library/LICENCE.md`) |
 
 Workstream H uses no downloaded texture so far. If one is added it must be CC0 and be listed here with its source.

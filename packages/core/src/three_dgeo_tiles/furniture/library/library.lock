@@ -1,0 +1,15 @@
+{
+ "_note": "sha256 of every model buffer of the built library (ADR 0112). A rebuild of this VERSION must give these bytes; a change is a new VERSION with new hashes.",
+ "library": "furniture",
+ "version": "0.1.0",
+ "files": {
+  "bench.bin": "1e090fee9c4ece07ee83d27780356d5a5395661d7e129612cefde1bcbd39df36",
+  "bollard.bin": "da423a6bb2f114da3bd402ffde09c9f5b8db026ece13e7f1cf3fa7ff1a0ffc8d",
+  "bus_shelter.bin": "9c621591f0aebf755f9529c572c76af7cbbaa9d292d270a955e3737639085806",
+  "bus_stop.bin": "db96639a809932c45dc703c7ab1113ff42413d588bac141e940f87184bececb7",
+  "path_lamp.bin": "c2d61e6e8d967e147d37f516031cd779132a788ae81b2ef986b20d38abc77b80",
+  "power_pole.bin": "a13b516917d00fa64981af79824b7054b6e9f125278e99131e2d7ee336838004",
+  "street_lamp.bin": "b81fc91f701a9551bff00cb201c67a93c37b9373729a5fc60b2659c06359d17c",
+  "waste_basket.bin": "5015f1dae4416dcaea229dc8939b5be80280838e2eb47f09236882aeb8a48c57"
+ }
+}

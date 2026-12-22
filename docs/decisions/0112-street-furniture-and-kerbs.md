@@ -1,6 +1,6 @@
 # ADR 0112: Street furniture as an instanced layer, and kerbs (H2)
 
-- **Status:** proposed. The furniture layer is a new product layer, so it changes the output contract (plan §5.4–5.6) and needs the owner's approval before it is built (asked as P2-32 on #23). Nothing in this ADR is built yet.
+- **Status:** accepted. The owner chose option A on hub #41 (2026-12-22 22:58 UTC, "P2-32 A"; recorded on #23). The PR that adds the layer to the product amends plan §5.4–5.6, and its merge is asked in the decisions batch.
 - **Date:** 2026-12-23
 - **Related:** ADR 0109 (workstream H), ADR 0110 (ground and road detail), ADR 0082 and 0086 (instanced trees and the model library), ADR 0111 (the tree library's folder), ADR 0033 (ground classes)
 
@@ -103,7 +103,7 @@ So unchanged reuse would give bark-textured lamp posts. The smallest change that
 - Before and after screenshots from the same fixed viewpoints as H1.
 - With the style keys absent, products are byte-identical with the release before (roofer's building output excepted, ADR 0016).
 
-## What needs the owner (P2-32)
+## What needed the owner (P2-32: answered A)
 
 A new layer in the tileset, its property-table fields and a second model library are additions to plan §5.4–5.6. The question on #23:
 
@@ -125,3 +125,26 @@ Kerbs sit inside the existing transport layer and add no field, so they follow t
 - Products built with the furniture style gain a layer that other clients can show or hide like any other.
 - Rule-placed lamps are invented data. The `source` field and the style switch are what keep that honest.
 - The model library becomes a second versioned library beside the trees'. Each has its own folder, version and lock (section 4).
+
+## As built so far
+
+**The instancing parameters (0.64.0, #98)** are as section 4 describes.
+
+**The models and the library folder (furniture library 0.1.0):**
+
+| Model | Class, variant | Height | Triangles | Budget |
+|---|---|---|---|---|
+| `street_lamp` | `street_lamp`, default | 8.0 m | 58 | 150 |
+| `path_lamp` | `street_lamp`, path | 5.0 m | 78 | 150 |
+| `power_pole` | `power_pole` | 9.0 m | 70 | 80 |
+| `bench` | `bench` | 0.9 m | 96 | 120 |
+| `bollard` | `bollard` | 0.9 m | 22 | 40 |
+| `waste_basket` | `waste_basket` | 0.9 m | 56 | 60 |
+| `bus_stop` | `bus_stop`, default | 2.7 m | 34 | 60 |
+| `bus_shelter` | `bus_stop`, shelter | 2.5 m | 132 | 200 |
+
+- `furniture/models.py` generates them from boxes and eight-sided posts, flat-shaded, in six flat colours. `docs/evidence/street-realism/furniture/models-sheet.png` shows all eight.
+- `furniture/library/` holds `VERSION`, `models.json`, `catalogue.json`, `library.lock`, a README, a changelog and the licence, as the tree library's folder does.
+- **Licence:** the built models are CC BY 4.0, following the owner's decision for the tree library's own models (hub #47). That decision was about trees; if furniture should differ, only the licence string and `LICENCE.md` change.
+- **Measured:** one tile holding all eight models once is about 22 KB, nearly all of it glTF JSON (the accessors of each model's parts), not geometry. A tile that uses two or three models is smaller. This is the number to watch against the +5% size budget when the stage places them.
+- No stage or layer yet: nothing reads these models during a build.

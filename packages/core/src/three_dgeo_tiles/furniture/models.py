@@ -1,0 +1,235 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Street-furniture models, generated here (ADR 0112).
+
+Each model is in glTF axes (y up) and in metres at its real size, with its base at the
+origin. Its front is +z: a lamp's arm reaches towards +z, and a bench or shelter is used
+from the +z side. Faces are flat-shaded and untextured; a part's name is its material in
+:data:`MATERIALS`.
+
+The models are made of boxes and eight-sided posts only, so each stays within the
+triangle budget in ``library/models.json``.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from collections.abc import Callable, Mapping, Sequence
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import numpy.typing as npt
+
+from three_dgeo_tiles.vegetation.instancing import Model, Part
+
+LIBRARY_ID = "furniture"
+LIBRARY_DIR = Path(__file__).parent / "library"
+LIBRARY_VERSION = (LIBRARY_DIR / "VERSION").read_text(encoding="utf-8").strip()
+MODELS_PATH = LIBRARY_DIR / "models.json"
+
+#: The licence of the models made here: CC BY 4.0, as for the tree library's own models
+#: (the owner on hub #47, ADR 0111).
+MODEL_LICENCE = "CC-BY-4.0 (3DGeo-Tiles furniture library, generated here)"
+MODEL_SOURCE = "three_dgeo_tiles.furniture.models"
+
+#: The materials table for ``instancing.instanced_glb(materials=...)``: flat colours.
+MATERIALS: dict[str, dict[str, Any]] = {
+    "steel": {"texture": None, "alpha": False, "color": [0.62, 0.64, 0.65, 1.0]},
+    "dark": {"texture": None, "alpha": False, "color": [0.16, 0.22, 0.19, 1.0]},
+    "timber": {"texture": None, "alpha": False, "color": [0.42, 0.33, 0.24, 1.0]},
+    "lamp": {"texture": None, "alpha": False, "color": [0.92, 0.91, 0.84, 1.0]},
+    "panel": {"texture": None, "alpha": False, "color": [0.66, 0.74, 0.78, 1.0]},
+    "sign": {"texture": None, "alpha": False, "color": [0.95, 0.76, 0.12, 1.0]},
+}
+
+SIDES = 8  # of a round post
+
+Quad = tuple[Sequence[float], Sequence[float], Sequence[float], Sequence[float]]
+
+
+class _Mesh:
+    """Flat-shaded faces gathered per material."""
+
+    def __init__(self) -> None:
+        self._faces: dict[str, list[npt.NDArray[np.float64]]] = {}
+
+    def face(self, material: str, corners: Sequence[Sequence[float]]) -> None:
+        """A flat polygon, counter-clockwise seen from outside."""
+        self._faces.setdefault(material, []).append(np.asarray(corners, dtype=np.float64))
+
+    def box(self, material: str, lo: Sequence[float], hi: Sequence[float]) -> None:
+        (x0, y0, z0), (x1, y1, z1) = lo, hi
+        quads: tuple[Quad, ...] = (
+            ((x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)),  # +z
+            ((x1, y0, z0), (x0, y0, z0), (x0, y1, z0), (x1, y1, z0)),  # -z
+            ((x1, y0, z1), (x1, y0, z0), (x1, y1, z0), (x1, y1, z1)),  # +x
+            ((x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0)),  # -x
+            ((x0, y1, z1), (x1, y1, z1), (x1, y1, z0), (x0, y1, z0)),  # +y
+            ((x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)),  # -y
+        )
+        for q in quads:
+            self.face(material, q)
+
+    def post(
+        self,
+        material: str,
+        y0: float,
+        y1: float,
+        r0: float,
+        r1: float | None = None,
+        *,
+        x: float = 0.0,
+        z: float = 0.0,
+        base: bool = False,
+    ) -> None:
+        """An upright eight-sided post from ``y0`` (radius ``r0``) to ``y1`` (``r1``),
+        with a top cap, and a bottom one with ``base`` (when it does not stand on the
+        ground)."""
+        r1 = r0 if r1 is None else r1
+        ang = [2 * math.pi * k / SIDES for k in range(SIDES)]
+        # counter-clockwise seen from above is +z towards +x: (sin, cos)
+        lo = [(x + r0 * math.sin(a), y0, z + r0 * math.cos(a)) for a in ang]
+        hi = [(x + r1 * math.sin(a), y1, z + r1 * math.cos(a)) for a in ang]
+        for k in range(SIDES):
+            j = (k + 1) % SIDES
+            self.face(material, (lo[k], lo[j], hi[j], hi[k]))
+        self.face(material, hi)
+        if base:
+            self.face(material, lo[::-1])
+
+    def parts(self) -> tuple[Part, ...]:
+        out = []
+        for material in sorted(self._faces):
+            pos: list[npt.NDArray[np.float64]] = []
+            nrm: list[npt.NDArray[np.float64]] = []
+            idx: list[int] = []
+            n = 0
+            for f in self._faces[material]:
+                normal = np.cross(f[1] - f[0], f[2] - f[0])
+                normal = normal / np.linalg.norm(normal)
+                pos.append(f)
+                nrm.append(np.tile(normal, (len(f), 1)))
+                for k in range(1, len(f) - 1):  # a fan
+                    idx += [n, n + k, n + k + 1]
+                n += len(f)
+            out.append(
+                Part(
+                    material,
+                    np.concatenate(pos).astype("<f4"),
+                    np.concatenate(nrm).astype("<f4"),
+                    np.zeros((n, 2), dtype="<f4"),
+                    np.asarray(idx, dtype="<u4"),
+                )
+            )
+        return tuple(out)
+
+
+def _model(name: str, mesh: _Mesh) -> Model:
+    return Model(name, mesh.parts(), licence=MODEL_LICENCE, source=MODEL_SOURCE)
+
+
+def street_lamp() -> Model:
+    """A road lamp: an 8 m tapered post, a 1.5 m arm towards the road (+z), a lantern."""
+    m = _Mesh()
+    m.post("steel", 0.0, 8.0, 0.09, 0.06)
+    m.box("steel", (-0.04, 7.9, 0.0), (0.04, 7.98, 1.5))
+    m.box("dark", (-0.14, 7.82, 1.0), (0.14, 7.9, 1.7))
+    m.box("lamp", (-0.11, 7.8, 1.05), (0.11, 7.82, 1.65))
+    return _model("street_lamp", m)
+
+
+def path_lamp() -> Model:
+    """A post-top lamp for paths and squares: a 4.6 m post and a lantern on top."""
+    m = _Mesh()
+    m.post("dark", 0.0, 4.6, 0.06, 0.05)
+    m.post("lamp", 4.6, 4.95, 0.16, 0.2, base=True)
+    m.post("dark", 4.95, 5.0, 0.24, 0.06, base=True)
+    return _model("path_lamp", m)
+
+
+def power_pole() -> Model:
+    """A 9 m timber pole with one cross-arm (along x). No wires."""
+    m = _Mesh()
+    m.post("timber", 0.0, 9.0, 0.14, 0.1)
+    m.box("timber", (-1.1, 8.3, -0.05), (1.1, 8.42, 0.05))
+    for x in (-1.0, 0.0, 1.0):
+        m.box("steel", (x - 0.03, 8.42, -0.03), (x + 0.03, 8.56, 0.03))
+    return _model("power_pole", m)
+
+
+def bench() -> Model:
+    """A 1.8 m bench: timber seat and back on two steel frames. The sitter faces +z."""
+    m = _Mesh()
+    m.box("timber", (-0.9, 0.42, -0.2), (0.9, 0.47, 0.25))
+    m.box("timber", (-0.9, 0.55, -0.25), (0.9, 0.9, -0.21))
+    for x in (-0.7, 0.7):
+        m.box("steel", (x - 0.025, 0.0, -0.25), (x + 0.025, 0.9, -0.2))
+        m.box("steel", (x - 0.025, 0.0, 0.17), (x + 0.025, 0.42, 0.22))
+        m.box("steel", (x - 0.025, 0.37, -0.2), (x + 0.025, 0.42, 0.17))
+    return _model("bench", m)
+
+
+def bollard() -> Model:
+    """A 0.9 m post, slightly tapered."""
+    m = _Mesh()
+    m.post("dark", 0.0, 0.9, 0.085, 0.07)
+    return _model("bollard", m)
+
+
+def waste_basket() -> Model:
+    """A round litter bin, 0.9 m tall, on a short foot."""
+    m = _Mesh()
+    m.box("steel", (-0.07, 0.0, -0.07), (0.07, 0.1, 0.07))
+    m.post("dark", 0.1, 0.85, 0.24, 0.26)  # its underside, 0.1 m up, is left open
+    m.post("dark", 0.85, 0.9, 0.27, 0.2)
+    return _model("waste_basket", m)
+
+
+def bus_stop() -> Model:
+    """A bus-stop pole with a flag sign, facing +z."""
+    m = _Mesh()
+    m.post("steel", 0.0, 2.7, 0.035)
+    m.box("sign", (0.035, 2.2, -0.015), (0.485, 2.65, 0.015))
+    return _model("bus_stop", m)
+
+
+def bus_shelter() -> Model:
+    """A three-sided shelter, 3.2 m by 1.5 m, open towards +z, with a bench inside."""
+    m = _Mesh()
+    for x in (-1.55, 1.55):
+        for z in (-0.7, 0.7):
+            m.box("dark", (x - 0.04, 0.0, z - 0.04), (x + 0.04, 2.4, z + 0.04))
+    m.box("dark", (-1.7, 2.4, -0.85), (1.7, 2.48, 0.9))
+    m.box("panel", (-1.51, 0.25, -0.71), (1.51, 2.3, -0.69))
+    for x in (-1.55, 1.55):
+        m.box("panel", (x - 0.01, 0.25, -0.66), (x + 0.01, 2.3, 0.66))
+    m.box("timber", (-1.2, 0.42, -0.62), (1.2, 0.47, -0.27))
+    for x in (-1.0, 1.0):
+        m.box("steel", (x - 0.025, 0.0, -0.6), (x + 0.025, 0.42, -0.3))
+    return _model("bus_shelter", m)
+
+
+#: Every model of the library, by name.
+GENERATED_MODELS: dict[str, Callable[[], Model]] = {
+    "bench": bench,
+    "bollard": bollard,
+    "bus_shelter": bus_shelter,
+    "bus_stop": bus_stop,
+    "path_lamp": path_lamp,
+    "power_pole": power_pole,
+    "street_lamp": street_lamp,
+    "waste_basket": waste_basket,
+}
+
+
+def model_table() -> Mapping[str, Mapping[str, Any]]:
+    """``library/models.json``: per model its class, triangle budget and size."""
+    doc = json.loads(MODELS_PATH.read_text(encoding="utf-8"))
+    models: Mapping[str, Mapping[str, Any]] = doc["models"]
+    return models
+
+
+def all_models() -> list[Model]:
+    """Every model, sorted by name."""
+    return [GENERATED_MODELS[n]() for n in sorted(GENERATED_MODELS)]
