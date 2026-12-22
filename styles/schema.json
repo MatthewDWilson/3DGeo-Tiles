@@ -215,6 +215,17 @@
         "bridge_structure": {"$ref": "#/$defs/surface", "description": "Bridge deck skirt and underside (the deck top uses the road surface)."},
         "rail_track": {"$ref": "#/$defs/surface", "description": "The two rails of a railway (ADR 0024); the ballast bed uses surface_by_class."},
         "rail_sleeper": {"$ref": "#/$defs/surface", "description": "Railway sleepers (ADR 0024)."},
+        "detail": {
+          "description": "Close-up grain on paved roads (ADR 0110): a generated normal map and a grey speckle that repeat. Leave it out for plain roads.",
+          "type": "object", "additionalProperties": false, "required": ["period_m", "relief_m"],
+          "properties": {
+            "period_m": {"type": "number", "exclusiveMinimum": 0, "description": "The grain repeats every this many metres."},
+            "relief_m": {"type": "number", "minimum": 0, "description": "Height of the grain (one standard deviation) in metres; it sets how strongly the normal map shades."},
+            "px": {"type": "integer", "enum": [32, 64, 128, 256], "description": "Size of the generated map in pixels (default 64). Each tile carries a copy, so keep it small."},
+            "seed": {"type": "integer", "minimum": 0},
+            "speckle": {"type": "number", "minimum": 0, "maximum": 0.3, "description": "Depth of the grey speckle that multiplies the road colour: 0.06 darkens grains by up to 12%. 0 or absent: no speckle texture."}
+          }
+        },
         "markings": {
           "description": "Road markings (ADR 0032): a scheme per road class (divided, arterial, collector, local); classes without one get none.",
           "type": "object",
@@ -263,6 +274,17 @@
       "required": ["evidence_res_m", "evidence_sigma_m", "fill_sigma_m", "green_sigma_m", "green_threshold", "green_soft", "shadow_ratio", "blue_max", "mask_footprint_m", "mask_road_m", "ndsm_mask_m", "ndsm_grow_m", "layover_min_m", "layover_ratio", "layover_max_m", "priority", "materials", "land"],
       "properties": {
         "seed": {"type": "integer", "minimum": 0, "description": "Seeds the ground noise (not global_seed, so other style changes do not rebuild the terrain)."},
+        "detail": {
+          "description": "Close-up grain on the ground (ADR 0110): the terrain is written lit, with a small generated normal map that repeats. Leave it out for unlit terrain with no grain.",
+          "type": "object", "additionalProperties": false, "required": ["period_m", "relief_m"],
+          "properties": {
+            "period_m": {"type": "number", "exclusiveMinimum": 0, "description": "The grain repeats every this many metres."},
+            "relief_m": {"type": "number", "minimum": 0, "description": "Height of the grain (one standard deviation) in metres; it sets how strongly the normal map shades."},
+            "px": {"type": "integer", "enum": [32, 64, 128, 256], "description": "Size of the generated map in pixels (default 64). Each tile carries a copy, so keep it small."},
+            "seed": {"type": "integer", "minimum": 0},
+            "self_lit": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number", "minimum": 0, "maximum": 1}, "description": "The share of the ground texture shown unshaded, for red, green and blue. It makes up for lit terrain rendering darker and cooler than unlit."}
+          }
+        },
         "contact_shadow": {
           "description": "Contact shadows baked into the ground texture (ADR 0110): the ground is darkened where the surface model shows walls, crowns or fences close by. Leave it out for no shadows.",
           "type": "object", "additionalProperties": false, "required": ["strength"],

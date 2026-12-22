@@ -459,3 +459,68 @@ def test_leaf_off_season_recolours_only_deciduous_trees(
         "drawn": "leaf_off",
         "leaf_off_trees": int(broad.sum()),
     }
+
+
+def test_ground_and_road_detail(built: dict[str, Any], tmp_path: Path) -> None:
+    """ADR 0110: with ``ground.detail`` and ``road.detail`` in the style, the terrain is
+    lit with a tiling normal map and paved roads carry the grain; the default build
+    (``built``) has neither. Both tilesets still validate."""
+    import dataclasses
+
+    from three_dgeo_tiles.style import default_style_path, load_style
+    from three_dgeo_tiles.validator import run_validator, validator_main
+
+    doc = json.loads(default_style_path().read_text(encoding="utf-8"))
+    doc["id"] = "test-detail"
+    doc["ground"]["detail"] = {"period_m": 2.0, "relief_m": 0.005, "self_lit": [0.39, 0.34, 0.27]}
+    doc["road"]["detail"] = {"period_m": 1.0, "relief_m": 0.002, "speckle": 0.06}
+    (tmp_path / "schema.json").write_bytes(
+        (default_style_path().parent / "schema.json").read_bytes()
+    )
+    (tmp_path / "detail.json").write_text(json.dumps(doc))
+    ctx = dataclasses.replace(built["ctx"], style=load_style(tmp_path / "detail.json"))
+    res = default_pipeline().run(ctx, until="transport")
+    old = built["res"]
+    assert res["prepare"].fp == old["prepare"].fp and res["features"].fp == old["features"].fp
+    assert res["terrain"].fp != old["terrain"].fp and not res["terrain"].skipped
+    assert res["transport"].fp != old["transport"].fp and not res["transport"].skipped
+
+    def docs(stage_dir: Path) -> list[GLTF2]:
+        paths = sorted(stage_dir.rglob("*.glb"))
+        assert paths
+        return [GLTF2.load_binary(str(p)) for p in paths]
+
+    for g in docs(old["terrain"].dir):  # default: unlit, no normals
+        (mat,) = g.materials
+        assert "KHR_materials_unlit" in mat.extensions and mat.normalTexture is None
+        assert g.meshes[0].primitives[0].attributes.NORMAL is None
+    for g in docs(res["terrain"].dir):
+        (mat,) = g.materials
+        assert "KHR_materials_unlit" not in (mat.extensions or {})
+        assert mat.normalTexture.extensions["KHR_texture_transform"]["scale"][0] >= 1
+        assert mat.emissiveFactor == pytest.approx([0.39, 0.34, 0.27])
+        assert mat.emissiveTexture.index == mat.pbrMetallicRoughness.baseColorTexture.index
+        attrs = g.meshes[0].primitives[0].attributes
+        assert attrs.NORMAL is not None and attrs.TANGENT is not None
+        assert sorted(i.mimeType for i in g.images) == ["image/jpeg", "image/png"]
+
+    assert all(m.normalTexture is None for g in docs(old["transport"].dir) for m in g.materials)
+    grained = 0
+    for g in docs(res["transport"].dir):
+        for mesh in g.meshes:
+            for prim in mesh.primitives:
+                mat = g.materials[prim.material]
+                if mat.name.endswith("-detail"):
+                    grained += 1
+                    assert mat.normalTexture is not None
+                    assert mat.pbrMetallicRoughness.baseColorTexture is not None
+                    assert prim.attributes.TANGENT is not None
+                    assert prim.attributes.TEXCOORD_0 is not None
+                else:  # markings and structures stay plain
+                    assert mat.normalTexture is None and prim.attributes.TANGENT is None
+    assert grained > 0
+
+    if validator_main() is not None:
+        for name in ("terrain", "transport"):
+            rep = run_validator(res[name].dir / "tileset.json")
+            assert rep["numErrors"] == 0 and rep["numWarnings"] == 0, json.dumps(rep)[:2000]

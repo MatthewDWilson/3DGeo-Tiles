@@ -437,7 +437,14 @@ def test_default_material_writes_no_new_fields() -> None:
     prim = lit_textured(TextureSpec(_jpeg(), repeat=True), "vegetation")
     doc, _ = parse_glb(build_glb([prim], table))
     text = json.dumps(doc)
-    words = ("normalTexture", "occlusionTexture", "TEXCOORD_1", "TANGENT", "KHR_texture_transform")
+    words = (
+        "normalTexture",
+        "occlusionTexture",
+        "TEXCOORD_1",
+        "TANGENT",
+        "KHR_texture_transform",
+        "emissiveTexture",  # pygltflib always writes a zero emissiveFactor
+    )
     for word in words:
         assert word not in text
     assert MaterialSpec("m") == MaterialSpec("m", normal_texture=None, occlusion_texture=None)
@@ -478,6 +485,24 @@ def test_normal_and_occlusion_slots(tmp_path: Path) -> None:
     prim = read_glb(path)[0]
     assert prim.texcoords1 is not None and prim.texcoords is not None
     np.testing.assert_allclose(prim.texcoords1, prim.texcoords * 0.2, rtol=1e-6)
+
+
+def test_self_lit_reuses_the_base_colour_texture() -> None:
+    table = build_property_table([{"feature_id": "terrain:t", "feature_type": "terrain"}])
+    base = TextureSpec(_jpeg())
+    doc, _ = parse_glb(
+        build_glb([slotted(MaterialSpec("g", texture=base, self_lit=(0.4, 0.3, 0.2)))], table)
+    )
+    m = doc["materials"][0]
+    assert m["emissiveFactor"] == pytest.approx([0.4, 0.3, 0.2])
+    assert m["emissiveTexture"]["index"] == m["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+    assert len(doc["images"]) == 1 and len(doc["textures"]) == 1
+    # without a base-colour texture only the factor is written
+    doc, _ = parse_glb(build_glb([slotted(MaterialSpec("g", self_lit=(0.1, 0.1, 0.1)))], table))
+    assert "emissiveTexture" not in doc["materials"][0]
+    assert doc["materials"][0]["emissiveFactor"] == pytest.approx([0.1, 0.1, 0.1])
+    with pytest.raises(GlbError, match="self_lit"):
+        build_glb([slotted(MaterialSpec("g", self_lit=(0.1, 0.1, 1.5)))], table)
 
 
 def test_one_image_in_two_slots_is_embedded_once() -> None:
@@ -532,6 +557,7 @@ def test_slots_validate_in_every_encoding(tmp_path: Path, enc: GltfEncoding) -> 
         texture=TextureSpec(_jpeg(), repeat=True),
         normal_texture=TextureSlot(grain, scale=(64.0, 64.0)),
         occlusion_texture=TextureSlot(TextureSpec(_png((90, 90, 90)), mime="image/png"), 1),
+        self_lit=(0.39, 0.34, 0.27),
     )
     path = tmp_path / "ground.glb"
     write_glb(path, [slotted(mat, uv1=True)], table, encoding=enc)

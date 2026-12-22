@@ -25,8 +25,22 @@ from rasterio.windows import Window, from_bounds
 from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles.crs import Anchor, enu_to_gltf, make_anchor, nztm_to_enu, vertical_transformer
+from three_dgeo_tiles.detail import (
+    DETAIL_VERSION,
+    east_tangents,
+    level_normals,
+    normal_map_png,
+    repeats,
+)
 from three_dgeo_tiles.gltf.metadata import build_property_table
-from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec, PrimitiveSpec, write_glb
+from three_dgeo_tiles.gltf.writer import (
+    GltfEncoding,
+    MaterialSpec,
+    PrimitiveSpec,
+    TextureSlot,
+    TextureSpec,
+    write_glb,
+)
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -36,7 +50,7 @@ from three_dgeo_tiles.pipeline.runner import (
     style_of,
 )
 from three_dgeo_tiles.prepare.rasters import NODATA
-from three_dgeo_tiles.terrain.ground import cell_ground, material_of
+from three_dgeo_tiles.terrain.ground import CONTACT_SHADOW_VERSION, cell_ground, material_of
 from three_dgeo_tiles.terrain.mesh import (
     Mesh,
     MeshSampler,
@@ -71,6 +85,29 @@ AREA_TOL = 0.005
 
 TERRAIN_MATERIAL = MaterialSpec("terrain", unlit=True, textured=True)
 UNTEXTURED_MATERIAL = MaterialSpec("terrain", base_color=(0.6, 0.6, 0.55, 1.0), unlit=True)
+
+
+def detail_material(detail: Mapping[str, Any], width_m: float, height_m: float) -> MaterialSpec:
+    """The lit terrain material of a tile ``width_m`` x ``height_m``: the tile's own
+    texture, and the style's tiling grain as a normal map on the same UV set, repeated
+    with ``KHR_texture_transform`` (ADR 0110). ``self_lit`` shows that share of the
+    texture unshaded, which makes up for lit terrain being darker than unlit."""
+    period = float(detail["period_m"])
+    grain = normal_map_png(
+        int(detail.get("px", 64)), period, float(detail["relief_m"]), int(detail.get("seed", 0))
+    )
+    slot = TextureSlot(
+        TextureSpec(grain, "image/png", repeat=True),
+        scale=(repeats(width_m, period), repeats(height_m, period)),
+    )
+    lit = detail.get("self_lit")
+    return MaterialSpec(
+        "terrain",
+        roughness=1.0,
+        textured=True,
+        normal_texture=slot,
+        self_lit=(float(lit[0]), float(lit[1]), float(lit[2])) if lit else None,
+    )
 
 
 def anchor_for(ctx: BuildContext) -> Anchor:
@@ -245,6 +282,14 @@ def terrain_cell(job: dict[str, Any]) -> dict[str, Any]:
         material=TERRAIN_MATERIAL if texture else UNTEXTURED_MATERIAL,
         label="terrain",
     )
+    detail = (job.get("ground") or {}).get("spec", {}).get("detail")
+    if detail and texture:
+        # Lit terrain with a tiling normal map (ADR 0110; plan §5.4 as amended, P2-30).
+        # Normals point straight up: the slopes are not shaded, as on unlit terrain,
+        # and the same normal and tangent at every vertex compress to almost nothing.
+        spec.normals = level_normals(len(spec.positions))
+        spec.tangents = east_tangents(len(spec.positions))
+        spec.material = detail_material(detail, x1 - x0, y1 - y0)
     size = write_glb(
         Path(job["glb"]),
         [spec],
@@ -469,6 +514,18 @@ class TerrainStage:
     upstream: tuple[str, ...] = ("prepare", "features")
     lock_roles: tuple[str, ...] = ()
     config_key = "terrain"
+
+    def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any]:
+        """The versions of the contact-shadow and ground-detail code (ADR 0110), each
+        only where the style switches it on; nothing otherwise, so default products
+        keep their fingerprints."""
+        section = style_of(ctx).section("ground")
+        out: dict[str, Any] = {}
+        if section.get("contact_shadow"):
+            out["contact_shadow"] = CONTACT_SHADOW_VERSION
+        if section.get("detail"):
+            out["ground_detail"] = DETAIL_VERSION
+        return out
 
     @staticmethod
     def _ground(

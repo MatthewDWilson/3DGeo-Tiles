@@ -27,6 +27,7 @@ from scipy import ndimage
 from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles.crs import Anchor, enu_to_gltf, nztm_to_enu
+from three_dgeo_tiles.detail import east_tangents
 from three_dgeo_tiles.gltf.metadata import PropertyTable, build_property_table
 from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec, PrimitiveSpec, write_glb
 from three_dgeo_tiles.logging import get_logger
@@ -459,10 +460,15 @@ def surface_glb(
         if g["uvs"] and len(g["uvs"]) != len(g["pos"]):
             raise ValueError(f"{label}: some pieces have texture coordinates and some do not")
         enu_g = np.concatenate(g["pos"])
+        normals_g = enu_to_gltf(np.concatenate(g["nrm"]))
         specs.append(
             PrimitiveSpec(
                 positions=enu_to_gltf(enu_g),
-                normals=enu_to_gltf(np.concatenate(g["nrm"])),
+                normals=normals_g,
+                # a normal map needs a tangent space (ADR 0110); other materials: none
+                tangents=(
+                    east_tangents(len(enu_g)) if g["material"].normal_texture is not None else None
+                ),
                 indices=np.concatenate(g["idx"]),
                 feature_ids=np.concatenate(g["ids"]),
                 colors=np.concatenate(g["col"]),
