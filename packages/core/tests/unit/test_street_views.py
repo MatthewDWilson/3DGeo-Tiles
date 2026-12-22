@@ -60,7 +60,11 @@ def test_poses_are_each_view_at_each_eye_height(sv: ModuleType) -> None:
 
 @pytest.mark.parametrize(
     ("field", "value", "message"),
-    [("heading_deg", 360, "heading_deg"), ("lat", 91, "lon/lat"), ("ground_h", float("nan"), "ground_h")],
+    [
+        ("heading_deg", 360, "heading_deg"),
+        ("lat", 91, "lon/lat"),
+        ("ground_h", float("nan"), "ground_h"),
+    ],
 )
 def test_bad_views_are_refused(
     sv: ModuleType, tmp_path: Path, field: str, value: float, message: str

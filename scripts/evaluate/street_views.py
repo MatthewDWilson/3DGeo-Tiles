@@ -214,9 +214,7 @@ def product_summary(product: Path) -> dict[str, Any]:
     return {
         "fingerprint": product.name,
         "generator": manifest.get("generator"),
-        "style_profile": (manifest.get("style_profile") or {}).get("id")
-        if isinstance(manifest.get("style_profile"), dict)
-        else manifest.get("style_profile"),
+        "style_profile": (manifest.get("style_profile") or {}).get("ref"),
         "size_bytes": sum(f.stat().st_size for f in files),
         "files": len(files),
     }
