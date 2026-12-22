@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.65.0] — 2026-12-23
+
+- Furniture library 0.1.0 (workstream H, ADR 0112, decision P2-32 answered A): eight street-furniture models generated in code (`furniture/models.py`) and their folder `furniture/library/` (version, models, catalogue, lock, licence). The built models are CC BY 4.0. No stage reads them yet, so products are unchanged.
+
 ## [0.64.0] — 2026-12-23
 
 - Tree-instancing code: two optional parameters, so that another model library can use it (workstream H, ADR 0112; agreed with the Phase 2 agent). Tree output is byte-identical, pinned by a test.
