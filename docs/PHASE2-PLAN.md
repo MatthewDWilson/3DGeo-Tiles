@@ -209,6 +209,43 @@ Both recommended sites are in the US. They use **public-domain USGS 3DEP LiDAR**
 - Roofer run-to-run determinism (open since M10): pin threads (`-j`) or document a tolerance.
 - **FloodA5 integration:** record it as a reference consumer in the docs (the anchor and vertical-datum checks it relies on). Add a regression test that the anchor and ellipsoidal heights stay within the tolerances FloodA5 measured.
 
+### H. Street-level realism (added 23 December 2026; ADR 0109)
+Approved by the owner on hub #41 (P2-29 on #23). A third agent, `procgen`, runs it in parallel with the rest of Phase 2 and M12 (CLAUDE.md, "Agents in parallel").
+
+**Aim:** make the products look real from eye height (1.7 m) to about 50 m, using what LiDAR, imagery and OpenStreetMap don't give: ground textures, street furniture, lamp posts and procedural facade detail.
+
+**Starting point:** the M12 agent's assessment (hub #32 part 4, 21 December 2026, from the code at 0.35.0 and the Porirua builds):
+- The finest terrain texture is 12.5 cm per pixel. It is generated from blurred colour evidence and noise (ADR 0033), so it is blurry within 20 m.
+- The finest noise octaves (0.12–0.15 m) are at or below one texel, and alias into speckle.
+- The glTF writer supports base-colour textures only: no normal map, no occlusion texture and no second UV set.
+- Nothing has a contact shadow, so buildings and trees look pasted on.
+- Streets have no furniture and no kerb; the road is a drape 4 cm above the terrain.
+- Water is flat vertex colour.
+- No LiDAR survey used so far has a pole or wire class. Intensity and return counts are never read.
+
+**H1, the ground** (one PR per step):
+1. ADR 0109, this section, and the evidence harness: `scripts/evaluate/street_views.py` renders fixed ground-level views at Porirua, Christchurch and Kaiapoi, each at 1.7 m and 20 m eye height, with the viewer's fixed sun. The "before" set is in `docs/evidence/street-realism/`.
+2. glTF writer: normal and occlusion textures and a second UV set (or `KHR_texture_transform`), with tests. No visual change.
+3. Ground detail textures by material class: tiling 1–2 m textures, CC0 (Ambient CG, Poly Haven) or generated. The noise octaves below one texel are dropped.
+4. Normal maps: generated first, CC0 later.
+5. Ambient occlusion baked into the ground texture: contact shadows at walls, kerbs and under trees.
+
+**H1 exit:**
+- before and after screenshots from the fixed viewpoints;
+- validator 0 errors, and the viewer suite green;
+- product size at most 5% larger;
+- frame rate within 10% at the fixed views;
+- every asset CC0 or generated, and recorded in `docs/licences.md`;
+- a style switch that turns it off.
+
+No change to the output contract (plan §5.4–5.6) is expected. If one is needed, it goes to the owner as a P2 item before merging.
+
+**H2:** street furniture (a new `furniture/` stage, instanced as the trees are: lamps, shelters, benches, bollards, signs; from OpenStreetMap and Overture where mapped, and by rule elsewhere) and kerbs and footpaths as geometry.
+
+**H3:** the water surface (a normal map and a view-angle tint), then facade detail, which builds on the M12 agent's building scan and catalogue (#10, #19).
+
+**Not in H:** vegetation, seasons, regions and profiles, and the Amazon sites (the Phase 2 agent); the EDDIE plugin and the catalogue (the M12 agent).
+
 ### Continuing milestones
 - **M12 EDDIE plugin:** unchanged. Starts when you have an instance (issue 2).
 - **M13 coastal bathymetry site:** unchanged. A natural pair with FloodA5 (water depth).

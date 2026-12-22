@@ -423,6 +423,14 @@ Runs beside the Phase 2 agent at the human's request (17 December 2026): its own
   - **With detailed vegetation** (`vegetation.instancing.enabled: true`, tree library 1.4.0, bundle mode, photo textures; nothing else changed): vegetation 54 s; product 131.1 MB; 271 detail tiles holding all 11,479 trees; at most 1,973,884 triangles in a tile, none over budget. QA PASS; validator 0 errors, 0 warnings.
   - **Renders** (default against detailed vegetation, 18 views, inspected): both load fully. Near trees become the instanced models; roofs, roads and the harbour are identical. The North City Shopping Centre roof shows yellow: hub #32 has the cause (roof tone on near-white roofs) and a proposed fix.
 
+## Workstream H, street-level realism (agent `procgen`; from 2026-12-23, ADR 0109)
+
+Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 December 2026; P2-29 on #23): its own worktree, data directory (50 GB cap) and the shared heavy-job lock. Milestone **H1 street-level realism**; label `procgen`.
+
+- **H1 PR 1 (in progress):** ADR 0109, plan section H, CLAUDE.md "Agents in parallel" (three agents), and the evidence harness `scripts/evaluate/street_views.py` with its fixed views (`docs/evidence/street-realism/viewpoints.json`). Docs and tests only.
+- **Sites for the evidence:** Porirua and Kaiapoi whole, and Christchurch as a 500 m sub-area around Cathedral Square (`aois/christchurch-square.geojson`), because the whole central AOI needs about 177 GB of work files.
+- **Next:** PR 2, the glTF writer's normal and occlusion textures and second UV set, opt-in, so that existing products stay byte-identical. The design goes to the Phase 2 agent first.
+
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
 - **Superseded 2026-12-17 (ADR 0056):** the repository is public, and CI runs on pull requests and pushes to `main` again (#16, P2-11). The notes below are the record.
 - **Why:** the account's GitHub Actions minutes reached 99% on 2026-12-12 (about 1,700 billed minutes since 1 December: 125 runs of about 14 minutes; viewer job about 8.4 minutes, lint and tests about 5.9).
