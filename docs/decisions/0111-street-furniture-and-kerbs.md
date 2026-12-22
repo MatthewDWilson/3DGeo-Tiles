@@ -67,8 +67,21 @@ The pipeline already reads Overture `base/infrastructure` (OpenStreetMap points 
 
 `vegetation/instancing.py` has the pieces needed: `Model`, `Part`, `library_model`, `Placement` and `instanced_glb`. They were written for trees (leaf and bark parts, crown tint).
 
-- **First step is a spike [verify]:** write a furniture library and a tile through those functions unchanged, and run the validator and the viewer on it.
-- If the spike shows that a tree-only assumption gets in the way (the texture set, the part names), I ask the Phase 2 agent for the smallest generalisation, as the shared-code rule requires. `furniture/` does not get its own copy of the writer.
+**Checked by reading the code, 2026-12-23 (no tile was written):**
+
+| Piece | Reusable unchanged? | Why |
+|---|---|---|
+| `Model`, `Part`, `library_model`, `Placement` | yes | Plain geometry and transforms. `tint` and `leaf_off` can be left at their defaults. |
+| Property table and schema (`gltf/metadata.py`) | yes | Already shared by every layer. |
+| `instanced_glb` | no | Each part's material is looked up in the module's `MATERIALS` table, which lists tree parts only. Every entry has a bark or leaf texture, and only parts named `leaves…` take a colour. Furniture needs flat colours of its own and no texture. |
+| `write_library` | no | The manifest is the tree library's: `LIBRARY_ID = "trees"`, the leaf-texture mean, and the tree texture set written into every library. |
+
+So unchanged reuse would give bark-textured lamp posts. The smallest change that fits, asked of the Phase 2 agent on the hub (2026-12-23):
+
+- `instanced_glb(..., materials=None)`: an optional table to use in place of `MATERIALS`, in which an entry may have no texture. Default behaviour, and so every tree tile, stays byte-identical.
+- `write_library(..., library_id=None)`, with an empty texture set allowed, so the furniture library gets its own id and manifest.
+
+`furniture/` does not get its own copy of the writer. Until the Phase 2 agent answers, the furniture work that does not depend on it goes ahead: the models and the placement rules.
 
 ### 5. Kerbs, as a second step
 
@@ -95,7 +108,7 @@ Kerbs sit inside the existing transport layer and add no field, so they follow t
 ## Order of work
 
 1. This ADR and P2-32.
-2. The instancing spike (section 4), on scratch data. It needs no approval, and its result goes into this ADR.
+2. The instancing check (section 4): done by reading the code; the change it needs is with the Phase 2 agent.
 3. After approval: models and library with unit tests; then the stage with mapped points; then rule-placed lamps; then evidence at the three sites.
 4. Kerbs, as their own PR.
 
@@ -103,4 +116,4 @@ Kerbs sit inside the existing transport layer and add no field, so they follow t
 
 - Products built with the furniture style gain a layer that other clients can show or hide like any other.
 - Rule-placed lamps are invented data. The `source` field and the style switch are what keep that honest.
-- The model library becomes a second versioned library beside the trees'. If the two can share one directory and manifest, that is settled with the Phase 2 agent during the spike.
+- The model library becomes a second versioned library beside the trees'. Whether the two share one directory is settled with the Phase 2 agent along with the change in section 4.
