@@ -114,8 +114,7 @@ class FurnitureStage:
     ) -> dict[str, Any]:
         style = style_of(ctx)
         if not enabled(ctx):
-            log.info("furniture: the style profile has no furniture section")
-            return {"furniture": 0}
+            return {}  # off: nothing is read or written
         spec = style.section(SECTION)
         road = style.section("road")
         prep, feats, terr = upstream["prepare"], upstream["features"], upstream["terrain"]

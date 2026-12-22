@@ -14,6 +14,7 @@ from three_dgeo_tiles.citymodel.stage import CitymodelStage
 from three_dgeo_tiles.config import data_dir, repo_root
 from three_dgeo_tiles.context.stage import ContextStage
 from three_dgeo_tiles.features.stage import FeaturesStage
+from three_dgeo_tiles.furniture.stage import FurnitureStage
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -46,6 +47,7 @@ def default_pipeline() -> Pipeline:
             BuildingsStage(),
             VegetationStage(),
             BarriersStage(),
+            FurnitureStage(),  # ADR 0112: a layer only when the style asks
             CitymodelStage(),
             TilesStage(),
         ]
