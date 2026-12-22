@@ -1,7 +1,7 @@
 {
  "note": "Taxon to crown form to archetype (ADR 0091). A tree's taxon is resolved in this order: a cultivar rule here ('cultivars'); an exact species in a model's 'species' list in tree_models.json; a species rule here ('species'); a genus in a model's 'species' list; the genus's form here ('genera'). A form names its archetype and the models to choose among by crown shape (empty: every model of the archetype chosen by shape). A form with archetype null has no archetype yet: the tree keeps its shape-rule archetype. 'leaf' is the leaf habit: E evergreen, D deciduous. Betula pendula (silver birch) is not 'weeping' here although its twigs hang: its crown is upright and round (4,015 Christchurch trees would otherwise become willows). A species rule may give its own 'leaf' where it differs from its genus (Fuchsia excorticata, tree fuchsia: deciduous, unlike garden fuchsias; ADR 0104).",
  "source": "Adapted from the M12 agent's tree scan, 2026-12-20 (hub agents/3dgeo-tiles/outbox/tree-scan, scripts/archetypes.py): genus rules from CCC Tree layer, ALTO and City of Tempe genus lists, rule-based, not validated against imagery. Added here (ADR 0091 coverage check): subtropical street-tree genera from the Gold Coast and Taipei inventories (Acmena, Backhousia, Bischofia, Buckinghamia, Cupaniopsis, Flindersia, Harpullia, Hibiscus, Millettia, Pongamia, Waterhousea, Wodyetia, Xanthostemon).",
- "version": "1.1.0",
+ "version": "1.2.0",
  "forms": {
   "araucaria_tiered": {
    "description": "Symmetric conifer with horizontal whorled tiers",
@@ -390,6 +390,10 @@
    "form": "desert_shrub",
    "leaf": "E"
   },
+  "Attalea": {
+   "form": "palm_feather",
+   "leaf": "E"
+  },
   "Avicennia": {
    "form": "mangrove",
    "leaf": "E"
@@ -416,6 +420,10 @@
   },
   "Beilschmiedia": {
    "form": "broad_round",
+   "leaf": "E"
+  },
+  "Bertholletia": {
+   "form": "tall_emergent",
    "leaf": "E"
   },
   "Betula": {
@@ -521,6 +529,10 @@
   "Catalpa": {
    "form": "broad_round",
    "leaf": "D"
+  },
+  "Cecropia": {
+   "form": "broad_round",
+   "leaf": "E"
   },
   "Cedrus": {
    "form": "conical_conifer",
@@ -762,6 +774,10 @@
    "form": "small_round",
    "leaf": "E"
   },
+  "Eschweilera": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
   "Eucalyptus": {
    "form": "eucalypt_open",
    "leaf": "E"
@@ -776,6 +792,10 @@
   },
   "Euonymus": {
    "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Euterpe": {
+   "form": "palm_crownshaft",
    "leaf": "E"
   },
   "Exbucklandia": {
@@ -934,6 +954,10 @@
    "form": "small_multistem",
    "leaf": "E"
   },
+  "Inga": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
   "Jacaranda": {
    "form": "broad_round",
    "leaf": "D"
@@ -1006,6 +1030,10 @@
    "form": "small_multistem",
    "leaf": "E"
   },
+  "Lecythis": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
   "Leptospermum": {
    "form": "small_multistem",
    "leaf": "E"
@@ -1016,6 +1044,10 @@
   },
   "Libocedrus": {
    "form": "columnar",
+   "leaf": "E"
+  },
+  "Licania": {
+   "form": "broad_round",
    "leaf": "E"
   },
   "Ligustrum": {
@@ -1078,6 +1110,10 @@
    "form": "desert_broadleaf",
    "leaf": "D"
   },
+  "Mauritia": {
+   "form": "palm_fan",
+   "leaf": "E"
+  },
   "Maytenus": {
    "form": "weeping",
    "leaf": "E"
@@ -1108,6 +1144,10 @@
   },
   "Michelia": {
    "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Micropholis": {
+   "form": "broad_round",
    "leaf": "E"
   },
   "Millettia": {
@@ -1157,6 +1197,10 @@
   "Nyssa": {
    "form": "broad_round",
    "leaf": "D"
+  },
+  "Oenocarpus": {
+   "form": "palm_feather",
+   "leaf": "E"
   },
   "Olea": {
    "form": "small_round",
@@ -1294,9 +1338,17 @@
    "form": "broad_round",
    "leaf": "D"
   },
+  "Pouteria": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
   "Prosopis": {
    "form": "desert_broadleaf",
    "leaf": "D"
+  },
+  "Protium": {
+   "form": "broad_round",
+   "leaf": "E"
   },
   "Prumnopitys": {
    "form": "conical_conifer",
@@ -1309,6 +1361,10 @@
   "Pseudolarix": {
    "form": "conical_conifer",
    "leaf": "D"
+  },
+  "Pseudolmedia": {
+   "form": "broad_round",
+   "leaf": "E"
   },
   "Pseudopanax": {
    "form": "small_multistem",
@@ -1458,6 +1514,10 @@
    "form": "small_round",
    "leaf": "D"
   },
+  "Swartzia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
   "Syagrus": {
    "form": "palm_feather",
    "leaf": "E"
@@ -1500,6 +1560,10 @@
   },
   "Terminalia": {
    "form": "tiered_broadleaf",
+   "leaf": "E"
+  },
+  "Tetragastris": {
+   "form": "broad_round",
    "leaf": "E"
   },
   "Thevetia": {
@@ -1565,6 +1629,10 @@
   "Virgilia": {
    "form": "small_round",
    "leaf": "D"
+  },
+  "Virola": {
+   "form": "broad_round",
+   "leaf": "E"
   },
   "Vitex": {
    "form": "broad_round",

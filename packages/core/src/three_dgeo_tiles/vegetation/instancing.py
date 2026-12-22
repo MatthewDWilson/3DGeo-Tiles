@@ -95,16 +95,22 @@ def budget_status(triangles: int, size: str) -> str:
     return "warn" if triangles >= BUDGET_WARN * cap else "ok"
 
 
-def check_catalogue(catalogue: dict[str, Any], model_names: set[str]) -> list[str]:
+def check_catalogue(
+    catalogue: dict[str, Any], model_names: set[str], state_models: frozenset[str] = frozenset()
+) -> list[str]:
     """Problems in a ``catalogue.json`` document: entries for unknown models, missing
     or unknown values. The catalogue may list fewer models than ``models.json`` while
-    it is being filled (ADR 0111)."""
+    it is being filled (ADR 0111). ``state_models`` (those with a ``state`` in
+    ``models.json``, such as a snag or a stump) may leave ``genus`` and ``family`` out."""
     out: list[str] = []
     for name, e in sorted(catalogue.get("models", {}).items()):
         where = f"catalogue.json {name}"
         if name not in model_names:
             out.append(f"{where}: not in models.json")
-        for key in ("genus", "family", "form", "size", "source", "licence", "added_in", "status"):
+        required = ["form", "size", "source", "licence", "added_in", "status"]
+        if name not in state_models:
+            required = ["genus", "family", *required]
+        for key in required:
             if not e.get(key):
                 out.append(f"{where}: {key} missing")
         checks = (
