@@ -324,7 +324,7 @@ def cabbage_tree(seed: int = 7) -> Model:
     return Model(
         "cabbage_tree",
         _normalised(parts),
-        licence="AGPL-3.0-or-later (generated here)",
+        licence=MODEL_LICENCE,
         source=f"three_dgeo_tiles.vegetation.instancing.cabbage_tree(seed={seed})",
     )
 
@@ -644,7 +644,10 @@ MATERIALS: dict[str, dict[str, Any]] = {
 }
 
 
-GENERATED_TEXTURES = "AGPL-3.0-or-later (generated here)"
+#: The licence of models and textures made by this project's generators (ADR 0111; the
+#: owner's decision on hub #47): CC BY 4.0 from library 1.5.0.
+MODEL_LICENCE = "CC-BY-4.0 (3DGeo-Tiles tree library, generated here)"
+GENERATED_TEXTURES = MODEL_LICENCE
 
 
 @dataclass(frozen=True)

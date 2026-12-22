@@ -101,3 +101,10 @@ def test_catalogue_check_reports_problems() -> None:
 )
 def test_budget_status(triangles: int, size: str, want: str) -> None:
     assert inst.budget_status(triangles, size) == want
+
+
+def test_generated_models_are_cc_by() -> None:
+    """Library 1.5.0 (ADR 0111; the owner on hub #47): models made here are CC BY 4.0."""
+    assert inst.MODEL_LICENCE.startswith("CC-BY-4.0")
+    for name, make in sorted(inst.GENERATED_MODELS.items()):
+        assert make().licence == inst.MODEL_LICENCE, name

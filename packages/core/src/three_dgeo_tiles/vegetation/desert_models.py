@@ -69,7 +69,7 @@ class Builder:
         self.add(mat, np.array(pos), np.array(nrm), np.array(uv), np.array(tris))
 
     def model(self, name: str, source: str) -> Model:
-        from three_dgeo_tiles.vegetation.instancing import Model, Part, _normalised
+        from three_dgeo_tiles.vegetation.instancing import MODEL_LICENCE, Model, Part, _normalised
 
         parts = [
             Part(mat, np.concatenate(p[0]).astype(np.float32),
@@ -78,7 +78,7 @@ class Builder:
                  np.concatenate(p[3]).ravel().astype(np.uint32))
             for mat, p in sorted(self.parts.items())
         ]  # fmt: skip
-        return Model(name, _normalised(parts), licence="AGPL-3.0-or-later (generated here)",
+        return Model(name, _normalised(parts), licence=MODEL_LICENCE,
                      source=source)  # fmt: skip
 
 

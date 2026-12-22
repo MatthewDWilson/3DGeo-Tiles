@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.63.0] — 2026-12-22
+
+- Tree library 1.5.0: models and textures made by this project's generators are licensed CC BY 4.0 (credit "3DGeo-Tiles tree library"), as the owner decided on hub #47 (ADR 0111). The model bytes are unchanged and `library.lock` is refreshed. Products with instanced trees rebuild their vegetation once, for the new library version.
+
 ## [0.62.0] — 2026-12-22
 
 - The tree library (`trees` 1.4.0) has its own folder, `vegetation/library/` (ADR 0111). It holds `VERSION`, `models.json` and `taxa.json` (moved, unchanged), a new `catalogue.json` and `library.lock` (sha256 of every built file; a unit test rebuilds the generated models against it), README, CHANGELOG and licence notes. Triangle budgets per model size are set. No output changes.
