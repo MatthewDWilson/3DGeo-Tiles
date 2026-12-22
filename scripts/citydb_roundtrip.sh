@@ -20,7 +20,7 @@ name="citydb-roundtrip-$$"
 net="citydb-roundtrip-$$"
 read -r srid vepsg < <(python3 -I -c "import json,sys; a=json.load(open(sys.argv[1]))['anchor']; print(a['projected_crs'].split(':')[1], a['vertical_crs'].split(':')[1])" "${product}/manifest.json")
 pw="$(python3 -I -c 'import secrets; print(secrets.token_hex(16))')"
-cleanup() { docker rm -f "${name}" >/dev/null 2>&1 || true; docker network rm "${net}" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -fv "${name}" >/dev/null 2>&1 || true; docker network rm "${net}" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 docker network create "${net}" >/dev/null
 docker run -d --name "${name}" --network "${net}" -p "127.0.0.1:${PORT}:5432" \
