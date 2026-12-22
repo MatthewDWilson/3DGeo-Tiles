@@ -117,7 +117,7 @@ def test_contact_shadow_at_a_wall_and_under_a_crown() -> None:
     res = 0.5
     ndsm = np.zeros((120, 120), dtype=np.float32)
     ndsm[:, :40] = 12.0  # a building along the west side
-    ndsm[80:100, 80:100] = 0.6  # long grass: below min_height_m
+    ndsm[80:100, 80:100] = 1.6  # a parked car: below min_height_m
     hidden = contact_shadow(ndsm, {"strength": 0.4}, res)
     assert hidden.min() >= 0 and hidden.max() <= 1
     foot = hidden[60, 40]  # the first ground pixel beside the wall
@@ -126,7 +126,8 @@ def test_contact_shadow_at_a_wall_and_under_a_crown() -> None:
     profile = hidden[60, 40:80]
     assert (np.diff(profile) <= 1e-6).all()  # fades away from the wall
     assert hidden[60, 70] < 0.02  # 15 m out: open ground
-    assert hidden[90, 90] == 0  # nothing from the grass
+    assert hidden[90, 90] == 0  # nothing from the car
+    assert contact_shadow(ndsm, {"strength": 0.4, "min_height_m": 1.0}, res)[90, 90] > 0
     crown = np.zeros((120, 120), dtype=np.float32)
     crown[40:80, 40:80] = 9.0  # a 20 m crown
     assert contact_shadow(crown, {"strength": 0.4}, res)[60, 60] > 0.95

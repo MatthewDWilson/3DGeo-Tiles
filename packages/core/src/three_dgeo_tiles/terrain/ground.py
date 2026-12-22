@@ -358,10 +358,11 @@ def contact_shadow(ndsm: FloatArray, spec: Mapping[str, Any], res_m: float) -> F
     at the foot of a wall taller than the cap, 1 under a crown, and 0 two radii away
     from anything. The result is the mean over the radii, so a small radius gives the
     dark line of contact and a large one the soft shade near tall things. Things lower
-    than ``min_height_m`` (kerbs, long grass, noise in the surface model) cast nothing.
+    than ``min_height_m`` (2.5 m unless set: parked cars, which the surface model shows and
+    the product does not, and low fences, long grass and noise) cast nothing.
     """
     h = np.nan_to_num(ndsm, nan=0.0).astype(np.float32)
-    h[h < float(spec.get("min_height_m", 1.0))] = 0.0
+    h[h < float(spec.get("min_height_m", 2.5))] = 0.0
     radii = [float(r) for r in spec.get("radii_m", (0.5, 1.5, 4.0))]
     out = np.zeros(h.shape, dtype=np.float32)
     if not h.any():

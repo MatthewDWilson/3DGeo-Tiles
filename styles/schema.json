@@ -269,7 +269,7 @@
           "properties": {
             "strength": {"type": "number", "minimum": 0, "maximum": 1, "description": "The darkening where the sky is fully hidden (under a crown): 0.4 leaves 60% of the colour."},
             "radii_m": {"type": "array", "minItems": 1, "items": {"type": "number", "exclusiveMinimum": 0}, "description": "Radii of the shade in metres (default 0.5, 1.5 and 4): small for the line of contact, large for soft shade near tall things."},
-            "min_height_m": {"type": "number", "minimum": 0, "description": "Things lower than this above the ground cast nothing (default 1.0)."}
+            "min_height_m": {"type": "number", "minimum": 0, "description": "Things lower than this above the ground cast nothing (default 2.5, which leaves out parked cars)."}
           }
         },
         "evidence_res_m": {"type": "number", "exclusiveMinimum": 0},

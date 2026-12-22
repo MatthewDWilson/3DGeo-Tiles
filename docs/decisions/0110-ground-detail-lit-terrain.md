@@ -1,6 +1,6 @@
 # ADR 0110: Close-up ground detail: baked contact shadows; lit terrain with a normal map as a style option
 
-- **Status:** proposed. Part 1 needs no approval. Part 2 changes plan §5.4 and waits for the owner (P2-30 on #23).
+- **Status:** accepted. Part 1 needs no approval. Part 2 changes plan §5.4: the owner approved it on hub #41 (2026-12-22 19:26 UTC, "P2-30 A, roads too"; recorded on #23).
 - **Date:** 2026-12-23
 - **Related:** ADR 0109 (workstream H), ADR 0033 (generated ground texture), ADR 0021 (the M10 texture amendment to §5.4), ADR 0026 (encodings)
 
@@ -62,10 +62,10 @@ So grain has to come from a small tiling map that every tile shares or repeats, 
 ## Decision
 
 1. **Now, with no contract change (H1 step 5):** bake contact shadows at walls and under trees into the generated ground texture, behind a style switch. No grain is baked.
-2. **Proposed to the owner (P2-30), option A as a style option:** when the style's ground detail is on, the terrain is written lit, with a small tiling normal map through `KHR_texture_transform`; the roads, which are lit already, get a tiling normal map and may get a tiling base-colour texture (asphalt). §5.4 gains: "terrain may be lit when ground detail is on; lit layers and lit terrain may carry a tiling `normalTexture`, scaled with `KHR_texture_transform` (in `extensionsUsed` only); the transport layer may carry a tiling base-colour texture, as buildings and trees do (ADR 0021)". Off by default until the H1 review shows the re-toned result.
+2. **Option A as a style option (approved, P2-30):** when the style's ground detail is on, the terrain is written lit, with a small tiling normal map through `KHR_texture_transform`; the roads, which are lit already, get a tiling normal map and may get a tiling base-colour texture (asphalt). §5.4 gains: "terrain may be lit when ground detail is on; lit layers and lit terrain may carry a tiling `normalTexture`, scaled with `KHR_texture_transform` (in `extensionsUsed` only); the transport layer may carry a tiling base-colour texture, as buildings and trees do (ADR 0021)". Off by default until the H1 review shows the re-toned result.
 3. **Option B is not pursued.** It serves one client, and EDDIE's Terria would not show it.
 
 ## Consequences
 
 - Part 1 can merge through the normal gate. It changes default products only if the style switch is on by default, which the H1 review decides.
-- Part 2 is not built on until the owner answers P2-30.
+- Part 2 is built in its own PR, within the +5% size budget. That PR amends the text of plan §5.4 and waits for the owner's merge approval, as every contract PR does.
