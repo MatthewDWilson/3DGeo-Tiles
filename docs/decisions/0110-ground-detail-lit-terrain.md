@@ -1,4 +1,4 @@
-# ADR 0110: Close-up ground detail: baked grain and contact shadows; lit terrain with a normal map as a style option
+# ADR 0110: Close-up ground detail: baked contact shadows; lit terrain with a normal map as a style option
 
 - **Status:** proposed. Part 1 needs no approval. Part 2 changes plan §5.4 and waits for the owner (P2-30 on #23).
 - **Date:** 2026-12-23
@@ -19,10 +19,10 @@ The roads are a separate, lit layer drawn above the terrain, so they are not aff
 | | A. Lit terrain + tiling normal map | B. Shader in our viewer | C. Bake into the base colour only |
 |---|---|---|---|
 | Works in | any glTF client | our viewer only (not Terria/EDDIE) | any client |
-| Detail | fine grain under the sun, at any distance; one grain per layer | per material class, the sharpest | limited by the texture's 12.5 cm per pixel |
+| Detail | fine grain under the sun, at any distance; one grain per layer | per material class, the sharpest | contact shadows only: grain does not fit the size budget (below) |
 | Contract (§5.4) | terrain may be lit; `normalTexture`; `KHR_texture_transform` | a class mask in the product; the viewer loads the terrain layer separately | none |
-| Size | +2.0% for normals, plus the map in each terrain tile | a small mask per tile | none |
-| Risk | the terrain's colours shift under lighting and need re-toning | work that other clients never show | modest gain |
+| Size | +2.0% for normals, plus the map in each terrain tile | a small mask per tile | grain: +33% to +63%; shadows: small |
+| Risk | the terrain's colours shift under lighting and need re-toning | work that other clients never show | no grain at all |
 
 ## Spike of option A (Christchurch 500 m sub-area, 0.59.0 writer, 2026-12-23)
 
@@ -40,10 +40,29 @@ The roads are a separate, lit layer drawn above the terrain, so they are not aff
 - **Roads are unchanged:** they are their own layer. They are lit already, so a normal map there needs no change from unlit to lit.
 - **Frame time:** no clear change (the timer steps by 17 ms).
 
+## Baked grain does not fit (measured 2026-12-23)
+
+Two things the assessment expected turned out differently:
+
+- **The aliasing octaves are already left out.** `ground.fbm` skips every noise octave finer than two pixels. At the finest level (12.5 cm per pixel) that removes the 0.08–0.2 m octaves, so the finest grain in the texture today is 0.25–1 m, depending on the material. The close-up ground is smooth because it has no fine grain, not because the grain aliases.
+- **Adding grain to the JPEG costs far too much.** The six finest Christchurch textures (2048 px, quality 85) total 1.72 MB. Re-encoded with grain added:
+
+  | Grain added | Size | Whole product |
+  |---|---|---|
+  | none | 1.72 MB | 6.32 MB |
+  | per texel, 3% | 3.77 MB | +33% |
+  | per texel, 5% | 5.67 MB | +63% |
+  | 0.3 m blobs, 4% | 3.96 MB | +36% |
+  | 0.3 m blobs, 6% | 4.76 MB | +48% |
+
+  The H1 budget is +5%. Noise is what JPEG compresses worst, and the terrain textures are most of a product.
+
+So grain has to come from a small tiling map that every tile shares or repeats, which in glTF means a normal map (option A). Only smooth shading, such as contact shadows, can be baked.
+
 ## Decision
 
-1. **Now, with no contract change (H1 steps 3 and 5):** in the generated ground texture, drop the noise octaves that alias, add grain per material class at the scale the texture can hold, and bake contact shadows at walls and under trees. Behind a style switch.
-2. **Proposed to the owner (P2-30), option A as a style option:** when the style's ground detail is on, the terrain is written lit, with a small tiling normal map through `KHR_texture_transform`; the roads get a normal map too. §5.4 gains: "terrain may be lit when ground detail is on; lit layers and lit terrain may carry a tiling `normalTexture`, scaled with `KHR_texture_transform` (in `extensionsUsed` only)". Off by default until the H1 review shows the re-toned result.
+1. **Now, with no contract change (H1 step 5):** bake contact shadows at walls and under trees into the generated ground texture, behind a style switch. No grain is baked.
+2. **Proposed to the owner (P2-30), option A as a style option:** when the style's ground detail is on, the terrain is written lit, with a small tiling normal map through `KHR_texture_transform`; the roads, which are lit already, get a tiling normal map and may get a tiling base-colour texture (asphalt). §5.4 gains: "terrain may be lit when ground detail is on; lit layers and lit terrain may carry a tiling `normalTexture`, scaled with `KHR_texture_transform` (in `extensionsUsed` only); the transport layer may carry a tiling base-colour texture, as buildings and trees do (ADR 0021)". Off by default until the H1 review shows the re-toned result.
 3. **Option B is not pursued.** It serves one client, and EDDIE's Terria would not show it.
 
 ## Consequences
