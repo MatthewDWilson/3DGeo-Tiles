@@ -349,6 +349,31 @@ def above_ground(ndsm: FloatArray, spec: Mapping[str, Any], res_m: float) -> npt
     return np.asarray(out, dtype=bool)
 
 
+def contact_shadow(ndsm: FloatArray, spec: Mapping[str, Any], res_m: float) -> FloatArray:
+    """How much of the sky nearby things hide from the ground, 0-1 per pixel (ADR 0110).
+
+    ``ndsm`` is the height above ground of whatever the surface model shows (walls,
+    crowns, fences). At each radius in ``radii_m`` the heights, capped at twice the
+    radius, are blurred with a Gaussian of that radius and divided by the cap: about 0.5
+    at the foot of a wall taller than the cap, 1 under a crown, and 0 two radii away
+    from anything. The result is the mean over the radii, so a small radius gives the
+    dark line of contact and a large one the soft shade near tall things. Things lower
+    than ``min_height_m`` (2.5 m unless set: parked cars, which the surface model shows and
+    the product does not, and low fences, long grass and noise) cast nothing.
+    """
+    h = np.nan_to_num(ndsm, nan=0.0).astype(np.float32)
+    h[h < float(spec.get("min_height_m", 2.5))] = 0.0
+    radii = [float(r) for r in spec.get("radii_m", (0.5, 1.5, 4.0))]
+    out = np.zeros(h.shape, dtype=np.float32)
+    if not h.any():
+        return out
+    for r in radii:
+        cap = 2.0 * r
+        out += ndimage.gaussian_filter(np.minimum(h, cap), r / res_m, mode="nearest") / cap
+    result: FloatArray = np.clip(out / len(radii), 0.0, 1.0)
+    return result
+
+
 #: Sun for the canopy hillshade (#52): from the north (southern hemisphere), 40° up.
 SUN_AZIMUTH_DEG, SUN_ALTITUDE_DEG = 0.0, 40.0
 
@@ -395,6 +420,7 @@ def cell_ground(
         mask = shapely.from_wkb(bytes.fromhex(g["mask_wkb"]))
         valid &= ~rasterize([(mask, 1)], out_shape=(n, n), transform=transform, fill=0,
                             dtype="uint8").astype(bool)  # fmt: skip
+    ndsm = None
     if g.get("dsm"):
         ndsm = _read_on_grid(g["dsm"], outer, n) - _read_on_grid(job["dem"], outer, n)
         valid &= ~above_ground(ndsm, spec, res)
@@ -406,6 +432,12 @@ def cell_ground(
     if g.get("dsm") and any(m.get("canopy_shade") for m in spec["materials"].values()):
         shade = hillshade(_read_on_grid(g["dsm"], bounds, px), (x1 - x0) / px)
     rgb = synthesise(ev, classes, bounds, spec, int(g["seed"]), shade)
+    contact = spec.get("contact_shadow")
+    if contact and ndsm is not None:  # contact shadows at walls and under trees (ADR 0110)
+        hidden = contact_shadow(ndsm, contact, res)
+        dark = upsample(hidden[..., None], outer, bounds, px)[..., 0]
+        lit = 1.0 - float(contact["strength"]) * dark
+        rgb = np.clip(np.rint(rgb * lit[..., None]), 0, 255).astype(np.uint8)
     if g.get("bays_wkb"):  # car-park bay lines (issue #31)
         from three_dgeo_tiles.terrain.parking import paint
 

@@ -437,7 +437,13 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
     - **Occlusion texture:** no effect in the viewer (mean 169.0 with a dark map, as without). CesiumJS applies occlusion to image-based lighting only. So contact shadows must be baked into the base colour, as H1 step 5 plans.
     - **Unlit material:** the normal map has no effect (203.0 with and without). The terrain is unlit (plan §5.4), so normal maps on the ground need lit terrain: a contract question, to go to the owner as P2-30.
     - **Validator:** 0 errors in every encoding. `KHR_texture_transform` raises no warning. A normal map without `TANGENT` raises one warning ("material requires a tangent space"); with tangents supplied there are none, so the writer accepts tangents.
-- **Next:** P2-30 (how the ground gets its detail: lit terrain, a viewer shader, or baking), then PR 3.
+- **H1 PR 3 (#93, 0.60.0): contact shadows baked into the ground texture** (ADR 0110), behind the style key `ground.contact_shadow`. It is in no style file, so every product is unchanged until a style sets it.
+  - **How:** the height of the surface model above the ground (walls, crowns), blurred at 0.5, 1.5 and 4 m, darkens the generated texture by up to `strength`. Things under 2.5 m cast nothing (parked cars).
+  - **Measured with `strength` 0.4** (default style otherwise; QA pass and validator 0 errors, 0 warnings on all three): Porirua `d20cc59a1df6b299` 115.5 MB (−0.3%), frame time +2.2%; Christchurch sub-area `e5f46d5118c87a87` 6.40 MB (+1.3%), 0%; Kaiapoi `c343949295f95c83` 160.4 MB (+0.9%), +1.0%.
+  - **Seen:** a soft dark band at the foot of buildings and darker ground under crowns; roads are not shaded (a separate layer). `docs/evidence/street-realism/contact-shadow/`.
+  - **Scope changed after measuring** (ADR 0110): grain baked into the ground JPEG would grow a product by 33–63%, and the noise octaves that would alias are already skipped by `ground.fbm`. So no grain is baked.
+- **P2-30 (on #23): approved** by the owner on hub #41 (2026-12-22 19:26 UTC, "P2-30 A, roads too"): lit terrain with a small tiling normal map as a style option, off by default until the H1 review; the roads may carry a tiling normal map and an asphalt texture. Spike: `docs/evidence/street-realism/p2-30/`.
+- **Next:** PR 4, the normal maps (terrain and roads), within the +5% size budget. It amends plan §5.4, so its merge waits for the owner.
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
 - **Superseded 2026-12-17 (ADR 0056):** the repository is public, and CI runs on pull requests and pushes to `main` again (#16, P2-11). The notes below are the record.
