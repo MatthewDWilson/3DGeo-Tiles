@@ -28,6 +28,12 @@ def main(data: Path, registry: Path) -> None:
     sys.path.insert(0, str(root / "packages" / "core" / "tests" / "integration"))
     from fixture_ctx import FIX, fixture_lock
 
+    from three_dgeo_tiles import crs
+
+    # The core has no default region (ADR 0079): its test conftest sets nz, and this
+    # script runs outside it. The fixture profile below names nz as well.
+    crs.set_region("nz")
+
     (registry / "config" / "sources").mkdir(parents=True, exist_ok=True)
     shutil.copytree(
         root / "config" / "sources" / "profiles",
