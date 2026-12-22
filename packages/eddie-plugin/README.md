@@ -24,14 +24,14 @@ No Redis, PostGIS, `/wps`, Celery configuration or `worker_ready` hooks of its o
 | `GET /3dgeo-tiles/products` | Published products (the latest per AOI) |
 | `GET /3dgeo-tiles/products/<id>` | Manifest and URLs (`<id>` is `<aoi_id>.<fp16>`) |
 | `GET /3dgeo-tiles/products/<id>/<path>` | Product files, with explicit MIME types, ETag and Range |
-| `POST /3dgeo-tiles/jobs` | Queue a build request (JSON as for the standalone API: `aoi`, `aoi_id`, `profile`, `style`, `options`); 202 with the job ID |
+| `POST /3dgeo-tiles/jobs` | Queue a build request (JSON as for the standalone API: `aoi`, `aoi_id`, `profile`, `style`, `options`, `accept_licences`); 202 with the job ID. A build that needs a restricted licence not listed in `accept_licences` fails with "licence not accepted: ..." (ADR 0105) |
 | `GET /3dgeo-tiles/jobs/<job_id>` | State (`PENDING`, `PROGRESS` with the stage, `SUCCESS`, `FAILURE`) and result |
 | `POST /3dgeo-tiles/jobs/<job_id>/cancel` | Stop before the next stage |
 | `GET /3dgeo-tiles/jobs/<job_id>/<path>` | The files of the product the job published (the WPS tileset output) |
 
 ### WPS
 
-`3dgeo_tiles.build`: inputs `aoi` (GeoJSON, CRS84), `aoi_id` (slug), `profile` (registered source profile, default `nz-poc`), `style` (registered style, default `default`). It returns at once with `job_id` and, by reference, the job status URL and the tileset URL (served once the job has succeeded).
+`3dgeo_tiles.build`: inputs `aoi` (GeoJSON, CRS84), `aoi_id` (slug), `profile` (registered source profile, default `nz-poc`), `style` (registered style, default `default`), and `accept_licences` (optional, up to 16; a restricted licence ID such as `CC-BY-NC-4.0` accepted for this product, repeated for several). It returns at once with `job_id` and, by reference, the job status URL and the tileset URL (served once the job has succeeded).
 
 ## Settings
 
@@ -71,3 +71,5 @@ scripts/eddie_plugin_tests.sh unit v5.0.0-rc1   # test 1-3 against another EDDIE
 scripts/eddie_plugin_tests.sh absent            # EDDIE with the plugin absent
 scripts/eddie_plugin_tests.sh live              # test 4 on the running stack
 ```
+
+**Restricted licences (ADR 0105).** When a product was built under an accepted restricted licence, the job result carries the core's `output_licence` (`restricted`, `licences`, `reasons`, `sources`, `notice`), and the product's Terria catalogue item shows the notice in its description and a **Licence** entry above **Attribution**. Products without one are listed as before.

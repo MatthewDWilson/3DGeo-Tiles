@@ -61,7 +61,7 @@ def test_wps_process_namespaced(flask_client: Any) -> None:
     root = ElementTree.fromstring(r.data)
     inputs = [e.text for e in root.iterfind(".//Input/ows:Identifier", WPS_NS)]
     outputs = [e.text for e in root.iterfind(".//Output/ows:Identifier", WPS_NS)]
-    assert inputs == ["aoi", "aoi_id", "profile", "style"]
+    assert inputs == ["aoi", "aoi_id", "profile", "style", "accept_licences"]
     assert outputs == ["job_id", "status", "tileset"]
 
 
