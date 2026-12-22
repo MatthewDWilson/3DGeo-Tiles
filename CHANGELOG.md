@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.57.0] — 2026-12-22
+
+- The 3DCityDB round-trip check (`scripts/citydb_roundtrip.sh`) now removes its container's anonymous volume when it cleans up (`docker rm -fv`). Before, each run left a PostgreSQL data volume behind: 12 of them, about 17 GB, by 22 December.
+
 ## [0.56.0] — 2026-12-22
 
 - Tapajós (TAP_A03), the first no-LiDAR site (M14 items 1–2): region br-utm21, Copernicus GLO-30 terrain, the Meta/WRI canopy heights, Sentinel-2 colour, Overture/OSM; regrowth patch outlines smoothed (ADR 0106) and drawn as instanced shrubs up close (ADR 0107); `height_source: model` for heights measured on modelled sources, metadata schema 1.4.0 / seasonal 1.5.0 (P2-23, ADR 0108).
