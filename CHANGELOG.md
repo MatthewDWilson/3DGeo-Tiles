@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.67.0] — 2026-12-22
+
+- Tree library 1.5.0: models and textures made by this project's generators are licensed CC BY 4.0 (credit "3DGeo-Tiles tree library"), as the owner decided on hub #47 (ADR 0111). The model bytes are unchanged and `library.lock` is refreshed. Products with instanced trees rebuild their vegetation once, for the new library version.
+
 ## [0.66.0] — 2026-12-23
 
 - Catalogue: vegetation model coverage (`docs/catalogue/vegetation-coverage.md`, the full table in `vegetation-coverage.csv`), the first step of the vegetation model library work (owner decisions, hub #47). For each of the 803 genera in the open species priors (8,796,918 genus-identified inventory trees in 77 cities), it gives the share of trees, the number of cities, the regions where the genus is common, the GBIF Backbone family, and how the library draws it: its own model (32 genera, 22.8% of trees), a stand-in through its crown form (269 genera, 76.4%), a form with no archetype (2) or unmapped (500 genera, 0.8%). Families are cached in `vegetation-genus-family.csv` (GBIF Backbone Taxonomy, CC BY 4.0). Regenerate with `scripts/catalogue/vegetation_coverage.py` (reads `vegetation/library/models.json` and `taxa.json`). Docs only; products are unchanged.

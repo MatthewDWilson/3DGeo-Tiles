@@ -1,7 +1,7 @@
 {
  "_note": "sha256 of every file of the built library (ADR 0111). A rebuild of this VERSION must give these bytes; a change is a new VERSION with new hashes.",
  "library": "trees",
- "version": "1.4.0",
+ "version": "1.5.0",
  "files": {
   "acai_palm.bin": "f615290ad0f19079edd3c2b6fdae8a3519425c296a2db063912b5b580ac1ca1e",
   "ash_medium.bin": "f96d5257f905c2bd87acb5d43c54f906990dd1e6a32fa7081b4f4547755b1037",

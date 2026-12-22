@@ -634,7 +634,9 @@ def test_leaf_gain_keeps_the_hue_when_it_clips() -> None:
 #: SHA-256 of tree output made with the defaults, computed with the 0.62.0 module (before
 #: ``materials`` and ``library_id`` existed) and the generator version set to "0.0.0".
 PINNED_TREES = {
-    "assets/library.json": "fbde1e947ae5e7cdb0c8bb48cfc61a32bebdcfe05ce132e1bb5305ff7ac722d6",
+    # library 1.5.0 (ADR 0111): cabbage_tree's licence is CC BY 4.0, not AGPL; the GLBs
+    # do not carry it, so only library.json changed
+    "assets/library.json": "9dd3b2634b015f2e3aa260434feef8ef8eeea29fa7f1a44868d8bfd0508eacc1",
     "t.glb": "b02fac5a6b1b706c046c2f609046d10a39ba6f0358818210d1ca7fa596fa9d04",
     "s.glb": "4eaa994f9dc186d89eb13ba1731d14d810a7856d810607743df30c9fbe59c6d1",
 }
