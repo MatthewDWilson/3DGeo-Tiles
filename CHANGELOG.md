@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.63.0] — 2026-12-23
+
+- ADR 0112 (proposed): street furniture as an instanced layer, off unless the style asks, and kerbs (workstream H, milestone H2). Documentation only; decision P2-32 is open.
+
 ## [0.62.0] — 2026-12-22
 
 - The tree library (`trees` 1.4.0) has its own folder, `vegetation/library/` (ADR 0111). It holds `VERSION`, `models.json` and `taxa.json` (moved, unchanged), a new `catalogue.json` and `library.lock` (sha256 of every built file; a unit test rebuilds the generated models against it), README, CHANGELOG and licence notes. Triangle budgets per model size are set. No output changes.
