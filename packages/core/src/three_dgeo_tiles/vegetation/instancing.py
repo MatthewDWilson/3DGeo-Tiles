@@ -60,9 +60,68 @@ from three_dgeo_tiles.tiles.bounds import Box
 
 REF_HEIGHT_M = 10.0
 LIBRARY_ID = "trees"
-#: Bump whenever any model, texture or the layout changes (ADR 0086).
-LIBRARY_VERSION = "1.4.0"  # 1.1.0: A2 (ADR 0088); 1.2.0: A3 (0089); 1.3.0: batch (0090);
-#   1.4.0: the first Amazon batch (ADR 0096)
+#: The library's own folder (ADR 0111): VERSION, models.json, taxa.json, catalogue.json,
+#: library.lock, README, CHANGELOG and LICENCE.
+LIBRARY_DIR = Path(__file__).parent / "library"
+MODELS_PATH = LIBRARY_DIR / "models.json"
+#: Bump ``library/VERSION`` whenever any model, texture or the layout changes (ADR 0086;
+#: the history is in ``library/CHANGELOG.md``).
+LIBRARY_VERSION = (LIBRARY_DIR / "VERSION").read_text(encoding="utf-8").strip()
+#: Triangle budgets per near model, by catalogue ``size`` (ADR 0111). ``mid`` is the
+#: mid-range twin. The build warns at ``BUDGET_WARN`` of the budget and fails over it.
+TRIANGLE_BUDGETS: dict[str, int] = {
+    "large": 20_000,
+    "medium": 20_000,
+    "small": 12_000,
+    "shrub": 8_000,
+    "palm": 8_000,
+    "mid": 700,
+}
+BUDGET_WARN = 0.9
+CATALOGUE_SIZES = frozenset(TRIANGLE_BUDGETS) - {"mid"}
+CATALOGUE_SEASONS = frozenset({"leaf_on", "leaf_off", "autumn"})
+CATALOGUE_SOURCES = frozenset({"ez-tree", "generator", "gltf"})
+CATALOGUE_STATUS = frozenset({"own", "refined"})
+#: Licences a library model or texture may carry: attribution or none, never NC/SA/ND.
+CATALOGUE_LICENCES = frozenset({"CC-BY-4.0", "CC0-1.0", "MIT"})
+
+
+def budget_status(triangles: int, size: str) -> str:
+    """``ok``, ``warn`` (at or over 90% of the budget) or ``over`` for a model of
+    catalogue ``size`` (or ``mid`` for a mid-range twin) with ``triangles``."""
+    cap = TRIANGLE_BUDGETS[size]
+    if triangles > cap:
+        return "over"
+    return "warn" if triangles >= BUDGET_WARN * cap else "ok"
+
+
+def check_catalogue(catalogue: dict[str, Any], model_names: set[str]) -> list[str]:
+    """Problems in a ``catalogue.json`` document: entries for unknown models, missing
+    or unknown values. The catalogue may list fewer models than ``models.json`` while
+    it is being filled (ADR 0111)."""
+    out: list[str] = []
+    for name, e in sorted(catalogue.get("models", {}).items()):
+        where = f"catalogue.json {name}"
+        if name not in model_names:
+            out.append(f"{where}: not in models.json")
+        for key in ("genus", "family", "form", "size", "source", "licence", "added_in", "status"):
+            if not e.get(key):
+                out.append(f"{where}: {key} missing")
+        checks = (
+            ("size", CATALOGUE_SIZES),
+            ("source", CATALOGUE_SOURCES),
+            ("status", CATALOGUE_STATUS),
+            ("licence", CATALOGUE_LICENCES),
+        )
+        for key, allowed in checks:
+            if e.get(key) and e[key] not in allowed:
+                out.append(f"{where}: {key} {e[key]!r} not one of {sorted(allowed)}")
+        bad = set(e.get("season", ["leaf_on"])) - CATALOGUE_SEASONS
+        if bad:
+            out.append(f"{where}: season {sorted(bad)} not one of {sorted(CATALOGUE_SEASONS)}")
+    return out
+
+
 #: Mean of the opaque texels of each leaf texture (0-1); the tint divides by it.
 LEAF_TEXTURE_MEAN = 0.85
 #: Models whose crown/height ratio is within this (log) distance of the best are drawn.
@@ -696,7 +755,7 @@ def _amazon() -> dict[str, Any]:
     return out
 
 
-#: Models generated here, by name (``tree_models.json`` source ``generated``).
+#: Models generated here, by name (``library/models.json`` source ``generated``).
 def _desert(name: str) -> Any:
     def make() -> Model:
         from three_dgeo_tiles.vegetation import desert_models

@@ -3,15 +3,15 @@
 
 For every genus in the open species priors (``docs/reference/species-priors/
 shares_by_city.csv``, genus rank: the inventory trees of each city), how the tree library
-draws it, from data only (``vegetation/tree_models.json`` and ``tree_taxa.json``, resolved
-as ``vegetation.taxa.resolve`` does):
+draws it, from data only (``vegetation/library/models.json`` and ``taxa.json``, ADR 0111,
+resolved as ``vegetation.taxa.resolve`` does):
 
 - **own**: a library model lists the genus, or a species of it;
 - **stand-in**: the genus has a crown form whose archetype has models, so another genus's
   model is drawn;
 - **form only**: the genus has a crown form with no archetype yet (the tree keeps its
   shape-rule archetype);
-- **unmapped**: the genus is not in ``tree_taxa.json``.
+- **unmapped**: the genus is not in ``taxa.json``.
 
 Family comes from the GBIF Backbone Taxonomy (CC BY 4.0), cached in
 ``docs/catalogue/vegetation-genus-family.csv``; ``--fetch-families`` looks up the genera
@@ -40,7 +40,7 @@ from three_dgeo_tiles.vegetation import taxa
 
 ROOT = Path(__file__).resolve().parents[2]
 PRIORS = ROOT / "docs/reference/species-priors"
-VEG = ROOT / "packages/core/src/three_dgeo_tiles/vegetation"
+LIB = ROOT / "packages/core/src/three_dgeo_tiles/vegetation/library"
 OUT_MD = ROOT / "docs/catalogue/vegetation-coverage.md"
 OUT_CSV = ROOT / "docs/catalogue/vegetation-coverage.csv"
 FAMILIES = ROOT / "docs/catalogue/vegetation-genus-family.csv"
@@ -145,8 +145,8 @@ def fetch_families(genera: list[str], have: dict[str, dict[str, str]]) -> None:
 
 def classify(genera: list[str]) -> dict[str, tuple[str, str]]:
     """genus → (status, models or form): see the module docstring."""
-    models = json.loads((VEG / "tree_models.json").read_text(encoding="utf-8"))["models"]
-    table = taxa.load_table(VEG / "tree_taxa.json")
+    models = json.loads((LIB / "models.json").read_text(encoding="utf-8"))["models"]
+    table = taxa.load_table(LIB / "taxa.json")
     index = taxa.model_index(models)
     shapes = {m["name"]: tuple(m["shapes"]) for m in models}
     by_arch: dict[str, list[str]] = collections.defaultdict(list)
@@ -264,8 +264,8 @@ def markdown(rows, all_trees, n_cities, region, trees) -> str:
         "its own licence; see the priors' [ATTRIBUTION](../reference/species-priors/"
         "ATTRIBUTION.md). The cities are mostly in Europe, Australia and North America, so "
         "the order below reflects those street-tree populations.",
-        "- **Library:** `vegetation/tree_models.json` (which models list which species or "
-        "genus) and `vegetation/tree_taxa.json` (genus → crown form → archetype), resolved "
+        "- **Library:** `vegetation/library/models.json` (which models list which species or "
+        "genus) and `vegetation/library/taxa.json` (genus → crown form → archetype), resolved "
         "as the build does (ADR 0091).",
         f"- **Family:** the GBIF Backbone Taxonomy ({GBIF_BACKBONE_DOI}, CC BY 4.0), "
         "matched by genus name through the GBIF species-match API; cached in "
@@ -279,8 +279,7 @@ def markdown(rows, all_trees, n_cities, region, trees) -> str:
         "drawn (shown as form → models).",
         "- **form only:** the genus has a crown form but no archetype yet; the tree keeps its "
         "crown-shape archetype.",
-        "- **unmapped:** the genus is not in `tree_taxa.json`; the tree is drawn by crown "
-        "shape alone.",
+        "- **unmapped:** the genus is not in `taxa.json`; the tree is drawn by crown shape alone.",
         "",
         f"A genus is listed for a **region** (continent) when it is at least "
         f"{REGION_MIN_SHARE:.0%} of the genus-identified trees of that region's cities, "

@@ -5,7 +5,7 @@ How the instanced tree library draws each genus found in the open city tree inve
 ## Sources
 
 - **Trees:** the genus-rank rows of the [species priors](../reference/species-priors/README.md) (`shares_by_city.csv`): 8,796,918 genus-identified inventory trees in 77 cities (Europe 41, North America 13, Oceania 22, South America 1). Each source keeps its own licence; see the priors' [ATTRIBUTION](../reference/species-priors/ATTRIBUTION.md). The cities are mostly in Europe, Australia and North America, so the order below reflects those street-tree populations.
-- **Library:** `vegetation/tree_models.json` (which models list which species or genus) and `vegetation/tree_taxa.json` (genus → crown form → archetype), resolved as the build does (ADR 0091).
+- **Library:** `vegetation/library/models.json` (which models list which species or genus) and `vegetation/library/taxa.json` (genus → crown form → archetype), resolved as the build does (ADR 0091).
 - **Family:** the GBIF Backbone Taxonomy (https://doi.org/10.15468/39omei, CC BY 4.0), matched by genus name through the GBIF species-match API; cached in [vegetation-genus-family.csv](vegetation-genus-family.csv) (32 genera without a match).
 
 ## Status
@@ -13,7 +13,7 @@ How the instanced tree library draws each genus found in the open city tree inve
 - **own:** a library model lists the genus or one of its species.
 - **stand-in:** the genus's crown form has models, so another genus's model is drawn (shown as form → models).
 - **form only:** the genus has a crown form but no archetype yet; the tree keeps its crown-shape archetype.
-- **unmapped:** the genus is not in `tree_taxa.json`; the tree is drawn by crown shape alone.
+- **unmapped:** the genus is not in `taxa.json`; the tree is drawn by crown shape alone.
 
 A genus is listed for a **region** (continent) when it is at least 1% of the genus-identified trees of that region's cities, averaged with each city weighted equally.
 

@@ -1,0 +1,29 @@
+# The tree library (`trees`)
+
+The instanced tree, palm, shrub and plant models that the vegetation stage places near the viewer (ADR 0086 onwards). The library is a sub-product with its own version, and this folder holds everything that defines it (ADR 0111).
+
+| File | What it is |
+|---|---|
+| `VERSION` | The library version. Bump it whenever any model, texture or the layout changes. The history is in `CHANGELOG.md`. |
+| `models.json` | Which models exist and how the stage picks them: crown shapes, species, height, evergreen, stretch. |
+| `taxa.json` | Taxon to crown form to archetype (ADR 0091): cultivar rules, species and genus forms, spelling fixes. |
+| `catalogue.json` | The description of each model for people, the coverage table and the gallery: genus, family, regions, size, source and recipe, licence, texture credits, references. Measured values are not kept here. |
+| `library.lock` | The sha256 of every file of the built library. A rebuild of this `VERSION` must give these bytes. |
+| `LICENCE.md` | The licences of the models and textures. |
+
+**Built library:** the stage writes it once per version to `$THREEDGEO_DATA_DIR/libraries/trees/<VERSION>/`, as model buffers, textures and `library.json`. `library.json` holds each file's sha256 and each model's triangles, licence and source, plus the texture credits.
+
+**Rebuilding:** generated models come from the `*_models.py` generators and `GENERATED_MODELS` in `instancing.py`. A unit test rebuilds all of them and checks them against `library.lock`. EZ-Tree models and photo textures are made by `scripts/spike_instancing/` (`eztree_export.mjs`, `make_textures.py`) into a models and textures folder outside the repository (`vegetation.instancing.models_dir`, `textures_dir`). Moving their recipes into this folder, with a `library build` command, comes next (ADR 0111).
+
+**Triangle budgets** per near model, by catalogue `size` (ADR 0111):
+
+| Size | Budget |
+|---|---|
+| large, medium | 20,000 |
+| small | 12,000 |
+| shrub, palm | 8,000 |
+| mid-range twin | 700 |
+
+The build warns at 90% of a budget and fails over it. Models listed before 1.5.0 keep their sizes until they are refined (jacaranda has 26,471 triangles).
+
+**Limits:** at up to 20,000 triangles a model gives a genus's crown form, leaf and season colour. It is not a botanical likeness of a species.
