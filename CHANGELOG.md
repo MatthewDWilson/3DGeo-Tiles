@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.69.0] — 2026-12-22
+
+- Tree library: leaf and bark kinds named only in `models.json` get their materials and generated fallback textures without code (`instancing.data_kinds`, ADR 0111), for the model batches. Library 1.5.0 is unchanged (rebuilt: 60 files, 0 errors against `library.lock`).
+
 ## [0.68.0] — 2026-12-23
 
 - Tree library catalogue: `vegetation/library/catalogue.json` now has an entry for each of the 38 models in library 1.5.0 (ADR 0111). Each entry gives the genus, species, family (GBIF Backbone), crown form, size, regions, seasons, source and recipe with seed, licence (CC BY 4.0 for generated models, MIT for EZ-Tree, CC0 for the Poly Haven jacaranda), textures, references and `added_in` (1.0.0–1.4.0). The snag and the stump have no genus (state models). `scripts/library_build.py` rebuilds 1.5.0 with 0 errors against `library.lock`, so the models are unchanged. Budget warnings remain for models made before 1.5.0, which are not enforced: jacaranda (26,471 triangles), creosote, mesquite, palo verde, multi-stem and weeping. The gallery and the model batches read this catalogue.

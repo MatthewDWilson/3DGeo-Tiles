@@ -27,3 +27,5 @@ The instanced tree, palm, shrub and plant models that the vegetation stage place
 The build warns at 90% of a budget and fails over it. Models listed before 1.5.0 keep their sizes until they are refined (jacaranda has 26,471 triangles).
 
 **Limits:** at up to 20,000 triangles a model gives a genus's crown form, leaf and season colour. It is not a botanical likeness of a species.
+
+**New leaf and bark kinds** need no code. A kind named in `models.json` (`"leaf": "acer"`, `"bark": "acer"`) that has no built-in material gets the material `leaves_acer` (alpha), using `leaf_acer.png`, or `bark_acer`, using `bark_acer.png`. It also gets a generated fallback texture: a broadleaf card, or another `leaf_texture` kind given by the entry's `"leaf_card"` (for example `"needle"`), and bark with a seed and colour taken from the kind's name. Photo textures of those names in `textures.json` replace the fallbacks (`instancing.data_kinds`).

@@ -158,3 +158,20 @@ def test_library_build_reports_lock_and_budget_problems() -> None:
     assert any(e.startswith("cabbage_tree: 9000 triangles") for e in errors)
     assert any(w.startswith("fan_palm: 7500 triangles") for w in warnings)
     assert lb._ver("1.10.0") > lb._ver("1.5.0")
+
+
+def test_leaf_and_bark_kinds_from_models_json() -> None:
+    """ADR 0111: a new leaf or bark kind needs only models.json; built-in kinds are kept."""
+    models = [
+        {"name": "acer_medium", "source": "exported", "leaf": "acer", "bark": "acer"},
+        {"name": "abies_x", "source": "exported", "leaf": "abies", "leaf_card": "needle"},
+        {"name": "oak", "source": "exported", "leaf": "oak", "bark": "pine"},
+        {"name": "cabbage_tree", "source": "generator"},
+    ]
+    kinds = inst.data_kinds(models)
+    assert kinds == {"leaf": {"abies": "needle", "acer": "broadleaf"}, "bark": {"acer": ""}}
+    with pytest.raises(ValueError, match="two leaf_card"):
+        inst.data_kinds([*models, {"source": "exported", "leaf": "acer", "leaf_card": "needle"}])
+    # library 1.5.0 has none, so its materials and textures are unchanged
+    assert inst.data_kinds() == {"leaf": {}, "bark": {}}
+    assert inst._kind_seed("acer") == inst._kind_seed("acer") != inst._kind_seed("tilia")
