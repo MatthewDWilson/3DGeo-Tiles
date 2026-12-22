@@ -456,6 +456,7 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
   - **Seen:** a fine grain on roads and footpaths at 1.7 m; a fainter one on bare ground; tone within 0.98–1.00 of before. `docs/evidence/street-realism/detail/`.
 - **Next:** the H1 exit (the viewer suite on a product with the options on, a frame-rate check on a graphics card, and the review of whether any option becomes a default), then H2 (street furniture, kerbs).
 - **H2 started (0.63.0): ADR 0112, proposed.** Street furniture as an instanced `furniture` layer (six generated models; mapped Overture `base/infrastructure` points first, lamps by rule where none are mapped; each instance marked `mapped` or `rule`), off unless the style asks, and kerbs in the transport layer. The furniture layer changes the output contract, so it waits for the owner (P2-32 on #23). Meanwhile: a spike that writes a furniture tile through the tree-instancing code unchanged.
+- **H2, instancing parameters (0.64.0):** `instanced_glb(materials=…)` and `write_library`/`store_library(library_id=…)`, agreed with the Phase 2 agent on the hub (2026-12-22). Tree tiles and the tree `library.json` are byte-identical with 0.62.0 (pinned SHA-256 test). An untextured test library validates with 0 errors and 0 warnings, embedded and by `uri`.
 - **Still owed for the H1 exit:** the frame-rate check on a graphics card (the owner's machine), and the H1 review of whether any option becomes a default.
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)

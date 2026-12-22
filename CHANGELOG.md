@@ -2,6 +2,12 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.64.0] — 2026-12-23
+
+- Tree-instancing code: two optional parameters, so that another model library can use it (workstream H, ADR 0112; agreed with the Phase 2 agent). Tree output is byte-identical, pinned by a test.
+  - `instanced_glb(..., materials=None)`: a materials table in place of the trees'. An entry with no texture gets a flat colour, and its parts are written without `TEXCOORD_0`.
+  - `write_library` and `store_library(..., library_id=None)`: a library with its own id, only the textures it is given, and no tree-only fields in `library.json`.
+
 ## [0.63.0] — 2026-12-23
 
 - ADR 0112 (proposed): street furniture as an instanced layer, off unless the style asks, and kerbs (workstream H, milestone H2). Documentation only; decision P2-32 is open.
