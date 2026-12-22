@@ -2,9 +2,15 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.64.0] — 2026-12-23
+## [0.65.0] — 2026-12-23
 
 - Catalogue: vegetation model coverage (`docs/catalogue/vegetation-coverage.md`, the full table in `vegetation-coverage.csv`), the first step of the vegetation model library work (owner decisions, hub #47). For each of the 803 genera in the open species priors (8,796,918 genus-identified inventory trees in 77 cities), it gives the share of trees, the number of cities, the regions where the genus is common, the GBIF Backbone family, and how the library draws it: its own model (32 genera, 22.8% of trees), a stand-in through its crown form (269 genera, 76.4%), a form with no archetype (2) or unmapped (500 genera, 0.8%). Families are cached in `vegetation-genus-family.csv` (GBIF Backbone Taxonomy, CC BY 4.0). Regenerate with `scripts/catalogue/vegetation_coverage.py` (reads `vegetation/library/models.json` and `taxa.json`). Docs only; products are unchanged.
+
+## [0.64.0] — 2026-12-23
+
+- Tree-instancing code: two optional parameters, so that another model library can use it (workstream H, ADR 0112; agreed with the Phase 2 agent). Tree output is byte-identical, pinned by a test.
+  - `instanced_glb(..., materials=None)`: a materials table in place of the trees'. An entry with no texture gets a flat colour, and its parts are written without `TEXCOORD_0`.
+  - `write_library` and `store_library(..., library_id=None)`: a library with its own id, only the textures it is given, and no tree-only fields in `library.json`.
 
 ## [0.63.0] — 2026-12-23
 

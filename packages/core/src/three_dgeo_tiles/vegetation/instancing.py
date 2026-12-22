@@ -800,27 +800,32 @@ def write_library(
     directory: Path,
     version: str = LIBRARY_VERSION,
     textures: TextureSet | None = None,
+    library_id: str | None = None,
 ) -> dict[str, LibraryModel]:
     """Model buffers, textures and ``library.json`` (each model's licence, every file's
-    sha256). The content depends only on the models and ``version``."""
+    sha256). The content depends only on the models and ``version``.
+
+    ``library_id`` (ADR 0112): another library than the trees', written with the same
+    layout. It gets only the textures it is given (none by default), and its manifest
+    leaves out the tree-only fields (the reference height, the leaf-texture mean and each
+    model's crown radius). ``None`` is the tree library, as before."""
     directory.mkdir(parents=True, exist_ok=True)
     lib = {m.name: library_model(m) for m in models}
-    textures = textures or texture_files()
+    trees = library_id is None
+    if textures is None:
+        textures = texture_files() if trees else TextureSet({}, {})
     blobs = {lm.bin_name: lm.blob for lm in lib.values()} | dict(textures.files)
     for name, data in blobs.items():
         (directory / name).write_bytes(data)
-    manifest = {
-        "library": LIBRARY_ID,
+    manifest: dict[str, Any] = {
+        "library": LIBRARY_ID if library_id is None else library_id,
         "version": version,
         "files": {n: hashlib.sha256(d).hexdigest() for n, d in sorted(blobs.items())},
-        "reference_height_m": REF_HEIGHT_M,
-        "leaf_texture_mean": LEAF_TEXTURE_MEAN,
         "models": {
             n: {
                 "file": lm.bin_name,
                 "bytes": len(lm.blob),
                 "triangles": lm.model.triangles,
-                "crown_radius_m": round(lm.model.crown_radius_m, 3),
                 "licence": lm.model.licence,
                 "source": lm.model.source,
             }
@@ -828,6 +833,11 @@ def write_library(
         },
         "textures": {n: dict(r) for n, r in sorted(textures.records.items())},
     }
+    if trees:
+        manifest["reference_height_m"] = REF_HEIGHT_M
+        manifest["leaf_texture_mean"] = LEAF_TEXTURE_MEAN
+        for n, lm in lib.items():
+            manifest["models"][n]["crown_radius_m"] = round(lm.model.crown_radius_m, 3)
     (directory / "library.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     return lib
 
@@ -847,20 +857,23 @@ def store_library(
     directory: Path,
     version: str = LIBRARY_VERSION,
     textures: TextureSet | None = None,
+    library_id: str | None = None,
 ) -> tuple[dict[str, LibraryModel], str]:
     """Write the library once into ``directory`` (a shared store, ``<root>/<version>``);
-    if it is already there, check that it is the same. Returns the models and digest."""
+    if it is already there, check that it is the same. Returns the models and digest.
+    ``library_id``: as in :func:`write_library`."""
+    name = LIBRARY_ID if library_id is None else library_id
     tmp = directory.with_name(f".{directory.name}-{os.getpid()}")
     if tmp.exists():
         shutil.rmtree(tmp)
-    lib = write_library(models, tmp, version, textures)
+    lib = write_library(models, tmp, version, textures, library_id)
     digest = library_digest(tmp)
     if directory.exists():
         have = library_digest(directory)
         shutil.rmtree(tmp)
         if have != digest:
             raise LibraryMismatchError(
-                f"library {LIBRARY_ID} {version} at {directory} differs ({have[:12]} != "
+                f"library {name} {version} at {directory} differs ({have[:12]} != "
                 f"{digest[:12]}): bump LIBRARY_VERSION when the models change"
             )
     else:
@@ -870,7 +883,7 @@ def store_library(
         except OSError:  # another build wrote it first
             shutil.rmtree(tmp, ignore_errors=True)
             if library_digest(directory) != digest:
-                raise LibraryMismatchError(f"library {LIBRARY_ID} {version} differs") from None
+                raise LibraryMismatchError(f"library {name} {version} differs") from None
     return lib, digest
 
 
@@ -982,6 +995,7 @@ def instanced_glb(
     texture_set: TextureSet | None = None,
     seasonal: bool = False,
     roughness: float = 0.9,
+    materials: Mapping[str, Mapping[str, Any]] | None = None,
 ) -> tuple[Box, int]:
     """One node per model used, instanced; models and textures by ``uri`` under
     ``library_uri`` (or embedded with ``embed``). Returns the content box (ENU) and the
@@ -990,7 +1004,12 @@ def instanced_glb(
     ``seasonal`` (ADR 0092): each model's leaves and bark are separate nodes sharing the
     instance transforms, and a second feature-ID set (``_FEATURE_ID_1``, label
     ``phenology``) carries each tree's phenology code on the leaves (0 on the bark), for
-    the viewer's shader."""
+    the viewer's shader.
+
+    ``materials`` (ADR 0112): a table to use in place of :data:`MATERIALS`, for a library
+    that is not trees. An entry whose ``texture`` is ``None`` gets a flat ``color``: no
+    ``baseColorTexture``, and its parts are written without ``TEXCOORD_0``."""
+    table_of = MATERIALS if materials is None else materials
     groups: dict[tuple[str, str, bool], list[Placement]] = {}
     for p in placements:
         groups.setdefault((p.model, p.tint or "", p.leaf_off), []).append(p)
@@ -1020,8 +1039,10 @@ def instanced_glb(
     # Textures (one per material kind used) and materials (one per part and tint)
     images: list[dict[str, Any]] = []
     textures: list[dict[str, Any]] = []
-    materials: list[dict[str, Any]] = []
-    tex_files = (texture_set or texture_files()).files if embed else {}
+    mats: list[dict[str, Any]] = []
+    tex_files: Mapping[str, bytes] = {}
+    if embed and any(table_of[part]["texture"] for n in names for part, _ in library[n].views):
+        tex_files = (texture_set or texture_files()).files
     tex_index: dict[str, int] = {}
     mat_index: dict[tuple[str, str], int] = {}
 
@@ -1029,8 +1050,8 @@ def instanced_glb(
         key = (part, tint if part.startswith("leaves") else "")
         if key in mat_index:
             return mat_index[key]
-        spec = MATERIALS[part]
-        if spec["texture"] not in tex_index:
+        spec = table_of[part]
+        if spec["texture"] is not None and spec["texture"] not in tex_index:
             if embed:
                 images.append(
                     {"bufferView": local(tex_files[spec["texture"]]), "mimeType": "image/png"}
@@ -1044,7 +1065,11 @@ def instanced_glb(
         mat: dict[str, Any] = {
             "name": f"{part}{'_' + key[1].lstrip('#') if key[1] else ''}",
             "pbrMetallicRoughness": {
-                "baseColorTexture": {"index": tex_index[spec["texture"]]},
+                **(
+                    {"baseColorTexture": {"index": tex_index[spec["texture"]]}}
+                    if spec["texture"] is not None
+                    else {}
+                ),
                 "baseColorFactor": leaf_factor,
                 "metallicFactor": 0.0,
                 "roughnessFactor": roughness,  # the style's tree roughness (as merged)
@@ -1054,8 +1079,8 @@ def instanced_glb(
         if spec["alpha"]:
             mat["alphaMode"] = "MASK"
             mat["alphaCutoff"] = 0.5
-        materials.append(mat)
-        mat_index[key] = len(materials) - 1
+        mats.append(mat)
+        mat_index[key] = len(mats) - 1
         return mat_index[key]
 
     meshes: list[dict[str, Any]] = []
@@ -1090,7 +1115,9 @@ def instanced_glb(
         prims = [
             {
                 "attributes": {
-                    k: part_acc[(n, part)][k] for k in ("POSITION", "NORMAL", "TEXCOORD_0")
+                    k: part_acc[(n, part)][k]
+                    for k in ("POSITION", "NORMAL", "TEXCOORD_0")
+                    if k != "TEXCOORD_0" or table_of[part]["texture"] is not None
                 },
                 "indices": part_acc[(n, part)]["indices"],
                 "material": material(part, tint),
@@ -1193,7 +1220,7 @@ def instanced_glb(
         "scenes": [{"nodes": list(range(len(nodes)))}],
         "nodes": nodes,
         "meshes": meshes,
-        "materials": materials,
+        "materials": mats,
         "textures": textures,
         "images": images,
         "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 10497, "wrapT": 10497}],
@@ -1209,6 +1236,9 @@ def instanced_glb(
             }
         },
     }
+    if not textures:  # an untextured library: glTF does not allow empty arrays
+        for key in ("textures", "images", "samplers"):
+            del doc[key]
     data = _pack_glb(json.dumps(doc, separators=(",", ":"), sort_keys=True), blob)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
