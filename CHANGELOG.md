@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.55.0] — 2026-12-22
+
+- Species priors, OpenStreetMap layer (ODbL): 220 of 429 cities (was 37), 520,028 trees identified to genus, 144 cities with any and 27 with 1,000 or more (`docs/reference/species-priors/osm/`). Docs and data only.
+
 ## [0.54.0] — 2026-12-22
 
 - EDDIE plugin kept in step with the pipeline: the plugin images rebuilt from 0.53.0, and the plugin's fixture seed script sets region `nz` (the core has no default region since ADR 0079), which the live EDDIE test needs. Plugin tests 45 passed in the rebuilt image; live EDDIE test 9/9 (fixture build on the EDDIE worker in 30 s, QA pass, validator 0 errors). Test-only change.
