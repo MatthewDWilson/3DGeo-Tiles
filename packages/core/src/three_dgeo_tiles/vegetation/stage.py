@@ -683,10 +683,9 @@ def _attach_detail(
     walk(doc["root"])
 
 
-#: The detail models, as data (``vegetation/tree_models.json``, ADR 0088).
-TREE_MODELS: list[dict[str, Any]] = json.loads(
-    (Path(__file__).with_name("tree_models.json")).read_text(encoding="utf-8")
-)["models"]
+#: The detail models, as data (``vegetation/library/models.json``, ADR 0088, 0111).
+MODELS_PATH = Path(__file__).parent / "library" / "models.json"
+TREE_MODELS: list[dict[str, Any]] = json.loads(MODELS_PATH.read_text(encoding="utf-8"))["models"]
 
 #: The detail models that stand in for each archetype (crown shape), in file order.
 #: Archetypes not listed keep their merged mesh in the detail tiles. Models with
@@ -785,9 +784,7 @@ def library_inputs(inst_cfg: Mapping[str, Any]) -> dict[str, Any]:
         # what the stage writes about the library: 2 adds the texture credits (ADR 0088)
         "outputs": 2,
         "version": str(lib_cfg.get("version") or inst.LIBRARY_VERSION),
-        "tree_models": hashlib.sha256(
-            Path(__file__).with_name("tree_models.json").read_bytes()
-        ).hexdigest(),
+        "tree_models": hashlib.sha256(MODELS_PATH.read_bytes()).hexdigest(),
         "models": dict(sorted(files.items())),
         "textures": textures,
         # generated models and textures: a change to their code is a new library content

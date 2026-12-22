@@ -1,0 +1,24 @@
+# Tree library changelog
+
+The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
+
+## [1.4.0]
+
+- The first Amazon batch: Brazil nut (three states), five Amazon palms, umbrella emergent, cecropia, snag and stump (ADR 0096).
+- From package 0.62.0 (ADR 0111), the library has its own folder (`vegetation/library/`), with `VERSION`, `catalogue.json`, `library.lock`, README and licence notes. The models and their bytes are unchanged.
+
+## [1.3.0]
+
+- The approved model batch: palms, tree fern, pōhutukawa, multi-stem, weeping and rain tree (ADR 0090).
+
+## [1.2.0]
+
+- Desert plants for Tucson (saguaro, prickly pear, ocotillo, creosote, desert tree), and photo textures from anywhere (ADR 0089).
+
+## [1.1.0]
+
+- A retuned pine, photo textures from New Zealand open images, and models as data in `tree_models.json` (ADR 0088).
+
+## [1.0.0]
+
+- The first shared library: EZ-Tree models, tint and crown-shape variants (ADR 0086).

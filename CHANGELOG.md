@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.62.0] — 2026-12-22
+
+- The tree library (`trees` 1.4.0) has its own folder, `vegetation/library/` (ADR 0111). It holds `VERSION`, `models.json` and `taxa.json` (moved, unchanged), a new `catalogue.json` and `library.lock` (sha256 of every built file; a unit test rebuilds the generated models against it), README, CHANGELOG and licence notes. Triangle budgets per model size are set. No output changes.
+
 ## [0.61.0] — 2026-12-23
 
 - Ground and road detail as style options (workstream H, ADR 0110, decision P2-30). **Plan §5.4 is amended.** No style file sets the new keys, so products are unchanged.
@@ -366,7 +370,6 @@ The detailed milestone log follows; tags `m1-done` … `m11-done` mark the miles
 
 ### Review answers: large-vehicle bays and stadium facades (dev PR 63, dev PR 28, dev PR 43)
 - Car-park spaces tagged for buses, coaches or lorries are no longer split into car bays. Stadium stands keep horizontal lines only (no windows). Terrain algorithm 10, buildings 20.
-
 
 ### Mid-level canopy, standard (ADR 0049, dev issue 52)
 - `vegetation.mid_canopy.enabled` (on by default, the human on dev issue 52): a coarse 3D canopy surface at L1–L2 that the L3 trees replace (REPLACE refinement). At Northland rural it adds 10% to the vegetation layer and 5% to the product. The surface takes the trees' own crown colours (crown-area-weighted, 3×3 grid cells), darkened by `shade` 0.8 for the crowns' self-shadowing. Coarse surfaces skip 2 m blocks inside building footprints. Vegetation algorithm 9.

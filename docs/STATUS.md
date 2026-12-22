@@ -23,6 +23,11 @@
 
 ## Phase 2 (session `impl`; started 2026-12-17)
 - The human approved Phase 2 and a second agent for M12 on 2026-12-17. The two run in parallel; CLAUDE.md "Two agents in parallel" has the rules (0.2.2). M12 writes its own section.
+- **Tree library folder (ADR 0111, 0.62.0; hub #47, owner decision 2026-12-22):** m12 leads a vegetation model library expansion (the 25 commonest genera first), and this session owns the integration.
+  - `vegetation/library/` holds `VERSION` (1.4.0), `models.json` and `taxa.json` (moved, unchanged), a new `catalogue.json` and `library.lock`, plus README, CHANGELOG and LICENCE.
+  - Budgets: 20k / 12k / 8k triangles per model size, and 700 for mid twins.
+  - No output changes. A unit test rebuilds the 25 generated models against the lock.
+  - Next: EZ-Tree recipes, texture sources and a `library build` command in the folder.
 - Order: CLAUDE.md PR (0.2.2), Decisions batch 1, CityJSON phase 1 (ADR 0053) and the context layer (plan workstream B).
 - **Decisions batch 1 (#16), answered 2026-12-17:** all as recommended (P2-1 to P2-13). Köppen–Geiger is left out until the authors confirm the licence (P2-12; the human emails them).
   - Merged: PR 22 (CI on PRs again, ADR 0056, 0.3.3), PR 15 (`docs/PHASE2-PLAN.md`, 0.3.4) and PR 19 (deny rules, 0.3.5).

@@ -51,7 +51,7 @@ def build(rows: list[dict[str, str]]) -> dict[str, Any]:
             continue  # evergreen archetype rows (palms, conifers, ...): taxa.py gives "E"
         deciduous = r["deciduous"].strip().lower()
         if not deciduous.startswith(("y", "semi")):
-            continue  # live oaks: evergreen, from tree_taxa.json
+            continue  # live oaks: evergreen, from library/taxa.json
         pid = _profile_id(genus, r["group"])
         colours = [c for c in r["colour_hexes"].split(";") if c.strip()]
         profiles[pid] = {

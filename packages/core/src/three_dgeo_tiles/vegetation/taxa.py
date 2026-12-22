@@ -5,11 +5,11 @@ A tree's taxon comes from a species point (an inventory) or a style's species we
 :func:`resolve` turns it into the model to draw, or the form and archetype to choose a
 model in, from data only:
 
-1. a cultivar rule in ``tree_taxa.json`` ('Fastigiata' is columnar, 'Pendula' weeping);
-2. an exact species in a model's ``species`` list in ``tree_models.json``, then a
-   species rule in ``tree_taxa.json``;
+1. a cultivar rule in ``library/taxa.json`` ('Fastigiata' is columnar, 'Pendula' weeping);
+2. an exact species in a model's ``species`` list in ``library/models.json``, then a
+   species rule in ``library/taxa.json``;
 3. the genus in a model's ``species`` list;
-4. the genus's form in ``tree_taxa.json``.
+4. the genus's form in ``library/taxa.json``.
 
 Names are normalised first (:func:`parse`): genus capitalised, epithet lower case,
 hybrid sign, author and cultivar removed (the cultivar is kept apart: it can make a
@@ -26,7 +26,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-TAXA_PATH = Path(__file__).with_name("tree_taxa.json")
+TAXA_PATH = Path(__file__).parent / "library" / "taxa.json"
 
 _QUOTED = re.compile(r"['‘’\"“”]([^'‘’\"“”]+)['‘’\"“”]")
 _RANKS = {"subsp.", "ssp.", "var.", "f.", "cv.", "subsp", "ssp", "var"}
@@ -49,7 +49,7 @@ class Taxon:
 class Resolution:
     #: The model to draw, when the taxon names one.
     model: str | None
-    #: The crown form (``tree_taxa.json``), when known.
+    #: The crown form (``library/taxa.json``), when known.
     form: str | None
     #: The archetype the tree belongs to; None: keep the shape-rule archetype.
     archetype: str | None
@@ -131,16 +131,16 @@ def load_table(path: Path = TAXA_PATH) -> TaxaTable:
 
 def model_index(models: Iterable[Mapping[str, Any]]) -> dict[str, str]:
     """Species (or bare genus) → model, from the ``species`` lists of
-    ``tree_models.json``. A name listed by two models is an error."""
+    ``library/models.json``. A name listed by two models is an error."""
     out: dict[str, str] = {}
     for m in models:
         for s in m.get("species", ()):
             t = parse(s)
             if t is None:
-                raise ValueError(f"tree_models.json: unreadable species {s!r} ({m['name']})")
+                raise ValueError(f"models.json: unreadable species {s!r} ({m['name']})")
             key = t.species
             if key in out and out[key] != m["name"]:
-                raise ValueError(f"tree_models.json: {key} listed by {out[key]} and {m['name']}")
+                raise ValueError(f"models.json: {key} listed by {out[key]} and {m['name']}")
             out[key] = str(m["name"])
     return out
 
@@ -152,7 +152,7 @@ def resolve(
     shapes: Mapping[str, Sequence[str]],
 ) -> Resolution:
     """The model, form and archetype for ``taxon``. ``index``: :func:`model_index`;
-    ``shapes``: model → archetypes (its ``shapes`` in ``tree_models.json``)."""
+    ``shapes``: model → archetypes (its ``shapes`` in ``library/models.json``)."""
     if taxon is None:
         return NONE
     genus = table.genera.get(taxon.genus, {})
