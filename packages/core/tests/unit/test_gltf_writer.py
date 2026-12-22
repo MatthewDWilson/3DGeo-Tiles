@@ -28,6 +28,7 @@ from three_dgeo_tiles.gltf.writer import (
     GltfEncoding,
     MaterialSpec,
     PrimitiveSpec,
+    TextureSlot,
     TextureSpec,
     build_glb,
     write_glb,
@@ -409,3 +410,168 @@ def test_extra_feature_id_set(tmp_path: Path) -> None:
         assert run_validator(p, content=True)["numErrors"] == 0
     with pytest.raises(ValueError, match="extra feature IDs"):
         build_glb([dataclasses.replace(spec, extra_feature_ids=("phenology", codes[:5]))], table)
+
+
+def _png(value: tuple[int, int, int] = (128, 128, 255)) -> bytes:
+    out = io.BytesIO()
+    Image.new("RGB", (8, 8), value).save(out, "PNG")
+    return out.getvalue()
+
+
+def slotted(material: MaterialSpec, uv1: bool = False) -> PrimitiveSpec:
+    """The lit textured square with another material, and optionally a second UV set."""
+    sq = lit_textured(TextureSpec(_jpeg(), repeat=True), "ground")
+    sq.material = material
+    if uv1:
+        sq.texcoords1 = sq.texcoords * 0.2
+    if material.normal_texture is not None:
+        # the square lies in the x-z plane with u along x: tangent +x, handedness from v
+        sq.tangents = np.tile([1.0, 0.0, 0.0, 1.0], (4, 1))
+    return sq
+
+
+def test_default_material_writes_no_new_fields() -> None:
+    """The normal and occlusion slots and the second UV set are opt-in (ADR 0109): left
+    unset, nothing about them reaches the GLB."""
+    table = build_property_table([{"feature_id": "tree:a", "feature_type": "tree"}])
+    prim = lit_textured(TextureSpec(_jpeg(), repeat=True), "vegetation")
+    doc, _ = parse_glb(build_glb([prim], table))
+    text = json.dumps(doc)
+    words = ("normalTexture", "occlusionTexture", "TEXCOORD_1", "TANGENT", "KHR_texture_transform")
+    for word in words:
+        assert word not in text
+    assert MaterialSpec("m") == MaterialSpec("m", normal_texture=None, occlusion_texture=None)
+
+
+def test_normal_and_occlusion_slots(tmp_path: Path) -> None:
+    table = build_property_table([{"feature_id": "terrain:t", "feature_type": "terrain"}])
+    base = TextureSpec(_jpeg(), repeat=True)
+    grain = TextureSpec(_png(), mime="image/png", repeat=True)
+    shade = TextureSpec(_png((200, 200, 200)), mime="image/png")
+    mat = MaterialSpec(
+        "ground",
+        texture=base,
+        normal_texture=TextureSlot(grain, scale=(128.0, 128.0), strength=0.5),
+        occlusion_texture=TextureSlot(shade, texcoord=1),
+    )
+    data = build_glb([slotted(mat, uv1=True)], table)
+    assert data == build_glb([slotted(mat, uv1=True)], table)  # deterministic
+    doc, _ = parse_glb(data)
+    m = doc["materials"][0]
+    assert m["normalTexture"] == {
+        "index": 1,
+        "scale": 0.5,
+        "extensions": {"KHR_texture_transform": {"scale": [128.0, 128.0]}},
+    }
+    assert m["occlusionTexture"] == {"index": 2, "texCoord": 1, "strength": 1.0}
+    assert [i["mimeType"] for i in doc["images"]] == ["image/jpeg", "image/png", "image/png"]
+    assert "KHR_texture_transform" in doc["extensionsUsed"]
+    assert "KHR_texture_transform" not in doc.get("extensionsRequired", [])
+    attrs = doc["meshes"][0]["primitives"][0]["attributes"]
+    assert {"TEXCOORD_0", "TEXCOORD_1", "TANGENT"} <= set(attrs)
+    tan = doc["accessors"][attrs["TANGENT"]]
+    assert (tan["componentType"], tan["type"], tan["count"]) == (5126, "VEC4", 4)
+    acc = doc["accessors"][attrs["TEXCOORD_1"]]
+    assert (acc["componentType"], acc["type"], acc["count"]) == (5126, "VEC2", 4)
+    path = tmp_path / "ground.glb"
+    path.write_bytes(data)
+    prim = read_glb(path)[0]
+    assert prim.texcoords1 is not None and prim.texcoords is not None
+    np.testing.assert_allclose(prim.texcoords1, prim.texcoords * 0.2, rtol=1e-6)
+
+
+def test_one_image_in_two_slots_is_embedded_once() -> None:
+    table = build_property_table([{"feature_id": "terrain:t", "feature_type": "terrain"}])
+    tex = TextureSpec(_png(), mime="image/png", repeat=True)
+    mat = MaterialSpec(
+        "ground", normal_texture=TextureSlot(tex), occlusion_texture=TextureSlot(tex)
+    )
+    doc, _ = parse_glb(build_glb([slotted(mat)], table))
+    assert len(doc["images"]) == 1 and len(doc["textures"]) == 1
+    m = doc["materials"][0]
+    assert m["normalTexture"] == {"index": 0, "scale": 1.0}
+    assert m["occlusionTexture"] == {"index": 0, "strength": 1.0}
+    assert "KHR_texture_transform" not in doc["extensionsUsed"]
+
+
+def test_slots_reject_bad_inputs() -> None:
+    table = build_property_table([{"feature_id": "terrain:t", "feature_type": "terrain"}])
+    tex = TextureSpec(_png(), mime="image/png")
+    with pytest.raises(GlbError, match="needs UV set 1"):
+        build_glb([slotted(MaterialSpec("g", occlusion_texture=TextureSlot(tex, 1)))], table)
+    with pytest.raises(GlbError, match="texcoord must be 0 or 1"):
+        build_glb([slotted(MaterialSpec("g", normal_texture=TextureSlot(tex, 2)))], table)
+    with pytest.raises(GlbError, match="scale must be positive"):
+        bad = TextureSlot(tex, scale=(0.0, 4.0))
+        build_glb([slotted(MaterialSpec("g", normal_texture=bad))], table)
+    flat = slotted(MaterialSpec("g", normal_texture=TextureSlot(tex)))
+    flat.normals = None
+    with pytest.raises(GlbError, match="needs normals"):
+        build_glb([flat], table)
+    hand = slotted(MaterialSpec("g", normal_texture=TextureSlot(tex)))
+    hand.tangents = np.tile([1.0, 0.0, 0.0, 0.5], (4, 1))
+    with pytest.raises(GlbError, match="handedness"):
+        build_glb([hand], table)
+    short = slotted(MaterialSpec("g"), uv1=True)
+    assert short.texcoords1 is not None
+    short.texcoords1 = short.texcoords1[:3]
+    with pytest.raises(GlbError, match="texcoords1"):
+        build_glb([short], table)
+
+
+@pytest.mark.node
+@needs_node
+@pytest.mark.parametrize(
+    "enc", [GltfEncoding(), GltfEncoding(quantize=True), GltfEncoding(True, True)]
+)
+def test_slots_validate_in_every_encoding(tmp_path: Path, enc: GltfEncoding) -> None:
+    table = build_property_table([{"feature_id": "terrain:t", "feature_type": "terrain"}])
+    grain = TextureSpec(_png(), mime="image/png", repeat=True)
+    mat = MaterialSpec(
+        "ground",
+        texture=TextureSpec(_jpeg(), repeat=True),
+        normal_texture=TextureSlot(grain, scale=(64.0, 64.0)),
+        occlusion_texture=TextureSlot(TextureSpec(_png((90, 90, 90)), mime="image/png"), 1),
+    )
+    path = tmp_path / "ground.glb"
+    write_glb(path, [slotted(mat, uv1=True)], table, encoding=enc)
+    rep = run_validator(path, content=True)
+    assert rep["numErrors"] == 0, json.dumps(rep, indent=1)
+    # with tangents supplied, the normal map and KHR_texture_transform raise no warning
+    assert rep["numWarnings"] == 0, json.dumps(rep, indent=1)
+    prim = read_glb(path)[0]
+    assert prim.texcoords1 is not None
+    np.testing.assert_allclose(prim.texcoords1[:, 0].max(), 0.2 * 5, rtol=1e-5)
+
+
+#: SHA-256 of GLBs written with no normal or occlusion slot and no second UV set, with the
+#: generator string fixed. They were computed with the writer as it was before those
+#: fields existed (0.58.0), so a change to default output fails here.
+PINNED = {
+    "boxes": "1a412b9c65f2fd5eaab10c1dd46c4ef25b3927783abf7bdce66a22b0b697283d",
+    "boxes-quantized-meshopt": "e78c9710c29a5506ebf90928cdaee81f10b7110534947fc00bdf1176f2511adc",
+    "terrain": "27a4b09e1bd1ee193a85f4b6c4c276ed7b2b562e1b02f4b437383db64a976d1d",
+    "season-set": "c42e344e1032061960603b0c55595238ca142af89b959737e2534528a5c1dabd",
+}
+
+
+def test_default_output_is_pinned(monkeypatch: pytest.MonkeyPatch) -> None:
+    import dataclasses
+    import hashlib
+
+    from three_dgeo_tiles.gltf import writer
+
+    monkeypatch.setattr(writer, "GENERATOR", "3dgeo-tiles pinned")
+    spec, rows = boxes()
+    table = build_property_table(rows)
+    terrain_table = build_property_table([{"feature_id": "terrain:t", "feature_type": "terrain"}])
+    codes = (np.arange(len(spec.positions)) % 3 * 64 + 96).astype(np.uint16)
+    seasonal = dataclasses.replace(spec, extra_feature_ids=("phenology", codes))
+    image = b"\xff\xd8 not decoded by the writer \xff\xd9"
+    got = {
+        "boxes": build_glb([spec], table),
+        "boxes-quantized-meshopt": build_glb([spec], table, encoding=GltfEncoding(True, True)),
+        "terrain": build_glb([textured_square()], terrain_table, texture=image),
+        "season-set": build_glb([seasonal], table),
+    }
+    assert {k: hashlib.sha256(v).hexdigest() for k, v in got.items()} == PINNED

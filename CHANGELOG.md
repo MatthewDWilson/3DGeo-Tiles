@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.59.0] — 2026-12-23
+
+- glTF writer: opt-in normal and occlusion texture slots on materials (`TextureSlot`: UV set 0 or 1, an optional `KHR_texture_transform` scale, strength), a second UV set (`TEXCOORD_1`) and tangents (`TANGENT`) on primitives (workstream H, ADR 0109). No stage uses them yet: default output is byte-identical (pinned by SHA-256 in the writer tests), and products are unchanged.
+
 ## [0.58.0] — 2026-12-23
 
 - Workstream H, street-level realism, starts (ADR 0109; approved by the owner, P2-29): the plan entry (`docs/PHASE2-PLAN.md` section H), three agents in CLAUDE.md, and an evidence harness. `scripts/evaluate/street_views.py` renders fixed ground-level views at Porirua, Christchurch (a 500 m sub-area, `aois/christchurch-square.geojson`) and Kaiapoi, at 1.7 m and 20 m eye height with the fixed sun; the "before" set at 0.56.0 is in `docs/evidence/street-realism/`. Docs and tests only: products are unchanged.

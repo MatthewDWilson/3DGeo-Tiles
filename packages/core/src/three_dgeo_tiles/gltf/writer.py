@@ -54,6 +54,8 @@ from pygltflib import (
     Material,
     Mesh,
     Node,
+    NormalMaterialTexture,
+    OcclusionTextureInfo,
     PbrMetallicRoughness,
     Primitive,
     Sampler,
@@ -135,6 +137,22 @@ class TextureSpec:
 
 
 @dataclass(frozen=True)
+class TextureSlot:
+    """A texture in a material's normal or occlusion slot (workstream H, ADR 0109).
+
+    ``texcoord`` is the UV set it reads: 0, or 1 for ``PrimitiveSpec.texcoords1``.
+    ``scale`` multiplies that UV set (``KHR_texture_transform``), so a tiling map can
+    reuse a tile-wide UV set with no extra vertex data. ``strength`` is the normal
+    map's ``scale`` or the occlusion map's ``strength``.
+    """
+
+    texture: TextureSpec
+    texcoord: int = 0
+    scale: tuple[float, float] | None = None
+    strength: float = 1.0
+
+
+@dataclass(frozen=True)
 class MaterialSpec:
     """A material. ``textured`` uses the GLB-wide ``texture`` argument (terrain);
     ``texture`` carries the material's own image. On a lit layer the texture multiplies
@@ -151,6 +169,9 @@ class MaterialSpec:
     #: ``alphaMode: MASK`` with this cutoff (leaf cards); None: opaque or blend.
     alpha_cutoff: float | None = None
     texture: TextureSpec | None = None
+    #: Tangent-space normal map and occlusion map (red channel); None writes nothing.
+    normal_texture: TextureSlot | None = None
+    occlusion_texture: TextureSlot | None = None
 
 
 @dataclass
@@ -171,6 +192,11 @@ class PrimitiveSpec:
     normals: npt.NDArray[np.floating[Any]] | None = None
     colors: npt.NDArray[np.uint8] | None = None  # (n, 4) RGBA 0..255
     texcoords: npt.NDArray[np.floating[Any]] | None = None
+    #: A second UV set (``TEXCOORD_1``), for a :class:`TextureSlot` with ``texcoord=1``.
+    texcoords1: npt.NDArray[np.floating[Any]] | None = None
+    #: Unit tangents with handedness, (n, 4), for a normal map (``TANGENT``). Without
+    #: them a viewer derives the tangent space itself, and the validator warns.
+    tangents: npt.NDArray[np.floating[Any]] | None = None
     name: str | None = None
     extras: dict[str, Any] = field(default_factory=dict)
     extra_feature_ids: tuple[str, npt.NDArray[np.integer[Any]]] | None = None
@@ -255,12 +281,35 @@ def _check_primitive(p: PrimitiveSpec, feature_count: int) -> None:
         raise GlbError(f"{p.label}: feature_ids must have one value per vertex")
     if feature_count and (p.feature_ids.min() < 0 or p.feature_ids.max() >= feature_count):
         raise GlbError(f"{p.label}: feature id outside the property table (0..{feature_count - 1})")
-    for attr, width in (("normals", 3), ("colors", 4), ("texcoords", 2)):
+    for attr, width in (
+        ("normals", 3),
+        ("colors", 4),
+        ("texcoords", 2),
+        ("texcoords1", 2),
+        ("tangents", 4),
+    ):
         arr = getattr(p, attr)
         if arr is not None and arr.shape != (n, width):
             raise GlbError(f"{p.label}: {attr} must be ({n}, {width})")
     if not np.isfinite(p.positions).all():
         raise GlbError(f"{p.label}: non-finite positions")
+    for name in ("normal_texture", "occlusion_texture"):
+        slot: TextureSlot | None = getattr(p.material, name)
+        if slot is None:
+            continue
+        if slot.texcoord not in (0, 1):
+            raise GlbError(f"{p.label}: {name} texcoord must be 0 or 1")
+        if (p.texcoords if slot.texcoord == 0 else p.texcoords1) is None:
+            raise GlbError(f"{p.label}: {name} needs UV set {slot.texcoord}")
+        if slot.scale is not None and not all(np.isfinite(v) and v > 0 for v in slot.scale):
+            raise GlbError(f"{p.label}: {name} scale must be positive")
+    if p.material.normal_texture is not None and p.normals is None:
+        raise GlbError(f"{p.label}: a normal map needs normals")
+    if p.tangents is not None:
+        if p.normals is None:
+            raise GlbError(f"{p.label}: tangents need normals")
+        if not np.isin(p.tangents[:, 3], (-1.0, 1.0)).all():
+            raise GlbError(f"{p.label}: tangent handedness (w) must be 1 or -1")
 
 
 def build_glb(
@@ -307,6 +356,35 @@ def build_glb(
     samplers: list[Sampler] = []
     extensions_used: set[str] = set()
 
+    def add_texture(tex: TextureSpec) -> int:
+        """Index of the texture for ``tex``; the image is embedded once per GLB."""
+        if tex not in texture_index:
+            if tex.repeat not in sampler_index:
+                wrap = REPEAT if tex.repeat else CLAMP_TO_EDGE
+                sampler_index[tex.repeat] = len(samplers)
+                samplers.append(
+                    Sampler(
+                        magFilter=LINEAR,
+                        minFilter=LINEAR_MIPMAP_LINEAR,
+                        wrapS=wrap,
+                        wrapT=wrap,
+                    )
+                )
+            images.append(Image(bufferView=buf.add(tex.data), mimeType=tex.mime))
+            textures.append(Texture(sampler=sampler_index[tex.repeat], source=len(images) - 1))
+            texture_index[tex] = len(textures) - 1
+        return texture_index[tex]
+
+    def slot_fields(slot: TextureSlot, strength_key: str) -> dict[str, Any]:
+        """The textureInfo fields of a slot; UV set 0 and no transform are left out."""
+        out: dict[str, Any] = {strength_key: slot.strength}
+        if slot.texcoord:
+            out["texCoord"] = slot.texcoord
+        if slot.scale is not None:
+            out["extensions"] = {"KHR_texture_transform": {"scale": list(slot.scale)}}
+            extensions_used.add("KHR_texture_transform")
+        return out
+
     for p in primitives:
         m = p.material
         if m in material_index:
@@ -321,28 +399,23 @@ def build_glb(
             assert texture is not None
             tex = TextureSpec(texture, texture_mime, repeat=False)
         if tex is not None:
-            if tex not in texture_index:
-                if tex.repeat not in sampler_index:
-                    wrap = REPEAT if tex.repeat else CLAMP_TO_EDGE
-                    sampler_index[tex.repeat] = len(samplers)
-                    samplers.append(
-                        Sampler(
-                            magFilter=LINEAR,
-                            minFilter=LINEAR_MIPMAP_LINEAR,
-                            wrapS=wrap,
-                            wrapT=wrap,
-                        )
-                    )
-                images.append(Image(bufferView=buf.add(tex.data), mimeType=tex.mime))
-                textures.append(Texture(sampler=sampler_index[tex.repeat], source=len(images) - 1))
-                texture_index[tex] = len(textures) - 1
-            pbr.baseColorTexture = TextureInfo(index=texture_index[tex])
+            pbr.baseColorTexture = TextureInfo(index=add_texture(tex))
         mat = Material(
             name=m.name,
             pbrMetallicRoughness=pbr,
             doubleSided=m.double_sided,
             alphaMode="BLEND" if m.alpha_blend else "OPAQUE",
         )
+        if m.normal_texture is not None:
+            slot = m.normal_texture
+            mat.normalTexture = NormalMaterialTexture(
+                index=add_texture(slot.texture), **slot_fields(slot, "scale")
+            )
+        if m.occlusion_texture is not None:
+            slot = m.occlusion_texture
+            mat.occlusionTexture = OcclusionTextureInfo(
+                index=add_texture(slot.texture), **slot_fields(slot, "strength")
+            )
         if m.alpha_cutoff is not None:
             mat.alphaMode = "MASK"
             mat.alphaCutoff = m.alpha_cutoff
@@ -411,6 +484,16 @@ def build_glb(
             uv = np.ascontiguousarray(p.texcoords, dtype="<f4")
             attrs.TEXCOORD_0 = accessor(
                 buf.add(uv.tobytes(), target=ARRAY_BUFFER, element=8, count=n), FLOAT, n, "VEC2"
+            )
+        if p.texcoords1 is not None:
+            uv1 = np.ascontiguousarray(p.texcoords1, dtype="<f4")
+            attrs.TEXCOORD_1 = accessor(
+                buf.add(uv1.tobytes(), target=ARRAY_BUFFER, element=8, count=n), FLOAT, n, "VEC2"
+            )
+        if p.tangents is not None:
+            tan = np.ascontiguousarray(p.tangents, dtype="<f4")
+            attrs.TANGENT = accessor(
+                buf.add(tan.tobytes(), target=ARRAY_BUFFER, element=16, count=n), FLOAT, n, "VEC4"
             )
         if p.colors is not None:
             col = np.ascontiguousarray(p.colors, dtype=np.uint8)
