@@ -13,7 +13,7 @@ The instanced tree, palm, shrub and plant models that the vegetation stage place
 
 **Built library:** the stage writes it once per version to `$THREEDGEO_DATA_DIR/libraries/trees/<VERSION>/`, as model buffers, textures and `library.json`. `library.json` holds each file's sha256 and each model's triangles, licence and source, plus the texture credits.
 
-**Rebuilding:** generated models come from the `*_models.py` generators and `GENERATED_MODELS` in `instancing.py`. A unit test rebuilds all of them and checks them against `library.lock`. EZ-Tree models and photo textures are made by `scripts/spike_instancing/` (`eztree_export.mjs`, `make_textures.py`) into a models and textures folder outside the repository (`vegetation.instancing.models_dir`, `textures_dir`). Moving their recipes into this folder, with a `library build` command, comes next (ADR 0111).
+**Rebuilding:** generated models come from the `*_models.py` generators and `GENERATED_MODELS` in `instancing.py`. A unit test rebuilds all of them and checks them against `library.lock`. EZ-Tree models and photo textures are made by `scripts/spike_instancing/` (`eztree_export.mjs`, `make_textures.py`) into a models and textures folder outside the repository (`vegetation.instancing.models_dir`, `textures_dir`). **Build and check:** `pixi run python scripts/library_build.py --models-dir DIR --textures-dir DIR` builds the whole library and compares every file with `library.lock`. It also runs the catalogue check and the triangle budgets; models from 1.5.0 on fail when over budget. For a new version, bump `VERSION`, add a CHANGELOG entry and run it with `--update-lock`. `--zip FILE` writes the release asset.
 
 **Triangle budgets** per near model, by catalogue `size` (ADR 0111):
 

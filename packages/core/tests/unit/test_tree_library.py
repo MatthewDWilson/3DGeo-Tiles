@@ -58,7 +58,22 @@ def test_every_model_is_locked() -> None:
 
 def test_catalogue_is_valid() -> None:
     names = {m["name"] for m in stage.TREE_MODELS}
-    assert inst.check_catalogue(_json("catalogue.json"), names) == []
+    states = frozenset(m["name"] for m in stage.TREE_MODELS if "state" in m)
+    assert inst.check_catalogue(_json("catalogue.json"), names, states) == []
+
+
+def test_state_models_may_leave_genus_out() -> None:
+    entry = {
+        "form": "dead_snag",
+        "size": "medium",
+        "source": "generator",
+        "licence": "CC-BY-4.0",
+        "added_in": "1.4.0",
+        "status": "own",
+    }
+    cat = {"models": {"snag": entry}}
+    assert inst.check_catalogue(cat, {"snag"}, frozenset({"snag"})) == []
+    assert "snag: genus missing" in "\n".join(inst.check_catalogue(cat, {"snag"}))
 
 
 def test_catalogue_check_reports_problems() -> None:
@@ -101,3 +116,45 @@ def test_catalogue_check_reports_problems() -> None:
 )
 def test_budget_status(triangles: int, size: str, want: str) -> None:
     assert inst.budget_status(triangles, size) == want
+
+
+def test_generated_models_are_cc_by() -> None:
+    """Library 1.5.0 (ADR 0111; the owner on hub #47): models made here are CC BY 4.0."""
+    assert inst.MODEL_LICENCE.startswith("CC-BY-4.0")
+    for name, make in sorted(inst.GENERATED_MODELS.items()):
+        assert make().licence == inst.MODEL_LICENCE, name
+
+
+def _library_build():
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).parents[4] / "scripts" / "library_build.py"
+    spec = importlib.util.spec_from_file_location("library_build", path)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_library_build_reports_lock_and_budget_problems() -> None:
+    lb = _library_build()
+    lock = {"version": "1.5.0", "files": {"a.bin": "1", "b.bin": "2"}}
+    built = {
+        "version": "1.5.0",
+        "files": {"a.bin": "1", "b.bin": "X"},
+        "models": {"cabbage_tree": {"triangles": 9_000}, "fan_palm": {"triangles": 7_500}},
+    }
+    base = {"genus": "G", "family": "F", "form": "f", "source": "generator"}
+    base |= {"licence": "CC-BY-4.0", "status": "own"}
+    cat = {
+        "models": {
+            "cabbage_tree": {**base, "size": "palm", "added_in": "1.5.0"},
+            "fan_palm": {**base, "size": "palm", "added_in": "1.3.0"},
+        }
+    }
+    errors, warnings = lb.problems(built, lock, cat)
+    assert "b.bin: differs from library.lock" in errors
+    assert any(e.startswith("cabbage_tree: 9000 triangles") for e in errors)
+    assert any(w.startswith("fan_palm: 7500 triangles") for w in warnings)
+    assert lb._ver("1.10.0") > lb._ver("1.5.0")
