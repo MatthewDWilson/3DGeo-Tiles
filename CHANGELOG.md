@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.58.0] — 2026-12-23
+
+- Workstream H, street-level realism, starts (ADR 0109; approved by the owner, P2-29): the plan entry (`docs/PHASE2-PLAN.md` section H), three agents in CLAUDE.md, and an evidence harness. `scripts/evaluate/street_views.py` renders fixed ground-level views at Porirua, Christchurch (a 500 m sub-area, `aois/christchurch-square.geojson`) and Kaiapoi, at 1.7 m and 20 m eye height with the fixed sun; the "before" set at 0.56.0 is in `docs/evidence/street-realism/`. Docs and tests only: products are unchanged.
+
 ## [0.57.0] — 2026-12-22
 
 - The 3DCityDB round-trip check (`scripts/citydb_roundtrip.sh`) now removes its container's anonymous volume when it cleans up (`docker rm -fv`). Before, each run left a PostgreSQL data volume behind: 12 of them, about 17 GB, by 22 December.
