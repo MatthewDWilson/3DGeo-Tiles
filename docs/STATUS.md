@@ -427,9 +427,17 @@ Runs beside the Phase 2 agent at the human's request (17 December 2026): its own
 
 Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 December 2026; P2-29 on #23): its own worktree, data directory (50 GB cap) and the shared heavy-job lock. Milestone **H1 street-level realism**; label `procgen`.
 
-- **H1 PR 1 (in progress):** ADR 0109, plan section H, CLAUDE.md "Agents in parallel" (three agents), and the evidence harness `scripts/evaluate/street_views.py` with its fixed views (`docs/evidence/street-realism/viewpoints.json`). Docs and tests only.
-- **Sites for the evidence:** Porirua and Kaiapoi whole, and Christchurch as a 500 m sub-area around Cathedral Square (`aois/christchurch-square.geojson`), because the whole central AOI needs about 177 GB of work files.
-- **Next:** PR 2, the glTF writer's normal and occlusion textures and second UV set, opt-in, so that existing products stay byte-identical. The design goes to the Phase 2 agent first.
+- **H1 PR 1, merged (#91, 0.58.0):** ADR 0109, plan section H, CLAUDE.md "Agents in parallel" (three agents), and the evidence harness `scripts/evaluate/street_views.py` with its fixed views (`docs/evidence/street-realism/viewpoints.json`). Docs and tests only.
+  - **Sites for the evidence:** Porirua and Kaiapoi whole, and Christchurch as a 500 m sub-area around Cathedral Square (`aois/christchurch-square.geojson`), because the whole central AOI needs about 177 GB of work files.
+  - **Before set (0.56.0, default style, QA pass):** Porirua `c44ed4736bdc0bf6` 115.9 MB; Christchurch sub-area `f0e07bf33b66d797` 6.3 MB; Kaiapoi `6533ca03fe0c6691` 158.9 MB. Sheets and findings: `docs/evidence/street-realism/`.
+- **H1 PR 2 (0.59.0): glTF writer material slots.** `MaterialSpec.normal_texture` and `occlusion_texture` (a `TextureSlot`: texture, UV set 0 or 1, optional `KHR_texture_transform` scale, strength), `PrimitiveSpec.texcoords1` (`TEXCOORD_1`) and `tangents` (`TANGENT`). All opt-in; no stage uses them yet, so products are unchanged.
+  - **Default output is unchanged:** 12 GLBs (boxes, textured terrain and lit textures, in the four encodings) are byte-identical between the 0.58.0 writer and this one. Four SHA-256 values computed with the 0.58.0 writer are pinned in `test_gltf_writer.py`.
+  - **Spike [verify], 2026-12-23** (a 60 m lit square in the viewer, headless Chromium, CesiumJS as pinned; a striped normal map):
+    - **Normal map:** CesiumJS applies it. Through `KHR_texture_transform` (scale 8 on UV set 0) and through `TEXCOORD_1` (UV × 8) the renders are identical: the same mean (144.3 against 169.0 without the map) and the same stripe count, 8 times the unscaled map's.
+    - **Occlusion texture:** no effect in the viewer (mean 169.0 with a dark map, as without). CesiumJS applies occlusion to image-based lighting only. So contact shadows must be baked into the base colour, as H1 step 5 plans.
+    - **Unlit material:** the normal map has no effect (203.0 with and without). The terrain is unlit (plan §5.4), so normal maps on the ground need lit terrain: a contract question, to go to the owner as P2-30.
+    - **Validator:** 0 errors in every encoding. `KHR_texture_transform` raises no warning. A normal map without `TANGENT` raises one warning ("material requires a tangent space"); with tangents supplied there are none, so the writer accepts tangents.
+- **Next:** P2-30 (how the ground gets its detail: lit terrain, a viewer shader, or baking), then PR 3.
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
 - **Superseded 2026-12-17 (ADR 0056):** the repository is public, and CI runs on pull requests and pushes to `main` again (#16, P2-11). The notes below are the record.

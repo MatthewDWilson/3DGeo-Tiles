@@ -25,6 +25,7 @@ class GlbPrimitive:
     image: bytes | None
     feature_ids: npt.NDArray[np.int64] | None = None  # per vertex
     colors: npt.NDArray[np.uint8] | None = None  # per vertex RGBA
+    texcoords1: npt.NDArray[np.float32] | None = None  # TEXCOORD_1
 
 
 def _view_data(g: GLTF2, blob: bytes, index: int) -> tuple[bytes, int]:
@@ -80,7 +81,10 @@ def read_glb(path: Path) -> list[GlbPrimitive]:
             col = None
             if prim.attributes.COLOR_0 is not None:
                 col = _accessor(g, blob, prim.attributes.COLOR_0).astype(np.uint8)
-            out.append(GlbPrimitive(pos, idx, uv, image, fids, col))
+            uv1 = None
+            if prim.attributes.TEXCOORD_1 is not None:
+                uv1 = _accessor(g, blob, prim.attributes.TEXCOORD_1).astype(np.float32)
+            out.append(GlbPrimitive(pos, idx, uv, image, fids, col, uv1))
     return out
 
 
