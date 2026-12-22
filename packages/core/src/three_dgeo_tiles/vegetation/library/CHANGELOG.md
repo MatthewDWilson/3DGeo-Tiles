@@ -4,6 +4,7 @@ The `trees` library's own versions (see `README.md`). Package versions are in th
 
 ## [1.5.0]
 
+- `catalogue.json` describes all 38 models (package 0.68.0): genus, species, family (GBIF Backbone), form, size, regions, season, source, recipe, seed, licence, textures, references, the version each model was added in, and status. The standing-dead snag and the stump have no genus (ADR 0111 state-model rule). The model files are unchanged and still match `library.lock`.
 - Models and textures made by this project's generators are licensed **CC BY 4.0** (credit "3DGeo-Tiles tree library"), not AGPL. This was the owner's decision on hub #47 (ADR 0111). The model buffers and textures have the same bytes; only `library.json` changes, with the licences and the version.
 - `scripts/library_build.py` builds the library, checks it against `library.lock`, the catalogue and the budgets, and writes the release zip.
 - `taxa.json` 1.2.0 adds the Amazon genera of the 1.4.0 models (palms, Brazil nut, cecropia and the canopy-filler genera), all evergreen.
