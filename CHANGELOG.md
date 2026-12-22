@@ -6,6 +6,8 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - Catalogue: vegetation model coverage (`docs/catalogue/vegetation-coverage.md`, the full table in `vegetation-coverage.csv`), the first step of the vegetation model library work (owner decisions, hub #47). For each of the 803 genera in the open species priors (8,796,918 genus-identified inventory trees in 77 cities), it gives the share of trees, the number of cities, the regions where the genus is common, the GBIF Backbone family, and how the library draws it: its own model (32 genera, 22.8% of trees), a stand-in through its crown form (269 genera, 76.4%), a form with no archetype (2) or unmapped (500 genera, 0.8%). Families are cached in `vegetation-genus-family.csv` (GBIF Backbone Taxonomy, CC BY 4.0). Regenerate with `scripts/catalogue/vegetation_coverage.py` (reads `vegetation/library/models.json` and `taxa.json`). Docs only; products are unchanged.
 
+- ADR 0112 (proposed): street furniture as an instanced layer, off unless the style asks, and kerbs (workstream H, milestone H2). Documentation only; decision P2-32 is open.
+
 ## [0.62.0] — 2026-12-22
 
 - The tree library (`trees` 1.4.0) has its own folder, `vegetation/library/` (ADR 0111). It holds `VERSION`, `models.json` and `taxa.json` (moved, unchanged), a new `catalogue.json` and `library.lock` (sha256 of every built file; a unit test rebuilds the generated models against it), README, CHANGELOG and licence notes. Triangle budgets per model size are set. No output changes.
