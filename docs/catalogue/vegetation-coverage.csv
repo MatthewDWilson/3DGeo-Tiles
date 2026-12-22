@@ -1,0 +1,804 @@
+rank,genus,family,trees,share_pct,cumulative_pct,cities,regions,status,model_or_stand_in,gap
+1,Acer,Sapindaceae,1140093,12.96,12.96,75,Europe; North America; Oceania; South America,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+2,Tilia,Malvaceae,755611,8.589,21.55,66,Europe; North America; South America,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+3,Fraxinus,Oleaceae,697438,7.928,29.48,76,Europe; North America; Oceania; South America,own,ash_medium,
+4,Quercus,Fagaceae,570089,6.481,35.96,74,Europe; North America; Oceania,own,oak_medium,
+5,Platanus,Platanaceae,450937,5.126,41.08,71,Europe; North America; Oceania; South America,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+6,Prunus,Rosaceae,435361,4.949,46.03,76,Europe; North America; Oceania,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+7,Ulmus,Ulmaceae,345792,3.931,49.96,76,Europe; North America; Oceania,stand-in,"vase_upright → ash_medium, oak_medium",own model
+8,Eucalyptus,Myrtaceae,280254,3.186,53.15,47,Oceania; South America,stand-in,eucalypt_open → ash_medium,own model
+9,Populus,Salicaceae,260354,2.96,56.11,73,Europe; North America; South America,own,aspen_medium,
+10,Betula,Betulaceae,206622,2.349,58.46,72,Europe; North America,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+11,Picea,Pinaceae,190788,2.169,60.63,66,North America,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+12,Carpinus,Betulaceae,179165,2.037,62.66,62,Europe,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+13,Pinus,Pinaceae,159922,1.818,64.48,75,Europe; North America,own,"pine_mature, pine_medium",
+14,Malus,Rosaceae,147974,1.682,66.16,73,Europe; North America,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+15,Pyrus,Rosaceae,146749,1.668,67.83,75,Europe; North America; Oceania,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+16,Aesculus,Sapindaceae,144513,1.643,69.48,66,Europe,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+17,Celtis,Cannabaceae,134681,1.531,71.01,64,Europe; North America; Oceania,stand-in,"vase_upright → ash_medium, oak_medium",own model
+18,Robinia,Fabaceae,128602,1.462,72.47,70,Europe,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+19,Sorbus,Rosaceae,117657,1.337,73.81,59,Europe,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+20,Gleditsia,Fabaceae,100835,1.146,74.95,69,North America,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+21,Crataegus,Rosaceae,90774,1.032,75.98,72,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+22,Salix,Salicaceae,88045,1.001,76.98,72,Europe,own,weeping,
+23,Alnus,Betulaceae,80150,0.911,77.9,67,Europe,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+24,Corymbia,Myrtaceae,79309,0.902,78.8,22,Oceania,stand-in,eucalypt_open → ash_medium,own model
+25,Fagus,Fagaceae,72469,0.824,79.62,62,Europe,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+26,Melia,Meliaceae,65627,0.746,80.37,32,Oceania; South America,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+27,Melaleuca,Myrtaceae,58841,0.669,81.04,25,Oceania,stand-in,small_multistem → multistem,own model
+28,Callistemon,Myrtaceae,57635,0.655,81.69,25,Oceania,stand-in,small_multistem → multistem,own model
+29,Acacia,Fabaceae,56268,0.64,82.33,37,Oceania,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+30,Liquidambar,Altingiaceae,47305,0.538,82.87,69,South America,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+31,Ficus,Moraceae,46252,0.526,83.39,50,North America; South America,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+32,Ligustrum,Oleaceae,46175,0.525,83.92,36,South America,stand-in,small_multistem → multistem,own model
+33,Corylus,Betulaceae,45817,0.521,84.44,57,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+34,Lophostemon,Myrtaceae,45485,0.517,84.96,23,Oceania,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+35,Jacaranda,Bignoniaceae,43632,0.496,85.45,26,Oceania; South America,own,jacaranda,
+36,Ginkgo,Ginkgoaceae,40360,0.459,85.91,70,North America,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+37,Magnolia,Magnoliaceae,39530,0.449,86.36,64,North America,own,multistem,
+38,Cupressus,Cupressaceae,35509,0.404,86.76,58,Oceania,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+39,Tipuana,Fabaceae,35354,0.402,87.17,5,South America,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+40,Syringa,Oleaceae,33418,0.38,87.55,51,North America,stand-in,small_multistem → multistem,own model
+41,Brachychiton,Malvaceae,33101,0.376,87.92,26,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+42,Taxus,Taxaceae,32888,0.374,88.3,53,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+43,Styphnolobium,Fabaceae,32677,0.371,88.67,25,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+44,Citrus,Rutaceae,32315,0.367,89.04,27,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+45,Amelanchier,Rosaceae,31024,0.353,89.39,48,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+46,Lagerstroemia,Lythraceae,30143,0.343,89.73,39,Oceania; South America,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+47,Cercis,Fabaceae,25854,0.294,90.02,61,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+48,Sophora,Fabaceae,25688,0.292,90.32,48,,own,multistem,
+49,Morus,Moraceae,24708,0.281,90.6,68,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+50,Washingtonia,Arecaceae,24562,0.279,90.88,30,,own,fan_palm,
+51,Thuja,Cupressaceae,24247,0.276,91.15,69,North America,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+52,Angophora,Myrtaceae,24107,0.274,91.43,21,Oceania,stand-in,eucalypt_open → ash_medium,own model
+53,Tristaniopsis,Myrtaceae,23268,0.265,91.69,18,Oceania,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+54,Allocasuarina,Casuarinaceae,22851,0.26,91.95,21,Oceania,unmapped,,form
+55,Phoenix,Arecaceae,21954,0.25,92.2,31,,own,feather_palm,
+56,Juglans,Juglandaceae,21225,0.241,92.44,67,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+57,Gymnocladus,Fabaceae,20685,0.235,92.68,40,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+58,Ilex,Aquifoliaceae,20468,0.233,92.91,57,,stand-in,small_multistem → multistem,own model
+59,Larix,Pinaceae,20363,0.231,93.14,47,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+60,Koelreuteria,Sapindaceae,20333,0.231,93.37,61,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+61,Pittosporum,Pittosporaceae,20043,0.228,93.6,31,,own,multistem,
+62,Casuarina,Casuarinaceae,19309,0.219,93.82,23,Oceania,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+63,Chamaecyparis,Cupressaceae,17764,0.202,94.02,60,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+64,Cedrus,Pinaceae,17730,0.202,94.22,64,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+65,Zelkova,Ulmaceae,17642,0.201,94.42,58,,stand-in,"vase_upright → ash_medium, oak_medium",own model
+66,Olea,Oleaceae,17361,0.197,94.62,39,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+67,Ailanthus,Simaroubaceae,17295,0.197,94.82,55,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+68,Liriodendron,Magnoliaceae,15712,0.179,95.0,63,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+69,Pseudotsuga,Pinaceae,14813,0.168,95.16,45,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+70,Catalpa,Bignoniaceae,14244,0.162,95.33,62,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+71,Banksia,Proteaceae,12675,0.144,95.47,22,,stand-in,small_multistem → multistem,own model
+72,Agonis,Myrtaceae,12171,0.138,95.61,21,Oceania,own,weeping,
+73,Ostrya,Betulaceae,11369,0.129,95.74,45,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+74,Castanea,Fagaceae,11008,0.125,95.86,56,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+75,Cornus,Cornaceae,10928,0.124,95.99,54,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+76,Grevillea,Proteaceae,10849,0.123,96.11,26,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+77,Parrotia,Hamamelidaceae,9651,0.11,96.22,46,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+78,Schinus,Anacardiaceae,9642,0.11,96.33,28,,own,weeping,
+79,Sambucus,Viburnaceae,9564,0.109,96.44,44,,stand-in,small_multistem → multistem,own model
+80,Metrosideros,Myrtaceae,9223,0.105,96.54,23,,own,pohutukawa,
+81,Lagunaria,Malvaceae,8037,0.091,96.63,25,,stand-in,small_multistem → multistem,own model
+82,Abies,Pinaceae,7200,0.082,96.72,59,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+83,Syagrus,Arecaceae,6671,0.076,96.79,18,South America,stand-in,palm_feather → feather_palm,own model
+84,Laurus,Lauraceae,6552,0.074,96.87,34,,stand-in,small_multistem → multistem,own model
+85,Photinia,Rosaceae,6430,0.073,96.94,44,,stand-in,small_multistem → multistem,own model
+86,Hibiscus,Malvaceae,6325,0.072,97.01,32,,stand-in,small_multistem → multistem,own model
+87,Pistacia,Anacardiaceae,6307,0.072,97.08,25,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+88,Ceiba,Malvaceae,6279,0.071,97.16,9,South America,own,umbrella_emergent,
+89,Hakea,Proteaceae,6142,0.07,97.22,21,,stand-in,small_multistem → multistem,own model
+90,Arbutus,Ericaceae,6034,0.069,97.29,33,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+91,Cordyline,Asparagaceae,5849,0.066,97.36,25,,own,cabbage_tree,
+92,Cercidiphyllum,Cercidiphyllaceae,5787,0.066,97.43,45,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+93,Metasequoia,Cupressaceae,5708,0.065,97.49,52,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+94,Nerium,Apocynaceae,5586,0.063,97.55,27,,stand-in,small_multistem → multistem,own model
+95,Syzygium,Myrtaceae,5465,0.062,97.62,20,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+96,Cupressocyparis,Cupressaceae,5330,0.061,97.68,39,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+97,Albizia,Fabaceae,5091,0.058,97.73,37,North America,own,raintree,
+98,Eriobotrya,Rosaceae,5061,0.058,97.79,31,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+99,Phellodendron,Rutaceae,4955,0.056,97.85,38,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+100,Cuprocyparis,Cupressaceae,4628,0.053,97.9,1,,unmapped,,form
+101,Leptospermum,Myrtaceae,4538,0.052,97.95,21,,stand-in,small_multistem → multistem,own model
+102,Araucaria,Araucariaceae,4459,0.051,98.0,51,,stand-in,araucaria_tiered → pine_medium,own model
+103,Bauhinia,Fabaceae,4433,0.05,98.05,8,,stand-in,small_multistem → multistem,own model
+104,Paulownia,Paulowniaceae,4397,0.05,98.1,53,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+105,Podocarpus,Podocarpaceae,4302,0.049,98.15,19,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+106,Trachycarpus,Arecaceae,4256,0.048,98.2,29,,stand-in,palm_fan → fan_palm,own model
+107,Plagianthus,Malvaceae,4216,0.048,98.25,1,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+108,Taxodium,Cupressaceae,4055,0.046,98.3,56,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+109,Pterocarya,Juglandaceae,4022,0.046,98.34,41,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+110,Juniperus,Cupressaceae,3938,0.045,98.39,63,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+111,Rhododendron,Ericaceae,3668,0.042,98.43,10,,stand-in,small_multistem → multistem,own model
+112,Cotoneaster,Rosaceae,3637,0.041,98.47,39,,unmapped,,form
+113,Nyssa,Nyssaceae,3576,0.041,98.51,44,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+114,Elaeagnus,Elaeagnaceae,3493,0.04,98.55,36,,unmapped,,form
+115,Chamaerops,Arecaceae,3409,0.039,98.59,14,,stand-in,palm_fan → fan_palm,own model
+116,Tsuga,Pinaceae,3401,0.039,98.63,35,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+117,Myoporum,Scrophulariaceae,3344,0.038,98.66,15,,stand-in,small_multistem → multistem,own model
+118,Carya,Juglandaceae,3018,0.034,98.7,41,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+119,Bursaria,Pittosporaceae,2962,0.034,98.73,13,,unmapped,,form
+120,Maytenus,Celastraceae,2942,0.033,98.77,6,,stand-in,weeping → weeping,own model
+121,Waterhousea,Myrtaceae,2930,0.033,98.8,12,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+122,Cupaniopsis,Sapindaceae,2913,0.033,98.83,11,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+123,Firmiana,Malvaceae,2883,0.033,98.87,12,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+124,Hesperocyparis,Cupressaceae,2839,0.032,98.9,9,,unmapped,,form
+125,Sequoiadendron,Cupressaceae,2549,0.029,98.93,45,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+126,Tamarix,Tamaricaceae,2542,0.029,98.96,35,,stand-in,small_multistem → multistem,own model
+127,Erythrina,Fabaceae,2415,0.027,98.98,19,,unmapped,,form
+128,Laburnum,Fabaceae,2368,0.027,99.01,46,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+129,Styrax,Styracaceae,2363,0.027,99.04,24,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+130,Persea,Lauraceae,2298,0.026,99.06,17,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+131,Handroanthus,Bignoniaceae,2269,0.026,99.09,2,,stand-in,"flame_tree → raintree, jacaranda",own model
+132,Maackia,Fabaceae,2088,0.024,99.11,22,,unmapped,,form
+133,Hymenosporum,Pittosporaceae,1907,0.022,99.13,20,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+134,Elaeocarpus,Elaeocarpaceae,1847,0.021,99.15,16,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+135,Cinnamomum,Lauraceae,1770,0.02,99.17,25,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+136,Geijera,Rutaceae,1747,0.02,99.19,14,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+137,Pseudopanax,Araliaceae,1746,0.02,99.21,4,,stand-in,small_multistem → multistem,own model
+138,Hoheria,Malvaceae,1738,0.02,99.23,4,,stand-in,small_multistem → multistem,own model
+139,Yucca,Asparagaceae,1735,0.02,99.25,17,,unmapped,,form
+140,Ceratonia,Fabaceae,1714,0.019,99.27,22,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+141,Livistona,Arecaceae,1645,0.019,99.29,11,,stand-in,palm_fan → fan_palm,own model
+142,Phytolacca,Phytolaccaceae,1634,0.019,99.31,6,,unmapped,,form
+143,Cladrastis,Fabaceae,1518,0.017,99.33,29,,unmapped,,form
+144,Calocedrus,Cupressaceae,1504,0.017,99.35,29,,stand-in,columnar → aspen_medium,own model
+145,Broussonetia,Moraceae,1427,0.016,99.36,29,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+146,Sequoia,Cupressaceae,1394,0.016,99.38,40,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+147,Dacrycarpus,Podocarpaceae,1388,0.016,99.39,1,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+148,Rhus,Anacardiaceae,1360,0.015,99.41,43,,stand-in,small_multistem → multistem,own model
+149,Acmena,Myrtaceae,1312,0.015,99.42,13,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+150,Mespilus,Rosaceae,1257,0.014,99.44,35,,unmapped,,form
+151,Dodonaea,Sapindaceae,1254,0.014,99.45,14,,stand-in,small_multistem → multistem,own model
+152,Punica,Lythraceae,1246,0.014,99.47,19,,stand-in,small_multistem → multistem,own model
+153,Nothofagus,Nothofagaceae,1181,0.013,99.48,26,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+154,Rhamnus,Rhamnaceae,1149,0.013,99.49,30,,unmapped,,form
+155,Callitris,Cupressaceae,1066,0.012,99.5,17,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+156,Tecoma,Bignoniaceae,1029,0.012,99.52,10,,stand-in,small_multistem → multistem,own model
+157,Cydonia,Rosaceae,981,0.011,99.53,39,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+158,Tabebuia,Bignoniaceae,957,0.011,99.54,4,,stand-in,"flame_tree → raintree, jacaranda",own model
+159,Agathis,Araucariaceae,932,0.011,99.55,15,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+160,Euonymus,Celastraceae,903,0.01,99.56,42,,stand-in,small_multistem → multistem,own model
+161,Flindersia,Rutaceae,867,0.01,99.57,5,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+162,Platycladus,Cupressaceae,854,0.01,99.58,20,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+163,Viburnum,Viburnaceae,854,0.01,99.59,47,,stand-in,small_multistem → multistem,own model
+164,Peltophorum,Fabaceae,810,0.009,99.6,2,,own,raintree,
+165,Diospyros,Ebenaceae,806,0.009,99.61,34,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+166,Chitalpa,Bignoniaceae,780,0.009,99.62,16,,unmapped,,form
+167,Coprosma,Rubiaceae,752,0.009,99.62,15,,stand-in,small_multistem → multistem,own model
+168,Ceanothus,Rhamnaceae,712,0.008,99.63,9,,unmapped,,form
+169,Cryptomeria,Cupressaceae,699,0.008,99.64,39,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+170,Lyonothamnus,Rosaceae,684,0.008,99.65,2,,unmapped,,form
+171,Tetradium,Rutaceae,675,0.008,99.66,21,,unmapped,,form
+172,Enterolobium,Fabaceae,649,0.007,99.66,3,,stand-in,rain_tree → raintree,own model
+173,Davidia,Nyssaceae,642,0.007,99.67,28,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+174,Sapium,Euphorbiaceae,615,0.007,99.68,10,,unmapped,,form
+175,Kunzea,Myrtaceae,613,0.007,99.68,9,,stand-in,small_multistem → multistem,own model
+176,Cotinus,Anacardiaceae,611,0.007,99.69,30,,unmapped,,form
+177,Afrocarpus,Podocarpaceae,609,0.007,99.7,8,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+178,Schefflera,Araliaceae,568,0.006,99.7,14,,unmapped,,form
+179,Butia,Arecaceae,567,0.006,99.71,19,,stand-in,palm_feather → feather_palm,own model
+180,Archontophoenix,Arecaceae,541,0.006,99.72,15,,own,crownshaft_palm,
+181,Stewartia,Theaceae,534,0.006,99.72,11,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+182,Buxus,Buxaceae,501,0.006,99.73,30,,unmapped,,form
+183,Rhaphiolepis,Rosaceae,446,0.005,99.73,3,,stand-in,small_multistem → multistem,own model
+184,Chrysanthemoides,Asteraceae,436,0.005,99.74,1,,unmapped,,form
+185,Caragana,Fabaceae,435,0.005,99.74,12,,unmapped,,form
+186,Cycas,Cycadaceae,430,0.005,99.75,6,,unmapped,,form
+187,Stenocarpus,Proteaceae,420,0.005,99.75,16,,stand-in,small_multistem → multistem,own model
+188,Maclura,Moraceae,402,0.005,99.76,28,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+189,Griselinia,Griseliniaceae,375,0.004,99.76,6,,stand-in,small_multistem → multistem,own model
+190,Myrsine,Primulaceae,364,0.004,99.77,4,,stand-in,small_multistem → multistem,own model
+191,Buckinghamia,Proteaceae,355,0.004,99.77,4,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+192,Buddleja,Scrophulariaceae,349,0.004,99.77,12,,stand-in,small_multistem → multistem,own model
+193,Xcupressocyparis,,340,0.004,99.78,3,,unmapped,,form
+194,Parkinsonia,Fabaceae,329,0.004,99.78,3,,own,palo_verde,
+195,Eugenia,Myrtaceae,328,0.004,99.79,6,,unmapped,,form
+196,Hippophae,Elaeagnaceae,326,0.004,99.79,20,,unmapped,,form
+197,Eucommia,Eucommiaceae,315,0.004,99.79,23,,unmapped,,form
+198,Camellia,Theaceae,313,0.004,99.8,23,,stand-in,small_multistem → multistem,own model
+199,Toona,Meliaceae,310,0.004,99.8,24,,unmapped,,form
+200,Clerodendrum,Lamiaceae,303,0.003,99.8,19,,unmapped,,form
+201,Harpephyllum,Anacardiaceae,303,0.003,99.81,12,,unmapped,,form
+202,Lophomyrtus,Myrtaceae,303,0.003,99.81,1,,stand-in,small_multistem → multistem,own model
+203,Callitropsis,Cupressaceae,300,0.003,99.81,2,,unmapped,,form
+204,Glochidion,Phyllanthaceae,292,0.003,99.82,4,,unmapped,,form
+205,Pyracantha,Rosaceae,292,0.003,99.82,15,,unmapped,,form
+206,Backhousia,Myrtaceae,285,0.003,99.82,7,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+207,Hamamelis,Hamamelidaceae,266,0.003,99.83,20,,stand-in,small_multistem → multistem,own model
+208,Prumnopitys,Podocarpaceae,264,0.003,99.83,4,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+209,Dracaena,Asparagaceae,255,0.003,99.83,13,,unmapped,,form
+210,Evodia,,232,0.003,99.84,1,,unmapped,,form
+211,Leucaena,Fabaceae,224,0.003,99.84,4,,stand-in,small_multistem → multistem,own model
+212,Citharexylum,Verbenaceae,219,0.002,99.84,5,,unmapped,,form
+213,Heptacodium,Caprifoliaceae,216,0.002,99.84,18,,unmapped,,form
+214,Brahea,Arecaceae,215,0.002,99.85,8,,stand-in,palm_fan → fan_palm,own model
+215,Cassia,Fabaceae,212,0.002,99.85,8,,stand-in,small_multistem → multistem,own model
+216,Cedrela,Meliaceae,212,0.002,99.85,8,,unmapped,,form
+217,Libocedrus,Cupressaceae,204,0.002,99.85,3,,stand-in,columnar → aspen_medium,own model
+218,Bougainvillea,Nyctaginaceae,203,0.002,99.86,2,,unmapped,,form
+219,Harpullia,Sapindaceae,197,0.002,99.86,3,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+220,Syncarpia,Myrtaceae,188,0.002,99.86,8,,unmapped,,form
+221,Halesia,Styracaceae,187,0.002,99.86,22,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+222,Jacarandra,Bignoniaceae,187,0.002,99.86,1,,unmapped,,form
+223,Genista,Fabaceae,185,0.002,99.87,12,,unmapped,,form
+224,Manihot,Euphorbiaceae,184,0.002,99.87,2,,unmapped,,form
+225,Cocculus,Menispermaceae,176,0.002,99.87,3,,unmapped,,form
+226,Blepharocalyx,Myrtaceae,173,0.002,99.87,1,,unmapped,,form
+227,Viminaria,Fabaceae,166,0.002,99.87,6,,unmapped,,form
+228,Exocarpos,Santalaceae,164,0.002,99.88,3,,unmapped,,form
+229,Fuscospora,Nothofagaceae,163,0.002,99.88,1,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+230,Calodendrum,Rutaceae,159,0.002,99.88,13,,unmapped,,form
+231,Olearia,Asteraceae,158,0.002,99.88,1,,stand-in,small_multistem → multistem,own model
+232,Alectryon,Sapindaceae,155,0.002,99.88,6,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+233,Harpulia,Sapindaceae,153,0.002,99.88,1,,unmapped,,form
+234,Feijoa,Myrtaceae,152,0.002,99.89,14,,stand-in,small_multistem → multistem,own model
+235,Dacrydium,Podocarpaceae,151,0.002,99.89,1,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+236,Phillyrea,Oleaceae,151,0.002,99.89,10,,unmapped,,form
+237,Sterculia,Malvaceae,151,0.002,99.89,5,,unmapped,,form
+238,Chionanthus,Oleaceae,149,0.002,99.89,18,,unmapped,,form
+239,Azara,Salicaceae,145,0.002,99.89,6,,stand-in,small_multistem → multistem,own model
+240,Cinnamomun,Lauraceae,144,0.002,99.9,1,,unmapped,,form
+241,Sabal,Arecaceae,143,0.002,99.9,9,,stand-in,palm_fan → fan_palm,own model
+242,Caesalpinia,Fabaceae,138,0.002,99.9,4,,stand-in,small_multistem → multistem,own model
+243,Aristotelia,Elaeocarpaceae,137,0.002,99.9,1,,stand-in,small_multistem → multistem,own model
+244,Acca,Myrtaceae,135,0.002,99.9,10,,unmapped,,form
+245,Fallopia,Polygonaceae,129,0.001,99.9,1,,unmapped,,form
+246,Howea,Arecaceae,121,0.001,99.91,10,,stand-in,palm_feather → feather_palm,own model
+247,Myrtus,Myrtaceae,118,0.001,99.91,8,,stand-in,small_multistem → multistem,own model
+248,Protea,Proteaceae,117,0.001,99.91,13,,unmapped,,form
+249,Duranta,Verbenaceae,116,0.001,99.91,5,,unmapped,,form
+250,Euphorbia,Euphorbiaceae,112,0.001,99.91,3,,unmapped,,form
+251,Eriolobus,Rosaceae,111,0.001,99.91,4,,unmapped,,form
+252,Virgilia,Fabaceae,111,0.001,99.91,13,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+253,Pennantia,Pennantiaceae,106,0.001,99.91,1,,stand-in,small_multistem → multistem,own model
+254,Hesperotropsis,Cupressaceae,104,0.001,99.92,2,,unmapped,,form
+255,Carpodetus,Rousseaceae,99,0.001,99.92,1,,stand-in,small_multistem → multistem,own model
+256,Hedera,Araliaceae,99,0.001,99.92,4,,unmapped,,form
+257,Senna,Fabaceae,99,0.001,99.92,3,,unmapped,,form
+258,Cormus,Rosaceae,97,0.001,99.92,1,,unmapped,,form
+259,Brugmansia,Solanaceae,96,0.001,99.92,4,,unmapped,,form
+260,Castanospermum,Fabaceae,96,0.001,99.92,6,,unmapped,,form
+261,Cephalotaxus,Cephalotaxaceae,96,0.001,99.92,17,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+262,Leucopogan,Ericaceae,96,0.001,99.92,1,,unmapped,,form
+263,Eryobotrya,Rosaceae,91,0.001,99.93,1,,unmapped,,form
+264,Schotia,Fabaceae,91,0.001,99.93,5,,unmapped,,form
+265,Osmanthus,Oleaceae,90,0.001,99.93,12,,stand-in,small_multistem → multistem,own model
+266,Poecilanthe,Fabaceae,88,0.001,99.93,1,,unmapped,,form
+267,Strelitzia,Strelitziaceae,88,0.001,99.93,8,,unmapped,,form
+268,Koelreutaria,Sapindaceae,87,0.001,99.93,2,,unmapped,,form
+269,Triadica,Euphorbiaceae,87,0.001,99.93,1,,unmapped,,form
+270,Ziziphus,Rhamnaceae,86,0.001,99.93,16,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+271,Michelia,Magnoliaceae,84,0.001,99.93,14,,stand-in,small_multistem → multistem,own model
+272,Hovenia,Rhamnaceae,82,0.001,99.93,13,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+273,Solanum,Solanaceae,82,0.001,99.94,9,,unmapped,,form
+274,Heteromeles,Rosaceae,81,0.001,99.94,2,,stand-in,small_multistem → multistem,own model
+275,Jubaea,Arecaceae,80,0.001,99.94,8,,stand-in,palm_feather → feather_palm,own model
+276,Corynocarpus,Corynocarpaceae,78,0.001,99.94,9,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+277,Lauris,Lauraceae,77,0.001,99.94,1,,unmapped,,form
+278,Plumeria,Apocynaceae,77,0.001,99.94,6,,stand-in,frangipani → multistem,own model
+279,Thujopsis,Cupressaceae,73,0.001,99.94,13,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+280,Exocarpus,Santalaceae,69,0.001,99.94,2,,unmapped,,form
+281,Dypsis,Arecaceae,65,0.001,99.94,7,,stand-in,palm_crownshaft → crownshaft_palm,own model
+282,Abutilon,Malvaceae,63,0.001,99.94,5,,unmapped,,form
+283,Asimina,Annonaceae,63,0.001,99.94,10,,unmapped,,form
+284,Tibouchina,Melastomataceae,63,0.001,99.94,6,,unmapped,,form
+285,Berberis,Berberidaceae,62,0.001,99.95,7,,unmapped,,form
+286,Melicytus,Violaceae,61,0.001,99.95,2,,stand-in,small_multistem → multistem,own model
+287,Phebalium,Rutaceae,60,0.001,99.95,1,,stand-in,small_multistem → multistem,own model
+288,Ptelea,Rutaceae,60,0.001,99.95,16,,unmapped,,form
+289,Murraya,Rutaceae,58,0.001,99.95,2,,unmapped,,form
+290,Auranticarpa,Pittosporaceae,57,0.001,99.95,3,,unmapped,,form
+291,Sassafras,Lauraceae,56,0.001,99.95,10,,unmapped,,form
+292,Dioon,Zamiaceae,53,0.001,99.95,2,,unmapped,,form
+293,Ricinus,Euphorbiaceae,52,0.001,99.95,3,,unmapped,,form
+294,Vitex,Lamiaceae,51,0.001,99.95,14,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+295,Copernicia,Arecaceae,50,0.001,99.95,3,,unmapped,,form
+296,Prosopis,Fabaceae,50,0.001,99.95,3,,own,mesquite,
+297,Thevetia,Apocynaceae,50,0.001,99.95,2,,stand-in,small_multistem → multistem,own model
+298,Cunninghamia,Cupressaceae,49,0.001,99.95,13,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+299,Paraserianthes,Fabaceae,49,0.001,99.95,9,,stand-in,small_multistem → multistem,own model
+300,Lonicera,Caprifoliaceae,48,0.001,99.95,11,,unmapped,,form
+301,Cytisus,Fabaceae,47,0.001,99.95,6,,unmapped,,form
+302,Rosa,Rosaceae,46,0.001,99.96,9,,unmapped,,form
+303,Crassula,Crassulaceae,45,0.001,99.96,3,,unmapped,,form
+304,Dicksonia,Dicksoniaceae,45,0.001,99.96,3,,own,tree_fern,
+305,Garrya,Garryaceae,45,0.001,99.96,9,,stand-in,small_multistem → multistem,own model
+306,Umbellularia,Lauraceae,45,0.001,99.96,8,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+307,Aralia,Araliaceae,44,0.001,99.96,10,,unmapped,,form
+308,Oxydendrum,Ericaceae,44,0.001,99.96,6,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+309,Delonix,Fabaceae,42,0.0,99.96,3,,own,raintree,
+310,Dodonea,Sapindaceae,42,0.0,99.96,4,,unmapped,,form
+311,Fuchsia,Onagraceae,40,0.0,99.96,2,,stand-in,small_multistem → multistem,own model
+312,Libidibia,Fabaceae,40,0.0,99.96,1,,unmapped,,form
+313,Sciadopitys,Sciadopityaceae,40,0.0,99.96,9,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+314,Wisteria,Fabaceae,40,0.0,99.96,8,,unmapped,,form
+315,Luehea,Malvaceae,39,0.0,99.96,1,,unmapped,,form
+316,Mangifera,Anacardiaceae,38,0.0,99.96,6,,unmapped,,form
+317,Musa,Musaceae,38,0.0,99.96,3,,unmapped,,form
+318,Vibernum,Viburnaceae,38,0.0,99.96,1,,unmapped,,form
+319,Quillaja,Quillajaceae,37,0.0,99.96,4,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+320,Syzgium,Myrtaceae,36,0.0,99.96,2,,unmapped,,form
+321,Bizmarckia,Arecaceae,35,0.0,99.96,1,,unmapped,,form
+322,Pterostyrax,Styracaceae,35,0.0,99.96,9,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+323,Eremophila,Scrophulariaceae,34,0.0,99.96,2,,unmapped,,form
+324,Fontanesia,Oleaceae,34,0.0,99.97,7,,unmapped,,form
+325,Macadamia,Proteaceae,34,0.0,99.97,11,,unmapped,,form
+326,Pieris,Ericaceae,34,0.0,99.97,5,,unmapped,,form
+327,Exochorda,Rosaceae,33,0.0,99.97,1,,unmapped,,form
+328,Lycium,Solanaceae,33,0.0,99.97,4,,unmapped,,form
+329,Cestrum,Solanaceae,32,0.0,99.97,1,,unmapped,,form
+330,Eleagnus,Elaeagnaceae,32,0.0,99.97,3,,unmapped,,form
+331,Adenanthos,Proteaceae,31,0.0,99.97,3,,unmapped,,form
+332,Cussonia,Araliaceae,31,0.0,99.97,5,,unmapped,,form
+333,Fortunella,Rutaceae,31,0.0,99.97,6,,unmapped,,form
+334,Psidium,Myrtaceae,31,0.0,99.97,5,,unmapped,,form
+335,Abelia,Caprifoliaceae,30,0.0,99.97,7,,unmapped,,form
+336,Xanthocyparis,Cupressaceae,30,0.0,99.97,1,,unmapped,,form
+337,Bismarckia,Arecaceae,29,0.0,99.97,4,,stand-in,palm_fan → fan_palm,own model
+338,Heptapleurum,Araliaceae,29,0.0,99.97,1,,unmapped,,form
+339,Cyca,,28,0.0,99.97,1,,unmapped,,form
+340,Escallonia,Escalloniaceae,28,0.0,99.97,11,,unmapped,,form
+341,Leucadendron,Proteaceae,28,0.0,99.97,8,,unmapped,,form
+342,Rhodosphaera,Anacardiaceae,28,0.0,99.97,2,,unmapped,,form
+343,Rubus,Rosaceae,28,0.0,99.97,1,,unmapped,,form
+344,Zanthoxylum,Rutaceae,27,0.0,99.97,11,,stand-in,small_multistem → multistem,own model
+345,Chimonanthus,Calycanthaceae,26,0.0,99.97,5,,stand-in,small_multistem → multistem,own model
+346,Euonomys,,26,0.0,99.97,2,,unmapped,,form
+347,Hydrangea,Hydrangeaceae,26,0.0,99.97,3,,unmapped,,form
+348,Spathodea,Bignoniaceae,26,0.0,99.97,2,,stand-in,"flame_tree → raintree, jacaranda",own model
+349,Carica,Caricaceae,25,0.0,99.97,1,,unmapped,,form
+350,Cyathea,Cyatheaceae,25,0.0,99.97,2,,own,tree_fern,
+351,Rhapis,Arecaceae,25,0.0,99.97,3,,unmapped,,form
+352,Ribes,Grossulariaceae,25,0.0,99.97,3,,unmapped,,form
+353,Camelina,Brassicaceae,24,0.0,99.97,1,,unmapped,,form
+354,Fremontodendron,Malvaceae,24,0.0,99.97,3,,unmapped,,form
+355,Rhopalostylis,Arecaceae,24,0.0,99.98,2,,stand-in,palm_crownshaft → crownshaft_palm,own model
+356,Xanthostemon,Myrtaceae,24,0.0,99.98,2,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+357,Bambusa,Poaceae,23,0.0,99.98,1,,form only,bamboo_clump (no archetype),model + archetype
+358,Brunfelsia,Solanaceae,23,0.0,99.98,1,,unmapped,,form
+359,Melicope,Rutaceae,23,0.0,99.98,4,,stand-in,small_multistem → multistem,own model
+360,Ruprechtia,Polygonaceae,22,0.0,99.98,2,,unmapped,,form
+361,Wollemia,Araucariaceae,22,0.0,99.98,10,,unmapped,,form
+362,Callistris,,21,0.0,99.98,1,,unmapped,,form
+363,Ceratopetalum,Cunoniaceae,21,0.0,99.98,5,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+364,Chamaecytisus,Fabaceae,21,0.0,99.98,5,,stand-in,small_multistem → multistem,own model
+365,Chamaedorea,Arecaceae,21,0.0,99.98,1,,unmapped,,form
+366,Forsythia,Oleaceae,21,0.0,99.98,3,,unmapped,,form
+367,Frangula,Rhamnaceae,21,0.0,99.98,8,,unmapped,,form
+368,Inga,Fabaceae,21,0.0,99.98,1,,own,canopy_filler_3,
+369,Pseudolarix,Pinaceae,21,0.0,99.98,4,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+370,Xanthorrhoea,Asphodelaceae,21,0.0,99.98,2,,unmapped,,form
+371,Corokia,Argophyllaceae,20,0.0,99.98,1,,stand-in,small_multistem → multistem,own model
+372,Argyrodendron,Malvaceae,19,0.0,99.98,3,,unmapped,,form
+373,Opuntia,Cactaceae,19,0.0,99.98,2,,own,prickly_pear,
+374,Pterogyne,Fabaceae,19,0.0,99.98,1,,unmapped,,form
+375,Diploglottis,Sapindaceae,18,0.0,99.98,2,,unmapped,,form
+376,Ravenea,Arecaceae,18,0.0,99.98,2,,unmapped,,form
+377,Torreya,Taxaceae,18,0.0,99.98,7,,unmapped,,form
+378,Philadelphus,Hydrangeaceae,17,0.0,99.98,6,,unmapped,,form
+379,Polygala,Polygalaceae,17,0.0,99.98,7,,unmapped,,form
+380,Tetraclinis,Cupressaceae,17,0.0,99.98,4,,unmapped,,form
+381,Tristania,Myrtaceae,17,0.0,99.98,4,,unmapped,,form
+382,Trithrinax,Arecaceae,17,0.0,99.98,3,,unmapped,,form
+383,Calliandra,Fabaceae,16,0.0,99.98,1,,unmapped,,form
+384,Caryota,Arecaceae,16,0.0,99.98,5,,unmapped,,form
+385,Idesia,Salicaceae,16,0.0,99.98,7,,unmapped,,form
+386,Macrozamia,Zamiaceae,16,0.0,99.98,3,,unmapped,,form
+387,Phyllocladus,Phyllocladaceae,16,0.0,99.98,1,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+388,Amelachier,Rosaceae,15,0.0,99.98,1,,unmapped,,form
+389,Calodendron,,15,0.0,99.98,1,,unmapped,,form
+390,Gordonia,Theaceae,15,0.0,99.98,2,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+391,Picconia,Oleaceae,15,0.0,99.98,3,,unmapped,,form
+392,Zizyphus,Rhamnaceae,15,0.0,99.98,1,,unmapped,,form
+393,Alphitonia,Rhamnaceae,14,0.0,99.98,4,,unmapped,,form
+394,Cassina,,14,0.0,99.98,1,,unmapped,,form
+395,Ehretia,Ehretiaceae,14,0.0,99.98,3,,unmapped,,form
+396,Mahonia,Berberidaceae,14,0.0,99.98,3,,unmapped,,form
+397,Roystonea,Arecaceae,14,0.0,99.98,3,,own,crownshaft_palm,
+398,Aloe,Asphodelaceae,13,0.0,99.98,2,,unmapped,,form
+399,Arecastrum,Arecaceae,13,0.0,99.98,1,,unmapped,,form
+400,Liquidamber,Altingiaceae,13,0.0,99.98,1,,unmapped,,form
+401,Polyscias,Araliaceae,13,0.0,99.98,2,,unmapped,,form
+402,Sorbopyrus,Rosaceae,13,0.0,99.98,4,,unmapped,,form
+403,Stranvaesia,Rosaceae,13,0.0,99.98,1,,unmapped,,form
+404,Annona,Annonaceae,12,0.0,99.98,3,,unmapped,,form
+405,Beaucarnea,Asparagaceae,12,0.0,99.99,3,,unmapped,,form
+406,Coleonema,Rutaceae,12,0.0,99.99,4,,unmapped,,form
+407,Ekebergia,Meliaceae,12,0.0,99.99,1,,unmapped,,form
+408,Pouteria,Sapotaceae,12,0.0,99.99,3,,own,canopy_filler_1,
+409,Pseudocydonia,Rosaceae,12,0.0,99.99,7,,unmapped,,form
+410,Serenoa,Arecaceae,12,0.0,99.99,1,,unmapped,,form
+411,Chiranthodendron,Malvaceae,11,0.0,99.99,2,,unmapped,,form
+412,Cocos,Arecaceae,11,0.0,99.99,2,,stand-in,palm_coconut → feather_palm,own model
+413,Gardenia,Rubiaceae,11,0.0,99.99,3,,unmapped,,form
+414,Hedlundia,Rosaceae,11,0.0,99.99,1,,unmapped,,form
+415,Nicotiana,Solanaceae,11,0.0,99.99,1,,unmapped,,form
+416,Ozothamnus,Asteraceae,11,0.0,99.99,1,,unmapped,,form
+417,Parrotiopsis,Hamamelidaceae,11,0.0,99.99,4,,unmapped,,form
+418,Pithecellobium,Fabaceae,11,0.0,99.99,2,,stand-in,rain_tree → raintree,own model
+419,Poncirus,Rutaceae,11,0.0,99.99,6,,unmapped,,form
+420,Spiraea,Rosaceae,11,0.0,99.99,1,,unmapped,,form
+421,Arctostaphylos,Ericaceae,10,0.0,99.99,1,,unmapped,,form
+422,Combretum,Combretaceae,10,0.0,99.99,4,,unmapped,,form
+423,Cupresses,Cupressaceae,10,0.0,99.99,1,,unmapped,,form
+424,Elaeodendron,Celastraceae,10,0.0,99.99,6,,unmapped,,form
+425,Gmelina,Lamiaceae,10,0.0,99.99,2,,unmapped,,form
+426,Luma,Myrtaceae,10,0.0,99.99,7,,stand-in,small_multistem → multistem,own model
+427,Platanor,Platanaceae,10,0.0,99.99,1,,unmapped,,form
+428,Alloxylon,Proteaceae,9,0.0,99.99,1,,unmapped,,form
+429,Castanopsis,Fagaceae,9,0.0,99.99,3,,unmapped,,form
+430,Moringa,Moringaceae,9,0.0,99.99,3,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+431,Radermachera,Bignoniaceae,9,0.0,99.99,4,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+432,Semiarundinaria,Poaceae,9,0.0,99.99,1,,unmapped,,form
+433,Terminalia,Combretaceae,9,0.0,99.99,2,,stand-in,"tiered_broadleaf → ash_medium, cabbage_tree, jacaranda, multistem, oak_medium, pohutukawa",own model
+434,Adansonia,Malvaceae,8,0.0,99.99,2,,unmapped,,form
+435,Bignonia,Bignoniaceae,8,0.0,99.99,2,,unmapped,,form
+436,Calophyllum,Calophyllaceae,8,0.0,99.99,1,,unmapped,,form
+437,Chaenomeles,Rosaceae,8,0.0,99.99,4,,unmapped,,form
+438,Chordospartium,Fabaceae,8,0.0,99.99,1,,stand-in,weeping → weeping,own model
+439,Furcraea,Asparagaceae,8,0.0,99.99,1,,unmapped,,form
+440,Knightia,Proteaceae,8,0.0,99.99,1,,stand-in,columnar → aspen_medium,own model
+441,Sesbania,Fabaceae,8,0.0,99.99,1,,unmapped,,form
+442,Alangium,Cornaceae,7,0.0,99.99,4,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+443,Calothamnus,Myrtaceae,7,0.0,99.99,4,,unmapped,,form
+444,Cassinia,Asteraceae,7,0.0,99.99,1,,unmapped,,form
+445,Cordia,Cordiaceae,7,0.0,99.99,2,,stand-in,small_multistem → multistem,own model
+446,Glyptostrobus,Cupressaceae,7,0.0,99.99,2,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+447,Halocarpus,Podocarpaceae,7,0.0,99.99,2,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+448,Indigofera,Fabaceae,7,0.0,99.99,1,,unmapped,,form
+449,Jasminum,Oleaceae,7,0.0,99.99,2,,unmapped,,form
+450,Juglens,Juglandaceae,7,0.0,99.99,1,,unmapped,,form
+451,Myrica,Myricaceae,7,0.0,99.99,1,,unmapped,,form
+452,Phyllanthus,Phyllanthaceae,7,0.0,99.99,3,,unmapped,,form
+453,Phyllostachys,Poaceae,7,0.0,99.99,3,,form only,bamboo_clump (no archetype),model + archetype
+454,Potentilla,Rosaceae,7,0.0,99.99,1,,unmapped,,form
+455,Pterocarpus,Fabaceae,7,0.0,99.99,1,,unmapped,,form
+456,Sambuscus,Viburnaceae,7,0.0,99.99,1,,unmapped,,form
+457,Scandosorbus,Rosaceae,7,0.0,99.99,2,,unmapped,,form
+458,Trochodendron,Trochodendraceae,7,0.0,99.99,2,,unmapped,,form
+459,Vitis,Vitaceae,7,0.0,99.99,2,,unmapped,,form
+460,Atherosperma,Atherospermataceae,6,0.0,99.99,2,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+461,Chorisia,Malvaceae,6,0.0,99.99,3,,unmapped,,form
+462,Dracena,Asparagaceae,6,0.0,99.99,1,,unmapped,,form
+463,Drimys,Winteraceae,6,0.0,99.99,1,,stand-in,small_multistem → multistem,own model
+464,Elaegnus,Elaeagnaceae,6,0.0,99.99,1,,unmapped,,form
+465,Geoffroea,Fabaceae,6,0.0,99.99,1,,unmapped,,form
+466,Jagera,Sapindaceae,6,0.0,99.99,1,,unmapped,,form
+467,Kalopanax,Araliaceae,6,0.0,99.99,5,,unmapped,,form
+468,Laburnocytisus,Fabaceae,6,0.0,99.99,5,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+469,Laccospadix,Arecaceae,6,0.0,99.99,1,,unmapped,,form
+470,Maculara,,6,0.0,99.99,1,,unmapped,,form
+471,Malvaviscus,Malvaceae,6,0.0,99.99,1,,unmapped,,form
+472,Meryta,Araliaceae,6,0.0,99.99,2,,unmapped,,form
+473,Pararchidendron,Fabaceae,6,0.0,99.99,3,,unmapped,,form
+474,Platycarya,Juglandaceae,6,0.0,99.99,4,,unmapped,,form
+475,Pritchardia,Arecaceae,6,0.0,99.99,2,,unmapped,,form
+476,Racosperma,Fabaceae,6,0.0,99.99,1,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+477,Sorbaria,Rosaceae,6,0.0,99.99,4,,unmapped,,form
+478,Staphylea,Staphyleaceae,6,0.0,99.99,5,,unmapped,,form
+479,Swietenia,Meliaceae,6,0.0,99.99,2,,unmapped,,form
+480,Sycopsis,Hamamelidaceae,6,0.0,99.99,2,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+481,Taiwania,Cupressaceae,6,0.0,99.99,2,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+482,Aronia,Rosaceae,5,0.0,99.99,2,,unmapped,,form
+483,Beilschmiedia,Lauraceae,5,0.0,99.99,2,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+484,Choisya,Rutaceae,5,0.0,99.99,4,,unmapped,,form
+485,Chrysalidocarpus,Arecaceae,5,0.0,99.99,1,,unmapped,,form
+486,Cryptocarya,Lauraceae,5,0.0,99.99,3,,unmapped,,form
+487,Ensete,Musaceae,5,0.0,99.99,2,,unmapped,,form
+488,Euclea,Ebenaceae,5,0.0,99.99,1,,unmapped,,form
+489,Franklinia,Theaceae,5,0.0,99.99,2,,unmapped,,form
+490,Lithraea,Anacardiaceae,5,0.0,99.99,3,,unmapped,,form
+491,Nestegis,Oleaceae,5,0.0,99.99,1,,stand-in,small_multistem → multistem,own model
+492,Nolina,Asparagaceae,5,0.0,99.99,2,,unmapped,,form
+493,Notelaea,Oleaceae,5,0.0,99.99,2,,stand-in,small_multistem → multistem,own model
+494,Omalanthus,,5,0.0,99.99,2,,unmapped,,form
+495,Parapiptadenia,Fabaceae,5,0.0,99.99,1,,unmapped,,form
+496,Phymosia,Malvaceae,5,0.0,99.99,1,,unmapped,,form
+497,Poliothyrsis,Salicaceae,5,0.0,99.99,2,,unmapped,,form
+498,Pomaderris,Rhamnaceae,5,0.0,99.99,3,,stand-in,small_multistem → multistem,own model
+499,Pterogynde,,5,0.0,99.99,1,,unmapped,,form
+500,Rothmannia,Rubiaceae,5,0.0,99.99,2,,unmapped,,form
+501,Schizolobium,Fabaceae,5,0.0,99.99,2,,unmapped,,form
+502,Scolopia,Salicaceae,5,0.0,99.99,2,,unmapped,,form
+503,Tecomaria,Bignoniaceae,5,0.0,99.99,3,,unmapped,,form
+504,Trichilia,Meliaceae,5,0.0,99.99,1,,unmapped,,form
+505,Ungnadia,Sapindaceae,5,0.0,99.99,1,,unmapped,,form
+506,Waterhousia,Myrtaceae,5,0.0,99.99,1,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+507,Abis,,4,0.0,99.99,1,,unmapped,,form
+508,Actinidia,Actinidiaceae,4,0.0,99.99,3,,unmapped,,form
+509,Anadenanthera,Fabaceae,4,0.0,99.99,1,,unmapped,,form
+510,Aphananthe,Cannabaceae,4,0.0,99.99,3,,unmapped,,form
+511,Arenga,Arecaceae,4,0.0,99.99,1,,unmapped,,form
+512,Aucuba,Garryaceae,4,0.0,99.99,2,,unmapped,,form
+513,Austrocedrus,Cupressaceae,4,0.0,99.99,4,,unmapped,,form
+514,Baeckea,Myrtaceae,4,0.0,99.99,2,,unmapped,,form
+515,Buddleia,Scrophulariaceae,4,0.0,99.99,1,,stand-in,small_multistem → multistem,own model
+516,Callicoma,Cunoniaceae,4,0.0,99.99,1,,unmapped,,form
+517,Canarium,Burseraceae,4,0.0,99.99,1,,unmapped,,form
+518,Capparis,Capparaceae,4,0.0,99.99,2,,unmapped,,form
+519,Cassine,Celastraceae,4,0.0,99.99,3,,unmapped,,form
+520,Ceratozamia,Zamiaceae,4,0.0,99.99,1,,unmapped,,form
+521,Cersis,Fabaceae,4,0.0,99.99,1,,unmapped,,form
+522,Chilopsis,Bignoniaceae,4,0.0,99.99,1,,stand-in,"desert_broadleaf → palo_verde, mesquite",own model
+523,Correa,Rutaceae,4,0.0,99.99,2,,unmapped,,form
+524,Corylopsis,Hamamelidaceae,4,0.0,99.99,2,,unmapped,,form
+525,Crataemespilus,Rosaceae,4,0.0,99.99,2,,unmapped,,form
+526,Dais,Thymelaeaceae,4,0.0,99.99,4,,unmapped,,form
+527,Decaisnea,Lardizabalaceae,4,0.0,99.99,3,,unmapped,,form
+528,Dombeya,Malvaceae,4,0.0,99.99,3,,unmapped,,form
+529,Dovyalis,Salicaceae,4,0.0,99.99,3,,unmapped,,form
+530,Emmenopterys,Rubiaceae,4,0.0,99.99,3,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+531,Eucryphia,Cunoniaceae,4,0.0,99.99,3,,stand-in,small_multistem → multistem,own model
+532,Euodia,Rutaceae,4,0.0,99.99,3,,stand-in,small_multistem → multistem,own model
+533,Euterpe,Arecaceae,4,0.0,99.99,1,,own,"acai_palm, euterpe_palm",
+534,Globosum,,4,0.0,99.99,1,,unmapped,,form
+535,Laurelia,Atherospermataceae,4,0.0,99.99,2,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+536,Lithocarpus,Fagaceae,4,0.0,99.99,4,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+537,Livistonia,Arecaceae,4,0.0,99.99,1,,unmapped,,form
+538,Malaleuca,Myrtaceae,4,0.0,99.99,1,,unmapped,,form
+539,Nannorrhops,Arecaceae,4,0.0,100.0,1,,unmapped,,form
+540,Planchonella,Sapotaceae,4,0.0,100.0,2,,unmapped,,form
+541,Streblus,Moraceae,4,0.0,100.0,1,,unmapped,,form
+542,Symphoricarpus,Caprifoliaceae,4,0.0,100.0,1,,unmapped,,form
+543,Xylosma,Salicaceae,4,0.0,100.0,2,,unmapped,,form
+544,Zanthozylum,Rutaceae,4,0.0,100.0,1,,unmapped,,form
+545,Acokanthera,Apocynaceae,3,0.0,100.0,2,,unmapped,,form
+546,Allophylus,Sapindaceae,3,0.0,100.0,1,,unmapped,,form
+547,Artocarpus,Moraceae,3,0.0,100.0,1,,unmapped,,form
+548,Ceonothus,Rhamnaceae,3,0.0,100.0,1,,unmapped,,form
+549,Choricarpia,Myrtaceae,3,0.0,100.0,1,,unmapped,,form
+550,Condalia,Rhamnaceae,3,0.0,100.0,1,,unmapped,,form
+551,Crataegomespilus,Rosaceae,3,0.0,100.0,2,,unmapped,,form
+552,Entelea,Malvaceae,3,0.0,100.0,1,,stand-in,small_multistem → multistem,own model
+553,Euroschinus,Anacardiaceae,3,0.0,100.0,1,,unmapped,,form
+554,Fuschia,,3,0.0,100.0,1,,unmapped,,form
+555,Geoffraea,Fabaceae,3,0.0,100.0,1,,unmapped,,form
+556,Goodenia,Goodeniaceae,3,0.0,100.0,1,,unmapped,,form
+557,Hebe,Plantaginaceae,3,0.0,100.0,3,,unmapped,,form
+558,Hedycarya,Monimiaceae,3,0.0,100.0,1,,stand-in,small_multistem → multistem,own model
+559,Hexachlamys,Myrtaceae,3,0.0,100.0,1,,unmapped,,form
+560,Lindera,Lauraceae,3,0.0,100.0,3,,unmapped,,form
+561,Litchi,Sapindaceae,3,0.0,100.0,1,,unmapped,,form
+562,Manilkara,Sapotaceae,3,0.0,100.0,2,,unmapped,,form
+563,Myrrhinium,Myrtaceae,3,0.0,100.0,1,,unmapped,,form
+564,Notholithocarpus,Fagaceae,3,0.0,100.0,1,,unmapped,,form
+565,Oreopanax,Araliaceae,3,0.0,100.0,1,,unmapped,,form
+566,Pereskia,Cactaceae,3,0.0,100.0,1,,unmapped,,form
+567,Pseudowintera,Winteraceae,3,0.0,100.0,1,,stand-in,small_multistem → multistem,own model
+568,Psychotria,Rubiaceae,3,0.0,100.0,2,,unmapped,,form
+569,Rapanea,Primulaceae,3,0.0,100.0,1,,unmapped,,form
+570,Raphiolepis,Rosaceae,3,0.0,100.0,1,,unmapped,,form
+571,Roseodendron,Bignoniaceae,3,0.0,100.0,1,,unmapped,,form
+572,Sapindus,Sapindaceae,3,0.0,100.0,2,,unmapped,,form
+573,Scutia,Rhamnaceae,3,0.0,100.0,1,,unmapped,,form
+574,Shepherdia,Elaeagnaceae,3,0.0,100.0,1,,unmapped,,form
+575,Sycoparrotia,Hamamelidaceae,3,0.0,100.0,2,,unmapped,,form
+576,Tamarindus,Fabaceae,3,0.0,100.0,1,,unmapped,,form
+577,Thryptomene,Myrtaceae,3,0.0,100.0,1,,unmapped,,form
+578,Vachellia,Fabaceae,3,0.0,100.0,1,,stand-in,"desert_broadleaf → palo_verde, mesquite",own model
+579,Weinmannia,Cunoniaceae,3,0.0,100.0,1,,stand-in,small_multistem → multistem,own model
+580,Westringia,Lamiaceae,3,0.0,100.0,3,,unmapped,,form
+581,Wodyetia,Arecaceae,3,0.0,100.0,2,,stand-in,palm_crownshaft → crownshaft_palm,own model
+582,Zamia,Zamiaceae,3,0.0,100.0,1,,unmapped,,form
+583,Acerifolia,,2,0.0,100.0,1,,unmapped,,form
+584,Acoelorrhaphe,Arecaceae,2,0.0,100.0,1,,unmapped,,form
+585,Acronychia,Rutaceae,2,0.0,100.0,1,,unmapped,,form
+586,Agave,Asparagaceae,2,0.0,100.0,2,,unmapped,,form
+587,Aloysia,Verbenaceae,2,0.0,100.0,2,,unmapped,,form
+588,Angohpora,Myrtaceae,2,0.0,100.0,1,,unmapped,,form
+589,Argania,Sapotaceae,2,0.0,100.0,1,,unmapped,,form
+590,Aria,Rosaceae,2,0.0,100.0,2,,unmapped,,form
+591,Aspidosperma,Apocynaceae,2,0.0,100.0,1,,unmapped,,form
+592,Atalaya,Sapindaceae,2,0.0,100.0,1,,unmapped,,form
+593,Beilschmedia,Lauraceae,2,0.0,100.0,1,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+594,Bolusanthus,Fabaceae,2,0.0,100.0,1,,unmapped,,form
+595,Bouganvillea,Nyctaginaceae,2,0.0,100.0,2,,unmapped,,form
+596,Brugsmansia,Solanaceae,2,0.0,100.0,1,,unmapped,,form
+597,Bucida,Combretaceae,2,0.0,100.0,1,,unmapped,,form
+598,Calycanthus,Calycanthaceae,2,0.0,100.0,2,,unmapped,,form
+599,Camillea,,2,0.0,100.0,1,,unmapped,,form
+600,Carissa,Apocynaceae,2,0.0,100.0,1,,unmapped,,form
+601,Carmichaelia,Fabaceae,2,0.0,100.0,1,,stand-in,small_multistem → multistem,own model
+602,Carrierea,Salicaceae,2,0.0,100.0,1,,unmapped,,form
+603,Cascabela,Apocynaceae,2,0.0,100.0,1,,unmapped,,form
+604,Casimiroa,Rutaceae,2,0.0,100.0,2,,unmapped,,form
+605,Castaneopis,,2,0.0,100.0,1,,unmapped,,form
+606,Celtica,Poaceae,2,0.0,100.0,1,,unmapped,,form
+607,Cladratis,Fabaceae,2,0.0,100.0,1,,unmapped,,form
+608,Coccothrinax,Arecaceae,2,0.0,100.0,2,,unmapped,,form
+609,Cocus,Arecaceae,2,0.0,100.0,1,,unmapped,,form
+610,Cotinifolia,,2,0.0,100.0,1,,unmapped,,form
+611,Couroupita,Lecythidaceae,2,0.0,100.0,1,,unmapped,,form
+612,Curtisia,Curtisiaceae,2,0.0,100.0,1,,unmapped,,form
+613,Deutzia,Hydrangeaceae,2,0.0,100.0,2,,unmapped,,form
+614,Dipteronia,Sapindaceae,2,0.0,100.0,1,,unmapped,,form
+615,Drimis,,2,0.0,100.0,1,,unmapped,,form
+616,Dysoxylum,Meliaceae,2,0.0,100.0,2,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+617,Encephalartos,Zamiaceae,2,0.0,100.0,1,,unmapped,,form
+618,Erica,Ericaceae,2,0.0,100.0,2,,stand-in,small_multistem → multistem,own model
+619,Exbucklandia,Hamamelidaceae,2,0.0,100.0,1,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+620,Excelsa,,2,0.0,100.0,1,,unmapped,,form
+621,Fokienia,Cupressaceae,2,0.0,100.0,1,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+622,Ginko,Ginkgoaceae,2,0.0,100.0,2,,unmapped,,form
+623,Gledister,,2,0.0,100.0,1,,unmapped,,form
+624,Gronophyllum,Arecaceae,2,0.0,100.0,1,,unmapped,,form
+625,Guihaia,Arecaceae,2,0.0,100.0,1,,unmapped,,form
+626,Guioa,Sapindaceae,2,0.0,100.0,1,,unmapped,,form
+627,Hedear,Araliaceae,2,0.0,100.0,1,,unmapped,,form
+628,Helietta,Rutaceae,2,0.0,100.0,1,,unmapped,,form
+629,Hemiptelea,Ulmaceae,2,0.0,100.0,2,,unmapped,,form
+630,Illicium,Schisandraceae,2,0.0,100.0,1,,stand-in,small_multistem → multistem,own model
+631,Jacksonia,Fabaceae,2,0.0,100.0,2,,unmapped,,form
+632,Kalmia,Ericaceae,2,0.0,100.0,1,,unmapped,,form
+633,Keteleeria,Pinaceae,2,0.0,100.0,1,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+634,Kigelia,Bignoniaceae,2,0.0,100.0,1,,unmapped,,form
+635,Koelruteria,Sapindaceae,2,0.0,100.0,1,,unmapped,,form
+636,Lantana,Verbenaceae,2,0.0,100.0,2,,unmapped,,form
+637,Lavatera,Malvaceae,2,0.0,100.0,2,,unmapped,,form
+638,Lepidozamia,Zamiaceae,2,0.0,100.0,2,,unmapped,,form
+639,Livistrona,Arecaceae,2,0.0,100.0,1,,unmapped,,form
+640,Mimusops,Sapotaceae,2,0.0,100.0,1,,unmapped,,form
+641,Mischocarpus,Sapindaceae,2,0.0,100.0,1,,unmapped,,form
+642,Nandina,Berberidaceae,2,0.0,100.0,1,,unmapped,,form
+643,Neopanax,Araliaceae,2,0.0,100.0,1,,stand-in,small_multistem → multistem,own model
+644,Nephelium,Sapindaceae,2,0.0,100.0,1,,unmapped,,form
+645,Oemleria,Rosaceae,2,0.0,100.0,1,,unmapped,,form
+646,Oxydendron,Ericaceae,2,0.0,100.0,1,,unmapped,,form
+647,Paliurus,Rhamnaceae,2,0.0,100.0,2,,unmapped,,form
+648,Parasenegalia,Fabaceae,2,0.0,100.0,1,,unmapped,,form
+649,Persoonia,Proteaceae,2,0.0,100.0,1,,unmapped,,form
+650,Physocarpus,Rosaceae,2,0.0,100.0,1,,unmapped,,form
+651,Pleiogynium,Anacardiaceae,2,0.0,100.0,1,,unmapped,,form
+652,Portulacaria,Didiereaceae,2,0.0,100.0,1,,unmapped,,form
+653,Pseudobombax,Malvaceae,2,0.0,100.0,1,,unmapped,,form
+654,Psoralea,Fabaceae,2,0.0,100.0,1,,unmapped,,form
+655,Santalum,Santalaceae,2,0.0,100.0,2,,unmapped,,form
+656,Symcareia,,2,0.0,100.0,1,,unmapped,,form
+657,Syxygium,Myrtaceae,2,0.0,100.0,1,,unmapped,,form
+658,Tessaria,Asteraceae,2,0.0,100.0,1,,unmapped,,form
+659,Tetraplasadra,Araliaceae,2,0.0,100.0,1,,unmapped,,form
+660,Virgillia,Fabaceae,2,0.0,100.0,2,,unmapped,,form
+661,Weigela,Caprifoliaceae,2,0.0,100.0,1,,unmapped,,form
+662,Westringea,Lamiaceae,2,0.0,100.0,1,,unmapped,,form
+663,Widdringtonia,Cupressaceae,2,0.0,100.0,1,,unmapped,,form
+664,Acrocarpus,Fabaceae,1,0.0,100.0,1,,unmapped,,form
+665,Actinodaphne,Lauraceae,1,0.0,100.0,1,,unmapped,,form
+666,Adasonia,,1,0.0,100.0,1,,unmapped,,form
+667,Alstonia,Apocynaceae,1,0.0,100.0,1,,stand-in,"tiered_broadleaf → ash_medium, cabbage_tree, jacaranda, multistem, oak_medium, pohutukawa",own model
+668,Alyogyne,Malvaceae,1,0.0,100.0,1,,unmapped,,form
+669,Anacardium,Anacardiaceae,1,0.0,100.0,1,,unmapped,,form
+670,Antidesma,Phyllanthaceae,1,0.0,100.0,1,,unmapped,,form
+671,Archidendron,Fabaceae,1,0.0,100.0,1,,unmapped,,form
+672,Arytera,Sapindaceae,1,0.0,100.0,1,,unmapped,,form
+673,Athrotaxis,Cupressaceae,1,0.0,100.0,1,,unmapped,,form
+674,Attalea,Arecaceae,1,0.0,100.0,1,,own,"attalea_palm, babassu_palm",
+675,Avelana,Betulaceae,1,0.0,100.0,1,,unmapped,,form
+676,Averrhoa,Oxalidaceae,1,0.0,100.0,1,,unmapped,,form
+677,Azalea,,1,0.0,100.0,1,,unmapped,,form
+678,Barklya,Fabaceae,1,0.0,100.0,1,,unmapped,,form
+679,Barringtonia,Lecythidaceae,1,0.0,100.0,1,,unmapped,,form
+680,Beccariophoenix,Arecaceae,1,0.0,100.0,1,,unmapped,,form
+681,Bertholletia,Lecythidaceae,1,0.0,100.0,1,,own,brazil_nut_alive,
+682,Bismarkia,Arecaceae,1,0.0,100.0,1,,unmapped,,form
+683,Bumelia,Sapotaceae,1,0.0,100.0,1,,unmapped,,form
+684,Butya,,1,0.0,100.0,1,,unmapped,,form
+685,Butyagrus,Arecaceae,1,0.0,100.0,1,,unmapped,,form
+686,Cactus,Cactaceae,1,0.0,100.0,1,,unmapped,,form
+687,Cajanus,Fabaceae,1,0.0,100.0,1,,unmapped,,form
+688,Calpurnia,Fabaceae,1,0.0,100.0,1,,unmapped,,form
+689,Camptotheca,Nyssaceae,1,0.0,100.0,1,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+690,Castanospora,Sapindaceae,1,0.0,100.0,1,,unmapped,,form
+691,Cavanillesia,Malvaceae,1,0.0,100.0,1,,unmapped,,form
+692,Cecropia,Urticaceae,1,0.0,100.0,1,,own,cecropia,
+693,Cephalanthus,Rubiaceae,1,0.0,100.0,1,,unmapped,,form
+694,Cercocarpus,Rosaceae,1,0.0,100.0,1,,unmapped,,form
+695,Chimonobambusa,Poaceae,1,0.0,100.0,1,,unmapped,,form
+696,Cissus,Vitaceae,1,0.0,100.0,1,,unmapped,,form
+697,Clethra,Clethraceae,1,0.0,100.0,1,,stand-in,small_multistem → multistem,own model
+698,Colliguaja,Euphorbiaceae,1,0.0,100.0,1,,unmapped,,form
+699,Colutea,Fabaceae,1,0.0,100.0,1,,unmapped,,form
+700,Coprosmia,Rubiaceae,1,0.0,100.0,1,,unmapped,,form
+701,Cordalyne,,1,0.0,100.0,1,,unmapped,,form
+702,Coriaria,Coriariaceae,1,0.0,100.0,1,,stand-in,small_multistem → multistem,own model
+703,Cornuta,Lamiaceae,1,0.0,100.0,1,,unmapped,,form
+704,Cunonia,Cunoniaceae,1,0.0,100.0,1,,unmapped,,form
+705,Cyrtostachys,Arecaceae,1,0.0,100.0,1,,unmapped,,form
+706,Daphniphyllum,Daphniphyllaceae,1,0.0,100.0,1,,unmapped,,form
+707,Darwinia,Myrtaceae,1,0.0,100.0,1,,unmapped,,form
+708,Datura,Solanaceae,1,0.0,100.0,1,,unmapped,,form
+709,Davidsonia,Cunoniaceae,1,0.0,100.0,1,,unmapped,,form
+710,Dichotomanthes,Rosaceae,1,0.0,100.0,1,,stand-in,small_multistem → multistem,own model
+711,Dominantbeya,,1,0.0,100.0,1,,unmapped,,form
+712,Doryanthes,Doryanthaceae,1,0.0,100.0,1,,unmapped,,form
+713,Drypetes,Putranjivaceae,1,0.0,100.0,1,,unmapped,,form
+714,Durio,Malvaceae,1,0.0,100.0,1,,unmapped,,form
+715,Dyospiros,Ebenaceae,1,0.0,100.0,1,,unmapped,,form
+716,Dysloxyum,,1,0.0,100.0,1,,unmapped,,form
+717,Enkianthus,Ericaceae,1,0.0,100.0,1,,unmapped,,form
+718,Erithrina,Fabaceae,1,0.0,100.0,1,,unmapped,,form
+719,Erythryna,Fabaceae,1,0.0,100.0,1,,unmapped,,form
+720,Eucaliptus,Myrtaceae,1,0.0,100.0,1,,unmapped,,form
+721,Euptelea,Eupteleaceae,1,0.0,100.0,1,,unmapped,,form
+722,Evonymus,Celastraceae,1,0.0,100.0,1,,unmapped,,form
+723,Fagraea,Gentianaceae,1,0.0,100.0,1,,unmapped,,form
+724,Fargesia,Poaceae,1,0.0,100.0,1,,unmapped,,form
+725,Fitzroya,Cupressaceae,1,0.0,100.0,1,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+726,Floydia,Proteaceae,1,0.0,100.0,1,,unmapped,,form
+727,Garcinia,Clusiaceae,1,0.0,100.0,1,,unmapped,,form
+728,Gigasiphon,Fabaceae,1,0.0,100.0,1,,unmapped,,form
+729,Grewia,Malvaceae,1,0.0,100.0,1,,unmapped,,form
+730,Guazuma,Malvaceae,1,0.0,100.0,1,,unmapped,,form
+731,Gymnosporia,Celastraceae,1,0.0,100.0,1,,unmapped,,form
+732,Helliptica,,1,0.0,100.0,1,,unmapped,,form
+733,Hernandia,Hernandiaceae,1,0.0,100.0,1,,unmapped,,form
+734,Hura,Euphorbiaceae,1,0.0,100.0,1,,unmapped,,form
+735,Hydnocarpus,Achariaceae,1,0.0,100.0,1,,unmapped,,form
+736,Hymenaea,Fabaceae,1,0.0,100.0,1,,unmapped,,form
+737,Hymenanthera,Violaceae,1,0.0,100.0,1,,unmapped,,form
+738,Hyphaene,Arecaceae,1,0.0,100.0,1,,unmapped,,form
+739,Jacquinia,Primulaceae,1,0.0,100.0,1,,unmapped,,form
+740,Jugulans,Juglandaceae,1,0.0,100.0,1,,unmapped,,form
+741,Kageneckia,Rosaceae,1,0.0,100.0,1,,unmapped,,form
+742,Laburnocytissus,Fabaceae,1,0.0,100.0,1,,stand-in,"small_round → multistem, ash_medium, oak_medium",own model
+743,Lagarostrobos,Podocarpaceae,1,0.0,100.0,1,,stand-in,"conical_conifer → pine_medium, pine_mature",own model
+744,Leucopogon,Ericaceae,1,0.0,100.0,1,,unmapped,,form
+745,Liriodendrum,,1,0.0,100.0,1,,unmapped,,form
+746,Lithrea,Anacardiaceae,1,0.0,100.0,1,,unmapped,,form
+747,Litsea,Lauraceae,1,0.0,100.0,1,,unmapped,,form
+748,Lomatia,Proteaceae,1,0.0,100.0,1,,stand-in,small_multistem → multistem,own model
+749,Lonchocarpus,Fabaceae,1,0.0,100.0,1,,unmapped,,form
+750,Lophozonia,Nothofagaceae,1,0.0,100.0,1,,stand-in,"broad_round → oak_medium, ash_medium, jacaranda",own model
+751,Machilus,Lauraceae,1,0.0,100.0,1,,unmapped,,form
+752,Mackaya,Acanthaceae,1,0.0,100.0,1,,unmapped,,form
+753,Macrantha,Brassicaceae,1,0.0,100.0,1,,unmapped,,form
+754,Mammea,Calophyllaceae,1,0.0,100.0,1,,unmapped,,form
+755,Meliosma,Sabiaceae,1,0.0,100.0,1,,unmapped,,form
+756,Melliodendron,Styracaceae,1,0.0,100.0,1,,unmapped,,form
+757,Microbiota,Cupressaceae,1,0.0,100.0,1,,unmapped,,form
+758,Myrcianthes,Myrtaceae,1,0.0,100.0,1,,unmapped,,form
+759,Myricaria,Tamaricaceae,1,0.0,100.0,1,,unmapped,,form
+760,Nectandra,Lauraceae,1,0.0,100.0,1,,unmapped,,form
+761,Nuxia,Stilbaceae,1,0.0,100.0,1,,unmapped,,form
+762,Ocotea,Lauraceae,1,0.0,100.0,1,,unmapped,,form
+763,Orixa,Rutaceae,1,0.0,100.0,1,,unmapped,,form
+764,Owenia,Meliaceae,1,0.0,100.0,1,,unmapped,,form
+765,Pachira,Malvaceae,1,0.0,100.0,1,,unmapped,,form
+766,Parajubaea,Arecaceae,1,0.0,100.0,1,,unmapped,,form
+767,Parthenium,Asteraceae,1,0.0,100.0,1,,unmapped,,form
+768,Patagonula,Cordiaceae,1,0.0,100.0,1,,unmapped,,form
+769,Pelargonium,Geraniaceae,1,0.0,100.0,1,,unmapped,,form
+770,Perovskia,Lamiaceae,1,0.0,100.0,1,,unmapped,,form
+771,Phyllirea,Oleaceae,1,0.0,100.0,1,,unmapped,,form
+772,Pistachia,Anacardiaceae,1,0.0,100.0,1,,unmapped,,form
+773,Plumbago,Plumbaginaceae,1,0.0,100.0,1,,unmapped,,form
+774,Pourthiaea,Rosaceae,1,0.0,100.0,1,,unmapped,,form
+775,Prostanthera,Lamiaceae,1,0.0,100.0,1,,unmapped,,form
+776,Pseudosasa,Poaceae,1,0.0,100.0,1,,unmapped,,form
+777,Pseudotaxus,Taxaceae,1,0.0,100.0,1,,unmapped,,form
+778,Pterygota,Malvaceae,1,0.0,100.0,1,,unmapped,,form
+779,Ravanea,,1,0.0,100.0,1,,unmapped,,form
+780,Reynoldsia,Araliaceae,1,0.0,100.0,1,,unmapped,,form
+781,Rhaphiolepsis,Rosaceae,1,0.0,100.0,1,,stand-in,small_multistem → multistem,own model
+782,Schinopsis,Anacardiaceae,1,0.0,100.0,1,,unmapped,,form
+783,Sinowilsonia,Hamamelidaceae,1,0.0,100.0,1,,unmapped,,form
+784,Spartium,Fabaceae,1,0.0,100.0,1,,unmapped,,form
+785,Spondias,Anacardiaceae,1,0.0,100.0,1,,unmapped,,form
+786,Stypheliodes,,1,0.0,100.0,1,,unmapped,,form
+787,Synadenium,Euphorbiaceae,1,0.0,100.0,1,,unmapped,,form
+788,Tarchonanthus,Asteraceae,1,0.0,100.0,1,,unmapped,,form
+789,Tectona,Lamiaceae,1,0.0,100.0,1,,unmapped,,form
+790,Templetonia,Fabaceae,1,0.0,100.0,1,,unmapped,,form
+791,Tetracentron,Trochodendraceae,1,0.0,100.0,1,,unmapped,,form
+792,Thuya,Cupressaceae,1,0.0,100.0,1,,unmapped,,form
+793,Toechima,Sapindaceae,1,0.0,100.0,1,,unmapped,,form
+794,Toronia,Proteaceae,1,0.0,100.0,1,,stand-in,small_multistem → multistem,own model
+795,Toxicodendron,Anacardiaceae,1,0.0,100.0,1,,unmapped,,form
+796,Ulex,Fabaceae,1,0.0,100.0,1,,unmapped,,form
+797,Vallesia,Apocynaceae,1,0.0,100.0,1,,unmapped,,form
+798,Vauquelinia,Rosaceae,1,0.0,100.0,1,,stand-in,small_multistem → multistem,own model
+799,Vepris,Rutaceae,1,0.0,100.0,1,,unmapped,,form
+800,Vite,Lamiaceae,1,0.0,100.0,1,,unmapped,,form
+801,Volkameria,Lamiaceae,1,0.0,100.0,1,,unmapped,,form
+802,Wallaceodendron,Fabaceae,1,0.0,100.0,1,,unmapped,,form
+803,Wygelia,,1,0.0,100.0,1,,unmapped,,form
