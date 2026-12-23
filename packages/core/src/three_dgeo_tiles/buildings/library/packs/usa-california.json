@@ -1118,97 +1118,45 @@
     }
    },
    {
-    "id": "sided-townhouse-row",
-    "label": "Two-storey sided townhouse row",
+    "use": "sided-townhouse-row",
     "weight": 0.18,
-    "eras": "1980-now",
-    "wall": {
-     "material": "weatherboard_painted",
-     "palette": [
-      {
-       "colour": "#c2b8a8",
-       "weight": 0.2
-      },
-      {
-       "colour": "#f0ebe0",
-       "weight": 0.18
-      },
-      {
-       "colour": "#8a9a7a",
-       "weight": 0.14
-      },
-      {
-       "colour": "#6f8597",
-       "weight": 0.12
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.12
-      },
-      {
-       "colour": "#9a9c98",
-       "weight": 0.12
-      },
-      {
-       "colour": "#d9c3a3",
-       "weight": 0.08
-      },
-      {
-       "colour": "#4a4f55",
-       "weight": 0.04
-      }
-     ]
+    "typical": {
+     "pitch_deg": 22
     },
-    "trim": {
-     "lightness": 0.25
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.0,
-     "storey_m": 2.8,
-     "width": 0.3,
-     "height": 0.48,
-     "sill_m": 0.85,
-     "frame_m": 0.07,
-     "panes": [
-      1,
-      2
-     ],
-     "shutters": 0.2
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.2
-      },
-      {
-       "colour": "#7a2a26",
-       "weight": 0.15
-      },
-      {
-       "colour": "#2f3133",
-       "weight": 0.15
-      },
-      {
-       "colour": "#243a55",
-       "weight": 0.1
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.1
-      }
-     ]
-    },
-    "porch": {
-     "kind": "stoop",
-     "depth_m": 1.2,
-     "width_share": 0.15
-    },
+    "wall_palette": [
+     {
+      "colour": "#c2b8a8",
+      "weight": 0.2
+     },
+     {
+      "colour": "#f0ebe0",
+      "weight": 0.18
+     },
+     {
+      "colour": "#8a9a7a",
+      "weight": 0.14
+     },
+     {
+      "colour": "#6f8597",
+      "weight": 0.12
+     },
+     {
+      "colour": "#8a6a4a",
+      "weight": 0.12
+     },
+     {
+      "colour": "#9a9c98",
+      "weight": 0.12
+     },
+     {
+      "colour": "#d9c3a3",
+      "weight": 0.08
+     },
+     {
+      "colour": "#4a4f55",
+      "weight": 0.04
+     }
+    ],
     "roof": {
      "materials": {
       "asphalt_shingle": 0.85,
@@ -1231,15 +1179,7 @@
        "colour": "#8a7a66",
        "weight": 0.2
       }
-     ],
-     "eaves_m": 0.4
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 6.5,
-     "depth_m": 11.0,
-     "roof_form": "gable",
-     "pitch_deg": 22
+     ]
     }
    },
    {
@@ -1503,101 +1443,8 @@
     }
    },
    {
-    "id": "panel-townhouse-dark",
-    "label": "Three-storey flat-roofed infill townhouses",
-    "weight": 0.1,
-    "eras": "2010-now",
-    "wall": {
-     "material": "fibre_cement_sheet",
-     "palette": [
-      {
-       "colour": "#33373b",
-       "weight": 0.4
-      },
-      {
-       "colour": "#5c6166",
-       "weight": 0.25
-      },
-      {
-       "colour": "#d8d6d0",
-       "weight": 0.2
-      },
-      {
-       "colour": "#8a5a3c",
-       "weight": 0.15
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.0,
-     "storey_m": 3.0,
-     "width": 0.38,
-     "height": 0.55,
-     "sill_m": 0.7,
-     "frame_m": 0.07,
-     "panes": [
-      1,
-      1
-     ],
-     "frame": {
-      "colour": "#1e1f21"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#1e1f21",
-       "weight": 0.6
-      },
-      {
-       "colour": "#8a5a3c",
-       "weight": 0.4
-      }
-     ]
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 1.0,
-     "width_share": 0.2
-    },
-    "roof": {
-     "materials": {
-      "membrane": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8f9294",
-       "weight": 0.35
-      },
-      {
-       "colour": "#dcdcd8",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8c8478",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a3a3c",
-       "weight": 0.15
-      }
-     ],
-     "eaves_m": 0.05
-    },
-    "balcony": {
-     "share": 0.5,
-     "kind": "roof deck or small steel balcony"
-    },
-    "typical": {
-     "storeys": 3,
-     "width_m": 5.5,
-     "depth_m": 12.0,
-     "roof_form": "flat"
-    }
+    "use": "panel-townhouse-dark",
+    "weight": 0.1
    },
    {
     "id": "shed-roof-townhouse",
@@ -1697,127 +1544,8 @@
   ],
   "apartment_block": [
    {
-    "id": "stucco-garden-walk-up",
-    "label": "Two- and three-storey stucco garden apartments",
-    "weight": 0.24,
-    "eras": "1960-1999",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#e6d8c0",
-       "weight": 0.22
-      },
-      {
-       "colour": "#d9c3a3",
-       "weight": 0.18
-      },
-      {
-       "colour": "#f0ebe0",
-       "weight": 0.15
-      },
-      {
-       "colour": "#c2b8a8",
-       "weight": 0.12
-      },
-      {
-       "colour": "#9a9c98",
-       "weight": 0.1
-      },
-      {
-       "colour": "#c8a882",
-       "weight": 0.08
-      },
-      {
-       "colour": "#6f8597",
-       "weight": 0.08
-      },
-      {
-       "colour": "#8a9a7a",
-       "weight": 0.07
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.8,
-     "storey_m": 2.8,
-     "width": 0.45,
-     "height": 0.42,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a3f44",
-       "weight": 0.6
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.4
-      }
-     ],
-     "kind": "glazed"
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 1.5,
-     "width_share": 0.1
-    },
-    "roof": {
-     "materials": {
-      "asphalt_shingle": 0.5,
-      "membrane": 0.2,
-      "concrete_tile": 0.15,
-      "clay_barrel_tile": 0.15
-     },
-     "fallback_palette": [
-      {
-       "colour": "#6b6b6b",
-       "weight": 0.25
-      },
-      {
-       "colour": "#5a4a3c",
-       "weight": 0.22
-      },
-      {
-       "colour": "#a8553a",
-       "weight": 0.18
-      },
-      {
-       "colour": "#3a3a3c",
-       "weight": 0.15
-      },
-      {
-       "colour": "#8a7a66",
-       "weight": 0.12
-      },
-      {
-       "colour": "#b08a6a",
-       "weight": 0.08
-      }
-     ],
-     "eaves_m": 0.5
-    },
-    "balcony": {
-     "share": 0.5,
-     "kind": "timber or steel-railed, with access walkways"
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 36.0,
-     "depth_m": 12.0,
-     "roof_form": "hip",
-     "pitch_deg": 20
-    }
+    "use": "stucco-garden-walk-up",
+    "weight": 0.24
    },
    {
     "id": "dingbat",
@@ -2354,117 +2082,9 @@
   ],
   "shop_office_lowrise": [
    {
-    "id": "stucco-strip-mall",
-    "label": "Stucco strip mall or mini-mall",
+    "use": "stucco-strip-mall",
     "weight": 0.28,
-    "eras": "1960-now",
-    "note": "A tile skirt on the front of a flat roof cannot be expressed.",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#e6d8c0",
-       "weight": 0.28
-      },
-      {
-       "colour": "#d9c3a3",
-       "weight": 0.22
-      },
-      {
-       "colour": "#f0ebe0",
-       "weight": 0.15
-      },
-      {
-       "colour": "#c8a882",
-       "weight": 0.12
-      },
-      {
-       "colour": "#9a9c98",
-       "weight": 0.1
-      },
-      {
-       "colour": "#c2b8a8",
-       "weight": 0.08
-      },
-      {
-       "colour": "#a8785a",
-       "weight": 0.05
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 6.0,
-     "storey_m": 4.2,
-     "width": 0.85,
-     "height": 0.6,
-     "sill_m": 0.3,
-     "frame_m": 0.07,
-     "panes": [
-      3,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a3f44",
-       "weight": 0.6
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.4
-      }
-     ],
-     "kind": "shopfront",
-     "width_m": 1.8,
-     "height_m": 2.4
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 2.5,
-     "width_share": 1.0
-    },
-    "roof": {
-     "materials": {
-      "membrane": 0.6,
-      "gravel": 0.25,
-      "clay_barrel_tile": 0.15
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8f9294",
-       "weight": 0.35
-      },
-      {
-       "colour": "#dcdcd8",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8c8478",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a3a3c",
-       "weight": 0.15
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 45.0,
-     "depth_m": 18.0,
-     "roof_form": "flat",
-     "plan": "L",
-     "wing_m": [
-      18.0,
-      12.0
-     ]
-    }
+    "note": "A tile skirt on the front of a flat roof cannot be expressed."
    },
    {
     "id": "stucco-main-street-block",
@@ -2708,78 +2328,35 @@
     }
    },
    {
-    "id": "sided-gable-shop",
-    "label": "Sided gabled shop or office",
+    "use": "sided-gable-shop",
     "weight": 0.1,
-    "eras": "1900-now",
-    "wall": {
-     "material": "weatherboard_painted",
-     "palette": [
-      {
-       "colour": "#f0ebe0",
-       "weight": 0.25
-      },
-      {
-       "colour": "#c2b8a8",
-       "weight": 0.22
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.18
-      },
-      {
-       "colour": "#9a9c98",
-       "weight": 0.15
-      },
-      {
-       "colour": "#8a9a7a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#6f8597",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.25
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 4.0,
-     "storey_m": 3.2,
-     "width": 0.5,
-     "height": 0.45,
-     "sill_m": 0.8,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a3f44",
-       "weight": 0.6
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.4
-      }
-     ],
-     "kind": "glazed"
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 1.5,
-     "width_share": 0.3
-    },
-    "roof": {
-     "materials": {
-      "asphalt_shingle": 0.85,
-      "standing_seam": 0.15
+    "wall_palette": [
+     {
+      "colour": "#f0ebe0",
+      "weight": 0.25
      },
+     {
+      "colour": "#c2b8a8",
+      "weight": 0.22
+     },
+     {
+      "colour": "#8a6a4a",
+      "weight": 0.18
+     },
+     {
+      "colour": "#9a9c98",
+      "weight": 0.15
+     },
+     {
+      "colour": "#8a9a7a",
+      "weight": 0.1
+     },
+     {
+      "colour": "#6f8597",
+      "weight": 0.1
+     }
+    ],
+    "roof": {
      "fallback_palette": [
       {
        "colour": "#6b6b6b",
@@ -2797,15 +2374,7 @@
        "colour": "#8a7a66",
        "weight": 0.2
       }
-     ],
-     "eaves_m": 0.5
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 16.0,
-     "depth_m": 11.0,
-     "roof_form": "gable",
-     "pitch_deg": 22
+     ]
     }
    }
   ],
@@ -2845,106 +2414,30 @@
     "weight": 0.12
    },
    {
-    "id": "downtown-brick-block",
-    "label": "Downtown brick office block",
+    "use": "downtown-brick-block",
     "weight": 0.12,
-    "eras": "1890-1959",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#c9a77c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#d8d0c0",
-       "weight": 0.25
-      },
-      {
-       "colour": "#e6d8c0",
-       "weight": 0.2
-      },
-      {
-       "colour": "#9c4a38",
-       "weight": 0.15
-      },
-      {
-       "colour": "#b08968",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "colour": "#cfc6b4"
-    },
-    "base": {
-     "material": "stone_ashlar",
-     "height_m": 3.0,
-     "colour": "#b8b0a0"
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 2.8,
-     "storey_m": 3.9,
-     "width": 0.45,
-     "height": 0.55,
-     "sill_m": 0.9,
-     "frame_m": 0.1,
-     "panes": [
-      1,
-      2
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a3f44",
-       "weight": 0.6
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.4
-      }
-     ],
-     "kind": "glazed",
-     "width_m": 2.4,
-     "height_m": 2.6
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 1.5,
-     "width_share": 0.15
-    },
-    "roof": {
-     "materials": {
-      "membrane": 0.7,
-      "gravel": 0.3
+    "wall_palette": [
+     {
+      "colour": "#c9a77c",
+      "weight": 0.3
      },
-     "fallback_palette": [
-      {
-       "colour": "#8f9294",
-       "weight": 0.35
-      },
-      {
-       "colour": "#dcdcd8",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8c8478",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a3a3c",
-       "weight": 0.15
-      }
-     ]
-    },
-    "typical": {
-     "storeys": 5,
-     "width_m": 24.0,
-     "depth_m": 36.0,
-     "roof_form": "flat"
-    }
+     {
+      "colour": "#d8d0c0",
+      "weight": 0.25
+     },
+     {
+      "colour": "#e6d8c0",
+      "weight": 0.2
+     },
+     {
+      "colour": "#9c4a38",
+      "weight": 0.15
+     },
+     {
+      "colour": "#b08968",
+      "weight": 0.1
+     }
+    ]
    },
    {
     "use": "intl-metal-panel-office",
@@ -2969,98 +2462,30 @@
     "weight": 0.14
    },
    {
-    "id": "masonry-setback-tower",
-    "label": "Masonry-clad early skyscraper",
+    "use": "masonry-setback-tower",
     "weight": 0.12,
-    "eras": "1890-1935",
     "note": "Setbacks and terracotta cannot be expressed; drawn as a stone-faced prism.",
-    "wall": {
-     "material": "stone_ashlar",
-     "palette": [
-      {
-       "colour": "#d8d0c0",
-       "weight": 0.35
-      },
-      {
-       "colour": "#c9c4b8",
-       "weight": 0.25
-      },
-      {
-       "colour": "#c9a77c",
-       "weight": 0.25
-      },
-      {
-       "colour": "#b08968",
-       "weight": 0.15
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.08
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 2.6,
-     "storey_m": 3.7,
-     "width": 0.45,
-     "height": 0.55,
-     "sill_m": 0.9,
-     "frame_m": 0.09,
-     "panes": [
-      1,
-      2
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b5a3a",
-       "weight": 0.6
-      },
-      {
-       "colour": "#3a3f44",
-       "weight": 0.4
-      }
-     ],
-     "kind": "double",
-     "width_m": 2.4,
-     "height_m": 3.0
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 2.0,
-     "width_share": 0.15
-    },
-    "roof": {
-     "materials": {
-      "membrane": 0.6,
-      "gravel": 0.4
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8f9294",
-       "weight": 0.35
-      },
-      {
-       "colour": "#dcdcd8",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8c8478",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a3a3c",
-       "weight": 0.15
-      }
-     ]
-    },
     "typical": {
-     "storeys": 13,
-     "width_m": 36.0,
-     "depth_m": 36.0,
-     "roof_form": "flat"
-    }
+     "storeys": 13
+    },
+    "wall_palette": [
+     {
+      "colour": "#d8d0c0",
+      "weight": 0.35
+     },
+     {
+      "colour": "#c9c4b8",
+      "weight": 0.25
+     },
+     {
+      "colour": "#c9a77c",
+      "weight": 0.25
+     },
+     {
+      "colour": "#b08968",
+      "weight": 0.15
+     }
+    ]
    }
   ],
   "industrial_shed": [
@@ -3404,79 +2829,9 @@
     }
    },
    {
-    "id": "open-pole-shed",
-    "label": "Open-sided pole shed",
+    "use": "open-pole-shed",
     "weight": 0.14,
-    "eras": "1950-now",
-    "note": "Open sides cannot be expressed; drawn as a closed metal shed with no windows or door.",
-    "wall": {
-     "material": "metal_ribbed",
-     "palette": [
-      {
-       "colour": "#a9adb0",
-       "weight": 0.4
-      },
-      {
-       "colour": "#d8d6d0",
-       "weight": 0.25
-      },
-      {
-       "colour": "#8c8578",
-       "weight": 0.2
-      },
-      {
-       "colour": "#7d2f2a",
-       "weight": 0.08
-      },
-      {
-       "colour": "#3d5a45",
-       "weight": 0.07
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.25
-    },
-    "windows": {
-     "shape": "none",
-     "bay_m": 4.5,
-     "storey_m": 4.0,
-     "width": 0.0,
-     "height": 0.0,
-     "sill_m": 0.0,
-     "frame_m": 0.07,
-     "panes": [
-      1,
-      1
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a9adb0",
-       "weight": 0.6
-      },
-      {
-       "colour": "#dcdcd8",
-       "weight": 0.2
-      },
-      {
-       "colour": "#8a5a44",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.3
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 24.0,
-     "depth_m": 9.0,
-     "roof_form": "shed",
-     "pitch_deg": 8
-    }
+    "note": "Open sides cannot be expressed; drawn as a closed metal shed with no windows or door."
    },
    {
     "id": "gable-timber-barn",
@@ -3573,110 +2928,8 @@
     }
    },
    {
-    "id": "post-frame-machine-shed",
-    "label": "Post-frame steel machine shed",
-    "weight": 0.12,
-    "eras": "1950-now",
-    "wall": {
-     "material": "metal_ribbed",
-     "palette": [
-      {
-       "colour": "#d8d6d0",
-       "weight": 0.3
-      },
-      {
-       "colour": "#c9b99a",
-       "weight": 0.22
-      },
-      {
-       "colour": "#7d2f2a",
-       "weight": 0.18
-      },
-      {
-       "colour": "#3d5a45",
-       "weight": 0.12
-      },
-      {
-       "colour": "#8c8578",
-       "weight": 0.1
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.08
-      }
-     ]
-    },
-    "trim": {
-     "colour": "#f2f0ea"
-    },
-    "windows": {
-     "shape": "none",
-     "bay_m": 4.9,
-     "storey_m": 5.0,
-     "width": 0.0,
-     "height": 0.0,
-     "sill_m": 0.0,
-     "frame_m": 0.07,
-     "panes": [
-      1,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.6
-      },
-      {
-       "colour": "#a9adb0",
-       "weight": 0.4
-      }
-     ],
-     "kind": "roller",
-     "width_m": 6.0,
-     "height_m": 4.3
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 0.9,
-      "standing_seam": 0.1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a9adb0",
-       "weight": 0.45
-      },
-      {
-       "colour": "#3a3a3c",
-       "weight": 0.15
-      },
-      {
-       "colour": "#6b6b6b",
-       "weight": 0.13
-      },
-      {
-       "colour": "#7a2e28",
-       "weight": 0.12
-      },
-      {
-       "colour": "#3d5a45",
-       "weight": 0.08
-      },
-      {
-       "colour": "#8a5a44",
-       "weight": 0.07
-      }
-     ],
-     "eaves_m": 0.3
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 30.0,
-     "depth_m": 18.0,
-     "roof_form": "gable",
-     "pitch_deg": 18
-    }
+    "use": "post-frame-machine-shed",
+    "weight": 0.12
    }
   ]
  }

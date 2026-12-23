@@ -39,7 +39,7 @@ def test_every_pack_loads_and_is_catalogued() -> None:
             look["id"] for group in pack["looks"].values() for look in group if look.get("shared")
         }
         assert own == set(catalogue["packs"][pid]["looks"])
-        assert used <= set(catalogue["shared"])
+        assert used <= set(catalogue["shared"]) | set(catalogue["national"].get(pid[:3], {}))
         assert catalogue["packs"][pid]["licence"] in ("CC-BY-4.0", "CC0-1.0")
     assert set(catalogue["materials"]) == set(packs.load_materials())
     assert set(catalogue["shared"]) == set(packs.load_shared())

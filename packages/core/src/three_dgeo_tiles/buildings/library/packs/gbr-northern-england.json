@@ -13,96 +13,31 @@
  "looks": {
   "detached_house": [
    {
-    "id": "estate-red-brick-house",
-    "label": "Post-war and estate brick house, concrete tiles",
+    "use": "estate-red-brick-house",
     "weight": 0.34,
-    "eras": "1945-now",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#9c4a35",
-       "weight": 0.42
-      },
-      {
-       "colour": "#7a5a48",
-       "weight": 0.3
-      },
-      {
-       "colour": "#a85c3e",
-       "weight": 0.14
-      },
-      {
-       "colour": "#b89b6a",
-       "weight": 0.14
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.25
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.6,
-     "storey_m": 2.6,
-     "width": 0.45,
-     "height": 0.45,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      3,
-      1
-     ],
-     "shutters": 0.0
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#f0ede4",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2b2a28",
-       "weight": 0.2
-      },
-      {
-       "colour": "#7a2a26",
-       "weight": 0.12
-      },
-      {
-       "colour": "#243a55",
-       "weight": 0.13
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.12
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.1
-      },
-      {
-       "colour": "#6b6a66",
-       "weight": 0.08
-      }
-     ]
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 0.8,
-     "width_share": 0.2
-    },
+    "wall_palette": [
+     {
+      "colour": "#9c4a35",
+      "weight": 0.42
+     },
+     {
+      "colour": "#7a5a48",
+      "weight": 0.3
+     },
+     {
+      "colour": "#a85c3e",
+      "weight": 0.14
+     },
+     {
+      "colour": "#b89b6a",
+      "weight": 0.14
+     }
+    ],
     "roof": {
      "materials": {
       "concrete_tile": 0.85,
       "slate": 0.1,
       "clay_pantile": 0.05
-     },
-     "material_by_colour": {
-      "reddish": {
-       "plain_clay_tile": 0.6,
-       "concrete_tile": 0.4
-      }
      },
      "fallback_palette": [
       {
@@ -121,98 +56,31 @@
        "colour": "#b5653a",
        "weight": 0.05
       }
-     ],
-     "eaves_m": 0.3
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 8.0,
-     "depth_m": 7.5,
-     "roof_form": "gable",
-     "pitch_deg": 37
+     ]
     }
    },
    {
-    "id": "interwar-bay-semi",
-    "label": "Inter-war hipped semi with a two-storey front bay",
+    "use": "interwar-bay-semi",
     "weight": 0.22,
-    "eras": "1919-1944",
     "note": "Drawn as the semi-detached pair. The two-storey bay and the rendered upper floor cannot be expressed.",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#9c4a35",
-       "weight": 0.45
-      },
-      {
-       "colour": "#7a5a48",
-       "weight": 0.3
-      },
-      {
-       "colour": "#a85c3e",
-       "weight": 0.1
-      },
-      {
-       "colour": "#e6dcb8",
-       "weight": 0.15
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.25
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.5,
-     "storey_m": 2.7,
-     "width": 0.5,
-     "height": 0.48,
-     "sill_m": 0.85,
-     "frame_m": 0.07,
-     "panes": [
-      3,
-      2
-     ],
-     "shutters": 0.0
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#f0ede4",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2b2a28",
-       "weight": 0.2
-      },
-      {
-       "colour": "#7a2a26",
-       "weight": 0.12
-      },
-      {
-       "colour": "#243a55",
-       "weight": 0.13
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.12
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.1
-      },
-      {
-       "colour": "#6b6a66",
-       "weight": 0.08
-      }
-     ]
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 0.9,
-     "width_share": 0.15
-    },
+    "wall_palette": [
+     {
+      "colour": "#9c4a35",
+      "weight": 0.45
+     },
+     {
+      "colour": "#7a5a48",
+      "weight": 0.3
+     },
+     {
+      "colour": "#a85c3e",
+      "weight": 0.1
+     },
+     {
+      "colour": "#e6dcb8",
+      "weight": 0.15
+     }
+    ],
     "roof": {
      "materials": {
       "concrete_tile": 0.45,
@@ -236,103 +104,13 @@
        "colour": "#8a5a44",
        "weight": 0.15
       }
-     ],
-     "eaves_m": 0.4
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 12.5,
-     "depth_m": 8.0,
-     "roof_form": "hip",
-     "pitch_deg": 42,
-     "plan": "L",
-     "wing_m": [
-      3.2,
-      1.2
      ]
     }
    },
    {
-    "id": "pebbledash-interwar-semi",
-    "label": "Pebbledashed or roughcast semi-detached pair",
+    "use": "pebbledash-interwar-semi",
     "weight": 0.14,
-    "eras": "1919-1960",
     "note": "Drawn as the semi-detached pair. Many really have a brick ground floor; that cannot be expressed.",
-    "wall": {
-     "material": "render_rough",
-     "palette": [
-      {
-       "colour": "#b5ae9f",
-       "weight": 0.45
-      },
-      {
-       "colour": "#e6dcb8",
-       "weight": 0.3
-      },
-      {
-       "colour": "#f0ede4",
-       "weight": 0.15
-      },
-      {
-       "colour": "#9a968f",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.25
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.5,
-     "storey_m": 2.7,
-     "width": 0.5,
-     "height": 0.48,
-     "sill_m": 0.85,
-     "frame_m": 0.07,
-     "panes": [
-      3,
-      2
-     ],
-     "shutters": 0.0
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#f0ede4",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2b2a28",
-       "weight": 0.2
-      },
-      {
-       "colour": "#7a2a26",
-       "weight": 0.12
-      },
-      {
-       "colour": "#243a55",
-       "weight": 0.13
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.12
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.1
-      },
-      {
-       "colour": "#6b6a66",
-       "weight": 0.08
-      }
-     ]
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 0.9,
-     "width_share": 0.15
-    },
     "roof": {
      "materials": {
       "concrete_tile": 0.6,
@@ -351,135 +129,34 @@
        "colour": "#5f6368",
        "weight": 0.4
       }
-     ],
-     "eaves_m": 0.4
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 12.5,
-     "depth_m": 8.0,
-     "roof_form": "hip",
-     "pitch_deg": 40,
-     "plan": "L",
-     "wing_m": [
-      3.2,
-      1.2
      ]
     }
    },
    {
-    "id": "brick-bungalow",
-    "label": "Brick or rendered bungalow",
+    "use": "brick-bungalow",
     "weight": 0.1,
-    "eras": "1920-1975",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#9c4a35",
-       "weight": 0.4
-      },
-      {
-       "colour": "#7a5a48",
-       "weight": 0.25
-      },
-      {
-       "colour": "#b89b6a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#e6dcb8",
-       "weight": 0.15
-      },
-      {
-       "colour": "#b5ae9f",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.25
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.6,
-     "storey_m": 2.6,
-     "width": 0.5,
-     "height": 0.45,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      3,
-      1
-     ],
-     "shutters": 0.0
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#f0ede4",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2b2a28",
-       "weight": 0.2
-      },
-      {
-       "colour": "#7a2a26",
-       "weight": 0.12
-      },
-      {
-       "colour": "#243a55",
-       "weight": 0.13
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.12
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.1
-      },
-      {
-       "colour": "#6b6a66",
-       "weight": 0.08
-      }
-     ]
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 0.8,
-     "width_share": 0.15
-    },
-    "roof": {
-     "materials": {
-      "concrete_tile": 0.75,
-      "plain_clay_tile": 0.2,
-      "slate": 0.05
+    "wall_palette": [
+     {
+      "colour": "#9c4a35",
+      "weight": 0.4
      },
-     "fallback_palette": [
-      {
-       "colour": "#6e5a4c",
-       "weight": 0.4
-      },
-      {
-       "colour": "#5b5550",
-       "weight": 0.3
-      },
-      {
-       "colour": "#9c5a3c",
-       "weight": 0.3
-      }
-     ],
-     "eaves_m": 0.35
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 11.0,
-     "depth_m": 9.0,
-     "roof_form": "hip",
-     "pitch_deg": 35
-    }
+     {
+      "colour": "#7a5a48",
+      "weight": 0.25
+     },
+     {
+      "colour": "#b89b6a",
+      "weight": 0.1
+     },
+     {
+      "colour": "#e6dcb8",
+      "weight": 0.15
+     },
+     {
+      "colour": "#b5ae9f",
+      "weight": 0.1
+     }
+    ]
    },
    {
     "id": "gritstone-house",
@@ -906,113 +583,26 @@
     }
    },
    {
-    "id": "post-war-brick-terrace",
-    "label": "Post-war and new-town brick terrace, concrete tiles",
+    "use": "post-war-brick-terrace",
     "weight": 0.3,
-    "eras": "1945-now",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#9c4a35",
-       "weight": 0.4
-      },
-      {
-       "colour": "#7a5a48",
-       "weight": 0.3
-      },
-      {
-       "colour": "#a85c3e",
-       "weight": 0.1
-      },
-      {
-       "colour": "#b89b6a",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.25
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 2.7,
-     "storey_m": 2.6,
-     "width": 0.5,
-     "height": 0.45,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ],
-     "shutters": 0.0
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#f0ede4",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2b2a28",
-       "weight": 0.2
-      },
-      {
-       "colour": "#7a2a26",
-       "weight": 0.12
-      },
-      {
-       "colour": "#243a55",
-       "weight": 0.13
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.12
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.1
-      },
-      {
-       "colour": "#6b6a66",
-       "weight": 0.08
-      }
-     ]
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 0.7,
-     "width_share": 0.25
-    },
-    "roof": {
-     "materials": {
-      "concrete_tile": 0.9,
-      "plain_clay_tile": 0.1
+    "wall_palette": [
+     {
+      "colour": "#9c4a35",
+      "weight": 0.4
      },
-     "fallback_palette": [
-      {
-       "colour": "#5b5550",
-       "weight": 0.45
-      },
-      {
-       "colour": "#6e5a4c",
-       "weight": 0.35
-      },
-      {
-       "colour": "#9c5a3c",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.25
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 5.4,
-     "depth_m": 8.0,
-     "roof_form": "gable",
-     "pitch_deg": 32
-    }
+     {
+      "colour": "#7a5a48",
+      "weight": 0.3
+     },
+     {
+      "colour": "#a85c3e",
+      "weight": 0.1
+     },
+     {
+      "colour": "#b89b6a",
+      "weight": 0.2
+     }
+    ]
    },
    {
     "id": "gritstone-terrace",
@@ -1208,113 +798,8 @@
     }
    },
    {
-    "id": "rendered-council-terrace",
-    "label": "Rendered or pebbledashed council terrace",
-    "weight": 0.08,
-    "eras": "1919-1975",
-    "wall": {
-     "material": "render_rough",
-     "palette": [
-      {
-       "colour": "#b5ae9f",
-       "weight": 0.4
-      },
-      {
-       "colour": "#e6dcb8",
-       "weight": 0.35
-      },
-      {
-       "colour": "#f0ede4",
-       "weight": 0.15
-      },
-      {
-       "colour": "#9a968f",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.25
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 2.7,
-     "storey_m": 2.6,
-     "width": 0.5,
-     "height": 0.45,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ],
-     "shutters": 0.0
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#f0ede4",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2b2a28",
-       "weight": 0.2
-      },
-      {
-       "colour": "#7a2a26",
-       "weight": 0.12
-      },
-      {
-       "colour": "#243a55",
-       "weight": 0.13
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.12
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.1
-      },
-      {
-       "colour": "#6b6a66",
-       "weight": 0.08
-      }
-     ]
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 0.7,
-     "width_share": 0.25
-    },
-    "roof": {
-     "materials": {
-      "concrete_tile": 0.75,
-      "slate": 0.25
-     },
-     "fallback_palette": [
-      {
-       "colour": "#5b5550",
-       "weight": 0.45
-      },
-      {
-       "colour": "#6e5a4c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#5f6368",
-       "weight": 0.25
-      }
-     ],
-     "eaves_m": 0.25
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 5.6,
-     "depth_m": 7.5,
-     "roof_form": "gable",
-     "pitch_deg": 33
-    }
+    "use": "rendered-council-terrace",
+    "weight": 0.08
    },
    {
     "id": "tyneside-flats-row",
@@ -1524,308 +1009,37 @@
   ],
   "apartment_block": [
    {
-    "id": "brick-walk-up-flats",
-    "label": "Post-war brick walk-up flats, pitched roof",
-    "weight": 0.38,
-    "eras": "1945-1980",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#9c4a35",
-       "weight": 0.4
-      },
-      {
-       "colour": "#7a5a48",
-       "weight": 0.35
-      },
-      {
-       "colour": "#b89b6a",
-       "weight": 0.25
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.25
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.0,
-     "storey_m": 2.8,
-     "width": 0.5,
-     "height": 0.45,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      3,
-      1
-     ],
-     "shutters": 0.0
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a3d40",
-       "weight": 0.5
-      },
-      {
-       "colour": "#6b6a66",
-       "weight": 0.3
-      },
-      {
-       "colour": "#f0ede4",
-       "weight": 0.2
-      }
-     ],
-     "kind": "glazed",
-     "width_m": 1.2
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 1.0,
-     "width_share": 0.1
-    },
-    "roof": {
-     "materials": {
-      "concrete_tile": 0.7,
-      "slate": 0.15,
-      "membrane": 0.15
-     },
-     "fallback_palette": [
-      {
-       "colour": "#5b5550",
-       "weight": 0.4
-      },
-      {
-       "colour": "#6e5a4c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#5f6368",
-       "weight": 0.15
-      },
-      {
-       "colour": "#7a7d80",
-       "weight": 0.15
-      }
-     ],
-     "eaves_m": 0.3
-    },
-    "balcony": {
-     "share": 0.15,
-     "kind": "recessed or access balcony"
-    },
-    "typical": {
-     "storeys": 3,
-     "width_m": 30.0,
-     "depth_m": 10.0,
-     "roof_form": "gable",
-     "pitch_deg": 30
-    }
+    "use": "brick-walk-up-flats",
+    "weight": 0.38
    },
    {
-    "id": "new-brick-apartment-block",
-    "label": "Recent brick apartment block, flat roof and balconies",
+    "use": "new-brick-apartment-block",
     "weight": 0.24,
-    "eras": "1990-now",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#9c4a35",
-       "weight": 0.35
-      },
-      {
-       "colour": "#b89b6a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#7a5a48",
-       "weight": 0.25
-      },
-      {
-       "colour": "#4a4543",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.0,
-     "storey_m": 3.0,
-     "width": 0.4,
-     "height": 0.65,
-     "sill_m": 0.3,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ],
-     "shutters": 0.0
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a3d40",
-       "weight": 0.5
-      },
-      {
-       "colour": "#6b6a66",
-       "weight": 0.3
-      },
-      {
-       "colour": "#f0ede4",
-       "weight": 0.2
-      }
-     ],
-     "kind": "glazed",
-     "width_m": 1.6,
-     "height_m": 2.3
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 1.5,
-     "width_share": 0.12
-    },
-    "roof": {
-     "materials": {
-      "membrane": 0.9,
-      "gravel": 0.1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#7a7d80",
-       "weight": 0.7
-      },
-      {
-       "colour": "#b8bcbd",
-       "weight": 0.3
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "balcony": {
-     "share": 0.5,
-     "kind": "bolt-on steel or inset balcony"
-    },
     "typical": {
-     "storeys": 6,
-     "width_m": 32.0,
-     "depth_m": 15.0,
-     "roof_form": "flat",
-     "plan": "L",
-     "wing_m": [
-      15.0,
-      14.0
-     ]
-    }
+     "storeys": 6
+    },
+    "wall_palette": [
+     {
+      "colour": "#9c4a35",
+      "weight": 0.35
+     },
+     {
+      "colour": "#b89b6a",
+      "weight": 0.2
+     },
+     {
+      "colour": "#7a5a48",
+      "weight": 0.25
+     },
+     {
+      "colour": "#4a4543",
+      "weight": 0.2
+     }
+    ]
    },
    {
-    "id": "rendered-walk-up-flats",
-    "label": "Rendered or roughcast walk-up flats",
-    "weight": 0.12,
-    "eras": "1930-1980",
-    "wall": {
-     "material": "render_rough",
-     "palette": [
-      {
-       "colour": "#b5ae9f",
-       "weight": 0.4
-      },
-      {
-       "colour": "#e6dcb8",
-       "weight": 0.3
-      },
-      {
-       "colour": "#f0ede4",
-       "weight": 0.2
-      },
-      {
-       "colour": "#9a968f",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.25
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.0,
-     "storey_m": 2.8,
-     "width": 0.5,
-     "height": 0.45,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      3,
-      1
-     ],
-     "shutters": 0.0
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a3d40",
-       "weight": 0.5
-      },
-      {
-       "colour": "#6b6a66",
-       "weight": 0.3
-      },
-      {
-       "colour": "#f0ede4",
-       "weight": 0.2
-      }
-     ],
-     "kind": "glazed",
-     "width_m": 1.2
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 1.0,
-     "width_share": 0.1
-    },
-    "roof": {
-     "materials": {
-      "concrete_tile": 0.6,
-      "membrane": 0.3,
-      "slate": 0.1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#5b5550",
-       "weight": 0.35
-      },
-      {
-       "colour": "#6e5a4c",
-       "weight": 0.25
-      },
-      {
-       "colour": "#7a7d80",
-       "weight": 0.3
-      },
-      {
-       "colour": "#5f6368",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.3
-    },
-    "balcony": {
-     "share": 0.15,
-     "kind": "recessed or access balcony"
-    },
-    "typical": {
-     "storeys": 3,
-     "width_m": 28.0,
-     "depth_m": 10.0,
-     "roof_form": "gable",
-     "pitch_deg": 30
-    }
+    "use": "rendered-walk-up-flats",
+    "weight": 0.12
    },
    {
     "id": "converted-mill-flats",
@@ -1927,67 +1141,18 @@
   ],
   "shop_office_lowrise": [
    {
-    "id": "victorian-brick-shop-parade",
-    "label": "Victorian or Georgian brick shop with rooms over",
+    "use": "victorian-brick-shop-parade",
     "weight": 0.3,
-    "eras": "1750-1914",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#9c4a35",
-       "weight": 0.7
-      },
-      {
-       "colour": "#7a5a48",
-       "weight": 0.3
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.25
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 2.6,
-     "storey_m": 3.4,
-     "width": 0.38,
-     "height": 0.5,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      3
-     ],
-     "shutters": 0.0
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#2b2a28",
-       "weight": 0.3
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#243a55",
-       "weight": 0.2
-      },
-      {
-       "colour": "#7a2a26",
-       "weight": 0.15
-      },
-      {
-       "colour": "#f0ede4",
-       "weight": 0.15
-      }
-     ],
-     "kind": "shopfront",
-     "width_m": 4.0,
-     "height_m": 2.6
-    },
+    "wall_palette": [
+     {
+      "colour": "#9c4a35",
+      "weight": 0.7
+     },
+     {
+      "colour": "#7a5a48",
+      "weight": 0.3
+     }
+    ],
     "roof": {
      "materials": {
       "slate": 0.9,
@@ -2002,116 +1167,26 @@
        "colour": "#5b5550",
        "weight": 0.1
       }
-     ],
-     "eaves_m": 0.15
-    },
-    "typical": {
-     "storeys": 3,
-     "width_m": 5.5,
-     "depth_m": 14.0,
-     "roof_form": "gable",
-     "pitch_deg": 35
+     ]
     }
    },
    {
-    "id": "flat-roofed-brick-parade",
-    "label": "Inter-war and post-war brick shopping parade",
+    "use": "flat-roofed-brick-parade",
     "weight": 0.2,
-    "eras": "1930-1990",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#9c4a35",
-       "weight": 0.5
-      },
-      {
-       "colour": "#7a5a48",
-       "weight": 0.35
-      },
-      {
-       "colour": "#b89b6a",
-       "weight": 0.15
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.25
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.0,
-     "storey_m": 3.2,
-     "width": 0.55,
-     "height": 0.42,
-     "sill_m": 1.0,
-     "frame_m": 0.07,
-     "panes": [
-      3,
-      1
-     ],
-     "shutters": 0.25
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#2b2a28",
-       "weight": 0.3
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#243a55",
-       "weight": 0.2
-      },
-      {
-       "colour": "#7a2a26",
-       "weight": 0.15
-      },
-      {
-       "colour": "#f0ede4",
-       "weight": 0.15
-      }
-     ],
-     "kind": "shopfront",
-     "width_m": 4.5,
-     "height_m": 2.6
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 1.5,
-     "width_share": 1.0
-    },
-    "roof": {
-     "materials": {
-      "membrane": 0.6,
-      "concrete_tile": 0.3,
-      "gravel": 0.1
+    "wall_palette": [
+     {
+      "colour": "#9c4a35",
+      "weight": 0.5
      },
-     "fallback_palette": [
-      {
-       "colour": "#7a7d80",
-       "weight": 0.6
-      },
-      {
-       "colour": "#5b5550",
-       "weight": 0.3
-      },
-      {
-       "colour": "#b8bcbd",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.1
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 30.0,
-     "depth_m": 12.0,
-     "roof_form": "flat"
-    }
+     {
+      "colour": "#7a5a48",
+      "weight": 0.35
+     },
+     {
+      "colour": "#b89b6a",
+      "weight": 0.15
+     }
+    ]
    },
    {
     "id": "stone-high-street-shop",
@@ -2210,71 +1285,25 @@
     "note": "Weight is the survey's metal_cladding share (0.14), judgement. Colours and sizes come from the shared look."
    },
    {
-    "id": "rendered-market-town-shop",
-    "label": "Rendered or painted market-town shop",
+    "use": "rendered-market-town-shop",
     "weight": 0.1,
-    "eras": "1500-1900",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f0ede4",
-       "weight": 0.45
-      },
-      {
-       "colour": "#e6dcb8",
-       "weight": 0.35
-      },
-      {
-       "colour": "#b5ae9f",
-       "weight": 0.2
-      }
-     ]
+    "typical": {
+     "pitch_deg": 38
     },
-    "trim": {
-     "lightness": 0.25
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 2.6,
-     "storey_m": 2.9,
-     "width": 0.36,
-     "height": 0.48,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      3
-     ],
-     "shutters": 0.0
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#2b2a28",
-       "weight": 0.3
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#243a55",
-       "weight": 0.2
-      },
-      {
-       "colour": "#7a2a26",
-       "weight": 0.15
-      },
-      {
-       "colour": "#f0ede4",
-       "weight": 0.15
-      }
-     ],
-     "kind": "shopfront",
-     "width_m": 3.0,
-     "height_m": 2.3
-    },
+    "wall_palette": [
+     {
+      "colour": "#f0ede4",
+      "weight": 0.45
+     },
+     {
+      "colour": "#e6dcb8",
+      "weight": 0.35
+     },
+     {
+      "colour": "#b5ae9f",
+      "weight": 0.2
+     }
+    ],
     "roof": {
      "materials": {
       "slate": 0.6,
@@ -2294,15 +1323,7 @@
        "colour": "#8c8672",
        "weight": 0.1
       }
-     ],
-     "eaves_m": 0.2
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 6.5,
-     "depth_m": 12.0,
-     "roof_form": "gable",
-     "pitch_deg": 38
+     ]
     }
    },
    {
@@ -2318,97 +1339,8 @@
   ],
   "commercial_midrise": [
    {
-    "id": "brick-business-park-office",
-    "label": "Brick office block",
-    "weight": 0.3,
-    "eras": "1975-2010",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#9c4a35",
-       "weight": 0.45
-      },
-      {
-       "colour": "#7a5a48",
-       "weight": 0.33
-      },
-      {
-       "colour": "#b89b6a",
-       "weight": 0.22
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "ribbon",
-     "bay_m": 6.0,
-     "storey_m": 3.9,
-     "width": 0.8,
-     "height": 0.42,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      4,
-      1
-     ],
-     "shutters": 0.0
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a3d40",
-       "weight": 0.5
-      },
-      {
-       "colour": "#6b6a66",
-       "weight": 0.3
-      },
-      {
-       "colour": "#f0ede4",
-       "weight": 0.2
-      }
-     ],
-     "kind": "glazed",
-     "width_m": 1.8,
-     "height_m": 2.4
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 1.5,
-     "width_share": 0.1
-    },
-    "roof": {
-     "materials": {
-      "membrane": 0.6,
-      "concrete_tile": 0.2,
-      "slate": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#7a7d80",
-       "weight": 0.6
-      },
-      {
-       "colour": "#5b5550",
-       "weight": 0.2
-      },
-      {
-       "colour": "#5f6368",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.2
-    },
-    "typical": {
-     "storeys": 3,
-     "width_m": 40.0,
-     "depth_m": 16.0,
-     "roof_form": "hip",
-     "pitch_deg": 25
-    }
+    "use": "brick-business-park-office",
+    "weight": 0.3
    },
    {
     "use": "intl-curtain-wall-office",
@@ -2416,177 +1348,31 @@
     "note": "Weight is the survey's glass_curtain share (0.22), judgement. Colours and sizes come from the shared look."
    },
    {
-    "id": "terracotta-and-brick-commercial-block",
-    "label": "Victorian red-brick and terracotta commercial block",
-    "weight": 0.12,
-    "eras": "1860-1914",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#9c4a35",
-       "weight": 0.55
-      },
-      {
-       "colour": "#a8503a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#7a5a48",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.25
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.2,
-     "storey_m": 4.2,
-     "width": 0.45,
-     "height": 0.6,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      3
-     ],
-     "shutters": 0.0
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a2a20",
-       "weight": 0.6
-      },
-      {
-       "colour": "#2b2a28",
-       "weight": 0.4
-      }
-     ],
-     "kind": "double",
-     "width_m": 1.8,
-     "height_m": 2.6
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 1.0,
-     "width_share": 0.12
-    },
-    "roof": {
-     "materials": {
-      "slate": 0.6,
-      "membrane": 0.4
-     },
-     "fallback_palette": [
-      {
-       "colour": "#5f6368",
-       "weight": 0.6
-      },
-      {
-       "colour": "#7a7d80",
-       "weight": 0.4
-      }
-     ],
-     "eaves_m": 0.2
-    },
-    "typical": {
-     "storeys": 5,
-     "width_m": 24.0,
-     "depth_m": 20.0,
-     "roof_form": "hip",
-     "pitch_deg": 35
-    }
+    "use": "terracotta-and-brick-commercial-block",
+    "weight": 0.12
    },
    {
-    "id": "stone-faced-town-office",
-    "label": "Stone- or stucco-faced bank and chambers",
+    "use": "stone-faced-town-office",
     "weight": 0.11,
-    "eras": "1850-1939",
     "note": "Carries the survey's mansard share for offices.",
-    "wall": {
-     "material": "stone_ashlar",
-     "palette": [
-      {
-       "colour": "#d8d3c4",
-       "weight": 0.35
-      },
-      {
-       "colour": "#8a7f6a",
-       "weight": 0.35
-      },
-      {
-       "colour": "#5e574c",
-       "weight": 0.2
-      },
-      {
-       "colour": "#c9bea4",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.25
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.0,
-     "storey_m": 4.0,
-     "width": 0.4,
-     "height": 0.55,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      3
-     ],
-     "shutters": 0.0
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a2a20",
-       "weight": 0.6
-      },
-      {
-       "colour": "#2b2a28",
-       "weight": 0.4
-      }
-     ],
-     "kind": "double",
-     "width_m": 1.8,
-     "height_m": 2.6
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 1.0,
-     "width_share": 0.15
-    },
-    "roof": {
-     "materials": {
-      "slate": 0.7,
-      "membrane": 0.3
+    "wall_palette": [
+     {
+      "colour": "#d8d3c4",
+      "weight": 0.35
      },
-     "fallback_palette": [
-      {
-       "colour": "#5f6368",
-       "weight": 0.7
-      },
-      {
-       "colour": "#7a7d80",
-       "weight": 0.3
-      }
-     ],
-     "eaves_m": 0.2
-    },
-    "typical": {
-     "storeys": 4,
-     "width_m": 18.0,
-     "depth_m": 16.0,
-     "roof_form": "mansard",
-     "pitch_deg": 70
-    }
+     {
+      "colour": "#8a7f6a",
+      "weight": 0.35
+     },
+     {
+      "colour": "#5e574c",
+      "weight": 0.2
+     },
+     {
+      "colour": "#c9bea4",
+      "weight": 0.1
+     }
+    ]
    },
    {
     "use": "intl-precast-ribbon-office",
@@ -2611,99 +1397,29 @@
     "note": "Judgement throughout: the survey has no tower class. Council towers of the 1960s (survey's national text). Colours and sizes come from the shared look."
    },
    {
-    "id": "brick-clad-residential-tower",
-    "label": "Recent brick-clad residential tower",
+    "use": "brick-clad-residential-tower",
     "weight": 0.15,
-    "eras": "2005-now",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#9c4a35",
-       "weight": 0.35
-      },
-      {
-       "colour": "#b89b6a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#7a5a48",
-       "weight": 0.2
-      },
-      {
-       "colour": "#4a4543",
-       "weight": 0.25
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.0,
-     "storey_m": 3.0,
-     "width": 0.42,
-     "height": 0.68,
-     "sill_m": 0.3,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ],
-     "shutters": 0.0
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a3d40",
-       "weight": 0.5
-      },
-      {
-       "colour": "#6b6a66",
-       "weight": 0.3
-      },
-      {
-       "colour": "#f0ede4",
-       "weight": 0.2
-      }
-     ],
-     "kind": "glazed",
-     "width_m": 1.8,
-     "height_m": 2.4
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 2.0,
-     "width_share": 0.2
-    },
-    "roof": {
-     "materials": {
-      "membrane": 0.9,
-      "gravel": 0.1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#7a7d80",
-       "weight": 0.7
-      },
-      {
-       "colour": "#b8bcbd",
-       "weight": 0.3
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "balcony": {
-     "share": 0.6,
-     "kind": "inset balcony"
-    },
     "typical": {
-     "storeys": 16,
-     "width_m": 24.0,
-     "depth_m": 20.0,
-     "roof_form": "flat"
-    }
+     "storeys": 16
+    },
+    "wall_palette": [
+     {
+      "colour": "#9c4a35",
+      "weight": 0.35
+     },
+     {
+      "colour": "#b89b6a",
+      "weight": 0.2
+     },
+     {
+      "colour": "#7a5a48",
+      "weight": 0.2
+     },
+     {
+      "colour": "#4a4543",
+      "weight": 0.25
+     }
+    ]
    },
    {
     "use": "intl-curtain-wall-tower",
@@ -2758,160 +1474,22 @@
     ]
    },
    {
-    "id": "brick-factory",
-    "label": "Older brick factory or works",
+    "use": "brick-factory",
     "weight": 0.13,
-    "eras": "1870-1965",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#9c4a35",
-       "weight": 0.65
-      },
-      {
-       "colour": "#7a5a48",
-       "weight": 0.35
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 4.5,
-     "storey_m": 5.0,
-     "width": 0.6,
-     "height": 0.4,
-     "sill_m": 1.5,
-     "frame_m": 0.07,
-     "panes": [
-      4,
-      3
-     ],
-     "shutters": 0.0
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#b8bcbd",
-       "weight": 0.45
-      },
-      {
-       "colour": "#5a5f63",
-       "weight": 0.25
-      },
-      {
-       "colour": "#3f5f7f",
-       "weight": 0.15
-      },
-      {
-       "colour": "#4a5a48",
-       "weight": 0.15
-      }
-     ],
-     "kind": "roller",
-     "width_m": 3.5,
-     "height_m": 4.0
-    },
-    "roof": {
-     "materials": {
-      "fibre_cement": 0.45,
-      "corrugated_metal": 0.3,
-      "slate": 0.15,
-      "membrane": 0.1
+    "wall_palette": [
+     {
+      "colour": "#9c4a35",
+      "weight": 0.65
      },
-     "fallback_palette": [
-      {
-       "colour": "#9a9a94",
-       "weight": 0.45
-      },
-      {
-       "colour": "#a9adab",
-       "weight": 0.25
-      },
-      {
-       "colour": "#5f6368",
-       "weight": 0.15
-      },
-      {
-       "colour": "#7a7d80",
-       "weight": 0.15
-      }
-     ],
-     "eaves_m": 0.1
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 35.0,
-     "depth_m": 20.0,
-     "roof_form": "gable",
-     "pitch_deg": 15
-    }
+     {
+      "colour": "#7a5a48",
+      "weight": 0.35
+     }
+    ]
    },
    {
-    "id": "north-light-brick-works",
-    "label": "Brick works with a north-light roof",
+    "use": "north-light-brick-works",
     "weight": 0.12,
-    "eras": "1900-1965",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#9c4a35",
-       "weight": 0.6
-      },
-      {
-       "colour": "#7a5a48",
-       "weight": 0.25
-      },
-      {
-       "colour": "#b89b6a",
-       "weight": 0.15
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 4.5,
-     "storey_m": 5.0,
-     "width": 0.6,
-     "height": 0.4,
-     "sill_m": 1.5,
-     "frame_m": 0.07,
-     "panes": [
-      4,
-      3
-     ],
-     "shutters": 0.0
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#b8bcbd",
-       "weight": 0.45
-      },
-      {
-       "colour": "#5a5f63",
-       "weight": 0.25
-      },
-      {
-       "colour": "#3f5f7f",
-       "weight": 0.15
-      },
-      {
-       "colour": "#4a5a48",
-       "weight": 0.15
-      }
-     ],
-     "kind": "roller",
-     "width_m": 3.5,
-     "height_m": 4.0
-    },
     "roof": {
      "materials": {
       "slate": 0.5,
@@ -2931,15 +1509,7 @@
        "colour": "#a9adab",
        "weight": 0.2
       }
-     ],
-     "eaves_m": 0.1
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 60.0,
-     "depth_m": 40.0,
-     "roof_form": "sawtooth",
-     "pitch_deg": 25
+     ]
     }
    },
    {
@@ -3222,181 +1792,13 @@
     }
    },
    {
-    "id": "brick-pantile-farm-range",
-    "label": "Brick farm range under pantiles",
-    "weight": 0.15,
-    "eras": "1750-1930",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#9c4a35",
-       "weight": 0.6
-      },
-      {
-       "colour": "#a85c3e",
-       "weight": 0.4
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.05
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 4.0,
-     "storey_m": 3.0,
-     "width": 0.2,
-     "height": 0.3,
-     "sill_m": 1.4,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      2
-     ],
-     "shutters": 0.0
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#2b2a28",
-       "weight": 0.5
-      },
-      {
-       "colour": "#4a5a48",
-       "weight": 0.25
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.25
-      }
-     ],
-     "kind": "double",
-     "width_m": 2.4,
-     "height_m": 2.4
-    },
-    "roof": {
-     "materials": {
-      "clay_pantile": 0.75,
-      "slate": 0.25
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b5653a",
-       "weight": 0.45
-      },
-      {
-       "colour": "#9c5a3c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#5f6368",
-       "weight": 0.25
-      }
-     ],
-     "eaves_m": 0.2
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 22.0,
-     "depth_m": 5.5,
-     "roof_form": "gable",
-     "pitch_deg": 40,
-     "plan": "L",
-     "wing_m": [
-      5.5,
-      12.0
-     ]
-    }
+    "use": "brick-pantile-farm-range",
+    "weight": 0.15
    },
    {
-    "id": "boarded-farm-shed",
-    "label": "Farm shed with spaced vertical boarding",
+    "use": "boarded-farm-shed",
     "weight": 0.1,
-    "eras": "1960-now",
-    "note": "The block wall below the boarding is given as the base; black boarding is the dark share.",
-    "wall": {
-     "material": "timber_board_vertical",
-     "palette": [
-      {
-       "colour": "#6b5a48",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8a7a66",
-       "weight": 0.3
-      },
-      {
-       "colour": "#2b2a28",
-       "weight": 0.3
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.05
-    },
-    "base": {
-     "material": "concrete_block",
-     "height_m": 1.8,
-     "colour": "#a8a59c"
-    },
-    "windows": {
-     "shape": "none",
-     "bay_m": 6.0,
-     "storey_m": 4.5,
-     "width": 0.0,
-     "height": 0.0,
-     "sill_m": 0.0,
-     "frame_m": 0.07,
-     "panes": [
-      1,
-      1
-     ],
-     "shutters": 0.0
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#2b2a28",
-       "weight": 0.5
-      },
-      {
-       "colour": "#4a5a48",
-       "weight": 0.25
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.25
-      }
-     ],
-     "kind": "double",
-     "width_m": 3.6,
-     "height_m": 4.0
-    },
-    "roof": {
-     "materials": {
-      "fibre_cement": 0.7,
-      "corrugated_metal": 0.3
-     },
-     "fallback_palette": [
-      {
-       "colour": "#9a9a94",
-       "weight": 0.7
-      },
-      {
-       "colour": "#b8bcbd",
-       "weight": 0.3
-      }
-     ],
-     "eaves_m": 0.3
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 30.0,
-     "depth_m": 18.0,
-     "roof_form": "gable",
-     "pitch_deg": 15
-    }
+    "note": "The block wall below the boarding is given as the base; black boarding is the dark share."
    },
    {
     "id": "stone-farmhouse",

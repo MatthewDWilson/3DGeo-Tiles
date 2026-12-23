@@ -22,7 +22,7 @@ import jsonschema
 LIBRARY_DIR = Path(__file__).resolve().parent / "library"
 LIBRARY_NAME = "building-styles"
 #: Files a build would read, listed in ``library.lock``.
-LOCKED_GLOBS = ("VERSION", "materials.json", "shared.json", "packs/*.json")
+LOCKED_GLOBS = ("VERSION", "materials.json", "shared.json", "national/*.json", "packs/*.json")
 WEIGHT_TOL = 0.011
 #: ADR 0115 section 3: few looks per archetype, because each costs texture bytes in a tile.
 MAX_LOOKS = 7
@@ -56,13 +56,21 @@ def load_materials(library: Path = LIBRARY_DIR) -> dict[str, dict[str, Any]]:
     return dict(doc["materials"])
 
 
-def load_shared(library: Path = LIBRARY_DIR) -> dict[str, dict[str, Any]]:
-    """The shared looks, by id: buildings that are the same in many regions (a curtain-wall
-    tower, a steel portal shed). A pack takes one with ``{"use": id, "weight": w}``."""
+def load_shared(
+    library: Path = LIBRARY_DIR, country: str | None = None
+) -> dict[str, dict[str, Any]]:
+    """The looks a pack can take with ``{"use": id, "weight": w}``, by id: the shared looks
+    (``shared.json``, ids starting ``intl-``: buildings that are the same in many countries)
+    and, with ``country``, that country's looks (``national/<iso3>.json``: buildings found
+    in several of its regions)."""
+    out: dict[str, dict[str, Any]] = {}
     path = library / "shared.json"
-    if not path.is_file():
-        return {}
-    return dict(_load(path, library / "shared.schema.json")["looks"])
+    if path.is_file():
+        out.update(_load(path, library / "shared.schema.json")["looks"])
+    national = library / "national" / f"{country}.json"
+    if country and national.is_file():
+        out.update(_load(national, library / "national.schema.json")["looks"])
+    return out
 
 
 def resolve_looks(
@@ -80,7 +88,7 @@ def resolve_looks(
             base = shared.get(look["use"])
             where = f"{pack['id']}: looks.{key}: {look['use']!r}"
             if base is None:
-                raise PackError(f"{where} is not in shared.json")
+                raise PackError(f"{where} is not in shared.json or the country's national file")
             if base["class"] != key:
                 raise PackError(f"{where} is a {base['class']} look")
             full = {k: v for k, v in json.loads(json.dumps(base)).items() if k != "class"}
@@ -91,6 +99,8 @@ def resolve_looks(
                 full["typical"] = {**full["typical"], **look["typical"]}
             if "wall_palette" in look:
                 full["wall"] = {**full["wall"], "palette": look["wall_palette"]}
+            if "roof" in look:
+                full["roof"] = {**full["roof"], **look["roof"]}
             full["shared"] = True
             out[key].append(full)
     return out
@@ -166,7 +176,7 @@ def load_pack(pack_id: str, library: Path = LIBRARY_DIR) -> dict[str, Any]:
     pack = _load(path, library / "pack.schema.json")
     if pack["id"] != pack_id:
         raise PackError(f"{path.name}: its 'id' is {pack['id']!r}")
-    pack["looks"] = resolve_looks(pack, load_shared(library))
+    pack["looks"] = resolve_looks(pack, load_shared(library, pack_id[:3]))
     check_pack(pack, load_materials(library))
     return pack
 
@@ -196,7 +206,8 @@ def pack_sha256(pack_id: str) -> str:
     key = f"packs/{pack_id}.json"
     if key not in entries:
         raise PackError(f"unknown building style pack {pack_id!r}")
-    parts = entries[key] + entries["materials.json"] + entries.get("shared.json", "")
+    national = entries.get(f"national/{pack_id[:3]}.json", "")
+    parts = entries[key] + entries["materials.json"] + entries.get("shared.json", "") + national
     return hashlib.sha256(parts.encode()).hexdigest()
 
 
@@ -211,7 +222,11 @@ def check_library(library: Path = LIBRARY_DIR) -> list[str]:
         entry = (catalogue.get("packs") or {}).get(pid)
         if entry is None:
             raise PackError(f"catalogue.json: no entry for pack {pid!r}")
-        described = set(entry.get("looks") or {}) | set(catalogue.get("shared") or {})
+        described = (
+            set(entry.get("looks") or {})
+            | set(catalogue.get("shared") or {})
+            | set((catalogue.get("national") or {}).get(pid[:3]) or {})
+        )
         looks = {look["id"] for group in pack["looks"].values() for look in group}
         if looks - described:
             raise PackError(f"catalogue.json: {pid}: no entry for {sorted(looks - described)}")

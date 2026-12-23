@@ -668,7 +668,8 @@ def build_gallery(
                     look,
                     materials,
                     described["looks"].get(look["id"])
-                    or (catalogue.get("shared") or {}).get(look["id"], {}),
+                    or (catalogue.get("shared") or {}).get(look["id"])
+                    or ((catalogue.get("national") or {}).get(pid[:3]) or {}).get(look["id"], {}),
                 )
                 for key, group in pack["looks"].items()
                 for look in group
