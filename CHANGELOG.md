@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.98.0] — 2026-12-24
+
+- Mamirauá várzea site (ADR 0097; plan M14 item 5, the owner's option (a), hub #24): profile `br-mamiraua` and AOI `mamiraua-eba-1012`, about 8.7 km² on the north bank of the Rio Solimões around km 6–10 of INPE's EBA LiDAR transect 1012. It is built like Tapajós from Copernicus GLO-30, the Meta/WRI 1 m canopy height, Sentinel-2 (20MKB, 2024-08-18) and Overture, in region `br-utm20`. Two fixes it needed: an Overture record that spans the globe no longer reaches GEOS with infinite coordinates (its far parts are dropped in the region's projection), and a roadless AOI gets an empty transport layer, as an AOI without water already gets an empty water layer. The modelled terrain (algorithm 5) no longer takes GLO-30's flattened water as ground (it is the water surface, with a nominal bed 1 m below and modelled water returns at it): at Mamirauá the river had pulled the várzea floor down (ground under forest against the EBA LiDAR: −8.2 m before, −5.0 m after). `scripts/evaluate/mamiraua_lidar.py` measures it. Existing sites are unchanged.
+
 ## [0.97.0] — 2026-12-24
 
 - Building style packs for every region of the survey (workstream I): 71 packs and 3,425 looks across New Zealand, Australia, Brazil, Canada, Switzerland, Germany, Spain, the United Kingdom, Luxembourg and the United States. Confidence is low for most: weights are judgement from the survey.

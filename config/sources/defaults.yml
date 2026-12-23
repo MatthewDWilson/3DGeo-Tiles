@@ -1136,3 +1136,86 @@ sources:
     attribution: "Contains modified Copernicus Sentinel data (2024); via Earth Search (Element 84) and the AWS Registry of Open Data"
     params:
       url: https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/M/YS/2024/7/S2B_21MYS_20240714_0_L2A/TCI.tif
+
+  # Mamirauá, transect 1012 of INPE's EBA LiDAR survey (plan M14, ADR 0097): the same no-LiDAR
+  # workflow as Tapajós, in zone 20S (region br-utm20). The tiles here cover the AOI.
+  - id: meta.canopy_height_210100033
+    adapter: url_cog
+    role: canopy_height_grid
+    title: "Meta and WRI global canopy height, 1 m (v1), quadkey tile 210100033"
+    crs: EPSG:3857
+    licence: CC-BY-4.0
+    attribution: >-
+      Tolan, J. et al. (2024). Very high resolution canopy height maps from RGB imagery
+      using self-supervised vision transformer and convolutional decoder trained on aerial
+      lidar. Remote Sensing of Environment 300, 113888. Meta and World Resources Institute,
+      CC BY 4.0.
+    params:
+      url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210100033.tif
+
+  - id: model.mam_eba1012_dtm
+    adapter: modelled_terrain
+    role: dem
+    title: "Modelled terrain (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, Mamirauá EBA 1012"
+    crs: EPSG:31980
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+    params:
+      output: dtm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S03_00_W066_00_DEM/Copernicus_DSM_COG_10_S03_00_W066_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210100033.tif
+
+  - id: model.mam_eba1012_dsm
+    adapter: modelled_terrain
+    role: dsm
+    title: "Modelled surface (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, Mamirauá EBA 1012"
+    crs: EPSG:31980
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+    params:
+      output: dsm
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S03_00_W066_00_DEM/Copernicus_DSM_COG_10_S03_00_W066_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210100033.tif
+
+  - id: model.mam_eba1012_points
+    adapter: modelled_terrain
+    role: lidar
+    title: "Modelled classified point cloud (no LiDAR; ADR 0097): GLO-30 and Meta/WRI canopy height, Mamirauá EBA 1012"
+    crs: EPSG:31980
+    vertical_crs: EPSG:3855
+    licence: "Copernicus WorldDEM-30 licence (free; distribution and modification allowed, Art. 4) and CC-BY-4.0"
+    attribution: >-
+      produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+      and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+      all rights reserved. The organisations in charge of the Copernicus programme by
+      law or by delegation do not incur any liability for any use of the Copernicus
+      WorldDEM-30. Also modelled from: Meta and World Resources Institute global canopy
+      height, 1 m (Tolan et al. 2024, Remote Sensing of Environment 300, 113888), CC BY 4.0.
+    params:
+      output: points
+      dsm_url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S03_00_W066_00_DEM/Copernicus_DSM_COG_10_S03_00_W066_00_DEM.tif
+      chm_url: https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/210100033.tif
+
+  - id: copernicus.sentinel2_tci_20mkb_20240818
+    adapter: url_cog
+    role: imagery
+    title: "Copernicus Sentinel-2 L2A true colour (10 m), S2B 20MKB 2024-08-18 (0.01% cloud)"
+    crs: EPSG:32720
+    licence: "Copernicus Sentinel data legal notice (free, full and open; attribution required)"
+    attribution: "Contains modified Copernicus Sentinel data (2024); via Earth Search (Element 84) and the AWS Registry of Open Data"
+    params:
+      url: https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/20/M/KB/2024/8/S2B_20MKB_20240818_0_L2A/TCI.tif

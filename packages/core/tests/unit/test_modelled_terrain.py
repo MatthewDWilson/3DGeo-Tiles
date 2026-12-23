@@ -98,7 +98,10 @@ def test_resolve_and_acquire(br: None, tmp_path: Path, monkeypatch: pytest.Monke
             path, "w", driver="GTiff", width=300, height=300, count=1, dtype="float32",
             crs="EPSG:4326", transform=from_origin(-54.97, -3.10, 0.0001, 0.0001),
         ) as dst:  # fmt: skip
-            dst.write(np.full((1, 300, 300), value, dtype="float32"))
+            a = np.full((1, 300, 300), value, dtype="float32")
+            if name == "dsm":  # exactly flat GLO-30 is water (algorithm 5): land has noise
+                a += np.random.default_rng(0).uniform(-0.004, 0.004, a.shape).astype("float32")
+            dst.write(a)
         src[name] = path
 
     def local(url: str, bounds: object, dest: Path) -> None:
@@ -139,3 +142,72 @@ def test_outlier_open_blocks_are_dropped() -> None:
     dsm[20:60, 240:280] -= 25.0  # a 40 m open patch, 25 m too low
     dtm = mt.model_terrain(dsm, chm, dict(mt.DEFAULTS))
     assert np.abs(dtm[30:50, 250:270] - ground[30:50, 250:270]).max() < 3.0
+
+
+def test_flattened_water_is_not_ground_and_keeps_its_level() -> None:
+    """Mamirauá (ADR 0097): a river at low water beside a raised floodplain forest. The
+    river must not pull the floor down, and keeps its own surface height."""
+    n = 300
+    yy, _ = np.mgrid[0:n, 0:n].astype(np.float32)
+    ground = np.full((n, n), 44.0, dtype=np.float32)  # the várzea floor
+    ground[:, 230:] = 44.0 + 0.002 * yy[:, 230:]  # an open bar beyond the forest, at floor level
+    water = np.zeros((n, n), dtype=bool)
+    water[:, :100] = True  # the river, 11 m below the floor
+    ground[water] = 33.5
+    chm = np.zeros((n, n), dtype=np.float32)
+    chm[:, 100:230] = 25.0
+    dsm = ground + 0.35 * chm
+    p = dict(mt.DEFAULTS)
+    inner = (slice(50, 250), slice(150, 190))
+    before = mt.model_terrain(dsm, chm, p)
+    after = mt.model_terrain(dsm, chm, p, water)
+    assert np.median(before[inner]) < 42.0  # dragged towards the river
+    assert np.abs(np.median(after[inner]) - 44.3) < 1.0
+    assert np.allclose(after[water], dsm[water] - mt.DEFAULTS["water_bed_m"])  # a nominal bed
+    assert np.array_equal(mt.model_terrain(dsm, chm, p, np.zeros_like(water)), before)
+
+
+def test_flat_water_finds_only_large_flat_areas(br: None, tmp_path: Path) -> None:
+    import rasterio
+    from rasterio.transform import from_origin
+
+    g = np.random.default_rng(1).normal(100.0, 2.0, (40, 40)).astype(np.float32)
+    g[5:15, 5:15] = 80.0  # a lake flattened to one height (100 cells)
+    g[30, 30] = g[30, 31] = 90.0  # two equal cells: not water
+    src = tmp_path / "glo30.tif"
+    lon0, lat0, step = -54.96, -3.11, 1.0 / 3600
+    with rasterio.open(src, "w", driver="GTiff", width=40, height=40, count=1,
+                       dtype="float32", crs="EPSG:4326",
+                       transform=from_origin(lon0, lat0, step, step)) as dst:  # fmt: skip
+        dst.write(g, 1)
+    t = crs.to_projected()
+    x0, y1 = t.transform(lon0 + 4 * step, lat0 - 4 * step)
+    x1, y0 = t.transform(lon0 + 36 * step, lat0 - 36 * step)
+    m = mt.flat_water(src, (x0, y0, x1, y1), 1.0, 9)
+    assert 0.05 < m.mean() < 0.2  # the lake (grown by one cell), nothing else
+    # the lake's centre on the window grid
+    lake_x, lake_y = t.transform(lon0 + 10 * step, lat0 - 10 * step)
+    assert m[int(y1 - lake_y), int(lake_x - x0)]
+    noise_x, noise_y = t.transform(lon0 + 30.5 * step, lat0 - 30.5 * step)
+    assert not m[int(y1 - noise_y), int(noise_x - x0)]
+
+
+def test_water_cells_get_water_returns_at_the_surface(br: None, tmp_path: Path) -> None:
+    """The water stage takes its level from class 9 returns (as from LiDAR), so the
+    nominal bed below never meets the water surface (ADR 0097, Mamirauá)."""
+    import pdal
+
+    ground, chm, _ = _scene(120)
+    surface = np.full_like(ground, np.nan)
+    surface[:, :40] = 95.0  # a river along the west edge
+    window = (727000.0, 9654000.0, 727120.0, 9654120.0)
+    p = {**mt.DEFAULTS, "tile_m": 100.0}
+    files = mt.write_points(ground, chm, window, p, tmp_path / "w", surface)
+    pipe = pdal.Pipeline(json.dumps([{"type": "readers.las", "filename": str(f)} for f in files]
+                                    + [{"type": "filters.merge"}]))  # fmt: skip
+    pipe.execute()
+    a = pipe.arrays[0]
+    w = a["Classification"] == 9
+    assert int(w.sum()) == 60 * 20  # every 2 m over the river
+    assert np.allclose(a["Z"][w], 95.0) and a["X"][w].max() < window[0] + 40.0
+    assert int((a["Classification"] == 2).sum()) == 60 * 60  # the bed stays ground
