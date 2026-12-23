@@ -1,0 +1,78 @@
+{
+  "_note": "Strawberry tree (Arbutus unedo), young or shrubby small tree 3-6 m (the common garden and park form): EZ-Tree 'Ash Small' in evergreen growth mode with 6 crooked, slightly twisted stems from a short base (3% of a 3-unit trunk) at 30 degrees, gnarled side branches and many leaf cards: a dense, mounded, multi-stemmed evergreen crown to near the ground, about as wide as tall (H:W 1.02, crown base ~21% of H). Seed 12345 (genus batch 7, ADR 0111).",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 3,
+      "1": 13,
+      "2": 6,
+      "3": 2.2
+    },
+    "radius": {
+      "0": 0.7,
+      "1": 0.55,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "angle": {
+      "1": 30,
+      "2": 48,
+      "3": 40
+    },
+    "children": {
+      "0": 6,
+      "1": 6,
+      "2": 4
+    },
+    "start": {
+      "1": 0.03,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "gnarliness": {
+      "0": 0.05,
+      "1": 0.15,
+      "2": 0.22,
+      "3": 0.12
+    },
+    "twist": {
+      "0": 0.1,
+      "1": 0.2,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.002
+    },
+    "sections": {
+      "0": 3,
+      "1": 7,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 6,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "taper": {
+      "0": 0.9,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    }
+  },
+  "leaves": {
+    "count": 10,
+    "size": 0.95,
+    "start": 0.0,
+    "angle": 35
+  }
+}

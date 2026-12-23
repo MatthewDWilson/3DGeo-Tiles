@@ -1,0 +1,59 @@
+{
+  "_note": "Catalpa, small or young tree: the globe-headed standard (C. bignonioides 'Nana', the mop-head catalpa widely planted as a small street tree in Europe and often sold as 'C. bungei'), also young trees and the small species C. ovata and C. bungei: EZ-Tree 'Oak Medium' with a straight, clean stem and 9 limbs all from its top fifth (start 0.78) spreading at 66 deg, 5 branches each and short twigs, and large leaves (size 2.3, 6 per twig): a dense round head on a clear stem (stem ~24% of height; geom.py H/W 1.31 overall, the head about as wide as tall). Trunk sections cut to 6 to stay under the 12,000-triangle small budget. Seed 12345.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 10,
+      "1": 8,
+      "2": 4,
+      "3": 2.5
+    },
+    "radius": {
+      "0": 0.9,
+      "1": 0.5,
+      "2": 0.6,
+      "3": 0.7
+    },
+    "start": {
+      "1": 0.78,
+      "2": 0.2,
+      "3": 0.15
+    },
+    "angle": {
+      "1": 66,
+      "2": 50,
+      "3": 40
+    },
+    "children": {
+      "0": 9,
+      "1": 5,
+      "2": 3
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.1,
+      "2": 0.12,
+      "3": 0.1
+    },
+    "force": {
+      "strength": 0.01
+    },
+    "twist": {
+      "0": 0.0,
+      "1": 0.05
+    },
+    "sections": {
+      "0": 6,
+      "1": 5,
+      "2": 3,
+      "3": 1
+    }
+  },
+  "leaves": {
+    "count": 6,
+    "size": 2.3,
+    "sizeVariance": 0.4,
+    "angle": 60,
+    "start": 0.3
+  }
+}

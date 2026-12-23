@@ -2240,6 +2240,591 @@
    "licence": "CC BY 3.0 us",
    "licence_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
    "author": "Forest and Kim Starr"
+  },
+  {
+   "file": "leaf_corylus.png",
+   "kind": "cutout",
+   "description": "Hazel / cob-nut (Corylus avellana), one broad, rounded-cordate, doubly serrate leaf (upper left of the sheet), watercolour by Jacques Le Moyne de Morgues (c. 1585), Victoria and Albert Museum AM.3267-1856",
+   "title": "Jacques Le Moyne de Morgues. Cob-nut.jpg",
+   "crop": [
+    0.025,
+    0.02,
+    0.46,
+    0.268
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Jacques_Le_Moyne_de_Morgues._Cob-nut.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Jacques_Le_Moyne_de_Morgues._Cob-nut.jpg",
+   "sha1": "8f91a4ef3f7ac7dc891f7e064e7d39bae4599d6d",
+   "width": 1646,
+   "height": 2380,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Jacques Le Moyne de Morgues"
+  },
+  {
+   "file": "bark_corylus.png",
+   "kind": "bark",
+   "description": "Turkish hazel (Corylus colurna) street tree trunk: grey-brown, corky, scaly bark in vertical plates, Friedrich-Ebert-Straße, Potsdam, Germany",
+   "title": "Corylus-colurna-20-09-2009-16.jpg",
+   "crop": [
+    0.2,
+    0.1,
+    0.8,
+    0.9
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Corylus-colurna-20-09-2009-16.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Corylus-colurna-20-09-2009-16.jpg",
+   "sha1": "ac1e5278f751c7de02d4a6f4cb176a7406add7b3",
+   "width": 768,
+   "height": 1024,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Botaurus-stellaris"
+  },
+  {
+   "file": "leaf_cercis.png",
+   "kind": "cutout",
+   "description": "Eastern redbud (Cercis canadensis), one broad heart-shaped (cordate) leaf, upper right of plate 55 of J. C. Krauss, Afbeeldingen der fraaiste, meest uitheemsche boomen en heesters (1802), hand-coloured engraving",
+   "title": "Afbeeldingen der fraaiste, meest uitheemsche boomen en heesters (Plate 55) (7899791980).jpg",
+   "crop": [
+    0.612,
+    0.258,
+    0.892,
+    0.475
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Afbeeldingen_der_fraaiste,_meest_uitheemsche_boomen_en_heesters_(Plate_55)_(7899791980).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Afbeeldingen_der_fraaiste%2C_meest_uitheemsche_boomen_en_heesters_%28Plate_55%29_%287899791980%29.jpg",
+   "sha1": "ebc791f7562063b278556487cc176065c6008356",
+   "width": 1855,
+   "height": 2231,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Krauss, Johan Carl"
+  },
+  {
+   "file": "bark_cercis.png",
+   "kind": "bark",
+   "description": "Judas tree (Cercis siliquastrum), bark of a mature tree: grey, finely fissured and scaly, with orange-brown in the fissures",
+   "title": "Albero di Giuda - corteccia.jpg",
+   "crop": [
+    0.0,
+    0.2,
+    1.0,
+    0.95
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Albero_di_Giuda_-_corteccia.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Albero_di_Giuda_-_corteccia.jpg",
+   "sha1": "42728c8edf9f1accb9b338f3b26b7ac93c973944",
+   "width": 750,
+   "height": 1000,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Fraxinus"
+  },
+  {
+   "file": "leaf_schinus.png",
+   "kind": "cutout",
+   "description": "Peruvian pepper tree (Schinus molle), pinnate leaves with narrow, serrate leaflets (hand-coloured engraving, Curtis's Botanical Magazine plate 3339, 1834); the flowers, analysis figures and text are excluded",
+   "title": "Curtis's botanical magazine (Plate 3339) (8202177281).jpg",
+   "crop": [
+    0.3,
+    0.645,
+    0.95,
+    0.86
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Curtis%27s_botanical_magazine_(Plate_3339)_(8202177281).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Curtis%27s_botanical_magazine_%28Plate_3339%29_%288202177281%29.jpg",
+   "sha1": "894107375ee926ddbf71713b12535e8f55199da7",
+   "width": 1909,
+   "height": 3161,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Curtis's Botanical Magazine (William Curtis), plate drawn by J. D. C. Sowerby; scan Bentham-Moxon Trust"
+  },
+  {
+   "file": "bark_schinus.png",
+   "kind": "bark",
+   "description": "Peruvian pepper tree (Schinus molle) trunk bark: rough, peeling, fissured orange-brown and grey bark, straight-on (Maui)",
+   "title": "Starr 070313-5610 Schinus molle.jpg",
+   "crop": [
+    0.08,
+    0.0,
+    0.92,
+    0.63
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Starr_070313-5610_Schinus_molle.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Starr_070313-5610_Schinus_molle.jpg",
+   "sha1": "0cd891c8f25d4ba25dc35f0100a9071c4add0a12",
+   "width": 2112,
+   "height": 2816,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "Forest & Kim Starr"
+  },
+  {
+   "file": "leaf_melia.png",
+   "kind": "cutout",
+   "description": "Chinaberry (Melia azedarach), a bipinnate leaf with toothed ovate leaflets (hand-coloured plate 102 from Michaux, The North American Sylva); the flowers, fruit and caption are excluded",
+   "title": "NAS-102 Melia azedarach.png",
+   "crop": [
+    0.04,
+    0.05,
+    0.96,
+    0.535
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:NAS-102_Melia_azedarach.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/NAS-102_Melia_azedarach.png",
+   "sha1": "bed93c71ea35a6fff4c7706389c769f3b0a3caee",
+   "width": 2216,
+   "height": 3431,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "François André Michaux (book author), plate from The North American Sylva"
+  },
+  {
+   "file": "bark_melia.png",
+   "kind": "bark",
+   "description": "Chinaberry (Melia azedarach) trunk bark: grey-brown with dark vertical furrows and flat ridges, straight-on (Karkur, Israel)",
+   "title": "Melia azedarach trunk bark01.jpg",
+   "crop": [
+    0.0,
+    0.1,
+    1.0,
+    0.85
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Melia_azedarach_trunk_bark01.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Melia_azedarach_trunk_bark01.jpg",
+   "sha1": "c8a5b26d0496cf7c8d61db5d8f2e45f0692d608b",
+   "width": 1200,
+   "height": 1600,
+   "licence": "CC BY 2.5",
+   "licence_url": "https://creativecommons.org/licenses/by/2.5",
+   "author": "Rickjpelleg"
+  },
+  {
+   "file": "leaf_citrus.png",
+   "kind": "cutout",
+   "background": "border",
+   "description": "Bitter orange (Citrus x aurantium, as 'Citrus vulgaris Risso') flowering spray of glossy, elliptic-ovate evergreen leaves: Köhler's Medizinal-Pflanzen plate 2 (chromolithograph on plain paper; white flowers drop out of the mask)",
+   "title": "Köhler's Medizinal-Pflanzen in naturgetreuen Abbildungen mit kurz erläuterndem Texte (Plate 2) (7118307733).jpg",
+   "crop": [
+    0.03,
+    0.06,
+    0.87,
+    0.52
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_2)_(7118307733).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_%28Plate_2%29_%287118307733%29.jpg",
+   "sha1": "fc77c14f6b79775f4472958c4e06e1628bcbaeab",
+   "width": 1790,
+   "height": 2506,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Brandt, Wilhelm; Gürke, M.; Köhler, F. E.; Pabst, G.; Schellenberg, G.; Vogtherr, Max."
+  },
+  {
+   "file": "bark_citrus.png",
+   "kind": "bark",
+   "description": "Citrus trunk (Kona, Hawaii): dark grey, finely striated and fissured mature bark; crop of the upper right of the trunk, away from the peeling (stem canker) patches",
+   "title": "Bark peeling and stem blight or stem canker of citrus (15989626571).jpg",
+   "crop": [
+    0.56,
+    0.06,
+    0.9,
+    0.42
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Bark_peeling_and_stem_blight_or_stem_canker_of_citrus_(15989626571).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Bark_peeling_and_stem_blight_or_stem_canker_of_citrus_%2815989626571%29.jpg",
+   "sha1": "88ae264a70efcdaf054af325a6e43c4d2b3c7ed8",
+   "width": 1920,
+   "height": 2560,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "Scot Nelson from Honolulu, Hawaii, USA"
+  },
+  {
+   "file": "leaf_ligustrum.png",
+   "kind": "cutout",
+   "background": "border",
+   "description": "Tree privet (Ligustrum lucidum) herbarium sheet (BISH, cultivated, Kahala, Oahu): leafy shoot of large ovate-acuminate opposite evergreen leaves with a young fruit panicle, on plain paper",
+   "title": "Starr 020719-0034 Ligustrum lucidum.jpg",
+   "crop": [
+    0.02,
+    0.2,
+    0.88,
+    0.71
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Starr_020719-0034_Ligustrum_lucidum.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Starr_020719-0034_Ligustrum_lucidum.jpg",
+   "sha1": "14b66605a4ba72f9f093f3b632ec5ce73e12b25c",
+   "width": 1200,
+   "height": 1600,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "Forest & Kim Starr"
+  },
+  {
+   "file": "bark_ligustrum.png",
+   "kind": "bark",
+   "description": "Chinese privet (Ligustrum sinense) stem: smooth pale grey-brown bark with raised lenticels, typical of privets",
+   "title": "Ligustrum sinense 2307081.jpg",
+   "crop": [
+    0.44,
+    0.48,
+    0.67,
+    0.86
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Ligustrum_sinense_2307081.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Ligustrum_sinense_2307081.jpg",
+   "sha1": "346d5abb5375848855ecd6743e7355a99622d227",
+   "width": 978,
+   "height": 1467,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "James H. Miller, USDA Forest Service, Bugwood.org"
+  },
+  {
+   "file": "leaf_amelanchier.png",
+   "kind": "cutout",
+   "description": "Serviceberry (Amelanchier canadensis): one oval leaf with a finely serrate margin and its petiole, scanned flat on white (autumn colour; the texture is made neutral, the palette sets the colour)",
+   "title": "Amelanchier canadensis leaf fall colour.jpg",
+   "crop": [
+    0.02,
+    0.02,
+    0.99,
+    0.99
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Amelanchier_canadensis_leaf_fall_colour.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Amelanchier_canadensis_leaf_fall_colour.jpg",
+   "sha1": "7b812e3fa7b4a99f6fbf3d42e773bf840cae40cf",
+   "width": 720,
+   "height": 626,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Borealis55",
+   "background": "border"
+  },
+  {
+   "file": "bark_amelanchier.png",
+   "kind": "bark",
+   "description": "Serviceberry (Amelanchier canadensis), mature stem: smooth grey bark with fine vertical striations, shallow scars and a little green algae",
+   "title": "Amelanchier canadensis (bark), Mount Auburn Cemetery.JPG",
+   "crop": [
+    0.3,
+    0.56,
+    0.72,
+    0.875
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Amelanchier_canadensis_(bark),_Mount_Auburn_Cemetery.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Amelanchier_canadensis_%28bark%29%2C_Mount_Auburn_Cemetery.JPG",
+   "sha1": "9fd10762fca8bdca2126f11ec4ce20b2f6eb3ed8",
+   "width": 2448,
+   "height": 3264,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Daderot"
+  },
+  {
+   "file": "leaf_castanea.png",
+   "kind": "cutout",
+   "description": "Sweet chestnut (Castanea sativa): one long, oblong-lanceolate leaf with the bristle-tipped serrate margin and parallel lateral veins, pressed on a white herbarium sheet (Auckland Museum AK357127)",
+   "title": "Castanea sativa L. (AM AK357127-1).jpg",
+   "crop": [
+    0.075,
+    0.095,
+    0.335,
+    0.335
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Castanea_sativa_L._(AM_AK357127-1).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Castanea_sativa_L._%28AM_AK357127-1%29.jpg",
+   "sha1": "6eb01d80974e0f603289feb10199bc6fb00d6a42",
+   "width": 5224,
+   "height": 7568,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Ewen Cameron (Auckland Museum)"
+  },
+  {
+   "file": "bark_castanea.png",
+   "kind": "bark",
+   "description": "Sweet chestnut (Castanea sativa), mature trunk: deep, net-like fissures running in a spiral, grey-brown ridges",
+   "title": "Sweet chestnut DSCF0160.JPG",
+   "crop": [
+    0.22,
+    0.17,
+    0.58,
+    0.44
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Sweet_chestnut_DSCF0160.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Sweet_chestnut_DSCF0160.JPG",
+   "sha1": "6d34f0786edca1af67561be319f8da530894705b",
+   "width": 1536,
+   "height": 2048,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Dieter simon"
+  },
+  {
+   "file": "leaf_bauhinia.png",
+   "kind": "cutout",
+   "description": "Bauhinia (cow's-foot / orchid tree) leafy shoot: alternate, two-lobed leaves folded along the midrib (watercolour, Brasiliana Iconografica collection; flowers and labels cropped off)",
+   "title": "(Bauhimia), da Coleção Brasiliana Iconográfica.jpg",
+   "crop": [
+    0.335,
+    0.412,
+    0.612,
+    0.703
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:(Bauhimia),_da_Cole%C3%A7%C3%A3o_Brasiliana_Iconogr%C3%A1fica.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/%28Bauhimia%29%2C_da_Cole%C3%A7%C3%A3o_Brasiliana_Iconogr%C3%A1fica.jpg",
+   "sha1": "d95fa073ba494f4d4bb8e60dcc221865ec5ebc1d",
+   "width": 3916,
+   "height": 5488,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Unknown (Brasiliana Iconográfica collection)"
+  },
+  {
+   "file": "bark_bauhinia.png",
+   "kind": "bark",
+   "description": "Hong Kong orchid tree (Bauhinia × blakeana, a B. variegata × B. purpurea hybrid) trunk above the graft: smooth grey bark with fine dark lenticel speckling",
+   "title": "Grafting Bauhinia.jpg",
+   "crop": [
+    0.12,
+    0.03,
+    0.6,
+    0.36
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Grafting_Bauhinia.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Grafting_Bauhinia.jpg",
+   "sha1": "0abdc816f6e7b53e23b6925beb7d0db0c39bfd8c",
+   "width": 1068,
+   "height": 1424,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Chong Fat"
+  },
+  {
+   "file": "leaf_brachychiton.png",
+   "kind": "cutout",
+   "description": "Kurrajong (Brachychiton populneus) leafy spray: alternate, glossy, ovate leaves with long drip-tip points on long petioles (Auckland Museum herbarium sheet AK356279; label, colour chart and packet cropped off)",
+   "title": "Brachychiton populneus (Schott and Endl.) R.Br. (AM AK356279).jpg",
+   "crop": [
+    0.1,
+    0.0,
+    0.62,
+    0.36
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Brachychiton_populneus_(Schott_and_Endl.)_R.Br._(AM_AK356279).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Brachychiton_populneus_%28Schott_and_Endl.%29_R.Br._%28AM_AK356279%29.jpg",
+   "sha1": "5fe20bcbe8b108699dce239e41c240396bf7acf8",
+   "width": 5000,
+   "height": 7376,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Sykes, Bill"
+  },
+  {
+   "file": "bark_brachychiton.png",
+   "kind": "bark",
+   "description": "Illawarra flame tree (Brachychiton acerifolius) trunk: smooth grey bark with fine vertical striations and a few pale lichen spots",
+   "title": "Starr-120413-4641-Brachychiton acerifolius-bark-Piiholo-Maui (24508741014).jpg",
+   "crop": [
+    0.42,
+    0.5,
+    0.84,
+    0.92
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Starr-120413-4641-Brachychiton_acerifolius-bark-Piiholo-Maui_(24508741014).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Starr-120413-4641-Brachychiton_acerifolius-bark-Piiholo-Maui_%2824508741014%29.jpg",
+   "sha1": "d28cea79088d771ea06a459f8c4f382251a1fe3a",
+   "width": 2736,
+   "height": 3648,
+   "licence": "CC BY 3.0 us",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+   "author": "Forest and Kim Starr"
+  },
+  {
+   "file": "bark_pinus_sylvestris.png",
+   "kind": "bark",
+   "description": "Scots pine (Pinus sylvestris) upper-trunk bark: thin orange-brown flaking plates with grey peeling scales, Saskatchewan, Canada",
+   "title": "Pine Texture (52671923120).jpg",
+   "crop": [
+    0.32,
+    0.44,
+    0.81,
+    0.92
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Pine_Texture_(52671923120).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Pine_Texture_%2852671923120%29.jpg",
+   "sha1": "2f6015a9048383ccd18fc88e65de4875db1d3ece",
+   "width": 2945,
+   "height": 3005,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "Alan Levine from Archydal, Canada"
+  },
+  {
+   "file": "leaf_ostrya.png",
+   "kind": "cutout",
+   "description": "Hop-hornbeam (Ostrya virginiana), one doubly serrate ovate-acuminate leaf, from plate 7 of F. A. Michaux, Histoire des arbres forestiers de l'Amérique septentrionale vol. 3 (1812), drawn by H. J. Redouté, engraved by Gabriel",
+   "title": "Histoire des arbres forestiers de l'Amérique septentrionale, considérés principalement sous les rapports de leur usages dans les arts et de leur introduction dans le commerce (1812) (14597961748).jpg",
+   "crop": [
+    0.3,
+    0.642,
+    0.615,
+    0.906
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Histoire_des_arbres_forestiers_de_l%27Am%C3%A9rique_septentrionale,_consid%C3%A9r%C3%A9s_principalement_sous_les_rapports_de_leur_usages_dans_les_arts_et_de_leur_introduction_dans_le_commerce_(1812)_(14597961748).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Histoire_des_arbres_forestiers_de_l%27Am%C3%A9rique_septentrionale%2C_consid%C3%A9r%C3%A9s_principalement_sous_les_rapports_de_leur_usages_dans_les_arts_et_de_leur_introduction_dans_le_commerce_%281812%29_%2814597961748%29.jpg",
+   "sha1": "63642605929907c357eb2d242b15571c088c4d2e",
+   "width": 2118,
+   "height": 3196,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "François André Michaux (1770-1855); plate drawn by Henri-Joseph Redouté",
+   "licence_note": "Commons: Flickr Commons 'No known copyright restrictions'; Michaux 1812 plate, public domain by age"
+  },
+  {
+   "file": "bark_ostrya.png",
+   "kind": "bark",
+   "description": "American hop-hornbeam (Ostrya virginiana) trunk bark, brown and shreddy in narrow vertical flakes, Rock Creek Park, Washington, DC",
+   "title": "Ostrya virginiana (31016339365).jpg",
+   "crop": [
+    0.06,
+    0.3,
+    0.33,
+    0.66
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Ostrya_virginiana_(31016339365).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Ostrya_virginiana_%2831016339365%29.jpg",
+   "sha1": "d41b8152351bd8f552c55d49072a2b2bd87c460f",
+   "width": 3355,
+   "height": 2516,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "author": "Katja Schulz"
+  },
+  {
+   "file": "leaf_catalpa.png",
+   "kind": "cutout",
+   "description": "Southern catalpa (Catalpa bignonioides, as C. cordifolia), one broad heart-shaped leaf, from plate T.2 No.5 of Duhamel du Monceau, Traité des arbres et arbustes, nouvelle édition (drawn by P.-J. Redouté, engraved by Tassaert), hand-coloured engraving on plain paper (scan by NYPL)",
+   "title": "Catalpa cordifolia - Catalpa à flles. En coeur (NYPL b14485031-1108796).tiff",
+   "crop": [
+    0.466,
+    0.475,
+    0.712,
+    0.633
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Catalpa_cordifolia_-_Catalpa_%C3%A0_flles._En_coeur_(NYPL_b14485031-1108796).tiff",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Catalpa_cordifolia_-_Catalpa_%C3%A0_flles._En_coeur_%28NYPL_b14485031-1108796%29.tiff",
+   "sha1": "6341c41decc0083778e906625c9cae0bee6fd1d7",
+   "width": 4369,
+   "height": 6846,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Scan by NYPL",
+   "background": "border"
+  },
+  {
+   "file": "bark_catalpa.png",
+   "kind": "bark",
+   "description": "Northern catalpa (Catalpa speciosa) trunk bark, grey-brown with long narrow ridges and thin scaly plates, Chadwick Arboretum, The Ohio State University, Columbus, Ohio",
+   "title": "Northern Catalpa (32288079717).jpg",
+   "crop": [
+    0.47,
+    0.08,
+    0.57,
+    0.26
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Northern_Catalpa_(32288079717).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Northern_Catalpa_%2832288079717%29.jpg",
+   "sha1": "79ceb3c9dd123dda35851a01fcaf897062bf7d95",
+   "width": 4032,
+   "height": 2268,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "Dan Keck"
+  },
+  {
+   "file": "leaf_arbutus.png",
+   "kind": "cutout",
+   "description": "Strawberry tree (Arbutus unedo): upper spray of elliptic, finely serrate evergreen leaves, hand-coloured plate 18 of The American Flora, vol. 4 (1855); leaves only, above the flowers and fruit",
+   "title": "The American Flora. Vol. 4, 1855 - pl. 18 Arbutus unedo (14760467266).jpg",
+   "crop": [
+    0.23,
+    0.03,
+    0.73,
+    0.37
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:The_American_Flora._Vol._4,_1855_-_pl._18_Arbutus_unedo_(14760467266).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/The_American_Flora._Vol._4%2C_1855_-_pl._18_Arbutus_unedo_%2814760467266%29.jpg",
+   "sha1": "7c78d492dbb08cb39e1ddbe4e94d05ad11435d27",
+   "width": 1891,
+   "height": 2700,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Unknown author (illustrator not stated, no signature); The American Flora, vol. 4 (1855)"
+  },
+  {
+   "file": "bark_arbutus.png",
+   "kind": "bark",
+   "description": "Cyprus strawberry tree (Arbutus andrachne) trunk: smooth red-brown bark peeling in thin cinnamon flakes, as in A. menziesii and A. x andrachnoides; trunk only, right of the label",
+   "title": "Arbutus andrachne - bark.jpg",
+   "crop": [
+    0.52,
+    0.22,
+    0.74,
+    0.66
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Arbutus_andrachne_-_bark.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Arbutus_andrachne_-_bark.jpg",
+   "sha1": "8c99de6bfd9a704052f470f394149c9b9ee4224c",
+   "width": 4220,
+   "height": 3386,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "Dinkum"
+  },
+  {
+   "file": "leaf_pseudotsuga.png",
+   "kind": "needle",
+   "description": "Douglas fir (Pseudotsuga menziesii): two young bottlebrush shoots with spirally set, spreading flat needles, Auckland Museum herbarium sheet AK348218 (seedlings, Catlins, NZ, 2014); upper shoots only, below the top strip of mounting tape",
+   "title": "Pseudotsuga menziesii (Mirb.) Franco (AM AK348218-1).jpg",
+   "crop": [
+    0.64,
+    0.065,
+    0.975,
+    0.32
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Pseudotsuga_menziesii_(Mirb.)_Franco_(AM_AK348218-1).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Pseudotsuga_menziesii_%28Mirb.%29_Franco_%28AM_AK348218-1%29.jpg",
+   "sha1": "29f18f81b58a59ab66e966e0c4317471ce5ffdaa",
+   "width": 4680,
+   "height": 7632,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Ewen Cameron"
+  },
+  {
+   "file": "bark_pseudotsuga.png",
+   "kind": "bark",
+   "description": "Douglas fir (Pseudotsuga menziesii subsp. menziesii) trunk bark: thick grey ridges with red-brown, layered corky bark in the furrows",
+   "title": "Pseudotsuga menziesii subsp. menziesii bark.jpg",
+   "crop": [
+    0.06,
+    0.02,
+    0.9,
+    0.98
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Pseudotsuga_menziesii_subsp._menziesii_bark.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Pseudotsuga_menziesii_subsp._menziesii_bark.jpg",
+   "sha1": "4240d26ea9f7d257b870a6fc9bd6a7131b947e2b",
+   "width": 1546,
+   "height": 2122,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "Agnieszka Kwiecień (Nova)"
   }
  ]
 }

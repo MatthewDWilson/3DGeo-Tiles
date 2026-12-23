@@ -1,0 +1,53 @@
+{
+  "_note": "Catalpa, mature street/park tree (southern catalpa / Indian bean tree, Catalpa bignonioides; also northern catalpa C. speciosa, C. x erubescens, C. fargesii): EZ-Tree 'Oak Medium' with a short, thick trunk (radius 1.6) that divides at about half its length into 7 heavy, long limbs spreading wide at 64 deg (a slight upward force, 0.012, keeps them from sagging to the ground), 7 second-order branches each at 45 deg and few twigs, and few but very large leaves (size 3.6, 6 per twig, angle 60): a broad, open, low dome about as wide as tall (geom.py H/W 0.99 including the single upper tuft; the main crown is ~0.8:1), widest at ~1/3 of height, the lower limbs reaching out low. C. speciosa is taller and more oval; at this budget it shares the model. Seed 12345.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 9,
+      "1": 19,
+      "2": 8,
+      "3": 4
+    },
+    "radius": {
+      "0": 1.6,
+      "1": 0.7,
+      "2": 0.6,
+      "3": 0.7
+    },
+    "start": {
+      "1": 0.5,
+      "2": 0.25,
+      "3": 0.2
+    },
+    "angle": {
+      "1": 64,
+      "2": 45,
+      "3": 35
+    },
+    "children": {
+      "0": 7,
+      "1": 7,
+      "2": 4
+    },
+    "gnarliness": {
+      "0": 0.06,
+      "1": 0.12,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "force": {
+      "strength": 0.012
+    },
+    "twist": {
+      "0": 0.05,
+      "1": 0.05
+    }
+  },
+  "leaves": {
+    "count": 6,
+    "size": 3.6,
+    "sizeVariance": 0.4,
+    "angle": 60,
+    "start": 0.4
+  }
+}
