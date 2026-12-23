@@ -122,17 +122,45 @@ The owner chose option (a) on hub #24 ("Mamirauá a"): a box of about 8 km² on 
   - WorldCover.
 
   The licences and notices are those of Tapajós above.
-- **Two fixes the site needed** (existing products unchanged):
+- **Three fixes the site needed** (existing products unchanged):
   - **Globe-spanning Overture records.** Overture's "Pacific Islands Heritage Marine National Monument" (lon −177 to 170) is in the Amazon bbox extract. In UTM 20S its far part projects to `inf`, which GEOS refuses in `intersects`. `features.overture.to_nztm` now drops the parts that do not project; a record with no part left becomes empty, so it is skipped.
   - **A roadless AOI.** The site has no mapped road, so the transport stage writes an empty layer, as the water stage already does for an inland AOI.
-- **First build** (default config, `styles/amazon.json`):
-  - 76,518 trees (5,488 palms) and 1,239 canopy patches;
-  - the Solimões as one water polygon of 2.74 km², level from the DEM's 5th percentile;
+  - **Water is not ground** (`modelled_terrain` algorithm 5). GLO-30 flattens water bodies to one height. The terrain fill took those cells as open ground, so the river at low water dragged the várzea floor down about 11 m. Flat areas (every 3 × 3 neighbour equal on the native grid, at least 9 cells, grown by one) are now left out of the open ground. Their GLO-30 height is taken as the water surface:
+    - the terrain there is a nominal bed 1 m below it;
+    - the surface model keeps the water surface;
+    - the modelled points carry water returns (class 9) at it every 2 m, so the water stage takes the level from them, as from LiDAR (672,336 returns, level 33.5 m).
+
+    Leaving the terrain at the water surface made it fight the water surface in depth from a distance (5 cm apart); with the bed, terrain within the offset of the water surface fell from 97.5% to 0.02%. Tapajós has no such cells, so its terrain is unchanged.
+- **Build** (default config, `styles/amazon.json`; algorithm 5):
+  - 76,369 trees (5,485 palms) and 876 canopy patches;
+  - the Solimões as one water polygon of 2.74 km², level 33.5 m from the modelled water returns;
   - one modelled building;
   - empty transport and barrier layers.
 
-  Validator 0 errors, 0 warnings; QA pass. 262 s of stage time (terrain 122 s, water 67 s, vegetation 50 s), peak RSS 1.4 GB, product 179 MB in 417 GLBs.
+  Validator 0 errors, 0 warnings; QA pass. 264 s of stage time (terrain 126 s, water 67 s, vegetation 48 s), peak RSS 1.8 GB, product 178 MB in 417 GLBs.
 - **Known gaps:**
   - The oxbow lake is not mapped in Overture, so it is drawn as ground under canopy.
   - **The far river:** the water layer has content only at level 2 and a root error of 60 (plan §5.3), as at every site, so from a few kilometres only the nearer water tiles load and the rest of the river shows as the terrain's dark ground (`docs/evidence/amazon/mamiraua-first-build.jpg`, top left). It shows here because a third of the AOI is river. A longer water range would change every product, so it is a P2 question, not part of this site.
-  - The ground has the GLO-30 bias measured at Tapajós (about 8 m high under forest). The comparison with transect 1012 follows, reported and not gated, as for Tapajós.
+  - The ground under forest is about 5 m low (below).
+
+### Comparison with EBA transect 1012 (reported, not gated)
+- **Reference:** INPE EBA L1A, `NP_T-1012.laz` (CC BY 4.0; Zenodo record 7636454, member of `transectos amazonas p2.zip`, extracted alone by HTTP range requests). 41.5 M points in EPSG:31980, classes 0, 2 and 4; header dated day 259 of 2016.
+- **Heights:** the header has no vertical CRS. Returns over open water lie about 2 m above GLO-30's water level, as ellipsoidal heights would here, so 2.26 m (the EGM2008 separation) is subtracted (`scripts/evaluate/mamiraua_lidar.py --z-shift-m 2.26`).
+- **Masking:** mapped water plus 30 m is left out. 1.73 M 1 m cells are compared; 32% are under forest (LiDAR canopy at least 10 m).
+
+| Build minus LiDAR (m) | Median | Mean | P05 | P95 | RMSE |
+|---|---|---|---|---|---|
+| Ground, all (algorithm 4, before the water fix) | −8.90 | −9.66 | −24.82 | 2.13 | 13.05 |
+| Ground, under forest (algorithm 4) | −8.21 | −8.86 | −20.11 | −0.17 | 10.81 |
+| Ground, all | −5.62 | −6.50 | −21.36 | 5.08 | 10.75 |
+| Ground, under forest | −4.97 | −5.60 | −16.90 | 3.24 | 8.38 |
+| Ground, open (LiDAR canopy under 2 m) | 3.00 | −1.47 | −21.67 | 6.70 | 9.64 |
+| Canopy height, all | 4.41 | 4.50 | −8.84 | 17.66 | 9.70 |
+| Canopy height, under forest | 0.16 | −0.73 | −13.93 | 10.95 | 8.91 |
+
+**What it shows:**
+- **Raw GLO-30** under forest is 8.5 m above the LiDAR ground (median), the same bias as at Tapajós (+8.1 m). Its phase centre is about halfway up the canopy: GLO-30 minus half the canopy height has a median error of +1.4 m under forest.
+- **The modelled ground** is too low here, unlike at Tapajós. The only open ground in the AOI is the river's sand bars and the lake clearing, at low-water level, so the fill puts the raised várzea floor (about 10 m above low water) near their height.
+- **Canopy heights** agree under forest. Over the whole strip the build is higher, because the Meta/WRI heights put canopy over the bars and edges.
+- **Next (P2 decision, hub #24):** the same follow-up as at Tapajós. Model the ground under forest as GLO-30 minus a share of the canopy height, fitted on the two comparisons, instead of filling from the open ground. It would change both no-LiDAR sites.
+
