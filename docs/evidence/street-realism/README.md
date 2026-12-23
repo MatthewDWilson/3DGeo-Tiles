@@ -66,3 +66,13 @@ The sizes include the contact shadows (−0.3% to +1.3% of each). The frame time
 - **The tone is kept.** Ground and road patches measure 0.998 to 1.003 of their brightness without detail, and whole views 0.98 to 1.00.
 - **Limits:** the grain is the same on every surface (one map for all ground, one for all paved roads); there is still no kerb, so road and verge meet in a flat line.
 
+## Furniture (H2, ADR 0112)
+
+`furniture/`: the furniture layer on the three sites.
+
+- `models-sheet.png`: the eight models of furniture library 0.1.0.
+- `before-after.jpg`: three fixed views, without and with the layer. Before is the H1 "after" set; after adds the `furniture` section to the same style.
+- `report.json`: per site, the objects placed (mapped and by rule, by model), the layer's size, the product's size and the frame times.
+
+The builds used `scripts/evaluate/street_views.py` as the earlier sets did. The style was the default profile with `ground.contact_shadow`, `ground.detail`, `road.detail` and the `furniture` section shown in `styles/README.md`.
+

@@ -2,6 +2,23 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.76.0] — 2026-12-23
+
+- Taxon names: hyphenated species epithets (`Crataegus crus-galli`, `Arctostaphylos uva-ursi`) are read as epithets. Before, they fell back to the bare genus. This is for the tree library batches (hub #47).
+
+## [0.75.0] — 2026-12-23
+
+- Furniture layer as a style option (workstream H, ADR 0112, decision P2-32). **Plan §5.3 and §5.5 are amended.** No style file has the new `furniture` section, so products are unchanged: on the fixture every stage fingerprint equals main's.
+  - `furniture` stage and layer: mapped street furniture (Overture `base/infrastructure` points: lamps, power poles, benches, bollards, bins, bus stops) and lamps placed by rule along streets with none mapped, as instances of the furniture library's models (`EXT_mesh_gpu_instancing`).
+  - Each object's `reconstruction_method` starts with `mapped` or `rule`. The metadata schema is unchanged.
+  - Runner: a stage may name `optional_upstream` stages, which enter its fingerprint only when they wrote a tileset. The tiles stage lists furniture that way.
+  - `layout.at_grade_parts`: a public wrapper, no behaviour change.
+  - Measured at Porirua, Christchurch and Kaiapoi: 182 to 1,130 objects, the layer +0.6% to +2.7% of the product, frame time −0.7% to +4.7% in software rendering (`docs/evidence/street-realism/furniture/`).
+
+## [0.74.0] — 2026-12-23
+
+- Species priors, OpenStreetMap layer (`docs/reference/species-priors/osm/`, ODbL 1.0, © OpenStreetMap contributors): the run is complete. It covers 404 of the 429 geocoded cities (was 220), with 2,553,096 `natural=tree` trees, 577,908 identified to genus; 227 cities have any, 36 have 1,000 or more. 14 cities failed after retries and 11 were not reached. Still a separate ODbL table, never merged into the CC BY tables. Documentation only; products are unchanged.
+
 ## [0.73.0] — 2026-12-23
 
 - Tapajós comparison (P2-22 item 4, M14): `scripts/evaluate/tapajos_lidar.py` measures the no-LiDAR TAP_A03 build against the 2018 airborne LiDAR (ORNL DAAC) and GEDI L2A. The modelled ground is about 8 m high, and the canopy about 6 m low under forest. The results are in the ADR 0097 amendment. Reported, not gated.

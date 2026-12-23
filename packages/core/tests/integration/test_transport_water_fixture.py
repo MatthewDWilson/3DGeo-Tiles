@@ -524,3 +524,100 @@ def test_ground_and_road_detail(built: dict[str, Any], tmp_path: Path) -> None:
         for name in ("terrain", "transport"):
             rep = run_validator(res[name].dir / "tileset.json")
             assert rep["numErrors"] == 0 and rep["numWarnings"] == 0, json.dumps(rep)[:2000]
+
+
+FURNITURE = {
+    "roughness": 0.6,
+    "classes": {
+        "street_lamp": {"default": "street_lamp", "path": "path_lamp"},
+        "power_pole": "power_pole",
+        "bench": "bench",
+        "bollard": "bollard",
+        "waste_basket": "waste_basket",
+        "bus_stop": {"default": "bus_stop", "shelter": "bus_shelter"},
+    },
+    "max_move_m": 6.0,
+    "face_road_within_m": 15.0,
+    "rule_lamps": {
+        "classes": ["residential", "tertiary", "secondary", "primary", "unclassified"],
+        "model": "street_lamp",
+        "spacing_m": 45.0,
+        "setback_m": 0.7,
+        "mapped_clear_m": 60.0,
+        "min_gap_m": 20.0,
+    },
+}
+
+
+def test_furniture_layer_only_with_the_style_section(built: dict[str, Any], tmp_path: Path) -> None:
+    """ADR 0112: the default build has no furniture layer and its manifest does not name
+    the stage; with a ``furniture`` section, lamps are placed by rule along the streets
+    (the fixture has no infrastructure source), as instances of the library's model."""
+    import dataclasses
+
+    import geopandas as gpd
+
+    from three_dgeo_tiles.furniture import models as fm
+    from three_dgeo_tiles.style import default_style_path, load_style
+    from three_dgeo_tiles.validator import run_validator, validator_main
+
+    old = built["res"]
+    assert old["furniture"].outputs == {}
+    manifest = json.loads((old["tiles"].dir / "manifest.json").read_text())
+    assert "furniture" not in manifest["stages"] and "furniture" not in manifest["layers"]
+    assert not (old["tiles"].dir / "layers" / "furniture").exists()
+
+    doc = json.loads(default_style_path().read_text(encoding="utf-8"))
+    doc["id"] = "test-furniture"
+    doc["furniture"] = FURNITURE
+    (tmp_path / "schema.json").write_bytes(
+        (default_style_path().parent / "schema.json").read_bytes()
+    )
+    (tmp_path / "furniture.json").write_text(json.dumps(doc))
+    ctx = dataclasses.replace(built["ctx"], style=load_style(tmp_path / "furniture.json"))
+    res = default_pipeline().run(ctx, until="furniture")
+    # stages that read the whole style rebuild for a new profile; these two do not
+    for name in ("prepare", "features"):
+        assert res[name].fp == old[name].fp and res[name].skipped, name
+    out = res["furniture"]
+    assert out.fp != old["furniture"].fp
+    n = out.outputs["furniture"]
+    assert n >= 3 and out.outputs["rule"] == n and out.outputs["mapped"] == 0
+
+    rows = gpd.read_parquet(out.dir / out.outputs["companion"])
+    assert len(rows) == n and set(rows["feature_type"]) == {"furniture"}
+    assert set(rows["class"]) == {"street_lamp"}
+    assert all(m.startswith("rule: ") for m in rows["reconstruction_method"])
+    assert set(rows["source_provider"]) == {""}
+    aoi = ctx.aoi.nztm
+    assert all(aoi.contains(g) for g in rows.geometry)
+    # no lamp stands on a carriageway or in a building
+    feats = old["features"]
+    buildings = gpd.read_parquet(feats.dir / feats.outputs["buildings"]["file"])
+    assert not any(buildings.geometry.contains(g).any() for g in rows.geometry)
+
+    glbs = sorted(out.dir.rglob("*.glb"))
+    assert glbs
+    instances = 0
+    for p in glbs:
+        g = GLTF2.load_binary(str(p))
+        assert g.extensionsRequired == ["EXT_mesh_gpu_instancing"]
+        assert not g.textures and not g.images
+        assert {b.uri for b in g.buffers if b.uri} == {
+            f"../../../assets/furniture/{fm.LIBRARY_VERSION}/street_lamp.bin"
+        } or all((p.parent / b.uri).is_file() for b in g.buffers if b.uri)
+        for b in g.buffers:
+            if b.uri:
+                assert (p.parent / b.uri).resolve().is_file(), b.uri
+        for node in g.nodes:
+            acc = node.extensions["EXT_mesh_gpu_instancing"]["attributes"]["TRANSLATION"]
+            instances += g.accessors[acc].count
+    assert instances == n
+    lib = json.loads(
+        (out.dir / "assets" / "furniture" / fm.LIBRARY_VERSION / "library.json").read_text()
+    )
+    assert lib["library"] == "furniture" and set(lib["models"]) == set(fm.GENERATED_MODELS)
+
+    if validator_main() is not None:
+        rep = run_validator(out.dir / "tileset.json")
+        assert rep["numErrors"] == 0 and rep["numWarnings"] == 0, json.dumps(rep)[:2000]

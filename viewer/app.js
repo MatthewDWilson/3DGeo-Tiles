@@ -30,6 +30,7 @@
     water: ["water"],
     vegetation: ["tree", "canopy"],
     barriers: ["barrier"],
+    furniture: ["furniture"],
   };
 
   const test = {
