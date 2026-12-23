@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.94.0] — 2026-12-24
+
+- Parked cars, as a style option (workstream H, ADR 0116): a `parked_cars` key in the style's `furniture` section puts generated cars in car-park bays, the same bays the ground texture paints (mapped parking spaces, and optionally generated rows in paved car parks). `occupancy` sets the share of bays filled, and `shapes` and `colours` the mix. Furniture library 0.2.0 adds 30 car models (hatchback, sedan, SUV, ute and van in six colours, 70 triangles each); the eight earlier models are byte-identical. Cars have `class` `parked_car`, ids `furniture:rule:car:...` and `synthetic_appearance` true. No shipped style has the key, and without it stage fingerprints and output are unchanged. Measured with 55% occupancy: Porirua 3,346 cars, product +3.4%; Christchurch 500 m 28 cars, +2.5%; Kaiapoi 905 cars, +1.0%.
+
 ## [0.93.0] — 2026-12-23
 
 - Species priors (ADR 0113): `3dgeo-tiles species-priors --aoi A --out F` writes the nearest open-inventory city's genus and species mix as a species-area file for `vegetation.species_areas`, and prints the config block with each source's licence and credit. The layers are kept apart: `inventory` (default; 74 cities, attribution-only licences; notable-tree and arboretum samples are left out) and `gbif` (CC0/CC BY occurrences, a weaker fallback). It is opt-in, so products are unchanged unless a config uses it.

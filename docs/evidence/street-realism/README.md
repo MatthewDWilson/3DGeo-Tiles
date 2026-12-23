@@ -92,3 +92,19 @@ Before is the furniture set above. After adds `road.kerb` to the same style (sam
 - **Seen at 1.7 m:** a continuous raised edge on both sides of residential streets at Kaiapoi and Porirua, open at side roads and driveways. In central Christchurch the kerb is broken into short pieces where footpaths meet the road. At 20 m the kerb is a thin line.
 - **Limits:** see ADR 0112.
 - `kerbs/report.json` holds the poses and frame times.
+
+## Parked cars (ADR 0116; style key `furniture.parked_cars`)
+
+Before: the same code and style without the key. After: `occupancy` 0.55, mapped and generated bays.
+
+![before and after](cars/before-after.jpg)
+
+| Site | Cars | Car models used | Furniture tiles | Largest tile | Product | Frame time (software) | Validator |
+|---|---|---|---|---|---|---|---|
+| Porirua | 3,346 | 30 | 1.09 → 3.72 MB | 34 → 189 KB | 120.9 → 125.0 MB (+3.4%) | +4.8% | 0 errors, 0 warnings |
+| Christchurch, 500 m | 28 | 15 | 0.13 → 0.18 MB | 31 → 51 KB | 6.97 → 7.15 MB (+2.5%) | +1.3% | 0 errors, 0 warnings |
+| Kaiapoi | 905 | 30 | 0.96 → 1.94 MB | 21 → 123 KB | 166.1 → 167.8 MB (+1.0%) | +1.2% | 0 errors, 0 warnings |
+
+- **Seen:** cars stand between the painted lines of mapped bays (Porirua) and of generated rows (Kaiapoi), in five shapes and six colours. From 20 m a car park reads as in use. Up close the cars are plainly simple blocks.
+- **Limits:** see ADR 0116.
+- `cars/report.json` holds the poses and frame times.

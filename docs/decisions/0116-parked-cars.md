@@ -66,7 +66,22 @@ The stage passes cars to the same writer as lamps and benches. No shared code ch
 
 ## Measured (branch at 0.87.0; "before" is the same code and style without the key)
 
-RESULTS
+Style: the H1 and H2 options with kerbs, plus `parked_cars` with `occupancy` 0.55, `mapped_and_generated`, and weights close to the New Zealand fleet (hatchbacks and SUVs 30% each; white 27%).
+
+| Site | Cars | Car models used | Furniture tiles | Largest tile | Product | Frame time (software) | Validator |
+|---|---|---|---|---|---|---|---|
+| Porirua | 3,346 | 30 | 1.09 → 3.72 MB | 34 → 189 KB | 120.9 → 125.0 MB (+3.4%) | +4.8% | 0 errors, 0 warnings |
+| Christchurch, 500 m | 28 | 15 | 0.13 → 0.18 MB | 31 → 51 KB | 6.97 → 7.15 MB (+2.5%) | +1.3% | 0 errors, 0 warnings |
+| Kaiapoi | 905 | 30 | 0.96 → 1.94 MB | 21 → 123 KB | 166.1 → 167.8 MB (+1.0%) | +1.2% | 0 errors, 0 warnings |
+
+- **Products:** Porirua `5a2122deb94f53fe`, Christchurch `9cefe4e2170f206d`, Kaiapoi `462ea587f4d77806`; before: `d575e36e071ef7c5`, `d2719d77f8a6c105`, `01a7c1d722a9a14e`.
+- **Shape mix at Porirua:** hatchback 39%, SUV 30%, sedan 15%, ute 9%, van 7%. Hatchbacks are over their 30% weight because they replace shapes too long for short mapped bays.
+- **Where the bytes go:** about 3 KB of glTF description for each distinct car model in a tile, and about 240 bytes of metadata per car. The model buffers are stored once per product (0.17 MB for all thirty).
+- **One cut made:** glass and tyres share one material. That took Porirua from +4.0% to +3.4%.
+- **Christchurch is the dear case:** 28 cars cost 0.18 MB, because each stands almost alone in its tile and the product is small.
+- **Frame time** is from the software renderer of the evidence harness, the mean of eight views a site. Its run-to-run noise is a few percent.
+- **Cars off changes nothing:** on the fixture, against the branch base, every stage fingerprint is equal; only roofer's building files differ, as between any two runs.
+- **Seen (`docs/evidence/street-realism/cars/before-after.jpg`):** cars stand between the painted lines, nose in or out, in a believable mix. From 20 m a car park reads as in use. At 1.7 m from 60 m away they are low coloured shapes under the tree line.
 
 ## Limits
 

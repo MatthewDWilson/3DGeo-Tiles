@@ -476,6 +476,10 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
   - **Furniture and kerbs together on the H1 "after" set:** size +1.9%, +4.0%, +1.3%; frame time +5.9%, +3.6%, +4.6%. Inside the H2 budget (+5%, 10%).
   - **Seen:** a continuous raised edge on residential streets at Kaiapoi and Porirua; short broken pieces in central Christchurch where footpaths meet the road. The kerb is a low wall with lower ground behind it, because footpaths are not raised; its faces render dark. `docs/evidence/street-realism/kerbs/`.
   - **Still owed for H2 exit:** the frame-rate check on a graphics card; the decision on raising footpaths to kerb height.
+- **H3, parked cars (0.94.0, ADR 0116; the owner looks before the merge, because it adds models):** with `furniture.parked_cars` in the style, a share of car-park bays gets a generated car. Bays are the ones the ground texture paints: mapped parking spaces, and optionally generated rows. Furniture library 0.2.0 adds 30 car models (five shapes, six colours, 70 triangles); the eight earlier models are byte-identical. No shipped style has the key.
+  - **Measured (against the same code without the key):** Porirua 3,346 cars, product +3.4%, frame time +4.8%; Christchurch 500 m 28 cars, +2.5%, +1.3%; Kaiapoi 905 cars, +1.0%, +1.2%. Validator: 0 errors, 0 warnings on all three.
+  - **Cars off changes nothing:** on the fixture against the branch base every stage fingerprint is equal.
+  - **Limits:** car parks only (no street parking); simple block shapes; one occupancy for the whole area. Evidence: `docs/evidence/street-realism/cars/`.
 - **Still owed for the H1 exit:** the frame-rate check on a graphics card (the owner's machine), and the H1 review of whether any option becomes a default.
 
 ## Workstream I, regional building styles (agent `styles`; from 2026-12-23, ADR 0114)
