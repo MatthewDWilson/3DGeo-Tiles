@@ -1,0 +1,319 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Furniture layer: lamps, poles, benches, bollards, bins and bus stops (ADR 0112).
+
+Runs only when the style profile has a ``furniture`` section; without it the stage
+writes nothing and the product has no furniture layer.
+
+Mapped points (Overture ``base/infrastructure``, from OpenStreetMap) are placed where
+they are mapped; lamps are also placed by rule along streets with none mapped
+(``furniture.rules``). Each object is an instance of a model of the furniture library
+(``furniture.models``), written through the tree-instancing code: one GLB per leaf cell,
+the models stored once beside them.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Mapping
+from pathlib import Path
+from typing import Any
+
+import geopandas as gpd
+import numpy as np
+import numpy.typing as npt
+import pyarrow as pa
+import pyarrow.parquet as pq
+import shapely
+from shapely.geometry.base import BaseGeometry
+
+from three_dgeo_tiles import crs, provenance
+from three_dgeo_tiles.crs import enu_to_gltf, nztm_to_enu, vertical_transformer
+from three_dgeo_tiles.features import overture as ov
+from three_dgeo_tiles.features.stage import geo_metadata
+from three_dgeo_tiles.furniture import models as fm
+from three_dgeo_tiles.furniture import rules
+from three_dgeo_tiles.layout import street_surfaces
+from three_dgeo_tiles.logging import get_logger
+from three_dgeo_tiles.pipeline.runner import BuildContext, StageResult, Workspace, style_of
+from three_dgeo_tiles.surfaces import DemSampler, TerrainSampler
+from three_dgeo_tiles.terrain.stage import anchor_for
+from three_dgeo_tiles.tiles.bounds import Box
+from three_dgeo_tiles.tiles.grid import Cell
+from three_dgeo_tiles.tiles.tileset import (
+    LAYERS,
+    TileContent,
+    content_uri,
+    layer_tileset,
+    tiles_version,
+    write_json,
+)
+from three_dgeo_tiles.transport.stage import terrain_meshes
+from three_dgeo_tiles.vegetation import instancing as inst
+
+log = get_logger(__name__)
+
+SECTION = "furniture"
+#: Transport classes whose surfaces a rule lamp must not stand on (driveways, yards).
+SERVICE_CLASSES = frozenset({"service", "driveway", "unknown"})
+#: A rule lamp keeps this far from a building.
+BUILDING_CLEAR_M = 0.5
+
+
+def _rows(path: Path) -> list[dict[str, Any]]:
+    return list(gpd.read_parquet(path).to_dict("records"))
+
+
+def enabled(ctx: BuildContext) -> bool:
+    """Whether the build's style asks for furniture."""
+    return SECTION in style_of(ctx).doc
+
+
+def _method(item: rules.Item) -> str:
+    """``reconstruction_method``: starts with ``mapped`` or ``rule`` (ADR 0112)."""
+    if item.source == rules.MAPPED:
+        return f"mapped: OSM {item.cls} point; generated model {item.model}"
+    return f"rule: lamp along a street with none mapped (ADR 0112); generated model {item.model}"
+
+
+def _row(item: rules.Item, height_m: float, style_ref: str) -> dict[str, Any]:
+    return {
+        "feature_id": item.feature_id,
+        "feature_type": "furniture",
+        "name": "",
+        "class": item.cls,
+        "source_provider": "overture" if item.source == rules.MAPPED else "",
+        "source_record_id": item.source_record_id,
+        "height_m": height_m,
+        "height_confidence": 0.3,
+        "height_source": "default",  # the model's size, not a measurement
+        "lod": "n/a",
+        "reconstruction_method": _method(item),
+        "synthetic_appearance": 1,
+        "style_profile": style_ref,
+    }
+
+
+class FurnitureStage:
+    name = "furniture"
+    writes_glb = True
+    algorithm_version = "1"
+    writes_tileset = True
+    upstream: tuple[str, ...] = ("prepare", "features", "terrain")
+    lock_roles: tuple[str, ...] = ("infrastructure",)
+    config_key = "furniture"
+    style_sections: tuple[str, ...] = (SECTION, "road")
+
+    def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any] | None:
+        """The model library, only when the style asks for furniture."""
+        if not enabled(ctx):
+            return None
+        return {"library": fm.LIBRARY_ID, "library_version": fm.LIBRARY_VERSION}
+
+    def run(
+        self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
+    ) -> dict[str, Any]:
+        style = style_of(ctx)
+        if not enabled(ctx):
+            return {}  # off: nothing is read or written
+        spec = style.section(SECTION)
+        road = style.section("road")
+        prep, feats, terr = upstream["prepare"], upstream["features"], upstream["terrain"]
+        grid, aoi = ctx.grid, ctx.aoi.nztm
+        halo = aoi.buffer(float(spec.get("margin_m", 30.0)))
+
+        transport = _rows(feats.dir / feats.outputs["transport"]["file"])
+        widths, default_w = road["width_by_class"], float(road["default_width_m"])
+        lines = rules.street_lines(transport, widths, default_w, clip=halo)
+        streets = street_surfaces(transport, widths, default_w, clip=halo)
+
+        entry = ctx.entry_by_role("infrastructure", required=False)
+        records = ov.read_records(ctx.asset_file(entry)) if entry is not None else []
+        items = rules.mapped_items(records, spec, aoi, streets, [g for *_, g in lines])
+
+        lamp_spec = spec.get("rule_lamps")
+        if lamp_spec:
+            lamps = [(it.x, it.y) for it in items if it.cls == "street_lamp"]
+            # also the mapped lamps just outside, so the rule stops short of them
+            lamps += [
+                (float(r["geometry"].x), float(r["geometry"].y))
+                for r in records
+                if r.get("class") == "street_lamp"
+                and r["geometry"].geom_type == "Point"
+                and halo.contains(r["geometry"])
+                and not aoi.contains(r["geometry"])
+            ]
+            items += rules.rule_lamps(
+                lines, lamp_spec, aoi, lamps, self._obstacles(feats, transport, road, streets, halo)
+            )
+        if not items:
+            log.info("furniture: none in the AOI")
+            return {"furniture": 0}
+
+        # Each object stands on the rendered terrain (the DEM where there is none).
+        leaf = grid.max_level
+        terrain = TerrainSampler(terrain_meshes(terr.dir, leaf), grid.cell_size(leaf))
+        dem = DemSampler(prep.dir / prep.outputs["dem"]["file"], aoi.bounds)
+        xs = np.array([it.x for it in items])
+        ys = np.array([it.y for it in items])
+        z: npt.NDArray[np.float64] = np.asarray(terrain(xs, ys), dtype=np.float64)
+        z = np.where(np.isfinite(z), z, np.asarray(dem(xs, ys), dtype=np.float64))
+
+        library = {m.name: m for m in fm.all_models()}
+        heights = {n: round(float(m.bounds[1][1]), 2) for n, m in library.items()}
+        by_cell: dict[Cell, list[int]] = {}
+        for i, it in enumerate(items):
+            if it.model not in library:
+                raise ValueError(f"furniture: the style names an unknown model {it.model!r}")
+            if not np.isfinite(z[i]):
+                continue  # no ground under it
+            by_cell.setdefault(grid.cell_at(leaf, it.x, it.y), []).append(i)
+        if not by_cell:
+            return {"furniture": 0}
+
+        # The library is bundled in the layer: about 45 KB for every model.
+        lib_rel = f"assets/{fm.LIBRARY_ID}/{fm.LIBRARY_VERSION}/"
+        lib = inst.write_library(
+            fm.all_models(), ws.path / lib_rel, fm.LIBRARY_VERSION, library_id=fm.LIBRARY_ID
+        )
+        digest = inst.library_digest(ws.path / lib_rel)
+
+        anchor = anchor_for(ctx)
+        transformer = vertical_transformer()
+        roughness = float(spec["roughness"])
+        contents: dict[Cell, TileContent] = {}
+        sizes: dict[str, int] = {}
+        tile_of: dict[int, str] = {}
+        for cell in sorted(by_cell):
+            idx = sorted(by_cell[cell], key=lambda i: items[i].feature_id)
+            xyz = np.column_stack([xs[idx], ys[idx], z[idx]])
+            pos = enu_to_gltf(nztm_to_enu(xyz, anchor, transformer))
+            placements = [
+                inst.Placement(
+                    items[i].model,
+                    (float(pos[k, 0]), float(pos[k, 1]), float(pos[k, 2])),
+                    rules.yaw_towards(*items[i].facing),
+                    (1.0, 1.0, 1.0),
+                    k,
+                )
+                for k, i in enumerate(idx)
+            ]
+            rows = [_row(items[i], heights[items[i].model], style.ref) for i in idx]
+            uri = content_uri(cell)
+            up = "../" * (len(Path(uri).parts) - 1)
+            box, size = inst.instanced_glb(
+                ws.path / uri, placements, rows, lib,
+                library_uri=up + lib_rel, roughness=roughness, materials=fm.MATERIALS,
+            )  # fmt: skip
+            contents[cell] = TileContent(uri, box)
+            sizes[uri] = size
+            for i in idx:
+                tile_of[i] = grid.tile_id(cell)
+        doc = layer_tileset(LAYERS["furniture"], contents, grid, anchor, tiles_version(ctx.config))
+        write_json(ws.path / "tileset.json", doc)
+
+        dem_ids = provenance.role_ids(ctx.lock, "dem")
+        licence = {
+            rules.MAPPED: provenance.refs(entry.source_id if entry is not None else None, dem_ids),
+            rules.RULE: provenance.refs(provenance.role_ids(ctx.lock, "transport"), dem_ids),
+        }
+        params = json.dumps(
+            {k: spec[k] for k in sorted(spec) if k != "description"}, sort_keys=True
+        )
+        companion = []
+        for i in sorted(tile_of, key=lambda i: items[i].feature_id):
+            it = items[i]
+            companion.append(
+                {
+                    **_row(it, heights[it.model], style.ref),
+                    "geometry": shapely.Point(it.x, it.y),
+                    "tile_ids": [tile_of[i]],
+                    "ground_elev_m": round(float(z[i]), 2),
+                    "base_elev_m": round(float(z[i]), 2),
+                    "vertical_datum": crs.region().vertical_crs,
+                    "licence_refs": licence[it.source],
+                    "algorithm_version": f"{self.name}@{self.algorithm_version}",
+                    "reconstruction_params": params,
+                    "style_seed": str(style.seed(it.feature_id)),
+                    "style_choices": json.dumps(
+                        {
+                            "model": it.model,
+                            "source": it.source,
+                            "road": it.road_id,
+                            "library": f"{fm.LIBRARY_ID}@{fm.LIBRARY_VERSION}",
+                        },
+                        sort_keys=True,
+                    ),
+                    "fallback_reason": "",
+                }
+            )
+        self._write_companion(ws.path / "_companion.parquet", companion)
+
+        counts: dict[str, int] = {}
+        for it in (items[i] for i in tile_of):
+            key = f"{it.source}/{it.model}"
+            counts[key] = counts.get(key, 0) + 1
+        summary = {
+            "furniture": len(companion),
+            "mapped": sum(1 for i in tile_of if items[i].source == rules.MAPPED),
+            "rule": sum(1 for i in tile_of if items[i].source == rules.RULE),
+        }
+        lib_bytes = sum(p.stat().st_size for p in (ws.path / lib_rel).iterdir())
+        qa = {
+            "summary": summary,
+            "by_source_and_model": dict(sorted(counts.items())),
+            "infrastructure_source": entry.source_id if entry is not None else None,
+            "library": {
+                "id": fm.LIBRARY_ID,
+                "version": fm.LIBRARY_VERSION,
+                "sha256": digest,
+                "mode": "bundle",
+                "bytes": lib_bytes,
+            },
+            "tiles": len(sizes),
+            "glb_bytes_max": max(sizes.values()),
+            "glb_bytes_total": sum(sizes.values()),
+        }
+        write_json(ws.path / "furniture_qa.json", qa)
+        log.info("furniture done", **summary)
+        layer_box = Box.union(c.box for c in contents.values())
+        return {
+            "tileset": "tileset.json",
+            "box": [list(layer_box.min), list(layer_box.max)],
+            "root_error": doc["root"]["geometricError"],
+            "companion": "_companion.parquet",
+            "qa": "furniture_qa.json",
+            **summary,
+        }
+
+    @staticmethod
+    def _obstacles(
+        feats: StageResult,
+        transport: list[dict[str, Any]],
+        road: Mapping[str, Any],
+        streets: BaseGeometry,
+        halo: BaseGeometry,
+    ) -> BaseGeometry:
+        """Where a rule lamp may not stand: carriageways, driveways and yards,
+        buildings and water."""
+        parts: list[BaseGeometry] = [streets]
+        for b in _rows(feats.dir / feats.outputs["buildings"]["file"]):
+            if b["geometry"].intersects(halo):
+                parts.append(b["geometry"].buffer(BUILDING_CLEAR_M))
+        for t in transport:
+            if t.get("class") in SERVICE_CLASSES and t["geometry"].intersects(halo):
+                w = float(road["width_by_class"].get(t.get("class"), road["default_width_m"]))
+                parts.append(t["geometry"].buffer(w / 2))
+        if "water" in feats.outputs:
+            parts += [
+                w["geometry"]
+                for w in _rows(feats.dir / feats.outputs["water"]["file"])
+                if w["geometry"].intersects(halo)
+            ]
+        return shapely.union_all([shapely.clip_by_rect(g, *halo.bounds) for g in parts])
+
+    @staticmethod
+    def _write_companion(path: Path, rows: list[dict[str, Any]]) -> None:
+        gdf = gpd.GeoDataFrame(rows, geometry="geometry", crs=crs.horizontal_crs())
+        table = pa.table(gdf.to_arrow(index=False, geometry_encoding="WKB"))
+        table = table.replace_schema_metadata({b"geo": geo_metadata(gdf)})
+        pq.write_table(table, path, compression="zstd")

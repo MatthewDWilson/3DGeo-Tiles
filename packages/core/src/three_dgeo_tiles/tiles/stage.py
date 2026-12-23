@@ -215,6 +215,9 @@ class TilesStage:
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     # ADR 0054: the opt-in city model is copied in as ``citymodel/``.
     upstream: tuple[str, ...] = (*LAYER_SOURCES, "citymodel")
+    # ADR 0112: layers that exist only when the style asks for them. Such a stage enters
+    # this stage's fingerprint, the product and the manifest only when it wrote a tileset.
+    optional_upstream: tuple[str, ...] = ("furniture",)
     # ADR 0051: the product's lock copy and attribution come from these entries, so a
     # change to their titles, licences or credits re-runs this stage.
     lock_roles: tuple[str, ...] = tuple(sorted(credited_roles()))
@@ -228,10 +231,10 @@ class TilesStage:
         anchor = anchor_for(ctx)
         refs = []
         layers = []
-        for layer in LAYER_SOURCES:
+        for layer in (*LAYER_SOURCES, *self.optional_upstream):
             res = upstream[layer]
             if "tileset" not in res.outputs:
-                continue  # an optional layer with no content (barriers)
+                continue  # an optional layer with no content (barriers, furniture)
             layers.append(layer)
             _link_tree(res.dir, ws.path / "layers" / layer)
             box = Box(tuple(res.outputs["box"][0]), tuple(res.outputs["box"][1]))
@@ -311,7 +314,8 @@ class TilesStage:
             "stages": {
                 name: r.fp
                 for name, r in sorted(upstream.items())
-                if name != "citymodel" or city.get("enabled")
+                if (name != "citymodel" or city.get("enabled"))
+                and (name not in self.optional_upstream or name in layers)
             },
             **({"citymodel": _citymodel_manifest(city)} if city.get("enabled") else {}),
             # Shared model libraries the tiles reference, published beside the product

@@ -266,3 +266,29 @@ def test_local_file_relative_path_is_under_cache_root(tmp_path: Path) -> None:
         attribution="x", retrieved_at="2026-01-01T00:00:00Z", assets=[asset],
     )  # fmt: skip
     assert asset_path(entry, asset, tmp_path / "sources") == tmp_path / "sources/dem/dem.tif"
+
+
+def test_optional_upstream_counts_only_when_it_wrote_a_layer(tmp_path: Path) -> None:
+    """ADR 0112: a stage added later as an optional upstream leaves the fingerprint as it
+    was while it writes no tileset, and changes it when it does."""
+    ctx = _ctx(tmp_path)
+    plain = Toy("down", upstream=("up",))
+    with_opt = Toy("down", upstream=("up",))
+    with_opt.optional_upstream = ("extra",)  # type: ignore[attr-defined]
+
+    def res(name: str, fp: str, outputs: dict[str, Any]) -> StageResult:
+        return StageResult(name=name, fp=fp, dir=tmp_path, outputs=outputs, skipped=False)
+
+    up = res("up", "u" * 64, {})
+    base = fingerprint(fingerprint_inputs(plain, ctx, {"up": up}))
+    off = {"up": up, "extra": res("extra", "e" * 64, {})}
+    on = {"up": up, "extra": res("extra", "e" * 64, {"tileset": "tileset.json"})}
+    assert fingerprint(fingerprint_inputs(with_opt, ctx, off)) == base
+    assert fingerprint(fingerprint_inputs(with_opt, ctx, on)) != base
+    other = {"up": up, "extra": res("extra", "f" * 64, {"tileset": "tileset.json"})}
+    assert fingerprint(fingerprint_inputs(with_opt, ctx, other)) != fingerprint(
+        fingerprint_inputs(with_opt, ctx, on)
+    )
+    # an optional upstream must still have run
+    with pytest.raises(StageError, match="upstream stages not run"):
+        run_stage(with_opt, ctx, {"up": up})

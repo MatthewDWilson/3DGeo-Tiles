@@ -1,0 +1,88 @@
+{
+ "_note": "H2 furniture evidence (ADR 0112). 'before' is the H1 after set (0.60.0, ground.contact_shadow, ground.detail and road.detail on); 'after' adds the furniture section, built at 0.71.0 with the same style id. Frame times are software rendering (SwiftShader). Size changes include changes on main between the two versions; furniture_layer_bytes is the layer alone.",
+ "sites": {
+  "christchurch": {
+   "after_bytes": 6911722,
+   "before_bytes": 6615283,
+   "by_source_and_model": {
+    "mapped/bench": 57,
+    "mapped/bollard": 19,
+    "mapped/bus_shelter": 2,
+    "mapped/bus_stop": 2,
+    "mapped/path_lamp": 8,
+    "mapped/street_lamp": 16,
+    "mapped/waste_basket": 49,
+    "rule/street_lamp": 29
+   },
+   "frame_change_pct": -0.7,
+   "frame_ms_mean_after": 306.2,
+   "frame_ms_mean_before": 308.3,
+   "furniture": 182,
+   "furniture_layer_bytes": 179300,
+   "generator": "3dgeo-tiles 0.71.0",
+   "glb_bytes_total": 131468,
+   "mapped": 153,
+   "product": "0cfd2b748e3b0812",
+   "rule": 29,
+   "size_change_pct": 4.48,
+   "style": "default@1.16.0",
+   "tiles": 6,
+   "viewer_errors": []
+  },
+  "kaiapoi": {
+   "after_bytes": 164860344,
+   "before_bytes": 162989241,
+   "by_source_and_model": {
+    "mapped/bench": 17,
+    "mapped/bollard": 2,
+    "mapped/bus_shelter": 5,
+    "mapped/bus_stop": 33,
+    "mapped/power_pole": 55,
+    "rule/street_lamp": 806
+   },
+   "frame_change_pct": 3.0,
+   "frame_ms_mean_after": 1372.9,
+   "frame_ms_mean_before": 1333.3,
+   "furniture": 918,
+   "furniture_layer_bytes": 1051151,
+   "generator": "3dgeo-tiles 0.71.0",
+   "glb_bytes_total": 972324,
+   "mapped": 112,
+   "product": "a16c190e16bb8600",
+   "rule": 806,
+   "size_change_pct": 1.15,
+   "style": "default@1.16.0",
+   "tiles": 91,
+   "viewer_errors": []
+  },
+  "porirua": {
+   "after_bytes": 120317596,
+   "before_bytes": 117723368,
+   "by_source_and_model": {
+    "mapped/bench": 58,
+    "mapped/bollard": 39,
+    "mapped/bus_shelter": 17,
+    "mapped/bus_stop": 21,
+    "mapped/path_lamp": 103,
+    "mapped/power_pole": 165,
+    "mapped/street_lamp": 391,
+    "mapped/waste_basket": 29,
+    "rule/street_lamp": 307
+   },
+   "frame_change_pct": 4.7,
+   "frame_ms_mean_after": 745.8,
+   "frame_ms_mean_before": 712.4,
+   "furniture": 1130,
+   "furniture_layer_bytes": 1175692,
+   "generator": "3dgeo-tiles 0.71.0",
+   "glb_bytes_total": 1102272,
+   "mapped": 823,
+   "product": "43e6353ec6b48705",
+   "rule": 307,
+   "size_change_pct": 2.2,
+   "style": "default@1.16.0",
+   "tiles": 76,
+   "viewer_errors": []
+  }
+ }
+}

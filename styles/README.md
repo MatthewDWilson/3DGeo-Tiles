@@ -38,3 +38,38 @@ Three keys make the ground look better from eye height. **No profile in this fol
 - **`road.detail`:** paved roads get a normal map and a grey speckle that repeat every `period_m`.
   - `speckle`: the depth of the speckle; 0.06 darkens grains by up to 12%. The road keeps its average colour.
 - **Cost, measured with all three on:** see `docs/evidence/street-realism/README.md`.
+
+## Street furniture (workstream H, ADR 0112)
+
+A `furniture` section adds a furniture layer to the product: lamps, power poles, benches, bollards, bins and bus stops. **No profile in this folder has the section**, so products have no such layer unless your own style file adds it.
+
+```json
+"furniture": {
+  "roughness": 0.6,
+  "classes": {
+    "street_lamp": {"default": "street_lamp", "path": "path_lamp"},
+    "power_pole": "power_pole",
+    "bench": "bench",
+    "bollard": "bollard",
+    "waste_basket": "waste_basket",
+    "bus_stop": {"default": "bus_stop", "shelter": "bus_shelter"}
+  },
+  "max_move_m": 6.0,
+  "face_road_within_m": 15.0,
+  "rule_lamps": {
+    "classes": ["residential", "unclassified", "tertiary", "secondary", "primary"],
+    "model": "street_lamp",
+    "spacing_m": 45.0,
+    "setback_m": 0.7,
+    "mapped_clear_m": 60.0,
+    "min_gap_m": 20.0
+  }
+}
+```
+
+- **`classes`:** which mapped point classes (OpenStreetMap, through Overture) are placed, and with which model of the furniture library. A class can have variants: `path` is used for a lamp with no street within `face_road_within_m`, and `shelter` for a bus stop tagged `shelter=yes`.
+- **`max_move_m`:** a mapped point that sits on a carriageway moves to its edge; beyond this distance it is dropped.
+- **`face_road_within_m`:** an object with no `direction` tag faces the nearest street within this distance, and otherwise a direction fixed by its ID.
+- **`rule_lamps`:** lamps placed by rule along streets of the listed classes, one side, every `spacing_m`, `setback_m` behind the road edge. None is placed within `mapped_clear_m` of a mapped lamp, within `min_gap_m` of another, or on a building, water or road surface. Leave the key out to place mapped objects only.
+- **Told apart in the data:** each object's `reconstruction_method` starts with `mapped` or `rule`.
+

@@ -80,6 +80,12 @@ def _at_grade_parts(row: Mapping[str, Any]) -> list[BaseGeometry]:
     return parts
 
 
+def at_grade_parts(row: Mapping[str, Any]) -> list[BaseGeometry]:
+    """The centreline parts of a transport row that are on the ground: level 0, and not
+    a bridge, a tunnel or covered (for stages that place things along streets)."""
+    return _at_grade_parts(row)
+
+
 def street_surfaces(
     transport: Iterable[Mapping[str, Any]],
     width_by_class: Mapping[str, float],

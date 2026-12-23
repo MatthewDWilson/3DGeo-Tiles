@@ -1,0 +1,155 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Where street furniture goes (ADR 0112)."""
+
+from __future__ import annotations
+
+import itertools
+import math
+
+import pytest
+import shapely
+from shapely.geometry import LineString, Point, Polygon, box
+
+from three_dgeo_tiles.furniture import rules
+
+SPEC = {
+    "classes": {
+        "street_lamp": {"default": "street_lamp", "path": "path_lamp"},
+        "bench": "bench",
+        "bus_stop": {"default": "bus_stop", "shelter": "bus_shelter"},
+    },
+    "max_move_m": 6.0,
+    "face_road_within_m": 15.0,
+}
+LAMPS = {
+    "classes": ["residential"],
+    "model": "street_lamp",
+    "spacing_m": 45.0,
+    "setback_m": 0.7,
+    "mapped_clear_m": 60.0,
+    "min_gap_m": 20.0,
+}
+AOI = box(-10, -100, 510, 100)
+ROAD = LineString([(0, 0), (500, 0)])  # runs east; 8 m wide
+STREETS = ROAD.buffer(4.0, cap_style="flat")
+
+
+def _road(fid: str = "road:1", cls: str = "residential", **kw: object) -> dict:
+    return {"feature_id": fid, "feature_type": "road", "subtype": "road", "class": cls,
+            "width_m": 8.0, "geometry": ROAD, **kw}  # fmt: skip
+
+
+def _rec(rid: str, cls: str, x: float, y: float, **tags: str) -> dict:
+    return {"id": rid, "class": cls, "geometry": Point(x, y), "source_tags": tags}
+
+
+def test_yaw_turns_the_front_to_the_facing() -> None:
+    # the front is +z, which is south in the layer frame (x east, z south)
+    for east, north in ((0, -1), (1, 0), (0, 1), (-1, 0), (0.6, 0.8)):
+        yaw = rules.yaw_towards(east, north)
+        front_east, front_north = math.sin(yaw), -math.cos(yaw)
+        assert (front_east, front_north) == pytest.approx((east, north), abs=1e-9)
+
+
+def test_mapped_items_face_the_road_and_keep_their_source() -> None:
+    recs = [
+        _rec("b1", "bench", 100, 10),  # north of the road: faces south
+        _rec("b2", "bench", 100, 60),  # far from any road: a fixed direction by id
+        _rec("b3", "bench", 200, 10, direction="90"),  # tagged: faces east
+        _rec("g1", "gate", 100, 10),  # not a furniture class
+        _rec("o1", "bench", 600, 10),  # outside
+        {"id": "a1", "class": "bench", "geometry": Polygon([(0, 0), (1, 0), (1, 1)])},
+    ]
+    items = rules.mapped_items(recs, SPEC, AOI, STREETS, [ROAD])
+    by = {it.source_record_id: it for it in items}
+    assert set(by) == {"b1", "b2", "b3"}
+    assert by["b1"].facing == pytest.approx((0.0, -1.0))
+    assert by["b3"].facing == pytest.approx((1.0, 0.0))
+    assert math.hypot(*by["b2"].facing) == pytest.approx(1.0)
+    assert all(it.source == rules.MAPPED and it.model == "bench" for it in items)
+    assert by["b1"].feature_id == "furniture:overture:b1"
+    assert items == rules.mapped_items(recs[::-1], SPEC, AOI, STREETS, [ROAD])  # order-free
+
+
+def test_a_point_on_the_carriageway_moves_to_its_edge() -> None:
+    (it,) = rules.mapped_items([_rec("l1", "street_lamp", 100, 1)], SPEC, AOI, STREETS, [ROAD])
+    assert it.x == pytest.approx(100) and 4.0 < it.y < 5.0
+    assert not STREETS.contains(Point(it.x, it.y))
+    wide = ROAD.buffer(30.0, cap_style="flat")  # the edge is too far: dropped
+    assert rules.mapped_items([_rec("l1", "street_lamp", 100, 1)], SPEC, AOI, wide, [ROAD]) == []
+
+
+def test_variants_follow_the_tags_and_the_setting() -> None:
+    recs = [
+        _rec("l1", "street_lamp", 100, 6),
+        _rec("l2", "street_lamp", 100, 80),  # away from roads: the path lamp
+        _rec("s1", "bus_stop", 200, 6),
+        _rec("s2", "bus_stop", 300, 6, shelter="yes"),
+    ]
+    by = {
+        it.source_record_id: it.model for it in rules.mapped_items(recs, SPEC, AOI, STREETS, [ROAD])
+    }
+    assert by == {"l1": "street_lamp", "l2": "path_lamp", "s1": "bus_stop", "s2": "bus_shelter"}
+    # source_tags may come as a list of pairs
+    rec = {**recs[3], "source_tags": [("shelter", "yes")]}
+    (it,) = rules.mapped_items([rec], SPEC, AOI, STREETS, [ROAD])
+    assert it.model == "bus_shelter"
+
+
+def test_street_lines_are_the_public_at_grade_streets() -> None:
+    rows = [
+        _road("road:1"),
+        _road("road:2", cls="footway"),
+        _road("road:3", is_bridge=True),
+        _road("road:4", width_m=None, cls="primary"),
+        {**_road("rail:1"), "feature_type": "rail"},
+    ]
+    got = rules.street_lines(rows, {"primary": 12.0}, 6.0)
+    assert [(rid, cls, w) for rid, cls, w, _ in got] == [
+        ("road:1#0", "residential", 8.0),
+        ("road:4#0", "primary", 12.0),
+    ]
+
+
+def test_rule_lamps_stand_beside_the_road_at_the_spacing() -> None:
+    streets = rules.street_lines([_road()], {}, 6.0)
+    lamps = rules.rule_lamps(streets, LAMPS, AOI, [], STREETS)
+    assert 10 <= len(lamps) <= 12  # 500 m at 45 m
+    ys = {round(it.y, 3) for it in lamps}
+    assert ys in ({4.7}, {-4.7})  # one side, 0.7 m behind the edge
+    xs = sorted(it.x for it in lamps)
+    assert all(b - a == pytest.approx(45.0) for a, b in itertools.pairwise(xs))
+    for it in lamps:
+        assert it.source == rules.RULE and it.model == "street_lamp" and it.road_id == "road:1"
+        # the arm points at the road
+        assert it.facing == pytest.approx((0.0, -math.copysign(1.0, it.y)))
+    assert lamps == rules.rule_lamps(streets, LAMPS, AOI, [], STREETS)  # deterministic
+    assert len({it.feature_id for it in lamps}) == len(lamps)
+
+
+def test_rule_lamps_keep_clear_of_mapped_lamps_obstacles_and_the_edge() -> None:
+    streets = rules.street_lines([_road()], {}, 6.0)
+    free = rules.rule_lamps(streets, LAMPS, AOI, [], STREETS)
+    near = rules.rule_lamps(streets, LAMPS, AOI, [(250.0, 5.0)], STREETS)
+    assert 0 < len(near) < len(free)
+    assert all(math.hypot(it.x - 250, it.y - 5) >= 60 for it in near)
+    house = box(0, -20, 250, 20)  # covers both sides of the first half
+    blocked = rules.rule_lamps(streets, LAMPS, AOI, [], shapely.union(STREETS, house))
+    assert blocked and all(it.x > 250 for it in blocked)
+    small = rules.rule_lamps(streets, LAMPS, box(0, -100, 100, 100), [], STREETS)
+    assert small and all(it.x <= 100 for it in small)
+    # other classes get none
+    assert rules.rule_lamps(rules.street_lines([_road(cls="service")], {}, 6.0),
+                            LAMPS, AOI, [], STREETS) == []  # fmt: skip
+
+
+def test_rule_lamps_do_not_crowd_at_a_junction() -> None:
+    cross = {**_road("road:2"), "geometry": LineString([(250, -90), (250, 90)])}
+    streets = rules.street_lines([_road(), cross], {}, 6.0)
+    surf = shapely.union_all([g.buffer(4.0, cap_style="flat") for *_, g in streets])
+    lamps = rules.rule_lamps(streets, LAMPS, AOI, [], surf)
+    pts = [(it.x, it.y) for it in lamps]
+    for i, a in enumerate(pts):
+        for b in pts[i + 1 :]:
+            assert math.hypot(a[0] - b[0], a[1] - b[1]) >= 20.0
+    assert all(not surf.contains(Point(p)) for p in pts)

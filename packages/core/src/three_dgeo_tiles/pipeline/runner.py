@@ -300,7 +300,16 @@ def fingerprint_inputs(
     return {
         "stage": stage.name,
         "algorithm_version": stage.algorithm_version,
-        "upstream": {n: upstream[n].fp for n in stage.upstream},
+        # ADR 0112: an optional upstream stage counts only when it wrote a layer, so a
+        # stage that was added later, and is off, leaves this fingerprint as it was.
+        "upstream": {
+            **{n: upstream[n].fp for n in stage.upstream},
+            **{
+                n: upstream[n].fp
+                for n in getattr(stage, "optional_upstream", ())
+                if "tileset" in upstream[n].outputs
+            },
+        },
         "lock": _lock_inputs(ctx, stage.lock_roles),
         "config": _stage_config(stage, ctx),
         "aoi": {"sha256": ctx.aoi.sha256, "halo_m": ctx.halo_m},
@@ -385,7 +394,8 @@ def _describe_files(root: Path) -> dict[str, dict[str, Any]]:
 
 
 def run_stage(stage: Stage, ctx: BuildContext, upstream: Mapping[str, StageResult]) -> StageResult:
-    missing = [n for n in stage.upstream if n not in upstream]
+    needed = (*stage.upstream, *getattr(stage, "optional_upstream", ()))
+    missing = [n for n in needed if n not in upstream]
     if missing:
         raise StageError(f"{stage.name}: upstream stages not run: {missing}")
     inputs = fingerprint_inputs(stage, ctx, upstream)

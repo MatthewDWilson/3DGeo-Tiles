@@ -74,6 +74,8 @@ LAYERS: dict[str, LayerSpec] = {
     "water": LayerSpec("water", "ADD", 60.0, {2: 0.0}),
     "vegetation": LayerSpec("vegetation", "ADD", 40.0, {3: 0.0}),
     "barriers": LayerSpec("barriers", "ADD", 20.0, {3: 0.0}),  # ADR 0038
+    # ADR 0112: small objects, so they load from nearer than the barriers do
+    "furniture": LayerSpec("furniture", "ADD", 15.0, {3: 0.0}),
 }
 
 
