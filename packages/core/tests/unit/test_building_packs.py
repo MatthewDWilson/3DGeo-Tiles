@@ -108,3 +108,17 @@ def test_preview_cell_is_a_square_image() -> None:
     colour = look["wall"]["palette"][0]["colour"]
     cell = gal.preview_cell(look, packs.load_materials()[look["wall"]["material"]], colour)
     assert cell[:3] == b"\xff\xd8\xff"  # JPEG
+
+
+def test_every_pack_follows_the_look_rules() -> None:
+    """The owner's rules after the first look (hub #41, 2026-12-23): 5 to 7 looks per
+    class (towers 3 to 7), and at least one house that is not a rectangle."""
+    for pid in packs.pack_ids():
+        pack = packs.load_pack(pid)
+        ids = [look["id"] for group in pack["looks"].values() for look in group]
+        assert len(ids) == len(set(ids)), pid
+        for key, group in pack["looks"].items():
+            low = 3 if key == "tower" else 5
+            assert low <= len(group) <= 7, (pid, key)
+        plans = {look["typical"].get("plan", "rect") for look in pack["looks"]["detached_house"]}
+        assert plans - {"rect"}, pid

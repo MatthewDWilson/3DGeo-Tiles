@@ -1,0 +1,4988 @@
+{
+ "format": 1,
+ "id": "deu-rhine-ruhr",
+ "version": "0.1.0",
+ "region": "deu-rhine-ruhr",
+ "name": "Rhineland, Ruhr and Westphalia, Germany",
+ "description": "North Rhine-Westphalia: clinker-faced and rendered gable houses in about equal parts, plain rendered and brick apartment blocks of the post-war rebuilding, Ruhr colliery housing and brick works, brick and half-timbered hall farms in the Münsterland, and slate-hung houses in the Bergisches Land and Sauerland.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/DEU.md",
+  "confidence": "low",
+  "note": "Class rows for this region are low confidence. Wall shares lean on the IWU survey of residential buildings (its North part includes this Land) and, for non-residential classes, on the national dataNWG facade figures; the survey compiler set the regional split by judgement. Roof materials, roof forms, all colours, windows, doors, porches, balconies and every tower look are judgement, not yet checked by a person. Nothing is measured from a built site. Revised in a second pass for the library's new materials and roof forms."
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "rhine-ruhr-klinker-house",
+    "label": "Red clinker-faced gable house",
+    "weight": 0.3,
+    "eras": "1919-2009",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9c4a36",
+       "weight": 0.6
+      },
+      {
+       "colour": "#6e3b30",
+       "weight": 0.22
+      },
+      {
+       "colour": "#c9a86a",
+       "weight": 0.18
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "base": {
+     "material": "brick",
+     "height_m": 0.4,
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.3,
+     "storey_m": 2.8,
+     "width": 0.38,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.08
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.07
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.5,
+      "clay_pantile": 0.45,
+      "slate": 0.05
+     },
+     "material_by_colour": {
+      "reddish": {
+       "clay_pantile": 0.7,
+       "concrete_tile": 0.3
+      }
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.38
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.12
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.08
+      }
+     ],
+     "eaves_m": 0.35
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 9.5,
+     "roof_form": "gable",
+     "pitch_deg": 40
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "rhine-ruhr-dark-klinker-house",
+    "label": "Dark clinker house, L-plan",
+    "weight": 0.12,
+    "eras": "1979-now",
+    "note": "Dark variant.",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#6e3b30",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.15
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a3a32",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "base": {
+     "material": "brick",
+     "height_m": 0.3,
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.36,
+     "height": 0.55,
+     "sill_m": 0.6,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.6,
+      "clay_pantile": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.08
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.5,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 38,
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      3.5
+     ]
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.2,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "rhine-ruhr-putz-house",
+    "label": "Rendered gable house",
+    "weight": 0.26,
+    "eras": "1919-2009",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.45
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.22
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.15
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d9b8a0",
+       "weight": 0.08
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.5,
+     "lightness": -0.3
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.3,
+     "storey_m": 2.8,
+     "width": 0.38,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.08
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.07
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.5,
+      "clay_pantile": 0.4,
+      "slate": 0.06,
+      "fibre_cement": 0.04
+     },
+     "material_by_colour": {
+      "reddish": {
+       "clay_pantile": 0.7,
+       "concrete_tile": 0.3
+      }
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.38
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.12
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.08
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 9.5,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 42
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "rhine-ruhr-winkelbungalow",
+    "label": "Rendered L-plan bungalow",
+    "weight": 0.14,
+    "eras": "1960-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.6
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.22
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.18
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.15
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.3,
+     "lightness": -0.25
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 2.8,
+     "width": 0.5,
+     "height": 0.48,
+     "sill_m": 0.8,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.08
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.07
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.55,
+      "membrane": 0.2,
+      "gravel": 0.1,
+      "clay_pantile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 13.0,
+     "depth_m": 8.5,
+     "roof_form": "hip",
+     "pitch_deg": 25,
+     "plan": "L",
+     "wing_m": [
+      6.5,
+      5.0
+     ]
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.5,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "bergisch-slate-hung-house",
+    "label": "Slate-hung Bergisch house",
+    "weight": 0.07,
+    "eras": "pre-1919",
+    "note": "Dark variant by tradition. Shutters are green (#2f5a3a), which the format cannot state.",
+    "wall": {
+     "material": "tile_hung",
+     "palette": [
+      {
+       "colour": "#4a4f57",
+       "weight": 0.7
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5f646b",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f2f0ea"
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 0.6,
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 2.7,
+     "width": 0.36,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.1,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.8,
+      "fibre_cement": 0.12,
+      "concrete_tile": 0.08
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4f57",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 9.0,
+     "depth_m": 8.5,
+     "roof_form": "gable",
+     "pitch_deg": 45
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.0,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "rhine-ruhr-half-hip-putz-house",
+    "label": "Inter-war rendered house, half-hipped roof",
+    "weight": 0.06,
+    "eras": "1919-1948",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.6,
+     "lightness": -0.3
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.34,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.2
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.08
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.07
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "concrete_tile": 0.35,
+      "slate": 0.15
+     },
+     "material_by_colour": {
+      "reddish": {
+       "clay_pantile": 0.7,
+       "concrete_tile": 0.3
+      }
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.38
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.12
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.08
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 9.0,
+     "depth_m": 9.5,
+     "roof_form": "half_hip",
+     "pitch_deg": 48
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.0,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "rhine-ruhr-flat-roof-cube-house",
+    "label": "Recent flat-roofed white house",
+    "weight": 0.05,
+    "eras": "2005-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.7
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.25
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 2.9,
+     "width": 0.5,
+     "height": 0.6,
+     "sill_m": 0.4,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "gravel": 0.4,
+      "membrane": 0.4,
+      "green_roof": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a958a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 9.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.2,
+     "width_share": 0.2
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "ruhr-colliery-brick-house",
+    "label": "Colliery settlement house, brick",
+    "weight": 0.19,
+    "eras": "1840-1930",
+    "note": "T plan stands for the cross-plan four-dwelling house; later garden-city rows are plain.",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9c4a36",
+       "weight": 0.55
+      },
+      {
+       "colour": "#6e3b30",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9a86a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "material": "brick",
+     "height_m": 0.4,
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.9,
+     "width": 0.34,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.1
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.08
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.07
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.6,
+      "concrete_tile": 0.4
+     },
+     "material_by_colour": {
+      "reddish": {
+       "clay_pantile": 0.7,
+       "concrete_tile": 0.3
+      }
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 40,
+     "plan": "T",
+     "wing_m": [
+      5.0,
+      3.5
+     ]
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.9,
+     "width_share": 0.15
+    }
+   },
+   {
+    "id": "rhine-ruhr-klinker-row",
+    "label": "Post-war clinker row house",
+    "weight": 0.23,
+    "eras": "1949-2009",
+    "note": "One house of a row.",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9c4a36",
+       "weight": 0.58
+      },
+      {
+       "colour": "#6e3b30",
+       "weight": 0.27
+      },
+      {
+       "colour": "#c9a86a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.9,
+     "width": 0.42,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.08
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.07
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.5,
+      "clay_pantile": 0.5
+     },
+     "material_by_colour": {
+      "reddish": {
+       "clay_pantile": 0.7,
+       "concrete_tile": 0.3
+      }
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.38
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.12
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.08
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 10.5,
+     "roof_form": "gable",
+     "pitch_deg": 38
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 0.9,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "rhine-ruhr-putz-row",
+    "label": "Post-war rendered row house",
+    "weight": 0.31,
+    "eras": "1949-2009",
+    "note": "One house of a row.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.42
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.27
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.17
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.14
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.4,
+     "lightness": -0.3
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.9,
+     "width": 0.42,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.08
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.07
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.5,
+      "clay_pantile": 0.5
+     },
+     "material_by_colour": {
+      "reddish": {
+       "clay_pantile": 0.7,
+       "concrete_tile": 0.3
+      }
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.38
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.12
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.08
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 10.5,
+     "roof_form": "gable",
+     "pitch_deg": 38
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 0.9,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "rhenish-three-window-house",
+    "label": "Rhenish three-window town house",
+    "weight": 0.14,
+    "eras": "1850-1918",
+    "note": "One house of a row.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.12
+      },
+      {
+       "colour": "#c9a08a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#9c4a36",
+       "weight": 0.08
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "material": "stone_ashlar",
+     "height_m": 0.8,
+     "lightness": -0.2
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.1,
+     "storey_m": 3.4,
+     "width": 0.45,
+     "height": 0.55,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.45
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      }
+     ],
+     "width_m": 1.1,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.4,
+      "slate": 0.3,
+      "concrete_tile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.15
+    },
+    "balcony": {
+     "share": 0.15,
+     "kind": "small iron balcony on the first floor"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 6.5,
+     "depth_m": 12.0,
+     "roof_form": "mansard",
+     "pitch_deg": 70
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.8,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "rhine-ruhr-flat-roof-row",
+    "label": "Recent flat-roofed row house",
+    "weight": 0.06,
+    "eras": "2005-now",
+    "note": "One house of a row.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.7
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.2
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.9,
+     "width": 0.4,
+     "height": 0.75,
+     "sill_m": 0.1,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.5,
+      "gravel": 0.35,
+      "green_roof": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a958a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.3,
+     "kind": "roof terrace"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 6.0,
+     "depth_m": 11.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "rhine-ruhr-dark-klinker-row",
+    "label": "Recent dark clinker row house",
+    "weight": 0.07,
+    "eras": "1990-now",
+    "note": "Dark variant. One house of a row.",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#6e3b30",
+       "weight": 0.45
+      },
+      {
+       "colour": "#5a3a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.9,
+     "width": 0.4,
+     "height": 0.6,
+     "sill_m": 0.5,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.6,
+      "clay_pantile": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.7
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 11.0,
+     "roof_form": "gable",
+     "pitch_deg": 35
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 0.9,
+     "width_share": 0.3
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "id": "rhine-ruhr-fifties-putz-block",
+    "label": "1950s-60s rendered block",
+    "weight": 0.33,
+    "eras": "1949-1978",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.32
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.26
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.14
+      },
+      {
+       "colour": "#c9b8a0",
+       "weight": 0.08
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.8,
+     "lightness": -0.3
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.9,
+     "width": 0.42,
+     "height": 0.47,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.15
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.1
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.5,
+      "clay_pantile": 0.4,
+      "membrane": 0.1
+     },
+     "material_by_colour": {
+      "reddish": {
+       "clay_pantile": 0.7,
+       "concrete_tile": 0.3
+      }
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "cantilevered slab or loggia"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 24.0,
+     "depth_m": 11.0,
+     "roof_form": "gable",
+     "pitch_deg": 35
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.1
+    }
+   },
+   {
+    "id": "rhine-ruhr-fifties-klinker-block",
+    "label": "Post-war clinker block",
+    "weight": 0.19,
+    "eras": "1949-1990",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9c4a36",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6e3b30",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9a86a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.9,
+     "width": 0.42,
+     "height": 0.47,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.15
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.1
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.5,
+      "clay_pantile": 0.5
+     },
+     "material_by_colour": {
+      "reddish": {
+       "clay_pantile": 0.7,
+       "concrete_tile": 0.3
+      }
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.55,
+     "kind": "loggia"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 24.0,
+     "depth_m": 11.0,
+     "roof_form": "gable",
+     "pitch_deg": 35
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.0,
+     "width_share": 0.1
+    }
+   },
+   {
+    "id": "ruhr-twenties-clinker-estate",
+    "label": "1920s dark clinker estate block",
+    "weight": 0.12,
+    "eras": "1919-1933",
+    "note": "Dark variant (dark clinker).",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#6e3b30",
+       "weight": 0.5
+      },
+      {
+       "colour": "#5a3a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#9c4a36",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 2.8,
+     "storey_m": 2.9,
+     "width": 0.42,
+     "height": 0.47,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.15
+      }
+     ],
+     "width_m": 1.1
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.6,
+      "concrete_tile": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.25,
+     "kind": "loggia"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 40.0,
+     "depth_m": 11.0,
+     "roof_form": "hip",
+     "pitch_deg": 38,
+     "plan": "U",
+     "wing_m": [
+      11.0,
+      18.0
+     ]
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 0.8,
+     "width_share": 0.08
+    }
+   },
+   {
+    "id": "rhine-ruhr-gruenderzeit-block",
+    "label": "Pre-1919 stuccoed tenement",
+    "weight": 0.16,
+    "eras": "1870-1918",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.28
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.22
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.16
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.12
+      },
+      {
+       "colour": "#c9a08a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#9c4a36",
+       "weight": 0.12
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "material": "stone_ashlar",
+     "height_m": 1.0,
+     "lightness": -0.2
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.4,
+     "storey_m": 3.5,
+     "width": 0.44,
+     "height": 0.57,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.6,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.35,
+      "clay_pantile": 0.35,
+      "concrete_tile": 0.2,
+      "standing_seam": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4f57",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 0.25,
+     "kind": "iron or stone balcony"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 14.0,
+     "depth_m": 13.0,
+     "roof_form": "mansard",
+     "pitch_deg": 70
+    }
+   },
+   {
+    "id": "intl-precast-slab-block",
+    "label": "Large-estate concrete slab block",
+    "weight": 0.12,
+    "eras": "1960-1980",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#a9a8a2",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 2.8,
+     "width": 0.5,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.7,
+      "gravel": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a958a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "loggia"
+    },
+    "typical": {
+     "storeys": 8,
+     "width_m": 48.0,
+     "depth_m": 13.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.0,
+     "width_share": 0.1
+    }
+   },
+   {
+    "id": "rhine-ruhr-recent-putz-block",
+    "label": "Recent flat-roofed rendered block",
+    "weight": 0.08,
+    "eras": "1995-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.6
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.2
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 2.9,
+     "width": 0.45,
+     "height": 0.7,
+     "sill_m": 0.2,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.2
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.4,
+      "gravel": 0.35,
+      "green_roof": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a958a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "projecting balcony, glass or metal balustrade"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 22.0,
+     "depth_m": 13.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.2,
+     "width_share": 0.1
+    }
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "id": "rhine-ruhr-putz-shop-house",
+    "label": "Rendered shop with flats above",
+    "weight": 0.33,
+    "eras": "1949-1978",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.15
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 2.8,
+     "storey_m": 3.2,
+     "width": 0.45,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.0,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.4,
+      "concrete_tile": 0.4,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 10.0,
+     "depth_m": 14.0,
+     "roof_form": "gable",
+     "pitch_deg": 38
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.2,
+     "width_share": 0.9
+    }
+   },
+   {
+    "id": "rhine-ruhr-klinker-shop-house",
+    "label": "Brick shop and office building",
+    "weight": 0.26,
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9c4a36",
+       "weight": 0.55
+      },
+      {
+       "colour": "#6e3b30",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9a86a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 2.8,
+     "storey_m": 3.2,
+     "width": 0.45,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.0,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.45,
+      "concrete_tile": 0.35,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 14.0,
+     "depth_m": 14.0,
+     "roof_form": "gable",
+     "pitch_deg": 35
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.2,
+     "width_share": 0.6
+    }
+   },
+   {
+    "id": "rhine-ruhr-stone-faced-store",
+    "label": "1950s stone-faced store",
+    "weight": 0.13,
+    "eras": "1949-1970",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#d8cfbb",
+       "weight": 0.45
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a9a8a2",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 3.6,
+     "width": 0.7,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#8d9196"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 4.0,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "gravel": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a958a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 20.0,
+     "depth_m": 22.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "arcade",
+     "depth_m": 2.5,
+     "width_share": 1.0
+    }
+   },
+   {
+    "id": "intl-metal-retail-shed",
+    "label": "Metal-clad retail shed",
+    "weight": 0.12,
+    "eras": "1980-now",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#b8bcc0",
+       "weight": 0.45
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 6.0,
+     "storey_m": 5.0,
+     "width": 0.5,
+     "height": 0.3,
+     "sill_m": 0.3,
+     "frame_m": 0.07,
+     "panes": [
+      4,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 3.0,
+     "height_m": 2.5
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.5,
+      "corrugated_metal": 0.3,
+      "standing_seam": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b8bcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a958a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 40.0,
+     "depth_m": 28.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 3.0,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "intl-glazed-retail",
+    "label": "Glazed showroom or retail front",
+    "weight": 0.08,
+    "eras": "1990-now",
+    "wall": {
+     "material": "glass_curtain",
+     "palette": [
+      {
+       "colour": "#6f8796",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "curtain",
+     "bay_m": 3.0,
+     "storey_m": 4.2,
+     "width": 1.0,
+     "height": 1.0,
+     "sill_m": 0.0,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.0,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.7,
+      "gravel": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a958a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 30.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "rhine-ruhr-discounter-market",
+    "label": "Discount market with tiled gable roof",
+    "weight": 0.08,
+    "eras": "1990-now",
+    "note": "The white palette share is rendered markets.",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9c4a36",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6e3b30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9a86a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 6.0,
+     "storey_m": 4.0,
+     "width": 0.5,
+     "height": 0.3,
+     "sill_m": 1.8,
+     "frame_m": 0.07,
+     "panes": [
+      4,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.5,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.6,
+      "clay_pantile": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.45
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 1.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 28.0,
+     "depth_m": 45.0,
+     "roof_form": "gable",
+     "pitch_deg": 22
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 3.0,
+     "width_share": 0.35
+    }
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "id": "rhine-ruhr-raster-office",
+    "label": "Post-war grid-front office",
+    "weight": 0.32,
+    "eras": "1949-1978",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.35
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a9a8a2",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 1.5,
+     "storey_m": 3.5,
+     "width": 0.7,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.0,
+     "height_m": 2.5
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.45,
+      "gravel": 0.25,
+      "concrete_tile": 0.15,
+      "clay_pantile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a958a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.2
+      }
+     ]
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 30.0,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.15
+    }
+   },
+   {
+    "id": "rhine-ruhr-klinker-kontorhaus",
+    "label": "Brick office building",
+    "weight": 0.16,
+    "eras": "1949-1990",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9c4a36",
+       "weight": 0.65
+      },
+      {
+       "colour": "#c9a86a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6e3b30",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "material": "stone_ashlar",
+     "height_m": 1.0,
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 1.8,
+     "storey_m": 3.6,
+     "width": 0.55,
+     "height": 0.52,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.8,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.35,
+      "concrete_tile": 0.2,
+      "membrane": 0.25,
+      "slate": 0.1,
+      "standing_seam": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.35
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 32.0,
+     "depth_m": 15.0,
+     "roof_form": "hip",
+     "pitch_deg": 35
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.5,
+     "width_share": 0.12
+    }
+   },
+   {
+    "id": "rhine-ruhr-stone-office",
+    "label": "Stone-faced office or bank",
+    "weight": 0.11,
+    "eras": "1900-1965",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#d8cfbb",
+       "weight": 0.45
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b9a98c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a9a8a2",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.0,
+     "storey_m": 3.8,
+     "width": 0.5,
+     "height": 0.52,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#8d9196"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.0,
+     "height_m": 3.0
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.4,
+      "gravel": 0.2,
+      "slate": 0.2,
+      "standing_seam": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a958a",
+       "weight": 0.3
+      }
+     ]
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 28.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.5,
+     "width_share": 0.15
+    }
+   },
+   {
+    "id": "intl-precast-ribbon-office",
+    "label": "Precast office with window bands",
+    "weight": 0.13,
+    "eras": "1960-1990",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#a9a8a2",
+       "weight": 0.45
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a7a66",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 3.6,
+     "storey_m": 3.5,
+     "width": 0.92,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.4,
+     "height_m": 2.5
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "gravel": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a958a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ]
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 40.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.0,
+     "width_share": 0.15
+    }
+   },
+   {
+    "id": "intl-curtain-wall-office",
+    "label": "Curtain-wall office",
+    "weight": 0.09,
+    "eras": "1990-now",
+    "wall": {
+     "material": "glass_curtain",
+     "palette": [
+      {
+       "colour": "#6f8796",
+       "weight": 0.55
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "curtain",
+     "bay_m": 2.7,
+     "storey_m": 3.7,
+     "width": 1.0,
+     "height": 1.0,
+     "sill_m": 0.0,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.4,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "gravel": 0.3,
+      "concrete_slab": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a958a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ]
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 36.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.0,
+     "width_share": 0.15
+    }
+   },
+   {
+    "id": "ruhr-dark-clinker-kontorhaus",
+    "label": "1920s dark clinker office",
+    "weight": 0.12,
+    "eras": "1919-1939",
+    "note": "Dark variant.",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#6e3b30",
+       "weight": 0.5
+      },
+      {
+       "colour": "#5a3a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3530",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "base": {
+     "material": "stone_ashlar",
+     "height_m": 1.0,
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 1.6,
+     "storey_m": 3.7,
+     "width": 0.5,
+     "height": 0.58,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      4
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.0,
+     "height_m": 3.0
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.4,
+      "gravel": 0.2,
+      "clay_pantile": 0.2,
+      "slate": 0.1,
+      "standing_seam": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.35
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 34.0,
+     "depth_m": 15.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.5,
+     "width_share": 0.12
+    }
+   },
+   {
+    "id": "intl-metal-panel-office",
+    "label": "Metal-panel office",
+    "weight": 0.07,
+    "eras": "1975-now",
+    "wall": {
+     "material": "metal_panel",
+     "palette": [
+      {
+       "colour": "#b8bcc0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 2.7,
+     "storey_m": 3.5,
+     "width": 0.75,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.4,
+     "height_m": 2.5
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.55,
+      "gravel": 0.3,
+      "green_roof": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a958a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ]
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 34.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.0,
+     "width_share": 0.15
+    }
+   }
+  ],
+  "tower": [
+   {
+    "id": "intl-curtain-wall-tower",
+    "label": "Curtain-wall tower",
+    "weight": 0.45,
+    "wall": {
+     "material": "glass_curtain",
+     "palette": [
+      {
+       "colour": "#6f8796",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "curtain",
+     "bay_m": 2.7,
+     "storey_m": 3.7,
+     "width": 1.0,
+     "height": 1.0,
+     "sill_m": 0.0,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 3.0,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "concrete_slab": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a958a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ]
+    },
+    "typical": {
+     "storeys": 22,
+     "width_m": 34.0,
+     "depth_m": 28.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 3.0,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "intl-precast-tower",
+    "label": "Precast or metal-panel office tower",
+    "weight": 0.3,
+    "eras": "1960-1990",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#a9a8a2",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a7a66",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 3.6,
+     "storey_m": 3.6,
+     "width": 0.9,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 3.0,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "gravel": 0.2,
+      "concrete_slab": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a958a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ]
+    },
+    "typical": {
+     "storeys": 18,
+     "width_m": 32.0,
+     "depth_m": 24.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 3.0,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "rhine-ruhr-housing-highrise",
+    "label": "1960s-70s residential high-rise",
+    "weight": 0.25,
+    "eras": "1960-1980",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.35
+      },
+      {
+       "colour": "#a9a8a2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 2.8,
+     "width": 0.5,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.7,
+      "gravel": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a958a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ]
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "loggia"
+    },
+    "typical": {
+     "storeys": 14,
+     "width_m": 30.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.0,
+     "width_share": 0.15
+    }
+   }
+  ],
+  "industrial_shed": [
+   {
+    "id": "intl-steel-portal-shed",
+    "label": "Steel portal-frame shed",
+    "weight": 0.22,
+    "eras": "1970-now",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#b8bcc0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8c7d6",
+       "weight": 0.1
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 6.0,
+     "storey_m": 6.0,
+     "width": 0.6,
+     "height": 0.12,
+     "sill_m": 4.0,
+     "frame_m": 0.07,
+     "panes": [
+      4,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#b8bcc0",
+       "weight": 0.45
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f5d7a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#4a5a48",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 4.5
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.55,
+      "membrane": 0.25,
+      "standing_seam": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b8bcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a958a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 40.0,
+     "depth_m": 24.0,
+     "roof_form": "gable",
+     "pitch_deg": 8
+    }
+   },
+   {
+    "id": "intl-logistics-box",
+    "label": "Large logistics hall",
+    "weight": 0.08,
+    "eras": "1995-now",
+    "wall": {
+     "material": "metal_panel",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8bcc0",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.15
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 8.0,
+     "storey_m": 11.0,
+     "width": 0.3,
+     "height": 0.05,
+     "sill_m": 8.0,
+     "frame_m": 0.07,
+     "panes": [
+      4,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#b8bcc0",
+       "weight": 0.45
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f5d7a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#4a5a48",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.0,
+     "height_m": 3.2
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.85,
+      "gravel": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b8bcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a958a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 150.0,
+     "depth_m": 80.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "rhine-ruhr-rendered-hall",
+    "label": "Rendered masonry workshop hall",
+    "weight": 0.24,
+    "eras": "1949-1990",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a9a8a2",
+       "weight": 0.35
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 5.0,
+     "storey_m": 5.0,
+     "width": 0.7,
+     "height": 0.25,
+     "sill_m": 2.2,
+     "frame_m": 0.07,
+     "panes": [
+      4,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#b8bcc0",
+       "weight": 0.45
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f5d7a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#4a5a48",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.5,
+     "height_m": 4.0
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.35,
+      "membrane": 0.35,
+      "corrugated_metal": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b8bcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a958a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 30.0,
+     "depth_m": 18.0,
+     "roof_form": "gable",
+     "pitch_deg": 15
+    }
+   },
+   {
+    "id": "ruhr-brick-works",
+    "label": "Old brick works hall",
+    "weight": 0.22,
+    "eras": "1870-1945",
+    "note": "Sawtooth (north-light) roof on the typical hall; many have plain gables.",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9c4a36",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6e3b30",
+       "weight": 0.35
+      },
+      {
+       "colour": "#5a3a32",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 5.0,
+     "storey_m": 7.0,
+     "width": 0.55,
+     "height": 0.55,
+     "sill_m": 1.5,
+     "frame_m": 0.04,
+     "panes": [
+      6,
+      8
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a5a48",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.25
+      }
+     ],
+     "kind": "double",
+     "width_m": 4.0,
+     "height_m": 4.5
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.3,
+      "corrugated_metal": 0.25,
+      "membrane": 0.25,
+      "clay_pantile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8bcc0",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 50.0,
+     "depth_m": 30.0,
+     "roof_form": "sawtooth",
+     "pitch_deg": 25
+    }
+   },
+   {
+    "id": "intl-precast-warehouse",
+    "label": "Precast concrete warehouse",
+    "weight": 0.24,
+    "eras": "1965-now",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#a9a8a2",
+       "weight": 0.5
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 6.0,
+     "storey_m": 7.0,
+     "width": 0.6,
+     "height": 0.12,
+     "sill_m": 5.0,
+     "frame_m": 0.07,
+     "panes": [
+      4,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#b8bcc0",
+       "weight": 0.45
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f5d7a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#4a5a48",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 4.5
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "gravel": 0.2,
+      "corrugated_metal": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.45
+      },
+      {
+       "colour": "#9a958a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b8bcc0",
+       "weight": 0.3
+      }
+     ]
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 60.0,
+     "depth_m": 35.0,
+     "roof_form": "flat"
+    }
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "muensterland-brick-hall-farm",
+    "label": "Münsterland brick hall farmhouse",
+    "weight": 0.3,
+    "eras": "pre-1945",
+    "note": "The gable end with the great door is the front (width_m).",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9c4a36",
+       "weight": 0.7
+      },
+      {
+       "colour": "#6e3b30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9a86a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 0.4,
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 3.0,
+     "width": 0.3,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.25
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a5a48",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.5,
+     "height_m": 3.8
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.75,
+      "concrete_tile": 0.15,
+      "fibre_cement": 0.1
+     },
+     "material_by_colour": {
+      "reddish": {
+       "clay_pantile": 1.0
+      }
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 14.0,
+     "depth_m": 28.0,
+     "roof_form": "gable",
+     "pitch_deg": 45
+    }
+   },
+   {
+    "id": "rhenish-brick-courtyard-farm",
+    "label": "Rhenish brick courtyard farm",
+    "weight": 0.15,
+    "eras": "pre-1945",
+    "note": "The palette's white share is whitewashed brick.",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9c4a36",
+       "weight": 0.6
+      },
+      {
+       "colour": "#6e3b30",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 3.0,
+     "width": 0.3,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.2
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a5a48",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.5,
+     "height_m": 3.8
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.7,
+      "concrete_tile": 0.2,
+      "fibre_cement": 0.1
+     },
+     "material_by_colour": {
+      "reddish": {
+       "clay_pantile": 1.0
+      }
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 30.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 42,
+     "plan": "U",
+     "wing_m": [
+      9.0,
+      22.0
+     ]
+    },
+    "porch": {
+     "kind": "arcade",
+     "depth_m": 4.0,
+     "width_share": 0.15
+    }
+   },
+   {
+    "id": "westphalian-fachwerk-hall-house",
+    "label": "Half-timbered hall house",
+    "weight": 0.17,
+    "eras": "pre-1900",
+    "note": "The frame is black or dark brown; the red palette share is brick infill.",
+    "wall": {
+     "material": "timber_frame_infill",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.65
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9c4a36",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#3b2e25"
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 0.5,
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.4,
+     "storey_m": 2.8,
+     "width": 0.34,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a5a48",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.2,
+     "height_m": 3.6
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.6,
+      "slate": 0.2,
+      "concrete_tile": 0.1,
+      "fibre_cement": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 24.0,
+     "roof_form": "gable",
+     "pitch_deg": 48
+    }
+   },
+   {
+    "id": "sauerland-stone-and-slate-farmhouse",
+    "label": "Upland stone and slate farmhouse",
+    "weight": 0.15,
+    "eras": "pre-1945",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#8a857c",
+       "weight": 0.45
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a39a88",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.8,
+     "width": 0.32,
+     "height": 0.44,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.4
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.55,
+      "fibre_cement": 0.2,
+      "concrete_tile": 0.15,
+      "clay_pantile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4f57",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.35
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 16.0,
+     "depth_m": 10.0,
+     "roof_form": "half_hip",
+     "pitch_deg": 45,
+     "plan": "L",
+     "wing_m": [
+      7.5,
+      12.0
+     ]
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.0,
+     "width_share": 0.1
+    }
+   },
+   {
+    "id": "sauerland-slate-hung-farmhouse",
+    "label": "Slate-hung upland farmhouse",
+    "weight": 0.06,
+    "eras": "pre-1919",
+    "note": "Dark variant by tradition. The gable end is the front.",
+    "wall": {
+     "material": "tile_hung",
+     "palette": [
+      {
+       "colour": "#4a4f57",
+       "weight": 0.7
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f2f0ea"
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 0.6,
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 2.7,
+     "width": 0.34,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.1,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.8,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4f57",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 18.0,
+     "roof_form": "gable",
+     "pitch_deg": 45
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.0,
+     "width_share": 0.1
+    }
+   },
+   {
+    "id": "intl-steel-farm-shed",
+    "label": "Modern farm shed",
+    "weight": 0.17,
+    "eras": "1960-now",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#b8bcc0",
+       "weight": 0.35
+      },
+      {
+       "colour": "#4a5a48",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c5d2b8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "base": {
+     "material": "concrete_block",
+     "height_m": 1.2,
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 5.0,
+     "storey_m": 4.5,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#b8bcc0",
+       "weight": 0.45
+      },
+      {
+       "colour": "#8d9196",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f5d7a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#4a5a48",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.5,
+     "height_m": 4.5
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.5,
+      "corrugated_metal": 0.4,
+      "standing_seam": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8bcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.15
+      }
+     ]
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 20.0,
+     "depth_m": 40.0,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    }
+   }
+  ]
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.35,
+    "2": 0.65
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "gable": 0.76,
+    "hip": 0.15,
+    "flat": 0.07,
+    "shed": 0.02
+   },
+   "pitch_deg": [
+    30,
+    48
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "2": 0.75,
+    "3": 0.25
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "gable": 0.8,
+    "hip": 0.1,
+    "flat": 0.1
+   },
+   "pitch_deg": [
+    30,
+    48
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "3": 0.25,
+    "4": 0.4,
+    "5": 0.2,
+    "6": 0.15
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "gable": 0.55,
+    "flat": 0.27,
+    "hip": 0.15,
+    "shed": 0.03
+   },
+   "pitch_deg": [
+    30,
+    45
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.3,
+    "2": 0.35,
+    "3": 0.25,
+    "4": 0.1
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 0.45,
+    "gable": 0.4,
+    "hip": 0.15
+   },
+   "pitch_deg": [
+    25,
+    50
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "2": 0.15,
+    "3": 0.35,
+    "4": 0.2,
+    "5": 0.12,
+    "6": 0.1,
+    "8": 0.08
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 0.45,
+    "gable": 0.33,
+    "hip": 0.19,
+    "shed": 0.03
+   },
+   "pitch_deg": [
+    25,
+    50
+   ]
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.8,
+    "2": 0.15,
+    "3": 0.05
+   },
+   "storey_m": 6.0,
+   "roof_forms": {
+    "flat": 0.53,
+    "gable": 0.35,
+    "shed": 0.12
+   },
+   "pitch_deg": [
+    5,
+    30
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.4,
+    "2": 0.6
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "gable": 0.78,
+    "hip": 0.14,
+    "shed": 0.08
+   },
+   "pitch_deg": [
+    35,
+    50
+   ]
+  }
+ }
+}
