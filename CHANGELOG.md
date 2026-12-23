@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.79.0] — 2026-12-23
+
+- Tree library rule: a model in a size group may list no species of its own (a young form of one species, say). It is drawn for its group partners' names, chosen by height. This is for library batch 5 (hub #47).
+
 ## [0.78.0] — 2026-12-23
 
 - Species priors README, OpenStreetMap layer: corrected. All 429 geocoded cities were queried (404 have mapped trees within 5 km, 25 small towns have none). The 14 cities listed as failed in 0.74.0 had in fact succeeded on a later retry; stale failure markers had been counted. Documentation only.

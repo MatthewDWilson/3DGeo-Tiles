@@ -423,8 +423,15 @@ def test_detail_models_are_data() -> None:
             assert m["name"] in inst.GENERATED_MODELS
         assert f"leaves_{m['leaf']}" in inst.MATERIALS
         assert ("bark" if m["bark"] == "broadleaf" else f"bark_{m['bark']}") in inst.MATERIALS
-        # a taxon, or a state of a tree (dying, dead, cut; ADR 0096)
-        assert m["shapes"] and (m.get("species") or m.get("state") in ("dying", "dead", "cut"))
+        # a taxon, or a state of a tree (dying, dead, cut; ADR 0096), or a size of a group
+        # whose other members name the taxa (a grouped model is drawn for any of its
+        # group's names, chosen by height: taxa.size_groups)
+        grouped = m.get("group") and any(
+            o.get("species") for o in TREE_MODELS if o.get("group") == m["group"]
+        )
+        assert m["shapes"] and (
+            m.get("species") or m.get("state") in ("dying", "dead", "cut") or grouped
+        ), m["name"]
     assert "cabbage_tree" in DETAIL_MODELS["round_broadleaf"]
     assert ("pine_mature", "needle", "pine") in EXPORTED_MODELS
 

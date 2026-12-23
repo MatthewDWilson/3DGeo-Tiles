@@ -224,6 +224,19 @@ def test_a_named_model_brings_its_size_group() -> None:
     assert pick == ["plat_s", "plat_m"]
 
 
+def test_a_size_without_species_is_drawn_through_its_group() -> None:
+    """A grouped model may list no species: it is a candidate for its partners' names."""
+    models = [
+        {"name": "pp", "shapes": ["conifer"], "species": ["Pinus pinea"], "group": "pp"},
+        {"name": "pp_small", "shapes": ["conifer"], "group": "pp"},
+    ]
+    index = taxa.model_index(models)
+    assert index == {"Pinus pinea": "pp"}
+    shapes = {m["name"]: tuple(m["shapes"]) for m in models}
+    r = taxa.resolve(taxa.Taxon("Pinus", "pinea"), TABLE, index, shapes, taxa.size_groups(models))
+    assert r.models == ("pp", "pp_small")
+
+
 def test_shipped_groups_are_consistent() -> None:
     """Every model in a shipped size group has a height range, and a group's models
     share their archetypes, so a size choice never changes a tree's shape class."""
