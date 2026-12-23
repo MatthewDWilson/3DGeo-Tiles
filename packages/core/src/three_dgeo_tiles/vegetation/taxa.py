@@ -21,7 +21,7 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -119,6 +119,10 @@ class TaxaTable:
     cultivars: Mapping[str, re.Pattern[str]]
     fixes: Mapping[str, str]
     version: str
+    #: Species synonyms, "Genus epithet" -> accepted "Genus epithet" (taxa.json
+    #: ``species_fixes``), applied before any lookup: a name that moved genus, such as
+    #: Sophora japonica -> Styphnolobium japonicum, must not take the old genus's model.
+    species_fixes: Mapping[str, str] = field(default_factory=dict)
 
 
 @lru_cache(maxsize=4)
@@ -131,6 +135,7 @@ def load_table(path: Path = TAXA_PATH) -> TaxaTable:
         cultivars={f: re.compile(p, re.I) for f, p in d["cultivars"].items()},
         fixes=d["genus_fixes"],
         version=str(d["version"]),
+        species_fixes=d.get("species_fixes", {}),
     )
 
 
@@ -174,6 +179,9 @@ def resolve(
     ``groups``: :func:`size_groups`, so that a named model's sizes are all candidates."""
     if taxon is None:
         return NONE
+    if taxon.epithet and taxon.species in table.species_fixes:
+        g, e = table.species_fixes[taxon.species].split(" ", 1)
+        taxon = Taxon(g, e, taxon.cultivar)
     genus = table.genera.get(taxon.genus, {})
     leaf = str(genus.get("leaf", "")).replace("-", "")
     rule = table.species.get(taxon.species, {}) if taxon.epithet else {}
