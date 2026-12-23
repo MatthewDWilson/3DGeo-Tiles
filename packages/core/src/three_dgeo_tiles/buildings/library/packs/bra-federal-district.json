@@ -1,0 +1,1337 @@
+{
+ "format": 1,
+ "id": "bra-federal-district",
+ "version": "0.1.0",
+ "region": "bra-federal-district",
+ "name": "Federal District (Brasília)",
+ "description": "The planned modernist capital and its satellite towns: slab apartment blocks on columns in the superblocks of the Plano Piloto, long government office slabs, shop rows between the superblocks, towers in the newer districts, and, where most people live, small rendered houses and wall-to-wall self-built houses with many slab roofs.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/BRA.md",
+  "confidence": "low",
+  "note": "Statistics (PNAD Contínua 2025, all dwellings of the Federal District, as compiled in the survey): houses 0.61 and flats 0.385 of dwellings, rendered masonry 0.97, unrendered 0.03, tiles without slab 0.34, tiles over slab 0.33, slab only 0.31. Literature (survey source bra-21): superblock slabs of six floors over an open ground floor on columns in the 100 to 300 series and three floors in the 400 series. Everything else is judgement: roof forms, the tile, sheet and metal split, every colour, windows, doors, porches, the sizes of the slab blocks, the towers of the newer districts and all non-residential looks. The survey had no usable photograph of Brasília's blocks. The satellite towns follow bra-centre-west with more slab roofs, as the survey says. No web request was made for this pack: it rests on the survey in the repository and the writer's own knowledge. Nothing is measured from a product, and no person has checked it."
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "use": "casa-terrea-telha",
+    "weight": 0.26,
+    "wall_palette": [
+     {
+      "colour": "#f2efe6",
+      "weight": 0.334
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.26
+     },
+     {
+      "colour": "#e6c25a",
+      "weight": 0.104
+     },
+     {
+      "colour": "#a9c7dc",
+      "weight": 0.052
+     },
+     {
+      "colour": "#9cc4a4",
+      "weight": 0.052
+     },
+     {
+      "colour": "#e3b0a8",
+      "weight": 0.052
+     },
+     {
+      "colour": "#9a9690",
+      "weight": 0.146
+     }
+    ],
+    "note": "Small houses on planned lots in the satellite towns."
+   },
+   {
+    "use": "casa-platibanda-fibrocimento",
+    "weight": 0.24,
+    "wall_palette": [
+     {
+      "colour": "#f2efe6",
+      "weight": 0.334
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.26
+     },
+     {
+      "colour": "#e6c25a",
+      "weight": 0.104
+     },
+     {
+      "colour": "#a9c7dc",
+      "weight": 0.052
+     },
+     {
+      "colour": "#9cc4a4",
+      "weight": 0.052
+     },
+     {
+      "colour": "#e3b0a8",
+      "weight": 0.052
+     },
+     {
+      "colour": "#9a9690",
+      "weight": 0.146
+     }
+    ],
+    "note": "The parapet in front of the pitched roof cannot be expressed."
+   },
+   {
+    "use": "casa-laje",
+    "weight": 0.2,
+    "wall_palette": [
+     {
+      "colour": "#f2efe6",
+      "weight": 0.334
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.26
+     },
+     {
+      "colour": "#e6c25a",
+      "weight": 0.104
+     },
+     {
+      "colour": "#a9c7dc",
+      "weight": 0.052
+     },
+     {
+      "colour": "#9cc4a4",
+      "weight": 0.052
+     },
+     {
+      "colour": "#e3b0a8",
+      "weight": 0.052
+     },
+     {
+      "colour": "#9a9690",
+      "weight": 0.146
+     }
+    ],
+    "note": "Slab roofs awaiting a second floor (survey); slab-only roofs are 0.31 of all dwellings here, much of it flats."
+   },
+   {
+    "use": "sobrado-telha",
+    "weight": 0.13,
+    "wall_palette": [
+     {
+      "colour": "#f2efe6",
+      "weight": 0.334
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.26
+     },
+     {
+      "colour": "#e6c25a",
+      "weight": 0.104
+     },
+     {
+      "colour": "#a9c7dc",
+      "weight": 0.052
+     },
+     {
+      "colour": "#9cc4a4",
+      "weight": 0.052
+     },
+     {
+      "colour": "#e3b0a8",
+      "weight": 0.052
+     },
+     {
+      "colour": "#9a9690",
+      "weight": 0.146
+     }
+    ]
+   },
+   {
+    "id": "casa-modernista-lago",
+    "label": "Large modern house of the lake shores, flat roof",
+    "weight": 0.09,
+    "eras": "1960-now",
+    "note": "Courtyards, garages and the garden wall in front cannot be expressed.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f2ec",
+       "weight": 0.55
+      },
+      {
+       "colour": "#e6e0d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9c5bc",
+       "weight": 0.13
+      },
+      {
+       "colour": "#9a9690",
+       "weight": 0.12
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.25
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.0,
+     "width": 0.65,
+     "height": 0.6,
+     "sill_m": 0.4,
+     "frame_m": 0.05,
+     "frame": {
+      "colour": "#3a3d40"
+     },
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "width_m": 1.2,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.2,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.8
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 3.0,
+     "width_share": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 20.0,
+     "depth_m": 10.0,
+     "roof_form": "flat",
+     "plan": "L",
+     "wing_m": [
+      8.0,
+      8.0
+     ]
+    }
+   },
+   {
+    "use": "casa-bloco-aparente",
+    "weight": 0.04,
+    "typical": {
+     "roof_form": "gable",
+     "pitch_deg": 12
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.85,
+      "corrugated_metal": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "note": "Unrendered walls are 0.03 of dwellings in the Federal District (PNAD 2025). The grey concrete columns and beams are given only as the trim colour."
+   },
+   {
+    "use": "casa-contemporanea-escura",
+    "weight": 0.04,
+    "note": "The dark look: dark grey houses are rare here and found in new gated estates; weight is judgement."
+   }
+  ],
+  "attached_house": [
+   {
+    "use": "sobrado-geminado-fibrocimento",
+    "weight": 0.28,
+    "wall_palette": [
+     {
+      "colour": "#f2efe6",
+      "weight": 0.31
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.244
+     },
+     {
+      "colour": "#e6c25a",
+      "weight": 0.111
+     },
+     {
+      "colour": "#a9c7dc",
+      "weight": 0.067
+     },
+     {
+      "colour": "#9cc4a4",
+      "weight": 0.056
+     },
+     {
+      "colour": "#e3b0a8",
+      "weight": 0.056
+     },
+     {
+      "colour": "#9a9690",
+      "weight": 0.156
+     }
+    ]
+   },
+   {
+    "use": "autoconstrucao-laje",
+    "weight": 0.26,
+    "wall_palette": [
+     {
+      "colour": "#f2efe6",
+      "weight": 0.31
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.244
+     },
+     {
+      "colour": "#e6c25a",
+      "weight": 0.111
+     },
+     {
+      "colour": "#a9c7dc",
+      "weight": 0.067
+     },
+     {
+      "colour": "#9cc4a4",
+      "weight": 0.056
+     },
+     {
+      "colour": "#e3b0a8",
+      "weight": 0.056
+     },
+     {
+      "colour": "#9a9690",
+      "weight": 0.156
+     }
+    ],
+    "note": "Wall-to-wall self-built houses of the satellite towns (Ceilândia, Sol Nascente)."
+   },
+   {
+    "use": "casa-geminada-telha",
+    "weight": 0.2,
+    "wall_palette": [
+     {
+      "colour": "#f2efe6",
+      "weight": 0.31
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.244
+     },
+     {
+      "colour": "#e6c25a",
+      "weight": 0.111
+     },
+     {
+      "colour": "#a9c7dc",
+      "weight": 0.067
+     },
+     {
+      "colour": "#9cc4a4",
+      "weight": 0.056
+     },
+     {
+      "colour": "#e3b0a8",
+      "weight": 0.056
+     },
+     {
+      "colour": "#9a9690",
+      "weight": 0.156
+     }
+    ],
+    "note": "Stands also for the planned two-storey rows of the Plano Piloto's 700-series blocks."
+   },
+   {
+    "id": "casa-geminada-terrea-satelite",
+    "label": "Single-storey twinned house of the satellite towns (drawn as the pair)",
+    "weight": 0.16,
+    "eras": "1960-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.31
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.244
+      },
+      {
+       "colour": "#e6c25a",
+       "weight": 0.111
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.067
+      },
+      {
+       "colour": "#9cc4a4",
+       "weight": 0.056
+      },
+      {
+       "colour": "#e3b0a8",
+       "weight": 0.056
+      },
+      {
+       "colour": "#9a9690",
+       "weight": 0.156
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.36,
+     "height": 0.4,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5f6468",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.55,
+      "clay_pantile": 0.3,
+      "concrete_tile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b4603c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.0,
+     "width_share": 0.25
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 15
+    }
+   },
+   {
+    "use": "autoconstrucao-bloco-aparente",
+    "weight": 0.1,
+    "note": "Bare block fronts: the survey row's judgement share (0.10)."
+   }
+  ],
+  "apartment_block": [
+   {
+    "id": "bloco-superquadra-pilotis",
+    "label": "Superblock slab block: six floors over an open ground floor on columns",
+    "weight": 0.24,
+    "eras": "1958-now",
+    "note": "The ground floor left open on columns (pilotis) cannot be expressed: it is drawn as a full-width arcade. Perforated-block screens (cobogó) and sun-breakers on the service side cannot be expressed.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f0ede4",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d9cdb4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e4d39a",
+       "weight": 0.07
+      },
+      {
+       "colour": "#8fa3b0",
+       "weight": 0.07
+      },
+      {
+       "colour": "#c98a6a",
+       "weight": 0.06
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 3.3,
+     "storey_m": 3.0,
+     "width": 0.85,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "width_m": 1.6,
+     "height_m": 2.4,
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.55,
+      "fibre_cement": 0.35,
+      "membrane": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "porch": {
+     "kind": "arcade",
+     "depth_m": 6.0,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 7,
+     "width_m": 80.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "bloco-superquadra-pastilha",
+    "label": "Superblock slab block clad in small ceramic tile",
+    "weight": 0.08,
+    "eras": "1958-1985",
+    "note": "The ground floor left open on columns (pilotis) cannot be expressed: it is drawn as a full-width arcade.",
+    "wall": {
+     "material": "ceramic_tile",
+     "palette": [
+      {
+       "colour": "#eeece4",
+       "weight": 0.35
+      },
+      {
+       "colour": "#d8d2c0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9fb4c4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#5f86a8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d9c06a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8fa58c",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 3.3,
+     "storey_m": 3.0,
+     "width": 0.85,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "width_m": 1.6,
+     "height_m": 2.4,
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.55,
+      "fibre_cement": 0.35,
+      "membrane": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "porch": {
+     "kind": "arcade",
+     "depth_m": 6.0,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 7,
+     "width_m": 65.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "bloco-superquadra-400",
+    "label": "Walk-up superblock block: three floors over an open ground floor on columns",
+    "weight": 0.12,
+    "eras": "1958-now",
+    "note": "The ground floor left open on columns (pilotis) cannot be expressed: it is drawn as a full-width arcade.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f0ede4",
+       "weight": 0.35
+      },
+      {
+       "colour": "#d9cdb4",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c98a6a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e4d39a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#8fa3b0",
+       "weight": 0.07
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 3.0,
+     "width": 0.55,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "width_m": 1.6,
+     "height_m": 2.4,
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.5,
+      "concrete_slab": 0.4,
+      "membrane": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "porch": {
+     "kind": "arcade",
+     "depth_m": 5.0,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 60.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "predio-concreto-varanda",
+    "weight": 0.24,
+    "note": "Newer mid-rise blocks of Águas Claras, Guará, Samambaia and the newer Plano Piloto sectors; weight is judgement."
+   },
+   {
+    "use": "predio-popular",
+    "weight": 0.14
+   },
+   {
+    "use": "predio-autoconstruido",
+    "weight": 0.1,
+    "note": "Dense satellite towns; weight is judgement."
+   },
+   {
+    "use": "predio-antigo-rebocado",
+    "weight": 0.08,
+    "typical": {
+     "storeys": 6
+    },
+    "note": "Older rendered blocks of the satellite-town centres (Taguatinga); nothing here is older than about 1960."
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "use": "edificio-comercial-rebocado",
+    "weight": 0.28,
+    "typical": {
+     "storeys": 10
+    },
+    "note": "Survey office row: render 0.35, about ten storeys (all judgement)."
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.22,
+    "typical": {
+     "storeys": 10
+    },
+    "note": "Shared look; survey office row gives glass 0.30 (judgement)."
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.18,
+    "typical": {
+     "storeys": 9
+    },
+    "note": "Fixed concrete sun-breakers (brise-soleil) cannot be expressed. Survey concrete share 0.20, itself judgement."
+   },
+   {
+    "id": "bloco-administrativo-esplanada",
+    "label": "Government office slab of the central axis",
+    "weight": 0.12,
+    "eras": "1958-1980",
+    "note": "The blank end walls and the sun-breakers of the west face cannot be expressed: all four walls are drawn glazed.",
+    "wall": {
+     "material": "glass_curtain",
+     "palette": [
+      {
+       "colour": "#7f9a92",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8fa3b0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f8f86",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b9c2c0",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#e8e6de"
+    },
+    "windows": {
+     "shape": "curtain",
+     "bay_m": 1.5,
+     "storey_m": 3.4,
+     "width": 0.92,
+     "height": 0.9,
+     "sill_m": 0.2,
+     "frame_m": 0.06,
+     "panes": [
+      1,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.7
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      }
+     ],
+     "width_m": 3.0,
+     "height_m": 2.6,
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.25,
+      "fibre_cement": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.6
+      },
+      {
+       "colour": "#6f6f6f",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 3.0,
+     "width_share": 0.15
+    },
+    "typical": {
+     "storeys": 10,
+     "width_m": 100.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "edificio-pastilha-comercial",
+    "weight": 0.1
+   },
+   {
+    "use": "edificio-granito",
+    "weight": 0.05
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.05,
+    "typical": {
+     "storeys": 10
+    },
+    "note": "The hotel sectors of the Plano Piloto; weight is judgement."
+   }
+  ],
+  "tower": [
+   {
+    "use": "torre-residencial-varanda",
+    "weight": 0.45,
+    "note": "Towers of 15 to 30 storeys in Águas Claras: the survey's judgement, no source."
+   },
+   {
+    "use": "torre-residencial-vidro",
+    "weight": 0.25
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.12,
+    "typical": {
+     "storeys": 18
+    },
+    "note": "Office towers of the central banking and commercial sectors; weight and storeys are judgement."
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.12,
+    "typical": {
+     "storeys": 18
+    },
+    "note": "Shared look; weight and storeys are judgement."
+   },
+   {
+    "use": "torre-pastilha",
+    "weight": 0.06
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "use": "sobrado-comercial",
+    "weight": 0.31
+   },
+   {
+    "use": "loja-terrea",
+    "weight": 0.3
+   },
+   {
+    "id": "comercio-local-superquadra",
+    "label": "Shop row between the superblocks",
+    "weight": 0.12,
+    "eras": "1958-now",
+    "note": "Drawn as the whole block of shops. Shop signs and the varied fronts of the single shops cannot be expressed.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f0ede4",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d9cdb4",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e4d39a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#c98a6a",
+       "weight": 0.07
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.2
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 5.0,
+     "storey_m": 3.2,
+     "width": 0.7,
+     "height": 0.4,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3a4248",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "width_m": 3.5,
+     "height_m": 2.8,
+     "kind": "shopfront"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "fibre_cement": 0.35,
+      "corrugated_metal": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.45
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 3.0,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 60.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.08,
+    "note": "Shared look; its weight here is judgement (the survey copies the national pattern for this class)."
+   },
+   {
+    "use": "loja-pastilha",
+    "weight": 0.07
+   },
+   {
+    "use": "comercio-bloco-aparente",
+    "weight": 0.06
+   },
+   {
+    "use": "intl-big-box-store",
+    "weight": 0.06,
+    "note": "Hypermarkets and wholesale stores on the main roads; presence and weight are judgement (the survey does not cover retail sheds)."
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "galpao-bloco",
+    "weight": 0.28
+   },
+   {
+    "use": "galpao-rebocado",
+    "weight": 0.26
+   },
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.22,
+    "note": "Shared look; its weight here is judgement (the survey copies the national pattern for this class)."
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.1,
+    "note": "Shared look; its weight here is judgement (the survey copies the national pattern for this class)."
+   },
+   {
+    "use": "intl-shed-with-office-annex",
+    "weight": 0.08,
+    "note": "Shared look; its weight here is judgement (the survey copies the national pattern for this class)."
+   },
+   {
+    "use": "intl-distribution-shed",
+    "weight": 0.06,
+    "note": "Supply and logistics sheds of the industry and supply sector; weight is judgement."
+   }
+  ],
+  "farm_building": [
+   {
+    "use": "casa-de-colono",
+    "weight": 0.32,
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.45,
+      "clay_pantile": 0.25,
+      "fibre_cement": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b4603c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.35
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      }
+     ]
+    },
+    "note": "Smallholdings of the rural fringe; the survey has no evidence specific to the Federal District and copies bra-centre-west."
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.22,
+    "note": "Shared look; weight is judgement."
+   },
+   {
+    "use": "casa-rural-tijolo",
+    "weight": 0.18
+   },
+   {
+    "use": "casa-de-fazenda",
+    "weight": 0.14
+   },
+   {
+    "use": "galpao-rural-telha",
+    "weight": 0.14
+   }
+  ]
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.55,
+    "2": 0.45
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "gable": 0.37,
+    "flat": 0.26,
+    "hip": 0.23,
+    "shed": 0.14
+   },
+   "pitch_deg": [
+    12,
+    25
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.3,
+    "2": 0.5,
+    "3": 0.2
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "flat": 0.35,
+    "gable": 0.35,
+    "shed": 0.22,
+    "hip": 0.08
+   },
+   "pitch_deg": [
+    10,
+    25
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "3": 0.05,
+    "4": 0.27,
+    "5": 0.06,
+    "7": 0.42,
+    "8": 0.08,
+    "10": 0.06,
+    "12": 0.06
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "flat": 0.8,
+    "hip": 0.12,
+    "gable": 0.08
+   },
+   "pitch_deg": [
+    5,
+    20
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.45,
+    "2": 0.47,
+    "3": 0.08
+   },
+   "storey_m": 3.2,
+   "roof_forms": {
+    "flat": 0.47,
+    "gable": 0.27,
+    "shed": 0.26
+   },
+   "pitch_deg": [
+    5,
+    20
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "4": 0.15,
+    "6": 0.2,
+    "8": 0.2,
+    "10": 0.35,
+    "12": 0.1
+   },
+   "storey_m": 3.3,
+   "roof_forms": {
+    "flat": 1.0
+   }
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 6.0,
+   "roof_forms": {
+    "gable": 0.75,
+    "shed": 0.15,
+    "flat": 0.1
+   },
+   "pitch_deg": [
+    5,
+    15
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 1.0
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "gable": 0.65,
+    "hip": 0.25,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    12,
+    25
+   ]
+  }
+ }
+}

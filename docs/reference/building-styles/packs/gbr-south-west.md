@@ -1,0 +1,12 @@
+# gbr-south-west: style pack report (0.1.0, draft, batch 3)
+- Looks: 50 in 8 classes; shared `intl-` 15; national (gbr.json) 20; regional 15.
+- Regional: painted-render-house, west-country-stone-house, pebbledash-semi, cob-and-thatch-cottage, slate-hung-house, pennant-stone-terrace, colourwashed-cottage-row, bath-stone-terrace, pebbledash-council-terrace, bath-stone-converted-terrace, west-country-stone-shop, stroud-valley-stone-mill, west-country-stone-barn, west-country-stone-farmhouse, cob-and-thatch-farmhouse.
+- National looks with overrides: estate-red-brick-house (palette), victorian-red-brick-terrace (pantile share), rendered-market-town-shop and timber-framed-high-street (slate roofs), stone-faced-town-office (Bath-stone palette).
+- Distinct (survey: stone and painted render under slate, most detached houses, cob and thatch): render 0.40 and stone 0.20 of houses; honey limestone, grey lias and granite as palette shares; Bath-stone mansard terraces; Pennant terraces; colour-washed cottage rows; cob under thatch (wall `adobe`); slate roofs lead.
+- Dark: rare on houses. `slate-hung-house` 0.02 (grey slate-hanging, Cornwall and south Devon); the darkest Pennant share (0.15) on terraces; black boarding on the farm shed.
+- Confidence low: nothing measured; class shares are Census 2021, wall and colour shares the survey's judgement; no web sources opened.
+- Pebbledash: `pebbledash-semi` and `pebbledash-council-terrace` are regional with `render_pebbledash`, because the national `pebbledash-interwar-semi` and `rendered-council-terrace` use `render_rough` and a `use` cannot change the wall material.
+- Proposed national looks (same id and content in all three batch-3 packs): pebbledash-semi, painted-render-house, pebbledash-council-terrace; pennant-stone-terrace (here and gbr-wales). Or change the two national looks to `render_pebbledash`.
+- Materials missing: none needed; limewashed cob uses `adobe`, slate-hanging uses `tile_hung` in slate colours, limestone slates use `stone_slab`.
+- Format cannot express: brick or Bath-stone dressings on rubble (given as trim colour), brick below and render above, bay windows, eyebrow dormers and one-and-a-half storeys, parapets in front of mansards, banded brick and flint. Brick bungalows have no look (class full; storeys carry them in `no_lidar`).
+- Look first at: the split of render between painted (0.26) and pebbledash (0.14), and one stone house look standing for Cotswold, Somerset and Cornish stone.

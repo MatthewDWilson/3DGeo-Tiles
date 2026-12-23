@@ -1880,6 +1880,86 @@
   }
  },
  "packs": {
+  "aus-arid-interior": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "block-flats-access-balcony": {
+     "description": "Two-storey row of flats in painted concrete block reached from an open access balcony under a low steel roof, like a motel.",
+     "evidence": "New regional look. The survey found no evidence for inland apartments; the compiler's knowledge and judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, apartment_block)"
+    },
+    "brick-house-metal-roof": {
+     "description": "Single-storey brick veneer house under a corrugated steel roof, 1960 to now. Orange, cream and red brick under a low hip roof; the survey's few tile roofs (0.07) sit on this look.",
+     "evidence": "New regional look with the same id and label in aus-tasmania, aus-tropical-north and aus-arid-interior (windows, door and base start from the national look 'brick-veneer-tile-house', whose label and windows fit but whose roof is tile). The survey says brick veneer and block follow iron and fibro after about 1970 and gives metal 0.90 of roofs; wall shares are empty in the survey, so the weight is judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, detached_house)"
+    },
+    "corrugated-iron-cottage": {
+     "description": "Small light-framed cottage clad and roofed in corrugated iron, painted or bare, with sash windows and a full-width front veranda: the miner's house of Broken Hill and the Goldfields.",
+     "evidence": "New regional look. The survey says inland houses are 'light framed houses clad and roofed in corrugated iron', as the compiler's judgement supported only by the general account of the material (aus-22); it leaves wall shares empty. Weight, sizes and colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, detached_house)"
+    },
+    "corrugated-iron-mine-workshop": {
+     "description": "Tall timber- or steel-framed workshop, mill or engine shed of a mine or railway yard, clad and roofed in bare or rusted corrugated iron with a steeper roof than a modern portal shed.",
+     "evidence": "New regional look. The survey: 'mine, rail and workshop sheds in corrugated steel', judgement from the general use of the material (aus-22). Sizes and colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, industrial_shed)"
+    },
+    "corrugated-iron-store": {
+     "description": "Gabled store, hall or roadhouse framed in timber and clad entirely in corrugated iron, gable to the street, with a front veranda.",
+     "evidence": "New regional look. The survey gives corrugated metal as the only shop roof and describes iron awnings; iron-walled shops are the compiler's knowledge (aus-22 for the material generally). No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, shop_office_lowrise)"
+    },
+    "fibro-company-duplex": {
+     "description": "Single-storey pair of fibro-clad dwellings under one low gabled iron roof, built by mining companies and housing commissions; drawn as the pair.",
+     "evidence": "New regional look (close to 'fibro-duplex-pair' of aus-queensland). The survey found no evidence for attached houses inland; this is the compiler's knowledge. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, attached_house)"
+    },
+    "goldfields-stone-civic-building": {
+     "description": "Town hall, post office, court house or bank of the 1890s mining boom in stone, brick or stucco with arcaded verandas, as in Broken Hill and Kalgoorlie.",
+     "evidence": "New regional look (window and door settings start from 'adelaide-stone-public-building' of aus-south-australia). No survey row; the compiler's knowledge and judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, commercial_midrise)"
+    },
+    "inland-block-house": {
+     "description": "Single-storey painted concrete block house on a slab with an L plan, a low hipped steel roof and wide verandas and eaves, as in Alice Springs and the newer mining towns.",
+     "evidence": "New regional look. The survey says block follows iron and fibro after about 1970 (judgement); the form and colours are the compiler's knowledge. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, detached_house)"
+    },
+    "iron-clad-semi-detached-cottages": {
+     "description": "Two small corrugated-iron cottages under one roof with a shared front veranda, drawn as the pair.",
+     "evidence": "New regional look; the attached version of 'corrugated-iron-cottage'. No survey evidence; the compiler's knowledge and judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, attached_house)"
+    },
+    "iron-veranda-main-street-shop": {
+     "description": "Single-storey brick, painted or stone-fronted shop of a mining-town main street (one shop of a row) with a parapet and a bull-nosed corrugated-iron veranda on posts over the footpath.",
+     "evidence": "New regional look (close to 'stone-shop-post-veranda' of aus-south-australia and 'victorian-shop-post-veranda' of aus-victoria). The survey: main streets of one- and two-storey shops and hotels with corrugated-iron awnings and balconies, characteristic of Broken Hill (aus-24), 0.70 with awnings. Weight and colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, shop_office_lowrise)"
+    },
+    "outback-stone-cottage": {
+     "description": "Single-storey cottage of random local stone with a hipped iron roof and a front veranda, in the oldest streets of Broken Hill and the South Australian inland towns.",
+     "evidence": "New regional look (close to 'stone-villa-iron-roof' of aus-south-australia, smaller and plainer). The survey says stone is found only in the older South Australian and Broken Hill buildings; the weight is judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, detached_house)"
+    },
+    "steel-station-homestead": {
+     "description": "Single-storey pastoral station homestead on a light frame clad in corrugated steel, under a low hipped steel roof that runs out over verandas on every side.",
+     "evidence": "New regional look with the same id and label in aus-tropical-north and aus-arid-interior. The survey describes pastoral station homesteads with verandas on every side (0.80 with verandas) and corrugated-steel sheds (aus-22, aus-54); wall material and colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, farm_building)"
+    }
+   }
+  },
   "aus-new-south-wales": {
    "credits": [
     "3DGeo-Tiles building style library"
@@ -2039,6 +2119,142 @@
      "evidence": "New regional look (window, door and trim settings start from the national look 'federation-brick-bungalow'). Literature (aus-36) and a survey photograph (aus-52); the 10% stone share of houses is the survey's judgement, split here 0.06 to 0.04 by judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/AUS.md (aus-south-australia, detached_house)"
+    }
+   }
+  },
+  "aus-tasmania": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "brick-house-metal-roof": {
+     "description": "Single-storey brick veneer house under a corrugated steel roof, 1960 to now. Red and brown brick with a gabled roof, often painted red or green; drawn with an L plan.",
+     "evidence": "New regional look with the same id and label in aus-tasmania, aus-tropical-north and aus-arid-interior (windows, door and base start from the national look 'brick-veneer-tile-house', whose label and windows fit but whose roof is tile). Brick is 0.55 of Tasmanian house walls and metal 0.65 of roofs in the survey; the split of brick between tile and metal roofs is judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-tasmania, detached_house)"
+    },
+    "fibre-cement-clad-apartment-block": {
+     "description": "Three-storey apartment block of the last twenty years on a light frame, clad in painted fibre-cement panels with a low metal skillion roof and balconies.",
+     "evidence": "New regional look. The survey says fibre cement is the commonest wall of new Tasmanian apartments (NatHERS label, aus-14) and gives it 0.15 of the class; form and colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-tasmania, apartment_block)"
+    },
+    "georgian-brick-cottage": {
+     "description": "Small symmetrical single-storey cottage of the 1820s to 1850s in painted or bare brick, or sandstone, with twelve-pane sashes, a central door and a steep hipped roof now in red-painted iron.",
+     "evidence": "New regional look. The survey names Georgian brick and sandstone cottages (aus-17, aus-40) and a Battery Point photograph (aus-50); stone is 0.02 of house walls. Weight, size and colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-tasmania, detached_house)"
+    },
+    "georgian-conjoined-brick-cottages": {
+     "description": "Early attached brick cottage of a Battery Point row (one house of a row): painted or red brick straight onto the footpath, small-paned sashes and a steep red-painted iron roof.",
+     "evidence": "New regional look, after the survey's photograph of a conjoined painted brick cottage in Battery Point with a red iron roof (aus-50). Weight and sizes are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-tasmania, attached_house)"
+    },
+    "georgian-sandstone-shop": {
+     "description": "Two-storey main-street shop of the 1830s to 1890s in dressed sandstone (one shop of a row), with small-paned sashes above a shopfront and a hipped iron or slate roof.",
+     "evidence": "New regional look. The survey says Tasmanian main streets are Georgian and Victorian brick and sandstone (judgement); weight, sizes and colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-tasmania, shop_office_lowrise)"
+    },
+    "postwar-weatherboard-house": {
+     "description": "Single-storey weatherboard house of the 1950s to 1980s on a brick base, with a projecting front room, landscape windows and a painted gabled iron roof.",
+     "evidence": "New regional look. Timber was 27% of Tasmanian dwellings in 2008 and still 14% of new dwellings in 1993-94 (survey, statistics); the split of timber between this look and the older cottage, the plan and the colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-tasmania, detached_house)"
+    },
+    "sandstone-warehouse-building": {
+     "description": "Three- to four-storey sandstone warehouse or public building of the 1830s to 1890s with regular small-paned windows and a gabled iron or slate roof, as on the Hobart waterfront.",
+     "evidence": "New regional look (window and door settings start from the regional look 'sydney-sandstone-building' of aus-new-south-wales). The survey gives stone 0.05 of office walls and names Georgian sandstone; the weight is raised by judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-tasmania, commercial_midrise)"
+    },
+    "vertical-board-timber-barn": {
+     "description": "Barn, hop kiln, apple packing shed or shearing shed in weathered or red-painted vertical timber boards under a steep iron roof.",
+     "evidence": "New regional look. The survey says only 'timber, sandstone and brick farm buildings' and gives timber 0.30 of farm walls (judgement); the type, sizes and colours are the compiler's knowledge. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-tasmania, farm_building)"
+    },
+    "weatherboard-conjoined-cottages": {
+     "description": "Two small weatherboard cottages under one hipped iron roof, drawn as the pair, each with a door and a sash window behind a shared front veranda.",
+     "evidence": "New regional look. The survey gives timber 0.15 of attached-house walls (judgement); form and colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-tasmania, attached_house)"
+    }
+   }
+  },
+  "aus-tropical-north": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "arcaded-shop-row": {
+     "description": "Single-storey row of shops in rendered block behind a deep shaded walkway under the main roof: the neighbourhood shopping strip of post-1974 Darwin and Palmerston.",
+     "evidence": "New regional look. The survey says shops are mostly post-1974 block and concrete and gives render 0.35 of shop walls (judgement); the form is the compiler's knowledge. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, shop_office_lowrise)"
+    },
+    "block-duplex-pair": {
+     "description": "Single-storey pair of dwellings in painted concrete block under one low hipped steel roof with wide eaves, drawn as the pair.",
+     "evidence": "New regional look. The survey gives block 0.55 of attached-house walls and metal 0.97 of roofs (judgement). No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, attached_house)"
+    },
+    "block-station-house": {
+     "description": "Single-storey concrete block house on a station or rural block with a full-length veranda under a low hipped steel roof.",
+     "evidence": "New regional look (the farm version of 'cyclone-code-block-house'). The survey gives block 0.15 of farm walls (judgement). No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, farm_building)"
+    },
+    "block-townhouse-row": {
+     "description": "Two-storey townhouse of a row in painted or rendered concrete block (one house of a row) with an upper balcony under a low steel roof.",
+     "evidence": "New regional look. 12.7% of Northern Territory dwellings are attached (aus-8); materials follow the survey's judgement shares; form is judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, attached_house)"
+    },
+    "block-walk-up-open-stairs": {
+     "description": "Two- to four-storey block of flats in painted concrete block with open-air stairs, access galleries, deep balconies and a low hipped steel roof.",
+     "evidence": "New regional look. 17.9% of Northern Territory dwellings are flats (aus-8); the survey gives block 0.45 of apartment walls and describes open-air stairs and balconies (judgement). No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, apartment_block)"
+    },
+    "brick-house-metal-roof": {
+     "description": "Single-storey brick veneer house under a corrugated steel roof, 1960 to now. Cream, grey and orange brick under a low light-coloured hip roof with wide eaves.",
+     "evidence": "New regional look with the same id and label in aus-tasmania, aus-tropical-north and aus-arid-interior (windows, door and base start from the national look 'brick-veneer-tile-house', whose label and windows fit but whose roof is tile). The survey gives brick 0.13 of house walls and metal 0.95 of roofs (judgement). No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, detached_house)"
+    },
+    "cyclone-code-block-house": {
+     "description": "Single-storey house of painted concrete block on a slab, built to the post-1974 cyclone code, with banks of louvre or sliding windows, a low hipped steel roof and wide eaves.",
+     "evidence": "New regional look. Concrete block is the commonest wall and metal the commonest roof of new Northern Territory houses (aus-14), and 66% of new dwellings were masonry in 1993-94 (aus-12); the survey gives block 0.45 of house walls, part of which is the rendered look. Form, eaves and colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, detached_house)"
+    },
+    "elevated-fibro-duplex": {
+     "description": "Pair of fibro-clad dwellings raised a storey on piers under one low gabled steel roof, with louvre banks; drawn as the pair.",
+     "evidence": "New regional look; the attached version of 'elevated-fibro-louvre-house'. The survey gives fibro 0.10 of attached-house walls (judgement). No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, attached_house)"
+    },
+    "elevated-fibro-louvre-house": {
+     "description": "Light framed house clad in fibro sheet, raised a full storey on steel or concrete piers, with continuous banks of louvres and a low gabled steel roof: the older Darwin house and its post-cyclone government successors.",
+     "evidence": "New regional look. The survey names elevated fibro houses with louvres as the older type (aus-21) and gives fibro 0.20 of house walls; how many survive is not known. Weight, sizes and colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, detached_house)"
+    },
+    "steel-clad-tropical-house": {
+     "description": "Light steel-framed house clad in corrugated steel with louvred openings, deep verandas and a skillion roof with very wide eaves; rural blocks and newer suburbs around Darwin and Katherine.",
+     "evidence": "New regional look. The survey gives metal cladding 0.12 of house walls (judgement); form and colours are the compiler's knowledge. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, detached_house)"
+    },
+    "steel-station-homestead": {
+     "description": "Single-storey pastoral station homestead on a light frame clad in corrugated steel, under a low hipped steel roof that runs out over verandas on every side.",
+     "evidence": "New regional look with the same id and label in aus-tropical-north and aus-arid-interior. The survey says station buildings are in steel and fibro and gives metal cladding 0.65 of farm walls (judgement). No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/AUS.md (aus-tropical-north, farm_building)"
     }
    }
   },
@@ -2255,6 +2471,56 @@
     "galpao-rural-fibrocimento": {
      "description": "Long low shed with block walls or open sides on posts, under a fibre-cement or metal two-pitch roof: milking parlour, corral shelter or machinery store.",
      "evidence": "Judgement only; the survey opened no source on farm buildings. No web request was made: this rests on the survey in the repository and the writer's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/BRA.md"
+    }
+   }
+  },
+  "bra-federal-district": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "bloco-administrativo-esplanada": {
+     "description": "A long, narrow, flat-roofed office slab of about ten storeys, glazed on its two long sides and closed at the ends: the repeated government block along the central axis and its like in the office sectors.",
+     "evidence": "Flat-roofed concrete and glass blocks of about ten storeys along the central axis: the survey's office row, which is judgement throughout (only bra-21 opened). Length, depth, the greenish glass, the windows and the weight are the writer's judgement. It is a repeated ordinary type, not a single landmark. No web request was made; this rests on the survey and the writer's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/BRA.md"
+    },
+    "bloco-superquadra-400": {
+     "description": "The lower block of the 400-series superblocks: a long plain slab of three floors of flats, reached by stairs, over a ground floor open on columns, four levels in all.",
+     "evidence": "Three floors over the columns in the 400 series: literature (bra-21). Size, wall, colours, windows and the weight are judgement. No web request was made; this rests on the survey and the writer's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/BRA.md"
+    },
+    "bloco-superquadra-pastilha": {
+     "description": "The same superblock slab on columns, with walls faced in small ceramic tile (pastilha) in white, blue, yellow or green.",
+     "evidence": "The form is from literature (bra-21). Ceramic-tile cladding is the survey's judgement share for apartments (0.12, written there as tile_hung); the colours rest on the survey's note that its two Brasília photographs showed tile panels, and are otherwise judgement, as are the size and the weight. No web request was made; this rests on the survey and the writer's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/BRA.md"
+    },
+    "bloco-superquadra-pilotis": {
+     "description": "The apartment block of the Plano Piloto superblocks (100, 200 and 300 series) and of the later districts built to the same rule: a long flat-roofed slab of six floors of flats over a ground floor left open on columns, seven levels in all, with bands of windows on the front and screened service rooms on the back.",
+     "evidence": "Six floors over an open ground floor on columns, seven levels, flat roofs and perforated-block screens: literature (survey source bra-21). Flats as 0.385 of dwellings: statistics (PNAD 2025). The block's length and depth, the rendered wall, every colour, the windows and the weight are judgement; the survey found no source for them and no usable photograph. No web request was made; this rests on the survey and the writer's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/BRA.md"
+    },
+    "casa-geminada-terrea-satelite": {
+     "description": "A pair of small single-storey rendered houses under one low gable roof of fibre-cement sheet or tile, on the planned lots of the satellite towns; drawn as the pair.",
+     "evidence": "The survey names small houses on planned lots in the satellite towns; the twinned form, the roof split (survey row: fibre cement 0.40, clay tile 0.20), sizes, colours and the weight are judgement. It is the same building as casa-geminada-popular of bra-centre-west, which is not a national look, so it has its own id here. No web request was made; this rests on the survey and the writer's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/BRA.md"
+    },
+    "casa-modernista-lago": {
+     "description": "A large single-storey or two-storey house on a wide lot by the lake (Lago Sul, Lago Norte, Park Way): long white rendered walls, wide glazing, a deep veranda and a flat slab roof with a broad overhang, on an L-shaped plan.",
+     "evidence": "Large single-storey and two-storey houses on the lake shores: the survey page, itself judgement. The look, the L plan, sizes, colours, windows and the weight are the writer's judgement. No web request was made; this rests on the survey and the writer's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/BRA.md"
+    },
+    "comercio-local-superquadra": {
+     "description": "A long low flat-roofed block of small shops on the street between two superblocks, with an upper floor of offices or stores and a continuous flat canopy over the pavement.",
+     "evidence": "Judgement throughout: the survey's shop row copies the national pattern and does not describe these blocks. Form, size, colours and the weight are from the writer's knowledge of the Plano Piloto. No web request was made; this rests on the survey and the writer's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/BRA.md"
     }
@@ -2534,6 +2800,80 @@
     "on-gambrel-barn": {
      "description": "A timber barn under a gambrel roof, boarded and painted red or left to weather, with a hay loft above the stable.",
      "evidence": "Changed copy of the can-ontario look of the same id: no stone foundation storey (a low concrete base). Weight: about half of the survey's judgement share for gambrel roofs (0.30). Colours, windows and sizes: judgement, as in the Ontario pack. No web request was made; this rests on the survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CAN.md"
+    }
+   }
+  },
+  "can-north": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "nor-dark-shed-roof-house": {
+     "description": "A recent boxy two-storey house on piles or a raised pad, clad in charcoal, dark blue or dark red metal or panel under a single-slope roof. The pack's dark look.",
+     "evidence": "Judgement throughout. Dark houses are rare in the North; the look is kept at a low weight as the rules ask. The shed roof takes part of the survey's judgement share for shed roofs (0.15). No web request was made; this rests on the survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CAN.md"
+    },
+    "nor-log-house": {
+     "description": "A house of round or squared logs, stained brown, under a metal gable roof with wide eaves and a porch in front: the old and the new log building of Yukon and the Mackenzie valley.",
+     "evidence": "Judgement throughout: the survey has no evidence for wall materials in the North. Log houses in Yukon and the southern Northwest Territories are from the compiler's own knowledge; the weight is a guess. No web request was made; this rests on the survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CAN.md"
+    },
+    "nor-log-outbuilding": {
+     "description": "A small cabin, store or stable of round logs, weathered grey or brown, under a metal gable roof: the outbuilding of a Yukon homestead or a cabin on the land.",
+     "evidence": "Judgement throughout: the survey found no evidence for farm buildings in the North. No web request was made; this rests on the survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CAN.md"
+    },
+    "nor-metal-clad-apartment-block": {
+     "description": "A plain three-storey block of flats on piles, clad in ribbed metal in muted or strong colours, with small windows and a flat or single-slope roof.",
+     "evidence": "Apartments under five storeys 0.14 of dwellings: statistics (census 2021). The survey says of this class 'no evidence on their look'; metal cladding, colours, size and the weight are the compiler's judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CAN.md"
+    },
+    "nor-metal-clad-service-building": {
+     "description": "A plain two-storey box for a shop, office, health centre or hamlet office, on piles, clad in ribbed metal with few and small windows and a low metal roof.",
+     "evidence": "The survey says only that buildings are few, small and often metal-clad, with no evidence. Everything here is judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CAN.md"
+    },
+    "nor-mobile-home": {
+     "description": "A single-wide factory-built home, long and narrow, clad in ribbed metal or vinyl sheet with a skirt round the base and a nearly flat roof, with a small stair or deck at the door.",
+     "evidence": "Movable dwellings 0.05 of dwellings in the territories and 0.08 in Yukon: statistics (census 2021); the weight follows from them. The survey does not describe them; the look, sizes and colours are judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CAN.md"
+    },
+    "nor-pile-duplex": {
+     "description": "Two small single-storey dwellings side by side under one low roof, on piles, in painted siding, each with its own stair; drawn as the pair.",
+     "evidence": "Duplexes on piles built as social housing: literature (can-21). Semi-detached share: statistics (census 2021). The single storey, materials, colours, size and the weight are judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CAN.md"
+    },
+    "nor-pile-house": {
+     "description": "A small, plain, rectangular house of one storey, prefabricated or framed on site, standing on piles above the permafrost with open air beneath, sided and painted a strong colour, under a low gable roof.",
+     "evidence": "Single-detached houses 0.55 of dwellings: statistics (census 2021). Small rectangular houses on piles with simple forms: literature (can-21). Green and blue paint: the survey's two reference photographs from Iqaluit (can-40, can-44). Storeys, footprint (60 to 120 m2), roof form and pitch: the survey's judgement. Wall and roof materials, the other colours, windows and the weight are the compiler's judgement; the survey found no evidence for materials. No web request was made; this rests on the survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CAN.md"
+    },
+    "nor-pile-multiplex-unit": {
+     "description": "One house of a row: a two-storey unit of a five-plex or similar multiplex built as public housing, on piles, in painted siding under a low metal roof, with its own outside stair and door.",
+     "evidence": "Row houses 0.14 of dwellings in the territories and 0.30 in Nunavut, the highest in Canada: statistics (census 2021). Duplexes and five-plexes on piles built as social housing: literature (can-21). Storeys (2): the survey's judgement. Materials, colours, sizes and the weight within the class are the compiler's judgement; the survey has no evidence on roofs, walls or colours. No web request was made; this rests on the survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CAN.md"
+    },
+    "nor-siding-bungalow": {
+     "description": "A one-storey wood-frame house in siding on an ordinary foundation, under a low gable roof, with a small wing for the entry or a garage: the usual house of Whitehorse and Yellowknife.",
+     "evidence": "The survey's region note says Whitehorse and Yellowknife look more like small Prairie towns than Nunavut communities do. The look, its materials, colours, the L plan and the weight are judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CAN.md"
+    },
+    "nor-timber-false-front-shop": {
+     "description": "A narrow timber shop of one or two storeys with a painted boarded front carried up to hide the gable, a shopfront below and a boardwalk canopy: the gold-rush main streets of Yukon.",
+     "evidence": "Judgement throughout: the survey has no evidence for shops in the North. The type is the same as pr-false-front-shop of can-prairies (literature there), which is not a national look, so it has its own id here. No web request was made; this rests on the survey and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/CAN.md"
     }
@@ -2901,6 +3241,74 @@
     }
    }
   },
+  "che-jura": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "che-ju-farmhouse-type-flats": {
+     "description": "The small-town multi-family house that grew out of the farmhouse, one flat per floor: a broad three-storey rendered house under a hipped tiled roof.",
+     "evidence": "Type: literature (HLS, survey source che-6, for Le Locle). Size, roof form, weight and colours: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-ju-grid-town-block": {
+     "description": "The block of La Chaux-de-Fonds and Le Locle: a plain rendered house of flats of three to five storeys on the street grid, regular stacked portrait windows with shutters, a limestone base, a tiled gable roof with the ridge along the street.",
+     "evidence": "Era and storeys: statistics (GWS: 37% of multi-family houses built before 1919, 38% three storeys, 23% four, 17% five or more). Type: literature (survey sources che-27, che-6). Window pattern and shutters: the survey's judgement. Weight, wall and roof shares and all colours: judgement; the survey gives no colours for the Jura. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-ju-grid-town-shop-block": {
+     "description": "A grid-town block with shop fronts on the ground floor and flats above, as on the main streets of La Chaux-de-Fonds and Le Locle.",
+     "evidence": "The survey has no regional evidence for shops. Derived from the grid-town block (literature, che-27); everything else is judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-ju-limestone-village-house": {
+     "description": "The old house of the Jura villages: thick limestone walls under pale lime render, two storeys, small portrait windows with shutters and stone surrounds, a wide tiled roof of moderate pitch with clipped gables.",
+     "evidence": "Era and storeys: statistics (GWS, cantons NE and JU). Type: literature (survey: 24% of houses predate 1946; rendered limestone is the region's old stock). Weight, wall and roof shares and all colours: judgement; the survey gives no colours for the Jura. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-ju-long-stone-farmhouse": {
+     "description": "The later Jura farm with the ridge turned along the slope, about 30 m by 15 m, here in bare limestone under a tiled or fibre-cement roof.",
+     "evidence": "Size and turned ridge: literature (survey source che-41). Bare stone wall share: the survey's judgement (stone 0.25 of farm buildings). Roof form, weight and colours: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-ju-old-town-street-house": {
+     "description": "One house of a row in the old towns (Porrentruy, Delemont, Neuchatel, Le Landeron): three storeys of rendered limestone, narrow front, portrait windows with shutters, steep tiled roof with the eaves to the street.",
+     "evidence": "The survey found no evidence on row houses in the Jura; this look and its weight are judgement from the agent's general knowledge of the old towns. Colours: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-ju-pasture-barn": {
+     "description": "A low stone shelter and hay barn on the wooded pastures (loge), without windows, under a fibre-cement or sheet-metal roof.",
+     "evidence": "Not in the survey; judgement from the agent's general knowledge. Weight, materials and colours: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-ju-plateau-farmhouse": {
+     "description": "The farmhouse of the high Jura: dwelling, byre and barn under one wide, low-pitched roof that holds the snow, rendered limestone walls with few small windows, a large barn door in the gable front.",
+     "evidence": "Type, low pitch and gable front: literature (survey sources che-9, che-41). Fibre cement replacing tile: literature (che-41). Size, pitch value, weight, shares and colours: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-ju-stone-house": {
+     "description": "A house of bare pale Jura limestone, two storeys under a tiled gable roof. The survey puts stone walls at about 6% of houses.",
+     "evidence": "Wall share: the survey's judgement (stone 0.06). Weight, wall and roof shares and all colours: judgement; the survey gives no colours for the Jura. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-ju-watch-factory": {
+     "description": "A watch factory of the Jura towns: a long, narrow rendered block of two to four storeys with tall windows set close together to light the benches, under a low hipped or flat roof.",
+     "evidence": "The survey notes that watch factories with large windows are known in the towns but that no source was read. The whole look, its weight and colours are judgement from the agent's general knowledge. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    }
+   }
+  },
   "che-mittelland": {
    "credits": [
     "3DGeo-Tiles building style library"
@@ -2958,6 +3366,116 @@
     "che-ml-stoeckli": {
      "description": "The small dwelling beside a Bernese farmhouse for the retired generation: rendered or boarded, two storeys, shutters, a gallery, a half-hipped tile roof with deep eaves.",
      "evidence": "Type: literature (HLS Bauernhaus; Ballenberg Bernese Midlands). Weight and colours: judgement.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    }
+   }
+  },
+  "che-prealps": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "che-pa-alp-hut": {
+     "description": "An alp hut with its byre on the summer pastures: low rubble walls, few small windows, a low roof of fibre cement, sheet metal or shingle.",
+     "evidence": "Stone share 0.05 of farm buildings: the survey's judgement. The look itself is not described in the survey: judgement from the agent's general knowledge. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-pa-appenzell-farmhouse": {
+     "description": "The Appenzell farm: a shingled house with bands of windows on the sunny front and the barn attached at right angles, standing alone in the meadows.",
+     "evidence": "Type: literature (survey source che-23). Shingle share 0.15: the survey's judgement. Wall and roof shares and colours: the survey's che-prealps columns, which are judgement. Weight, sizes and window figures: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-pa-appenzell-shingled-house": {
+     "description": "The Appenzell house: log walls hidden behind a panelled front with continuous bands of windows, the weather sides clad in small round shingles, painted white, cream or a contrasting colour, or left to weather.",
+     "evidence": "Type and paint: literature (survey source che-23). Shingle wall share 0.12: the survey's judgement. Wall and roof shares and colours: the survey's che-prealps columns, which are judgement. Weight, sizes and window figures: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-pa-chalet-style-block": {
+     "description": "A block of flats in chalet dress: boarded upper floors on a rendered ground floor, a timber balcony along each floor, one wide low gable roof with deep eaves.",
+     "evidence": "Storeys: statistics (GWS). Type: the survey says apartment buildings are rendered or timber-clad with gable roofs and balconies; shares are its judgement. Weight, sizes and window figures: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-pa-lakeside-hotel": {
+     "description": "A hotel of the first tourist age by the lake or in a resort (Brunnen, Engelberg, Seelisberg): five storeys of pale render with portrait windows and iron balconies under a mansard roof.",
+     "evidence": "Not in the survey; judgement from the agent's general knowledge. Close to che-gr-grand-hotel of che-graubunden. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-pa-log-farmhouse": {
+     "description": "The farmhouse of central Switzerland, standing apart from its barn: squared logs on a masonry ground floor, the gable front with continuous rows of windows, side galleries, a wide roof.",
+     "evidence": "Type and separate buildings: literature (survey sources che-14, che-4). Log wall share 0.45 of farm buildings: the survey's judgement. Wall and roof shares and colours: the survey's che-prealps columns, which are judgement. Weight, sizes and window figures: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-pa-log-hay-barn": {
+     "description": "A small dark log hay barn in the meadows, on a low stone footing, without windows.",
+     "evidence": "Log construction: literature (che-14, che-4). The building type, its size, weight and colours: judgement from the agent's general knowledge. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-pa-log-house-klebdach": {
+     "description": "The old central Swiss house: squared logs darkened by the sun on a masonry ground floor, the high steep gable turned to the valley, rows of small windows. This is the region's dark house.",
+     "evidence": "Type: literature (survey sources che-14, che-4). Era: statistics (GWS: 23% of houses built before 1919). Log wall share 0.12: the survey's judgement. Wall and roof shares and colours: the survey's che-prealps columns, which are judgement. Weight, sizes and window figures: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-pa-painted-timber-shop-house": {
+     "description": "A painted timber gable house with a shop on the ground floor, as in the main streets of Appenzell and the villages of the north-east.",
+     "evidence": "The survey has no regional evidence for shops. House type: literature (che-23); the shop use, the weight and the colours are judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-pa-stall-barn": {
+     "description": "The byre and hay barn that stands apart from the house: a masonry or log byre below, a boarded hay loft above, without windows, under a tile, fibre-cement or sheet-metal roof.",
+     "evidence": "Separate barns: literature (che-14). Boarded wall share 0.25: the survey's judgement. Wall and roof shares and colours: the survey's che-prealps columns, which are judgement. Weight, sizes and window figures: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-pa-textile-mill": {
+     "description": "An old textile mill of the Glarus and Appenzell valleys: a long rendered block of four or five storeys with regular rows of windows under a tiled gable roof.",
+     "evidence": "Not in the survey, which has no regional evidence for industry; judgement from the agent's general knowledge. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-pa-timber-clad-block": {
+     "description": "A newer block of flats of three or four storeys clad in vertical timber boards, natural, grey weathered or dark stained, with large windows and balconies under a low gable or flat roof.",
+     "evidence": "Era and storeys: statistics (GWS: 26% of multi-family houses built after 2000, 45% three storeys). Timber wall share 0.15: the survey's judgement. Everything else is judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-pa-timber-clad-chalet": {
+     "description": "The ordinary newer timber house of the Pre-Alps: brown boarded upper floor on a white rendered ground floor, a low wide gable roof with deep eaves, a timber balcony across the gable front.",
+     "evidence": "Type: literature (survey: newer houses are rendered or timber-clad, still gabled; chalet rules of the neighbouring Bernese Oberland, che-36, for pitch and overhang). Wall and roof shares and colours: the survey's che-prealps columns, which are judgement. Weight, sizes and window figures: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-pa-timber-clad-workshop": {
+     "description": "A joinery, sawmill or timber-construction hall clad in vertical boards under a low fibre-cement or sheet-metal gable roof.",
+     "evidence": "Not in the survey; judgement from the agent's general knowledge. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-pa-timber-inn": {
+     "description": "A large old log-built inn with its gable to the road, on a masonry ground floor, with side galleries and wide eaves.",
+     "evidence": "The survey has no regional evidence for shops or inns. Derived from the log house (literature, che-14); everything else is judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-pa-valley-town-street-house": {
+     "description": "One house of a row in a valley town (Schwyz, Altdorf, Glarus, Stans): three storeys of rendered masonry, portrait windows with shutters, a tiled roof.",
+     "evidence": "The survey says valley towns are rendered masonry like the Mittelland and has no evidence on row houses here. The look, its weight and colours are judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/CHE.md"
+    },
+    "che-pa-village-row-timber-house": {
+     "description": "One house of a row of gable-fronted timber houses in an Appenzell village (Appenzell, Herisau, Trogen, Gais): shingled or panelled, painted, with bands of small windows.",
+     "evidence": "House type: literature (survey source che-23). That such houses stand in closed rows, the weight and the colours: judgement from the agent's general knowledge. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/CHE.md"
     }
@@ -3483,6 +4001,110 @@
     }
    }
   },
+  "deu-central-west": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "central-west-boarded-barn": {
+     "description": "A barn of the half-timbered farmyards: a timber frame closed with dark vertical boards, great doors in the long side, a steep tiled or fibre-cement roof.",
+     "evidence": "Share: the survey row's timber boarding share (0.10), a little raised. The survey's window note names the boarded barn with great doors. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "central-west-core-putz-row-house": {
+     "description": "One house of a row: a two-storey house of a village or small-town core with a rough rendered front, under which there is often a timber frame, small upright windows with shutters and a steep roof.",
+     "evidence": "The survey names closed rows of rendered houses in the cores, many with frames rendered over (deu-22). Share and colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "central-west-fachwerk-row-house": {
+     "description": "One house of a row: a half-timbered town house of the Hessian and Middle Rhine cores (Marburg, Limburg, Alsfeld, Bernkastel), three storeys with the gable to the street and a dark frame.",
+     "evidence": "Share: the survey row's half-timber share (0.06) raised by judgement for the visibility of the type. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "central-west-fachwerk-shop-house": {
+     "description": "A half-timbered town-core house with a shop on the ground floor and dwelling floors above, the frame dark against white infill, the gable or the eaves to the street.",
+     "evidence": "The survey names half-timbered cores as a mark of the region (regions table) and gives no share for shop buildings; share and colours are judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "central-west-sandstone-town-house": {
+     "description": "One house of a row: a town house of 1850 to 1918 in Mainz, Wiesbaden, Trier, Kaiserslautern or Saarbrücken with a front of red or yellow sandstone or of facing brick with sandstone dressings.",
+     "evidence": "Share: the survey row's stone (0.03) and brick (0.04) shares, by judgement. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "eifel-stone-single-roof-farmhouse": {
+     "description": "The long single-roof farmhouse of the Eifel, Hunsrück and Saar country (dwelling, byre and barn in a row under one ridge): quarry-stone walls, often limewashed, a slate or tiled gable roof.",
+     "evidence": "Share: the survey row's stone share (0.15). The type is named in the survey (deu-31). Dimensions and colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "frankfurt-twenties-estate-block": {
+     "description": "A long flat-roofed block of the 1920s estates of the New Frankfurt programme (Römerstadt, Praunheim, Bornheimer Hang) and their like: smooth white or coloured render, plain square windows.",
+     "evidence": "Share: judgement; the survey does not name the type and has no era figures for the region. Known from the writer's own knowledge of the Frankfurt estates. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "hessian-fachwerk-house": {
+     "description": "A half-timbered house of a Hessian or Palatine village core: dark oak frame with white or cream infill on a stone base, a steep gable roof in tile or slate, and a lower wing at a right angle.",
+     "evidence": "Share: above the survey row's half-timber share for houses (0.05, from the IWU South figure of 3%) because the row's timber share is folded in; the L plan is judgement. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "hunsrueck-slate-hung-farmhouse": {
+     "description": "A farmhouse of the Hunsrück, Westerwald and Eifel heights with its walls hung in slate against the weather, under a slate roof.",
+     "evidence": "Share: the survey row's tile_hung share (0.05). Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "moselle-slate-hung-row-house": {
+     "description": "One house of a row in a Moselle, Middle Rhine or Hunsrück town: the front hung in dark slate, white window surrounds, slate roof.",
+     "evidence": "Share: the survey row's tile_hung share (0.03), raised by judgement. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "palatinate-sandstone-house": {
+     "description": "A house with exposed stone walls: red sandstone in the Palatinate, Saarland and Odenwald, yellow sandstone and grey quarry stone elsewhere, with dressed surrounds and a steep gable roof.",
+     "evidence": "Share: the survey row's stone (0.03) and brick (0.03) shares together, by judgement; the row's #a86a4f is taken as the red sandstone colour. The rest is judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "palatinate-winegrower-yard": {
+     "description": "A wine-grower's or farmer's yard of Rheinhessen, the Palatinate and the Rheingau: a rendered house with red sandstone surrounds on the street and a barn wing behind, closing an L round the yard.",
+     "evidence": "Not named in the survey beyond the region row's red sandstone in the Palatinate; share (inside the row's render share) and all details are judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "putz-discounter-market": {
+     "description": "A single-storey discount food market of the kind built at the edge of every town since about 1990: rendered white walls, a glazed entrance corner and a shallow tiled gable roof with a deep overhang.",
+     "evidence": "Share: judgement, inside the survey row's render share for trade buildings (national dataNWG pattern). The national look of this type is brick-faced, which the overrides cannot change, so this is a rendered look with its own id; it is identical in deu-central-west and deu-southwest. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "putz-hip-roof-office": {
+     "description": "A rendered office, bank, town hall or administration building with punched upright windows and a tiled or slated hip roof: the usual office building of towns outside the big centres.",
+     "evidence": "Share: judgement, from the national finding that 55% of service buildings have pitched roofs (deu-8) and the survey row's hip share (0.14). Bavaria's pack has the same building under a Bavarian id; this one is identical in deu-central-west and deu-southwest apart from the roof covering. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "rhenish-massif-slate-hung-house": {
+     "description": "A house of the Rhenish Massif (Hunsrück, Eifel, Westerwald, Taunus, Moselle) with walls hung in dark grey slate and a slate roof, white window surrounds.",
+     "evidence": "Share: the survey row's tile_hung share (0.04, which stands for slate-hung walls) raised a little by judgement for slate-hung weather gables on rendered houses, which the format cannot state. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "rhine-main-sandstone-block": {
+     "description": "A pre-1918 tenement with a front of red or yellow sandstone ashlar, tall upright windows with moulded surrounds and a slated mansard roof: Frankfurt, Wiesbaden, Mainz, Saarbrücken.",
+     "evidence": "Share: the survey row's stone share (0.06). The survey note says pre-1918 blocks in these cities have sandstone or stuccoed fronts (judgement there too). Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    }
+   }
+  },
   "deu-east": {
    "credits": [
     "3DGeo-Tiles building style library"
@@ -3687,6 +4309,122 @@
     }
    }
   },
+  "deu-southwest": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "alemannic-fachwerk-house": {
+     "description": "A half-timbered house of an old village core in the Kraichgau, the Ortenau, the Neckar country or on Lake Constance: Alemannic or Franconian frame in dark or ox-blood timber with white infill.",
+     "evidence": "Share: the survey row's half-timber share (0.03, from the IWU South figure), a little raised. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "alemannic-fachwerk-row-house": {
+     "description": "One house of a row: a half-timbered town house of Tübingen, Esslingen, Schwäbisch Hall or Gengenbach, three or four storeys with the gable to the street.",
+     "evidence": "Share: the survey row's half-timber share (0.04), raised by judgement for its visibility. The region row names Alemannic half-timber in the old cores. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "alemannic-fachwerk-shop-house": {
+     "description": "A half-timbered town-core house with a shop on the ground floor: masonry ground floor with shop windows, two timber-framed upper floors, steep plain-tiled gable to the street.",
+     "evidence": "The region row names Alemannic half-timber in the old cores; the survey gives no share for shop buildings. Share and colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "black-forest-farmhouse": {
+     "description": "The Black Forest farmhouse: dwelling, byre and hay loft under one huge half-hipped roof drawn far down, dark timber upper floors with bands of small windows on a stone base.",
+     "evidence": "Described in the survey (deu-21): hip or half-hip roof of about 45-50 degrees with a wide overhang, timber upper floors on a stone base, now mostly tiled. Share: part of the row's timber share, set by judgement (the survey calls it a small part of the stock). Dimensions and colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "black-forest-shingle-clad-house": {
+     "description": "A house of the Black Forest heights and the Allgäu edge with walls clad in small timber shingles weathered dark brown or grey, on a rendered ground floor, under a half-hipped roof with wide eaves.",
+     "evidence": "Share: the survey row's timber cladding share (0.05). Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "black-forest-shingled-farmhouse": {
+     "description": "A small farmhouse of the Black Forest heights clad from eaves to base in timber shingles, under a shingled or tiled half-hipped roof.",
+     "evidence": "Share: the survey row's shingle wall share (0.05); the roof's timber shingle share follows the row's wood_shingle (0.04). Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "putz-discounter-market": {
+     "description": "A single-storey discount food market of the kind built at the edge of every town since about 1990: rendered white walls, a glazed entrance corner and a shallow tiled gable roof with a deep overhang.",
+     "evidence": "Share: judgement, inside the survey row's render share for trade buildings (national dataNWG pattern). The national look of this type is brick-faced, which the overrides cannot change, so this is a rendered look with its own id; it is identical in deu-central-west and deu-southwest. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "putz-hip-roof-office": {
+     "description": "A rendered office, bank, town hall or administration building with punched upright windows and a tiled or slated hip roof: the usual office building of towns outside the big centres.",
+     "evidence": "Share: judgement, from the national finding that 55% of service buildings have pitched roofs (deu-8) and the survey row's hip share (0.14). Bavaria's pack has the same building under a Bavarian id; this one is identical in deu-central-west and deu-southwest apart from the roof covering. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "southwest-boarded-barn": {
+     "description": "A boarded barn or byre: dark weathered vertical boards on a timber frame over a masonry base, great doors, a steep tiled or fibre-cement roof.",
+     "evidence": "Share: inside the survey row's timber boarding share (0.25), the rest of which is the Black Forest house. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "southwest-recent-cross-gable-house": {
+     "description": "A house of the last thirty years in a new estate: white render, a main block with a cross wing and gable roofs, dark window frames, anthracite or red tiles.",
+     "evidence": "Share: judgement, guided by the national era shares (about 9% of houses date from after 2009). The L plan is judgement. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "southwest-sandstone-block": {
+     "description": "A pre-1918 tenement of Stuttgart, Karlsruhe, Heilbronn or Freiburg with a front of yellow or red sandstone, tall upright windows and a tiled or slated roof.",
+     "evidence": "Share: the survey row's stone (0.03) and brick (0.03) shares by judgement. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "southwest-small-apartment-house": {
+     "description": "The small apartment house of Baden-Württemberg's towns and villages: three storeys with six to nine flats, white render, balconies on the garden side and a tiled gable roof like its neighbours.",
+     "evidence": "The survey gives 16% of buildings with dwellings owned by owners' associations, the highest of any Land (deu-1), as pointing to many small apartment houses; typical storeys 3 and the row's gable share (0.62). The weight itself, and colours, are judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "southwest-timber-clad-row-house": {
+     "description": "One house of a row: a recent row house clad in vertical boards, greyed larch or dark-stained, as built in the new quarters of Freiburg, Tübingen and the Stuttgart region.",
+     "evidence": "Share: the survey row's timber boarding share (0.03), a little raised. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "swabian-gasthaus": {
+     "description": "A village or small-town inn (Gasthaus): a broad two-storey rendered building with shuttered windows, an inn sign and a big half-hipped tiled roof.",
+     "evidence": "Not named in the survey for this Land; nationally 270,000 hotel and restaurant buildings, 75% built before 1979 (deu-9). Share and colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "swabian-old-town-gable-house": {
+     "description": "One house of a row in a Swabian or Baden old town: a tall rendered house with its steep gable to the street, plain-tiled, often a timber frame under the render.",
+     "evidence": "No source specific to rows in this Land (survey). Share and colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "swabian-rendered-sawtooth-works": {
+     "description": "An old rendered or painted-brick works hall with a north-light (sawtooth) roof, of the textile, clock and machine works of Württemberg and Baden.",
+     "evidence": "Share: the survey row's sawtooth share (0.04), raised by judgement. Bavaria's pack has the same building under a Bavarian id. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "swabian-single-roof-farmhouse": {
+     "description": "The rendered farmhouse of the Neckar country, Upper Swabia and the Baar with dwelling, byre and barn in a row under one steep tiled gable roof; the barn part is boarded.",
+     "evidence": "Share: the survey row's render share (0.30). The survey says farms outside the Black Forest are rendered or half-timbered with gable roofs. Dimensions and colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    },
+    "swabian-steep-gable-house": {
+     "description": "An older Württemberg or Baden house, one and a half or two storeys with the gable to the street: rough render, small upright windows with shutters, a steep plain-tiled roof.",
+     "evidence": "Share: judgement, guided by the national era shares (about 22% of detached houses predate 1949). Pitch at the top of the survey row's 30-50 degrees. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/DEU.md"
+    }
+   }
+  },
   "esp-andalusia": {
    "credits": [
     "3DGeo-Tiles building style library"
@@ -3738,6 +4476,98 @@
     "cortijo": {
      "description": "The estate farm of the Guadalquivir plain: low whitewashed ranges of dwelling, stores, stables and oil mill round a yard entered by a large gate; few small grilled openings to the outside.",
      "evidence": "Literature (esp-16) for the type; render 0.80, white 0.80 and clay tile 0.60 are survey judgement. The closed yard is drawn as a U (the fourth side cannot be expressed). Sizes within the survey's 150-2000 m2. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    }
+   }
+  },
+  "esp-canaries": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "cnr-balcony-town-house": {
+     "description": "One house of a row in the old towns (La Laguna, La Orotava, Vegueta, Teguise): rendered front, basalt stone round the door, a long roofed balcony of dark Canary pine, curved tile.",
+     "evidence": "Literature (esp-29) for the pine balconies; tiled roofs 0.15 of row houses is survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "cnr-basalt-farmhouse": {
+     "description": "An old farmhouse of dark basalt rubble pointed or partly rendered in lime, with a wing round a yard, an outside stair and a gallery of Canary pine, under curved tile.",
+     "evidence": "Literature (esp-29); stone 0.35 of farm walls is survey judgement (0.25 here, 0.10 to the store). No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "cnr-basalt-house": {
+     "description": "A house of dark grey-brown volcanic rubble with white-painted surrounds to doors and windows. The region's dark house.",
+     "evidence": "Stone 0.08 and the dark grey #5f5a55 are from the survey row (judgement). White surrounds cannot be drawn apart from a light trim. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "cnr-basalt-row-house": {
+     "description": "One house of a row in dark volcanic rubble with white surrounds. The dark look of this class.",
+     "evidence": "Stone 0.05 of row-house walls is survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "cnr-basalt-store": {
+     "description": "A small windowless outbuilding of unmortared dark basalt: store, goat shelter or straw loft. Dark.",
+     "evidence": "Judgement (part of stone 0.35 in the survey's farm row). No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "cnr-coloured-flat-house": {
+     "description": "A cubic house of rendered concrete block on its own plot, often self-built and raised a floor at a time, painted yellow, ochre, pink, blue or green as often as white; the roof is a terrace.",
+     "evidence": "One photograph of Las Palmas (esp-37) for the colours and flat roofs; render 0.80 and flat 0.70 are survey judgement. Roller blinds judged less common than on the mainland (shutters 0.40). No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "cnr-coloured-flat-row-house": {
+     "description": "One house of a row. Two or three floors of rendered block climbing the slope, each house its own colour, the roof a terrace with a parapet, water tank and washing.",
+     "evidence": "One photograph of Las Palmas (esp-37): white, cream, yellow, ochre, pink and blue. Render 0.75 and flat 0.85 are survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "cnr-coloured-low-block": {
+     "description": "The low Canarian block: three storeys of rendered block painted in a strong colour, open terraces, a flat roof used by the top flat.",
+     "evidence": "Census: 62% of buildings of three or more storeys have exactly three; over a third of large buildings date from 1981-2001. Colours from one photograph (esp-37); render 0.80 and flat 0.92 are survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "cnr-terrera-house": {
+     "description": "One house of a row. A high single storey with a door between two tall windows and a parapet hiding the flat roof: the older town street house.",
+     "evidence": "Census: 42% of residential buildings have one storey, the highest share in Spain. The look is the compiler's knowledge. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "cnr-traditional-tiled-house": {
+     "description": "The older and rural house: thick stone walls under white lime, dark basalt showing at the corners, green or dark pine joinery, a timber balcony, and a low four-slope roof of curved tile.",
+     "evidence": "Literature (esp-29) for the pine carpentry; tiled roofs 0.30 of detached houses is survey judgement (0.15 here; the rest in the basalt house and the villa). No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "cnr-unrendered-block-flats": {
+     "description": "A family-built block of three floors, one flat per floor, left in bare block at the sides and back.",
+     "evidence": "Concrete block 0.07 of apartment walls is survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "cnr-unrendered-block-house": {
+     "description": "A self-built house left in bare grey block for years, with a flat slab roof waiting for the next floor.",
+     "evidence": "Concrete block 0.12 of detached walls is survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "cnr-unrendered-block-row-house": {
+     "description": "One house of a row, self-built and extended upward, still in bare grey block, often with a rendered and painted front only.",
+     "evidence": "Concrete block 0.20 of row-house walls is survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "cnr-white-flat-farmhouse": {
+     "description": "Low white cubic rooms added one to another round a yard, with green or blue joinery and a flat roof that catches rain for the cistern: Lanzarote and Fuerteventura.",
+     "evidence": "Flat 0.55 and render 0.45 of farm buildings are survey judgement; the look is the compiler's knowledge. Close to the Mediterranean pack's regional 'ibiza-farmhouse'. No web request was made: survey in the repository and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/ESP.md"
     }
@@ -3982,6 +4812,142 @@
     "med-town-house-white": {
      "description": "One house of a row. The same row house in white or pale cream render, often two storeys, with roller blinds or louvred shutters.",
      "evidence": "Copied from the esp-mediterranean pack (same id and label); changed here: weight, roof.materials, roof.fallback_palette, typical.pitch_deg, windows.shutters. Pantile and slate roof, steeper; fewer shutters and balconies. The weight is judgement from this region's survey row. Evidence of the original: Shares: survey judgement (white #f4f1e8 is 0.25 of terrace walls). Storeys: census. The rest: judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    }
+   }
+  },
+  "esp-interior-north": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "mes-adobe-farm-yard": {
+     "description": "Barns, stores and stables of adobe and rammed earth round a walled yard, with a cart door: the farm of the cereal plains.",
+     "evidence": "Literature (esp-30, esp-12); adobe 0.25 of farm walls is survey judgement (0.20 here, 0.05 to the dovecote). No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "mes-adobe-house": {
+     "description": "A free-standing house of the plains (Tierra de Campos, the Duero lands): adobe or rammed-earth walls left bare or mud-rendered, with a yard wing, under pale curved tile.",
+     "evidence": "Literature (esp-30, esp-12) for earth building; adobe 0.05 of detached houses is survey judgement. The brick trim cannot be drawn (one wall material). No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "mes-adobe-row-house": {
+     "description": "One house of a row. The village house of the plains: earth walls the colour of the ground, one or two small windows per floor, a wide yard door, pale curved tile.",
+     "evidence": "Literature (esp-30, esp-12); adobe 0.15 of row houses is survey judgement. Colours from the survey row (#c9a77a) and judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "mes-arcade-block": {
+     "description": "A block of the old centre on a main square or street: stone or rendered front with iron balconies at every opening, carried over a ground-floor arcade.",
+     "evidence": "Stone 0.05 of apartment walls is survey judgement; the arcade is the compiler's knowledge of Castilian and Aragonese main squares. No source in the survey. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "mes-brick-farmhouse": {
+     "description": "A farmhouse of bare brick, often brick piers with earth panels between, with a store wing: the Ebro valley and the brick towns of the Duero.",
+     "evidence": "Brick 0.20 of farm walls is survey judgement. The earth panels cannot be drawn (one wall material). No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "mes-brick-row-house": {
+     "description": "One house of a row. A three-storey house of bare brick with iron balconies and deep timber eaves; in Aragon the top floor is a low loft with a row of small arches.",
+     "evidence": "Census: 24% of Aragon's residential buildings have three storeys. Brick 0.25 of row houses is survey judgement (0.15 here, 0.10 to the modern adosado). The arched loft cannot be drawn. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "mes-brick-tiled-block": {
+     "description": "The usual block of Zaragoza, Valladolid, Burgos and Logroño: four or five storeys of red, brown or buff facing brick with small balconies and roller blinds, under a tiled hip or gable roof.",
+     "evidence": "Census: three and four storeys are the common heights; 35% of large buildings date from 1961-1980. Brick 0.60 and pitched 0.65 are survey judgement. The same look as Madrid's brick tiled block. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "mes-dovecote": {
+     "description": "A windowless earth-walled dovecote standing alone in the fields, square or round, with stepped tiled roofs: the mark of Tierra de Campos.",
+     "evidence": "Literature (esp-30, esp-12); the weight is judgement. Round plans and the stepped concentric roofs cannot be drawn; it is given as a square block with a hipped roof. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "mes-slate-row-house": {
+     "description": "One house of a row in the black villages: walls and roof of dark slate, near-black when wet. Also stands for the Pyrenean stone-slab roofs.",
+     "evidence": "Literature (esp-20); slate 0.08 and stone slab 0.02 of row-house roofs are survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "mes-slate-stone-house": {
+     "description": "A house of the slate country (the Ayllón black villages, the mountains of León and Zamora): walls and roof both of dark slate stone, small timber-framed windows. The region's dark house.",
+     "evidence": "Literature (esp-20) for the slate villages; slate roofs 0.10 of detached houses is survey judgement, and 0.06 here is the compiler's. Colours are judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "mes-stone-byre": {
+     "description": "A two-floor stone building with stock below and hay above: the Pyrenean borda and the herders' buildings of the Cantabrian and Iberian ranges, under tile, slate or stone slab.",
+     "evidence": "Literature (esp-11); stone 0.25 of farm walls is survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "mes-stone-row-house": {
+     "description": "One house of a row. Rubble limestone, sandstone or granite left bare, dressed stone round the openings: the villages of the mountain edges and the west (Salamanca, Soria, the Pyrenean valleys).",
+     "evidence": "Stone 0.20 of row houses is survey judgement (0.14 here, 0.06 to the slate villages). Colours are the survey's grey (#b0a898) and the compiler's golden sandstone. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    }
+   }
+  },
+  "esp-interior-south": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "man-brick-tiled-low-block": {
+     "description": "The small block of the region's towns: three storeys of red or buff facing brick with roller blinds and small balconies, under a low tiled roof.",
+     "evidence": "Census: 72% of buildings of three or more storeys have exactly three, and a quarter of large buildings date from 2002-2011. Brick 0.45 and pitched 0.60 are survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "man-hill-stone-row-house": {
+     "description": "One house of a row in the exceptions to the white plain: the dark slate villages of north Guadalajara and the granite and slate villages of north Cáceres. The region's dark look.",
+     "evidence": "Literature (esp-20); stone 0.05 of row houses is survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "man-stone-farm-building": {
+     "description": "A granite, quartzite or slate rubble barn, byre or pig shed of Extremadura and the hill country.",
+     "evidence": "Stone 0.15 of farm walls is survey judgement. The round stone field shelters and the windmills of La Mancha (esp-11, esp-12) cannot be drawn and have no look. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "man-white-farm-range": {
+     "description": "A single long white range for grain, implements, wine or sheep, with a cart door in the end or the long side.",
+     "evidence": "Judgement (part of render 0.60 and fibre cement 0.20 in the survey's farm row). No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "man-whitewashed-farmstead": {
+     "description": "Low limewashed ranges of house, stables and stores round a large yard, standing alone on the plain or the dehesa (casa de labor, quintería; cortijo in Extremadura).",
+     "evidence": "Literature (esp-16, esp-12); render 0.60 of farm walls is survey judgement. Same building as the Andalusian 'cortijo' look, which is regional to that pack. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "man-whitewashed-low-house": {
+     "description": "The house on a plot at the edge of a La Mancha or Extremadura town: one storey, limewashed, a few barred windows, a yard wing behind, curved tile.",
+     "evidence": "Census: 36% of the region's residential buildings have one storey. Render 0.80 and white 0.65 are survey judgement; no photograph stands behind this region's colours. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "man-whitewashed-low-row-house": {
+     "description": "One house of a row. The low house of La Mancha and the Extremadura plain: one storey with a loft, a door and one or two barred windows, the ridge along the street.",
+     "evidence": "Census: 36% of residential buildings have one storey, the highest share on the mainland. The look is survey judgement. No web request was made: survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/ESP.md"
+    },
+    "man-whitewashed-row-house": {
+     "description": "One house of a row on a wide village street: limewashed over earth, brick or stone, one or two barred windows per floor, an iron balcony, and a large door for carts into the yard.",
+     "evidence": "Literature (esp-12, the whitewashed village of Albacete); render 0.85 and white 0.72 are survey judgement. The painted dado (grey, indigo blue or ochre) is the compiler's knowledge. No web request was made: survey in the repository and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/ESP.md"
     }
@@ -4333,6 +5299,92 @@
     }
    }
   },
+  "gbr-northern-ireland": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "basalt-and-brick-house": {
+     "description": "Two-storey house of near-black basalt rubble with red-brick window and door surrounds, slate roof (County Antrim and the north coast); stands also for the few sandstone and granite houses. The dark house of the region.",
+     "evidence": "Judgement. Weight is the survey's stone share for houses (0.05); the survey does not name the stone. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "belfast-linen-mill": {
+     "description": "Five-storey red-brick spinning mill or linen warehouse with close-set windows, in Belfast and the Lagan and Bann valley towns.",
+     "evidence": "Judgement. Weight is taken from the survey's brick share for industrial buildings (0.30). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "block-and-tin-byre": {
+     "description": "Plain bare-blockwork byre, store or silage shed under a low sheeted roof.",
+     "evidence": "Weight is part of the survey's concrete_block share for farm buildings (0.25), judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "painted-front-terrace": {
+     "description": "One house of a row. Belfast by-law terrace whose brick front has been rendered or painted cream, white or grey, among red-brick neighbours.",
+     "evidence": "Photograph (gbr-65: neighbours painted cream) and survey text. Weight is judgement within the survey's render share for terraces (0.40). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "painted-render-house": {
+     "description": "Detached two-storey house with white or cream painted render, a gabled front wing, concrete tiles or slate: the usual newer house of the wet western side of the UK.",
+     "evidence": "Survey text (painted render; white and cream). Weight is part of the survey's render share for houses, the split within render being judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "pebbledash-bungalow": {
+     "description": "Single-storey house with dashed walls, white, cream or left grey, and a low concrete-tiled roof, with a gabled front wing: the bungalow of rural Northern Ireland and of the Welsh coast and countryside.",
+     "evidence": "Statistics for the type (bungalows 21% of dwellings in Northern Ireland, 11.5% in Wales, gbr-8); the wall finish follows gbr-27 (roughcast and dash usual in rural Ireland). Weight is judgement within the survey's render share. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "pebbledash-council-terrace": {
+     "description": "One house of a row. Council or housing-authority terrace of the inter-war and post-war estates, pebbledashed, plain gabled roof. The national look 'rendered-council-terrace' with the wall material render_pebbledash.",
+     "evidence": "Survey text (post-war public-housing terraces in brick and render; pebbledash from the 1920s, gbr-27). Weight is judgement within the survey's render share for terraces. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "pebbledash-semi": {
+     "description": "Inter-war and post-war semi-detached pair, private or council, pebbledashed all over or above a brick ground floor, hipped roof. The national look 'pebbledash-interwar-semi' with the wall material render_pebbledash.",
+     "evidence": "Literature (gbr-21, gbr-27: pebbledash common from the 1920s). Weight is part of the survey's render share for houses, the split within render being judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "rendered-village-row": {
+     "description": "One house of a row. Plain two-storey roughcast or rendered houses lining the wide main street of a country town or village, each painted its own colour.",
+     "evidence": "Judgement, from the survey's 'rendered rural houses' and gbr-27. Weight is taken from the survey's render share for terraces (0.40). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "ulster-rendered-farmhouse": {
+     "description": "Narrow two-storey farmhouse, one room deep, roughcast and whitewashed, gable chimneys, slate roof, lengthened in a line and with a return at the back.",
+     "evidence": "Literature (gbr-46, gbr-27, gbr-17: small one- and two-storey houses extended in a line). Weight is part of the survey's render share for farm buildings (0.28). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "ulster-stone-barn": {
+     "description": "Two-storey rubble barn with a loft over the byre, bare or whitewashed, basalt in Antrim and sandstone or granite elsewhere, slate or tin roof.",
+     "evidence": "Weight is the survey's stone share for farm buildings (0.17), judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "ulster-stone-town-building": {
+     "description": "Two-storey bank, market house or shop of dressed sandstone, or of basalt with sandstone dressings, hipped slate roof.",
+     "evidence": "Weight is the survey's stone share for shops (0.06), judgement; nothing was found on non-domestic stock in Northern Ireland. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "whitewashed-outbuilding-range": {
+     "description": "Long single-storey byre and store, whitewashed rubble or roughcast, under corrugated iron painted red oxide or green, or slate.",
+     "evidence": "Literature (gbr-46). Weight is part of the survey's render share for farm buildings (0.28); the red-oxide roof is the survey's #8a5a44 share. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    }
+   }
+  },
   "gbr-scotland": {
    "credits": [
     "3DGeo-Tiles building style library"
@@ -4518,6 +5570,208 @@
     "weatherboard-cottage-row": {
      "description": "One house of a row. Short rows of weatherboarded cottages in Kent and coastal Essex, and their recent estate imitations in black or grey boarding.",
      "evidence": "Weight is the survey's weatherboard share for terraces (0.02), judgement. Black and grey are half the palette (about 1% of terraces): too rare here for a look of their own. The survey gives #6b6a66 0.05 and no black for terraces, so the black is my judgement. Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    }
+   }
+  },
+  "gbr-south-west": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "bath-stone-converted-terrace": {
+     "description": "Three houses of a Georgian or Regency terrace, converted to flats: ashlar or stucco front, tall sashes, slate mansard (Bath, Clifton, Cheltenham, the resorts).",
+     "evidence": "Survey text (converted stone and stucco terraces). Weight is judgement, taken out of the survey's brick share for flats. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "bath-stone-terrace": {
+     "description": "One house of a row. Georgian terrace house in pale golden Bath stone ashlar, tall sash windows, slate mansard behind a parapet (Bath, Bradford-on-Avon, Clifton, Cheltenham by analogy).",
+     "evidence": "Literature (gbr-19, gbr-57). Weight is part of the survey's stone share for terraces (0.28) and carries its mansard share. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "cob-and-thatch-cottage": {
+     "description": "Long low Devon cottage with thick limewashed cob walls on a stone plinth, small deep-set windows and a steep thatched roof.",
+     "evidence": "Literature (gbr-38, gbr-39; photo gbr-63). Weight is the survey's adobe share for houses (0.02). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "cob-and-thatch-farmhouse": {
+     "description": "Devon farmhouse of limewashed or bare red-brown cob on a stone plinth, thatched, slated or re-roofed in sheet, with a cob linhay or barn at right angles.",
+     "evidence": "Literature (gbr-39, gbr-52: Devon and Dorset have the most listed thatched buildings). Weight is the survey's adobe share (0.04) plus its render share (0.06) for farm buildings. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "colourwashed-cottage-row": {
+     "description": "One house of a row. Small rendered cottages in white, cream and pastel washes under slate, as in the fishing and market towns of Devon and Cornwall.",
+     "evidence": "Survey text (rendered and colour-washed terraces in Devon and Cornish towns). Weight is judgement within the survey's render share for terraces (0.42). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "painted-render-house": {
+     "description": "Detached two-storey house with white or cream painted render, a gabled front wing, concrete tiles or slate: the usual newer house of the wet western side of the UK.",
+     "evidence": "Survey text (painted render; white and cream). Weight is part of the survey's render share for houses, the split within render being judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "pebbledash-council-terrace": {
+     "description": "One house of a row. Council or housing-authority terrace of the inter-war and post-war estates, pebbledashed, plain gabled roof. The national look 'rendered-council-terrace' with the wall material render_pebbledash.",
+     "evidence": "Survey text (post-war public-housing terraces in brick and render; pebbledash from the 1920s, gbr-27). Weight is judgement within the survey's render share for terraces. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "pebbledash-semi": {
+     "description": "Inter-war and post-war semi-detached pair, private or council, pebbledashed all over or above a brick ground floor, hipped roof. The national look 'pebbledash-interwar-semi' with the wall material render_pebbledash.",
+     "evidence": "Literature (gbr-21, gbr-27: pebbledash common from the 1920s). Weight is part of the survey's render share for houses, the split within render being judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "pennant-stone-terrace": {
+     "description": "One house of a row. Two-storey terrace of roughly dressed grey-brown Pennant sandstone with yellow or red brick round the windows and door, Welsh slate roof: the stepped valley terraces of the south Wales coalfield, and the stone terraces of Bristol.",
+     "evidence": "Literature (gbr-53, gbr-54 for Wales; Bristol by the survey's analogy). Weight is part of the survey's stone share for terraces. The brick dressings are given as the trim colour. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "slate-hung-house": {
+     "description": "House of the Cornish and south Devon coast with its weather walls hung in grey slate, white window frames, slate roof. The dark house of the region.",
+     "evidence": "Judgement; the survey gives a tile_hung share of 0.02 for houses, read here as slate-hanging (gbr-48 lists local slate among Cornwall's materials). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "stroud-valley-stone-mill": {
+     "description": "Four-storey stone cloth mill of the Stroud valleys and west Wiltshire, regular rows of windows, slate roof; stands also for the granite mine and quay buildings of Cornwall.",
+     "evidence": "Weight is the survey's stone share for industrial buildings (0.03), judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "west-country-stone-barn": {
+     "description": "Threshing barn of rubble stone with a projecting cart porch: granite on the moors, sandstone on Exmoor, coursed limestone in the Cotswolds. Slate, limestone slates or later sheet.",
+     "evidence": "Literature (gbr-52). Weight is part of the survey's stone share for farm buildings (0.38). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "west-country-stone-farmhouse": {
+     "description": "Two-storey farmhouse in local rubble stone with a rear wing, slate or stone-slate roof.",
+     "evidence": "Literature (gbr-52). Weight is part of the survey's stone share for farm buildings (0.38). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "west-country-stone-house": {
+     "description": "Village or small-town house in the stone of its district: honey oolitic limestone in the Cotswolds and around Bath, grey-brown lias and sandstone in Somerset and Devon, granite and slate-stone in Cornwall. Steep roof of slate or, in the Cotswolds, limestone slates.",
+     "evidence": "Literature (gbr-19, gbr-57, gbr-48; photo gbr-69). Weight is the survey's stone share for houses (0.20); the colour split between limestone, sandstone and granite follows its colour shares. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "west-country-stone-shop": {
+     "description": "Three-storey shop with rooms over in dressed local stone: Bath and Cotswold limestone, grey granite in Cornish towns, with a timber shopfront.",
+     "evidence": "Weight is the survey's stone share for shops (0.22), judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    }
+   }
+  },
+  "gbr-wales": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "dark-slate-stone-house": {
+     "description": "House of the Gwynedd slate districts in dark grey and purple slate-stone and igneous rubble, pale painted window surrounds, slate roof. The dark house of the region.",
+     "evidence": "Judgement; the survey names no dark house type in Wales. Weight is taken from its stone share. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "limewashed-farmhouse": {
+     "description": "White limewashed or roughcast farmhouse, slate roof, small windows, with a rear wing (Pembrokeshire, Ceredigion, Anglesey).",
+     "evidence": "Survey text (stone farmhouses, often limewashed). Weight is the survey's render (0.12) plus timber_frame_infill (0.02) shares for farm buildings. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "painted-render-house": {
+     "description": "Detached two-storey house with white or cream painted render, a gabled front wing, concrete tiles or slate: the usual newer house of the wet western side of the UK.",
+     "evidence": "Survey text (painted render; white and cream). Weight is part of the survey's render share for houses, the split within render being judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "pebbledash-bungalow": {
+     "description": "Single-storey house with dashed walls, white, cream or left grey, and a low concrete-tiled roof, with a gabled front wing: the bungalow of rural Northern Ireland and of the Welsh coast and countryside.",
+     "evidence": "Statistics for the type (bungalows 21% of dwellings in Northern Ireland, 11.5% in Wales, gbr-8); the wall finish follows gbr-27 (roughcast and dash usual in rural Ireland). Weight is judgement within the survey's render share. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "pebbledash-council-terrace": {
+     "description": "One house of a row. Council or housing-authority terrace of the inter-war and post-war estates, pebbledashed, plain gabled roof. The national look 'rendered-council-terrace' with the wall material render_pebbledash.",
+     "evidence": "Survey text (post-war public-housing terraces in brick and render; pebbledash from the 1920s, gbr-27). Weight is judgement within the survey's render share for terraces. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "pebbledash-semi": {
+     "description": "Inter-war and post-war semi-detached pair, private or council, pebbledashed all over or above a brick ground floor, hipped roof. The national look 'pebbledash-interwar-semi' with the wall material render_pebbledash.",
+     "evidence": "Literature (gbr-21, gbr-27: pebbledash common from the 1920s). Weight is part of the survey's render share for houses, the split within render being judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "pennant-stone-terrace": {
+     "description": "One house of a row. Two-storey terrace of roughly dressed grey-brown Pennant sandstone with yellow or red brick round the windows and door, Welsh slate roof: the stepped valley terraces of the south Wales coalfield, and the stone terraces of Bristol.",
+     "evidence": "Literature (gbr-53, gbr-54 for Wales; Bristol by the survey's analogy). Weight is part of the survey's stone share for terraces. The brick dressings are given as the trim colour. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "pennant-stone-works": {
+     "description": "Tall single-storey works, engine house or tinplate shed of rubble sandstone with brick arches to the windows, in the coalfield and the slate districts.",
+     "evidence": "Weight is the survey's stone share for industrial buildings (0.03), judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "slate-quarry-cottage-row": {
+     "description": "One house of a row. Low two-storey quarrymen's cottages of dark slate-stone rubble under local slate (Bethesda, Blaenau Ffestiniog, Llanberis).",
+     "evidence": "Judgement, by analogy with the survey's industrial housing sources (gbr-53). Weight is taken from the survey's stone share for terraces. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "valleys-painted-render-terrace": {
+     "description": "One house of a row. Smooth-rendered terrace painted house by house in cream, white and pale colours, in the valleys and the coastal towns.",
+     "evidence": "Survey text (stone and rendered valley terraces). Weight is part of the survey's render share for terraces (0.48); the pastel shares are judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "valleys-pebbledash-terrace": {
+     "description": "One house of a row. Stone or brick terrace of the coalfield valleys whose front was later pebbledashed, often with painted window surrounds; slate or replacement concrete tiles.",
+     "evidence": "Literature (gbr-53: brick structure normally faced in rubble stone or rendered) and statistics for the type (pre-1919 terraces, gbr-7). Weight is part of the survey's render share for terraces (0.48). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "welsh-longhouse": {
+     "description": "Long, low limewashed stone range with the house at the upper end and the cowhouse at the lower, under one slate roof (mid and south Wales).",
+     "evidence": "Literature (gbr-26). Weight is judgement within the survey's stone share for farm buildings. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "welsh-rubble-stone-house": {
+     "description": "Plain double-fronted rural or village house of rubble stone, bare or limewashed, gable chimneys, Welsh slate roof.",
+     "evidence": "Literature (gbr-26, gbr-53). Weight is most of the survey's stone share for houses (0.16). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "welsh-stone-barn": {
+     "description": "Long low range of rubble stone, bare or limewashed, slate or later sheet roof, with a wing forming a yard.",
+     "evidence": "Literature (gbr-26); no Welsh farm-building survey was opened. Weight is part of the survey's stone share for farm buildings (0.40). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "welsh-stone-farmhouse": {
+     "description": "Square-built two-storey farmhouse of rubble stone with gable chimneys and a rear wing.",
+     "evidence": "Literature (gbr-26). Weight is part of the survey's stone share for farm buildings (0.40). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/GBR.md"
+    },
+    "welsh-stone-high-street-shop": {
+     "description": "Valley or market-town shop with rooms over, Pennant or other grey rubble stone with brick window surrounds, timber shopfront, slate roof.",
+     "evidence": "Weight is the survey's stone share for shops (0.20), judgement; materials by analogy with the housing sources (gbr-53). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/GBR.md"
     }
@@ -4885,6 +6139,74 @@
     }
    }
   },
+  "usa-alaska": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "ak-block-apartment": {
+     "description": "Plain concrete-block and concrete apartment buildings of three or four storeys from the 1950s and 1960s, painted, with flat roofs.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "ak-fourplex": {
+     "description": "Two-storey four-unit timber buildings with lap siding and a low gable roof, built in rows in Anchorage and Fairbanks from the 1970s on.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "ak-log-house": {
+     "description": "Log houses and cabins, from homestead cabins to recent milled-log houses: round or three-sided logs oiled brown, a gable roof in ribbed metal with deep eaves, and a porch under the gable.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "ak-log-outbuilding": {
+     "description": "Small log barns, caches and homestead outbuildings, as in the Matanuska Valley colony farms and on rural lots.",
+     "evidence": "Type: judgement; the survey collected no farm evidence for Alaska. Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "ak-log-roadhouse": {
+     "description": "Log roadhouses, lodges, stores and visitor buildings along the highways and in small towns, with a metal gable roof and a porch across the front.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "ak-panel-sided-townhouse": {
+     "description": "Two-storey townhouse groups from the 1970s on in grooved plywood panel siding with shed or gable roofs; one house of a row.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "ak-panel-sided-walk-up": {
+     "description": "Two- and three-storey timber-framed apartment buildings of 1950 to 1989 in grooved plywood siding, with a flat or low roof and outside stairs.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "ak-quonset-hut": {
+     "description": "Quonset and other arch-roofed corrugated steel huts left from the 1940s and still used as workshops, stores and hangars.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "ak-shed-roof-house": {
+     "description": "Shed-roofed and chalet-type houses of the 1970s and 1980s in vertical boards or grooved plywood, with a metal roof and tall windows on the high side.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "ak-split-entry-house": {
+     "description": "The common Anchorage, Fairbanks and Wasilla house of 1965 to 2000: two storeys with the garage in the lower one, grooved plywood panel siding in browns, greys, blues and greens, a low gable roof in shingle or metal and an enclosed entry porch.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    }
+   }
+  },
   "usa-california": {
    "credits": [
     "3DGeo-Tiles building style library"
@@ -5025,6 +6347,318 @@
     }
    }
   },
+  "usa-florida": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "citrus-packing-house": {
+     "description": "The citrus and vegetable packing house beside a railway or highway: a long, wide, low shed in corrugated metal (timber boards on the oldest), loading doors and a dock along one side, roof vents, and a low gable roof.",
+     "evidence": "Type: judgement (the compiler's knowledge; the survey names metal farm sheds only). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "cracker-farmhouse": {
+     "description": "The old Florida timber house: one storey of unpainted or white-painted boards raised on brick or limestone piers, a steep metal roof that runs out over a deep porch on the front or all round, tall shuttered windows and a central hall for the breeze.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "fl-beach-hotel-block": {
+     "description": "The slab hotel of the Florida coasts and the Orlando resort strips: six to twelve storeys of painted concrete and stucco in white, sand or coral, every room with a balcony or a sliding door facing the water, a porte-cochere at the entrance and a flat roof.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "fl-block-duplex": {
+     "description": "A plain painted concrete-block duplex: one storey on a slab, two doors on the long side, jalousie or awning windows, a very low gable or hip roof or a flat roof with white gravel.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "fl-block-flex-warehouse": {
+     "description": "The Florida small-business warehouse: a long one-storey concrete-block building, stuccoed or painted white, beige or grey, cut into bays that each have a roller door and a glazed office door, under a flat or low-slope roof; whole estates of them stand near airports and highways.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "fl-block-ranch": {
+     "description": "The post-war Florida house: a long low concrete-block box on a slab, painted white or a pastel with the block joints showing or thinly stuccoed, awning or jalousie windows, a very low hip or gable roof in shingle (white gravel or flat tile on some), and a carport or garage at one end.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "fl-block-walkway-apartments": {
+     "description": "The motel-like apartment building of post-war Florida: two storeys of painted concrete block, every flat opening onto an outside walkway with a steel or block-screen railing and open stairs at the ends, a flat or very low roof with a wide overhang.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "fl-concrete-condo-midrise": {
+     "description": "The four- to eight-storey condominium slab of the coasts and the retirement districts: a concrete frame with block infill, stuccoed and painted white, cream or pastel, continuous balconies along the water side and open access galleries along the other, a flat roof.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "fl-concrete-condo-tower": {
+     "description": "The tower that lines the Florida coasts from Miami Beach to Naples, Clearwater and Daytona: fifteen to forty storeys of painted concrete in white or cream, wrapped in continuous balconies with glass or aluminium rails so that the slab edges read as white bands, on a parking podium.",
+     "evidence": "Type: the survey's region row (concrete apartment towers on the coasts). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "fl-deco-walk-up": {
+     "description": "The two- and three-storey apartment and hotel buildings of Miami Beach and the older parts of Miami, St. Petersburg and Hollywood: a symmetrical stucco box in white with pastel bands, a flat roof behind a stepped parapet, corner windows, thin concrete sunshades ('eyebrows') over the windows and a small front terrace.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "fl-horse-barn": {
+     "description": "Central Florida's horse and cattle country: a long centre-aisle stable or barn in painted concrete block, built to stand hurricanes, with stall windows or shutters along the sides, wide end doors and a low gable roof in metal.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "fl-mediterranean-house": {
+     "description": "South Florida's Mediterranean look, from the Spanish-revival houses of the 1920s (Coral Gables, Palm Beach, St. Petersburg) to today's gated tracts: stucco in warm white, cream, ochre or terracotta pink, barrel or S-tile roofs on low hips, arched entries and a front wing.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "fl-stucco-hip-house": {
+     "description": "The Florida tract house since the 1980s: one storey of concrete block on a slab, stuccoed and painted cream, beige or a pale pastel, a low hip roof in shingle or flat concrete tile, a recessed entry, and a two-car garage wing facing the street; a screened pool enclosure often stands behind.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "fl-stucco-main-street-block": {
+     "description": "The older Florida downtown and beach-town shopping street: one- and two-storey stucco buildings at the pavement line, Mediterranean-revival or Art Deco, in white and pastels, with shopfronts under awnings or an arcade, a few windows above and a flat roof behind a parapet.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "fl-stucco-townhouse": {
+     "description": "One house of a row. Block-and-stucco townhouses in groups of four to eight: two storeys in beige, cream or pastel, a hip or gable roof in shingle or tile running over the whole group, a one-car garage or parking court in front and a screened patio behind.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "fl-stucco-two-storey": {
+     "description": "The two-storey house of the newer Florida subdivisions: concrete block below and timber frame above, all stuccoed in beige, cream or grey, a hip roof in shingle or concrete tile, and a garage wing in front.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "fl-tile-roof-shop": {
+     "description": "The free-standing building on a Florida commercial road: a bank branch, pharmacy, restaurant or medical office in beige or cream stucco under a hipped roof of concrete tile, barrel tile or standing-seam metal, with a drive-through or entry canopy.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "fl-urban-townhouse": {
+     "description": "One house of a row. Recent infill townhouses in Miami, Fort Lauderdale, Tampa and Orlando: three storeys of white or grey stucco with dark window frames, a garage at street level, a flat roof with a terrace and glass or cable-railed balconies.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "fl-villa-duplex": {
+     "description": "The 'villa' of Florida's retirement communities: two (or four) one-storey block-and-stucco homes under one low hip roof, each with a garage or carport, a small entry and a screened lanai at the back.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    }
+   }
+  },
+  "usa-hawaii": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "hi-block-house": {
+     "description": "One-storey painted concrete-block houses with a low hipped roof and louvre windows, 1950s to 1970s.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "hi-block-townhouse": {
+     "description": "Two-storey concrete-block townhouse rows of the 1960s and 1970s with low roofs; one house of a row.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "hi-block-walk-up": {
+     "description": "Concrete-block walk-up apartment buildings of two to four storeys from 1950 to 1979, painted in light colours, with open access galleries, louvre windows and flat roofs.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "hi-canopy-shop-block": {
+     "description": "One- and two-storey rendered shop buildings of the town centres with a canopy over the pavement.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "hi-farm-cottage": {
+     "description": "Small timber farm and ranch houses in the plantation manner: board walls, a hipped corrugated-metal roof and a full lanai.",
+     "evidence": "Type: judgement; the survey collected no farm evidence for Hawaii. Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "hi-hip-roof-ranch": {
+     "description": "The common post-war Hawaii house: one storey, light timber with panel or board siding, a wide low hipped roof with deep eaves, bands of louvre or sliding windows and a carport wing.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "hi-hip-roof-townhouse": {
+     "description": "Two-storey timber townhouse groups from 1960 on, with board siding, low hipped roofs in shingle or shake and deep eaves; one house of a row.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "hi-mill-shed": {
+     "description": "Tall corrugated-metal-clad sugar-mill, cannery and harbour sheds of the plantation era, many now rusted or reused.",
+     "evidence": "Type: judgement; the survey says only 'metal and block sheds'. Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "hi-plantation-house": {
+     "description": "Plantation-era houses: single-wall vertical boards painted white, cream, green or tan (some dark green or red-brown), raised on posts, with a wide hipped corrugated-metal roof, deep eaves and a covered lanai.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "hi-plantation-shed": {
+     "description": "Plantation-era timber sheds, stables and stores with board walls and corrugated-metal roofs.",
+     "evidence": "Type: the survey's one line of text; it collected no farm evidence for Hawaii. Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "hi-plantation-store": {
+     "description": "Timber shops of the plantation towns (Hilo, Haleiwa, Paia, Hanapepe): board walls, a false front, a corrugated-metal roof and a canopy over the pavement.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "hi-stucco-townhouse": {
+     "description": "Two-storey stucco townhouse groups with tile roofs, from about 1985; one house of a row.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "hi-stucco-tract-house": {
+     "description": "Two-storey stucco houses with concrete-tile hipped roofs in the planned subdivisions built since about 1990 (Ewa, Kapolei, Kihei, Kona).",
+     "evidence": "Type: judgement. Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "hi-two-storey-hip-house": {
+     "description": "Two-storey houses with a low hipped roof and deep eaves, often a second dwelling over the first; the lower storey is commonly concrete block.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    }
+   }
+  },
+  "usa-mid-atlantic": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "brick-apartment-tower": {
+     "description": "The post-war brick residential tower: red-brick public-housing towers in open grounds (New York, Newark, Baltimore) and the white- and buff-brick co-operative and rental towers of Manhattan, Queens, the Bronx and Fort Lee, fifteen to thirty storeys with flat walls and regular windows.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "brick-colonial-house": {
+     "description": "The centre-hall colonial of the older suburbs of Philadelphia, Baltimore, Washington and northern New Jersey: a plain two-storey box in red brick, five windows across with shutters, a centred door under a small pediment or portico, and a side-gabled shingle or slate roof.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "brick-garage-workshop": {
+     "description": "The small brick industrial building between the row houses: a one-storey auto garage, machine shop or depot built to the lot lines, a stepped brick parapet at the street, wide roller or folding doors, steel-sash windows and a flat or bowstring roof.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "brick-loft-block": {
+     "description": "The loft and warehouse-showroom buildings of lower Manhattan, Brooklyn, Philadelphia's Old City and Baltimore: six to ten storeys, brick piers or a painted cast-iron front with very large windows filling each bay, a heavy cornice and a flat roof with a water tank.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "brick-porch-rowhouse": {
+     "description": "One house of a row. The everyday row house of Philadelphia, Baltimore and Washington: two storeys of red or tan brick, about five metres wide, a flat roof behind a cornice, a front porch on brick piers or a bay over it, white trim, and marble or concrete steps. Baltimore's Formstone-faced rows belong here as the grey and buff share of the palette.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "brick-tenement-walk-up": {
+     "description": "The New York tenement and its cousins in Jersey City, Newark and Hoboken: five or six storeys of red or buff brick on a lot under eight metres wide and very deep, four windows across with stone or cast lintels, a metal cornice, iron fire escapes on the front and often a shop at street level.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "brick-twin-house": {
+     "description": "The pair of houses under one roof that fills the inner suburbs of Philadelphia, Pittsburgh, Baltimore and Buffalo: two and a half storeys of red brick or stone, a shared front gable or hipped roof, full-width front porches and a narrow side yard each.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "brownstone-row": {
+     "description": "One house of a row. The New York row house (Brooklyn, Harlem, the Upper West Side, Jersey City, Hoboken): three or four storeys over a raised basement, a front of chocolate-brown sandstone or pale limestone, tall narrow windows with heavy surrounds, a high flight of steps to double doors and a flat roof behind a bracketed cornice.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "mid-atlantic-split-level": {
+     "description": "The split-level of the 1950s to 1970s suburbs of New Jersey, Long Island, Pennsylvania and Maryland: a two-storey wing beside a one-storey wing with staggered floors, a low gable roof, a picture window and a garage under the bedrooms.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "pennsylvania-bank-barn": {
+     "description": "The big two-level barn of south-eastern Pennsylvania, Maryland and New Jersey, set into a slope so wagons drive into the upper floor: stone base and often stone gable ends, an upper floor of vertical boards painted red or white that overhangs the stable doors (the forebay), and a broad gable roof in metal or slate.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "postwar-brick-slab-block": {
+     "description": "The plain elevator block of post-war New York, northern New Jersey, Philadelphia and Washington: six to fourteen storeys of red, buff or glazed white brick, flat walls with wide steel or aluminium windows in bands, small recessed balconies on some, and a flat roof with a water tank or bulkhead.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "postwar-cape": {
+     "description": "The small one-and-a-half-storey tract house of Levittown and its like on Long Island, in New Jersey and around Philadelphia and Baltimore: a low sided box with a steep side-gabled roof holding the upper rooms, a centred door and two front windows.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "rowhouse-corner-store": {
+     "description": "The corner store, tavern or shopping-street building of the row-house cities: a two- or three-storey brick row house whose ground floor is a shopfront with a cornice or awning, often on the corner with the door cut across it, and flats above.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "stone-colonial-house": {
+     "description": "Grey-brown fieldstone and Wissahickon schist houses of south-eastern Pennsylvania, Delaware and Maryland, old farmhouses now in suburbs and the stone colonial-revival houses of the Main Line and Chestnut Hill: two storeys, deep-set windows with white frames and shutters, a steep gable roof in slate or shingle.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "stone-farmhouse": {
+     "description": "The farmhouse of the Pennsylvania German and Quaker country and of Maryland and Delaware: a plain two-storey block in fieldstone or red brick, four or five windows across with shutters, a centred door, end chimneys and a gable roof in slate, metal or shingle, often with a rear kitchen wing.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    }
+   }
+  },
   "usa-midwest": {
    "credits": [
     "3DGeo-Tiles building style library"
@@ -5064,6 +6698,62 @@
     "split-level": {
      "description": "Split-level, bi-level and raised-ranch houses of the 1955 to 1985 suburbs: a half-sunk lower floor with the garage, the entry between floors, siding above a brick or block lower wall, a low gable roof.",
      "evidence": "Judgement throughout; the type is common knowledge, not in the survey's sources.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    }
+   }
+  },
+  "usa-mountain-west": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "blond-brick-box-walk-up": {
+     "description": "The small apartment box of Denver's Capitol Hill, Salt Lake City's Avenues and the university districts: two and a half or three storeys of blond, buff or red brick, the lowest half sunk below ground, a centre stair behind a glazed entry, wide aluminium windows and a flat roof with a thin overhang.",
+     "evidence": "Type: judgement (the compiler's knowledge; the survey names brick as the main apartment wall here). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "board-loafing-shed": {
+     "description": "The low shed of the range and the home pasture: rough vertical boards weathered silver-grey or painted barn red, closed on three sides and open to the south, under a single-slope corrugated-metal roof.",
+     "evidence": "Type: judgement (the compiler's knowledge; the survey names open hay sheds). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "false-front-store": {
+     "description": "The shop of the old mining, rail and ranch towns (and of resort towns that copy them): a narrow gabled timber building whose street wall is carried up as a flat board front hiding the gable, with a shopfront and recessed door below, one or two windows above and often a boardwalk awning on posts.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "log-barn": {
+     "description": "The log building of the mountain ranches: a barn, stable, bunkhouse or shed of round or hewn logs notched at the corners, weathered grey-brown, with a gable roof in corrugated metal, boards or shingle, a hay door in the gable and often a lean-to along one side.",
+     "evidence": "Type: the survey's text and farm row (timber log walls). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "log-house": {
+     "description": "The log house of the mountain valleys and resort country (Jackson, Big Sky, Sun Valley, Summit County, Estes Park): round or squared logs stained honey to dark brown, a broad gable roof in metal or shingle with deep eaves for the snow, a covered porch on log posts and a stone chimney.",
+     "evidence": "Type: the survey's text and region row (log buildings in the country). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "mountain-lodge-hotel": {
+     "description": "The big building of the ski and park towns (Vail, Aspen, Park City, Sun Valley, Big Sky, Jackson, West Yellowstone): four to six storeys with a stone-faced base, upper walls in brown or grey stained timber boards or stucco, timber balconies to every room and steep gable roofs in metal or shingle with deep eaves.",
+     "evidence": "Type: judgement (the compiler's knowledge; not in the survey). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "stucco-stone-townhouse": {
+     "description": "One house of a row. The three-storey townhouse of the new districts of Denver's suburbs, the Wasatch Front and Boise: stucco or fibre-cement in grey, tan and white with a stone-faced base, a front gable or shed roof to each house, a garage at the back or below.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "stucco-stone-two-storey": {
+     "description": "The house of the newer subdivisions along the Wasatch Front, the Colorado Front Range and round Boise: two storeys in grey, tan or taupe stucco (or stucco with lap siding), stone veneer on the lower front, several front gables, a covered entry and a three-car garage wing.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/USA.md"
     }
@@ -5144,6 +6834,68 @@
     "two-family-house": {
      "description": "The two-family ('two-decker') and three-family houses of the New England cities and mill towns that are counted with houses: a narrow, deep, two-and-a-half-storey gable-front timber house, one flat per floor, with stacked front porches and clapboard, shingle or vinyl walls.",
      "evidence": "Type: the survey's text (literature). Weight: judgement (the survey's residential shares rest on RECS microdata and were not used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    }
+   }
+  },
+  "usa-pacific-northwest": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "pnw-cedar-shingle-house": {
+     "description": "Houses walled in cedar shingles, stained brown or left to weather grey: older coast and island houses, and many Craftsman and 1970s houses west of the Cascades.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "pnw-craftsman-bungalow": {
+     "description": "One-and-a-half-storey Craftsman bungalows and foursquares of Seattle, Tacoma, Portland and Spokane before 1930: bevel siding in greys, greens, blues and earth colours with light trim, a low front gable with deep bracketed eaves and a full-width porch.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "pnw-false-front-shop": {
+     "description": "Timber false-front shops of small towns and old main streets: a gable building behind a tall board front, with a shopfront and a canopy over the pavement.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "pnw-gallery-walk-up": {
+     "description": "Two- and three-storey timber apartment buildings of the 1950s to 1970s with open access galleries, vertical plywood or board siding and a flat or very low roof.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "pnw-northwest-modern-house": {
+     "description": "Northwest Regional houses of 1950 to 1990: vertical cedar boards, a low shed roof with deep eaves, large windows, an L plan around a carport or deck.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "pnw-panel-townhouse": {
+     "description": "Three-storey infill townhouses of Seattle and Portland since 2000 in fibre-cement panel and lap siding, with shed or flat roofs; one house of a row.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "pnw-shingled-townhouse": {
+     "description": "Two-storey townhouse groups of the 1970s and 1980s in cedar shingle or shake siding with shed roofs; one house of a row.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "pnw-split-entry": {
+     "description": "Split-entry and split-level houses of the 1960s to 1980s suburbs: two storeys with the garage in the lower one, lap or plywood siding, a low gable with deep eaves and wide windows.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "pnw-timber-mill-shed": {
+     "description": "Timber-framed and board-clad mill, cannery and boat sheds on the waterfronts and in the mill towns, with corrugated metal roofs.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no survey share is used or cited). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/USA.md"
     }
@@ -5268,6 +7020,122 @@
     "white-farmhouse": {
      "description": "The Southern farmhouse: a white two-storey timber house one room deep (an I-house) with a rear kitchen wing making a T or L, a full front porch, brick chimneys and a metal roof.",
      "evidence": "Changed copy of the usa-midwest look with the same id and label; differs in weight, base, porch, roof materials or colours. Weight, colours and sizes: judgement; the survey has no statistic for this class. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    }
+   }
+  },
+  "usa-southwest": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "adobe-ranch-house": {
+     "description": "The ranch headquarters of southern Arizona and New Mexico: a long one-storey house of plastered adobe (later of block), thick walls and small windows, a flat roof behind a parapet or a low metal roof, and a deep portal on posts along the front; rooms were added in a line or round a yard.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "casino-hotel-tower": {
+     "description": "The Las Vegas, Reno and Laughlin hotel tower: a long slab or a three-winged tower of twenty-five to fifty storeys, faced in tinted or gold-bronze glass bands or in painted stucco panels with a grid of identical room windows, above a low casino podium.",
+     "evidence": "Type: judgement (the compiler's knowledge; the survey has no tower types by region). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "pueblo-revival-house": {
+     "description": "The New Mexico house, required in central Santa Fe and common in Albuquerque, Taos and Tucson: a low flat-roofed block (or stepped blocks) in brown earth-coloured stucco with rounded corners and parapets, projecting roof beams, small deep-set windows with blue, white or brown frames, and a timber portal along the front. Territorial versions have a brick coping and white window surrounds.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "pueblo-style-apartments": {
+     "description": "Two- and three-storey apartment and condominium blocks in the Pueblo or Santa Fe manner (New Mexico, Tucson, Scottsdale): brown or sand stucco, flat roofs behind parapets, stepped upper floors with roof terraces, small windows and timber balcony rails.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "pueblo-style-shop": {
+     "description": "The Santa Fe and Old Town commercial building, copied across New Mexico and in Arizona's tourist streets: one or two storeys in brown stucco or plastered adobe, a flat roof behind a rounded parapet, and a timber portal (a covered walk on posts with carved brackets) over the pavement along the whole front.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "pueblo-townhouse": {
+     "description": "One house of a row. Townhouses and condominium rows in New Mexico and Tucson in the Pueblo manner: brown stucco, flat roofs behind parapets at stepped heights, small windows, and walled courtyards with timber gates; the historic rows of plastered adobe at the street line are their model.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "sw-block-court-apartments": {
+     "description": "The post-war apartment court of Phoenix, Tucson, Las Vegas and Albuquerque: one or two storeys of painted block or slump block round three sides of a court with a pool or parking, doors opening straight outside, a flat or very low roof with a deep overhang.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "sw-block-duplex": {
+     "description": "A plain one-storey duplex in painted block or slump block with a very low gable roof or a flat roof, two doors to the street and evaporative coolers on the roof.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "sw-block-ranch": {
+     "description": "The post-war ranch house of central Phoenix, Tucson, Las Vegas and Albuquerque: one storey of painted concrete block, slump block or brick on a slab, a very low gable or hip roof in shingle (or white rolled roofing), steel-framed windows, a carport at one end and a wall of the same block round the yard.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "sw-patio-home": {
+     "description": "Two one-storey stucco homes sharing a wall, common in the retirement and golf communities of Arizona and Nevada: earth-coloured stucco, a low tile or flat roof, a walled entry court and a garage each.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "sw-stucco-flex-unit": {
+     "description": "The one-storey multi-tenant building of a desert business park: block or tilt-up walls finished in tan stucco or split-face block, glazed office fronts facing the street, roller doors at the back, a flat roof behind a parapet carrying the cooling units.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "sw-stucco-office-block": {
+     "description": "Three- to five-storey offices, medical buildings and hotels in sand, tan or terracotta stucco (often over foam insulation), with deep-set or tinted windows in a regular grid, a shaded entry and a flat roof behind a parapet; in New Mexico in the Pueblo or Territorial manner.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "sw-stucco-tile-house": {
+     "description": "The house of the newer tracts of Phoenix, Tucson, Las Vegas and Albuquerque: one storey of timber frame or block under tan, sand or earth-brown stucco, a low hip or gable roof in concrete S-tile or clay barrel tile, a few small windows to the street and a two- or three-car garage wing in front; gravel and desert plants instead of lawn.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "sw-stucco-townhouse": {
+     "description": "One house of a row. Stucco townhouses in groups, tan to earth-brown, with concrete or clay tile on low gable or hip roofs, small windows, a walled patio in front or a garage door at street level.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "sw-stucco-two-storey": {
+     "description": "The two-storey house of the tight newer subdivisions of Las Vegas, the Phoenix suburbs and Rio Rancho: tan or earth stucco, concrete tile on a low hip roof, small windows and a garage door filling most of the ground-floor front.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "sw-tile-roof-shop": {
+     "description": "The free-standing pad building of a south-western commercial road: a bank, pharmacy or restaurant in tan stucco with a hipped concrete- or clay-tile roof (or a tile skirt round a flat roof), deep shaded entry and small tinted windows.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "territorial-adobe-house": {
+     "description": "The adobe houses of the old districts: Tucson's barrios, Old Town Albuquerque, Mesilla, Santa Fe and the villages. One storey of mud-plastered or lime-plastered adobe at the street line, a few small deep windows, a flat roof behind a parapet drained by spouts; in the north, a pitched corrugated roof added later.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/USA.md"
+    },
+    "tin-roof-adobe-farmhouse": {
+     "description": "The farmhouse of the northern New Mexico villages and the high valleys: one storey of mud-plastered adobe under a steep corrugated-metal gable roof (added over the old flat roof after the railway came), with a boarded gable end, a small porch and often a loft door.",
+     "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/USA.md"
     }

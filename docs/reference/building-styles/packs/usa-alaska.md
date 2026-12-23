@@ -1,0 +1,11 @@
+# usa-alaska: report (batch 3)
+- **Looks:** 48 (19 shared `intl-`, 19 national, 10 regional). Check: `OK usa-alaska: 48 looks`.
+- **Regional (new):** ak-split-entry-house, ak-log-house, ak-shed-roof-house, ak-panel-sided-townhouse, ak-panel-sided-walk-up, ak-fourplex, ak-block-apartment, ak-log-roadhouse, ak-quonset-hut, ak-log-outbuilding.
+- **Distinct:** two-storey houses over a garage lead; plywood panel siding (drawn as `timber_board_vertical`); log walls (`timber_log`) in houses, a roadhouse and outbuildings; metal on about a third of house roofs (roof overrides on the national sided looks); mobile homes 0.12; metal buildings lead the shops; Quonset hut; towers cut to 14 to 20 storeys.
+- **National looks with overrides:** sided-two-storey, sided-ranch, sided-townhouse-row, sided-duplex, sided-twin-home, sided-walk-up, sided-gable-shop, white-farmhouse (palette, metal roof share); gambrel-dairy-barn resized to the 10 m square Matanuska colony barn.
+- **Dark:** rare. dark-sided-modern 0.04 and panel-townhouse-dark 0.08; dark brown stain is in the board and log palettes.
+- **Confidence:** low. Every weight is judgement; no survey share is used or cited. Shops, offices, sheds and farms have no Alaska evidence in the survey at all.
+- **Materials missing:** grooved plywood panel siding (T1-11); `timber_board_vertical` stands in.
+- **Not expressible:** the Quonset arch roof (drawn as a 55 degree gable; a `barrel` roof form is needed), enclosed arctic entries, garage doors, buildings on piles over permafrost.
+- **Proposals:** a `barrel` or arch roof form; a national `log-house` (here, Mountain West); `split-entry-house` as for the Pacific Northwest.
+- **Look first at:** attached_house has only 5 looks and commercial_midrise only shared ones; villages off the road system are not covered.
