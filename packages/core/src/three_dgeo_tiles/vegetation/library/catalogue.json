@@ -1728,7 +1728,6 @@
    "status": "own",
    "species": [
     "Picea omorika",
-    "Picea omorica",
     "Picea breweriana"
    ],
    "size": "small",
@@ -1799,11 +1798,9 @@
    "status": "own",
    "species": [
     "Carpinus caroliniana",
-    "Carpinus caroliana",
     "Carpinus japonica",
     "Carpinus orientalis",
-    "Carpinus turczaninowii",
-    "Carpinus turczaninovii"
+    "Carpinus turczaninowii"
    ],
    "size": "small",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides carpinus_small.json",
@@ -1903,6 +1900,405 @@
    ],
    "status": "own",
    "added_in": "1.7.0"
+  },
+  "pyrus_medium": {
+   "genus": "Pyrus",
+   "family": "Rosaceae",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_pyrus.png",
+    "leaf_pyrus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Pyrus",
+    "Pyrus calleryana",
+    "Pyrus communis",
+    "Pyrus ussuriensis",
+    "Pyrus betulifolia",
+    "Pyrus pyraster",
+    "Pyrus yunnanensis",
+    "Pyrus caucasica",
+    "Pyrus calleryana Chanticleer",
+    "Pyrus calleryana Bradford",
+    "Pyrus calleryana Aristocrat"
+   ],
+   "form": "broad_round",
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides pyrus_medium.json",
+   "references": [
+    "https://commons.wikimedia.org/wiki/File:Bradford_pear_tree,_Reidsville.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aristocrat_Callery_Pear_(31820749983).jpg",
+    "https://commons.wikimedia.org/wiki/Category:Pyrus_calleryana",
+    "https://en.wikipedia.org/wiki/Pyrus_calleryana",
+    "https://commons.wikimedia.org/wiki/File:20140212Pyrus_communis03.jpg"
+   ],
+   "added_in": "1.8.0"
+  },
+  "pyrus_small": {
+   "genus": "Pyrus",
+   "family": "Rosaceae",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_pyrus.png",
+    "leaf_pyrus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Pyrus salicifolia",
+    "Pyrus pyrifolia",
+    "Pyrus kawakamii",
+    "Pyrus nivalis",
+    "Pyrus fauriei",
+    "Pyrus canescens",
+    "Pyrus calleryana Capital"
+   ],
+   "form": "broad_round",
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides pyrus_small.json",
+   "references": [
+    "https://commons.wikimedia.org/wiki/File:Chinesische_Wild-Birne,_Zs%C3%A1mboki,_2026_Pilisv%C3%B6r%C3%B6sv%C3%A1r.jpg",
+    "https://en.wikipedia.org/wiki/Pyrus_calleryana",
+    "https://en.wikipedia.org/wiki/Pyrus_salicifolia",
+    "https://commons.wikimedia.org/wiki/File:COI00062694_-_Pyrus_bourgaeana_-_Bourgeau,_Eugne_-_2437.jpg"
+   ],
+   "added_in": "1.8.0"
+  },
+  "aesculus_medium": {
+   "genus": "Aesculus",
+   "species": [
+    "Aesculus",
+    "Aesculus hippocastanum",
+    "Aesculus glabra",
+    "Aesculus flava",
+    "Aesculus indica",
+    "Aesculus octandra"
+   ],
+   "family": "Sapindaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides aesculus_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_aesculus.png",
+    "leaf_aesculus.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Aesculus_hippocastanum",
+    "https://commons.wikimedia.org/wiki/Category:Aesculus_hippocastanum_avenues",
+    "https://commons.wikimedia.org/wiki/Category:Famous_Aesculus_hippocastanum",
+    "https://commons.wikimedia.org/wiki/File:20140209Aesculus_hippocastanum2.jpg"
+   ],
+   "status": "own",
+   "added_in": "1.8.0"
+  },
+  "aesculus_small": {
+   "genus": "Aesculus",
+   "species": [
+    "Aesculus × carnea",
+    "Aesculus pavia",
+    "Aesculus parviflora"
+   ],
+   "family": "Sapindaceae",
+   "form": "broad_round",
+   "size": "small",
+   "regions": [
+    "Europe"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides aesculus_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_aesculus.png",
+    "leaf_aesculus.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Aesculus_%C3%97_carnea",
+    "https://commons.wikimedia.org/wiki/Category:Aesculus_%C3%97_carnea"
+   ],
+   "status": "own",
+   "added_in": "1.8.0"
+  },
+  "celtis_medium": {
+   "genus": "Celtis",
+   "family": "Cannabaceae",
+   "form": "vase_upright",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_celtis.png",
+    "leaf_celtis.png"
+   ],
+   "status": "own",
+   "species": [
+    "Celtis australis",
+    "Celtis occidentalis",
+    "Celtis laevigata",
+    "Celtis tournefortii",
+    "Celtis julianae",
+    "Celtis davidiana",
+    "Celtis"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides celtis_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Celtis_occidentalis",
+    "https://en.wikipedia.org/wiki/Celtis_australis",
+    "https://commons.wikimedia.org/wiki/Category:Celtis_australis",
+    "https://commons.wikimedia.org/wiki/Category:Celtis_occidentalis"
+   ],
+   "added_in": "1.8.0"
+  },
+  "celtis_small": {
+   "genus": "Celtis",
+   "family": "Cannabaceae",
+   "form": "vase_upright",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_celtis.png",
+    "leaf_celtis.png"
+   ],
+   "status": "own",
+   "species": [
+    "Celtis sinensis",
+    "Celtis ehrenbergiana",
+    "Celtis tala"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides celtis_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Celtis_sinensis",
+    "https://en.wikipedia.org/wiki/Celtis_occidentalis"
+   ],
+   "added_in": "1.8.0"
+  },
+  "robinia_medium": {
+   "genus": "Robinia",
+   "family": "Fabaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_robinia.png",
+    "leaf_robinia.png"
+   ],
+   "species": [
+    "Robinia",
+    "Robinia pseudoacacia"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides robinia_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Robinia_pseudoacacia",
+    "https://commons.wikimedia.org/wiki/Category:Robinia_pseudoacacia_(bark)",
+    "https://commons.wikimedia.org/wiki/File:20160117Robinia_pseudoacacia1.jpg",
+    "https://commons.wikimedia.org/wiki/File:20140211Robinia_pseudoacacia3.jpg",
+    "https://commons.wikimedia.org/wiki/File:NAS-076_Robinia_pseudoacacia.png"
+   ],
+   "status": "own",
+   "added_in": "1.8.0"
+  },
+  "robinia_small": {
+   "genus": "Robinia",
+   "family": "Fabaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_robinia.png",
+    "leaf_robinia.png"
+   ],
+   "species": [
+    "Robinia × ambigua",
+    "Robinia hispida"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides robinia_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Robinia_pseudoacacia",
+    "https://en.wikipedia.org/wiki/Robinia_hispida",
+    "https://commons.wikimedia.org/wiki/Category:Robinia_pseudoacacia"
+   ],
+   "status": "own",
+   "added_in": "1.8.0"
+  },
+  "sorbus_medium": {
+   "genus": "Sorbus",
+   "species": [
+    "Sorbus",
+    "Sorbus intermedia",
+    "Sorbus aria",
+    "Sorbus thuringiaca",
+    "Sorbus torminalis",
+    "Sorbus latifolia",
+    "Sorbus domestica",
+    "Sorbus alnifolia",
+    "Sorbus hybrida"
+   ],
+   "family": "Rosaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides sorbus_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_sorbus.png",
+    "leaf_sorbus.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Sorbus_intermedia",
+    "https://en.wikipedia.org/wiki/Sorbus_aria",
+    "https://commons.wikimedia.org/wiki/Category:Sorbus_intermedia",
+    "https://commons.wikimedia.org/wiki/Category:Sorbus_aria",
+    "https://commons.wikimedia.org/wiki/File:Lenticels_on_Rowan_bark,_Chapeltoun,_North_Ayrshire.jpg"
+   ],
+   "status": "own",
+   "added_in": "1.8.0"
+  },
+  "sorbus_small": {
+   "genus": "Sorbus",
+   "species": [
+    "Sorbus aucuparia",
+    "Sorbus americana",
+    "Sorbus commixta",
+    "Sorbus decora",
+    "Sorbus glabriuscula",
+    "Sorbus ulleungensis",
+    "Sorbus arnoldiana",
+    "Sorbus discolor",
+    "Sorbus hupehensis",
+    "Sorbus vilmorinii",
+    "Sorbus sargentiana",
+    "Sorbus kurzii"
+   ],
+   "family": "Rosaceae",
+   "form": "small_round",
+   "size": "small",
+   "regions": [
+    "Europe"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides sorbus_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_sorbus.png",
+    "leaf_sorbus.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Sorbus_aucuparia",
+    "https://commons.wikimedia.org/wiki/Category:Sorbus_aucuparia",
+    "https://commons.wikimedia.org/wiki/File:Sorbus_aucuparia_in_Araches-la-Frasse_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Sorbus_aucuparia_leaf_fall_colour.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lenticels_on_Rowan_bark,_Chapeltoun,_North_Ayrshire.jpg"
+   ],
+   "status": "own",
+   "added_in": "1.8.0"
   }
  }
 }
