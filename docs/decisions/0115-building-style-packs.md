@@ -77,7 +77,8 @@ The building-style survey (`docs/reference/building-styles/`) records, per regio
                  "material_by_colour": {"reddish": {"concrete_tile": 0.7, "corrugated_metal": 0.3}},
                  "fallback_palette": [{"colour": "#5a5f61", "weight": 1.0}],
                  "eaves_m": 0.45},
-        "balcony": {"share": 0.0}
+        "balcony": {"share": 0.0},
+        "typical": {"storeys": 1, "width_m": 14.0, "depth_m": 9.0, "roof_form": "hip", "pitch_deg": 25}
       }
     ]
   },
@@ -95,6 +96,7 @@ The building-style survey (`docs/reference/building-styles/`) records, per regio
 - **The base course is not in the cell,** because the cell repeats on every storey. `base` is kept in the format and drawn with the `ground` step.
 - **`bay_m` and `storey_m` are required on every look.** They feed the wall fitting of ADR 0078, which stays the UV convention: whole bays and whole storeys per wall face, and a plain spot in every cell for party walls.
 - **`when`** is optional and is the matcher of `context_rules`, unchanged (`context`, `facade_group`, `archetype`). The list is filtered by it, and the weights renormalised; if nothing is left, the whole list is used.
+- **`typical`** is the look's typical building: storeys, width, depth, roof form and pitch. The gallery draws it, and `no_lidar` may use it later.
 - **`eras` is descriptive.** There is no building-age attribute at most sites, so nothing is conditioned on it yet.
 - **`ground`** (optional, reserved): a different ground floor, for shopfronts and the base course. It needs the storey index in the texture coordinates, so it is rendered in a later step.
 - **`eaves_m`, `balcony` and `base`** are kept in the format and ignored by the first renderer, which says so in the QA file. Eaves and balconies are geometry.
