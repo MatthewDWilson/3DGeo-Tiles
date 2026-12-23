@@ -650,6 +650,50 @@ MATERIALS: dict[str, dict[str, Any]] = {
 }
 
 
+def _kind_seed(kind: str) -> int:
+    return 100 + int(hashlib.sha256(kind.encode()).hexdigest()[:6], 16) % 9000
+
+
+def _kind_bark_base(kind: str) -> tuple[int, int, int]:
+    """A grey-brown bark base colour from the kind's name, for its generated fallback."""
+    h = hashlib.sha256(b"bark:" + kind.encode()).digest()
+    v = 70 + h[0] % 50
+    return (v + h[1] % 16, v - 6 + h[2] % 10, v - 16 + h[3] % 10)
+
+
+def data_kinds(models: list[dict[str, Any]] | None = None) -> dict[str, dict[str, str]]:
+    """Leaf and bark kinds named in ``models.json`` that have no entry in the built-in
+    :data:`MATERIALS` table (library 1.6.0 on; ADR 0111). Each gets a material and a
+    generated fallback texture without code: ``leaves_<kind>`` (alpha) uses
+    ``leaf_<kind>.png``, ``bark_<kind>`` uses ``bark_<kind>.png``. An entry's optional
+    ``leaf_card`` (``broadleaf`` by default, or another :func:`leaf_texture` kind such as
+    ``needle``) picks the generated leaf. Returns ``{"leaf": {kind: card}, "bark":
+    {kind: ""}}``, sorted."""
+    if models is None:
+        models = json.loads(MODELS_PATH.read_text(encoding="utf-8"))["models"]
+    leaf: dict[str, str] = {}
+    bark: dict[str, str] = {}
+    for m in models:
+        if m.get("source") != "exported":
+            continue
+        lk, bk = m.get("leaf"), m.get("bark", "broadleaf")
+        if lk and f"leaves_{lk}" not in _BUILTIN_MATERIALS:
+            card = m.get("leaf_card", "broadleaf")
+            if leaf.setdefault(lk, card) != card:
+                raise ValueError(f"models.json: leaf kind {lk!r} has two leaf_card values")
+        if bk and bk != "broadleaf" and f"bark_{bk}" not in _BUILTIN_MATERIALS:
+            bark[bk] = ""
+    return {"leaf": dict(sorted(leaf.items())), "bark": dict(sorted(bark.items()))}
+
+
+_BUILTIN_MATERIALS = dict(MATERIALS)
+_DATA_KINDS = data_kinds()
+for _k in _DATA_KINDS["leaf"]:
+    MATERIALS[f"leaves_{_k}"] = {"texture": f"leaf_{_k}.png", "alpha": True, "color": [1, 1, 1, 1]}
+for _k in _DATA_KINDS["bark"]:
+    MATERIALS[f"bark_{_k}"] = {"texture": f"bark_{_k}.png", "alpha": False, "color": [1, 1, 1, 1]}
+
+
 #: The licence of models and textures made by this project's generators (ADR 0111; the
 #: owner's decision on hub #47): CC BY 4.0 from library 1.5.0.
 MODEL_LICENCE = "CC-BY-4.0 (3DGeo-Tiles tree library, generated here)"
@@ -693,6 +737,11 @@ def texture_files(textures_dir: Path | None = None) -> TextureSet:
         "bark_crownshaft.png": bark_texture(seed=10, base=(112, 140, 92)),
         "bark_fern.png": bark_texture(seed=11, base=(66, 50, 40)),
     }
+    # kinds named only in models.json (data_kinds): generated fallbacks
+    for kind, card in _DATA_KINDS["leaf"].items():
+        files[f"leaf_{kind}.png"] = leaf_texture(card, seed=_kind_seed(kind))
+    for kind in _DATA_KINDS["bark"]:
+        files[f"bark_{kind}.png"] = bark_texture(seed=_kind_seed(kind), base=_kind_bark_base(kind))
     records: dict[str, Mapping[str, Any]] = {n: {"licence": GENERATED_TEXTURES} for n in files}
     if textures_dir is not None:
         doc = json.loads((textures_dir / "textures.json").read_text(encoding="utf-8"))

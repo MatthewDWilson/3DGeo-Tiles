@@ -719,7 +719,7 @@ MODEL_HEIGHTS: dict[str, list[float]] = {
 def _weighted_of(key: str) -> tuple[taxa.Weighted, ...]:
     return taxa.weighted(
         json.loads(key), taxa.load_table(), taxa.model_index(TREE_MODELS),
-        {m["name"]: tuple(m["shapes"]) for m in TREE_MODELS},
+        {m["name"]: tuple(m["shapes"]) for m in TREE_MODELS}, taxa.size_groups(TREE_MODELS),
     )  # fmt: skip
 
 
