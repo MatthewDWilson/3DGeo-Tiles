@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.94.0] — 2026-12-23
+
+- Mamirauá várzea site (ADR 0097; plan M14 item 5, the owner's option (a), hub #24): profile `br-mamiraua` and AOI `mamiraua-eba-1012`, about 8.7 km² on the north bank of the Rio Solimões around km 6–10 of INPE's EBA LiDAR transect 1012. It is built like Tapajós from Copernicus GLO-30, the Meta/WRI 1 m canopy height, Sentinel-2 (20MKB, 2024-08-18) and Overture, in region `br-utm20`. Two fixes it needed: an Overture record that spans the globe no longer reaches GEOS with infinite coordinates (its far parts are dropped in the region's projection), and a roadless AOI gets an empty transport layer, as an AOI without water already gets an empty water layer. Existing sites are unchanged.
+
 ## [0.93.0] — 2026-12-23
 
 - Species priors (ADR 0113): `3dgeo-tiles species-priors --aoi A --out F` writes the nearest open-inventory city's genus and species mix as a species-area file for `vegetation.species_areas`, and prints the config block with each source's licence and credit. The layers are kept apart: `inventory` (default; 74 cities, attribution-only licences; notable-tree and arboretum samples are left out) and `gbif` (CC0/CC BY occurrences, a weaker fallback). It is opt-in, so products are unchanged unless a config uses it.
