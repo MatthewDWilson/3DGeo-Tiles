@@ -2,7 +2,7 @@
 
 Part of the [regional building styles survey](README.md). Desk research by a software agent, December 2026. A person has not yet checked it.
 
-Data: [`data/DEU-regions.csv`](data/DEU-regions.csv), [`data/DEU-classes.csv`](data/DEU-classes.csv), [`data/DEU-sources.csv`](data/DEU-sources.csv). Source ids such as `deu-5` refer to the sources file and to the table at the end of this page.
+Data: [`tables/DEU-regions.csv`](tables/DEU-regions.csv), [`tables/DEU-classes.csv`](tables/DEU-classes.csv), [`tables/DEU-sources.csv`](tables/DEU-sources.csv). Source ids such as `deu-5` refer to the sources file and to the table at the end of this page.
 
 ## Summary
 
@@ -396,7 +396,7 @@ None. No 3DGeo-Tiles site has been built in Germany. When one is, its roof-form 
 | `deu-20` to `deu-38` | literature | German Wikipedia articles: Hallenhaus, Schwarzwaldhaus, Fachwerkhaus, Plattenbau, WBS 70, Reetdach, Backsteinexpressionismus, Schieferdeckung, Bergisches Haus, Mietskaserne, Bremer Haus, Bauernhaus, Gulfhaus, Umgebindehaus, Jurahaus, Ernhaus, Siedlungshaus, Großwohnsiedlung, Zechensiedlung |
 | `deu-39` to `deu-44` | photo | Wikimedia Commons: three categories and one file page from each (thatch in Schleswig-Holstein, panel building in Berlin, farmhouses in Upper Bavaria) |
 
-Full titles, URLs, authors, licences and access dates are in [`data/DEU-sources.csv`](data/DEU-sources.csv).
+Full titles, URLs, authors, licences and access dates are in [`tables/DEU-sources.csv`](tables/DEU-sources.csv).
 
 - Wikipedia text is CC BY-SA 4.0. It is cited as reference and summarised, never copied.
 - The Commons photographs are linked, not copied. Their licences are share-alike or attribution licences and are recorded per file.

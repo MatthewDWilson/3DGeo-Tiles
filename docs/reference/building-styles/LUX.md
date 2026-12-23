@@ -4,7 +4,7 @@ Luxembourg is small and its ordinary buildings are alike across the country: sol
 
 **Status:** desk research by a software agent, 23 December 2026. Not checked by a person. See the [method](README.md).
 
-Data: [`data/LUX-regions.csv`](data/LUX-regions.csv), [`data/LUX-classes.csv`](data/LUX-classes.csv), [`data/LUX-sources.csv`](data/LUX-sources.csv). Source ids such as `lux-3` refer to the last file and to the [sources](#sources) table.
+Data: [`tables/LUX-regions.csv`](tables/LUX-regions.csv), [`tables/LUX-classes.csv`](tables/LUX-classes.csv), [`tables/LUX-sources.csv`](tables/LUX-sources.csv). Source ids such as `lux-3` refer to the last file and to the [sources](#sources) table.
 
 ## Regions
 
@@ -211,7 +211,7 @@ One site is built: Luxembourg City, in `lux-capital` ([buildings catalogue](../.
 
 ## Sources
 
-Opened on 23 December 2026. Kinds: product (P), statistics (S), literature (L), photograph (Ph). Full titles, URLs and licences are in [`data/LUX-sources.csv`](data/LUX-sources.csv).
+Opened on 23 December 2026. Kinds: product (P), statistics (S), literature (L), photograph (Ph). Full titles, URLs and licences are in [`tables/LUX-sources.csv`](tables/LUX-sources.csv).
 
 | Id | Kind | Source | Used for |
 |---|---|---|---|

@@ -1,7 +1,7 @@
 # United Kingdom (GBR)
 
 Compiled 2026-12-23 by desk research. Method and vocabulary: [README.md](README.md).
-Tables: [data/GBR-regions.csv](data/GBR-regions.csv), [data/GBR-classes.csv](data/GBR-classes.csv), [data/GBR-sources.csv](data/GBR-sources.csv).
+Tables: [tables/GBR-regions.csv](tables/GBR-regions.csv), [tables/GBR-classes.csv](tables/GBR-classes.csv), [tables/GBR-sources.csv](tables/GBR-sources.csv).
 Source ids such as `gbr-8` refer to rows of the sources table.
 
 ## Summary
@@ -295,7 +295,7 @@ None. 3DGeo-Tiles has no built site in the United Kingdom. Roof-form shares from
 
 ## Sources
 
-Full details, licences and access dates are in [data/GBR-sources.csv](data/GBR-sources.csv). All were opened on 2026-12-23.
+Full details, licences and access dates are in [tables/GBR-sources.csv](tables/GBR-sources.csv). All were opened on 2026-12-23.
 
 **Statistics**
 

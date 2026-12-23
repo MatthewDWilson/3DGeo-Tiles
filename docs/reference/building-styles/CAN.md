@@ -1,7 +1,7 @@
 # Canada (CAN)
 
 Compiled 2026-12-23 by desk research. Method and vocabulary: [README.md](README.md).
-Tables: [data/CAN-regions.csv](data/CAN-regions.csv), [data/CAN-classes.csv](data/CAN-classes.csv), [data/CAN-sources.csv](data/CAN-sources.csv).
+Tables: [tables/CAN-regions.csv](tables/CAN-regions.csv), [tables/CAN-classes.csv](tables/CAN-classes.csv), [tables/CAN-sources.csv](tables/CAN-sources.csv).
 Source ids such as `can-8` refer to rows of the sources table.
 
 ## Summary
@@ -319,7 +319,7 @@ Yukon, Northwest Territories, Nunavut. About 42,000 dwellings.
 
 ## Sources
 
-All 45 sources are in [data/CAN-sources.csv](data/CAN-sources.csv) with URL, licence and access date. In short:
+All 45 sources are in [tables/CAN-sources.csv](tables/CAN-sources.csv) with URL, licence and access date. In short:
 
 - **Statistics (5).** Census 2021 structural type of dwelling (`can-1`); The Daily on housing 2021 (`can-2`, `can-3`); Survey of Commercial and Institutional Energy Use 2014 (`can-4`); a Statistics Canada note on roofing (`can-5`).
 - **Reports and surveys (2).** Tower Renewal Partnership on Ontario apartment towers (`can-6`); CMHC survey of coastal BC building envelopes (`can-7`).

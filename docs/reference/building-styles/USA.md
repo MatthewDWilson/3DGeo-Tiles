@@ -1,6 +1,6 @@
 # United States (USA)
 
-Part of the [regional building styles survey](README.md). Desk research by a software agent, December 2026; not yet checked by a person. Data: [`data/USA-regions.csv`](data/USA-regions.csv), [`data/USA-classes.csv`](data/USA-classes.csv), [`data/USA-sources.csv`](data/USA-sources.csv).
+Part of the [regional building styles survey](README.md). Desk research by a software agent, December 2026; not yet checked by a person. Data: [`tables/USA-regions.csv`](tables/USA-regions.csv), [`tables/USA-classes.csv`](tables/USA-classes.csv), [`tables/USA-sources.csv`](tables/USA-sources.csv).
 
 ## Summary
 
@@ -574,7 +574,7 @@ From the [buildings catalogue](../../catalogue/buildings.md) (usa-1), section 2.
 
 ## Sources
 
-Accessed 23 December 2026. Ids are those of [`data/USA-sources.csv`](data/USA-sources.csv). Photographs are reference only; none is copied into the repository.
+Accessed 23 December 2026. Ids are those of [`tables/USA-sources.csv`](tables/USA-sources.csv). Photographs are reference only; none is copied into the repository.
 
 | Id | Kind | Source | Licence |
 |---|---|---|---|

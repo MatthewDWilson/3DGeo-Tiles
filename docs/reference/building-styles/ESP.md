@@ -12,8 +12,8 @@ Three sources carry the numbers: the 2011 building census by autonomous communit
 
 ## How to read this page
 
-- `data/ESP-regions.csv`, `data/ESP-classes.csv` and `data/ESP-sources.csv` hold the tables. This page explains them.
-- Source ids (`esp-n`) refer to `data/ESP-sources.csv`.
+- `tables/ESP-regions.csv`, `tables/ESP-classes.csv` and `tables/ESP-sources.csv` hold the tables. This page explains them.
+- Source ids (`esp-n`) refer to `tables/ESP-sources.csv`.
 - **Statistics** behind a cell: `stock_share` of the three housing classes, `storeys` and `eras`. They come from the 2011 census, aggregated from communities to regions by the compiler.
 - **Judgement** behind a cell: every share of roof form, roof material, wall material and colour, unless the text names a source. No Spanish statistic records roof or wall material.
 - **Colours** are hex values read by the compiler from the ten photographs listed under Sources and from descriptions. They are `photos` or `judgement` evidence, never measurements.
@@ -261,7 +261,7 @@ None. 3DGeo-Tiles has built no site in Spain. When one is built, roof-form share
 
 ## Sources
 
-Full details, licences and access dates are in `data/ESP-sources.csv`. All were opened on 23 December 2026.
+Full details, licences and access dates are in `tables/ESP-sources.csv`. All were opened on 23 December 2026.
 
 **Statistics**
 

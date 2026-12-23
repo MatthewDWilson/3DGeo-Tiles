@@ -1,6 +1,6 @@
 # Australia (AUS): regional building styles
 
-Desk research, December 2026. Not yet checked by a person. Method and column definitions: [README](README.md). Data: [`data/AUS-regions.csv`](data/AUS-regions.csv), [`data/AUS-classes.csv`](data/AUS-classes.csv), [`data/AUS-sources.csv`](data/AUS-sources.csv). Source ids such as `aus-11` refer to the sources file.
+Desk research, December 2026. Not yet checked by a person. Method and column definitions: [README](README.md). Data: [`tables/AUS-regions.csv`](tables/AUS-regions.csv), [`tables/AUS-classes.csv`](tables/AUS-classes.csv), [`tables/AUS-sources.csv`](tables/AUS-sources.csv). Source ids such as `aus-11` refer to the sources file.
 
 ## Summary
 
@@ -310,7 +310,7 @@ None. There is no built 3DGeo-Tiles site in Australia.
 
 ## Sources
 
-Fifty-four sources are listed in [`data/AUS-sources.csv`](data/AUS-sources.csv). All were opened on 23 December 2026.
+Fifty-four sources are listed in [`tables/AUS-sources.csv`](tables/AUS-sources.csv). All were opened on 23 December 2026.
 
 - **Statistics (13):** the 2021 census housing release and the eight state and territory QuickStats pages (aus-1 to aus-9); the 2008 household survey page on outside wall material (aus-10); the Australian Housing Survey 1999 (aus-11); Australian Social Trends 1995 (aus-12); Year Book Australia 2003 (aus-13).
 - **Datasets (2):** the CSIRO Australian Housing Data portal (aus-14, aus-15), built on NatHERS energy-rating certificates for new dwellings.

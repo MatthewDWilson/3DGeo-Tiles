@@ -1,6 +1,6 @@
 # Switzerland (CHE): ordinary building styles
 
-**Status:** desk research by a software agent, 23 December 2026. A person has not checked it. Method: [README](README.md). Data: [`data/CHE-regions.csv`](data/CHE-regions.csv), [`data/CHE-classes.csv`](data/CHE-classes.csv), [`data/CHE-sources.csv`](data/CHE-sources.csv). Source ids such as `che-3` refer to the sources file.
+**Status:** desk research by a software agent, 23 December 2026. A person has not checked it. Method: [README](README.md). Data: [`tables/CHE-regions.csv`](tables/CHE-regions.csv), [`tables/CHE-classes.csv`](tables/CHE-classes.csv), [`tables/CHE-sources.csv`](tables/CHE-sources.csv). Source ids such as `che-3` refer to the sources file.
 
 ## Summary
 
@@ -259,7 +259,7 @@ Canton TI. South of the Alps: lakes and hills in the south (Sottoceneri), deep v
 
 ## Sources
 
-All sources, with licences and what each was used for, are in [`data/CHE-sources.csv`](data/CHE-sources.csv) (55 entries). In groups:
+All sources, with licences and what each was used for, are in [`tables/CHE-sources.csv`](tables/CHE-sources.csv) (55 entries). In groups:
 
 - **Statistics:** BFS buildings and dwellings statistics (GWS) 2025: topic page, national table T 09.02.02.02 and the cantonal dataflow (`che-1` to `che-3`). The spreadsheets were read outside the repository and are not stored in it.
 - **Literature on house landscapes:** HLS articles Bauernhaus, Chalet, Wohnhäuser and Wohnungsbau (`che-4` to `che-7`); the Ballenberg open-air museum's theme zones (`che-8` to `che-19`); Wikipedia articles on house types, estates and towns (`che-20` to `che-32`); Chiffelle 1971 on the Neuchâtel Jura (`che-41`).

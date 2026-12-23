@@ -5,7 +5,7 @@ Usage::
 
     pixi run python scripts/catalogue/building_styles_join.py [--check]
 
-Reads ``docs/reference/building-styles/data/<ISO3>-{regions,classes,sources}.csv`` and writes
+Reads ``docs/reference/building-styles/tables/<ISO3>-{regions,classes,sources}.csv`` and writes
 the joined ``regions.csv``, ``classes.csv`` and ``sources.csv`` beside them, countries in
 ISO order. With ``--check`` nothing is written: the exit code is 1 if a rule is broken or a
 joined file is out of date. The rules are those of the survey's README.
@@ -20,7 +20,7 @@ import re
 import sys
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parents[2] / "docs" / "reference" / "building-styles" / "data"
+DATA = Path(__file__).resolve().parents[2] / "docs" / "reference" / "building-styles" / "tables"
 KINDS = ("regions", "classes", "sources")
 CLASSES = (
     "detached_house",

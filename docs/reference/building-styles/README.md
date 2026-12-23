@@ -9,11 +9,11 @@ What ordinary buildings look like, by country and region: houses, terraces, apar
 | File | Contents |
 |---|---|
 | `<ISO3>.md` | One page per country: its regions, each building class per region, the evidence and the gaps. |
-| `data/regions.csv` | One row per region. |
-| `data/classes.csv` | One row per region and building class. |
-| `data/sources.csv` | Every source used: literature, statistics, datasets and reference photographs, with licences. |
+| `tables/regions.csv` | One row per region. |
+| `tables/classes.csv` | One row per region and building class. |
+| `tables/sources.csv` | Every source used: literature, statistics, datasets and reference photographs, with licences. |
 | `measured.md` | Counts, heights, footprints, roof forms and roof colours measured from our own built sites, per archetype. |
-| `data/<ISO3>-regions.csv`, `-classes.csv`, `-sources.csv` | The per-country files the three tables above are joined from. |
+| `tables/<ISO3>-regions.csv`, `-classes.csv`, `-sources.csv` | The per-country files the three tables above are joined from. |
 
 ## Method
 
@@ -131,4 +131,4 @@ These are open; the answers go into the next version of this page, and the table
 
 ### Joining and checking
 
-`scripts/catalogue/building_styles_join.py` writes `data/regions.csv`, `data/classes.csv` and `data/sources.csv` from the per-country files and checks the rules above (headers, seven classes per region, share lists that sum to 1, colours, source ids). A unit test runs the same check.
+`scripts/catalogue/building_styles_join.py` writes `tables/regions.csv`, `tables/classes.csv` and `tables/sources.csv` from the per-country files and checks the rules above (headers, seven classes per region, share lists that sum to 1, colours, source ids). A unit test runs the same check.

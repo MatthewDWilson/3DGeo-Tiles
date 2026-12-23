@@ -1,6 +1,6 @@
 # New Zealand (NZL): building styles
 
-**Status:** desk research by a software agent, 23 December 2026. A person has not checked it. Method and vocabulary: [README](README.md). Data: [`data/NZL-regions.csv`](data/NZL-regions.csv), [`data/NZL-classes.csv`](data/NZL-classes.csv), [`data/NZL-sources.csv`](data/NZL-sources.csv). Source ids in square brackets, such as [nzl-9], refer to the sources file.
+**Status:** desk research by a software agent, 23 December 2026. A person has not checked it. Method and vocabulary: [README](README.md). Data: [`tables/NZL-regions.csv`](tables/NZL-regions.csv), [`tables/NZL-classes.csv`](tables/NZL-classes.csv), [`tables/NZL-sources.csv`](tables/NZL-sources.csv). Source ids in square brackets, such as [nzl-9], refer to the sources file.
 
 ## Summary
 
@@ -234,7 +234,7 @@ How to read it:
 
 ## Sources
 
-The full list, with licences and dates, is in [`data/NZL-sources.csv`](data/NZL-sources.csv): 53 entries.
+The full list, with licences and dates, is in [`tables/NZL-sources.csv`](tables/NZL-sources.csv): 53 entries.
 
 - **Our products (2):** the buildings catalogue [nzl-1] and the Canterbury style's measured roof palette [nzl-2].
 - **Official statistics (3) and a commentary:** Stats NZ's housing report of 2025 [nzl-3]; the 2023 Census dwelling-type table by region [nzl-4]; Auckland Council's census report [nzl-5]; a census commentary [nzl-6].

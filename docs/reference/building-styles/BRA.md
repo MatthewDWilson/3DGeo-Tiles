@@ -1,6 +1,6 @@
 # Brazil (BRA)
 
-Desk research by a software agent, 23 December 2026. Not yet checked by a person. Method and column definitions: [README](README.md). Data: [`data/BRA-regions.csv`](data/BRA-regions.csv), [`data/BRA-classes.csv`](data/BRA-classes.csv), [`data/BRA-sources.csv`](data/BRA-sources.csv). Source ids such as `bra-3` refer to the sources file.
+Desk research by a software agent, 23 December 2026. Not yet checked by a person. Method and column definitions: [README](README.md). Data: [`tables/BRA-regions.csv`](tables/BRA-regions.csv), [`tables/BRA-classes.csv`](tables/BRA-classes.csv), [`tables/BRA-sources.csv`](tables/BRA-sources.csv). Source ids such as `bra-3` refer to the sources file.
 
 ## Summary
 
@@ -367,7 +367,7 @@ Brasília, built from the late 1950s. Flats are 38.5% of dwellings, the highest 
 ## Measured evidence from our own sites
 
 - **Tapajós (Pará)** is the only built 3DGeo-Tiles site in Brazil, in `bra-amazon-north`. It is forest with very few buildings, and it has no LiDAR-reconstructed roofs. It gives **no measured building evidence**: no roof-form counts and no roof colours (`bra-43`).
-- No row in `data/BRA-classes.csv` is `measured`.
+- No row in `tables/BRA-classes.csv` is `measured`.
 - Brazil is the project's main case of sites without LiDAR. Until a Brazilian town is built with roofs, heights and roof forms for Brazilian sites come from this page.
 
 ### Starting values for sites without LiDAR
@@ -388,7 +388,7 @@ These are the compiler's reading of the evidence above, for use as defaults. The
 
 ## Sources
 
-All 43 sources are in [`data/BRA-sources.csv`](data/BRA-sources.csv) with URL, licence and access date. In groups:
+All 43 sources are in [`tables/BRA-sources.csv`](tables/BRA-sources.csv) with URL, licence and access date. In groups:
 
 - **Official statistics.** IBGE PNAD Contínua 2025 by state: dwelling type (`bra-1`), wall material (`bra-2`), roof material (`bra-3`), read from the SIDRA service. Census 2022 results as reported by the federal news agency: dwelling types (`bra-4`), wall materials (`bra-5`), favelas (`bra-6`).
 - **Literature with statistics.** Pasternak and D'Ottaviano on the 2010 census survey of favela form (`bra-7`).
