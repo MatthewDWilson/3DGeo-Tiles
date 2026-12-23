@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.71.0] — 2026-12-23
+
+- Tree library gallery (step 3 of the vegetation library work, hub #47; `docs/catalogue/vegetation-gallery.md`): `scripts/catalogue/library_gallery.py` turns a built library into a static CesiumJS page (`viewer/gallery/`) with every model on a grid. It has a grouping switch (region → genus, family → genus), a model list that flies to each model, leaf-on, leaf-off and autumn toggles, a near/mid-twin toggle, a 1.8 m figure and a pole banded every metre beside each model, and a panel with each model's catalogue record, triangles, licence and texture credits. The trees are written with the products' own instancing code (`vegetation/gallery.py`), so they look as they do in products. New models appear with no code change. The page is static and can go on any static host. Products are unchanged.
+
 ## [0.70.0] — 2026-12-23
 
 - Tree library: a `group` in `models.json` puts the sizes of one genus together. A tree whose taxon names one of them may be drawn as any of them, chosen by the tree's height (`taxa.size_groups`, ADR 0111), so a 6 m plane tree gets the small model. Models without a group are unchanged.
