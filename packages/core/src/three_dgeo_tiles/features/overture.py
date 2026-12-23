@@ -23,9 +23,22 @@ from three_dgeo_tiles.crs import CRS84, to_projected
 
 
 def to_nztm(geom: BaseGeometry) -> BaseGeometry:
-    return shapely.transform(
+    """``geom`` in the region CRS, without parts that do not project.
+
+    A record can span the globe (an Overture protected area of the Pacific islands
+    reaches the Amazon bbox): its far parts come out of the UTM projection as ``inf``,
+    which GEOS refuses in every predicate. Such a part is a quarter of the world away
+    from the AOI, so it is dropped; a record with no part left becomes empty.
+    """
+    out = shapely.transform(
         geom, lambda xy: np.column_stack(to_projected(CRS84).transform(xy[:, 0], xy[:, 1]))
     )
+    if np.isfinite(shapely.get_coordinates(out)).all():
+        return out
+    parts = [p for p in shapely.get_parts(out) if np.isfinite(shapely.get_coordinates(p)).all()]
+    if not parts:
+        return shapely.from_wkt(f"{out.geom_type.removeprefix('Multi').upper()} EMPTY")
+    return type(out)(parts)  # only multi-part types reach here
 
 
 def read_records(path: Path) -> list[dict[str, Any]]:
