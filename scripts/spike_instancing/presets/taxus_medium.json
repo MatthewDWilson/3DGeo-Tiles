@@ -1,0 +1,59 @@
+{
+  "_note": "English yew (Taxus baccata), mature churchyard/park tree: EZ-Tree 'Oak Medium' (deciduous type) with a short, very thick trunk, 12 ascending limbs (38 deg) from 12% of the trunk, and spreading branchlets (60 deg) densely set with small flat-needle cards: a dense, broad-ovoid to domed crown low to the ground. H/W 1.09, crown base 19% of H. Seed 12345.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 2,
+    "length": {
+      "0": 9.5,
+      "1": 9,
+      "2": 4.5
+    },
+    "radius": {
+      "0": 1.3,
+      "1": 0.55,
+      "2": 0.55
+    },
+    "angle": {
+      "1": 38,
+      "2": 60
+    },
+    "children": {
+      "0": 12,
+      "1": 9
+    },
+    "start": {
+      "1": 0.12,
+      "2": 0.1
+    },
+    "gnarliness": {
+      "0": 0.06,
+      "1": 0.12,
+      "2": 0.12
+    },
+    "force": {
+      "strength": 0.0
+    },
+    "sections": {
+      "0": 8,
+      "1": 6,
+      "2": 3
+    },
+    "segments": {
+      "0": 7,
+      "1": 5,
+      "2": 3
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.6,
+      "2": 0.7
+    }
+  },
+  "leaves": {
+    "count": 24,
+    "size": 1.4,
+    "angle": 50,
+    "start": 0.05,
+    "sizeVariance": 0.35
+  }
+}

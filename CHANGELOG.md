@@ -2,6 +2,18 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.90.0] — 2026-12-23
+
+- Tree library 1.10.0, batch 5 of the genus models (hub #22, #47), ranked by frequency across the city inventories, OSM and GBIF:
+  - **New Zealand natives:** tōtara (Podocarpus), kahikatea (Dacrycarpus), Pittosporum, lancewood (Pseudopanax; its small size is the juvenile), ribbonwood (Plagianthus), lacebark (Hoheria) and kōwhai (Sophora).
+  - **Conifers:** macrocarpa (Cupressus), yew (Taxus) and Cedrus.
+  - **Broadleaves:** sweetgum (Liquidambar), walnut (Juglans), tulip tree (Liriodendron), olive (Olea) and Ginkgo.
+  - **Species models:** `cupressus_sempervirens` (Italian cypress, a column) and `pinus_pinea` with `pinus_pinea_small` (stone pine).
+
+  Each genus is a medium and a small EZ-Tree model in one size group, with its own Wikimedia Commons leaf and bark textures (CC BY, CC0 or public domain; credited in `library.json`). Chosen by species input only.
+- `taxa.json` 1.6.0: eight more `species_fixes` (impl's notes on #125); bare "Sophora" maps to kōwhai again.
+- `docs/evidence/tree-library/batch5-contact.jpg`: the batch's 35 views, including autumn ginkgo and sweetgum.
+
 ## [0.89.0] — 2026-12-23
 
 - Tree library 1.9.0, batch 4 of the genus models (hub #47; the owner's look: "1-4 OK"): Gleditsia, Crataegus, Alnus, Corymbia and Fagus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group, chosen by tree height, with its own leaf and bark texture from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Corymbia is evergreen. Chosen by species input only (`by_shape` false). The library zip `trees-1.9.0.zip` is attached to the release. With batches 1–4 the library has a medium and a small model for 20 genera.

@@ -1032,6 +1032,609 @@
    "licence": "Public domain",
    "licence_url": null,
    "author": "MONGO"
+  },
+  {
+   "file": "leaf_cupressus.png",
+   "kind": "needle",
+   "description": "Italian cypress (Cupressus sempervirens) branchlets: flat, much-branched sprays of tiny scale leaves; hand-coloured engraving on plain pale paper (scan by NYPL)",
+   "title": "Cupressus sempervirens (cropped).tiff",
+   "crop": [
+    0.01,
+    0.5,
+    0.57,
+    0.88
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Cupressus_sempervirens_(cropped).tiff",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Cupressus_sempervirens_%28cropped%29.tiff",
+   "sha1": "5b6d77bdb94622ba8c241d19bf3cdea859447523",
+   "width": 3008,
+   "height": 4375,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Scan by NYPL"
+  },
+  {
+   "file": "bark_cupressus.png",
+   "kind": "bark",
+   "description": "Monterey cypress (Cupressus macrocarpa, syn. Hesperocyparis macrocarpa) trunk bark: grey-brown, fibrous, in long interlacing vertical ridges",
+   "title": "Hesperocyparis macrocarpa Berkeley Aquatic park bark detail.jpg",
+   "crop": [
+    0.575,
+    0.18,
+    0.695,
+    0.5
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Hesperocyparis_macrocarpa_Berkeley_Aquatic_park_bark_detail.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Hesperocyparis_macrocarpa_Berkeley_Aquatic_park_bark_detail.jpg",
+   "sha1": "c09d79610445e5dddcac3939cf6e23b2248e40f2",
+   "width": 3024,
+   "height": 4032,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "Awinch1001"
+  },
+  {
+   "file": "leaf_taxus.png",
+   "kind": "needle",
+   "description": "English yew (Taxus baccata) shoot: flat, two-ranked dark green needles; colour plate on plain tan paper (Correvon, Atlas de la flore alpine, plate 488)",
+   "title": "Atlas de la flora alpine (Page 175) BHL10388752.jpg",
+   "crop": [
+    0.03,
+    0.08,
+    0.66,
+    0.62
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Atlas_de_la_flora_alpine_(Page_175)_BHL10388752.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Atlas_de_la_flora_alpine_%28Page_175%29_BHL10388752.jpg",
+   "sha1": "13f7f6434747da1a490df1262574c27007dc915b",
+   "width": 2193,
+   "height": 3514,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Club alpin allemand et autrichien.; Correvon, Henry",
+   "contrast": 0.5
+  },
+  {
+   "file": "bark_taxus.png",
+   "kind": "bark",
+   "description": "English yew (Taxus baccata) trunk bark: thin, flaking, reddish-purple-brown scales",
+   "title": "Cisy12(js).jpg",
+   "crop": [
+    0.35,
+    0.58,
+    0.67,
+    0.97
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Cisy12(js).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Cisy12%28js%29.jpg",
+   "sha1": "68b18203def0e956589ef5f2126ace96309aef81",
+   "width": 720,
+   "height": 1080,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "Jerzy Strzelecki"
+  },
+  {
+   "file": "leaf_podocarpus.png",
+   "kind": "needle",
+   "description": "Totara (Podocarpus totara) branchlet, herbarium sheet AK369298, Auckland War Memorial Museum (Whirinaki Forest, New Zealand)",
+   "title": "Podocarpus totara G.Benn. ex D.Don (AM AK369298).jpg",
+   "crop": [
+    0.11,
+    0.08,
+    0.86,
+    0.7
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Podocarpus_totara_G.Benn._ex_D.Don_(AM_AK369298).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Podocarpus_totara_G.Benn._ex_D.Don_%28AM_AK369298%29.jpg",
+   "sha1": "f7385971c5b3d2a47f617f5d7da7b85b86c0d43b",
+   "width": 1202,
+   "height": 1600,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Ross Beever"
+  },
+  {
+   "file": "bark_podocarpus.png",
+   "kind": "bark",
+   "description": "Totara (Podocarpus totara) trunk bark, Auckland: fibrous, stringy, peeling in long vertical strips",
+   "title": "PodocarpusTotaraBark.jpg",
+   "crop": [
+    0.05,
+    0.05,
+    0.95,
+    0.72
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:PodocarpusTotaraBark.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/PodocarpusTotaraBark.jpg",
+   "sha1": "db20c496bb5d4f58da5d3b8a2037de19c4ad9f53",
+   "width": 2112,
+   "height": 2816,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Kahuroa"
+  },
+  {
+   "file": "leaf_dacrycarpus.png",
+   "kind": "needle",
+   "description": "Kahikatea (Dacrycarpus dacrydioides) adult-foliage branchlet, herbarium sheet AK369292, Auckland War Memorial Museum (Whirinaki Forest Sanctuary, New Zealand)",
+   "title": "Dacrycarpus dacrydioides (A.Rich.) de Laub. (AM AK369292).jpg",
+   "crop": [
+    0.17,
+    0.09,
+    0.78,
+    0.41
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Dacrycarpus_dacrydioides_(A.Rich.)_de_Laub._(AM_AK369292).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Dacrycarpus_dacrydioides_%28A.Rich.%29_de_Laub._%28AM_AK369292%29.jpg",
+   "sha1": "6b0e5444cc12c5b1412fdf5facae533342749882",
+   "width": 1202,
+   "height": 1600,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Ross Beever"
+  },
+  {
+   "file": "bark_dacrycarpus.png",
+   "kind": "bark",
+   "description": "Kahikatea (Dacrycarpus dacrydioides) trunk bark, Gordon Park Scenic Reserve, Whanganui: grey-brown, shed in thick rounded scales leaving scalloped patches",
+   "title": "Kahikatea in Gordon Park Scenic Reserve (Whanganui).jpg",
+   "crop": [
+    0.25,
+    0.66,
+    0.8,
+    1.0
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Kahikatea_in_Gordon_Park_Scenic_Reserve_(Whanganui).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Kahikatea_in_Gordon_Park_Scenic_Reserve_%28Whanganui%29.jpg",
+   "sha1": "8585461ad457a86c25e1b6391d04a8063d10bc7c",
+   "width": 1542,
+   "height": 2048,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "John Barkla"
+  },
+  {
+   "file": "leaf_pittosporum.png",
+   "kind": "cutout",
+   "description": "Lemonwood, tarata (Pittosporum eugenioides), two overlapping leaves from an Auckland Museum herbarium sheet (AK 348969, Catlins, New Zealand, 2014)",
+   "title": "Pittosporum eugenioides A.Cunn. (AM AK348969).jpg",
+   "crop": [
+    0.703,
+    0.124,
+    0.992,
+    0.312
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Pittosporum_eugenioides_A.Cunn._(AM_AK348969).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Pittosporum_eugenioides_A.Cunn._%28AM_AK348969%29.jpg",
+   "sha1": "34336ae4a875cb6a36b85c2954cd87662d74aee2",
+   "width": 4664,
+   "height": 7440,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Ewen Cameron (Auckland Museum)"
+  },
+  {
+   "file": "bark_pittosporum.png",
+   "kind": "bark",
+   "description": "Smooth pale grey Pittosporum bark with lenticels (P. angustifolium stem, Australia); stands in for the similar smooth grey bark of the NZ species",
+   "title": "Pittosporum angustifolium bark (15733818020).jpg",
+   "crop": [
+    0.441,
+    0.368,
+    0.508,
+    0.486
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Pittosporum_angustifolium_bark_(15733818020).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Pittosporum_angustifolium_bark_%2815733818020%29.jpg",
+   "sha1": "0af187019f17057ffa26e1b6ad0a4bdd87963757",
+   "width": 3968,
+   "height": 2232,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "author": "John Tann from Sydney, Australia"
+  },
+  {
+   "file": "leaf_pseudopanax.png",
+   "kind": "cutout",
+   "description": "Lancewood, horoeka (Pseudopanax crassifolius), a fan of long narrow rigid leaves from an Auckland Museum herbarium sheet (AK 6185, North Island, New Zealand)",
+   "title": "Pseudopanax crassifolius (Sol. ex A.Cunn.) K.Koch (AM AK6185).jpg",
+   "crop": [
+    0.06,
+    0.19,
+    0.9,
+    0.75
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Pseudopanax_crassifolius_(Sol._ex_A.Cunn.)_K.Koch_(AM_AK6185).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Pseudopanax_crassifolius_%28Sol._ex_A.Cunn.%29_K.Koch_%28AM_AK6185%29.jpg",
+   "sha1": "ff219dc2f3e7a6cd41e0eb27d0a0dd0827de850d",
+   "width": 5643,
+   "height": 9063,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Auckland Museum"
+  },
+  {
+   "file": "bark_pseudopanax.png",
+   "kind": "bark",
+   "description": "Lancewood (Pseudopanax crassifolius) adult trunk bark, grey with shallow vertical ridges, New Zealand",
+   "title": "Pseudopanaxcrassifoliustrunk1.jpg",
+   "crop": [
+    0.281,
+    0.035,
+    0.5625,
+    0.246
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Pseudopanaxcrassifoliustrunk1.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Pseudopanaxcrassifoliustrunk1.jpg",
+   "sha1": "654e85fdde022af6fabed70b62ad907d3a0d2172",
+   "width": 1536,
+   "height": 2048,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Piet van Leeuwen"
+  },
+  {
+   "file": "leaf_plagianthus.png",
+   "kind": "cutout",
+   "background": "border",
+   "description": "Lowland ribbonwood (Plagianthus regius subsp. regius) fresh spray on a white herbarium sheet: ovate-lanceolate, coarsely toothed leaves with a flower panicle; Auckland Museum Herbarium AK371662 (Rodney District, 2018), collector Mark Bellingham. Image: Auckland Museum",
+   "title": "Plagianthus regius regius (Poit.) Hochr. (AM AK371662).jpg",
+   "crop": [
+    0.4,
+    0.0,
+    0.95,
+    0.41
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Plagianthus_regius_regius_(Poit.)_Hochr._(AM_AK371662).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Plagianthus_regius_regius_%28Poit.%29_Hochr._%28AM_AK371662%29.jpg",
+   "sha1": "4a4331a631894f1bbda9e54120f55faf8ad34c2e",
+   "width": 1202,
+   "height": 1600,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Mark Bellingham (collector); Auckland Museum"
+  },
+  {
+   "file": "bark_plagianthus.png",
+   "kind": "bark",
+   "description": "Chatham Island ribbonwood (Plagianthus regius subsp. chathamicus) trunk: pale grey, smooth to finely fissured bark with lichen (Chatham Islands, 2024)",
+   "title": "Plagianthus regius chathamicus - rempson - 450026329.jpeg",
+   "crop": [
+    0.585,
+    0.86,
+    0.69,
+    0.995
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Plagianthus_regius_chathamicus_-_rempson_-_450026329.jpeg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Plagianthus_regius_chathamicus_-_rempson_-_450026329.jpeg",
+   "sha1": "b9d6307b3bcbb840af5b41284cbdd2bb710eee65",
+   "width": 1536,
+   "height": 2048,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "rempson"
+  },
+  {
+   "file": "leaf_hoheria.png",
+   "kind": "cutout",
+   "background": "border",
+   "description": "Narrow-leaved lacebark (Hoheria angustifolia) flowering spray on a herbarium sheet: narrow, sharply toothed leaves and white flowers; Auckland Museum Herbarium AK368448 (Manganui River wetlands, Northland, 1998), collector L J Forester. Image: Auckland Museum",
+   "title": "Hoheria angustifolia Raoul (AM AK368448).jpg",
+   "crop": [
+    0.12,
+    0.19,
+    0.49,
+    0.41
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Hoheria_angustifolia_Raoul_(AM_AK368448).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Hoheria_angustifolia_Raoul_%28AM_AK368448%29.jpg",
+   "sha1": "dc4029fece5be0a072c7df7cd02abeefc1865628",
+   "width": 1202,
+   "height": 1600,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "L J Forester (collector); Auckland Museum"
+  },
+  {
+   "file": "leaf_sophora.png",
+   "kind": "cutout",
+   "description": "NZ kowhai (Sophora microphylla) foliage spray: pinnate leaves with many small rounded leaflets (Auckland Museum herbarium sheet AK376585)",
+   "title": "Sophora microphylla Aiton (AM AK376585).jpg",
+   "crop": [
+    0.15,
+    0.05,
+    0.92,
+    0.47
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Sophora_microphylla_Aiton_(AM_AK376585).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Sophora_microphylla_Aiton_%28AM_AK376585%29.jpg",
+   "sha1": "00014830223e59fe8c803a5a1fef17437d879aa3",
+   "width": 7752,
+   "height": 10320,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Scott, A M"
+  },
+  {
+   "file": "bark_sophora.png",
+   "kind": "bark",
+   "description": "Mature NZ kowhai (Sophora microphylla) trunk: grey, finely furrowed bark with pale lichen patches",
+   "title": "Trunk of mature Sophora microphylla.jpg",
+   "crop": [
+    0.33,
+    0.38,
+    0.74,
+    0.69
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Trunk_of_mature_Sophora_microphylla.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Trunk_of_mature_Sophora_microphylla.jpg",
+   "sha1": "a69fa95f04b5f9c80840d79c41be5b7d1e8e0f41",
+   "width": 1536,
+   "height": 2048,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Alexeyevitch"
+  },
+  {
+   "file": "leaf_liquidambar.png",
+   "kind": "cutout",
+   "description": "Sweetgum (Liquidambar styraciflua) leaves: two five-lobed star-shaped leaves on long petioles (US Forest Service photograph, 1952, black and white)",
+   "title": "Tree Identification - Sweetgum - DPLA - ead3b355c451f4bbc61655409626b998.jpg",
+   "crop": [
+    0.37,
+    0.475,
+    0.62,
+    0.65
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Tree_Identification_-_Sweetgum_-_DPLA_-_ead3b355c451f4bbc61655409626b998.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Tree_Identification_-_Sweetgum_-_DPLA_-_ead3b355c451f4bbc61655409626b998.jpg",
+   "sha1": "6981b2803dd795c57a31cb001417f505cc0a7c4b",
+   "width": 5275,
+   "height": 4414,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Department of Agriculture. Forest Service. 7/1/1905"
+  },
+  {
+   "file": "bark_liquidambar.png",
+   "kind": "bark",
+   "description": "Mature sweetgum (Liquidambar styraciflua) trunk: grey-brown bark with deep furrows and narrow scaly ridges",
+   "title": "Liquidambar styraciflua (30784856351).jpg",
+   "crop": [
+    0.22,
+    0.05,
+    0.82,
+    0.85
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Liquidambar_styraciflua_(30784856351).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Liquidambar_styraciflua_%2830784856351%29.jpg",
+   "sha1": "f1cdff9c8b20c30a6f10b3b3a752b71f2a295073",
+   "width": 4000,
+   "height": 3000,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "author": "Katja Schulz from Washington, D. C., USA"
+  },
+  {
+   "file": "leaf_juglans.png",
+   "kind": "cutout",
+   "description": "Black walnut (Juglans nigra), upper part of one pinnate leaf (terminal leaflet and about five pairs of leaflets) from plate 30 of F. A. Michaux, The North American Sylva (English edition), drawn by P.-J. Redouté, hand-coloured engraving",
+   "title": "NAS-030 Juglans nigra.png",
+   "crop": [
+    0.36,
+    0.075,
+    0.95,
+    0.57
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:NAS-030_Juglans_nigra.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/NAS-030_Juglans_nigra.png",
+   "sha1": "f18236564509b2971f9d5c5fa0e14e371b77624d",
+   "width": 2332,
+   "height": 3685,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "François André Michaux (book author), Augustus Lucas Hillhouse (translator), Pierre-Joseph Redouté (illustrator), Bessin (engraver)"
+  },
+  {
+   "file": "bark_juglans.png",
+   "kind": "bark",
+   "description": "Common walnut (Juglans regia) trunk bark, near Altlussheim, Germany (2013)",
+   "title": "20130428Juglans regia1.jpg",
+   "crop": [
+    0.3,
+    0.68,
+    0.75,
+    1.0
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:20130428Juglans_regia1.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/20130428Juglans_regia1.jpg",
+   "sha1": "aed5d5d5668c3df12045007e22b13ae3eb018c20",
+   "width": 1688,
+   "height": 2250,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "AnRo0002"
+  },
+  {
+   "file": "leaf_liriodendron.png",
+   "kind": "cutout",
+   "description": "Tulip tree (Liriodendron tulipifera), one four-lobed leaf from plate 61 of F. A. Michaux, The North American Sylva (English edition), hand-coloured engraving",
+   "title": "NAS-061 Liriodendron tulipifera.png",
+   "crop": [
+    0.055,
+    0.07,
+    0.93,
+    0.43
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:NAS-061_Liriodendron_tulipifera.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/NAS-061_Liriodendron_tulipifera.png",
+   "sha1": "7ba836bdc34511464424dc719554b36ef71eb810",
+   "width": 2312,
+   "height": 3781,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "François André Michaux (book author), Augustus Lucas Hillhouse (translator), Pancrace Bessa (illustrator), Gabriel (engraver)"
+  },
+  {
+   "file": "bark_liriodendron.png",
+   "kind": "bark",
+   "description": "Tulip tree (Liriodendron tulipifera) mature trunk bark, Poland (2011)",
+   "title": "Liriodendron tulipifera bark 02.05.2011 p.jpg",
+   "crop": [
+    0.0,
+    0.0,
+    0.62,
+    0.88
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Liriodendron_tulipifera_bark_02.05.2011_p.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Liriodendron_tulipifera_bark_02.05.2011_p.jpg",
+   "sha1": "3d59101da7a0c1f431840644a5b1b0b76b7c541b",
+   "width": 2984,
+   "height": 2108,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "Przykuta (own work; the file page author field reads \"The making of this document was supported by Wikimedia Polska\")"
+  },
+  {
+   "file": "leaf_cedrus.png",
+   "kind": "needle",
+   "description": "Blue Atlas cedar (Cedrus atlantica 'Glauca'), Auckland Museum Herbarium AK375024 (Eastwoodhill Arboretum, Gisborne, 1997); collector S. G. Willis. Image: Auckland Museum",
+   "title": "Cedrus atlantica Glauca (Endl.) Carriere (AM AK375024).jpg",
+   "crop": [
+    0.36,
+    0.17,
+    0.82,
+    0.62
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Cedrus_atlantica_Glauca_(Endl.)_Carriere_(AM_AK375024).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Cedrus_atlantica_Glauca_%28Endl.%29_Carriere_%28AM_AK375024%29.jpg",
+   "sha1": "8aba77a532203697c4daa1645b01051654894a50",
+   "width": 7752,
+   "height": 10320,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Willis, Sally"
+  },
+  {
+   "file": "bark_cedrus.png",
+   "kind": "bark",
+   "description": "Cedar of Lebanon (Cedrus libani) trunk bark: grey, scaly plates between dark fissures, Burgas Sea Garden, Bulgaria (2019)",
+   "title": "Cedrus libani bark 1.jpg",
+   "crop": [
+    0.0,
+    0.2,
+    1.0,
+    0.77
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Cedrus_libani_bark_1.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Cedrus_libani_bark_1.jpg",
+   "sha1": "599269e4096628cd4738320c73fbfc205a6bb57f",
+   "width": 3376,
+   "height": 5953,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Spiritia"
+  },
+  {
+   "file": "bark_pinus_pinea.png",
+   "kind": "bark",
+   "description": "Stone pine (Pinus pinea) trunk bark, tree of about 120 years: orange-brown and grey plates between deep dark fissures, a little dried resin, Italy",
+   "title": "Corteccia di pinus pinea di circa 120 anni, con resina.jpg",
+   "crop": [
+    0.06,
+    0.08,
+    1.0,
+    0.79
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Corteccia_di_pinus_pinea_di_circa_120_anni,_con_resina.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Corteccia_di_pinus_pinea_di_circa_120_anni%2C_con_resina.jpg",
+   "sha1": "0e1d6da2482a895cd7111923b6d1a786795086fe",
+   "width": 3240,
+   "height": 4320,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Fausta Samaritani"
+  },
+  {
+   "file": "leaf_olea.png",
+   "kind": "cutout",
+   "description": "Olive (Olea europaea subsp. europaea), a leafy shoot tip with narrow lanceolate leaves, from Auckland Museum herbarium sheet AK354137 (2014)",
+   "title": "Olea europaea europaea L. (AM AK354137).jpg",
+   "crop": [
+    0.74,
+    0.09,
+    0.97,
+    0.33
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Olea_europaea_europaea_L._(AM_AK354137).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Olea_europaea_europaea_L._%28AM_AK354137%29.jpg",
+   "sha1": "40f4b35d75ec3268d95b4fd5cb664432c06d8cb6",
+   "width": 4712,
+   "height": 7584,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Steve Benham"
+  },
+  {
+   "file": "bark_olea.png",
+   "kind": "bark",
+   "description": "Olive (Olea europaea) trunk bark, grey and finely fissured, Dehesa Boyal de Puertollano, Spain (2009)",
+   "title": "Olea europaea Trunk 2009December13 DehesaBoyaldePuertollano.jpg",
+   "crop": [
+    0.46,
+    0.42,
+    0.76,
+    0.66
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Olea_europaea_Trunk_2009December13_DehesaBoyaldePuertollano.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Olea_europaea_Trunk_2009December13_DehesaBoyaldePuertollano.jpg",
+   "sha1": "ad6d1365aa5857138360373bc5f2770bdfdc6888",
+   "width": 2736,
+   "height": 3648,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Javier martin"
+  },
+  {
+   "file": "leaf_ginkgo.png",
+   "kind": "cutout",
+   "description": "Ginkgo (Ginkgo biloba), five fan-shaped two-lobed leaves on a white scanner bed, a loose spur-shoot cluster",
+   "title": "Gingo biloba leaves scan.jpg",
+   "crop": [
+    0.0,
+    0.02,
+    1.0,
+    0.86
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Gingo_biloba_leaves_scan.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Gingo_biloba_leaves_scan.jpg",
+   "sha1": "27a1e3b3285b1acb67c58e8ac5380a8cc0de0de8",
+   "width": 2315,
+   "height": 2950,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Aida (Commons uploader; the file page's Author field reads \"me\", PD-self)"
+  },
+  {
+   "file": "bark_ginkgo.png",
+   "kind": "bark",
+   "description": "Ginkgo (Ginkgo biloba) trunk bark of a mature tree, grey-brown with long vertical corky ridges",
+   "title": "Ginkgo biloba bark detail.jpg",
+   "crop": [
+    0.28,
+    0.0,
+    0.82,
+    0.98
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Ginkgo_biloba_bark_detail.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Ginkgo_biloba_bark_detail.jpg",
+   "sha1": "85b3c6bab4ff077097c81ae8a1ea6b63829fe16c",
+   "width": 2816,
+   "height": 2112,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "MONGO"
   }
  ]
 }
