@@ -226,6 +226,7 @@
             "speckle": {"type": "number", "minimum": 0, "maximum": 0.3, "description": "Depth of the grey speckle that multiplies the road colour: 0.06 darkens grains by up to 12%. 0 or absent: no speckle texture."}
           }
         },
+        "kerb": {"description": "Kerbs along paved carriageways (ADR 0112): a raised strip just inside the road edge, open where another road surface meets it. Optional: without it there are no kerbs.", "type": "object", "additionalProperties": false, "required": ["classes", "height_m", "width_m", "gap_m"], "properties": {"classes": {"type": "array", "items": {"type": "string"}, "minItems": 1}, "height_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.3}, "width_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.5}, "gap_m": {"description": "The kerb stops this far either side of a driveway, footpath or other road surface that meets the edge.", "type": "number", "minimum": 0, "maximum": 5}, "min_length_m": {"type": "number", "minimum": 0}, "colour": {"$ref": "#/$defs/hex"}}},
         "markings": {
           "description": "Road markings (ADR 0032): a scheme per road class (divided, arterial, collector, local); classes without one get none.",
           "type": "object",

@@ -621,3 +621,45 @@ def test_furniture_layer_only_with_the_style_section(built: dict[str, Any], tmp_
     if validator_main() is not None:
         rep = run_validator(out.dir / "tileset.json")
         assert rep["numErrors"] == 0 and rep["numWarnings"] == 0, json.dumps(rep)[:2000]
+
+
+def test_kerbs_only_with_the_style_key(built: dict[str, Any], tmp_path: Path) -> None:
+    """ADR 0112: with ``road.kerb`` the transport layer gains kerbs along its paved
+    streets; the default build has none and its QA file does not mention them."""
+    import dataclasses
+
+    from three_dgeo_tiles.style import default_style_path, load_style
+    from three_dgeo_tiles.validator import run_validator, validator_main
+
+    old = built["res"]
+    assert "kerbs" not in built["tqa"]
+
+    doc = json.loads(default_style_path().read_text(encoding="utf-8"))
+    doc["id"] = "test-kerb"
+    doc["road"]["kerb"] = {
+        "classes": ["residential", "unclassified", "tertiary", "secondary", "primary"],
+        "height_m": 0.12,
+        "width_m": 0.15,
+        "gap_m": 0.5,
+    }
+    (tmp_path / "schema.json").write_bytes(
+        (default_style_path().parent / "schema.json").read_bytes()
+    )
+    (tmp_path / "kerb.json").write_text(json.dumps(doc))
+    ctx = dataclasses.replace(built["ctx"], style=load_style(tmp_path / "kerb.json"))
+    res = default_pipeline().run(ctx, until="transport")
+    assert res["transport"].fp != old["transport"].fp and not res["transport"].skipped
+    qa = json.loads((res["transport"].dir / "transport_qa.json").read_text())
+    assert qa["kerbs"]["features"] >= 3
+    assert qa["kerbs"]["length_m"] > 200 and qa["kerbs"]["triangles"] > 200
+    # the same features and tiles as without kerbs: kerbs belong to their road
+    new = {p.relative_to(res["transport"].dir) for p in res["transport"].dir.rglob("*.glb")}
+    was = {p.relative_to(old["transport"].dir) for p in old["transport"].dir.rglob("*.glb")}
+    assert new == was
+    grew = sum(p.stat().st_size for p in res["transport"].dir.rglob("*.glb")) - sum(
+        p.stat().st_size for p in old["transport"].dir.rglob("*.glb")
+    )
+    assert 0 < grew < 200_000
+    if validator_main() is not None:
+        rep = run_validator(res["transport"].dir / "tileset.json")
+        assert rep["numErrors"] == 0 and rep["numWarnings"] == 0, json.dumps(rep)[:2000]
