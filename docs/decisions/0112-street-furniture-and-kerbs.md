@@ -175,3 +175,28 @@ Kerbs sit inside the existing transport layer and add no field, so they follow t
 - Rule lamps follow the street's mapped class and width. A lamp can stand at the mouth of a driveway that is not mapped.
 - Power poles have no wires. Lamps do not light the scene.
 - The frame-rate check on a graphics card is still owed, as for H1.
+
+### Kerbs (PR after #102)
+
+- **Code:** `transport/kerbs.py` (`kerb_bands`, `kerb_mesh`), called from the transport stage where the style sets `road.kerb`.
+- **Where:** paved roads (`subtype` road, not an unpaved surface) of the classes in `road.kerb.classes`, at grade. The strip is `width_m` wide, just inside the outer edge of those roads taken together, so a junction between two of them has no kerb across it.
+- **Openings:** the strip is cut `gap_m` either side of every other road surface that meets the edge (driveways, footpaths, roads without kerbs), and where the area boundary cuts a road. Pieces shorter than `min_length_m` are dropped.
+- **Mesh:** a top `height_m` above the draped road surface, and faces with their own vertices down to 0.1 m below it. It is a primitive of the road's own feature: no new feature, tile or field.
+- **Off by default:** without the key the job, the QA file and the fingerprint are as before. On the fixture against the branch base (0.75.0) every stage fingerprint is equal and only roofer's buildings files differ.
+- **Measured** against the furniture-only products (settings: all listed road classes, 0.12 m high, 0.15 m wide, 0.5 m gap):
+
+| Site | Kerb length | Kerbed roads | Triangles | Transport layer | Share of the product | Frame time (software) | Validator |
+|---|---|---|---|---|---|---|---|
+| Porirua | 67.1 km | 358 | 85,399 | 7.04 → 8.13 MB | +0.9% | +1.1% | 0 errors, 0 warnings |
+| Christchurch, 500 m | 7.4 km | 55 | 7,305 | 0.72 → 0.81 MB | +1.2% | +4.1% | 0 errors, 0 warnings |
+| Kaiapoi | 81.9 km | 393 | 98,292 | 7.24 → 8.47 MB | +0.7% | +1.5% | 0 errors, 0 warnings |
+
+- "Share of the product" is the growth of the transport layer over the whole product's size.
+- **With furniture and kerbs together,** on the H1 "after" set: Porirua +1.9%, Christchurch +4.0%, Kaiapoi +1.3%. That is inside the H2 budget of +5%. Frame time: +5.9%, +3.6% and +4.6%, inside 10%.
+
+**Limits of the kerbs**
+
+- The road is draped above the terrain and footpaths are not raised, so the kerb stands as a low wall with lower ground behind it, not a step up to a footpath.
+- Kerb faces are vertical and render dark under the viewer's fixed sun.
+- A driveway that is not mapped gets no opening.
+- Kerbs follow the road's mapped class and surface; a paved rural road of a listed class gets one too.

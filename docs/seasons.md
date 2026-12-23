@@ -106,3 +106,53 @@ vegetation:
   clock.
 - The URL parameter `season=` sets the start: a date as `MM-DD`, `clock` to follow the
   clock, or `off` to leave the trees uncoloured.
+
+## Driving the season from live weather
+
+The tiles hold no weather. A seasonal product carries the site's **climate-normal** dates
+(peak colour and the spring base, from ERA5 1991–2020) and each tree's phenology profile;
+the viewer turns a day of the year into leaf colour and cover (ADR 0092). Anything that
+knows the actual weather, such as EDDIE's `eddie_weather` module, can move those dates
+without rebuilding the tiles. Weather stays in that module.
+
+**The hook (in the viewer now):** `window.ThreeDGeoSeason.daySource`. When **follow clock**
+is ticked (or the URL has `season=clock`), the viewer calls it once per frame with the
+Cesium clock's time (a `JulianDate`), and uses what it returns:
+
+- a number: the day of the year to draw (0-based, 0 = 1 January); or
+- an object `{day, peak, spring}`: the day to draw, plus the site's peak-colour day and
+  spring base (both 0-based days of the year; `spring: -1` for none). Either date may be
+  left out to keep the normals.
+
+```js
+// Example: shift this year's peak colour by the observed anomaly (from eddie_weather).
+window.ThreeDGeoSeason.daySource = (time) => {
+  const d = Cesium.JulianDate.toDate(time);
+  const day = Math.floor((Date.UTC(2001, d.getUTCMonth(), d.getUTCDate()) - Date.UTC(2001, 0, 1)) / 864e5);
+  return { day, peak: observed.peakDay, spring: observed.springDay };
+};
+```
+
+Unset (`null`), the viewer uses the clock's day and the normals.
+
+**Computing the dates from observations.** Use the same rule as the build, so live and
+normal dates agree (`three_dgeo_tiles.vegetation.phenology`):
+
+- `peak_day(series, lat)`: `series` is a 365-value daily mean temperature (°C) for the
+  site, 1 January first. Fill the days not yet observed this year with the normals. The
+  peak is the first day after midsummer on which it falls to
+  `10.5 + 0.2 × (45 − |lat|)` °C (southern sites are shifted half a year for you). It
+  returns `None` where there is no autumn (the tropics).
+- `spring_day(series, lat)`: the day the daily mean rises through 10 °C, plus 7 days.
+
+**Other ways to set the dates:**
+
+- **The URL, no code:** `peak=<day>` and `spring=<day>` override the normals for one view.
+- **The build:** fixed `peak_day` and `spring_day` in the profile's `vegetation.phenology`
+  block bake them into the product (for a specific year's tiles).
+- **Another CesiumJS front end:** load `viewer/season.js` and call
+  `ThreeDGeoSeason.attach(viewer, tileset, table, params)`, where `table` is
+  `extras.phenology` from the vegetation layer's tileset JSON and `params` a
+  `URLSearchParams`; then set `daySource` as above.
+
+Only the detailed trees follow the hook; far trees and the canopy keep their built state.

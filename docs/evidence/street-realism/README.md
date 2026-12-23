@@ -76,3 +76,19 @@ The sizes include the contact shadows (−0.3% to +1.3% of each). The frame time
 
 The builds used `scripts/evaluate/street_views.py` as the earlier sets did. The style was the default profile with `ground.contact_shadow`, `ground.detail`, `road.detail` and the `furniture` section shown in `styles/README.md`.
 
+
+## Kerbs (H2, ADR 0112)
+
+Before is the furniture set above. After adds `road.kerb` to the same style (same id), built at 0.75.0 plus the kerbs branch.
+
+![before and after](kerbs/before-after.jpg)
+
+| Site | Kerb length | Kerbed roads | Triangles | Transport layer | Share of the product | Frame time (software) | Validator |
+|---|---|---|---|---|---|---|---|
+| Porirua | 67.1 km | 358 | 85,399 | 7.04 → 8.13 MB | +0.9% | +1.1% | 0 errors, 0 warnings |
+| Christchurch, 500 m | 7.4 km | 55 | 7,305 | 0.72 → 0.81 MB | +1.2% | +4.1% | 0 errors, 0 warnings |
+| Kaiapoi | 81.9 km | 393 | 98,292 | 7.24 → 8.47 MB | +0.7% | +1.5% | 0 errors, 0 warnings |
+
+- **Seen at 1.7 m:** a continuous raised edge on both sides of residential streets at Kaiapoi and Porirua, open at side roads and driveways. In central Christchurch the kerb is broken into short pieces where footpaths meet the road. At 20 m the kerb is a thin line.
+- **Limits:** see ADR 0112.
+- `kerbs/report.json` holds the poses and frame times.

@@ -2,6 +2,21 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.79.0] — 2026-12-23
+
+- Seasons: `docs/seasons.md` documents driving the season time slider from live weather (for EDDIE's `eddie_weather` module): the viewer hook `window.ThreeDGeoSeason.daySource`, which takes a day or `{day, peak, spring}`, and how to compute the dates from observations with the build's own rule (`phenology.peak_day`, `spring_day`). Weather stays outside the tiles. ADR 0092 updated: the hook is built in the viewer. Documentation only.
+
+## [0.78.0] — 2026-12-23
+
+- Species priors README, OpenStreetMap layer: corrected. All 429 geocoded cities were queried (404 have mapped trees within 5 km, 25 small towns have none). The 14 cities listed as failed in 0.74.0 had in fact succeeded on a later retry; stale failure markers had been counted. Documentation only.
+
+## [0.77.0] — 2026-12-23
+
+- Kerbs as a style option (workstream H, ADR 0112). No style file sets `road.kerb`, so default products are unchanged: on the fixture every stage fingerprint equals the release before.
+  - With `road.kerb`, paved roads of the listed classes gain a raised strip just inside their edge (`transport/kerbs.py`). It is open at junctions, driveways, footpaths and the area boundary.
+  - A kerb is geometry of its road: no new feature, tile, metadata field or extension. Plan §5.4 says so.
+  - Measured at Porirua, Christchurch and Kaiapoi: 7 to 82 km of kerb, +0.7% to +1.2% product size, +1.1% to +4.1% frame time in software rendering, validator 0 errors and 0 warnings.
+
 ## [0.76.0] — 2026-12-23
 
 - Taxon names: hyphenated species epithets (`Crataegus crus-galli`, `Arctostaphylos uva-ursi`) are read as epithets. Before, they fell back to the bare genus. This is for the tree library batches (hub #47).

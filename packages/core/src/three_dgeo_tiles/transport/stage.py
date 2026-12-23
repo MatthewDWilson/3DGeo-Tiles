@@ -93,6 +93,7 @@ from three_dgeo_tiles.transport.bridges import (
     skirt,
     split_parts,
 )
+from three_dgeo_tiles.transport.kerbs import KERB_VERSION, kerb_bands, kerb_mesh
 from three_dgeo_tiles.transport.markings import Road, junction_marks, road_markings
 from three_dgeo_tiles.transport.rail import (
     deck_profile_from_rail,
@@ -160,6 +161,7 @@ def style_config(cfg: Mapping[str, Any], style: Style) -> dict[str, Any]:
         "sleeper_colour": road.get("rail_sleeper", {}).get("colour", "#8b877f"),
         "markings": dict(road.get("markings") or {}),
         "detail": dict(road.get("detail") or {}),
+        "kerb": dict(road.get("kerb") or {}),
         "style_profile": style.ref,
     }
 
@@ -423,6 +425,13 @@ def transport_cell(job: dict[str, Any]) -> dict[str, Any]:
             mxyz, mtris = on_surface(g, xyz, tris, lift, 2.0)
             arrays[f"mxyz{i}"] = mxyz
             arrays[f"mtris{i}"] = mtris
+        if fid in job.get("kerbs", {}) and deck is None:
+            # Kerbs (ADR 0112): the strip along this piece's edge, raised on its surface.
+            src = shapely.from_wkb(bytes.fromhex(job["kerbs"][fid]))
+            g = polygonal(robust_intersection(src, geom), min_area=0.0)
+            kxyz, ktris = kerb_mesh(g, xyz, tris, float(cfg["kerb"]["height_m"]))
+            arrays[f"kxyz{i}"] = kxyz
+            arrays[f"ktris{i}"] = ktris
         pts = interior_samples(geom, CLEARANCE_STEP_M)
         n_low = 0
         if len(pts) and len(tris):
@@ -464,9 +473,13 @@ class TransportStage:
         """The road-detail code's version (ADR 0110), only where the style sets
         ``road.detail``; nothing otherwise, so default products keep their
         fingerprints."""
-        if style_of(ctx).section("road").get("detail"):
-            return {"road_detail": DETAIL_VERSION}
-        return {}
+        road = style_of(ctx).section("road")
+        extra: dict[str, Any] = {}
+        if road.get("detail"):
+            extra["road_detail"] = DETAIL_VERSION
+        if road.get("kerb"):  # ADR 0112
+            extra["road_kerb"] = KERB_VERSION
+        return extra
 
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
@@ -582,6 +595,22 @@ class TransportStage:
             for fid, ln in rail_lines.items()
         }
         marks = self._markings(rows, cfg, halo)
+        kerbs: dict[str, str] = {}
+        if cfg.get("kerb"):  # ADR 0112: along paved roads of the listed classes
+            kspec = cfg["kerb"]
+            at_grade = [(k, g) for k, g, d in surfaces if d is None]
+            kerb_classes = set(kspec["classes"])
+            kerbed = {
+                k
+                for k, _ in at_grade
+                if str(rows[k].get("class")) in kerb_classes
+                and rows[k].get("subtype") in (None, "road")
+                and rows[k].get("road_surface") not in UNPAVED
+            }
+            kerbs = {
+                k: shapely.to_wkb(g, hex=True)
+                for k, g in kerb_bands(at_grade, kerbed, kspec, aoi).items()
+            }
         leaf = grid.max_level
         meshes = terrain_meshes(terr.dir, leaf)
         jobs: dict[str, dict[str, Any]] = {}
@@ -603,6 +632,11 @@ class TransportStage:
                 "rails": {fid: rails[fid] for fid, _, _ in cell_items if fid in rails},
                 "sleepers": {fid: ties[fid] for fid, _, _ in cell_items if fid in ties},
                 "markings": {fid: marks[fid] for fid, _, _ in cell_items if fid in marks},
+                **(
+                    {"kerbs": {fid: kerbs[fid] for fid, _, _ in cell_items if fid in kerbs}}
+                    if kerbs
+                    else {}
+                ),
                 "rail_profiles": {
                     fid: {"parts": rail_profiles[fid], "outline": rail_outlines.get(fid, "")}
                     for fid, _, _ in cell_items
@@ -627,6 +661,8 @@ class TransportStage:
         rail_rgba = hex_rgba(cfg["rail_colour"])
         sleeper_rgba = hex_rgba(cfg["sleeper_colour"])
         marking_rgba = hex_rgba(cfg["markings"].get("colour", "#e8e6df"))
+        kerb_rgba = hex_rgba((cfg.get("kerb") or {}).get("colour", "#b9b6ae"))
+        n_kerb_tris = 0
         n_mark_tris = 0
         deck_fids = {str(r["feature_id"]) for r in deck_rows}
         contents: dict[Cell, TileContent] = {}
@@ -690,6 +726,9 @@ class TransportStage:
                 if f"mtris{i}" in arr.files and len(arr[f"mtris{i}"]):
                     n_mark_tris += len(arr[f"mtris{i}"])
                     items.append(FeatureMesh(row, arr[f"mxyz{i}"], arr[f"mtris{i}"], marking_rgba))
+                if f"ktris{i}" in arr.files and len(arr[f"ktris{i}"]):
+                    n_kerb_tris += len(arr[f"ktris{i}"])
+                    items.append(FeatureMesh(row, arr[f"kxyz{i}"], arr[f"ktris{i}"], kerb_rgba))
             if not items:
                 continue
             uri = content_uri(cell)
@@ -749,6 +788,14 @@ class TransportStage:
             ),
             "triangles": n_mark_tris,
         }
+        if cfg.get("kerb"):  # ADR 0112; only when on, so the default QA file is unchanged
+            width = float(cfg["kerb"]["width_m"])
+            area = sum(shapely.from_wkb(bytes.fromhex(w)).area for w in kerbs.values())
+            qa["kerbs"] = {
+                "features": len(kerbs),
+                "length_m": round(area / width, 1),
+                "triangles": n_kerb_tris,
+            }
         write_json(ws.path / "transport_qa.json", qa)
         layer_box = Box.union(c.box for c in contents.values())
         log.info("transport done", **qa["summary"])

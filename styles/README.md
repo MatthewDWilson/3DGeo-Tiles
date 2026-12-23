@@ -39,6 +39,28 @@ Three keys make the ground look better from eye height. **No profile in this fol
   - `speckle`: the depth of the speckle; 0.06 darkens grains by up to 12%. The road keeps its average colour.
 - **Cost, measured with all three on:** see `docs/evidence/street-realism/README.md`.
 
+## Kerbs (workstream H, ADR 0112)
+
+Kerbs are a style option too: without `road.kerb` there are none, and the transport layer is byte-for-byte what it was.
+
+```json
+"road": {
+  "kerb": {
+    "classes": ["residential", "unclassified", "tertiary", "secondary", "primary"],
+    "height_m": 0.12,
+    "width_m": 0.15,
+    "gap_m": 0.5
+  }
+}
+```
+
+- **What you get:** a raised strip just inside the edge of every paved road of the listed classes.
+  - There is no kerb between two kerbed roads at a junction.
+  - The kerb stops `gap_m` either side of a driveway, footpath or other road surface that meets the edge, and where the area boundary cuts a road.
+  - Bridges, unpaved roads and railways get none.
+- **Keys:** `classes`, `height_m`, `width_m` and `gap_m` are required. `min_length_m` (default 1) drops shorter pieces. `colour` (default `#b9b6ae`) is the kerb's colour.
+- **Features:** a kerb is part of its road. Clicking it selects the road.
+
 ## Street furniture (workstream H, ADR 0112)
 
 A `furniture` section adds a furniture layer to the product: lamps, power poles, benches, bollards, bins and bus stops. **No profile in this folder has the section**, so products have no such layer unless your own style file adds it.
