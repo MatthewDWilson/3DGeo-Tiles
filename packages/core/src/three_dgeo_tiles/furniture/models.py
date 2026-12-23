@@ -220,20 +220,67 @@ def bus_shelter() -> Model:
 
 
 #: Car body shapes (ADR 0116): length, width and height, the body's top, and where the
-#: cabin starts and ends along the car (0 is the rear, 1 the front), in metres.
+#: cabin starts and ends along the car (0 is the rear, 1 the front), and how far the
+#: rear window and the windscreen lean in at the roof; in metres.
 CAR_SHAPES: dict[str, dict[str, float]] = {
-    "hatch": {"l": 3.9, "w": 1.72, "h": 1.48, "body": 0.85, "c0": 0.02, "c1": 0.70},
-    "sedan": {"l": 4.6, "w": 1.80, "h": 1.45, "body": 0.85, "c0": 0.20, "c1": 0.70},
-    "suv": {"l": 4.6, "w": 1.85, "h": 1.70, "body": 0.98, "c0": 0.02, "c1": 0.72},
-    "ute": {"l": 5.3, "w": 1.85, "h": 1.80, "body": 1.02, "c0": 0.38, "c1": 0.74},
-    "van": {"l": 5.0, "w": 1.90, "h": 1.95, "body": 1.05, "c0": 0.01, "c1": 0.84},
+    "hatch": {
+        "l": 3.9,
+        "w": 1.72,
+        "h": 1.48,
+        "body": 0.85,
+        "c0": 0.02,
+        "c1": 0.70,
+        "r0": 0.30,
+        "r1": 0.50,
+    },
+    "sedan": {
+        "l": 4.6,
+        "w": 1.80,
+        "h": 1.45,
+        "body": 0.85,
+        "c0": 0.20,
+        "c1": 0.70,
+        "r0": 0.45,
+        "r1": 0.50,
+    },
+    "suv": {
+        "l": 4.6,
+        "w": 1.85,
+        "h": 1.70,
+        "body": 0.98,
+        "c0": 0.02,
+        "c1": 0.72,
+        "r0": 0.25,
+        "r1": 0.50,
+    },
+    "ute": {
+        "l": 5.3,
+        "w": 1.85,
+        "h": 1.80,
+        "body": 1.02,
+        "c0": 0.38,
+        "c1": 0.74,
+        "r0": 0.10,
+        "r1": 0.45,
+    },
+    "van": {
+        "l": 5.0,
+        "w": 1.90,
+        "h": 1.95,
+        "body": 1.05,
+        "c0": 0.01,
+        "c1": 0.84,
+        "r0": 0.05,
+        "r1": 0.35,
+    },
 }
 CAR_COLOURS = ("white", "silver", "grey", "black", "blue", "red")
 WHEEL_M = 0.64  # tyre diameter
 
 
 def car(shape: str, colour: str) -> Model:
-    """A parked car made of seven boxes: body, cabin glass, roof, four wheels. Its
+    """A parked car: a body box, a cabin that narrows to a painted roof, and four
+    wheel boxes (70 triangles). Its
     front is +z and it stands centred on the origin."""
     d = CAR_SHAPES[shape]
     length, half = d["l"], d["w"] / 2
@@ -242,8 +289,24 @@ def car(shape: str, colour: str) -> Model:
     m = _Mesh()
     m.box(paint, (-half, 0.22, z0), (half, d["body"], z1))
     c0, c1 = z0 + d["c0"] * length, z0 + d["c1"] * length
-    m.box("glass", (-half + 0.08, d["body"], c0), (half - 0.08, d["h"] - 0.07, c1))
-    m.box(paint, (-half + 0.05, d["h"] - 0.07, c0 - 0.02), (half - 0.05, d["h"], c1 + 0.02))
+    # The cabin narrows to the roof: four leaning glass faces and a painted top.
+    y0, y1, lean = d["body"], d["h"], 0.13
+    lo = [
+        (-half + 0.06, y0, c0),
+        (half - 0.06, y0, c0),
+        (half - 0.06, y0, c1),
+        (-half + 0.06, y0, c1),
+    ]
+    hi = [
+        (-half + 0.06 + lean, y1, c0 + d["r0"]),
+        (half - 0.06 - lean, y1, c0 + d["r0"]),
+        (half - 0.06 - lean, y1, c1 - d["r1"]),
+        (-half + 0.06 + lean, y1, c1 - d["r1"]),
+    ]
+    for i in range(4):
+        j = (i + 1) % 4
+        m.face("glass", (lo[j], lo[i], hi[i], hi[j]))
+    m.face(paint, (hi[3], hi[2], hi[1], hi[0]))
     for zc in (z0 + 0.19 * length, z1 - 0.17 * length):
         for side in (-1.0, 1.0):
             x0, x1 = sorted((side * (half - 0.2), side * (half + 0.01)))

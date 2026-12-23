@@ -41,8 +41,8 @@ BAY_DEFAULTS: dict[str, float] = {
 #: A bay narrower or shorter than this takes no car.
 MIN_BAY_W_M = 2.1
 MIN_BAY_L_M = 4.2
-#: Room a car leaves at the ends of its bay, in all.
-END_ROOM_M = 0.3
+#: How far a long car may stick out of its bay, in all.
+OVERHANG_M = 0.3
 
 Lot = tuple[str, BaseGeometry, str, bool]  # feature_id, polygon, land class, large vehicle
 Bay = tuple[str, BaseGeometry, str]  # key, rectangle, "mapped" or "generated"
@@ -156,14 +156,14 @@ def parked_cars(
         if not within.contains(shapely.Point(cx, cy)):
             continue
         shape = _pick(shapes, _stable(f"{key}/shape"))
-        if CAR_SHAPES[shape]["l"] > length - END_ROOM_M:
+        if CAR_SHAPES[shape]["l"] > length + OVERHANG_M:
             shape = "hatch"
-            if CAR_SHAPES[shape]["l"] > length - END_ROOM_M:
+            if CAR_SHAPES[shape]["l"] > length + OVERHANG_M:
                 continue
         colour = _pick(colours, _stable(f"{key}/colour"))
         # nose in or out, a little off centre and a degree or two off line
         sign = 1.0 if _stable(f"{key}/way") < 0.5 else -1.0
-        slack = (length - CAR_SHAPES[shape]["l"] - END_ROOM_M) / 2
+        slack = max(0.0, (length - CAR_SHAPES[shape]["l"]) / 2)
         along = (2 * _stable(f"{key}/along") - 1) * min(slack, 0.25)
         across = (2 * _stable(f"{key}/across") - 1) * min((wide - CAR_SHAPES[shape]["w"]) / 2, 0.12)
         turn = math.radians((2 * _stable(f"{key}/turn") - 1) * 2.0)

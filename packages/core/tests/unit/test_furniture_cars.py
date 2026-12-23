@@ -7,6 +7,7 @@ import math
 
 import pytest
 import shapely
+import shapely.affinity
 from shapely.geometry import box
 
 from three_dgeo_tiles.furniture import cars
@@ -68,7 +69,9 @@ def test_cars_fill_a_share_of_the_bays_and_sit_inside_them() -> None:
                 for sx, sy in ((1, 1), (1, -1), (-1, -1), (-1, 1))
             ]
         )  # fmt: skip
-        assert rects[it.feature_id].buffer(0.05).contains(car), it
+        # across the bay a car stays inside; a long one may stick out of an end a little
+        assert rects[it.feature_id].buffer(cars.OVERHANG_M / 2 + 0.1).contains(car), it
+        assert d["l"] <= 5.0 + cars.OVERHANG_M
     # the same bays give the same cars; more shapes and colours than one
     again, _ = cars.parked_cars(list(reversed(got)), SPEC, AOI.buffer(1000))
     assert again == items
@@ -80,7 +83,10 @@ def test_weights_limits_and_the_area() -> None:
     got = cars.bays(_row_of_spaces(60), NONE, SPEC, generated=False)
     spec = {"occupancy": 1.0, "shapes": {"van": 1}, "colours": {"red": 1}}
     items, _ = cars.parked_cars(got, spec, AOI)
-    assert {i.model for i in items} == {"car_hatch_red"}  # a 5.0 m van does not fit 5 m
+    assert {i.model for i in items} == {"car_van_red"}
+    short = [(k, shapely.affinity.scale(r, yfact=0.9), kind) for k, r, kind in got]
+    items, _ = cars.parked_cars(short, spec, AOI)
+    assert {i.model for i in items} == {"car_hatch_red"}  # a 5.0 m van does not fit 4.5 m
     assert cars.parked_cars(got, {"occupancy": 0.0}, AOI)[0] == []
     assert (
         cars.parked_cars(got, spec, box(0, 0, 25, 5))[0]

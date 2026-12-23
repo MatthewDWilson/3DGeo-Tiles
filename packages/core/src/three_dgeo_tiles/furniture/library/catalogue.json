@@ -67,13 +67,13 @@
    "added_in": "0.1.0"
   },
   "car_hatch_black": {
-   "description": "A parked hatchback, black: 3.9 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked hatchback, black: 3.9 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "hatch-black",
    "height_m": 1.48,
    "width_m": 1.74,
    "depth_m": 3.9,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_black",
@@ -84,13 +84,13 @@
    "added_in": "0.2.0"
   },
   "car_hatch_blue": {
-   "description": "A parked hatchback, blue: 3.9 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked hatchback, blue: 3.9 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "hatch-blue",
    "height_m": 1.48,
    "width_m": 1.74,
    "depth_m": 3.9,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_blue",
@@ -101,13 +101,13 @@
    "added_in": "0.2.0"
   },
   "car_hatch_grey": {
-   "description": "A parked hatchback, grey: 3.9 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked hatchback, grey: 3.9 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "hatch-grey",
    "height_m": 1.48,
    "width_m": 1.74,
    "depth_m": 3.9,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_grey",
@@ -118,13 +118,13 @@
    "added_in": "0.2.0"
   },
   "car_hatch_red": {
-   "description": "A parked hatchback, red: 3.9 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked hatchback, red: 3.9 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "hatch-red",
    "height_m": 1.48,
    "width_m": 1.74,
    "depth_m": 3.9,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_red",
@@ -135,13 +135,13 @@
    "added_in": "0.2.0"
   },
   "car_hatch_silver": {
-   "description": "A parked hatchback, silver: 3.9 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked hatchback, silver: 3.9 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "hatch-silver",
    "height_m": 1.48,
    "width_m": 1.74,
    "depth_m": 3.9,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_silver",
@@ -152,13 +152,13 @@
    "added_in": "0.2.0"
   },
   "car_hatch_white": {
-   "description": "A parked hatchback, white: 3.9 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked hatchback, white: 3.9 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "default",
    "height_m": 1.48,
    "width_m": 1.74,
    "depth_m": 3.9,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_white",
@@ -169,13 +169,13 @@
    "added_in": "0.2.0"
   },
   "car_sedan_black": {
-   "description": "A parked sedan, black: 4.6 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked sedan, black: 4.6 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "sedan-black",
    "height_m": 1.45,
    "width_m": 1.82,
    "depth_m": 4.6,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_black",
@@ -186,13 +186,13 @@
    "added_in": "0.2.0"
   },
   "car_sedan_blue": {
-   "description": "A parked sedan, blue: 4.6 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked sedan, blue: 4.6 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "sedan-blue",
    "height_m": 1.45,
    "width_m": 1.82,
    "depth_m": 4.6,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_blue",
@@ -203,13 +203,13 @@
    "added_in": "0.2.0"
   },
   "car_sedan_grey": {
-   "description": "A parked sedan, grey: 4.6 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked sedan, grey: 4.6 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "sedan-grey",
    "height_m": 1.45,
    "width_m": 1.82,
    "depth_m": 4.6,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_grey",
@@ -220,13 +220,13 @@
    "added_in": "0.2.0"
   },
   "car_sedan_red": {
-   "description": "A parked sedan, red: 4.6 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked sedan, red: 4.6 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "sedan-red",
    "height_m": 1.45,
    "width_m": 1.82,
    "depth_m": 4.6,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_red",
@@ -237,13 +237,13 @@
    "added_in": "0.2.0"
   },
   "car_sedan_silver": {
-   "description": "A parked sedan, silver: 4.6 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked sedan, silver: 4.6 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "sedan-silver",
    "height_m": 1.45,
    "width_m": 1.82,
    "depth_m": 4.6,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_silver",
@@ -254,13 +254,13 @@
    "added_in": "0.2.0"
   },
   "car_sedan_white": {
-   "description": "A parked sedan, white: 4.6 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked sedan, white: 4.6 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "sedan-white",
    "height_m": 1.45,
    "width_m": 1.82,
    "depth_m": 4.6,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_white",
@@ -271,13 +271,13 @@
    "added_in": "0.2.0"
   },
   "car_suv_black": {
-   "description": "A parked SUV, black: 4.6 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked SUV, black: 4.6 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "suv-black",
    "height_m": 1.7,
    "width_m": 1.87,
    "depth_m": 4.6,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_black",
@@ -288,13 +288,13 @@
    "added_in": "0.2.0"
   },
   "car_suv_blue": {
-   "description": "A parked SUV, blue: 4.6 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked SUV, blue: 4.6 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "suv-blue",
    "height_m": 1.7,
    "width_m": 1.87,
    "depth_m": 4.6,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_blue",
@@ -305,13 +305,13 @@
    "added_in": "0.2.0"
   },
   "car_suv_grey": {
-   "description": "A parked SUV, grey: 4.6 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked SUV, grey: 4.6 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "suv-grey",
    "height_m": 1.7,
    "width_m": 1.87,
    "depth_m": 4.6,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_grey",
@@ -322,13 +322,13 @@
    "added_in": "0.2.0"
   },
   "car_suv_red": {
-   "description": "A parked SUV, red: 4.6 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked SUV, red: 4.6 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "suv-red",
    "height_m": 1.7,
    "width_m": 1.87,
    "depth_m": 4.6,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_red",
@@ -339,13 +339,13 @@
    "added_in": "0.2.0"
   },
   "car_suv_silver": {
-   "description": "A parked SUV, silver: 4.6 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked SUV, silver: 4.6 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "suv-silver",
    "height_m": 1.7,
    "width_m": 1.87,
    "depth_m": 4.6,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_silver",
@@ -356,13 +356,13 @@
    "added_in": "0.2.0"
   },
   "car_suv_white": {
-   "description": "A parked SUV, white: 4.6 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked SUV, white: 4.6 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "suv-white",
    "height_m": 1.7,
    "width_m": 1.87,
    "depth_m": 4.6,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_white",
@@ -373,13 +373,13 @@
    "added_in": "0.2.0"
   },
   "car_ute_black": {
-   "description": "A parked ute (pick-up), black: 5.3 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked ute (pick-up), black: 5.3 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "ute-black",
    "height_m": 1.8,
    "width_m": 1.87,
    "depth_m": 5.3,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_black",
@@ -390,13 +390,13 @@
    "added_in": "0.2.0"
   },
   "car_ute_blue": {
-   "description": "A parked ute (pick-up), blue: 5.3 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked ute (pick-up), blue: 5.3 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "ute-blue",
    "height_m": 1.8,
    "width_m": 1.87,
    "depth_m": 5.3,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_blue",
@@ -407,13 +407,13 @@
    "added_in": "0.2.0"
   },
   "car_ute_grey": {
-   "description": "A parked ute (pick-up), grey: 5.3 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked ute (pick-up), grey: 5.3 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "ute-grey",
    "height_m": 1.8,
    "width_m": 1.87,
    "depth_m": 5.3,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_grey",
@@ -424,13 +424,13 @@
    "added_in": "0.2.0"
   },
   "car_ute_red": {
-   "description": "A parked ute (pick-up), red: 5.3 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked ute (pick-up), red: 5.3 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "ute-red",
    "height_m": 1.8,
    "width_m": 1.87,
    "depth_m": 5.3,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_red",
@@ -441,13 +441,13 @@
    "added_in": "0.2.0"
   },
   "car_ute_silver": {
-   "description": "A parked ute (pick-up), silver: 5.3 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked ute (pick-up), silver: 5.3 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "ute-silver",
    "height_m": 1.8,
    "width_m": 1.87,
    "depth_m": 5.3,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_silver",
@@ -458,13 +458,13 @@
    "added_in": "0.2.0"
   },
   "car_ute_white": {
-   "description": "A parked ute (pick-up), white: 5.3 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked ute (pick-up), white: 5.3 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "ute-white",
    "height_m": 1.8,
    "width_m": 1.87,
    "depth_m": 5.3,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_white",
@@ -475,13 +475,13 @@
    "added_in": "0.2.0"
   },
   "car_van_black": {
-   "description": "A parked van, black: 5.0 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked van, black: 5.0 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "van-black",
    "height_m": 1.95,
    "width_m": 1.92,
    "depth_m": 5.0,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_black",
@@ -492,13 +492,13 @@
    "added_in": "0.2.0"
   },
   "car_van_blue": {
-   "description": "A parked van, blue: 5.0 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked van, blue: 5.0 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "van-blue",
    "height_m": 1.95,
    "width_m": 1.92,
    "depth_m": 5.0,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_blue",
@@ -509,13 +509,13 @@
    "added_in": "0.2.0"
   },
   "car_van_grey": {
-   "description": "A parked van, grey: 5.0 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked van, grey: 5.0 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "van-grey",
    "height_m": 1.95,
    "width_m": 1.92,
    "depth_m": 5.0,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_grey",
@@ -526,13 +526,13 @@
    "added_in": "0.2.0"
   },
   "car_van_red": {
-   "description": "A parked van, red: 5.0 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked van, red: 5.0 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "van-red",
    "height_m": 1.95,
    "width_m": 1.92,
    "depth_m": 5.0,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_red",
@@ -543,13 +543,13 @@
    "added_in": "0.2.0"
   },
   "car_van_silver": {
-   "description": "A parked van, silver: 5.0 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked van, silver: 5.0 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "van-silver",
    "height_m": 1.95,
    "width_m": 1.92,
    "depth_m": 5.0,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_silver",
@@ -560,13 +560,13 @@
    "added_in": "0.2.0"
   },
   "car_van_white": {
-   "description": "A parked van, white: 5.0 m long, made of seven boxes (body, cabin glass, roof, four wheels).",
+   "description": "A parked van, white: 5.0 m long, a body, a cabin that narrows to the roof, and four wheels.",
    "class": "parked_car",
    "variant": "van-white",
    "height_m": 1.95,
    "width_m": 1.92,
    "depth_m": 5.0,
-   "triangles": 84,
+   "triangles": 70,
    "materials": [
     "glass",
     "paint_white",
