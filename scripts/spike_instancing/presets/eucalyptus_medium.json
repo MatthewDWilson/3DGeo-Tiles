@@ -1,0 +1,61 @@
+{
+  "_note": "Eucalypt, mature street/park gum (river red gum Eucalyptus camaldulensis; also blue gum E. globulus, manna gum E. viminalis, red ironbark E. sideroxylon, grey box E. microcarpa): EZ-Tree 'Ash Medium' with a tall, clear, thick trunk (crown base ~43% of height), 6 long crooked limbs rising at 28 deg (gnarliness 0.28) that fork into an irregular crown, a slight downward force so the twig tips droop, and leaves only on the outer 60% of each twig (start 0.4) at a narrow angle (20 deg), so the foliage hangs in separate clumps with gaps between them: an open, irregular crown taller than wide (H/W 1.33). Seed 12345.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 48,
+      "1": 30,
+      "2": 10,
+      "3": 5
+    },
+    "start": {
+      "1": 0.3,
+      "2": 0.4,
+      "3": 0.3
+    },
+    "angle": {
+      "1": 28,
+      "2": 45,
+      "3": 40
+    },
+    "children": {
+      "0": 6,
+      "1": 5,
+      "2": 3
+    },
+    "gnarliness": {
+      "0": 0.06,
+      "1": 0.28,
+      "2": 0.25,
+      "3": 0.15
+    },
+    "force": {
+      "strength": -0.02
+    },
+    "radius": {
+      "0": 2.0
+    },
+    "sections": {
+      "0": 12,
+      "1": 8,
+      "2": 4,
+      "3": 3
+    },
+    "segments": {
+      "0": 10,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "twist": {
+      "0": 0,
+      "1": 0
+    }
+  },
+  "leaves": {
+    "count": 12,
+    "size": 2.0,
+    "angle": 20,
+    "start": 0.4
+  }
+}
