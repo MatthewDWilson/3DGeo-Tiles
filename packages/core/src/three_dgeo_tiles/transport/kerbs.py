@@ -29,7 +29,9 @@ from three_dgeo_tiles.surfaces import polygonal, polygons_of, surface_height_at
 from three_dgeo_tiles.transport.rail import on_surface
 
 KERB_VERSION = "1"
-FOOTPATH_VERSION = "1"
+FOOTPATH_VERSION = "2"
+#: Side faces follow the edge to this tolerance (fewer, longer faces).
+EDGE_TOLERANCE_M = 0.03
 #: A kerb face goes this far below the road surface, so no gap shows on a slope.
 SINK_M = 0.1
 
@@ -164,6 +166,9 @@ def edge_faces(
     verts: list[FloatArray] = []
     faces: list[IndexArray] = []
     n = 0
+    # Rounded corners come as many short segments; a face does not need them.
+    edges = shapely.line_merge(edges) if edges.geom_type == "MultiLineString" else edges
+    edges = shapely.simplify(edges, EDGE_TOLERANCE_M)
     for line in shapely.get_parts(shapely.segmentize(edges, segment_m)):
         if line.geom_type != "LineString":
             continue

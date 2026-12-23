@@ -2,6 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.87.0] — 2026-12-23
+
+- Raised footpaths as a style option (workstream H, ADR 0112; the owner's answer to P2-34). No style file sets `road.footpath`, so default products are unchanged: on the fixture every stage fingerprint equals the release before.
+  - With `road.footpath`, mapped paved footpaths of the listed classes are lifted `raise_m`, to kerb height, with a face around their outer edge.
+  - No new feature, tile, metadata field or extension. Plan §5.4 says so.
+  - Measured at Porirua, Christchurch and Kaiapoi: +0.3% to +1.2% product size, validator 0 errors and 0 warnings. With furniture and kerbs as well, Christchurch 500 m is 0.2 points over the H2 size budget (+5.2% against +5%).
+
 ## [0.86.0] — 2026-12-23
 
 - `docs/reference/landmark-policy.md`: a draft policy for the owner on replacing famous buildings with third-party 3D models (workstream I, part 3). It sets out the rights in a building and in a model of it (copyright term, freedom of panorama in 43 countries, heritage laws, trademarks, provenance) and the checks a model must pass. "Safe if the building is old" is half right. Not legal advice; documentation only.

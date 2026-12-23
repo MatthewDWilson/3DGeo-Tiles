@@ -92,3 +92,21 @@ Before is the furniture set above. After adds `road.kerb` to the same style (sam
 - **Seen at 1.7 m:** a continuous raised edge on both sides of residential streets at Kaiapoi and Porirua, open at side roads and driveways. In central Christchurch the kerb is broken into short pieces where footpaths meet the road. At 20 m the kerb is a thin line.
 - **Limits:** see ADR 0112.
 - `kerbs/report.json` holds the poses and frame times.
+
+## Raised footpaths (H2, ADR 0112)
+
+Before is the kerbs set above. After adds `road.footpath` (`footway` and `pedestrian`, 0.12 m) to the same style.
+
+![before and after](footpaths/before-after.jpg)
+
+| Site | Raised footpaths | Face triangles | Transport layer | Share of the product | Frame time (software) | Validator |
+|---|---|---|---|---|---|---|
+| Porirua | 558 | 32,952 | 8.13 → 8.54 MB | +0.3% | −2.2% | 0 errors, 0 warnings |
+| Christchurch, 500 m | 193 | 7,022 | 0.81 → 0.89 MB | +1.2% | +2.0% | 0 errors, 0 warnings |
+| Kaiapoi | 367 | 59,186 | 8.47 → 9.18 MB | +0.4% | −0.3% | 0 errors, 0 warnings |
+
+- **All of H2 together (furniture, kerbs, raised footpaths) on the H1 "after" set:** size +2.3% at Porirua, **+5.2% at Christchurch** and +1.8% at Kaiapoi; frame time +3.6%, +5.5% and +4.2%.
+- **Christchurch is over the +5% size budget by 0.2 points.** It is the smallest and densest product (6.6 MB), where the three options add 345 KB. One attempt to cut the cost (side faces follow the edge to 3 cm, with fewer and longer faces) took the footpath share there from 101 KB to 81 KB. The overrun is put to the owner with the merge question; the budget is not changed here.
+
+- **Seen at 1.7 m:** footpaths stand as slabs level with the kerb top. The grass strip beside them stays lower. Limits: see ADR 0112.
+- `footpaths/report.json` holds the poses and frame times.
