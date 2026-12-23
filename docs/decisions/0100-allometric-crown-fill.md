@@ -46,3 +46,34 @@
   (about 1 km, the owner on #24 and #32) is the next budget question.
 - The lattice spacing is a regional choice. Where LiDAR resolves single crowns, the
   setting stays off.
+
+## Amendment: jitter without rows (2026-12-24)
+
+**Why:** the owner saw "striping effects in the tree positions, like they are in jittered rows" in the wide Mamirauá view (hub #24, 2026-12-23).
+
+**The cause:** the x and y jitters came from one multiplicative hash with salts 1 and 2, which only flipped low bits. The two jitters were tied, and (y − x) took four values per cell, so every filled tree lay on one of four diagonal lines. Together with the ±0.3 × spacing jitter, the lattice showed from a distance.
+
+**The change** (`CROWN_FILL_ALGORITHM` 4, `PATCH_SHRUBS_ALGORITHM` 4):
+- **The hash:** SplitMix64 over the packed lattice index, with the salt mixed in, so the x and y jitters are independent.
+- **The jitter:** each point lies anywhere in the middle 70% of its cell (`JITTER_MARGIN` 0.15), so neighbours stay at least 2.4 m apart.
+- **Seams still agree:** the lattice stays global, so neighbouring cells place the same points along their seam. The shrub lattice of ADR 0107 uses the same function.
+
+**Seam duplicates:** the claim above that "the 0.5 m-rounded feature IDs never collide" held only within one cell.
+- **How they arise:** cells segment their own windows, so one cell can keep a crown as a watershed tree while its neighbour fills the same crown from the lattice. Two trees on raster centres 0.5 m apart across the seam then round to one ID.
+- **Measured:** the first Tapajós rebuild with the new jitter failed on 37 such duplicates.
+- **The fix:** when the cells' results are combined, a tree whose ID an earlier cell (in step order) already gave is dropped. The drops are counted as `seam_duplicates_dropped` in the stage stats. Builds without duplicates are unchanged.
+
+**Tapajós, measured on the full builds:**
+
+| | Before | After |
+|---|---|---|
+| Trees | 50,555 | 50,439 (37 seam duplicates dropped) |
+| Nearest neighbour, median | 6.02 m | 5.02 m |
+| Nearest neighbour, 5th percentile | 4.00 m | 2.24 m |
+| Density across the cell along (y − x), 16 bins: peak / trough, relative to the mean | 2.07 / 0.04 | 1.02 / 0.96 |
+| Density along (y + x): peak / trough | 2.17 / 0.36 | 1.03 / 0.97 |
+| Validator | 0 errors | 0 errors |
+| QA | pass | pass |
+| Size | 112 MB | 112 MB |
+
+Renders: `docs/evidence/amazon/tapajos-lattice-jitter.jpg`.
