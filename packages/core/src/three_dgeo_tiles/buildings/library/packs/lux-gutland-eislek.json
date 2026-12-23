@@ -1,0 +1,1114 @@
+{
+ "format": 1,
+ "id": "lux-gutland-eislek",
+ "version": "0.1.0",
+ "region": "lux-gutland-eislek",
+ "name": "Gutland, Moselle and Éislek, Luxembourg",
+ "description": "Luxembourg outside the capital and the steel towns: villages and small towns of rendered stone houses in off-white, cream and ochre with stone surrounds under steep dark slate roofs, long farmhouses with dwelling and barn under one ridge, small blocks of flats, and metal-clad sheds in the activity zones.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/LUX.md",
+  "confidence": "low",
+  "note": "No statistics on materials or colours exist for Luxembourg. Era shares come from the national 2011 census and are not regional; sizes of new houses and flats from STATEC completions. Materials, roof forms and pitch follow communal rules and the survey's reading of a few photographs. Colours, windows, doors, porches, balconies and every non-residential look are the compiler's judgement, not yet checked by a person. In no_lidar, half-hipped and complex roofs are counted as gable and mansards as hip, because no_lidar takes only four forms; the commercial_midrise entry is judgement because the survey's office row is empty."
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "use": "gutland-village-house",
+    "weight": 0.16,
+    "note": "The 0.05 of houses in exposed stone are folded in here."
+   },
+   {
+    "id": "gutland-half-hip-village-house",
+    "label": "Old village house, half-hipped slate roof",
+    "weight": 0.08,
+    "eras": "pre-1946",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f1efe6",
+       "weight": 0.38
+      },
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6d2a3",
+       "weight": 0.14
+      },
+      {
+       "colour": "#d2c0a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#cfccb9",
+       "weight": 0.08
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#cdbf9f"
+    },
+    "base": {
+     "material": "stone_ashlar",
+     "height_m": 0.5,
+     "colour": "#b5a98f"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.9,
+     "width": 0.36,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.2
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5b3d28",
+       "weight": 0.35
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6e2b25",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.8,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d424b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#33363b",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5a5f66",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7d858c",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.15
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.9,
+     "width_share": 0.15
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 13.0,
+     "depth_m": 9.5,
+     "roof_form": "half_hip",
+     "pitch_deg": 42
+    }
+   },
+   {
+    "use": "gutland-postwar-house",
+    "weight": 0.32
+   },
+   {
+    "use": "gutland-estate-house-l",
+    "weight": 0.26
+   },
+   {
+    "use": "gutland-hipped-bungalow",
+    "weight": 0.08
+   },
+   {
+    "use": "gutland-flat-roof-dark-house",
+    "weight": 0.06
+   },
+   {
+    "use": "gutland-timber-clad-house",
+    "weight": 0.04
+   }
+  ],
+  "attached_house": [
+   {
+    "use": "gutland-village-row-house",
+    "weight": 0.28
+   },
+   {
+    "id": "moselle-town-house",
+    "label": "Moselle town house, coloured render",
+    "weight": 0.18,
+    "eras": "1800-1930",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.28
+      },
+      {
+       "colour": "#e6d2a3",
+       "weight": 0.22
+      },
+      {
+       "colour": "#f1efe6",
+       "weight": 0.18
+      },
+      {
+       "colour": "#c9a877",
+       "weight": 0.12
+      },
+      {
+       "colour": "#b9c6d8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a8503f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#cdbf9f"
+    },
+    "base": {
+     "material": "stone_ashlar",
+     "height_m": 1.0,
+     "colour": "#c2b08c"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.3,
+     "storey_m": 3.1,
+     "width": 0.4,
+     "height": 0.55,
+     "sill_m": 0.8,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.2
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5b3d28",
+       "weight": 0.35
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6e2b25",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.65,
+      "fibre_cement": 0.15,
+      "clay_pantile": 0.15,
+      "standing_seam": 0.05
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d424b",
+       "weight": 0.4
+      },
+      {
+       "colour": "#33363b",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5a5f66",
+       "weight": 0.12
+      },
+      {
+       "colour": "#8a4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#4f3b33",
+       "weight": 0.08
+      },
+      {
+       "colour": "#7d858c",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.15
+    },
+    "balcony": {
+     "share": 0.25,
+     "kind": "wrought-iron balcony or French balcony"
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.5,
+     "width_share": 0.2
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 7.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 40
+    }
+   },
+   {
+    "id": "gutland-row-farmhouse",
+    "label": "Former farmhouse in the street row",
+    "weight": 0.14,
+    "eras": "pre-1919",
+    "note": "The arched barn gate beside the dwelling cannot be expressed; only the dwelling door is given.",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f1efe6",
+       "weight": 0.38
+      },
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6d2a3",
+       "weight": 0.14
+      },
+      {
+       "colour": "#d2c0a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#cfccb9",
+       "weight": 0.08
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#cdbf9f"
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 0.5,
+     "colour": "#b5a98f"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.9,
+     "width": 0.33,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.4
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5b3d28",
+       "weight": 0.35
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6e2b25",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.7,
+      "fibre_cement": 0.2,
+      "clay_pantile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d424b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#33363b",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5a5f66",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7d858c",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.15
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.6,
+     "width_share": 0.1
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 16.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 40
+    }
+   },
+   {
+    "use": "gutland-postwar-row-house",
+    "weight": 0.26
+   },
+   {
+    "use": "gutland-mansard-town-house",
+    "weight": 0.08
+   },
+   {
+    "id": "eislek-stone-row-house",
+    "label": "Row house in bare stone",
+    "weight": 0.06,
+    "eras": "pre-1919",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#a89c84",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a8478",
+       "weight": 0.35
+      },
+      {
+       "colour": "#c2b08c",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#cdbf9f"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.4,
+     "storey_m": 3.0,
+     "width": 0.36,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.15
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5b3d28",
+       "weight": 0.35
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6e2b25",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.8,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d424b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#33363b",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5a5f66",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7d858c",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.6,
+     "width_share": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 7.5,
+     "depth_m": 9.5,
+     "roof_form": "gable",
+     "pitch_deg": 40
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "use": "gutland-residence-gable",
+    "weight": 0.4
+   },
+   {
+    "use": "gutland-residence-flat-roof",
+    "weight": 0.23
+   },
+   {
+    "use": "gutland-older-town-flats",
+    "weight": 0.15
+   },
+   {
+    "id": "gutland-residence-hip-u",
+    "label": "Residence around a court, hipped roof",
+    "weight": 0.1,
+    "eras": "1990-2010",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f1efe6",
+       "weight": 0.42
+      },
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.24
+      },
+      {
+       "colour": "#cecbc3",
+       "weight": 0.19
+      },
+      {
+       "colour": "#d2c0a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e6d2a3",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.08
+    },
+    "base": {
+     "material": "render_smooth",
+     "height_m": 0.6,
+     "lightness": -0.2
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 3.0,
+     "width": 0.42,
+     "height": 0.52,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8c9296",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.2,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.5,
+      "slate": 0.4,
+      "concrete_tile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d424b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#33363b",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5a5f66",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7d858c",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "projecting balcony, metal railing"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.1
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 26.0,
+     "depth_m": 12.0,
+     "roof_form": "hip",
+     "pitch_deg": 32,
+     "plan": "U",
+     "wing_m": [
+      9.0,
+      7.0
+     ]
+    }
+   },
+   {
+    "use": "gutland-mansard-flats",
+    "weight": 0.05
+   },
+   {
+    "use": "gutland-residence-dark",
+    "weight": 0.07
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "use": "moselle-main-street-shop-house",
+    "weight": 0.4
+   },
+   {
+    "use": "moselle-sandstone-shop-house",
+    "weight": 0.15
+   },
+   {
+    "id": "gutland-village-cafe-shop",
+    "label": "Village cafe or shop, two storeys",
+    "weight": 0.13,
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f1efe6",
+       "weight": 0.38
+      },
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6d2a3",
+       "weight": 0.14
+      },
+      {
+       "colour": "#d2c0a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#cfccb9",
+       "weight": 0.08
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#cdbf9f"
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.5,
+     "lightness": -0.2
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5b3d28",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.6,
+      "fibre_cement": 0.3,
+      "clay_pantile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d424b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#33363b",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5a5f66",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7d858c",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.15
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.8,
+     "width_share": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 38
+    }
+   },
+   {
+    "use": "gutland-rendered-shop-flat",
+    "weight": 0.08
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.14,
+    "typical": {
+     "roof_form": "flat"
+    },
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Weight: the survey's flat (0.30) and metal-cladding and block shares, which the survey itself calls judgement; retail sheds were not looked at. Everything visual: judgement."
+   },
+   {
+    "use": "intl-glazed-showroom",
+    "weight": 0.1,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Weight: judgement (the survey gives glass 0.03 and block 0.05, both judgement). Everything visual: judgement."
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "use": "gutland-rendered-office-pitched",
+    "weight": 0.3
+   },
+   {
+    "use": "gutland-rendered-office-flat",
+    "weight": 0.2
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.25,
+    "typical": {
+     "storeys": 4
+    },
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement throughout; an international look, assumed present in the activity zones and towns."
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.15,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement throughout; rare outside the capital and the south."
+   },
+   {
+    "use": "intl-metal-panel-office",
+    "weight": 0.1
+   }
+  ],
+  "tower": [
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.35,
+    "typical": {
+     "storeys": 12
+    },
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement throughout. The survey has no evidence of towers in this region."
+   },
+   {
+    "use": "intl-precast-residential-tower",
+    "weight": 0.3
+   },
+   {
+    "use": "gutland-rendered-slab-block",
+    "weight": 0.35
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.45,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Weight: the survey's metal-cladding share (0.65) split with the annex look; the survey's shares are its reading of two photographs (lux-37, lux-39). Pitch of 10 to 25 degrees and the 12 m height limit: literature (lux-10)."
+   },
+   {
+    "use": "intl-shed-with-office-annex",
+    "weight": 0.2,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Weight: judgement from the survey's flat share (0.45). Form: one photograph of unknown location (lux-39)."
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.15,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Weight: the survey's precast share (0.15), judgement."
+   },
+   {
+    "use": "intl-block-workshop",
+    "weight": 0.1,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Weight: the survey's concrete-block share (0.10), judgement."
+   },
+   {
+    "use": "gutland-rendered-workshop",
+    "weight": 0.1
+   }
+  ],
+  "farm_building": [
+   {
+    "use": "gutland-long-farmhouse",
+    "weight": 0.36,
+    "note": "The barn half has an arched gate, small byre windows and loft hatches; the format gives one window pattern for the whole front."
+   },
+   {
+    "use": "gutland-half-hip-farmhouse",
+    "weight": 0.2
+   },
+   {
+    "use": "gutland-courtyard-farm",
+    "weight": 0.12,
+    "note": "The door is the yard or barn gate; the gatehouse and yard wall cannot be expressed."
+   },
+   {
+    "id": "eislek-stone-barn",
+    "label": "Barn in bare rubble stone",
+    "weight": 0.1,
+    "eras": "1750-1920",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#8a8478",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a89c84",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6f6a62",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 5.0,
+     "storey_m": 3.5,
+     "width": 0.14,
+     "height": 0.18,
+     "sill_m": 1.8,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5b3d28",
+       "weight": 0.6
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.4
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.2,
+     "height_m": 3.6
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.5,
+      "fibre_cement": 0.2,
+      "corrugated_metal": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d424b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#33363b",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9bcbf",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.15
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 16.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 38
+    }
+   },
+   {
+    "use": "gutland-timber-board-barn",
+    "weight": 0.05
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.17,
+    "wall_palette": [
+     {
+      "colour": "#5a5d61",
+      "weight": 0.3
+     },
+     {
+      "colour": "#3d5a43",
+      "weight": 0.3
+     },
+     {
+      "colour": "#9a9da0",
+      "weight": 0.25
+     },
+     {
+      "colour": "#7a6a55",
+      "weight": 0.15
+     }
+    ],
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Weight: the survey's metal-roof share (0.20), which it calls judgement; modern sheds were not surveyed. Metal roofs allowed on detached farm volumes: literature (lux-10)."
+   }
+  ]
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.2,
+    "2": 0.7,
+    "3": 0.1
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "gable": 0.75,
+    "hip": 0.14,
+    "flat": 0.08,
+    "shed": 0.03
+   },
+   "pitch_deg": [
+    30,
+    45
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "2": 0.75,
+    "3": 0.25
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "gable": 0.89,
+    "hip": 0.08,
+    "flat": 0.03
+   },
+   "pitch_deg": [
+    30,
+    45
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "3": 0.65,
+    "4": 0.35
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "gable": 0.55,
+    "flat": 0.3,
+    "hip": 0.15
+   },
+   "pitch_deg": [
+    30,
+    45
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.15,
+    "2": 0.25,
+    "3": 0.45,
+    "4": 0.15
+   },
+   "storey_m": 3.2,
+   "roof_forms": {
+    "gable": 0.6,
+    "flat": 0.3,
+    "hip": 0.1
+   },
+   "pitch_deg": [
+    30,
+    45
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.4,
+    "4": 0.4,
+    "5": 0.2
+   },
+   "storey_m": 3.4,
+   "roof_forms": {
+    "flat": 0.6,
+    "gable": 0.3,
+    "hip": 0.1
+   },
+   "pitch_deg": [
+    30,
+    42
+   ]
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.85,
+    "2": 0.15
+   },
+   "storey_m": 7.0,
+   "roof_forms": {
+    "gable": 0.5,
+    "flat": 0.45,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    10,
+    25
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.25,
+    "2": 0.75
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "gable": 0.9,
+    "shed": 0.07,
+    "hip": 0.03
+   },
+   "pitch_deg": [
+    30,
+    45
+   ]
+  }
+ }
+}

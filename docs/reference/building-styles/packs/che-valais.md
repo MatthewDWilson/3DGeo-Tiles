@@ -1,0 +1,11 @@
+# che-valais: batch 2 report
+- Looks: 48 (detached_house 7, attached_house 6, apartment_block 7, shop_office_lowrise 6, commercial_midrise 6, tower 4, industrial_shed 5, farm_building 7).
+- Shared `intl-` looks: 14. Copies of che-mittelland looks (same id and label): 7 unchanged apart from weight, 10 changed. New regional looks: 17.
+- Changed copies: che-ml-rendered-gable-house, che-ml-new-gable-house-l-plan, che-ml-rendered-row-house, che-ml-semi-detached-pair, che-ml-timber-clad-row-house, che-ml-postwar-gable-block, che-ml-pitched-block-1980s, che-ml-old-town-shop-house, che-ml-new-residential-tower, che-ml-rendered-farmhouse.
+- New: che-vs-chalet-on-rendered-base, che-vs-old-larch-log-house, che-vs-chalet-l-plan, che-vs-stone-house, che-vs-village-core-log-house, che-vs-valley-town-street-house, che-vs-chalet-apartment-block, che-vs-valley-flat-roof-block, che-vs-resort-residence, che-vs-chalet-shop-building, che-vs-timber-inn, che-vs-chalet-hotel, che-vs-raccard, che-vs-log-barn, che-vs-log-farmhouse, che-vs-stone-barn, che-vs-val-dilliez-farmhouse.
+- Distinct: blackened larch log houses, raccards and log barns on stone bases under stone-slab roofs; chalets, chalet blocks and chalet hotels with wide eaves (1.3 to 1.5 m) and full-width balconies; grey fibre-cement, slab and metal roofs at 22 to 28 degrees; flat-roofed rendered valley blocks.
+- Confidence: low. Storeys and eras are GWS statistics; material shares and colours are the survey's judged columns.
+- Dark: common here. Own dark looks: old log house 0.12, core log house 0.12, dark shares in every chalet palette, all log farm buildings.
+- Materials: the squared-log wall (`timber_log`, weathered larch) is now used on the seven log looks; the chalet looks stay `weatherboard_painted`.
+- Not expressible: timber upper storey on a rendered storey (base at 2.6 m stands in), posts and stone discs under a raccard, a balcony on every floor.
+- Candidate shared looks: the chalet, chalet block and chalet hotel fit che-prealps, che-graubunden and Alpine FRA, AUT, ITA.
