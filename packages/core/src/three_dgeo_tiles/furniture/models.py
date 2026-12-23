@@ -41,9 +41,9 @@ MATERIALS: dict[str, dict[str, Any]] = {
     "lamp": {"texture": None, "alpha": False, "color": [0.92, 0.91, 0.84, 1.0]},
     "panel": {"texture": None, "alpha": False, "color": [0.66, 0.74, 0.78, 1.0]},
     "sign": {"texture": None, "alpha": False, "color": [0.95, 0.76, 0.12, 1.0]},
-    # Parked cars (ADR 0116): one body material per paint colour, dark glass and tyres.
+    # Parked cars (ADR 0116): one body material per paint colour, and one dark
+    # material for the glass and the tyres (a third material costs 0.6 KB per model per tile).
     "glass": {"texture": None, "alpha": False, "color": [0.10, 0.13, 0.16, 1.0]},
-    "tyre": {"texture": None, "alpha": False, "color": [0.07, 0.07, 0.08, 1.0]},
     "paint_white": {"texture": None, "alpha": False, "color": [0.90, 0.90, 0.88, 1.0]},
     "paint_silver": {"texture": None, "alpha": False, "color": [0.62, 0.64, 0.66, 1.0]},
     "paint_grey": {"texture": None, "alpha": False, "color": [0.33, 0.35, 0.37, 1.0]},
@@ -310,7 +310,7 @@ def car(shape: str, colour: str) -> Model:
     for zc in (z0 + 0.19 * length, z1 - 0.17 * length):
         for side in (-1.0, 1.0):
             x0, x1 = sorted((side * (half - 0.2), side * (half + 0.01)))
-            m.box("tyre", (x0, 0.0, zc - WHEEL_M / 2), (x1, WHEEL_M, zc + WHEEL_M / 2))
+            m.box("glass", (x0, 0.0, zc - WHEEL_M / 2), (x1, WHEEL_M, zc + WHEEL_M / 2))
     return _model(f"car_{shape}_{colour}", m)
 
 

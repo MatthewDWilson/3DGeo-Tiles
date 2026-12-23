@@ -55,7 +55,7 @@ Feature ids are `furniture:rule:car:<car park or space feature_id>:<n>`. The cla
 
 - **Shapes:** hatchback (3.9 m), sedan (4.6 m), SUV (4.6 m), ute (5.3 m) and van (5.0 m).
 - **Colours:** white, silver, grey, black, blue and red.
-- **Build:** each is generated in code: a body box, a cabin that narrows to a painted roof, and four wheel boxes. That is 70 triangles and three flat materials (paint, glass, tyre), with no texture.
+- **Build:** each is generated in code: a body box, a cabin that narrows to a painted roof, and four wheel boxes. That is 70 triangles and two flat materials (the paint, and one dark material for glass and tyres), with no texture.
 - **Thirty models**, one per shape and colour, because the instancing extension has no per-instance colour that CesiumJS draws.
 - **The eight earlier models are byte-identical** (their hashes in `library.lock` are unchanged).
 - **Licence:** as the rest of the library (generated here; CC BY 4.0 for the models is still the owner's to confirm, P2-33).

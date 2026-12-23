@@ -30,7 +30,7 @@ from three_dgeo_tiles.terrain import parking
 
 CLASS = "parked_car"
 #: Bump when the cars or their models change, so that cached layers are rebuilt.
-CARS_VERSION = "2"
+CARS_VERSION = "3"
 #: Bay geometry when the style gives none: the default style's ``ground.parking``.
 BAY_DEFAULTS: dict[str, float] = {
     "bay_w_m": 2.5,
