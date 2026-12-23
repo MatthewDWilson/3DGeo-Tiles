@@ -103,7 +103,9 @@ def shifted(rgb: Sequence[float], lightness: float) -> tuple[float, float, float
     return colorsys.hls_to_rgb(h, min(max(li + lightness, 0.0), 1.0), s)
 
 
-def tone(spec: Mapping[str, Any] | None, wall: Sequence[float], default: float) -> tuple[float, float, float]:  # fmt: skip
+def tone(
+    spec: Mapping[str, Any] | None, wall: Sequence[float], default: float
+) -> tuple[float, float, float]:
     """A trim or frame colour: a fixed ``colour``, else the wall colour shifted by
     ``lightness`` (``default`` without a spec)."""
     if spec and "colour" in spec:
@@ -284,15 +286,29 @@ def pack_layout(pack: Mapping[str, Any]) -> dict[str, Any]:
             t = look["typical"]
             for k, colour in enumerate(look_colours(look)):
                 w = float(t["width_m"])
-                slots.append({
-                    "key": key, "look": look["id"], "colour": colour, "variant": k,
-                    "e": round(e + w / 2, 3), "n": round(row_n, 3),
-                    "width_m": w, "depth_m": float(t["depth_m"]),
-                })  # fmt: skip
+                slots.append(
+                    {
+                        "key": key,
+                        "look": look["id"],
+                        "colour": colour,
+                        "variant": k,
+                        "e": round(e + w / 2, 3),
+                        "n": round(row_n, 3),
+                        "width_m": w,
+                        "depth_m": float(t["depth_m"]),
+                    }
+                )
                 e += w + FIGURE_SPACE_M + GAP_M
             e += GAP_M  # a wider gap between looks
-        labels.append({"key": key, "label": ARCHETYPE_LABELS[key], "e": -4.0, "n": round(n0 + 1.0, 3),
-                       "count": len(looks)})  # fmt: skip
+        labels.append(
+            {
+                "key": key,
+                "label": ARCHETYPE_LABELS[key],
+                "e": -4.0,
+                "n": round(n0 + 1.0, 3),
+                "count": len(looks),
+            }
+        )
         width = max(width, e)
         n0 += LABEL_DEPTH_M + depth + ROW_GAP_M
     return {"slots": slots, "labels": labels, "extent": [-6.0, 0.0, round(width, 3), round(n0, 3)]}
@@ -315,7 +331,9 @@ def _gltf(tri: FloatArray, e: float, n: float) -> tuple[FloatArray, FloatArray]:
 
 
 def _prim(
-    label: str, material: MaterialSpec, parts: list[tuple[FloatArray, FloatArray, FloatArray | None, tuple[int, int, int] | None]]  # noqa: E501
+    label: str,
+    material: MaterialSpec,
+    parts: list[tuple[FloatArray, FloatArray, FloatArray | None, tuple[int, int, int] | None]],
 ) -> PrimitiveSpec:
     pos = np.concatenate([p[0] for p in parts]).astype(np.float32)
     nrm = np.concatenate([p[1] for p in parts]).astype(np.float32)
@@ -324,15 +342,23 @@ def _prim(
         uv = np.concatenate([p[2] for p in parts if p[2] is not None]).astype(np.float32)
     col = None
     if parts[0][3] is not None:
-        col = np.concatenate([
-            np.tile(np.asarray([*p[3], 255], dtype=np.uint8), (len(p[0]), 1))
-            for p in parts if p[3] is not None
-        ])  # fmt: skip
+        col = np.concatenate(
+            [
+                np.tile(np.asarray([*p[3], 255], dtype=np.uint8), (len(p[0]), 1))
+                for p in parts
+                if p[3] is not None
+            ]
+        )
     return PrimitiveSpec(
-        positions=pos, indices=np.arange(len(pos), dtype=np.uint32),
-        feature_ids=np.zeros(len(pos), dtype=np.uint32), material=material, label=label,
-        normals=nrm, colors=col, texcoords=uv,
-    )  # fmt: skip
+        positions=pos,
+        indices=np.arange(len(pos), dtype=np.uint32),
+        feature_ids=np.zeros(len(pos), dtype=np.uint32),
+        material=material,
+        label=label,
+        normals=nrm,
+        colors=col,
+        texcoords=uv,
+    )
 
 
 def pack_glb(
@@ -349,9 +375,12 @@ def pack_glb(
         t, w = look["typical"], look["windows"]
         eaves = int(t["storeys"]) * float(w["storey_m"])
         shape = tp.template(
-            float(t["width_m"]), float(t["depth_m"]), eaves, str(t["roof_form"]),
+            float(t["width_m"]),
+            float(t["depth_m"]),
+            eaves,
+            str(t["roof_form"]),
             float(t.get("pitch_deg", 25.0)),
-        )  # fmt: skip
+        )
         e, n = float(slot["e"]), float(slot["n"])
         uv, _ = walls_mod.fitted_wall_uv(shape.walls, 0.0, float(w["bay_m"]), float(w["storey_m"]))
         pos, nrm = _gltf(shape.walls, e, n)
@@ -360,7 +389,9 @@ def pack_glb(
         )
         rmat = roof_material(look, int(slot["variant"]))
         pattern = str(materials[rmat].get("legacy_pattern", "membrane"))
-        pal = sorted(look["roof"]["fallback_palette"], key=lambda c: (-float(c["weight"]), c["colour"]))  # fmt: skip
+        pal = sorted(
+            look["roof"]["fallback_palette"], key=lambda c: (-float(c["weight"]), c["colour"])
+        )
         roof_colour = str(pal[int(slot["variant"]) % len(pal)]["colour"]).lower()
         mean = textures.roof_mean(pattern, 0)
         rgb = tuple(min(255, round(255 * c / mean)) for c in rgb_of(roof_colour))
@@ -382,23 +413,35 @@ def pack_glb(
             c, d = (x + DOOR_W_M / 2, y, DOOR_H_M), (x - DOOR_W_M / 2, y, DOOR_H_M)
             quad = np.asarray([[a, b, c], [a, c, d]], dtype=np.float64)
             dpos, dnrm = _gltf(quad, e, n)
-            door_parts.append((dpos, dnrm, None, tuple(round(255 * v) for v in rgb_of(door_colour))))
-        drawn.append({
-            **slot, "height_m": round(shape.height_m, 2), "eaves_m": round(eaves, 2),
-            "roof_material": rmat, "roof_colour": roof_colour, "door_colour": door_colour,
-        })  # fmt: skip
+            door_parts.append(
+                (dpos, dnrm, None, tuple(round(255 * v) for v in rgb_of(door_colour)))
+            )
+        drawn.append(
+            {
+                **slot,
+                "height_m": round(shape.height_m, 2),
+                "eaves_m": round(eaves, 2),
+                "roof_material": rmat,
+                "roof_colour": roof_colour,
+                "door_colour": door_colour,
+            }
+        )
     prims: list[PrimitiveSpec] = []
     for (key, look_id, colour), parts in sorted(wall_parts.items()):
         look = looks[(key, look_id)]
         mat = materials[look["wall"]["material"]]
         cell = preview_cell(look, mat, colour)
         name = f"walls-{key}-{look_id}-{colour[1:]}"
-        spec = MaterialSpec(name, roughness=float(mat["roughness"]), texture=TextureSpec(cell, repeat=True))  # fmt: skip
+        spec = MaterialSpec(
+            name, roughness=float(mat["roughness"]), texture=TextureSpec(cell, repeat=True)
+        )
         prims.append(_prim(name, spec, parts))
     for pattern, parts in sorted(roof_parts.items()):
         spec = MaterialSpec(
-            f"roofs-{pattern}", roughness=0.8, texture=TextureSpec(textures.roof(pattern, 0), repeat=True)
-        )  # fmt: skip
+            f"roofs-{pattern}",
+            roughness=0.8,
+            texture=TextureSpec(textures.roof(pattern, 0), repeat=True),
+        )
         prims.append(_prim(f"roofs-{pattern}", spec, parts))
     if door_parts:
         prims.append(_prim("doors", MaterialSpec("doors", roughness=0.7), door_parts))
@@ -409,29 +452,43 @@ def pack_glb(
 
 
 def _look_record(
-    key: str, look: Mapping[str, Any], materials: Mapping[str, Mapping[str, Any]],
+    key: str,
+    look: Mapping[str, Any],
+    materials: Mapping[str, Mapping[str, Any]],
     described: Mapping[str, Any],
-) -> dict[str, Any]:  # fmt: skip
+) -> dict[str, Any]:
     wall = look["wall"]
     wall_rgb = rgb_of(look_colours(look, 1)[0])
     return {
-        "id": look["id"], "key": key, "label": look["label"], "weight": look["weight"],
-        "eras": look.get("eras"), "note": look.get("note"), "when": look.get("when"),
-        "wall_material": wall["material"], "wall_label": materials[wall["material"]]["label"],
+        "id": look["id"],
+        "key": key,
+        "label": look["label"],
+        "weight": look["weight"],
+        "eras": look.get("eras"),
+        "note": look.get("note"),
+        "when": look.get("when"),
+        "wall_material": wall["material"],
+        "wall_label": materials[wall["material"]]["label"],
         "wall_palette": wall["palette"],
         "trim": hex_of(tone(look.get("trim"), wall_rgb, 0.25)),
         "windows": look["windows"],
-        "roof_materials": {m: {"share": s, "label": materials[m]["label"]} for m, s in look["roof"]["materials"].items()},  # noqa: E501
+        "roof_materials": {
+            m: {"share": s, "label": materials[m]["label"]}
+            for m, s in look["roof"]["materials"].items()
+        },
         "roof_palette": look["roof"]["fallback_palette"],
         "eaves_m": look["roof"].get("eaves_m"),
         "door_palette": (look.get("door") or {}).get("palette"),
-        "balcony": look.get("balcony"), "base": look.get("base"),
+        "balcony": look.get("balcony"),
+        "base": look.get("base"),
         "typical": look["typical"],
         "catalogue": dict(described),
-    }  # fmt: skip
+    }
 
 
-def build_gallery(out: Path, page_dir: Path, library: Path = packs_mod.LIBRARY_DIR) -> dict[str, Any]:  # fmt: skip
+def build_gallery(
+    out: Path, page_dir: Path, library: Path = packs_mod.LIBRARY_DIR
+) -> dict[str, Any]:
     """Write the gallery of every pack in ``library`` into ``out`` and return
     ``gallery.json``'s content."""
     ids = packs_mod.check_library(library)
@@ -442,13 +499,19 @@ def build_gallery(out: Path, page_dir: Path, library: Path = packs_mod.LIBRARY_D
     out.mkdir(parents=True, exist_ok=True)
     (out / "models").mkdir(exist_ok=True)
     doc: dict[str, Any] = {
-        "format": GALLERY_FORMAT, "library": packs_mod.LIBRARY_NAME,
-        "version": packs_mod.library_version(library), "generator": f"3dgeo-tiles {__version__}",
-        "renderer": "preview", "renderer_note": PREVIEW_NOTE,
-        "anchor": {"lon": ANCHOR[0], "lat": ANCHOR[1]}, "earth_radius_m": EARTH_RADIUS_M,
-        "figure_height_m": FIGURE_HEIGHT_M, "figure_space_m": FIGURE_SPACE_M,
-        "archetype_labels": ARCHETYPE_LABELS, "packs": {},
-    }  # fmt: skip
+        "format": GALLERY_FORMAT,
+        "library": packs_mod.LIBRARY_NAME,
+        "version": packs_mod.library_version(library),
+        "generator": f"3dgeo-tiles {__version__}",
+        "renderer": "preview",
+        "renderer_note": PREVIEW_NOTE,
+        "anchor": {"lon": ANCHOR[0], "lat": ANCHOR[1]},
+        "earth_radius_m": EARTH_RADIUS_M,
+        "figure_height_m": FIGURE_HEIGHT_M,
+        "figure_space_m": FIGURE_SPACE_M,
+        "archetype_labels": ARCHETYPE_LABELS,
+        "packs": {},
+    }
     for pid in ids:
         pack = packs_mod.load_pack(pid, library)
         layout = pack_layout(pack)
@@ -456,17 +519,27 @@ def build_gallery(out: Path, page_dir: Path, library: Path = packs_mod.LIBRARY_D
         (out / "models" / f"{pid}.glb").write_bytes(glb)
         described = catalogue["packs"][pid]
         doc["packs"][pid] = {
-            "id": pid, "name": pack["name"], "version": pack["version"],
-            "description": pack.get("description"), "evidence": pack["evidence"],
-            "licence": described.get("licence"), "credits": described.get("credits", []),
-            "glb": f"models/{pid}.glb", "bytes": len(glb),
-            "slots": drawn, "labels": layout["labels"], "extent": layout["extent"],
+            "id": pid,
+            "name": pack["name"],
+            "version": pack["version"],
+            "description": pack.get("description"),
+            "evidence": pack["evidence"],
+            "licence": described.get("licence"),
+            "credits": described.get("credits", []),
+            "glb": f"models/{pid}.glb",
+            "bytes": len(glb),
+            "slots": drawn,
+            "labels": layout["labels"],
+            "extent": layout["extent"],
             "looks": {
-                f"{key}/{look['id']}": _look_record(key, look, materials, described["looks"].get(look["id"], {}))  # noqa: E501
-                for key, group in pack["looks"].items() for look in group
+                f"{key}/{look['id']}": _look_record(
+                    key, look, materials, described["looks"].get(look["id"], {})
+                )
+                for key, group in pack["looks"].items()
+                for look in group
             },
             "no_lidar": pack.get("no_lidar", {}),
-        }  # fmt: skip
+        }
     (out / "gallery.json").write_text(
         json.dumps(doc, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8"
     )

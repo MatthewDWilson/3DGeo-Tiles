@@ -97,7 +97,10 @@ def check_pack(pack: Mapping[str, Any], materials: Mapping[str, Mapping[str, Any
                 _shares(f"{lw}.roof", [float(v) for v in table.values()])
                 for name in table:
                     need(name, "roof", lw)
-            _shares(f"{lw}.roof.fallback_palette", [float(c["weight"]) for c in roof["fallback_palette"]])  # fmt: skip
+            _shares(
+                f"{lw}.roof.fallback_palette",
+                [float(c["weight"]) for c in roof["fallback_palette"]],
+            )
             if "door" in look:
                 _shares(f"{lw}.door.palette", [float(c["weight"]) for c in look["door"]["palette"]])
             typical = look["typical"]
@@ -135,7 +138,11 @@ def lock_entries(library: Path = LIBRARY_DIR) -> dict[str, str]:
 
 
 def lock_text(library: Path = LIBRARY_DIR) -> str:
-    doc = {"library": LIBRARY_NAME, "version": library_version(library), "files": lock_entries(library)}  # fmt: skip
+    doc = {
+        "library": LIBRARY_NAME,
+        "version": library_version(library),
+        "files": lock_entries(library),
+    }
     return json.dumps(doc, indent=1, sort_keys=True) + "\n"
 
 

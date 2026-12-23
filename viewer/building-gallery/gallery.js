@@ -7,6 +7,7 @@
 // URL parameters (the page keeps them current, so a view can be shared):
 //   pack=<pack id>       look=<class>/<look id>   zoom to the look
 //   shadows=0|1          labels=0|1               test=1 (exposes window.__gallery)
+//   panels=0             hide the side panels (for screenshots)
 "use strict";
 
 (async function () {
@@ -16,6 +17,9 @@
   window.addEventListener("error", (e) => test.errors.push(String(e.message || e)));
   window.addEventListener("unhandledrejection", (e) => test.errors.push(String(e.reason)));
   const status = (msg) => { document.getElementById("status").textContent = msg; };
+  if (params.get("panels") === "0") {
+    for (const el of document.querySelectorAll(".panel")) el.style.display = "none";
+  }
 
   const doc = await (await fetch("gallery.json")).json();
   test.doc = doc;
@@ -200,7 +204,7 @@
         horizontalOrigin: Cesium.HorizontalOrigin.LEFT,
         verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
         scaleByDistance: new Cesium.NearFarScalar(40, 1.0, 600, 0.45),
-        translucencyByDistance: new Cesium.NearFarScalar(250, 1.0, 420, 0.0),
+        translucencyByDistance: new Cesium.NearFarScalar(120, 1.0, 200, 0.0),
       });
     }
     for (const l of pack.labels) {
@@ -266,7 +270,7 @@
     if (!slots.length) {
       state.look = "";
       const [e0, n0, e1, n1] = pack.extent;
-      frameBox(e0, n0, e1, n1, 10, 50, duration);
+      frameBox(e0, n0, e1, n1, 10, 32, duration);
       details(null);
       return;
     }
