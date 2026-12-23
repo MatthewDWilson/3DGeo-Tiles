@@ -13,6 +13,7 @@
 
 from __future__ import annotations
 
+from collections import OrderedDict
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -275,13 +276,38 @@ class DemSampler:
         return np.asarray(out, dtype=np.float64)
 
 
-class TerrainSampler:
-    """Heights on the rendered leaf-level terrain meshes (NaN where there is none)."""
+#: Leaf meshes a :class:`TerrainSampler` keeps loaded. Each costs about 20 MB with its
+#: triangle finder (Franz Josef, 0.82.0), so the cache is bounded: unbounded, a
+#: whole-AOI stage over a 100 km² block held most of 1,640 meshes (ADR 0080's 14 GB
+#: peak in ``water``). Heights do not depend on it, only the time spent reloading.
+MAX_CACHED_MESHES = 64
 
-    def __init__(self, meshes: Mapping[str, str], cell_size: float) -> None:
+
+class TerrainSampler:
+    """Heights on the rendered leaf-level terrain meshes (NaN where there is none).
+
+    Loaded meshes are kept in a least-recently-used cache of ``max_cached`` entries."""
+
+    def __init__(
+        self, meshes: Mapping[str, str], cell_size: float, max_cached: int = MAX_CACHED_MESHES
+    ) -> None:
         self.meshes = dict(meshes)
         self.size = cell_size
-        self._cache: dict[str, MeshSampler] = {}
+        self.max_cached = max(1, int(max_cached))
+        self._cache: OrderedDict[str, MeshSampler] = OrderedDict()
+        self.loads = 0  # meshes read, for tests and logs
+
+    def _sampler(self, path: str) -> MeshSampler:
+        s = self._cache.get(path)
+        if s is not None:
+            self._cache.move_to_end(path)
+            return s
+        s = MeshSampler(load_cell_mesh(Path(path)))
+        self.loads += 1
+        self._cache[path] = s
+        if len(self._cache) > self.max_cached:
+            self._cache.popitem(last=False)
+        return s
 
     def __call__(self, x: npt.ArrayLike, y: npt.ArrayLike) -> FloatArray:
         xa, ya = np.asarray(x, dtype=np.float64), np.asarray(y, dtype=np.float64)
@@ -292,10 +318,8 @@ class TerrainSampler:
             path = self.meshes.get(f"{key[0]}_{key[1]}")
             if path is None:
                 continue
-            if path not in self._cache:
-                self._cache[path] = MeshSampler(load_cell_mesh(Path(path)))
             sel = (cx == key[0]) & (cy == key[1])
-            out[sel] = self._cache[path](xa[sel], ya[sel])
+            out[sel] = self._sampler(path)(xa[sel], ya[sel])
         return out
 
 
