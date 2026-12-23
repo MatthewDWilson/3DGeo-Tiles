@@ -1,0 +1,78 @@
+{
+  "_note": "Alder, small/young tree (young street A. glutinosa or A. cordata, grey alder A. incana; 6-10 m): EZ-Tree 'Ash Small' in evergreen branching mode (conical: child length falls with height) with a straight central leader, 26 short limbs from 15% of the height at 52 deg (more ascending than the mature tree), 4 shoots per limb, small leaves, a weak upward force. Narrow upright oval-conical crown: W/H 0.41 (H/W 2.4), clear stem ~30% of the height (street-pruned), widest at ~0.3-0.4 H. Deciduous in the library; 'type: evergreen' is EZ-Tree's branching mode only. Seed 12345.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 24,
+      "1": 9.5,
+      "2": 4,
+      "3": 2
+    },
+    "start": {
+      "1": 0.15,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 52,
+      "2": 45,
+      "3": 40
+    },
+    "children": {
+      "0": 26,
+      "1": 4,
+      "2": 3
+    },
+    "radius": {
+      "0": 0.6,
+      "1": 0.5,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 8,
+      "1": 5,
+      "2": 2,
+      "3": 1
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.0,
+      "1": 0.08,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.006
+    }
+  },
+  "leaves": {
+    "count": 5,
+    "size": 0.95,
+    "start": 0.0,
+    "angle": 40
+  }
+}

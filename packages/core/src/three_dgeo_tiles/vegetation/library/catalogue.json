@@ -2302,6 +2302,391 @@
    ],
    "status": "own",
    "added_in": "1.8.0"
+  },
+  "gleditsia_medium": {
+   "genus": "Gleditsia",
+   "family": "Fabaceae",
+   "form": "vase_upright",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_gleditsia.png",
+    "leaf_gleditsia.png"
+   ],
+   "species": [
+    "Gleditsia",
+    "Gleditsia triacanthos",
+    "Gleditsia sinensis",
+    "Gleditsia japonica"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides gleditsia_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Honey_locust",
+    "https://commons.wikimedia.org/wiki/Category:Gleditsia_triacanthos",
+    "https://commons.wikimedia.org/wiki/Category:Gleditsia_triacanthos_%27Sunburst%27",
+    "https://commons.wikimedia.org/wiki/File:NAS-079_Gleditsia_triacanthos.png",
+    "https://commons.wikimedia.org/wiki/File:Gleditsia_tricanthos_0.6_R.jpg",
+    "https://commons.wikimedia.org/wiki/File:Common_Honeylocust_(24694384918).jpg",
+    "https://commons.wikimedia.org/wiki/File:20120827Gleditsia_triacanthos4.jpg"
+   ],
+   "status": "own",
+   "added_in": "1.9.0"
+  },
+  "gleditsia_small": {
+   "genus": "Gleditsia",
+   "family": "Fabaceae",
+   "form": "vase_upright",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_gleditsia.png",
+    "leaf_gleditsia.png"
+   ],
+   "species": [
+    "Gleditsia aquatica"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides gleditsia_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Honey_locust",
+    "https://commons.wikimedia.org/wiki/Category:Gleditsia_triacanthos",
+    "https://commons.wikimedia.org/wiki/Category:Gleditsia_triacanthos_%27Sunburst%27",
+    "https://commons.wikimedia.org/wiki/File:NAS-079_Gleditsia_triacanthos.png",
+    "https://commons.wikimedia.org/wiki/File:Gleditsia_tricanthos_0.6_R.jpg"
+   ],
+   "status": "own",
+   "added_in": "1.9.0"
+  },
+  "crataegus_medium": {
+   "genus": "Crataegus",
+   "species": [
+    "Crataegus",
+    "Crataegus monogyna",
+    "Crataegus oxyacantha",
+    "Crataegus mollis",
+    "Crataegus douglasii",
+    "Crataegus coccinea",
+    "Crataegus pinnatifida",
+    "Crataegus azarolus",
+    "Crataegus macrocarpa"
+   ],
+   "family": "Rosaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides crataegus_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_crataegus.png",
+    "leaf_crataegus.png"
+   ],
+   "references": [
+    "https://commons.wikimedia.org/wiki/File:20150207Crataegus_monogyna1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Crataegus_monogyna_JPG2Aa.jpg",
+    "https://commons.wikimedia.org/wiki/Category:Crataegus_monogyna_(notable_specimens)",
+    "https://commons.wikimedia.org/wiki/Category:Crataegus_monogyna_(trunk)",
+    "https://en.wikipedia.org/wiki/Crataegus_monogyna"
+   ],
+   "status": "own",
+   "added_in": "1.9.0"
+  },
+  "crataegus_small": {
+   "genus": "Crataegus",
+   "species": [
+    "Crataegus laevigata",
+    "Crataegus media",
+    "Crataegus lavallei",
+    "Crataegus lavalleei",
+    "Crataegus carrierei",
+    "Crataegus persimilis",
+    "Crataegus prunifolia",
+    "Crataegus mordenensis",
+    "Crataegus crus-galli",
+    "Crataegus crusgalli",
+    "Crataegus phaenopyrum",
+    "Crataegus viridis",
+    "Crataegus grignonensis",
+    "Crataegus pedicellata",
+    "Crataegus succulenta"
+   ],
+   "family": "Rosaceae",
+   "form": "small_round",
+   "size": "small",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides crataegus_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_crataegus.png",
+    "leaf_crataegus.png"
+   ],
+   "references": [
+    "https://commons.wikimedia.org/wiki/Category:Crataegus_crus-galli",
+    "https://commons.wikimedia.org/wiki/Category:Crataegus_%C3%97_lavalleei",
+    "https://commons.wikimedia.org/wiki/Category:Hawthorn_streets",
+    "https://en.wikipedia.org/wiki/Crataegus_laevigata",
+    "https://en.wikipedia.org/wiki/Crataegus_crus-galli"
+   ],
+   "status": "own",
+   "added_in": "1.9.0"
+  },
+  "alnus_medium": {
+   "genus": "Alnus",
+   "family": "Betulaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_alnus.png",
+    "leaf_alnus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Alnus",
+    "Alnus glutinosa",
+    "Alnus cordata",
+    "Alnus × spaethii",
+    "Alnus rubra",
+    "Alnus rhombifolia",
+    "Alnus subcordata",
+    "Alnus acuminata",
+    "Alnus jorullensis",
+    "Alnus nepalensis"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides alnus_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Alnus_glutinosa",
+    "https://en.wikipedia.org/wiki/Alnus_cordata",
+    "https://commons.wikimedia.org/wiki/Category:Solitary_Alnus_glutinosa",
+    "https://commons.wikimedia.org/wiki/File:Alnus-glutinosa-habitus.JPG"
+   ],
+   "added_in": "1.9.0"
+  },
+  "alnus_small": {
+   "genus": "Alnus",
+   "family": "Betulaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_alnus.png",
+    "leaf_alnus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Alnus incana",
+    "Alnus hirsuta",
+    "Alnus rugosa",
+    "Alnus japonica",
+    "Alnus viridis"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides alnus_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Alnus_incana",
+    "https://en.wikipedia.org/wiki/Alnus_cordata",
+    "https://commons.wikimedia.org/wiki/Category:Alnus_incana"
+   ],
+   "added_in": "1.9.0"
+  },
+  "corymbia_medium": {
+   "genus": "Corymbia",
+   "family": "Myrtaceae",
+   "form": "eucalypt_open",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_corymbia.png",
+    "leaf_corymbia.png"
+   ],
+   "status": "own",
+   "species": [
+    "Corymbia",
+    "Corymbia maculata",
+    "Corymbia citriodora",
+    "Corymbia calophylla",
+    "Corymbia gummifera",
+    "Corymbia eximia"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides corymbia_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Corymbia_maculata",
+    "https://en.wikipedia.org/wiki/Corymbia_citriodora",
+    "https://commons.wikimedia.org/wiki/File:Spotted_gum_forest_(3242838455).jpg",
+    "https://commons.wikimedia.org/wiki/File:Spotted_gum_bark_(6957248495).jpg"
+   ],
+   "added_in": "1.9.0"
+  },
+  "corymbia_small": {
+   "genus": "Corymbia",
+   "family": "Myrtaceae",
+   "form": "eucalypt_open",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_corymbia.png",
+    "leaf_corymbia.png"
+   ],
+   "status": "own",
+   "species": [
+    "Corymbia ficifolia",
+    "Corymbia ptychocarpa"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides corymbia_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Corymbia_ficifolia",
+    "https://commons.wikimedia.org/wiki/File:Corymbia_ficifolia_(F.Muell.)_K.D.Hill_and_L.A.S.Johnson_(AM_AK344177).jpg"
+   ],
+   "added_in": "1.9.0"
+  },
+  "fagus_medium": {
+   "genus": "Fagus",
+   "family": "Fagaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_fagus.png",
+    "leaf_fagus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Fagus",
+    "Fagus sylvatica",
+    "Fagus sylvaticia",
+    "Fagus orientalis",
+    "Fagus crenata"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Large' + overrides fagus_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Fagus_sylvatica",
+    "https://commons.wikimedia.org/wiki/Category:Fagus_sylvatica_(standalone)",
+    "https://commons.wikimedia.org/wiki/Category:Fagus_sylvatica_in_winter",
+    "https://commons.wikimedia.org/wiki/Category:Fagus_sylvatica_(bark)"
+   ],
+   "added_in": "1.9.0"
+  },
+  "fagus_small": {
+   "genus": "Fagus",
+   "family": "Fagaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_fagus.png",
+    "leaf_fagus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Fagus grandifolia",
+    "Fagus grandiflora",
+    "Fagus engleriana"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides fagus_small.json",
+   "references": [
+    "https://commons.wikimedia.org/wiki/Category:Young_Fagus_sylvatica",
+    "https://en.wikipedia.org/wiki/Fagus_grandifolia",
+    "https://commons.wikimedia.org/wiki/Category:Fagus_grandifolia",
+    "https://en.wikipedia.org/wiki/Fagus_sylvatica"
+   ],
+   "added_in": "1.9.0"
   }
  }
 }
