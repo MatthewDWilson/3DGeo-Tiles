@@ -33,6 +33,10 @@ def res(name: str | None = None, **kw: str) -> taxa.Resolution:
         ("Platanus x acerifolia", taxa.Taxon("Platanus", "acerifolia")),
         ("Pittosporum tenuifolium subsp. colensoi", taxa.Taxon("Pittosporum", "tenuifolium")),
         ("Copromsa robusta", taxa.Taxon("Coprosma", "robusta")),  # genus fix
+        ("Crataegus crus-galli", taxa.Taxon("Crataegus", "crus-galli")),  # hyphenated
+        ("Arctostaphylos uva-ursi L.", taxa.Taxon("Arctostaphylos", "uva-ursi")),
+        ("Acer -x", taxa.Taxon("Acer")),  # not an epithet
+        ("Acer a--b", taxa.Taxon("Acer")),
     ],
 )
 def test_parse_normalises_names(text: str, want: taxa.Taxon) -> None:

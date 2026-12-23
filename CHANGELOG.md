@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.76.0] — 2026-12-23
+
+- Taxon names: hyphenated species epithets (`Crataegus crus-galli`, `Arctostaphylos uva-ursi`) are read as epithets. Before, they fell back to the bare genus. This is for the tree library batches (hub #47).
+
 ## [0.75.0] — 2026-12-23
 
 - Furniture layer as a style option (workstream H, ADR 0112, decision P2-32). **Plan §5.3 and §5.5 are amended.** No style file has the new `furniture` section, so products are unchanged: on the fixture every stage fingerprint equals main's.
