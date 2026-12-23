@@ -46,9 +46,16 @@ def _strip(png: bytes, title: str) -> Any:
 
     img = Image.open(io.BytesIO(png)).convert("RGB")
     a = np.asarray(img).astype(np.int16)[: img.height - 70]  # leave the logo out
-    # a building pixel differs from its row's usual colour (ground below the horizon, sky above)
+    # Below the horizon a building pixel differs from its row's usual colour (the ground).
+    # Above it, sky is blue and haze is pale, and a building is neither.
     usual = np.median(a, axis=1, keepdims=True)
-    rows = np.flatnonzero((np.abs(a - usual).max(axis=2) > 30).sum(axis=1) > 3)
+    odd = np.abs(a - usual).max(axis=2) > 30
+    med = usual[:, 0, :]
+    is_sky_row = (med[:, 2] > med[:, 0] + 8) | (med.min(axis=1) > 185)
+    horizon = int(np.flatnonzero(~is_sky_row)[0]) if (~is_sky_row).any() else 0
+    solid = (a[..., 2] <= a[..., 0] + 8) & (a.max(axis=2) < 185)
+    odd[: horizon + 4] = solid[: horizon + 4]
+    rows = np.flatnonzero(odd.sum(axis=1) > 3)
     top, bottom = (int(rows[0]) - 14, int(rows[-1]) + 14) if len(rows) else (300, 480)
     band = img.crop((0, max(0, top), img.width, min(img.height - 70, bottom)))
     out = Image.new("RGB", (img.width, band.height + 34), (245, 245, 242))

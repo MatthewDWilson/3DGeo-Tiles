@@ -308,7 +308,9 @@
       return;
     }
     const e0 = Math.min(...slots.map((s) => s.e - s.width_m / 2)) - 2;
-    const e1 = Math.max(...slots.map((s) => s.e + s.width_m / 2)) + doc.figure_space_m;
+    let e1 = Math.max(...slots.map((s) => s.e + s.width_m / 2)) + doc.figure_space_m;
+    // a row view never zooms closer than about 100 m across, so strips keep one scale
+    if (!state.look && e1 - e0 < 100) e1 = e0 + 100;
     const n0 = Math.min(...slots.map((s) => s.n - s.depth_m / 2 - (s.front_m || 0))) - 3;
     const n1 = Math.max(...slots.map((s) => s.n + s.depth_m / 2));
     const h = Math.max(...slots.map((s) => s.height_m));

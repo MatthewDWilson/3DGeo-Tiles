@@ -486,7 +486,8 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
 - **Style library and gallery (PR #122, 0.94.0):** the first pack, `nzl-canterbury` (25 looks, 8 classes), drawn in the building gallery with preview walls. The owner looked and said "Merge #122" (hub #41, 2026-12-23 17:01 UTC). Nothing in a build uses the library yet.
 - **The owner's notes from the look:** doors more obvious; eaves, verandas and balconies; a dark variant of each building; some houses that are not rectangles (L-shaped); 5 to 7 looks per class; first packs for the other nine pilot countries before the rest of New Zealand, reusing types across countries where they overlap.
 - **Open decision:** P2-36 on #23 (how the US housing microdata was fetched).
-- **Next:** the nine pilot countries' first packs and the Canterbury changes above; step 2 of ADR 0115 (the `building.pack` wiring) comes to #23 first.
+- **International run (draft PR #134, library 0.2.0):** ten packs and 446 looks: `nzl-canterbury` 0.2.0 and first packs for New South Wales, the US Midwest, Ontario, the Swiss Mittelland, Luxembourg (Gutland), Rhine-Ruhr, South East England, Mediterranean Spain and Brazil's Southeast. Each pack has 5 to 7 looks per class, dark looks where the region has them, and L, T or U plans. Seven packs have confidence low. The gallery draws wings, eaves, doors, porches and balconies; contact sheets are in `docs/evidence/building-gallery/`. Notes per pack: `docs/reference/building-styles/packs/`.
+- **Next:** the owner's look at the ten packs; one shared place for the `intl-` looks (105 of the 446 are repeats); then every other region in turn, and the rest of New Zealand; step 2 of ADR 0115 (the `building.pack` wiring) comes to #23 first.
 - **Blocked:** nothing.
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
