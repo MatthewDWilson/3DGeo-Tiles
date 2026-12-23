@@ -91,3 +91,16 @@ Canopy height percentiles: build p50 9.5, p90 21.7, p99 25.3 m; LiDAR p50 12.5, 
 - **Effect on the model:** the two errors partly cancel in the surface: tree tops are about 2 m too high in absolute terms.
 
 **Possible follow-up (not done; it would change the no-LiDAR ground):** lower the GLO-30 ground under forest by a share of the canopy height, fitted on this comparison. Published GLO-30 penetration studies give values of this size. This would be a P2 decision, because it changes the M14 output.
+
+## Amendment: the site and the FLONA boundary (2026-12-24)
+The Amazon scan left open whether TAP_A03 lies inside the Floresta Nacional do Tapajós. **It does not.**
+- **Boundary:** ICMBio, *Limites das Unidades de Conservação Federais* (December 2026; WFS layer `ICMBio:limiteucsfederais_a` on the INDE GeoServer), FLONA do Tapajós, CNUC 0000.00.0123. The polygon follows the legal description (*memorial descritivo*). The unit was created by Decreto 73.684 (1974) and reduced by Lei 12.678 (2012); 525,056 ha.
+- **Result, in SIRGAS 2000 / UTM 21S:** 0.0% of the 4.92 km² AOI is inside the FLONA. The nearest point of the AOI is **2.85 km** from its boundary. The Tapajós-Arapiuns extractive reserve is 29 km away.
+- **What it means:**
+  - The site is forest and farmland on the BR-163 side, outside the reduced FLONA: "near the Tapajós National Forest", not in it.
+  - Its intact forest is not protected forest. This matches the clearings and regrowth seen in the build.
+  - The ORNL name (TAP_A03, "Tapajós") stays correct as a survey name.
+- **Wording to fix later:**
+  - The AOI file's `note` (`aois/tapajos-tap-a03.geojson`) and the comment on `check_point` in `config/regions/br-utm21.yml` say "Tapajós National Forest". The AOI hash is taken over the file's bytes, so editing the note would change every Tapajós fingerprint. It is corrected with the next Tapajós change that rebuilds products anyway.
+  - The Amazon style's description names the national forest only as the place of the Sentinel-2 scene used for colours, which is correct.
+- **Licence:** the ICMBio and MMA boundary data are CC BY (dados.mma.gov.br). It was used for this check only; nothing is redistributed.

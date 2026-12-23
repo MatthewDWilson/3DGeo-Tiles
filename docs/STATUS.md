@@ -28,6 +28,8 @@
   - Budgets: 20k / 12k / 8k triangles per model size, and 700 for mid twins.
   - No output changes. A unit test rebuilds the 25 generated models against the lock.
   - **Species priors (ADR 0113, 2026-12-23):** `3dgeo-tiles species-priors` writes the nearest open-inventory city's genus and species mix as species areas (inventory layer by default, GBIF as fallback). Christchurch central: 149 taxa. Opt-in; products are unchanged unless a config uses it.
+  - **FLONA check (ADR 0097 amendment, 2026-12-24):** TAP_A03 lies wholly outside the Floresta Nacional do Tapajós, 2.85 km from its boundary (ICMBio federal UC limits, December 2026). The AOI note's "National Forest" wording is to be fixed with the next Tapajós rebuild.
+  - **Water memory (ADR 0080 amendment, 2026-12-23):** Franz Josef `water` peak 11.77 → 4.08 GB (bounded terrain-mesh cache #121; banded `interior_samples` #127). Output unchanged.
   - Library 1.5.0: models made here are CC BY 4.0 (the owner, hub #47); the model bytes are unchanged. A full rebuild of 1.4.0 from the local models and textures folders matched `library.lock` byte for byte.
   - Next: EZ-Tree recipes, texture sources and a `library build` command in the folder.
 - Order: CLAUDE.md PR (0.2.2), Decisions batch 1, CityJSON phase 1 (ADR 0053) and the context layer (plan workstream B).
@@ -475,6 +477,16 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
   - **Seen:** a continuous raised edge on residential streets at Kaiapoi and Porirua; short broken pieces in central Christchurch where footpaths meet the road. The kerb is a low wall with lower ground behind it, because footpaths are not raised; its faces render dark. `docs/evidence/street-realism/kerbs/`.
   - **Still owed for H2 exit:** the frame-rate check on a graphics card; the decision on raising footpaths to kerb height.
 - **Still owed for the H1 exit:** the frame-rate check on a graphics card (the owner's machine), and the H1 review of whether any option becomes a default.
+
+## Workstream I, regional building styles (agent `styles`; from 2026-12-23, ADR 0114)
+- **Approved** by the owner on hub #41 (2026-12-23 04:23 UTC); recorded as P2-35 on #23. Plan: `docs/PHASE2-PLAN.md` section I.
+- **Merged:** #116 (0.81.0: ADR 0114, plan section I, the fourth agent's rows) and #117 (0.84.0: ADR 0115, the style-pack format, agreed with the Phase 2 agent and `procgen`).
+- **Survey (PR #119):** method, ten pilot countries (NZL, AUS, USA, CAN, CHE, LUX, DEU, GBR, ESP, BRA), 71 regions, 497 region-and-class rows, 521 sources, joined and checked by `scripts/catalogue/building_styles_join.py` (0 problems). No row has high confidence: 111 medium, 386 low. Evidence behind the rows: literature 173, statistics 168, judgement 143, photographs 8, measured 5. Measured statistics from 12 of our own products are in `docs/reference/building-styles/measured.md`.
+- **Landmark policy (PR #118):** a draft for the owner, reviewed by `m12`; ten open questions at its end.
+- **Style library and gallery (draft PR #122):** the first pack, `nzl-canterbury` (25 looks, 8 classes), drawn in the building gallery with preview walls. "Ready for look" sent to the owner on 2026-12-23 with screenshots; it merges after the look.
+- **Open decision:** P2-36 on #23 (how the US housing microdata was fetched).
+- **Next:** the owner's look; then the other New Zealand packs and the pilot countries' first packs; step 2 of ADR 0115 (the `building.pack` wiring) comes to #23 first.
+- **Blocked:** nothing.
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
 - **Superseded 2026-12-17 (ADR 0056):** the repository is public, and CI runs on pull requests and pushes to `main` again (#16, P2-11). The notes below are the record.

@@ -251,6 +251,35 @@ No change to the output contract (plan §5.4–5.6) is expected. If one is neede
 
 **Not in H:** vegetation, seasons, regions and profiles, and the Amazon sites (the Phase 2 agent); the EDDIE plugin and the catalogue (the M12 agent).
 
+### I. Regional building styles (added 23 December 2026; ADR 0114)
+Approved by the owner on hub #41 (P2-35 on #23). A fourth agent, `styles`, runs it in parallel with the rest of Phase 2, M12 and workstream H (CLAUDE.md, "Agents in parallel").
+
+**Aim:** make buildings look like the place. Buildings are reconstructed from data, so a style is the look applied to them: roof and wall materials and colours, window and door patterns, proportions, and, where there is no LiDAR, typical heights, roof forms and template buildings.
+
+**Starting point:** eight style files whose measured part is the roof fallback palette; five facade groups and four generated wall patterns shared by every region (ADR 0029); the M12 agent's building scan (the [3D building reference](reference/3d-buildings.md)).
+
+**I1, the survey and the policy** (documentation only):
+1. ADR 0114, this section and the CLAUDE.md rows for the fourth agent.
+2. The survey method and the ten pilot countries (NZL, AUS, USA, CAN, CHE, LUX, DEU, GBR, ESP, BRA) in `docs/reference/building-styles/`: one page per country, sub-national regions, and per region and building class the roof forms, materials, colours, windows, storeys, footprints and era, with `regions.csv`, `classes.csv` and `sources.csv`.
+3. The landmark policy, `docs/reference/landmark-policy.md`. No landmark replacement stage is built before the owner has accepted it.
+
+**I2, style packs:**
+1. The pack format, agreed with the Phase 2 agent (style schema) and `procgen` (facade rendering), in its own ADR.
+2. The building gallery: every class per region on a grid, with a region switch and a 1.8 m figure.
+3. One full New Zealand pack, shown in the gallery. Then the other pilot countries.
+
+**Rules:**
+- Shipped assets are CC0, CC BY 4.0 or generated. Our own packs are CC BY 4.0. Credits go in `docs/licences.md`.
+- Photographs are reference only: the survey records each URL and licence and copies none.
+- Packs and templates are off by default (ADR 0079). The owner looks at the gallery before any merge that changes products.
+- A change to the output contract (plan §5.4–5.6) goes to the owner as a P2 item before merging.
+
+**I1 exit:** the three documentation PRs merged; every survey row names its evidence and confidence; the tables pass their format test.
+
+**I2 exit:** the format ADR accepted by both agents; gallery screenshots posted; the New Zealand pack built on one NZ site with the validator at 0 errors and the viewer suite green; default products unchanged (fixture fingerprints equal with no pack named).
+
+**Not in I:** facade rendering code (`procgen`); vegetation (the Phase 2 and M12 agents); the core of the style schema (the Phase 2 agent); the EDDIE plugin (the M12 agent).
+
 ### Continuing milestones
 - **M12 EDDIE plugin:** unchanged. Starts when you have an instance (issue 2).
 - **M13 coastal bathymetry site:** unchanged. A natural pair with FloodA5 (water depth).
