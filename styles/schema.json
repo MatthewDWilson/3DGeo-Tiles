@@ -454,6 +454,18 @@
         "ripple": {"type": "object", "additionalProperties": false, "required": ["seed", "tile_m", "contrast"], "description": "A tiling ripple texture (review on #13), repeated every tile_m metres; the average colour is kept.", "properties": {"seed": {"type": "integer", "minimum": 0}, "tile_m": {"type": "number", "exclusiveMinimum": 0}, "contrast": {"$ref": "#/$defs/unit"}}},
         "far_colour": {"$ref": "#/$defs/hex", "description": "#52: open water away from the shore; the colour goes on from colour to far_colour over far_gradient_m beyond gradient_m. Needs shore_colour."},
         "far_gradient_m": {"type": "number", "exclusiveMinimum": 0, "description": "Distance (m) over which colour becomes far_colour, beyond gradient_m."},
+        "observed_colour": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["strength"],
+          "description": "Hub #24 item 3: tint each water body towards its median colour in the build's imagery (e.g. the Sentinel-2 TCI), so a sediment-laden river reads brown and a black-water river dark. strength 1 takes the observed colour for the deep water and shifts the shore and far colours by the same amount. Pixels are taken inset_m inside the outline (banks and mixed pixels out), and any pixel with a channel above max_value (cloud, glint) or at 0 (no data) is skipped. Bodies with fewer than min_pixels usable pixels keep the style colours. Off when absent.",
+          "properties": {
+            "strength": {"$ref": "#/$defs/unit"},
+            "inset_m": {"type": "number", "minimum": 0},
+            "min_pixels": {"type": "integer", "minimum": 1},
+            "max_value": {"type": "integer", "minimum": 1, "maximum": 255}
+          }
+        },
         "sediment": {"type": "object", "additionalProperties": false, "required": ["colour", "reach_m", "strength"], "description": "#52: a tint near river and stream mouths, strength at the mouth and fading out reach_m away. Not applied to the rivers themselves.", "properties": {"colour": {"$ref": "#/$defs/hex"}, "reach_m": {"type": "number", "exclusiveMinimum": 0}, "strength": {"$ref": "#/$defs/unit"}}}
       }
     },

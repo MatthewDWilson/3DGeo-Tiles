@@ -1,6 +1,6 @@
 {
   "id": "amazon",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "scope": [
     "BR"
   ],
@@ -936,6 +936,12 @@
       "colour": "#9a8a62",
       "reach_m": 400.0,
       "strength": 0.7
+    },
+    "observed_colour": {
+      "strength": 0.8,
+      "inset_m": 30.0,
+      "min_pixels": 100,
+      "max_value": 200
     }
   },
   "barrier": {
