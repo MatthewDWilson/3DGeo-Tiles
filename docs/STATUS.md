@@ -475,6 +475,12 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
   - **Still owed for H2 exit:** the frame-rate check on a graphics card; the decision on raising footpaths to kerb height.
 - **Still owed for the H1 exit:** the frame-rate check on a graphics card (the owner's machine), and the H1 review of whether any option becomes a default.
 
+## Workstream I, regional building styles (agent `styles`; from 2026-12-23, ADR 0114)
+- **Approved** by the owner on hub #41 (2026-12-23 04:23 UTC); recorded as P2-35 on #23. Plan: `docs/PHASE2-PLAN.md` section I.
+- **I1 step 1 (this PR):** ADR 0114, the plan section and the CLAUDE.md rows for the fourth agent. Documentation only.
+- **In progress:** the survey method and the ten pilot countries; the landmark policy; the style-pack format, being agreed with the Phase 2 agent and `procgen`.
+- **Blocked:** nothing.
+
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
 - **Superseded 2026-12-17 (ADR 0056):** the repository is public, and CI runs on pull requests and pushes to `main` again (#16, P2-11). The notes below are the record.
 - **Why:** the account's GitHub Actions minutes reached 99% on 2026-12-12 (about 1,700 billed minutes since 1 December: 125 runs of about 14 minutes; viewer job about 8.4 minutes, lint and tests about 5.9).
