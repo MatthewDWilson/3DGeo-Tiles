@@ -67,5 +67,6 @@ The street-level options (ADR 0110) add images to a product, and the furniture l
 | Tiling normal maps for ground and roads, and the road speckle | `detail.py` | value noise and the style's numbers; no third party's work | none applies |
 | Contact shadows in the ground texture | `terrain/ground.py` | the surface model's height above the ground | that of the elevation sources the product already uses and credits |
 | Street-furniture models (ADR 0112) | `furniture/models.py` | boxes and posts written in code; no third party's work | CC BY 4.0, credit "3DGeo-Tiles furniture library" (`furniture/library/LICENCE.md`) |
+| Building style packs (ADR 0115) | `buildings/library/` | regional looks (materials, colours, proportions) written from the building-style survey; parameters only, no image files and no third party's work. Nothing in a build reads them yet | CC BY 4.0, credit "3DGeo-Tiles building style library" (`buildings/library/LICENCE.md`) |
 
 Workstream H uses no downloaded texture so far. If one is added it must be CC0 and be listed here with its source.

@@ -191,11 +191,12 @@
     if (extras.has(id)) return extras.get(id);
     const pack = doc.packs[id];
     const labels = scene.primitives.add(new Cesium.LabelCollection());
-    const parts = [];
+    const parts = new Map();
     const seen = new Set();
     for (const s of pack.slots) {
       // the figure stands at the front right corner of every building
-      figure(s.e + s.width_m / 2 + 1.0, s.n - s.depth_m / 2 - 0.6, parts);
+      if (!parts.has(s.key)) parts.set(s.key, []);
+      figure(s.e + s.width_m / 2 + 1.0, s.n - s.depth_m / 2 - 0.6, parts.get(s.key));
       const key = `${s.key}/${s.look}`;
       if (seen.has(key)) continue;
       seen.add(key);
@@ -227,12 +228,16 @@
         scaleByDistance: new Cesium.NearFarScalar(60, 1.0, 700, 0.55),
       });
     }
-    const figures = scene.primitives.add(new Cesium.Primitive({
-      geometryInstances: parts,
-      appearance: new Cesium.PerInstanceColorAppearance({ translucent: false }),
-      shadows: Cesium.ShadowMode.ENABLED,
-      asynchronous: false,
-    }));
+    // one primitive of figures per class row, shown with its row
+    const figures = new Map();
+    for (const [key, instances] of parts) {
+      figures.set(key, scene.primitives.add(new Cesium.Primitive({
+        geometryInstances: instances,
+        appearance: new Cesium.PerInstanceColorAppearance({ translucent: false }),
+        shadows: Cesium.ShadowMode.ENABLED,
+        asynchronous: false,
+      })));
+    }
     const out = { labels, figures };
     extras.set(id, out);
     return out;
@@ -276,7 +281,7 @@
     for (const row of shown) row.model.show = !key || row.key === key;
     for (const [id, x] of extras) {
       x.labels.show = id === state.pack && state.labels && !key;
-      x.figures.show = id === state.pack;
+      for (const [k, f] of x.figures) f.show = id === state.pack && (!key || k === key);
     }
   }
   function showLook(duration) {
@@ -295,7 +300,7 @@
     const n0 = Math.min(...slots.map((s) => s.n - s.depth_m / 2)) - 3;
     const n1 = Math.max(...slots.map((s) => s.n + s.depth_m / 2));
     const h = Math.max(...slots.map((s) => s.height_m));
-    frameBox(e0, n0, e1, n1, h, 14, duration);
+    frameBox(e0, n0, e1, n1, h, 10, duration);
     details(pack.looks[state.look]);
   }
 
