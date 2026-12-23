@@ -17,7 +17,7 @@ Regional building style packs and the materials they draw on (ADR 0115; workstre
 
 ## A pack
 
-A pack holds, per archetype (ADR 0075), **three to five looks**, each with a weight. A look bundles what goes together:
+A pack holds, per archetype (ADR 0075), **five to seven looks** (three to seven for towers), each with a weight. A look bundles what goes together:
 - the wall material and its colours;
 - window, frame and trim parameters, with `bay_m` and `storey_m` (the wall fitting of ADR 0078);
 - the roof materials, and the colours used where the orthophoto could not show the roof;

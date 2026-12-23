@@ -202,7 +202,7 @@
       seen.add(key);
       const look = pack.looks[key];
       labels.add({
-        position: local(s.e - s.width_m / 2, s.n - s.depth_m / 2 - 3.0, 0.2),
+        position: local(s.e - s.width_m / 2, s.n - s.depth_m / 2 - (s.front_m || 0) - 3.0, 0.2),
         text: `${look.label}\n${look.wall_label} · ${Math.round(100 * look.weight)}%`,
         font: "600 15px system-ui, sans-serif",
         fillColor: Cesium.Color.WHITE,
@@ -297,7 +297,7 @@
     }
     const e0 = Math.min(...slots.map((s) => s.e - s.width_m / 2)) - 2;
     const e1 = Math.max(...slots.map((s) => s.e + s.width_m / 2)) + doc.figure_space_m;
-    const n0 = Math.min(...slots.map((s) => s.n - s.depth_m / 2)) - 3;
+    const n0 = Math.min(...slots.map((s) => s.n - s.depth_m / 2 - (s.front_m || 0))) - 3;
     const n1 = Math.max(...slots.map((s) => s.n + s.depth_m / 2));
     const h = Math.max(...slots.map((s) => s.height_m));
     frameBox(e0, n0, e1, n1, h, 10, duration);

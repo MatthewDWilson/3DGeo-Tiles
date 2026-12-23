@@ -1,10 +1,16 @@
 {
  "format": 1,
  "materials": {
+  "adobe": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
   "asphalt_shingle": {
    "status": "parameters set by judgement from common product sizes; no generator yet"
   },
   "brick": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "ceramic_tile": {
    "status": "parameters set by judgement from common product sizes; no generator yet"
   },
   "clay_barrel_tile": {
@@ -34,16 +40,31 @@
   "fibre_cement_sheet": {
    "status": "parameters set by judgement from common product sizes; no generator yet"
   },
+  "flint": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
   "glass_curtain": {
    "status": "parameters set by judgement from common product sizes; no generator yet"
   },
   "gravel": {
    "status": "parameters set by judgement from common product sizes; no generator yet"
   },
+  "green_roof": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "hollow_clay_block": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
   "membrane": {
    "status": "parameters set by judgement from common product sizes; no generator yet"
   },
+  "metal_panel": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
   "metal_ribbed": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "plain_clay_tile": {
    "status": "parameters set by judgement from common product sizes; no generator yet"
   },
   "pressed_metal_tile": {
@@ -67,7 +88,22 @@
   "stone_rubble": {
    "status": "parameters set by judgement from common product sizes; no generator yet"
   },
+  "stone_slab": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "thatch": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "tile_hung": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "timber_board_vertical": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
   "timber_frame_infill": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "timber_shingle": {
    "status": "parameters set by judgement from common product sizes; no generator yet"
   },
   "weatherboard_painted": {

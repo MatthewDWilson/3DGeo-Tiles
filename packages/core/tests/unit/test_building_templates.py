@@ -26,7 +26,7 @@ def expected_volume(w: float, d: float, e: float, form: str, pitch: float) -> fl
     return box + ridge * short * rise / 2 + short * short * rise / 3
 
 
-@pytest.mark.parametrize("form", tp.ROOF_FORMS)
+@pytest.mark.parametrize("form", ["flat", "shed", "gable", "hip"])
 @pytest.mark.parametrize(("w", "d"), [(12.0, 8.0), (8.0, 12.0), (9.0, 9.0)])
 def test_closed_outward_and_volume(form: str, w: float, d: float) -> None:
     t = tp.template(w, d, 3.0, form, 30.0)
@@ -62,3 +62,51 @@ def test_roof_faces_up_and_walls_are_vertical() -> None:
 def test_bad_arguments(args: tuple) -> None:
     with pytest.raises(tp.TemplateError):
         tp.template(*args)
+
+
+def test_box_is_closed_and_wound_outwards() -> None:
+    b = tp.box(0, 1, 0, 2, 0, 3)
+    volume = float(np.einsum("ki,ki->", b[:, 0], np.cross(b[:, 1], b[:, 2])) / 6.0)
+    assert volume == pytest.approx(6.0)
+
+
+@pytest.mark.parametrize(("plan", "count"), [("rect", 1), ("L", 2), ("T", 2), ("U", 3)])
+def test_plan_blocks(plan: str, count: int) -> None:
+    blocks = tp.plan_blocks(16.0, 9.0, plan, None if plan == "rect" else (5.0, 4.0))
+    assert len(blocks) == count
+    assert blocks[0] == (0.0, 0.0, 16.0, 9.0)
+    for cx, cy, w, d in blocks[1:]:
+        assert w == 5.0
+        assert cy - d / 2 == pytest.approx(-(4.5 + 4.0))  # stands 4 m out of the front
+        assert cy + d / 2 == pytest.approx(0.0)  # and runs back to the centre line
+        assert abs(cx) + w / 2 <= 8.0 + 1e-9
+
+
+def test_front_span_is_the_wall_no_wing_covers() -> None:
+    assert tp.front_span(16.0) == (-8.0, 8.0)
+    assert tp.front_span(16.0, "L", (5.0, 4.0)) == (-3.0, 8.0)
+    assert tp.front_span(16.0, "T", (5.0, 4.0)) == (2.5, 8.0)
+    assert tp.front_span(16.0, "U", (5.0, 4.0)) == (-3.0, 3.0)
+
+
+def test_plan_blocks_refuses_bad_plans() -> None:
+    with pytest.raises(tp.TemplateError):
+        tp.plan_blocks(16.0, 9.0, "H")
+    with pytest.raises(tp.TemplateError):
+        tp.plan_blocks(16.0, 9.0, "U", (9.0, 4.0))
+
+
+@pytest.mark.parametrize("form", ["half_hip", "gambrel", "mansard"])
+@pytest.mark.parametrize(("w", "d"), [(14.0, 8.0), (8.0, 14.0), (9.0, 9.0)])
+def test_more_roof_forms_are_closed_solids(form: str, w: float, d: float) -> None:
+    pitch = {"half_hip": 40.0, "gambrel": 60.0, "mansard": 70.0}[form]
+    t = tp.template(w, d, 5.4, form, pitch)
+    assert tp.is_closed(t)
+    assert tp.volume_m3(t) > w * d * 5.4
+    assert t.height_m > t.eaves_m
+
+
+def test_sawtooth_adds_volume_and_upright_faces() -> None:
+    t = tp.template(24.0, 12.0, 6.0, "sawtooth", 25.0)
+    assert tp.volume_m3(t) > 24.0 * 12.0 * 6.0
+    assert len(t.roof) == 2 * 3  # three teeth

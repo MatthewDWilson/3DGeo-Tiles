@@ -51,10 +51,27 @@ GAP_M = 5.0
 ROW_GAP_M = 14.0
 LABEL_DEPTH_M = 6.0
 #: Wall colours shown per look (the heaviest of its palette).
-COLOURS_PER_LOOK = 3
+COLOURS_PER_LOOK = 2
 CELL_PX = 256
 GLASS = (0.16, 0.21, 0.27)
-DOOR_W_M, DOOR_H_M, DOOR_OUT_M = 0.95, 2.05, 0.04
+#: Door leaf sizes by kind (width, height), where a look gives none.
+DOOR_SIZES_M = {
+    "single": (1.0, 2.1),
+    "double": (1.8, 2.2),
+    "glazed": (1.8, 2.3),
+    "shopfront": (3.2, 2.6),
+    "roller": (4.0, 4.2),
+}
+DOOR_FRAME_M = 0.14
+PORCH_DEPTH_M = {
+    "stoop": 1.2,
+    "porch": 1.5,
+    "veranda": 1.8,
+    "recessed": 1.0,
+    "canopy": 2.4,
+    "arcade": 3.0,
+}
+STEP = (0.62, 0.61, 0.58)
 #: Rows of the grid, and their headings.
 ARCHETYPE_LABELS: dict[str, str] = {
     "detached_house": "Detached houses",
@@ -146,7 +163,9 @@ def _wall_pattern(
         vert = ((phase < half) | (phase > 1 - half)).astype(np.float64)
         return np.maximum(horiz, vert)
 
-    if gen == "boards":
+    if gen == "boards" and p.get("direction") == "vertical":
+        mask = lines(u, float(p["course_m"]), bay_m, 0.02) * np.ones_like(v)
+    elif gen == "boards":
         mask = lines(v, float(p["course_m"]), storey_m, 0.012) * np.ones_like(u)
     elif gen == "brick":
         mask = bond(float(p["length_m"]), float(p["course_m"]), float(p["joint_m"]))
@@ -269,6 +288,15 @@ def roof_material(look: Mapping[str, Any], k: int) -> str:
     return str(names[k % len(names)])
 
 
+def _plan_depth(t: Mapping[str, Any]) -> float:
+    """The row depth a typical building needs: its depth, plus room for wings in front."""
+    d = float(t["depth_m"])
+    if t.get("plan", "rect") == "rect":
+        return d
+    proj = float(t["wing_m"][1]) if "wing_m" in t else tp.WING_SHARE[1] * d
+    return d + 2 * proj
+
+
 def pack_layout(pack: Mapping[str, Any]) -> dict[str, Any]:
     """Slots (one building each), row headings and the extent of a pack's grid. Rows run
     east; the first row is the southernmost, nearest the camera."""
@@ -279,7 +307,7 @@ def pack_layout(pack: Mapping[str, Any]) -> dict[str, Any]:
     keys = [k for k in ARCHETYPE_LABELS if k in pack["looks"]]
     for key in keys:
         looks = pack["looks"][key]
-        depth = max(float(look["typical"]["depth_m"]) for look in looks)
+        depth = max(_plan_depth(look["typical"]) for look in looks)
         e = 0.0
         row_n = n0 + LABEL_DEPTH_M + depth / 2
         for look in looks:
@@ -296,6 +324,7 @@ def pack_layout(pack: Mapping[str, Any]) -> dict[str, Any]:
                         "n": round(row_n, 3),
                         "width_m": w,
                         "depth_m": float(t["depth_m"]),
+                        "front_m": round((_plan_depth(t) - float(t["depth_m"])) / 2, 3),
                     }
                 )
                 e += w + FIGURE_SPACE_M + GAP_M
@@ -328,6 +357,12 @@ def _gltf(tri: FloatArray, e: float, n: float) -> tuple[FloatArray, FloatArray]:
     nrm /= np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-12)
     nrm = np.repeat(np.column_stack([nrm[:, 0], nrm[:, 2], -nrm[:, 1]]), 3, axis=0)
     return pos, nrm
+
+
+def _face(x0: float, x1: float, y: float, z0: float, z1: float) -> FloatArray:
+    """A south-facing rectangle at ``y``."""
+    a, b, c, d = (x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)
+    return np.asarray([[a, b, c], [a, c, d]], dtype=np.float64)
 
 
 def _prim(
@@ -372,7 +407,7 @@ def pack_glb(
     looks = {(k, look["id"]): look for k, group in pack["looks"].items() for look in group}
     wall_parts: dict[tuple[str, str, str], list[Any]] = {}
     roof_parts: dict[str, list[Any]] = {}
-    door_parts: list[Any] = []
+    detail_parts: list[Any] = []
     drawn: list[dict[str, Any]] = []
     for slot in layout["slots"]:
         if key is not None and slot["key"] != key:
@@ -380,19 +415,11 @@ def pack_glb(
         look = looks[(slot["key"], slot["look"])]
         t, w = look["typical"], look["windows"]
         eaves = int(t["storeys"]) * float(w["storey_m"])
-        shape = tp.template(
-            float(t["width_m"]),
-            float(t["depth_m"]),
-            eaves,
-            str(t["roof_form"]),
-            float(t.get("pitch_deg", 25.0)),
-        )
+        width, depth = float(t["width_m"]), float(t["depth_m"])
+        form, pitch = str(t["roof_form"]), float(t.get("pitch_deg", 25.0))
+        plan = str(t.get("plan", "rect"))
+        wing = (float(t["wing_m"][0]), float(t["wing_m"][1])) if "wing_m" in t else None
         e, n = float(slot["e"]), float(slot["n"])
-        uv, _ = walls_mod.fitted_wall_uv(shape.walls, 0.0, float(w["bay_m"]), float(w["storey_m"]))
-        pos, nrm = _gltf(shape.walls, e, n)
-        wall_parts.setdefault((slot["key"], slot["look"], slot["colour"]), []).append(
-            (pos, nrm, uv.reshape(-1, 2), None)
-        )
         rmat = roof_material(look, int(slot["variant"]))
         pattern = str(materials[rmat].get("legacy_pattern", "membrane"))
         pal = sorted(
@@ -401,31 +428,117 @@ def pack_glb(
         roof_colour = str(pal[int(slot["variant"]) % len(pal)]["colour"]).lower()
         mean = textures.roof_mean(pattern, 0)
         rgb = tuple(min(255, round(255 * c / mean)) for c in rgb_of(roof_colour))
-        axis = np.asarray([1.0, 0.0] if t["width_m"] >= t["depth_m"] else [0.0, 1.0])
-        ruv = roofs_mod.roof_uv(shape.roof, axis, ROOF_TILE_M[pattern])
-        rpos, rnrm = _gltf(shape.roof, e, n)
-        roof_parts.setdefault(pattern, []).append((rpos, rnrm, ruv.reshape(-1, 2), rgb))
-        door_colour = None
-        if look.get("door"):
-            dpal = sorted(look["door"]["palette"], key=lambda c: (-float(c["weight"]), c["colour"]))
-            door_colour = str(dpal[int(slot["variant"]) % len(dpal)]["colour"]).lower()
-            bays = max(1, round(float(t["width_m"]) / float(w["bay_m"])))
-            bay = float(t["width_m"]) / bays
-            x = -float(t["width_m"]) / 2 + bay * (bays // 2) + bay * 0.5
-            if bays > 1:  # between two windows, not on one
-                x -= bay * 0.5
-            y = -float(t["depth_m"]) / 2 - DOOR_OUT_M
-            a, b = (x - DOOR_W_M / 2, y, 0.0), (x + DOOR_W_M / 2, y, 0.0)
-            c, d = (x + DOOR_W_M / 2, y, DOOR_H_M), (x - DOOR_W_M / 2, y, DOOR_H_M)
-            quad = np.asarray([[a, b, c], [a, c, d]], dtype=np.float64)
-            dpos, dnrm = _gltf(quad, e, n)
-            door_parts.append(
-                (dpos, dnrm, None, tuple(round(255 * v) for v in rgb_of(door_colour)))
+        over = float(look["roof"].get("eaves_m", 0.0)) if form != "flat" else 0.0
+        height = eaves
+        for cx, cy, bw, bd in tp.plan_blocks(width, depth, plan, wing):
+            shape = tp.template(bw, bd, eaves, form, pitch)
+            height = max(height, shape.height_m)
+            walls = tp.moved(shape.walls, cx, cy)
+            uv, _ = walls_mod.fitted_wall_uv(walls, 0.0, float(w["bay_m"]), float(w["storey_m"]))
+            pos, nrm = _gltf(walls, e, n)
+            wall_parts.setdefault((slot["key"], slot["look"], slot["colour"]), []).append(
+                (pos, nrm, uv.reshape(-1, 2), None)
             )
+            roof = shape.roof
+            if over > 0:  # the same roof planes, carried out past the walls
+                low = eaves - tp.rise_m(over, pitch)
+                roof = tp.template(bw + 2 * over, bd + 2 * over, low, form, pitch).roof
+            roof = tp.moved(roof, cx, cy)
+            axis = np.asarray([1.0, 0.0] if bw >= bd else [0.0, 1.0])
+            ruv = roofs_mod.roof_uv(roof, axis, ROOF_TILE_M[pattern])
+            rpos, rnrm = _gltf(roof, e, n)
+            roof_parts.setdefault(pattern, []).append((rpos, rnrm, ruv.reshape(-1, 2), rgb))
+        wall_rgb = rgb_of(slot["colour"])
+        trim = tone(look.get("trim"), wall_rgb, 0.25)
+
+        def add(tri: FloatArray, colour: Sequence[float]) -> None:
+            dpos, dnrm = _gltf(tri, e, n)  # noqa: B023
+            detail_parts.append((dpos, dnrm, None, tuple(round(255 * v) for v in colour)))
+
+        x0, x1 = tp.front_span(width, plan, wing)
+        xc, front = (x0 + x1) / 2, -depth / 2
+        storey = float(w["storey_m"])
+        door_colour = None
+        door_w = 0.0
+        if look.get("door"):
+            door = look["door"]
+            dpal = sorted(door["palette"], key=lambda c: (-float(c["weight"]), c["colour"]))
+            door_colour = str(dpal[int(slot["variant"]) % len(dpal)]["colour"]).lower()
+            kind = str(door.get("kind", "single"))
+            dw0, dh0 = DOOR_SIZES_M[kind]
+            door_w = min(float(door.get("width_m", dw0)), (x1 - x0) - 0.6)
+            door_h = min(float(door.get("height_m", dh0)), eaves - 0.25)
+            fr = DOOR_FRAME_M
+            add(
+                _face(xc - door_w / 2 - fr, xc + door_w / 2 + fr, front - 0.03, 0, door_h + fr),
+                trim,
+            )
+            leaf = rgb_of(door_colour)
+            add(_face(xc - door_w / 2, xc + door_w / 2, front - 0.06, 0, door_h), leaf)
+            if kind in ("glazed", "shopfront"):
+                g = 0.1
+                add(
+                    _face(xc - door_w / 2 + g, xc + door_w / 2 - g, front - 0.08, g, door_h - g),
+                    GLASS,
+                )
+            elif kind == "double":
+                add(_face(xc - 0.02, xc + 0.02, front - 0.08, 0, door_h), shifted(leaf, -0.15))
+            if kind != "roller":
+                add(
+                    tp.box(
+                        xc - door_w / 2 - 0.3, xc + door_w / 2 + 0.3, front - 0.6, front, 0, 0.14
+                    ),
+                    STEP,
+                )
+        porch = look.get("porch")
+        if porch:
+            kind = str(porch["kind"])
+            pd = float(porch.get("depth_m", PORCH_DEPTH_M[kind]))
+            share = float(porch.get("width_share", 1.0 if kind in ("veranda", "arcade") else 0.0))
+            pw = max((x1 - x0) * share, door_w + 1.2)
+            pw = min(pw, x1 - x0)
+            px0, px1 = max(x0, xc - pw / 2), min(x1, xc + pw / 2)
+            top = min(storey, eaves) - 0.15
+            if kind == "recessed":
+                add(_face(px0, px1, front - 0.02, 0, top), shifted(wall_rgb, -0.3))
+            elif kind == "stoop":
+                add(tp.box(px0, px1, front - pd, front, 0, 0.45), STEP)
+                add(tp.box(px0, px1, front - pd - 0.3, front - pd, 0, 0.3), STEP)
+                add(tp.box(px0, px1, front - pd - 0.6, front - pd - 0.3, 0, 0.15), STEP)
+            else:
+                slab = rgb_of(roof_colour) if kind in ("porch", "veranda") else trim
+                add(tp.box(px0 - 0.1, px1 + 0.1, front - pd, front, top, top + 0.14), slab)
+                if kind != "canopy":
+                    posts = max(2, round((px1 - px0) / 3.2) + 1)
+                    for k in range(posts):
+                        x = px0 + (px1 - px0) * k / (posts - 1)
+                        add(tp.box(x - 0.06, x + 0.06, front - pd, front - pd + 0.12, 0, top), trim)
+        balcony = look.get("balcony")
+        if balcony and float(balcony.get("share", 0)) > 0 and int(t["storeys"]) > 1:
+            bays = max(1, round((x1 - x0) / float(w["bay_m"])))
+            bay = (x1 - x0) / bays
+            every = max(1, round(1 / float(balcony["share"])))
+            rail = shifted(wall_rgb, -0.18)
+            for floor in range(1, int(t["storeys"])):
+                for k in range(bays):
+                    if (k + floor) % every:
+                        continue
+                    bx = x0 + bay * (k + 0.5)
+                    z = floor * storey
+                    add(
+                        tp.box(bx - bay * 0.4, bx + bay * 0.4, front - 1.2, front, z - 0.12, z),
+                        STEP,
+                    )
+                    add(
+                        tp.box(
+                            bx - bay * 0.4, bx + bay * 0.4, front - 1.2, front - 1.14, z, z + 1.0
+                        ),
+                        rail,
+                    )
         drawn.append(
             {
                 **slot,
-                "height_m": round(shape.height_m, 2),
+                "height_m": round(height, 2),
                 "eaves_m": round(eaves, 2),
                 "roof_material": rmat,
                 "roof_colour": roof_colour,
@@ -449,8 +562,8 @@ def pack_glb(
             texture=TextureSpec(textures.roof(pattern, 0), repeat=True),
         )
         prims.append(_prim(f"roofs-{pattern}", spec, parts))
-    if door_parts:
-        prims.append(_prim("doors", MaterialSpec("doors", roughness=0.7), door_parts))
+    if detail_parts:
+        prims.append(_prim("details", MaterialSpec("details", roughness=0.7), detail_parts))
     return build_glb(prims, None), drawn
 
 
