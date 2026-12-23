@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.84.0] — 2026-12-23
+
+- ADR 0115: the format of regional building style packs (workstream I, agreed with the Phase 2 and workstream H agents). A library folder like the tree library's; per archetype three to five weighted "looks" (wall material and colours, windows, roof materials); values for sites without LiDAR; one opt-in style key, `building.pack`. Documentation only: nothing reads a pack yet, and the steps that change products each need the owner's approval.
+
 ## [0.83.0] — 2026-12-23
 
 - Tree library 1.7.0, batch 2 of the genus models (hub #47; the owner's look: "1-4 OK"): Eucalyptus, Betula, Picea (a conifer with needle cards), Carpinus and Malus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group, chosen by tree height, with its own leaf and bark texture from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Chosen by species input only (`by_shape` false). The library zip `trees-1.7.0.zip` is attached to the release.
