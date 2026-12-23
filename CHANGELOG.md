@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.90.0] — 2026-12-23
+
+- Memory: `surfaces.interior_samples` tests grid points as coordinates (`shapely.contains_xy`), one band of rows at a time. Before, it built a grid over the polygon's whole bounding box and one shapely Point for every node. On Franz Josef (100 km², ADR 0080), the water stage's peak RSS falls from 11.8 GB to 4.1 GB in the same time (1,034 s against 1,051 s). Output is unchanged: every water file is identical apart from the package version string. Part 2 of fitting 100 km² blocks in memory (backlog, hub #41).
+
 ## [0.89.0] — 2026-12-23
 
 - Tree library 1.9.0, batch 4 of the genus models (hub #47; the owner's look: "1-4 OK"): Gleditsia, Crataegus, Alnus, Corymbia and Fagus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group, chosen by tree height, with its own leaf and bark texture from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Corymbia is evergreen. Chosen by species input only (`by_shape` false). The library zip `trees-1.9.0.zip` is attached to the release. With batches 1–4 the library has a medium and a small model for 20 genera.
