@@ -299,7 +299,8 @@ def check_disk() -> CheckResult:
 
 def check_secrets() -> CheckResult:
     """Optional keys: report presence only (never values). Never fails."""
-    flags = [f"{name}={'set' if is_set(name) else 'unset'}" for name in KNOWN_SECRET_VARS[:2]]
+    names = [n for n in KNOWN_SECRET_VARS if n != "THREEDGEO_API_TOKEN"]  # the API's own
+    flags = [f"{name}={'set' if is_set(name) else 'unset'}" for name in names]
     return CheckResult("keys", Status.OK, "optional; " + ", ".join(flags))
 
 
