@@ -349,7 +349,11 @@
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>"]/g,
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const REPO = "https://github.com/MatthewDWilson/3DGeo-Tiles/blob/main/";
-  const link = (url, text) => (url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text || url)}</a>` : esc(text));
+  // only http(s) links: the URLs come from library data (review nit on #105)
+  const link = (url, text) =>
+    url && /^https?:\/\//i.test(url)
+      ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text || url)}</a>`
+      : esc(text || url || "");
 
   function credit(file) {
     const t = doc.textures[file] || {};
