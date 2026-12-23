@@ -39,6 +39,21 @@ Three keys make the ground look better from eye height. **No profile in this fol
   - `speckle`: the depth of the speckle; 0.06 darkens grains by up to 12%. The road keeps its average colour.
 - **Cost, measured with all three on:** see `docs/evidence/street-realism/README.md`.
 
+## Water waves (workstream H, ADR 0117)
+
+A `waves` key in the `water` section gives the water a normal map of its ripple pattern, so that light glints on the crests and the shading moves with the view. **No profile in this folder sets it.** It needs `water.ripple`.
+
+```json
+"water": {
+  "ripple": {"seed": 0, "tile_m": 24.0, "contrast": 0.25},
+  "waves": {"relief_m": 0.12, "roughness": 0.1}
+}
+```
+
+- **`relief_m`:** the height of the ripples from trough to crest. Larger gives stronger glints and shading; above about 0.2 calm water looks choppy.
+- **`roughness`:** the water's roughness when it has waves (default: the section's `roughness`). Lower is glossier, with smaller and brighter glints.
+- **Cost:** about 20 KB for each water tile. See `docs/evidence/street-realism/README.md`.
+
 ## Kerbs (workstream H, ADR 0112)
 
 Kerbs are a style option too: without `road.kerb` there are none, and the transport layer is byte-for-byte what it was.

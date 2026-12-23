@@ -377,6 +377,13 @@ class WaterStage:
     config_key = "water"
     consumes_style = True
 
+    def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any] | None:
+        """The wave normal map's size, only when the style asks for waves (ADR 0117)."""
+        water = style_of(ctx).section("water")
+        if not (water.get("waves") and water.get("ripple")):
+            return None
+        return {"wave_px": WAVE_PX}
+
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
     ) -> dict[str, Any]:

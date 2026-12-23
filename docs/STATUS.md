@@ -477,6 +477,9 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
   - **Seen:** a continuous raised edge on residential streets at Kaiapoi and Porirua; short broken pieces in central Christchurch where footpaths meet the road. The kerb is a low wall with lower ground behind it, because footpaths are not raised; its faces render dark. `docs/evidence/street-realism/kerbs/`.
   - **Still owed for H2 exit:** the frame-rate check on a graphics card; the decision on raising footpaths to kerb height.
 - **Still owed for the H1 exit:** the frame-rate check on a graphics card (the owner's machine), and the H1 review of whether any option becomes a default.
+- **H3, water waves (ADR 0117; PR open, 0.94.0; the merge waits for the owner's answer to P2-39 on #23, because plan §5.4 is amended):** with `water.waves` the water material gains a normal map of its ripple pattern (128 px PNG), tangents and its own roughness. Off in every shipped style.
+  - **Measured (2026-12-24, relief 0.12 m, roughness 0.1):** Porirua 120.85 → 121.45 MB (+0.49%, 22 water tiles); Christchurch 500 m 6.97 → 6.99 MB (+0.31%, 1 tile); Kaiapoi 166.07 → 166.41 MB (+0.21%, 15 tiles). Mean frame time in software rendering unchanged (723 → 715, 319 → 323, 1,392 → 1,381 ms). Validator: 0 errors, 0 warnings at all three.
+  - **Seen:** wave relief and glints on the Porirua stream and the Kaiapoi River; slight on the Avon. The view-angle tint is the lower roughness (glTF has no such material term). Evidence: `docs/evidence/street-realism/water/`.
 
 ## Workstream I, regional building styles (agent `styles`; from 2026-12-23, ADR 0114)
 - **Approved** by the owner on hub #41 (2026-12-23 04:23 UTC); recorded as P2-35 on #23. Plan: `docs/PHASE2-PLAN.md` section I.

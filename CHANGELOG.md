@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.94.0] — 2026-12-24
+
+- Water waves, as a style option (workstream H, ADR 0117): with `water.waves` (`relief_m`, optional `roughness`) the water material gains a normal map of its own ripple pattern and tangents, so the surface shows wave relief and glints. About 23 KB a water tile (+0.2% to +0.5% of a product at the three test sites); frame time unchanged in software rendering. No shipped style sets the key, so default products are unchanged. Plan §5.4 is amended.
+
 ## [0.93.0] — 2026-12-23
 
 - Species priors (ADR 0113): `3dgeo-tiles species-priors --aoi A --out F` writes the nearest open-inventory city's genus and species mix as a species-area file for `vegetation.species_areas`, and prints the config block with each source's licence and credit. The layers are kept apart: `inventory` (default; 74 cities, attribution-only licences; notable-tree and arboretum samples are left out) and `gbif` (CC0/CC BY occurrences, a weaker fallback). It is opt-in, so products are unchanged unless a config uses it.

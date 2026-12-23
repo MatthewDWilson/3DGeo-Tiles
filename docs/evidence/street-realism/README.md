@@ -92,3 +92,20 @@ Before is the furniture set above. After adds `road.kerb` to the same style (sam
 - **Seen at 1.7 m:** a continuous raised edge on both sides of residential streets at Kaiapoi and Porirua, open at side roads and driveways. In central Christchurch the kerb is broken into short pieces where footpaths meet the road. At 20 m the kerb is a thin line.
 - **Limits:** see ADR 0112.
 - `kerbs/report.json` holds the poses and frame times.
+
+## Water waves (ADR 0117; style key `water.waves`)
+
+Before: the same code and style without the key. After: `relief_m` 0.12, `roughness` 0.1. Views from 20 m: the Porirua stream, the Kaiapoi River, the Avon in Christchurch.
+
+![before and after](water/before-after.jpg)
+
+| Site | Water tiles | Water layer | Largest water tile | Product | Mean frame time (software) | Validator |
+|---|---|---|---|---|---|---|
+| Porirua | 22 | 1.57 → 2.07 MB | 404 → 435 KB | 120.85 → 121.45 MB (+0.49%) | 723 → 715 ms | 0 errors, 0 warnings |
+| Christchurch, 500 m | 1 | 0.04 → 0.07 MB | 44 → 66 KB | 6.97 → 6.99 MB (+0.31%) | 319 → 323 ms | 0 errors, 0 warnings |
+| Kaiapoi | 15 | 1.06 → 1.40 MB | 128 → 152 KB | 166.07 → 166.41 MB (+0.21%) | 1,392 → 1,381 ms | 0 errors, 0 warnings |
+
+- **Seen:** wave relief that follows the ripple colour, and small glints towards the light, on the Porirua stream and the Kaiapoi River. The change on the narrow Avon is slight.
+- **Limits:** see ADR 0117.
+- `water/report.json` holds the poses and frame times, before and after.
+
