@@ -91,12 +91,13 @@ The building-style survey (`docs/reference/building-styles/`) records, per regio
 - **Keyed on archetype** (ADR 0075). A building's look list is found in this order: its archetype, if the archetype's confidence reaches the style's `min_confidence` (as ADR 0077 does); else the list under its facade group (`looks` may also hold the group names `residential`, `commercial`, `industrial` and `other` as keys); else nothing, and the style's own `building` section applies as today.
 - **A look bundles what goes together:** the wall material and its colours, the windows, and the roof materials. Today these are drawn independently.
 - **Few looks, many colours.** Each distinct look in a tile costs texture bytes, and each wall colour is free (the tint). So: **3 to 5 looks per archetype**, and variety through the palette. The renderer designs for at most 8 distinct facade cells in one near-LOD tile and folds the rarest looks into their nearest neighbour beyond that.
-- **Trim, frames and the base course are baked into the cell,** so they are given as a lightness relative to the wall colour, or as at most two fixed colours per look. A full trim palette would multiply the cells.
+- **Trim and frames are baked into the cell,** so they are given as a lightness relative to the wall colour, or as at most two fixed colours per look. A full trim palette would multiply the cells.
+- **The base course is not in the cell,** because the cell repeats on every storey. `base` is kept in the format and drawn with the `ground` step.
 - **`bay_m` and `storey_m` are required on every look.** They feed the wall fitting of ADR 0078, which stays the UV convention: whole bays and whole storeys per wall face, and a plain spot in every cell for party walls.
 - **`when`** is optional and is the matcher of `context_rules`, unchanged (`context`, `facade_group`, `archetype`). The list is filtered by it, and the weights renormalised; if nothing is left, the whole list is used.
 - **`eras` is descriptive.** There is no building-age attribute at most sites, so nothing is conditioned on it yet.
-- **`ground`** (optional, reserved): a different ground floor, for shopfronts. It needs the storey index in the texture coordinates, so it is rendered in a later step.
-- **`eaves_m` and `balcony`** are kept in the format and ignored by the first renderer, which says so in the QA file. They are geometry.
+- **`ground`** (optional, reserved): a different ground floor, for shopfronts and the base course. It needs the storey index in the texture coordinates, so it is rendered in a later step.
+- **`eaves_m`, `balcony` and `base`** are kept in the format and ignored by the first renderer, which says so in the QA file. Eaves and balconies are geometry.
 - **Seeding:** the look is drawn from its own stream of the building's seed (a derived seed), so adding or removing a pack never shifts the colour, variant or door of a building the pack does not cover.
 
 ### 4. Measured first
@@ -132,7 +133,7 @@ A look may choose the roof **material** from an observed colour (`material_by_co
 ### 7. Rendering a look
 
 `procgen` owns it.
-- From each look the renderer composes one **cell**: one bay by one storey, with the material's pattern, the window, its frame and sill, the trim and the base baked in, near-white where tintable.
+- From each look the renderer composes one **cell**: one bay by one storey, with the material's pattern, the window, its frame and sill and the trim baked in, near-white where tintable.
 - A normal map of the same cell uses the same texture coordinates, so there is no second UV set and no change to the core of the glTF writer.
 - **Budget:** 128 px per cell by default, 256 px at most; near LOD only; a product may grow by 5% and frame time by 10% against the set before, as for the other street-level options. The `normalTexture` on building tiles is recorded in plan §5.4 with its own merge question.
 - Roofs use the same idea: one repeat of the roof material, tinted by the roof colour, with today's roof texture coordinates.
