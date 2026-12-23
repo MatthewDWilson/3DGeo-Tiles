@@ -477,8 +477,12 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
 
 ## Workstream I, regional building styles (agent `styles`; from 2026-12-23, ADR 0114)
 - **Approved** by the owner on hub #41 (2026-12-23 04:23 UTC); recorded as P2-35 on #23. Plan: `docs/PHASE2-PLAN.md` section I.
-- **I1 step 1 (this PR):** ADR 0114, the plan section and the CLAUDE.md rows for the fourth agent. Documentation only.
-- **In progress:** the survey method and the ten pilot countries; the landmark policy; the style-pack format, being agreed with the Phase 2 agent and `procgen`.
+- **Merged:** #116 (0.81.0: ADR 0114, plan section I, the fourth agent's rows) and #117 (0.84.0: ADR 0115, the style-pack format, agreed with the Phase 2 agent and `procgen`).
+- **Survey (PR #119):** method, ten pilot countries (NZL, AUS, USA, CAN, CHE, LUX, DEU, GBR, ESP, BRA), 71 regions, 497 region-and-class rows, 521 sources, joined and checked by `scripts/catalogue/building_styles_join.py` (0 problems). No row has high confidence: 111 medium, 386 low. Evidence behind the rows: literature 173, statistics 168, judgement 143, photographs 8, measured 5. Measured statistics from 12 of our own products are in `docs/reference/building-styles/measured.md`.
+- **Landmark policy (PR #118):** a draft for the owner, reviewed by `m12`; ten open questions at its end.
+- **Style library and gallery (draft PR #122):** the first pack, `nzl-canterbury` (25 looks, 8 classes), drawn in the building gallery with preview walls. "Ready for look" sent to the owner on 2026-12-23 with screenshots; it merges after the look.
+- **Open decision:** P2-36 on #23 (how the US housing microdata was fetched).
+- **Next:** the owner's look; then the other New Zealand packs and the pilot countries' first packs; step 2 of ADR 0115 (the `building.pack` wiring) comes to #23 first.
 - **Blocked:** nothing.
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
