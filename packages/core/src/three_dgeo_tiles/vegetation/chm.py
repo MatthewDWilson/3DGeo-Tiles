@@ -213,21 +213,34 @@ def smooth_outline(poly: BaseGeometry, radius_m: float) -> BaseGeometry:
 
 
 def _unit(ii: npt.NDArray[np.int64], jj: npt.NDArray[np.int64], k: int) -> Any:
-    """A hash of lattice index ``(ii, jj)`` and salt ``k`` in [0, 1)."""
-    h = (ii * 73856093) ^ (jj * 19349663) ^ k
-    return ((h * 2654435761) % 2**32) / 2**32
+    """A hash of lattice index ``(ii, jj)`` and salt ``k`` in [0, 1): SplitMix64 over the
+    packed index and salt, so different salts give independent values. (Before vegetation
+    algorithm 21 the salts only flipped low bits: the x and y jitters were tied, and
+    (y − x) took four values per cell, which showed as diagonal rows; ADR 0100.)"""
+    m = np.uint64(0xFFFFFFFFFFFFFFFF)
+    with np.errstate(over="ignore"):
+        z = (
+            (ii.astype(np.uint64) & np.uint64(0xFFFFFFFF)) << np.uint64(32)
+            | (jj.astype(np.uint64) & np.uint64(0xFFFFFFFF))
+        ) ^ (np.uint64(k) * np.uint64(0x9E3779B97F4A7C15) & m)
+        z = (z + np.uint64(0x9E3779B97F4A7C15)) & m
+        z = ((z ^ (z >> np.uint64(30))) * np.uint64(0xBF58476D1CE4E5B9)) & m
+        z = ((z ^ (z >> np.uint64(27))) * np.uint64(0x94D049BB133111EB)) & m
+        z = z ^ (z >> np.uint64(31))
+    return (z >> np.uint64(11)).astype(np.float64) / float(1 << 53)
 
 
 def lattice(
     i0: int, i1: int, j0: int, j1: int, spacing_m: float
 ) -> tuple[npt.NDArray[np.float64], npt.NDArray[np.float64], npt.NDArray[np.int64]]:
     """The global jittered lattice (ADR 0100) over index ranges ``[i0, i1) x [j0, j1)``:
-    each point moved by up to 0.3 x the spacing by a hash of its index, so neighbouring
-    tiles place the same points along their seam. Also returns a per-point hash key."""
+    each point placed anywhere in its own cell by two independent hashes of its index
+    (full-cell jitter), so there are no rows, and neighbouring tiles place the same
+    points along their seam. Also returns a per-point hash key."""
     gi, gj = np.meshgrid(np.arange(i0, i1), np.arange(j0, j1))
     ii, jj = gi.ravel().astype(np.int64), gj.ravel().astype(np.int64)
-    x = (ii + 0.5 + 0.6 * (_unit(ii, jj, 1) - 0.5)) * spacing_m
-    y = (jj + 0.5 + 0.6 * (_unit(ii, jj, 2) - 0.5)) * spacing_m
+    x = (ii + _unit(ii, jj, 1)) * spacing_m
+    y = (jj + _unit(ii, jj, 2)) * spacing_m
     key = ((ii * 73856093) ^ (jj * 19349663)) & 0x7FFFFFFF
     return x, y, key
 
@@ -269,7 +282,7 @@ def fill_crowns(
 
     Watershed crowns larger than 1.5 x an allometric crown (radius ``radius_per_m`` x
     height) are replaced by trees on a global lattice of ``spacing_m``, each point
-    jittered by up to 0.3 x the spacing by a hash of its lattice index. The lattice is
+    placed anywhere in its cell by a hash of its lattice index. The lattice is
     in world coordinates, so neighbouring cells place the same trees along their seam.
     A point becomes a tree where it falls in such a crown with the smoothed CHM at least
     ``min_height_m`` and no kept tree within 1.5 m. The tree's height is the raw CHM

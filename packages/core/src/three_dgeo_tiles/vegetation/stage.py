@@ -311,13 +311,13 @@ def vegetation_mode(histogram: dict[str, int], cfg: dict[str, Any]) -> str:
 #: The closed-canopy code's version (ADR 0099), in the stage fingerprint when it is on.
 CLOSED_CANOPY_ALGORITHM = "3"
 #: The crown-fill code's version (ADR 0100), in the stage fingerprint when it is on.
-CROWN_FILL_ALGORITHM = "3"
+CROWN_FILL_ALGORITHM = "4"  # 4: full-cell, decorrelated lattice jitter
 #: ADR 0106: smoothed patch outlines (``vegetation.patch_smooth_m``); in the fingerprint
 #: only where the setting is on.
 PATCH_SMOOTH_ALGORITHM = "1"
 #: ADR 0107: patches drawn as instanced shrubs in the near tiles; in the fingerprint only
 #: where ``vegetation.instancing.patch_shrubs`` is set.
-PATCH_SHRUBS_ALGORITHM = "3"  # 2: low-poly twins by default; 3: also at mid range
+PATCH_SHRUBS_ALGORITHM = "4"  # 2: low-poly twins by default; 3: also at mid range; 4: jitter
 #: Closed canopy colour (ADR 0099): one palette colour per cell of this size, and the
 #: lowest vertex of a patch shaded to this share of its colour.
 CANOPY_COLOUR_CELL_M = 6.0

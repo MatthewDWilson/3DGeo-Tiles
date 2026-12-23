@@ -35,3 +35,21 @@ def test_shrub_points_cover_a_patch_once_across_tiles() -> None:
     # about one point per 16 m2
     assert abs(len(whole) - patch.area / 16.0) < 0.1 * patch.area / 16.0
     assert len(shrub_points(patch, 4.0, (500.0, 500.0, 600.0, 600.0))[0]) == 0
+
+
+def test_lattice_jitter_is_full_cell_and_decorrelated() -> None:
+    """ADR 0100 amendment: x and y jitters are independent and fill the cell, so the
+    crowns show no rows (before, (y - x) took four values per cell)."""
+    import numpy as np
+
+    from three_dgeo_tiles.vegetation.chm import lattice
+
+    x, y, _ = lattice(-50, 50, -50, 50, 8.0)
+    gi, gj = np.meshgrid(np.arange(-50, 50), np.arange(-50, 50))
+    u, v = x / 8.0 - gi.ravel(), y / 8.0 - gj.ravel()
+    assert (u >= 0).all() and (u < 1).all() and (v >= 0).all() and (v < 1).all()  # own cell
+    assert abs(np.corrcoef(u, v)[0, 1]) < 0.05
+    assert np.unique(np.round((v - u) % 1.0, 3)).size > 500
+    assert u.min() < 0.02 and u.max() > 0.98  # the whole cell, not +-0.3
+    again = lattice(-50, 50, -50, 50, 8.0)
+    assert np.array_equal(x, again[0]) and np.array_equal(y, again[1])
