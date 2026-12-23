@@ -27,6 +27,7 @@
   - `vegetation/library/` holds `VERSION`, `models.json` and `taxa.json` (moved, unchanged), a new `catalogue.json` and `library.lock`, plus README, CHANGELOG and LICENCE.
   - Budgets: 20k / 12k / 8k triangles per model size, and 700 for mid twins.
   - No output changes. A unit test rebuilds the 25 generated models against the lock.
+  - **Species priors (ADR 0113, 2026-12-23):** `3dgeo-tiles species-priors` writes the nearest open-inventory city's genus and species mix as species areas (inventory layer by default, GBIF as fallback). Christchurch central: 149 taxa. Opt-in; products are unchanged unless a config uses it.
   - Library 1.5.0: models made here are CC BY 4.0 (the owner, hub #47); the model bytes are unchanged. A full rebuild of 1.4.0 from the local models and textures folders matched `library.lock` byte for byte.
   - Next: EZ-Tree recipes, texture sources and a `library build` command in the folder.
 - Order: CLAUDE.md PR (0.2.2), Decisions batch 1, CityJSON phase 1 (ADR 0053) and the context layer (plan workstream B).
