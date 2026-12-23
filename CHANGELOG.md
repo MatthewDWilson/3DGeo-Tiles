@@ -2,6 +2,18 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.87.0] — 2026-12-23
+
+- Building-style survey (workstream I, part 1): `docs/reference/building-styles/` with the method, ten pilot countries (NZL, AUS, USA, CAN, CHE, LUX, DEU, GBR, ESP, BRA; 71 regions, 497 region-and-class rows, 521 sources) and measured statistics from 12 of our own products. A first pass by desk research: no row has high confidence, and roof forms, colours and the non-residential classes are judgement almost everywhere. `scripts/catalogue/building_styles_join.py` joins and checks the tables; `scripts/catalogue/building_style_stats.py` reads the measured statistics from built products. No product changes.
+
+## [0.86.0] — 2026-12-23
+
+- `docs/reference/landmark-policy.md`: a draft policy for the owner on replacing famous buildings with third-party 3D models (workstream I, part 3). It sets out the rights in a building and in a model of it (copyright term, freedom of panorama in 43 countries, heritage laws, trademarks, provenance) and the checks a model must pass. "Safe if the building is old" is half right. Not legal advice; documentation only.
+
+## [0.85.0] — 2026-12-23
+
+- Memory: `TerrainSampler` keeps at most 64 leaf meshes loaded (least recently used), not every mesh it has read. Each costs about 20 MB with its triangle finder. Heights are unchanged (byte-identical), so products and fingerprints are unchanged. On Franz Josef's 28 water features (1,640 leaf meshes), replaying the stage's terrain sampling peaked at 4.83 GB unbounded and 1.7–3.7 GB bounded. The water, transport, vegetation, furniture and barriers stages all use the sampler. This is part 1 of tiling the water stage for blocks over 100 km² (backlog, hub #41; ADR 0080).
+
 ## [0.84.0] — 2026-12-23
 
 - ADR 0115: the format of regional building style packs (workstream I, agreed with the Phase 2 and workstream H agents). A library folder like the tree library's; per archetype three to five weighted "looks" (wall material and colours, windows, roof materials); values for sites without LiDAR; one opt-in style key, `building.pack`. Documentation only: nothing reads a pack yet, and the steps that change products each need the owner's approval.
