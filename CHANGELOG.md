@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.79.0] — 2026-12-23
+
+- Seasons: `docs/seasons.md` documents driving the season time slider from live weather (for EDDIE's `eddie_weather` module): the viewer hook `window.ThreeDGeoSeason.daySource`, which takes a day or `{day, peak, spring}`, and how to compute the dates from observations with the build's own rule (`phenology.peak_day`, `spring_day`). Weather stays outside the tiles. ADR 0092 updated: the hook is built in the viewer. Documentation only.
+
 ## [0.78.0] — 2026-12-23
 
 - Species priors README, OpenStreetMap layer: corrected. All 429 geocoded cities were queried (404 have mapped trees within 5 km, 25 small towns have none). The 14 cities listed as failed in 0.74.0 had in fact succeeded on a later retry; stale failure markers had been counted. Documentation only.
