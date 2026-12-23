@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.70.0] — 2026-12-23
+
+- Tree library: a `group` in `models.json` puts the sizes of one genus together. A tree whose taxon names one of them may be drawn as any of them, chosen by the tree's height (`taxa.size_groups`, ADR 0111), so a 6 m plane tree gets the small model. Models without a group are unchanged.
+
 ## [0.69.0] — 2026-12-22
 
 - Tree library: leaf and bark kinds named only in `models.json` get their materials and generated fallback textures without code (`instancing.data_kinds`, ADR 0111), for the model batches. Library 1.5.0 is unchanged (rebuilt: 60 files, 0 errors against `library.lock`).

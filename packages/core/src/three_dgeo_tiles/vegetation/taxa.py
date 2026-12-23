@@ -145,14 +145,28 @@ def model_index(models: Iterable[Mapping[str, Any]]) -> dict[str, str]:
     return out
 
 
+def size_groups(models: Iterable[Mapping[str, Any]]) -> dict[str, tuple[str, ...]]:
+    """Model → every model of its ``group`` in ``library/models.json`` (the sizes of one
+    genus, such as ``platanus_medium`` and ``platanus_small``), sorted. A taxon that
+    names one of them may be drawn as any of them, chosen by the tree's height against
+    each model's ``height_m``. Models without a group are left out."""
+    by_group: dict[str, list[str]] = {}
+    for m in models:
+        if m.get("group"):
+            by_group.setdefault(str(m["group"]), []).append(str(m["name"]))
+    return {n: tuple(sorted(ms)) for ms in by_group.values() for n in ms}
+
+
 def resolve(
     taxon: Taxon | None,
     table: TaxaTable,
     index: Mapping[str, str],
     shapes: Mapping[str, Sequence[str]],
+    groups: Mapping[str, Sequence[str]] | None = None,
 ) -> Resolution:
     """The model, form and archetype for ``taxon``. ``index``: :func:`model_index`;
-    ``shapes``: model → archetypes (its ``shapes`` in ``library/models.json``)."""
+    ``shapes``: model → archetypes (its ``shapes`` in ``library/models.json``);
+    ``groups``: :func:`size_groups`, so that a named model's sizes are all candidates."""
     if taxon is None:
         return NONE
     genus = table.genera.get(taxon.genus, {})
@@ -162,7 +176,8 @@ def resolve(
         leaf = str(rule["leaf"])
 
     def by_model(name: str, via: str, form: str | None = None) -> Resolution:
-        return Resolution(name, form, shapes[name][0], (name,), leaf, via)
+        ms = tuple((groups or {}).get(name, (name,)))
+        return Resolution(name, form, shapes[name][0], ms, leaf, via)
 
     def by_form(form: str, via: str) -> Resolution:
         f = table.forms[form]
@@ -202,12 +217,13 @@ def weighted(
     table: TaxaTable,
     index: Mapping[str, str],
     shapes: Mapping[str, Sequence[str]],
+    groups: Mapping[str, Sequence[str]] | None = None,
 ) -> tuple[Weighted, ...]:
     """The style's weighted taxa that resolve to an archetype, sorted by name. A name
     that does not resolve is an error: the style should not carry it."""
     out = []
     for name in sorted(weights):
-        r = resolve(parse(name, fixes=table.fixes), table, index, shapes)
+        r = resolve(parse(name, fixes=table.fixes), table, index, shapes, groups)
         if r.archetype is None:
             raise ValueError(f"species_weights: {name!r} does not resolve to an archetype")
         out.append(Weighted(name, float(weights[name]), r))
