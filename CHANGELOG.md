@@ -5,6 +5,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.85.0] — 2026-12-23
 
 - `docs/reference/landmark-policy.md`: a draft policy for the owner on replacing famous buildings with third-party 3D models (workstream I, part 3). It sets out the rights in a building and in a model of it (copyright term, freedom of panorama in 43 countries, heritage laws, trademarks, provenance) and the checks a model must pass. "Safe if the building is old" is half right. Not legal advice; documentation only.
+- Memory: `TerrainSampler` keeps at most 64 leaf meshes loaded (least recently used), not every mesh it has read. Each costs about 20 MB with its triangle finder. Heights are unchanged (byte-identical), so products and fingerprints are unchanged. On Franz Josef's 28 water features (1,640 leaf meshes), replaying the stage's terrain sampling peaked at 4.83 GB unbounded and 1.7–3.7 GB bounded. The water, transport, vegetation, furniture and barriers stages all use the sampler. This is part 1 of tiling the water stage for blocks over 100 km² (backlog, hub #41; ADR 0080).
 
 ## [0.84.0] — 2026-12-23
 
