@@ -4,7 +4,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [0.102.0] — 2026-12-24
 
-- Tree library follow-up to batch 5 (#126): the stone-pine form draws the `pinus_pinea` models; a new `columnar_conifer` form (Italian and Leyland cypress, *Calocedrus*, *Libocedrus*) draws `cupressus_sempervirens`, while broadleaf fastigiate cultivars keep `columnar`, which now also draws the Lombardy poplar model `populus_nigra` (so *Populus nigra* 'Italica' reaches it); Ginkgo's autumn colours are a uniform golden yellow (phenology profiles 1.1.0); yew crowns are 30% darker through a new model field `crown_gain` (taxa 1.8.0). Changes the trees where styles draw these taxa (Canterbury, eastern Ontario).
+- Tree library follow-up to batch 5 (#126): the stone-pine form draws the `pinus_pinea` models; a new `columnar_conifer` form (Italian and Leyland cypress, *Calocedrus*, *Libocedrus*) draws `cupressus_sempervirens`, while broadleaf fastigiate cultivars keep `columnar`, which now also draws the Lombardy poplar model `populus_nigra` (so *Populus nigra* 'Italica' reaches it, and so do the unquoted spellings "var. italica", "Italica" and "cv. Italica": `taxa.parse` now offers the word after the epithet to the cultivar rules only); Ginkgo's autumn colours are a uniform golden yellow (phenology profiles 1.1.0); yew crowns are 30% darker through a new model field `crown_gain` (taxa 1.8.0). Changes the trees where styles draw these taxa (Canterbury, eastern Ontario).
 
 ## [0.101.0] — 2026-12-24
 

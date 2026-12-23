@@ -289,3 +289,27 @@ def test_yew_crowns_are_darker() -> None:
     assert stage._draws_species({"species_weights": {"Taxus": 1}})
     assert stage._draws_species({"context_rules": [{"tree": {"species_weights": {"A": 1}}}]})
     assert not stage._draws_species({"crown_palette": []})
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "Populus nigra 'Italica'",
+        "Populus nigra var. italica",
+        "Populus nigra Italica",
+        "Populus nigra italica",
+        "Populus nigra cv. Italica",
+    ],
+)
+def test_lombardy_poplar_spellings_reach_the_column(name: str) -> None:
+    """Review on #140: unquoted forms after the epithet reach the cultivar rules."""
+    r = res(name)
+    assert (r.form, r.via) == ("columnar", "rule") and "populus_nigra" in r.models
+
+
+def test_authors_and_plain_names_are_unchanged() -> None:
+    from three_dgeo_tiles.vegetation.taxa import parse
+
+    assert parse("Populus nigra L.") == parse("Populus nigra")
+    assert res("Quercus robur L.").via == res("Quercus robur").via
+    assert parse("Quercus robur Linnaeus").epithet == "robur"
