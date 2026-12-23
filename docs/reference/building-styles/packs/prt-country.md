@@ -1,0 +1,9 @@
+# prt-country (Portugal): first draft, writer's general knowledge, no sources consulted
+- Looks: 48 (30 own, 18 shared uses). detached 7, attached 6, apartment 7 (2 shared), shop 6 (4 shared), midrise 6 (4 shared), tower 4 (3 shared), shed 6 (4 shared), farm 6 (1 shared).
+- Most characteristic: white rendered moradia under red clay tile; the tall "emigrant" house over a garage floor with an outside stair; glazed-tile (azulejo) fronts on town houses and tile-clad blocks (`ceramic_tile`); single-storey whitewashed houses with a blue or ochre band in the south; granite in the north.
+- Non-rectangular houses: `prt-moradia-rebocada` and `prt-moradia-moderna` (L); farm `prt-casa-rural-granito` (L).
+- Dark: rare; `prt-moradia-escura` (0.03). `prt-casa-xisto` (schist farmhouse, 0.06) is dark by its stone.
+- Regions that would need their own pack: the north (Minho, Porto, Trás-os-Montes: granite, tile fronts, steeper roofs); Lisbon and its suburbs (Pombaline and tiled blocks, tall slabs); Alentejo and Algarve (low white houses, bands, chimneys, some flat terrace roofs in the eastern Algarve); Madeira and the Azores (not covered here: basalt trim, different house types).
+- Least sure of: the weight of the emigrant house (0.20) and of tile-clad blocks (0.18); hipped versus flat roofs on apartment blocks; the shares in farm buildings; how common precast industrial units are against steel sheds.
+- Materials missing: none essential. Lioz limestone cladding uses `stone_ashlar`; schist uses `stone_rubble` in a dark palette; patterned azulejo is a plain-coloured `ceramic_tile`.
+- Cannot be expressed: a tiled front with rendered sides; the coloured band round openings and corners (only `base` and `trim` colours); glazed-in balconies (marquises); attic dormers (águas-furtadas); outside stairs; the big Alentejo and Algarve chimneys; islands' basalt dressings.

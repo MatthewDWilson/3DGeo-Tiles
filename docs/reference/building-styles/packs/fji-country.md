@@ -1,0 +1,11 @@
+# fji-country (Fiji): first draft, writer's general knowledge, no sources consulted
+- Looks: 42 (23 own, 19 shared). Houses 6, attached 5, apartments 5 (2 shared), shops 7 (4 shared), mid-rise 5 (4 shared), tower 3 (all shared), sheds 6 (5 shared), farm 5 (1 shared).
+- Most characteristic: single-storey houses in rendered block, painted timber on short piles, or corrugated iron on a timber frame, all with louvres and low iron roofs; the two-storey concrete main-street shop with a footpath awning.
+- Also: two-storey block house and newer rendered house (both L plan), high-set timber house, block walk-up flats, public rental blocks, old iron sheds.
+- Regions that would need their own pack: none urgently; at most Suva-Nausori against the western cane belt (Lautoka, Ba, Nadi) and the outer islands.
+- Least sure of: the attached_house class as a whole (few in Fiji; five looks is a stretch, two are flagged in the catalogue); the weight of iron houses against block; surviving high-set timber houses; all colours.
+- Left out on purpose: the thatched bure as ordinary housing (not sure it is still common); temples, churches and resorts.
+- Towers: Fiji has only a handful, in central Suva; three shared looks at 10 to 14 storeys.
+- Dark variants: rare; a dark steel roof share on the newer house only.
+- Materials missing: none. Corrugated iron walls use metal_ribbed; fibre-cement sheet houses share the weatherboard look.
+- Not expressible: open-sided sheds; open under-storeys; louvre banks (drawn as four-pane landscape windows); parapets hiding iron roofs; awning posts.

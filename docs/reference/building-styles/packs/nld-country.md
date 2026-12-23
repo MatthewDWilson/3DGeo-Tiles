@@ -1,0 +1,12 @@
+# nld-country (Netherlands): first draft, writer's general knowledge, no sources, not from the survey
+- Looks: 48 (26 own `nld-`, 22 shared `intl-`). Check: OK.
+- Houses: brick with a steep tiled roof .40, 1930s brown brick .14, gambrel-roofed brick .12, bungalow (L) .10, white rendered .09, black barn-style house .08 (dark variant, its own look), thatched villa (L, half-hip) .07.
+- Attached: brick row house .36, semi-detached pair .18, 1930s row .14, recent row with a dark share .14, 1970s shed-roofed row .10, old town house .08.
+- Apartments: walk-up brick block .26, recent brick block .24, gallery-access slab (shared) .18, old city stacked flats .16, two shared blocks.
+- Non-residential is mostly shared; own: brick shop house, post-war shop row with flats, low brick office, brick mid-rise office, brick workshop, and four farm looks (long farm, hall farm, black timber barn, stolp).
+- Most characteristic: brick everywhere, the row house with a wide front window, steep pantile roofs, black timber barns and thatch in the countryside.
+- Regions needing their own pack: the Randstad cities (Amsterdam, Rotterdam, The Hague), the north (Friesland, Groningen), the east (Saxon farms), the south (Brabant, Limburg with marl stone and half-timber), Zeeland.
+- Left out: greenhouses (large in the west; no glasshouse look), Zaan green timber houses, Frisian head-neck-body farms, houseboats.
+- Least sure of: weights throughout; the gambrel house and the stolp at national weight; the thatch share; tile against flat roofs on recent rows.
+- Materials missing: glasshouse glazing as a roof; painted brick (palette white on `brick`).
+- Not expressible: stepped, neck and bell gables, bay windows, access galleries, timber panels under windows, shutter colour, dormers.

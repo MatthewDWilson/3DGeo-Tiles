@@ -1,0 +1,9 @@
+# hrv-country (Croatia): first draft, writer's general knowledge, no sources consulted
+- Looks: 46 (27 own, 19 shared uses). detached 7, attached 6, apartment 6 (2 shared), shop 6 (4 shared), midrise 6 (5 shared), tower 3 (all shared), shed 6 (4 shared), farm 6 (1 shared).
+- Most characteristic: the two-storey family house with a steep tiled gable, rendered or left as bare orange hollow block (`hollow_clay_block`, 0.14); coastal white rendered houses with a balcony on every floor under low barrel tile; pale limestone houses with green shutters in Dalmatia; Habsburg-era stuccoed town blocks; precast panel estates (shared slab block, 0.20).
+- Non-rectangular houses: `hrv-kuca-cetverostresna` and `hrv-primorska-kuca-apartmani` (L); farm `hrv-seoska-kuca` (L).
+- Dark: uncommon; `hrv-moderna-kuca-tamna` (0.04). Anthracite roofs and trim on white houses are commoner than all-dark walls.
+- Regions that would need their own pack: the Adriatic (Istria, Kvarner, Dalmatia and the islands: stone, barrel tile, low pitches, shutters); continental Croatia (Zagreb and the north-west: steep roofs, plain tile); Slavonia and Baranja (long single-storey street houses); Lika and Gorski kotar (timber, steep metal or shingle roofs; not covered here).
+- Least sure of: the coast against inland weights (coast taken as about a quarter to a third); the share of unrendered houses; apartment shares (panel estates against small new blocks); farm buildings; towers (few, all shared looks).
+- Materials missing: none essential. Stone-slab roofs of the karst use `stone_slab`; biber tile uses `plain_clay_tile`; timber shingle roofs in the mountains were left out.
+- Cannot be expressed: a used attic with windows in the gable and dormers; the long yard-side porch (ganjak) on the side, not the front; a gateway beside the house; rendered front with bare block sides; stone ground floor with rendered upper floors; external stone stairs (balatura).

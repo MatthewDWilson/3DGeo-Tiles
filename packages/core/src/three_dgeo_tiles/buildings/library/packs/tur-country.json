@@ -1,0 +1,3256 @@
+{
+ "format": 1,
+ "id": "tur-country",
+ "version": "0.1.0",
+ "region": "tur-country",
+ "name": "Türkiye",
+ "description": "The whole country, weighted by where people live: about three quarters in towns and cities, where nearly everything is a reinforced-concrete frame with hollow-brick infill. The ordinary building is the rendered apartment house of four to six storeys with balconies on every floor, built side by side along the street, shops on the ground floor, under a low hip roof of red clay tile with solar water heaters; since 2000 taller estate blocks and mass-housing towers. Houses are a minority: concrete-frame village and small-town houses, estate villas on the coasts, stone houses in the Aegean, central and south-eastern regions, flat-roofed adobe in the interior, timber on the Black Sea.",
+ "evidence": {
+  "survey": "none (country not in the survey yet)",
+  "confidence": "low",
+  "note": "First draft of a country-wide pack. The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement. Nothing is measured from a built site and no person has checked it."
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.4,
+    "2": 0.45,
+    "3": 0.15
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "hip": 0.5,
+    "gable": 0.22,
+    "flat": 0.25,
+    "shed": 0.03
+   },
+   "pitch_deg": [
+    18,
+    33
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.2,
+    "2": 0.45,
+    "3": 0.35
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "hip": 0.45,
+    "gable": 0.25,
+    "flat": 0.3
+   },
+   "pitch_deg": [
+    18,
+    33
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "3": 0.1,
+    "4": 0.2,
+    "5": 0.3,
+    "6": 0.2,
+    "8": 0.12,
+    "10": 0.08
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "hip": 0.55,
+    "flat": 0.35,
+    "gable": 0.1
+   },
+   "pitch_deg": [
+    18,
+    30
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.45,
+    "2": 0.35,
+    "3": 0.2
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 0.6,
+    "hip": 0.25,
+    "gable": 0.15
+   },
+   "pitch_deg": [
+    8,
+    30
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "4": 0.25,
+    "5": 0.3,
+    "6": 0.2,
+    "7": 0.15,
+    "9": 0.1
+   },
+   "storey_m": 3.3,
+   "roof_forms": {
+    "flat": 0.7,
+    "hip": 0.25,
+    "gable": 0.05
+   },
+   "pitch_deg": [
+    18,
+    30
+   ]
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.8,
+    "2": 0.15,
+    "3": 0.05
+   },
+   "storey_m": 7.0,
+   "roof_forms": {
+    "gable": 0.6,
+    "flat": 0.35,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    6,
+    20
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.6,
+    "2": 0.4
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "hip": 0.35,
+    "gable": 0.3,
+    "flat": 0.25,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    15,
+    35
+   ]
+  }
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "tur-betonarme-ev",
+    "label": "Rendered concrete-frame house",
+    "weight": 0.3,
+    "eras": "1960-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e6cf8a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#e3b9a5",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d9a860",
+       "weight": 0.08
+      },
+      {
+       "colour": "#c5d4b0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#b8cbd6",
+       "weight": 0.06
+      },
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.06
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 2.9,
+     "width": 0.4,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2efe6"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#5a3d28",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.75,
+      "pressed_metal_tile": 0.15,
+      "corrugated_metal": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.45
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#9c4a34",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "concrete balcony across the front"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 10.0,
+     "roof_form": "hip",
+     "pitch_deg": 22
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.4
+    }
+   },
+   {
+    "id": "tur-site-villa",
+    "label": "Estate villa",
+    "weight": 0.22,
+    "eras": "1990-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.45
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6cf8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d9a860",
+       "weight": 0.08
+      },
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.07
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 2.9,
+     "width": 0.42,
+     "height": 0.52,
+     "sill_m": 0.8,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2efe6"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#5a3d28",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.85,
+      "concrete_tile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.45
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#9c4a34",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 9.0,
+     "roof_form": "hip",
+     "pitch_deg": 25,
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      4.0
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.0,
+     "width_share": 0.35
+    }
+   },
+   {
+    "id": "tur-sivasiz-tugla-ev",
+    "label": "Unrendered hollow-brick house",
+    "weight": 0.15,
+    "eras": "1970-now",
+    "wall": {
+     "material": "hollow_clay_block",
+     "palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.55
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 2.9,
+     "width": 0.4,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2efe6"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#5a3d28",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.4,
+      "corrugated_metal": 0.3,
+      "concrete_slab": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "concrete balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 9.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "tur-yazlik",
+    "label": "White flat-roofed summer house",
+    "weight": 0.12,
+    "eras": "1975-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.8
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b8cbd6",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.9,
+     "width": 0.4,
+     "height": 0.48,
+     "sill_m": 0.85,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2efe6"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f5f7f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5a3d28",
+       "weight": 0.3
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "clay_pantile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#e6e2d6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "terrace balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 9.0,
+     "depth_m": 8.0,
+     "roof_form": "flat",
+     "plan": "L",
+     "wing_m": [
+      4.0,
+      3.5
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.5,
+     "width_share": 0.5
+    }
+   },
+   {
+    "id": "tur-tas-koy-evi",
+    "label": "Stone village house",
+    "weight": 0.1,
+    "eras": "pre-1960",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#b0a898",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c9b99a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a9a94",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9c9a0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 2.9,
+     "width": 0.26,
+     "height": 0.42,
+     "sill_m": 0.95,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3d28",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3b2a1e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.5,
+      "clay_pantile": 0.3,
+      "concrete_slab": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#c98a5a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "balcony": {
+     "share": 0.3,
+     "kind": "timber balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 8.0,
+     "roof_form": "hip",
+     "pitch_deg": 20
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.0,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "tur-kerpic-ev",
+    "label": "Flat-roofed adobe village house",
+    "weight": 0.08,
+    "eras": "pre-1975",
+    "note": "The flat earth roof is stood in for by concrete_slab.",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#c9b08a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#b89a72",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 2.8,
+     "width": 0.22,
+     "height": 0.34,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#3f5f7f"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f5f7f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a3d28",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3f5a48",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8a888",
+       "weight": 0.5
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 11.0,
+     "depth_m": 8.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.0,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "tur-koyu-modern-villa",
+    "label": "Dark modern villa",
+    "weight": 0.03,
+    "eras": "2012-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#4b4d50",
+       "weight": 0.45
+      },
+      {
+       "colour": "#3d3f41",
+       "weight": 0.35
+      },
+      {
+       "colour": "#2b2b2b",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.8,
+     "storey_m": 3.0,
+     "width": 0.55,
+     "height": 0.58,
+     "sill_m": 0.55,
+     "frame_m": 0.06,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#2b2b2b"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5a3d28",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.7,
+      "standing_seam": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d3f41",
+       "weight": 0.6
+      },
+      {
+       "colour": "#6b6e70",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "glazed balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 13.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.25
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "tur-bitisik-aile-evi",
+    "label": "Adjoining family house of the town streets",
+    "weight": 0.35,
+    "eras": "1955-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e6cf8a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#e3b9a5",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d9a860",
+       "weight": 0.08
+      },
+      {
+       "colour": "#c5d4b0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#b8cbd6",
+       "weight": 0.06
+      },
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.06
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.9,
+     "width": 0.42,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2efe6"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#5a3d28",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.6,
+      "concrete_slab": 0.3,
+      "corrugated_metal": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.45
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#9c4a34",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "concrete balcony"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 8.0,
+     "depth_m": 13.0,
+     "roof_form": "hip",
+     "pitch_deg": 22
+    }
+   },
+   {
+    "id": "tur-ikiz-villa",
+    "label": "Twin villa",
+    "weight": 0.2,
+    "eras": "1995-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.45
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6cf8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d9a860",
+       "weight": 0.08
+      },
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.07
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.3,
+     "storey_m": 2.9,
+     "width": 0.42,
+     "height": 0.52,
+     "sill_m": 0.8,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2efe6"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#5a3d28",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.85,
+      "concrete_tile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.45
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#9c4a34",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 14.0,
+     "depth_m": 9.0,
+     "roof_form": "hip",
+     "pitch_deg": 25
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.8,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "tur-eski-sira-ev",
+    "label": "Old timber-framed town house with a jettied upper floor",
+    "weight": 0.15,
+    "eras": "pre-1930",
+    "note": "The jettied upper floor (cumba) and the stone ground floor cannot be expressed.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.6
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e6cf8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.3
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.4,
+     "storey_m": 3.0,
+     "width": 0.32,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.06,
+     "panes": [
+      1,
+      3
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3d28",
+       "weight": 0.7
+      },
+      {
+       "colour": "#3b2a1e",
+       "weight": 0.3
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.5,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.7,
+      "clay_pantile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#c98a5a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#9c4a34",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.9
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.0,
+     "depth_m": 9.0,
+     "roof_form": "hip",
+     "pitch_deg": 22
+    }
+   },
+   {
+    "id": "tur-sira-villa",
+    "label": "Row villa",
+    "weight": 0.12,
+    "eras": "2000-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.08
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.07
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.9,
+     "width": 0.45,
+     "height": 0.52,
+     "sill_m": 0.8,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f41"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5a3d28",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c4a34",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b6e70",
+       "weight": 0.35
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "balcony"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 6.5,
+     "depth_m": 10.0,
+     "roof_form": "hip",
+     "pitch_deg": 22
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "tur-tas-sira-ev",
+    "label": "Stone town house",
+    "weight": 0.1,
+    "eras": "pre-1930",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#d9c9a0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c9b99a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b0a898",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 3.3,
+     "width": 0.32,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3d28",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3f5f7f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3b2a1e",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.5,
+     "height_m": 2.5
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.5,
+      "concrete_slab": 0.35,
+      "clay_pantile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#c98a5a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d5cfc2",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.2,
+     "kind": "iron balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.0,
+     "depth_m": 11.0,
+     "roof_form": "hip",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "id": "tur-gecekondu",
+    "label": "Self-built single-storey house of the city fringe",
+    "weight": 0.08,
+    "eras": "1950-1995",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8cbd6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c5d4b0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e3b9a5",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.34,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2efe6"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3d28",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3b2a1e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "corrugated_metal": 0.35,
+      "fibre_cement": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c4a34",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 8.0,
+     "roof_form": "hip",
+     "pitch_deg": 18
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.8,
+     "width_share": 0.2
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "id": "tur-apartman",
+    "label": "Rendered apartment building of the city streets",
+    "weight": 0.4,
+    "eras": "1960-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e6cf8a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#e3b9a5",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d9a860",
+       "weight": 0.08
+      },
+      {
+       "colour": "#c5d4b0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#b8cbd6",
+       "weight": 0.06
+      },
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.06
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.3,
+     "storey_m": 2.9,
+     "width": 0.45,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2efe6"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4b4d50",
+       "weight": 0.6
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.65,
+      "concrete_slab": 0.25,
+      "membrane": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.45
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#9c4a34",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "concrete balcony with a solid or railed front"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 14.0,
+     "depth_m": 20.0,
+     "roof_form": "hip",
+     "pitch_deg": 22
+    }
+   },
+   {
+    "id": "tur-site-blok",
+    "label": "Estate block with insulated render",
+    "weight": 0.2,
+    "eras": "2000-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d9a860",
+       "weight": 0.12
+      },
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.12
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.08
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.3,
+     "storey_m": 2.95,
+     "width": 0.5,
+     "height": 0.54,
+     "sill_m": 0.7,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2efe6"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4b4d50",
+       "weight": 0.6
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.55,
+      "membrane": 0.45
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c4a34",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b6e70",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "glass-fronted balcony"
+    },
+    "typical": {
+     "storeys": 9,
+     "width_m": 24.0,
+     "depth_m": 20.0,
+     "roof_form": "hip",
+     "pitch_deg": 22
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.0,
+     "width_share": 0.15
+    }
+   },
+   {
+    "id": "tur-toki-blok",
+    "label": "Mass-housing block",
+    "weight": 0.12,
+    "eras": "2003-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6cf8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e3b9a5",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c5d4b0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d9a860",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.3,
+     "storey_m": 2.8,
+     "width": 0.42,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2efe6"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4b4d50",
+       "weight": 0.6
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "pressed_metal_tile": 0.3,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.45
+      },
+      {
+       "colour": "#9c4a34",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6b6e70",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "small balcony"
+    },
+    "typical": {
+     "storeys": 7,
+     "width_m": 22.0,
+     "depth_m": 18.0,
+     "roof_form": "hip",
+     "pitch_deg": 22
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.12
+    }
+   },
+   {
+    "id": "tur-mozaik-apartman",
+    "label": "Mosaic-faced apartment building",
+    "weight": 0.1,
+    "eras": "1960-1985",
+    "wall": {
+     "material": "ceramic_tile",
+     "palette": [
+      {
+       "colour": "#d5cfc2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8cbd6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c5d4b0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c9a98a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 2.9,
+     "width": 0.5,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#f2efe6"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4b4d50",
+       "weight": 0.6
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "concrete_slab": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#9c4a34",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "long concrete balcony"
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 14.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "tur-yazlik-apartman",
+    "label": "Low white apartment block of the coasts",
+    "weight": 0.1,
+    "eras": "1980-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.75
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8cbd6",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.3,
+     "storey_m": 2.9,
+     "width": 0.42,
+     "height": 0.52,
+     "sill_m": 0.8,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2efe6"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4b4d50",
+       "weight": 0.6
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "clay_pantile": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#e6e2d6",
+       "weight": 0.45
+      },
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 1.0,
+     "kind": "deep balcony"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 18.0,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-rainscreen-apartment-block",
+    "weight": 0.05,
+    "typical": {
+     "storeys": 8
+    },
+    "note": "The newest residence blocks, clad in composite panel."
+   },
+   {
+    "id": "tur-sivasiz-apartman",
+    "label": "Unrendered brick-infill apartment building",
+    "weight": 0.03,
+    "eras": "1975-now",
+    "wall": {
+     "material": "hollow_clay_block",
+     "palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.55
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.3,
+     "storey_m": 2.9,
+     "width": 0.42,
+     "height": 0.48,
+     "sill_m": 0.85,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2efe6"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#5a3d28",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "corrugated_metal": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8a59c",
+       "weight": 0.6
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "concrete balcony"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 12.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "id": "tur-dukkan",
+    "label": "Concrete-frame shop row",
+    "weight": 0.25,
+    "eras": "1960-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e6cf8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.4,
+     "width": 0.5,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2efe6"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4b4d50",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2b2b2b",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.4,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "clay_pantile": 0.3,
+      "corrugated_metal": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8a59c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 16.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.2,
+     "width_share": 0.8
+    }
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-precast-retail-box",
+    "weight": 0.15,
+    "note": "Discount supermarkets and roadside stores."
+   },
+   {
+    "use": "intl-glazed-showroom",
+    "weight": 0.12,
+    "note": "Car showrooms and furniture stores along the main roads."
+   },
+   {
+    "use": "intl-big-box-store",
+    "weight": 0.1
+   },
+   {
+    "id": "tur-eski-carsi",
+    "label": "Old bazaar shop row",
+    "weight": 0.08,
+    "eras": "pre-1930",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#c9b99a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b0a898",
+       "weight": 0.35
+      },
+      {
+       "colour": "#d9c9a0",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.5,
+     "storey_m": 3.4,
+     "width": 0.3,
+     "height": 0.3,
+     "sill_m": 1.6,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3d28",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3f5a48",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.6,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.6,
+      "clay_pantile": 0.25,
+      "standing_seam": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#c98a5a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6b6e70",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.9
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 24.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.9
+    }
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "id": "tur-is-hani",
+    "label": "Concrete office and shop block (iş hanı)",
+    "weight": 0.3,
+    "eras": "1960-2000",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b8cbd6",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 3.6,
+     "storey_m": 3.2,
+     "width": 0.85,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#6b6e70"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4b4d50",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2b2b2b",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.4,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.25,
+      "clay_pantile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#6b6e70",
+       "weight": 0.5
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f41",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 16.0,
+     "depth_m": 22.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.8
+    }
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.25,
+    "note": "Includes the many blocks re-faced in blue or green reflective glass."
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.13
+   },
+   {
+    "use": "intl-concrete-frame-office",
+    "weight": 0.12,
+    "note": "Public and institutional buildings."
+   },
+   {
+    "use": "intl-metal-panel-office",
+    "weight": 0.1,
+    "typical": {
+     "storeys": 5
+    },
+    "note": "Composite-panel cladding is very common on newer and re-faced blocks."
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.1
+   }
+  ],
+  "tower": [
+   {
+    "id": "tur-konut-kulesi",
+    "label": "Rendered residential tower with a tiled roof",
+    "weight": 0.4,
+    "eras": "2003-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.28
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e6cf8a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#d9a860",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e3b9a5",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.3,
+     "storey_m": 2.85,
+     "width": 0.45,
+     "height": 0.52,
+     "sill_m": 0.8,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2efe6"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4b4d50",
+       "weight": 0.6
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "membrane": 0.3,
+      "pressed_metal_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.45
+      },
+      {
+       "colour": "#9c4a34",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b6e70",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "balcony"
+    },
+    "typical": {
+     "storeys": 15,
+     "width_m": 24.0,
+     "depth_m": 22.0,
+     "roof_form": "hip",
+     "pitch_deg": 20
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.0,
+     "width_share": 0.15
+    }
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.2
+   },
+   {
+    "use": "intl-rainscreen-tower",
+    "weight": 0.15,
+    "typical": {
+     "storeys": 22
+    },
+    "note": "Residence towers clad in composite panel."
+   },
+   {
+    "use": "intl-glass-condo-tower",
+    "weight": 0.15,
+    "typical": {
+     "storeys": 32
+    }
+   },
+   {
+    "use": "intl-precast-residential-tower",
+    "weight": 0.1,
+    "typical": {
+     "storeys": 13
+    },
+    "note": "Stands for older in-situ concrete towers of the 1970s to 1990s."
+   }
+  ],
+  "industrial_shed": [
+   {
+    "id": "tur-prefabrik-fabrika",
+    "label": "Precast concrete factory of an organised industrial zone",
+    "weight": 0.3,
+    "eras": "1980-now",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#d5cfc2",
+       "weight": 0.35
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e6e2d6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c2bdb2",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 7.5,
+     "storey_m": 8.0,
+     "width": 0.85,
+     "height": 0.2,
+     "sill_m": 4.5,
+     "frame_m": 0.06,
+     "panes": [
+      4,
+      1
+     ],
+     "frame": {
+      "colour": "#6b6e70"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f5f7f",
+       "weight": 0.2
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 4.2
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "standing_seam": 0.2,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.5
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f5f7f",
+       "weight": 0.1
+      },
+      {
+       "colour": "#9c4a34",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 60.0,
+     "depth_m": 40.0,
+     "roof_form": "gable",
+     "pitch_deg": 10
+    }
+   },
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.25
+   },
+   {
+    "id": "tur-sanayi-sitesi",
+    "label": "Row of small workshops (sanayi sitesi)",
+    "weight": 0.15,
+    "eras": "1970-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.35
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 5.0,
+     "storey_m": 4.5,
+     "width": 0.5,
+     "height": 0.2,
+     "sill_m": 3.2,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#6b6e70"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3f5f7f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.3
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.5,
+     "height_m": 3.5
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "corrugated_metal": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8a59c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.5
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 50.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-shed-with-office-annex",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-distribution-shed",
+    "weight": 0.08
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.07
+   },
+   {
+    "use": "intl-flat-roof-metal-hall",
+    "weight": 0.05
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "tur-koy-evi",
+    "label": "Village farmhouse with a store or stable below",
+    "weight": 0.3,
+    "eras": "1950-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.35
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8cbd6",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c5d4b0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 2.8,
+     "width": 0.34,
+     "height": 0.44,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2efe6"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3d28",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3b2a1e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.6,
+      "corrugated_metal": 0.3,
+      "concrete_slab": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.45
+      },
+      {
+       "colour": "#9c4a34",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "balcony along the upper floor"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 8.0,
+     "roof_form": "hip",
+     "pitch_deg": 22,
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      4.0
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.4
+    }
+   },
+   {
+    "id": "tur-briket-ahir",
+    "label": "Block-built animal shed",
+    "weight": 0.25,
+    "eras": "1960-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#a8a59c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c2bdb2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6e2d6",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.0,
+     "width": 0.25,
+     "height": 0.2,
+     "sill_m": 1.7,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#6b6e70"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3d28",
+       "weight": 0.6
+      },
+      {
+       "colour": "#6b6e70",
+       "weight": 0.4
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.0,
+     "height_m": 3.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "fibre_cement": 0.25,
+      "clay_pantile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.5
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 22.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 15
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.17,
+    "note": "Modern cattle barns, stores and packing sheds."
+   },
+   {
+    "id": "tur-tas-dam",
+    "label": "Stone barn or store",
+    "weight": 0.1,
+    "eras": "pre-1960",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#b0a898",
+       "weight": 0.45
+      },
+      {
+       "colour": "#c9b99a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a9a94",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 2.8,
+     "width": 0.14,
+     "height": 0.2,
+     "sill_m": 1.5,
+     "frame_m": 0.06,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3d28",
+       "weight": 0.6
+      },
+      {
+       "colour": "#6b6e70",
+       "weight": 0.4
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.0,
+     "height_m": 3.0
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.4,
+      "corrugated_metal": 0.35,
+      "concrete_slab": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#c98a5a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.35
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 6.0,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    }
+   },
+   {
+    "id": "tur-kerpic-ahir",
+    "label": "Adobe outbuilding with a flat roof",
+    "weight": 0.1,
+    "eras": "pre-1975",
+    "note": "The flat earth roof is stood in for by concrete_slab.",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#c9b08a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b89a72",
+       "weight": 0.5
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 2.6,
+     "width": 0.12,
+     "height": 0.18,
+     "sill_m": 1.5,
+     "frame_m": 0.06,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3d28",
+       "weight": 0.6
+      },
+      {
+       "colour": "#6b6e70",
+       "weight": 0.4
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.0,
+     "height_m": 3.0
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8a888",
+       "weight": 0.6
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 6.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "tur-karadeniz-ahsap-ev",
+    "label": "Timber farmhouse of the Black Sea coast",
+    "weight": 0.08,
+    "eras": "pre-1970",
+    "note": "The stone-filled timber frame and the stone ground floor cannot be expressed.",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#6b4f3a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3a2c",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.7,
+     "width": 0.28,
+     "height": 0.44,
+     "sill_m": 0.85,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2efe6"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3d28",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3b2a1e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.4,
+      "corrugated_metal": 0.4,
+      "timber_shingle": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b6258",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9c4a34",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.9
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 9.0,
+     "roof_form": "hip",
+     "pitch_deg": 25
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.5,
+     "width_share": 0.6
+    }
+   }
+  ]
+ }
+}

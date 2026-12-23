@@ -1,5 +1,9 @@
 # Building style library: changelog
 
+## 0.4.0 — 2026-12-24
+
+- Country-wide packs `<iso3>-country` for 48 countries the survey does not cover yet (Europe, Asia, the Pacific, Latin America, Africa and the Middle East). They are first drafts from general knowledge, with no sources consulted: confidence is low, and each pack's note says which regions would need their own pack.
+
 ## 0.3.0 — 2026-12-24
 
 - A pack for every region of the survey: 71 packs, 3,425 looks.

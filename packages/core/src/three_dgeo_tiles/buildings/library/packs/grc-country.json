@@ -1,0 +1,2997 @@
+{
+ "format": 1,
+ "id": "grc-country",
+ "version": "0.1.0",
+ "region": "grc-country",
+ "name": "Greece",
+ "description": "Greece as a whole: the concrete-frame apartment block (polykatoikia) with continuous balconies and awnings, concrete-frame rendered houses with flat roofs or low tiled roofs, neoclassical town houses, stone village houses and whitewashed island houses.",
+ "evidence": {
+  "survey": "none (the country is not in the building-style survey yet)",
+  "confidence": "low",
+  "note": "A first draft from the writer's general knowledge of ordinary buildings in Greece. It does not rest on the building-style survey and no sources were consulted. Every weight, size, material share and colour is judgement. Nothing is measured: there is no built site. Not yet looked at by the owner."
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.35,
+    "2": 0.55,
+    "3": 0.1
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "flat": 0.45,
+    "hip": 0.4,
+    "gable": 0.15
+   },
+   "pitch_deg": [
+    15,
+    22
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.2,
+    "2": 0.55,
+    "3": 0.25
+   },
+   "storey_m": 3.1,
+   "roof_forms": {
+    "flat": 0.55,
+    "gable": 0.25,
+    "hip": 0.2
+   },
+   "pitch_deg": [
+    15,
+    22
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "3": 0.18,
+    "4": 0.2,
+    "5": 0.24,
+    "6": 0.22,
+    "7": 0.12,
+    "8": 0.04
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "flat": 0.92,
+    "hip": 0.08
+   },
+   "pitch_deg": [
+    15,
+    20
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.65,
+    "2": 0.3,
+    "3": 0.05
+   },
+   "storey_m": 4.0,
+   "roof_forms": {
+    "flat": 0.8,
+    "gable": 0.2
+   },
+   "pitch_deg": [
+    5,
+    15
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.1,
+    "4": 0.2,
+    "5": 0.25,
+    "6": 0.25,
+    "7": 0.15,
+    "8": 0.05
+   },
+   "storey_m": 3.4,
+   "roof_forms": {
+    "flat": 1.0
+   }
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.8,
+    "2": 0.17,
+    "3": 0.03
+   },
+   "storey_m": 7.0,
+   "roof_forms": {
+    "gable": 0.6,
+    "flat": 0.35,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    5,
+    15
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.7,
+    "2": 0.3
+   },
+   "storey_m": 3.2,
+   "roof_forms": {
+    "gable": 0.45,
+    "flat": 0.3,
+    "hip": 0.15,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    10,
+    22
+   ]
+  }
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "grc-monokatoikia-plaka",
+    "label": "Concrete-frame house with a flat roof",
+    "weight": 0.3,
+    "eras": "1960 to today",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#ece6d4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.7
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a4248",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "concrete balcony round the upper floor, metal railing"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "grc-monokatoikia-keramidi",
+    "label": "Rendered house with a low tiled roof",
+    "weight": 0.28,
+    "eras": "1980 to today",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f1ead8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6c890",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e0b898",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.8
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a4248",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.6,
+      "clay_barrel_tile": 0.3,
+      "concrete_tile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a05a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "balcony": {
+     "share": 0.75,
+     "kind": "balcony with a railing"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 9.0,
+     "roof_form": "hip",
+     "pitch_deg": 18,
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      4.0
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.0,
+     "width_share": 0.35
+    }
+   },
+   {
+    "id": "grc-palio-isogeio",
+    "label": "Old single-storey rendered house",
+    "weight": 0.14,
+    "eras": "before 1960",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e6c890",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9a078",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f1ead8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c8887a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 3.2,
+     "width": 0.28,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     },
+     "shutters": 0.8
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a4248",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.2,
+     "height_m": 2.5
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.6,
+      "clay_pantile": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#c98a5a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b89a78",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9c5a3c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 8.0,
+     "roof_form": "hip",
+     "pitch_deg": 20
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.0,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "grc-petrino",
+    "label": "Stone village house",
+    "weight": 0.1,
+    "eras": "before 1950",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#b0a48c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9484",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4b8a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8274",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.26,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     },
+     "shutters": 0.7
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a4248",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.6,
+      "stone_slab": 0.3,
+      "clay_pantile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b89a78",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f8a80",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.3,
+     "kind": "timber or iron balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 7.0,
+     "roof_form": "hip",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "id": "grc-nisiotiko",
+    "label": "Whitewashed cubic island house",
+    "weight": 0.08,
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f8f6f0",
+       "weight": 0.9
+      },
+      {
+       "colour": "#ece6d4",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 2.9,
+     "width": 0.26,
+     "height": 0.38,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#3f6f9a"
+     },
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f6f9a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#e8e4dc",
+       "weight": 0.6
+      },
+      {
+       "colour": "#d0ccc2",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 9.0,
+     "depth_m": 7.0,
+     "roof_form": "flat",
+     "plan": "L",
+     "wing_m": [
+      4.0,
+      4.0
+     ]
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "grc-monterna-vila",
+    "label": "Modern white villa",
+    "weight": 0.07,
+    "eras": "2000 to today",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.7
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b0a48c",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.1,
+     "width": 0.55,
+     "height": 0.6,
+     "sill_m": 0.5,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3d40"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.5
+      },
+      {
+       "colour": "#55585c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "concrete_slab": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.5
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 13.0,
+     "depth_m": 9.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.5,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "grc-skouro-monterno",
+    "label": "Dark modern house",
+    "weight": 0.03,
+    "eras": "2010 to today",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#55585c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a4c4e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6a6258",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.1,
+     "width": 0.55,
+     "height": 0.6,
+     "sill_m": 0.5,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#2f3133"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.5
+      },
+      {
+       "colour": "#55585c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "concrete_slab": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#6f7175",
+       "weight": 0.6
+      },
+      {
+       "colour": "#55585c",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 9.0,
+     "roof_form": "flat"
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "grc-dioro-seira",
+    "label": "Concrete-frame house in a street row",
+    "weight": 0.36,
+    "eras": "1955 to today",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#ece6d4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.4,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.7
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a4248",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.2,
+      "clay_pantile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.85,
+     "kind": "balcony across the front"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.0,
+     "depth_m": 11.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "grc-neoklasiko",
+    "label": "Neoclassical town house",
+    "weight": 0.2,
+    "eras": "1850 to 1930",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e6c890",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9a078",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f1ead8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c8887a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 3.6,
+     "width": 0.34,
+     "height": 0.55,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     },
+     "shutters": 0.9
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a4248",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.3,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.6,
+      "clay_pantile": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#c98a5a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b89a78",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9c5a3c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "iron balcony on marble brackets"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.0,
+     "depth_m": 11.0,
+     "roof_form": "hip",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "id": "grc-mezoneta",
+    "label": "Modern maisonette row house",
+    "weight": 0.18,
+    "eras": "1990 to today",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f1ead8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6c890",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e0b898",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 3.0,
+     "width": 0.4,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.8
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a4248",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.7,
+      "concrete_tile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a05a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "upper-floor balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 7.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.5
+    }
+   },
+   {
+    "id": "grc-nisiotiko-seira",
+    "label": "Whitewashed island street house",
+    "weight": 0.1,
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f8f6f0",
+       "weight": 0.9
+      },
+      {
+       "colour": "#ece6d4",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 2.8,
+     "storey_m": 2.9,
+     "width": 0.28,
+     "height": 0.38,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#3f6f9a"
+     },
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f6f9a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#e8e4dc",
+       "weight": 0.6
+      },
+      {
+       "colour": "#d0ccc2",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 5.0,
+     "depth_m": 8.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.0,
+     "width_share": 0.4
+    }
+   },
+   {
+    "id": "grc-petrino-seira",
+    "label": "Stone town house",
+    "weight": 0.1,
+    "eras": "before 1930",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#b0a48c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9484",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4b8a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8274",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 3.0,
+     "width": 0.3,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     },
+     "shutters": 0.7
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a4248",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.2,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.7,
+      "stone_slab": 0.2,
+      "clay_pantile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#c98a5a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b89a78",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9c5a3c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.3,
+     "kind": "iron balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 7.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "id": "grc-didymi",
+    "label": "Semi-detached rendered pair",
+    "weight": 0.06,
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f1ead8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6c890",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e0b898",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.8
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a4248",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.7,
+      "concrete_slab": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a05a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "balcony": {
+     "share": 0.75,
+     "kind": "balcony with a railing"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 15.0,
+     "depth_m": 10.0,
+     "roof_form": "hip",
+     "pitch_deg": 18
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "id": "grc-polykatoikia",
+    "label": "Polykatoikia with continuous balconies",
+    "weight": 0.42,
+    "eras": "1950 to 1980",
+    "note": "The set-back top storeys cannot be shown.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ece8dc",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e0dccf",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d0ccc2",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e6c890",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.8,
+     "storey_m": 3.0,
+     "width": 0.5,
+     "height": 0.65,
+     "sill_m": 0.2,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#d8d8d4"
+     },
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.95,
+     "kind": "continuous balcony with a metal railing and awnings"
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 16.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.5,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "grc-polykatoikia-pilotis",
+    "label": "Polykatoikia on pilotis",
+    "weight": 0.26,
+    "eras": "1985 to today",
+    "note": "The open ground floor is given as a recessed porch; a true pilotis cannot be shown.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f1ead8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6c890",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e0b898",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d0ccc2",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.8,
+     "storey_m": 3.0,
+     "width": 0.5,
+     "height": 0.65,
+     "sill_m": 0.2,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#d8d8d4"
+     },
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.2,
+      "clay_pantile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "deep balcony with a railing or solid front"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 16.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 3.0,
+     "width_share": 0.8
+    }
+   },
+   {
+    "id": "grc-polykatoikia-mikri",
+    "label": "Small provincial apartment building",
+    "weight": 0.19,
+    "eras": "1965 to today",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f1ead8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6c890",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e0b898",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.42,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.7
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a4248",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "clay_pantile": 0.3,
+      "membrane": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.85,
+     "kind": "balcony round each floor"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 13.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "grc-polykatoikia-nea",
+    "label": "Recent block with glass balustrades",
+    "weight": 0.08,
+    "eras": "2005 to today",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a8680",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.8,
+     "storey_m": 3.1,
+     "width": 0.55,
+     "height": 0.65,
+     "sill_m": 0.2,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3d40"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "concrete_slab": 0.3,
+      "green_roof": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9790",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.5
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "deep balcony with a glass front"
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 18.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "grc-mesopolemiki",
+    "label": "Interwar apartment building",
+    "weight": 0.05,
+    "eras": "1925 to 1940",
+    "note": "The projecting bays cannot be shown.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e0dccf",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6c890",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d0ccc2",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 3.3,
+     "width": 0.4,
+     "height": 0.55,
+     "sill_m": 0.8,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     },
+     "shutters": 0.7
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a4248",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.6,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.4,
+     "kind": "small balcony with an iron railing"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 16.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    }
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "id": "grc-katastima",
+    "label": "Concrete-frame roadside shop",
+    "weight": 0.3,
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#ece6d4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 5.0,
+     "storey_m": 4.0,
+     "width": 0.7,
+     "height": 0.55,
+     "sill_m": 0.5,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#3a4248"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.6,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 18.0,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.5,
+     "width_share": 0.7
+    }
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.2
+   },
+   {
+    "id": "grc-katastima-katoikia",
+    "label": "Shop with a flat above",
+    "weight": 0.15,
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f1ead8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6c890",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e0b898",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.2,
+     "width": 0.4,
+     "height": 0.48,
+     "sill_m": 0.95,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.7
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.6,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "clay_pantile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "balcony over the shop"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-precast-retail-box",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-glazed-showroom",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.08
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "use": "intl-concrete-frame-office",
+    "weight": 0.3
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.22
+   },
+   {
+    "id": "grc-grafeia-marmaro",
+    "label": "Marble-clad office building",
+    "weight": 0.15,
+    "eras": "1955 to 1985",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e6e2d8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#d8d4c8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c4ba",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.8,
+     "storey_m": 3.4,
+     "width": 0.6,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3d40"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.4,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "membrane": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 7,
+     "width_m": 24.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 2.0,
+     "width_share": 0.3
+    }
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.13
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.12
+   },
+   {
+    "id": "grc-grafeia-polykatoikia",
+    "label": "Office block in the form of a polykatoikia",
+    "weight": 0.08,
+    "eras": "1955 to 1985",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ece8dc",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e0dccf",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d0ccc2",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e6c890",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.8,
+     "storey_m": 3.1,
+     "width": 0.55,
+     "height": 0.6,
+     "sill_m": 0.3,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#d8d8d4"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.5
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "continuous balcony with signs"
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 16.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    }
+   }
+  ],
+  "tower": [
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.4,
+    "note": "Greece has very few towers (the Athens Tower and a handful more); this class is rare."
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.35
+   },
+   {
+    "use": "intl-precast-residential-tower",
+    "weight": 0.25,
+    "note": "Tall slab hotels and the few tall residential blocks; judgement."
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.34
+   },
+   {
+    "id": "grc-viotechnia-skyrodema",
+    "label": "Concrete-frame workshop or factory",
+    "weight": 0.22,
+    "eras": "1960 to today",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e0dccf",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d0ccc2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ece8dc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 5.0,
+     "storey_m": 4.5,
+     "width": 0.65,
+     "height": 0.3,
+     "sill_m": 2.0,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#8a8f93"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d8d8d4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f5f8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a3f",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 4.0
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.2,
+      "corrugated_metal": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a65f45",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 30.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-block-workshop",
+    "weight": 0.14
+   },
+   {
+    "use": "intl-shed-with-office-annex",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-distribution-shed",
+    "weight": 0.08
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "grc-apothiki",
+    "label": "Block or concrete farm store",
+    "weight": 0.26,
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#c8c4ba",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b0aca2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ece8dc",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 5.0,
+     "storey_m": 4.0,
+     "width": 0.4,
+     "height": 0.2,
+     "sill_m": 2.4,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#8a8f93"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d8d8d4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f5f8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a3f",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.5,
+     "height_m": 3.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.4,
+      "corrugated_metal": 0.4,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a4a3a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 9.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "grc-agrotiko-spiti",
+    "label": "Rendered farmhouse",
+    "weight": 0.22,
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#ece6d4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.3,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     },
+     "shutters": 0.7
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a4248",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "clay_barrel_tile": 0.3,
+      "concrete_slab": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5683c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c07a50",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a05a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 8.0,
+     "roof_form": "hip",
+     "pitch_deg": 18
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.5,
+     "width_share": 0.6
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.2
+   },
+   {
+    "id": "grc-petrino-agrotiko",
+    "label": "Stone farmhouse",
+    "weight": 0.18,
+    "eras": "before 1950",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#b0a48c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9484",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4b8a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8274",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 2.8,
+     "width": 0.22,
+     "height": 0.38,
+     "sill_m": 1.1,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     },
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a4248",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.7,
+      "stone_slab": 0.2,
+      "clay_pantile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#c98a5a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b5683c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b89a78",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9c5a3c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 20,
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      5.0
+     ]
+    }
+   },
+   {
+    "id": "grc-stavlos",
+    "label": "Low livestock shed",
+    "weight": 0.14,
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#b0aca2",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c8c4ba",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 5.0,
+     "storey_m": 3.5,
+     "width": 0.7,
+     "height": 0.2,
+     "sill_m": 1.9,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#8a8f93"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d8d8d4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f5f8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a3f",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.5,
+     "height_m": 3.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "fibre_cement": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a4a3a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 40.0,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 12
+    }
+   }
+  ]
+ }
+}
