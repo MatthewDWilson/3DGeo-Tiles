@@ -1636,6 +1636,194 @@
     "survey": "docs/reference/building-styles/LUX.md"
    }
   },
+  "nzl": {
+   "black-metal-townhouse": {
+    "description": "Recent townhouse rows wrapped in black or charcoal vertical steel cladding, wall and roof alike, each unit a steep gable. Drawn as one house of a row.",
+    "evidence": "Weight: the survey's judged metal cladding share for joined houses (0.05), rounded up. Everything else: judgement.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "black-vertical-cladding": {
+    "description": "The black house of the rebuild years and after: one storey, two gabled wings in an L, clad in black or charcoal vertical steel or dark-stained vertical timber, with a dark steel roof and almost no eaves.",
+    "evidence": "Weight: judgement, taken from the survey's fibre-cement sheet and 'other' wall shares (5% and 3% in the Christchurch survey, which predates most of these houses); no source counts dark houses. National new-house figures put metal, sheet and plaster claddings together at 32% of walls in 2023 (statistics, not split). Colours, plan, windows and size: judgement. Later in 0.2.0: this is the single-storey black house; the two-storey one is 'black-weatherboard-two-storey'. Pass 2: wall material changed from metal_ribbed to timber_board_vertical.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "black-weatherboard-two-storey": {
+    "description": "The two-storey black house of the last ten years: black or charcoal weatherboard, a steep gable, a dark steel roof and almost no eaves.",
+    "evidence": "Weight: judgement, taken from the weatherboard share; no source counts dark houses. Everything else: judgement.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "block-dairy-shed": {
+    "description": "Dairy sheds, pump sheds and workshops in concrete block with a corrugated steel roof.",
+    "evidence": "Weight: the survey's concrete block share for farm buildings (0.08, judgement copying the national pattern). Everything else: judgement.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "block-flats": {
+    "description": "Rows of single-storey flats in painted concrete block from the 1960s to the 1980s, under a low gabled steel roof. Drawn as the whole row of three flats, because the flats are wide and share one roof.",
+    "evidence": "Weight: the survey's judged concrete block share for joined houses (0.10). Everything else: judgement.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "block-shop": {
+    "description": "Suburban shopping strips of the 1950s to 1980s: a row of shops in painted concrete block with a shared canopy over the footpath.",
+    "evidence": "Weight: judgement, part of the survey's judged concrete block share for shops (0.15). Everything else: judgement.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "brick-and-longrun": {
+    "description": "The brick veneer house of the 1990s onward: paler or grey brick, a larger plan and a long-run steel roof, usually dark.",
+    "evidence": "Wall share: statistics, as the other brick look. Roof material: statistics (sheet metal 59% of surveyed roofs). Colours: judgement; measured Christchurch roofs are 28% dark grey or black on detached houses. Version 0.2.0: L plan with a garage wing (literature: the survey's house eras give 'rectangular or L plan' from the 1970s; the wing size is judgement) and a 0.15 share of charcoal brick (judgement).",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "brick-and-tile": {
+    "description": "The single-storey brick veneer house of the 1950s to 1980s suburbs, with a low hipped roof of concrete or pressed-metal tiles and wide timber or aluminium windows.",
+    "evidence": "Wall share: statistics (BRANZ survey of 314 greater Christchurch houses: brick veneer on 55% of single-storey houses; all brick 0.51 here, split between the two brick looks by judgement). Colours and windows: judgement. Size: measured (Christchurch and Kaiapoi detached houses, median footprint 141 to 146 m2, eaves 2.7 to 2.9 m). Recessed entry: judgement.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "brick-factory": {
+    "description": "Older brick factories, stores and workshops with steel-framed windows, in the inner industrial areas.",
+    "evidence": "Weight: the brick share in the survey's industrial row (0.05, a judged split of BRANZ's 'other' for new buildings). The share in the older stock is unknown. Everything else: judgement. Pass 2: sawtooth roof (the survey gives sawtooth 0.05 of industrial roofs, a judged share).",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "brick-farmhouse": {
+    "description": "The brick veneer farmhouse of the plains from the 1960s on: one storey, L plan, a steel or tile roof.",
+    "evidence": "Weight: the survey's brick share for farm buildings (0.07, judgement copying the national pattern). Plan, colours and size: judgement.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "brick-shop": {
+    "description": "Older two-storey brick shop buildings with upper-floor sash windows. Central Christchurch lost most of these in 2010 and 2011; they survive in suburban centres and towns.",
+    "evidence": "Literature and judgement. Version 0.2.0: weight 0.17 (survey's judged brick share 0.15). Footpath veranda: literature; moved from 'balcony' to 'porch'. Later in 0.2.0: weight 0.15, the survey's judged brick share.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "brick-townhouse": {
+    "description": "Two-storey townhouse rows in brick veneer, grey, buff, red or charcoal (0.30 of the palette), with a gabled steel roof. Drawn as one house of a row.",
+    "evidence": "Weight: judgement, part of the survey's judged brick share for joined houses (0.35). Everything else: judgement.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "brick-units": {
+    "description": "Rows of two to four single-storey brick flats from the 1960s and 1970s, with a shared low hipped tile roof. Drawn as the whole row of three flats, because the flats are wide and share one roof.",
+    "evidence": "Judgement, copying the national pattern. Version 0.2.0: weight 0.33 against the survey's judged brick share of 0.35. Later in 0.2.0: weight 0.25; with 'brick-townhouse' (0.08) brick is 0.33.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "brick-walk-up": {
+    "description": "Older two- and three-storey brick blocks of flats with a hipped roof.",
+    "evidence": "Judgement. Version 0.2.0: weight 0.12 (survey's judged brick share 0.10).",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "concrete-panel-block": {
+    "description": "Mid-rise apartment blocks in in-situ concrete or precast panels, mostly built after the 2011 earthquake, with balconies.",
+    "evidence": "Storeys: statistics (774 dwellings in four- to six-storey buildings in 2023). Materials: judgement. Version 0.2.0: weight 0.50 against the survey's judged concrete and precast shares (0.60 together).",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "dark-clad-apartments": {
+    "description": "Three-storey walk-up apartment buildings of the last ten years in the inner suburbs: charcoal or black profiled metal and sheet cladding with pale panels, steel balconies and a mono-pitch roof.",
+    "evidence": "Weight: the survey's judged metal cladding and fibre-cement sheet shares (0.05 each), rounded up. Colours and everything else: judgement.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "farm-shed": {
+    "description": "Implement sheds, hay barns and woolsheds in corrugated iron, unpainted, red or green.",
+    "evidence": "Judgement, copying the national pattern; roof forms measured at Northland rural, outside this region. Version 0.2.0: weight 0.45, the survey's metal cladding share for farm buildings; a 0.08 charcoal share for newer sheds (judgement). Later in 0.2.0: weight 0.35; open barns are now 'hay-barn' (0.10), so metal-clad farm buildings are still 0.45.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "farmhouse": {
+    "description": "The farm homestead: a painted weatherboard house with a veranda and a corrugated-iron roof, often red.",
+    "evidence": "Judgement. Version 0.2.0: weight 0.30, the survey's weatherboard share for farm buildings. T plan, veranda (moved from 'balcony' to 'porch') and a 0.10 charcoal share: judgement.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "fibre-cement-factory": {
+    "description": "Mid-century factories and stores clad and roofed in corrugated fibre-cement sheet, grey and weathered.",
+    "evidence": "Weight: the fibre-cement sheet share in the survey's industrial row (0.05, a judged split). Everything else: judgement.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "fibre-cement-shed": {
+    "description": "Dairy sheds, pump sheds and small utility buildings.",
+    "evidence": "Judgement. Version 0.2.0: weight 0.10, the survey's fibre-cement sheet share; the block sheds moved to block-dairy-shed.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "hay-barn": {
+    "description": "The open-fronted hay and implement barn of the plains: a tall pole or steel frame under a single-pitch or gabled corrugated steel roof, clad on three sides.",
+    "evidence": "Weight: judgement, taken from the survey's metal cladding share for farm buildings (0.45, itself judgement). Everything else: judgement.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "older-masonry-commercial-building": {
+    "description": "Victorian, Edwardian and interwar commercial buildings of three to five storeys in plastered brick or concrete, with tall upper windows and a veranda over the footpath, in the centres of Auckland.",
+    "evidence": "New regional look. Literature for the existence of the type (the survey: 'older masonry buildings between' the later office blocks, nzl-29; its judged brick share for offices). Weight, colours and size: judgement. The same id is used in nzl-auckland, nzl-wellington and nzl-otago-southland; it could become a national look. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "plaster": {
+    "description": "Plastered houses of the 1990s and 2000s (stucco, plastered fibre-cement or polystyrene) and fibre-cement sheet houses, often two storeys with small eaves.",
+    "evidence": "Wall share: statistics (render 16% and fibre-cement sheet 5% in the Christchurch survey, pooled). Everything else: judgement. Version 0.2.0: weight 0.17 (render 0.16 plus a little of the sheet share; the rest of the fibre-cement sheet and 'other' share went to black-vertical-cladding). Dark grey render 0.08, entry and deck: judgement. Later in 0.2.0: stucco state houses and Art Deco houses still fall under this look; with seven looks there was no room to split them out.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "rendered-block": {
+    "description": "Three-storey plastered apartment buildings.",
+    "evidence": "Judgement. Version 0.2.0: weight 0.20 (survey's judged render share 0.15).",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "rendered-shop": {
+    "description": "The ordinary suburban and small-town shop: one storey, plastered, a wide shopfront under a footpath veranda and a parapet hiding a low steel roof.",
+    "evidence": "Literature and judgement. Version 0.2.0: weight 0.28 (survey's judged render share 0.20 plus part of the concrete block share). Footpath veranda: literature (parapets to the street and verandas over the footpath); moved from 'balcony' to 'porch'. Later in 0.2.0: weight 0.22; block shops are now 'block-shop'.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "rendered-townhouse": {
+    "description": "Plastered two-storey townhouses of the 1990s and 2000s. Drawn as one house of a row.",
+    "evidence": "Judgement. Version 0.2.0: weight 0.15 (the survey's judged render share); a 0.08 dark grey share added by judgement.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "timber-shop": {
+    "description": "The oldest small-town shops: a single-storey weatherboard building with a false front, a timber shopfront and a veranda on posts over the footpath.",
+    "evidence": "Weight: the survey's judged timber weatherboard share for shops (0.05). Form: literature (timber shops, shopfronts and verandas are described for older main streets) and judgement.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "townhouse-dark": {
+    "description": "The post-2013 infill townhouse row: two storeys, dark vertical or sheet cladding with pale panels, a simple gable or mono-pitch steel roof and almost no eaves. Drawn as one house of a row.",
+    "evidence": "Count: statistics (Christchurch City gained 10,605 joined dwellings from 2013 to 2023). Look: judgement. Version 0.2.0: weight 0.27 (the survey's judged fibre-cement 0.20 and metal 0.05 shares, rounded up). Door canopy and deck: judgement. Later in 0.2.0: weight 0.21 (the survey's judged fibre-cement share); the metal share went to 'black-metal-townhouse'.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "villa": {
+    "description": "The villa of 1880 to 1920 in the older suburbs and towns: weatherboard, tall sash windows, a high stud, a veranda to the street beside a projecting bay, and a corrugated-iron roof.",
+    "evidence": "Weight: judgement, a quarter of the weatherboard share, which is statistics (28% in the Christchurch survey). Form: literature (the survey's house eras: stud about 3.7 m, veranda, hip roof with a gabled bay; of about 100 pre-1900 Christchurch houses, 79 were weatherboard and 63 single-storey). Colours and sizes: judgement.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "weatherboard": {
+    "description": "Timber weatherboard houses other than villas: bungalows of the 1920s and 1930s with a lower gabled roof, grouped casement windows and a porch, weatherboard state houses, and newer weatherboard houses.",
+    "evidence": "Wall share: statistics (timber weatherboard 28% in the Christchurch survey). Roof colours: measured (the Christchurch palette where the roof was not seen). Wall colours and windows: judgement. Version 0.2.0: the veranda moved from 'balcony' to 'porch' (literature: verandas on villas and many bungalows, about a quarter of all houses by the survey's judgement); black added to the palette, charcoal and black together 0.20 (judgement). Later in 0.2.0: villas split out as 'villa' (0.07) and the black two-storey house as 'black-weatherboard-two-storey' (0.03); this look keeps 0.18, so weatherboard is still 0.28 over the class. Windows changed from sashes to grouped casements and the veranda to a porch (literature: the survey's bungalow era). Charcoal and black in the palette cut to 0.15, because black houses now have looks of their own.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   },
+   "weatherboard-townhouse": {
+    "description": "Two-storey townhouse rows in painted weatherboard (timber or fibre-cement boards), white, grey or black, with a gabled steel roof and a small porch at each door. Drawn as one house of a row.",
+    "evidence": "Weight: the survey's judged timber weatherboard share for joined houses (0.15). The dark share of the palette (charcoal and black 0.28) and everything else: judgement.",
+    "status": "draft, not yet looked at by the owner",
+    "survey": "docs/reference/building-styles/NZL.md"
+   }
+  },
   "usa": {
    "black-steel-glass-tower": {
     "description": "Modernist towers of the 1950s to 1970s in black-painted steel or dark bronze anodised aluminium with tinted glass, most common in Chicago.",
@@ -5951,189 +6139,162 @@
     }
    }
   },
-  "nzl-canterbury": {
+  "nzl-auckland": {
    "credits": [
     "3DGeo-Tiles building style library"
    ],
    "licence": "CC-BY-4.0",
    "looks": {
-    "black-metal-townhouse": {
-     "description": "Recent townhouse rows wrapped in black or charcoal vertical steel cladding, wall and roof alike, each unit a steep gable. Drawn as one house of a row.",
-     "evidence": "Weight: the survey's judged metal cladding share for joined houses (0.05), rounded up. Everything else: judgement.",
+    "brick-clad-apartments": {
+     "description": "Recent apartment blocks of four to six storeys faced in brick veneer or brick slips, red, grey or charcoal, with recessed balconies: much of the new public and build-to-rent housing along Auckland's main roads.",
+     "evidence": "New regional look. Weight: the survey's judged brick share for apartments (0.10). Everything else: judgement. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/NZL.md"
     },
-    "black-vertical-cladding": {
-     "description": "The black house of the rebuild years and after: one storey, two gabled wings in an L, clad in black or charcoal vertical steel or dark-stained vertical timber, with a dark steel roof and almost no eaves.",
-     "evidence": "Weight: judgement, taken from the survey's fibre-cement sheet and 'other' wall shares (5% and 3% in the Christchurch survey, which predates most of these houses); no source counts dark houses. National new-house figures put metal, sheet and plaster claddings together at 32% of walls in 2023 (statistics, not split). Colours, plan, windows and size: judgement. Later in 0.2.0: this is the single-storey black house; the two-storey one is 'black-weatherboard-two-storey'. Pass 2: wall material changed from metal_ribbed to timber_board_vertical.",
+    "three-storey-terrace": {
+     "description": "The narrow three-storey terraced house of Auckland's recent intensification: brick veneer below, often with sheet or board cladding above, a garage or living room on the ground floor and a low mono-pitch steel roof. Drawn as one house of a row.",
+     "evidence": "New regional look. Statistics for the type's weight only loosely: the survey gives storeys 1 to 3 (2 typical) for Auckland joined houses and 27.9% joined dwellings in 2023 (census). Weight 0.15, material and colours: judgement. A 0.25 share of the bricks is charcoal. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    }
+   }
+  },
+  "nzl-canterbury": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {}
+  },
+  "nzl-otago-southland": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "brick-villa": {
+     "description": "The Dunedin villa: a brick house of one or two storeys from the 1870s on, with tall sash windows, a projecting bay, a veranda and a slate or corrugated-iron roof on a bluestone base.",
+     "evidence": "New regional look. Literature for the type (Heritage New Zealand describes Dunedin's historic houses as mostly brick villas of one and two storeys; one listed example is double brick with a slate roof of 1882; nzl-25, nzl-26, nzl-28). Weight 0.07: judgement within the brick share and Otago's 23.2% of homes from before 1950 (statistics). Colours and the slate share: judgement. A 0.10 share is plastered or painted cream. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/NZL.md"
     },
-    "black-weatherboard-two-storey": {
-     "description": "The two-storey black house of the last ten years: black or charcoal weatherboard, a steep gable, a dark steel roof and almost no eaves.",
-     "evidence": "Weight: judgement, taken from the weatherboard share; no source counts dark houses. Everything else: judgement.",
+    "limestone-commercial-building": {
+     "description": "The stone commercial building of Dunedin, Oamaru and the southern towns: two or three storeys of cream Oamaru limestone, or dark bluestone with limestone dressings, with tall arched or sash windows and a cornice hiding the roof. Banks, warehouses, hotels and shops.",
+     "evidence": "New regional look. Weight: the survey's judged stone share for shops here (0.15). Literature for the type (nzl-28, nzl-29, nzl-33). Colours are the survey's (#e6dcc0 limestone, #5a5d60 bluestone), themselves judgement from descriptions. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/NZL.md"
     },
-    "block-dairy-shed": {
-     "description": "Dairy sheds, pump sheds and workshops in concrete block with a corrugated steel roof.",
-     "evidence": "Weight: the survey's concrete block share for farm buildings (0.08, judgement copying the national pattern). Everything else: judgement.",
+    "roughcast-bungalow": {
+     "description": "The roughcast house of the southern suburbs: interwar bungalows and state houses of the 1940s and 1950s with pebble-dashed walls, cream or grey, timber casements and a hipped tile or iron roof.",
+     "evidence": "New regional look. Weight: the survey's judged render share for this region (0.17; 'more brick, roughcast and stone', judgement from descriptions). The render_pebbledash material, colours, roof split and size: judgement. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/NZL.md"
     },
-    "block-flats": {
-     "description": "Rows of single-storey flats in painted concrete block from the 1960s to the 1980s, under a low gabled steel roof. Drawn as the whole row of three flats, because the flats are wide and share one roof.",
-     "evidence": "Weight: the survey's judged concrete block share for joined houses (0.10). Everything else: judgement.",
+    "schist-cottage": {
+     "description": "The gold-town cottage of Central Otago: a small schist rubble house with thick walls, small windows and a corrugated-iron gable roof, as at Arrowtown; newer houses around the lakes copy it in stone veneer.",
+     "evidence": "New regional look. Weight: the survey's judged stone share (0.03). Literature for the type (schist cottages in Central Otago gold towns, nzl-39). Colours and size: judgement. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/NZL.md"
     },
-    "block-shop": {
-     "description": "Suburban shopping strips of the 1950s to 1980s: a row of shops in painted concrete block with a shared canopy over the footpath.",
-     "evidence": "Weight: judgement, part of the survey's judged concrete block share for shops (0.15). Everything else: judgement.",
+    "stone-farm-building": {
+     "description": "Stables, woolsheds, barns and farm cottages of schist rubble in Central Otago, with a corrugated-iron gable roof.",
+     "evidence": "New regional look. Weight: the survey's stone share for farm buildings (0.05), which the survey itself adds by judgement (nzl-39). Everything else: judgement. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/NZL.md"
     },
-    "brick-and-longrun": {
-     "description": "The brick veneer house of the 1990s onward: paler or grey brick, a larger plan and a long-run steel roof, usually dark.",
-     "evidence": "Wall share: statistics, as the other brick look. Roof material: statistics (sheet metal 59% of surveyed roofs). Colours: judgement; measured Christchurch roofs are 28% dark grey or black on detached houses. Version 0.2.0: L plan with a garage wing (literature: the survey's house eras give 'rectangular or L plan' from the 1970s; the wing size is judgement) and a 0.15 share of charcoal brick (judgement).",
+    "victorian-brick-terrace": {
+     "description": "Dunedin's few Victorian terraces: two-storey houses in brick, bare or plastered, with sash windows, a veranda with a balcony over it and a corrugated-iron roof. Drawn as one house of a row.",
+     "evidence": "New regional look. Literature for the type (Heritage New Zealand: the Stuart Street terrace houses are plastered brick with corrugated iron, and terrace housing is rare in New Zealand; nzl-27). Weight 0.05: judgement, kept low because the type is rare. A 0.30 share is plastered cream. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    }
+   }
+  },
+  "nzl-provincial-north": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "art-deco-shop": {
+     "description": "The two-storey rendered shop of the 1930s in Art Deco or Spanish Mission style, in pale pastel colours with a stepped parapet and a hung veranda: the town centres of Napier and Hastings, and single buildings elsewhere.",
+     "evidence": "New regional look. Literature for the type (the survey: Napier and Hastings centres rebuilt after the 1931 earthquake, nzl-36). Weight 0.06, taken from the render share; the pastel colours are judgement and were not read from photographs. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/NZL.md"
     },
-    "brick-and-tile": {
-     "description": "The single-storey brick veneer house of the 1950s to 1980s suburbs, with a low hipped roof of concrete or pressed-metal tiles and wide timber or aluminium windows.",
-     "evidence": "Wall share: statistics (BRANZ survey of 314 greater Christchurch houses: brick veneer on 55% of single-storey houses; all brick 0.51 here, split between the two brick looks by judgement). Colours and windows: judgement. Size: measured (Christchurch and Kaiapoi detached houses, median footprint 141 to 146 m2, eaves 2.7 to 2.9 m). Recessed entry: judgement.",
+    "star-flats": {
+     "description": "The three-storey state 'star flats' of the 1960s: twelve flats in wings around a central stair, painted concrete block with a low pitched roof and small balconies.",
+     "evidence": "New regional look. Literature for the type (the survey: three-storey state star flats of 12 units from the 1960s, nzl-30). Weight 0.10, material, colours and size: judgement. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    }
+   }
+  },
+  "nzl-wellington": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "hillside-timber-house": {
+     "description": "The Wellington hill house: a narrow two-storey weatherboard house on a steep section, standing on a tall boarded subfloor on the downhill side, with a deck and a corrugated steel roof.",
+     "evidence": "New regional look. Literature and statistics for the type: the survey's Wellington row (timber preferred since at least the 1916 census; eight of ten new houses in Wellington City and five of ten in Porirua had two or more storeys in 2023, BRANZ). Weight 0.20, colours and size: judgement. Roof fallback colours: the measured Porirua palette (all buildings; mid grey 59% and dark 8% on its detached houses). No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/NZL.md"
     },
-    "brick-factory": {
-     "description": "Older brick factories, stores and workshops with steel-framed windows, in the inner industrial areas.",
-     "evidence": "Weight: the brick share in the survey's industrial row (0.05, a judged split of BRANZ's 'other' for new buildings). The share in the older stock is unknown. Everything else: judgement. Pass 2: sawtooth roof (the survey gives sawtooth 0.05 of industrial roofs, a judged share).",
+    "state-flats": {
+     "description": "The modernist state flats of the late 1930s to the 1960s: long rendered concrete slab blocks of three to ten storeys with flat roofs and balconies, as at Berhampore and Dixon Street.",
+     "evidence": "New regional look. Literature for the type (the survey: the Berhampore flats and the ten-storey Dixon Street flats of 115 units, nzl-30). Weight 0.13, colours and size: judgement. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/NZL.md"
     },
-    "brick-farmhouse": {
-     "description": "The brick veneer farmhouse of the plains from the 1960s on: one storey, L plan, a steel or tile roof.",
-     "evidence": "Weight: the survey's brick share for farm buildings (0.07, judgement copying the national pattern). Plan, colours and size: judgement.",
+    "timber-row-house": {
+     "description": "The older joined houses of Wellington's inner suburbs: narrow two-storey weatherboard houses in pairs and short rows, with sash windows, a small veranda and a corrugated-iron roof. Drawn as one house of a row.",
+     "evidence": "New regional look. Literature for the existence of the type only (the survey: 'older joined houses and flats in the inner suburbs'; workers' dwellings in Petone and Newtown, nzl-30, nzl-51). Weight 0.12 and everything else: judgement. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    }
+   }
+  },
+  "nzl-west-coast": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "corrugated-iron-house": {
+     "description": "Houses clad as well as roofed in corrugated iron or profiled steel: old cottages and huts, and newer houses in dark coated steel.",
+     "evidence": "New regional look. Weight: the survey's judged metal cladding share for West Coast houses (0.08). Colours and size: judgement. A 0.25 share is charcoal or black (the newer houses). No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/NZL.md"
     },
-    "brick-shop": {
-     "description": "Older two-storey brick shop buildings with upper-floor sash windows. Central Christchurch lost most of these in 2010 and 2011; they survive in suburban centres and towns.",
-     "evidence": "Literature and judgement. Version 0.2.0: weight 0.17 (survey's judged brick share 0.15). Footpath veranda: literature; moved from 'balcony' to 'porch'. Later in 0.2.0: weight 0.15, the survey's judged brick share.",
+    "fibre-cement-house": {
+     "description": "The small post-war house or bach in flat fibre-cement sheet with cover battens, painted cream, pale green or pale blue, under a low corrugated-iron gable.",
+     "evidence": "New regional look. Weight: the survey's judged fibre-cement share for this region (0.22). The survey says its West Coast materials are judgement and that no description was found. Colours and size: judgement. A 0.10 share of the walls is charcoal (repainted houses). No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/NZL.md"
     },
-    "brick-townhouse": {
-     "description": "Two-storey townhouse rows in brick veneer, grey, buff, red or charcoal (0.30 of the palette), with a gabled steel roof. Drawn as one house of a row.",
-     "evidence": "Weight: judgement, part of the survey's judged brick share for joined houses (0.35). Everything else: judgement.",
+    "fibre-cement-units": {
+     "description": "Rows of two to four single-storey flats, pensioner units and workers' units in fibre-cement sheet under a low corrugated-iron gable. Drawn as the whole row of three flats, because the flats are wide and share one roof.",
+     "evidence": "New regional look. Weight: the survey's copied fibre-cement share for joined houses (0.20). Everything else: judgement. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/NZL.md"
     },
-    "brick-units": {
-     "description": "Rows of two to four single-storey brick flats from the 1960s and 1970s, with a shared low hipped tile roof. Drawn as the whole row of three flats, because the flats are wide and share one roof.",
-     "evidence": "Judgement, copying the national pattern. Version 0.2.0: weight 0.33 against the survey's judged brick share of 0.35. Later in 0.2.0: weight 0.25; with 'brick-townhouse' (0.08) brick is 0.33.",
+    "miners-cottage": {
+     "description": "The miner's or worker's cottage of the gold and coal towns: a small weatherboard house of two to four rooms, the door between two sash windows under a veranda, a steep corrugated-iron gable and often a lean-to behind.",
+     "evidence": "New regional look. Statistics for the age only (34.5% of West Coast homes date from before 1950, the highest share in the country). The cottage type, its weight (0.16, within the weatherboard share) and colours: judgement; the survey found no description of West Coast materials. Roof colours are judgement (unpainted and red iron), not measured. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/NZL.md"
     },
-    "brick-walk-up": {
-     "description": "Older two- and three-storey brick blocks of flats with a hipped roof.",
-     "evidence": "Judgement. Version 0.2.0: weight 0.12 (survey's judged brick share 0.10).",
+    "motel-block": {
+     "description": "The two-storey motel, lodge or staff accommodation block of the tourist townships: a long row of units in painted concrete block or sheet cladding, each with its own door and a deck or access gallery, under a low corrugated steel gable.",
+     "evidence": "New regional look. Judgement throughout: the survey leaves this region's apartment cells empty ('practically absent'). The look is added because accommodation blocks are the nearest thing to apartment buildings here (Franz Josef is a built site). Roof colours: the measured Franz Josef palette. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/NZL.md"
     },
-    "concrete-panel-block": {
-     "description": "Mid-rise apartment blocks in in-situ concrete or precast panels, mostly built after the 2011 earthquake, with balconies.",
-     "evidence": "Storeys: statistics (774 dwellings in four- to six-storey buildings in 2023). Materials: judgement. Version 0.2.0: weight 0.50 against the survey's judged concrete and precast shares (0.60 together).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "dark-clad-apartments": {
-     "description": "Three-storey walk-up apartment buildings of the last ten years in the inner suburbs: charcoal or black profiled metal and sheet cladding with pale panels, steel balconies and a mono-pitch roof.",
-     "evidence": "Weight: the survey's judged metal cladding and fibre-cement sheet shares (0.05 each), rounded up. Colours and everything else: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "farm-shed": {
-     "description": "Implement sheds, hay barns and woolsheds in corrugated iron, unpainted, red or green.",
-     "evidence": "Judgement, copying the national pattern; roof forms measured at Northland rural, outside this region. Version 0.2.0: weight 0.45, the survey's metal cladding share for farm buildings; a 0.08 charcoal share for newer sheds (judgement). Later in 0.2.0: weight 0.35; open barns are now 'hay-barn' (0.10), so metal-clad farm buildings are still 0.45.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "farmhouse": {
-     "description": "The farm homestead: a painted weatherboard house with a veranda and a corrugated-iron roof, often red.",
-     "evidence": "Judgement. Version 0.2.0: weight 0.30, the survey's weatherboard share for farm buildings. T plan, veranda (moved from 'balcony' to 'porch') and a 0.10 charcoal share: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "fibre-cement-factory": {
-     "description": "Mid-century factories and stores clad and roofed in corrugated fibre-cement sheet, grey and weathered.",
-     "evidence": "Weight: the fibre-cement sheet share in the survey's industrial row (0.05, a judged split). Everything else: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "fibre-cement-shed": {
-     "description": "Dairy sheds, pump sheds and small utility buildings.",
-     "evidence": "Judgement. Version 0.2.0: weight 0.10, the survey's fibre-cement sheet share; the block sheds moved to block-dairy-shed.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "hay-barn": {
-     "description": "The open-fronted hay and implement barn of the plains: a tall pole or steel frame under a single-pitch or gabled corrugated steel roof, clad on three sides.",
-     "evidence": "Weight: judgement, taken from the survey's metal cladding share for farm buildings (0.45, itself judgement). Everything else: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "plaster": {
-     "description": "Plastered houses of the 1990s and 2000s (stucco, plastered fibre-cement or polystyrene) and fibre-cement sheet houses, often two storeys with small eaves.",
-     "evidence": "Wall share: statistics (render 16% and fibre-cement sheet 5% in the Christchurch survey, pooled). Everything else: judgement. Version 0.2.0: weight 0.17 (render 0.16 plus a little of the sheet share; the rest of the fibre-cement sheet and 'other' share went to black-vertical-cladding). Dark grey render 0.08, entry and deck: judgement. Later in 0.2.0: stucco state houses and Art Deco houses still fall under this look; with seven looks there was no room to split them out.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "rendered-block": {
-     "description": "Three-storey plastered apartment buildings.",
-     "evidence": "Judgement. Version 0.2.0: weight 0.20 (survey's judged render share 0.15).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "rendered-shop": {
-     "description": "The ordinary suburban and small-town shop: one storey, plastered, a wide shopfront under a footpath veranda and a parapet hiding a low steel roof.",
-     "evidence": "Literature and judgement. Version 0.2.0: weight 0.28 (survey's judged render share 0.20 plus part of the concrete block share). Footpath veranda: literature (parapets to the street and verandas over the footpath); moved from 'balcony' to 'porch'. Later in 0.2.0: weight 0.22; block shops are now 'block-shop'.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "rendered-townhouse": {
-     "description": "Plastered two-storey townhouses of the 1990s and 2000s. Drawn as one house of a row.",
-     "evidence": "Judgement. Version 0.2.0: weight 0.15 (the survey's judged render share); a 0.08 dark grey share added by judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "timber-shop": {
-     "description": "The oldest small-town shops: a single-storey weatherboard building with a false front, a timber shopfront and a veranda on posts over the footpath.",
-     "evidence": "Weight: the survey's judged timber weatherboard share for shops (0.05). Form: literature (timber shops, shopfronts and verandas are described for older main streets) and judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "townhouse-dark": {
-     "description": "The post-2013 infill townhouse row: two storeys, dark vertical or sheet cladding with pale panels, a simple gable or mono-pitch steel roof and almost no eaves. Drawn as one house of a row.",
-     "evidence": "Count: statistics (Christchurch City gained 10,605 joined dwellings from 2013 to 2023). Look: judgement. Version 0.2.0: weight 0.27 (the survey's judged fibre-cement 0.20 and metal 0.05 shares, rounded up). Door canopy and deck: judgement. Later in 0.2.0: weight 0.21 (the survey's judged fibre-cement share); the metal share went to 'black-metal-townhouse'.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "villa": {
-     "description": "The villa of 1880 to 1920 in the older suburbs and towns: weatherboard, tall sash windows, a high stud, a veranda to the street beside a projecting bay, and a corrugated-iron roof.",
-     "evidence": "Weight: judgement, a quarter of the weatherboard share, which is statistics (28% in the Christchurch survey). Form: literature (the survey's house eras: stud about 3.7 m, veranda, hip roof with a gabled bay; of about 100 pre-1900 Christchurch houses, 79 were weatherboard and 63 single-storey). Colours and sizes: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "weatherboard": {
-     "description": "Timber weatherboard houses other than villas: bungalows of the 1920s and 1930s with a lower gabled roof, grouped casement windows and a porch, weatherboard state houses, and newer weatherboard houses.",
-     "evidence": "Wall share: statistics (timber weatherboard 28% in the Christchurch survey). Roof colours: measured (the Christchurch palette where the roof was not seen). Wall colours and windows: judgement. Version 0.2.0: the veranda moved from 'balcony' to 'porch' (literature: verandas on villas and many bungalows, about a quarter of all houses by the survey's judgement); black added to the palette, charcoal and black together 0.20 (judgement). Later in 0.2.0: villas split out as 'villa' (0.07) and the black two-storey house as 'black-weatherboard-two-storey' (0.03); this look keeps 0.18, so weatherboard is still 0.28 over the class. Windows changed from sashes to grouped casements and the veranda to a porch (literature: the survey's bungalow era). Charcoal and black in the palette cut to 0.15, because black houses now have looks of their own.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "weatherboard-townhouse": {
-     "description": "Two-storey townhouse rows in painted weatherboard (timber or fibre-cement boards), white, grey or black, with a gabled steel roof and a small porch at each door. Drawn as one house of a row.",
-     "evidence": "Weight: the survey's judged timber weatherboard share for joined houses (0.15). The dark share of the palette (charcoal and black 0.28) and everything else: judgement.",
+    "timber-hotel": {
+     "description": "The gold-town hotel: a two-storey weatherboard building on a corner, with sash windows, a veranda over the footpath, a balcony above it and a corrugated-iron hipped roof.",
+     "evidence": "New regional look. Judgement throughout; the weight is taken from the survey's judged timber share for West Coast shops (0.30). The survey found no description of West Coast materials. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/NZL.md"
     }

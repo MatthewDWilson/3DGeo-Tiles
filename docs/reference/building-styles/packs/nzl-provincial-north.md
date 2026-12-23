@@ -1,0 +1,12 @@
+# nzl-provincial-north: batch 2 report
+- Looks: 46 in 8 classes (7, 7, 6, 7, 5, 3, 5, 6); shared `intl-` 14, plain copies of nzl-canterbury 23, changed copies 7, new 2.
+- Plain copies (weight only): brick-and-tile, brick-and-longrun, plaster, black-vertical-cladding, black-weatherboard-two-storey, brick-units, block-flats, townhouse-dark, rendered-townhouse, weatherboard-townhouse, brick-townhouse, black-metal-townhouse, concrete-panel-block, rendered-block, brick-walk-up, dark-clad-apartments, block-shop, timber-shop, brick-factory, fibre-cement-factory, fibre-cement-shed, block-dairy-shed, brick-farmhouse.
+- Changed copies (same id and label): weatherboard, villa, rendered-shop, brick-shop, farm-shed, farmhouse, hay-barn.
+- New: star-flats, art-deco-shop.
+- Distinct from Canterbury: weatherboard leads (0.37) and brick falls to 0.33; more single-storey flats in the joined class; state star flats; an Art Deco shop (Napier, Hastings) in place of the glazed showroom; lower offices and towers; farm roofs in the measured Northland greens and blue-greys.
+- Dark variants: both black house looks kept (0.05, 0.03), dark shares in the weatherboard palette, townhouse-dark 0.14, black-metal-townhouse 0.05, dark-clad-apartments 0.10; weights are judgement.
+- Confidence: medium for house wall and roof materials (national BRANZ surveys, which this region carries) and for farm roof forms and colours (measured, one site of 309 buildings); low for everything else.
+- Materials missing: none.
+- Not expressible: two wall materials on one building, dormers, bay windows, garages, parapets in front of pitched roofs, a share on `porch` (stepped Art Deco parapets); a star plan (given as T).
+- For the owner: the bach (1 to 3% of dwellings) has no look because the class is full; nzl-west-coast's `fibre-cement-house` would serve if a slot is freed.
+- No web requests were made.
