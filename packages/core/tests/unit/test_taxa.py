@@ -243,3 +243,16 @@ def test_shipped_groups_are_consistent() -> None:
     for name, members in taxa.size_groups(TREE_MODELS).items():
         assert name in MODEL_HEIGHTS, name
         assert len({SHAPES[m][0] for m in members}) == 1, members
+
+
+def test_species_synonyms_move_a_name_before_any_lookup() -> None:
+    """taxa.json species_fixes: the Japanese pagoda tree is no longer a Sophora, so it
+    must not take a kōwhai model listed under the bare genus."""
+    models = [{"name": "kowhai", "shapes": ["round_broadleaf"], "species": ["Sophora"]}]
+    index = taxa.model_index(models)
+    shapes = {"kowhai": ("round_broadleaf",)}
+    r = taxa.resolve(taxa.parse("Sophora japonica"), TABLE, index, shapes)
+    assert r.model is None and r.form == TABLE.genera["Styphnolobium"]["form"]
+    assert taxa.resolve(taxa.parse("Sophora microphylla"), TABLE, index, shapes).model == ("kowhai")
+    for old, new in TABLE.species_fixes.items():  # every target genus is in the table
+        assert len(old.split()) == len(new.split()) == 2 and new.split()[0] in TABLE.genera

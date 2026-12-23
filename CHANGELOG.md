@@ -5,6 +5,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.79.0] — 2026-12-23
 
 - Tree library rule: a model in a size group may list no species of its own (a young form of one species, say). It is drawn for its group partners' names, chosen by height. This is for library batch 5 (hub #47).
+- Taxon resolver: species synonyms (`species_fixes` in `taxa.json`, 1.3.0) are applied before any lookup. The first is *Sophora japonica* → *Styphnolobium japonicum*: European pagoda trees (18,674 in the priors) no longer take a kōwhai model listed under the bare genus *Sophora*.
 
 ## [0.78.0] — 2026-12-23
 
