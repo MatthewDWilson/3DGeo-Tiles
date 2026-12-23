@@ -75,7 +75,14 @@
      "minItems": 1,
      "maxItems": 7,
      "items": {
-      "$ref": "#/$defs/look"
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
      }
     },
     "attached_house": {
@@ -83,7 +90,14 @@
      "minItems": 1,
      "maxItems": 7,
      "items": {
-      "$ref": "#/$defs/look"
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
      }
     },
     "apartment_block": {
@@ -91,7 +105,14 @@
      "minItems": 1,
      "maxItems": 7,
      "items": {
-      "$ref": "#/$defs/look"
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
      }
     },
     "shop_office_lowrise": {
@@ -99,7 +120,14 @@
      "minItems": 1,
      "maxItems": 7,
      "items": {
-      "$ref": "#/$defs/look"
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
      }
     },
     "commercial_midrise": {
@@ -107,7 +135,14 @@
      "minItems": 1,
      "maxItems": 7,
      "items": {
-      "$ref": "#/$defs/look"
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
      }
     },
     "tower": {
@@ -115,7 +150,14 @@
      "minItems": 1,
      "maxItems": 7,
      "items": {
-      "$ref": "#/$defs/look"
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
      }
     },
     "industrial_shed": {
@@ -123,7 +165,14 @@
      "minItems": 1,
      "maxItems": 7,
      "items": {
-      "$ref": "#/$defs/look"
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
      }
     },
     "farm_building": {
@@ -131,7 +180,14 @@
      "minItems": 1,
      "maxItems": 7,
      "items": {
-      "$ref": "#/$defs/look"
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
      }
     },
     "civic": {
@@ -139,7 +195,14 @@
      "minItems": 1,
      "maxItems": 7,
      "items": {
-      "$ref": "#/$defs/look"
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
      }
     },
     "outbuilding": {
@@ -147,7 +210,14 @@
      "minItems": 1,
      "maxItems": 7,
      "items": {
-      "$ref": "#/$defs/look"
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
      }
     },
     "residential": {
@@ -155,7 +225,14 @@
      "minItems": 1,
      "maxItems": 7,
      "items": {
-      "$ref": "#/$defs/look"
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
      }
     },
     "commercial": {
@@ -163,7 +240,14 @@
      "minItems": 1,
      "maxItems": 7,
      "items": {
-      "$ref": "#/$defs/look"
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
      }
     },
     "industrial": {
@@ -171,7 +255,14 @@
      "minItems": 1,
      "maxItems": 7,
      "items": {
-      "$ref": "#/$defs/look"
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
      }
     },
     "other": {
@@ -179,7 +270,14 @@
      "minItems": 1,
      "maxItems": 7,
      "items": {
-      "$ref": "#/$defs/look"
+      "anyOf": [
+       {
+        "$ref": "#/$defs/look"
+       },
+       {
+        "$ref": "#/$defs/shared_look"
+       }
+      ]
      }
     }
    }
@@ -960,6 +1058,110 @@
       "type": "number",
       "exclusiveMinimum": 0,
       "maximum": 70
+     }
+    }
+   }
+  },
+  "shared_look": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "use",
+    "weight"
+   ],
+   "description": "A look taken from shared.json, with this pack's weight. 'typical' and 'wall_palette' replace the shared look's values where given.",
+   "properties": {
+    "use": {
+     "type": "string",
+     "pattern": "^intl-[a-z0-9-]+$"
+    },
+    "weight": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "note": {
+     "type": "string"
+    },
+    "typical": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [],
+     "description": "The look's typical building, for the gallery and for sites without LiDAR.",
+     "properties": {
+      "storeys": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 80
+      },
+      "width_m": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 300
+      },
+      "depth_m": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 300
+      },
+      "roof_form": {
+       "enum": [
+        "flat",
+        "shed",
+        "gable",
+        "hip",
+        "half_hip",
+        "gambrel",
+        "mansard",
+        "sawtooth"
+       ]
+      },
+      "pitch_deg": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 70
+      },
+      "plan": {
+       "enum": [
+        "rect",
+        "L",
+        "T",
+        "U"
+       ],
+       "description": "Plan shape; rect when absent. L, T and U add a wing or wings to the width_m by depth_m main block."
+      },
+      "wing_m": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 2,
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 300
+       },
+       "description": "Width and projection of each wing, for plans other than rect. Default: 0.45 of the width, 0.6 of the depth."
+      }
+     }
+    },
+    "wall_palette": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "colour",
+       "weight"
+      ],
+      "properties": {
+       "colour": {
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+       },
+       "weight": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       }
+      }
      }
     }
    }

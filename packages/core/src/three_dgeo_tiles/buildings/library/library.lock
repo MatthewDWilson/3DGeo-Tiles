@@ -11,7 +11,8 @@
   "packs/gbr-south-east-east.json": "3f09922be0d7e6dcf2a332934b458cbf03fb2c713da6bab0dfd70d3a2c2a8c7e",
   "packs/lux-gutland-eislek.json": "bca04eebd02bbcbea396fecfc102a43c3edf111a201d80ed28d63f7cd9241267",
   "packs/nzl-canterbury.json": "51933efb0abfd7288e65d52e19239d37fe8b2e9292462f9633401f9ce420e2b4",
-  "packs/usa-midwest.json": "bdb6c824d1c0678c6068c070431fe27197cc08bfc4bf7482631a5c9e1e3e7588"
+  "packs/usa-midwest.json": "bdb6c824d1c0678c6068c070431fe27197cc08bfc4bf7482631a5c9e1e3e7588",
+  "shared.json": "cb5fea2c72e3595fe07e197bc6b15d023e2cfdfe6b232497caab7c7223cf9221"
  },
  "library": "building-styles",
  "version": "0.2.0"

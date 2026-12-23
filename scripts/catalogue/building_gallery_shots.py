@@ -54,13 +54,14 @@ def _strip(png: bytes, title: str) -> Any:
     is_sky_row = (med[:, 2] > med[:, 0] + 8) | (med.min(axis=1) > 185)
     horizon = int(np.flatnonzero(~is_sky_row)[0]) if (~is_sky_row).any() else 0
     solid = (a[..., 2] <= a[..., 0] + 8) & (a.max(axis=2) < 185)
-    odd[: horizon + 4] = solid[: horizon + 4]
+    edge = horizon + 18  # the horizon curves a little across the frame
+    odd[:edge] = solid[:edge]
     rows = np.flatnonzero(odd.sum(axis=1) > 3)
     top, bottom = (int(rows[0]) - 14, int(rows[-1]) + 14) if len(rows) else (300, 480)
     band = img.crop((0, max(0, top), img.width, min(img.height - 70, bottom)))
     out = Image.new("RGB", (img.width, band.height + 34), (245, 245, 242))
     out.paste(band, (0, 34))
-    ImageDraw.Draw(out).text((10, 6), title, fill=(20, 20, 20), font=ImageFont.load_default(18))
+    ImageDraw.Draw(out).text((10, 6), title, fill=(20, 20, 20), font=ImageFont.load_default(16))
     return out
 
 
@@ -135,7 +136,9 @@ def main(argv: list[str] | None = None) -> int:
                             page.wait_for_timeout(1800)
                             per = -(-len(ids) // parts)
                             shown = names[(k - 1) * per : k * per]
-                            title = f"{doc['archetype_labels'][row]}:  " + "  |  ".join(shown)
+                            title = f"{doc['archetype_labels'][row]}:  " + "  |  ".join(
+                                n if len(n) < 40 else n[:38] + "…" for n in shown
+                            )
                             strips.append(_strip(page.screenshot(type="png"), title))
                     errors = page.evaluate("window.__gallery.errors")
                     if errors:

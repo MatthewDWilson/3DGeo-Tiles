@@ -604,6 +604,7 @@ def _look_record(
         "door_kind": (look.get("door") or {}).get("kind"),
         "base": look.get("base"),
         "typical": look["typical"],
+        "shared": bool(look.get("shared")),
         "catalogue": dict(described),
     }
 
@@ -663,7 +664,11 @@ def build_gallery(
             "extent": layout["extent"],
             "looks": {
                 f"{key}/{look['id']}": _look_record(
-                    key, look, materials, described["looks"].get(look["id"], {})
+                    key,
+                    look,
+                    materials,
+                    described["looks"].get(look["id"])
+                    or (catalogue.get("shared") or {}).get(look["id"], {}),
                 )
                 for key, group in pack["looks"].items()
                 for look in group
