@@ -40,8 +40,9 @@ from shapely.geometry.base import BaseGeometry
 from three_dgeo_tiles import crs, provenance, textures
 from three_dgeo_tiles.buildings.lod1 import raster_values
 from three_dgeo_tiles.crs import vertical_transformer
+from three_dgeo_tiles.detail import wave_normal_png
 from three_dgeo_tiles.features.stage import geo_metadata
-from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec, TextureSpec
+from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec, TextureSlot, TextureSpec
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
@@ -356,6 +357,10 @@ def sentinel2_check(states: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
     }
 
 
+#: Pixels a side of the wave normal map (ADR 0117), as the ripple texture.
+WAVE_PX = 256
+
+
 class WaterStage:
     name = "water"
     writes_glb = True  # ADR 0026: the gltf encoding is part of the fingerprint
@@ -441,12 +446,20 @@ class WaterStage:
             texture = TextureSpec(textures.water(seed, contrast=contrast), repeat=True)
             tile_m = float(ripple["tile_m"])
             scale = 1.0 / textures.water_mean(seed, contrast=contrast)
+        # ADR 0117: a normal map of the same ripples, and its own roughness; only
+        # with the style's water.waves key (which needs water.ripple)
+        waves = cfg.get("waves") if ripple else None
+        normal = None
+        if ripple and waves:
+            png = wave_normal_png(WAVE_PX, tile_m, float(waves["relief_m"]), int(ripple["seed"]))
+            normal = TextureSlot(TextureSpec(png, "image/png", repeat=True))
         material = MaterialSpec(
             "water",
-            roughness=float(cfg["roughness"]),
+            roughness=float((waves or {}).get("roughness", cfg["roughness"])),
             alpha_blend=True,
             double_sided=False,
             texture=texture,
+            normal_texture=normal,
         )
 
         def shade(
