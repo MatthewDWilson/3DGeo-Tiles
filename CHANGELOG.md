@@ -2,9 +2,19 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.102.0] — 2026-12-24
+
+- Tree library follow-up to batch 5 (#126): the stone-pine form draws the `pinus_pinea` models; a new `columnar_conifer` form (Italian and Leyland cypress, *Calocedrus*, *Libocedrus*) draws `cupressus_sempervirens`, while broadleaf fastigiate cultivars keep `columnar`, which now also draws the Lombardy poplar model `populus_nigra` (so *Populus nigra* 'Italica' reaches it); Ginkgo's autumn colours are a uniform golden yellow (phenology profiles 1.1.0); yew crowns are 30% darker through a new model field `crown_gain` (taxa 1.8.0). Changes the trees where styles draw these taxa (Canterbury, eastern Ontario).
+
 ## [0.101.0] — 2026-12-24
 
-- Tree library follow-up to batch 5 (#126): the stone-pine form draws the `pinus_pinea` models; a new `columnar_conifer` form (Italian and Leyland cypress, *Calocedrus*, *Libocedrus*) draws `cupressus_sempervirens`, while broadleaf fastigiate cultivars keep `columnar`; Ginkgo's autumn colours are a uniform golden yellow (phenology profiles 1.1.0); yew crowns are 30% darker through a new model field `crown_gain` (taxa 1.7.0). Changes the trees where styles draw these taxa (Canterbury, eastern Ontario).
+- Tree library 1.11.0, batch 6 of the genus models (hub #22, #47; the owner's look: "5, 6 and 7 OK"), the next items by frequency across the city inventories, OSM and GBIF:
+  - **Genus models** in a medium and a small size (one size group each, chosen by tree height): Ailanthus, Ilex (holly), Lagerstroemia (crape myrtle), Acacia, Albizia, Cornus (dogwood), Ficus (street figs), Morus (mulberry), Tsuga (hemlock), Thuja, Juniperus, Araucaria, Carya (hickory, pecan) and Melaleuca (paperbark; the small size also serves the bottlebrushes, *Callistemon*).
+  - **Species models** (no group, every height): `acer_negundo` (box elder), `populus_nigra` (Lombardy poplar, chosen by its Lombardy names only) and `ficus_small` (common fig, chosen for *Ficus carica* only).
+
+  Textures come from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Chosen by species input only. The library zip `trees-1.11.0.zip` is attached to the release.
+- `taxa.json` 1.7.0: about 70 more `species_fixes` (misspellings, and synonyms such as *Acacia karroo* → *Vachellia*, *Thuja orientalis* → *Platycladus* and the bottlebrushes → *Melaleuca*).
+- `docs/evidence/tree-library/batch6-contact.jpg`: the batch's views, including autumn dogwood and a winter Lombardy poplar.
 
 ## [0.100.0] — 2026-12-24
 

@@ -77,7 +77,9 @@ def test_names_that_pick_a_model(name: str, model: str, via: str) -> None:
 def test_a_cultivar_rule_overrides_the_species() -> None:
     r = res("Quercus robur 'Fastigiata'")
     assert (r.form, r.archetype, r.via) == ("columnar", "columnar", "rule")
-    assert r.models == ("aspen_medium",)
+    assert r.models == ("aspen_medium", "populus_nigra")
+    r = res("Populus nigra 'Italica'")  # #138: the Lombardy poplar reaches its model
+    assert (r.form, r.via) == ("columnar", "rule") and "populus_nigra" in r.models
     r = res("Prunus serrulata 'Pendula'")  # a weeping cherry
     assert (r.form, r.models) == ("weeping", ("weeping",))
     # a cultivar with no rule keeps its species' model (library 1.6.0: prunus_small)
@@ -87,7 +89,7 @@ def test_a_cultivar_rule_overrides_the_species() -> None:
 
 
 def test_genus_forms_give_an_archetype_and_candidate_models() -> None:
-    r = res("Lagerstroemia indica")  # no model of its own: its genus form's models
+    r = res("Halesia carolina")  # no model of its own: its genus form's models
     assert (r.form, r.archetype, r.via, r.leaf) == ("small_round", "round_broadleaf", "form", "D")
     assert "multistem" in r.models
     r = res("Phoenix roebelenii")  # not listed by the feather palm: its genus form is

@@ -2,6 +2,17 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.11.0]
+
+- Batch 6 (hub #22, #47), the next items by frequency across all layers:
+  - **Genus models** in a medium and a small size (one size group each, chosen by tree height): Ailanthus, Ilex (holly), Lagerstroemia (crape myrtle), Acacia, Albizia, Cornus (dogwood), Ficus (street figs), Morus (mulberry), Tsuga (hemlock), Thuja, Juniperus, Araucaria, Carya (hickory, pecan) and Melaleuca (paperbark; the small size also serves the bottlebrushes, *Callistemon*).
+  - **Species models** (no group, every height): `acer_negundo` (box elder), `populus_nigra` (Lombardy poplar, listed by its Lombardy names only: bare *Populus nigra* is often the broad native black poplar), and `ficus_small` (common fig, deciduous, chosen for *Ficus carica* only, so young street figs keep the evergreen model).
+  - **Textures:** from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Box elder uses the maple bark, the Lombardy poplar the aspen leaf.
+- `taxa.json` 1.7.0: about 70 more `species_fixes`:
+  - misspellings in Acacia, Araucaria, Carya, Cornus, Melaleuca and others;
+  - synonyms: *Acacia karroo* → *Vachellia*, *Albizia lophantha* → *Paraserianthes*, *Thuja orientalis* → *Platycladus*, the bottlebrushes → *Melaleuca*;
+  - "Acacia robinia" → *Robinia pseudoacacia* (Spanish and Italian "acacia").
+
 ## [1.10.0]
 
 - Batch 5 (hub #22, #47): New Zealand natives and conifers, ranked by frequency across the city inventories, OSM and GBIF. Genus models in a medium and a small size (one size group each, chosen by tree height): Cupressus (C. macrocarpa), Taxus, Podocarpus (tōtara), Dacrycarpus (kahikatea), Pittosporum, Pseudopanax (lancewood; the small size is the juvenile "lollipop"), Plagianthus (ribbonwood; the small size is the divaricating juvenile), Hoheria (lacebark), Sophora (kōwhai), Liquidambar, Juglans, Liriodendron, Cedrus, Olea and Ginkgo. Species models whose shape differs from their genus: `cupressus_sempervirens` (Italian cypress, a column) and `pinus_pinea` with `pinus_pinea_small` (stone pine: umbrella crown; young globe). Each has leaf and bark textures from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`); Hoheria shares the ribbonwood bark, stone pine the library's needle leaf. Chosen by species input only (`by_shape` false).
