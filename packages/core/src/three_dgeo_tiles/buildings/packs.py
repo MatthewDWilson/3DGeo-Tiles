@@ -1,0 +1,205 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""The building style library: materials and regional style packs (ADR 0115).
+
+``buildings/library/`` holds ``materials.json`` (wall and roof materials, shared), one
+``packs/<region_id>.json`` per survey region, their JSON Schemas, ``catalogue.json`` and
+``library.lock``. This module loads and checks them. **No build reads the library yet:** a
+style will name a pack with ``building.pack`` in a later step (ADR 0115 section 9), so
+products are unchanged by anything here.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from collections.abc import Mapping
+from functools import cache
+from pathlib import Path
+from typing import Any
+
+import jsonschema
+
+LIBRARY_DIR = Path(__file__).resolve().parent / "library"
+LIBRARY_NAME = "building-styles"
+#: Files a build would read, listed in ``library.lock``.
+LOCKED_GLOBS = ("VERSION", "materials.json", "packs/*.json")
+WEIGHT_TOL = 0.011
+#: ADR 0115 section 3: few looks per archetype, because each costs texture bytes in a tile.
+MAX_LOOKS = 5
+
+
+class PackError(ValueError):
+    """A library file that fails its schema or a cross-check."""
+
+
+def library_version(library: Path = LIBRARY_DIR) -> str:
+    return (library / "VERSION").read_text(encoding="utf-8").strip()
+
+
+def _load(path: Path, schema: Path) -> dict[str, Any]:
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        jsonschema.Draft202012Validator(json.loads(schema.read_text(encoding="utf-8"))).validate(
+            doc
+        )
+    except json.JSONDecodeError as e:
+        raise PackError(f"{path.name}: not JSON: {e}") from e
+    except jsonschema.ValidationError as e:
+        where = "/".join(str(p) for p in e.absolute_path)
+        raise PackError(f"{path.name}: {where}: {e.message}") from e
+    return dict(doc)
+
+
+def load_materials(library: Path = LIBRARY_DIR) -> dict[str, dict[str, Any]]:
+    """The materials, by name."""
+    doc = _load(library / "materials.json", library / "materials.schema.json")
+    return dict(doc["materials"])
+
+
+def pack_ids(library: Path = LIBRARY_DIR) -> list[str]:
+    return sorted(p.stem for p in (library / "packs").glob("*.json"))
+
+
+def _shares(where: str, weights: list[float]) -> None:
+    total = sum(weights)
+    if abs(total - 1.0) > WEIGHT_TOL:
+        raise PackError(f"{where}: weights sum to {total:.3f}, not 1")
+
+
+def check_pack(pack: Mapping[str, Any], materials: Mapping[str, Mapping[str, Any]]) -> None:
+    """Cross-checks the schema cannot express: the id matches the region, look ids are
+    unique in their list, weights and shares sum to 1, and every material exists and is
+    of the right kind."""
+    pid = str(pack["id"])
+    if pack["region"] != pid:
+        raise PackError(f"{pid}: 'region' must equal 'id' (one pack per survey region)")
+
+    def need(name: str, kind: str, where: str) -> None:
+        mat = materials.get(name)
+        if mat is None or mat["kind"] != kind:
+            raise PackError(f"{where}: {name!r} is not a {kind} material in materials.json")
+
+    for key, looks in pack["looks"].items():
+        where = f"{pid}: looks.{key}"
+        ids = [look["id"] for look in looks]
+        if len(set(ids)) != len(ids):
+            raise PackError(f"{where}: look ids must be unique")
+        _shares(where, [float(look["weight"]) for look in looks])
+        for look in looks:
+            lw = f"{where}.{look['id']}"
+            need(look["wall"]["material"], "wall", lw)
+            if "material" in look.get("base", {}):
+                need(look["base"]["material"], "wall", lw)
+            _shares(f"{lw}.wall.palette", [float(c["weight"]) for c in look["wall"]["palette"]])
+            roof = look["roof"]
+            tables = [roof["materials"], *(roof.get("material_by_colour") or {}).values()]
+            for table in tables:
+                _shares(f"{lw}.roof", [float(v) for v in table.values()])
+                for name in table:
+                    need(name, "roof", lw)
+            _shares(
+                f"{lw}.roof.fallback_palette",
+                [float(c["weight"]) for c in roof["fallback_palette"]],
+            )
+            if "door" in look:
+                _shares(f"{lw}.door.palette", [float(c["weight"]) for c in look["door"]["palette"]])
+            typical = look["typical"]
+            if typical["roof_form"] != "flat" and "pitch_deg" not in typical:
+                raise PackError(f"{lw}.typical: a pitched roof form needs 'pitch_deg'")
+    for key, nl in (pack.get("no_lidar") or {}).items():
+        where = f"{pid}: no_lidar.{key}"
+        _shares(f"{where}.storeys", [float(v) for v in nl["storeys"].values()])
+        _shares(f"{where}.roof_forms", [float(v) for v in nl["roof_forms"].values()])
+        if set(nl["roof_forms"]) - {"flat"} and "pitch_deg" not in nl:
+            raise PackError(f"{where}: pitched roof forms need 'pitch_deg'")
+        if "pitch_deg" in nl and nl["pitch_deg"][0] > nl["pitch_deg"][1]:
+            raise PackError(f"{where}: 'pitch_deg' must be [min, max]")
+
+
+def load_pack(pack_id: str, library: Path = LIBRARY_DIR) -> dict[str, Any]:
+    """The pack ``pack_id``, validated against its schema and the materials."""
+    path = library / "packs" / f"{pack_id}.json"
+    if not path.is_file():
+        known = ", ".join(pack_ids(library)) or "none"
+        raise PackError(f"unknown building style pack {pack_id!r} (known: {known})")
+    pack = _load(path, library / "pack.schema.json")
+    if pack["id"] != pack_id:
+        raise PackError(f"{path.name}: its 'id' is {pack['id']!r}")
+    check_pack(pack, load_materials(library))
+    return pack
+
+
+def lock_entries(library: Path = LIBRARY_DIR) -> dict[str, str]:
+    """sha256 of every file a build would read, by path relative to the library."""
+    files = sorted({p for g in LOCKED_GLOBS for p in library.glob(g)})
+    return {
+        p.relative_to(library).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in files
+    }
+
+
+def lock_text(library: Path = LIBRARY_DIR) -> str:
+    doc = {
+        "library": LIBRARY_NAME,
+        "version": library_version(library),
+        "files": lock_entries(library),
+    }
+    return json.dumps(doc, indent=1, sort_keys=True) + "\n"
+
+
+@cache
+def pack_sha256(pack_id: str) -> str:
+    """The pack's hash for a fingerprint: its own file and the materials it draws on."""
+    entries = lock_entries()
+    key = f"packs/{pack_id}.json"
+    if key not in entries:
+        raise PackError(f"unknown building style pack {pack_id!r}")
+    return hashlib.sha256((entries[key] + entries["materials.json"]).encode()).hexdigest()
+
+
+def check_library(library: Path = LIBRARY_DIR) -> list[str]:
+    """Validate everything; returns the pack ids. Raises :class:`PackError`, also when
+    ``library.lock`` does not match the files or ``catalogue.json`` misses a look."""
+    materials = load_materials(library)
+    ids = pack_ids(library)
+    catalogue = json.loads((library / "catalogue.json").read_text(encoding="utf-8"))
+    for pid in ids:
+        pack = load_pack(pid, library)
+        entry = (catalogue.get("packs") or {}).get(pid)
+        if entry is None:
+            raise PackError(f"catalogue.json: no entry for pack {pid!r}")
+        described = set(entry.get("looks") or {})
+        looks = {look["id"] for group in pack["looks"].values() for look in group}
+        if looks - described:
+            raise PackError(f"catalogue.json: {pid}: no entry for {sorted(looks - described)}")
+    for name in materials:
+        if name not in (catalogue.get("materials") or {}):
+            raise PackError(f"catalogue.json: no entry for material {name!r}")
+    lock = library / "library.lock"
+    if not lock.is_file() or lock.read_text(encoding="utf-8") != lock_text(library):
+        raise PackError(
+            "library.lock does not match the library files: bump VERSION and refresh it "
+            "(python -m three_dgeo_tiles.buildings.packs --write-lock)"
+        )
+    return ids
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    import sys
+
+    ap = argparse.ArgumentParser(description="Check the building style library.")
+    ap.add_argument("--write-lock", action="store_true", help="rewrite library.lock")
+    a = ap.parse_args(argv)
+    if a.write_lock:
+        (LIBRARY_DIR / "library.lock").write_text(lock_text(), encoding="utf-8")
+    try:
+        ids = check_library()
+    except PackError as e:
+        sys.stderr.write(f"error: {e}\n")
+        return 1
+    sys.stderr.write(f"{LIBRARY_NAME} {library_version()}: {len(ids)} packs ok\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
