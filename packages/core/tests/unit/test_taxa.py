@@ -180,3 +180,49 @@ def test_shipped_style_weights_resolve() -> None:
         w = json.loads(p.read_text())["tree"].get("species_weights")
         if w:
             assert candidates(w), p.name
+
+
+def test_a_named_model_brings_its_size_group() -> None:
+    """A genus with several sizes (``group`` in models.json): every size is a candidate,
+    and the tree's height chooses among them (``instancing.choose_model``)."""
+    import numpy as np
+
+    from three_dgeo_tiles.vegetation import instancing as inst
+
+    models = [
+        {"name": "plat_m", "shapes": ["round_broadleaf"], "species": ["Platanus"], "group": "p"},
+        {
+            "name": "plat_s",
+            "shapes": ["round_broadleaf"],
+            "species": ["Platanus orientalis"],
+            "group": "p",
+        },
+        {"name": "other", "shapes": ["round_broadleaf"], "species": ["Ulmus"]},
+    ]
+    groups = taxa.size_groups(models)
+    assert groups == {"plat_m": ("plat_m", "plat_s"), "plat_s": ("plat_m", "plat_s")}
+    index = taxa.model_index(models)
+    shapes = {m["name"]: tuple(m["shapes"]) for m in models}
+    r = taxa.resolve(taxa.Taxon("Platanus"), TABLE, index, shapes, groups)
+    assert (r.model, r.models, r.via) == ("plat_m", ("plat_m", "plat_s"), "genus")
+    # without groups, or for a model with none: as before
+    assert taxa.resolve(taxa.Taxon("Platanus"), TABLE, index, shapes).models == ("plat_m",)
+    assert taxa.resolve(taxa.Taxon("Ulmus"), TABLE, index, shapes, groups).models == ("other",)
+
+    class _M:
+        def __init__(self, r: float) -> None:
+            self.model = type("m", (), {"crown_radius_m": r})()
+
+    lib = {"plat_m": _M(4.0), "plat_s": _M(4.0)}
+    heights = {"plat_m": [9.0, 30.0], "plat_s": [2.0, 9.0]}
+    rng = np.random.default_rng(0)
+    pick = [inst.choose_model(r.models, lib, h, h * 0.4, rng, heights) for h in (6.0, 15.0)]
+    assert pick == ["plat_s", "plat_m"]
+
+
+def test_shipped_groups_are_consistent() -> None:
+    """Every model in a shipped size group has a height range, and a group's models
+    share their archetypes, so a size choice never changes a tree's shape class."""
+    for name, members in taxa.size_groups(TREE_MODELS).items():
+        assert name in MODEL_HEIGHTS, name
+        assert len({SHAPES[m][0] for m in members}) == 1, members

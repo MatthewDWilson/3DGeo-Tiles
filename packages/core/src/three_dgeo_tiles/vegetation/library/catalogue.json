@@ -1,4 +1,1134 @@
 {
  "_note": "The library catalogue (ADR 0111): one entry per model name in models.json, written by people. Fields: genus, species, family, form, size, regions, season, source, recipe, seed, licence, licence_url, textures, references, added_in, status. Measured values (triangles, bytes) are not kept here: the build writes them into library.json.",
- "models": {}
+ "models": {
+  "acai_palm": {
+   "genus": "Euterpe",
+   "species": [
+    "Euterpe oleracea"
+   ],
+   "family": "Arecaceae",
+   "form": "palm_crownshaft",
+   "size": "palm",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.amazon_models.amazon_palm('acai', seed=61)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_crownshaft.png",
+    "leaf_frond.png"
+   ],
+   "references": [
+    "docs/decisions/0096-amazon-model-batch.md"
+   ],
+   "added_in": "1.4.0",
+   "status": "own",
+   "seed": 61
+  },
+  "ash_medium": {
+   "genus": "Fraxinus",
+   "species": [
+    "Fraxinus excelsior"
+   ],
+   "family": "Oleaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium'",
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark.png",
+    "leaf_pinnate.png"
+   ],
+   "references": [
+    "docs/decisions/0086-instancing-phase1-library-tint.md"
+   ],
+   "added_in": "1.0.0",
+   "status": "own",
+   "seed": 12345
+  },
+  "aspen_medium": {
+   "genus": "Populus",
+   "species": [
+    "Populus tremula"
+   ],
+   "family": "Salicaceae",
+   "form": "columnar",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Aspen Medium'",
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark.png",
+    "leaf_aspen.png"
+   ],
+   "references": [
+    "docs/decisions/0086-instancing-phase1-library-tint.md"
+   ],
+   "added_in": "1.0.0",
+   "status": "own",
+   "seed": 12345
+  },
+  "attalea_palm": {
+   "genus": "Attalea",
+   "species": [
+    "Attalea butyracea",
+    "Attalea maripa"
+   ],
+   "family": "Arecaceae",
+   "form": "palm_feather",
+   "size": "palm",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.amazon_models.amazon_palm('attalea', seed=61)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_phoenix.png",
+    "leaf_frond.png"
+   ],
+   "references": [
+    "docs/decisions/0096-amazon-model-batch.md"
+   ],
+   "added_in": "1.4.0",
+   "status": "own",
+   "seed": 61
+  },
+  "babassu_palm": {
+   "genus": "Attalea",
+   "species": [
+    "Attalea speciosa"
+   ],
+   "family": "Arecaceae",
+   "form": "palm_feather",
+   "size": "palm",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.amazon_models.amazon_palm('babassu', seed=61)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_palm.png",
+    "leaf_frond.png"
+   ],
+   "references": [
+    "docs/decisions/0096-amazon-model-batch.md"
+   ],
+   "added_in": "1.4.0",
+   "status": "own",
+   "seed": 61
+  },
+  "brazil_nut_alive": {
+   "genus": "Bertholletia",
+   "species": [
+    "Bertholletia excelsa"
+   ],
+   "family": "Lecythidaceae",
+   "form": "tall_emergent",
+   "size": "large",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.amazon_models.brazil_nut('alive', seed=41)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0096-amazon-model-batch.md"
+   ],
+   "added_in": "1.4.0",
+   "status": "own",
+   "seed": 41
+  },
+  "brazil_nut_dead": {
+   "genus": "Bertholletia",
+   "species": [
+    "Bertholletia excelsa"
+   ],
+   "family": "Lecythidaceae",
+   "form": "tall_emergent",
+   "size": "large",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.amazon_models.brazil_nut('dead', seed=41)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0096-amazon-model-batch.md"
+   ],
+   "added_in": "1.4.0",
+   "status": "own",
+   "seed": 41
+  },
+  "brazil_nut_dying": {
+   "genus": "Bertholletia",
+   "species": [
+    "Bertholletia excelsa"
+   ],
+   "family": "Lecythidaceae",
+   "form": "tall_emergent",
+   "size": "large",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.amazon_models.brazil_nut('dying', seed=41)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0096-amazon-model-batch.md"
+   ],
+   "added_in": "1.4.0",
+   "status": "own",
+   "seed": 41
+  },
+  "buriti_palm": {
+   "genus": "Mauritia",
+   "species": [
+    "Mauritia flexuosa"
+   ],
+   "family": "Arecaceae",
+   "form": "palm_fan",
+   "size": "palm",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.amazon_models.amazon_palm('buriti', seed=61)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_palm.png",
+    "leaf_fan.png"
+   ],
+   "references": [
+    "docs/decisions/0096-amazon-model-batch.md"
+   ],
+   "added_in": "1.4.0",
+   "status": "own",
+   "seed": 61
+  },
+  "cabbage_tree": {
+   "genus": "Cordyline",
+   "species": [
+    "Cordyline australis"
+   ],
+   "family": "Asparagaceae",
+   "form": "cabbage_tree",
+   "size": "small",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.instancing.cabbage_tree(seed=7)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_cabbage.png",
+    "leaf_strap.png"
+   ],
+   "references": [
+    "docs/decisions/0086-instancing-phase1-library-tint.md"
+   ],
+   "added_in": "1.0.0",
+   "status": "own",
+   "seed": 7
+  },
+  "canopy_filler_0": {
+   "genus": "Protium",
+   "species": [
+    "Protium",
+    "Tetragastris"
+   ],
+   "family": "Burseraceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.amazon_models.canopy_filler(0, seed=31)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0096-amazon-model-batch.md"
+   ],
+   "added_in": "1.4.0",
+   "status": "own",
+   "seed": 31
+  },
+  "canopy_filler_1": {
+   "genus": "Eschweilera",
+   "species": [
+    "Eschweilera",
+    "Lecythis",
+    "Pouteria"
+   ],
+   "family": "Lecythidaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.amazon_models.canopy_filler(1, seed=31)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0096-amazon-model-batch.md"
+   ],
+   "added_in": "1.4.0",
+   "status": "own",
+   "seed": 31
+  },
+  "canopy_filler_2": {
+   "genus": "Pseudolmedia",
+   "species": [
+    "Pseudolmedia",
+    "Licania",
+    "Virola"
+   ],
+   "family": "Moraceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.amazon_models.canopy_filler(2, seed=31)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0096-amazon-model-batch.md"
+   ],
+   "added_in": "1.4.0",
+   "status": "own",
+   "seed": 31
+  },
+  "canopy_filler_3": {
+   "genus": "Inga",
+   "species": [
+    "Inga",
+    "Swartzia",
+    "Micropholis"
+   ],
+   "family": "Fabaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.amazon_models.canopy_filler(3, seed=31)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0096-amazon-model-batch.md"
+   ],
+   "added_in": "1.4.0",
+   "status": "own",
+   "seed": 31
+  },
+  "cecropia": {
+   "genus": "Cecropia",
+   "species": [
+    "Cecropia"
+   ],
+   "family": "Urticaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.amazon_models.cecropia(seed=71)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_fan.png"
+   ],
+   "references": [
+    "docs/decisions/0096-amazon-model-batch.md"
+   ],
+   "added_in": "1.4.0",
+   "status": "own",
+   "seed": 71
+  },
+  "creosote": {
+   "genus": "Larrea",
+   "species": [
+    "Larrea tridentata"
+   ],
+   "family": "Zygophyllaceae",
+   "form": "desert_shrub",
+   "size": "shrub",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Bush 2' + overrides creosote.json",
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_mesquite.png",
+    "leaf_fine.png"
+   ],
+   "references": [
+    "docs/decisions/0089-tree-library-a3-desert-plants-and-textures-from-anywhere.md"
+   ],
+   "added_in": "1.2.0",
+   "status": "own",
+   "seed": 12345
+  },
+  "crownshaft_palm": {
+   "genus": "Archontophoenix",
+   "species": [
+    "Archontophoenix",
+    "Roystonea"
+   ],
+   "family": "Arecaceae",
+   "form": "palm_crownshaft",
+   "size": "palm",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.rosette_models.palm('crownshaft', seed=21)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_crownshaft.png",
+    "leaf_frond.png"
+   ],
+   "references": [
+    "docs/decisions/0090-tree-library-model-batch.md"
+   ],
+   "added_in": "1.3.0",
+   "status": "own",
+   "seed": 21
+  },
+  "euterpe_palm": {
+   "genus": "Euterpe",
+   "species": [
+    "Euterpe precatoria"
+   ],
+   "family": "Arecaceae",
+   "form": "palm_crownshaft",
+   "size": "palm",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.amazon_models.amazon_palm('euterpe', seed=61)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_crownshaft.png",
+    "leaf_frond.png"
+   ],
+   "references": [
+    "docs/decisions/0096-amazon-model-batch.md"
+   ],
+   "added_in": "1.4.0",
+   "status": "own",
+   "seed": 61
+  },
+  "fan_palm": {
+   "genus": "Washingtonia",
+   "species": [
+    "Washingtonia"
+   ],
+   "family": "Arecaceae",
+   "form": "palm_fan",
+   "size": "palm",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.rosette_models.palm('fan', seed=21)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_palm.png",
+    "leaf_fan.png"
+   ],
+   "references": [
+    "docs/decisions/0090-tree-library-model-batch.md"
+   ],
+   "added_in": "1.3.0",
+   "status": "own",
+   "seed": 21
+  },
+  "feather_palm": {
+   "genus": "Phoenix",
+   "species": [
+    "Phoenix canariensis",
+    "Phoenix dactylifera"
+   ],
+   "family": "Arecaceae",
+   "form": "palm_feather",
+   "size": "palm",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.rosette_models.palm('feather', seed=21)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_phoenix.png",
+    "leaf_frond.png"
+   ],
+   "references": [
+    "docs/decisions/0090-tree-library-model-batch.md"
+   ],
+   "added_in": "1.3.0",
+   "status": "own",
+   "seed": 21
+  },
+  "jacaranda": {
+   "genus": "Jacaranda",
+   "species": [
+    "Jacaranda mimosifolia"
+   ],
+   "family": "Bignoniaceae",
+   "form": "broad_round",
+   "size": "large",
+   "regions": [
+    "Oceania",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "gltf",
+   "recipe": "Poly Haven jacaranda_tree (1k glTF), converted by scripts/spike_instancing/convert_gltf_tree.py",
+   "licence": "CC0-1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "textures": [
+    "bark.png",
+    "leaf_fine.png"
+   ],
+   "references": [
+    "docs/decisions/0086-instancing-phase1-library-tint.md"
+   ],
+   "added_in": "1.0.0",
+   "status": "own",
+   "seed": 0
+  },
+  "mesquite": {
+   "genus": "Prosopis",
+   "species": [
+    "Prosopis"
+   ],
+   "family": "Fabaceae",
+   "form": "desert_broadleaf",
+   "size": "small",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides desert_tree.json",
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_mesquite.png",
+    "leaf_fine.png"
+   ],
+   "references": [
+    "docs/decisions/0089-tree-library-a3-desert-plants-and-textures-from-anywhere.md"
+   ],
+   "added_in": "1.2.0",
+   "status": "own",
+   "seed": 23456
+  },
+  "multistem": {
+   "genus": "Magnolia",
+   "species": [
+    "Sophora",
+    "Pittosporum",
+    "Magnolia"
+   ],
+   "family": "Magnoliaceae",
+   "form": "small_multistem",
+   "size": "small",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides multistem.json",
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0090-tree-library-model-batch.md"
+   ],
+   "added_in": "1.3.0",
+   "status": "own",
+   "seed": 12345
+  },
+  "oak_medium": {
+   "genus": "Quercus",
+   "species": [
+    "Quercus robur"
+   ],
+   "family": "Fagaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium'",
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark.png",
+    "leaf_oak.png"
+   ],
+   "references": [
+    "docs/decisions/0086-instancing-phase1-library-tint.md"
+   ],
+   "added_in": "1.0.0",
+   "status": "own",
+   "seed": 12345
+  },
+  "ocotillo": {
+   "genus": "Fouquieria",
+   "species": [
+    "Fouquieria splendens"
+   ],
+   "family": "Fouquieriaceae",
+   "form": "ocotillo",
+   "size": "shrub",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.desert_models.ocotillo(seed=13)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_ocotillo.png",
+    "leaf_fine.png"
+   ],
+   "references": [
+    "docs/decisions/0089-tree-library-a3-desert-plants-and-textures-from-anywhere.md"
+   ],
+   "added_in": "1.2.0",
+   "status": "own",
+   "seed": 13
+  },
+  "oenocarpus_palm": {
+   "genus": "Oenocarpus",
+   "species": [
+    "Oenocarpus"
+   ],
+   "family": "Arecaceae",
+   "form": "palm_feather",
+   "size": "palm",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.amazon_models.amazon_palm('oenocarpus', seed=61)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_palm.png",
+    "leaf_frond.png"
+   ],
+   "references": [
+    "docs/decisions/0096-amazon-model-batch.md"
+   ],
+   "added_in": "1.4.0",
+   "status": "own",
+   "seed": 61
+  },
+  "palo_verde": {
+   "genus": "Parkinsonia",
+   "species": [
+    "Parkinsonia"
+   ],
+   "family": "Fabaceae",
+   "form": "desert_broadleaf",
+   "size": "small",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides desert_tree.json",
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_paloverde.png",
+    "leaf_fine.png"
+   ],
+   "references": [
+    "docs/decisions/0089-tree-library-a3-desert-plants-and-textures-from-anywhere.md"
+   ],
+   "added_in": "1.2.0",
+   "status": "own",
+   "seed": 12345
+  },
+  "pine_mature": {
+   "genus": "Pinus",
+   "species": [
+    "Pinus radiata"
+   ],
+   "family": "Pinaceae",
+   "form": "pinus_radiata",
+   "size": "large",
+   "regions": [
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Medium' + overrides pine_mature.json",
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_pine.png",
+    "leaf_needle.png"
+   ],
+   "references": [
+    "docs/decisions/0088-tree-library-a2-pine-and-photo-textures.md"
+   ],
+   "added_in": "1.1.0",
+   "status": "own",
+   "seed": 12345
+  },
+  "pine_medium": {
+   "genus": "Pinus",
+   "species": [
+    "Pinus"
+   ],
+   "family": "Pinaceae",
+   "form": "conical_conifer",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Medium'",
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_pine.png",
+    "leaf_needle.png"
+   ],
+   "references": [
+    "docs/decisions/0086-instancing-phase1-library-tint.md"
+   ],
+   "added_in": "1.0.0",
+   "status": "own",
+   "seed": 12345
+  },
+  "pohutukawa": {
+   "genus": "Metrosideros",
+   "species": [
+    "Metrosideros excelsa",
+    "Metrosideros robusta"
+   ],
+   "family": "Myrtaceae",
+   "form": "umbrella_spreading",
+   "size": "large",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides pohutukawa.json",
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0090-tree-library-model-batch.md"
+   ],
+   "added_in": "1.3.0",
+   "status": "own",
+   "seed": 12345
+  },
+  "prickly_pear": {
+   "genus": "Opuntia",
+   "species": [
+    "Opuntia"
+   ],
+   "family": "Cactaceae",
+   "form": "cholla_opuntia",
+   "size": "shrub",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.desert_models.prickly_pear(seed=12)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_mesquite.png",
+    "leaf_pad.png"
+   ],
+   "references": [
+    "docs/decisions/0089-tree-library-a3-desert-plants-and-textures-from-anywhere.md"
+   ],
+   "added_in": "1.2.0",
+   "status": "own",
+   "seed": 12
+  },
+  "raintree": {
+   "genus": "Samanea",
+   "species": [
+    "Samanea saman",
+    "Albizia",
+    "Delonix regia",
+    "Peltophorum"
+   ],
+   "family": "Fabaceae",
+   "form": "rain_tree",
+   "size": "large",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides raintree.json",
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark.png",
+    "leaf_fine.png"
+   ],
+   "references": [
+    "docs/decisions/0090-tree-library-model-batch.md"
+   ],
+   "added_in": "1.3.0",
+   "status": "own",
+   "seed": 12345
+  },
+  "saguaro": {
+   "genus": "Carnegiea",
+   "species": [
+    "Carnegiea gigantea"
+   ],
+   "family": "Cactaceae",
+   "form": "columnar_cactus",
+   "size": "small",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.desert_models.saguaro(seed=11)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_mesquite.png",
+    "leaf_succulent.png"
+   ],
+   "references": [
+    "docs/decisions/0089-tree-library-a3-desert-plants-and-textures-from-anywhere.md"
+   ],
+   "added_in": "1.2.0",
+   "status": "own",
+   "seed": 11
+  },
+  "snag": {
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.amazon_models.snag(seed=81)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0096-amazon-model-batch.md"
+   ],
+   "added_in": "1.4.0",
+   "status": "own",
+   "seed": 81
+  },
+  "stump": {
+   "form": "broad_round",
+   "size": "small",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.amazon_models.stump()",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png"
+   ],
+   "references": [
+    "docs/decisions/0096-amazon-model-batch.md"
+   ],
+   "added_in": "1.4.0",
+   "status": "own"
+  },
+  "tree_fern": {
+   "genus": "Cyathea",
+   "species": [
+    "Cyathea",
+    "Dicksonia"
+   ],
+   "family": "Cyatheaceae",
+   "form": "tree_fern",
+   "size": "palm",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.rosette_models.tree_fern(seed=22)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_fern.png",
+    "leaf_fern.png"
+   ],
+   "references": [
+    "docs/decisions/0090-tree-library-model-batch.md"
+   ],
+   "added_in": "1.3.0",
+   "status": "own",
+   "seed": 22
+  },
+  "umbrella_emergent": {
+   "genus": "Ceiba",
+   "species": [
+    "Ceiba pentandra",
+    "Parkia",
+    "Dinizia excelsa"
+   ],
+   "family": "Malvaceae",
+   "form": "tall_emergent",
+   "size": "large",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.amazon_models.umbrella_emergent(True, seed=51)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0096-amazon-model-batch.md"
+   ],
+   "added_in": "1.4.0",
+   "status": "own",
+   "seed": 51
+  },
+  "weeping": {
+   "genus": "Salix",
+   "species": [
+    "Salix babylonica",
+    "Schinus molle",
+    "Agonis flexuosa"
+   ],
+   "family": "Salicaceae",
+   "form": "weeping",
+   "size": "medium",
+   "regions": [
+    "Europe"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides weeping.json",
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark.png",
+    "leaf_aspen.png"
+   ],
+   "references": [
+    "docs/decisions/0090-tree-library-model-batch.md"
+   ],
+   "added_in": "1.3.0",
+   "status": "own",
+   "seed": 12345
+  }
+ }
 }
