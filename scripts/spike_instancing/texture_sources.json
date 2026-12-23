@@ -1635,6 +1635,611 @@
    "licence": "Public domain",
    "licence_url": null,
    "author": "MONGO"
+  },
+  {
+   "file": "leaf_acer_negundo.png",
+   "kind": "cutout",
+   "description": "Box elder (Acer negundo), one pinnately compound leaf (terminal leaflet and two pairs of lobed leaflets), photographed on white card, US Forest Service tree identification print (1905)",
+   "title": "Tree Identification - Box elder - DPLA - 4987257f091783b1157b8bdb9146de49.jpg",
+   "crop": [
+    0.398,
+    0.284,
+    0.625,
+    0.572
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Tree_Identification_-_Box_elder_-_DPLA_-_4987257f091783b1157b8bdb9146de49.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Tree_Identification_-_Box_elder_-_DPLA_-_4987257f091783b1157b8bdb9146de49.jpg",
+   "sha1": "bd0d6003bfcf51c9bc153d7655b858b67380061d",
+   "width": 5123,
+   "height": 4088,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Department of Agriculture. Forest Service. 7/1/1905",
+   "background": "border"
+  },
+  {
+   "file": "leaf_ailanthus.png",
+   "kind": "cutout",
+   "description": "Tree of heaven (Ailanthus altissima, as A. glandulosus), part of one pinnate leaf (rachis with five large, pendant, lanceolate leaflets), plate 35 of C. F. Millspaugh, American Medicinal Plants (1887)",
+   "title": "American medicinal plants (Plate 35) (6025396753).jpg",
+   "crop": [
+    0.0,
+    0.445,
+    0.63,
+    0.8
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:American_medicinal_plants_(Plate_35)_(6025396753).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/American_medicinal_plants_%28Plate_35%29_%286025396753%29.jpg",
+   "sha1": "499125d7f983b5b314a41b46bed48b67bdbaee99",
+   "width": 2143,
+   "height": 3064,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Millspaugh, Charles Frederick"
+  },
+  {
+   "file": "bark_ailanthus.png",
+   "kind": "bark",
+   "description": "Tree of heaven (Ailanthus altissima) trunk bark, smooth grey with a pale diamond-shaped network, 150 mm stem",
+   "title": "Heaventree Ailanthus altissima 150mm bark.jpg",
+   "crop": [
+    0.25,
+    0.08,
+    0.72,
+    0.62
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Heaventree_Ailanthus_altissima_150mm_bark.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Heaventree_Ailanthus_altissima_150mm_bark.jpg",
+   "sha1": "ad7aac894e4349ab1d689c9d2c6c81cdea937f26",
+   "width": 1536,
+   "height": 2048,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "XXLRay"
+  },
+  {
+   "file": "leaf_ilex.png",
+   "kind": "cutout",
+   "background": "border",
+   "description": "English holly (Ilex aquifolium) spray of spiny, glossy evergreen leaves: Flora Danica plate 508 (hand-coloured engraving on plain paper)",
+   "title": "Flora Danica Hft 09 Tab 0508.tif",
+   "crop": [
+    0.08,
+    0.03,
+    0.9,
+    0.55
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Flora_Danica_Hft_09_Tab_0508.tif",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Flora_Danica_Hft_09_Tab_0508.tif",
+   "sha1": "aff1446fbce625425e04c06d58331b19e817a225",
+   "width": 2248,
+   "height": 3498,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Flora Danica (1761-1883), Jens Wilken Hornemann et al."
+  },
+  {
+   "file": "bark_ilex.png",
+   "kind": "bark",
+   "description": "Old English holly (Ilex aquifolium) trunk: smooth pale grey bark with rows of lenticels and green algae patches",
+   "title": "Old holly tree lenticels at St John's Kirk, Lochwinnoch.jpg",
+   "crop": [
+    0.2,
+    0.1,
+    0.8,
+    0.9
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Old_holly_tree_lenticels_at_St_John%27s_Kirk,_Lochwinnoch.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Old_holly_tree_lenticels_at_St_John%27s_Kirk%2C_Lochwinnoch.jpg",
+   "sha1": "735e3450593b18c7bb2c675ad26e94922d7be657",
+   "width": 3994,
+   "height": 3829,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Rosser1954"
+  },
+  {
+   "file": "leaf_lagerstroemia.png",
+   "kind": "cutout",
+   "background": "border",
+   "description": "Crape myrtle (Lagerstroemia indica) leafy shoot: opposite, elliptic, entire leaves on a stem (Curtis's Botanical Magazine plate 405, 1798, hand-coloured engraving; flowers cropped off)",
+   "title": "The Botanical Magazine, Plate 405 (Volume 12, 1798).png",
+   "crop": [
+    0.05,
+    0.58,
+    0.66,
+    0.95
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:The_Botanical_Magazine,_Plate_405_(Volume_12,_1798).png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/The_Botanical_Magazine%2C_Plate_405_%28Volume_12%2C_1798%29.png",
+   "sha1": "571cd4d4611117b2d3c9ddf8a4b321e052ef2667",
+   "width": 1899,
+   "height": 3164,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "William Curtis"
+  },
+  {
+   "file": "bark_lagerstroemia.png",
+   "kind": "bark",
+   "description": "Crape myrtle (Lagerstroemia indica x fauriei 'Natchez') trunk: smooth, exfoliating bark mottled cinnamon, grey and cream",
+   "title": "Starr-091104-0686-Lagerstroemia sp-cv Natchez bark-Kahanu Gardens NTBG Kaeleku Hana-Maui (24894160451).jpg",
+   "crop": [
+    0.3,
+    0.05,
+    0.82,
+    0.8
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Starr-091104-0686-Lagerstroemia_sp-cv_Natchez_bark-Kahanu_Gardens_NTBG_Kaeleku_Hana-Maui_(24894160451).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Starr-091104-0686-Lagerstroemia_sp-cv_Natchez_bark-Kahanu_Gardens_NTBG_Kaeleku_Hana-Maui_%2824894160451%29.jpg",
+   "sha1": "e60851d7728dc3b7e43c65dbecd2f49a69d392a8",
+   "width": 2592,
+   "height": 3456,
+   "licence": "CC BY 3.0 us",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+   "author": "Forest and Kim Starr"
+  },
+  {
+   "file": "leaf_acacia.png",
+   "kind": "cutout",
+   "description": "Golden wattle (Acacia pycnantha), flowering spray with long curved lanceolate phyllodes and globular flower heads (Fig. 64 A, P. Taubert, Die natürlichen Pflanzenfamilien, engraving)",
+   "title": "Acacia spp Taub64.png",
+   "crop": [
+    0.19,
+    0.02,
+    0.82,
+    0.335
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Acacia_spp_Taub64.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Acacia_spp_Taub64.png",
+   "sha1": "908681f4d2c23e7ac7a156100a539f418e25dfdd",
+   "width": 1520,
+   "height": 1472,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Paul Taubert",
+   "background": "border"
+  },
+  {
+   "file": "bark_acacia.png",
+   "kind": "bark",
+   "description": "Australian blackwood (Acacia melanoxylon) trunk bark: grey, rough, flaky-fissured plates with some lichen, straight-on",
+   "title": "Starr-090804-3699-Acacia melanoxylon-trunk and bark-MISC HQ Piiholo-Maui (24877836081).jpg",
+   "crop": [
+    0.08,
+    0.0,
+    0.88,
+    1.0
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Starr-090804-3699-Acacia_melanoxylon-trunk_and_bark-MISC_HQ_Piiholo-Maui_(24877836081).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Starr-090804-3699-Acacia_melanoxylon-trunk_and_bark-MISC_HQ_Piiholo-Maui_%2824877836081%29.jpg",
+   "sha1": "b78162be86b55577a04c2b2a4ce83aae8a3a14cd",
+   "width": 3648,
+   "height": 2736,
+   "licence": "CC BY 3.0 us",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+   "author": "Forest and Kim Starr"
+  },
+  {
+   "file": "leaf_albizia.png",
+   "kind": "cutout",
+   "description": "Silk tree (Albizia julibrissin), a shoot with three bipinnate leaves of many small oblong leaflets (watercolour by Ishizaki Yūshi, Cock Blomhoff Collection, Naturalis RMNH.ART.835); the flower heads and labels above are excluded",
+   "title": "Naturalis Biodiversity Center - RMNH.ART.835 - Albizia julibrissin - Yūshi Ishizaki - Cock Blomhoff Collection - pencil drawing - water colour.jpg",
+   "crop": [
+    0.11,
+    0.58,
+    0.74,
+    0.855
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_RMNH.ART.835_-_Albizia_julibrissin_-_Y%C5%ABshi_Ishizaki_-_Cock_Blomhoff_Collection_-_pencil_drawing_-_water_colour.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Naturalis_Biodiversity_Center_-_RMNH.ART.835_-_Albizia_julibrissin_-_Y%C5%ABshi_Ishizaki_-_Cock_Blomhoff_Collection_-_pencil_drawing_-_water_colour.jpg",
+   "sha1": "f21d3092c3e1fc0b2b7749867d690e5fb4b84dde",
+   "width": 1891,
+   "height": 1920,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Ishizaki Yūshi"
+  },
+  {
+   "file": "bark_albizia.png",
+   "kind": "bark",
+   "description": "Silk tree (Albizia julibrissin) trunk bark: smooth pale grey-brown with lenticels and pale lichen, straight-on",
+   "title": "Albizia julibrissin 06.jpg",
+   "crop": [
+    0.14,
+    0.0,
+    0.42,
+    0.48
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Albizia_julibrissin_06.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Albizia_julibrissin_06.jpg",
+   "sha1": "6c44a71a16a83aaadb8442728e1618b82a82807c",
+   "width": 3888,
+   "height": 2592,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "Σ64"
+  },
+  {
+   "file": "bark_populus_nigra.png",
+   "kind": "bark",
+   "description": "Black poplar (Populus nigra) bark of an old tree: grey-brown, deeply and irregularly furrowed ridges with burrs, Dreieich, Germany",
+   "title": "PopulusBorkeAltDreieich.jpg",
+   "crop": [
+    0.2,
+    0.46,
+    0.92,
+    1.0
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:PopulusBorkeAltDreieich.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/PopulusBorkeAltDreieich.jpg",
+   "sha1": "e45230992d8708c2d4188294ead966a80734b489",
+   "width": 2304,
+   "height": 3072,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "GrieSoß"
+  },
+  {
+   "file": "leaf_cornus.png",
+   "kind": "cutout",
+   "description": "Round-leaved dogwood (Cornus rugosa, labelled Cornus circinata), Billings-Kittredge Herbaria (Marsh-Billings-Rockefeller NHP), Woodstock, Vermont, 1919: opposite twig with ovate leaves and arcuate veins (lower-left spray)",
+   "title": "Cornus Circinata (Round-Leaved Cornel) in Billings-Kittredge Herbaria (fb46b45a-6cf5-4bc6-84e6-e00996b755eb).tif",
+   "crop": [
+    0.105,
+    0.59,
+    0.51,
+    0.89
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Cornus_Circinata_(Round-Leaved_Cornel)_in_Billings-Kittredge_Herbaria_(fb46b45a-6cf5-4bc6-84e6-e00996b755eb).tif",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Cornus_Circinata_%28Round-Leaved_Cornel%29_in_Billings-Kittredge_Herbaria_%28fb46b45a-6cf5-4bc6-84e6-e00996b755eb%29.tif",
+   "sha1": "73880908cfaac8c823f9611b41ee28279c6177b6",
+   "width": 5556,
+   "height": 7662,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "NPS/Boston Photo Imaging"
+  },
+  {
+   "file": "bark_cornus.png",
+   "kind": "bark",
+   "description": "Cornelian cherry (Cornus mas) trunk bark: grey-brown, flaking in small rectangular scales, Hockenheim, Germany",
+   "title": "20140216Cornus mas Berlinallee2.jpg",
+   "crop": [
+    0.22,
+    0.3,
+    0.665,
+    0.634
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:20140216Cornus_mas_Berlinallee2.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/20140216Cornus_mas_Berlinallee2.jpg",
+   "sha1": "319ad7020fba2345972377ee9f85a981bb530170",
+   "width": 2736,
+   "height": 3648,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "AnRo0002"
+  },
+  {
+   "file": "leaf_ficus.png",
+   "kind": "cutout",
+   "description": "Chinese banyan / Indian laurel fig (Ficus microcarpa), a leafy shoot with elliptic, pointed leaves, from Auckland Museum herbarium sheet AK361086 (a large mature roadside tree, Auckland, 2016)",
+   "title": "Ficus microcarpa L.f. (AM AK361086).jpg",
+   "crop": [
+    0.23,
+    0.25,
+    0.76,
+    0.6
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Ficus_microcarpa_L.f._(AM_AK361086).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Ficus_microcarpa_L.f._%28AM_AK361086%29.jpg",
+   "sha1": "37a92047c0897a766ec9748fa7490d3237ff7ac2",
+   "width": 4828,
+   "height": 7584,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "J. W. Early"
+  },
+  {
+   "file": "bark_ficus.png",
+   "kind": "bark",
+   "description": "Weeping fig (Ficus benjamina) trunk bark, smooth pale grey with lichen, Kula, Maui (2009)",
+   "title": "Starr-090430-7131-Ficus benjamina-bark-Enchanting Floral Gardens of Kula-Maui (24860600081).jpg",
+   "crop": [
+    0.12,
+    0.3,
+    0.55,
+    0.62
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Starr-090430-7131-Ficus_benjamina-bark-Enchanting_Floral_Gardens_of_Kula-Maui_(24860600081).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Starr-090430-7131-Ficus_benjamina-bark-Enchanting_Floral_Gardens_of_Kula-Maui_%2824860600081%29.jpg",
+   "sha1": "dabbda8630d082f9369488e5ef43b27eeadb09d0",
+   "width": 2112,
+   "height": 2816,
+   "licence": "CC BY 3.0 us",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+   "author": "Forest and Kim Starr"
+  },
+  {
+   "file": "leaf_morus.png",
+   "kind": "cutout",
+   "description": "Black mulberry (Morus nigra), a fruiting shoot with broad ovate, toothed, partly lobed leaves, from Auckland Museum herbarium sheet AK355586 (cultivated, Cook Islands, 2014)",
+   "title": "Morus nigra L. (AM AK355586).jpg",
+   "crop": [
+    0.36,
+    0.01,
+    0.97,
+    0.36
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Morus_nigra_L._(AM_AK355586).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Morus_nigra_L._%28AM_AK355586%29.jpg",
+   "sha1": "a40fda0a6d2755198a0267c9a8ab3c6b111a1242",
+   "width": 4760,
+   "height": 7408,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "A. E. Wright"
+  },
+  {
+   "file": "bark_morus.png",
+   "kind": "bark",
+   "description": "Old mulberry (Morus nigra) trunk bark, deeply furrowed and twisted, Karbach, Germany",
+   "title": "Maulbeerbaum Karbach, 5.jpg",
+   "crop": [
+    0.3,
+    0.4,
+    0.62,
+    0.78
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Maulbeerbaum_Karbach,_5.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Maulbeerbaum_Karbach%2C_5.jpg",
+   "sha1": "b5a34a96529fbbfd6e80b4795d2c602d7e4c8360",
+   "width": 1536,
+   "height": 2048,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "Rainer Lippert"
+  },
+  {
+   "file": "leaf_tsuga.png",
+   "kind": "needle",
+   "description": "Eastern hemlock (Tsuga canadensis, as 'Abies canadensis', Hemlock Spruce): flat two-ranked shoots, hand-coloured plate 149 from Michaux and Nuttall, The North American Sylva (drawn by Henry Joseph Redouté); upper shoots only, without cones",
+   "title": "NAS-149 Tsuga canadensis.png",
+   "crop": [
+    0.06,
+    0.04,
+    0.955,
+    0.47
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:NAS-149_Tsuga_canadensis.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/NAS-149_Tsuga_canadensis.png",
+   "sha1": "fcdc68eabf3b07b283b5ac810dc2ae3c2519b14b",
+   "width": 2216,
+   "height": 3431,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "François André Michaux (book author), Augustus Lucas Hillhouse (translator); plate signed 'Henry Redouté del.' (drawing) and 'Bessin sculp.' (engraving)"
+  },
+  {
+   "file": "bark_tsuga.png",
+   "kind": "bark",
+   "description": "Eastern hemlock (Tsuga canadensis) trunk bark: scaly, furrowed grey-brown plates",
+   "title": "TsugaCanadensisBark.jpg",
+   "crop": [
+    0.22,
+    0.0,
+    0.8,
+    0.42
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:TsugaCanadensisBark.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/TsugaCanadensisBark.jpg",
+   "sha1": "8a627e3a15c91987ffbedcad42bf0ae0c4b5712b",
+   "width": 3000,
+   "height": 4000,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Chhe at English Wikipedia"
+  },
+  {
+   "file": "leaf_thuja.png",
+   "kind": "needle",
+   "description": "Northern white cedar (Thuja occidentalis, 'Arbor vitae or White cedar'): flat scale-leaf sprays, hand-coloured plate 156 from Michaux and Nuttall, The North American Sylva; upper-left sprays only, without cones",
+   "title": "NAS-156 Thuja occidentalis.png",
+   "crop": [
+    0.09,
+    0.045,
+    0.76,
+    0.37
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:NAS-156_Thuja_occidentalis.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/NAS-156_Thuja_occidentalis.png",
+   "sha1": "ee7f6b6a19665fd60f4b7072cb0481f1caf53163",
+   "width": 2216,
+   "height": 3431,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "François André Michaux (book author), Augustus Lucas Hillhouse (translator), Pancrace Bessa (illustrator), Gabriel (engraver)"
+  },
+  {
+   "file": "bark_thuja.png",
+   "kind": "bark",
+   "description": "Thuja trunk bark, Łazienki Park, Warsaw: reddish-brown, fibrous, shredding vertical strips",
+   "title": "Thuja bark Łazienki.JPG",
+   "crop": [
+    0.2,
+    0.3,
+    0.78,
+    0.73
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Thuja_bark_%C5%81azienki.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Thuja_bark_%C5%81azienki.JPG",
+   "sha1": "3b1f8c9e827f1bd69398f87541b9ab535f74cce7",
+   "width": 2736,
+   "height": 3648,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "Crusier"
+  },
+  {
+   "file": "leaf_juniperus.png",
+   "kind": "needle",
+   "description": "Eastern red cedar (Juniperus virginiana) branch: much-branched sprays of tiny scale leaves, with a few berry-like cones; herbarium specimen pressed on white paper (Fort Donelson National Battlefield)",
+   "title": "Specimen of cedar tree (2e63a417-920e-434d-afad-a8ce4ad27f6d).JPG",
+   "crop": [
+    0.1,
+    0.06,
+    0.91,
+    0.72
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Specimen_of_cedar_tree_(2e63a417-920e-434d-afad-a8ce4ad27f6d).JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Specimen_of_cedar_tree_%282e63a417-920e-434d-afad-a8ce4ad27f6d%29.JPG",
+   "sha1": "81d6253a5aff1a71d45d5e92e1e4bf161e6a5625",
+   "width": 3216,
+   "height": 4288,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "NPS"
+  },
+  {
+   "file": "bark_juniperus.png",
+   "kind": "bark",
+   "description": "Old juniper trunk (western juniper, Oregon) close up: reddish grey-brown bark in long fibrous, shredding vertical strips",
+   "title": "Juniper bark (14172699494).jpg",
+   "crop": [
+    0.25,
+    0.05,
+    0.65,
+    0.95
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Juniper_bark_(14172699494).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Juniper_bark_%2814172699494%29.jpg",
+   "sha1": "ffcc6d0c6d7c143faa21dce5f42e189862a12455",
+   "width": 4032,
+   "height": 3024,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Bureau of Land Management Oregon and Washington"
+  },
+  {
+   "file": "leaf_araucaria.png",
+   "kind": "needle",
+   "description": "Hoop pine (Araucaria aff. cunninghamii) branch: cord-like branchlets densely clothed in small overlapping awl-shaped leaves, the adult foliage type shared with Norfolk Island pine; herbarium specimen (Auckland Museum AK253262) on white card",
+   "title": "Araucaria aff. cunninghamii cunninghamii Mudie (AM AK253262).jpg",
+   "crop": [
+    0.04,
+    0.2,
+    0.76,
+    0.9
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Araucaria_aff._cunninghamii_cunninghamii_Mudie_(AM_AK253262).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Araucaria_aff._cunninghamii_cunninghamii_Mudie_%28AM_AK253262%29.jpg",
+   "sha1": "eff8e597b9d6b5b10bb3f7767bbe4c2245ba64f4",
+   "width": 2272,
+   "height": 1704,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Platt, G C"
+  },
+  {
+   "file": "bark_araucaria.png",
+   "kind": "bark",
+   "description": "Norfolk Island pine (Araucaria heterophylla) trunk bark: grey-brown, rough, with small flaking scales and faint horizontal bands",
+   "title": "Starr-090417-6094-Araucaria heterophylla-trunk and bark-Hui Noeau Baldwin Ave-Maui (24952104705).jpg",
+   "crop": [
+    0.1,
+    0.1,
+    0.9,
+    0.75
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Starr-090417-6094-Araucaria_heterophylla-trunk_and_bark-Hui_Noeau_Baldwin_Ave-Maui_(24952104705).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Starr-090417-6094-Araucaria_heterophylla-trunk_and_bark-Hui_Noeau_Baldwin_Ave-Maui_%2824952104705%29.jpg",
+   "sha1": "c6f07b9a9cf7e73d32c91d7b7e5592edbe2255b8",
+   "width": 2112,
+   "height": 2816,
+   "licence": "CC BY 3.0 us",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+   "author": "Forest and Kim Starr"
+  },
+  {
+   "file": "leaf_carya.png",
+   "kind": "cutout",
+   "description": "Pecan (Carya illinoinensis), one pinnate leaf with eleven leaflets (lower leaflet tips trimmed) from plate 32 of F. A. Michaux, The North American Sylva (English edition), drawn by H.-J. Redouté, engraved by Boquet, hand-coloured engraving",
+   "title": "NAS-032 Carya illinoinensis.png",
+   "crop": [
+    0.078,
+    0.058,
+    0.916,
+    0.645
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:NAS-032_Carya_illinoinensis.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/NAS-032_Carya_illinoinensis.png",
+   "sha1": "238f8c1f51500d99d04c55504422e3b34779d5b4",
+   "width": 2332,
+   "height": 3685,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "François André Michaux (book author), Augustus Lucas Hillhouse (translator), Henri-Joseph Redouté (illustrator), Fme. Boquet (engraver)"
+  },
+  {
+   "file": "bark_carya.png",
+   "kind": "bark",
+   "description": "Shagbark hickory (Carya ovata) trunk bark: long loose, curling grey plates with lichen, Maine, USA",
+   "title": "Carya ovata bark.jpg",
+   "crop": [
+    0.17,
+    0.02,
+    0.68,
+    0.98
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Carya_ovata_bark.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Carya_ovata_bark.jpg",
+   "sha1": "1dadd91318579738c911f685d5ca718125ba9d0f",
+   "width": 1083,
+   "height": 1374,
+   "licence": "CC BY 3.0 us",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+   "author": "Keith Kanoti, Maine Forest Service, USA"
+  },
+  {
+   "file": "leaf_melaleuca.png",
+   "kind": "cutout",
+   "description": "Bracelet honey-myrtle (Melaleuca armillaris), upper sprays of fine, narrow, crowded leaves from a pressed herbarium specimen (Auckland Museum AK350858, Ninety Mile Beach, New Zealand, 2014), on white paper",
+   "title": "Melaleuca armillaris Sm. (AM AK350858).jpg",
+   "crop": [
+    0.005,
+    0.012,
+    0.89,
+    0.55
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Melaleuca_armillaris_Sm._(AM_AK350858).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Melaleuca_armillaris_Sm._%28AM_AK350858%29.jpg",
+   "sha1": "847d2250d0dd3a9ad56d15bb6aab1bb1294f4c7e",
+   "width": 4760,
+   "height": 7392,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Wilcox, Mike",
+   "background": "border"
+  },
+  {
+   "file": "bark_melaleuca.png",
+   "kind": "bark",
+   "description": "Broad-leaved paperbark (Melaleuca quinquenervia) trunk: thick, soft, layered, papery whitish-grey bark, Kopiliula, Maui",
+   "title": "Starr-040713-0018-Melaleuca quinquenervia-bark-Kopiliula-Maui (24714323265).jpg",
+   "crop": [
+    0.13,
+    0.01,
+    0.78,
+    0.98
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Starr-040713-0018-Melaleuca_quinquenervia-bark-Kopiliula-Maui_(24714323265).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Starr-040713-0018-Melaleuca_quinquenervia-bark-Kopiliula-Maui_%2824714323265%29.jpg",
+   "sha1": "ab3815e461bd99df3233e2f11b0802045a281411",
+   "width": 1224,
+   "height": 1632,
+   "licence": "CC BY 3.0 us",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+   "author": "Forest and Kim Starr"
   }
  ]
 }

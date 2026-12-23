@@ -87,7 +87,7 @@ def test_a_cultivar_rule_overrides_the_species() -> None:
 
 
 def test_genus_forms_give_an_archetype_and_candidate_models() -> None:
-    r = res("Lagerstroemia indica")  # no model of its own: its genus form's models
+    r = res("Halesia carolina")  # no model of its own: its genus form's models
     assert (r.form, r.archetype, r.via, r.leaf) == ("small_round", "round_broadleaf", "form", "D")
     assert "multistem" in r.models
     r = res("Phoenix roebelenii")  # not listed by the feather palm: its genus form is

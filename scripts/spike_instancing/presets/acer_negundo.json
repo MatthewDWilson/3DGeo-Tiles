@@ -1,0 +1,72 @@
+{
+ "_note": "Box elder (Acer negundo; ash-leaved maple, Manitoba maple), mature street or park tree, 10-20 m: EZ-Tree 'Ash Medium' (pinnate-leaf preset, deciduous growth mode) with a short, stout trunk (length 9) that forks low (from ~30% of it) into 5 long, crooked, codominant stems at 30 degrees, gnarled second-order limbs, a slight lean (force tilted to +x) and clumped mid-size leaves: a broad, irregular, lopsided crown about as wide as tall (H:W 1.0), crown base ~16% of the height, standing in for the often multi-stemmed, low-forked habit (species item, batch 6, ADR 0111). Deciduous. Seed 12345.",
+ "type": "deciduous",
+ "branch": {
+  "levels": 3,
+  "length": {
+   "0": 9,
+   "1": 26,
+   "2": 10,
+   "3": 4
+  },
+  "start": {
+   "1": 0.3,
+   "2": 0.25,
+   "3": 0.1
+  },
+  "angle": {
+   "1": 30,
+   "2": 50,
+   "3": 45
+  },
+  "children": {
+   "0": 5,
+   "1": 6,
+   "2": 3
+  },
+  "radius": {
+   "0": 1.9,
+   "1": 0.8,
+   "2": 0.65,
+   "3": 0.6
+  },
+  "gnarliness": {
+   "0": 0.15,
+   "1": 0.3,
+   "2": 0.3,
+   "3": 0.15
+  },
+  "force": {
+   "direction": {
+    "x": 0.25,
+    "y": 1,
+    "z": 0
+   },
+   "strength": -0.03
+  },
+  "sections": {
+   "0": 8,
+   "1": 8,
+   "2": 5,
+   "3": 2
+  },
+  "segments": {
+   "0": 8,
+   "1": 5,
+   "2": 3,
+   "3": 3
+  },
+  "twist": {
+   "0": 0.05,
+   "1": -0.05,
+   "2": 0,
+   "3": 0
+  }
+ },
+ "leaves": {
+  "count": 14,
+  "size": 2.2,
+  "angle": 55,
+  "start": 0.1
+ }
+}
