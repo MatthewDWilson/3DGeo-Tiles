@@ -2,6 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.77.0] — 2026-12-23
+
+- Kerbs as a style option (workstream H, ADR 0112). No style file sets `road.kerb`, so default products are unchanged: on the fixture every stage fingerprint equals the release before.
+  - With `road.kerb`, paved roads of the listed classes gain a raised strip just inside their edge (`transport/kerbs.py`). It is open at junctions, driveways, footpaths and the area boundary.
+  - A kerb is geometry of its road: no new feature, tile, metadata field or extension. Plan §5.4 says so.
+  - Measured at Porirua, Christchurch and Kaiapoi: 7 to 82 km of kerb, +0.7% to +1.2% product size, +1.1% to +4.1% frame time in software rendering, validator 0 errors and 0 warnings.
+
 ## [0.76.0] — 2026-12-23
 
 - Taxon names: hyphenated species epithets (`Crataegus crus-galli`, `Arctostaphylos uva-ursi`) are read as epithets. Before, they fell back to the bare genus. This is for the tree library batches (hub #47).
