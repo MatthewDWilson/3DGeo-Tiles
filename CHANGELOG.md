@@ -2,7 +2,7 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.90.0] — 2026-12-23
+## [0.91.0] — 2026-12-24
 
 - Tree library 1.10.0, batch 5 of the genus models (hub #22, #47), ranked by frequency across the city inventories, OSM and GBIF:
   - **New Zealand natives:** tōtara (Podocarpus), kahikatea (Dacrycarpus), Pittosporum, lancewood (Pseudopanax; its small size is the juvenile), ribbonwood (Plagianthus), lacebark (Hoheria) and kōwhai (Sophora).
@@ -13,6 +13,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
   Each genus is a medium and a small EZ-Tree model in one size group, with its own Wikimedia Commons leaf and bark textures (CC BY, CC0 or public domain; credited in `library.json`). Chosen by species input only.
 - `taxa.json` 1.6.0: eight more `species_fixes` (impl's notes on #125); bare "Sophora" maps to kōwhai again.
 - `docs/evidence/tree-library/batch5-contact.jpg`: the batch's 35 views, including autumn ginkgo and sweetgum.
+
+## [0.90.0] — 2026-12-23
+
+- Memory: `surfaces.interior_samples` tests grid points as coordinates (`shapely.contains_xy`), one band of rows at a time. Before, it built a grid over the polygon's whole bounding box and one shapely Point for every node. On Franz Josef (100 km², ADR 0080), the water stage's peak RSS falls from 11.8 GB to 4.1 GB in the same time (1,034 s against 1,051 s). Output is unchanged: every water file is identical apart from the package version string. Part 2 of fitting 100 km² blocks in memory (backlog, hub #41).
 
 ## [0.89.0] — 2026-12-23
 
