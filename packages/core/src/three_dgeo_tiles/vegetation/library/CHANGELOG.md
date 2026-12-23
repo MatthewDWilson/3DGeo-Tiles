@@ -2,6 +2,15 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.12.0]
+
+- Batch 7 (hub #22, #47), the next trees by frequency across all layers:
+  - **Genus models** in a medium and a small size (one size group each, chosen by tree height): Cercis (redbud), Melia (chinaberry), Citrus, Ligustrum (tree privet; small: Japanese privet), Amelanchier (serviceberry), Castanea (sweet chestnut), Bauhinia, Brachychiton (kurrajong), Ostrya (hop-hornbeam), Catalpa (small: the globe-headed standard), Arbutus (madrone, strawberry tree) and Pseudotsuga (Douglas fir).
+  - **Scots pine:** `pinus_sylvestris` with `pinus_sylvestris_small`, in group `pinus_sylvestris`.
+  - **Species models** (no group, every height), where a genus has two forms: `schinus_medium` (weeping pepper tree, *S. molle*, now off the generic `weeping` model) and `schinus_small` (Brazilian pepper); `corylus_medium` (Turkish hazel, a cone) and `corylus_small` (common hazel, a clump); `brachychiton_rupestris` (bottle tree); `populus_nigra_broad` (the native and hybrid black poplars and cottonwood, *P. deltoides*: a broad crown; bare *Populus nigra* now resolves here, the Lombardy column keeps its Lombardy names).
+  - **Textures:** from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). The broad black poplar reuses the poplar bark and aspen leaf. The Ostrya leaf is an 1812 Michaux plate that Commons marks "No known copyright restrictions" (Flickr Commons); it is recorded as public domain by age.
+- `taxa.json` 1.8.0: 54 more `species_fixes` (misspellings and synonyms in the 15 genera, plus *Citrus citrinus* → *Melaleuca citrina*).
+
 ## [1.11.0]
 
 - Batch 6 (hub #22, #47), the next items by frequency across all layers:

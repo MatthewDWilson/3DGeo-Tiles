@@ -2,6 +2,17 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.102.0] — 2026-12-24
+
+- Tree library 1.12.0, batch 7 of the genus models (hub #22, #47; the owner's look: "5, 6 and 7 OK"), the next trees by frequency across the city inventories, OSM and GBIF:
+  - **Genus models** in a medium and a small size (one size group each, chosen by tree height): Cercis (redbud), Melia (chinaberry), Citrus, Ligustrum (tree privet), Amelanchier (serviceberry), Castanea (sweet chestnut), Bauhinia, Brachychiton (kurrajong), Ostrya (hop-hornbeam), Catalpa, Arbutus (madrone, strawberry tree) and Pseudotsuga (Douglas fir), plus Scots pine (`pinus_sylvestris`, `pinus_sylvestris_small`).
+  - **Species models** (no group, every height), where a genus has two forms: the weeping pepper tree (`schinus_medium`, *S. molle*, now off the generic `weeping` model) and Brazilian pepper (`schinus_small`); Turkish hazel (`corylus_medium`, a cone) and common hazel (`corylus_small`, a clump); the bottle tree (`brachychiton_rupestris`); and the broad black poplars and cottonwood (`populus_nigra_broad`). Bare *Populus nigra* now resolves to the broad form; the Lombardy column keeps its Lombardy names.
+  - **After the owner's look:** smaller leaf cards on Catalpa and Arbutus, and shorter, slimmer main limbs on the weeping pepper tree (hub #47).
+
+  Textures come from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). The Ostrya leaf is an 1812 Michaux plate that Commons marks "No known copyright restrictions" (Flickr Commons); it is recorded as public domain by age. Chosen by species input only. The library zip `trees-1.12.0.zip` is attached to the release.
+- `taxa.json` 1.8.0: 54 more `species_fixes` (misspellings and synonyms in the 15 genera, plus *Citrus citrinus* → *Melaleuca citrina*).
+- `docs/evidence/tree-library/batch7-contact.jpg`: the batch's 34 views, including autumn serviceberry and chestnut.
+
 ## [0.101.0] — 2026-12-24
 
 - Tree library 1.11.0, batch 6 of the genus models (hub #22, #47; the owner's look: "5, 6 and 7 OK"), the next items by frequency across the city inventories, OSM and GBIF:
