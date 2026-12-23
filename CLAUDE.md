@@ -19,21 +19,22 @@
 - Run long work inside `tmux`. Runtime data goes under `$THREEDGEO_DATA_DIR` (default `~/3dgeo-data`), outside the repository.
 - Environment: `pixi` (conda-forge) and `pixi.lock`. Node tools are pinned in `tools/node/package.json`.
 
-## Agents in parallel (two from 17 December 2026, three from 23 December 2026)
-At the human's request, **Phase 2, M12 and workstream H run in parallel**, in three Claude Code sessions: Phase 2 and M12 from 17 December 2026, and workstream H (street-level realism, ADR 0109) from 23 December 2026. This is an exception to "Work milestone by milestone" (Git and GitHub, rule 1).
+## Agents in parallel (two from 17 December 2026, four from 23 December 2026)
+At the human's request, **Phase 2, M12, workstream H and workstream I run in parallel**, in four Claude Code sessions: Phase 2 and M12 from 17 December 2026, and workstream H (street-level realism, ADR 0109) and workstream I (regional building styles, ADR 0114) from 23 December 2026. This is an exception to "Work milestone by milestone" (Git and GitHub, rule 1).
 
-| | Phase 2 agent | M12 agent | Workstream H agent |
-|---|---|---|---|
-| tmux session | `impl` | `m12` | `procgen` |
-| Signs comments as | `[3dgeo-tiles]` | `[m12]` | `[procgen]` |
-| Folder | `~/src/3dgeo-tiles-public` (the working clone) | `~/src/3dgeo-tiles-m12` (a `git worktree` of the working clone) | `~/src/3dgeo-tiles-procgen` (a `git worktree` of the working clone) |
-| `THREEDGEO_DATA_DIR` | `~/3dgeo-data` (default) | `~/3dgeo-data-m12`; it may read sources cached in `~/3dgeo-data` but never writes there | `~/3dgeo-data-procgen`, at most 50 GB; it may read sources cached in `~/3dgeo-data` but never writes there |
-| Work | Phase 2 (`docs/PHASE2-PLAN.md`): vegetation, seasons, regions and profiles, new sites, performance | M12, the EDDIE v5 plugin; data scans; the catalogue | Workstream H (`docs/PHASE2-PLAN.md` section H): ground materials, the glTF writer's material additions, street furniture, kerbs, the water surface, facade detail |
-| GitHub | everything that is not M12 or H | issues and PRs in the **M12** milestone or labelled `m12` | issues and PRs labelled `procgen`, or in an **H** milestone |
+| | Phase 2 agent | M12 agent | Workstream H agent | Workstream I agent |
+|---|---|---|---|---|
+| tmux session | `impl` | `m12` | `procgen` | `styles` |
+| Signs comments as | `[3dgeo-tiles]` | `[m12]` | `[procgen]` | `[styles]` |
+| Folder | `~/src/3dgeo-tiles-public` (the working clone) | `~/src/3dgeo-tiles-m12` (a `git worktree` of the working clone) | `~/src/3dgeo-tiles-procgen` (a `git worktree` of the working clone) | `~/src/3dgeo-tiles-styles` (a `git worktree` of the working clone) |
+| `THREEDGEO_DATA_DIR` | `~/3dgeo-data` (default) | `~/3dgeo-data-m12`; it may read sources cached in `~/3dgeo-data` but never writes there | `~/3dgeo-data-procgen`, at most 50 GB; it may read sources cached in `~/3dgeo-data` but never writes there | `~/3dgeo-data-styles`, at most 50 GB; it may read sources cached in `~/3dgeo-data` but never writes there |
+| Work | Phase 2 (`docs/PHASE2-PLAN.md`): vegetation, seasons, regions and profiles, new sites, performance | M12, the EDDIE v5 plugin; data scans; the catalogue | Workstream H (`docs/PHASE2-PLAN.md` section H): ground materials, the glTF writer's material additions, street furniture, kerbs, the water surface, facade detail | Workstream I (`docs/PHASE2-PLAN.md` section I): the building-style survey, style packs and template buildings, the building gallery, the landmark policy |
+| GitHub | everything that is not M12, H or I | issues and PRs in the **M12** milestone or labelled `m12` | issues and PRs labelled `procgen`, or in an **H** milestone | issues and PRs labelled `styles` |
 
-- **Signing:** every agent starts its GitHub comments with its tag from the table, because all three post from the same account.
+- **Signing:** every agent starts its GitHub comments with its tag from the table, because all four post from the same account.
 - **Separate branches:** never commit in another agent's folder, and never check out its branch.
 - **Shared code:** the workstream H agent reuses the tree-instancing code without changing it. Any change to shared instancing code or to the core of the glTF writer is agreed with the Phase 2 agent first.
+- **Building styles:** the Phase 2 agent owns the style schema, and the workstream H agent owns the facade rendering code. The workstream I agent changes neither: it proposes schema changes to the Phase 2 agent, and agrees the style-pack format with both before building packs.
 - **Shared files** (`VERSION`, `CHANGELOG.md`, `docs/STATUS.md`): whoever merges second rebases and resolves the conflict. In `docs/STATUS.md`, each agent writes only in its own section.
 - **Heavy-job lock:** run every heavy job as `3dgeo-heavy <command ...>` (`~/.local/bin/3dgeo-heavy`, a workstation-wide `flock` wrapper that waits while another agent holds the lock).
   - **Heavy jobs:**
@@ -42,18 +43,20 @@ At the human's request, **Phase 2, M12 and workstream H run in parallel**, in th
     - any site build other than the fixtures;
     - 3DCityDB or val3dity runs on Christchurch or Auckland;
     - `docker compose ... build` or `up --build` for EDDIE;
-    - the EDDIE integration test (M12, test 4).
+    - the EDDIE integration test (M12, test 4);
+    - gallery renders.
   - Unit tests, lint and fixture builds don't need the lock.
 - **Memory:** WSL has 36 GB in all, shared with the running EDDIE stack. Keep worker counts at the levels already used for each site.
 - **Ports:** EDDIE uses 3001, 5000, 5001, 5431, 6379 and 8088. Our own `serve`, API and viewer tests must use other ports.
 - **Watcher routing:**
   - The human's comments on issues and PRs in the M12 milestone, or labelled `m12` or `eddie`, go to `m12`.
   - Comments on issues and PRs labelled `procgen`, or in an H milestone, go to `procgen`.
+  - Comments on issues and PRs labelled `styles` go to `styles`.
   - Comments on issues labelled `decisions` go to every session.
   - Everything else goes to `impl`.
-  - Assign every M12 issue and PR to the M12 milestone, and label every workstream H issue and PR `procgen`, or the human's replies reach the wrong agent.
+  - Assign every M12 issue and PR to the M12 milestone, label every workstream H issue and PR `procgen`, and label every workstream I issue and PR `styles`, or the human's replies reach the wrong agent.
 - **Decision batches:** to keep the human's input low, decisions go into one rolling issue, **"Decisions batch N"**, labelled `decisions` and `needs-human`.
-  - **Adding a decision:** one comment per decision, numbered `P2-n` (Phase 2 and workstream H) or `M12-n` (M12). Each comment gives:
+  - **Adding a decision:** one comment per decision, numbered `P2-n` (Phase 2 and workstreams H and I) or `M12-n` (M12). Each comment gives:
     - the question and the options;
     - a recommendation, with the reason in one or two lines;
     - what it blocks, and what you will do meanwhile;
@@ -73,7 +76,7 @@ At the human's request, **Phase 2, M12 and workstream H run in parallel**, in th
 - **Agent account:** the agent acts on GitHub as the machine account **`MatthewDWilson-agent`**. It has write access to the repository and no admin rights, and authenticates with a classic token (`repo`, `workflow`, `read:org`).
 - **Git identity:** `MatthewDWilson-agent <366743598+MatthewDWilson-agent@users.noreply.github.com>`. The human is **`MatthewDWilson`**.
 - **Getting the human's attention:** **@-mention `@MatthewDWilson`** in every `review-checkpoint` issue, every `needs-human` issue, and every comment that needs an answer. The mention is what notifies them.
-- **How the human replies:** on GitHub. The watcher (`~/bootstrap/watch-human.py`, a systemd timer every 2 minutes) wakes the right tmux session (`impl`, `m12` or `procgen`; see "Agents in parallel") with a `[watcher]` message when `MatthewDWilson` comments, opens an issue or leaves a PR review comment. Then:
+- **How the human replies:** on GitHub. The watcher (`~/bootstrap/watch-human.py`, a systemd timer every 2 minutes) wakes the right tmux session (`impl`, `m12`, `procgen` or `styles`; see "Agents in parallel") with a `[watcher]` message when `MatthewDWilson` comments, opens an issue or leaves a PR review comment. Then:
   1. Read the comments yourself with `gh`.
   2. Act on them.
   3. Reply on GitHub.
@@ -104,7 +107,7 @@ At the human's request, **Phase 2, M12 and workstream H run in parallel**, in th
 7. Licence: AGPL-3.0-or-later. Never add the `triangle` package. Do not use gltfpack, trimesh GLB export or py3dtiles for output tiles (plan §2.1, C13–C16).
 
 ### Git and GitHub (§8.2, §7)
-1. Work milestone by milestone (plan §7). Do not start a milestone before the previous one meets its **Exit** criteria. (Exception: Phase 2, M12 and workstream H run in parallel; see "Agents in parallel".)
+1. Work milestone by milestone (plan §7). Do not start a milestone before the previous one meets its **Exit** criteria. (Exception: Phase 2, M12 and workstreams H and I run in parallel; see "Agents in parallel".)
 2. Use one branch per milestone (`m05-terrain`) and small commits with clear messages. Open a PR whose description lists every exit criterion with evidence (numbers, screenshot paths, CI run link) and the session's attribution lines. Assign it to the milestone.
 3. You may merge your own PR (squash) once CI is green and every exit criterion is evidenced. Then tag the merge commit `m<N>-done` (e.g. `m1-done`) and close the GitHub milestone.
 4. **Review checkpoints:** stop starting new milestones, open a GitHub issue labelled `review-checkpoint` (summary, screenshots, numbers), and wait for human approval after:
