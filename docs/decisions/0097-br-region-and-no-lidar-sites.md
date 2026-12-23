@@ -162,5 +162,5 @@ The owner chose option (a) on hub #24 ("Mamirauá a"): a box of about 8 km² on 
 - **Raw GLO-30** under forest is 8.5 m above the LiDAR ground (median), the same bias as at Tapajós (+8.1 m). Its phase centre is about halfway up the canopy: GLO-30 minus half the canopy height has a median error of +1.4 m under forest.
 - **The modelled ground** is too low here, unlike at Tapajós. The only open ground in the AOI is the river's sand bars and the lake clearing, at low-water level, so the fill puts the raised várzea floor (about 10 m above low water) near their height.
 - **Canopy heights** agree under forest. Over the whole strip the build is higher, because the Meta/WRI heights put canopy over the bars and edges.
-- **Next (P2 decision, hub #24):** the same follow-up as at Tapajós. Model the ground under forest as GLO-30 minus a share of the canopy height, fitted on the two comparisons, instead of filling from the open ground. It would change both no-LiDAR sites.
+- **Next:** a general fix for the no-LiDAR ground, for example GLO-30 minus a share of the canopy height fitted on the two comparisons. The owner deferred it (hub #24, 2026-12-23): "we will need to come back to deal with that more generally".
 
