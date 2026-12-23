@@ -624,6 +624,17 @@ def test_furniture_layer_only_with_the_style_section(built: dict[str, Any], tmp_
         rep = run_validator(out.dir / "tileset.json")
         assert rep["numErrors"] == 0 and rep["numWarnings"] == 0, json.dumps(rep)[:2000]
 
+    # ADR 0116: the parked-cars key changes the fingerprint; the fixture has no car
+    # park, so the layer holds the same objects and no car model
+    doc["furniture"] = {**FURNITURE, "parked_cars": {"occupancy": 1.0}}
+    (tmp_path / "cars.json").write_text(json.dumps(doc))
+    ctx = dataclasses.replace(built["ctx"], style=load_style(tmp_path / "cars.json"))
+    with_cars = default_pipeline().run(ctx, until="furniture")["furniture"]
+    assert with_cars.fp != out.fp
+    assert with_cars.outputs["furniture"] == n
+    rows = gpd.read_parquet(with_cars.dir / with_cars.outputs["companion"])
+    assert "parked_car" not in set(rows["class"])
+
 
 def test_kerbs_only_with_the_style_key(built: dict[str, Any], tmp_path: Path) -> None:
     """ADR 0112: with ``road.kerb`` the transport layer gains kerbs along its paved
