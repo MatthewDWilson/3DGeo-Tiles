@@ -29,10 +29,42 @@ def test_every_pack_loads_and_is_catalogued() -> None:
     assert ids and sorted(catalogue["packs"]) == ids
     for pid in ids:
         pack = packs.load_pack(pid)
-        looks = {look["id"] for group in pack["looks"].values() for look in group}
-        assert looks == set(catalogue["packs"][pid]["looks"])
+        own = {
+            look["id"]
+            for group in pack["looks"].values()
+            for look in group
+            if not look.get("shared")
+        }
+        used = {
+            look["id"] for group in pack["looks"].values() for look in group if look.get("shared")
+        }
+        assert own == set(catalogue["packs"][pid]["looks"])
+        assert used <= set(catalogue["shared"])
         assert catalogue["packs"][pid]["licence"] in ("CC-BY-4.0", "CC0-1.0")
     assert set(catalogue["materials"]) == set(packs.load_materials())
+    assert set(catalogue["shared"]) == set(packs.load_shared())
+
+
+def test_shared_looks_resolve_with_overrides() -> None:
+    shared = {
+        "intl-x": {
+            "class": "tower",
+            "label": "X",
+            "wall": {"material": "glass_curtain", "palette": [{"colour": "#223344", "weight": 1}]},
+            "typical": {"storeys": 20, "width_m": 30, "depth_m": 30, "roof_form": "flat"},
+        }
+    }
+    use = {"use": "intl-x", "weight": 1.0, "typical": {"storeys": 12}}
+    pack = {"id": "p", "looks": {"tower": [use]}}
+    look = packs.resolve_looks(pack, shared)["tower"][0]
+    assert look["id"] == "intl-x" and look["shared"] is True and look["weight"] == 1.0
+    assert look["typical"] == {"storeys": 12, "width_m": 30, "depth_m": 30, "roof_form": "flat"}
+    with pytest.raises(packs.PackError):
+        packs.resolve_looks({"id": "p", "looks": {"farm_building": [use]}}, shared)
+    with pytest.raises(packs.PackError):
+        packs.resolve_looks(
+            {"id": "p", "looks": {"tower": [{"use": "intl-y", "weight": 1}]}}, shared
+        )
 
 
 def test_materials_are_openly_licensed() -> None:
@@ -108,3 +140,17 @@ def test_preview_cell_is_a_square_image() -> None:
     colour = look["wall"]["palette"][0]["colour"]
     cell = gal.preview_cell(look, packs.load_materials()[look["wall"]["material"]], colour)
     assert cell[:3] == b"\xff\xd8\xff"  # JPEG
+
+
+def test_every_pack_follows_the_look_rules() -> None:
+    """The owner's rules after the first look (hub #41, 2026-12-23): 5 to 7 looks per
+    class (towers 3 to 7), and at least one house that is not a rectangle."""
+    for pid in packs.pack_ids():
+        pack = packs.load_pack(pid)
+        ids = [look["id"] for group in pack["looks"].values() for look in group]
+        assert len(ids) == len(set(ids)), pid
+        for key, group in pack["looks"].items():
+            low = 3 if key == "tower" else 5
+            assert low <= len(group) <= 7, (pid, key)
+        plans = {look["typical"].get("plan", "rect") for look in pack["looks"]["detached_house"]}
+        assert plans - {"rect"}, pid

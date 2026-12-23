@@ -30,6 +30,9 @@
   const state = {
     pack: packIds.includes(params.get("pack")) ? params.get("pack") : packIds[0],
     look: params.get("look") || "",
+    // row=<class> shows one class row; part=a/b shows the a-th of b equal runs of its looks
+    row: params.get("row") || "",
+    part: (params.get("part") || "1/1").split("/").map(Number),
     shadows: params.get("shadows") === "1",
     labels: params.get("labels") !== "0",
   };
@@ -83,9 +86,9 @@
     packSelect.append(o);
   }
   packSelect.value = state.pack;
-  packSelect.addEventListener("change", () => { state.pack = packSelect.value; state.look = ""; update("pack"); });
+  packSelect.addEventListener("change", () => { state.pack = packSelect.value; state.look = ""; state.row = ""; update("pack"); });
   const lookSelect = document.getElementById("look");
-  lookSelect.addEventListener("change", () => { state.look = lookSelect.value; showLook(1.2); writeUrl(); });
+  lookSelect.addEventListener("change", () => { state.look = lookSelect.value; state.row = ""; showLook(1.2); writeUrl(); });
   const shadowBox = document.getElementById("shadows");
   shadowBox.checked = state.shadows;
   shadowBox.addEventListener("change", () => { state.shadows = shadowBox.checked; update("shadows"); });
@@ -202,7 +205,7 @@
       seen.add(key);
       const look = pack.looks[key];
       labels.add({
-        position: local(s.e - s.width_m / 2, s.n - s.depth_m / 2 - 3.0, 0.2),
+        position: local(s.e - s.width_m / 2, s.n - s.depth_m / 2 - (s.front_m || 0) - 3.0, 0.2),
         text: `${look.label}\n${look.wall_label} · ${Math.round(100 * look.weight)}%`,
         font: "600 15px system-ui, sans-serif",
         fillColor: Cesium.Color.WHITE,
@@ -277,7 +280,7 @@
 
   // With a look chosen, only its class row is drawn, so nothing stands in front of it.
   function showRows() {
-    const key = state.look ? state.look.split("/")[0] : "";
+    const key = state.look ? state.look.split("/")[0] : state.row;
     for (const row of shown) row.model.show = !key || row.key === key;
     for (const [id, x] of extras) {
       x.labels.show = id === state.pack && state.labels && !key;
@@ -286,8 +289,17 @@
   }
   function showLook(duration) {
     const pack = doc.packs[state.pack];
-    const slots = pack.slots.filter((s) => `${s.key}/${s.look}` === state.look);
+    let slots = pack.slots.filter((s) => `${s.key}/${s.look}` === state.look);
     if (!slots.length) state.look = "";
+    if (!slots.length && state.row) {
+      const row = pack.slots.filter((s) => s.key === state.row);
+      const ids = [...new Set(row.map((s) => s.look))];
+      const [a, b] = state.part;
+      const per = Math.ceil(ids.length / (b || 1));
+      const keep = new Set(ids.slice((a - 1) * per, a * per));
+      slots = row.filter((s) => keep.has(s.look));
+      if (!slots.length) state.row = "";
+    }
     showRows();
     if (!slots.length) {
       const [e0, n0, e1, n1] = pack.extent;
@@ -296,13 +308,21 @@
       return;
     }
     const e0 = Math.min(...slots.map((s) => s.e - s.width_m / 2)) - 2;
-    const e1 = Math.max(...slots.map((s) => s.e + s.width_m / 2)) + doc.figure_space_m;
-    const n0 = Math.min(...slots.map((s) => s.n - s.depth_m / 2)) - 3;
+    let e1 = Math.max(...slots.map((s) => s.e + s.width_m / 2)) + doc.figure_space_m;
+    // a row view never zooms closer than about 100 m across, so strips keep one scale
+    if (!state.look && e1 - e0 < 100) e1 = e0 + 100;
+    const n0 = Math.min(...slots.map((s) => s.n - s.depth_m / 2 - (s.front_m || 0))) - 3;
     const n1 = Math.max(...slots.map((s) => s.n + s.depth_m / 2));
     const h = Math.max(...slots.map((s) => s.height_m));
-    frameBox(e0, n0, e1, n1, h, 10, duration);
-    details(pack.looks[state.look]);
+    frameBox(e0, n0, e1, n1, h, state.look ? 10 : 14, duration);
+    details(state.look ? pack.looks[state.look] : null);
   }
+
+  // For the screenshot script: show a class row (or the a-th of b runs of its looks).
+  test.view = (row, a, b) => {
+    state.look = ""; state.row = row; state.part = [a || 1, b || 1];
+    showLook(0);
+  };
 
   // -- the side panel --------------------------------------------------------------------
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>"]/g,
@@ -340,10 +360,11 @@
         `${w.shutters ? `, shutters on ${pct(w.shutters)}` : ""}`],
       ["roof", roofs],
       ["roof colours<br>(where not observed)", palette(look.roof_palette)],
-      ["eaves", look.eaves_m == null ? "—" : `${look.eaves_m} m (not drawn yet)`],
+      ["eaves", look.eaves_m == null ? "—" : `${look.eaves_m} m`],
       ["door colours", palette(look.door_palette)],
-      ["balconies", look.balcony ? `${pct(look.balcony.share)}${look.balcony.kind ? ` (${esc(look.balcony.kind)})` : ""} (not drawn yet)` : "—"],
-      ["shown as", `${t.storeys} storey${t.storeys === 1 ? "" : "s"}, ${t.width_m} × ${t.depth_m} m, ${esc(t.roof_form)} roof${t.pitch_deg ? ` at ${t.pitch_deg}°` : ""}`],
+      ["balconies", look.balcony ? `${pct(look.balcony.share)}${look.balcony.kind ? ` (${esc(look.balcony.kind)})` : ""}` : "—"],
+      ["at the door", look.porch ? `${esc(look.porch.kind)}${look.door_kind ? `, ${esc(look.door_kind)} door` : ""}` : (look.door_kind ? `${esc(look.door_kind)} door` : "—")],
+      ["shown as", `${t.storeys} storey${t.storeys === 1 ? "" : "s"}, ${t.width_m} × ${t.depth_m} m, ${esc(t.roof_form.replace("_", "-"))} roof${t.pitch_deg ? ` at ${t.pitch_deg}°` : ""}${t.plan && t.plan !== "rect" ? `, ${esc(t.plan)}-shaped plan` : ""}`],
       ["evidence", esc(c.evidence || "—")],
       ["survey", c.survey ? link(REPO + c.survey, c.survey.split("/").pop()) : "—"],
       ["status", esc(c.status || "—")],

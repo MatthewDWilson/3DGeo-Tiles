@@ -8,6 +8,10 @@ Usage (a heavy job: run it under ``3dgeo-heavy``)::
 
 For each pack: ``<pack>-overview.jpg`` and one ``<pack>-<class>-<look>.jpg`` per look, from
 the page itself (headless Chromium with SwiftShader, as the viewer tests), 1280 x 800.
+
+``--sheets`` writes contact sheets instead of the per-look shots: ``<pack>-sheet-<n>.jpg``,
+each a stack of strips of three looks (two wall colours each) under a line naming them.
+The page is loaded once per pack, so this is the quick way to see a whole pack.
 """
 
 from __future__ import annotations
@@ -20,12 +24,66 @@ import os
 import sys
 import threading
 from pathlib import Path
+from typing import Any
 
 from three_dgeo_tiles.serve import _Handler
 
 CHROMIUM_ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
 LOAD_TIMEOUT_MS = 300_000
 READY = "window.__gallery && window.__gallery.ready"
+
+
+STRIP_LOOKS = 3
+SHEET_MAX_PX = 2600
+
+
+def _strip(png: bytes, title: str) -> Any:
+    """The band of a row shot that holds buildings, under a title line."""
+    import io
+
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageFont
+
+    img = Image.open(io.BytesIO(png)).convert("RGB")
+    a = np.asarray(img).astype(np.int16)[: img.height - 70]  # leave the logo out
+    # A building pixel is neither ground (the colour of the bottom rows), nor sky (blue),
+    # nor the pale haze at the horizon.
+    ground = np.median(a[-40:].reshape(-1, 3), axis=0)
+    is_ground = np.abs(a - ground).max(axis=2) < 26
+    is_sky = (a[..., 2] > a[..., 0] + 8) & (a[..., 2] > 150) | (a.min(axis=2) > 185)
+    count = (~is_ground & ~is_sky).sum(axis=1)
+    # Look below the horizon (the last row that is mostly sky or haze) and the few blended
+    # rows under it; a building that reaches the horizon keeps the whole frame above it.
+    sky_rows = np.flatnonzero(is_sky.mean(axis=1) > 0.5)
+    below = int(sky_rows[-1]) + 8 if sky_rows.size else 0
+    rows = np.flatnonzero(count > 3)
+    rows = rows[rows >= below]
+    if rows.size and rows[0] <= below + 2:
+        rows = np.concatenate([[0], rows])
+    top, bottom = (int(rows[0]) - 14, int(rows[-1]) + 14) if len(rows) else (300, 480)
+    band = img.crop((0, max(0, top), img.width, min(img.height - 70, bottom)))
+    out = Image.new("RGB", (img.width, band.height + 34), (245, 245, 242))
+    out.paste(band, (0, 34))
+    ImageDraw.Draw(out).text((10, 6), title, fill=(20, 20, 20), font=ImageFont.load_default(16))
+    return out
+
+
+def _sheets(strips: list[Any], out: Path, pid: str) -> int:
+    from PIL import Image
+
+    groups: list[list[Any]] = [[]]
+    for s in strips:
+        if groups[-1] and sum(x.height for x in groups[-1]) + s.height > SHEET_MAX_PX:
+            groups.append([])
+        groups[-1].append(s)
+    for k, group in enumerate(groups, 1):
+        sheet = Image.new("RGB", (group[0].width, sum(x.height for x in group)))
+        y = 0
+        for s in group:
+            sheet.paste(s, (0, y))
+            y += s.height
+        sheet.save(out / f"{pid}-sheet-{k}.jpg", "JPEG", quality=86)
+    return len(groups)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -35,6 +93,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--gallery", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--pack", action="append", help="only these packs (default: all)")
+    ap.add_argument(
+        "--rows",
+        action="store_true",
+        help="one or two shots per class row, not one per look (far fewer shots)",
+    )
+    ap.add_argument("--sheets", action="store_true", help="contact sheets, not per-look shots")
     ap.add_argument("--panels", action="store_true", help="keep the side panels in the shots")
     a = ap.parse_args(argv)
     directory = a.gallery.expanduser()
@@ -56,10 +120,50 @@ def main(argv: list[str] | None = None) -> int:
             for pid in sorted(doc["packs"]):
                 if a.pack and pid not in a.pack:
                     continue
-                views = [("overview", "")] + [
-                    (key.replace("/", "-"), f"&look={key}")
-                    for key in sorted(doc["packs"][pid]["looks"])
-                ]
+                views = [("overview", "")]
+                if a.sheets:
+                    page.goto(f"{base}?test=1&pack={pid}&panels=0&labels=0")
+                    page.wait_for_function(READY)
+                    pack = doc["packs"][pid]
+                    order = list(dict.fromkeys(s["key"] for s in pack["slots"]))
+                    strips = []
+                    for row in order:
+                        # the page orders a row's looks as the pack does
+                        ids = list(
+                            dict.fromkeys(s["look"] for s in pack["slots"] if s["key"] == row)
+                        )
+                        names = [pack["looks"][f"{row}/{i}"]["label"] for i in ids]
+                        parts = -(-len(ids) // STRIP_LOOKS)
+                        for k in range(1, parts + 1):
+                            page.evaluate(f"window.__gallery.view({row!r}, {k}, {parts})")
+                            page.wait_for_timeout(1800)
+                            per = -(-len(ids) // parts)
+                            shown = names[(k - 1) * per : k * per]
+                            title = f"{doc['archetype_labels'][row]}:  " + "  |  ".join(
+                                n if len(n) < 40 else n[:38] + "…" for n in shown
+                            )
+                            strips.append(_strip(page.screenshot(type="png"), title))
+                    errors = page.evaluate("window.__gallery.errors")
+                    if errors:
+                        sys.stderr.write(f"error: {pid}: {errors}\n")
+                        return 1
+                    written += _sheets(strips, out, pid)
+                    views = [("overview", "")]
+                elif a.rows:
+                    counts: dict[str, int] = {}
+                    for key in doc["packs"][pid]["looks"]:
+                        counts[key.split("/")[0]] = counts.get(key.split("/")[0], 0) + 1
+                    for row, n in counts.items():
+                        parts = 2 if n > 4 else 1
+                        views += [
+                            (f"{row}-{k}", f"&row={row}&part={k}/{parts}")
+                            for k in range(1, parts + 1)
+                        ]
+                else:
+                    views += [
+                        (key.replace("/", "-"), f"&look={key}")
+                        for key in sorted(doc["packs"][pid]["looks"])
+                    ]
                 for name, query in views:
                     page.goto(f"{base}?test=1&pack={pid}{query}{extra}")
                     page.wait_for_function(READY)

@@ -1,9 +1,19 @@
 {
  "files": {
-  "VERSION": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67",
-  "materials.json": "2d3f3be59d3c8b6a2422d886d510b10a2ebb0e5123b2dbd54ec82fe13b257241",
-  "packs/nzl-canterbury.json": "7d87d6d9e16c546b219a5a7d67154702d096d64180b515ebcedbc878987cf3a6"
+  "VERSION": "1f930dd1f133c1f97a94fe3acb8db34372cf4c01ffdb2b3ff4ca72f9494121e9",
+  "materials.json": "870c2707fa87ceca3f6397f2299be50b4b72fe81af26d37e29b64fee711e13e9",
+  "packs/aus-new-south-wales.json": "c81e797ec0ce0b7262cfb7d6e1c1f732d0df0b2edafd0f2a4e76a6cb34ed6ea0",
+  "packs/bra-southeast.json": "9930c75e767d2c49360f2a36ac3caa94078f30488e4e9a485455a01e47e64dff",
+  "packs/can-ontario.json": "25f610626e938f9fba9984d0bab1f87be2f284dadb9fe25751a292c965f84458",
+  "packs/che-mittelland.json": "3aeee30b5844ccdf637c6237bb18c63abf512963f730aafd16ad2e64df567bcf",
+  "packs/deu-rhine-ruhr.json": "7b0b2d27009d8d25b1316727419cdf372a3cfc9a13f977655cb482098660cf81",
+  "packs/esp-mediterranean.json": "f3b1fb30b792c0487061861061f6fa8b723ec1b330af6ac71de2f0570c0e7d00",
+  "packs/gbr-south-east-east.json": "7fd92c8db011351219df17ca92d31adf40819b8f25e3100925bf548025bc4b96",
+  "packs/lux-gutland-eislek.json": "7666a5541efc83bdf74b854bdc503fa7c46968f8091cf6b743ee62df234f0e5e",
+  "packs/nzl-canterbury.json": "d1128fe2570d83e0f28a2250e9362d7d3c6b4fbc6d38fa43e7880486faf3f415",
+  "packs/usa-midwest.json": "4355ac0a89d826ebcb20ceebd5b339f91c2158676f540ee54f0afa82a9776d20",
+  "shared.json": "1cbb5dbdbe97995d2f4a4cf96f517ae1b71eb7f6af2dec6f139818ea8f080562"
  },
  "library": "building-styles",
- "version": "0.1.0"
+ "version": "0.2.0"
 }
