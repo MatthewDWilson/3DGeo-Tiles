@@ -1,0 +1,78 @@
+{
+  "_note": "Pittosporum, small or young tree (P. tenuifolium kohuhu and P. crassifolium karo as planted in gardens, hedges and streets): EZ-Tree 'Ash Small' with a short trunk splitting into 8 steeply ascending stems (20 degrees) from its base, short twigs and small leaves: a dense, upright obovoid crown about 1.9 times as tall as wide reaching nearly to the ground (genus batch 5, ADR 0111). Evergreen.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 6,
+      "1": 15,
+      "2": 5,
+      "3": 2
+    },
+    "start": {
+      "1": 0.05,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 20,
+      "2": 42,
+      "3": 40
+    },
+    "children": {
+      "0": 8,
+      "1": 6,
+      "2": 3
+    },
+    "radius": {
+      "0": 0.6,
+      "1": 0.5,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 4,
+      "1": 7,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.05,
+      "1": 0.12,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.01
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    }
+  },
+  "leaves": {
+    "count": 5,
+    "size": 1.15,
+    "start": 0.0,
+    "angle": 40
+  }
+}

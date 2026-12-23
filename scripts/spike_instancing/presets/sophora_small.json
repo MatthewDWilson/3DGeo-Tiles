@@ -1,0 +1,17 @@
+{
+  "_note": "Sophora small (young NZ kowhai, S. microphylla / S. tetraptera, 3-5 m): EZ-Tree 'Ash Small' with a short stem that divides low (from ~0.12 H) into several upright-spreading stems, a loose, irregular, slightly upright oval crown (W/H ~0.8), fine arching branchlets and small cards of fine pinnate foliage (genus model batch 5, ADR 0111).",
+  "branch": {
+    "levels": 3,
+    "length": {"0": 10, "1": 9, "2": 4, "3": 2},
+    "start": {"1": 0.15, "2": 0.3, "3": 0.25},
+    "angle": {"1": 30, "2": 45, "3": 45},
+    "children": {"0": 7, "1": 4, "2": 3},
+    "radius": {"0": 0.8, "1": 0.6, "2": 0.65, "3": 0.6},
+    "gnarliness": {"0": 0.06, "1": 0.1, "2": 0.18, "3": 0.1},
+    "twist": {"0": 0.1, "1": -0.05, "2": 0, "3": 0},
+    "force": {"direction": {"x": 0, "y": 1, "z": 0}, "strength": -0.02},
+    "sections": {"0": 6, "1": 6, "2": 4, "3": 2},
+    "segments": {"0": 6, "1": 4, "2": 3, "3": 3}
+  },
+  "leaves": {"size": 0.8, "count": 7, "start": 0.25, "angle": 50}
+}
