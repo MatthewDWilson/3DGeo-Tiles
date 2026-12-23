@@ -41,6 +41,15 @@ MATERIALS: dict[str, dict[str, Any]] = {
     "lamp": {"texture": None, "alpha": False, "color": [0.92, 0.91, 0.84, 1.0]},
     "panel": {"texture": None, "alpha": False, "color": [0.66, 0.74, 0.78, 1.0]},
     "sign": {"texture": None, "alpha": False, "color": [0.95, 0.76, 0.12, 1.0]},
+    # Parked cars (ADR 0116): one body material per paint colour, dark glass and tyres.
+    "glass": {"texture": None, "alpha": False, "color": [0.10, 0.13, 0.16, 1.0]},
+    "tyre": {"texture": None, "alpha": False, "color": [0.07, 0.07, 0.08, 1.0]},
+    "paint_white": {"texture": None, "alpha": False, "color": [0.90, 0.90, 0.88, 1.0]},
+    "paint_silver": {"texture": None, "alpha": False, "color": [0.62, 0.64, 0.66, 1.0]},
+    "paint_grey": {"texture": None, "alpha": False, "color": [0.33, 0.35, 0.37, 1.0]},
+    "paint_black": {"texture": None, "alpha": False, "color": [0.08, 0.08, 0.09, 1.0]},
+    "paint_blue": {"texture": None, "alpha": False, "color": [0.14, 0.24, 0.42, 1.0]},
+    "paint_red": {"texture": None, "alpha": False, "color": [0.55, 0.10, 0.09, 1.0]},
 }
 
 SIDES = 8  # of a round post
@@ -210,8 +219,45 @@ def bus_shelter() -> Model:
     return _model("bus_shelter", m)
 
 
+#: Car body shapes (ADR 0116): length, width and height, the body's top, and where the
+#: cabin starts and ends along the car (0 is the rear, 1 the front), in metres.
+CAR_SHAPES: dict[str, dict[str, float]] = {
+    "hatch": {"l": 3.9, "w": 1.72, "h": 1.48, "body": 0.85, "c0": 0.02, "c1": 0.70},
+    "sedan": {"l": 4.6, "w": 1.80, "h": 1.45, "body": 0.85, "c0": 0.20, "c1": 0.70},
+    "suv": {"l": 4.6, "w": 1.85, "h": 1.70, "body": 0.98, "c0": 0.02, "c1": 0.72},
+    "ute": {"l": 5.3, "w": 1.85, "h": 1.80, "body": 1.02, "c0": 0.38, "c1": 0.74},
+    "van": {"l": 5.0, "w": 1.90, "h": 1.95, "body": 1.05, "c0": 0.01, "c1": 0.84},
+}
+CAR_COLOURS = ("white", "silver", "grey", "black", "blue", "red")
+WHEEL_M = 0.64  # tyre diameter
+
+
+def car(shape: str, colour: str) -> Model:
+    """A parked car made of seven boxes: body, cabin glass, roof, four wheels. Its
+    front is +z and it stands centred on the origin."""
+    d = CAR_SHAPES[shape]
+    length, half = d["l"], d["w"] / 2
+    paint = f"paint_{colour}"
+    z0, z1 = -length / 2, length / 2
+    m = _Mesh()
+    m.box(paint, (-half, 0.22, z0), (half, d["body"], z1))
+    c0, c1 = z0 + d["c0"] * length, z0 + d["c1"] * length
+    m.box("glass", (-half + 0.08, d["body"], c0), (half - 0.08, d["h"] - 0.07, c1))
+    m.box(paint, (-half + 0.05, d["h"] - 0.07, c0 - 0.02), (half - 0.05, d["h"], c1 + 0.02))
+    for zc in (z0 + 0.19 * length, z1 - 0.17 * length):
+        for side in (-1.0, 1.0):
+            x0, x1 = sorted((side * (half - 0.2), side * (half + 0.01)))
+            m.box("tyre", (x0, 0.0, zc - WHEEL_M / 2), (x1, WHEEL_M, zc + WHEEL_M / 2))
+    return _model(f"car_{shape}_{colour}", m)
+
+
+def _car_maker(shape: str, colour: str) -> Callable[[], Model]:
+    return lambda: car(shape, colour)
+
+
 #: Every model of the library, by name.
 GENERATED_MODELS: dict[str, Callable[[], Model]] = {
+    **{f"car_{sh}_{c}": _car_maker(sh, c) for sh in CAR_SHAPES for c in CAR_COLOURS},
     "bench": bench,
     "bollard": bollard,
     "bus_shelter": bus_shelter,

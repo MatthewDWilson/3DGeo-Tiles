@@ -30,12 +30,13 @@ from three_dgeo_tiles import crs, provenance
 from three_dgeo_tiles.crs import enu_to_gltf, nztm_to_enu, vertical_transformer
 from three_dgeo_tiles.features import overture as ov
 from three_dgeo_tiles.features.stage import geo_metadata
+from three_dgeo_tiles.furniture import cars, rules
 from three_dgeo_tiles.furniture import models as fm
-from three_dgeo_tiles.furniture import rules
 from three_dgeo_tiles.layout import street_surfaces
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import BuildContext, StageResult, Workspace, style_of
 from three_dgeo_tiles.surfaces import DemSampler, TerrainSampler
+from three_dgeo_tiles.terrain import parking
 from three_dgeo_tiles.terrain.stage import anchor_for
 from three_dgeo_tiles.tiles.bounds import Box
 from three_dgeo_tiles.tiles.grid import Cell
@@ -72,6 +73,8 @@ def _method(item: rules.Item) -> str:
     """``reconstruction_method``: starts with ``mapped`` or ``rule`` (ADR 0112)."""
     if item.source == rules.MAPPED:
         return f"mapped: OSM {item.cls} point; generated model {item.model}"
+    if item.cls == cars.CLASS:
+        return f"rule: parked car in a car-park bay (ADR 0116); generated model {item.model}"
     return f"rule: lamp along a street with none mapped (ADR 0112); generated model {item.model}"
 
 
@@ -145,6 +148,19 @@ class FurnitureStage:
             items += rules.rule_lamps(
                 lines, lamp_spec, aoi, lamps, self._obstacles(feats, transport, road, streets, halo)
             )
+        car_kinds: dict[str, str] = {}
+        car_spec = spec.get("parked_cars")
+        if car_spec:  # ADR 0116
+            placed, car_kinds = cars.parked_cars(
+                cars.bays(
+                    *self._car_parks(feats, halo, cars.bay_spec(car_spec)["obstacle_m"]),
+                    car_spec,
+                    car_spec.get("bays", "mapped") == "mapped_and_generated",
+                ),
+                car_spec,
+                aoi,
+            )
+            items += placed
         if not items:
             log.info("furniture: none in the AOI")
             return {"furniture": 0}
@@ -172,8 +188,11 @@ class FurnitureStage:
 
         # The library is bundled in the layer: about 45 KB for every model.
         lib_rel = f"assets/{fm.LIBRARY_ID}/{fm.LIBRARY_VERSION}/"
+        # Of the 30 car models (ADR 0116) only those that are placed.
+        used = {it.model for it in items}
+        bundle = [m for m in fm.all_models() if not m.name.startswith("car_") or m.name in used]
         lib = inst.write_library(
-            fm.all_models(), ws.path / lib_rel, fm.LIBRARY_VERSION, library_id=fm.LIBRARY_ID
+            bundle, ws.path / lib_rel, fm.LIBRARY_VERSION, library_id=fm.LIBRARY_ID
         )
         digest = inst.library_digest(ws.path / lib_rel)
 
@@ -216,6 +235,8 @@ class FurnitureStage:
             rules.MAPPED: provenance.refs(entry.source_id if entry is not None else None, dem_ids),
             rules.RULE: provenance.refs(provenance.role_ids(ctx.lock, "transport"), dem_ids),
         }
+        # a car's bay comes from the mapped car parks (infrastructure)
+        licence[cars.CLASS] = licence[rules.MAPPED]
         params = json.dumps(
             {k: spec[k] for k in sorted(spec) if k != "description"}, sort_keys=True
         )
@@ -230,7 +251,7 @@ class FurnitureStage:
                     "ground_elev_m": round(float(z[i]), 2),
                     "base_elev_m": round(float(z[i]), 2),
                     "vertical_datum": crs.region().vertical_crs,
-                    "licence_refs": licence[it.source],
+                    "licence_refs": licence[cars.CLASS if it.cls == cars.CLASS else it.source],
                     "algorithm_version": f"{self.name}@{self.algorithm_version}",
                     "reconstruction_params": params,
                     "style_seed": str(style.seed(it.feature_id)),
@@ -239,6 +260,7 @@ class FurnitureStage:
                             "model": it.model,
                             "source": it.source,
                             "road": it.road_id,
+                            **({"bay": car_kinds[it.feature_id]} if it.cls == cars.CLASS else {}),
                             "library": f"{fm.LIBRARY_ID}@{fm.LIBRARY_VERSION}",
                         },
                         sort_keys=True,
@@ -284,6 +306,31 @@ class FurnitureStage:
             "qa": "furniture_qa.json",
             **summary,
         }
+
+    @staticmethod
+    def _car_parks(
+        feats: StageResult, halo: BaseGeometry, clear_m: float
+    ) -> tuple[list[cars.Lot], BaseGeometry]:
+        """The paved car parks and mapped spaces near the AOI, and the buildings that
+        generated bays keep clear of: what the ground texture's bay lines use."""
+        if "land" not in feats.outputs:
+            return [], shapely.Polygon()
+        lots: list[cars.Lot] = [
+            (
+                str(r["feature_id"]),
+                r["geometry"],
+                str(r["class"]),
+                parking.large_vehicle(r.get("source_properties")),
+            )
+            for r in _rows(feats.dir / feats.outputs["land"]["file"])
+            if r.get("class") in parking.PAVED_CLASSES and r["geometry"].intersects(halo)
+        ]
+        near = [
+            b["geometry"].buffer(clear_m)
+            for b in _rows(feats.dir / feats.outputs["buildings"]["file"])
+            if b["geometry"].intersects(halo)
+        ]
+        return lots, shapely.union_all(near) if near else shapely.Polygon()
 
     @staticmethod
     def _obstacles(
