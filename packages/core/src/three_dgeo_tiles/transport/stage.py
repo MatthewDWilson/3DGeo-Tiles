@@ -93,7 +93,15 @@ from three_dgeo_tiles.transport.bridges import (
     skirt,
     split_parts,
 )
-from three_dgeo_tiles.transport.kerbs import KERB_VERSION, kerb_bands, kerb_mesh
+from three_dgeo_tiles.transport.kerbs import (
+    FOOTPATH_VERSION,
+    KERB_VERSION,
+    SINK_M,
+    edge_faces,
+    kerb_bands,
+    kerb_mesh,
+    raised_edges,
+)
 from three_dgeo_tiles.transport.markings import Road, junction_marks, road_markings
 from three_dgeo_tiles.transport.rail import (
     deck_profile_from_rail,
@@ -162,6 +170,7 @@ def style_config(cfg: Mapping[str, Any], style: Style) -> dict[str, Any]:
         "markings": dict(road.get("markings") or {}),
         "detail": dict(road.get("detail") or {}),
         "kerb": dict(road.get("kerb") or {}),
+        "footpath": dict(road.get("footpath") or {}),
         "style_profile": style.ref,
     }
 
@@ -404,6 +413,16 @@ def transport_cell(job: dict[str, Any]) -> dict[str, Any]:
             sxyz, stris = skirt(xyz, tris, outline, float(cfg["bridges"]["thickness_m"]))
             arrays[f"sxyz{i}"] = sxyz
             arrays[f"stris{i}"] = stris
+        if fid in job.get("raised", {}) and deck is None and prof is None:
+            # Raised footpath (ADR 0112): the surface goes up to kerb height, with a
+            # face around its outer edge.
+            up = float(cfg["footpath"]["raise_m"])
+            xyz = xyz.copy()
+            xyz[:, 2] += up
+            src = shapely.from_wkb(bytes.fromhex(job["raised"][fid]))
+            fxyz, ftris = edge_faces(src, geom, xyz, tris, up + SINK_M)
+            arrays[f"fxyz{i}"] = fxyz
+            arrays[f"ftris{i}"] = ftris
         arrays[f"xyz{i}"] = xyz
         arrays[f"tris{i}"] = tris
         if fid in job.get("rails", {}):
@@ -479,6 +498,8 @@ class TransportStage:
             extra["road_detail"] = DETAIL_VERSION
         if road.get("kerb"):  # ADR 0112
             extra["road_kerb"] = KERB_VERSION
+        if road.get("footpath"):  # ADR 0112
+            extra["road_footpath"] = FOOTPATH_VERSION
         return extra
 
     def run(
@@ -611,6 +632,29 @@ class TransportStage:
                 k: shapely.to_wkb(g, hex=True)
                 for k, g in kerb_bands(at_grade, kerbed, kspec, aoi).items()
             }
+        raised: dict[str, str] = {}
+        if cfg.get("footpath"):  # ADR 0112: mapped, paved footpaths go up to kerb height
+            fclasses = set(cfg["footpath"]["classes"])
+            at_grade = [(k, g) for k, g, d in surfaces if d is None]
+            lifted = {
+                k
+                for k, _ in at_grade
+                if str(rows[k].get("class")) in fclasses
+                and rows[k].get("subtype") in (None, "road")
+                and rows[k].get("road_surface") not in UNPAVED
+            }
+            raised = {
+                k: shapely.to_wkb(g, hex=True)
+                for k, g in raised_edges(at_grade, lifted, aoi).items()
+            }
+            # a raised piece with no outer edge in a cell is still raised
+            raised.update(
+                {
+                    k: shapely.to_wkb(shapely.MultiLineString(), hex=True)
+                    for k in sorted(lifted)
+                    if k not in raised
+                }
+            )
         leaf = grid.max_level
         meshes = terrain_meshes(terr.dir, leaf)
         jobs: dict[str, dict[str, Any]] = {}
@@ -635,6 +679,11 @@ class TransportStage:
                 **(
                     {"kerbs": {fid: kerbs[fid] for fid, _, _ in cell_items if fid in kerbs}}
                     if kerbs
+                    else {}
+                ),
+                **(
+                    {"raised": {fid: raised[fid] for fid, _, _ in cell_items if fid in raised}}
+                    if raised
                     else {}
                 ),
                 "rail_profiles": {
@@ -663,6 +712,7 @@ class TransportStage:
         marking_rgba = hex_rgba(cfg["markings"].get("colour", "#e8e6df"))
         kerb_rgba = hex_rgba((cfg.get("kerb") or {}).get("colour", "#b9b6ae"))
         n_kerb_tris = 0
+        n_face_tris = 0
         n_mark_tris = 0
         deck_fids = {str(r["feature_id"]) for r in deck_rows}
         contents: dict[Cell, TileContent] = {}
@@ -726,6 +776,13 @@ class TransportStage:
                 if f"mtris{i}" in arr.files and len(arr[f"mtris{i}"]):
                     n_mark_tris += len(arr[f"mtris{i}"])
                     items.append(FeatureMesh(row, arr[f"mxyz{i}"], arr[f"mtris{i}"], marking_rgba))
+                if f"ftris{i}" in arr.files and len(arr[f"ftris{i}"]):
+                    n_face_tris += len(arr[f"ftris{i}"])
+                    items.append(
+                        FeatureMesh(
+                            row, arr[f"fxyz{i}"], arr[f"ftris{i}"], colour_for(rows[fid], cfg)
+                        )
+                    )
                 if f"ktris{i}" in arr.files and len(arr[f"ktris{i}"]):
                     n_kerb_tris += len(arr[f"ktris{i}"])
                     items.append(FeatureMesh(row, arr[f"kxyz{i}"], arr[f"ktris{i}"], kerb_rgba))
@@ -795,6 +852,12 @@ class TransportStage:
                 "features": len(kerbs),
                 "length_m": round(area / width, 1),
                 "triangles": n_kerb_tris,
+            }
+        if cfg.get("footpath"):  # ADR 0112; only when on
+            qa["raised_footpaths"] = {
+                "features": len(raised),
+                "raise_m": float(cfg["footpath"]["raise_m"]),
+                "face_triangles": n_face_tris,
             }
         write_json(ws.path / "transport_qa.json", qa)
         layer_box = Box.union(c.box for c in contents.values())
