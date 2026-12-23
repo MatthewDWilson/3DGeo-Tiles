@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.74.0] — 2026-12-23
+
+- Species priors, OpenStreetMap layer (`docs/reference/species-priors/osm/`, ODbL 1.0, © OpenStreetMap contributors): the run is complete. It covers 404 of the 429 geocoded cities (was 220), with 2,553,096 `natural=tree` trees, 577,908 identified to genus; 227 cities have any, 36 have 1,000 or more. 14 cities failed after retries and 11 were not reached. Still a separate ODbL table, never merged into the CC BY tables. Documentation only; products are unchanged.
+
 ## [0.73.0] — 2026-12-23
 
 - Tapajós comparison (P2-22 item 4, M14): `scripts/evaluate/tapajos_lidar.py` measures the no-LiDAR TAP_A03 build against the 2018 airborne LiDAR (ORNL DAAC) and GEDI L2A. The modelled ground is about 8 m high, and the canopy about 6 m low under forest. The results are in the ADR 0097 amendment. Reported, not gated.
