@@ -3815,7 +3815,7 @@
    "licence": "MIT",
    "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
    "textures": [
-    "bark_acer_negundo.png",
+    "bark_acer.png",
     "leaf_acer_negundo.png"
    ],
    "species": [
@@ -3926,7 +3926,6 @@
     "Ilex aquifolium",
     "Ilex × altaclerensis",
     "Ilex altaclerensis",
-    "Ilex altaclarensis",
     "Ilex opaca",
     "Ilex latifolia",
     "Ilex perado"
@@ -4252,7 +4251,9 @@
   "populus_nigra": {
    "genus": "Populus_nigra",
    "species": [
-    "Populus nigra"
+    "Populus italica",
+    "Populus nigra-italica",
+    "Populus pyramidalis"
    ],
    "family": "Salicaceae",
    "form": "columnar",
@@ -4275,7 +4276,7 @@
    "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
    "textures": [
     "bark_populus_nigra.png",
-    "leaf_populus_nigra.png"
+    "leaf_aspen.png"
    ],
    "references": [
     "https://en.wikipedia.org/wiki/Populus_nigra",
@@ -4319,9 +4320,7 @@
     "Cornus capitata",
     "Cornus rutgersensis",
     "Cornus walteri",
-    "Cornus macrophylla",
-    "Cornus kusa",
-    "Cornus kausa"
+    "Cornus macrophylla"
    ],
    "form": "small_round",
    "size": "medium",
@@ -4382,9 +4381,7 @@
     "Ficus",
     "Ficus microcarpa",
     "Ficus benjamina",
-    "Ficus nitida",
     "Ficus retusa",
-    "Ficus hillii",
     "Ficus rubiginosa"
    ],
    "family": "Moraceae",
@@ -4455,9 +4452,7 @@
    "species": [
     "Morus",
     "Morus alba",
-    "Morus platanifolia",
     "Morus kagayamae",
-    "Morus bombycis",
     "Morus rubra",
     "Morus australis"
    ],
@@ -4542,7 +4537,6 @@
    "species": [
     "Tsuga",
     "Tsuga canadensis",
-    "Tsuga candensis",
     "Tsuga heterophylla",
     "Tsuga mertensiana",
     "Tsuga chinensis",
@@ -4618,8 +4612,6 @@
     "Thuja",
     "Thuja occidentalis",
     "Thuja plicata",
-    "Thuja plicatum",
-    "Thuja gigantea",
     "Thuja standishii",
     "Thuja excelsa"
    ],
@@ -4655,8 +4647,7 @@
    "status": "own",
    "form": "conical_conifer",
    "species": [
-    "Thuja koraiensis",
-    "Thuja orientalis"
+    "Thuja koraiensis"
    ],
    "size": "small",
    "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides thuja_small.json",
@@ -4961,6 +4952,7 @@
   "melaleuca_small": {
    "genus": "Melaleuca",
    "species": [
+    "Callistemon",
     "Melaleuca armillaris",
     "Melaleuca lanceolata",
     "Melaleuca nesophila",
