@@ -2,7 +2,7 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.99.0] — 2026-12-23
+## [0.99.0] — 2026-12-24
 
 - Vegetation lattice without rows (ADR 0100 amendment; the owner, hub #24): the crown-fill and shrub lattice now has independent x and y jitter (SplitMix64) over the middle 70% of each cell, instead of tied jitters that put every filled tree on one of four diagonal lines per cell. Cell-seam duplicate trees are dropped and counted (`seam_duplicates_dropped`). Changes the trees at the Amazon sites (Tapajós: 50,555 → 50,439 trees); other sites are unchanged.
 
