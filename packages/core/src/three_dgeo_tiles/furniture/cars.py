@@ -15,6 +15,7 @@ Pure functions; nothing here reads a file.
 from __future__ import annotations
 
 import hashlib
+import itertools
 import math
 from collections.abc import Mapping, Sequence
 from typing import Any
@@ -61,7 +62,7 @@ def _between(lines: Sequence[BaseGeometry], width: float) -> list[BaseGeometry]:
     """The bays between consecutive separator lines of :func:`parking.procedural_bays`:
     two lines one bay width apart, side by side, bound one bay."""
     out = []
-    for a, b in zip(lines, lines[1:], strict=False):
+    for a, b in itertools.pairwise(lines):
         pa, pb = np.asarray(a.coords), np.asarray(b.coords)
         if (
             abs(float(np.hypot(*(pb[0] - pa[0]))) - width) < 0.02

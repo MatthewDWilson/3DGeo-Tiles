@@ -616,7 +616,9 @@ def test_furniture_layer_only_with_the_style_section(built: dict[str, Any], tmp_
     lib = json.loads(
         (out.dir / "assets" / "furniture" / fm.LIBRARY_VERSION / "library.json").read_text()
     )
-    assert lib["library"] == "furniture" and set(lib["models"]) == set(fm.GENERATED_MODELS)
+    assert lib["library"] == "furniture" and set(lib["models"]) == {
+        n for n in fm.GENERATED_MODELS if not n.startswith("car_")
+    }  # car models are bundled only when cars are placed (ADR 0116)
 
     if validator_main() is not None:
         rep = run_validator(out.dir / "tileset.json")
