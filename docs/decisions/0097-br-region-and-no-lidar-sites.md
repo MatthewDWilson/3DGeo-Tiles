@@ -65,3 +65,29 @@ a tree top: 151,563 trees (~300/ha) where the canopy raster has ~20 peaks/ha. Wi
 algorithm 4 the build has 19,578 trees with merged, flat crowns, so tree detection on the
 1 m modelled canopy is not good enough for closed forest; the canopy REPLACE spike (hub
 #24) follows.
+
+## Amendment: the LiDAR and GEDI comparison (P2-22 item 4, 2026-12-23)
+`scripts/evaluate/tapajos_lidar.py` measures the TAP_A03 build (algorithm 4, prepare `1148453ea23989e1`) against two references. They need the Earthdata login (P2-21). The comparison is reported, not gated (P2-22).
+- **Airborne LiDAR** (ORNL DAAC 1644, 2018 epoch, 8 tiles): ground (class 2) and first-return surface gridded at 1 m on the build's grid.
+  - The tiles carry no CRS. The guide gives WGS 84 / UTM 21S and no vertical datum.
+  - The heights are orthometric: GEDI ground, converted from the ellipsoid to EGM2008, is 1.7 m above them (median; n = 100). Ellipsoidal heights would put them about 18 m away.
+- **GEDI L2A** v002: 183 quality shots (quality flag 1, not degraded, sensitivity at least 0.95), subset by NASA Harmony.
+
+| Build minus reference (m) | Median | Mean | p05 | p95 | RMSE |
+|---|---|---|---|---|---|
+| Ground vs LiDAR, all (3.62 M cells) | 8.45 | 9.90 | −2.14 | 28.19 | 13.59 |
+| Ground vs LiDAR, under forest (LiDAR canopy at least 10 m; 54%) | 8.07 | 9.17 | −3.01 | 28.06 | 12.92 |
+| Ground vs LiDAR, open (LiDAR canopy under 2 m) | 4.20 | 7.21 | −0.02 | 21.87 | 10.33 |
+| Ground vs GEDI | 8.75 | 8.38 | −4.99 | 24.83 | 12.78 |
+| Canopy height vs LiDAR, all | −2.54 | −4.27 | −17.26 | 5.05 | 8.08 |
+| Canopy height vs LiDAR, under forest | −6.33 | −6.99 | −20.25 | 4.23 | 10.27 |
+| Canopy height vs GEDI rh98 | −4.19 | −5.00 | −17.62 | 9.71 | 9.79 |
+
+Canopy height percentiles: build p50 9.5, p90 21.7, p99 25.3 m; LiDAR p50 12.5, p90 29.1, p99 39.5 m.
+
+**What it shows:**
+- **Ground:** the modelled ground is about 8 m too high. Two independent references agree on this, so the "9 m higher under forest" noted above is bias, not relief. GLO-30 is a radar surface model, and its phase centre sits inside the canopy. Interpolating under the forest from clearings does not remove the bias, because the clearings themselves are only about 4 m off: they are regrowth and edges, not bare ground.
+- **Canopy:** the Meta/WRI canopy heights underestimate tall forest by about 6 m (p99 25 m against 40 m), as expected for this product.
+- **Effect on the model:** the two errors partly cancel in the surface: tree tops are about 2 m too high in absolute terms.
+
+**Possible follow-up (not done; it would change the no-LiDAR ground):** lower the GLO-30 ground under forest by a share of the canopy height, fitted on this comparison. Published GLO-30 penetration studies give values of this size. This would be a P2 decision, because it changes the M14 output.
