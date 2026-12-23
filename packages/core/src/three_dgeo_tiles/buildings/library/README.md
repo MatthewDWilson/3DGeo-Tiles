@@ -10,7 +10,7 @@ Regional building style packs and the materials they draw on (ADR 0115; workstre
 |---|---|
 | `VERSION` | The library's version. Any change to a locked file is a new version. |
 | `materials.json` | Wall and roof materials, shared by all packs: a generator name, its parameters in metres, the real repeat, roughness and credit. |
-| `packs/<region_id>.json` | One pack per survey region. Ids are those of `docs/reference/building-styles/data/regions.csv`. |
+| `packs/<region_id>.json` | One pack per survey region. Ids are those of `docs/reference/building-styles/tables/regions.csv`. |
 | `pack.schema.json`, `materials.schema.json` | JSON Schemas. `three_dgeo_tiles.buildings.packs` validates every file and adds the cross-checks a schema cannot express. |
 | `catalogue.json` | What people write: for each look, a description, the evidence behind it and the survey page; for each material, notes. |
 | `library.lock` | The sha256 of `VERSION`, `materials.json` and every pack. A unit test compares it with the files. |
