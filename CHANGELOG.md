@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.92.0] — 2026-12-23
+
+- Region `br-utm20` (ADR 0097): SIRGAS 2000 / UTM 20S with EGM2008 heights and its tiling grid `br-utm20s-q`, for the Mamirauá várzea site (plan M14). The EGM2008 separation is +2.26 m at the check point, the middle of INPE EBA transect 1012. Config only; no site uses it yet.
+
 ## [0.91.0] — 2026-12-23
 
 - ADR 0097 amendment: the Tapajós site (TAP_A03) lies wholly outside the Floresta Nacional do Tapajós, 2.85 km from its boundary (ICMBio federal UC limits, December 2026; the FLONA was reduced by Lei 12.678 in 2012). Docs only; products are unchanged.
