@@ -1129,6 +1129,391 @@
    "added_in": "1.3.0",
    "status": "own",
    "seed": 12345
+  },
+  "acer_medium": {
+   "genus": "Acer",
+   "family": "Sapindaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_acer.png",
+    "leaf_acer.png"
+   ],
+   "status": "own",
+   "species": [
+    "Acer",
+    "Acer platanoides",
+    "Acer pseudoplatanus",
+    "Acer saccharinum",
+    "Acer rubrum",
+    "Acer saccharum"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides acer_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Acer_platanoides",
+    "https://en.wikipedia.org/wiki/Acer_pseudoplatanus",
+    "https://commons.wikimedia.org/wiki/File:Acer_pseudoplatanus_Chaltenbrunnen.jpg",
+    "https://commons.wikimedia.org/wiki/Category:Acer_platanoides"
+   ],
+   "added_in": "1.6.0"
+  },
+  "acer_small": {
+   "genus": "Acer",
+   "family": "Sapindaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_acer.png",
+    "leaf_acer.png"
+   ],
+   "status": "own",
+   "species": [
+    "Acer campestre",
+    "Acer palmatum",
+    "Acer buergerianum",
+    "Acer tataricum",
+    "Acer griseum"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides acer_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Acer_campestre",
+    "https://commons.wikimedia.org/wiki/Category:Acer_campestre"
+   ],
+   "added_in": "1.6.0"
+  },
+  "platanus_medium": {
+   "genus": "Platanus",
+   "species": [
+    "Platanus",
+    "Platanus acerifolia",
+    "Platanus hispanica",
+    "Platanus orientalis",
+    "Platanus occidentalis"
+   ],
+   "family": "Platanaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides platanus_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_platanus.png",
+    "leaf_platanus.png"
+   ],
+   "references": [
+    "https://commons.wikimedia.org/wiki/File:Platane_am_Bahnhof_Langen.jpg",
+    "https://commons.wikimedia.org/wiki/File:Platanus_hispanica.jpg",
+    "https://commons.wikimedia.org/wiki/File:Platanus_hispanica_Meise_Nationale_Plantentuin.jpg",
+    "https://commons.wikimedia.org/wiki/File:Platan_javorolist%C3%BD,_Hyde_Park,_Westminster,_Lond%C3%BDn.jpg",
+    "https://en.wikipedia.org/wiki/Platanus_%C3%97_acerifolia"
+   ],
+   "status": "own",
+   "added_in": "1.6.0"
+  },
+  "platanus_small": {
+   "genus": "Platanus",
+   "species": [],
+   "family": "Platanaceae",
+   "form": "broad_round",
+   "size": "small",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides platanus_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_platanus.png",
+    "leaf_platanus.png"
+   ],
+   "references": [
+    "https://commons.wikimedia.org/wiki/File:A_young_Platanus_tree.png",
+    "https://commons.wikimedia.org/wiki/File:Platanus_hispanica.jpg",
+    "https://en.wikipedia.org/wiki/Platanus_%C3%97_acerifolia"
+   ],
+   "status": "own",
+   "added_in": "1.6.0"
+  },
+  "prunus_medium": {
+   "genus": "Prunus",
+   "species": [
+    "Prunus avium",
+    "Prunus"
+   ],
+   "family": "Rosaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides prunus_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_prunus.png",
+    "leaf_prunus.png"
+   ],
+   "references": [
+    "https://commons.wikimedia.org/wiki/File:Wildkirsche_bei_Mottingeramt_01_2014-10_NDM_KR-100.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kirsche_Wenigh%C3%B6sbach,_2.jpg",
+    "https://en.wikipedia.org/wiki/Prunus_avium"
+   ],
+   "status": "own",
+   "added_in": "1.6.0"
+  },
+  "prunus_small": {
+   "genus": "Prunus",
+   "species": [
+    "Prunus serrulata",
+    "Prunus cerasifera",
+    "Prunus × yedoensis"
+   ],
+   "family": "Rosaceae",
+   "form": "vase_upright",
+   "size": "small",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides prunus_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_prunus.png",
+    "leaf_prunus.png"
+   ],
+   "references": [
+    "https://commons.wikimedia.org/wiki/File:Kanzan_Cherry_Tree.jpg",
+    "https://commons.wikimedia.org/wiki/File:2026-08-08_09_01_07_Kanzan_Cherry_along_Terrace_Boulevard_in_the_Parkway_Village_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg",
+    "https://commons.wikimedia.org/wiki/File:Prunus_%27Kanzan%27,_Christchurch_Botanic_Gardens,_Canterbury,_New_Zealand_15.jpg",
+    "https://en.wikipedia.org/wiki/Prunus_serrulata"
+   ],
+   "status": "own",
+   "added_in": "1.6.0"
+  },
+  "ulmus_medium": {
+   "genus": "Ulmus",
+   "species": [
+    "Ulmus americana",
+    "Ulmus hollandica",
+    "Ulmus procera",
+    "Ulmus glabra",
+    "Ulmus minor",
+    "Ulmus laevis",
+    "Ulmus davidiana",
+    "Ulmus carpinifolia",
+    "Ulmus"
+   ],
+   "family": "Ulmaceae",
+   "form": "vase_upright",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides ulmus_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_ulmus.png",
+    "leaf_ulmus.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Ulmus_americana",
+    "https://en.wikipedia.org/wiki/Ulmus_%C3%97_hollandica",
+    "https://en.wikipedia.org/wiki/Ulmus_minor"
+   ],
+   "status": "own",
+   "added_in": "1.6.0"
+  },
+  "ulmus_small": {
+   "genus": "Ulmus",
+   "species": [
+    "Ulmus pumila",
+    "Ulmus parvifolia"
+   ],
+   "family": "Ulmaceae",
+   "form": "vase_upright",
+   "size": "small",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides ulmus_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_ulmus.png",
+    "leaf_ulmus.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Ulmus_parvifolia",
+    "https://en.wikipedia.org/wiki/Ulmus_pumila"
+   ],
+   "status": "own",
+   "added_in": "1.6.0"
+  },
+  "tilia_medium": {
+   "genus": "Tilia",
+   "species": [
+    "Tilia",
+    "Tilia platyphyllos",
+    "Tilia × europaea",
+    "Tilia tomentosa",
+    "Tilia americana"
+   ],
+   "family": "Malvaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides tilia_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_tilia.png",
+    "leaf_tilia.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Tilia_%C3%97_europaea",
+    "https://en.wikipedia.org/wiki/Tilia_cordata",
+    "https://commons.wikimedia.org/wiki/Category:Tilia_%C3%97_europaea_(avenues)",
+    "https://commons.wikimedia.org/wiki/Category:Lime_streets",
+    "https://commons.wikimedia.org/wiki/File:20141107Tilia_cordata4.jpg"
+   ],
+   "status": "own",
+   "added_in": "1.6.0"
+  },
+  "tilia_small": {
+   "genus": "Tilia",
+   "species": [
+    "Tilia cordata"
+   ],
+   "family": "Malvaceae",
+   "form": "broad_round",
+   "size": "small",
+   "regions": [
+    "Europe",
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides tilia_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_tilia.png",
+    "leaf_tilia.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Tilia_cordata",
+    "https://commons.wikimedia.org/wiki/File:20130705Tilia_cordata3.jpg",
+    "https://commons.wikimedia.org/wiki/Category:Tilia_cordata_(cultivated)"
+   ],
+   "status": "own",
+   "added_in": "1.6.0"
   }
  }
 }

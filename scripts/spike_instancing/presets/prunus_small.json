@@ -1,0 +1,62 @@
+{
+  "_note": "Prunus small: a vase-shaped ornamental cherry (P. serrulata 'Kanzan' type; also stands in for P. cerasifera), under ~8 m; short trunk, stiffly ascending scaffold limbs, crown as wide as or wider than tall and widest near the top. EZ-Tree 'Oak Small' + overrides.",
+  "branch": {
+    "levels": 3,
+    "angle": {
+      "1": 38,
+      "2": 40,
+      "3": 40
+    },
+    "children": {
+      "0": 7,
+      "1": 5,
+      "2": 2
+    },
+    "start": {
+      "1": 0.4,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "length": {
+      "0": 9,
+      "1": 24,
+      "2": 12,
+      "3": 3
+    },
+    "radius": {
+      "0": 1.2,
+      "1": 0.6
+    },
+    "gnarliness": {
+      "0": 0.05,
+      "1": 0.1,
+      "2": 0.15,
+      "3": 0.09
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.01
+    },
+    "sections": {
+      "0": 6,
+      "1": 6,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 7,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    }
+  },
+  "leaves": {
+    "count": 8,
+    "size": 2.0,
+    "angle": 40
+  }
+}
