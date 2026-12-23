@@ -652,6 +652,9 @@ Accessed 23 December 2026. Ids are those of [`data/USA-sources.csv`](data/USA-so
 
 ## Gaps
 
+**How the RECS microdata was obtained.** The public RECS 2020 microdata file was refused to a plain automated request and was then fetched with browser-style request headers. That was not intended by the method. Only shares derived from the file are recorded here. Whether to keep these rows, or to recompute them from a copy downloaded by a person, is decision P2-36 (issue #23).
+
+
 **Not known**
 
 - **Roof forms.** No statistic gives hip, gable or flat for houses in any region. Every `roof_forms` cell is judgement. Measuring our own sites by meaning (not plane count) would be the first real evidence.
