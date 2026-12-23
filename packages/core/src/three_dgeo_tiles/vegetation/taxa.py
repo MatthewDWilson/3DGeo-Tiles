@@ -64,6 +64,9 @@ class Resolution:
 NONE = Resolution(None, None, None, (), "", "none")
 
 
+_EPITHET = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)?")  # letters, as str.isalpha
+
+
 def parse(
     name: str | None = None,
     genus: str | None = None,
@@ -99,7 +102,9 @@ def parse(
             continue
         if lw.startswith("×"):
             lw = lw[1:]
-        if lw.isalpha() and lw == w.lower().strip(","):
+        # an epithet is lower case letters, with at most one hyphen between letters
+        # (``crus-galli``, ``uva-ursi``, ``nova-angliae``)
+        if _EPITHET.fullmatch(lw) and lw == w.lower().strip(","):
             epithet = lw
             break
         break  # an author (capitalised) or anything else: no epithet
