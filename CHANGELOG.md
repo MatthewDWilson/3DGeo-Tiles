@@ -2,6 +2,32 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.93.0] — 2026-12-23
+
+- Species priors (ADR 0113): `3dgeo-tiles species-priors --aoi A --out F` writes the nearest open-inventory city's genus and species mix as a species-area file for `vegetation.species_areas`, and prints the config block with each source's licence and credit. The layers are kept apart: `inventory` (default; 74 cities, attribution-only licences; notable-tree and arboretum samples are left out) and `gbif` (CC0/CC BY occurrences, a weaker fallback). It is opt-in, so products are unchanged unless a config uses it.
+
+## [0.92.0] — 2026-12-23
+
+- Region `br-utm20` (ADR 0097): SIRGAS 2000 / UTM 20S with EGM2008 heights and its tiling grid `br-utm20s-q`, for the Mamirauá várzea site (plan M14). The EGM2008 separation is +2.26 m at the check point, the middle of INPE EBA transect 1012. Config only; no site uses it yet.
+
+## [0.91.0] — 2026-12-23
+
+- ADR 0097 amendment: the Tapajós site (TAP_A03) lies wholly outside the Floresta Nacional do Tapajós, 2.85 km from its boundary (ICMBio federal UC limits, December 2026; the FLONA was reduced by Lei 12.678 in 2012). Docs only; products are unchanged.
+
+## [0.90.0] — 2026-12-23
+
+- Memory: `surfaces.interior_samples` tests grid points as coordinates (`shapely.contains_xy`), one band of rows at a time. Before, it built a grid over the polygon's whole bounding box and one shapely Point for every node. On Franz Josef (100 km², ADR 0080), the water stage's peak RSS falls from 11.8 GB to 4.1 GB in the same time (1,034 s against 1,051 s). Output is unchanged: every water file is identical apart from the package version string. Part 2 of fitting 100 km² blocks in memory (backlog, hub #41).
+
+## [0.89.0] — 2026-12-23
+
+- Tree library 1.9.0, batch 4 of the genus models (hub #47; the owner's look: "1-4 OK"): Gleditsia, Crataegus, Alnus, Corymbia and Fagus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group, chosen by tree height, with its own leaf and bark texture from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Corymbia is evergreen. Chosen by species input only (`by_shape` false). The library zip `trees-1.9.0.zip` is attached to the release. With batches 1–4 the library has a medium and a small model for 20 genera.
+- `taxa.json` 1.5.0: five pear misspellings move from `pyrus_medium`'s list to `species_fixes` (impl's note on #123). *Crataegus crus-galli* is listed again, now that hyphenated epithets parse (0.76.0).
+- `docs/evidence/tree-library/batch4-contact.jpg`: the batch's ten models.
+
+## [0.88.0] — 2026-12-23
+
+- Building-style survey (workstream I, part 1): `docs/reference/building-styles/` with the method, ten pilot countries (NZL, AUS, USA, CAN, CHE, LUX, DEU, GBR, ESP, BRA; 71 regions, 497 region-and-class rows, 521 sources) and measured statistics from 12 of our own products. A first pass by desk research: no row has high confidence, and roof forms, colours and the non-residential classes are judgement almost everywhere. `scripts/catalogue/building_styles_join.py` joins and checks the tables; `scripts/catalogue/building_style_stats.py` reads the measured statistics from built products. No product changes.
+
 ## [0.87.0] — 2026-12-23
 
 - Tree library 1.8.0, batch 3 of the genus models (hub #47; the owner's look: "1-4 OK"): Pyrus, Aesculus, Celtis, Robinia and Sorbus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group, chosen by tree height, with its own leaf and bark texture from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Chosen by species input only (`by_shape` false). The library zip `trees-1.8.0.zip` is attached to the release.

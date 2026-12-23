@@ -830,6 +830,208 @@
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0",
    "author": "Rosser1954"
+  },
+  {
+   "file": "leaf_gleditsia.png",
+   "kind": "cutout",
+   "description": "Honey locust (Gleditsia triacanthos), the right half of one bipinnate leaf (main rachis with five pinnae of many small oblong leaflets) from plate 79 of F. A. Michaux, The North American Sylva (drawn by P. Bessa); the pod behind the left half is excluded",
+   "title": "NAS-079 Gleditsia triacanthos.png",
+   "crop": [
+    0.49,
+    0.235,
+    0.905,
+    0.71
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:NAS-079_Gleditsia_triacanthos.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/NAS-079_Gleditsia_triacanthos.png",
+   "sha1": "bf445f1b7afff4e3185ae62f2b830a1d19d4f45a",
+   "width": 2312,
+   "height": 3781,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Pancrace Bessa (illustrator); François André Michaux (book author)"
+  },
+  {
+   "file": "bark_gleditsia.png",
+   "kind": "bark",
+   "description": "Honey locust (Gleditsia triacanthos) trunk bark: grey-brown scaly plates with reddish fissures and some green lichen (left part of the trunk, clear of the single thorn)",
+   "title": "Gleditsia tricanthos 0.6 R.jpg",
+   "crop": [
+    0.1,
+    0.02,
+    0.56,
+    0.98
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Gleditsia_tricanthos_0.6_R.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Gleditsia_tricanthos_0.6_R.jpg",
+   "sha1": "c08f47a4d5895280135ef0c9944b917167abdcc7",
+   "width": 3072,
+   "height": 2304,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Rob Hille"
+  },
+  {
+   "file": "leaf_crataegus.png",
+   "kind": "cutout",
+   "description": "Common hawthorn (Crataegus monogyna), Jepson Herbarium JEPS109232 (Siskiyou County, California, 2004; naturalised weed); collector Dean Wm. Taylor #19184. A loose spray of three deeply 3-5-lobed leaves on its twig",
+   "title": "JEPS109232 Crataegus monogyna (5577399824).jpg",
+   "crop": [
+    0.705,
+    0.548,
+    0.862,
+    0.69
+   ],
+   "contrast": 0.8,
+   "page": "https://commons.wikimedia.org/wiki/File:JEPS109232_Crataegus_monogyna_(5577399824).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/JEPS109232_Crataegus_monogyna_%285577399824%29.jpg",
+   "sha1": "0e7e211688482f5656e052d557f411fb1dc460be",
+   "width": 6935,
+   "height": 9837,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "author": "Dean Wm. Taylor"
+  },
+  {
+   "file": "bark_crataegus.png",
+   "kind": "bark",
+   "description": "Common hawthorn (Crataegus monogyna), mature trunk: grey-brown bark broken by orange-brown fissures into small scaly plates, with some lichen",
+   "title": "Crataegus monogyna corteza.JPG",
+   "crop": [
+    0.41,
+    0.28,
+    0.98,
+    0.706
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Crataegus_monogyna_corteza.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Crataegus_monogyna_corteza.JPG",
+   "sha1": "743a22ee2227c42cae18386eebd08ee475297722",
+   "width": 1936,
+   "height": 2592,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "Robertito1965"
+  },
+  {
+   "file": "leaf_alnus.png",
+   "kind": "cutout",
+   "description": "Common alder (Alnus glutinosa) leaf on white paper: rounded, doubly toothed, notched tip",
+   "title": "Aulne commun (2)a.jpg",
+   "crop": [
+    0.0,
+    0.085,
+    1.0,
+    0.97
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Aulne_commun_(2)a.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Aulne_commun_%282%29a.jpg",
+   "sha1": "273929fb97e5b20793c8050ff454d000f482b9b0",
+   "width": 1140,
+   "height": 1534,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "Vatadoshu"
+  },
+  {
+   "file": "bark_alnus.png",
+   "kind": "bark",
+   "description": "Common alder (Alnus glutinosa) trunk bark: smooth grey-brown with horizontal lenticels (young bark, as on street alders and Italian alder A. cordata)",
+   "title": "Corteza Alnus glutinosa RTonetti.jpg",
+   "crop": [
+    0.18,
+    0.05,
+    0.82,
+    0.95
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Corteza_Alnus_glutinosa_RTonetti.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Corteza_Alnus_glutinosa_RTonetti.jpg",
+   "sha1": "0f8a32a8a8a1ab1f9a7c8b8eb1fd361d22256393",
+   "width": 1824,
+   "height": 2448,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "Robertito1965"
+  },
+  {
+   "file": "leaf_corymbia.png",
+   "kind": "cutout",
+   "description": "Red-flowering gum (Corymbia ficifolia), Auckland Museum Herbarium AK344177 (Otawake Beach, Waewaetorea, Bay of Islands, New Zealand, cultivated, 2010); collector B. S. Parris, det. M. D. Wilcox: a leafy shoot of adult broad-lanceolate leaves. Image: Auckland Museum",
+   "title": "Corymbia ficifolia (F.Muell.) K.D.Hill and L.A.S.Johnson (AM AK344177).jpg",
+   "crop": [
+    0.16,
+    0.05,
+    0.96,
+    0.66
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Corymbia_ficifolia_(F.Muell.)_K.D.Hill_and_L.A.S.Johnson_(AM_AK344177).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Corymbia_ficifolia_%28F.Muell.%29_K.D.Hill_and_L.A.S.Johnson_%28AM_AK344177%29.jpg",
+   "sha1": "4a6b3faf1b2fed15996c0431ebdc1dc1a310927e",
+   "width": 4680,
+   "height": 7456,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "M. D. Wilcox; Auckland Museum"
+  },
+  {
+   "file": "bark_corymbia.png",
+   "kind": "bark",
+   "description": "Spotted gum (Corymbia maculata) bark, Sydney, Australia: smooth, mottled grey, cream and blue-grey patches",
+   "title": "Blotchy (3242900509).jpg",
+   "crop": [
+    0.12,
+    0,
+    0.87,
+    1
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Blotchy_(3242900509).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Blotchy_%283242900509%29.jpg",
+   "sha1": "16687f522bef5491909b22255127c09554b8158b",
+   "width": 3078,
+   "height": 2311,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "author": "John Tann"
+  },
+  {
+   "file": "leaf_fagus.png",
+   "kind": "cutout",
+   "description": "European beech (Fagus sylvatica), one oval, wavy-edged, short-pointed leaf with straight parallel veins, upper right of branch b on plate 1213 of Jan Kops, Flora Batava vol. 16, on cream paper",
+   "title": "Fagus sylvatica — Flora Batava — Volume v16.jpg",
+   "crop": [
+    0.705,
+    0.272,
+    0.935,
+    0.505
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Fagus_sylvatica_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v16.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Fagus_sylvatica_%E2%80%94_Flora_Batava_%E2%80%94_Volume_v16.jpg",
+   "sha1": "ac2008153cd7697cc23bcfe5e3befc7a72f546e8",
+   "width": 1826,
+   "height": 2414,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Jan Kops",
+   "contrast": 0.5
+  },
+  {
+   "file": "bark_fagus.png",
+   "kind": "bark",
+   "description": "American beech (Fagus grandifolia) trunk bark, smooth thin silvery grey, Arbor Lodge, Nebraska City, USA (beech bark: near-identical in F. sylvatica)",
+   "title": "American Beech (Fagus grandifolia) bark detail.jpg",
+   "crop": [
+    0.47,
+    0.46,
+    0.86,
+    0.77
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:American_Beech_(Fagus_grandifolia)_bark_detail.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/American_Beech_%28Fagus_grandifolia%29_bark_detail.jpg",
+   "sha1": "a459cdc70e0dc34df09ff533e9ef002093a71783",
+   "width": 1642,
+   "height": 2062,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "MONGO"
   }
  ]
 }

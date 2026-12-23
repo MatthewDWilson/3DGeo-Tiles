@@ -1,0 +1,78 @@
+{
+  "_note": "Alder, mature street/park tree (common alder Alnus glutinosa, Italian alder A. cordata, A. x spaethii; 15-25 m): EZ-Tree 'Oak Medium' in evergreen branching mode (child length falls with height along the parent, so the crown is a regular cone; there is no terminal fork) with a dead-straight central leader (trunk gnarliness 0) to the apex, about 30 fairly regular first-order limbs from 15% of the height at 65 deg from the trunk (horizontal to ascending), short level-2 shoots and small leaves in loose clusters, a weak upward force. Narrowly conical to pyramidal crown: W/H 0.48 (H/W 2.1), clear stem ~25% of the height, widest at ~0.2-0.3 H, tapering to a pointed top. Deciduous in the library; 'type: evergreen' is EZ-Tree's branching mode only. Seed 12345.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 42,
+      "1": 17,
+      "2": 6,
+      "3": 3
+    },
+    "start": {
+      "1": 0.15,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 65,
+      "2": 45,
+      "3": 40
+    },
+    "children": {
+      "0": 30,
+      "1": 6,
+      "2": 3
+    },
+    "radius": {
+      "0": 0.9,
+      "1": 0.5,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 8,
+      "1": 6,
+      "2": 2,
+      "3": 1
+    },
+    "segments": {
+      "0": 8,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.0,
+      "1": 0.08,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.004
+    }
+  },
+  "leaves": {
+    "count": 5,
+    "size": 1.4,
+    "start": 0.0,
+    "angle": 40
+  }
+}

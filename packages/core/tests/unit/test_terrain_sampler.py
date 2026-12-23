@@ -48,3 +48,33 @@ def test_recently_used_meshes_stay_loaded(fake_meshes: dict[str, str]) -> None:
     # 0_0 was used last but one each time, so it was never evicted: 3 loads, not 5
     assert t.loads == 3
     assert np.isnan(t(np.array([900.0]), np.array([50.0]))[0])  # no mesh there
+
+
+def _interior_samples_reference(geom: Any, step: float) -> np.ndarray:
+    """The pre-0.90 implementation: one Point per grid node of the whole bbox."""
+    import shapely
+
+    x0, y0, x1, y1 = geom.bounds
+    xs = np.arange(np.floor(x0 / step) * step + step / 2, x1, step)
+    ys = np.arange(np.floor(y0 / step) * step + step / 2, y1, step)
+    if not len(xs) or not len(ys):
+        return np.zeros((0, 2))
+    gx, gy = np.meshgrid(xs, ys)
+    inside = shapely.contains(geom, shapely.points(gx.ravel(), gy.ravel()))
+    return np.column_stack([gx.ravel()[inside], gy.ravel()[inside]])
+
+
+@pytest.mark.parametrize("band", [7, 1_000_000])
+def test_interior_samples_unchanged_in_bands(monkeypatch: pytest.MonkeyPatch, band: int) -> None:
+    """Banded, coordinate-only sampling returns the same points in the same order."""
+    from shapely.geometry import Point, Polygon
+
+    monkeypatch.setattr(surfaces, "_SAMPLE_BAND", band)
+    braided = Polygon(
+        [(0, 0), (40, 3), (80, 0), (83, 9), (41, 14), (2, 11)],
+        holes=[[(20, 4), (30, 4), (30, 8), (20, 8)]],
+    )
+    for geom, step in ((braided, 1.0), (Point(5, 5).buffer(7.3), 0.5), (braided, 100.0)):
+        got = surfaces.interior_samples(geom, step)
+        ref = _interior_samples_reference(geom, step)
+        assert got.shape == ref.shape and np.array_equal(got, ref)
