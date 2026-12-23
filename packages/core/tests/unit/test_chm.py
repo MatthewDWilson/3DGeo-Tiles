@@ -38,8 +38,9 @@ def test_shrub_points_cover_a_patch_once_across_tiles() -> None:
 
 
 def test_lattice_jitter_is_full_cell_and_decorrelated() -> None:
-    """ADR 0100 amendment: x and y jitters are independent and fill the cell, so the
-    crowns show no rows (before, (y - x) took four values per cell)."""
+    """ADR 0100 amendment: x and y jitters are independent and span the middle 70% of
+    the cell, so the crowns show no rows (before, (y - x) took four values per cell),
+    and neighbours stay 2.4 m apart (tree IDs are 1 m positions)."""
     import numpy as np
 
     from three_dgeo_tiles.vegetation.chm import lattice
@@ -47,9 +48,13 @@ def test_lattice_jitter_is_full_cell_and_decorrelated() -> None:
     x, y, _ = lattice(-50, 50, -50, 50, 8.0)
     gi, gj = np.meshgrid(np.arange(-50, 50), np.arange(-50, 50))
     u, v = x / 8.0 - gi.ravel(), y / 8.0 - gj.ravel()
-    assert (u >= 0).all() and (u < 1).all() and (v >= 0).all() and (v < 1).all()  # own cell
+    assert (u >= 0.15).all() and (u < 0.85).all() and (v >= 0.15).all() and (v < 0.85).all()
     assert abs(np.corrcoef(u, v)[0, 1]) < 0.05
     assert np.unique(np.round((v - u) % 1.0, 3)).size > 500
-    assert u.min() < 0.02 and u.max() > 0.98  # the whole cell, not +-0.3
+    assert u.min() < 0.17 and u.max() > 0.83  # +-0.35 of the cell, not +-0.3 on 4 lines
+    from scipy.spatial import cKDTree
+
+    d, _ = cKDTree(np.column_stack([x, y])).query(np.column_stack([x, y]), k=2)
+    assert d[:, 1].min() >= 2.4 - 1e-9
     again = lattice(-50, 50, -50, 50, 8.0)
     assert np.array_equal(x, again[0]) and np.array_equal(y, again[1])

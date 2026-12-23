@@ -230,17 +230,24 @@ def _unit(ii: npt.NDArray[np.int64], jj: npt.NDArray[np.int64], k: int) -> Any:
     return (z >> np.uint64(11)).astype(np.float64) / float(1 << 53)
 
 
+#: The lattice jitter keeps this share of the spacing clear at each cell edge (ADR 0100).
+JITTER_MARGIN = 0.15
+
+
 def lattice(
     i0: int, i1: int, j0: int, j1: int, spacing_m: float
 ) -> tuple[npt.NDArray[np.float64], npt.NDArray[np.float64], npt.NDArray[np.int64]]:
     """The global jittered lattice (ADR 0100) over index ranges ``[i0, i1) x [j0, j1)``:
-    each point placed anywhere in its own cell by two independent hashes of its index
-    (full-cell jitter), so there are no rows, and neighbouring tiles place the same
-    points along their seam. Also returns a per-point hash key."""
+    each point placed in the middle ``1 - 2 * JITTER_MARGIN`` of its own cell by two
+    independent hashes of its index, so there are no rows, neighbours stay at least
+    ``2 * JITTER_MARGIN`` x the spacing apart (tree IDs are 1 m positions), and
+    neighbouring tiles place the same points along their seam. Also returns a per-point
+    hash key."""
     gi, gj = np.meshgrid(np.arange(i0, i1), np.arange(j0, j1))
     ii, jj = gi.ravel().astype(np.int64), gj.ravel().astype(np.int64)
-    x = (ii + _unit(ii, jj, 1)) * spacing_m
-    y = (jj + _unit(ii, jj, 2)) * spacing_m
+    span = 1.0 - 2.0 * JITTER_MARGIN
+    x = (ii + JITTER_MARGIN + span * _unit(ii, jj, 1)) * spacing_m
+    y = (jj + JITTER_MARGIN + span * _unit(ii, jj, 2)) * spacing_m
     key = ((ii * 73856093) ^ (jj * 19349663)) & 0x7FFFFFFF
     return x, y, key
 
@@ -282,7 +289,7 @@ def fill_crowns(
 
     Watershed crowns larger than 1.5 x an allometric crown (radius ``radius_per_m`` x
     height) are replaced by trees on a global lattice of ``spacing_m``, each point
-    placed anywhere in its cell by a hash of its lattice index. The lattice is
+    placed in the middle 70% of its cell by a hash of its lattice index. The lattice is
     in world coordinates, so neighbouring cells place the same trees along their seam.
     A point becomes a tree where it falls in such a crown with the smoothed CHM at least
     ``min_height_m`` and no kept tree within 1.5 m. The tree's height is the raw CHM
