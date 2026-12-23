@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.83.0] — 2026-12-23
+
+- Memory: `TerrainSampler` keeps at most 64 leaf meshes loaded (least recently used), not every mesh it has read. Each costs about 20 MB with its triangle finder. Heights are unchanged (byte-identical), so products and fingerprints are unchanged. On Franz Josef's 28 water features (1,640 leaf meshes), replaying the stage's terrain sampling peaked at 4.83 GB unbounded and 1.7–3.7 GB bounded. The water, transport, vegetation, furniture and barriers stages all use the sampler. This is part 1 of tiling the water stage for blocks over 100 km² (backlog, hub #41; ADR 0080).
+
 ## [0.82.0] — 2026-12-23
 
 - Tree library rule: a model in a size group may list no species of its own (a young form of one species, say). It is drawn for its group partners' names, chosen by height. This is for library batch 5 (hub #47).
