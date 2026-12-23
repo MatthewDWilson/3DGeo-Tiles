@@ -88,7 +88,7 @@ The building-style survey (`docs/reference/building-styles/`) records, per regio
 }
 ```
 
-- **Keyed on archetype** (ADR 0075). A building's look list is found in this order: its archetype, if the archetype's confidence reaches the style's `min_confidence` (as ADR 0077 does); else the list under its facade group (`looks` may also hold the group names `residential`, `commercial`, `industrial` and `other` as keys); else nothing, and the style's own `building` section applies as today.
+- **Keyed on archetype** (ADR 0075). A building's look list is found in this order: its archetype, if the archetype's confidence reaches the style's `min_confidence` (as ADR 0077 does); else the list under its facade group (`looks` may also hold the group names `residential`, `commercial`, `industrial` and `other` as keys; the pack schema lists the allowed keys, so a typo fails validation); else nothing, and the style's own `building` section applies as today.
 - **A look bundles what goes together:** the wall material and its colours, the windows, and the roof materials. Today these are drawn independently.
 - **Few looks, many colours.** Each distinct look in a tile costs texture bytes, and each wall colour is free (the tint). So: **3 to 5 looks per archetype**, and variety through the palette. The renderer designs for at most 8 distinct facade cells in one near-LOD tile and folds the rarest looks into their nearest neighbour beyond that.
 - **Trim and frames are baked into the cell,** so they are given as a lightness relative to the wall colour, or as at most two fixed colours per look. A full trim palette would multiply the cells.
@@ -108,7 +108,7 @@ For a roof colour, in order:
 3. the look's `fallback_palette`, which is a survey prior;
 4. the style's base palette.
 
-A look may choose the roof **material** from an observed colour (`material_by_colour`). This replaces the fixed `REDDISH_TILE_BOOST` when a pack is named; it does not run beside it.
+A look may choose the roof **material** from an observed colour (`material_by_colour`). This replaces the fixed `REDDISH_TILE_BOOST` when a pack is named; it does not run beside it. Its `reddish` test is the hue test `REDDISH_TILE_BOOST` uses today (`roofs.is_reddish`), so the switch does not move which roofs count as reddish.
 
 ### 5. Sites without LiDAR
 
