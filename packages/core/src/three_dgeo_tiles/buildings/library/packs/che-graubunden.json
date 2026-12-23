@@ -248,9 +248,9 @@
     "label": "Walser log house on a masonry base",
     "weight": 0.13,
     "eras": "pre-1900",
-    "note": "Squared-log wall drawn as horizontal boards: the library has no log material. This is the region's dark house.",
+    "note": "Squared-log wall, drawn with the log wall material (timber_log). This is the region's dark house.",
     "wall": {
-     "material": "weatherboard_painted",
+     "material": "timber_log",
      "palette": [
       {
        "colour": "#4a362a",
@@ -2098,9 +2098,9 @@
     "label": "Log barn on a masonry byre",
     "weight": 0.26,
     "eras": "pre-1946",
-    "note": "Squared-log wall drawn as horizontal boards: the library has no log material.",
+    "note": "Squared-log wall, drawn with the log wall material (timber_log).",
     "wall": {
-     "material": "weatherboard_painted",
+     "material": "timber_log",
      "palette": [
       {
        "colour": "#4a362a",
@@ -2295,9 +2295,9 @@
     "label": "Walser log farmhouse",
     "weight": 0.16,
     "eras": "pre-1900",
-    "note": "Squared-log wall drawn as horizontal boards: the library has no log material.",
+    "note": "Squared-log wall, drawn with the log wall material (timber_log).",
     "wall": {
-     "material": "weatherboard_painted",
+     "material": "timber_log",
      "palette": [
       {
        "colour": "#4a362a",

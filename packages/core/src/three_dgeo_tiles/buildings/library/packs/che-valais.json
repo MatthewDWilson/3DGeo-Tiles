@@ -254,9 +254,9 @@
     "label": "Old larch log house, sun-blackened",
     "weight": 0.12,
     "eras": "pre-1900",
-    "note": "Squared-log wall drawn as horizontal boards: the library has no log material. This is the region's dark house.",
+    "note": "Squared-log wall, drawn with the log wall material (timber_log). This is the region's dark house.",
     "wall": {
-     "material": "weatherboard_painted",
+     "material": "timber_log",
      "palette": [
       {
        "colour": "#3a2c22",
@@ -921,9 +921,9 @@
     "label": "Packed village-core house, dark log on stone",
     "weight": 0.12,
     "eras": "pre-1900",
-    "note": "Squared-log wall drawn as horizontal boards: the library has no log material.",
+    "note": "Squared-log wall, drawn with the log wall material (timber_log).",
     "wall": {
-     "material": "weatherboard_painted",
+     "material": "timber_log",
      "palette": [
       {
        "colour": "#3a2c22",
@@ -1774,9 +1774,9 @@
     "label": "Timber village inn or pension",
     "weight": 0.06,
     "eras": "pre-1946",
-    "note": "Squared-log wall drawn as horizontal boards: the library has no log material.",
+    "note": "Squared-log wall, drawn with the log wall material (timber_log).",
     "wall": {
-     "material": "weatherboard_painted",
+     "material": "timber_log",
      "palette": [
       {
        "colour": "#3a2c22",
@@ -2081,9 +2081,9 @@
     "label": "Raccard or Stadel: raised log granary on stone discs",
     "weight": 0.26,
     "eras": "pre-1900",
-    "note": "Squared-log wall drawn as horizontal boards: the library has no log material. The posts and stone discs cannot be drawn.",
+    "note": "Squared-log wall, drawn with the log wall material (timber_log). The posts and stone discs cannot be drawn.",
     "wall": {
-     "material": "weatherboard_painted",
+     "material": "timber_log",
      "palette": [
       {
        "colour": "#3a2c22",
@@ -2174,9 +2174,9 @@
     "label": "Log barn over a stone byre",
     "weight": 0.22,
     "eras": "pre-1946",
-    "note": "Squared-log wall drawn as horizontal boards: the library has no log material.",
+    "note": "Squared-log wall, drawn with the log wall material (timber_log).",
     "wall": {
-     "material": "weatherboard_painted",
+     "material": "timber_log",
      "palette": [
       {
        "colour": "#3a2c22",
@@ -2268,9 +2268,9 @@
     "label": "Larch log farmhouse on a masonry base",
     "weight": 0.2,
     "eras": "pre-1900",
-    "note": "Squared-log wall drawn as horizontal boards: the library has no log material.",
+    "note": "Squared-log wall, drawn with the log wall material (timber_log).",
     "wall": {
-     "material": "weatherboard_painted",
+     "material": "timber_log",
      "palette": [
       {
        "colour": "#3a2c22",
@@ -2515,9 +2515,9 @@
     "label": "Large multi-purpose timber house (Val d'Illiez)",
     "weight": 0.05,
     "eras": "pre-1900",
-    "note": "Squared-log wall drawn as horizontal boards: the library has no log material. The curved projecting gable cannot be drawn.",
+    "note": "Squared-log wall, drawn with the log wall material (timber_log). The curved projecting gable cannot be drawn.",
     "wall": {
-     "material": "weatherboard_painted",
+     "material": "timber_log",
      "palette": [
       {
        "colour": "#7a5a40",

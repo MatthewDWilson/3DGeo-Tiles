@@ -5,8 +5,8 @@
 - **Non-rectangular houses:** cedar-shingle-house and sided-ranch (L); connected-farmhouse (L, long ell).
 - **Dark:** uncommon but old (barn red, dark brown). dark-sided-modern 0.03, 7% barn red in the siding palette, panel-townhouse-dark 0.06 of rows.
 - **Confidence: low.** All weights are judgement; no RECS microdata figure is used or cited. The high sided-shop weight rests on the published CBECS division table quoted in the survey text (siding or shingles on 39% of commercial buildings).
-- **Materials missing:** timber wall shingle (cedar-shingle-house uses `tile_hung` in weathered-cedar colours; worth a real material, also for usa-pacific-northwest and Atlantic Canada); vinyl siding; brownstone; granite as its own stone.
+- **Materials:** cedar-shingle-house now uses the timber wall shingle `timber_shingle_wall` in weathered-cedar colours. **Materials missing:** vinyl siding; brownstone; granite as its own stone.
 - **Cannot express:** half storeys and dormers (Capes, two-family attics), bow fronts and bay windows, clapboard front with shingle sides, centre chimneys, mill stair towers and monitor roofs, three-deckers' rear porches, a share on `porch`.
 - **Left out for room:** sided-two-storey and split-level (houses), mansard-shop, saltbox houses (would need an asymmetric gable).
 - **Shared with my other packs under the same id and label:** brick-midrise-apartment (usa-southeast). triple-decker and two-family-house would also suit Atlantic Canada.
-- **Look at first:** `tile_hung` as the stand-in for wall shingle in the gallery; two-family-house sits in detached_house because the survey counts two- to four-unit houses there.
+- **Look at first:** `timber_shingle_wall` on cedar-shingle-house in the gallery; two-family-house sits in detached_house because the survey counts two- to four-unit houses there.

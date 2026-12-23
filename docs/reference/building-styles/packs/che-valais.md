@@ -6,6 +6,6 @@
 - Distinct: blackened larch log houses, raccards and log barns on stone bases under stone-slab roofs; chalets, chalet blocks and chalet hotels with wide eaves (1.3 to 1.5 m) and full-width balconies; grey fibre-cement, slab and metal roofs at 22 to 28 degrees; flat-roofed rendered valley blocks.
 - Confidence: low. Storeys and eras are GWS statistics; material shares and colours are the survey's judged columns.
 - Dark: common here. Own dark looks: old log house 0.12, core log house 0.12, dark shares in every chalet palette, all log farm buildings.
-- Materials missing: squared-log wall (`timber_log`, weathered larch), drawn as `weatherboard_painted`.
+- Materials: the squared-log wall (`timber_log`, weathered larch) is now used on the seven log looks; the chalet looks stay `weatherboard_painted`.
 - Not expressible: timber upper storey on a rendered storey (base at 2.6 m stands in), posts and stone discs under a raccard, a balcony on every floor.
 - Candidate shared looks: the chalet, chalet block and chalet hotel fit che-prealps, che-graubunden and Alpine FRA, AUT, ITA.

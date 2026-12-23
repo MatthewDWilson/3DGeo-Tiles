@@ -5,7 +5,7 @@
 - **Non-rectangular houses:** brick-ranch, sided-ranch, sided-two-storey, brick-two-storey (L); white-farmhouse (T).
 - **Dark:** rare. dark-sided-modern 0.03; panel-townhouse-dark 0.08 of rows; a quarter of the tobacco-barn palette is black (Kentucky).
 - **Confidence: low.** All weights are judgement; no RECS microdata figure is used or cited. Shop and shed weights lean on the survey's CBECS-based rows, which include Florida.
-- **Materials missing:** vinyl lap siding (drawn `weatherboard_painted`), log walls (drawn `timber_board_vertical`), painted brick as a finish (a palette colour only).
+- **Materials missing:** vinyl lap siding (drawn `weatherboard_painted`), painted brick as a finish (a palette colour only). Log walls are no longer missing: `log-crib-barn` now uses `timber_log`.
 - **Cannot express:** houses on open brick piers, carports and garages, brick front with sided flanks, tobacco-barn ventilators and lean-tos, mill stair towers, open-sided sheds, half storeys, a share on `porch`.
 - **Left out for room:** split-level, Foursquare, shotgun houses (in usa-south-central), Charleston single houses.
 - **Shared with my other packs under the same id and label:** brick-ranch, brick-two-storey, brick-duplex, brick-quadplex, granite-crowned-tower, open-pole-shed (usa-south-central); brick-midrise-apartment (usa-new-england).

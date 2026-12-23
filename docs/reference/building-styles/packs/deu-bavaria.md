@@ -7,6 +7,6 @@
 - **Non-rectangular:** bungalow (L), recent hip-roof house (L), inter-war estate (U), Franconian farmyard (L).
 - **Confidence: low.** Only the render share rests on a survey (IWU South part); everything else is judgement. No web request was made.
 - **Changed copy to note:** `rhine-ruhr-discounter-market` has its wall changed from brick to render, which is more than a colour change; a national `deu-` discount market look would be cleaner.
-- **Materials missing:** log walls (`timber_log` in the survey): `timber_board_vertical` stands in on `waldlerhaus`. Limestone-slab roofs use `stone_slab` (present).
+- **Materials:** log walls: `waldlerhaus` now uses `timber_log`. Limestone-slab roofs use `stone_slab` (present).
 - **Not expressible:** rendered ground floor under a boarded upper floor and gable (the commonest southern detail), rendered dwelling end and boarded barn end on one farm, the Inn-Salzach parapet front, painted facade decoration (Lüftlmalerei), balcony material and colour, shutter colour, onion-domed and other landmark forms.
 - **Candidates for sharing in the country:** `bavaria-putz-double-house` with `deu-southwest`; the two Franconian looks with northern `deu-southwest` and `deu-central-west`.

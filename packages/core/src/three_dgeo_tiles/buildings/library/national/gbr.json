@@ -1490,7 +1490,7 @@
    "label": "Pebbledashed or roughcast semi-detached pair",
    "eras": "1919-1960",
    "wall": {
-    "material": "render_rough",
+    "material": "render_pebbledash",
     "palette": [
      {
       "colour": "#b5ae9f",

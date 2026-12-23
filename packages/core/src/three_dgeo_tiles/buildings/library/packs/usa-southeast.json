@@ -1668,9 +1668,9 @@
     "label": "Appalachian log crib barn",
     "weight": 0.06,
     "eras": "pre-1930",
-    "note": "There is no log wall material; drawn in dark vertical boards.",
+    "note": "Log walls, drawn with the log wall material (timber_log).",
     "wall": {
-     "material": "timber_board_vertical",
+     "material": "timber_log",
      "palette": [
       {
        "colour": "#6b5a4a",

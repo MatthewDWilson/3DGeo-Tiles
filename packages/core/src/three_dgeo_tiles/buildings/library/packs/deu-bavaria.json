@@ -2591,9 +2591,9 @@
     "label": "Bavarian Forest log house (Waldlerhaus)",
     "weight": 0.05,
     "eras": "pre-1900",
-    "note": "Dark variant. Log walls: the library has no log material, so vertical boarding stands in. The byre part is whitewashed masonry.",
+    "note": "Dark variant. Log walls, drawn with the log wall material (timber_log). The byre part is whitewashed masonry.",
     "wall": {
-     "material": "timber_board_vertical",
+     "material": "timber_log",
      "palette": [
       {
        "colour": "#3b2e25",

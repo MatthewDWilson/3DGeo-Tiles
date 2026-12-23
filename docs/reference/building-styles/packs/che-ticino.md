@@ -6,6 +6,6 @@
 - Distinct: warm render (cream, ochre, pink), low barrel-tile roofs (15 to 30 degrees), hipped villas and palazzine, village-core (nucleo) houses, bare stone houses and rustici under stone-slab roofs, courtyard farmsteads (U plan), exposed concrete.
 - Confidence: low. Storeys and eras are GWS statistics; colours are the survey's judged columns; the farm pitch is a guess (the survey found none).
 - Dark: rare; one copied dark timber house at 0.02 and a dark log house among farm buildings (0.06).
-- Materials missing: squared-log wall (`timber_log`), drawn as `weatherboard_painted`. `clay_barrel_tile` stands for Lombard coppi.
+- Materials: the squared-log wall (`timber_log`) is now used on `che-ti-log-house-leventina`. `clay_barrel_tile` stands for Lombard coppi.
 - Not expressible: pyramid roofs (survey 0.03), outside stairs, pergolas, painted window surrounds, loggias as openings.
 - Candidate shared looks: none `intl-`. The nucleo, palazzina and masseria looks should be shared with a Lombardy pack (ITA).

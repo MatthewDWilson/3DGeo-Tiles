@@ -2342,9 +2342,9 @@
     "label": "Log house on a stone base (Leventina, Blenio, Bosco/Gurin)",
     "weight": 0.06,
     "eras": "pre-1900",
-    "note": "Squared-log wall drawn as horizontal boards: the library has no log material.",
+    "note": "Squared-log wall, drawn with the log wall material (timber_log).",
     "wall": {
-     "material": "weatherboard_painted",
+     "material": "timber_log",
      "palette": [
       {
        "colour": "#3a2c22",

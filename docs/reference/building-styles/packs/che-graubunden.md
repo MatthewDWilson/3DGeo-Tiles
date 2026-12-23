@@ -6,6 +6,6 @@
 - Distinct: Engadine houses, farmhouses, shop houses and blocks (white thick render, very small windows, cart doors); dark Walser log houses and barns on masonry bases; roofs of metal sheet, fibre cement and stone slab in greys; flat-roofed resort blocks and a grand hotel; stone core houses of the southern valleys.
 - Confidence: low. Storeys and eras are GWS statistics; material shares and colours are the survey's judged columns.
 - Dark: real here. Walser log house 0.13 of houses, dark shares in the timber-clad house, most farm buildings.
-- Materials missing: squared-log wall (`timber_log`), drawn as `weatherboard_painted`; sgraffito render has no material.
+- Materials: the squared-log wall (`timber_log`) is now used on the three log looks. Materials missing: sgraffito render has no material.
 - Not expressible: sgraffito, funnel reveals, oriels, uneven window spacing, timber gable over rendered storeys, boarded barn bays; the three sub-regions need a rule finer than the canton (Engadine, Walser, Chur valley).
 - Candidate shared looks: none `intl-`; the timber-clad chalet and resort apartment house fit che-valais, che-prealps and AUT.

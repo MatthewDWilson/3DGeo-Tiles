@@ -632,9 +632,9 @@
     "label": "Weathered cedar-shingle house",
     "weight": 0.11,
     "eras": "1700-now",
-    "note": "The library has no timber wall shingle; drawn with the hung-tile material in weathered-cedar colours. The wing is the rear ell.",
+    "note": "Drawn with the timber shingle wall material (timber_shingle_wall) in weathered-cedar colours. The wing is the rear ell.",
     "wall": {
-     "material": "tile_hung",
+     "material": "timber_shingle_wall",
      "palette": [
       {
        "colour": "#8c8578",

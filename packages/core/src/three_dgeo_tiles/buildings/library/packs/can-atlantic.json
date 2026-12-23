@@ -343,9 +343,9 @@
     "label": "Wood-shingled house",
     "weight": 0.1,
     "eras": "1800-now",
-    "note": "No wall material for wood shingles exists in the library; painted weatherboard in weathered colours stands in (listed as missing in the report). The half-storey counts as a second storey.",
+    "note": "Wood-shingle walls, drawn with the timber shingle wall material (timber_shingle_wall) in weathered colours. The half-storey counts as a second storey.",
     "wall": {
-     "material": "weatherboard_painted",
+     "material": "timber_shingle_wall",
      "palette": [
       {
        "colour": "#8a8378",
@@ -1779,9 +1779,9 @@
     "label": "Weathered shingled barn",
     "weight": 0.06,
     "eras": "1820-1930",
-    "note": "No wall material for wood shingles; weatherboard in weathered colours stands in.",
+    "note": "Wood-shingle walls, drawn with the timber shingle wall material (timber_shingle_wall) in weathered colours.",
     "wall": {
-     "material": "weatherboard_painted",
+     "material": "timber_shingle_wall",
      "palette": [
       {
        "colour": "#8a8378",
