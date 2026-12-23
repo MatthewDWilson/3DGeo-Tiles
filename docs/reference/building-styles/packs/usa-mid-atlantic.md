@@ -1,0 +1,12 @@
+# usa-mid-atlantic: style pack 0.1.0 (batch 3). Check: `OK usa-mid-atlantic: 55 looks`
+- **Looks:** 55 (7/7/7/7/6/7/7/7 by class): shared `intl-` 16, national 24, regional 15. Written by `usa_a_gen.py`.
+- **Regional (new ids):** brick-colonial-house, postwar-cape, mid-atlantic-split-level (L), stone-colonial-house (L), brick-porch-rowhouse, brick-twin-house, brownstone-row, brick-tenement-walk-up, postwar-brick-slab-block, rowhouse-corner-store, brick-loft-block, brick-apartment-tower, brick-garage-workshop, pennsylvania-bank-barn, stone-farmhouse (T).
+- **Distinct (survey: brick row-house cities, brick apartment blocks, sided two-storey suburbs):** brick is 0.69 of attached houses (porch-front rows 0.26, old flat-roofed rows 0.17, twins, brownstones) and 0.77 of apartments; flat roofs on about half of rows; sided two-storey 0.34 of houses; masonry setback tower first among towers; bank barn first among farm buildings.
+- **Non-rectangular houses:** sided-two-storey, sided-ranch, mid-atlantic-split-level, stone-colonial-house (L).
+- **Dark:** uncommon. dark-sided-modern 0.04, panel-townhouse-dark 0.05; brownstone fronts are dark brown by material.
+- **Confidence: low.** Every weight is judgement; no RECS microdata figure is used or cited. Types follow the survey's text; colours follow its columns, which are judgement.
+- **Materials missing:** Formstone (drawn as grey and buff brick), cast iron (pale brick), brownstone as a front only (drawn `stone_ashlar` all round).
+- **Cannot express:** cornices and parapets, bay windows, dormers and half storeys (cape, twin), fire escapes, a shop ground floor under a house, two wall materials (split-level, brownstone front with brick sides), bowstring roofs, forebay and stone gable ends of the bank barn.
+- **Left out for room:** brick-two-storey and brick-ranch (houses), sided-duplex, mansard rows, intl-precast-apartment-block.
+- **Proposed national looks:** a split-level house (also regional in usa-midwest), a Cape Cod house (also in usa-new-england), a brick twin, `brick-apartment-tower` (fits usa-midwest), `brick-garage-workshop` (fits usa-midwest, usa-new-england).
+- **Look at first:** the row-house split (porch-front 0.26 against old plain rows 0.17); upstate New York and western Pennsylvania look like the Midwest and are under-served by this pack.

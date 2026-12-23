@@ -1,0 +1,12 @@
+# gbr-northern-ireland: style pack report (0.1.0, draft, batch 3)
+- Looks: 49 in 8 classes; shared `intl-` 17; national (gbr.json) 19; regional 13.
+- Regional: pebbledash-bungalow, painted-render-house, pebbledash-semi, basalt-and-brick-house, pebbledash-council-terrace, painted-front-terrace, rendered-village-row, ulster-stone-town-building, belfast-linen-mill, ulster-rendered-farmhouse, ulster-stone-barn, whitewashed-outbuilding-range, block-and-tin-byre.
+- National looks with overrides: estate-red-brick-house, brick-bungalow, interwar-bay-semi, post-war-brick-terrace, victorian-red-brick-terrace, new-build-townhouse-row (pitched roof), rendered-market-town-shop, victorian-brick-shop-parade, brick-pantile-farm-range (no pantiles); smaller intl slab block and distribution shed.
+- Distinct (survey: newest stock, 21% bungalows, rendered rural houses, red-brick Belfast terraces, very few flats): two bungalow looks hold 0.32 of houses and `no_lidar` gives 0.33 one-storey; render 0.50 of houses; Belfast brick terraces with painted fronts; whitewashed farms under slate and red-oxide tin; 5 apartment looks.
+- Dark: rare. `basalt-and-brick-house` 0.05 (Antrim basalt, judgement: the survey gives stone 0.05 without naming it); dark brick 0.15 in the townhouse palette.
+- Confidence low: the NI House Condition Survey was not read by the survey; nothing on non-domestic or farm stock; no web sources opened.
+- Pebbledash: `pebbledash-bungalow`, `pebbledash-semi`, `pebbledash-council-terrace` use `render_pebbledash`; farmhouses and village rows are roughcast (`render_rough`).
+- Proposed national looks: as in the other two reports; `ulster-rendered-farmhouse` and `pebbledash-bungalow` would also suit IRL.
+- Weights off the survey: industrial brick is 0.33 (survey 0.30) because `belfast-linen-mill` 0.06 takes the stone share 0.03, which has no look.
+- Format cannot express: brick below and render above on semis, ground-floor bays, painted quoins and window bands, the dry-dash finish as distinct from wet pebbledash.
+- Look first at: the bungalow shares, and whether the basalt house belongs at all.

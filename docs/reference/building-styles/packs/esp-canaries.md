@@ -1,0 +1,12 @@
+# esp-canaries: style pack 0.1.0, report
+- Check: `OK esp-canaries: 47 looks`. No web requests: survey and own knowledge only.
+- Looks: 14 shared (`intl-`), 19 national (`use`, 12 of them with overrides), 14 regional (`cnr-`; `can-` is taken by the Cantabrian pack).
+- Regional: cnr-coloured-flat-house, cnr-traditional-tiled-house (L), cnr-unrendered-block-house, cnr-basalt-house (L), cnr-coloured-flat-row-house, cnr-unrendered-block-row-house, cnr-terrera-house, cnr-balcony-town-house, cnr-basalt-row-house, cnr-coloured-low-block, cnr-unrendered-block-flats, cnr-basalt-farmhouse (L), cnr-white-flat-farmhouse (L), cnr-basalt-store.
+- Distinct: flat roofs (0.70 of houses, 0.85 of rows, 0.92 of apartments, as the survey), strong wall colours (yellow, ochre, pink, blue, green), bare concrete block as a look in three classes, dark basalt, pine balconies, low hipped tile roofs on old houses, fewer roller blinds.
+- Weights follow the survey's wall and roof-form shares (judgement, one photograph of Las Palmas); storeys are census figures.
+- Confidence: low (the survey's own grade for the region).
+- Dark variants: basalt looks in four classes (houses 0.08, rows 0.05, farmhouse 0.25, store 0.10) and med-dark-modern-villa 0.03.
+- Materials missing: none. Basalt uses `stone_rubble` in dark grey; the red-painted roof terrace is a colour of `concrete_slab`.
+- Not expressible: white surrounds on basalt walls (a light `trim` only), basalt corners on white houses, roof-top water tanks and half-built upper floors, a painted front on a bare-block house.
+- Proposed national looks: a flat-roofed white farmhouse (cnr-white-flat-farmhouse with the Mediterranean `ibiza-farmhouse`). `med-rendered-shop` is used with a flat roof; `masia-rendered` stands in for the rendered Canarian farmhouse.
+- Look first: the colour mix of the two painted looks, and the bare-block share (0.12 to 0.20), both from one photograph.

@@ -1,0 +1,549 @@
+{
+ "format": 1,
+ "id": "aus-new-south-wales",
+ "version": "0.1.0",
+ "region": "aus-new-south-wales",
+ "name": "New South Wales and the Australian Capital Territory",
+ "description": "Sydney, Newcastle, Wollongong, Canberra and their towns: single-storey brick houses under terracotta or concrete tile, a large fibro stock, stuccoed and sandstone terraces in inner Sydney, three-storey brick walk-up flats, awninged high-street shops, and glass and precast towers.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/AUS.md",
+  "confidence": "medium",
+  "note": "No built site in Australia, so nothing is measured. House and flat wall shares start from the national 1999 housing survey and the 2008 state figures for fibro and brick veneer; the split of each material between looks, most roof shares, all colours beyond the survey's (judgement) colour columns, windows, sizes and every non-residential look are the compiler's judgement, not yet checked by a person. In no_lidar the survey's 'complex' roofs are counted as hip, 'sawtooth' as shed and 'barrel' as gable; storey shares are judgement around the survey's range and mode."
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "use": "brick-veneer-tile-house",
+    "weight": 0.44
+   },
+   {
+    "use": "federation-brick-bungalow",
+    "weight": 0.12,
+    "note": "Terracotta Marseille tile is clay_pantile (interlocking clay tile). The hip-and-gable roof is drawn as a gable with an L plan."
+   },
+   {
+    "use": "contemporary-render-house",
+    "weight": 0.07
+   },
+   {
+    "use": "two-storey-brick-project-home",
+    "weight": 0.1
+   },
+   {
+    "use": "dark-clad-contemporary-house",
+    "weight": 0.03,
+    "note": "Dark variant. Dark timber or metal cladding is drawn as render_smooth so that one material carries the look."
+   },
+   {
+    "use": "fibro-cottage",
+    "weight": 0.12
+   },
+   {
+    "use": "weatherboard-cottage",
+    "weight": 0.12
+   }
+  ],
+  "attached_house": [
+   {
+    "use": "brick-townhouse-row",
+    "weight": 0.4
+   },
+   {
+    "use": "brick-villa-units",
+    "weight": 0.28
+   },
+   {
+    "use": "brick-semi-detached-pair",
+    "weight": 0.08,
+    "note": "Drawn as the pair."
+   },
+   {
+    "use": "stucco-terrace-iron-lace",
+    "weight": 0.13,
+    "note": "One house of a row. The cast-iron lace is not drawn; the balcony and veranda carry it."
+   },
+   {
+    "id": "sandstone-terrace",
+    "label": "Sandstone terrace",
+    "weight": 0.02,
+    "eras": "1830-1880",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#c9a66b",
+       "weight": 0.55
+      },
+      {
+       "colour": "#d8c49a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b08f5a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.5,
+     "storey_m": 3.2,
+     "width": 0.34,
+     "height": 0.55,
+     "sill_m": 0.7,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.25
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.15
+      },
+      {
+       "colour": "#1f2021",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      }
+     ]
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.8,
+     "width_share": 0.2
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.5,
+      "slate": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#888b8a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a4a4d",
+       "weight": 0.35
+      },
+      {
+       "colour": "#c9cbc8",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "balcony": {
+     "share": 0.3,
+     "kind": "timber or iron balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 5.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 30
+    }
+   },
+   {
+    "use": "contemporary-townhouse-render",
+    "weight": 0.09,
+    "note": "Dark variant by palette share (about 35% of this look, 3% of attached houses)."
+   }
+  ],
+  "apartment_block": [
+   {
+    "use": "brick-walk-up-tiled",
+    "weight": 0.36
+   },
+   {
+    "use": "brick-walk-up-flat-roof",
+    "weight": 0.18
+   },
+   {
+    "use": "interwar-dark-brick-flats",
+    "weight": 0.06,
+    "note": "Dark variant: built dark."
+   },
+   {
+    "use": "rendered-balcony-block",
+    "weight": 0.2
+   },
+   {
+    "use": "intl-precast-apartment-block",
+    "weight": 0.2,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Statistics that concrete panel is the commonest wall of new New South Wales apartments (aus-14). The weight (survey precast 0.10, glass 0.04, fibre cement 0.02 and part of concrete), colours and size are judgement."
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "use": "high-street-brick-shop",
+    "weight": 0.29,
+    "note": "One shop of a row. The footpath awning is the canopy."
+   },
+   {
+    "use": "corner-pub-veranda-hotel",
+    "weight": 0.04,
+    "note": "The veranda runs along both street fronts; width_share 1 stands for that. Painted brick is a palette colour."
+   },
+   {
+    "use": "high-street-rendered-shop",
+    "weight": 0.28,
+    "note": "One shop of a row."
+   },
+   {
+    "use": "intl-precast-retail-box",
+    "weight": 0.17,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement: the survey's shop row is all judgement and copies the national pattern. Weight from the survey's precast share (0.15)."
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.12,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement: the survey's shop row is all judgement and copies the national pattern. Weight from the survey's metal (0.07) and glass (0.05) shares."
+   },
+   {
+    "use": "block-shop-or-office",
+    "weight": 0.1
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.35,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement: the survey's office row is all judgement and copies the national pattern. Weight from the survey's glass share (0.35)."
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.3,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement: the survey's office row is all judgement and copies the national pattern. Weight from the survey's precast share (0.25) and part of concrete."
+   },
+   {
+    "use": "rendered-concrete-office",
+    "weight": 0.15
+   },
+   {
+    "use": "brick-office-block",
+    "weight": 0.15
+   },
+   {
+    "id": "sydney-sandstone-building",
+    "label": "Sandstone commercial or public building",
+    "weight": 0.05,
+    "eras": "1850-1930",
+    "note": "Columns, cornices and carved detail are not expressible; individual landmarks belong to the landmark policy.",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#c9a66b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#d8c49a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b08f5a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.6,
+     "storey_m": 4.5,
+     "width": 0.35,
+     "height": 0.55,
+     "sill_m": 1.0,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.25
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.15
+      },
+      {
+       "colour": "#1f2021",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.0,
+     "height_m": 3.0
+    },
+    "porch": {
+     "kind": "arcade",
+     "depth_m": 3.0,
+     "width_share": 0.8
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.3,
+      "corrugated_metal": 0.3,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#888b8a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a4a4d",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a9a9a6",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 30.0,
+     "depth_m": 25.0,
+     "roof_form": "hip",
+     "pitch_deg": 25
+    }
+   }
+  ],
+  "tower": [
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.45,
+    "typical": {
+     "storeys": 35
+    },
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement; the survey's office row is all judgement. Towers are post-1960 because a height limit of about 45 m held until the late 1950s (literature, aus-29)."
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.25
+   },
+   {
+    "use": "apartment-tower-balconies",
+    "weight": 0.3
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.45,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): The types are literature (aus-21, aus-22, aus-32); all shares are judgement. Weight from the survey's metal cladding share (0.45)."
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.3,
+    "typical": {
+     "roof_form": "gable",
+     "pitch_deg": 4
+    },
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): The types are literature (aus-21, aus-22, aus-32); all shares are judgement. Tilt-up has been used in Australia since 1969 (aus-32). Weight from the survey's precast share (0.30)."
+   },
+   {
+    "use": "brick-sawtooth-factory",
+    "weight": 0.13
+   },
+   {
+    "use": "intl-block-workshop",
+    "weight": 0.08,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): The types are literature (aus-21, aus-22, aus-32); all shares are judgement. Weight from the survey's concrete block share (0.08)."
+   },
+   {
+    "use": "fibro-factory-shed",
+    "weight": 0.04,
+    "note": "Corrugated fibro walling is drawn as flat fibre_cement_sheet."
+   }
+  ],
+  "farm_building": [
+   {
+    "use": "corrugated-machinery-shed",
+    "weight": 0.34
+   },
+   {
+    "use": "corrugated-shearing-shed",
+    "weight": 0.16,
+    "note": "The raised floor on stumps and the lean-to sheep pens are not expressible."
+   },
+   {
+    "use": "weatherboard-homestead",
+    "weight": 0.2
+   },
+   {
+    "use": "brick-farmhouse",
+    "weight": 0.14,
+    "note": "Stone homesteads (survey share 0.04) are folded into this look as a palette colour."
+   },
+   {
+    "use": "fibro-farm-cottage",
+    "weight": 0.16
+   }
+  ]
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.8,
+    "2": 0.2
+   },
+   "storey_m": 2.7,
+   "roof_forms": {
+    "hip": 0.65,
+    "gable": 0.3,
+    "shed": 0.03,
+    "flat": 0.02
+   },
+   "pitch_deg": [
+    18,
+    35
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.3,
+    "2": 0.6,
+    "3": 0.1
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "gable": 0.45,
+    "hip": 0.4,
+    "shed": 0.1,
+    "flat": 0.05
+   },
+   "pitch_deg": [
+    18,
+    35
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "2": 0.08,
+    "3": 0.5,
+    "4": 0.15,
+    "5": 0.08,
+    "6": 0.07,
+    "8": 0.07,
+    "12": 0.05
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "flat": 0.45,
+    "hip": 0.4,
+    "gable": 0.15
+   },
+   "pitch_deg": [
+    15,
+    27
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.65,
+    "2": 0.3,
+    "3": 0.05
+   },
+   "storey_m": 4.0,
+   "roof_forms": {
+    "flat": 0.35,
+    "shed": 0.3,
+    "gable": 0.2,
+    "hip": 0.15
+   },
+   "pitch_deg": [
+    3,
+    25
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.15,
+    "4": 0.2,
+    "5": 0.15,
+    "6": 0.2,
+    "8": 0.15,
+    "10": 0.1,
+    "12": 0.05
+   },
+   "storey_m": 3.8,
+   "roof_forms": {
+    "flat": 0.9,
+    "hip": 0.05,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    3,
+    25
+   ]
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 7.0,
+   "roof_forms": {
+    "gable": 0.7,
+    "shed": 0.23,
+    "flat": 0.07
+   },
+   "pitch_deg": [
+    3,
+    15
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.95,
+    "2": 0.05
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "gable": 0.63,
+    "hip": 0.22,
+    "shed": 0.15
+   },
+   "pitch_deg": [
+    10,
+    35
+   ]
+  }
+ }
+}

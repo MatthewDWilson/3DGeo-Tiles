@@ -14,6 +14,14 @@ stage runs unchanged:
   neighbourhood dropped), filled under the forest from a plane trend plus residuals
   spread by normalised convolution with a heavy-tailed kernel, and smoothed. With no
   open ground at all it falls back to surface minus canopy height.
+- **Water is not ground:** GLO-30 flattens water bodies to one height (its water edits).
+  Cells of such flat areas (every 3 × 3 neighbour equal on the native grid, at least
+  ``water_min_cells`` cells, grown by one cell) are not used as open ground. Their
+  GLO-30 height is the water surface: the terrain there is a nominal bed ``water_bed_m``
+  below it, the surface model keeps the water surface, and the points carry water
+  returns (class 9) at it, so the water stage takes its level from them (as from LiDAR)
+  with the bed clear below. At Mamirauá the river is a third of the AOI and had dragged
+  the várzea floor down to low water (ADR 0097).
 - **Surface (``output: dsm``):** terrain plus canopy height.
 - **Points (``output: points``):** LAZ tiles of ``tile_m``, in the region's CRS: ground
   (class 2) on a 2 m grid, and ``veg_per_axis``² vegetation points (class 5) per 1 m
@@ -44,7 +52,7 @@ from three_dgeo_tiles.sources.zenodo_cog import bbox_key, extract_window
 
 log = get_logger(__name__)
 
-ALGORITHM = "4"  # 3: plane trend + heavy-tailed normalised convolution; outliers dropped
+ALGORITHM = "5"  # 4: plane trend + normalised convolution, outliers dropped; 5: water out
 OUTPUTS = ("dtm", "dsm", "points")
 DEFAULTS: dict[str, float] = {
     "res_m": 1.0,
@@ -55,6 +63,8 @@ DEFAULTS: dict[str, float] = {
     "smooth_m": 15.0,
     "outlier_m": 5.0,
     "tile_m": 500.0,
+    "water_min_cells": 9.0,
+    "water_bed_m": 1.0,
 }
 F32 = npt.NDArray[np.float32]
 
@@ -137,14 +147,61 @@ def _fill(
     return np.where(k, vals, est) if keep else est
 
 
-def model_terrain(dsm: F32, chm: F32, p: dict[str, float]) -> F32:
+def flat_water(
+    src: Path, window: tuple[float, float, float, float], res: float, min_cells: float
+) -> npt.NDArray[np.bool_]:
+    """GLO-30's flattened water on the ``window`` grid: see the module docstring."""
+    import rasterio
+    from rasterio.transform import from_origin
+    from rasterio.warp import Resampling, reproject
+    from scipy import ndimage
+
+    with rasterio.open(src) as s:
+        g = s.read(1).astype(np.float64)
+        flat = (ndimage.maximum_filter(g, 3) - ndimage.minimum_filter(g, 3)) == 0
+        flat &= np.isfinite(g)
+        lab, n = ndimage.label(flat)
+        if n:
+            sizes = np.asarray(ndimage.sum(flat, lab, range(1, n + 1)))
+            flat = np.isin(lab, 1 + np.flatnonzero(sizes >= min_cells))
+        flat = ndimage.binary_dilation(flat)
+        x0, y0, x1, y1 = window
+        out = np.zeros((round((y1 - y0) / res), round((x1 - x0) / res)), dtype=np.uint8)
+        reproject(
+            flat.astype(np.uint8),
+            out,
+            src_transform=s.transform,
+            src_crs=s.crs,
+            dst_transform=from_origin(x0, y1, res, res),
+            dst_crs=crs.horizontal_crs(),
+            resampling=Resampling.nearest,
+        )
+    return out.astype(bool)
+
+
+def model_terrain(
+    dsm: F32, chm: F32, p: dict[str, float], water: npt.NDArray[np.bool_] | None = None
+) -> F32:
     """Ground heights from a surface model ``dsm`` and canopy heights ``chm`` on the same
-    grid (``p['res_m']``): see the module docstring."""
+    grid (``p['res_m']``), with ``water`` (``flat_water``) left out of the open ground and
+    kept at its surface height: see the module docstring."""
+    land = _model_land(dsm, chm, p, water)
+    if water is None or not water.any():
+        return land
+    bed = float(p.get("water_bed_m", DEFAULTS["water_bed_m"]))
+    return np.where(water & np.isfinite(dsm), dsm - bed, land).astype(np.float32)
+
+
+def _model_land(
+    dsm: F32, chm: F32, p: dict[str, float], water: npt.NDArray[np.bool_] | None
+) -> F32:
     from scipy.ndimage import distance_transform_edt, gaussian_filter
 
     res = p["res_m"]
     chm = np.nan_to_num(chm, nan=0.0)
     open_ = chm < p["open_max_m"]
+    if water is not None:
+        open_ &= ~water
     far = distance_transform_edt(open_) * res >= p["edge_m"]
     ok = far & np.isfinite(dsm)
     h, w = dsm.shape
@@ -178,9 +235,10 @@ def model_terrain(dsm: F32, chm: F32, p: dict[str, float]) -> F32:
 
 def write_points(
     dtm: F32, chm: F32, window: tuple[float, float, float, float], p: dict[str, float],
-    dest_dir: Path,
+    dest_dir: Path, surface: F32 | None = None,
 ) -> list[Path]:  # fmt: skip
-    """LAZ tiles of ``p['tile_m']`` over ``window``: see the module docstring."""
+    """LAZ tiles of ``p['tile_m']`` over ``window``, with water returns (class 9) on the
+    2 m grid where ``surface`` (the water surface) is finite: see the module docstring."""
     import json
 
     import pdal
@@ -217,18 +275,23 @@ def write_points(
             sub = res / k
             offs = (np.arange(k) + 0.5) * sub - res / 2
             ox, oy = (m.ravel() for m in np.meshgrid(offs, offs))
-            n_g, n_v = int(g.sum()), int(veg.sum()) * k * k
+            wet = np.zeros_like(g) if surface is None else (g & np.isfinite(surface[r0:r1, c0:c1]))
+            n_g, n_v, n_w = int(g.sum()), int(veg.sum()) * k * k, int(wet.sum())
             jx = np.repeat(ox[None, :], veg.sum(), 0).ravel() + rng.uniform(-0.4, 0.4, n_v) * sub
             jy = np.repeat(oy[None, :], veg.sum(), 0).ravel() + rng.uniform(-0.4, 0.4, n_v) * sub
-            a = np.zeros(n_g + n_v, dtype=[("X", "f8"), ("Y", "f8"), ("Z", "f8"),
+            a = np.zeros(n_g + n_v + n_w, dtype=[("X", "f8"), ("Y", "f8"), ("Z", "f8"),
                                            ("Classification", "u1")])  # fmt: skip
             t = dtm[r0:r1, c0:c1]
             a["X"][:n_g], a["Y"][:n_g], a["Z"][:n_g] = xs[g], ys[g], t[g]
             a["Classification"][:n_g] = 2
-            a["X"][n_g:] = np.repeat(xs[veg], k * k) + jx
-            a["Y"][n_g:] = np.repeat(ys[veg], k * k) + jy
-            a["Z"][n_g:] = np.repeat(t[veg] + chm[r0:r1, c0:c1][veg], k * k)
-            a["Classification"][n_g:] = 5
+            a["X"][n_g : n_g + n_v] = np.repeat(xs[veg], k * k) + jx
+            a["Y"][n_g : n_g + n_v] = np.repeat(ys[veg], k * k) + jy
+            a["Z"][n_g : n_g + n_v] = np.repeat(t[veg] + chm[r0:r1, c0:c1][veg], k * k)
+            a["Classification"][n_g : n_g + n_v] = 5
+            a["X"][n_g + n_v :], a["Y"][n_g + n_v :] = xs[wet], ys[wet]
+            if n_w:
+                a["Z"][n_g + n_v :] = surface[r0:r1, c0:c1][wet]  # type: ignore[index]
+            a["Classification"][n_g + n_v :] = 9
             dest = dest_dir / f"modelled_{tx}_{ty}.laz"
             tmp = dest.with_suffix(".part.laz")
             pipe = pdal.Pipeline(
@@ -327,11 +390,16 @@ class ModelledTerrain:
         if not done.is_file():
             dsm = _warp(raw["dsm_url"], window, p["res_m"])
             chm = _warp(raw["chm_url"], window, p["res_m"])
-            dtm = model_terrain(dsm, chm, p)
+            # locks resolved before algorithm 5 have no water_min_cells
+            min_cells = float(p.get("water_min_cells", DEFAULTS["water_min_cells"]))
+            water = flat_water(raw["dsm_url"], window, p["res_m"], min_cells)
+            dtm = model_terrain(dsm, chm, p, water)
+            surface = np.where(water & np.isfinite(dsm), dsm, np.nan).astype(np.float32)
             if output == "points":
-                files = write_points(dtm, chm, window, p, outdir)
+                files = write_points(dtm, chm, window, p, outdir, surface)
             else:
-                arr = dtm if output == "dtm" else dtm + np.nan_to_num(chm, nan=0.0)
+                top = dtm + np.nan_to_num(chm, nan=0.0)
+                arr = dtm if output == "dtm" else np.where(np.isfinite(surface), surface, top)
                 files = [outdir / f"{output}.tif"]
                 write_raster(arr.astype(np.float32), window, p["res_m"], files[0])
             done.write_text("\n".join(sorted(f.name for f in files)) + "\n", encoding="utf-8")

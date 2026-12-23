@@ -1,0 +1,12 @@
+# bra-amazon-north: report (batch 2, staged, not checked by a person)
+- Looks: 49 (10 shared `intl-`, 19 copies of bra-southeast, 11 changed copies, 9 new).
+- Copies (same id, only the weight differs): casa-contemporanea-escura, predio-popular, predio-antigo-rebocado, predio-autoconstruido, predio-pastilha, predio-concreto-varanda, edificio-comercial-rebocado, edificio-pastilha-comercial, edificio-granito, torre-residencial-varanda, torre-pastilha, torre-residencial-vidro, sobrado-comercial, loja-pastilha, comercio-bloco-aparente, galpao-bloco, galpao-rebocado, galpao-tijolo, galpao-rural-telha.
+- Changed copies (same id and label): casa-terrea-telha, casa-bloco-aparente, casa-platibanda-fibrocimento, casa-laje, sobrado-geminado-fibrocimento, autoconstrucao-bloco-aparente, casa-geminada-telha, autoconstrucao-laje, loja-terrea, casa-de-colono, casa-rural-tijolo.
+- New: casa-terrea-fibrocimento, casa-de-madeira-palafita, palafita-em-fileira, casa-geminada-fibrocimento, sobrado-reassentamento, comercio-de-madeira, casa-ribeirinha-palafita, casa-ribeirinha-palha, casa-flutuante.
+- Distinct: sheet roofs (fibre cement and metal on 0.7 of houses, clay tile on 0.2), timber board houses on stilts (0.21 detached, 0.22 of rows), almost no slabs (0.05), single-storey self-built rows, riverside stilt, thatched and floating houses.
+- Confidence: low. Timber 0.19, render 0.70, slab-only 0.05 and favela storeys rest on statistics; everything else is judgement from four photographs. Tapajos gives no measured building evidence. No web requests made.
+- Dark variants: rare; one low-weight dark look kept (`casa-contemporanea-escura`, 0.03). Unpainted grey-brown timber is a palette share (about 0.55) of the timber looks.
+- Materials missing: horizontal unpainted sawn boards (used `weatherboard_painted` with weathered colours); palm thatch uses `thatch`.
+- Cannot express: stilts and a raised floor (given as a 1.2 m dark base), boardwalk streets, houses on rafts, the indigenous maloca (not in the survey table, left out).
+- Flats, offices and industry copy the national pattern; `intl-distribution-shed` added for Manaus on judgement alone.
+- Look first at: the stilt stand-in, and whether Roraima and eastern Para (mostly masonry) are served by this pack.

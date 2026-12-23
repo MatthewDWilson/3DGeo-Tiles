@@ -1,0 +1,11 @@
+# esp-madrid: style pack 0.1.0, report
+- Check: `OK esp-madrid: 49 looks`. No web requests: survey and own knowledge only.
+- Shared (`intl-`): 14. Copies of esp-mediterranean with only the weight changed: 16. Changed copies: 9 (med-rendered-villa, med-brick-house, med-brick-adosado, med-rendered-adosado, med-brick-block, med-rendered-balcony-block, med-eixample-block, med-stone-clad-office, masia-rendered). New: 10.
+- New looks: mad-sierra-granite-chalet (L), mad-rendered-slate-chalet, mad-brick-town-house, mad-granite-village-house, mad-poblado-low-house, mad-brick-tiled-block, mad-brick-estate-tower-block, mad-granite-farm-building, mad-brick-farm-range, mad-black-slate-barn.
+- Distinct: brick leads everywhere (apartments 0.70 across three brick looks, adosado rows 0.42, houses 0.30); granite and slate looks for the sierra; steeper roofs (20-35 degrees) with concrete tile; taller office and tower mix (curtain wall 0.40, 35-storey tower).
+- Confidence: low. Census gives class shares, storeys and eras; the brick share rests on one photograph and judgement.
+- Dark variants: med-dark-modern-villa 0.03 and mad-black-slate-barn 0.05 (dark slate-stone walls, the north-east villages).
+- Materials missing: none needed. Slate stone as a wall uses `stone_rubble` in a dark colour.
+- Not expressible: green awnings (balcony `kind` text only), brick bands and window heads, attic set-backs of the ensanche block, brick-and-panel farm walls (one wall material).
+- `med-eixample-block` is reused for the Madrid ensanche with a tiled hip roof; its id is Barcelona's word. A neutral id would be better.
+- Look first: the apartment weights (the survey's 0.65 brick is its weakest number) and the sierra share of houses (0.28).

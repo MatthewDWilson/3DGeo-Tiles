@@ -1,0 +1,125 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "3DGeo-Tiles building materials (ADR 0115)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "materials"
+ ],
+ "properties": {
+  "format": {
+   "const": 1
+  },
+  "materials": {
+   "type": "object",
+   "minProperties": 1,
+   "propertyNames": {
+    "pattern": "^[a-z][a-z0-9_]*$"
+   },
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "kind",
+     "label",
+     "generator",
+     "params",
+     "repeat_m",
+     "tintable",
+     "roughness",
+     "licence",
+     "credit"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "wall",
+       "roof"
+      ]
+     },
+     "label": {
+      "type": "string",
+      "minLength": 1
+     },
+     "generator": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "The generator that draws the material (written with the facade renderer, ADR 0115 section 7)."
+     },
+     "params": {
+      "type": "object",
+      "description": "The generator's parameters; lengths in metres.",
+      "additionalProperties": {
+       "type": [
+        "number",
+        "string",
+        "boolean",
+        "array"
+       ]
+      }
+     },
+     "repeat_m": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "description": "The real repeat, along and up the wall (or along the eave and down the slope)."
+     },
+     "tintable": {
+      "type": "boolean",
+      "description": "Near-white, multiplied by the building's colour."
+     },
+     "joint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "lightness"
+      ],
+      "properties": {
+       "lightness": {
+        "type": "number",
+        "minimum": -1,
+        "maximum": 1,
+        "description": "Lightness relative to the wall colour: 0.25 is lighter, -0.2 darker."
+       }
+      }
+     },
+     "roughness": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "legacy_pattern": {
+      "enum": [
+       "punched",
+       "glazed",
+       "cladding",
+       "corrugated",
+       "tile",
+       "membrane",
+       "gravel"
+      ],
+      "description": "Today's generated texture that stands in for this material until the renderer exists (the gallery's fallback, and how existing styles map onto materials)."
+     },
+     "licence": {
+      "enum": [
+       "CC-BY-4.0",
+       "CC0-1.0"
+      ]
+     },
+     "credit": {
+      "type": "string",
+      "minLength": 1
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}
