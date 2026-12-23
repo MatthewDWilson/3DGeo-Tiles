@@ -484,9 +484,10 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
 - **Merged:** #116 (0.81.0: ADR 0114, plan section I, the fourth agent's rows) and #117 (0.84.0: ADR 0115, the style-pack format, agreed with the Phase 2 agent and `procgen`).
 - **Survey (PR #119):** method, ten pilot countries (NZL, AUS, USA, CAN, CHE, LUX, DEU, GBR, ESP, BRA), 71 regions, 497 region-and-class rows, 521 sources, joined and checked by `scripts/catalogue/building_styles_join.py` (0 problems). No row has high confidence: 111 medium, 386 low. Evidence behind the rows: literature 173, statistics 168, judgement 143, photographs 8, measured 5. Measured statistics from 12 of our own products are in `docs/reference/building-styles/measured.md`.
 - **Landmark policy (PR #118):** a draft for the owner, reviewed by `m12`; ten open questions at its end.
-- **Style library and gallery (draft PR #122):** the first pack, `nzl-canterbury` (25 looks, 8 classes), drawn in the building gallery with preview walls. "Ready for look" sent to the owner on 2026-12-23 with screenshots; it merges after the look.
+- **Style library and gallery (PR #122, 0.94.0):** the first pack, `nzl-canterbury` (25 looks, 8 classes), drawn in the building gallery with preview walls. The owner looked and said "Merge #122" (hub #41, 2026-12-23 17:01 UTC). Nothing in a build uses the library yet.
+- **The owner's notes from the look:** doors more obvious; eaves, verandas and balconies; a dark variant of each building; some houses that are not rectangles (L-shaped); 5 to 7 looks per class; first packs for the other nine pilot countries before the rest of New Zealand, reusing types across countries where they overlap.
 - **Open decision:** P2-36 on #23 (how the US housing microdata was fetched).
-- **Next:** the owner's look; then the other New Zealand packs and the pilot countries' first packs; step 2 of ADR 0115 (the `building.pack` wiring) comes to #23 first.
+- **Next:** the nine pilot countries' first packs and the Canterbury changes above; step 2 of ADR 0115 (the `building.pack` wiring) comes to #23 first.
 - **Blocked:** nothing.
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)

@@ -2,9 +2,16 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.94.0] — 2026-12-23
+## [0.95.0] — 2026-12-24
 
 - Mamirauá várzea site (ADR 0097; plan M14 item 5, the owner's option (a), hub #24): profile `br-mamiraua` and AOI `mamiraua-eba-1012`, about 8.7 km² on the north bank of the Rio Solimões around km 6–10 of INPE's EBA LiDAR transect 1012. It is built like Tapajós from Copernicus GLO-30, the Meta/WRI 1 m canopy height, Sentinel-2 (20MKB, 2024-08-18) and Overture, in region `br-utm20`. Two fixes it needed: an Overture record that spans the globe no longer reaches GEOS with infinite coordinates (its far parts are dropped in the region's projection), and a roadless AOI gets an empty transport layer, as an AOI without water already gets an empty water layer. The modelled terrain (algorithm 5) no longer takes GLO-30's flattened water as ground (it is the water surface, with a nominal bed 1 m below and modelled water returns at it): at Mamirauá the river had pulled the várzea floor down (ground under forest against the EBA LiDAR: −8.2 m before, −5.0 m after). `scripts/evaluate/mamiraua_lidar.py` measures it. Existing sites are unchanged.
+
+## [0.94.0] — 2026-12-24
+
+- Building style library 0.1.0 (ADR 0115, step 1; workstream I): `buildings/library/` holds the material list (12 wall and 12 roof materials), the pack schema, a lock file, and the first style pack, `nzl-canterbury` (25 looks over 8 building classes, with `no_lidar` templates for 7 classes). House wall and roof shares follow the survey in `docs/reference/building-styles/`. Packs are CC BY 4.0 and ship no image files.
+- `buildings/templates.py` (flat, shed, gable and hip template shapes) and `buildings/packs.py` (load and check packs; `python -m three_dgeo_tiles.buildings.packs --write-lock`).
+- Building gallery: `scripts/catalogue/building_gallery.py` writes a static CesiumJS page (`viewer/building-gallery/`) with every look of a pack on a grid, a region switch and a 1.8 m figure. Walls are a plain preview until the facade renderer draws them. `docs/catalogue/building-gallery.md`; screenshots in `docs/evidence/building-gallery/`.
+- The owner looked at the gallery and approved the merge (hub #41, 2026-12-23 17:01 UTC). Nothing in a build uses the library yet, so products are unchanged.
 
 ## [0.93.0] — 2026-12-23
 

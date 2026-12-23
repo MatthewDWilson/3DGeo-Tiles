@@ -1,0 +1,541 @@
+{
+ "format": 1,
+ "materials": {
+  "weatherboard_painted": {
+   "kind": "wall",
+   "label": "Painted timber weatherboard",
+   "generator": "boards",
+   "params": {
+    "course_m": 0.15,
+    "relief_m": 0.012,
+    "direction": "horizontal"
+   },
+   "repeat_m": [
+    1.2,
+    0.15
+   ],
+   "tintable": true,
+   "roughness": 0.85,
+   "legacy_pattern": "punched",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.18
+   }
+  },
+  "brick": {
+   "kind": "wall",
+   "label": "Brick, running bond",
+   "generator": "brick",
+   "params": {
+    "length_m": 0.23,
+    "course_m": 0.086,
+    "joint_m": 0.01,
+    "bond": "running",
+    "relief_m": 0.004
+   },
+   "repeat_m": [
+    0.24,
+    0.172
+   ],
+   "tintable": true,
+   "roughness": 0.9,
+   "legacy_pattern": "punched",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": 0.22
+   },
+   "note": "The mortar is lighter than the brick. The wall colour is the brick's."
+  },
+  "render_smooth": {
+   "kind": "wall",
+   "label": "Smooth render or plaster",
+   "generator": "render",
+   "params": {
+    "grain_m": 0.01,
+    "relief_m": 0.001
+   },
+   "repeat_m": [
+    2.0,
+    2.0
+   ],
+   "tintable": true,
+   "roughness": 0.9,
+   "legacy_pattern": "punched",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles"
+  },
+  "render_rough": {
+   "kind": "wall",
+   "label": "Roughcast, stucco or harling",
+   "generator": "render",
+   "params": {
+    "grain_m": 0.03,
+    "relief_m": 0.006
+   },
+   "repeat_m": [
+    2.0,
+    2.0
+   ],
+   "tintable": true,
+   "roughness": 0.95,
+   "legacy_pattern": "punched",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles"
+  },
+  "stone_ashlar": {
+   "kind": "wall",
+   "label": "Dressed stone in regular courses",
+   "generator": "ashlar",
+   "params": {
+    "length_m": 0.6,
+    "course_m": 0.3,
+    "joint_m": 0.008,
+    "relief_m": 0.004
+   },
+   "repeat_m": [
+    1.2,
+    0.6
+   ],
+   "tintable": true,
+   "roughness": 0.9,
+   "legacy_pattern": "punched",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.15
+   }
+  },
+  "stone_rubble": {
+   "kind": "wall",
+   "label": "Rubble or random stone",
+   "generator": "rubble",
+   "params": {
+    "stone_m": 0.3,
+    "joint_m": 0.02,
+    "relief_m": 0.02
+   },
+   "repeat_m": [
+    1.8,
+    1.8
+   ],
+   "tintable": true,
+   "roughness": 0.95,
+   "legacy_pattern": "punched",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.2
+   }
+  },
+  "concrete_panel": {
+   "kind": "wall",
+   "label": "Precast or in-situ concrete panels",
+   "generator": "panels",
+   "params": {
+    "panel_m": [
+     3.0,
+     1.5
+    ],
+    "joint_m": 0.02,
+    "relief_m": 0.005
+   },
+   "repeat_m": [
+    3.0,
+    1.5
+   ],
+   "tintable": true,
+   "roughness": 0.85,
+   "legacy_pattern": "punched",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.25
+   }
+  },
+  "concrete_block": {
+   "kind": "wall",
+   "label": "Concrete block",
+   "generator": "brick",
+   "params": {
+    "length_m": 0.39,
+    "course_m": 0.19,
+    "joint_m": 0.01,
+    "bond": "running",
+    "relief_m": 0.003
+   },
+   "repeat_m": [
+    0.4,
+    0.4
+   ],
+   "tintable": true,
+   "roughness": 0.92,
+   "legacy_pattern": "punched",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.12
+   }
+  },
+  "metal_ribbed": {
+   "kind": "wall",
+   "label": "Ribbed or corrugated metal cladding",
+   "generator": "ribs",
+   "params": {
+    "pitch_m": 0.2,
+    "relief_m": 0.025,
+    "direction": "vertical"
+   },
+   "repeat_m": [
+    0.2,
+    3.0
+   ],
+   "tintable": true,
+   "roughness": 0.55,
+   "legacy_pattern": "cladding",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.15
+   }
+  },
+  "glass_curtain": {
+   "kind": "wall",
+   "label": "Glass curtain wall",
+   "generator": "curtain",
+   "params": {
+    "mullion_m": 0.06,
+    "panel_m": [
+     1.5,
+     3.6
+    ]
+   },
+   "repeat_m": [
+    1.5,
+    3.6
+   ],
+   "tintable": true,
+   "roughness": 0.25,
+   "legacy_pattern": "glazed",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "note": "Darker and smoother than a wall; no reflection or transparency."
+  },
+  "timber_frame_infill": {
+   "kind": "wall",
+   "label": "Timber frame with rendered infill (Fachwerk)",
+   "generator": "timber_frame",
+   "params": {
+    "post_m": 0.18,
+    "bay_m": 1.2,
+    "brace_share": 0.3,
+    "relief_m": 0.01
+   },
+   "repeat_m": [
+    2.4,
+    2.8
+   ],
+   "tintable": true,
+   "roughness": 0.9,
+   "legacy_pattern": "punched",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.55
+   },
+   "note": "The wall colour is the infill's; the frame is the darker share."
+  },
+  "fibre_cement_sheet": {
+   "kind": "wall",
+   "label": "Fibre-cement sheet with battens",
+   "generator": "panels",
+   "params": {
+    "panel_m": [
+     1.2,
+     2.4
+    ],
+    "joint_m": 0.04,
+    "relief_m": 0.008
+   },
+   "repeat_m": [
+    1.2,
+    2.4
+   ],
+   "tintable": true,
+   "roughness": 0.85,
+   "legacy_pattern": "punched",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.12
+   }
+  },
+  "corrugated_metal": {
+   "kind": "roof",
+   "label": "Corrugated metal (long-run steel, iron)",
+   "generator": "ribs",
+   "params": {
+    "pitch_m": 0.076,
+    "relief_m": 0.017,
+    "direction": "downslope"
+   },
+   "repeat_m": [
+    0.76,
+    3.0
+   ],
+   "tintable": true,
+   "roughness": 0.6,
+   "legacy_pattern": "corrugated",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.12
+   }
+  },
+  "standing_seam": {
+   "kind": "roof",
+   "label": "Standing-seam or tray metal",
+   "generator": "ribs",
+   "params": {
+    "pitch_m": 0.45,
+    "relief_m": 0.03,
+    "direction": "downslope",
+    "profile": "seam"
+   },
+   "repeat_m": [
+    0.45,
+    3.0
+   ],
+   "tintable": true,
+   "roughness": 0.5,
+   "legacy_pattern": "corrugated",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.15
+   }
+  },
+  "pressed_metal_tile": {
+   "kind": "roof",
+   "label": "Pressed metal tile",
+   "generator": "tiles",
+   "params": {
+    "length_m": 0.4,
+    "course_m": 0.37,
+    "relief_m": 0.02,
+    "profile": "pressed"
+   },
+   "repeat_m": [
+    1.2,
+    0.37
+   ],
+   "tintable": true,
+   "roughness": 0.75,
+   "legacy_pattern": "tile",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.15
+   }
+  },
+  "concrete_tile": {
+   "kind": "roof",
+   "label": "Concrete tile",
+   "generator": "tiles",
+   "params": {
+    "length_m": 0.33,
+    "course_m": 0.32,
+    "relief_m": 0.025,
+    "profile": "flat_interlocking"
+   },
+   "repeat_m": [
+    0.33,
+    0.32
+   ],
+   "tintable": true,
+   "roughness": 0.85,
+   "legacy_pattern": "tile",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.18
+   }
+  },
+  "clay_pantile": {
+   "kind": "roof",
+   "label": "Clay pantile or interlocking clay tile",
+   "generator": "tiles",
+   "params": {
+    "length_m": 0.24,
+    "course_m": 0.3,
+    "relief_m": 0.035,
+    "profile": "pan"
+   },
+   "repeat_m": [
+    0.24,
+    0.3
+   ],
+   "tintable": true,
+   "roughness": 0.85,
+   "legacy_pattern": "tile",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.2
+   }
+  },
+  "clay_barrel_tile": {
+   "kind": "roof",
+   "label": "Clay barrel (mission, Roman) tile",
+   "generator": "tiles",
+   "params": {
+    "length_m": 0.2,
+    "course_m": 0.4,
+    "relief_m": 0.07,
+    "profile": "barrel"
+   },
+   "repeat_m": [
+    0.2,
+    0.4
+   ],
+   "tintable": true,
+   "roughness": 0.85,
+   "legacy_pattern": "tile",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.3
+   }
+  },
+  "slate": {
+   "kind": "roof",
+   "label": "Slate or fibre-cement slate",
+   "generator": "tiles",
+   "params": {
+    "length_m": 0.25,
+    "course_m": 0.2,
+    "relief_m": 0.006,
+    "profile": "flat"
+   },
+   "repeat_m": [
+    0.5,
+    0.2
+   ],
+   "tintable": true,
+   "roughness": 0.7,
+   "legacy_pattern": "tile",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.12
+   }
+  },
+  "asphalt_shingle": {
+   "kind": "roof",
+   "label": "Asphalt shingle",
+   "generator": "tiles",
+   "params": {
+    "length_m": 0.33,
+    "course_m": 0.14,
+    "relief_m": 0.005,
+    "profile": "flat",
+    "grain_m": 0.003
+   },
+   "repeat_m": [
+    1.0,
+    0.14
+   ],
+   "tintable": true,
+   "roughness": 0.95,
+   "legacy_pattern": "tile",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.1
+   }
+  },
+  "membrane": {
+   "kind": "roof",
+   "label": "Membrane or built-up flat roof",
+   "generator": "sheet",
+   "params": {
+    "seam_m": 2.0,
+    "relief_m": 0.002
+   },
+   "repeat_m": [
+    4.0,
+    4.0
+   ],
+   "tintable": true,
+   "roughness": 0.8,
+   "legacy_pattern": "membrane",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.08
+   }
+  },
+  "gravel": {
+   "kind": "roof",
+   "label": "Gravel ballast",
+   "generator": "grain",
+   "params": {
+    "grain_m": 0.02,
+    "relief_m": 0.01
+   },
+   "repeat_m": [
+    2.0,
+    2.0
+   ],
+   "tintable": true,
+   "roughness": 0.98,
+   "legacy_pattern": "gravel",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles"
+  },
+  "fibre_cement": {
+   "kind": "roof",
+   "label": "Corrugated fibre-cement sheet",
+   "generator": "ribs",
+   "params": {
+    "pitch_m": 0.146,
+    "relief_m": 0.048,
+    "direction": "downslope"
+   },
+   "repeat_m": [
+    1.1,
+    2.4
+   ],
+   "tintable": true,
+   "roughness": 0.92,
+   "legacy_pattern": "corrugated",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.1
+   }
+  },
+  "concrete_slab": {
+   "kind": "roof",
+   "label": "Bare concrete slab",
+   "generator": "sheet",
+   "params": {
+    "seam_m": 4.0,
+    "relief_m": 0.002
+   },
+   "repeat_m": [
+    4.0,
+    4.0
+   ],
+   "tintable": true,
+   "roughness": 0.9,
+   "legacy_pattern": "membrane",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.06
+   }
+  }
+ }
+}
