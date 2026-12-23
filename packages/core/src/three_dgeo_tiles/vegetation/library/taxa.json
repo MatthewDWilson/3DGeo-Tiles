@@ -1,7 +1,7 @@
 {
  "note": "Taxon to crown form to archetype (ADR 0091). A tree's taxon is resolved in this order: a cultivar rule here ('cultivars'); an exact species in a model's 'species' list in tree_models.json; a species rule here ('species'); a genus in a model's 'species' list; the genus's form here ('genera'). A form names its archetype and the models to choose among by crown shape (empty: every model of the archetype chosen by shape). A form with archetype null has no archetype yet: the tree keeps its shape-rule archetype. 'leaf' is the leaf habit: E evergreen, D deciduous. Betula pendula (silver birch) is not 'weeping' here although its twigs hang: its crown is upright and round (4,015 Christchurch trees would otherwise become willows). A species rule may give its own 'leaf' where it differs from its genus (Fuchsia excorticata, tree fuchsia: deciduous, unlike garden fuchsias; ADR 0104).",
  "source": "Adapted from the M12 agent's tree scan, 2026-12-20 (hub agents/3dgeo-tiles/outbox/tree-scan, scripts/archetypes.py): genus rules from CCC Tree layer, ALTO and City of Tempe genus lists, rule-based, not validated against imagery. Added here (ADR 0091 coverage check): subtropical street-tree genera from the Gold Coast and Taipei inventories (Acmena, Backhousia, Bischofia, Buckinghamia, Cupaniopsis, Flindersia, Harpullia, Hibiscus, Millettia, Pongamia, Waterhousea, Wodyetia, Xanthostemon).",
- "version": "1.2.0",
+ "version": "1.4.0",
  "forms": {
   "araucaria_tiered": {
    "description": "Symmetric conifer with horizontal whorled tiers",
@@ -1391,7 +1391,7 @@
    "leaf": "E"
   },
   "Pyrus": {
-   "form": "small_round",
+   "form": "broad_round",
    "leaf": "D"
   },
   "Quercus": {
@@ -1683,5 +1683,11 @@
   "Racosperma": "Acacia",
   "Rhaphiolepsis": "Rhaphiolepis",
   "Waterhousia": "Waterhousea"
+ },
+ "species_fixes": {
+  "Carpinus caroliana": "Carpinus caroliniana",
+  "Carpinus turczaninovii": "Carpinus turczaninowii",
+  "Picea omorica": "Picea omorika",
+  "Sophora japonica": "Styphnolobium japonicum"
  }
 }

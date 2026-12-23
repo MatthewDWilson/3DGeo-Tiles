@@ -426,6 +426,410 @@
    "licence": "CC0 1.0",
    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
    "author": "AnRo0002"
+  },
+  {
+   "file": "leaf_eucalyptus.png",
+   "kind": "cutout",
+   "description": "River red gum (Eucalyptus camaldulensis var. obtusa), Auckland Museum Herbarium AK346107 (Brand Highway near Hill River, Western Australia, 1994); collector C. E. Ecroyd, det. S. D. Hopper: a spray of adult lanceolate, falcate leaves with buds. Image: Auckland Museum",
+   "title": "Eucalyptus camaldulensis obtusa Denhardt (AM AK346107).jpg",
+   "crop": [
+    0.12,
+    0.005,
+    0.82,
+    0.5
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Eucalyptus_camaldulensis_obtusa_Denhardt_(AM_AK346107).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Eucalyptus_camaldulensis_obtusa_Denhardt_%28AM_AK346107%29.jpg",
+   "sha1": "cceb3bf0ff7fab8c47c27ea15ab516ca7e01f07b",
+   "width": 4712,
+   "height": 7424,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "S. D. Hopper; Auckland Museum"
+  },
+  {
+   "file": "bark_eucalyptus.png",
+   "kind": "bark",
+   "description": "River red gum (Eucalyptus camaldulensis) smooth bark shedding in patches, mottled white and grey (2006)",
+   "title": "Ecorce gommier rouge.jpg",
+   "crop": [
+    0.3,
+    0.25,
+    1.0,
+    0.75
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Ecorce_gommier_rouge.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Ecorce_gommier_rouge.jpg",
+   "sha1": "fda6b8b8308b781952d27bb8020bd7cc4336d32b",
+   "width": 768,
+   "height": 1024,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Paul Venter"
+  },
+  {
+   "file": "leaf_betula.png",
+   "kind": "cutout",
+   "description": "Paper birch (canoe birch, Betula papyrifera, labelled Betula alba var. papyrifera) leaf on a herbarium sheet, Woods on Mt. Tom, Woodstock, Vermont (1918), Billings-Kittredge Herbaria",
+   "title": "Betula Alba (Canoe Birch) in Billings-Kittredge Herbaria (754f06fa-dceb-45f2-b054-10547ad39e92).tif",
+   "crop": [
+    0.655,
+    0.559,
+    0.893,
+    0.706
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Betula_Alba_(Canoe_Birch)_in_Billings-Kittredge_Herbaria_(754f06fa-dceb-45f2-b054-10547ad39e92).tif",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Betula_Alba_%28Canoe_Birch%29_in_Billings-Kittredge_Herbaria_%28754f06fa-dceb-45f2-b054-10547ad39e92%29.tif",
+   "sha1": "26219d7dc5760ad920e91f18e05360b88dcba07f",
+   "width": 5690,
+   "height": 7782,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "NPS/Boston Photo Imaging"
+  },
+  {
+   "file": "bark_betula.png",
+   "kind": "bark",
+   "description": "Silver birch (Betula pendula) trunk bark, Rheinbogen, Hockenheim, Germany (March 2013)",
+   "title": "20130315Birke Hockenheim2.jpg",
+   "crop": [
+    0.25,
+    0.5,
+    0.6,
+    0.765
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:20130315Birke_Hockenheim2.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/20130315Birke_Hockenheim2.jpg",
+   "sha1": "c46a728fd992b6253ddd7f66d3765ccb4ba0572b",
+   "width": 1875,
+   "height": 2500,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "AnRo0002"
+  },
+  {
+   "file": "leaf_picea.png",
+   "kind": "needle",
+   "description": "Blue spruce (Picea pungens) shoots against a dark background, North Dakota (USDA-NRCS PLANTS Database)",
+   "title": "Picea pungens branch.jpg",
+   "crop": [
+    0.0,
+    0.31,
+    0.61,
+    0.96
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Picea_pungens_branch.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Picea_pungens_branch.jpg",
+   "sha1": "fc7ccc7bbb255c291644b110674ebc8fe7e93e7d",
+   "width": 1536,
+   "height": 1036,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "USDA-NRCS PLANTS Database / Herman, D.E. et al. 1996. North Dakota tree handbook. USDA NRCS ND State Soil Conservation Committee; NDSU Extension and Western Area Power Admin., Bismarck, ND.",
+   "background": "border"
+  },
+  {
+   "file": "bark_picea.png",
+   "kind": "bark",
+   "description": "Norway spruce (Picea abies) trunk bark: scaly grey-brown plates",
+   "title": "Norway Spruce bark detail.jpg",
+   "crop": [
+    0.02,
+    0.03,
+    0.72,
+    0.96
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Norway_Spruce_bark_detail.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Norway_Spruce_bark_detail.jpg",
+   "sha1": "d924e8e4260f7dd91c29bfd1af1c7e255eab4faa",
+   "width": 2816,
+   "height": 2112,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "MONGO"
+  },
+  {
+   "file": "leaf_carpinus.png",
+   "kind": "cutout",
+   "description": "European hornbeam (Carpinus betulus), one doubly serrated ovate leaf with its parallel veins, from plate 162 of O. W. Thomé, Flora von Deutschland, Österreich und der Schweiz (1885), cleaned version on white",
+   "title": "Illustration Carpinus betulus 1.jpg",
+   "crop": [
+    0.055,
+    0.285,
+    0.452,
+    0.407
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Illustration_Carpinus_betulus_1.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Illustration_Carpinus_betulus_1.jpg",
+   "sha1": "0ef123bd58b8336c50347b8a0b692d66e433cd79",
+   "width": 1396,
+   "height": 2258,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Otto Wilhelm Thomé",
+   "background": "border",
+   "contrast": 0.55
+  },
+  {
+   "file": "bark_carpinus.png",
+   "kind": "bark",
+   "description": "European hornbeam (Carpinus betulus) trunk bark, smooth grey with pale sinuous streaks, Křivoklátsko PLA, Czechia",
+   "title": "Carpinus betulus bark Křivoklátsko.jpg",
+   "crop": [
+    0.36,
+    0.25,
+    0.6,
+    0.43
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Carpinus_betulus_bark_K%C5%99ivokl%C3%A1tsko.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Carpinus_betulus_bark_K%C5%99ivokl%C3%A1tsko.jpg",
+   "sha1": "91b11ff7b06fd70cf2a14123228678b12ab35edf",
+   "width": 3024,
+   "height": 4032,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "Nefronus"
+  },
+  {
+   "file": "leaf_malus.png",
+   "kind": "cutout",
+   "description": "Malus × domestica (apple), Auckland Museum Herbarium AK363543 (Puketi Forest, Northland, NZ, 2017; a wilding apple); collector and det. E. K. Cameron. Upper leafy shoot: ovate, finely serrate leaves. Image: Auckland Museum",
+   "title": "Malus x domestica Borkh. (AM AK363543).jpg",
+   "crop": [
+    0.33,
+    0.0,
+    0.93,
+    0.355
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Malus_x_domestica_Borkh._(AM_AK363543).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Malus_x_domestica_Borkh._%28AM_AK363543%29.jpg",
+   "sha1": "8bdf5b31e4997d88791693bfeb02deab07a52cdc",
+   "width": 5209,
+   "height": 7671,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Ewen Cameron; Auckland Museum"
+  },
+  {
+   "file": "bark_malus.png",
+   "kind": "bark",
+   "description": "Siberian crabapple (Malus baccata), mature stem: grey-brown bark broken into small scaly flaking plates, with lichen",
+   "title": "MalusBaccataTrunk.jpg",
+   "crop": [
+    0.71,
+    0.145,
+    0.9,
+    0.287
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:MalusBaccataTrunk.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/MalusBaccataTrunk.jpg",
+   "sha1": "1310748dd943828a5f2549e2fed68af198e889c6",
+   "width": 2112,
+   "height": 2816,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Chhe"
+  },
+  {
+   "file": "leaf_pyrus.png",
+   "kind": "cutout",
+   "description": "Pyrus bourgaeana (Iberian wild pear; collected as P. communis var. achras), type specimen COI00062694, Herbarium of the University of Coimbra (E. Bourgeau 2437, Spain, 1863). Upper part of the left shoot: ovate to rounded, finely crenate leaves on long petioles. Image: Herbarium of the University of Coimbra (COI)",
+   "title": "COI00062694 - Pyrus bourgaeana - Bourgeau, Eugne - 2437.jpg",
+   "crop": [
+    0.085,
+    0.255,
+    0.415,
+    0.464
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:COI00062694_-_Pyrus_bourgaeana_-_Bourgeau,_Eugne_-_2437.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/COI00062694_-_Pyrus_bourgaeana_-_Bourgeau%2C_Eugne_-_2437.jpg",
+   "sha1": "9f0286d0153bc1ee403622a9067b889bb4b6a169",
+   "width": 2592,
+   "height": 4096,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Herbarium of the University of Coimbra (COI)"
+  },
+  {
+   "file": "bark_pyrus.png",
+   "kind": "bark",
+   "description": "Common pear (Pyrus communis), old field tree near Reilingen, Germany (February 2014): grey-brown bark checked into small, square to oblong plates, with grey lichen",
+   "title": "20140212Pyrus communis03.jpg",
+   "crop": [
+    0.5,
+    0.05,
+    0.95,
+    0.39
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:20140212Pyrus_communis03.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/20140212Pyrus_communis03.jpg",
+   "sha1": "36bf989db8ead3eea52f62fc2dc927f1107b4077",
+   "width": 2736,
+   "height": 3648,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "AnRo0002"
+  },
+  {
+   "file": "leaf_aesculus.png",
+   "kind": "cutout",
+   "description": "Horse chestnut (Aesculus hippocastanum), one palmately compound leaf (seven obovate leaflets) from J. M. Prange's watercolour of a flowering shoot, Naturalis Biodiversity Center L.0939713",
+   "title": "Naturalis Biodiversity Center - L.0939713 - Prange, J.M. - Aesculus hippocastanum Linnaeus - Artwork.jpeg",
+   "crop": [
+    0.475,
+    0.655,
+    0.795,
+    0.925
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_L.0939713_-_Prange,_J.M._-_Aesculus_hippocastanum_Linnaeus_-_Artwork.jpeg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Naturalis_Biodiversity_Center_-_L.0939713_-_Prange%2C_J.M._-_Aesculus_hippocastanum_Linnaeus_-_Artwork.jpeg",
+   "sha1": "62f35bbf3205b523ff8262e0fa40054435cacd17",
+   "width": 1471,
+   "height": 1920,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "J. M. Prange (artwork); Naturalis Biodiversity Center"
+  },
+  {
+   "file": "bark_aesculus.png",
+   "kind": "bark",
+   "description": "Horse chestnut (Aesculus hippocastanum) trunk bark, grey-brown and scaling into thin plates",
+   "title": "Aesculus hippocastanum bark 1.JPG",
+   "crop": [
+    0.1,
+    0.05,
+    0.75,
+    0.95
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Aesculus_hippocastanum_bark_1.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Aesculus_hippocastanum_bark_1.JPG",
+   "sha1": "8d4138864fe3329239f57f3b88d69da0391db8c7",
+   "width": 3736,
+   "height": 2431,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "TOMMES-WIKI"
+  },
+  {
+   "file": "leaf_celtis.png",
+   "kind": "cutout",
+   "background": "border",
+   "description": "Common hackberry (Celtis occidentalis): one leaf from a US Forest Service tree identification photograph (W. D. Brush, Great Falls, Maryland, 1952): ovate, oblique base, long-pointed tip, serrate margin",
+   "title": "Tree Identification - Hackberry - DPLA - c3de7bed11924e19ca33e9e9b5644f06.jpg",
+   "crop": [
+    0.495,
+    0.306,
+    0.588,
+    0.407
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Tree_Identification_-_Hackberry_-_DPLA_-_c3de7bed11924e19ca33e9e9b5644f06.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Tree_Identification_-_Hackberry_-_DPLA_-_c3de7bed11924e19ca33e9e9b5644f06.jpg",
+   "sha1": "0009ce971e90658cab34e81d0681bdfdd0abb9c3",
+   "width": 5145,
+   "height": 4115,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Department of Agriculture. Forest Service (photograph by W. D. Brush)"
+  },
+  {
+   "file": "bark_celtis.png",
+   "kind": "bark",
+   "description": "Common hackberry (Celtis occidentalis) trunk bark with corky warts and ridges, University of Ljubljana Botanical Garden",
+   "title": "Celtis occidentalis in Ljubljana BG (1).jpg",
+   "crop": [
+    0.44,
+    0.3,
+    0.76,
+    0.48
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Celtis_occidentalis_in_Ljubljana_BG_(1).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Celtis_occidentalis_in_Ljubljana_BG_%281%29.jpg",
+   "sha1": "c8a5cb608ed00f6ec3663b316273353eb2f14c74",
+   "width": 2446,
+   "height": 4352,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Tournasol7"
+  },
+  {
+   "file": "leaf_robinia.png",
+   "kind": "cutout",
+   "description": "Black locust (Robinia pseudoacacia), one odd-pinnate leaf (terminal leaflet and five pairs of oval leaflets) from plate 76 of F. A. Michaux, The North American Sylva (drawn by P. Bessa)",
+   "title": "NAS-076 Robinia pseudoacacia.png",
+   "crop": [
+    0.44,
+    0.058,
+    0.92,
+    0.335
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:NAS-076_Robinia_pseudoacacia.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/NAS-076_Robinia_pseudoacacia.png",
+   "sha1": "2a8a9f8836fa3fc302ec413de783501175994cda",
+   "width": 2312,
+   "height": 3781,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Pancrace Bessa (illustrator); François André Michaux (book author)"
+  },
+  {
+   "file": "bark_robinia.png",
+   "kind": "bark",
+   "description": "Black locust (Robinia pseudoacacia) trunk bark with interlacing rope-like ridges, Hockenheim, Germany (2016)",
+   "title": "20160117Robinia pseudoacacia1.jpg",
+   "crop": [
+    0.4,
+    0.79,
+    0.64,
+    0.97
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:20160117Robinia_pseudoacacia1.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/20160117Robinia_pseudoacacia1.jpg",
+   "sha1": "26068addcf754a6bb1f10fdba1b87673176cb6cd",
+   "width": 2250,
+   "height": 3000,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "AnRo0002"
+  },
+  {
+   "file": "leaf_sorbus.png",
+   "kind": "cutout",
+   "description": "Rowan (Sorbus aucuparia): one pinnate leaf with 15 serrate, oblong leaflets, scanned flat on white (autumn colour; the texture is made neutral, the palette sets the colour)",
+   "title": "Sorbus aucuparia leaf fall colour.jpg",
+   "crop": [
+    0.02,
+    0.02,
+    0.98,
+    0.97
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Sorbus_aucuparia_leaf_fall_colour.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Sorbus_aucuparia_leaf_fall_colour.jpg",
+   "sha1": "cb9ff9ccb226eb264ea7e833bcc6e0c2f41875fc",
+   "width": 1545,
+   "height": 1020,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Borealis55"
+  },
+  {
+   "file": "bark_sorbus.png",
+   "kind": "bark",
+   "description": "Rowan (Sorbus aucuparia), mature stem: smooth silver-grey bark with horizontal, rust-brown lenticels and a little green algae",
+   "title": "Lenticels on Rowan bark, Chapeltoun, North Ayrshire.jpg",
+   "crop": [
+    0.04,
+    0.1,
+    0.74,
+    0.71
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Lenticels_on_Rowan_bark,_Chapeltoun,_North_Ayrshire.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Lenticels_on_Rowan_bark%2C_Chapeltoun%2C_North_Ayrshire.jpg",
+   "sha1": "f53dc808d52110a1625af827210eadfd844ce07b",
+   "width": 3358,
+   "height": 3864,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Rosser1954"
   }
  ]
 }

@@ -1,0 +1,161 @@
+# ADR 0115: Building style packs: the format
+
+- **Status:** accepted as a format. Agreed on 23 December 2026 by the three agents it binds: `styles` (packs, survey, gallery), the Phase 2 agent (style schema, buildings stage) and `procgen` (facade rendering). Nothing here changes a product yet: each code step below has its own PR, and the steps that touch plan §5.4–5.6 go to the owner on #23 first.
+- **Date:** 2026-12-23
+- **Related:** ADR 0114 (workstream I), ADR 0029 (facades by class), ADR 0034 (variety), ADR 0072 (context rules), ADR 0075 and 0077 (archetypes and groups from archetypes), ADR 0078 (wall fitting), ADR 0079 (styles are opt-in), ADR 0083 (calibration), ADR 0110 (detail normal maps), ADR 0111 (the tree library folder, the model for this one)
+
+## Context
+
+A style's `building` section holds palettes for five facade groups, four generated wall patterns and four generated roof patterns. Regions differ only in colour weights and window numbers. There is no wall material (weatherboard, brick, render, stone), nothing ties a wall to the roof that goes with it, and sites without LiDAR have no regional heights or roof forms.
+
+The building-style survey (`docs/reference/building-styles/`) records, per region and building class, what the stock looks like. A **style pack** turns one region's survey rows into something the pipeline can apply.
+
+## Decision
+
+### 1. A building style library in its own folder
+
+`packages/core/src/three_dgeo_tiles/buildings/library/`, laid out like the tree library (ADR 0111):
+
+| File | Content |
+|---|---|
+| `VERSION` | The library's version. |
+| `materials.json` | Wall and roof materials, shared by all packs. |
+| `packs/<region_id>.json` | One pack per survey region; ids as in `docs/reference/building-styles/data/regions.csv`. |
+| `pack.schema.json`, `materials.schema.json` | JSON Schemas; a unit test validates every file. |
+| `catalogue.json` | What people write: description, the survey rows and sources behind each look, credits, status. |
+| `library.lock` | The sha256 of every file above that a build reads. |
+| `README.md`, `CHANGELOG.md`, `LICENCE.md` | Packs are CC BY 4.0. Any shipped asset keeps its own CC0 or CC BY 4.0 credit. |
+
+- **No image files at first.** Materials are generated from parameters. A shipped texture tile is allowed only where a generator cannot do the job; it counts against a size budget, and the owner looks first because it adds an asset and a licence.
+- **Credits:** a pack that ships anything with its own CC BY credit puts it in the product's `ATTRIBUTION.md`, as the tree library's models do. Packs that are parameters only need no licence-gate entry.
+
+### 2. A material
+
+```json
+"weatherboard_painted": {
+  "kind": "wall",
+  "generator": "boards",
+  "params": {"course_m": 0.15, "relief_m": 0.012},
+  "repeat_m": [1.2, 1.2],
+  "tintable": true,
+  "joint": {"lightness": -0.10},
+  "roughness": 0.85,
+  "licence": "CC-BY-4.0",
+  "credit": "3DGeo-Tiles"
+}
+```
+
+- `styles` owns the list, the parameters and the evidence. `procgen` writes the generator functions, because the colour pattern and the normal map must come from one height field.
+- **Lengths are real, in metres.** When a facade cell is drawn, a material's repeat is snapped to a whole number of repeats per bay and per storey, so expect a few percent of stretch.
+- **Tint:** a tintable material is near-white and is multiplied by the building's colour, as facades are today. Two-tone materials (brick and mortar, stone and joints) give the joint as a lightness relative to the wall colour.
+- **Glass** (`glass_curtain`) is a darker cell with lower roughness. No reflection or transparency.
+- **First wall materials:** `weatherboard_painted`, `brick`, `render_smooth`, `render_rough`, `stone_ashlar`, `stone_rubble`, `concrete_panel`, `concrete_block`, `metal_ribbed`, `glass_curtain`, `timber_frame_infill`, `fibre_cement_sheet`.
+- **First roof materials:** `corrugated_metal`, `standing_seam`, `pressed_metal_tile`, `concrete_tile`, `clay_pantile`, `clay_barrel_tile`, `slate`, `asphalt_shingle`, `membrane`, `gravel`, `fibre_cement`, `concrete_slab`. Today's four roof patterns map onto `corrugated_metal`, `concrete_tile`, `membrane` and `gravel`, so existing styles keep their output.
+
+### 3. A pack: per archetype, a short weighted list of looks
+
+```json
+{
+  "id": "nzl-canterbury",
+  "version": "0.1.0",
+  "region": "nzl-canterbury",
+  "evidence": {"survey": "docs/reference/building-styles/NZL.md", "confidence": "medium"},
+  "looks": {
+    "detached_house": [
+      {
+        "id": "weatherboard-villa",
+        "weight": 0.30,
+        "eras": "pre-1945",
+        "when": {"context": ["open_lowrise", "compact_lowrise"]},
+        "wall": {"material": "weatherboard_painted", "palette": [{"colour": "#e4e0d5", "weight": 0.4}]},
+        "trim": {"lightness": 0.25},
+        "base": {"material": "concrete_block", "height_m": 0.4, "lightness": -0.2},
+        "windows": {"shape": "portrait", "bay_m": 2.6, "storey_m": 3.0, "width": 0.38, "height": 0.55,
+                    "sill_m": 0.9, "frame_m": 0.08, "panes": [1, 2], "shutters": 0.0},
+        "door": {"palette": [{"colour": "#2f3133", "weight": 1.0}]},
+        "roof": {"materials": {"corrugated_metal": 0.9, "pressed_metal_tile": 0.1},
+                 "material_by_colour": {"reddish": {"concrete_tile": 0.7, "corrugated_metal": 0.3}},
+                 "fallback_palette": [{"colour": "#5a5f61", "weight": 1.0}],
+                 "eaves_m": 0.45},
+        "balcony": {"share": 0.0},
+        "typical": {"storeys": 1, "width_m": 14.0, "depth_m": 9.0, "roof_form": "hip", "pitch_deg": 25}
+      }
+    ]
+  },
+  "no_lidar": {
+    "detached_house": {"storeys": {"1": 0.8, "2": 0.2}, "storey_m": 2.7,
+                       "roof_forms": {"gable": 0.45, "hip": 0.45, "flat": 0.10}, "pitch_deg": [20, 30]}
+  }
+}
+```
+
+- **Keyed on archetype** (ADR 0075). A building's look list is found in this order: its archetype, if the archetype's confidence reaches the style's `min_confidence` (as ADR 0077 does); else the list under its facade group (`looks` may also hold the group names `residential`, `commercial`, `industrial` and `other` as keys; the pack schema lists the allowed keys, so a typo fails validation); else nothing, and the style's own `building` section applies as today.
+- **A look bundles what goes together:** the wall material and its colours, the windows, and the roof materials. Today these are drawn independently.
+- **Few looks, many colours.** Each distinct look in a tile costs texture bytes, and each wall colour is free (the tint). So: **3 to 5 looks per archetype**, and variety through the palette. The renderer designs for at most 8 distinct facade cells in one near-LOD tile and folds the rarest looks into their nearest neighbour beyond that.
+- **Trim and frames are baked into the cell,** so they are given as a lightness relative to the wall colour, or as at most two fixed colours per look. A full trim palette would multiply the cells.
+- **The base course is not in the cell,** because the cell repeats on every storey. `base` is kept in the format and drawn with the `ground` step.
+- **`bay_m` and `storey_m` are required on every look.** They feed the wall fitting of ADR 0078, which stays the UV convention: whole bays and whole storeys per wall face, and a plain spot in every cell for party walls.
+- **`when`** is optional and is the matcher of `context_rules`, unchanged (`context`, `facade_group`, `archetype`). The list is filtered by it, and the weights renormalised; if nothing is left, the whole list is used.
+- **`typical`** is the look's typical building: storeys, width, depth, roof form and pitch. The gallery draws it, and `no_lidar` may use it later.
+- **`eras` is descriptive.** There is no building-age attribute at most sites, so nothing is conditioned on it yet.
+- **`ground`** (optional, reserved): a different ground floor, for shopfronts and the base course. It needs the storey index in the texture coordinates, so it is rendered in a later step.
+- **`eaves_m`, `balcony` and `base`** are kept in the format and ignored by the first renderer, which says so in the QA file. Eaves and balconies are geometry.
+- **Seeding:** the look is drawn from its own stream of the building's seed (a derived seed), so adding or removing a pack never shifts the colour, variant or door of a building the pack does not cover.
+
+### 4. Measured first
+
+For a roof colour, in order:
+1. the colour observed in the orthophoto;
+2. a calibrated profile's palette (ADR 0083), which is evidence from the region's own roofs;
+3. the look's `fallback_palette`, which is a survey prior;
+4. the style's base palette.
+
+A look may choose the roof **material** from an observed colour (`material_by_colour`). This replaces the fixed `REDDISH_TILE_BOOST` when a pack is named; it does not run beside it. Its `reddish` test is the hue test `REDDISH_TILE_BOOST` uses today (`roofs.is_reddish`), so the switch does not move which roofs count as reddish.
+
+### 5. Sites without LiDAR
+
+`no_lidar` plugs into the existing `buildings.unobserved.mode: procedural` path.
+- **Height:** where observed neighbours exist, their median height wins, as now. The pack's `storeys × storey_m` is used only where there are none, and in place of the 6 m default.
+- **Roof:** a generated gable or hip roof only on near-rectangular footprints (rectangularity of about 0.85 or more against the minimum rotated rectangle), and flat otherwise. No new dependency; never `triangle`. Each solid must pass val3dity, as roofer's do.
+- **Split:** `styles` writes pure functions with tests in `buildings/templates.py`; the Phase 2 agent wires them into the stage.
+- **Contract:** a generated pitched roof changes `lod` and `reconstruction_method` for those buildings, so it goes to #23 as a P2 item before it merges.
+
+### 6. How a style names a pack
+
+```json
+"building": {"pack": {"id": "nzl-canterbury", "min_confidence": 0.5}}
+```
+
+- One new optional key; the style schema takes a minor bump. The Phase 2 agent owns it.
+- **Opt-in only** (ADR 0079): a pack is reached only through a style chosen with `--style`. No pack is attached to a region by default, and no shipped style names one until the owner has looked at the gallery.
+- An unknown pack id, or a pack that fails its schema, is an error when the style loads.
+- **Fingerprints:** the pack's sha256 from `library.lock` enters the buildings fingerprint only when a style names it. With no pack, output stays byte-identical, and a unit test pins that.
+- **Recorded per building:** `style_choices` gains `pack`, `look`, `wall_material` and `roof_material`. That is a plan §5.4 amendment (as `detail_model` was, P2-17), so it goes to #23 as one P2 item with the PR that adds it.
+
+### 7. Rendering a look
+
+`procgen` owns it.
+- From each look the renderer composes one **cell**: one bay by one storey, with the material's pattern, the window, its frame and sill and the trim baked in, near-white where tintable.
+- A normal map of the same cell uses the same texture coordinates, so there is no second UV set and no change to the core of the glTF writer.
+- **Budget:** 128 px per cell by default, 256 px at most; near LOD only; a product may grow by 5% and frame time by 10% against the set before, as for the other street-level options. The `normalTexture` on building tiles is recorded in plan §5.4 with its own merge question.
+- Roofs use the same idea: one repeat of the roof material, tinted by the roof colour, with today's roof texture coordinates.
+
+### 8. The gallery, before the renderer exists
+
+Facade rendering is the last item on `procgen`'s list. So that packs can be reviewed first, `scripts/catalogue/building_gallery.py` gives a **flat preview**: the look's wall colours, today's generated `punched`, `glazed` and `cladding` textures with the look's window numbers, and today's roof patterns, on a simple building of the look's proportions with a 1.8 m figure. The gallery switches to the renderer when it lands, and says which it is showing.
+
+### 9. Order of work
+
+| Step | Who | Gate |
+|---|---|---|
+| 1. The library folder, schemas, the first materials list, the New Zealand packs, the gallery with the flat preview | `styles` | Normal merge gate: nothing reads the library in a build. The owner looks at the gallery. |
+| 2. `building.pack`, pack resolution in `style.py` and `appearance()`, the pinned byte-identity test, the `style_choices` keys | Phase 2 agent, or `styles` with its review | P2 item on #23 (plan §5.4) |
+| 3. `buildings/templates.py` and the `no_lidar` wiring | `styles` and the Phase 2 agent | P2 item on #23 (`lod`, `reconstruction_method`) |
+| 4. The cell renderer and normal maps | `procgen` | P2 item on #23 (plan §5.4), the H budgets |
+
+## Consequences
+
+- Until step 2 merges and a style names a pack, products are unchanged.
+- Packs are small JSON files, so many regions cost little. The cost is in tiles: looks per archetype are capped so that a tile's texture stays inside the budget.
+- The survey's classes and the pipeline's archetypes are tied together by this format; the survey README gives the mapping.
+- A pack is a prior, not a measurement. Its looks say what is typical of a region, and each building still gets a generated facade (`synthetic_appearance` stays 1).

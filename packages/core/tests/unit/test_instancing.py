@@ -423,8 +423,15 @@ def test_detail_models_are_data() -> None:
             assert m["name"] in inst.GENERATED_MODELS
         assert f"leaves_{m['leaf']}" in inst.MATERIALS
         assert ("bark" if m["bark"] == "broadleaf" else f"bark_{m['bark']}") in inst.MATERIALS
-        # a taxon, or a state of a tree (dying, dead, cut; ADR 0096)
-        assert m["shapes"] and (m.get("species") or m.get("state") in ("dying", "dead", "cut"))
+        # a taxon, or a state of a tree (dying, dead, cut; ADR 0096), or a size of a group
+        # whose other members name the taxa (a grouped model is drawn for any of its
+        # group's names, chosen by height: taxa.size_groups)
+        grouped = m.get("group") and any(
+            o.get("species") for o in TREE_MODELS if o.get("group") == m["group"]
+        )
+        assert m["shapes"] and (
+            m.get("species") or m.get("state") in ("dying", "dead", "cut") or grouped
+        ), m["name"]
     assert "cabbage_tree" in DETAIL_MODELS["round_broadleaf"]
     assert ("pine_mature", "needle", "pine") in EXPORTED_MODELS
 
@@ -637,10 +644,9 @@ def test_leaf_gain_keeps_the_hue_when_it_clips() -> None:
 #: ``materials`` and ``library_id`` existed) and the generator version set to "0.0.0".
 PINNED_TREES = {
     # library 1.5.0 (ADR 0111): cabbage_tree's licence is CC BY 4.0, not AGPL; the GLBs
-    # do not carry it, so only library.json changed. Library 1.6.0: each genus kind in
-    # models.json adds its fallback leaf and bark textures to every library written, so
-    # library.json changes again; the GLBs do not
-    "assets/library.json": "327b00490e525a1505fcc3fc8b21933ecae49659a567d783834a3fe0848266b9",
+    # do not carry it, so only library.json changed. From 0.82.0 the test uses only the
+    # built-in leaf and bark kinds, so library batches no longer move this pin
+    "assets/library.json": "9dd3b2634b015f2e3aa260434feef8ef8eeea29fa7f1a44868d8bfd0508eacc1",
     "t.glb": "b02fac5a6b1b706c046c2f609046d10a39ba6f0358818210d1ca7fa596fa9d04",
     "s.glb": "4eaa994f9dc186d89eb13ba1731d14d810a7856d810607743df30c9fbe59c6d1",
 }
@@ -652,6 +658,10 @@ def test_tree_output_is_unchanged_by_the_new_parameters(
     import hashlib
 
     monkeypatch.setattr(inst, "__version__", "0.0.0")
+    # only the built-in kinds: a library batch adding kinds to models.json must not move
+    # the pin (each kind adds its fallback textures to every library written)
+    monkeypatch.setattr(inst, "_DATA_KINDS", {"leaf": {}, "bark": {}})
+    monkeypatch.setattr(inst, "MATERIALS", dict(inst._BUILTIN_MATERIALS))
     lib = inst.write_library([inst.cabbage_tree()], tmp_path / "assets", "9.9.9")
     pl = [
         inst.Placement("cabbage_tree", (0.0, 0.0, 0.0), 0.5, (1.0, 1.0, 1.0), 0, tint="#4a6b3a"),
