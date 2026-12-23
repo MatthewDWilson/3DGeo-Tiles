@@ -323,6 +323,10 @@ class TerrainSampler:
         return out
 
 
+#: Grid points tested per band in :func:`interior_samples` (about 16 MB of coordinates).
+_SAMPLE_BAND = 1_000_000
+
+
 def interior_samples(geom: BaseGeometry, step: float) -> FloatArray:
     """Points of a ``step`` grid (offset by half a step) inside ``geom``, as (n, 2)."""
     x0, y0, x1, y1 = geom.bounds
@@ -330,11 +334,18 @@ def interior_samples(geom: BaseGeometry, step: float) -> FloatArray:
     ys = np.arange(np.floor(y0 / step) * step + step / 2, y1, step)
     if not len(xs) or not len(ys):
         return np.zeros((0, 2))
-    gx, gy = np.meshgrid(xs, ys)
-    pts = shapely.points(gx.ravel(), gy.ravel())
+    # Rows in bands, tested as coordinates (``contains_xy``): no Point objects and no
+    # whole-bbox grid. On Franz Josef's braided riverbed the old full grid of Points
+    # held about 10 GB (ADR 0080's water peak). Same points, same (row-major) order.
     shapely.prepare(geom)
-    inside = shapely.contains(geom, pts)
-    return np.column_stack([gx.ravel()[inside], gy.ravel()[inside]])
+    rows = max(1, _SAMPLE_BAND // len(xs))
+    parts = []
+    for i in range(0, len(ys), rows):
+        mx, my = np.meshgrid(xs, ys[i : i + rows])
+        bx, by = mx.ravel(), my.ravel()
+        inside = shapely.contains_xy(geom, bx, by)
+        parts.append(np.column_stack([bx[inside], by[inside]]))
+    return np.concatenate(parts)
 
 
 def surface_height_at(

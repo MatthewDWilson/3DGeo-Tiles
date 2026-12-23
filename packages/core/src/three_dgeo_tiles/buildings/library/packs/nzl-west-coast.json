@@ -1,0 +1,1285 @@
+{
+ "format": 1,
+ "id": "nzl-west-coast",
+ "version": "0.1.0",
+ "region": "nzl-west-coast",
+ "name": "West Coast, New Zealand",
+ "description": "Greymouth, Westport, Hokitika, Reefton and the glacier townships: the oldest and smallest houses in the country, almost all detached, in weatherboard, fibre-cement sheet and corrugated iron under corrugated-iron gable roofs, with small one- and two-storey town centres.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/NZL.md",
+  "confidence": "low",
+  "note": "Mostly the nzl-canterbury looks with other weights. Age (34.5% of homes from before 1950), house size and dwelling types are statistics; roof forms and colours are measured at Franz Josef; the survey found no description of materials, so wall and roof shares and the split between looks are judgement. Apartments, offices and towers are practically absent: those looks are here only because every class needs them. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+  "measured": [
+   "Roof colours and roof forms from the Franz Josef product, 671 buildings, 57 of them detached houses (docs/reference/building-styles/measured.md): one small tourist township."
+  ]
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.85,
+    "2": 0.15
+   },
+   "storey_m": 2.7,
+   "roof_forms": {
+    "gable": 0.57,
+    "hip": 0.3,
+    "shed": 0.08,
+    "flat": 0.05
+   },
+   "pitch_deg": [
+    15,
+    35
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.8,
+    "2": 0.2
+   },
+   "storey_m": 2.7,
+   "roof_forms": {
+    "gable": 0.45,
+    "hip": 0.35,
+    "shed": 0.12,
+    "flat": 0.08
+   },
+   "pitch_deg": [
+    10,
+    30
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "2": 0.6,
+    "3": 0.4
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "gable": 0.5,
+    "flat": 0.25,
+    "shed": 0.15,
+    "hip": 0.1
+   },
+   "pitch_deg": [
+    5,
+    20
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.75,
+    "2": 0.25
+   },
+   "storey_m": 3.8,
+   "roof_forms": {
+    "flat": 0.3,
+    "shed": 0.3,
+    "gable": 0.25,
+    "hip": 0.15
+   },
+   "pitch_deg": [
+    3,
+    25
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.7,
+    "4": 0.3
+   },
+   "storey_m": 3.6,
+   "roof_forms": {
+    "flat": 0.9,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    3,
+    8
+   ]
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 1.0
+   },
+   "storey_m": 7.0,
+   "roof_forms": {
+    "gable": 0.75,
+    "shed": 0.15,
+    "flat": 0.1
+   },
+   "pitch_deg": [
+    3,
+    15
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 1.0
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "gable": 0.5,
+    "shed": 0.2,
+    "hip": 0.2,
+    "flat": 0.1
+   },
+   "pitch_deg": [
+    10,
+    30
+   ]
+  }
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "use": "weatherboard",
+    "weight": 0.36,
+    "note": "The bungalow and its successors: a lower gable than the villa, casement windows in groups and a porch under the main roof. The villa is its own look from this version.",
+    "typical": {
+     "width_m": 11.0,
+     "depth_m": 8.5,
+     "pitch_deg": 27
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a19283",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b3afa3",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#817b6e",
+       "weight": 0.19
+      },
+      {
+       "colour": "#f1efea",
+       "weight": 0.09
+      },
+      {
+       "colour": "#5d605c",
+       "weight": 0.07
+      }
+     ]
+    }
+   },
+   {
+    "id": "fibre-cement-house",
+    "label": "Fibre-cement sheet house or bach",
+    "weight": 0.19,
+    "eras": "1945-1985",
+    "wall": {
+     "material": "fibre_cement_sheet",
+     "palette": [
+      {
+       "colour": "#e3dccb",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9c9b4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c3d0d8",
+       "weight": 0.12
+      },
+      {
+       "colour": "#b0aca3",
+       "weight": 0.13
+      },
+      {
+       "colour": "#3d3f41",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.5,
+     "width": 0.5,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.08,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f3133",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.12
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.12
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.11
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a19283",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b3afa3",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#817b6e",
+       "weight": 0.19
+      },
+      {
+       "colour": "#f1efea",
+       "weight": 0.09
+      },
+      {
+       "colour": "#5d605c",
+       "weight": 0.07
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 7.5,
+     "roof_form": "gable",
+     "pitch_deg": 15
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.9,
+     "width_share": 0.15
+    }
+   },
+   {
+    "id": "miners-cottage",
+    "label": "Miner's weatherboard cottage",
+    "weight": 0.16,
+    "eras": "1870-1930",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.35
+      },
+      {
+       "colour": "#e3dccb",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b9c9b4",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c3d0d8",
+       "weight": 0.08
+      },
+      {
+       "colour": "#c9b38c",
+       "weight": 0.08
+      },
+      {
+       "colour": "#8a3b2e",
+       "weight": 0.07
+      },
+      {
+       "colour": "#3d3f41",
+       "weight": 0.07
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 3.0,
+     "width": 0.34,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.08,
+     "panes": [
+      1,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f3133",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.12
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.12
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.11
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a3b2e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b6f72",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4a5a48",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.25
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 7.5,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 32
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.5,
+     "width_share": 1.0
+    },
+    "base": {
+     "height_m": 0.4,
+     "lightness": -0.2
+    },
+    "note": "The lean-to at the back cannot be given."
+   },
+   {
+    "use": "brick-and-tile",
+    "weight": 0.09,
+    "typical": {
+     "width_m": 13.0,
+     "depth_m": 9.0
+    },
+    "roof": {
+     "materials": {
+      "pressed_metal_tile": 0.45,
+      "corrugated_metal": 0.35,
+      "concrete_tile": 0.2
+     }
+    }
+   },
+   {
+    "use": "villa",
+    "weight": 0.08,
+    "note": "Bay villa: an L plan, with a gabled bay standing forward of the hipped main roof and the veranda beside it. The gable over the bay cannot be given; the whole roof is drawn hipped.",
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a3b2e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#817b6e",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5d605c",
+       "weight": 0.15
+      }
+     ]
+    }
+   },
+   {
+    "id": "corrugated-iron-house",
+    "label": "Corrugated-iron clad house",
+    "weight": 0.08,
+    "eras": "1880-now",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.25
+      },
+      {
+       "colour": "#4a5a48",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a3b2e",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e3dccb",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f41",
+       "weight": 0.15
+      },
+      {
+       "colour": "#26282a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 2.6,
+     "width": 0.45,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.08,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f3133",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.12
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.12
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.11
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a19283",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b3afa3",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#817b6e",
+       "weight": 0.19
+      },
+      {
+       "colour": "#f1efea",
+       "weight": 0.09
+      },
+      {
+       "colour": "#5d605c",
+       "weight": 0.07
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 11.0,
+     "depth_m": 7.5,
+     "roof_form": "gable",
+     "pitch_deg": 25
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.3
+    }
+   },
+   {
+    "use": "black-vertical-cladding",
+    "weight": 0.04,
+    "note": "L plan of two gabled wings. Drawn with timber_board_vertical (board and batten or vertical shiplap, stained or painted black); black vertical steel tray cladding is taken as the same look."
+   }
+  ],
+  "attached_house": [
+   {
+    "use": "brick-units",
+    "weight": 0.3
+   },
+   {
+    "use": "block-flats",
+    "weight": 0.22
+   },
+   {
+    "id": "fibre-cement-units",
+    "label": "Single-storey fibre-cement flats",
+    "weight": 0.2,
+    "eras": "1955-1985",
+    "wall": {
+     "material": "fibre_cement_sheet",
+     "palette": [
+      {
+       "colour": "#e3dccb",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b9c9b4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b0aca3",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f41",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 2.5,
+     "width": 0.5,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.08,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f3133",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.12
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.12
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.11
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a19283",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b3afa3",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#817b6e",
+       "weight": 0.19
+      },
+      {
+       "colour": "#f1efea",
+       "weight": 0.09
+      },
+      {
+       "colour": "#5d605c",
+       "weight": 0.07
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 22.0,
+     "depth_m": 7.5,
+     "roof_form": "gable",
+     "pitch_deg": 15
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.9,
+     "width_share": 0.1
+    }
+   },
+   {
+    "use": "weatherboard-townhouse",
+    "weight": 0.12,
+    "roof": {
+     "fallback_palette": [
+      {
+       "colour": "#a19283",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b3afa3",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#817b6e",
+       "weight": 0.19
+      },
+      {
+       "colour": "#f1efea",
+       "weight": 0.09
+      },
+      {
+       "colour": "#5d605c",
+       "weight": 0.07
+      }
+     ]
+    }
+   },
+   {
+    "use": "townhouse-dark",
+    "weight": 0.08
+   },
+   {
+    "use": "rendered-townhouse",
+    "weight": 0.08
+   }
+  ],
+  "apartment_block": [
+   {
+    "id": "motel-block",
+    "label": "Two-storey motel or accommodation block",
+    "weight": 0.3,
+    "eras": "1970-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#e6e2d6",
+       "weight": 0.35
+      },
+      {
+       "colour": "#d9d4c8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b0aca3",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c9b38c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3d3f41",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 2.7,
+     "width": 0.45,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.08,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f3133",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.12
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.12
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.11
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a19283",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b3afa3",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#817b6e",
+       "weight": 0.19
+      },
+      {
+       "colour": "#f1efea",
+       "weight": 0.09
+      },
+      {
+       "colour": "#5d605c",
+       "weight": 0.07
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 30.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 15
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.2,
+     "width_share": 1.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "access gallery or deck"
+    }
+   },
+   {
+    "use": "rendered-block",
+    "weight": 0.25,
+    "typical": {
+     "storeys": 2,
+     "width_m": 20.0,
+     "depth_m": 10.0
+    }
+   },
+   {
+    "use": "brick-walk-up",
+    "weight": 0.2,
+    "typical": {
+     "storeys": 2,
+     "width_m": 18.0
+    }
+   },
+   {
+    "use": "concrete-panel-block",
+    "weight": 0.13,
+    "typical": {
+     "storeys": 3,
+     "width_m": 22.0,
+     "depth_m": 12.0
+    }
+   },
+   {
+    "use": "dark-clad-apartments",
+    "weight": 0.12
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "use": "timber-shop",
+    "weight": 0.25,
+    "note": "A gabled timber building behind a false front; the footpath veranda stands on posts.",
+    "roof": {
+     "fallback_palette": [
+      {
+       "colour": "#a19283",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b3afa3",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#817b6e",
+       "weight": 0.19
+      },
+      {
+       "colour": "#f1efea",
+       "weight": 0.09
+      },
+      {
+       "colour": "#5d605c",
+       "weight": 0.07
+      }
+     ]
+    }
+   },
+   {
+    "use": "rendered-shop",
+    "weight": 0.2,
+    "note": "The footpath veranda is given as a full-width canopy 3 m deep, hung from the front wall below the parapet.",
+    "roof": {
+     "fallback_palette": [
+      {
+       "colour": "#a19283",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b3afa3",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#817b6e",
+       "weight": 0.19
+      },
+      {
+       "colour": "#f1efea",
+       "weight": 0.09
+      },
+      {
+       "colour": "#5d605c",
+       "weight": 0.07
+      }
+     ]
+    }
+   },
+   {
+    "use": "block-shop",
+    "weight": 0.15,
+    "note": "A row of three to five shops with a shared cantilevered canopy over the footpath."
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.14,
+    "note": "Weight: the survey's judged metal share for West Coast shops (0.15).",
+    "typical": {
+     "width_m": 30.0,
+     "depth_m": 20.0
+    }
+   },
+   {
+    "use": "brick-shop",
+    "weight": 0.13,
+    "note": "The footpath veranda is given as a full-width veranda on posts, 3 m deep, at first-floor level.",
+    "roof": {
+     "fallback_palette": [
+      {
+       "colour": "#a19283",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b3afa3",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d5d2c8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#817b6e",
+       "weight": 0.19
+      },
+      {
+       "colour": "#f1efea",
+       "weight": 0.09
+      },
+      {
+       "colour": "#5d605c",
+       "weight": 0.07
+      }
+     ]
+    }
+   },
+   {
+    "id": "timber-hotel",
+    "label": "Two-storey weatherboard hotel with a veranda",
+    "weight": 0.08,
+    "eras": "1870-1915",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e3dccb",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9b38c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a3b2e",
+       "weight": 0.08
+      },
+      {
+       "colour": "#4a5a48",
+       "weight": 0.07
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 3.4,
+     "width": 0.34,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.08,
+     "panes": [
+      1,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f3133",
+       "weight": 0.4
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.5,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a3b2e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b6f72",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4a5a48",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 18.0,
+     "depth_m": 12.0,
+     "roof_form": "hip",
+     "pitch_deg": 25
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.7,
+     "width_share": 1.0
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "balcony over the veranda"
+    }
+   },
+   {
+    "use": "intl-precast-retail-box",
+    "weight": 0.05,
+    "note": "Judgement; the survey gives no precast share here. Smaller than the shared look.",
+    "typical": {
+     "width_m": 28.0,
+     "depth_m": 20.0
+    }
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.1,
+    "note": "Weight from the survey's judged glass share for offices in this region.",
+    "typical": {
+     "storeys": 3
+    }
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.25,
+    "note": "Weight from the survey's judged precast share.",
+    "typical": {
+     "storeys": 3
+    }
+   },
+   {
+    "use": "intl-concrete-frame-office",
+    "weight": 0.35,
+    "note": "Weight from the survey's judged in-situ concrete share; concrete and glass blocks from the 1950s on (literature, nzl-29)."
+   },
+   {
+    "use": "intl-metal-panel-office",
+    "weight": 0.1,
+    "note": "Weight from the survey's judged metal share."
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.2,
+    "note": "Judgement throughout.",
+    "typical": {
+     "storeys": 3
+    }
+   }
+  ],
+  "tower": [
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.45,
+    "note": "Towers are absent on the West Coast; the looks are here only because the class needs them. Judgement.",
+    "typical": {
+     "storeys": 8
+    }
+   },
+   {
+    "use": "intl-precast-residential-tower",
+    "weight": 0.3,
+    "note": "Towers are absent on the West Coast; the looks are here only because the class needs them. Judgement.",
+    "typical": {
+     "storeys": 8
+    }
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.25,
+    "note": "Towers are absent on the West Coast; the looks are here only because the class needs them. Judgement.",
+    "typical": {
+     "storeys": 8
+    }
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.6,
+    "note": "Weight: the survey's national metal-wall share for industrial buildings (statistics, BRANZ); no regional figures."
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.12,
+    "note": "Weight: the survey's national precast share (statistics, BRANZ). Low gable as in nzl-canterbury.",
+    "typical": {
+     "roof_form": "gable",
+     "pitch_deg": 5
+    }
+   },
+   {
+    "use": "intl-block-workshop",
+    "weight": 0.1,
+    "note": "Weight: the survey's judged concrete block share."
+   },
+   {
+    "use": "brick-factory",
+    "weight": 0.08,
+    "note": "Sawtooth roof with glazing to the south."
+   },
+   {
+    "use": "fibre-cement-factory",
+    "weight": 0.1
+   }
+  ],
+  "farm_building": [
+   {
+    "use": "farm-shed",
+    "weight": 0.4,
+    "roof": {
+     "fallback_palette": [
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a3b2e",
+       "weight": 0.25
+      },
+      {
+       "colour": "#817b6e",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a19283",
+       "weight": 0.1
+      }
+     ]
+    }
+   },
+   {
+    "use": "farmhouse",
+    "weight": 0.32,
+    "note": "T plan: a kitchen and service wing runs back from the middle of the house. The veranda runs along the front."
+   },
+   {
+    "use": "fibre-cement-shed",
+    "weight": 0.12
+   },
+   {
+    "use": "block-dairy-shed",
+    "weight": 0.08
+   },
+   {
+    "use": "hay-barn",
+    "weight": 0.08,
+    "note": "Open along one long side: a pole or steel frame with a roof and three clad walls. The format has no open wall, so the opening is given as one wide roller door per bay."
+   }
+  ]
+ }
+}

@@ -137,9 +137,15 @@ def lidar_srs(path: Path) -> str:
     return str(meta.get("srs", {}).get("horizontal") or meta.get("comp_spatialreference", ""))
 
 
-def grid_lidar(tiles: list[Path], like: Path, out_dir: Path) -> tuple[Path, Path]:
+def grid_lidar(
+    tiles: list[Path],
+    like: Path,
+    out_dir: Path,
+    in_srs: str = "EPSG:32721",
+    out_srs: str = "EPSG:31981",
+) -> tuple[Path, Path]:
     """LiDAR ground (class 2, mean) and surface (max of first returns) on ``like``'s grid,
-    in the build's horizontal CRS (EPSG:31981); Z as delivered."""
+    in the build's horizontal CRS (``out_srs``; Tapajós by default); Z as delivered."""
     with rasterio.open(like) as src:
         b, (w, h) = src.bounds, (src.width, src.height)
     out = {}
@@ -158,8 +164,8 @@ def grid_lidar(tiles: list[Path], like: Path, out_dir: Path) -> tuple[Path, Path
                 # about -17.8 m here, ADR 0097).
                 {
                     "type": "filters.reprojection",
-                    "in_srs": "EPSG:32721",
-                    "out_srs": "EPSG:31981",
+                    "in_srs": in_srs,
+                    "out_srs": out_srs,
                 },
                 *flt,
                 {

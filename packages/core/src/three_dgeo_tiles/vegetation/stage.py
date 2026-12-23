@@ -131,6 +131,26 @@ FALLBACK_REASON = (
 )
 
 
+def drop_seam_duplicates(results: dict[Any, dict[str, Any]], lidar_source: str) -> int:
+    """Drop trees whose ID another cell already gave (in step order), in place; returns
+    how many. Cells segment their own windows, so one cell can keep a crown as a
+    watershed tree while its neighbour fills the same crown from the lattice (ADR 0100),
+    and two trees on raster centres 0.5 m apart across the seam round to one ID."""
+    seen: set[str] = set()
+    dropped = 0
+    for step in sorted(results):
+        kept = []
+        for t in results[step]["trees"]:
+            fid = tree_id(lidar_source, t.get("peak_x", t["x"]), t.get("peak_y", t["y"]))
+            if fid in seen:
+                dropped += 1
+                continue
+            seen.add(fid)
+            kept.append(t)
+        results[step]["trees"] = kept
+    return dropped
+
+
 def tree_id(lidar_source: str, x: float, y: float) -> str:
     """§5.5: ``tree:<lidar source id>:<E>_<N>`` with E and N rounded to 0.5 m."""
     return f"tree:{lidar_source}:{round(x * 2) / 2:.1f}_{round(y * 2) / 2:.1f}"
@@ -311,13 +331,13 @@ def vegetation_mode(histogram: dict[str, int], cfg: dict[str, Any]) -> str:
 #: The closed-canopy code's version (ADR 0099), in the stage fingerprint when it is on.
 CLOSED_CANOPY_ALGORITHM = "3"
 #: The crown-fill code's version (ADR 0100), in the stage fingerprint when it is on.
-CROWN_FILL_ALGORITHM = "3"
+CROWN_FILL_ALGORITHM = "4"  # 4: full-cell, decorrelated lattice jitter
 #: ADR 0106: smoothed patch outlines (``vegetation.patch_smooth_m``); in the fingerprint
 #: only where the setting is on.
 PATCH_SMOOTH_ALGORITHM = "1"
 #: ADR 0107: patches drawn as instanced shrubs in the near tiles; in the fingerprint only
 #: where ``vegetation.instancing.patch_shrubs`` is set.
-PATCH_SHRUBS_ALGORITHM = "3"  # 2: low-poly twins by default; 3: also at mid range
+PATCH_SHRUBS_ALGORITHM = "4"  # 2: low-poly twins by default; 3: also at mid range; 4: jitter
 #: Closed canopy colour (ADR 0099): one palette colour per cell of this size, and the
 #: lowest vertex of a patch shaded to this share of its colour.
 CANOPY_COLOUR_CELL_M = 6.0
@@ -1074,6 +1094,7 @@ class VegetationStage:
                 ),
             }
         results = ws.parallel_steps(cjobs, vegetation_cell, ctx.workers)
+        seam_dups = drop_seam_duplicates(results, lidar_src)
 
         style = style_of(ctx)
         tree_style = style.section("tree")
@@ -1541,6 +1562,7 @@ class VegetationStage:
             ),
             "in_building_dropped": sum(r.get("in_building", 0) for r in results.values()),
             "hollow_dropped": sum(r.get("hollow_dropped", 0) for r in results.values()),
+            "seam_duplicates_dropped": seam_dups,
             "merged_into_canopy": sum(r.get("merged_into_canopy", 0) for r in results.values()),
             "off_street": {
                 "moved": sum(r.get("off_street", {}).get("moved", 0) for r in results.values()),

@@ -1,0 +1,18 @@
+# Building style library: changelog
+
+## 0.3.0 — 2026-12-24
+
+- A pack for every region of the survey: 71 packs, 3,425 looks.
+- National looks: `national/<iso3>.json`, one file per country, for looks used in more than one of its regions (321 looks). Packs take them with `use`, as they take shared looks, and may now override `roof` as well as `typical` and `wall_palette`.
+- Materials: log wall, timber wall shingle, pebbledash (22 wall and 17 roof materials).
+
+## 0.2.0 — 2026-12-24
+
+- After the owner's look at the first pack (hub #41, 2026-12-23): 5 to 7 looks per class (the schema allows 7), dark buildings as looks of their own, houses that are not rectangles, and clearer doors.
+- Pack schema, all optional: `typical.plan` (`rect`, `L`, `T`, `U`) and `typical.wing_m`; `porch` (stoop, porch, veranda, recessed, canopy, arcade); `door.kind`, `door.width_m`, `door.height_m`; four more roof forms for a look's typical building (`half_hip`, `gambrel`, `mansard`, `sawtooth`). `no_lidar.roof_forms` is unchanged.
+- Materials: 7 more wall materials (vertical timber boards, hung tile or slate, flint, flat metal panel, adobe, bare hollow clay block, ceramic tile) and 5 more roof materials (plain clay tile, timber shingle, thatch, stone slab, green roof). 19 wall and 17 roof materials in all.
+- Packs: `nzl-canterbury` 0.2.0, and a first pack for each of the other nine pilot countries.
+
+## 0.1.0 — 2026-12-23
+
+- The first library: 12 wall and 12 roof materials, the pack and materials schemas, and the first New Zealand packs. Nothing in a build reads it yet (ADR 0115).
