@@ -1,5 +1,11 @@
 # Building style library: changelog
 
+## 0.3.0 — 2026-12-24
+
+- A pack for every region of the survey: 71 packs, 3,425 looks.
+- National looks: `national/<iso3>.json`, one file per country, for looks used in more than one of its regions (321 looks). Packs take them with `use`, as they take shared looks, and may now override `roof` as well as `typical` and `wall_palette`.
+- Materials: log wall, timber wall shingle, pebbledash (22 wall and 17 roof materials).
+
 ## 0.2.0 — 2026-12-24
 
 - After the owner's look at the first pack (hub #41, 2026-12-23): 5 to 7 looks per class (the schema allows 7), dark buildings as looks of their own, houses that are not rectangles, and clearer doors.

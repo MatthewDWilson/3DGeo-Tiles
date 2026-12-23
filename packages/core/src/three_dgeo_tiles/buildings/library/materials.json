@@ -805,6 +805,71 @@
    "legacy_pattern": "gravel",
    "licence": "CC-BY-4.0",
    "credit": "3DGeo-Tiles"
+  },
+  "timber_log": {
+   "kind": "wall",
+   "label": "Squared or round log wall",
+   "generator": "boards",
+   "params": {
+    "course_m": 0.22,
+    "relief_m": 0.03,
+    "direction": "horizontal"
+   },
+   "repeat_m": [
+    2.4,
+    0.22
+   ],
+   "tintable": true,
+   "roughness": 0.9,
+   "legacy_pattern": "punched",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.18
+   }
+  },
+  "timber_shingle_wall": {
+   "kind": "wall",
+   "label": "Timber shingles on a wall",
+   "generator": "brick",
+   "params": {
+    "length_m": 0.12,
+    "course_m": 0.14,
+    "joint_m": 0.004,
+    "bond": "running",
+    "relief_m": 0.01
+   },
+   "repeat_m": [
+    0.36,
+    0.28
+   ],
+   "tintable": true,
+   "roughness": 0.92,
+   "legacy_pattern": "punched",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles",
+   "joint": {
+    "lightness": -0.18
+   },
+   "note": "Drawn as small overlapping courses; the wall colour is the shingle's."
+  },
+  "render_pebbledash": {
+   "kind": "wall",
+   "label": "Pebbledash",
+   "generator": "render",
+   "params": {
+    "grain_m": 0.012,
+    "relief_m": 0.008
+   },
+   "repeat_m": [
+    2.0,
+    2.0
+   ],
+   "tintable": true,
+   "roughness": 0.97,
+   "legacy_pattern": "punched",
+   "licence": "CC-BY-4.0",
+   "credit": "3DGeo-Tiles"
   }
  }
 }

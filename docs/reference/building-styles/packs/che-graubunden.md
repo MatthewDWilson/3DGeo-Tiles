@@ -1,0 +1,11 @@
+# che-graubunden: batch 2 report
+- Looks: 48 (detached_house 7, attached_house 6, apartment_block 7, shop_office_lowrise 6, commercial_midrise 6, tower 4, industrial_shed 5, farm_building 7).
+- Shared `intl-` looks: 13. Copies of che-mittelland looks (same id and label): 8 unchanged apart from weight, 9 changed. New regional looks: 18.
+- Changed copies: che-ml-rendered-gable-house, che-ml-new-gable-house-l-plan, che-ml-rendered-row-house, che-ml-semi-detached-pair, che-ml-timber-clad-row-house, che-ml-postwar-gable-block, che-ml-pitched-block-1980s, che-ml-old-town-shop-house, che-ml-postwar-shop-and-flats.
+- New: che-gr-engadine-house, che-gr-walser-log-house, che-gr-timber-clad-chalet, che-gr-new-engadine-style-house, che-gr-old-town-street-house, che-gr-southern-valley-core-house, che-gr-resort-apartment-house, che-gr-engadine-style-block, che-gr-flat-roof-resort-block, che-gr-engadine-shop-house, che-gr-resort-shop-building, che-gr-grand-hotel, che-gr-log-barn, che-gr-engadine-farmhouse, che-gr-walser-farmhouse, che-gr-masonry-pillar-barn, che-gr-surselva-barn, che-gr-alp-building.
+- Distinct: Engadine houses, farmhouses, shop houses and blocks (white thick render, very small windows, cart doors); dark Walser log houses and barns on masonry bases; roofs of metal sheet, fibre cement and stone slab in greys; flat-roofed resort blocks and a grand hotel; stone core houses of the southern valleys.
+- Confidence: low. Storeys and eras are GWS statistics; material shares and colours are the survey's judged columns.
+- Dark: real here. Walser log house 0.13 of houses, dark shares in the timber-clad house, most farm buildings.
+- Materials: the squared-log wall (`timber_log`) is now used on the three log looks. Materials missing: sgraffito render has no material.
+- Not expressible: sgraffito, funnel reveals, oriels, uneven window spacing, timber gable over rendered storeys, boarded barn bays; the three sub-regions need a rule finer than the canton (Engadine, Walser, Chur valley).
+- Candidate shared looks: none `intl-`; the timber-clad chalet and resort apartment house fit che-valais, che-prealps and AUT.

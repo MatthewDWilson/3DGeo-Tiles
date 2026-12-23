@@ -202,10 +202,12 @@ def preview_cell(
     wall_colour: str,
     px: int = CELL_PX,
     seed: int = 0,
+    window: bool = True,
 ) -> bytes:
     """One bay by one storey of ``look`` in ``wall_colour``, as a JPEG whose bottom row is
     the storey's floor: the wall material's pattern, the window with its frame and panes,
-    and shutters where the look has them on most buildings."""
+    and shutters where the look has them on most buildings. ``window=False`` gives the
+    plain wall, for gables and for the bay a door stands in."""
     w = look["windows"]
     bay_m, storey_m = float(w["bay_m"]), float(w["storey_m"])
     wall = rgb_of(wall_colour)
@@ -232,7 +234,7 @@ def preview_cell(
             body = np.where(spandrel, wall[c] * 0.75 + GLASS[c] * 0.25, glass)
             rgb[..., c] = np.where(on, mullion[c], body)
         _ = ph
-    elif w["shape"] != "none" and w["width"] > 0 and w["height"] > 0:
+    elif window and w["shape"] != "none" and w["width"] > 0 and w["height"] > 0:
         ww, wh = float(w["width"]) * bay_m, float(w["height"]) * storey_m
         sill = min(float(w["sill_m"]), storey_m - wh - 0.05)
         u0, u1 = (bay_m - ww) / 2, (bay_m + ww) / 2
@@ -406,7 +408,7 @@ def pack_glb(
     """The glTF of the pack's buildings (of one class row when ``key`` is given) and, per
     slot, what was drawn (heights and materials)."""
     looks = {(k, look["id"]): look for k, group in pack["looks"].items() for look in group}
-    wall_parts: dict[tuple[str, str, str], list[Any]] = {}
+    wall_parts: dict[tuple[str, str, str, bool], list[Any]] = {}
     roof_parts: dict[str, list[Any]] = {}
     detail_parts: list[Any] = []
     drawn: list[dict[str, Any]] = []
@@ -430,19 +432,36 @@ def pack_glb(
         mean = textures.roof_mean(pattern, 0)
         rgb = tuple(min(255, round(255 * c / mean)) for c in rgb_of(roof_colour))
         over = float(look["roof"].get("eaves_m", 0.0)) if form != "flat" else 0.0
+        glazed = w["shape"] != "none" and w["width"] > 0 and w["height"] > 0
+        # The roof's edge comes down past the wall top by the eaves' fall. Where that would
+        # cut the top windows, the wall is carried up by the difference (a plain band).
+        wall_top = eaves
+        if over > 0 and glazed:
+            sm = float(w["storey_m"])
+            head = min(float(w["sill_m"]), sm * (1 - float(w["height"])) - 0.05) + sm * float(
+                w["height"]
+            )
+            wall_top = eaves + min(0.9, max(0.0, tp.rise_m(over, pitch) - (sm - head - 0.05)))
         height = eaves
-        for cx, cy, bw, bd in tp.plan_blocks(width, depth, plan, wing):
-            shape = tp.template(bw, bd, eaves, form, pitch)
+        wkey = (slot["key"], slot["look"], slot["colour"])
+        blocks = tp.plan_blocks(width, depth, plan, wing)
+        for cx, cy, bw, bd in blocks:
+            shape = tp.template(bw, bd, wall_top, form, pitch)
             height = max(height, shape.height_m)
             walls = tp.moved(shape.walls, cx, cy)
             uv, _ = walls_mod.fitted_wall_uv(walls, 0.0, float(w["bay_m"]), float(w["storey_m"]))
-            pos, nrm = _gltf(walls, e, n)
-            wall_parts.setdefault((slot["key"], slot["look"], slot["colour"]), []).append(
-                (pos, nrm, uv.reshape(-1, 2), None)
-            )
+            # No windows above the line where the roof slope begins (gables): plain wall.
+            above = walls[:, :, 2].min(axis=1) >= wall_top - 1e-6
+            for plain in (False, True):
+                sel = above == plain
+                if sel.any():
+                    pos, nrm = _gltf(walls[sel], e, n)
+                    wall_parts.setdefault((*wkey, plain), []).append(
+                        (pos, nrm, uv[sel].reshape(-1, 2), None)
+                    )
             roof = shape.roof
             if over > 0:  # the same roof planes, carried out past the walls
-                low = eaves - tp.rise_m(over, pitch)
+                low = wall_top - tp.rise_m(over, pitch)
                 roof = tp.template(bw + 2 * over, bd + 2 * over, low, form, pitch).roof
             roof = tp.moved(roof, cx, cy)
             axis = np.asarray([1.0, 0.0] if bw >= bd else [0.0, 1.0])
@@ -470,6 +489,31 @@ def pack_glb(
             door_w = min(float(door.get("width_m", dw0)), (x1 - x0) - 0.6)
             door_h = min(float(door.get("height_m", dh0)), eaves - 0.25)
             fr = DOOR_FRAME_M
+            if glazed:
+                # A window the door would cut is left out: the bays of the front wall that
+                # the door stands in are covered with plain wall up to the first floor.
+                mcx, mw = blocks[0][0], blocks[0][2]
+                nb = max(1, round(mw / float(w["bay_m"])))
+                bay = mw / nb
+                sfit = wall_top / max(1, round(wall_top / storey))
+                half = float(w["width"]) * bay / 2 + 0.25
+                for b in range(nb):
+                    bx0 = mcx - mw / 2 + b * bay
+                    if (
+                        abs(bx0 + bay / 2 - xc) < half + door_w / 2 + fr
+                        and bx0 + bay > x0
+                        and bx0 < x1
+                    ):
+                        patch = _face(
+                            max(bx0, x0), min(bx0 + bay, x1), front - 0.015, 0, min(sfit, wall_top)
+                        )
+                        puv = np.stack(
+                            [(patch[..., 0] - bx0) / bay, -patch[..., 2] / sfit], axis=-1
+                        )
+                        ppos, pnrm = _gltf(patch, e, n)
+                        wall_parts.setdefault((*wkey, True), []).append(
+                            (ppos, pnrm, puv.reshape(-1, 2), None)
+                        )
             add(
                 _face(xc - door_w / 2 - fr, xc + door_w / 2 + fr, front - 0.03, 0, door_h + fr),
                 trim,
@@ -547,11 +591,11 @@ def pack_glb(
             }
         )
     prims: list[PrimitiveSpec] = []
-    for (key, look_id, colour), parts in sorted(wall_parts.items()):
+    for (key, look_id, colour, plain), parts in sorted(wall_parts.items()):
         look = looks[(key, look_id)]
         mat = materials[look["wall"]["material"]]
-        cell = preview_cell(look, mat, colour)
-        name = f"walls-{key}-{look_id}-{colour[1:]}"
+        cell = preview_cell(look, mat, colour, window=not plain)
+        name = f"walls-{key}-{look_id}-{colour[1:]}" + ("-plain" if plain else "")
         spec = MaterialSpec(
             name, roughness=float(mat["roughness"]), texture=TextureSpec(cell, repeat=True)
         )
@@ -668,7 +712,8 @@ def build_gallery(
                     look,
                     materials,
                     described["looks"].get(look["id"])
-                    or (catalogue.get("shared") or {}).get(look["id"], {}),
+                    or (catalogue.get("shared") or {}).get(look["id"])
+                    or ((catalogue.get("national") or {}).get(pid[:3]) or {}).get(look["id"], {}),
                 )
                 for key, group in pack["looks"].items()
                 for look in group

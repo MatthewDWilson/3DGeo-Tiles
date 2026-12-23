@@ -439,25 +439,28 @@
      "properties": {
       "material": {
        "enum": [
-        "weatherboard_painted",
+        "adobe",
         "brick",
-        "render_smooth",
+        "ceramic_tile",
+        "concrete_block",
+        "concrete_panel",
+        "fibre_cement_sheet",
+        "flint",
+        "glass_curtain",
+        "hollow_clay_block",
+        "metal_panel",
+        "metal_ribbed",
+        "render_pebbledash",
         "render_rough",
+        "render_smooth",
         "stone_ashlar",
         "stone_rubble",
-        "concrete_panel",
-        "concrete_block",
-        "metal_ribbed",
-        "glass_curtain",
-        "timber_frame_infill",
-        "fibre_cement_sheet",
-        "timber_board_vertical",
         "tile_hung",
-        "flint",
-        "metal_panel",
-        "adobe",
-        "hollow_clay_block",
-        "ceramic_tile"
+        "timber_board_vertical",
+        "timber_frame_infill",
+        "timber_log",
+        "timber_shingle_wall",
+        "weatherboard_painted"
        ]
       },
       "palette": {
@@ -511,25 +514,28 @@
      "properties": {
       "material": {
        "enum": [
-        "weatherboard_painted",
+        "adobe",
         "brick",
-        "render_smooth",
+        "ceramic_tile",
+        "concrete_block",
+        "concrete_panel",
+        "fibre_cement_sheet",
+        "flint",
+        "glass_curtain",
+        "hollow_clay_block",
+        "metal_panel",
+        "metal_ribbed",
+        "render_pebbledash",
         "render_rough",
+        "render_smooth",
         "stone_ashlar",
         "stone_rubble",
-        "concrete_panel",
-        "concrete_block",
-        "metal_ribbed",
-        "glass_curtain",
-        "timber_frame_infill",
-        "fibre_cement_sheet",
-        "timber_board_vertical",
         "tile_hung",
-        "flint",
-        "metal_panel",
-        "adobe",
-        "hollow_clay_block",
-        "ceramic_tile"
+        "timber_board_vertical",
+        "timber_frame_infill",
+        "timber_log",
+        "timber_shingle_wall",
+        "weatherboard_painted"
        ]
       },
       "height_m": {
@@ -1069,11 +1075,11 @@
     "use",
     "weight"
    ],
-   "description": "A look taken from shared.json, with this pack's weight. 'typical' and 'wall_palette' replace the shared look's values where given.",
+   "description": "A look taken from shared.json (ids starting 'intl-') or from the pack's country file national/<iso3>.json, with this pack's weight. 'typical', 'wall_palette' and 'roof' replace the shared look's values where given.",
    "properties": {
     "use": {
      "type": "string",
-     "pattern": "^intl-[a-z0-9-]+$"
+     "pattern": "^[a-z0-9-]+$"
     },
     "weight": {
      "type": "number",
@@ -1161,6 +1167,115 @@
         "type": "number",
         "exclusiveMinimum": 0
        }
+      }
+     }
+    },
+    "roof": {
+     "type": "object",
+     "additionalProperties": false,
+     "minProperties": 1,
+     "properties": {
+      "materials": {
+       "type": "object",
+       "minProperties": 1,
+       "additionalProperties": false,
+       "properties": {
+        "corrugated_metal": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "standing_seam": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "pressed_metal_tile": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "concrete_tile": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "clay_pantile": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "clay_barrel_tile": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "slate": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "asphalt_shingle": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "membrane": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "gravel": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "fibre_cement": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "concrete_slab": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "plain_clay_tile": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "timber_shingle": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "thatch": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "stone_slab": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        "green_roof": {
+         "type": "number",
+         "exclusiveMinimum": 0
+        }
+       }
+      },
+      "fallback_palette": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "colour",
+         "weight"
+        ],
+        "properties": {
+         "colour": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+         },
+         "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         }
+        }
+       }
+      },
+      "eaves_m": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 3
       }
      }
     }
