@@ -1,0 +1,60 @@
+{
+  "_note": "White mulberry (Morus alba, incl. fruitless street cultivars), mature street/park tree: EZ-Tree 'Oak Medium' (deciduous growth mode) with a short stout trunk (length 10, radius 1.4) that forks low (limbs from 30% of the stem; clear stem ~14% of H), 10 spreading limbs at 52 degrees with light gnarliness and a slight downward pull, and large leaf cards (size 2.1, 10 per twig): a broad, dense, rounded crown slightly wider than tall (H:W ~0.93), widest just below mid-height (genus batch 6, ADR 0111). Pollarded street mulberries (Spain, south of France) are not modelled.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 10,
+      "1": 22,
+      "2": 10,
+      "3": 5
+    },
+    "start": {
+      "1": 0.3,
+      "2": 0.25,
+      "3": 0.2
+    },
+    "angle": {
+      "1": 52,
+      "2": 45,
+      "3": 45
+    },
+    "children": {
+      "0": 10,
+      "1": 4,
+      "2": 4
+    },
+    "radius": {
+      "0": 1.4
+    },
+    "gnarliness": {
+      "0": 0.08,
+      "1": 0.15,
+      "2": 0.2,
+      "3": 0.12
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.01
+    },
+    "sections": {
+      "0": 8,
+      "1": 6,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    }
+  },
+  "leaves": {
+    "size": 2.1,
+    "count": 10
+  }
+}
