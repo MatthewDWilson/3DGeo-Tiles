@@ -467,7 +467,12 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
   - **Furniture off changes nothing:** on the fixture against main 0.67.0 every stage fingerprint is equal (tiles included) and `tileset.json` is byte-identical; only roofer's buildings files differ. The runner gained `optional_upstream` for this, reviewed by the Phase 2 agent.
   - **Measured against the H1 "after" set** (validator 0 errors, 0 warnings; no viewer errors): Porirua `43e6353ec6b48705` 1,130 objects (823 mapped, 307 by rule), layer 1.18 MB (+1.0%), frame time +4.7%; Christchurch sub-area `0cfd2b748e3b0812` 182 (153, 29), 0.18 MB (+2.7%), −0.7%; Kaiapoi `a16c190e16bb8600` 918 (112, 806), 1.05 MB (+0.6%), +3.0%. Frame times are software rendering.
   - **Seen:** lamps beside the road with arms over it; power poles and path lamps at Porirua; bins, bollards and benches in Cathedral Square; nothing floating or on a carriageway in the fixed views. `docs/evidence/street-realism/furniture/`.
-  - **Next in H2:** kerbs in the transport layer (`road.kerb`).
+- **H2, kerbs (0.77.0; the merge waits for the owner's answer on #23, because plan §5.4 is amended):** with `road.kerb` in the style, paved roads of the listed classes gain a raised strip just inside their edge, open at junctions, driveways, footpaths and the area boundary. A kerb is geometry of its road; nothing is added to the metadata.
+  - **Kerbs off changes nothing:** on the fixture against the branch base (0.75.0) every stage fingerprint is equal; only roofer's buildings files differ.
+  - **Measured against the furniture-only products** (validator 0 errors, 0 warnings; no viewer errors): Porirua `09f04d3d9a578563` 67.1 km of kerb, transport 7.04 → 8.13 MB (+0.9% of the product), frame +1.1%; Christchurch 500 m `89dd35dc355c1a07` 7.4 km, 0.72 → 0.81 MB (+1.2%), +4.1%; Kaiapoi `fab5179ee1b4e586` 81.9 km, 7.24 → 8.47 MB (+0.7%), +1.5%.
+  - **Furniture and kerbs together on the H1 "after" set:** size +1.9%, +4.0%, +1.3%; frame time +5.9%, +3.6%, +4.6%. Inside the H2 budget (+5%, 10%).
+  - **Seen:** a continuous raised edge on residential streets at Kaiapoi and Porirua; short broken pieces in central Christchurch where footpaths meet the road. The kerb is a low wall with lower ground behind it, because footpaths are not raised; its faces render dark. `docs/evidence/street-realism/kerbs/`.
+  - **Still owed for H2 exit:** the frame-rate check on a graphics card; the decision on raising footpaths to kerb height.
 - **Still owed for the H1 exit:** the frame-rate check on a graphics card (the owner's machine), and the H1 review of whether any option becomes a default.
 
 ## CI: local gate until the Actions minutes reset (ADR 0037, 2026-12-12)
