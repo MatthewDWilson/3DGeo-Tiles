@@ -640,7 +640,7 @@ PINNED_TREES = {
     # do not carry it, so only library.json changed. Library 1.6.0: each genus kind in
     # models.json adds its fallback leaf and bark textures to every library written, so
     # library.json changes again; the GLBs do not
-    "assets/library.json": "6f688b0d2a5c5584ea79294bc6d79b65b79a0adc16d18309bef29cabdadfeb6f",
+    "assets/library.json": "77fea09b4cc03d3ba68393943af13a82e54ddc8ed923d5b60522692740ecf1b0",
     "t.glb": "b02fac5a6b1b706c046c2f609046d10a39ba6f0358818210d1ca7fa596fa9d04",
     "s.glb": "4eaa994f9dc186d89eb13ba1731d14d810a7856d810607743df30c9fbe59c6d1",
 }
