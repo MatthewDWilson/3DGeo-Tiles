@@ -68,7 +68,7 @@ SHELF_WIDTH_M = 240.0
 MIN_SLOT_WIDTH_M = 9.0
 #: Room per character of a group's name (its label: the name, then the count below it),
 #: so a group of one narrow model does not run its label into the next group's.
-LABEL_M_PER_CHAR = 1.8
+LABEL_M_PER_CHAR = 2.4
 
 GROUPINGS: dict[str, str] = {"region": "Region → genus", "family": "Family → genus"}
 DEFAULT_GROUPING = "region"
