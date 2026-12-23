@@ -2,6 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.94.0] — 2026-12-24
+
+- Building style library 0.1.0 (ADR 0115, step 1; workstream I): `buildings/library/` holds the material list (12 wall and 12 roof materials), the pack schema, a lock file, and the first style pack, `nzl-canterbury` (25 looks over 8 building classes, with `no_lidar` templates for 7 classes). House wall and roof shares follow the survey in `docs/reference/building-styles/`. Packs are CC BY 4.0 and ship no image files.
+- `buildings/templates.py` (flat, shed, gable and hip template shapes) and `buildings/packs.py` (load and check packs; `python -m three_dgeo_tiles.buildings.packs --write-lock`).
+- Building gallery: `scripts/catalogue/building_gallery.py` writes a static CesiumJS page (`viewer/building-gallery/`) with every look of a pack on a grid, a region switch and a 1.8 m figure. Walls are a plain preview until the facade renderer draws them. `docs/catalogue/building-gallery.md`; screenshots in `docs/evidence/building-gallery/`.
+- The owner looked at the gallery and approved the merge (hub #41, 2026-12-23 17:01 UTC). Nothing in a build uses the library yet, so products are unchanged.
+
 ## [0.93.0] — 2026-12-23
 
 - Species priors (ADR 0113): `3dgeo-tiles species-priors --aoi A --out F` writes the nearest open-inventory city's genus and species mix as a species-area file for `vegetation.species_areas`, and prints the config block with each source's licence and credit. The layers are kept apart: `inventory` (default; 74 cities, attribution-only licences; notable-tree and arboretum samples are left out) and `gbif` (CC0/CC BY occurrences, a weaker fallback). It is opt-in, so products are unchanged unless a config uses it.

@@ -1,0 +1,563 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""The building style gallery (workstream I, ADR 0115 section 8): every look of every style
+pack on a grid, for review.
+
+A static folder, viewable with no server-side code (``docs/catalogue/building-gallery.md``):
+
+- ``models/<pack id>.glb``: one glTF per pack. Each look stands as its *typical* building
+  (ADR 0115, ``typical``: storeys, width, depth, roof form), once per wall colour shown.
+- ``gallery.json``: the layout of each pack and every look's record, read by the page.
+- the page (``viewer/building-gallery/``): CesiumJS, no base map, the viewer's fixed sun.
+
+**This is a preview, not the products' facade renderer.** That renderer (workstream H) does
+not exist yet. Here each wall is drawn by :func:`preview_cell`: one bay by one storey with
+the look's wall material, window, frame and trim in their final colours. Roofs use today's
+generated roof textures (the material's ``legacy_pattern``), tinted as products tint them.
+Shapes come from :mod:`three_dgeo_tiles.buildings.templates`. ``gallery.json`` records
+``renderer: "preview"`` so the page can say so.
+"""
+
+from __future__ import annotations
+
+import colorsys
+import io
+import json
+import shutil
+from collections.abc import Mapping, Sequence
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import numpy.typing as npt
+from PIL import Image
+
+from three_dgeo_tiles import __version__, textures
+from three_dgeo_tiles.buildings import packs as packs_mod
+from three_dgeo_tiles.buildings import roofs as roofs_mod
+from three_dgeo_tiles.buildings import templates as tp
+from three_dgeo_tiles.buildings import walls as walls_mod
+from three_dgeo_tiles.gltf.writer import MaterialSpec, PrimitiveSpec, TextureSpec, build_glb
+
+FloatArray = npt.NDArray[np.float64]
+
+GALLERY_FORMAT = 1
+#: Where the gallery stands (lon, lat), as the tree gallery: the viewer's fixed sun lights
+#: the south fronts, behind a camera looking north.
+ANCHOR = (5.0, 45.0)
+EARTH_RADIUS_M = 6_371_000.0
+FIGURE_HEIGHT_M = 1.8
+FIGURE_SPACE_M = 2.5
+GAP_M = 5.0
+ROW_GAP_M = 14.0
+LABEL_DEPTH_M = 6.0
+#: Wall colours shown per look (the heaviest of its palette).
+COLOURS_PER_LOOK = 3
+CELL_PX = 256
+GLASS = (0.16, 0.21, 0.27)
+DOOR_W_M, DOOR_H_M, DOOR_OUT_M = 0.95, 2.05, 0.04
+#: Rows of the grid, and their headings.
+ARCHETYPE_LABELS: dict[str, str] = {
+    "detached_house": "Detached houses",
+    "attached_house": "Terraces and row houses",
+    "apartment_block": "Apartment blocks",
+    "shop_office_lowrise": "Shops and low-rise commercial",
+    "commercial_midrise": "Offices, mid-rise",
+    "tower": "Towers",
+    "industrial_shed": "Industrial",
+    "farm_building": "Rural and farm",
+    "civic": "Civic",
+    "outbuilding": "Outbuildings",
+    "residential": "Residential (other)",
+    "commercial": "Commercial (other)",
+    "industrial": "Industrial (other)",
+    "other": "Other",
+}
+ROOF_TILE_M = {"corrugated": 1.2, "tile": 1.2, "membrane": 4.0, "gravel": 2.0}
+PREVIEW_NOTE = (
+    "Preview: walls are drawn by the gallery (one bay by one storey per look, in final "
+    "colours); roofs use today's generated roof textures. The products' facade renderer "
+    "(workstream H) will replace this drawing."
+)
+
+
+class GalleryError(ValueError):
+    """The gallery cannot be built from the library."""
+
+
+# -- colour ----------------------------------------------------------------------------------
+
+
+def rgb_of(colour: str) -> tuple[float, float, float]:
+    return int(colour[1:3], 16) / 255, int(colour[3:5], 16) / 255, int(colour[5:7], 16) / 255
+
+
+def hex_of(rgb: Sequence[float]) -> str:
+    r, g, b = (round(255 * min(max(float(v), 0.0), 1.0)) for v in rgb)
+    return f"#{r:02x}{g:02x}{b:02x}"
+
+
+def shifted(rgb: Sequence[float], lightness: float) -> tuple[float, float, float]:
+    """``rgb`` with its HLS lightness moved by ``lightness`` (ADR 0115: trim, frames and
+    joints are given relative to the wall colour)."""
+    h, li, s = colorsys.rgb_to_hls(*rgb)
+    return colorsys.hls_to_rgb(h, min(max(li + lightness, 0.0), 1.0), s)
+
+
+def tone(
+    spec: Mapping[str, Any] | None, wall: Sequence[float], default: float
+) -> tuple[float, float, float]:
+    """A trim or frame colour: a fixed ``colour``, else the wall colour shifted by
+    ``lightness`` (``default`` without a spec)."""
+    if spec and "colour" in spec:
+        return rgb_of(spec["colour"])
+    return shifted(wall, float((spec or {}).get("lightness", default)))
+
+
+# -- the preview cell --------------------------------------------------------------------------
+
+
+def _wall_pattern(
+    material: Mapping[str, Any], bay_m: float, storey_m: float, px: int, seed: int
+) -> FloatArray:
+    """(px, px) joint mask of the wall material over one bay by one storey: 0 on the face,
+    up to 1 on a joint, groove or frame member. Repeats are snapped to whole numbers per
+    bay and storey, so the cell tiles."""
+    p = material["params"]
+    gen = material["generator"]
+    rng = np.random.Generator(np.random.PCG64(seed))
+    v = (np.arange(px)[::-1, None] + 0.5) / px * storey_m  # metres up from the floor
+    u = (np.arange(px)[None, :] + 0.5) / px * bay_m  # metres along the wall
+    texel = max(bay_m, storey_m) / px
+
+    def lines(coord: FloatArray, pitch: float, span: float, width: float) -> FloatArray:
+        n = max(1, round(span / pitch))
+        phase = (coord / (span / n)) % 1.0
+        half = max(width, 1.5 * texel) / (span / n) / 2
+        return ((phase < half) | (phase > 1 - half)).astype(np.float64)
+
+    def bond(length: float, course: float, joint: float) -> FloatArray:
+        rows = max(1, round(storey_m / course))
+        cols = max(1, round(bay_m / length))
+        row = np.floor(v / (storey_m / rows)).astype(int)
+        horiz = lines(v, storey_m / rows, storey_m, joint) * np.ones_like(u)
+        shift = (row % 2) * 0.5 * (bay_m / cols)
+        phase = ((u + shift) / (bay_m / cols)) % 1.0
+        half = max(joint, 1.5 * texel) / (bay_m / cols) / 2
+        vert = ((phase < half) | (phase > 1 - half)).astype(np.float64)
+        return np.maximum(horiz, vert)
+
+    if gen == "boards":
+        mask = lines(v, float(p["course_m"]), storey_m, 0.012) * np.ones_like(u)
+    elif gen == "brick":
+        mask = bond(float(p["length_m"]), float(p["course_m"]), float(p["joint_m"]))
+    elif gen == "ashlar":
+        mask = bond(float(p["length_m"]), float(p["course_m"]), float(p["joint_m"]) * 1.5)
+    elif gen == "rubble":
+        mask = bond(float(p["stone_m"]) * 1.3, float(p["stone_m"]), float(p["joint_m"]))
+        mask = np.clip(mask + 0.5 * (rng.random((px, px)) > 0.93), 0, 1)
+    elif gen == "panels":
+        pw, ph = p["panel_m"]
+        mask = np.maximum(
+            lines(u, float(pw), bay_m, float(p["joint_m"])) * np.ones_like(v),
+            lines(v, float(ph), storey_m, float(p["joint_m"])) * np.ones_like(u),
+        )
+    elif gen == "ribs":
+        n = max(1, round(bay_m / float(p["pitch_m"])))
+        mask = (0.5 - 0.5 * np.cos(2 * np.pi * u / (bay_m / n))) * np.ones_like(v)
+    elif gen == "timber_frame":
+        mask = np.maximum(
+            lines(u, float(p["bay_m"]), bay_m, float(p["post_m"])) * np.ones_like(v),
+            lines(v, storey_m, storey_m, float(p["post_m"])) * np.ones_like(u),
+        )
+    elif gen in ("render", "curtain"):
+        mask = np.zeros((px, px))
+    else:
+        raise GalleryError(f"no preview for the wall generator {gen!r}")
+    return np.asarray(mask, dtype=np.float64)
+
+
+def preview_cell(
+    look: Mapping[str, Any],
+    material: Mapping[str, Any],
+    wall_colour: str,
+    px: int = CELL_PX,
+    seed: int = 0,
+) -> bytes:
+    """One bay by one storey of ``look`` in ``wall_colour``, as a JPEG whose bottom row is
+    the storey's floor: the wall material's pattern, the window with its frame and panes,
+    and shutters where the look has them on most buildings."""
+    w = look["windows"]
+    bay_m, storey_m = float(w["bay_m"]), float(w["storey_m"])
+    wall = rgb_of(wall_colour)
+    rng = np.random.Generator(np.random.PCG64(seed + 7))
+    joint = shifted(wall, float((material.get("joint") or {}).get("lightness", 0.0)))
+    mask = _wall_pattern(material, bay_m, storey_m, px, seed)
+    grain = 1.0 + 0.035 * (rng.random((px, px)) - 0.5)
+    rgb = np.empty((px, px, 3))
+    for c in range(3):
+        rgb[..., c] = (wall[c] * (1 - mask) + joint[c] * mask) * grain
+    v = (np.arange(px)[::-1, None] + 0.5) / px * storey_m
+    u = (np.arange(px)[None, :] + 0.5) / px * bay_m
+    if material["generator"] == "curtain":
+        mullion = shifted(wall, -0.1)
+        pm, ph = material["params"]["panel_m"]
+        m_w = float(material["params"]["mullion_m"])
+        nu, nv = max(1, round(bay_m / float(pm))), 1
+        on = (np.abs(((u / (bay_m / nu)) % 1.0) - 0.5) > 0.5 - m_w / (bay_m / nu)) | (
+            np.abs(((v / (storey_m / nv)) % 1.0) - 0.5) > 0.5 - m_w / (storey_m / nv)
+        )
+        spandrel = (v < 0.9) * np.ones_like(u) > 0
+        for c in range(3):
+            glass = GLASS[c] * (0.9 + 0.2 * (v / storey_m)) * np.ones_like(u)
+            body = np.where(spandrel, wall[c] * 0.75 + GLASS[c] * 0.25, glass)
+            rgb[..., c] = np.where(on, mullion[c], body)
+        _ = ph
+    elif w["shape"] != "none" and w["width"] > 0 and w["height"] > 0:
+        ww, wh = float(w["width"]) * bay_m, float(w["height"]) * storey_m
+        sill = min(float(w["sill_m"]), storey_m - wh - 0.05)
+        u0, u1 = (bay_m - ww) / 2, (bay_m + ww) / 2
+        v0, v1 = sill, sill + wh
+        fr = float(w.get("frame_m", 0.06))
+        frame = tone(w.get("frame") or look.get("trim"), wall, 0.25)
+        inside = (u >= u0) & (u <= u1) & (v >= v0) & (v <= v1)
+        surround = (u >= u0 - fr) & (u <= u1 + fr) & (v >= v0 - fr) & (v <= v1 + fr)
+        nx, ny = w.get("panes", [1, 1])
+        bar = max(fr * 0.5, 1.2 * max(bay_m, storey_m) / px)
+        bars = np.zeros((px, px), dtype=bool)
+        for k in range(1, int(nx)):
+            bars |= np.abs(u - (u0 + ww * k / nx)) < bar / 2
+        for k in range(1, int(ny)):
+            bars |= (np.abs(v - (v0 + wh * k / ny)) < bar / 2) & np.ones_like(u, dtype=bool)
+        shade = 0.85 + 0.3 * (v - v0) / max(wh, 1e-6)  # darker at the sill
+        for c in range(3):
+            rgb[..., c] = np.where(surround, frame[c], rgb[..., c])
+            rgb[..., c] = np.where(inside, GLASS[c] * shade, rgb[..., c])
+            rgb[..., c] = np.where(inside & bars, frame[c], rgb[..., c])
+        if float(w.get("shutters", 0.0)) >= 0.5:
+            sw = min(ww / 2, (bay_m - ww) / 2 - 2 * fr)
+            if sw > 0.1:
+                shut = shifted(wall, -0.3)
+                left = (u >= u0 - fr - sw) & (u < u0 - fr) & (v >= v0) & (v <= v1)
+                right = (u > u1 + fr) & (u <= u1 + fr + sw) & (v >= v0) & (v <= v1)
+                slat = 0.9 + 0.1 * (np.floor(v / 0.07) % 2)
+                for c in range(3):
+                    rgb[..., c] = np.where(left | right, shut[c] * slat, rgb[..., c])
+    img = Image.fromarray((np.clip(rgb, 0, 1) * 255 + 0.5).astype(np.uint8), "RGB")
+    out = io.BytesIO()
+    img.save(out, "JPEG", quality=textures.JPEG_QUALITY, optimize=False)
+    return out.getvalue()
+
+
+# -- layout ------------------------------------------------------------------------------------
+
+
+def drop_m(e: float, n: float) -> float:
+    """How far the ground falls below the anchor's tangent plane at (e, n)."""
+    return (e * e + n * n) / (2 * EARTH_RADIUS_M)
+
+
+def look_colours(look: Mapping[str, Any], n: int = COLOURS_PER_LOOK) -> list[str]:
+    """The look's ``n`` heaviest wall colours, heaviest first (ties by colour)."""
+    pal = sorted(look["wall"]["palette"], key=lambda c: (-float(c["weight"]), c["colour"]))
+    return [str(c["colour"]).lower() for c in pal[:n]]
+
+
+def roof_material(look: Mapping[str, Any], k: int) -> str:
+    """The roof material of the look's ``k``-th building: its materials in weight order,
+    cycled, so a second material appears when the look has one."""
+    names = sorted(look["roof"]["materials"], key=lambda m: (-look["roof"]["materials"][m], m))
+    return str(names[k % len(names)])
+
+
+def pack_layout(pack: Mapping[str, Any]) -> dict[str, Any]:
+    """Slots (one building each), row headings and the extent of a pack's grid. Rows run
+    east; the first row is the southernmost, nearest the camera."""
+    slots: list[dict[str, Any]] = []
+    labels: list[dict[str, Any]] = []
+    n0 = 0.0
+    width = 0.0
+    keys = [k for k in ARCHETYPE_LABELS if k in pack["looks"]]
+    for key in keys:
+        looks = pack["looks"][key]
+        depth = max(float(look["typical"]["depth_m"]) for look in looks)
+        e = 0.0
+        row_n = n0 + LABEL_DEPTH_M + depth / 2
+        for look in looks:
+            t = look["typical"]
+            for k, colour in enumerate(look_colours(look)):
+                w = float(t["width_m"])
+                slots.append(
+                    {
+                        "key": key,
+                        "look": look["id"],
+                        "colour": colour,
+                        "variant": k,
+                        "e": round(e + w / 2, 3),
+                        "n": round(row_n, 3),
+                        "width_m": w,
+                        "depth_m": float(t["depth_m"]),
+                    }
+                )
+                e += w + FIGURE_SPACE_M + GAP_M
+            e += GAP_M  # a wider gap between looks
+        labels.append(
+            {
+                "key": key,
+                "label": ARCHETYPE_LABELS[key],
+                "e": -4.0,
+                "n": round(n0 + 1.0, 3),
+                "count": len(looks),
+            }
+        )
+        width = max(width, e)
+        n0 += LABEL_DEPTH_M + depth + ROW_GAP_M
+    return {"slots": slots, "labels": labels, "extent": [-6.0, 0.0, round(width, 3), round(n0, 3)]}
+
+
+# -- geometry ----------------------------------------------------------------------------------
+
+
+def _gltf(tri: FloatArray, e: float, n: float) -> tuple[FloatArray, FloatArray]:
+    """Vertices and flat normals of local triangles (x east, y north, z up) placed at
+    (e, n), in glTF axes (east, up, south)."""
+    p = tri.reshape(-1, 3)
+    east, north = p[:, 0] + e, p[:, 1] + n
+    up = p[:, 2] - (east * east + north * north) / (2 * EARTH_RADIUS_M)
+    pos = np.column_stack([east, up, -north])
+    nrm = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    nrm /= np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-12)
+    nrm = np.repeat(np.column_stack([nrm[:, 0], nrm[:, 2], -nrm[:, 1]]), 3, axis=0)
+    return pos, nrm
+
+
+def _prim(
+    label: str,
+    material: MaterialSpec,
+    parts: list[tuple[FloatArray, FloatArray, FloatArray | None, tuple[int, int, int] | None]],
+) -> PrimitiveSpec:
+    pos = np.concatenate([p[0] for p in parts]).astype(np.float32)
+    nrm = np.concatenate([p[1] for p in parts]).astype(np.float32)
+    uv = None
+    if parts[0][2] is not None:
+        uv = np.concatenate([p[2] for p in parts if p[2] is not None]).astype(np.float32)
+    col = None
+    if parts[0][3] is not None:
+        col = np.concatenate(
+            [
+                np.tile(np.asarray([*p[3], 255], dtype=np.uint8), (len(p[0]), 1))
+                for p in parts
+                if p[3] is not None
+            ]
+        )
+    return PrimitiveSpec(
+        positions=pos,
+        indices=np.arange(len(pos), dtype=np.uint32),
+        feature_ids=np.zeros(len(pos), dtype=np.uint32),
+        material=material,
+        label=label,
+        normals=nrm,
+        colors=col,
+        texcoords=uv,
+    )
+
+
+def pack_glb(
+    pack: Mapping[str, Any],
+    materials: Mapping[str, Mapping[str, Any]],
+    layout: Mapping[str, Any],
+    key: str | None = None,
+) -> tuple[bytes, list[dict[str, Any]]]:
+    """The glTF of the pack's buildings (of one class row when ``key`` is given) and, per
+    slot, what was drawn (heights and materials)."""
+    looks = {(k, look["id"]): look for k, group in pack["looks"].items() for look in group}
+    wall_parts: dict[tuple[str, str, str], list[Any]] = {}
+    roof_parts: dict[str, list[Any]] = {}
+    door_parts: list[Any] = []
+    drawn: list[dict[str, Any]] = []
+    for slot in layout["slots"]:
+        if key is not None and slot["key"] != key:
+            continue
+        look = looks[(slot["key"], slot["look"])]
+        t, w = look["typical"], look["windows"]
+        eaves = int(t["storeys"]) * float(w["storey_m"])
+        shape = tp.template(
+            float(t["width_m"]),
+            float(t["depth_m"]),
+            eaves,
+            str(t["roof_form"]),
+            float(t.get("pitch_deg", 25.0)),
+        )
+        e, n = float(slot["e"]), float(slot["n"])
+        uv, _ = walls_mod.fitted_wall_uv(shape.walls, 0.0, float(w["bay_m"]), float(w["storey_m"]))
+        pos, nrm = _gltf(shape.walls, e, n)
+        wall_parts.setdefault((slot["key"], slot["look"], slot["colour"]), []).append(
+            (pos, nrm, uv.reshape(-1, 2), None)
+        )
+        rmat = roof_material(look, int(slot["variant"]))
+        pattern = str(materials[rmat].get("legacy_pattern", "membrane"))
+        pal = sorted(
+            look["roof"]["fallback_palette"], key=lambda c: (-float(c["weight"]), c["colour"])
+        )
+        roof_colour = str(pal[int(slot["variant"]) % len(pal)]["colour"]).lower()
+        mean = textures.roof_mean(pattern, 0)
+        rgb = tuple(min(255, round(255 * c / mean)) for c in rgb_of(roof_colour))
+        axis = np.asarray([1.0, 0.0] if t["width_m"] >= t["depth_m"] else [0.0, 1.0])
+        ruv = roofs_mod.roof_uv(shape.roof, axis, ROOF_TILE_M[pattern])
+        rpos, rnrm = _gltf(shape.roof, e, n)
+        roof_parts.setdefault(pattern, []).append((rpos, rnrm, ruv.reshape(-1, 2), rgb))
+        door_colour = None
+        if look.get("door"):
+            dpal = sorted(look["door"]["palette"], key=lambda c: (-float(c["weight"]), c["colour"]))
+            door_colour = str(dpal[int(slot["variant"]) % len(dpal)]["colour"]).lower()
+            bays = max(1, round(float(t["width_m"]) / float(w["bay_m"])))
+            bay = float(t["width_m"]) / bays
+            x = -float(t["width_m"]) / 2 + bay * (bays // 2) + bay * 0.5
+            if bays > 1:  # between two windows, not on one
+                x -= bay * 0.5
+            y = -float(t["depth_m"]) / 2 - DOOR_OUT_M
+            a, b = (x - DOOR_W_M / 2, y, 0.0), (x + DOOR_W_M / 2, y, 0.0)
+            c, d = (x + DOOR_W_M / 2, y, DOOR_H_M), (x - DOOR_W_M / 2, y, DOOR_H_M)
+            quad = np.asarray([[a, b, c], [a, c, d]], dtype=np.float64)
+            dpos, dnrm = _gltf(quad, e, n)
+            door_parts.append(
+                (dpos, dnrm, None, tuple(round(255 * v) for v in rgb_of(door_colour)))
+            )
+        drawn.append(
+            {
+                **slot,
+                "height_m": round(shape.height_m, 2),
+                "eaves_m": round(eaves, 2),
+                "roof_material": rmat,
+                "roof_colour": roof_colour,
+                "door_colour": door_colour,
+            }
+        )
+    prims: list[PrimitiveSpec] = []
+    for (key, look_id, colour), parts in sorted(wall_parts.items()):
+        look = looks[(key, look_id)]
+        mat = materials[look["wall"]["material"]]
+        cell = preview_cell(look, mat, colour)
+        name = f"walls-{key}-{look_id}-{colour[1:]}"
+        spec = MaterialSpec(
+            name, roughness=float(mat["roughness"]), texture=TextureSpec(cell, repeat=True)
+        )
+        prims.append(_prim(name, spec, parts))
+    for pattern, parts in sorted(roof_parts.items()):
+        spec = MaterialSpec(
+            f"roofs-{pattern}",
+            roughness=0.8,
+            texture=TextureSpec(textures.roof(pattern, 0), repeat=True),
+        )
+        prims.append(_prim(f"roofs-{pattern}", spec, parts))
+    if door_parts:
+        prims.append(_prim("doors", MaterialSpec("doors", roughness=0.7), door_parts))
+    return build_glb(prims, None), drawn
+
+
+# -- the gallery -------------------------------------------------------------------------------
+
+
+def _look_record(
+    key: str,
+    look: Mapping[str, Any],
+    materials: Mapping[str, Mapping[str, Any]],
+    described: Mapping[str, Any],
+) -> dict[str, Any]:
+    wall = look["wall"]
+    wall_rgb = rgb_of(look_colours(look, 1)[0])
+    return {
+        "id": look["id"],
+        "key": key,
+        "label": look["label"],
+        "weight": look["weight"],
+        "eras": look.get("eras"),
+        "note": look.get("note"),
+        "when": look.get("when"),
+        "wall_material": wall["material"],
+        "wall_label": materials[wall["material"]]["label"],
+        "wall_palette": wall["palette"],
+        "trim": hex_of(tone(look.get("trim"), wall_rgb, 0.25)),
+        "windows": look["windows"],
+        "roof_materials": {
+            m: {"share": s, "label": materials[m]["label"]}
+            for m, s in look["roof"]["materials"].items()
+        },
+        "roof_palette": look["roof"]["fallback_palette"],
+        "eaves_m": look["roof"].get("eaves_m"),
+        "door_palette": (look.get("door") or {}).get("palette"),
+        "balcony": look.get("balcony"),
+        "base": look.get("base"),
+        "typical": look["typical"],
+        "catalogue": dict(described),
+    }
+
+
+def build_gallery(
+    out: Path, page_dir: Path, library: Path = packs_mod.LIBRARY_DIR
+) -> dict[str, Any]:
+    """Write the gallery of every pack in ``library`` into ``out`` and return
+    ``gallery.json``'s content."""
+    ids = packs_mod.check_library(library)
+    if not ids:
+        raise GalleryError("the library has no packs")
+    materials = packs_mod.load_materials(library)
+    catalogue = json.loads((library / "catalogue.json").read_text(encoding="utf-8"))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "models").mkdir(exist_ok=True)
+    doc: dict[str, Any] = {
+        "format": GALLERY_FORMAT,
+        "library": packs_mod.LIBRARY_NAME,
+        "version": packs_mod.library_version(library),
+        "generator": f"3dgeo-tiles {__version__}",
+        "renderer": "preview",
+        "renderer_note": PREVIEW_NOTE,
+        "anchor": {"lon": ANCHOR[0], "lat": ANCHOR[1]},
+        "earth_radius_m": EARTH_RADIUS_M,
+        "figure_height_m": FIGURE_HEIGHT_M,
+        "figure_space_m": FIGURE_SPACE_M,
+        "archetype_labels": ARCHETYPE_LABELS,
+        "packs": {},
+    }
+    for pid in ids:
+        pack = packs_mod.load_pack(pid, library)
+        layout = pack_layout(pack)
+        # one model per class row, so the page can show a row on its own
+        glbs: dict[str, str] = {}
+        drawn: list[dict[str, Any]] = []
+        size = 0
+        for key in dict.fromkeys(slot["key"] for slot in layout["slots"]):
+            glb, part = pack_glb(pack, materials, layout, key)
+            glbs[key] = f"models/{pid}-{key}.glb"
+            (out / glbs[key]).write_bytes(glb)
+            drawn += part
+            size += len(glb)
+        described = catalogue["packs"][pid]
+        doc["packs"][pid] = {
+            "id": pid,
+            "name": pack["name"],
+            "version": pack["version"],
+            "description": pack.get("description"),
+            "evidence": pack["evidence"],
+            "licence": described.get("licence"),
+            "credits": described.get("credits", []),
+            "glbs": glbs,
+            "bytes": size,
+            "slots": drawn,
+            "labels": layout["labels"],
+            "extent": layout["extent"],
+            "looks": {
+                f"{key}/{look['id']}": _look_record(
+                    key, look, materials, described["looks"].get(look["id"], {})
+                )
+                for key, group in pack["looks"].items()
+                for look in group
+            },
+            "no_lidar": pack.get("no_lidar", {}),
+        }
+    (out / "gallery.json").write_text(
+        json.dumps(doc, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    for f in sorted(page_dir.iterdir()):
+        if f.is_file():
+            shutil.copyfile(f, out / f.name)
+    return doc

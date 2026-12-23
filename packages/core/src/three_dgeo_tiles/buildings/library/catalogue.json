@@ -1,0 +1,237 @@
+{
+ "format": 1,
+ "materials": {
+  "asphalt_shingle": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "brick": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "clay_barrel_tile": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "clay_pantile": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "concrete_block": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "concrete_panel": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "concrete_slab": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "concrete_tile": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "corrugated_metal": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "fibre_cement": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "fibre_cement_sheet": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "glass_curtain": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "gravel": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "membrane": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "metal_ribbed": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "pressed_metal_tile": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "render_rough": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "render_smooth": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "slate": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "standing_seam": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "stone_ashlar": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "stone_rubble": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "timber_frame_infill": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "weatherboard_painted": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  }
+ },
+ "packs": {
+  "nzl-canterbury": {
+   "credits": [
+    "3DGeo-Tiles building style library"
+   ],
+   "licence": "CC-BY-4.0",
+   "looks": {
+    "block-workshop": {
+     "description": "Small older workshops in concrete block or brick.",
+     "evidence": "Judgement.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "brick-and-longrun": {
+     "description": "The brick veneer house of the 1990s onward: paler or grey brick, a larger plan and a long-run steel roof, usually dark.",
+     "evidence": "Wall share: statistics, as the other brick look. Roof material: statistics (sheet metal 59% of surveyed roofs). Colours: judgement; measured Christchurch roofs are 28% dark grey or black on detached houses.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "brick-and-tile": {
+     "description": "The single-storey brick veneer house of the 1950s to 1980s suburbs, with a low hipped roof of concrete or pressed-metal tiles and wide timber or aluminium windows.",
+     "evidence": "Wall share: statistics (BRANZ survey of 314 greater Christchurch houses: brick veneer on 55% of single-storey houses; all brick 0.51 here, split between the two brick looks by judgement). Colours and windows: judgement. Size: measured (Christchurch and Kaiapoi detached houses, median footprint 141 to 146 m2, eaves 2.7 to 2.9 m).",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "brick-shop": {
+     "description": "Older two-storey brick shop buildings with upper-floor sash windows. Central Christchurch lost most of these in 2010 and 2011; they survive in suburban centres and towns.",
+     "evidence": "Literature and judgement.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "brick-units": {
+     "description": "Rows of two to four single-storey brick flats from the 1960s and 1970s, with a shared low hipped tile roof.",
+     "evidence": "Judgement, copying the national pattern.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "brick-walk-up": {
+     "description": "Older two- and three-storey brick blocks of flats with a hipped roof.",
+     "evidence": "Judgement.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "concrete-panel-block": {
+     "description": "Mid-rise apartment blocks in in-situ concrete or precast panels, mostly built after the 2011 earthquake, with balconies.",
+     "evidence": "Storeys: statistics (774 dwellings in four- to six-storey buildings in 2023). Materials: judgement.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "curtain-wall-office": {
+     "description": "The rebuilt central-city office: four to six storeys, glazed, on a base-isolated or braced frame.",
+     "evidence": "Judgement; storeys from the measured Christchurch mid-rise buildings (median height 19.5 m).",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "curtain-wall-tower": {
+     "description": "The few glazed towers; most of central Christchurch's high-rise buildings were demolished after 2011.",
+     "evidence": "Judgement.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "farm-shed": {
+     "description": "Implement sheds, hay barns and woolsheds in corrugated iron, unpainted, red or green.",
+     "evidence": "Judgement, copying the national pattern; roof forms measured at Northland rural, outside this region.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "farmhouse": {
+     "description": "The farm homestead: a painted weatherboard house with a veranda and a corrugated-iron roof, often red.",
+     "evidence": "Judgement.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "fibre-cement-shed": {
+     "description": "Dairy sheds, pump sheds and small utility buildings.",
+     "evidence": "Judgement.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "glazed-retail": {
+     "description": "Post-earthquake low-rise commercial buildings with full-height glazing.",
+     "evidence": "Judgement.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "metal-panel-office": {
+     "description": "Low- and mid-rise offices with profiled metal cladding.",
+     "evidence": "Judgement.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "plaster": {
+     "description": "Plastered houses of the 1990s and 2000s (stucco, plastered fibre-cement or polystyrene) and fibre-cement sheet houses, often two storeys with small eaves.",
+     "evidence": "Wall share: statistics (render 16% and fibre-cement sheet 5% in the Christchurch survey, pooled). Everything else: judgement.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "precast-ribbon-office": {
+     "description": "Concrete or precast offices with bands of windows.",
+     "evidence": "Judgement.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "precast-tower": {
+     "description": "Concrete hotel and apartment towers.",
+     "evidence": "Judgement.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "rendered-block": {
+     "description": "Three-storey plastered apartment buildings.",
+     "evidence": "Judgement.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "rendered-shop": {
+     "description": "The ordinary suburban and small-town shop: one storey, plastered, a wide shopfront under a footpath veranda and a parapet hiding a low steel roof.",
+     "evidence": "Literature and judgement.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "rendered-townhouse": {
+     "description": "Plastered two-storey townhouses of the 1990s and 2000s.",
+     "evidence": "Judgement.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "steel-shed": {
+     "description": "Portal-frame warehouses and workshops clad in profiled steel, with a low-pitched steel roof, a high strip of windows or none, and roller doors.",
+     "evidence": "Wall and roof materials: statistics (national BRANZ surveys of new non-residential buildings; no regional figures). Colours: judgement. Roof colours: measured (75% of Christchurch industrial roofs are white or light grey).",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "tilt-slab-retail": {
+     "description": "Large-format shops and suburban retail in precast concrete panels, with a glazed shopfront.",
+     "evidence": "Wall materials: literature (national BRANZ surveys of new non-residential buildings) and judgement.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "tilt-slab-warehouse": {
+     "description": "Precast or tilt-up concrete warehouses.",
+     "evidence": "Statistics for the material share (national), judgement for the rest.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "townhouse-dark": {
+     "description": "The post-2013 infill townhouse row: two storeys, dark vertical or sheet cladding with pale panels, a simple gable or mono-pitch steel roof and almost no eaves.",
+     "evidence": "Count: statistics (Christchurch City gained 10,605 joined dwellings from 2013 to 2023). Look: judgement.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    },
+    "weatherboard": {
+     "description": "Timber weatherboard houses: villas and bungalows from before 1940 with tall sash windows and steeper corrugated-iron roofs, and newer weatherboard houses in the same materials.",
+     "evidence": "Wall share: statistics (timber weatherboard 28% in the Christchurch survey). Roof colours: measured (the Christchurch palette where the roof was not seen). Wall colours and windows: judgement.",
+     "status": "draft, not yet looked at by the owner",
+     "survey": "docs/reference/building-styles/NZL.md"
+    }
+   }
+  }
+ }
+}
