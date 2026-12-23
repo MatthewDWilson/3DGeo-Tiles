@@ -110,7 +110,10 @@ class FurnitureStage:
         """The model library, only when the style asks for furniture."""
         if not enabled(ctx):
             return None
-        return {"library": fm.LIBRARY_ID, "library_version": fm.LIBRARY_VERSION}
+        fp: dict[str, Any] = {"library": fm.LIBRARY_ID, "library_version": fm.LIBRARY_VERSION}
+        if style_of(ctx).section(SECTION).get("parked_cars") is not None:
+            fp["parked_cars"] = cars.CARS_VERSION  # only with the key (ADR 0116)
+        return fp
 
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace
