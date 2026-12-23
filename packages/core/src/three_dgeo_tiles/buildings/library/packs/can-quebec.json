@@ -1,0 +1,3705 @@
+{
+ "format": 1,
+ "id": "can-quebec",
+ "version": "0.1.0",
+ "region": "can-quebec",
+ "name": "Quebec, Canada",
+ "description": "Montreal, Quebec City and the towns and farms of Quebec: flat-roofed brick plexes with outside stairs and stacked galleries, flat-roofed brick and grey-stone town houses, post-war bungalows in brick and siding, steep metal-roofed farmhouses with galleries and long painted barns.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/CAN.md",
+  "confidence": "low",
+  "note": "Dwelling-type shares are census statistics. The plex, the flat-roofed town house, the bungalow and the steep-roofed farmhouse are from literature (the survey rates the plex form medium). Every weight, material share and colour and every non-residential look is judgement; nothing is measured and no person has checked it. No web request was made for this pack: it rests on the survey page and tables and on the compiler's own knowledge. Looks whose id starts with on- are copies of the can-ontario pack's looks; ids starting with ca- are used in several Canadian packs."
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "on-brick-bungalow",
+    "label": "Post-war brick bungalow or ranch house",
+    "weight": 0.28,
+    "eras": "1945-1979",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9a4a38",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9b79c",
+       "weight": 0.22
+      },
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.18
+      },
+      {
+       "colour": "#7a5a48",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "base": {
+     "material": "concrete_block",
+     "height_m": 0.8,
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 2.7,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.15
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "asphalt_shingle": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4a4a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#2e2e2e",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b5a4a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#5a6470",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a3b2e",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.7
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 8.5,
+     "roof_form": "gable",
+     "pitch_deg": 22,
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      3.0
+     ]
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.5,
+     "width_share": 0.4
+    }
+   },
+   {
+    "id": "on-siding-house",
+    "label": "Storey-and-a-half house in siding",
+    "weight": 0.28,
+    "eras": "1940-now",
+    "note": "Vinyl and aluminium siding are drawn as painted weatherboard.",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d9d4c7",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a8378",
+       "weight": 0.1
+      },
+      {
+       "colour": "#9fb0b8",
+       "weight": 0.08
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.07
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "base": {
+     "material": "concrete_block",
+     "height_m": 0.6,
+     "lightness": -0.2
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.6,
+     "width": 0.34,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.15
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "asphalt_shingle": 0.85,
+      "standing_seam": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4a4a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#2e2e2e",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b5a4a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#5a6470",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a3b2e",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 40
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "on-brick-two-storey",
+    "label": "Two-storey brick-fronted suburban house",
+    "weight": 0.16,
+    "eras": "1980-now",
+    "note": "Many have brick on the front and siding on the sides; a look has one wall material, so it is all brick here.",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9a4a38",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a48",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9b79c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a9a59a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "base": {
+     "material": "concrete_panel",
+     "height_m": 0.4,
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.7,
+     "width": 0.36,
+     "height": 0.52,
+     "sill_m": 0.8,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.15
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      }
+     ],
+     "kind": "single"
+    },
+    "roof": {
+     "materials": {
+      "asphalt_shingle": 0.97,
+      "standing_seam": 0.03
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4a4a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#2e2e2e",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b5a4a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#5a6470",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a3b2e",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.45
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 30,
+     "plan": "L",
+     "wing_m": [
+      5.5,
+      4.0
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.35
+    }
+   },
+   {
+    "id": "qc-steep-roof-farmhouse",
+    "label": "Traditional Quebec house with a steep metal roof and gallery",
+    "weight": 0.12,
+    "eras": "1780-1920",
+    "note": "The bellcast (upturned) eaves and the dormers cannot be drawn; the attic half-storey is inside the 45 degree roof.",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.55
+      },
+      {
+       "colour": "#d9d4c7",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e3c98a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a9aa8",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 0.5,
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 2.7,
+     "width": 0.34,
+     "height": 0.55,
+     "sill_m": 0.75,
+     "frame_m": 0.09,
+     "panes": [
+      2,
+      3
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#b23a2e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e3c34a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.6,
+      "asphalt_shingle": 0.35,
+      "timber_shingle": 0.05
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a9adb0",
+       "weight": 0.45
+      },
+      {
+       "colour": "#7a3b2e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4a4a4a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2e2e2e",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 11.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 45
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 1.0
+    }
+   },
+   {
+    "id": "qc-mansard-house",
+    "label": "Mansard-roofed village house",
+    "weight": 0.07,
+    "eras": "1870-1910",
+    "note": "Clapboard is drawn; some are brick. The mansard attic counts as the second storey.",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d9d4c7",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9a4a38",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 2.9,
+     "width": 0.34,
+     "height": 0.55,
+     "sill_m": 0.8,
+     "frame_m": 0.09,
+     "panes": [
+      1,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.15
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.5,
+      "asphalt_shingle": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a9adb0",
+       "weight": 0.45
+      },
+      {
+       "colour": "#7a3b2e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4a4a4a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2e2e2e",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 9.0,
+     "depth_m": 8.5,
+     "roof_form": "mansard",
+     "pitch_deg": 70,
+     "plan": "L",
+     "wing_m": [
+      4.0,
+      4.5
+     ]
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 0.9
+    }
+   },
+   {
+    "id": "qc-stone-house",
+    "label": "Old stone house with a steep roof",
+    "weight": 0.06,
+    "eras": "1700-1860 and stone-faced later",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#a9a59a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#8a8378",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#ecebe6"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.8,
+     "width": 0.3,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.09,
+     "panes": [
+      2,
+      3
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#b23a2e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e3c34a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.55,
+      "asphalt_shingle": 0.35,
+      "timber_shingle": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a9adb0",
+       "weight": 0.45
+      },
+      {
+       "colour": "#7a3b2e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4a4a4a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2e2e2e",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 13.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 48
+    }
+   },
+   {
+    "id": "on-dark-infill-house",
+    "label": "Dark modern infill house",
+    "weight": 0.03,
+    "eras": "2005-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#2e2e30",
+       "weight": 0.45
+      },
+      {
+       "colour": "#3f3a38",
+       "weight": 0.3
+      },
+      {
+       "colour": "#55504c",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#1f1f1f"
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.5,
+     "storey_m": 3.0,
+     "width": 0.6,
+     "height": 0.62,
+     "sill_m": 0.5,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#1f1f1f",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a5a34",
+       "weight": 0.5
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.0,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "membrane": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5c5c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a85",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 7.0,
+     "depth_m": 15.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.2,
+     "width_share": 0.3
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "qc-flat-roof-town-house",
+    "label": "Flat-roofed brick town house of the old suburbs",
+    "weight": 0.26,
+    "eras": "1880-1930",
+    "note": "The cornice and the lighter side and rear walls cannot be drawn.",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9a4a38",
+       "weight": 0.45
+      },
+      {
+       "colour": "#7a2f24",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9b79c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a9a59a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#6f6a62",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.3,
+     "storey_m": 3.0,
+     "width": 0.4,
+     "height": 0.56,
+     "sill_m": 0.8,
+     "frame_m": 0.09,
+     "panes": [
+      1,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.15
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      }
+     ],
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.8,
+      "gravel": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5c5c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a85",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.3,
+     "kind": "gallery over the door"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.5,
+     "depth_m": 11.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.0,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "qc-jumele-pair",
+    "label": "Semi-detached brick pair",
+    "weight": 0.26,
+    "eras": "1950-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9a4a38",
+       "weight": 0.35
+      },
+      {
+       "colour": "#c9b79c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a5a48",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "base": {
+     "material": "concrete_panel",
+     "height_m": 0.5,
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.6,
+     "width": 0.46,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.15
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "asphalt_shingle": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4a4a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#2e2e2e",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b5a4a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#5a6470",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a3b2e",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 13.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 22
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "qc-greystone-row",
+    "label": "Grey stone row house with an outside stair",
+    "weight": 0.14,
+    "eras": "1870-1915",
+    "note": "The outside stair, the cornice and the false mansard cannot be drawn.",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#a9a59a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a8378",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.4,
+     "storey_m": 3.3,
+     "width": 0.4,
+     "height": 0.58,
+     "sill_m": 0.75,
+     "frame_m": 0.09,
+     "panes": [
+      1,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.15
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      }
+     ],
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.7,
+      "gravel": 0.15,
+      "standing_seam": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4a4a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#2e2e2e",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b5a4a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#5a6470",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a3b2e",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "gallery with an iron railing"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 7.0,
+     "depth_m": 13.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.0,
+     "width_share": 0.5
+    }
+   },
+   {
+    "id": "on-second-empire-row",
+    "label": "Second Empire brick row with a mansard roof",
+    "weight": 0.12,
+    "eras": "1865-1895",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9a4a38",
+       "weight": 0.45
+      },
+      {
+       "colour": "#7a2f24",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a9a59a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9b79c",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.35
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 0.6,
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.4,
+     "storey_m": 3.2,
+     "width": 0.38,
+     "height": 0.58,
+     "sill_m": 0.75,
+     "frame_m": 0.09,
+     "panes": [
+      1,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.15
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      }
+     ],
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.45,
+      "asphalt_shingle": 0.4,
+      "slate": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4a4a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#2e2e2e",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b5a4a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#5a6470",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a3b2e",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 5.5,
+     "depth_m": 12.0,
+     "roof_form": "mansard",
+     "pitch_deg": 70
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "on-brick-townhouse-row",
+    "label": "Two-storey brick townhouse row",
+    "weight": 0.1,
+    "eras": "1970-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9a3f2e",
+       "weight": 0.4
+      },
+      {
+       "colour": "#7a5a48",
+       "weight": 0.22
+      },
+      {
+       "colour": "#c9a66b",
+       "weight": 0.18
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.12
+      },
+      {
+       "colour": "#e6e2d8",
+       "weight": 0.08
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.7,
+     "storey_m": 2.9,
+     "width": 0.38,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.15
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "asphalt_shingle": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4a4a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#2e2e2e",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b5a4a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#5a6470",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a3b2e",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 5.5,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 28
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.15
+    }
+   },
+   {
+    "id": "on-flat-roof-townhouse",
+    "label": "Flat-roofed townhouse in siding or panel",
+    "weight": 0.08,
+    "eras": "1965-now",
+    "wall": {
+     "material": "fibre_cement_sheet",
+     "palette": [
+      {
+       "colour": "#e6e2d8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.35
+      },
+      {
+       "colour": "#c9bb9f",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.9,
+     "width": 0.5,
+     "height": 0.52,
+     "sill_m": 0.8,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.15
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5c5c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a85",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.4,
+     "kind": "recessed balcony or roof terrace"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 5.5,
+     "depth_m": 11.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "on-dark-modern-townhouse",
+    "label": "Dark modern townhouse",
+    "weight": 0.04,
+    "eras": "2008-now",
+    "wall": {
+     "material": "metal_panel",
+     "palette": [
+      {
+       "colour": "#2e2e30",
+       "weight": 0.45
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.35
+      },
+      {
+       "colour": "#55585a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#1f1f1f"
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 2.75,
+     "storey_m": 3.0,
+     "width": 0.6,
+     "height": 0.6,
+     "sill_m": 0.5,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#1f1f1f",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a5a34",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.0,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "membrane": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5c5c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a85",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "recessed balcony or roof terrace"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 5.5,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.0,
+     "width_share": 0.3
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "id": "qc-triplex-outside-stair",
+    "label": "Brick triplex with outside stairs and stacked galleries",
+    "weight": 0.34,
+    "eras": "1900-1940",
+    "note": "The outside stair and the cornice cannot be drawn; the porch stands for the stair landing.",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9a4a38",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a2f24",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b5553a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#c9b79c",
+       "weight": 0.13
+      },
+      {
+       "colour": "#a9a59a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6f6a62",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.5,
+     "storey_m": 3.0,
+     "width": 0.4,
+     "height": 0.56,
+     "sill_m": 0.8,
+     "frame_m": 0.09,
+     "panes": [
+      1,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.15
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      }
+     ],
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.8,
+      "gravel": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5c5c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a85",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.85,
+     "kind": "stacked gallery with an iron railing and an outside stair"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 7.6,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.2,
+     "width_share": 0.5
+    }
+   },
+   {
+    "id": "qc-duplex-plex",
+    "label": "Two-storey brick duplex",
+    "weight": 0.16,
+    "eras": "1910-1960",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9a4a38",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5553a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9b79c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a2f24",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a9a59a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 2.9,
+     "width": 0.45,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.08,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.15
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      }
+     ],
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.8,
+      "gravel": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5c5c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a85",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.85,
+     "kind": "balcony over the entrance"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.0,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.8,
+     "width_share": 0.45
+    }
+   },
+   {
+    "id": "on-brick-walk-up",
+    "label": "Brick walk-up apartments",
+    "weight": 0.18,
+    "eras": "1920-1975",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#c9b79c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a4a38",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5553a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a9a59a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a5a48",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 2.8,
+     "width": 0.5,
+     "height": 0.48,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.7,
+      "gravel": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5c5c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a85",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "projecting slab balcony"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 30.0,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.15
+    }
+   },
+   {
+    "id": "qc-greystone-plex",
+    "label": "Stone-fronted plex",
+    "weight": 0.08,
+    "eras": "1890-1930",
+    "note": "The outside stair and the cornice cannot be drawn.",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#a9a59a",
+       "weight": 0.55
+      },
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6f6a62",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.5,
+     "storey_m": 3.2,
+     "width": 0.4,
+     "height": 0.58,
+     "sill_m": 0.8,
+     "frame_m": 0.09,
+     "panes": [
+      1,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.15
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      }
+     ],
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.8,
+      "gravel": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5c5c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a85",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.85,
+     "kind": "stacked gallery with an iron railing and an outside stair"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 7.6,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.2,
+     "width_share": 0.5
+    }
+   },
+   {
+    "id": "on-concrete-slab-block",
+    "label": "Concrete or precast apartment block",
+    "weight": 0.08,
+    "eras": "1960-1990",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#e6e2d8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f8c86",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 2.8,
+     "width": 0.55,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "gravel": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5c5c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a85",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "projecting slab balcony"
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 50.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.5,
+     "width_share": 0.12
+    }
+   },
+   {
+    "id": "on-glazed-midrise-condo",
+    "label": "Glazed mid-rise condominium",
+    "weight": 0.08,
+    "eras": "1995-now",
+    "wall": {
+     "material": "glass_curtain",
+     "palette": [
+      {
+       "colour": "#6f8794",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8fa3ad",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f3a40",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.2
+    },
+    "windows": {
+     "shape": "curtain",
+     "bay_m": 3.0,
+     "storey_m": 2.9,
+     "width": 1.0,
+     "height": 1.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.0,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "membrane": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5c5c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a85",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "glass-fronted balcony"
+    },
+    "typical": {
+     "storeys": 8,
+     "width_m": 40.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.0,
+     "width_share": 0.15
+    }
+   },
+   {
+    "use": "intl-rainscreen-apartment-block",
+    "weight": 0.08,
+    "note": "Judgement: recent condominium blocks of four to six storeys in panel and brick; no regional source."
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "id": "on-main-street-brick-block",
+    "label": "Main-street brick shop block",
+    "weight": 0.38,
+    "eras": "1860-1930",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9a4a38",
+       "weight": 0.4
+      },
+      {
+       "colour": "#7a2f24",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9b79c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a9a59a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.5,
+     "storey_m": 3.8,
+     "width": 0.4,
+     "height": 0.52,
+     "sill_m": 0.9,
+     "frame_m": 0.09,
+     "panes": [
+      1,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3f2a20",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.3
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 4.5,
+     "height_m": 3.0
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.8,
+      "gravel": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5c5c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a85",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 7.5,
+     "depth_m": 24.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.0,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "on-brick-strip-plaza",
+    "label": "Brick strip plaza",
+    "weight": 0.12,
+    "eras": "1955-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9a4a38",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c9b79c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 6.0,
+     "storey_m": 4.0,
+     "width": 0.8,
+     "height": 0.6,
+     "sill_m": 0.4,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 4.5,
+     "height_m": 2.7
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.9,
+      "asphalt_shingle": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5c5c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a85",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 60.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.5,
+     "width_share": 1.0
+    }
+   },
+   {
+    "use": "intl-block-shop",
+    "weight": 0.16,
+    "note": "Judgement: the survey's national pattern, not regional evidence."
+   },
+   {
+    "use": "intl-big-box-store",
+    "weight": 0.14,
+    "note": "Judgement: the survey's national pattern, not regional evidence."
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.1,
+    "note": "Judgement: the survey's national pattern, not regional evidence."
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.1,
+    "note": "Judgement: the survey's national pattern, not regional evidence."
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.33,
+    "note": "Judgement: the survey's national pattern, not regional evidence."
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.25,
+    "note": "Judgement: the survey's national pattern, not regional evidence."
+   },
+   {
+    "id": "on-brick-loft-block",
+    "label": "Brick warehouse or loft block",
+    "weight": 0.2,
+    "eras": "1870-1930",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#8a4a3a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a3f2e",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9a66b",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "base": {
+     "material": "stone_ashlar",
+     "height_m": 1.0,
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 3.8,
+     "width": 0.55,
+     "height": 0.6,
+     "sill_m": 0.9,
+     "frame_m": 0.08,
+     "panes": [
+      3,
+      3
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.6
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.4
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.8,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.7,
+      "gravel": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5c5c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a85",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.2
+      }
+     ]
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 30.0,
+     "depth_m": 36.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.0,
+     "width_share": 0.1
+    }
+   },
+   {
+    "id": "on-concrete-government-block",
+    "label": "Plain concrete office block",
+    "weight": 0.12,
+    "eras": "1960-1980",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.5
+      },
+      {
+       "colour": "#a39e94",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9d6cf",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 1.8,
+     "storey_m": 3.8,
+     "width": 0.6,
+     "height": 0.6,
+     "sill_m": 0.8,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 3.0,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "gravel": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5c5c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a85",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.2
+      }
+     ]
+    },
+    "typical": {
+     "storeys": 10,
+     "width_m": 45.0,
+     "depth_m": 30.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 3.0,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "on-limestone-office-block",
+    "label": "Stone-faced bank or office block",
+    "weight": 0.1,
+    "eras": "1900-1940",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#a9a59a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9d6cf",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 4.0,
+     "width": 0.42,
+     "height": 0.58,
+     "sill_m": 0.9,
+     "frame_m": 0.08,
+     "panes": [
+      2,
+      3
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f2a20",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.5
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.0,
+     "height_m": 3.0
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.7,
+      "gravel": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5c5c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a85",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.2
+      }
+     ]
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 24.0,
+     "depth_m": 30.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.5,
+     "width_share": 0.15
+    }
+   }
+  ],
+  "tower": [
+   {
+    "id": "on-tower-in-park-concrete",
+    "label": "Concrete apartment tower",
+    "weight": 0.28,
+    "eras": "1960-1984",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#e6e2d8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f8c86",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 2.8,
+     "width": 0.55,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.0,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "gravel": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5c5c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a85",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.2
+      }
+     ]
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "projecting slab balcony"
+    },
+    "typical": {
+     "storeys": 22,
+     "width_m": 32.0,
+     "depth_m": 26.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 4.0,
+     "width_share": 0.15
+    }
+   },
+   {
+    "id": "on-tower-in-park-brick",
+    "label": "Brick tower in the park",
+    "weight": 0.2,
+    "eras": "1945-1984",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#c9a66b",
+       "weight": 0.35
+      },
+      {
+       "colour": "#e6e2d8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5553a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a5a48",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 2.8,
+     "width": 0.55,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.0,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "gravel": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5c5c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a85",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.2
+      }
+     ]
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "projecting slab balcony"
+    },
+    "typical": {
+     "storeys": 18,
+     "width_m": 70.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 4.0,
+     "width_share": 0.12
+    }
+   },
+   {
+    "use": "intl-glass-condo-tower",
+    "weight": 0.22,
+    "note": "Judgement: recent condominium towers in Montreal."
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.16,
+    "typical": {
+     "storeys": 36
+    },
+    "note": "Montreal's main office towers dating from the early 1960s: literature. Weight: judgement."
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.14,
+    "note": "Judgement: the survey's national pattern, not regional evidence."
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.38,
+    "note": "Judgement: the survey's national pattern (metal cladding 0.40)."
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.18,
+    "note": "Judgement: the survey's national pattern, not regional evidence."
+   },
+   {
+    "use": "intl-block-workshop",
+    "weight": 0.18,
+    "typical": {
+     "roof_form": "flat"
+    },
+    "note": "Judgement: the survey's national pattern, not regional evidence."
+   },
+   {
+    "id": "on-brick-factory",
+    "label": "Victorian brick factory",
+    "weight": 0.16,
+    "eras": "1860-1930",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#8a4a3a",
+       "weight": 0.55
+      },
+      {
+       "colour": "#9a3f2e",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9a66b",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 0.8,
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 4.0,
+     "width": 0.5,
+     "height": 0.55,
+     "sill_m": 1.0,
+     "frame_m": 0.08,
+     "panes": [
+      3,
+      3
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.5
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.4,
+     "height_m": 3.0
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.7,
+      "gravel": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5c5c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a85",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.2
+      }
+     ]
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 40.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "on-brick-front-industrial-unit",
+    "label": "Post-war brick-fronted industrial unit",
+    "weight": 0.08,
+    "eras": "1950-1980",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#c9b79c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a4a3a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b9b9b4",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 4.0,
+     "storey_m": 5.0,
+     "width": 0.7,
+     "height": 0.3,
+     "sill_m": 1.0,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#d9d6cf",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f5d7a",
+       "weight": 0.2
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.6,
+     "height_m": 4.0
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.65,
+      "corrugated_metal": 0.25,
+      "standing_seam": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5c5c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a85",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.2
+      }
+     ]
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 45.0,
+     "depth_m": 30.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "on-sawtooth-factory",
+    "label": "Brick factory with a sawtooth roof",
+    "weight": 0.02,
+    "eras": "1900-1955",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#8a4a3a",
+       "weight": 0.6
+      },
+      {
+       "colour": "#c9a66b",
+       "weight": 0.4
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 6.0,
+     "width": 0.6,
+     "height": 0.35,
+     "sill_m": 1.5,
+     "frame_m": 0.08,
+     "panes": [
+      4,
+      3
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#d9d6cf",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f5d7a",
+       "weight": 0.2
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.6,
+     "height_m": 4.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.5,
+      "membrane": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5c5c5c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a85",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.2
+      }
+     ]
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 60.0,
+     "depth_m": 40.0,
+     "roof_form": "sawtooth",
+     "pitch_deg": 25
+    }
+   }
+  ],
+  "farm_building": [
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.4,
+    "note": "New farm buildings being clad and roofed in metal: literature. Weight: the survey's judgement share for metal cladding (0.45)."
+   },
+   {
+    "id": "qc-long-timber-barn",
+    "label": "Long, low boarded barn with ridge cupolas",
+    "weight": 0.24,
+    "eras": "1850-1950",
+    "note": "The ridge cupolas cannot be drawn. Round and polygonal barns, which occur in Quebec, cannot be drawn either.",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#8b2f24",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a8378",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a6f55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9a84a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#ecebe6"
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.5,
+     "storey_m": 3.5,
+     "width": 0.14,
+     "height": 0.16,
+     "sill_m": 1.4,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8b2f24",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8378",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.6,
+     "height_m": 3.6
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.7,
+      "standing_seam": 0.15,
+      "asphalt_shingle": 0.1,
+      "timber_shingle": 0.05
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a9adb0",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f6f6f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3b2e",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3f5a45",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 30.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 35
+    }
+   },
+   {
+    "id": "on-gambrel-barn",
+    "label": "Gambrel-roofed timber barn",
+    "weight": 0.16,
+    "eras": "1880-1950",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#8b2f24",
+       "weight": 0.55
+      },
+      {
+       "colour": "#8a8378",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#ecebe6"
+    },
+    "base": {
+     "material": "concrete_panel",
+     "height_m": 0.6,
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 5.0,
+     "storey_m": 4.5,
+     "width": 0.12,
+     "height": 0.12,
+     "sill_m": 2.0,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8b2f24",
+       "weight": 0.6
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.4
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.6,
+     "height_m": 4.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.75,
+      "asphalt_shingle": 0.15,
+      "timber_shingle": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a9adb0",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f6f6f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3b2e",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3f5a45",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 18.0,
+     "depth_m": 11.0,
+     "roof_form": "gambrel",
+     "pitch_deg": 60
+    }
+   },
+   {
+    "id": "qc-farmhouse-gallery",
+    "label": "Timber farmhouse with a steep metal roof and gallery",
+    "weight": 0.16,
+    "eras": "1800-1930",
+    "note": "The bellcast eaves and dormers cannot be drawn.",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.6
+      },
+      {
+       "colour": "#d9d4c7",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e3c98a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 2.7,
+     "width": 0.34,
+     "height": 0.55,
+     "sill_m": 0.75,
+     "frame_m": 0.09,
+     "panes": [
+      2,
+      3
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#b23a2e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e3c34a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.65,
+      "asphalt_shingle": 0.3,
+      "corrugated_metal": 0.05
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a9adb0",
+       "weight": 0.45
+      },
+      {
+       "colour": "#7a3b2e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4a4a4a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2e2e2e",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 11.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 45,
+     "plan": "T",
+     "wing_m": [
+      5.0,
+      5.0
+     ]
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 1.0
+    }
+   },
+   {
+    "id": "on-stone-farmhouse",
+    "label": "Stone farmhouse",
+    "weight": 0.04,
+    "eras": "1820-1890",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#a9a59a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8378",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#ecebe6"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 3.0,
+     "width": 0.32,
+     "height": 0.52,
+     "sill_m": 0.8,
+     "frame_m": 0.09,
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.15
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.6,
+      "asphalt_shingle": 0.3,
+      "corrugated_metal": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4a4a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#2e2e2e",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b5a4a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#5a6470",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a3b2e",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 8.5,
+     "roof_form": "gable",
+     "pitch_deg": 45
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.0,
+     "width_share": 0.7
+    }
+   }
+  ]
+ },
+ "no_lidar": {
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.4,
+    "2": 0.4,
+    "3": 0.2
+   },
+   "storey_m": 4.0,
+   "roof_forms": {
+    "flat": 0.85,
+    "gable": 0.1,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    10,
+    30
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.2,
+    "4": 0.2,
+    "5": 0.15,
+    "6": 0.25,
+    "8": 0.12,
+    "10": 0.08
+   },
+   "storey_m": 3.8,
+   "roof_forms": {
+    "flat": 1.0
+   }
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 7.0,
+   "roof_forms": {
+    "flat": 0.7,
+    "gable": 0.27,
+    "shed": 0.03
+   },
+   "pitch_deg": [
+    5,
+    20
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.4,
+    "2": 0.6
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "gable": 0.94,
+    "hip": 0.03,
+    "shed": 0.03
+   },
+   "pitch_deg": [
+    20,
+    45
+   ]
+  },
+  "detached_house": {
+   "storeys": {
+    "1": 0.6,
+    "2": 0.4
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.68,
+    "hip": 0.26,
+    "flat": 0.06
+   },
+   "pitch_deg": [
+    20,
+    45
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "2": 0.6,
+    "3": 0.4
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "flat": 0.7,
+    "hip": 0.2,
+    "gable": 0.1
+   },
+   "pitch_deg": [
+    10,
+    45
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "2": 0.25,
+    "3": 0.45,
+    "4": 0.15,
+    "6": 0.08,
+    "8": 0.07
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "flat": 0.9,
+    "gable": 0.05,
+    "hip": 0.05
+   },
+   "pitch_deg": [
+    10,
+    25
+   ]
+  }
+ }
+}

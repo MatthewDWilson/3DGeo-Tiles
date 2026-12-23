@@ -1,0 +1,11 @@
+# can-atlantic: report (batch 2)
+- Looks: 47 in 8 classes (detached_house 7, attached_house 6, apartment_block 6, shop_office_lowrise 7, commercial_midrise 5, tower 5, industrial_shed 6, farm_building 5).
+- Shared (`intl-`): 13 distinct. Copies of can-ontario looks (same id and label): 8 unchanged but for weight, 8 changed. New: 18.
+- Unchanged copies: on-brick-factory, on-brick-front-industrial-unit, on-brick-loft-block, on-brick-townhouse-row, on-brick-walk-up, on-concrete-slab-block, on-main-street-brick-block, on-pitched-roof-lowrise.
+- Changed copies: on-concrete-government-block, on-dark-infill-house, on-gambrel-barn, on-limestone-office-block, on-siding-house, on-siding-townhouse, on-tower-in-park-brick, on-tower-in-park-concrete.
+- New: at-concrete-block-row, at-flat-roof-timber-row, at-gable-timber-house, at-mansard-timber-row, at-outport-house, at-painted-timber-shop, at-shingled-barn, at-shingled-house, at-siding-bungalow, at-stone-mercantile-block, at-timber-flats, at-timber-wharf-shed, ca-fibre-cement-lowrise-condo, ca-gable-timber-barn, ca-siding-duplex-pair, ca-siding-walk-up, ca-timber-farmhouse, ca-two-storey-siding-house.
+- Distinct: no brick house look at all; painted clapboard/vinyl with the survey's coast colours, steep gables (25-45 degrees), shingled house, outport house, St. John's mansard rows (`mansard`), flat-roofed timber rows, timber flats, painted timber shop, wharf shed.
+- Confidence: low (no survey source for apartments or outport houses; St. John's evidence is one city). Dark houses rare: one dark look at 0.02, plus a navy share in the palettes.
+- Materials missing: timber wall shingle (weatherboard_painted in weathered colours used on at-shingled-house and at-shingled-barn); vinyl siding drawn as weatherboard.
+- Not expressible: hooded dormers, the eaves-breaking centre window, cornices, per-house colour change along a row; and as before two wall materials on one building, dormers, bay windows, garages, parapets in front of pitched roofs, a share on `porch`.
+- Look first at at-outport-house and at-timber-flats (own knowledge only). Brick left out of detached houses (survey share 0.06). Candidate to share with USA New England: at-shingled-house, at-gable-timber-house, at-timber-flats.

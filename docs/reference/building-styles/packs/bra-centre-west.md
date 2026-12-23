@@ -1,0 +1,12 @@
+# bra-centre-west: report (batch 2, staged, not checked by a person)
+- Looks: 48 (11 shared `intl-`, 22 copies of bra-southeast, 9 changed copies, 6 new).
+- Copies (same id, only the weight differs): casa-contemporanea-escura, predio-popular, predio-antigo-rebocado, predio-autoconstruido, predio-pastilha, predio-concreto-varanda, edificio-comercial-rebocado, edificio-pastilha-comercial, edificio-granito, torre-residencial-varanda, torre-pastilha, torre-residencial-vidro, loja-terrea, sobrado-comercial, loja-pastilha, comercio-bloco-aparente, galpao-bloco, galpao-rebocado, galpao-tijolo, casa-de-fazenda, galpao-rural-telha, casa-rural-tijolo.
+- Changed copies (same id and label): casa-terrea-telha, casa-platibanda-fibrocimento, sobrado-telha, casa-bloco-aparente, casa-geminada-telha, sobrado-geminado-fibrocimento, autoconstrucao-bloco-aparente, autoconstrucao-laje, casa-de-colono.
+- New: casa-varanda-fibrocimento, casa-de-madeira-mata-junta, casa-geminada-popular, armazem-graneleiro, galpao-rural-fibrocimento, casa-colono-madeira.
+- Distinct: wide single-storey houses with a veranda or carport wing (L plan), hipped tile or low sheet roofs, almost no slab looks (0.03), single-storey twinned programme houses in place of multi-storey self-built rows, big farm sheds (0.24) and a grain store.
+- Confidence: low, the lowest of the four. Only render 0.92, slab-only 0.02 and single-storey favelas are statistics; the survey had no literature or photograph for the region, so every look is judgement. No web requests made.
+- Dark variants: rare; one low-weight dark look kept (`casa-contemporanea-escura`, 0.03).
+- Materials missing: none. `casa-de-madeira-mata-junta` and `casa-colono-madeira` reuse the ids written for bra-south (northern Mato Grosso frontier).
+- Cannot express: silos, open-sided sheds on posts, carports as such (given as a veranda wing), parapets.
+- `armazem-graneleiro` is regional for now but would suit a shared `intl-` grain-store look (Argentina, USA Midwest, Ukraine).
+- Look first at: the whole house class, since nothing regional stands behind it; colonial towns (Goias, Pirenopolis) are not covered.
