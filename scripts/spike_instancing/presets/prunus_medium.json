@@ -1,0 +1,53 @@
+{
+  "_note": "Prunus medium: a mature wild cherry (P. avium) or large ornamental cherry; strong central leader, whorled ascending branches, oval crown on a clear trunk. EZ-Tree 'Ash Medium' + overrides.",
+  "branch": {
+    "levels": 3,
+    "angle": {
+      "1": 46,
+      "2": 55,
+      "3": 50
+    },
+    "children": {
+      "0": 8,
+      "1": 4,
+      "2": 3
+    },
+    "start": {
+      "1": 0.27,
+      "2": 0.25,
+      "3": 0.1
+    },
+    "length": {
+      "0": 40,
+      "1": 25,
+      "2": 8,
+      "3": 3.5
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.12,
+      "2": 0.15,
+      "3": 0.09
+    },
+    "force": {
+      "strength": 0.0
+    },
+    "sections": {
+      "0": 10,
+      "1": 7,
+      "2": 5,
+      "3": 3
+    },
+    "segments": {
+      "0": 10,
+      "1": 6,
+      "2": 4,
+      "3": 3
+    }
+  },
+  "leaves": {
+    "count": 14,
+    "size": 2.2,
+    "angle": 40
+  }
+}

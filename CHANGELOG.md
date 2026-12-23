@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.80.0] — 2026-12-23
+
+- Tree library 1.6.0, batch 1 of the genus models (hub #47; the owner's look: "1-4 OK"): Acer, Platanus, Prunus, Tilia and Ulmus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group, chosen by tree height, with its own leaf and bark texture from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Chosen by species input only (`by_shape` false), so products without species input draw the same models as before. The library zip `trees-1.6.0.zip` is attached to the release.
+- `scripts/spike_instancing/make_textures.py`: a `contrast` option for leaf textures, and a guard against an empty cutout.
+
 ## [0.79.0] — 2026-12-23
 
 - Seasons: `docs/seasons.md` documents driving the season time slider from live weather (for EDDIE's `eddie_weather` module): the viewer hook `window.ThreeDGeoSeason.daySource`, which takes a day or `{day, peak, spring}`, and how to compute the dates from observations with the build's own rule (`phenology.peak_day`, `spring_day`). Weather stays outside the tiles. ADR 0092 updated: the hook is built in the viewer. Documentation only.

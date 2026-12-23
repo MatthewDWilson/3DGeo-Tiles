@@ -172,6 +172,10 @@ def test_leaf_and_bark_kinds_from_models_json() -> None:
     assert kinds == {"leaf": {"abies": "needle", "acer": "broadleaf"}, "bark": {"acer": ""}}
     with pytest.raises(ValueError, match="two leaf_card"):
         inst.data_kinds([*models, {"source": "exported", "leaf": "acer", "leaf_card": "needle"}])
-    # library 1.5.0 has none, so its materials and textures are unchanged
-    assert inst.data_kinds() == {"leaf": {}, "bark": {}}
+    # library 1.6.0 (batch 1) adds one leaf and one bark kind per genus; the built-in
+    # kinds keep their materials and textures
+    lib = inst.data_kinds()
+    assert {"acer", "platanus", "prunus"} <= set(lib["leaf"])
+    assert set(lib["leaf"]) == set(lib["bark"])
+    assert not set(lib["leaf"]) & {"oak", "aspen", "pinnate", "needle", "broadleaf", "fine"}
     assert inst._kind_seed("acer") == inst._kind_seed("acer") != inst._kind_seed("tilia")
