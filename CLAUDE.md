@@ -35,7 +35,7 @@ At the human's request, **Phase 2, M12, workstream H and workstream I run in par
 - **Separate branches:** never commit in another agent's folder, and never check out its branch.
 - **Shared code:** the workstream H agent reuses the tree-instancing code without changing it. Any change to shared instancing code or to the core of the glTF writer is agreed with the Phase 2 agent first.
 - **Building styles:** the Phase 2 agent owns the style schema, and the workstream H agent owns the facade rendering code. The workstream I agent changes neither: it proposes schema changes to the Phase 2 agent, and agrees the style-pack format with both before building packs.
-- **Shared files** (`VERSION`, `CHANGELOG.md`, `docs/STATUS.md`): whoever merges second rebases and resolves the conflict. In `docs/STATUS.md`, each agent writes only in its own section.
+- **Shared files** (`VERSION`, `CHANGELOG.md`, `docs/STATUS.md`): whoever merges second rebases and resolves the conflict. In `docs/STATUS.md`, each agent writes only in its own section. The workstream I agent's section is "Workstream I, regional building styles".
 - **Heavy-job lock:** run every heavy job as `3dgeo-heavy <command ...>` (`~/.local/bin/3dgeo-heavy`, a workstation-wide `flock` wrapper that waits while another agent holds the lock).
   - **Heavy jobs:**
     - `scripts/ci_local.sh`;
