@@ -2,6 +2,10 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.10.0]
+
+- Batch 5 (hub #22, #47): New Zealand natives and conifers, ranked by frequency across the city inventories, OSM and GBIF. Genus models in a medium and a small size (one size group each, chosen by tree height): Cupressus (C. macrocarpa), Taxus, Podocarpus (tōtara), Dacrycarpus (kahikatea), Pittosporum, Pseudopanax (lancewood; the small size is the juvenile "lollipop"), Plagianthus (ribbonwood; the small size is the divaricating juvenile), Hoheria (lacebark), Sophora (kōwhai), Liquidambar, Juglans, Liriodendron, Cedrus, Olea and Ginkgo. Species models whose shape differs from their genus: `cupressus_sempervirens` (Italian cypress, a column) and `pinus_pinea` with `pinus_pinea_small` (stone pine: umbrella crown; young globe). Each has leaf and bark textures from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`); Hoheria shares the ribbonwood bark, stone pine the library's needle leaf. Chosen by species input only (`by_shape` false).
+
 ## [1.9.0]
 
 - Batch 4 of the genus models (hub #47): Gleditsia, Crataegus, Alnus, Corymbia and Fagus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group (chosen by tree height), with its own leaf and bark texture from Wikimedia Commons (CC BY 2.0/3.0/4.0, CC0 or public domain; each credited in `library.json`). Corymbia is evergreen. Chosen by species input only (`by_shape` false), so products without species input draw the same models as before. With batches 1–4 the library has a medium and a small model for 20 genera.
