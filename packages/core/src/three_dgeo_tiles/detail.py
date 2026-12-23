@@ -90,7 +90,7 @@ def normal_map_png(px: int, period_m: float, relief_m: float, seed: int) -> byte
 def wave_normal_png(px: int, tile_m: float, relief_m: float, seed: int) -> bytes:
     """The tangent-space normal map (PNG) of the water's ripple pattern
     (:func:`three_dgeo_tiles.textures.water_waves`), ``relief_m`` from trough to crest,
-    repeating every ``tile_m`` (ADR 0117).
+    repeating every ``tile_m`` (ADR 0117). ``px`` divides 256.
 
     It is made for the water layer's UVs, where V grows to the north, so the image's
     rows run north and its "up" is south. With the layer's east tangent (handedness
@@ -98,7 +98,9 @@ def wave_normal_png(px: int, tile_m: float, relief_m: float, seed: int) -> bytes
     """
     from three_dgeo_tiles.textures import water_waves
 
-    h = water_waves(seed, px) * (relief_m / 2)
+    # the ripple texture is 256 px a side: the same field, averaged down to px
+    k = 256 // px
+    h = water_waves(seed, 256).reshape(px, k, px, k).mean(axis=(1, 3)) * (relief_m / 2)
     step = tile_m / px
     dhdu = (np.roll(h, -1, axis=1) - np.roll(h, 1, axis=1)) / (2 * step)
     dhdn = (np.roll(h, -1, axis=0) - np.roll(h, 1, axis=0)) / (2 * step)
