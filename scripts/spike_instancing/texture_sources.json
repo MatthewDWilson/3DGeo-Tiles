@@ -223,6 +223,129 @@
    "licence": "CC0 1.0",
    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
    "author": "Anonymous; Naturalis Biodiversity Center"
+  },
+  {
+   "file": "leaf_acer.png",
+   "kind": "cutout",
+   "description": "Norway maple (Acer platanoides), fallen leaf scanned on white, Dreieich, Hesse, Germany",
+   "title": "Acer platanoides 2 RF.jpg",
+   "crop": [
+    0.11,
+    0.0,
+    0.87,
+    0.64
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Acer_platanoides_2_RF.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Acer_platanoides_2_RF.jpg",
+   "sha1": "6255346a4502e1b751eeb7435d868c8a6e1ffff2",
+   "width": 2500,
+   "height": 2565,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Robert Flogaus-Faust",
+   "background": "border"
+  },
+  {
+   "file": "bark_acer.png",
+   "kind": "bark",
+   "description": "Norway maple (Acer platanoides) trunk bark, Hockenheim, Germany (March 2015)",
+   "title": "20150318Acer platanoides1.jpg",
+   "crop": [
+    0.25,
+    0.05,
+    0.78,
+    0.45
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:20150318Acer_platanoides1.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/20150318Acer_platanoides1.jpg",
+   "sha1": "c5290476228621ab2c86180f2d6dc1152e9cb633",
+   "width": 2250,
+   "height": 3000,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "AnRo0002"
+  },
+  {
+   "file": "leaf_platanus.png",
+   "kind": "cutout",
+   "description": "London plane (Platanus x acerifolia, as P. hybrida) leafy spray with fruit balls, scan on a white background; USDA-NRCS PLANTS Database (W.D. Brush, US Forest Service)",
+   "title": "Platanus hybrida NRCS-1.png",
+   "crop": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "background": "border",
+   "contrast": 0.5,
+   "page": "https://commons.wikimedia.org/wiki/File:Platanus_hybrida_NRCS-1.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Platanus_hybrida_NRCS-1.png",
+   "sha1": "b181ae16ee756d1d77f4e7713e6d1423ef5ee81f",
+   "width": 1142,
+   "height": 1295,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "W.D. Brush; USDA-NRCS PLANTS Database (National Agricultural Library; originally US Forest Service)"
+  },
+  {
+   "file": "bark_platanus.png",
+   "kind": "bark",
+   "description": "London plane (Platanus x acerifolia) bark, Basel, Switzerland",
+   "title": "Platanus x acerifolia Basel.jpg",
+   "crop": [
+    0.04,
+    0.08,
+    0.96,
+    0.77
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Platanus_x_acerifolia_Basel.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Platanus_x_acerifolia_Basel.jpg",
+   "sha1": "c553dba014b43355dacff109e75bbab8ffeca11e",
+   "width": 3024,
+   "height": 4032,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Kmtextor"
+  },
+  {
+   "file": "leaf_prunus.png",
+   "kind": "cutout",
+   "description": "Prunus serrulata, Auckland Museum Herbarium AK370737 (Rangihaeata, Golden Bay, NZ, 2016); collector C. D. Kilgour, det. R. O. Gardner. Image: Auckland Museum",
+   "title": "Prunus serrulata (Smith) Lindl. (AM AK370737).jpg",
+   "crop": [
+    0.11,
+    0.02,
+    0.86,
+    0.45
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Prunus_serrulata_(Smith)_Lindl._(AM_AK370737).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Prunus_serrulata_%28Smith%29_Lindl._%28AM_AK370737%29.jpg",
+   "sha1": "12f4a3f8cce142e0d1ad6f104d58dffdba18fbb1",
+   "width": 1202,
+   "height": 1600,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "R. O. Gardner; Auckland Museum"
+  },
+  {
+   "file": "bark_prunus.png",
+   "kind": "bark",
+   "description": "Wild cherry or gean (Prunus avium), mature trunk with horizontal lenticels",
+   "title": "Gean lenticels.JPG",
+   "crop": [
+    0.28,
+    0.45,
+    0.74,
+    0.79
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Gean_lenticels.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Gean_lenticels.JPG",
+   "sha1": "b3e03d1813effaf71b39ffbdaeeee6a71d38b81d",
+   "width": 1712,
+   "height": 2288,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Rosser1954 (Roger Griffith)"
   }
  ]
 }

@@ -106,7 +106,10 @@ def bark(im: Image.Image) -> bytes:
     return inst._png(np.round(rgba * 255).astype(np.uint8))
 
 
-def needle(im: Image.Image, border: bool = False) -> bytes:
+def needle(im: Image.Image, border: bool = False, contrast: float = 1.0) -> bytes:
+    """A leaf or needle cutout. ``border``: the background is the crop's edge colour (use
+    it for a scan on pure white, where the sheet estimate finds nothing). ``contrast`` < 1
+    tones a dark, high-contrast scan down toward its mean before it is made neutral."""
     im.thumbnail((SIZE, SIZE), Image.Resampling.LANCZOS)
     rgb = np.asarray(im, dtype=np.float64) / 255
     if border:  # a leaf on a dark or coloured background: the crop's edge texels
@@ -117,6 +120,11 @@ def needle(im: Image.Image, border: bool = False) -> bytes:
         sheet = np.median(rgb[lum > np.quantile(lum, 0.6)], axis=0)
     dist = np.linalg.norm(rgb - sheet, axis=-1)
     alpha = (dist > 0.18).astype(np.uint8) * 255
+    if not alpha.any() or alpha.all():
+        raise SystemExit("leaf cutout found no leaf (or no background): set background or crop")
+    if contrast != 1.0:
+        mean = rgb[alpha > 0].mean(axis=0)
+        rgb = np.clip(mean + (rgb - mean) * contrast, 0, 1)
     canvas = np.zeros((SIZE, SIZE, 4), dtype=np.uint8)
     h, w = alpha.shape
     y0, x0 = (SIZE - h) // 2, (SIZE - w) // 2
@@ -138,7 +146,9 @@ def main() -> None:
     for t in spec["textures"]:
         src = crop(fetch(t["url"], t["sha1"], a.cache), t["crop"])
         if t["kind"] in ("needle", "cutout"):
-            blob = needle(src, border=t.get("background") == "border")
+            blob = needle(
+                src, border=t.get("background") == "border", contrast=t.get("contrast", 1.0)
+            )
         elif t["kind"] == "skin":
             blob = skin(src, t.get("contrast", 1.0))
         else:

@@ -86,6 +86,12 @@
     {"name": "snag", "source": "generated", "leaf": "broadleaf", "bark": "broadleaf",
      "shapes": ["round_broadleaf"], "state": "dead", "evergreen": true, "by_shape": false},
     {"name": "stump", "source": "generated", "leaf": "broadleaf", "bark": "broadleaf",
-     "shapes": ["round_broadleaf"], "state": "cut", "evergreen": true, "by_shape": false}
+     "shapes": ["round_broadleaf"], "state": "cut", "evergreen": true, "by_shape": false},
+    {"name": "acer_medium", "source": "exported", "leaf": "acer", "bark": "acer", "shapes": ["round_broadleaf"], "species": ["Acer", "Acer platanoides", "Acer pseudoplatanus", "Acer saccharinum", "Acer rubrum", "Acer saccharum"], "height_m": [8, 35], "by_shape": false},
+    {"name": "acer_small", "source": "exported", "leaf": "acer", "bark": "acer", "shapes": ["round_broadleaf"], "species": ["Acer campestre", "Acer palmatum", "Acer buergerianum", "Acer tataricum", "Acer griseum"], "height_m": [0, 12], "by_shape": false},
+    {"name": "platanus_medium", "source": "exported", "leaf": "platanus", "bark": "platanus", "shapes": ["round_broadleaf"], "species": ["Platanus", "Platanus acerifolia", "Platanus hispanica", "Platanus orientalis", "Platanus occidentalis"], "height_m": [9, 45], "by_shape": false},
+    {"name": "platanus_small", "source": "exported", "leaf": "platanus", "bark": "platanus", "shapes": ["round_broadleaf"], "species": [], "height_m": [0, 10], "by_shape": false},
+    {"name": "prunus_medium", "source": "exported", "leaf": "prunus", "bark": "prunus", "shapes": ["round_broadleaf"], "species": ["Prunus avium", "Prunus"], "height_m": [8, 25], "by_shape": false},
+    {"name": "prunus_small", "source": "exported", "leaf": "prunus", "bark": "prunus", "shapes": ["round_broadleaf"], "species": ["Prunus serrulata", "Prunus cerasifera", "Prunus × yedoensis"], "height_m": [0, 9], "by_shape": false}
   ]
 }
