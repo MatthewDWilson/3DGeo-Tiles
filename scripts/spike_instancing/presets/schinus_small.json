@@ -1,0 +1,66 @@
+{
+  "_note": "Brazilian pepper tree (Schinus terebinthifolia; 4-8 m), also a young pepper tree: EZ-Tree 'Oak Small' with growth type 'evergreen' (no leader), a short stem forking low (at about a fifth of the height) into 7 spreading limbs (58 degrees), 5 branches per limb and 4 twigs per branch, 12 leaf cards per twig (size 1.0): a dense, rounded, low-crowned small tree about as wide as tall, not weeping (genus batch 7, ADR 0111). Evergreen.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 8,
+      "1": 15,
+      "2": 8,
+      "3": 4
+    },
+    "start": {
+      "1": 0.18,
+      "2": 0.2,
+      "3": 0.15
+    },
+    "angle": {
+      "1": 58,
+      "2": 50,
+      "3": 45
+    },
+    "children": {
+      "0": 7,
+      "1": 5,
+      "2": 4
+    },
+    "radius": {
+      "0": 0.9,
+      "1": 0.7,
+      "2": 0.6,
+      "3": 0.5
+    },
+    "gnarliness": {
+      "0": 0.15,
+      "1": 0.2,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.01
+    },
+    "sections": {
+      "0": 6,
+      "1": 5,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    }
+  },
+  "leaves": {
+    "size": 1.0,
+    "count": 12,
+    "start": 0.0,
+    "angle": 50
+  }
+}

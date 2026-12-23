@@ -513,6 +513,8 @@ def test_species_only_models_are_never_chosen_by_shape() -> None:
     genus = {m["name"] for m in TREE_MODELS if m.get("group")}
     genus |= {"cupressus_sempervirens"}  # library 1.10.0: a species model outside any group
     genus |= {"acer_negundo", "ficus_small", "populus_nigra"}  # 1.11.0: the same
+    genus |= {"brachychiton_rupestris", "corylus_medium", "corylus_small", "populus_nigra_broad"}
+    genus |= {"schinus_medium", "schinus_small"}  # 1.12.0: species models, no group
     assert {"weeping", "raintree", "crownshaft_palm", "tree_fern"} | amazon | genus == SPECIES_ONLY
     assert not SPECIES_ONLY & {n for ms in DETAIL_MODELS.values() for n in ms}
     assert {m["name"] for m in TREE_MODELS} >= SPECIES_ONLY
