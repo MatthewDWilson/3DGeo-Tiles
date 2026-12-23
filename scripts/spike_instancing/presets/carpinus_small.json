@@ -1,0 +1,77 @@
+{
+  "_note": "Hornbeam, small multi-stem tree (American hornbeam / musclewood, Carpinus caroliniana; also Japanese hornbeam C. japonica, Oriental hornbeam C. orientalis, and young or pruned C. betulus): EZ-Tree 'Ash Small' with a very short base (presets/multistem.json idea) from which 5 stems rise and spread (32 deg), 7 side branches each (50 deg) and short twigs, a slight downward force (-0.006), and dense leaf clusters (8 per twig, size 2.0): a low, rounded, dense crown about as wide as tall (side-view outline ~0.9:1; geom.py H/W 1.19), branching from ~17% of height. Level-2 sections cut to 2 to stay under 90% of the 12,000-triangle small budget. Seed 12345.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 3,
+      "1": 18,
+      "2": 8,
+      "3": 4
+    },
+    "radius": {
+      "0": 0.9,
+      "1": 0.5,
+      "2": 0.55,
+      "3": 0.6
+    },
+    "start": {
+      "1": 0.0,
+      "2": 0.3,
+      "3": 0.15
+    },
+    "angle": {
+      "1": 32,
+      "2": 50,
+      "3": 40
+    },
+    "children": {
+      "0": 5,
+      "1": 7,
+      "2": 3
+    },
+    "gnarliness": {
+      "0": 0.0,
+      "1": 0.08,
+      "2": 0.12,
+      "3": 0.08
+    },
+    "taper": {
+      "0": 0.2,
+      "1": 0.65,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "twist": {
+      "0": 0,
+      "1": 0.05,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.006
+    },
+    "sections": {
+      "0": 2,
+      "1": 6,
+      "2": 2,
+      "3": 2
+    },
+    "segments": {
+      "0": 8,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    }
+  },
+  "leaves": {
+    "count": 8,
+    "size": 2.0,
+    "angle": 40,
+    "start": 0.1
+  }
+}
