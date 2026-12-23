@@ -1,0 +1,378 @@
+{
+ "format": 1,
+ "id": "nzl-canterbury",
+ "version": "0.2.0",
+ "region": "nzl-canterbury",
+ "name": "Canterbury, New Zealand",
+ "description": "Christchurch, the Canterbury plains and their towns: single-storey brick-and-tile and weatherboard houses under steel or tile roofs, a largely rebuilt low- and mid-rise centre, and steel-clad sheds.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/NZL.md",
+  "confidence": "medium",
+  "measured": [
+   "Sizes and roof colours from the Christchurch and Kaiapoi products (scripts/catalogue/building_style_stats.py)."
+  ],
+  "note": "House wall and roof material shares come from a BRANZ survey of 314 greater Christchurch houses. Colours, windows, doors, porches, plans, the dark shares and every non-residential look are the compiler's judgement. The owner has seen version 0.1.0; the looks added in 0.2.0 have not been checked by a person."
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "use": "brick-and-tile",
+    "weight": 0.3
+   },
+   {
+    "use": "brick-and-longrun",
+    "weight": 0.21,
+    "note": "L plan: the double garage stands forward of the house as a wing. A 0.15 share of the bricks is charcoal."
+   },
+   {
+    "use": "weatherboard",
+    "weight": 0.18,
+    "note": "The bungalow and its successors: a lower gable than the villa, casement windows in groups and a porch under the main roof. The villa is its own look from this version."
+   },
+   {
+    "use": "plaster",
+    "weight": 0.17
+   },
+   {
+    "use": "black-vertical-cladding",
+    "weight": 0.04,
+    "note": "L plan of two gabled wings. Drawn with timber_board_vertical (board and batten or vertical shiplap, stained or painted black); black vertical steel tray cladding is taken as the same look."
+   },
+   {
+    "use": "villa",
+    "weight": 0.07,
+    "note": "Bay villa: an L plan, with a gabled bay standing forward of the hipped main roof and the veranda beside it. The gable over the bay cannot be given; the whole roof is drawn hipped."
+   },
+   {
+    "use": "black-weatherboard-two-storey",
+    "weight": 0.03,
+    "note": "The two-storey dark house: black or charcoal weatherboard, horizontal or vertical, on a compact plan with a steep gable."
+   }
+  ],
+  "attached_house": [
+   {
+    "use": "townhouse-dark",
+    "weight": 0.21
+   },
+   {
+    "use": "brick-units",
+    "weight": 0.25
+   },
+   {
+    "use": "rendered-townhouse",
+    "weight": 0.15
+   },
+   {
+    "use": "weatherboard-townhouse",
+    "weight": 0.15
+   },
+   {
+    "use": "block-flats",
+    "weight": 0.1
+   },
+   {
+    "use": "brick-townhouse",
+    "weight": 0.08
+   },
+   {
+    "use": "black-metal-townhouse",
+    "weight": 0.06
+   }
+  ],
+  "apartment_block": [
+   {
+    "use": "concrete-panel-block",
+    "weight": 0.5
+   },
+   {
+    "use": "rendered-block",
+    "weight": 0.2
+   },
+   {
+    "use": "brick-walk-up",
+    "weight": 0.12
+   },
+   {
+    "use": "dark-clad-apartments",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-glazed-apartment-block",
+    "weight": 0.06,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Weight: the survey's judged glass share (0.05). Everything else: judgement."
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "use": "intl-precast-retail-box",
+    "weight": 0.25,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Wall materials: literature (national BRANZ surveys of new non-residential buildings) and judgement. Version 0.2.0: weight 0.25 (survey's judged precast share)."
+   },
+   {
+    "use": "rendered-shop",
+    "weight": 0.22,
+    "note": "The footpath veranda is given as a full-width canopy 3 m deep, hung from the front wall below the parapet."
+   },
+   {
+    "use": "brick-shop",
+    "weight": 0.15,
+    "note": "The footpath veranda is given as a full-width veranda on posts, 3 m deep, at first-floor level."
+   },
+   {
+    "use": "intl-glazed-showroom",
+    "weight": 0.13,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement. Version 0.2.0: weight 0.15 (survey's judged glass share 0.10, rounded up for the rebuilt centre). Later in 0.2.0: weight 0.13."
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.1,
+    "note": "A portal-frame shed with a glazed entrance: supermarkets, hardware and bulk retail. Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Literature (the survey: retail sheds and supermarkets are as industrial, with a glazed front; sheet-metal roofs on 61 to 91% of new non-residential buildings a year, national) and judgement. Weight: the survey's judged metal cladding share (0.10) plus the timber shop share (0.05), which has no look of its own. Later in 0.2.0: weight 0.10, the metal share alone; timber shops are now 'timber-shop'."
+   },
+   {
+    "use": "timber-shop",
+    "weight": 0.05,
+    "note": "A gabled timber building behind a false front; the footpath veranda stands on posts."
+   },
+   {
+    "use": "block-shop",
+    "weight": 0.1,
+    "note": "A row of three to five shops with a shared cantilevered canopy over the footpath."
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.4,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement; storeys from the measured Christchurch mid-rise buildings (median height 19.5 m). Version 0.2.0: weight 0.40 (survey's judged glass share 0.45). The street canopy is judgement."
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.3,
+    "typical": {
+     "storeys": 4
+    },
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement. Version 0.2.0: weight 0.30 (survey's judged precast share)."
+   },
+   {
+    "use": "intl-metal-panel-office",
+    "weight": 0.1,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement. Version 0.2.0: weight 0.10 (survey's judged metal share)."
+   },
+   {
+    "use": "intl-concrete-frame-office",
+    "weight": 0.13,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Weight: the survey's judged in-situ concrete share for offices (0.15). Drawn with render_smooth (painted concrete). Everything else: judgement."
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.07,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement throughout; the weight is taken from the glass and precast shares."
+   }
+  ],
+  "tower": [
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.5,
+    "typical": {
+     "storeys": 12
+    },
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement. Version 0.2.0: weight 0.50."
+   },
+   {
+    "use": "intl-precast-residential-tower",
+    "weight": 0.35,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement. Version 0.2.0: weight 0.35; balconies on the apartment and hotel towers by judgement."
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.15,
+    "typical": {
+     "storeys": 13
+    },
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement. Literature only for the fact that most towers were demolished after 2011."
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.5,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Wall and roof materials: statistics (national BRANZ surveys of new non-residential buildings; no regional figures). Colours: judgement. Roof colours: measured (75% of Christchurch industrial roofs are white or light grey). Version 0.2.0: a 0.10 charcoal share for newer dark sheds (judgement); roller door size is judgement."
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.3,
+    "typical": {
+     "roof_form": "gable",
+     "pitch_deg": 5
+    },
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Statistics for the material share (national), judgement for the rest. Version 0.2.0: weight 0.30, the national precast share in the survey's row."
+   },
+   {
+    "use": "intl-block-workshop",
+    "weight": 0.1,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement. Version 0.2.0: weight 0.10, the concrete block share in the survey's row (itself a judged split of BRANZ's 'other')."
+   },
+   {
+    "use": "brick-factory",
+    "weight": 0.05,
+    "note": "Sawtooth roof with glazing to the south."
+   },
+   {
+    "use": "fibre-cement-factory",
+    "weight": 0.05
+   }
+  ],
+  "farm_building": [
+   {
+    "use": "farm-shed",
+    "weight": 0.35
+   },
+   {
+    "use": "farmhouse",
+    "weight": 0.3,
+    "note": "T plan: a kitchen and service wing runs back from the middle of the house. The veranda runs along the front."
+   },
+   {
+    "use": "fibre-cement-shed",
+    "weight": 0.1
+   },
+   {
+    "use": "block-dairy-shed",
+    "weight": 0.08
+   },
+   {
+    "use": "brick-farmhouse",
+    "weight": 0.07,
+    "note": "L plan with a garage or bedroom wing. A 0.15 share of the bricks is charcoal."
+   },
+   {
+    "use": "hay-barn",
+    "weight": 0.1,
+    "note": "Open along one long side: a pole or steel frame with a roof and three clad walls. The format has no open wall, so the opening is given as one wide roller door per bay."
+   }
+  ]
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.72,
+    "2": 0.28
+   },
+   "storey_m": 2.7,
+   "roof_forms": {
+    "hip": 0.47,
+    "gable": 0.43,
+    "shed": 0.05,
+    "flat": 0.05
+   },
+   "pitch_deg": [
+    15,
+    35
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.35,
+    "2": 0.6,
+    "3": 0.05
+   },
+   "storey_m": 2.7,
+   "roof_forms": {
+    "gable": 0.45,
+    "hip": 0.35,
+    "shed": 0.12,
+    "flat": 0.08
+   },
+   "pitch_deg": [
+    10,
+    30
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "3": 0.4,
+    "4": 0.35,
+    "5": 0.15,
+    "6": 0.1
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "flat": 0.75,
+    "shed": 0.1,
+    "gable": 0.1,
+    "hip": 0.05
+   },
+   "pitch_deg": [
+    5,
+    20
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.7,
+    "2": 0.25,
+    "3": 0.05
+   },
+   "storey_m": 3.8,
+   "roof_forms": {
+    "flat": 0.3,
+    "shed": 0.3,
+    "gable": 0.25,
+    "hip": 0.15
+   },
+   "pitch_deg": [
+    3,
+    25
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.2,
+    "4": 0.3,
+    "5": 0.25,
+    "6": 0.15,
+    "8": 0.1
+   },
+   "storey_m": 3.6,
+   "roof_forms": {
+    "flat": 0.9,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    3,
+    8
+   ]
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 1.0
+   },
+   "storey_m": 7.0,
+   "roof_forms": {
+    "gable": 0.75,
+    "shed": 0.15,
+    "flat": 0.1
+   },
+   "pitch_deg": [
+    3,
+    15
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 1.0
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "gable": 0.5,
+    "shed": 0.2,
+    "hip": 0.2,
+    "flat": 0.1
+   },
+   "pitch_deg": [
+    10,
+    30
+   ]
+  }
+ }
+}

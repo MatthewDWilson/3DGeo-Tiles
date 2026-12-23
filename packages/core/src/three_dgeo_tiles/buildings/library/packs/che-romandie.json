@@ -1,0 +1,1357 @@
+{
+ "format": 1,
+ "id": "che-romandie",
+ "version": "0.1.0",
+ "region": "che-romandie",
+ "name": "Lake Geneva and Vaud, Switzerland",
+ "description": "Geneva, Lausanne and the lake-shore towns with the farm and wine country behind: the national rendered house under a tile roof with more hipped roofs, the tallest and densest apartment stock in the country (19th-century stone and mansard blocks, post-war slabs), and stone and render farm and wine-growers' houses.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/CHE.md",
+  "confidence": "low",
+  "measured": [
+   "Roof colours of one Zurich product (2,027 sampled roofs, all building types together; survey source che-55), used only for flat and grey roofs of looks copied from che-mittelland. Nothing is measured in this region."
+  ],
+  "note": "Storeys and building periods of residential classes are federal statistics (GWS 2025, by canton). The survey has no statistics on roof form, roof or wall material or colour, so every look weight, material share and colour here is judgement guided by the survey's literature. The survey has no regional evidence for shops, offices or industry: those classes follow che-mittelland. Batch 2: written without web requests, from the survey and the agent's own knowledge. Not yet checked by a person. The survey rates the split of this region from the Mittelland as low confidence."
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "che-ml-rendered-gable-house",
+    "label": "Rendered two-storey house, tiled gable roof",
+    "weight": 0.36,
+    "eras": "1946-2000",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.32
+      },
+      {
+       "colour": "#e6dfcf",
+       "weight": 0.27
+      },
+      {
+       "colour": "#d8cdb4",
+       "weight": 0.16
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.11
+      },
+      {
+       "colour": "#e3d2a8",
+       "weight": 0.09
+      },
+      {
+       "colour": "#b9a48a",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.5,
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.38,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a5a3c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a362a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.75,
+      "concrete_tile": 0.15,
+      "fibre_cement": 0.07,
+      "standing_seam": 0.03
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a4b38",
+       "weight": 0.42
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a65a3c",
+       "weight": 0.13
+      },
+      {
+       "colour": "#5a5653",
+       "weight": 0.12
+      },
+      {
+       "colour": "#7b776f",
+       "weight": 0.08
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "balcony": {
+     "share": 0.35,
+     "kind": "first-floor balcony on the garden side"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.5,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 35
+    },
+    "note": "Copied from che-mittelland; changed here: more clay tile on the roof (survey 0.68 clay tile)."
+   },
+   {
+    "id": "che-ro-hipped-house",
+    "label": "Rendered house under a hipped tile roof",
+    "weight": 0.14,
+    "eras": "1900-2000",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ece4d0",
+       "weight": 0.26
+      },
+      {
+       "colour": "#e3d2a8",
+       "weight": 0.16
+      },
+      {
+       "colour": "#d8cdb4",
+       "weight": 0.14
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.09
+      },
+      {
+       "colour": "#d9b9a0",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.5,
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.7,
+     "width": 0.34,
+     "height": 0.52,
+     "sill_m": 0.8,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "shutters": 0.7
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a5a3c",
+       "weight": 0.45
+      },
+      {
+       "colour": "#4a362a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.7,
+      "plain_clay_tile": 0.15,
+      "concrete_tile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a4b38",
+       "weight": 0.42
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a65a3c",
+       "weight": 0.13
+      },
+      {
+       "colour": "#5a5653",
+       "weight": 0.12
+      },
+      {
+       "colour": "#7b776f",
+       "weight": 0.08
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "balcony": {
+     "share": 0.25,
+     "kind": "small balcony"
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.0,
+     "width_share": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 10.0,
+     "roof_form": "hip",
+     "pitch_deg": 30
+    }
+   },
+   {
+    "use": "che-ml-interwar-hipped-villa",
+    "weight": 0.12
+   },
+   {
+    "use": "che-ml-new-gable-house-l-plan",
+    "weight": 0.15
+   },
+   {
+    "use": "che-ml-flat-roof-house",
+    "weight": 0.14
+   },
+   {
+    "use": "che-ml-dark-timber-house",
+    "weight": 0.05
+   },
+   {
+    "id": "che-ro-vigneron-house",
+    "label": "Wine-grower's house, stone and render",
+    "weight": 0.04,
+    "eras": "pre-1900",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ece4d0",
+       "weight": 0.26
+      },
+      {
+       "colour": "#e3d2a8",
+       "weight": 0.16
+      },
+      {
+       "colour": "#d8cdb4",
+       "weight": 0.14
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.09
+      },
+      {
+       "colour": "#d9b9a0",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 1.0,
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 2.7,
+     "width": 0.34,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.85
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a362a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a5a3c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      }
+     ],
+     "width_m": 2.2,
+     "height_m": 2.4,
+     "kind": "double"
+    },
+    "roof": {
+     "materials": {
+      "plain_clay_tile": 0.85,
+      "clay_pantile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a4b38",
+       "weight": 0.42
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a65a3c",
+       "weight": 0.13
+      },
+      {
+       "colour": "#5a5653",
+       "weight": 0.12
+      },
+      {
+       "colour": "#7b776f",
+       "weight": 0.08
+      }
+     ],
+     "eaves_m": 0.7
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.0,
+     "width_share": 0.25
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 9.0,
+     "depth_m": 11.0,
+     "roof_form": "gable",
+     "pitch_deg": 38
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "use": "che-ml-rendered-row-house",
+    "weight": 0.36
+   },
+   {
+    "use": "che-ml-interwar-terrace",
+    "weight": 0.12
+   },
+   {
+    "use": "che-ml-flat-roof-row-house",
+    "weight": 0.18
+   },
+   {
+    "use": "che-ml-timber-clad-row-house",
+    "weight": 0.06
+   },
+   {
+    "use": "che-ml-semi-detached-pair",
+    "weight": 0.14
+   },
+   {
+    "id": "che-ro-village-street-house",
+    "label": "Attached house of a wine or farm village street",
+    "weight": 0.14,
+    "eras": "pre-1900",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ece4d0",
+       "weight": 0.26
+      },
+      {
+       "colour": "#e3d2a8",
+       "weight": 0.16
+      },
+      {
+       "colour": "#d8cdb4",
+       "weight": 0.14
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.09
+      },
+      {
+       "colour": "#d9b9a0",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 0.8,
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.4,
+     "storey_m": 2.7,
+     "width": 0.36,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.85
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a362a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a5a3c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      }
+     ],
+     "width_m": 2.0,
+     "height_m": 2.3,
+     "kind": "double"
+    },
+    "roof": {
+     "materials": {
+      "plain_clay_tile": 0.8,
+      "clay_pantile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a4b38",
+       "weight": 0.42
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a65a3c",
+       "weight": 0.13
+      },
+      {
+       "colour": "#5a5653",
+       "weight": 0.12
+      },
+      {
+       "colour": "#7b776f",
+       "weight": 0.08
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 7.0,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 38
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "use": "che-ml-block-edge-tenement",
+    "weight": 0.17,
+    "note": "Copied from che-mittelland; changed here: five storeys instead of four, more slate and zinc on the mansard.",
+    "typical": {
+     "storeys": 5
+    },
+    "roof": {
+     "materials": {
+      "plain_clay_tile": 0.55,
+      "slate": 0.22,
+      "standing_seam": 0.18,
+      "concrete_tile": 0.05
+     }
+    }
+   },
+   {
+    "id": "che-ro-stone-front-block",
+    "label": "Stone-fronted apartment house of the 19th century",
+    "weight": 0.09,
+    "eras": "1850-1914",
+    "note": "Mansard drawn as roof_form mansard.",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#b8b49c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#c9c0a8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a9a88f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d6cfbd",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "material": "stone_ashlar",
+     "height_m": 1.0,
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 3.1,
+     "width": 0.38,
+     "height": 0.6,
+     "sill_m": 0.6,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.5
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a362a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a5a3c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      }
+     ],
+     "width_m": 1.8,
+     "height_m": 2.8,
+     "kind": "double"
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.4,
+      "standing_seam": 0.35,
+      "plain_clay_tile": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4f5257",
+       "weight": 0.45
+      },
+      {
+       "colour": "#5a5653",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f8f8c",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "iron balcony"
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 20.0,
+     "depth_m": 14.0,
+     "roof_form": "mansard",
+     "pitch_deg": 70
+    }
+   },
+   {
+    "use": "che-ml-postwar-gable-block",
+    "weight": 0.16
+   },
+   {
+    "use": "intl-precast-slab-block",
+    "weight": 0.12,
+    "typical": {
+     "storeys": 12,
+     "width_m": 70.0
+    },
+    "note": "Literature: Le Lignon, Geneva (15-storey slab, 1963-1971) and like estates. Weight: judgement."
+   },
+   {
+    "use": "che-ml-pitched-block-1980s",
+    "weight": 0.14
+   },
+   {
+    "use": "che-ml-insulated-flat-roof-block",
+    "weight": 0.2,
+    "note": "Copied from che-mittelland; changed here: five storeys instead of four.",
+    "typical": {
+     "storeys": 5
+    }
+   },
+   {
+    "id": "che-ro-postwar-flat-roof-block",
+    "label": "Post-war block of six to eight storeys, flat roof",
+    "weight": 0.12,
+    "eras": "1950-1980",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f0ede4",
+       "weight": 0.35
+      },
+      {
+       "colour": "#e2dccd",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d5cfc2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c2bdb2",
+       "weight": 0.12
+      },
+      {
+       "colour": "#e0cfa5",
+       "weight": 0.08
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 2.9,
+     "width": 0.55,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6f55",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      }
+     ],
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "gravel": 0.6,
+      "membrane": 0.25,
+      "green_roof": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#706a63",
+       "weight": 0.37
+      },
+      {
+       "colour": "#857e76",
+       "weight": 0.29
+      },
+      {
+       "colour": "#56514d",
+       "weight": 0.14
+      },
+      {
+       "colour": "#262527",
+       "weight": 0.11
+      },
+      {
+       "colour": "#a4a3a4",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.85,
+     "kind": "loggia or balcony"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.1
+    },
+    "typical": {
+     "storeys": 7,
+     "width_m": 36.0,
+     "depth_m": 13.0,
+     "roof_form": "flat"
+    }
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "use": "che-ml-old-town-shop-house",
+    "weight": 0.27
+   },
+   {
+    "id": "che-ro-stone-shop-house",
+    "label": "Stone-fronted town house with shops",
+    "weight": 0.1,
+    "eras": "pre-1900",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#b8b49c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#c9c0a8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a9a88f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d6cfbd",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.55,
+     "sill_m": 0.8,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a4f54",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f3133",
+       "weight": 0.2
+      }
+     ],
+     "width_m": 3.0,
+     "height_m": 2.8,
+     "kind": "shopfront"
+    },
+    "roof": {
+     "materials": {
+      "plain_clay_tile": 0.7,
+      "slate": 0.15,
+      "standing_seam": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a4b38",
+       "weight": 0.42
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a65a3c",
+       "weight": 0.13
+      },
+      {
+       "colour": "#5a5653",
+       "weight": 0.12
+      },
+      {
+       "colour": "#7b776f",
+       "weight": 0.08
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 10.0,
+     "depth_m": 16.0,
+     "roof_form": "hip",
+     "pitch_deg": 35
+    }
+   },
+   {
+    "use": "che-ml-postwar-shop-and-flats",
+    "weight": 0.14
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.22,
+    "typical": {
+     "roof_form": "flat"
+    },
+    "note": "Shared look; the weight is this pack's judgement (no regional evidence for this class in the survey)."
+   },
+   {
+    "use": "intl-precast-retail-box",
+    "weight": 0.21,
+    "typical": {
+     "storeys": 2
+    },
+    "note": "Shared look; the weight is this pack's judgement (no regional evidence for this class in the survey)."
+   },
+   {
+    "use": "che-ml-village-inn",
+    "weight": 0.06
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.3,
+    "note": "Shared look; the weight is this pack's judgement (no regional evidence for this class in the survey)."
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.25,
+    "note": "Shared look; the weight is this pack's judgement (no regional evidence for this class in the survey)."
+   },
+   {
+    "use": "che-ml-stone-commercial-house",
+    "weight": 0.15
+   },
+   {
+    "use": "che-ml-rendered-office",
+    "weight": 0.16
+   },
+   {
+    "use": "intl-metal-panel-office",
+    "weight": 0.1,
+    "typical": {
+     "storeys": 4
+    },
+    "note": "Shared look; the weight is this pack's judgement (no regional evidence for this class in the survey)."
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.04,
+    "note": "Lake-shore and city hotels; judgement."
+   }
+  ],
+  "tower": [
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.35,
+    "note": "Shared look; the weight is this pack's judgement (no regional evidence for this class in the survey)."
+   },
+   {
+    "use": "intl-precast-residential-tower",
+    "weight": 0.4,
+    "typical": {
+     "storeys": 26
+    },
+    "note": "Literature: the towers of Le Lignon, Geneva, have 26 and 30 floors. Weight: judgement."
+   },
+   {
+    "use": "che-ml-new-residential-tower",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.1,
+    "note": "Shared look; the weight is this pack's judgement (no regional evidence for this class in the survey)."
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.25,
+    "note": "Same as che-mittelland: the survey has no regional evidence for industry and says to use the national pattern."
+   },
+   {
+    "use": "intl-flat-roof-metal-hall",
+    "weight": 0.2,
+    "note": "Same as che-mittelland: the survey has no regional evidence for industry and says to use the national pattern."
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.3,
+    "note": "Same as che-mittelland: the survey has no regional evidence for industry and says to use the national pattern."
+   },
+   {
+    "use": "che-ml-rendered-trade-building",
+    "weight": 0.15
+   },
+   {
+    "use": "che-ml-sawtooth-brick-factory",
+    "weight": 0.1
+   }
+  ],
+  "farm_building": [
+   {
+    "use": "che-ml-rendered-farmhouse",
+    "weight": 0.32
+   },
+   {
+    "id": "che-ro-stone-farmhouse",
+    "label": "Stone multi-purpose farmhouse",
+    "weight": 0.22,
+    "eras": "pre-1900",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#b3ab98",
+       "weight": 0.45
+      },
+      {
+       "colour": "#c9c0a8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a9484",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.7,
+     "width": 0.3,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.8
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a5a3c",
+       "weight": 0.45
+      },
+      {
+       "colour": "#4a362a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ],
+     "width_m": 3.2,
+     "height_m": 3.4,
+     "kind": "double"
+    },
+    "roof": {
+     "materials": {
+      "plain_clay_tile": 0.6,
+      "clay_pantile": 0.25,
+      "fibre_cement": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a4b38",
+       "weight": 0.42
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a65a3c",
+       "weight": 0.13
+      },
+      {
+       "colour": "#5a5653",
+       "weight": 0.12
+      },
+      {
+       "colour": "#7b776f",
+       "weight": 0.08
+      }
+     ],
+     "eaves_m": 0.8
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 24.0,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 38
+    }
+   },
+   {
+    "id": "che-ro-half-hipped-farmhouse",
+    "label": "Rendered farmhouse under a half-hipped roof",
+    "weight": 0.18,
+    "eras": "pre-1900",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#efeadc",
+       "weight": 0.45
+      },
+      {
+       "colour": "#e3d2a8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d9d0bb",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.7,
+     "width": 0.3,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.8
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a5a3c",
+       "weight": 0.45
+      },
+      {
+       "colour": "#4a362a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ],
+     "width_m": 3.2,
+     "height_m": 3.4,
+     "kind": "double"
+    },
+    "roof": {
+     "materials": {
+      "plain_clay_tile": 0.55,
+      "clay_pantile": 0.3,
+      "fibre_cement": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a4b38",
+       "weight": 0.42
+      },
+      {
+       "colour": "#6e4a3c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a65a3c",
+       "weight": 0.13
+      },
+      {
+       "colour": "#5a5653",
+       "weight": 0.12
+      },
+      {
+       "colour": "#7b776f",
+       "weight": 0.08
+      }
+     ],
+     "eaves_m": 1.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 26.0,
+     "depth_m": 14.0,
+     "roof_form": "half_hip",
+     "pitch_deg": 40
+    }
+   },
+   {
+    "use": "che-ml-timber-barn",
+    "weight": 0.14
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.1,
+    "note": "Shared look; the weight is this pack's judgement (no regional evidence for this class in the survey)."
+   },
+   {
+    "use": "che-ml-granary",
+    "weight": 0.04
+   }
+  ]
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.12,
+    "2": 0.56,
+    "3": 0.32
+   },
+   "storey_m": 2.7,
+   "roof_forms": {
+    "gable": 0.58,
+    "hip": 0.25,
+    "flat": 0.14,
+    "shed": 0.03
+   },
+   "pitch_deg": [
+    25,
+    45
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "2": 0.75,
+    "3": 0.25
+   },
+   "storey_m": 2.7,
+   "roof_forms": {
+    "gable": 0.75,
+    "flat": 0.2,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    25,
+    40
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "3": 0.48,
+    "4": 0.24,
+    "5": 0.11,
+    "6": 0.06,
+    "7": 0.05,
+    "8": 0.03,
+    "10": 0.03
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "flat": 0.42,
+    "gable": 0.28,
+    "hip": 0.3
+   },
+   "pitch_deg": [
+    25,
+    45
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.3,
+    "2": 0.35,
+    "3": 0.25,
+    "4": 0.1
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 0.5,
+    "gable": 0.4,
+    "hip": 0.1
+   },
+   "pitch_deg": [
+    25,
+    45
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.15,
+    "4": 0.2,
+    "5": 0.25,
+    "6": 0.2,
+    "7": 0.1,
+    "8": 0.06,
+    "10": 0.04
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 0.85,
+    "gable": 0.08,
+    "hip": 0.07
+   },
+   "pitch_deg": [
+    25,
+    45
+   ]
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.75,
+    "2": 0.2,
+    "3": 0.05
+   },
+   "storey_m": 6.0,
+   "roof_forms": {
+    "flat": 0.6,
+    "gable": 0.27,
+    "shed": 0.13
+   },
+   "pitch_deg": [
+    5,
+    20
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "2": 0.75,
+    "3": 0.25
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "gable": 0.55,
+    "hip": 0.4,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    30,
+    45
+   ]
+  }
+ }
+}

@@ -1,0 +1,11 @@
+# can-prairies: report (batch 2)
+- Looks: 49 in 8 classes (detached_house 7, attached_house 6, apartment_block 6, shop_office_lowrise 7, commercial_midrise 6, tower 5, industrial_shed 7, farm_building 5).
+- Shared (`intl-`): 13 distinct. Copies of can-ontario looks (same id and label): 10 unchanged but for weight, 9 changed. New: 17.
+- Unchanged copies: on-brick-bungalow, on-brick-front-industrial-unit, on-brick-strip-plaza, on-brick-townhouse-row, on-concrete-government-block, on-concrete-slab-block, on-dark-modern-townhouse, on-pitched-roof-lowrise, on-tower-in-park-brick, on-tower-in-park-concrete.
+- Changed copies: on-brick-factory, on-brick-loft-block, on-brick-walk-up, on-dark-infill-house, on-gambrel-barn, on-limestone-office-block, on-main-street-brick-block, on-siding-house, on-siding-townhouse.
+- New: ca-fibre-cement-lowrise-condo, ca-fibre-cement-townhouse, ca-gable-timber-barn, ca-siding-duplex-pair, ca-siding-walk-up, ca-stucco-townhouse, ca-stucco-walk-up, ca-timber-farmhouse, ca-two-storey-siding-house, pr-arched-machine-shed, pr-bi-level-house, pr-concrete-grain-terminal, pr-false-front-shop, pr-foursquare-house, pr-stucco-bungalow, pr-terracotta-office-block, pr-timber-grain-elevator.
+- Distinct: stucco bungalow and bi-level (render), siding two-storey, Foursquare, stucco walk-up, false-front shop, terracotta office, timber grain elevator and concrete terminal, gambrel barn at 0.22, arched machine shed; brick houses only 0.08.
+- Confidence: low (no source at all for row houses and apartments). Dark looks kept low (0.03 house, 0.04 townhouse): dark houses are rare.
+- Materials missing: glazed terracotta (ceramic_tile used), curved corrugated steel as a wall-and-roof in one (metal_ribbed used). Roof form missing: barrel/arched (gable stands in).
+- Not expressible: false fronts, elevator cupola and annex, round silos and grain bins, a building height not built from storeys; and as before two wall materials on one building, dormers, bay windows, garages, parapets in front of pitched roofs, a share on `porch`.
+- Look first at pr-timber-grain-elevator: weight 0.05 of industrial_shed is deliberately above its real share. Candidate to share with USA Great Plains packs: the elevator, pr-false-front-shop, pr-arched-machine-shed.

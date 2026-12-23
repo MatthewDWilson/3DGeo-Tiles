@@ -72,6 +72,11 @@ A rural, forested km² costs less time than an urban one, because there are few 
 2. **Tiles in sub-folders:** fixed with `url_field` (item 3).
 3. **QA double counting:** fixed (item 4).
 4. **Memory:** the peak RSS of 14.0 GB in `water` is 86% of the budget. A larger AOI would exceed it. **For a national build, partition into blocks of about 100 km², or tile the water stage's whole-AOI step first.**
+   - **Amendment (0.85.0 and 0.90.0, 23 December 2026):** the peak had two causes.
+     - `TerrainSampler` kept every leaf mesh it had read, about 20 MB each. It now keeps at most 64 (#121).
+     - `interior_samples` made one shapely Point per node of the polygon's whole bounding box. It now tests coordinates in bands (#127).
+     - Rebuilt on 0.89.0 code with both fixes, `water` peaks at **4.08 GB** (it was 11.77 GB with only the first) in 1,034 s. Its output is unchanged apart from the version string.
+     - A 100 km² block now fits in `water` with room to spare. The other stages were not re-measured.
 5. **Steep terrain:** passes overall. The gully cells are the only weak spot.
 6. **Not seen here:**
    - LiDAR gaps: the tiles cover 99.997% of the square.

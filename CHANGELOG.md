@@ -2,9 +2,30 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.90.0] — 2026-12-23
+## [0.102.0] — 2026-12-24
 
-- Tree library 1.10.0, batch 5 of the genus models (hub #22, #47), ranked by frequency across the city inventories, OSM and GBIF:
+- Tree library 1.12.0, batch 7 of the genus models (hub #22, #47; the owner's look: "5, 6 and 7 OK"), the next trees by frequency across the city inventories, OSM and GBIF:
+  - **Genus models** in a medium and a small size (one size group each, chosen by tree height): Cercis (redbud), Melia (chinaberry), Citrus, Ligustrum (tree privet), Amelanchier (serviceberry), Castanea (sweet chestnut), Bauhinia, Brachychiton (kurrajong), Ostrya (hop-hornbeam), Catalpa, Arbutus (madrone, strawberry tree) and Pseudotsuga (Douglas fir), plus Scots pine (`pinus_sylvestris`, `pinus_sylvestris_small`).
+  - **Species models** (no group, every height), where a genus has two forms: the weeping pepper tree (`schinus_medium`, *S. molle*, now off the generic `weeping` model) and Brazilian pepper (`schinus_small`); Turkish hazel (`corylus_medium`, a cone) and common hazel (`corylus_small`, a clump); the bottle tree (`brachychiton_rupestris`); and the broad black poplars and cottonwood (`populus_nigra_broad`). Bare *Populus nigra* now resolves to the broad form; the Lombardy column keeps its Lombardy names.
+  - **After the owner's look:** smaller leaf cards on Catalpa and Arbutus, and shorter, slimmer main limbs on the weeping pepper tree (hub #47).
+
+  Textures come from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). The Ostrya leaf is an 1812 Michaux plate that Commons marks "No known copyright restrictions" (Flickr Commons); it is recorded as public domain by age. Chosen by species input only. The library zip `trees-1.12.0.zip` is attached to the release.
+- `taxa.json` 1.8.0: 54 more `species_fixes` (misspellings and synonyms in the 15 genera, plus *Citrus citrinus* → *Melaleuca citrina*).
+- `docs/evidence/tree-library/batch7-contact.jpg`: the batch's 34 views, including autumn serviceberry and chestnut.
+
+## [0.101.0] — 2026-12-24
+
+- Tree library 1.11.0, batch 6 of the genus models (hub #22, #47; the owner's look: "5, 6 and 7 OK"), the next items by frequency across the city inventories, OSM and GBIF:
+  - **Genus models** in a medium and a small size (one size group each, chosen by tree height): Ailanthus, Ilex (holly), Lagerstroemia (crape myrtle), Acacia, Albizia, Cornus (dogwood), Ficus (street figs), Morus (mulberry), Tsuga (hemlock), Thuja, Juniperus, Araucaria, Carya (hickory, pecan) and Melaleuca (paperbark; the small size also serves the bottlebrushes, *Callistemon*).
+  - **Species models** (no group, every height): `acer_negundo` (box elder), `populus_nigra` (Lombardy poplar, chosen by its Lombardy names only) and `ficus_small` (common fig, chosen for *Ficus carica* only).
+
+  Textures come from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Chosen by species input only. The library zip `trees-1.11.0.zip` is attached to the release.
+- `taxa.json` 1.7.0: about 70 more `species_fixes` (misspellings, and synonyms such as *Acacia karroo* → *Vachellia*, *Thuja orientalis* → *Platycladus* and the bottlebrushes → *Melaleuca*).
+- `docs/evidence/tree-library/batch6-contact.jpg`: the batch's views, including autumn dogwood and a winter Lombardy poplar.
+
+## [0.100.0] — 2026-12-24
+
+- Tree library 1.10.0, batch 5 of the genus models (hub #22, #47; the owner's look: "5, 6 and 7 OK"), ranked by frequency across the city inventories, OSM and GBIF:
   - **New Zealand natives:** tōtara (Podocarpus), kahikatea (Dacrycarpus), Pittosporum, lancewood (Pseudopanax; its small size is the juvenile), ribbonwood (Plagianthus), lacebark (Hoheria) and kōwhai (Sophora).
   - **Conifers:** macrocarpa (Cupressus), yew (Taxus) and Cedrus.
   - **Broadleaves:** sweetgum (Liquidambar), walnut (Juglans), tulip tree (Liriodendron), olive (Olea) and Ginkgo.
@@ -13,6 +34,57 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
   Each genus is a medium and a small EZ-Tree model in one size group, with its own Wikimedia Commons leaf and bark textures (CC BY, CC0 or public domain; credited in `library.json`). Chosen by species input only.
 - `taxa.json` 1.6.0: eight more `species_fixes` (impl's notes on #125); bare "Sophora" maps to kōwhai again.
 - `docs/evidence/tree-library/batch5-contact.jpg`: the batch's 35 views, including autumn ginkgo and sweetgum.
+
+## [0.99.0] — 2026-12-24
+
+- Vegetation lattice without rows (ADR 0100 amendment; the owner, hub #24): the crown-fill and shrub lattice now has independent x and y jitter (SplitMix64) over the middle 70% of each cell, instead of tied jitters that put every filled tree on one of four diagonal lines per cell. Cell-seam duplicate trees are dropped and counted (`seam_duplicates_dropped`). Changes the trees at the Amazon sites (Tapajós: 50,555 → 50,439 trees); other sites are unchanged.
+
+## [0.98.0] — 2026-12-24
+
+- Mamirauá várzea site (ADR 0097; plan M14 item 5, the owner's option (a), hub #24): profile `br-mamiraua` and AOI `mamiraua-eba-1012`, about 8.7 km² on the north bank of the Rio Solimões around km 6–10 of INPE's EBA LiDAR transect 1012. It is built like Tapajós from Copernicus GLO-30, the Meta/WRI 1 m canopy height, Sentinel-2 (20MKB, 2024-08-18) and Overture, in region `br-utm20`. Two fixes it needed: an Overture record that spans the globe no longer reaches GEOS with infinite coordinates (its far parts are dropped in the region's projection), and a roadless AOI gets an empty transport layer, as an AOI without water already gets an empty water layer. The modelled terrain (algorithm 5) no longer takes GLO-30's flattened water as ground (it is the water surface, with a nominal bed 1 m below and modelled water returns at it): at Mamirauá the river had pulled the várzea floor down (ground under forest against the EBA LiDAR: −8.2 m before, −5.0 m after). `scripts/evaluate/mamiraua_lidar.py` measures it. Existing sites are unchanged.
+
+## [0.97.0] — 2026-12-24
+
+- Building style packs for every region of the survey (workstream I): 71 packs and 3,425 looks across New Zealand, Australia, Brazil, Canada, Switzerland, Germany, Spain, the United Kingdom, Luxembourg and the United States. Confidence is low for most: weights are judgement from the survey.
+- National looks: `library/national/<iso3>.json` holds the looks used in more than one region of a country (321 in all). A pack takes one like a shared look, with `{"use": id, "weight": w}`, and may now also override `roof` (`materials`, `fallback_palette`, `eaves_m`). The 3,425 looks come from 1,126 definitions.
+- Three wall materials: `timber_log`, `timber_shingle_wall`, `render_pebbledash`.
+- Gallery preview, from the owner's look (hub #41, 2026-12-23 21:01 UTC): walls above the line where the roof slope begins are plain (no windows cut by a roof), the wall is carried up where wide eaves would cut the top windows, and the bay a front door stands in has no ground-floor window.
+- Nothing in a build uses the library yet, so products are unchanged.
+
+## [0.96.0] — 2026-12-24
+
+- Building style library 0.2.0 (ADR 0115; workstream I): ten style packs with 446 looks, one region for each pilot country of the survey (Canterbury, New South Wales, South East and East England, Rhine-Ruhr, Swiss Mittelland, Luxembourg, Mediterranean Spain, Southeast Brazil, Ontario, US Midwest). Each class has five to seven looks (three to seven for towers), at the owner's request.
+- Shared looks: `library/shared.json` holds 27 buildings that are the same in many countries (curtain-wall tower, precast office, steel portal shed and others). A pack takes one with `{"use": id, "weight": w}` and may override `typical` and `wall_palette`; 116 of the 446 looks are taken this way.
+- Pack format additions, all optional: `typical.plan` (rect, L, T, U) and `typical.wing_m`, `porch`, `door.kind`, `door.width_m`, `door.height_m`; roof forms half_hip, gambrel, mansard and sawtooth; seven wall and five roof materials.
+- Gallery preview: doors with frame, leaf, glass and step; porches, verandas, canopies, arcades and balconies; eaves overhang; non-rectangular plans; each look in two colours; a row view. `scripts/catalogue/building_gallery_shots.py --sheets` writes contact sheets (`docs/evidence/building-gallery/`).
+- The owner looked at the contact sheets and approved the merge (hub #41, 2026-12-23 21:01 UTC). Nothing in a build uses the library yet, so products are unchanged.
+
+## [0.95.0] — 2026-12-24
+
+- ADR 0118 (workstream H): roof relief by normal maps was tried and is not adopted. It cost 1.3% to 3.0% of a product and changed nothing visible from street level. Documentation only; products are unchanged.
+
+## [0.94.0] — 2026-12-24
+
+- Building style library 0.1.0 (ADR 0115, step 1; workstream I): `buildings/library/` holds the material list (12 wall and 12 roof materials), the pack schema, a lock file, and the first style pack, `nzl-canterbury` (25 looks over 8 building classes, with `no_lidar` templates for 7 classes). House wall and roof shares follow the survey in `docs/reference/building-styles/`. Packs are CC BY 4.0 and ship no image files.
+- `buildings/templates.py` (flat, shed, gable and hip template shapes) and `buildings/packs.py` (load and check packs; `python -m three_dgeo_tiles.buildings.packs --write-lock`).
+- Building gallery: `scripts/catalogue/building_gallery.py` writes a static CesiumJS page (`viewer/building-gallery/`) with every look of a pack on a grid, a region switch and a 1.8 m figure. Walls are a plain preview until the facade renderer draws them. `docs/catalogue/building-gallery.md`; screenshots in `docs/evidence/building-gallery/`.
+- The owner looked at the gallery and approved the merge (hub #41, 2026-12-23 17:01 UTC). Nothing in a build uses the library yet, so products are unchanged.
+
+## [0.93.0] — 2026-12-23
+
+- Species priors (ADR 0113): `3dgeo-tiles species-priors --aoi A --out F` writes the nearest open-inventory city's genus and species mix as a species-area file for `vegetation.species_areas`, and prints the config block with each source's licence and credit. The layers are kept apart: `inventory` (default; 74 cities, attribution-only licences; notable-tree and arboretum samples are left out) and `gbif` (CC0/CC BY occurrences, a weaker fallback). It is opt-in, so products are unchanged unless a config uses it.
+
+## [0.92.0] — 2026-12-23
+
+- Region `br-utm20` (ADR 0097): SIRGAS 2000 / UTM 20S with EGM2008 heights and its tiling grid `br-utm20s-q`, for the Mamirauá várzea site (plan M14). The EGM2008 separation is +2.26 m at the check point, the middle of INPE EBA transect 1012. Config only; no site uses it yet.
+
+## [0.91.0] — 2026-12-23
+
+- ADR 0097 amendment: the Tapajós site (TAP_A03) lies wholly outside the Floresta Nacional do Tapajós, 2.85 km from its boundary (ICMBio federal UC limits, December 2026; the FLONA was reduced by Lei 12.678 in 2012). Docs only; products are unchanged.
+
+## [0.90.0] — 2026-12-23
+
+- Memory: `surfaces.interior_samples` tests grid points as coordinates (`shapely.contains_xy`), one band of rows at a time. Before, it built a grid over the polygon's whole bounding box and one shapely Point for every node. On Franz Josef (100 km², ADR 0080), the water stage's peak RSS falls from 11.8 GB to 4.1 GB in the same time (1,034 s against 1,051 s). Output is unchanged: every water file is identical apart from the package version string. Part 2 of fitting 100 km² blocks in memory (backlog, hub #41).
 
 ## [0.89.0] — 2026-12-23
 
