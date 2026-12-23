@@ -92,8 +92,9 @@ ARCHETYPE_LABELS: dict[str, str] = {
 ROOF_TILE_M = {"corrugated": 1.2, "tile": 1.2, "membrane": 4.0, "gravel": 2.0}
 PREVIEW_NOTE = (
     "Preview: walls are drawn by the gallery (one bay by one storey per look, in final "
-    "colours); roofs use today's generated roof textures. The products' facade renderer "
-    "(workstream H) will replace this drawing."
+    "colours); roofs use today's generated roof textures; doors, porches, verandas, "
+    "balconies and eaves are simple blocks. The products' facade renderer (workstream H) "
+    "will replace this drawing."
 )
 
 
@@ -518,7 +519,7 @@ def pack_glb(
             bays = max(1, round((x1 - x0) / float(w["bay_m"])))
             bay = (x1 - x0) / bays
             every = max(1, round(1 / float(balcony["share"])))
-            rail = shifted(wall_rgb, -0.18)
+            rail = shifted(wall_rgb, -0.3 if sum(wall_rgb) > 1.2 else 0.3)
             for floor in range(1, int(t["storeys"])):
                 for k in range(bays):
                     if (k + floor) % every:
@@ -599,6 +600,8 @@ def _look_record(
         "eaves_m": look["roof"].get("eaves_m"),
         "door_palette": (look.get("door") or {}).get("palette"),
         "balcony": look.get("balcony"),
+        "porch": look.get("porch"),
+        "door_kind": (look.get("door") or {}).get("kind"),
         "base": look.get("base"),
         "typical": look["typical"],
         "catalogue": dict(described),
