@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.73.0] — 2026-12-23
+
+- Species priors, OpenStreetMap layer (`docs/reference/species-priors/osm/`, ODbL 1.0, © OpenStreetMap contributors): the run is complete. It covers 404 of the 429 geocoded cities (was 220), with 2,553,096 `natural=tree` trees, 577,908 identified to genus; 227 cities have any, 36 have 1,000 or more. 14 cities failed after retries and 11 were not reached. Still a separate ODbL table, never merged into the CC BY tables. Documentation only; products are unchanged.
+
 ## [0.72.0] — 2026-12-23
 
 - `doctor` reports whether `EARTHDATA_TOKEN` is set (the name only, never the value; P2-21), with the other source keys. `EARTHDATA_TOKEN` is a known secret name, so it is redacted from logs.
