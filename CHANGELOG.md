@@ -2,6 +2,14 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.97.0] — 2026-12-24
+
+- Building style packs for every region of the survey (workstream I): 71 packs and 3,425 looks across New Zealand, Australia, Brazil, Canada, Switzerland, Germany, Spain, the United Kingdom, Luxembourg and the United States. Confidence is low for most: weights are judgement from the survey.
+- National looks: `library/national/<iso3>.json` holds the looks used in more than one region of a country (321 in all). A pack takes one like a shared look, with `{"use": id, "weight": w}`, and may now also override `roof` (`materials`, `fallback_palette`, `eaves_m`). The 3,425 looks come from 1,126 definitions.
+- Three wall materials: `timber_log`, `timber_shingle_wall`, `render_pebbledash`.
+- Gallery preview, from the owner's look (hub #41, 2026-12-23 21:01 UTC): walls above the line where the roof slope begins are plain (no windows cut by a roof), the wall is carried up where wide eaves would cut the top windows, and the bay a front door stands in has no ground-floor window.
+- Nothing in a build uses the library yet, so products are unchanged.
+
 ## [0.96.0] — 2026-12-24
 
 - Building style library 0.2.0 (ADR 0115; workstream I): ten style packs with 446 looks, one region for each pilot country of the survey (Canterbury, New South Wales, South East and East England, Rhine-Ruhr, Swiss Mittelland, Luxembourg, Mediterranean Spain, Southeast Brazil, Ontario, US Midwest). Each class has five to seven looks (three to seven for towers), at the owner's request.
