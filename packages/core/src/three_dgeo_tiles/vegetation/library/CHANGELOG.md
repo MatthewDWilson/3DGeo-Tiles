@@ -2,6 +2,10 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.9.0]
+
+- Batch 4 of the genus models (hub #47): Gleditsia, Crataegus, Alnus, Corymbia and Fagus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group (chosen by tree height), with its own leaf and bark texture from Wikimedia Commons (CC BY 2.0/3.0/4.0, CC0 or public domain; each credited in `library.json`). Corymbia is evergreen. Chosen by species input only (`by_shape` false), so products without species input draw the same models as before. With batches 1–4 the library has a medium and a small model for 20 genera.
+
 ## [1.8.0]
 
 - Batch 3 of the genus models (hub #47): Pyrus, Aesculus, Celtis, Robinia and Sorbus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group (chosen by tree height), with its own leaf and bark texture from Wikimedia Commons (CC BY 3.0/4.0, CC0 or public domain; each credited in `library.json`). Chosen by species input only (`by_shape` false), so products without species input draw the same models as before.

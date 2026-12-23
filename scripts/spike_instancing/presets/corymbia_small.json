@@ -1,0 +1,61 @@
+{
+ "_note": "Small Corymbia (red-flowering gum C. ficifolia, 6-10 m; also young street spotted/lemon-scented gums): EZ-Tree 'Oak Medium' with a short single trunk (limbs from 30%, crown base ~28% of H), 6 limbs at 42 deg with 4 branches each, low gnarliness, almost no downward force and leaves along most of each twig (start 0.2, 12 per twig, angle 40): a dense, rounded to spreading dome (H/W 1.15), unlike the open vase of eucalyptus_small. Seed 12345.",
+ "branch": {
+  "levels": 3,
+  "length": {
+   "0": 24,
+   "1": 14,
+   "2": 8,
+   "3": 4
+  },
+  "start": {
+   "1": 0.3,
+   "2": 0.2,
+   "3": 0.2
+  },
+  "angle": {
+   "1": 42,
+   "2": 45,
+   "3": 40
+  },
+  "children": {
+   "0": 6,
+   "1": 4,
+   "2": 3
+  },
+  "gnarliness": {
+   "0": 0.04,
+   "1": 0.1,
+   "2": 0.12,
+   "3": 0.09
+  },
+  "force": {
+   "strength": -0.005
+  },
+  "radius": {
+   "0": 1.1
+  },
+  "sections": {
+   "0": 8,
+   "1": 6,
+   "2": 3,
+   "3": 2
+  },
+  "segments": {
+   "0": 8,
+   "1": 5,
+   "2": 3,
+   "3": 3
+  },
+  "twist": {
+   "0": 0,
+   "1": 0
+  }
+ },
+ "leaves": {
+  "count": 12,
+  "size": 1.7,
+  "angle": 40,
+  "start": 0.2
+ }
+}
