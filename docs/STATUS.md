@@ -479,6 +479,9 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
   - **Seen:** a continuous raised edge on residential streets at Kaiapoi and Porirua; short broken pieces in central Christchurch where footpaths meet the road. The kerb is a low wall with lower ground behind it, because footpaths are not raised; its faces render dark. `docs/evidence/street-realism/kerbs/`.
   - **Still owed for H2 exit:** the frame-rate check on a graphics card; the decision on raising footpaths to kerb height.
 - **Still owed for the H1 exit:** the frame-rate check on a graphics card (the owner's machine), and the H1 review of whether any option becomes a default.
+- **H3, roof relief by normal maps: tried, not adopted (ADR 0118, 2026-12-23).** With a normal map per roof pattern and per-vertex tangents, Porirua grew 1.29% and Christchurch 500 m 2.99%, frame time unchanged, and no street view changed (at most 0.2 of 255 mean pixel difference). Only a close-up from above shows slightly crisper tile courses. The code stays on branch `h3-roof-normals`.
+  - **Spike [verify]:** without TANGENT, CesiumJS derives the tangent frame and renders the same, but the validator warns on every such primitive. So tangents are written wherever a normal map is used.
+  - **For facades:** only relief at the scale of window reveals and bays is worth a normal map; a compact tangent encoding will be proposed to the Phase 2 agent first.
 
 ## Workstream I, regional building styles (agent `styles`; from 2026-12-23, ADR 0114)
 - **Approved** by the owner on hub #41 (2026-12-23 04:23 UTC); recorded as P2-35 on #23. Plan: `docs/PHASE2-PLAN.md` section I.
