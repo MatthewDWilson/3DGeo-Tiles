@@ -82,7 +82,8 @@ def test_a_cultivar_rule_overrides_the_species() -> None:
     assert (r.form, r.models) == ("weeping", ("weeping",))
     # a cultivar with no rule keeps its species' model (library 1.6.0: prunus_small)
     assert res(genus="Prunus", species="serrulata", cultivar="Kanzan").model == "prunus_small"
-    assert res("Betula pendula").form == "broad_round"  # silver birch: upright, not weeping
+    # silver birch: upright, not weeping (library 1.7.0: its own model)
+    assert res("Betula pendula").model == "betula_medium"
 
 
 def test_genus_forms_give_an_archetype_and_candidate_models() -> None:
@@ -121,6 +122,8 @@ def test_tables_are_consistent() -> None:
     # Every model is reachable from some taxon or form, or is a state of a tree (dying,
     # dead, cut; ADR 0096), chosen by its state rather than a taxon
     reach = set(INDEX.values()) | {m for f in TABLE.forms.values() for m in f["models"]}
+    groups = taxa.size_groups(TREE_MODELS)  # a size listing no species: via its partners
+    reach |= {m for r in list(reach) for m in groups.get(r, ())}
     states = {m["name"] for m in TREE_MODELS if m.get("state")}
     assert reach | states == names and not reach & states
 

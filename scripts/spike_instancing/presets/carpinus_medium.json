@@ -1,0 +1,52 @@
+{
+  "_note": "Hornbeam, mature open-grown street/park tree (European hornbeam, Carpinus betulus; also C. cordata): EZ-Tree 'Oak Medium' with a short clear trunk (crown base ~23% of height), the trunk dividing into 11 slender ascending scaffold limbs (28 deg, limb radius 0.6 so the leaf-off form shows many fine upright limbs, not a few heavy ones) with spreading second-order branches (55 deg), a slight downward force (-0.01) that rounds the shoulders, a little trunk twist (0.1) as a nod to the fluted, sinuous 'muscle-wood' stem, and medium leaves (size 2.3) in dense clusters: a dense, broadly ovoid crown, a little taller than wide (side-view outline ~1.2:1; geom.py H/W 1.57), widest at ~2/3 height, with a slightly pointed top. The narrow 'Fastigiata' cultivar is not this model: taxa.json's cultivar rule already sends 'fastig' names to the columnar form. Seed 12345.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 18,
+      "1": 22,
+      "2": 9,
+      "3": 5
+    },
+    "radius": {
+      "0": 1.3,
+      "1": 0.6,
+      "2": 0.6,
+      "3": 0.7
+    },
+    "start": {
+      "1": 0.2,
+      "2": 0.15,
+      "3": 0.15
+    },
+    "angle": {
+      "1": 28,
+      "2": 55,
+      "3": 35
+    },
+    "children": {
+      "0": 11,
+      "1": 5,
+      "2": 3
+    },
+    "gnarliness": {
+      "0": 0.04,
+      "1": 0.06,
+      "2": 0.1,
+      "3": 0.08
+    },
+    "force": {
+      "strength": -0.015
+    },
+    "twist": {
+      "0": 0.1,
+      "1": 0.05
+    }
+  },
+  "leaves": {
+    "count": 10,
+    "size": 2.3,
+    "angle": 35,
+    "start": 0.1
+  }
+}
