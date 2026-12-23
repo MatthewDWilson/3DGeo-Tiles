@@ -1360,6 +1360,84 @@
    ],
    "status": "own",
    "added_in": "1.6.0"
+  },
+  "ulmus_medium": {
+   "genus": "Ulmus",
+   "species": [
+    "Ulmus americana",
+    "Ulmus hollandica",
+    "Ulmus procera",
+    "Ulmus glabra",
+    "Ulmus minor",
+    "Ulmus laevis",
+    "Ulmus davidiana",
+    "Ulmus carpinifolia",
+    "Ulmus"
+   ],
+   "family": "Ulmaceae",
+   "form": "vase_upright",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides ulmus_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_ulmus.png",
+    "leaf_ulmus.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Ulmus_americana",
+    "https://en.wikipedia.org/wiki/Ulmus_%C3%97_hollandica",
+    "https://en.wikipedia.org/wiki/Ulmus_minor"
+   ],
+   "status": "own",
+   "added_in": "1.6.0"
+  },
+  "ulmus_small": {
+   "genus": "Ulmus",
+   "species": [
+    "Ulmus pumila",
+    "Ulmus parvifolia"
+   ],
+   "family": "Ulmaceae",
+   "form": "vase_upright",
+   "size": "small",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides ulmus_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_ulmus.png",
+    "leaf_ulmus.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Ulmus_parvifolia",
+    "https://en.wikipedia.org/wiki/Ulmus_pumila"
+   ],
+   "status": "own",
+   "added_in": "1.6.0"
   }
  }
 }

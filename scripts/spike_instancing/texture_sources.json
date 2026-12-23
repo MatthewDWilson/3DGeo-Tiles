@@ -346,6 +346,46 @@
    "licence": "Public domain",
    "licence_url": null,
    "author": "Rosser1954 (Roger Griffith)"
+  },
+  {
+   "file": "leaf_ulmus.png",
+   "kind": "cutout",
+   "description": "Elm (Ulmus 'Cathedral', U. davidiana var. japonica × U. pumila) leaf on a white sheet: ovate, doubly serrate, uneven base",
+   "title": "AB Ulmus Cathedral leaf.JPG",
+   "crop": [
+    0.24,
+    0.03,
+    0.91,
+    0.9
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:AB_Ulmus_Cathedral_leaf.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/AB_Ulmus_Cathedral_leaf.JPG",
+   "sha1": "26737cf914ec1f0dd84f461cdd2842c5d68d7941",
+   "width": 1398,
+   "height": 1843,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "Ronnie Nijboer"
+  },
+  {
+   "file": "bark_ulmus.png",
+   "kind": "bark",
+   "description": "Siberian elm (Ulmus pumila) bark: interlacing ridges and furrows",
+   "title": "Siberian Elm (Ulmus pumila) bark detail.jpg",
+   "crop": [
+    0.1,
+    0.02,
+    0.9,
+    0.98
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Siberian_Elm_(Ulmus_pumila)_bark_detail.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Siberian_Elm_%28Ulmus_pumila%29_bark_detail.jpg",
+   "sha1": "c6d1a080e4420f9f49f7581bf34c538454aaa6f7",
+   "width": 2057,
+   "height": 1725,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "MONGO"
   }
  ]
 }
