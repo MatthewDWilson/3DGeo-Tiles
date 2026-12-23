@@ -2,6 +2,14 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.73.0] — 2026-12-23
+
+- Tapajós comparison (P2-22 item 4, M14): `scripts/evaluate/tapajos_lidar.py` measures the no-LiDAR TAP_A03 build against the 2018 airborne LiDAR (ORNL DAAC) and GEDI L2A. The modelled ground is about 8 m high, and the canopy about 6 m low under forest. The results are in the ADR 0097 amendment. Reported, not gated.
+
+## [0.72.0] — 2026-12-23
+
+- `doctor` reports whether `EARTHDATA_TOKEN` is set (the name only, never the value; P2-21), with the other source keys. `EARTHDATA_TOKEN` is a known secret name, so it is redacted from logs.
+
 ## [0.71.0] — 2026-12-23
 
 - Tree library gallery (step 3 of the vegetation library work, hub #47; `docs/catalogue/vegetation-gallery.md`): `scripts/catalogue/library_gallery.py` turns a built library into a static CesiumJS page (`viewer/gallery/`) with every model on a grid. It has a grouping switch (region → genus, family → genus), a model list that flies to each model, leaf-on, leaf-off and autumn toggles, a near/mid-twin toggle, a 1.8 m figure and a pole banded every metre beside each model, and a panel with each model's catalogue record, triangles, licence and texture credits. The trees are written with the products' own instancing code (`vegetation/gallery.py`), so they look as they do in products. New models appear with no code change. The page is static and can go on any static host. Products are unchanged.

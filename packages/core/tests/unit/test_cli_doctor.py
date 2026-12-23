@@ -111,6 +111,13 @@ def test_keys_check_never_shows_values(monkeypatch: pytest.MonkeyPatch) -> None:
     assert "LINZ_BASEMAPS_API_KEY=unset" in result.detail
 
 
+def test_keys_check_lists_the_earthdata_token(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("EARTHDATA_TOKEN", SENTINEL)
+    result = doctor.check_secrets()
+    assert "EARTHDATA_TOKEN=set" in result.detail and SENTINEL not in result.detail
+    assert "THREEDGEO_API_TOKEN" not in result.detail
+
+
 def test_doctor_json(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("LINZ_DATA_SERVICE_API_KEY", SENTINEL)
     keep = {"python", "proj", "geoid", "licence", "keys"}
