@@ -70,6 +70,9 @@
   "pressed_metal_tile": {
    "status": "parameters set by judgement from common product sizes; no generator yet"
   },
+  "render_pebbledash": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
   "render_rough": {
    "status": "parameters set by judgement from common product sizes; no generator yet"
   },
@@ -103,7 +106,13 @@
   "timber_frame_infill": {
    "status": "parameters set by judgement from common product sizes; no generator yet"
   },
+  "timber_log": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
   "timber_shingle": {
+   "status": "parameters set by judgement from common product sizes; no generator yet"
+  },
+  "timber_shingle_wall": {
    "status": "parameters set by judgement from common product sizes; no generator yet"
   },
   "weatherboard_painted": {
