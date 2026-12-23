@@ -78,7 +78,8 @@ def test_a_cultivar_rule_overrides_the_species() -> None:
     assert (r.form, r.models) == ("weeping", ("weeping",))
     # a cultivar with no rule keeps its species' model (library 1.6.0: prunus_small)
     assert res(genus="Prunus", species="serrulata", cultivar="Kanzan").model == "prunus_small"
-    assert res("Betula pendula").form == "broad_round"  # silver birch: upright, not weeping
+    # silver birch: upright, not weeping (library 1.7.0: its own model)
+    assert res("Betula pendula").model == "betula_medium"
 
 
 def test_genus_forms_give_an_archetype_and_candidate_models() -> None:
