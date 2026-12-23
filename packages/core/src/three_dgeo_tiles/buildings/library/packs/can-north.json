@@ -1,0 +1,1819 @@
+{
+ "format": 1,
+ "id": "can-north",
+ "version": "0.1.0",
+ "region": "can-north",
+ "name": "The North (Canada)",
+ "description": "Yukon, the Northwest Territories and Nunavut: small, plain, prefabricated or site-built timber houses and multiplexes raised on piles above the permafrost and painted in strong colours, many attached dwellings in Nunavut, mobile homes and log building in Yukon, small metal-clad shops and offices, and almost no farm buildings. Whitehorse and Yellowknife are closer to small Prairie towns.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/CAN.md",
+  "confidence": "low",
+  "note": "Dwelling-type shares are census statistics (2021, about 42,000 dwellings): single-detached 0.55, semi-detached 0.08, row 0.14 (0.30 in Nunavut), apartments under five storeys 0.14, five storeys or more 0.01, movable 0.05. Houses and multiplexes on piles are from literature (can-21); green and blue paint from two reference photographs. The survey found no evidence for any wall or roof material, for colours, or for any non-residential class in the North, so every material share, colour, size and weight within a class, and every shop, office, industrial and farm look, is the compiler's judgement. No web request was made for this pack: it rests on the survey page and tables and on the compiler's own knowledge. Nothing is measured and no person has checked it."
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "nor-pile-house",
+    "label": "Small single-storey house raised on piles",
+    "weight": 0.3,
+    "eras": "1960-now",
+    "note": "The open space under a building raised on piles cannot be expressed: it is given as a dark base. Vinyl, metal and fibre-cement lap siding are drawn as painted weatherboard. The outside stair to the door is given as a stoop.",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#3f7f5a",
+       "weight": 0.14
+      },
+      {
+       "colour": "#3f6f8f",
+       "weight": 0.14
+      },
+      {
+       "colour": "#b23a2e",
+       "weight": 0.11
+      },
+      {
+       "colour": "#e3c34a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#7b6a58",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d9d4c7",
+       "weight": 0.14
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a9aa8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#6f4a5f",
+       "weight": 0.04
+      },
+      {
+       "colour": "#2f3a48",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "base": {
+     "height_m": 1.0,
+     "colour": "#3a3d40"
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.5,
+     "width": 0.32,
+     "height": 0.42,
+     "sill_m": 0.95,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.15
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.5,
+      "asphalt_shingle": 0.35,
+      "standing_seam": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#6f7477",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a4a4a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a3b2e",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2e2e2e",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.5,
+     "width_share": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 11.0,
+     "depth_m": 7.5,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    }
+   },
+   {
+    "id": "nor-siding-bungalow",
+    "label": "Bungalow in siding with an entry wing",
+    "weight": 0.24,
+    "eras": "1950-now",
+    "note": "Vinyl, metal and fibre-cement lap siding are drawn as painted weatherboard. The wing stands for an enclosed entry or attached garage.",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#ecebe6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d9d2c0",
+       "weight": 0.18
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9fb0b8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7b6a58",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5f7f5a",
+       "weight": 0.07
+      },
+      {
+       "colour": "#3f6f8f",
+       "weight": 0.06
+      },
+      {
+       "colour": "#8a3a30",
+       "weight": 0.05
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.04
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "base": {
+     "material": "concrete_block",
+     "height_m": 0.6,
+     "lightness": -0.2
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 2.5,
+     "width": 0.42,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.15
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "asphalt_shingle": 0.7,
+      "corrugated_metal": 0.2,
+      "standing_seam": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4a4a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#2e2e2e",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b5a4a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#5a6470",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a3b2e",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.25
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 20,
+     "plan": "L",
+     "wing_m": [
+      4.0,
+      3.0
+     ]
+    }
+   },
+   {
+    "use": "ca-two-storey-siding-house",
+    "weight": 0.14,
+    "typical": {
+     "width_m": 10.0,
+     "depth_m": 9.0
+    },
+    "note": "Vinyl, metal and fibre-cement lap siding are drawn as painted weatherboard. Newer suburbs of Whitehorse and Yellowknife; drawn a little smaller. Weight is judgement."
+   },
+   {
+    "use": "on-siding-house",
+    "weight": 0.1,
+    "wall_palette": [
+     {
+      "colour": "#3f7f5a",
+      "weight": 0.14
+     },
+     {
+      "colour": "#3f6f8f",
+      "weight": 0.14
+     },
+     {
+      "colour": "#b23a2e",
+      "weight": 0.11
+     },
+     {
+      "colour": "#e3c34a",
+      "weight": 0.08
+     },
+     {
+      "colour": "#7b6a58",
+      "weight": 0.1
+     },
+     {
+      "colour": "#d9d4c7",
+      "weight": 0.14
+     },
+     {
+      "colour": "#f2f0ea",
+      "weight": 0.1
+     },
+     {
+      "colour": "#8a9aa8",
+      "weight": 0.1
+     },
+     {
+      "colour": "#6f4a5f",
+      "weight": 0.04
+     },
+     {
+      "colour": "#2f3a48",
+      "weight": 0.05
+     }
+    ],
+    "note": "Vinyl, metal and fibre-cement lap siding are drawn as painted weatherboard. Older storey-and-a-half houses, with the North's stronger colours. Weight is judgement."
+   },
+   {
+    "id": "nor-mobile-home",
+    "label": "Mobile home",
+    "weight": 0.08,
+    "eras": "1960-now",
+    "note": "The low bowed roof is drawn as a shallow shed roof. The survey has no class for mobile homes; they are put with detached houses here.",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#ecebe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9d2c0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9fb0b8",
+       "weight": 0.12
+      },
+      {
+       "colour": "#c9bb8f",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7b6a58",
+       "weight": 0.08
+      },
+      {
+       "colour": "#5f7f5a",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "base": {
+     "height_m": 0.7,
+     "lightness": -0.3
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.5,
+     "storey_m": 2.4,
+     "width": 0.3,
+     "height": 0.4,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#ecebe6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.25
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.7,
+      "asphalt_shingle": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6f7477",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a4a4a",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.5,
+     "width_share": 0.15
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 20.0,
+     "depth_m": 4.5,
+     "roof_form": "shed",
+     "pitch_deg": 5
+    }
+   },
+   {
+    "id": "nor-log-house",
+    "label": "Log house",
+    "weight": 0.07,
+    "eras": "1900-now",
+    "wall": {
+     "material": "timber_log",
+     "palette": [
+      {
+       "colour": "#8a6a48",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6f5238",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a5855c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a4634",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.15
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 0.4,
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.5,
+     "width": 0.32,
+     "height": 0.42,
+     "sill_m": 0.95,
+     "frame_m": 0.08,
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3a28",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.25
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.55,
+      "standing_seam": 0.25,
+      "asphalt_shingle": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#6f7477",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a3b2e",
+       "weight": 0.12
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3a5a7a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#5a4a3a",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.0,
+     "width_share": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 28
+    }
+   },
+   {
+    "id": "nor-dark-shed-roof-house",
+    "label": "Newer two-storey house in dark metal or panel cladding, shed roof",
+    "weight": 0.07,
+    "eras": "2005-now",
+    "note": "The open space under a building raised on piles cannot be expressed: it is given as a dark base.",
+    "wall": {
+     "material": "metal_panel",
+     "palette": [
+      {
+       "colour": "#2f3336",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.25
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#4a2a26",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5a5f63",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "base": {
+     "height_m": 1.0,
+     "colour": "#3a3d40"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.3,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "frame": {
+      "colour": "#2b2b2d"
+     },
+     "panes": [
+      1,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b23a2e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e3c34a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7477",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.5,
+     "width_share": 0.25
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.0,
+     "depth_m": 9.0,
+     "roof_form": "shed",
+     "pitch_deg": 10
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "nor-pile-multiplex-unit",
+    "label": "Public-housing multiplex on piles (one house of a row)",
+    "weight": 0.36,
+    "eras": "1970-now",
+    "note": "The open space under a building raised on piles cannot be expressed: it is given as a dark base. Vinyl, metal and fibre-cement lap siding are drawn as painted weatherboard. One house of a row of about five.",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#3f7f5a",
+       "weight": 0.14
+      },
+      {
+       "colour": "#3f6f8f",
+       "weight": 0.14
+      },
+      {
+       "colour": "#b23a2e",
+       "weight": 0.11
+      },
+      {
+       "colour": "#e3c34a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#7b6a58",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d9d4c7",
+       "weight": 0.14
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a9aa8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#6f4a5f",
+       "weight": 0.04
+      },
+      {
+       "colour": "#2f3a48",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "base": {
+     "height_m": 1.0,
+     "colour": "#3a3d40"
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.5,
+     "width": 0.32,
+     "height": 0.42,
+     "sill_m": 0.95,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.15
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.5,
+      "standing_seam": 0.2,
+      "asphalt_shingle": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#6f7477",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a3b2e",
+       "weight": 0.12
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3a5a7a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#5a4a3a",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.5,
+     "width_share": 0.35
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    }
+   },
+   {
+    "use": "ca-siding-duplex-pair",
+    "weight": 0.26,
+    "wall_palette": [
+     {
+      "colour": "#3f7f5a",
+      "weight": 0.14
+     },
+     {
+      "colour": "#3f6f8f",
+      "weight": 0.14
+     },
+     {
+      "colour": "#b23a2e",
+      "weight": 0.11
+     },
+     {
+      "colour": "#e3c34a",
+      "weight": 0.08
+     },
+     {
+      "colour": "#7b6a58",
+      "weight": 0.1
+     },
+     {
+      "colour": "#d9d4c7",
+      "weight": 0.14
+     },
+     {
+      "colour": "#f2f0ea",
+      "weight": 0.1
+     },
+     {
+      "colour": "#8a9aa8",
+      "weight": 0.1
+     },
+     {
+      "colour": "#6f4a5f",
+      "weight": 0.04
+     },
+     {
+      "colour": "#2f3a48",
+      "weight": 0.05
+     }
+    ],
+    "note": "Vinyl, metal and fibre-cement lap siding are drawn as painted weatherboard. Semi-detached dwellings are 0.08 of dwellings (census 2021), against 0.14 for rows."
+   },
+   {
+    "use": "on-siding-townhouse",
+    "weight": 0.16,
+    "note": "Vinyl, metal and fibre-cement lap siding are drawn as painted weatherboard. Townhouse rows of Whitehorse and Yellowknife; weight is judgement."
+   },
+   {
+    "id": "nor-pile-duplex",
+    "label": "Single-storey duplex on piles (drawn as the pair)",
+    "weight": 0.12,
+    "eras": "1970-now",
+    "note": "The open space under a building raised on piles cannot be expressed: it is given as a dark base. Vinyl, metal and fibre-cement lap siding are drawn as painted weatherboard.",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#3f7f5a",
+       "weight": 0.14
+      },
+      {
+       "colour": "#3f6f8f",
+       "weight": 0.14
+      },
+      {
+       "colour": "#b23a2e",
+       "weight": 0.11
+      },
+      {
+       "colour": "#e3c34a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#7b6a58",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d9d4c7",
+       "weight": 0.14
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a9aa8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#6f4a5f",
+       "weight": 0.04
+      },
+      {
+       "colour": "#2f3a48",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "base": {
+     "height_m": 1.0,
+     "colour": "#3a3d40"
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.5,
+     "width": 0.32,
+     "height": 0.42,
+     "sill_m": 0.95,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ecebe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a3a28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.15
+      },
+      {
+       "colour": "#24384f",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.5,
+      "standing_seam": 0.2,
+      "asphalt_shingle": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#6f7477",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a3b2e",
+       "weight": 0.12
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3a5a7a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#5a4a3a",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.5,
+     "width_share": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 16.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 15
+    }
+   },
+   {
+    "use": "ca-fibre-cement-townhouse",
+    "weight": 0.06,
+    "typical": {
+     "storeys": 2
+    },
+    "note": "Fibre-cement lap siding is drawn as fibre-cement sheet. Drawn with two storeys. Weight is judgement."
+   },
+   {
+    "use": "on-flat-roof-townhouse",
+    "weight": 0.04,
+    "typical": {
+     "storeys": 2
+    },
+    "note": "Drawn with two storeys. Weight is judgement."
+   }
+  ],
+  "apartment_block": [
+   {
+    "use": "ca-siding-walk-up",
+    "weight": 0.34,
+    "note": "Vinyl, metal and fibre-cement lap siding are drawn as painted weatherboard. Apartments under five storeys are 0.14 of dwellings (census 2021); their look is judgement."
+   },
+   {
+    "id": "nor-metal-clad-apartment-block",
+    "label": "Three-storey metal-clad apartment block on piles",
+    "weight": 0.26,
+    "eras": "1970-now",
+    "note": "The open space under a building raised on piles cannot be expressed: it is given as a dark base.",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#8a9aa8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6f8f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7b6a58",
+       "weight": 0.12
+      },
+      {
+       "colour": "#8a3a30",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3f7f5a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#d9d2c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "height_m": 1.0,
+     "colour": "#3a3d40"
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 2.8,
+     "width": 0.34,
+     "height": 0.42,
+     "sill_m": 0.95,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      }
+     ],
+     "width_m": 1.6,
+     "height_m": 2.2,
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.5,
+      "corrugated_metal": 0.35,
+      "standing_seam": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#6f7477",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a4a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.1
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 36.0,
+     "depth_m": 14.0,
+     "roof_form": "shed",
+     "pitch_deg": 6
+    }
+   },
+   {
+    "use": "ca-fibre-cement-lowrise-condo",
+    "weight": 0.14,
+    "typical": {
+     "storeys": 4
+    },
+    "note": "Drawn with four storeys. Weight is judgement."
+   },
+   {
+    "use": "ca-stucco-walk-up",
+    "weight": 0.1,
+    "note": "Weight is judgement."
+   },
+   {
+    "use": "on-pitched-roof-lowrise",
+    "weight": 0.08,
+    "note": "Weight is judgement."
+   },
+   {
+    "use": "on-concrete-slab-block",
+    "weight": 0.08,
+    "typical": {
+     "storeys": 8,
+     "width_m": 36.0
+    },
+    "note": "Apartments of five storeys or more are 0.01 of dwellings (census 2021): a few blocks in Yellowknife, Whitehorse and Iqaluit."
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.3,
+    "typical": {
+     "width_m": 30.0,
+     "depth_m": 20.0
+    },
+    "note": "The general store of a northern community; drawn smaller. The survey says buildings are few, small and often metal-clad (judgement)."
+   },
+   {
+    "id": "nor-metal-clad-service-building",
+    "label": "Two-storey metal-clad shop or office on piles",
+    "weight": 0.2,
+    "eras": "1970-now",
+    "note": "The open space under a building raised on piles cannot be expressed: it is given as a dark base.",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#8a9aa8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6f8f",
+       "weight": 0.18
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.17
+      },
+      {
+       "colour": "#8a3a30",
+       "weight": 0.12
+      },
+      {
+       "colour": "#d9d2c0",
+       "weight": 0.12
+      },
+      {
+       "colour": "#3f7f5a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#e3c34a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.08
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "height_m": 1.0,
+     "colour": "#3a3d40"
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 3.2,
+     "width": 0.3,
+     "height": 0.38,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2b2b2d",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      }
+     ],
+     "width_m": 1.8,
+     "height_m": 2.2,
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.5,
+      "membrane": 0.35,
+      "standing_seam": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#6f7477",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a4a4a",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 2.0,
+     "width_share": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 24.0,
+     "depth_m": 14.0,
+     "roof_form": "gable",
+     "pitch_deg": 10
+    }
+   },
+   {
+    "use": "intl-block-shop",
+    "weight": 0.12,
+    "note": "Judgement: the survey found no evidence for this class in the North and says to use the national pattern with caution."
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.12,
+    "note": "Judgement: the survey found no evidence for this class in the North and says to use the national pattern with caution."
+   },
+   {
+    "use": "intl-precast-retail-box",
+    "weight": 0.1,
+    "note": "Judgement: the survey found no evidence for this class in the North and says to use the national pattern with caution."
+   },
+   {
+    "use": "intl-big-box-store",
+    "weight": 0.08,
+    "note": "Whitehorse and Yellowknife only. Judgement: the survey found no evidence for this class in the North and says to use the national pattern with caution."
+   },
+   {
+    "id": "nor-timber-false-front-shop",
+    "label": "Timber shop with a false front",
+    "weight": 0.08,
+    "eras": "1898-1950",
+    "note": "The false front standing above the gable cannot be expressed.",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#ecebe6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9bb8f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a3a30",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3f6f8f",
+       "weight": 0.12
+      },
+      {
+       "colour": "#5f7f5a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#e3c34a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7b6a58",
+       "weight": 0.11
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 3.2,
+     "width": 0.36,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.08,
+     "panes": [
+      1,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3a28",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.3
+      }
+     ],
+     "width_m": 3.0,
+     "height_m": 2.6,
+     "kind": "shopfront"
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.7,
+      "asphalt_shingle": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#6f7477",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a3b2e",
+       "weight": 0.12
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3a5a7a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#5a4a3a",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.0,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.0,
+     "depth_m": 16.0,
+     "roof_form": "gable",
+     "pitch_deg": 30
+    }
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "use": "intl-metal-panel-office",
+    "weight": 0.3,
+    "note": "The survey says only that government offices in the three capitals are low or mid-rise (judgement, no evidence)."
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.22,
+    "typical": {
+     "storeys": 5
+    },
+    "note": "Drawn with five storeys. The survey says only that government offices in the three capitals are low or mid-rise (judgement, no evidence)."
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.18,
+    "typical": {
+     "storeys": 5
+    },
+    "note": "Drawn with five storeys. Weight is judgement."
+   },
+   {
+    "use": "on-concrete-government-block",
+    "weight": 0.16,
+    "typical": {
+     "storeys": 6,
+     "width_m": 36.0,
+     "depth_m": 22.0
+    },
+    "note": "Drawn smaller, with six storeys. The survey says only that government offices in the three capitals are low or mid-rise (judgement, no evidence)."
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.14,
+    "typical": {
+     "storeys": 5
+    },
+    "note": "Drawn with five storeys. The survey says only that government offices in the three capitals are low or mid-rise (judgement, no evidence)."
+   }
+  ],
+  "tower": [
+   {
+    "use": "on-tower-in-park-concrete",
+    "weight": 0.5,
+    "typical": {
+     "storeys": 14
+    },
+    "note": "Towers hardly exist in the North: a handful in Yellowknife. Presence, storeys and weight are judgement."
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.3,
+    "typical": {
+     "storeys": 11
+    },
+    "note": "Towers hardly exist in the North: a handful in Yellowknife. Presence, storeys and weight are judgement."
+   },
+   {
+    "use": "intl-precast-residential-tower",
+    "weight": 0.2,
+    "typical": {
+     "storeys": 12
+    },
+    "note": "Towers hardly exist in the North: a handful in Yellowknife. Presence, storeys and weight are judgement."
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.52,
+    "note": "Judgement: the survey found no evidence for industrial buildings in the North."
+   },
+   {
+    "use": "intl-shed-with-office-annex",
+    "weight": 0.16,
+    "note": "Judgement: the survey found no evidence for industrial buildings in the North."
+   },
+   {
+    "use": "intl-flat-roof-metal-hall",
+    "weight": 0.14,
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "gravel": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#6f7477",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a86",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a4a4a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "note": "Without the shared look's green roofs. Judgement: the survey found no evidence for industrial buildings in the North."
+   },
+   {
+    "use": "intl-block-workshop",
+    "weight": 0.1,
+    "note": "Judgement: the survey found no evidence for industrial buildings in the North."
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.08,
+    "typical": {
+     "width_m": 40.0,
+     "depth_m": 30.0
+    },
+    "note": "Drawn smaller. Judgement: the survey found no evidence for industrial buildings in the North."
+   }
+  ],
+  "farm_building": [
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.35,
+    "note": "Almost no farm buildings north of 60 degrees; a few farms near Whitehorse (survey, no evidence). Weight is judgement."
+   },
+   {
+    "id": "nor-log-outbuilding",
+    "label": "Log cabin or outbuilding",
+    "weight": 0.2,
+    "eras": "1900-now",
+    "wall": {
+     "material": "timber_log",
+     "palette": [
+      {
+       "colour": "#8a6a48",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f5238",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a7468",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5a4634",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.5,
+     "storey_m": 2.4,
+     "width": 0.22,
+     "height": 0.3,
+     "sill_m": 1.0,
+     "frame_m": 0.08,
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a3a28",
+       "weight": 0.6
+      },
+      {
+       "colour": "#6f6a60",
+       "weight": 0.4
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.8,
+      "timber_shingle": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#6f7477",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a3b2e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a4a3a",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 7.0,
+     "depth_m": 5.0,
+     "roof_form": "gable",
+     "pitch_deg": 25
+    }
+   },
+   {
+    "use": "ca-timber-farmhouse",
+    "weight": 0.2,
+    "note": "Almost no farm buildings north of 60 degrees; a few farms near Whitehorse (survey, no evidence). Weight is judgement."
+   },
+   {
+    "use": "ca-gable-timber-barn",
+    "weight": 0.2,
+    "note": "Almost no farm buildings north of 60 degrees; a few farms near Whitehorse (survey, no evidence). Weight is judgement."
+   },
+   {
+    "use": "on-gambrel-barn",
+    "weight": 0.05,
+    "note": "Almost no farm buildings north of 60 degrees; a few farms near Whitehorse (survey, no evidence). Weight is judgement."
+   }
+  ]
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.7,
+    "2": 0.3
+   },
+   "storey_m": 2.5,
+   "roof_forms": {
+    "gable": 0.75,
+    "shed": 0.15,
+    "hip": 0.1
+   },
+   "pitch_deg": [
+    10,
+    30
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.2,
+    "2": 0.8
+   },
+   "storey_m": 2.5,
+   "roof_forms": {
+    "gable": 0.8,
+    "shed": 0.15,
+    "flat": 0.05
+   },
+   "pitch_deg": [
+    10,
+    30
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "3": 0.6,
+    "4": 0.25,
+    "5": 0.05,
+    "6": 0.05,
+    "8": 0.05
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "flat": 0.55,
+    "gable": 0.3,
+    "shed": 0.15
+   },
+   "pitch_deg": [
+    6,
+    25
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.7,
+    "2": 0.3
+   },
+   "storey_m": 4.0,
+   "roof_forms": {
+    "flat": 0.5,
+    "gable": 0.4,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    10,
+    30
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.4,
+    "4": 0.25,
+    "5": 0.2,
+    "6": 0.1,
+    "8": 0.05
+   },
+   "storey_m": 3.8,
+   "roof_forms": {
+    "flat": 1.0
+   }
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.92,
+    "2": 0.08
+   },
+   "storey_m": 6.0,
+   "roof_forms": {
+    "gable": 0.65,
+    "flat": 0.3,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    5,
+    20
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.6,
+    "2": 0.4
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "gable": 0.9,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    20,
+    40
+   ]
+  }
+ }
+}

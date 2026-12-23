@@ -1,0 +1,342 @@
+{
+ "format": 1,
+ "id": "bra-southeast",
+ "version": "0.1.0",
+ "region": "bra-southeast",
+ "name": "Southeast Brazil",
+ "description": "Sao Paulo, Rio de Janeiro, Minas Gerais and Espirito Santo: rendered hollow-block houses of one and two storeys under clay tiles or a bare concrete slab, dense self-built districts of two to four storeys, rendered apartment towers with balconies, parapet-fronted shops with roller doors, and block and sheet sheds.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/BRA.md",
+  "confidence": "low",
+  "note": "House wall finish (rendered 0.94, unrendered 0.06) and the slab and tile-over-slab shares come from PNAD Continua 2025 for all dwellings in the four states; storeys rest on the GEM exposure model and the 2010 census favela survey. The split between clay tile, fibre cement and metal, roof forms, every colour, windows, doors, porches, and all non-residential looks are judgement, not yet checked by a person. Nothing is measured from a product."
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "use": "casa-terrea-telha",
+    "weight": 0.34
+   },
+   {
+    "use": "sobrado-telha",
+    "weight": 0.18
+   },
+   {
+    "use": "casa-laje",
+    "weight": 0.18
+   },
+   {
+    "use": "casa-platibanda-fibrocimento",
+    "weight": 0.2,
+    "note": "The parapet in front of the pitched roof cannot be expressed."
+   },
+   {
+    "use": "casa-bloco-aparente",
+    "weight": 0.07,
+    "note": "The grey concrete columns and beams between the block panels are given only as the trim colour."
+   },
+   {
+    "use": "casa-contemporanea-escura",
+    "weight": 0.03
+   }
+  ],
+  "attached_house": [
+   {
+    "use": "autoconstrucao-laje",
+    "weight": 0.3
+   },
+   {
+    "use": "autoconstrucao-bloco-aparente",
+    "weight": 0.22
+   },
+   {
+    "use": "casa-geminada-telha",
+    "weight": 0.23
+   },
+   {
+    "use": "sobrado-geminado-fibrocimento",
+    "weight": 0.2
+   },
+   {
+    "use": "vila-operaria",
+    "weight": 0.05
+   }
+  ],
+  "apartment_block": [
+   {
+    "use": "predio-popular",
+    "weight": 0.3
+   },
+   {
+    "use": "predio-antigo-rebocado",
+    "weight": 0.22
+   },
+   {
+    "use": "predio-autoconstruido",
+    "weight": 0.2
+   },
+   {
+    "use": "predio-pastilha",
+    "weight": 0.12
+   },
+   {
+    "use": "predio-concreto-varanda",
+    "weight": 0.16
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "use": "sobrado-comercial",
+    "weight": 0.42
+   },
+   {
+    "use": "loja-terrea",
+    "weight": 0.32
+   },
+   {
+    "use": "loja-pastilha",
+    "weight": 0.08
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.08,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement. The survey says retail sheds and shopping centres are not covered."
+   },
+   {
+    "use": "comercio-bloco-aparente",
+    "weight": 0.07
+   },
+   {
+    "use": "intl-glazed-showroom",
+    "weight": 0.03,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement (the survey's glass_curtain row, 0.03)."
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "use": "edificio-comercial-rebocado",
+    "weight": 0.35
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.28,
+    "typical": {
+     "storeys": 10
+    },
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement (the survey's glass_curtain share 0.30 is itself judgement)."
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.2,
+    "typical": {
+     "storeys": 9
+    },
+    "note": "Fixed concrete sun-breakers (brise-soleil), common on Brazilian modernist offices, cannot be expressed. Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement (survey concrete share 0.20)."
+   },
+   {
+    "use": "edificio-pastilha-comercial",
+    "weight": 0.1
+   },
+   {
+    "use": "edificio-granito",
+    "weight": 0.07
+   }
+  ],
+  "tower": [
+   {
+    "use": "torre-residencial-varanda",
+    "weight": 0.5
+   },
+   {
+    "use": "torre-pastilha",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.12
+   },
+   {
+    "use": "torre-residencial-vidro",
+    "weight": 0.08
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "galpao-bloco",
+    "weight": 0.3
+   },
+   {
+    "use": "galpao-rebocado",
+    "weight": 0.3
+   },
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.2,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement (survey metal_cladding share 0.20)."
+   },
+   {
+    "use": "galpao-tijolo",
+    "weight": 0.1,
+    "note": "Drawn with the sawtooth roof; many are plain gables."
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.1,
+    "typical": {
+     "width_m": 60.0,
+     "depth_m": 100.0,
+     "roof_form": "gable",
+     "pitch_deg": 4
+    },
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement (survey precast_panel share 0.10)."
+   }
+  ],
+  "farm_building": [
+   {
+    "use": "casa-de-fazenda",
+    "weight": 0.3
+   },
+   {
+    "use": "casa-de-colono",
+    "weight": 0.28
+   },
+   {
+    "use": "galpao-rural-telha",
+    "weight": 0.17
+   },
+   {
+    "use": "casa-rural-tijolo",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.13,
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement (survey: fibre cement 0.15 and metal 0.05 of farm roofs)."
+   }
+  ]
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.5,
+    "2": 0.44,
+    "3": 0.06
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "gable": 0.42,
+    "hip": 0.26,
+    "flat": 0.2,
+    "shed": 0.12
+   },
+   "pitch_deg": [
+    14,
+    25
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.35,
+    "2": 0.5,
+    "3": 0.11,
+    "4": 0.04
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "flat": 0.4,
+    "gable": 0.35,
+    "shed": 0.2,
+    "hip": 0.05
+   },
+   "pitch_deg": [
+    10,
+    25
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "3": 0.15,
+    "4": 0.35,
+    "5": 0.2,
+    "8": 0.12,
+    "12": 0.1,
+    "18": 0.08
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "flat": 0.8,
+    "hip": 0.12,
+    "gable": 0.08
+   },
+   "pitch_deg": [
+    5,
+    20
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.45,
+    "2": 0.47,
+    "3": 0.08
+   },
+   "storey_m": 3.2,
+   "roof_forms": {
+    "flat": 0.45,
+    "shed": 0.25,
+    "gable": 0.3
+   },
+   "pitch_deg": [
+    5,
+    20
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "4": 0.3,
+    "5": 0.2,
+    "6": 0.15,
+    "8": 0.2,
+    "10": 0.15
+   },
+   "storey_m": 3.3,
+   "roof_forms": {
+    "flat": 1.0
+   }
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 6.0,
+   "roof_forms": {
+    "gable": 0.75,
+    "shed": 0.17,
+    "flat": 0.08
+   },
+   "pitch_deg": [
+    5,
+    15
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "gable": 0.65,
+    "hip": 0.3,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    15,
+    25
+   ]
+  }
+ }
+}

@@ -1,0 +1,11 @@
+# esp-galicia: style pack 0.1.0, report
+- Check: `OK esp-galicia: 46 looks`. No web requests: survey and own knowledge only.
+- Shared (`intl-`): 12. Copies of esp-mediterranean with only the weight changed: 9. Changed copies: 11 (slate and pantile roofs, steeper pitch, white-grey palettes: med-rendered-villa, med-ochre-gable-house, med-town-house-white, med-rendered-adosado, med-rendered-balcony-block, med-brick-block, med-tiled-low-block, med-rendered-shop, med-stone-clad-office, med-terrace-residential-tower, med-block-farm-shed). New: 14.
+- New looks: gal-granite-house (L), gal-rendered-slate-house, gal-unrendered-block-house, gal-granite-town-house, gal-gallery-town-house, gal-granite-village-house, gal-rendered-slate-row-house, gal-gallery-block, gal-granite-clad-block, gal-marina-gallery-block, gal-granite-farmhouse (L), gal-rendered-farmhouse (L), gal-slate-mountain-farmhouse, horreo-galician.
+- Distinct: grey granite (#a9a59c) walls, white glazed galleries, slate in a third or more of roofs, pitched roofs on most apartment blocks, unrendered hollow-block houses, steeper pitch (20-35 degrees).
+- Confidence: low. Census gives class shares, storeys and eras; the slate/tile line and gallery shares are judgement.
+- Dark variants: rare as paint; med-dark-modern-villa 0.03 and gal-slate-mountain-farmhouse 0.15 (dark schist and slate).
+- Materials missing: none. Grey concrete-block houses are folded into the `hollow_clay_block` look (one wall material per look).
+- Not expressible: the glazed gallery (stood in for by very wide many-paned white windows); outside stone stairs; granary on pillars; slate or fibre-cement cladding on the exposed party walls of blocks (a common dark side wall); granite corner strips on render.
+- A gallery or glazed-bay feature would serve this pack, the Cantabrian north and other Atlantic towns; I suggest it as a schema proposal.
+- Look first: the 0.25/0.22 split of rendered houses between slate and tile, and whether horreo-galician (1.6 m wide) belongs in a pack.

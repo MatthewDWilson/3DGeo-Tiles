@@ -2,9 +2,29 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.96.0] — 2026-12-23
+## [0.99.0] — 2026-12-23
 
 - Vegetation lattice without rows (ADR 0100 amendment; the owner, hub #24): the crown-fill and shrub lattice now has independent x and y jitter (SplitMix64) over the middle 70% of each cell, instead of tied jitters that put every filled tree on one of four diagonal lines per cell. Cell-seam duplicate trees are dropped and counted (`seam_duplicates_dropped`). Changes the trees at the Amazon sites (Tapajós: 50,555 → 50,439 trees); other sites are unchanged.
+
+## [0.98.0] — 2026-12-24
+
+- Mamirauá várzea site (ADR 0097; plan M14 item 5, the owner's option (a), hub #24): profile `br-mamiraua` and AOI `mamiraua-eba-1012`, about 8.7 km² on the north bank of the Rio Solimões around km 6–10 of INPE's EBA LiDAR transect 1012. It is built like Tapajós from Copernicus GLO-30, the Meta/WRI 1 m canopy height, Sentinel-2 (20MKB, 2024-08-18) and Overture, in region `br-utm20`. Two fixes it needed: an Overture record that spans the globe no longer reaches GEOS with infinite coordinates (its far parts are dropped in the region's projection), and a roadless AOI gets an empty transport layer, as an AOI without water already gets an empty water layer. The modelled terrain (algorithm 5) no longer takes GLO-30's flattened water as ground (it is the water surface, with a nominal bed 1 m below and modelled water returns at it): at Mamirauá the river had pulled the várzea floor down (ground under forest against the EBA LiDAR: −8.2 m before, −5.0 m after). `scripts/evaluate/mamiraua_lidar.py` measures it. Existing sites are unchanged.
+
+## [0.97.0] — 2026-12-24
+
+- Building style packs for every region of the survey (workstream I): 71 packs and 3,425 looks across New Zealand, Australia, Brazil, Canada, Switzerland, Germany, Spain, the United Kingdom, Luxembourg and the United States. Confidence is low for most: weights are judgement from the survey.
+- National looks: `library/national/<iso3>.json` holds the looks used in more than one region of a country (321 in all). A pack takes one like a shared look, with `{"use": id, "weight": w}`, and may now also override `roof` (`materials`, `fallback_palette`, `eaves_m`). The 3,425 looks come from 1,126 definitions.
+- Three wall materials: `timber_log`, `timber_shingle_wall`, `render_pebbledash`.
+- Gallery preview, from the owner's look (hub #41, 2026-12-23 21:01 UTC): walls above the line where the roof slope begins are plain (no windows cut by a roof), the wall is carried up where wide eaves would cut the top windows, and the bay a front door stands in has no ground-floor window.
+- Nothing in a build uses the library yet, so products are unchanged.
+
+## [0.96.0] — 2026-12-24
+
+- Building style library 0.2.0 (ADR 0115; workstream I): ten style packs with 446 looks, one region for each pilot country of the survey (Canterbury, New South Wales, South East and East England, Rhine-Ruhr, Swiss Mittelland, Luxembourg, Mediterranean Spain, Southeast Brazil, Ontario, US Midwest). Each class has five to seven looks (three to seven for towers), at the owner's request.
+- Shared looks: `library/shared.json` holds 27 buildings that are the same in many countries (curtain-wall tower, precast office, steel portal shed and others). A pack takes one with `{"use": id, "weight": w}` and may override `typical` and `wall_palette`; 116 of the 446 looks are taken this way.
+- Pack format additions, all optional: `typical.plan` (rect, L, T, U) and `typical.wing_m`, `porch`, `door.kind`, `door.width_m`, `door.height_m`; roof forms half_hip, gambrel, mansard and sawtooth; seven wall and five roof materials.
+- Gallery preview: doors with frame, leaf, glass and step; porches, verandas, canopies, arcades and balconies; eaves overhang; non-rectangular plans; each look in two colours; a row view. `scripts/catalogue/building_gallery_shots.py --sheets` writes contact sheets (`docs/evidence/building-gallery/`).
+- The owner looked at the contact sheets and approved the merge (hub #41, 2026-12-23 21:01 UTC). Nothing in a build uses the library yet, so products are unchanged.
 
 ## [0.95.0] — 2026-12-24
 

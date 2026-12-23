@@ -1,0 +1,1128 @@
+{
+ "format": 1,
+ "id": "bra-south",
+ "version": "0.1.0",
+ "region": "bra-south",
+ "name": "Southern Brazil",
+ "description": "Parana, Santa Catarina and Rio Grande do Sul: rendered block houses with steeper, more often hipped clay-tile roofs on wider lots, one house in seven of timber board-and-batten, German and Italian settler building in the valleys and hills, low and loose self-built districts, and the national pattern of flats, shops and sheds.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/BRA.md",
+  "confidence": "low",
+  "note": "Wall-finish and roof-structure shares come from PNAD Continua 2025 for all dwellings in the region's states, storeys from the 2010 census favela survey and the GEM model, as compiled in the survey page. Timber is 0.12 of dwellings (0.15 taken for houses). Roof forms, the clay tile / fibre cement / metal split, every colour, windows, doors, porches and all non-residential looks are judgement. No web request was made for this pack: it rests on the survey in the repository and the writer's own knowledge. Nothing is measured from a product, and no person has checked it."
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "use": "casa-terrea-telha",
+    "weight": 0.35,
+    "typical": {
+     "width_m": 9.0,
+     "depth_m": 10.0,
+     "roof_form": "hip",
+     "pitch_deg": 25
+    },
+    "wall_palette": [
+     {
+      "colour": "#f2efe6",
+      "weight": 0.329
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.212
+     },
+     {
+      "colour": "#e6c25a",
+      "weight": 0.118
+     },
+     {
+      "colour": "#a9c7dc",
+      "weight": 0.082
+     },
+     {
+      "colour": "#7fc4b0",
+      "weight": 0.118
+     },
+     {
+      "colour": "#9a9690",
+      "weight": 0.141
+     }
+    ]
+   },
+   {
+    "use": "sobrado-telha",
+    "weight": 0.16,
+    "typical": {
+     "pitch_deg": 26
+    },
+    "wall_palette": [
+     {
+      "colour": "#f2efe6",
+      "weight": 0.329
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.212
+     },
+     {
+      "colour": "#e6c25a",
+      "weight": 0.118
+     },
+     {
+      "colour": "#a9c7dc",
+      "weight": 0.082
+     },
+     {
+      "colour": "#7fc4b0",
+      "weight": 0.118
+     },
+     {
+      "colour": "#9a9690",
+      "weight": 0.141
+     }
+    ]
+   },
+   {
+    "use": "casa-platibanda-fibrocimento",
+    "weight": 0.17,
+    "note": "The parapet in front of the pitched roof cannot be expressed.",
+    "wall_palette": [
+     {
+      "colour": "#f2efe6",
+      "weight": 0.329
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.212
+     },
+     {
+      "colour": "#e6c25a",
+      "weight": 0.118
+     },
+     {
+      "colour": "#a9c7dc",
+      "weight": 0.082
+     },
+     {
+      "colour": "#7fc4b0",
+      "weight": 0.118
+     },
+     {
+      "colour": "#9a9690",
+      "weight": 0.141
+     }
+    ]
+   },
+   {
+    "use": "casa-de-madeira-mata-junta",
+    "weight": 0.15
+   },
+   {
+    "use": "casa-bloco-aparente",
+    "weight": 0.07,
+    "note": "The grey concrete columns and beams between the block panels are given only as the trim colour.",
+    "typical": {
+     "roof_form": "gable",
+     "pitch_deg": 12
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.8,
+      "concrete_slab": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.25
+      }
+     ]
+    }
+   },
+   {
+    "use": "casa-laje",
+    "weight": 0.07,
+    "wall_palette": [
+     {
+      "colour": "#f2efe6",
+      "weight": 0.329
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.212
+     },
+     {
+      "colour": "#e6c25a",
+      "weight": 0.118
+     },
+     {
+      "colour": "#a9c7dc",
+      "weight": 0.082
+     },
+     {
+      "colour": "#7fc4b0",
+      "weight": 0.118
+     },
+     {
+      "colour": "#9a9690",
+      "weight": 0.141
+     }
+    ]
+   },
+   {
+    "use": "casa-contemporanea-escura",
+    "weight": 0.03
+   }
+  ],
+  "attached_house": [
+   {
+    "use": "casa-geminada-telha",
+    "weight": 0.34,
+    "typical": {
+     "pitch_deg": 24
+    },
+    "wall_palette": [
+     {
+      "colour": "#f2efe6",
+      "weight": 0.329
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.212
+     },
+     {
+      "colour": "#e6c25a",
+      "weight": 0.118
+     },
+     {
+      "colour": "#a9c7dc",
+      "weight": 0.082
+     },
+     {
+      "colour": "#7fc4b0",
+      "weight": 0.118
+     },
+     {
+      "colour": "#9a9690",
+      "weight": 0.141
+     }
+    ]
+   },
+   {
+    "use": "sobrado-geminado-fibrocimento",
+    "weight": 0.23,
+    "wall_palette": [
+     {
+      "colour": "#f2efe6",
+      "weight": 0.329
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.212
+     },
+     {
+      "colour": "#e6c25a",
+      "weight": 0.118
+     },
+     {
+      "colour": "#a9c7dc",
+      "weight": 0.082
+     },
+     {
+      "colour": "#7fc4b0",
+      "weight": 0.118
+     },
+     {
+      "colour": "#9a9690",
+      "weight": 0.141
+     }
+    ]
+   },
+   {
+    "use": "autoconstrucao-laje",
+    "weight": 0.12,
+    "wall_palette": [
+     {
+      "colour": "#f2efe6",
+      "weight": 0.329
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.212
+     },
+     {
+      "colour": "#e6c25a",
+      "weight": 0.118
+     },
+     {
+      "colour": "#a9c7dc",
+      "weight": 0.082
+     },
+     {
+      "colour": "#7fc4b0",
+      "weight": 0.118
+     },
+     {
+      "colour": "#9a9690",
+      "weight": 0.141
+     }
+    ]
+   },
+   {
+    "use": "autoconstrucao-bloco-aparente",
+    "weight": 0.12,
+    "typical": {
+     "storeys": 1,
+     "roof_form": "gable",
+     "pitch_deg": 12
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.75,
+      "concrete_slab": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.25
+      }
+     ]
+    }
+   },
+   {
+    "id": "casa-de-madeira-vila",
+    "label": "Small timber house in a close-built district",
+    "weight": 0.1,
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7fc4b0",
+       "weight": 0.34
+      },
+      {
+       "colour": "#7a5a40",
+       "weight": 0.26
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.14
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e6c25a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#9cc4a4",
+       "weight": 0.08
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.4,
+     "lightness": -0.3
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 2.6,
+     "storey_m": 2.7,
+     "width": 0.34,
+     "height": 0.38,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.45
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.7,
+      "corrugated_metal": 0.15,
+      "clay_pantile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 5.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    }
+   },
+   {
+    "use": "vila-operaria",
+    "weight": 0.05
+   },
+   {
+    "id": "sobrado-italiano-madeira",
+    "label": "Italian-settler town house, timber over a stone base",
+    "weight": 0.04,
+    "eras": "1880-1940",
+    "note": "Carved bargeboards (lambrequins) cannot be expressed. The gable faces the street on many; the gallery draws the ridge along the width.",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7a5a40",
+       "weight": 0.35
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9cc4a4",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 1.2,
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.4,
+     "storey_m": 3.0,
+     "width": 0.3,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.5
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.45
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.15
+      }
+     ],
+     "width_m": 1.2,
+     "height_m": 2.3,
+     "kind": "double"
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.5,
+      "clay_pantile": 0.35,
+      "timber_shingle": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a5a40",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.0,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 38
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "use": "predio-popular",
+    "weight": 0.28
+   },
+   {
+    "use": "predio-antigo-rebocado",
+    "weight": 0.22
+   },
+   {
+    "use": "predio-autoconstruido",
+    "weight": 0.08
+   },
+   {
+    "use": "predio-pastilha",
+    "weight": 0.14
+   },
+   {
+    "use": "predio-concreto-varanda",
+    "weight": 0.28
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "use": "edificio-comercial-rebocado",
+    "weight": 0.35
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.28,
+    "typical": {
+     "storeys": 10
+    },
+    "note": "Shared look; its weight here is judgement (the survey copies the national pattern for this class)."
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.2,
+    "typical": {
+     "storeys": 9
+    },
+    "note": "Fixed concrete sun-breakers (brise-soleil) cannot be expressed. Weight is judgement (survey concrete share 0.20, itself judgement)."
+   },
+   {
+    "use": "edificio-pastilha-comercial",
+    "weight": 0.1
+   },
+   {
+    "use": "edificio-granito",
+    "weight": 0.07
+   }
+  ],
+  "tower": [
+   {
+    "use": "torre-residencial-varanda",
+    "weight": 0.5
+   },
+   {
+    "use": "torre-pastilha",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.12,
+    "note": "Shared look; its weight here is judgement (the survey copies the national pattern for this class)."
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.1,
+    "note": "Shared look; its weight here is judgement (the survey copies the national pattern for this class)."
+   },
+   {
+    "use": "torre-residencial-vidro",
+    "weight": 0.13
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "use": "sobrado-comercial",
+    "weight": 0.38
+   },
+   {
+    "use": "loja-terrea",
+    "weight": 0.28
+   },
+   {
+    "id": "comercio-antigo-tijolo",
+    "label": "Older two-storey brick shop building of the main street",
+    "weight": 0.12,
+    "eras": "1890-1950",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9a5238",
+       "weight": 0.45
+      },
+      {
+       "colour": "#8a4a36",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5613f",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 3.4,
+     "width": 0.33,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      3
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.45
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a2f2a",
+       "weight": 0.1
+      }
+     ],
+     "width_m": 2.6,
+     "height_m": 2.6,
+     "kind": "shopfront"
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.6,
+      "corrugated_metal": 0.25,
+      "fibre_cement": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b4603c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.2,
+     "width_share": 0.8
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.0,
+     "depth_m": 16.0,
+     "roof_form": "gable",
+     "pitch_deg": 28
+    }
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.08,
+    "note": "Shared look; its weight here is judgement (the survey copies the national pattern for this class)."
+   },
+   {
+    "use": "loja-pastilha",
+    "weight": 0.07
+   },
+   {
+    "use": "comercio-bloco-aparente",
+    "weight": 0.04
+   },
+   {
+    "use": "intl-glazed-showroom",
+    "weight": 0.03,
+    "note": "Shared look; its weight here is judgement (the survey copies the national pattern for this class)."
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "galpao-bloco",
+    "weight": 0.3
+   },
+   {
+    "use": "galpao-rebocado",
+    "weight": 0.28
+   },
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.2,
+    "note": "Shared look; its weight here is judgement (the survey copies the national pattern for this class)."
+   },
+   {
+    "use": "galpao-tijolo",
+    "weight": 0.12,
+    "note": "Drawn with the sawtooth roof; many are plain gables."
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.1,
+    "typical": {
+     "width_m": 60.0,
+     "depth_m": 100.0,
+     "roof_form": "gable",
+     "pitch_deg": 4
+    },
+    "note": "Shared look; its weight here is judgement (the survey copies the national pattern for this class)."
+   }
+  ],
+  "farm_building": [
+   {
+    "use": "casa-colono-madeira",
+    "weight": 0.28
+   },
+   {
+    "use": "casa-de-colono",
+    "weight": 0.17,
+    "typical": {
+     "pitch_deg": 28
+    },
+    "wall_palette": [
+     {
+      "colour": "#f2efe6",
+      "weight": 0.329
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.212
+     },
+     {
+      "colour": "#e6c25a",
+      "weight": 0.118
+     },
+     {
+      "colour": "#a9c7dc",
+      "weight": 0.082
+     },
+     {
+      "colour": "#7fc4b0",
+      "weight": 0.118
+     },
+     {
+      "colour": "#9a9690",
+      "weight": 0.141
+     }
+    ]
+   },
+   {
+    "id": "galpao-de-madeira",
+    "label": "Timber barn of the settler farmstead",
+    "weight": 0.15,
+    "note": "A minority have gambrel roofs; drawn as a steep gable.",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7a5a40",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a7a68",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6a5a4a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 5.0,
+     "storey_m": 4.0,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05,
+     "panes": [
+      1,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.7
+      },
+      {
+       "colour": "#7a5a40",
+       "weight": 0.3
+      }
+     ],
+     "width_m": 2.6,
+     "height_m": 2.8,
+     "kind": "double"
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.4,
+      "corrugated_metal": 0.35,
+      "fibre_cement": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b4603c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 35
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.15,
+    "note": "Shared look; its weight here is judgement (the survey copies the national pattern for this class)."
+   },
+   {
+    "use": "casa-de-fazenda",
+    "weight": 0.1
+   },
+   {
+    "use": "casa-rural-tijolo",
+    "weight": 0.1
+   },
+   {
+    "id": "casa-enxaimel",
+    "label": "Half-timbered settler house (enxaimel)",
+    "weight": 0.05,
+    "eras": "1850-1940",
+    "wall": {
+     "material": "timber_frame_infill",
+     "palette": [
+      {
+       "colour": "#b5613f",
+       "weight": 0.55
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#4a3828"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 2.8,
+     "width": 0.3,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.5
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.45
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "plain_clay_tile": 0.6,
+      "clay_pantile": 0.3,
+      "corrugated_metal": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b4603c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.5
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 45
+    }
+   }
+  ]
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.72,
+    "2": 0.26,
+    "3": 0.02
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "gable": 0.53,
+    "hip": 0.32,
+    "shed": 0.08,
+    "flat": 0.07
+   },
+   "pitch_deg": [
+    17,
+    35
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.45,
+    "2": 0.47,
+    "3": 0.08
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "gable": 0.55,
+    "hip": 0.15,
+    "shed": 0.15,
+    "flat": 0.15
+   },
+   "pitch_deg": [
+    17,
+    30
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "3": 0.15,
+    "4": 0.35,
+    "5": 0.2,
+    "8": 0.12,
+    "12": 0.1,
+    "18": 0.08
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "flat": 0.8,
+    "hip": 0.12,
+    "gable": 0.08
+   },
+   "pitch_deg": [
+    5,
+    20
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.45,
+    "2": 0.47,
+    "3": 0.08
+   },
+   "storey_m": 3.2,
+   "roof_forms": {
+    "flat": 0.45,
+    "shed": 0.25,
+    "gable": 0.3
+   },
+   "pitch_deg": [
+    5,
+    20
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "4": 0.3,
+    "5": 0.2,
+    "6": 0.15,
+    "8": 0.2,
+    "10": 0.15
+   },
+   "storey_m": 3.3,
+   "roof_forms": {
+    "flat": 1.0
+   }
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 6.0,
+   "roof_forms": {
+    "gable": 0.75,
+    "shed": 0.17,
+    "flat": 0.08
+   },
+   "pitch_deg": [
+    5,
+    15
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.85,
+    "2": 0.15
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "gable": 0.73,
+    "hip": 0.22,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    20,
+    40
+   ]
+  }
+ }
+}

@@ -1,0 +1,11 @@
+# aus-south-australia: batch 2 report
+- Looks: 46 in 8 classes (7, 7, 5, 7, 5, 3, 5, 7); shared `intl-` 11, plain copies of aus-new-south-wales 17, changed copies 10, new 8.
+- Plain copies: dark-clad-contemporary-house, contemporary-townhouse-render, stucco-terrace-iron-lace, brick-walk-up-flat-roof, rendered-balcony-block, high-street-brick-shop, high-street-rendered-shop, block-shop-or-office, rendered-concrete-office, brick-office-block, brick-sawtooth-factory, fibro-factory-shed, corrugated-machinery-shed, corrugated-shearing-shed, brick-farmhouse, fibro-farm-cottage, weatherboard-homestead.
+- Changed copies: brick-veneer-tile-house, federation-brick-bungalow, contemporary-render-house, fibro-cottage, brick-villa-units, brick-townhouse-row, brick-semi-detached-pair, brick-walk-up-tiled, corner-pub-veranda-hotel, apartment-tower-balconies.
+- New: stone-villa-iron-roof, stone-bay-villa, housing-trust-semi-detached-pair, stone-row-cottage, stone-shop-post-veranda, adelaide-stone-public-building, stone-farmhouse, stone-barn.
+- Distinct: stone villas, bay villas, row cottages, shops, farmhouses and barns in sandstone, bluestone and limestone under iron; orange-cream post-war brick with green and brown tile; Housing Trust semi-detached pairs (new, 0.18 of attached); home units; a thin apartment and tower class (3 towers, lower storeys).
+- Dark variants: rare; dark-clad-contemporary-house at 0.02. Bluestone (dark grey) is a quarter of the stone palettes.
+- Confidence: low. Only the state wall-material figures (2008, 1993-94) and census dwelling shares are statistics; every look split, colour and non-residential weight is judgement. No web requests.
+- Materials missing: none; `stone_ashlar` stands for squared sandstone and bluestone fronts, `stone_rubble` for farm stone.
+- Not expressible: two wall materials on one building, parapets in front of pitched roofs, cast-iron lace, bay windows, dormers, garages, brick quoins on stone walls, a stone front with brick sides, one hip roof over a whole row.
+- Left out for room: two-storey-brick-project-home and weatherboard-cottage (survey 0.03, folded into fibro-cottage). `stone-farmhouse` is reused under the same id in aus-western-australia.
