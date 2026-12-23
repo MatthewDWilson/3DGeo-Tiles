@@ -104,3 +104,35 @@ The Amazon scan left open whether TAP_A03 lies inside the Floresta Nacional do T
   - The AOI file's `note` (`aois/tapajos-tap-a03.geojson`) and the comment on `check_point` in `config/regions/br-utm21.yml` say "Tapajós National Forest". The AOI hash is taken over the file's bytes, so editing the note would change every Tapajós fingerprint. It is corrected with the next Tapajós change that rebuilds products anyway.
   - The Amazon style's description names the national forest only as the place of the Sentinel-2 scene used for colours, which is correct.
 - **Licence:** the ICMBio and MMA boundary data are CC BY (dados.mma.gov.br). It was used for this check only; nothing is redistributed.
+
+## Amendment: the Mamirauá site (2026-12-24)
+The owner chose option (a) on hub #24 ("Mamirauá a"): a box of about 8 km² on INPE's EBA LiDAR transect 1012, built like Tapajós, with the strip inside it as the LiDAR comparison.
+- **Placement:**
+  - ESA WorldCover and Sentinel-2 show the transect following the north bank of the Rio Solimões for its first ~10 km, then running into forest. It does not cross river → várzea → lake, as the hub proposal said.
+  - The box therefore sits around km 6–10, where the river, bank and sand bars, várzea forest and an oxbow lake meet: **3.6 × 2.4 km, 8.7 km²** (`aois/mamiraua-eba-1012.geojson`), with about 3.5 km of the strip.
+- **Protected area** (Overture `land_use`, from OSM):
+  - Two thirds of the AOI, the land and the lake, lie in the Reserva de Desenvolvimento Sustentável Mamirauá, a state reserve of Amazonas.
+  - The remaining 2.89 km² is almost all (2.74 km²) the river channel, which is outside it.
+  - The Amanã reserve is 24.5 km away.
+- **Sources** (profile `br-mamiraua`, region `br-utm20`; no keys):
+  - GLO-30 tile S03 W066;
+  - the Meta/WRI canopy height, quadkey 210100033;
+  - Sentinel-2 L2A 20MKB 2024-08-18 (0.01% cloud; the tile covers the whole box with no gaps);
+  - Overture;
+  - WorldCover.
+
+  The licences and notices are those of Tapajós above.
+- **Two fixes the site needed** (existing products unchanged):
+  - **Globe-spanning Overture records.** Overture's "Pacific Islands Heritage Marine National Monument" (lon −177 to 170) is in the Amazon bbox extract. In UTM 20S its far part projects to `inf`, which GEOS refuses in `intersects`. `features.overture.to_nztm` now drops the parts that do not project; a record with no part left becomes empty, so it is skipped.
+  - **A roadless AOI.** The site has no mapped road, so the transport stage writes an empty layer, as the water stage already does for an inland AOI.
+- **First build** (default config, `styles/amazon.json`):
+  - 76,518 trees (5,488 palms) and 1,239 canopy patches;
+  - the Solimões as one water polygon of 2.74 km², level from the DEM's 5th percentile;
+  - one modelled building;
+  - empty transport and barrier layers.
+
+  Validator 0 errors, 0 warnings; QA pass. 262 s of stage time (terrain 122 s, water 67 s, vegetation 50 s), peak RSS 1.4 GB, product 179 MB in 417 GLBs.
+- **Known gaps:**
+  - The oxbow lake is not mapped in Overture, so it is drawn as ground under canopy.
+  - **The far river:** the water layer has content only at level 2 and a root error of 60 (plan §5.3), as at every site, so from a few kilometres only the nearer water tiles load and the rest of the river shows as the terrain's dark ground (`docs/evidence/amazon/mamiraua-first-build.jpg`, top left). It shows here because a third of the AOI is river. A longer water range would change every product, so it is a P2 question, not part of this site.
+  - The ground has the GLO-30 bias measured at Tapajós (about 8 m high under forest). The comparison with transect 1012 follows, reported and not gated, as for Tapajós.
