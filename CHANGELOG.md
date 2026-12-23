@@ -2,6 +2,47 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.86.0] — 2026-12-23
+
+- `docs/reference/landmark-policy.md`: a draft policy for the owner on replacing famous buildings with third-party 3D models (workstream I, part 3). It sets out the rights in a building and in a model of it (copyright term, freedom of panorama in 43 countries, heritage laws, trademarks, provenance) and the checks a model must pass. "Safe if the building is old" is half right. Not legal advice; documentation only.
+
+## [0.85.0] — 2026-12-23
+
+- Memory: `TerrainSampler` keeps at most 64 leaf meshes loaded (least recently used), not every mesh it has read. Each costs about 20 MB with its triangle finder. Heights are unchanged (byte-identical), so products and fingerprints are unchanged. On Franz Josef's 28 water features (1,640 leaf meshes), replaying the stage's terrain sampling peaked at 4.83 GB unbounded and 1.7–3.7 GB bounded. The water, transport, vegetation, furniture and barriers stages all use the sampler. This is part 1 of tiling the water stage for blocks over 100 km² (backlog, hub #41; ADR 0080).
+
+## [0.84.0] — 2026-12-23
+
+- ADR 0115: the format of regional building style packs (workstream I, agreed with the Phase 2 and workstream H agents). A library folder like the tree library's; per archetype three to five weighted "looks" (wall material and colours, windows, roof materials); values for sites without LiDAR; one opt-in style key, `building.pack`. Documentation only: nothing reads a pack yet, and the steps that change products each need the owner's approval.
+
+## [0.83.0] — 2026-12-23
+
+- Tree library 1.7.0, batch 2 of the genus models (hub #47; the owner's look: "1-4 OK"): Eucalyptus, Betula, Picea (a conifer with needle cards), Carpinus and Malus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group, chosen by tree height, with its own leaf and bark texture from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Chosen by species input only (`by_shape` false). The library zip `trees-1.7.0.zip` is attached to the release.
+- Platanus × hispanica moves to `platanus_medium`; `platanus_small` lists no species and is drawn through its size group (0.82.0). `test_tables_are_consistent` counts a model reachable through its size group.
+- `docs/evidence/tree-library/`: gallery screenshots of batches 1 and 2.
+
+## [0.82.0] — 2026-12-23
+
+- Tree library rule: a model in a size group may list no species of its own (a young form of one species, say). It is drawn for its group partners' names, chosen by height. This is for library batch 5 (hub #47).
+- Taxon resolver: species synonyms (`species_fixes` in `taxa.json`, 1.3.0) are applied before any lookup. The first is *Sophora japonica* → *Styphnolobium japonicum*: European pagoda trees (18,674 in the priors) no longer take a kōwhai model listed under the bare genus *Sophora*.
+- Tests: the pinned tree-output test uses only the built-in leaf and bark kinds, so library batches that add kinds no longer move its `library.json` hash.
+
+## [0.81.0] — 2026-12-23
+
+- Workstream I, regional building styles (ADR 0114; decision P2-35): a fourth agent, `styles`, surveys building styles by country and region, makes style packs and a building gallery, and writes the landmark policy. `docs/PHASE2-PLAN.md` gains section I, and CLAUDE.md the fourth agent's rows. Documentation only.
+
+## [0.80.0] — 2026-12-23
+
+- Tree library 1.6.0, batch 1 of the genus models (hub #47; the owner's look: "1-4 OK"): Acer, Platanus, Prunus, Tilia and Ulmus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group, chosen by tree height, with its own leaf and bark texture from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Chosen by species input only (`by_shape` false), so products without species input draw the same models as before. The library zip `trees-1.6.0.zip` is attached to the release.
+- `scripts/spike_instancing/make_textures.py`: a `contrast` option for leaf textures, and a guard against an empty cutout.
+
+## [0.79.0] — 2026-12-23
+
+- Seasons: `docs/seasons.md` documents driving the season time slider from live weather (for EDDIE's `eddie_weather` module): the viewer hook `window.ThreeDGeoSeason.daySource`, which takes a day or `{day, peak, spring}`, and how to compute the dates from observations with the build's own rule (`phenology.peak_day`, `spring_day`). Weather stays outside the tiles. ADR 0092 updated: the hook is built in the viewer. Documentation only.
+
+## [0.78.0] — 2026-12-23
+
+- Species priors README, OpenStreetMap layer: corrected. All 429 geocoded cities were queried (404 have mapped trees within 5 km, 25 small towns have none). The 14 cities listed as failed in 0.74.0 had in fact succeeded on a later retry; stale failure markers had been counted. Documentation only.
+
 ## [0.77.0] — 2026-12-23
 
 - Kerbs as a style option (workstream H, ADR 0112). No style file sets `road.kerb`, so default products are unchanged: on the fixture every stage fingerprint equals the release before.

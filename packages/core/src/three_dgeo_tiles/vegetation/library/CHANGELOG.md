@@ -2,6 +2,14 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.7.0]
+
+- Batch 2 of the genus models (hub #47): Eucalyptus, Betula, Picea, Carpinus and Malus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group (chosen by tree height), with its own leaf and bark texture from Wikimedia Commons (CC BY 4.0, CC0 or public domain; each credited in `library.json`). Picea is a conifer (`leaf_card` needle); Eucalyptus and Picea are evergreen. Chosen by species input only (`by_shape` false), so products without species input draw the same models as before.
+
+## [1.6.0]
+
+- Batch 1 of the genus models (hub #47): Acer, Platanus, Prunus, Tilia and Ulmus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group (chosen by tree height), with its own leaf and bark texture from Wikimedia Commons (CC BY 4.0, CC0 or public domain; each credited in `library.json`). The Tilia leaf is from an 1895 botanical plate (Kohl, CC0 on Commons): no CC BY or CC0 photo of a lime leaf on a plain background was found. Chosen by species input only (`by_shape` false), so products without species input draw the same models as before.
+
 ## [1.5.0]
 
 - `catalogue.json` describes all 38 models (package 0.68.0): genus, species, family (GBIF Backbone), form, size, regions, season, source, recipe, seed, licence, textures, references, the version each model was added in, and status. The standing-dead snag and the stump have no genus (ADR 0111 state-model rule). The model files are unchanged and still match `library.lock`.

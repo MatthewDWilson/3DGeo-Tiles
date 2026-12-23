@@ -1,0 +1,72 @@
+{
+  "_note": "Lime / linden, mature street or park tree (Tilia x europaea, T. cordata, T. platyphyllos, T. tomentosa): EZ-Tree 'Oak Medium' in evergreen growth mode (child length falls with height, so the crown tapers to a rounded apex with no leader spikes) with a straight central stem, about 30 ascending-spreading first-order limbs from ~20% of the height, short dense twigs and small leaves: a dense ovoid crown about 1.8 times as tall as wide, clear stem ~20% of the height, widest at about a third of the height (genus batch, ADR 0111). Deciduous in the library (models.json evergreen false); 'type: evergreen' here is EZ-Tree's branching mode only.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 40,
+      "1": 23,
+      "2": 8,
+      "3": 3.5
+    },
+    "start": {
+      "1": 0.12,
+      "2": 0.25,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 68,
+      "2": 48,
+      "3": 40
+    },
+    "children": {
+      "0": 30,
+      "1": 5,
+      "2": 3
+    },
+    "radius": {
+      "0": 1.4,
+      "1": 0.55,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 10,
+      "1": 6,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 8,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.18,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.006
+    }
+  },
+  "leaves": {
+    "count": 6,
+    "size": 1.7,
+    "start": 0.0,
+    "angle": 40
+  }
+}
