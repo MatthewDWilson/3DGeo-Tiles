@@ -1438,6 +1438,82 @@
    ],
    "status": "own",
    "added_in": "1.6.0"
+  },
+  "tilia_medium": {
+   "genus": "Tilia",
+   "species": [
+    "Tilia",
+    "Tilia platyphyllos",
+    "Tilia × europaea",
+    "Tilia tomentosa",
+    "Tilia americana"
+   ],
+   "family": "Malvaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides tilia_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_tilia.png",
+    "leaf_tilia.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Tilia_%C3%97_europaea",
+    "https://en.wikipedia.org/wiki/Tilia_cordata",
+    "https://commons.wikimedia.org/wiki/Category:Tilia_%C3%97_europaea_(avenues)",
+    "https://commons.wikimedia.org/wiki/Category:Lime_streets",
+    "https://commons.wikimedia.org/wiki/File:20141107Tilia_cordata4.jpg"
+   ],
+   "status": "own",
+   "added_in": "1.6.0"
+  },
+  "tilia_small": {
+   "genus": "Tilia",
+   "species": [
+    "Tilia cordata"
+   ],
+   "family": "Malvaceae",
+   "form": "broad_round",
+   "size": "small",
+   "regions": [
+    "Europe",
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides tilia_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_tilia.png",
+    "leaf_tilia.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Tilia_cordata",
+    "https://commons.wikimedia.org/wiki/File:20130705Tilia_cordata3.jpg",
+    "https://commons.wikimedia.org/wiki/Category:Tilia_cordata_(cultivated)"
+   ],
+   "status": "own",
+   "added_in": "1.6.0"
   }
  }
 }

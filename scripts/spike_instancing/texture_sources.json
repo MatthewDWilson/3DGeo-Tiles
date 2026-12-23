@@ -386,6 +386,46 @@
    "licence": "Public domain",
    "licence_url": null,
    "author": "MONGO"
+  },
+  {
+   "file": "leaf_tilia.png",
+   "kind": "cutout",
+   "description": "Large-leaved lime (Tilia platyphyllos, as T. grandifolia), one heart-shaped leaf from plate 52 of F. G. Kohl, Die officinellen Pflanzen der Pharmacopoea Germanica (1895)",
+   "title": "Tilia platyphyllos Scop. (as Tilia grandifolia Ehrh. ex Koch) in Kohl 1895, plate 52.png",
+   "crop": [
+    0.08,
+    0.205,
+    0.302,
+    0.389
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Tilia_platyphyllos_Scop._(as_Tilia_grandifolia_Ehrh._ex_Koch)_in_Kohl_1895,_plate_52.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Tilia_platyphyllos_Scop._%28as_Tilia_grandifolia_Ehrh._ex_Koch%29_in_Kohl_1895%2C_plate_52.png",
+   "sha1": "9e4499375b59a5b19119445b8b48d8bfd64682c9",
+   "width": 2011,
+   "height": 2677,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "Friedrich Georg Kohl"
+  },
+  {
+   "file": "bark_tilia.png",
+   "kind": "bark",
+   "description": "Silver lime (Tilia tomentosa) trunk bark, Adenauerpark, Speyer, Germany (2013)",
+   "title": "20130817Tilia tomentosa8.jpg",
+   "crop": [
+    0.0,
+    0.04,
+    0.32,
+    0.47
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:20130817Tilia_tomentosa8.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/20130817Tilia_tomentosa8.jpg",
+   "sha1": "8ba936465e1e9b17a844ebde7064cc436b633b3d",
+   "width": 3648,
+   "height": 2736,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "AnRo0002"
   }
  ]
 }

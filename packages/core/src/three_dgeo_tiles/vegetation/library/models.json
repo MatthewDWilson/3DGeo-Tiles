@@ -94,6 +94,8 @@
     {"name": "prunus_medium", "source": "exported", "leaf": "prunus", "bark": "prunus", "shapes": ["round_broadleaf"], "species": ["Prunus avium", "Prunus"], "height_m": [8, 25], "by_shape": false, "group": "prunus"},
     {"name": "prunus_small", "source": "exported", "leaf": "prunus", "bark": "prunus", "shapes": ["round_broadleaf"], "species": ["Prunus serrulata", "Prunus cerasifera", "Prunus × yedoensis"], "height_m": [0, 9], "by_shape": false, "group": "prunus"},
     {"name": "ulmus_medium", "source": "exported", "leaf": "ulmus", "bark": "ulmus", "shapes": ["round_broadleaf"], "species": ["Ulmus americana", "Ulmus hollandica", "Ulmus procera", "Ulmus glabra", "Ulmus minor", "Ulmus laevis", "Ulmus davidiana", "Ulmus carpinifolia", "Ulmus"], "height_m": [10, 35], "by_shape": false, "group": "ulmus"},
-    {"name": "ulmus_small", "source": "exported", "leaf": "ulmus", "bark": "ulmus", "shapes": ["round_broadleaf"], "species": ["Ulmus pumila", "Ulmus parvifolia"], "height_m": [0, 15], "by_shape": false, "group": "ulmus"}
+    {"name": "ulmus_small", "source": "exported", "leaf": "ulmus", "bark": "ulmus", "shapes": ["round_broadleaf"], "species": ["Ulmus pumila", "Ulmus parvifolia"], "height_m": [0, 15], "by_shape": false, "group": "ulmus"},
+    {"name": "tilia_medium", "source": "exported", "leaf": "tilia", "bark": "tilia", "shapes": ["round_broadleaf"], "species": ["Tilia", "Tilia platyphyllos", "Tilia × europaea", "Tilia tomentosa", "Tilia americana"], "height_m": [9, 40], "by_shape": false, "group": "tilia"},
+    {"name": "tilia_small", "source": "exported", "leaf": "tilia", "bark": "tilia", "shapes": ["round_broadleaf"], "species": ["Tilia cordata"], "height_m": [0, 10], "by_shape": false, "group": "tilia"}
   ]
 }
