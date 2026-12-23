@@ -147,4 +147,31 @@ Kerbs sit inside the existing transport layer and add no field, so they follow t
 - `furniture/library/` holds `VERSION`, `models.json`, `catalogue.json`, `library.lock`, a README, a changelog and the licence, as the tree library's folder does.
 - **Licence:** the built models are CC BY 4.0, following the owner's decision for the tree library's own models (hub #47). That decision was about trees; if furniture should differ, only the licence string and `LICENCE.md` change.
 - **Measured:** one tile holding all eight models once is about 22 KB, nearly all of it glTF JSON (the accessors of each model's parts), not geometry. A tile that uses two or three models is smaller. This is the number to watch against the +5% size budget when the stage places them.
-- No stage or layer yet: nothing reads these models during a build.
+
+**The furniture layer (PR #102):**
+
+- **Stage:** `furniture/stage.py` with the rules in `furniture/rules.py`. It runs only when the style has a `furniture` section, and otherwise returns at once, reading nothing.
+- **Tiles:** one instanced GLB per leaf cell, holding only the models that cell uses. The library (43 KB, all eight models) is bundled in the layer under `assets/furniture/0.1.0/`.
+- **The `mapped` / `rule` mark, without a schema change.** The tile metadata has a fixed set of columns, and a new one would bump the schema version that every GLB embeds, so every layer of every product would rebuild. Instead `reconstruction_method` starts with `mapped` or `rule`, and `source_provider` is `overture` only for mapped objects. The companion table also has the model, the source and the street in `style_choices`.
+- **Rule lamps are decided per position, not per street.** A position is left out when a mapped lamp is within 60 m of it, which is finer than "streets with no mapped lamp within 60 m" in section 3: a long street that is mapped at one end still gets lamps at the other.
+- **Nothing changes with furniture off.** A stage may now name an *optional upstream* stage (`optional_upstream`, agreed with and reviewed by the Phase 2 agent). It enters the fingerprint only when it wrote a tileset. The tiles stage lists furniture that way, and adds it as a layer and a manifest stage only then. On the fixture, against main 0.67.0 with no furniture section: every stage fingerprint is equal, the tiles stage included, and `tileset.json` is byte-identical. The only differing files are three in the buildings layer (roofer, ADR 0016), and with them the building rows of `features.parquet` and the manifest's hashes of those files.
+
+**Measured (`docs/evidence/street-realism/furniture/`).** Before is the H1 "after" set (0.60.0, the three ground and road options on). After adds the furniture section, with the same style id, built at 0.71.0.
+
+| Site | Objects | Mapped | By rule | Furniture layer | Whole product | Frame time (software rendering) | Validator |
+|---|---|---|---|---|---|---|---|
+| Porirua | 1,130 | 823 | 307 | 1.18 MB (+1.0%) | 117.72 → 120.32 MB (+2.2%) | 712 → 746 ms (+4.7%) | 0 errors, 0 warnings |
+| Christchurch, 500 m | 182 | 153 | 29 | 0.18 MB (+2.7%) | 6.62 → 6.91 MB (+4.5%) | 308 → 306 ms (−0.7%) | 0 errors, 0 warnings |
+| Kaiapoi | 918 | 112 | 806 | 1.05 MB (+0.6%) | 162.99 → 164.86 MB (+1.2%) | 1,333 → 1,373 ms (+3.0%) | 0 errors, 0 warnings |
+
+- **The whole-product change is more than furniture.** It also holds what changed on main between 0.60.0 and 0.71.0: the buildings and barriers layers grew (barriers by 0.45 MB at Porirua), and the metadata table gained the furniture rows. The furniture layer alone is the fifth column.
+- **Within the H2 budget** (+5% size, 10% frame time) at all three sites. Christchurch is the closest on size, as in H1.
+- **A tile costs about 1 KB per object**, most of it glTF JSON and the metadata rows, not geometry. If the budget tightens, the property-table strings are the first thing to shorten.
+- **Seen in the fixed views:** lamps stand beside the road with their arms over it; at Kaiapoi, where none are mapped, the rule gives a lamp about every 45 m on one side. Porirua shows its mapped lamps and power poles. Cathedral Square has its mapped bins, bollards, benches and path lamps. Nothing floats, and none stands on a carriageway in the eight views of each site.
+
+**Limits.**
+- Objects stand upright on the ground at one point; a bench on a slope is not tilted.
+- A direction is taken from the projected grid, so it is off by the grid convergence (under 2° at these sites).
+- Rule lamps follow the street's mapped class and width. A lamp can stand at the mouth of a driveway that is not mapped.
+- Power poles have no wires. Lamps do not light the scene.
+- The frame-rate check on a graphics card is still owed, as for H1.
