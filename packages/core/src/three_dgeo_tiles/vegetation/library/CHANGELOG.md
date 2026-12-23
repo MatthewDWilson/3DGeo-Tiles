@@ -4,7 +4,7 @@ The `trees` library's own versions (see `README.md`). Package versions are in th
 
 ## [1.6.0]
 
-- Batch 1 of the genus models (hub #47): Acer, Platanus, Prunus, Tilia and Ulmus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group (chosen by tree height), with its own photo leaf and bark texture (CC BY or CC0 / public domain, credited in `library.json`). Chosen by species input only (`by_shape` false), so products without species input draw the same models as before.
+- Batch 1 of the genus models (hub #47): Acer, Platanus, Prunus, Tilia and Ulmus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group (chosen by tree height), with its own leaf and bark kind. Acer, Platanus and Prunus have photo leaf and bark textures (CC BY or CC0 / public domain, credited in `library.json`); Tilia and Ulmus use generated textures for now, because Wikimedia refused the original downloads (HTTP 429), and get their chosen photos (all CC0 / public domain) in 1.6.1. Chosen by species input only (`by_shape` false), so products without species input draw the same models as before.
 
 ## [1.5.0]
 
