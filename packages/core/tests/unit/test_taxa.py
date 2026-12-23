@@ -76,12 +76,13 @@ def test_a_cultivar_rule_overrides_the_species() -> None:
     assert r.models == ("aspen_medium",)
     r = res("Prunus serrulata 'Pendula'")  # a weeping cherry
     assert (r.form, r.models) == ("weeping", ("weeping",))
-    assert res(genus="Prunus", species="serrulata", cultivar="Kanzan").form == "small_round"
+    # a cultivar with no rule keeps its species' model (library 1.6.0: prunus_small)
+    assert res(genus="Prunus", species="serrulata", cultivar="Kanzan").model == "prunus_small"
     assert res("Betula pendula").form == "broad_round"  # silver birch: upright, not weeping
 
 
 def test_genus_forms_give_an_archetype_and_candidate_models() -> None:
-    r = res("Prunus serrulata")
+    r = res("Lagerstroemia indica")  # no model of its own: its genus form's models
     assert (r.form, r.archetype, r.via, r.leaf) == ("small_round", "round_broadleaf", "form", "D")
     assert "multistem" in r.models
     r = res("Phoenix roebelenii")  # not listed by the feather palm: its genus form is
