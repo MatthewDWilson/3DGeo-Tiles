@@ -223,6 +223,412 @@
    "licence": "CC0 1.0",
    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
    "author": "Anonymous; Naturalis Biodiversity Center"
+  },
+  {
+   "file": "leaf_acer.png",
+   "kind": "cutout",
+   "description": "Norway maple (Acer platanoides), fallen leaf scanned on white, Dreieich, Hesse, Germany",
+   "title": "Acer platanoides 2 RF.jpg",
+   "crop": [
+    0.11,
+    0.0,
+    0.87,
+    0.64
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Acer_platanoides_2_RF.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Acer_platanoides_2_RF.jpg",
+   "sha1": "6255346a4502e1b751eeb7435d868c8a6e1ffff2",
+   "width": 2500,
+   "height": 2565,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Robert Flogaus-Faust",
+   "background": "border"
+  },
+  {
+   "file": "bark_acer.png",
+   "kind": "bark",
+   "description": "Norway maple (Acer platanoides) trunk bark, Hockenheim, Germany (March 2015)",
+   "title": "20150318Acer platanoides1.jpg",
+   "crop": [
+    0.25,
+    0.05,
+    0.78,
+    0.45
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:20150318Acer_platanoides1.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/20150318Acer_platanoides1.jpg",
+   "sha1": "c5290476228621ab2c86180f2d6dc1152e9cb633",
+   "width": 2250,
+   "height": 3000,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "AnRo0002"
+  },
+  {
+   "file": "leaf_platanus.png",
+   "kind": "cutout",
+   "description": "London plane (Platanus x acerifolia, as P. hybrida) leafy spray with fruit balls, scan on a white background; USDA-NRCS PLANTS Database (W.D. Brush, US Forest Service)",
+   "title": "Platanus hybrida NRCS-1.png",
+   "crop": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "background": "border",
+   "contrast": 0.5,
+   "page": "https://commons.wikimedia.org/wiki/File:Platanus_hybrida_NRCS-1.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Platanus_hybrida_NRCS-1.png",
+   "sha1": "b181ae16ee756d1d77f4e7713e6d1423ef5ee81f",
+   "width": 1142,
+   "height": 1295,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "W.D. Brush; USDA-NRCS PLANTS Database (National Agricultural Library; originally US Forest Service)"
+  },
+  {
+   "file": "bark_platanus.png",
+   "kind": "bark",
+   "description": "London plane (Platanus x acerifolia) bark, Basel, Switzerland",
+   "title": "Platanus x acerifolia Basel.jpg",
+   "crop": [
+    0.04,
+    0.08,
+    0.96,
+    0.77
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Platanus_x_acerifolia_Basel.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Platanus_x_acerifolia_Basel.jpg",
+   "sha1": "c553dba014b43355dacff109e75bbab8ffeca11e",
+   "width": 3024,
+   "height": 4032,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Kmtextor"
+  },
+  {
+   "file": "leaf_prunus.png",
+   "kind": "cutout",
+   "description": "Prunus serrulata, Auckland Museum Herbarium AK370737 (Rangihaeata, Golden Bay, NZ, 2016); collector C. D. Kilgour, det. R. O. Gardner. Image: Auckland Museum",
+   "title": "Prunus serrulata (Smith) Lindl. (AM AK370737).jpg",
+   "crop": [
+    0.11,
+    0.02,
+    0.86,
+    0.45
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Prunus_serrulata_(Smith)_Lindl._(AM_AK370737).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Prunus_serrulata_%28Smith%29_Lindl._%28AM_AK370737%29.jpg",
+   "sha1": "12f4a3f8cce142e0d1ad6f104d58dffdba18fbb1",
+   "width": 1202,
+   "height": 1600,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "R. O. Gardner; Auckland Museum"
+  },
+  {
+   "file": "bark_prunus.png",
+   "kind": "bark",
+   "description": "Wild cherry or gean (Prunus avium), mature trunk with horizontal lenticels",
+   "title": "Gean lenticels.JPG",
+   "crop": [
+    0.28,
+    0.45,
+    0.74,
+    0.79
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Gean_lenticels.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Gean_lenticels.JPG",
+   "sha1": "b3e03d1813effaf71b39ffbdaeeee6a71d38b81d",
+   "width": 1712,
+   "height": 2288,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Rosser1954 (Roger Griffith)"
+  },
+  {
+   "file": "leaf_ulmus.png",
+   "kind": "cutout",
+   "description": "Elm (Ulmus 'Cathedral', U. davidiana var. japonica × U. pumila) leaf on a white sheet: ovate, doubly serrate, uneven base",
+   "title": "AB Ulmus Cathedral leaf.JPG",
+   "crop": [
+    0.24,
+    0.03,
+    0.91,
+    0.9
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:AB_Ulmus_Cathedral_leaf.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/AB_Ulmus_Cathedral_leaf.JPG",
+   "sha1": "26737cf914ec1f0dd84f461cdd2842c5d68d7941",
+   "width": 1398,
+   "height": 1843,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "Ronnie Nijboer"
+  },
+  {
+   "file": "bark_ulmus.png",
+   "kind": "bark",
+   "description": "Siberian elm (Ulmus pumila) bark: interlacing ridges and furrows",
+   "title": "Siberian Elm (Ulmus pumila) bark detail.jpg",
+   "crop": [
+    0.1,
+    0.02,
+    0.9,
+    0.98
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Siberian_Elm_(Ulmus_pumila)_bark_detail.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Siberian_Elm_%28Ulmus_pumila%29_bark_detail.jpg",
+   "sha1": "c6d1a080e4420f9f49f7581bf34c538454aaa6f7",
+   "width": 2057,
+   "height": 1725,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "MONGO"
+  },
+  {
+   "file": "leaf_tilia.png",
+   "kind": "cutout",
+   "description": "Large-leaved lime (Tilia platyphyllos, as T. grandifolia), one heart-shaped leaf from plate 52 of F. G. Kohl, Die officinellen Pflanzen der Pharmacopoea Germanica (1895)",
+   "title": "Tilia platyphyllos Scop. (as Tilia grandifolia Ehrh. ex Koch) in Kohl 1895, plate 52.png",
+   "crop": [
+    0.08,
+    0.205,
+    0.302,
+    0.389
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Tilia_platyphyllos_Scop._(as_Tilia_grandifolia_Ehrh._ex_Koch)_in_Kohl_1895,_plate_52.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Tilia_platyphyllos_Scop._%28as_Tilia_grandifolia_Ehrh._ex_Koch%29_in_Kohl_1895%2C_plate_52.png",
+   "sha1": "9e4499375b59a5b19119445b8b48d8bfd64682c9",
+   "width": 2011,
+   "height": 2677,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "Friedrich Georg Kohl"
+  },
+  {
+   "file": "bark_tilia.png",
+   "kind": "bark",
+   "description": "Silver lime (Tilia tomentosa) trunk bark, Adenauerpark, Speyer, Germany (2013)",
+   "title": "20130817Tilia tomentosa8.jpg",
+   "crop": [
+    0.0,
+    0.04,
+    0.32,
+    0.47
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:20130817Tilia_tomentosa8.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/20130817Tilia_tomentosa8.jpg",
+   "sha1": "8ba936465e1e9b17a844ebde7064cc436b633b3d",
+   "width": 3648,
+   "height": 2736,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "AnRo0002"
+  },
+  {
+   "file": "leaf_eucalyptus.png",
+   "kind": "cutout",
+   "description": "River red gum (Eucalyptus camaldulensis var. obtusa), Auckland Museum Herbarium AK346107 (Brand Highway near Hill River, Western Australia, 1994); collector C. E. Ecroyd, det. S. D. Hopper: a spray of adult lanceolate, falcate leaves with buds. Image: Auckland Museum",
+   "title": "Eucalyptus camaldulensis obtusa Denhardt (AM AK346107).jpg",
+   "crop": [
+    0.12,
+    0.005,
+    0.82,
+    0.5
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Eucalyptus_camaldulensis_obtusa_Denhardt_(AM_AK346107).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Eucalyptus_camaldulensis_obtusa_Denhardt_%28AM_AK346107%29.jpg",
+   "sha1": "cceb3bf0ff7fab8c47c27ea15ab516ca7e01f07b",
+   "width": 4712,
+   "height": 7424,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "S. D. Hopper; Auckland Museum"
+  },
+  {
+   "file": "bark_eucalyptus.png",
+   "kind": "bark",
+   "description": "River red gum (Eucalyptus camaldulensis) smooth bark shedding in patches, mottled white and grey (2006)",
+   "title": "Ecorce gommier rouge.jpg",
+   "crop": [
+    0.3,
+    0.25,
+    1.0,
+    0.75
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Ecorce_gommier_rouge.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Ecorce_gommier_rouge.jpg",
+   "sha1": "fda6b8b8308b781952d27bb8020bd7cc4336d32b",
+   "width": 768,
+   "height": 1024,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Paul Venter"
+  },
+  {
+   "file": "leaf_betula.png",
+   "kind": "cutout",
+   "description": "Paper birch (canoe birch, Betula papyrifera, labelled Betula alba var. papyrifera) leaf on a herbarium sheet, Woods on Mt. Tom, Woodstock, Vermont (1918), Billings-Kittredge Herbaria",
+   "title": "Betula Alba (Canoe Birch) in Billings-Kittredge Herbaria (754f06fa-dceb-45f2-b054-10547ad39e92).tif",
+   "crop": [
+    0.655,
+    0.559,
+    0.893,
+    0.706
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Betula_Alba_(Canoe_Birch)_in_Billings-Kittredge_Herbaria_(754f06fa-dceb-45f2-b054-10547ad39e92).tif",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Betula_Alba_%28Canoe_Birch%29_in_Billings-Kittredge_Herbaria_%28754f06fa-dceb-45f2-b054-10547ad39e92%29.tif",
+   "sha1": "26219d7dc5760ad920e91f18e05360b88dcba07f",
+   "width": 5690,
+   "height": 7782,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "NPS/Boston Photo Imaging"
+  },
+  {
+   "file": "bark_betula.png",
+   "kind": "bark",
+   "description": "Silver birch (Betula pendula) trunk bark, Rheinbogen, Hockenheim, Germany (March 2013)",
+   "title": "20130315Birke Hockenheim2.jpg",
+   "crop": [
+    0.25,
+    0.5,
+    0.6,
+    0.765
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:20130315Birke_Hockenheim2.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/20130315Birke_Hockenheim2.jpg",
+   "sha1": "c46a728fd992b6253ddd7f66d3765ccb4ba0572b",
+   "width": 1875,
+   "height": 2500,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "AnRo0002"
+  },
+  {
+   "file": "leaf_picea.png",
+   "kind": "needle",
+   "description": "Blue spruce (Picea pungens) shoots against a dark background, North Dakota (USDA-NRCS PLANTS Database)",
+   "title": "Picea pungens branch.jpg",
+   "crop": [
+    0.0,
+    0.31,
+    0.61,
+    0.96
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Picea_pungens_branch.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Picea_pungens_branch.jpg",
+   "sha1": "fc7ccc7bbb255c291644b110674ebc8fe7e93e7d",
+   "width": 1536,
+   "height": 1036,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "USDA-NRCS PLANTS Database / Herman, D.E. et al. 1996. North Dakota tree handbook. USDA NRCS ND State Soil Conservation Committee; NDSU Extension and Western Area Power Admin., Bismarck, ND.",
+   "background": "border"
+  },
+  {
+   "file": "bark_picea.png",
+   "kind": "bark",
+   "description": "Norway spruce (Picea abies) trunk bark: scaly grey-brown plates",
+   "title": "Norway Spruce bark detail.jpg",
+   "crop": [
+    0.02,
+    0.03,
+    0.72,
+    0.96
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Norway_Spruce_bark_detail.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Norway_Spruce_bark_detail.jpg",
+   "sha1": "d924e8e4260f7dd91c29bfd1af1c7e255eab4faa",
+   "width": 2816,
+   "height": 2112,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "MONGO"
+  },
+  {
+   "file": "leaf_carpinus.png",
+   "kind": "cutout",
+   "description": "European hornbeam (Carpinus betulus), one doubly serrated ovate leaf with its parallel veins, from plate 162 of O. W. Thomé, Flora von Deutschland, Österreich und der Schweiz (1885), cleaned version on white",
+   "title": "Illustration Carpinus betulus 1.jpg",
+   "crop": [
+    0.055,
+    0.285,
+    0.452,
+    0.407
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Illustration_Carpinus_betulus_1.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Illustration_Carpinus_betulus_1.jpg",
+   "sha1": "0ef123bd58b8336c50347b8a0b692d66e433cd79",
+   "width": 1396,
+   "height": 2258,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Otto Wilhelm Thomé",
+   "background": "border",
+   "contrast": 0.55
+  },
+  {
+   "file": "bark_carpinus.png",
+   "kind": "bark",
+   "description": "European hornbeam (Carpinus betulus) trunk bark, smooth grey with pale sinuous streaks, Křivoklátsko PLA, Czechia",
+   "title": "Carpinus betulus bark Křivoklátsko.jpg",
+   "crop": [
+    0.36,
+    0.25,
+    0.6,
+    0.43
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Carpinus_betulus_bark_K%C5%99ivokl%C3%A1tsko.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Carpinus_betulus_bark_K%C5%99ivokl%C3%A1tsko.jpg",
+   "sha1": "91b11ff7b06fd70cf2a14123228678b12ab35edf",
+   "width": 3024,
+   "height": 4032,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "Nefronus"
+  },
+  {
+   "file": "leaf_malus.png",
+   "kind": "cutout",
+   "description": "Malus × domestica (apple), Auckland Museum Herbarium AK363543 (Puketi Forest, Northland, NZ, 2017; a wilding apple); collector and det. E. K. Cameron. Upper leafy shoot: ovate, finely serrate leaves. Image: Auckland Museum",
+   "title": "Malus x domestica Borkh. (AM AK363543).jpg",
+   "crop": [
+    0.33,
+    0.0,
+    0.93,
+    0.355
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Malus_x_domestica_Borkh._(AM_AK363543).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Malus_x_domestica_Borkh._%28AM_AK363543%29.jpg",
+   "sha1": "8bdf5b31e4997d88791693bfeb02deab07a52cdc",
+   "width": 5209,
+   "height": 7671,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Ewen Cameron; Auckland Museum"
+  },
+  {
+   "file": "bark_malus.png",
+   "kind": "bark",
+   "description": "Siberian crabapple (Malus baccata), mature stem: grey-brown bark broken into small scaly flaking plates, with lichen",
+   "title": "MalusBaccataTrunk.jpg",
+   "crop": [
+    0.71,
+    0.145,
+    0.9,
+    0.287
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:MalusBaccataTrunk.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/MalusBaccataTrunk.jpg",
+   "sha1": "1310748dd943828a5f2549e2fed68af198e889c6",
+   "width": 2112,
+   "height": 2816,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Chhe"
   }
  ]
 }

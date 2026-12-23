@@ -80,12 +80,14 @@ def test_a_cultivar_rule_overrides_the_species() -> None:
     assert r.models == ("aspen_medium",)
     r = res("Prunus serrulata 'Pendula'")  # a weeping cherry
     assert (r.form, r.models) == ("weeping", ("weeping",))
-    assert res(genus="Prunus", species="serrulata", cultivar="Kanzan").form == "small_round"
-    assert res("Betula pendula").form == "broad_round"  # silver birch: upright, not weeping
+    # a cultivar with no rule keeps its species' model (library 1.6.0: prunus_small)
+    assert res(genus="Prunus", species="serrulata", cultivar="Kanzan").model == "prunus_small"
+    # silver birch: upright, not weeping (library 1.7.0: its own model)
+    assert res("Betula pendula").model == "betula_medium"
 
 
 def test_genus_forms_give_an_archetype_and_candidate_models() -> None:
-    r = res("Prunus serrulata")
+    r = res("Lagerstroemia indica")  # no model of its own: its genus form's models
     assert (r.form, r.archetype, r.via, r.leaf) == ("small_round", "round_broadleaf", "form", "D")
     assert "multistem" in r.models
     r = res("Phoenix roebelenii")  # not listed by the feather palm: its genus form is
@@ -120,6 +122,8 @@ def test_tables_are_consistent() -> None:
     # Every model is reachable from some taxon or form, or is a state of a tree (dying,
     # dead, cut; ADR 0096), chosen by its state rather than a taxon
     reach = set(INDEX.values()) | {m for f in TABLE.forms.values() for m in f["models"]}
+    groups = taxa.size_groups(TREE_MODELS)  # a size listing no species: via its partners
+    reach |= {m for r in list(reach) for m in groups.get(r, ())}
     states = {m["name"] for m in TREE_MODELS if m.get("state")}
     assert reach | states == names and not reach & states
 
@@ -224,9 +228,35 @@ def test_a_named_model_brings_its_size_group() -> None:
     assert pick == ["plat_s", "plat_m"]
 
 
+def test_a_size_without_species_is_drawn_through_its_group() -> None:
+    """A grouped model may list no species: it is a candidate for its partners' names."""
+    models = [
+        {"name": "pp", "shapes": ["conifer"], "species": ["Pinus pinea"], "group": "pp"},
+        {"name": "pp_small", "shapes": ["conifer"], "group": "pp"},
+    ]
+    index = taxa.model_index(models)
+    assert index == {"Pinus pinea": "pp"}
+    shapes = {m["name"]: tuple(m["shapes"]) for m in models}
+    r = taxa.resolve(taxa.Taxon("Pinus", "pinea"), TABLE, index, shapes, taxa.size_groups(models))
+    assert r.models == ("pp", "pp_small")
+
+
 def test_shipped_groups_are_consistent() -> None:
     """Every model in a shipped size group has a height range, and a group's models
     share their archetypes, so a size choice never changes a tree's shape class."""
     for name, members in taxa.size_groups(TREE_MODELS).items():
         assert name in MODEL_HEIGHTS, name
         assert len({SHAPES[m][0] for m in members}) == 1, members
+
+
+def test_species_synonyms_move_a_name_before_any_lookup() -> None:
+    """taxa.json species_fixes: the Japanese pagoda tree is no longer a Sophora, so it
+    must not take a kōwhai model listed under the bare genus."""
+    models = [{"name": "kowhai", "shapes": ["round_broadleaf"], "species": ["Sophora"]}]
+    index = taxa.model_index(models)
+    shapes = {"kowhai": ("round_broadleaf",)}
+    r = taxa.resolve(taxa.parse("Sophora japonica"), TABLE, index, shapes)
+    assert r.model is None and r.form == TABLE.genera["Styphnolobium"]["form"]
+    assert taxa.resolve(taxa.parse("Sophora microphylla"), TABLE, index, shapes).model == ("kowhai")
+    for old, new in TABLE.species_fixes.items():  # every target genus is in the table
+        assert len(old.split()) == len(new.split()) == 2 and new.split()[0] in TABLE.genera

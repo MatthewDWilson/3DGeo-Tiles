@@ -1,0 +1,61 @@
+{
+  "_note": "Small eucalypt (yellow gum E. leucoxylon street form, mallees and small gums such as E. torquata, E. erythrocorys): EZ-Tree 'Ash Medium' scaled down to 4 crooked stems from a short base (start 0.04, the mallee/multi-stem habit), rising steeply (16 deg), each with a clumped, drooping crown of hanging leaves (start 0.5, angle 20): a vase-shaped, open, irregular crown (H/W 1.27). Kept under 90% of the 12,000-triangle small budget. Seed 12345.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 10,
+      "1": 24,
+      "2": 7,
+      "3": 3.5
+    },
+    "start": {
+      "1": 0.04,
+      "2": 0.4,
+      "3": 0.3
+    },
+    "angle": {
+      "1": 16,
+      "2": 38,
+      "3": 40
+    },
+    "children": {
+      "0": 4,
+      "1": 4,
+      "2": 3
+    },
+    "gnarliness": {
+      "0": 0.12,
+      "1": 0.28,
+      "2": 0.25,
+      "3": 0.15
+    },
+    "force": {
+      "strength": -0.01
+    },
+    "radius": {
+      "0": 0.8
+    },
+    "sections": {
+      "0": 8,
+      "1": 6,
+      "2": 4,
+      "3": 3
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "twist": {
+      "0": 0,
+      "1": 0
+    }
+  },
+  "leaves": {
+    "count": 13,
+    "size": 1.5,
+    "angle": 20,
+    "start": 0.5
+  }
+}

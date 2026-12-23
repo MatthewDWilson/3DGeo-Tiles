@@ -1129,6 +1129,780 @@
    "added_in": "1.3.0",
    "status": "own",
    "seed": 12345
+  },
+  "acer_medium": {
+   "genus": "Acer",
+   "family": "Sapindaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_acer.png",
+    "leaf_acer.png"
+   ],
+   "status": "own",
+   "species": [
+    "Acer",
+    "Acer platanoides",
+    "Acer pseudoplatanus",
+    "Acer saccharinum",
+    "Acer rubrum",
+    "Acer saccharum"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides acer_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Acer_platanoides",
+    "https://en.wikipedia.org/wiki/Acer_pseudoplatanus",
+    "https://commons.wikimedia.org/wiki/File:Acer_pseudoplatanus_Chaltenbrunnen.jpg",
+    "https://commons.wikimedia.org/wiki/Category:Acer_platanoides"
+   ],
+   "added_in": "1.6.0"
+  },
+  "acer_small": {
+   "genus": "Acer",
+   "family": "Sapindaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_acer.png",
+    "leaf_acer.png"
+   ],
+   "status": "own",
+   "species": [
+    "Acer campestre",
+    "Acer palmatum",
+    "Acer buergerianum",
+    "Acer tataricum",
+    "Acer griseum"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides acer_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Acer_campestre",
+    "https://commons.wikimedia.org/wiki/Category:Acer_campestre"
+   ],
+   "added_in": "1.6.0"
+  },
+  "platanus_medium": {
+   "genus": "Platanus",
+   "species": [
+    "Platanus",
+    "Platanus acerifolia",
+    "Platanus hispanica",
+    "Platanus orientalis",
+    "Platanus occidentalis"
+   ],
+   "family": "Platanaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides platanus_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_platanus.png",
+    "leaf_platanus.png"
+   ],
+   "references": [
+    "https://commons.wikimedia.org/wiki/File:Platane_am_Bahnhof_Langen.jpg",
+    "https://commons.wikimedia.org/wiki/File:Platanus_hispanica.jpg",
+    "https://commons.wikimedia.org/wiki/File:Platanus_hispanica_Meise_Nationale_Plantentuin.jpg",
+    "https://commons.wikimedia.org/wiki/File:Platan_javorolist%C3%BD,_Hyde_Park,_Westminster,_Lond%C3%BDn.jpg",
+    "https://en.wikipedia.org/wiki/Platanus_%C3%97_acerifolia"
+   ],
+   "status": "own",
+   "added_in": "1.6.0"
+  },
+  "platanus_small": {
+   "genus": "Platanus",
+   "species": [],
+   "family": "Platanaceae",
+   "form": "broad_round",
+   "size": "small",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides platanus_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_platanus.png",
+    "leaf_platanus.png"
+   ],
+   "references": [
+    "https://commons.wikimedia.org/wiki/File:A_young_Platanus_tree.png",
+    "https://commons.wikimedia.org/wiki/File:Platanus_hispanica.jpg",
+    "https://en.wikipedia.org/wiki/Platanus_%C3%97_acerifolia"
+   ],
+   "status": "own",
+   "added_in": "1.6.0"
+  },
+  "prunus_medium": {
+   "genus": "Prunus",
+   "species": [
+    "Prunus avium",
+    "Prunus"
+   ],
+   "family": "Rosaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides prunus_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_prunus.png",
+    "leaf_prunus.png"
+   ],
+   "references": [
+    "https://commons.wikimedia.org/wiki/File:Wildkirsche_bei_Mottingeramt_01_2014-10_NDM_KR-100.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kirsche_Wenigh%C3%B6sbach,_2.jpg",
+    "https://en.wikipedia.org/wiki/Prunus_avium"
+   ],
+   "status": "own",
+   "added_in": "1.6.0"
+  },
+  "prunus_small": {
+   "genus": "Prunus",
+   "species": [
+    "Prunus serrulata",
+    "Prunus cerasifera",
+    "Prunus × yedoensis"
+   ],
+   "family": "Rosaceae",
+   "form": "vase_upright",
+   "size": "small",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides prunus_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_prunus.png",
+    "leaf_prunus.png"
+   ],
+   "references": [
+    "https://commons.wikimedia.org/wiki/File:Kanzan_Cherry_Tree.jpg",
+    "https://commons.wikimedia.org/wiki/File:2026-08-08_09_01_07_Kanzan_Cherry_along_Terrace_Boulevard_in_the_Parkway_Village_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg",
+    "https://commons.wikimedia.org/wiki/File:Prunus_%27Kanzan%27,_Christchurch_Botanic_Gardens,_Canterbury,_New_Zealand_15.jpg",
+    "https://en.wikipedia.org/wiki/Prunus_serrulata"
+   ],
+   "status": "own",
+   "added_in": "1.6.0"
+  },
+  "ulmus_medium": {
+   "genus": "Ulmus",
+   "species": [
+    "Ulmus americana",
+    "Ulmus hollandica",
+    "Ulmus procera",
+    "Ulmus glabra",
+    "Ulmus minor",
+    "Ulmus laevis",
+    "Ulmus davidiana",
+    "Ulmus carpinifolia",
+    "Ulmus"
+   ],
+   "family": "Ulmaceae",
+   "form": "vase_upright",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides ulmus_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_ulmus.png",
+    "leaf_ulmus.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Ulmus_americana",
+    "https://en.wikipedia.org/wiki/Ulmus_%C3%97_hollandica",
+    "https://en.wikipedia.org/wiki/Ulmus_minor"
+   ],
+   "status": "own",
+   "added_in": "1.6.0"
+  },
+  "ulmus_small": {
+   "genus": "Ulmus",
+   "species": [
+    "Ulmus pumila",
+    "Ulmus parvifolia"
+   ],
+   "family": "Ulmaceae",
+   "form": "vase_upright",
+   "size": "small",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides ulmus_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_ulmus.png",
+    "leaf_ulmus.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Ulmus_parvifolia",
+    "https://en.wikipedia.org/wiki/Ulmus_pumila"
+   ],
+   "status": "own",
+   "added_in": "1.6.0"
+  },
+  "tilia_medium": {
+   "genus": "Tilia",
+   "species": [
+    "Tilia",
+    "Tilia platyphyllos",
+    "Tilia × europaea",
+    "Tilia tomentosa",
+    "Tilia americana"
+   ],
+   "family": "Malvaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides tilia_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_tilia.png",
+    "leaf_tilia.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Tilia_%C3%97_europaea",
+    "https://en.wikipedia.org/wiki/Tilia_cordata",
+    "https://commons.wikimedia.org/wiki/Category:Tilia_%C3%97_europaea_(avenues)",
+    "https://commons.wikimedia.org/wiki/Category:Lime_streets",
+    "https://commons.wikimedia.org/wiki/File:20141107Tilia_cordata4.jpg"
+   ],
+   "status": "own",
+   "added_in": "1.6.0"
+  },
+  "tilia_small": {
+   "genus": "Tilia",
+   "species": [
+    "Tilia cordata"
+   ],
+   "family": "Malvaceae",
+   "form": "broad_round",
+   "size": "small",
+   "regions": [
+    "Europe",
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides tilia_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_tilia.png",
+    "leaf_tilia.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Tilia_cordata",
+    "https://commons.wikimedia.org/wiki/File:20130705Tilia_cordata3.jpg",
+    "https://commons.wikimedia.org/wiki/Category:Tilia_cordata_(cultivated)"
+   ],
+   "status": "own",
+   "added_in": "1.6.0"
+  },
+  "eucalyptus_medium": {
+   "genus": "Eucalyptus",
+   "family": "Myrtaceae",
+   "form": "eucalypt_open",
+   "regions": [
+    "Oceania",
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_eucalyptus.png",
+    "leaf_eucalyptus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Eucalyptus",
+    "Eucalyptus camaldulensis",
+    "Eucalyptus globulus",
+    "Eucalyptus viminalis",
+    "Eucalyptus sideroxylon",
+    "Eucalyptus microcarpa"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides eucalyptus_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Eucalyptus_camaldulensis",
+    "https://en.wikipedia.org/wiki/Eucalyptus_globulus",
+    "https://commons.wikimedia.org/wiki/Category:Eucalyptus_camaldulensis",
+    "https://commons.wikimedia.org/wiki/File:Eucalyptus_camaldulensis_obtusa_Denhardt_(AM_AK346107).jpg"
+   ],
+   "added_in": "1.7.0"
+  },
+  "eucalyptus_small": {
+   "genus": "Eucalyptus",
+   "family": "Myrtaceae",
+   "form": "eucalypt_open",
+   "regions": [
+    "Oceania",
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_eucalyptus.png",
+    "leaf_eucalyptus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Eucalyptus leucoxylon",
+    "Eucalyptus torquata",
+    "Eucalyptus erythrocorys",
+    "Eucalyptus platypus",
+    "Eucalyptus caesia"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides eucalyptus_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Eucalyptus_leucoxylon",
+    "https://en.wikipedia.org/wiki/Mallee_(habit)"
+   ],
+   "added_in": "1.7.0"
+  },
+  "betula_medium": {
+   "genus": "Betula",
+   "family": "Betulaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_betula.png",
+    "leaf_betula.png"
+   ],
+   "status": "own",
+   "species": [
+    "Betula",
+    "Betula pendula",
+    "Betula pubescens",
+    "Betula papyrifera",
+    "Betula alleghaniensis",
+    "Betula lenta"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides betula_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Betula_pendula",
+    "https://commons.wikimedia.org/wiki/Category:Solitary_Betula_pendula",
+    "https://commons.wikimedia.org/wiki/File:Silver_birch_Betula_pendula_in_Autumn_Bounds_Green_Road_Wood_Green_London_England.jpg",
+    "https://en.wikipedia.org/wiki/Betula_papyrifera"
+   ],
+   "added_in": "1.7.0"
+  },
+  "betula_small": {
+   "genus": "Betula",
+   "family": "Betulaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_betula.png",
+    "leaf_betula.png"
+   ],
+   "status": "own",
+   "species": [
+    "Betula utilis",
+    "Betula utilis var. jacquemontii",
+    "Betula nigra",
+    "Betula populifolia",
+    "Betula albosinensis",
+    "Betula ermanii"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides betula_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Betula_utilis",
+    "https://commons.wikimedia.org/wiki/Category:Betula_utilis_var._jacquemontii",
+    "https://en.wikipedia.org/wiki/Betula_nigra"
+   ],
+   "added_in": "1.7.0"
+  },
+  "picea_medium": {
+   "genus": "Picea",
+   "family": "Pinaceae",
+   "form": "conical_conifer",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_picea.png",
+    "leaf_picea.png"
+   ],
+   "status": "own",
+   "species": [
+    "Picea",
+    "Picea abies",
+    "Picea pungens",
+    "Picea glauca",
+    "Picea orientalis",
+    "Picea sitchensis",
+    "Picea mariana",
+    "Picea rubens",
+    "Picea engelmannii"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides picea_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Picea_abies",
+    "https://en.wikipedia.org/wiki/Picea_pungens",
+    "https://commons.wikimedia.org/wiki/File:Picea_pungens_USDA1.jpg",
+    "https://commons.wikimedia.org/wiki/Category:Picea_abies"
+   ],
+   "added_in": "1.7.0"
+  },
+  "picea_small": {
+   "genus": "Picea",
+   "family": "Pinaceae",
+   "form": "conical_conifer",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_picea.png",
+    "leaf_picea.png"
+   ],
+   "status": "own",
+   "species": [
+    "Picea omorika",
+    "Picea omorica",
+    "Picea breweriana"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides picea_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Picea_omorika",
+    "https://en.wikipedia.org/wiki/Picea_pungens",
+    "https://commons.wikimedia.org/wiki/Category:Picea_omorika"
+   ],
+   "added_in": "1.7.0"
+  },
+  "carpinus_medium": {
+   "genus": "Carpinus",
+   "family": "Betulaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_carpinus.png",
+    "leaf_carpinus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Carpinus",
+    "Carpinus betulus",
+    "Carpinus cordata"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides carpinus_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Carpinus_betulus",
+    "https://commons.wikimedia.org/wiki/Category:Carpinus_betulus",
+    "https://commons.wikimedia.org/wiki/Category:Carpinus_betulus_in_winter",
+    "https://commons.wikimedia.org/wiki/File:Carpinus_betulus_bark_K%C5%99ivokl%C3%A1tsko.jpg"
+   ],
+   "added_in": "1.7.0"
+  },
+  "carpinus_small": {
+   "genus": "Carpinus",
+   "family": "Betulaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_carpinus.png",
+    "leaf_carpinus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Carpinus caroliniana",
+    "Carpinus caroliana",
+    "Carpinus japonica",
+    "Carpinus orientalis",
+    "Carpinus turczaninowii",
+    "Carpinus turczaninovii"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides carpinus_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Carpinus_caroliniana",
+    "https://commons.wikimedia.org/wiki/Category:Carpinus_caroliniana",
+    "https://en.wikipedia.org/wiki/Carpinus_betulus"
+   ],
+   "added_in": "1.7.0"
+  },
+  "malus_medium": {
+   "genus": "Malus",
+   "species": [
+    "Malus",
+    "Malus domestica",
+    "Malus sylvestris",
+    "Malus pumila",
+    "Malus communis"
+   ],
+   "family": "Rosaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides malus_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_malus.png",
+    "leaf_malus.png"
+   ],
+   "references": [
+    "https://commons.wikimedia.org/wiki/File:Kaunas,_senoji_obelis.JPG",
+    "https://commons.wikimedia.org/wiki/Category:Kaunas_Old_Apple_Tree",
+    "https://commons.wikimedia.org/wiki/Category:Malus_domestica_(bark)",
+    "https://en.wikipedia.org/wiki/Apple",
+    "https://en.wikipedia.org/wiki/Malus_sylvestris"
+   ],
+   "status": "own",
+   "added_in": "1.7.0"
+  },
+  "malus_small": {
+   "genus": "Malus",
+   "species": [
+    "Malus floribunda",
+    "Malus adstringens",
+    "Malus baccata",
+    "Malus purpurea",
+    "Malus zumi",
+    "Malus ioensis",
+    "Malus toringo",
+    "Malus prunifolia",
+    "Malus moerlandsii",
+    "Malus hupehensis",
+    "Malus sargentii",
+    "Malus spectabilis",
+    "Malus sieboldii",
+    "Malus micromalus",
+    "Malus robusta"
+   ],
+   "family": "Rosaceae",
+   "form": "small_round",
+   "size": "small",
+   "regions": [
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides malus_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_malus.png",
+    "leaf_malus.png"
+   ],
+   "references": [
+    "https://commons.wikimedia.org/wiki/File:Japanese_CrabApple_(Malus_floribunda)_8763.jpg",
+    "https://commons.wikimedia.org/wiki/File:Malus_floribunda,_mid_April_2023.jpg",
+    "https://commons.wikimedia.org/wiki/File:Crabapple_Tree_on_Church_Street_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:MalusBaccataTrunk.jpg",
+    "https://en.wikipedia.org/wiki/Malus_floribunda"
+   ],
+   "status": "own",
+   "added_in": "1.7.0"
   }
  }
 }
