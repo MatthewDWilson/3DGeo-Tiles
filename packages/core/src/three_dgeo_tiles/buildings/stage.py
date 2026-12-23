@@ -39,7 +39,7 @@ import shapely
 import shapely.affinity
 from shapely.geometry.base import BaseGeometry
 
-from three_dgeo_tiles import crs, provenance, textures
+from three_dgeo_tiles import crs, detail, provenance, textures
 from three_dgeo_tiles.buildings import archetypes as arch_mod
 from three_dgeo_tiles.buildings import colour
 from three_dgeo_tiles.buildings import roofs as roofs_mod
@@ -80,6 +80,7 @@ from three_dgeo_tiles.gltf.writer import (
     GltfEncoding,
     MaterialSpec,
     PrimitiveSpec,
+    TextureSlot,
     TextureSpec,
     write_glb,
 )
@@ -638,17 +639,33 @@ class Texturing:
         return "walls", WallTexture(self.walls, self.bay_m, self.storey_m, self.blank)
 
 
+#: Pixels a side of each roof normal map (ADR 0118). Gravel is noise, which PNG
+#: cannot compress, so it is coarser (5 KB against 26 KB at 128 px).
+ROOF_NORMAL_PX: Mapping[str, int] = {"corrugated": 128, "tile": 128, "membrane": 128, "gravel": 64}
+
+
 def roof_textures(rt: Mapping[str, Any] | None, roughness: float) -> dict[str, RoofTexture]:
     """The style's roof textures, by pattern (none without ``roof_texture``)."""
     if not rt:
         return {}
     seed = int(rt["seed"])
+    relief = rt.get("relief") or {}  # ADR 0118: a normal map for the patterns listed
+
+    def normal(p: str) -> TextureSlot | None:
+        if p not in relief:
+            return None
+        png = detail.roof_normal_png(
+            p, ROOF_NORMAL_PX[p], float(rt["tile_m"][p]), float(relief[p]), seed
+        )
+        return TextureSlot(TextureSpec(png, "image/png", repeat=True))
+
     return {
         p: RoofTexture(
             MaterialSpec(
                 f"buildings-roofs-{p}",
                 roughness=roughness,
                 texture=TextureSpec(textures.roof(p, seed), repeat=True),
+                normal_texture=normal(p),
             ),
             float(rt["tile_m"][p]),
             textures.roof_mean(p, seed),
@@ -981,14 +998,21 @@ def _textured_tile_glb(
             continue
         enu_all = np.concatenate(d["pos"])
         boxes.append(Box.from_points(enu_all))
+        nrm_all = np.concatenate(d["nrm"])
+        uv_all = np.concatenate(d["uv"]) if d["uv"] else None
+        tangents = None
+        if mat.normal_texture is not None and uv_all is not None:  # ADR 0118
+            tangents = detail.uv_tangents(enu_all, uv_all, nrm_all)
+            tangents[:, :3] = enu_to_gltf(tangents[:, :3])
         specs.append(
             PrimitiveSpec(
                 positions=enu_to_gltf(enu_all),
-                normals=enu_to_gltf(np.concatenate(d["nrm"])),
+                normals=enu_to_gltf(nrm_all),
                 indices=np.arange(len(enu_all), dtype=np.int64).reshape(-1, 3),
                 feature_ids=np.concatenate(d["fid"]),
                 colors=np.concatenate(d["col"]),
-                texcoords=np.concatenate(d["uv"]) if d["uv"] else None,
+                texcoords=uv_all,
+                tangents=tangents,
                 material=mat,
                 label="buildings",
                 name=f"buildings-{name}",
@@ -1315,6 +1339,14 @@ class BuildingsStage:
     lock_roles: tuple[str, ...] = ("buildings_3d", "building_register")
     config_key = "buildings"
     consumes_style = True
+
+    def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any] | None:
+        """The roof normal maps' version and size, only when the style sets roof
+        relief (ADR 0118); the relief values are in the style section itself."""
+        rt = style_of(ctx).section("building").get("roof_texture") or {}
+        if not rt.get("relief"):
+            return None
+        return {"roof_normal": detail.ROOF_NORMAL_VERSION, "roof_normal_px": dict(ROOF_NORMAL_PX)}
 
     def run(
         self, ctx: BuildContext, upstream: Mapping[str, StageResult], ws: Workspace

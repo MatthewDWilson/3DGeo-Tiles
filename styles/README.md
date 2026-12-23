@@ -61,6 +61,22 @@ Kerbs are a style option too: without `road.kerb` there are none, and the transp
 - **Keys:** `classes`, `height_m`, `width_m` and `gap_m` are required. `min_length_m` (default 1) drops shorter pieces. `colour` (default `#b9b6ae`) is the kerb's colour.
 - **Features:** a kerb is part of its road. Clicking it selects the road.
 
+## Roof relief (workstream H, ADR 0118)
+
+Roof relief is a style option: without `building.roof_texture.relief` roofs are what they were.
+
+```json
+"building": {
+  "roof_texture": {
+    "relief": {"corrugated": 0.03, "tile": 0.04, "membrane": 0.01, "gravel": 0.012}
+  }
+}
+```
+
+- **What you get:** each listed roof pattern is lit as if it had its shape: the ribs of corrugated iron, the courses of tiles, the seams of a membrane, the stones of gravel. The roof stays flat geometry; only the lighting changes.
+- **Values:** the height of the pattern in metres, above 0 and at most 0.2. A pattern left out is unchanged.
+- **Needs:** the style's `roof_texture` (the relief follows its patterns and `tile_m`).
+
 ## Street furniture (workstream H, ADR 0112)
 
 A `furniture` section adds a furniture layer to the product: lamps, power poles, benches, bollards, bins and bus stops. **No profile in this folder has the section**, so products have no such layer unless your own style file adds it.

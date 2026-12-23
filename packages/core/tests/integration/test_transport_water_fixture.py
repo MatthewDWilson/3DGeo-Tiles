@@ -663,3 +663,62 @@ def test_kerbs_only_with_the_style_key(built: dict[str, Any], tmp_path: Path) ->
     if validator_main() is not None:
         rep = run_validator(res["transport"].dir / "tileset.json")
         assert rep["numErrors"] == 0 and rep["numWarnings"] == 0, json.dumps(rep)[:2000]
+
+
+def test_roof_normal_maps_only_with_the_style_key(built: dict[str, Any], tmp_path: Path) -> None:
+    """ADR 0118: with ``building.roof_texture.relief`` the listed roof patterns gain
+    a normal map and their primitives tangents; nothing else changes, and the default
+    build has neither."""
+    import dataclasses
+
+    from three_dgeo_tiles.style import default_style_path, load_style
+    from three_dgeo_tiles.validator import run_validator, validator_main
+
+    old = built["res"]
+
+    def summary(root: Path) -> dict[str, dict[str, tuple[bool, bool, int]]]:
+        out: dict[str, dict[str, tuple[bool, bool, int]]] = {}
+        for glb in sorted(root.rglob("*.glb")):
+            g = GLTF2().load_binary(str(glb))
+            out[str(glb.relative_to(root))] = {
+                g.materials[p.material].name: (
+                    g.materials[p.material].normalTexture is not None,
+                    p.attributes.TANGENT is not None,
+                    g.accessors[p.attributes.POSITION].count,
+                )
+                for m in g.meshes
+                for p in m.primitives
+            }
+        return out
+
+    was = summary(old["buildings"].dir)
+    assert was and not any(n or t for prims in was.values() for n, t, _ in prims.values())
+
+    doc = json.loads(default_style_path().read_text(encoding="utf-8"))
+    doc["building"]["roof_texture"]["relief"] = {"corrugated": 0.02, "tile": 0.03}
+    (tmp_path / "schema.json").write_bytes(
+        (default_style_path().parent / "schema.json").read_bytes()
+    )
+    (tmp_path / "relief.json").write_text(json.dumps(doc))
+    ctx = dataclasses.replace(built["ctx"], style=load_style(tmp_path / "relief.json"))
+    res = default_pipeline().run(ctx, until="buildings")
+    assert res["buildings"].fp != old["buildings"].fp and not res["buildings"].skipped
+    assert res["terrain"].fp == old["terrain"].fp
+    new = summary(res["buildings"].dir)
+    assert new.keys() == was.keys()
+    mapped = 0
+    for tile, prims in new.items():
+        assert prims.keys() == was[tile].keys()
+        for name, (normal, tangent, count) in prims.items():
+            want = name in ("buildings-roofs-corrugated", "buildings-roofs-tile")
+            assert normal == tangent == want, (tile, name)
+            assert count == was[tile][name][2]  # the same geometry
+            mapped += want
+    assert mapped >= 1
+    grew = sum(p.stat().st_size for p in res["buildings"].dir.rglob("*.glb")) - sum(
+        p.stat().st_size for p in old["buildings"].dir.rglob("*.glb")
+    )
+    assert 0 < grew < 150_000
+    if validator_main() is not None:
+        rep = run_validator(res["buildings"].dir / "tileset.json")
+        assert rep["numErrors"] == 0 and rep["numWarnings"] == 0, json.dumps(rep)[:2000]
