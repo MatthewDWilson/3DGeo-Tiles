@@ -1,4 +1,2640 @@
 {
  "format": 1,
- "looks": {}
+ "looks": {
+  "intl-precast-slab-block": {
+   "class": "apartment_block",
+   "label": "System-built precast slab block",
+   "eras": "1955-1985",
+   "wall": {
+    "material": "concrete_panel",
+    "palette": [
+     {
+      "colour": "#a8a59c",
+      "weight": 0.52
+     },
+     {
+      "colour": "#c2bdb2",
+      "weight": 0.2
+     },
+     {
+      "colour": "#d5cfc2",
+      "weight": 0.13
+     },
+     {
+      "colour": "#f2efe6",
+      "weight": 0.1
+     },
+     {
+      "colour": "#ead9a0",
+      "weight": 0.05
+     }
+    ]
+   },
+   "trim": {
+    "lightness": -0.1
+   },
+   "windows": {
+    "shape": "landscape",
+    "bay_m": 3.6,
+    "storey_m": 2.8,
+    "width": 0.6,
+    "height": 0.5,
+    "sill_m": 0.9,
+    "frame_m": 0.07,
+    "panes": [
+     2,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#3a3d40",
+      "weight": 0.44
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.22
+     },
+     {
+      "colour": "#4a4f54",
+      "weight": 0.19
+     },
+     {
+      "colour": "#f0ede4",
+      "weight": 0.15
+     }
+    ],
+    "kind": "glazed",
+    "width_m": 1.6,
+    "height_m": 2.2
+   },
+   "roof": {
+    "materials": {
+     "membrane": 0.55,
+     "gravel": 0.35,
+     "green_roof": 0.1
+    },
+    "fallback_palette": [
+     {
+      "colour": "#7a7d80",
+      "weight": 0.63
+     },
+     {
+      "colour": "#706a63",
+      "weight": 0.15
+     },
+     {
+      "colour": "#9a958a",
+      "weight": 0.12
+     },
+     {
+      "colour": "#b8bcbd",
+      "weight": 0.1
+     }
+    ],
+    "eaves_m": 0.0
+   },
+   "balcony": {
+    "share": 0.8,
+    "kind": "loggia"
+   },
+   "typical": {
+    "storeys": 8,
+    "width_m": 48.0,
+    "depth_m": 12.0,
+    "roof_form": "flat"
+   },
+   "porch": {
+    "kind": "canopy",
+    "depth_m": 1.5,
+    "width_share": 0.08
+   }
+  },
+  "intl-precast-apartment-block": {
+   "class": "apartment_block",
+   "label": "Precast panel and glass apartment block",
+   "eras": "1995-now",
+   "wall": {
+    "material": "concrete_panel",
+    "palette": [
+     {
+      "colour": "#b8b0a0",
+      "weight": 0.55
+     },
+     {
+      "colour": "#f2efe6",
+      "weight": 0.2
+     },
+     {
+      "colour": "#4b4d50",
+      "weight": 0.15
+     },
+     {
+      "colour": "#6f8fa3",
+      "weight": 0.1
+     }
+    ]
+   },
+   "trim": {
+    "lightness": -0.15
+   },
+   "windows": {
+    "shape": "landscape",
+    "bay_m": 3.6,
+    "storey_m": 3.0,
+    "width": 0.7,
+    "height": 0.8,
+    "sill_m": 0.0,
+    "frame_m": 0.07,
+    "panes": [
+     2,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#4b4d50",
+      "weight": 0.6
+     },
+     {
+      "colour": "#a9a9a6",
+      "weight": 0.4
+     }
+    ],
+    "kind": "glazed",
+    "width_m": 1.8,
+    "height_m": 2.4
+   },
+   "roof": {
+    "materials": {
+     "concrete_slab": 0.5,
+     "membrane": 0.5
+    },
+    "fallback_palette": [
+     {
+      "colour": "#a9a9a6",
+      "weight": 0.5
+     },
+     {
+      "colour": "#c9cbc8",
+      "weight": 0.3
+     },
+     {
+      "colour": "#888b8a",
+      "weight": 0.2
+     }
+    ],
+    "eaves_m": 0.0
+   },
+   "balcony": {
+    "share": 0.9,
+    "kind": "stacked balcony, glass balustrade"
+   },
+   "typical": {
+    "storeys": 8,
+    "width_m": 40.0,
+    "depth_m": 20.0,
+    "roof_form": "flat"
+   },
+   "porch": {
+    "kind": "canopy",
+    "depth_m": 2.0,
+    "width_share": 0.2
+   }
+  },
+  "intl-glazed-apartment-block": {
+   "class": "apartment_block",
+   "label": "Glazed apartment block",
+   "eras": "2000-now",
+   "wall": {
+    "material": "glass_curtain",
+    "palette": [
+     {
+      "colour": "#8fa3ad",
+      "weight": 0.55
+     },
+     {
+      "colour": "#6b6e70",
+      "weight": 0.3
+     },
+     {
+      "colour": "#3d3f41",
+      "weight": 0.15
+     }
+    ]
+   },
+   "trim": {
+    "lightness": 0.2
+   },
+   "windows": {
+    "shape": "curtain",
+    "bay_m": 3.2,
+    "storey_m": 3.0,
+    "width": 1.0,
+    "height": 1.0,
+    "sill_m": 0.0,
+    "frame_m": 0.07,
+    "panes": [
+     1,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#4a5560",
+      "weight": 0.6
+     },
+     {
+      "colour": "#2f3133",
+      "weight": 0.4
+     }
+    ],
+    "kind": "glazed",
+    "width_m": 1.8,
+    "height_m": 2.4
+   },
+   "roof": {
+    "materials": {
+     "membrane": 0.8,
+     "concrete_slab": 0.2
+    },
+    "fallback_palette": [
+     {
+      "colour": "#a2a2a2",
+      "weight": 0.4
+     },
+     {
+      "colour": "#828686",
+      "weight": 0.3
+     },
+     {
+      "colour": "#c4c7c7",
+      "weight": 0.3
+     }
+    ]
+   },
+   "balcony": {
+    "share": 0.7,
+    "kind": "glass-fronted"
+   },
+   "typical": {
+    "storeys": 6,
+    "width_m": 30.0,
+    "depth_m": 16.0,
+    "roof_form": "flat"
+   },
+   "porch": {
+    "kind": "canopy",
+    "depth_m": 1.5,
+    "width_share": 0.15
+   }
+  },
+  "intl-rainscreen-apartment-block": {
+   "class": "apartment_block",
+   "label": "Panel-clad apartment block",
+   "eras": "2000-now",
+   "wall": {
+    "material": "metal_panel",
+    "palette": [
+     {
+      "colour": "#b8bcbd",
+      "weight": 0.35
+     },
+     {
+      "colour": "#5a5f63",
+      "weight": 0.25
+     },
+     {
+      "colour": "#e6e3d8",
+      "weight": 0.25
+     },
+     {
+      "colour": "#8a6a4a",
+      "weight": 0.15
+     }
+    ]
+   },
+   "trim": {
+    "lightness": -0.1
+   },
+   "windows": {
+    "shape": "portrait",
+    "bay_m": 3.0,
+    "storey_m": 3.0,
+    "width": 0.42,
+    "height": 0.62,
+    "sill_m": 0.3,
+    "frame_m": 0.07,
+    "panes": [
+     2,
+     1
+    ],
+    "shutters": 0.0
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#3a3d40",
+      "weight": 0.5
+     },
+     {
+      "colour": "#6b6a66",
+      "weight": 0.3
+     },
+     {
+      "colour": "#f0ede4",
+      "weight": 0.2
+     }
+    ],
+    "kind": "glazed",
+    "width_m": 1.6,
+    "height_m": 2.3
+   },
+   "roof": {
+    "materials": {
+     "membrane": 0.7,
+     "standing_seam": 0.3
+    },
+    "fallback_palette": [
+     {
+      "colour": "#7a7d80",
+      "weight": 0.6
+     },
+     {
+      "colour": "#b8bcbd",
+      "weight": 0.25
+     },
+     {
+      "colour": "#5a5f63",
+      "weight": 0.15
+     }
+    ],
+    "eaves_m": 0.0
+   },
+   "balcony": {
+    "share": 0.5,
+    "kind": "bolt-on steel balcony"
+   },
+   "typical": {
+    "storeys": 5,
+    "width_m": 28.0,
+    "depth_m": 15.0,
+    "roof_form": "flat"
+   },
+   "porch": {
+    "kind": "canopy",
+    "depth_m": 1.5,
+    "width_share": 0.1
+   }
+  },
+  "intl-metal-clad-retail-shed": {
+   "class": "shop_office_lowrise",
+   "label": "Metal-clad retail shed",
+   "eras": "1980-now",
+   "wall": {
+    "material": "metal_ribbed",
+    "palette": [
+     {
+      "colour": "#e6e2d6",
+      "weight": 0.39
+     },
+     {
+      "colour": "#b8bcbd",
+      "weight": 0.31
+     },
+     {
+      "colour": "#8f969c",
+      "weight": 0.15
+     },
+     {
+      "colour": "#4a4b4d",
+      "weight": 0.08
+     },
+     {
+      "colour": "#6b6e70",
+      "weight": 0.07
+     }
+    ]
+   },
+   "trim": {
+    "lightness": -0.05
+   },
+   "windows": {
+    "shape": "ribbon",
+    "bay_m": 6.0,
+    "storey_m": 6.0,
+    "width": 0.55,
+    "height": 0.3,
+    "sill_m": 0.3,
+    "frame_m": 0.07,
+    "panes": [
+     3,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#3a4248",
+      "weight": 0.61
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.23
+     },
+     {
+      "colour": "#f2f0ea",
+      "weight": 0.08
+     },
+     {
+      "colour": "#4a5560",
+      "weight": 0.08
+     }
+    ],
+    "kind": "shopfront",
+    "width_m": 3.8,
+    "height_m": 2.7
+   },
+   "roof": {
+    "materials": {
+     "corrugated_metal": 0.7,
+     "membrane": 0.3
+    },
+    "fallback_palette": [
+     {
+      "colour": "#b8bcbd",
+      "weight": 0.49
+     },
+     {
+      "colour": "#8f969c",
+      "weight": 0.27
+     },
+     {
+      "colour": "#706a63",
+      "weight": 0.18
+     },
+     {
+      "colour": "#857e76",
+      "weight": 0.06
+     }
+    ],
+    "eaves_m": 0.0
+   },
+   "typical": {
+    "storeys": 1,
+    "width_m": 45.0,
+    "depth_m": 30.0,
+    "roof_form": "gable",
+    "pitch_deg": 6.0
+   },
+   "porch": {
+    "kind": "canopy",
+    "depth_m": 3.0,
+    "width_share": 0.3
+   }
+  },
+  "intl-precast-retail-box": {
+   "class": "shop_office_lowrise",
+   "label": "Precast or tilt-slab shop or supermarket",
+   "eras": "1970-now",
+   "wall": {
+    "material": "concrete_panel",
+    "palette": [
+     {
+      "colour": "#e6e6e0",
+      "weight": 0.36
+     },
+     {
+      "colour": "#b0aca3",
+      "weight": 0.31
+     },
+     {
+      "colour": "#d5cfc2",
+      "weight": 0.16
+     },
+     {
+      "colour": "#8f969c",
+      "weight": 0.09
+     },
+     {
+      "colour": "#6b6e70",
+      "weight": 0.08
+     }
+    ]
+   },
+   "trim": {
+    "lightness": -0.1
+   },
+   "windows": {
+    "shape": "ribbon",
+    "bay_m": 5.0,
+    "storey_m": 4.5,
+    "width": 0.8,
+    "height": 0.53,
+    "sill_m": 0.3,
+    "frame_m": 0.07,
+    "panes": [
+     3,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#4a5560",
+      "weight": 0.42
+     },
+     {
+      "colour": "#2f3133",
+      "weight": 0.3
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.18
+     },
+     {
+      "colour": "#a9a9a6",
+      "weight": 0.1
+     }
+    ],
+    "kind": "shopfront",
+    "width_m": 3.0,
+    "height_m": 2.6
+   },
+   "roof": {
+    "materials": {
+     "corrugated_metal": 0.45,
+     "membrane": 0.3,
+     "gravel": 0.25
+    },
+    "fallback_palette": [
+     {
+      "colour": "#c4c7c7",
+      "weight": 0.39
+     },
+     {
+      "colour": "#8f969c",
+      "weight": 0.27
+     },
+     {
+      "colour": "#706a63",
+      "weight": 0.21
+     },
+     {
+      "colour": "#857e76",
+      "weight": 0.13
+     }
+    ],
+    "eaves_m": 0.0
+   },
+   "typical": {
+    "storeys": 1,
+    "width_m": 38.0,
+    "depth_m": 28.0,
+    "roof_form": "flat"
+   },
+   "porch": {
+    "kind": "canopy",
+    "depth_m": 2.5,
+    "width_share": 0.4
+   }
+  },
+  "intl-big-box-store": {
+   "class": "shop_office_lowrise",
+   "label": "Big-box store",
+   "eras": "1985-now",
+   "wall": {
+    "material": "concrete_panel",
+    "palette": [
+     {
+      "colour": "#b9b4aa",
+      "weight": 0.44
+     },
+     {
+      "colour": "#e6e2d8",
+      "weight": 0.28
+     },
+     {
+      "colour": "#d8d0c0",
+      "weight": 0.18
+     },
+     {
+      "colour": "#9a9c98",
+      "weight": 0.1
+     }
+    ]
+   },
+   "trim": {
+    "lightness": -0.1
+   },
+   "windows": {
+    "shape": "ribbon",
+    "bay_m": 8.0,
+    "storey_m": 7.0,
+    "width": 0.3,
+    "height": 0.3,
+    "sill_m": 0.3,
+    "frame_m": 0.07,
+    "panes": [
+     4,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#3a3f44",
+      "weight": 0.6
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.4
+     }
+    ],
+    "kind": "shopfront",
+    "width_m": 5.0,
+    "height_m": 2.8
+   },
+   "roof": {
+    "materials": {
+     "membrane": 0.9,
+     "gravel": 0.1
+    },
+    "fallback_palette": [
+     {
+      "colour": "#8f9294",
+      "weight": 0.4
+     },
+     {
+      "colour": "#dcdcd8",
+      "weight": 0.35
+     },
+     {
+      "colour": "#5c5c5c",
+      "weight": 0.25
+     }
+    ],
+    "eaves_m": 0.0
+   },
+   "typical": {
+    "storeys": 1,
+    "width_m": 95.0,
+    "depth_m": 65.0,
+    "roof_form": "flat"
+   },
+   "porch": {
+    "kind": "canopy",
+    "depth_m": 4.0,
+    "width_share": 0.17
+   }
+  },
+  "intl-glazed-showroom": {
+   "class": "shop_office_lowrise",
+   "label": "Glazed showroom",
+   "eras": "1990-now",
+   "wall": {
+    "material": "glass_curtain",
+    "palette": [
+     {
+      "colour": "#6f8794",
+      "weight": 0.4
+     },
+     {
+      "colour": "#5d666b",
+      "weight": 0.32
+     },
+     {
+      "colour": "#8fa3ad",
+      "weight": 0.17
+     },
+     {
+      "colour": "#3a3d44",
+      "weight": 0.11
+     }
+    ]
+   },
+   "trim": {
+    "lightness": 0.15
+   },
+   "windows": {
+    "shape": "curtain",
+    "bay_m": 3.0,
+    "storey_m": 4.0,
+    "width": 1.0,
+    "height": 1.0,
+    "sill_m": 0.0,
+    "frame_m": 0.05,
+    "panes": [
+     1,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#3a4248",
+      "weight": 0.52
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.28
+     },
+     {
+      "colour": "#4a5560",
+      "weight": 0.12
+     },
+     {
+      "colour": "#f2f0ea",
+      "weight": 0.08
+     }
+    ],
+    "kind": "glazed",
+    "width_m": 1.8,
+    "height_m": 2.4
+   },
+   "roof": {
+    "materials": {
+     "membrane": 0.6,
+     "gravel": 0.2,
+     "corrugated_metal": 0.2
+    },
+    "fallback_palette": [
+     {
+      "colour": "#8d9399",
+      "weight": 0.69
+     },
+     {
+      "colour": "#c4c7c7",
+      "weight": 0.18
+     },
+     {
+      "colour": "#6f7175",
+      "weight": 0.08
+     },
+     {
+      "colour": "#5e5e5a",
+      "weight": 0.05
+     }
+    ],
+    "eaves_m": 0.0
+   },
+   "typical": {
+    "storeys": 2,
+    "width_m": 25.0,
+    "depth_m": 20.0,
+    "roof_form": "flat"
+   },
+   "porch": {
+    "kind": "canopy",
+    "depth_m": 2.0,
+    "width_share": 0.3
+   }
+  },
+  "intl-block-shop": {
+   "class": "shop_office_lowrise",
+   "label": "Concrete-block shop or service building",
+   "eras": "1950-now",
+   "wall": {
+    "material": "concrete_block",
+    "palette": [
+     {
+      "colour": "#e6e2d8",
+      "weight": 0.4
+     },
+     {
+      "colour": "#b9b4aa",
+      "weight": 0.35
+     },
+     {
+      "colour": "#6f6f6f",
+      "weight": 0.25
+     }
+    ]
+   },
+   "trim": {
+    "lightness": -0.1
+   },
+   "windows": {
+    "shape": "landscape",
+    "bay_m": 5.0,
+    "storey_m": 4.0,
+    "width": 0.7,
+    "height": 0.55,
+    "sill_m": 0.5,
+    "frame_m": 0.07,
+    "panes": [
+     3,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#3a4248",
+      "weight": 0.6
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.4
+     }
+    ],
+    "kind": "shopfront",
+    "width_m": 3.5,
+    "height_m": 2.6
+   },
+   "roof": {
+    "materials": {
+     "membrane": 1.0
+    },
+    "fallback_palette": [
+     {
+      "colour": "#5c5c5c",
+      "weight": 0.5
+     },
+     {
+      "colour": "#8a8a85",
+      "weight": 0.3
+     },
+     {
+      "colour": "#d8d8d2",
+      "weight": 0.2
+     }
+    ],
+    "eaves_m": 0.0
+   },
+   "typical": {
+    "storeys": 1,
+    "width_m": 20.0,
+    "depth_m": 15.0,
+    "roof_form": "flat"
+   },
+   "porch": {
+    "kind": "canopy",
+    "depth_m": 1.5,
+    "width_share": 0.6
+   }
+  },
+  "intl-lowrise-office": {
+   "class": "shop_office_lowrise",
+   "label": "Low-rise office with ribbon windows",
+   "eras": "1975-now",
+   "wall": {
+    "material": "render_smooth",
+    "palette": [
+     {
+      "colour": "#e6e2d8",
+      "weight": 0.45
+     },
+     {
+      "colour": "#b9b4aa",
+      "weight": 0.35
+     },
+     {
+      "colour": "#6f6f6f",
+      "weight": 0.2
+     }
+    ]
+   },
+   "trim": {
+    "lightness": -0.2
+   },
+   "windows": {
+    "shape": "ribbon",
+    "bay_m": 3.0,
+    "storey_m": 3.8,
+    "width": 0.9,
+    "height": 0.5,
+    "sill_m": 0.9,
+    "frame_m": 0.07,
+    "panes": [
+     2,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#3a4248",
+      "weight": 0.6
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.4
+     }
+    ],
+    "kind": "glazed",
+    "width_m": 1.8,
+    "height_m": 2.3
+   },
+   "roof": {
+    "materials": {
+     "membrane": 1.0
+    },
+    "fallback_palette": [
+     {
+      "colour": "#5c5c5c",
+      "weight": 0.5
+     },
+     {
+      "colour": "#8a8a85",
+      "weight": 0.3
+     },
+     {
+      "colour": "#d8d8d2",
+      "weight": 0.2
+     }
+    ],
+    "eaves_m": 0.0
+   },
+   "typical": {
+    "storeys": 2,
+    "width_m": 30.0,
+    "depth_m": 18.0,
+    "roof_form": "flat"
+   },
+   "porch": {
+    "kind": "canopy",
+    "depth_m": 1.5,
+    "width_share": 0.15
+   }
+  },
+  "intl-curtain-wall-office": {
+   "class": "commercial_midrise",
+   "label": "Curtain-wall office",
+   "eras": "1970-now",
+   "wall": {
+    "material": "glass_curtain",
+    "palette": [
+     {
+      "colour": "#6f8794",
+      "weight": 0.42
+     },
+     {
+      "colour": "#8fa3ad",
+      "weight": 0.25
+     },
+     {
+      "colour": "#5d666b",
+      "weight": 0.2
+     },
+     {
+      "colour": "#2f3a40",
+      "weight": 0.09
+     },
+     {
+      "colour": "#4a4f54",
+      "weight": 0.04
+     }
+    ]
+   },
+   "trim": {
+    "lightness": 0.25
+   },
+   "windows": {
+    "shape": "curtain",
+    "bay_m": 2.7,
+    "storey_m": 3.8,
+    "width": 1.0,
+    "height": 1.0,
+    "sill_m": 0.0,
+    "frame_m": 0.07,
+    "panes": [
+     2,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#3a4248",
+      "weight": 0.61
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.27
+     },
+     {
+      "colour": "#f2f0ea",
+      "weight": 0.06
+     },
+     {
+      "colour": "#4a5560",
+      "weight": 0.06
+     }
+    ],
+    "kind": "glazed",
+    "width_m": 2.4,
+    "height_m": 2.6
+   },
+   "roof": {
+    "materials": {
+     "membrane": 0.65,
+     "gravel": 0.2,
+     "concrete_slab": 0.15
+    },
+    "fallback_palette": [
+     {
+      "colour": "#7a7d80",
+      "weight": 0.39
+     },
+     {
+      "colour": "#a39f97",
+      "weight": 0.35
+     },
+     {
+      "colour": "#b8bcbd",
+      "weight": 0.14
+     },
+     {
+      "colour": "#5c5c5c",
+      "weight": 0.12
+     }
+    ],
+    "eaves_m": 0.0
+   },
+   "typical": {
+    "storeys": 6,
+    "width_m": 36.0,
+    "depth_m": 23.0,
+    "roof_form": "flat"
+   },
+   "porch": {
+    "kind": "canopy",
+    "depth_m": 2.0,
+    "width_share": 0.15
+   }
+  },
+  "intl-precast-ribbon-office": {
+   "class": "commercial_midrise",
+   "label": "Precast office with ribbon windows",
+   "eras": "1960-2000",
+   "wall": {
+    "material": "concrete_panel",
+    "palette": [
+     {
+      "colour": "#b0aca3",
+      "weight": 0.44
+     },
+     {
+      "colour": "#c9c4b8",
+      "weight": 0.3
+     },
+     {
+      "colour": "#d9d6cf",
+      "weight": 0.17
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.09
+     }
+    ]
+   },
+   "trim": {
+    "lightness": -0.1
+   },
+   "windows": {
+    "shape": "ribbon",
+    "bay_m": 3.0,
+    "storey_m": 3.5,
+    "width": 0.92,
+    "height": 0.45,
+    "sill_m": 0.9,
+    "frame_m": 0.07,
+    "panes": [
+     3,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#3a4248",
+      "weight": 0.61
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.27
+     },
+     {
+      "colour": "#f2f0ea",
+      "weight": 0.06
+     },
+     {
+      "colour": "#4a5560",
+      "weight": 0.06
+     }
+    ],
+    "kind": "glazed",
+    "width_m": 2.0,
+    "height_m": 2.5
+   },
+   "roof": {
+    "materials": {
+     "membrane": 0.6,
+     "gravel": 0.25,
+     "concrete_slab": 0.15
+    },
+    "fallback_palette": [
+     {
+      "colour": "#7a7d80",
+      "weight": 0.39
+     },
+     {
+      "colour": "#a39f97",
+      "weight": 0.35
+     },
+     {
+      "colour": "#c4c7c7",
+      "weight": 0.14
+     },
+     {
+      "colour": "#5c5c5c",
+      "weight": 0.12
+     }
+    ],
+    "eaves_m": 0.0
+   },
+   "typical": {
+    "storeys": 6,
+    "width_m": 35.0,
+    "depth_m": 18.0,
+    "roof_form": "flat"
+   },
+   "porch": {
+    "kind": "canopy",
+    "depth_m": 2.0,
+    "width_share": 0.15
+   }
+  },
+  "intl-metal-panel-office": {
+   "class": "commercial_midrise",
+   "label": "Metal-panel office",
+   "eras": "1985-now",
+   "wall": {
+    "material": "metal_panel",
+    "palette": [
+     {
+      "colour": "#b8bcbd",
+      "weight": 0.47
+     },
+     {
+      "colour": "#6b6e70",
+      "weight": 0.23
+     },
+     {
+      "colour": "#d8d9d6",
+      "weight": 0.12
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.1
+     },
+     {
+      "colour": "#4a4b4d",
+      "weight": 0.08
+     }
+    ]
+   },
+   "trim": {
+    "lightness": -0.05
+   },
+   "windows": {
+    "shape": "ribbon",
+    "bay_m": 3.0,
+    "storey_m": 3.6,
+    "width": 0.9,
+    "height": 0.4,
+    "sill_m": 0.9,
+    "frame_m": 0.07,
+    "panes": [
+     2,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#3a3d40",
+      "weight": 0.47
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.23
+     },
+     {
+      "colour": "#4a5560",
+      "weight": 0.19
+     },
+     {
+      "colour": "#f2f0ea",
+      "weight": 0.11
+     }
+    ],
+    "kind": "glazed",
+    "width_m": 1.8,
+    "height_m": 2.4
+   },
+   "roof": {
+    "materials": {
+     "membrane": 0.65,
+     "standing_seam": 0.2,
+     "gravel": 0.15
+    },
+    "fallback_palette": [
+     {
+      "colour": "#8d9399",
+      "weight": 0.52
+     },
+     {
+      "colour": "#b8bcbd",
+      "weight": 0.2
+     },
+     {
+      "colour": "#7a7d80",
+      "weight": 0.17
+     },
+     {
+      "colour": "#706a63",
+      "weight": 0.11
+     }
+    ],
+    "eaves_m": 0.0
+   },
+   "typical": {
+    "storeys": 3,
+    "width_m": 33.0,
+    "depth_m": 16.0,
+    "roof_form": "flat"
+   },
+   "porch": {
+    "kind": "canopy",
+    "depth_m": 1.5,
+    "width_share": 0.15
+   }
+  },
+  "intl-concrete-frame-office": {
+   "class": "commercial_midrise",
+   "label": "Concrete office with punched windows",
+   "eras": "1950-1985",
+   "wall": {
+    "material": "render_smooth",
+    "palette": [
+     {
+      "colour": "#d9d4c8",
+      "weight": 0.65
+     },
+     {
+      "colour": "#b0aca3",
+      "weight": 0.35
+     }
+    ]
+   },
+   "trim": {
+    "lightness": -0.1
+   },
+   "windows": {
+    "shape": "square",
+    "bay_m": 3.0,
+    "storey_m": 3.5,
+    "width": 0.6,
+    "height": 0.5,
+    "sill_m": 0.9,
+    "frame_m": 0.07,
+    "panes": [
+     2,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#4a5560",
+      "weight": 0.6
+     },
+     {
+      "colour": "#2f3133",
+      "weight": 0.4
+     }
+    ],
+    "kind": "glazed",
+    "width_m": 1.8,
+    "height_m": 2.4
+   },
+   "roof": {
+    "materials": {
+     "membrane": 0.5,
+     "concrete_slab": 0.3,
+     "gravel": 0.2
+    },
+    "fallback_palette": [
+     {
+      "colour": "#a2a2a2",
+      "weight": 0.4
+     },
+     {
+      "colour": "#828686",
+      "weight": 0.3
+     },
+     {
+      "colour": "#c4c7c7",
+      "weight": 0.3
+     }
+    ]
+   },
+   "typical": {
+    "storeys": 4,
+    "width_m": 26.0,
+    "depth_m": 16.0,
+    "roof_form": "flat"
+   },
+   "porch": {
+    "kind": "canopy",
+    "depth_m": 2.0,
+    "width_share": 0.3
+   }
+  },
+  "intl-midrise-hotel": {
+   "class": "commercial_midrise",
+   "label": "Mid-rise hotel or serviced apartments",
+   "eras": "1995-now",
+   "wall": {
+    "material": "concrete_panel",
+    "palette": [
+     {
+      "colour": "#3d3f41",
+      "weight": 0.35
+     },
+     {
+      "colour": "#d9d4c8",
+      "weight": 0.35
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.3
+     }
+    ]
+   },
+   "trim": {
+    "lightness": 0.15
+   },
+   "windows": {
+    "shape": "portrait",
+    "bay_m": 3.3,
+    "storey_m": 3.1,
+    "width": 0.45,
+    "height": 0.65,
+    "sill_m": 0.4,
+    "frame_m": 0.07,
+    "panes": [
+     1,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#4a5560",
+      "weight": 0.6
+     },
+     {
+      "colour": "#2f3133",
+      "weight": 0.4
+     }
+    ],
+    "kind": "glazed",
+    "width_m": 2.4,
+    "height_m": 2.4
+   },
+   "roof": {
+    "materials": {
+     "membrane": 0.8,
+     "concrete_slab": 0.2
+    },
+    "fallback_palette": [
+     {
+      "colour": "#a2a2a2",
+      "weight": 0.4
+     },
+     {
+      "colour": "#828686",
+      "weight": 0.3
+     },
+     {
+      "colour": "#c4c7c7",
+      "weight": 0.3
+     }
+    ]
+   },
+   "balcony": {
+    "share": 0.2,
+    "kind": "juliet or shallow"
+   },
+   "typical": {
+    "storeys": 6,
+    "width_m": 34.0,
+    "depth_m": 18.0,
+    "roof_form": "flat"
+   },
+   "porch": {
+    "kind": "canopy",
+    "depth_m": 3.0,
+    "width_share": 0.4
+   }
+  },
+  "intl-curtain-wall-tower": {
+   "class": "tower",
+   "label": "Curtain-wall tower",
+   "eras": "1965-now",
+   "wall": {
+    "material": "glass_curtain",
+    "palette": [
+     {
+      "colour": "#6f8794",
+      "weight": 0.42
+     },
+     {
+      "colour": "#5d666b",
+      "weight": 0.26
+     },
+     {
+      "colour": "#8fa3ad",
+      "weight": 0.21
+     },
+     {
+      "colour": "#2f3a40",
+      "weight": 0.11
+     }
+    ]
+   },
+   "trim": {
+    "lightness": 0.25
+   },
+   "windows": {
+    "shape": "curtain",
+    "bay_m": 2.7,
+    "storey_m": 3.8,
+    "width": 1.0,
+    "height": 1.0,
+    "sill_m": 0.0,
+    "frame_m": 0.07,
+    "panes": [
+     2,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#3a4248",
+      "weight": 0.61
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.27
+     },
+     {
+      "colour": "#f2f0ea",
+      "weight": 0.06
+     },
+     {
+      "colour": "#4a5560",
+      "weight": 0.06
+     }
+    ],
+    "kind": "glazed",
+    "width_m": 2.4,
+    "height_m": 2.8
+   },
+   "roof": {
+    "materials": {
+     "membrane": 0.7,
+     "concrete_slab": 0.2,
+     "gravel": 0.1
+    },
+    "fallback_palette": [
+     {
+      "colour": "#7a7d80",
+      "weight": 0.39
+     },
+     {
+      "colour": "#a39f97",
+      "weight": 0.35
+     },
+     {
+      "colour": "#b8bcbd",
+      "weight": 0.14
+     },
+     {
+      "colour": "#5c5c5c",
+      "weight": 0.12
+     }
+    ],
+    "eaves_m": 0.0
+   },
+   "typical": {
+    "storeys": 26,
+    "width_m": 36.0,
+    "depth_m": 30.0,
+    "roof_form": "flat"
+   },
+   "porch": {
+    "kind": "canopy",
+    "depth_m": 3.0,
+    "width_share": 0.25
+   }
+  },
+  "intl-precast-office-tower": {
+   "class": "tower",
+   "label": "Precast office tower with ribbon windows",
+   "eras": "1960-1990",
+   "wall": {
+    "material": "concrete_panel",
+    "palette": [
+     {
+      "colour": "#b0aca3",
+      "weight": 0.49
+     },
+     {
+      "colour": "#c8c4ba",
+      "weight": 0.2
+     },
+     {
+      "colour": "#d9d6cf",
+      "weight": 0.14
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.11
+     },
+     {
+      "colour": "#8c7a66",
+      "weight": 0.06
+     }
+    ]
+   },
+   "trim": {
+    "lightness": -0.1
+   },
+   "windows": {
+    "shape": "ribbon",
+    "bay_m": 3.0,
+    "storey_m": 3.5,
+    "width": 0.9,
+    "height": 0.48,
+    "sill_m": 0.9,
+    "frame_m": 0.07,
+    "panes": [
+     2,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#3a4248",
+      "weight": 0.59
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.26
+     },
+     {
+      "colour": "#4a5560",
+      "weight": 0.09
+     },
+     {
+      "colour": "#a9a9a6",
+      "weight": 0.06
+     }
+    ],
+    "kind": "glazed",
+    "width_m": 2.4,
+    "height_m": 2.8
+   },
+   "roof": {
+    "materials": {
+     "membrane": 0.55,
+     "concrete_slab": 0.25,
+     "gravel": 0.2
+    },
+    "fallback_palette": [
+     {
+      "colour": "#a39f97",
+      "weight": 0.41
+     },
+     {
+      "colour": "#8c8c88",
+      "weight": 0.22
+     },
+     {
+      "colour": "#5c5c5c",
+      "weight": 0.19
+     },
+     {
+      "colour": "#6f7175",
+      "weight": 0.18
+     }
+    ],
+    "eaves_m": 0.0
+   },
+   "typical": {
+    "storeys": 20,
+    "width_m": 30.0,
+    "depth_m": 24.0,
+    "roof_form": "flat"
+   },
+   "porch": {
+    "kind": "canopy",
+    "depth_m": 3.0,
+    "width_share": 0.2
+   }
+  },
+  "intl-precast-residential-tower": {
+   "class": "tower",
+   "label": "Precast concrete residential tower",
+   "eras": "1955-1990",
+   "wall": {
+    "material": "concrete_panel",
+    "palette": [
+     {
+      "colour": "#b0aca3",
+      "weight": 0.46
+     },
+     {
+      "colour": "#cfcdc6",
+      "weight": 0.45
+     },
+     {
+      "colour": "#e6e3d8",
+      "weight": 0.09
+     }
+    ]
+   },
+   "trim": {
+    "lightness": -0.1
+   },
+   "windows": {
+    "shape": "landscape",
+    "bay_m": 3.2,
+    "storey_m": 3.2,
+    "width": 0.6,
+    "height": 0.5,
+    "sill_m": 0.9,
+    "frame_m": 0.07,
+    "panes": [
+     2,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#3a3d40",
+      "weight": 0.47
+     },
+     {
+      "colour": "#4a5560",
+      "weight": 0.23
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.21
+     },
+     {
+      "colour": "#f0ede4",
+      "weight": 0.09
+     }
+    ],
+    "kind": "glazed",
+    "width_m": 2.0,
+    "height_m": 2.4
+   },
+   "roof": {
+    "materials": {
+     "membrane": 0.6,
+     "gravel": 0.2,
+     "concrete_slab": 0.2
+    },
+    "fallback_palette": [
+     {
+      "colour": "#7a7d80",
+      "weight": 0.42
+     },
+     {
+      "colour": "#8d9399",
+      "weight": 0.31
+     },
+     {
+      "colour": "#c4c7c7",
+      "weight": 0.18
+     },
+     {
+      "colour": "#706a63",
+      "weight": 0.09
+     }
+    ],
+    "eaves_m": 0.0
+   },
+   "balcony": {
+    "share": 0.3,
+    "kind": "loggia"
+   },
+   "typical": {
+    "storeys": 14,
+    "width_m": 26.0,
+    "depth_m": 20.0,
+    "roof_form": "flat"
+   },
+   "porch": {
+    "kind": "canopy",
+    "depth_m": 2.0,
+    "width_share": 0.2
+   }
+  },
+  "intl-glass-condo-tower": {
+   "class": "tower",
+   "label": "Glazed residential tower",
+   "eras": "2000-now",
+   "wall": {
+    "material": "glass_curtain",
+    "palette": [
+     {
+      "colour": "#6f8794",
+      "weight": 0.5
+     },
+     {
+      "colour": "#2f3a40",
+      "weight": 0.3
+     },
+     {
+      "colour": "#8fa3ad",
+      "weight": 0.2
+     }
+    ]
+   },
+   "trim": {
+    "lightness": -0.2
+   },
+   "windows": {
+    "shape": "curtain",
+    "bay_m": 3.0,
+    "storey_m": 3.0,
+    "width": 1.0,
+    "height": 1.0,
+    "sill_m": 0.0,
+    "frame_m": 0.05,
+    "panes": [
+     2,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#3a4248",
+      "weight": 0.6
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.4
+     }
+    ],
+    "kind": "glazed",
+    "width_m": 2.4,
+    "height_m": 2.6
+   },
+   "roof": {
+    "materials": {
+     "membrane": 1.0
+    },
+    "fallback_palette": [
+     {
+      "colour": "#5c5c5c",
+      "weight": 0.5
+     },
+     {
+      "colour": "#8a8a85",
+      "weight": 0.3
+     },
+     {
+      "colour": "#d8d8d2",
+      "weight": 0.2
+     }
+    ]
+   },
+   "balcony": {
+    "share": 0.8,
+    "kind": "glass-fronted balcony"
+   },
+   "typical": {
+    "storeys": 35,
+    "width_m": 28.0,
+    "depth_m": 28.0,
+    "roof_form": "flat"
+   },
+   "porch": {
+    "kind": "canopy",
+    "depth_m": 3.0,
+    "width_share": 0.2
+   }
+  },
+  "intl-rainscreen-tower": {
+   "class": "tower",
+   "label": "Panel-clad tower",
+   "eras": "2000-now",
+   "wall": {
+    "material": "metal_panel",
+    "palette": [
+     {
+      "colour": "#b8bcbd",
+      "weight": 0.4
+     },
+     {
+      "colour": "#5a5f63",
+      "weight": 0.3
+     },
+     {
+      "colour": "#e6e3d8",
+      "weight": 0.3
+     }
+    ]
+   },
+   "trim": {
+    "lightness": -0.1
+   },
+   "windows": {
+    "shape": "portrait",
+    "bay_m": 3.0,
+    "storey_m": 3.0,
+    "width": 0.42,
+    "height": 0.6,
+    "sill_m": 0.4,
+    "frame_m": 0.07,
+    "panes": [
+     2,
+     1
+    ],
+    "shutters": 0.0
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#3a3d40",
+      "weight": 0.5
+     },
+     {
+      "colour": "#6b6a66",
+      "weight": 0.3
+     },
+     {
+      "colour": "#f0ede4",
+      "weight": 0.2
+     }
+    ],
+    "kind": "glazed",
+    "width_m": 1.8,
+    "height_m": 2.4
+   },
+   "roof": {
+    "materials": {
+     "membrane": 1.0
+    },
+    "fallback_palette": [
+     {
+      "colour": "#7a7d80",
+      "weight": 0.7
+     },
+     {
+      "colour": "#b8bcbd",
+      "weight": 0.3
+     }
+    ],
+    "eaves_m": 0.0
+   },
+   "typical": {
+    "storeys": 13,
+    "width_m": 22.0,
+    "depth_m": 20.0,
+    "roof_form": "flat"
+   },
+   "porch": {
+    "kind": "canopy",
+    "depth_m": 2.0,
+    "width_share": 0.2
+   }
+  },
+  "intl-steel-portal-shed": {
+   "class": "industrial_shed",
+   "label": "Steel portal-frame shed",
+   "eras": "1960-now",
+   "wall": {
+    "material": "metal_ribbed",
+    "palette": [
+     {
+      "colour": "#b8bcbd",
+      "weight": 0.4
+     },
+     {
+      "colour": "#d8d9d6",
+      "weight": 0.22
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.16
+     },
+     {
+      "colour": "#f2efe6",
+      "weight": 0.09
+     },
+     {
+      "colour": "#5a5d61",
+      "weight": 0.08
+     },
+     {
+      "colour": "#3f5d7a",
+      "weight": 0.05
+     }
+    ]
+   },
+   "trim": {
+    "lightness": -0.05
+   },
+   "windows": {
+    "shape": "ribbon",
+    "bay_m": 6.0,
+    "storey_m": 7.0,
+    "width": 0.6,
+    "height": 0.1,
+    "sill_m": 5.0,
+    "frame_m": 0.07,
+    "panes": [
+     4,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#b8bcbd",
+      "weight": 0.46
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.21
+     },
+     {
+      "colour": "#d9d6cf",
+      "weight": 0.18
+     },
+     {
+      "colour": "#3f5d7a",
+      "weight": 0.15
+     }
+    ],
+    "kind": "roller",
+    "width_m": 4.5,
+    "height_m": 4.7
+   },
+   "roof": {
+    "materials": {
+     "corrugated_metal": 0.75,
+     "standing_seam": 0.15,
+     "fibre_cement": 0.1
+    },
+    "fallback_palette": [
+     {
+      "colour": "#c4c7c7",
+      "weight": 0.39
+     },
+     {
+      "colour": "#9aa0a4",
+      "weight": 0.28
+     },
+     {
+      "colour": "#8c8c88",
+      "weight": 0.2
+     },
+     {
+      "colour": "#5c5c5c",
+      "weight": 0.13
+     }
+    ],
+    "eaves_m": 0.1
+   },
+   "typical": {
+    "storeys": 1,
+    "width_m": 40.0,
+    "depth_m": 25.0,
+    "roof_form": "gable",
+    "pitch_deg": 8.0
+   }
+  },
+  "intl-tilt-slab-warehouse": {
+   "class": "industrial_shed",
+   "label": "Precast or tilt-slab warehouse",
+   "eras": "1970-now",
+   "wall": {
+    "material": "concrete_panel",
+    "palette": [
+     {
+      "colour": "#a8a59c",
+      "weight": 0.35
+     },
+     {
+      "colour": "#c4c1b8",
+      "weight": 0.28
+     },
+     {
+      "colour": "#ecebe4",
+      "weight": 0.18
+     },
+     {
+      "colour": "#d9d6cf",
+      "weight": 0.12
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.07
+     }
+    ]
+   },
+   "trim": {
+    "lightness": -0.1
+   },
+   "windows": {
+    "shape": "ribbon",
+    "bay_m": 6.0,
+    "storey_m": 8.5,
+    "width": 0.5,
+    "height": 0.08,
+    "sill_m": 6.5,
+    "frame_m": 0.07,
+    "panes": [
+     4,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#b8bcbd",
+      "weight": 0.46
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.21
+     },
+     {
+      "colour": "#d9d6cf",
+      "weight": 0.18
+     },
+     {
+      "colour": "#3f5d7a",
+      "weight": 0.15
+     }
+    ],
+    "kind": "roller",
+    "width_m": 3.8,
+    "height_m": 4.2
+   },
+   "roof": {
+    "materials": {
+     "membrane": 0.45,
+     "corrugated_metal": 0.45,
+     "gravel": 0.1
+    },
+    "fallback_palette": [
+     {
+      "colour": "#b8bcbd",
+      "weight": 0.38
+     },
+     {
+      "colour": "#8c8c88",
+      "weight": 0.35
+     },
+     {
+      "colour": "#5c5c5c",
+      "weight": 0.16
+     },
+     {
+      "colour": "#dcdcd8",
+      "weight": 0.11
+     }
+    ],
+    "eaves_m": 0.0
+   },
+   "typical": {
+    "storeys": 1,
+    "width_m": 60.0,
+    "depth_m": 42.0,
+    "roof_form": "flat"
+   }
+  },
+  "intl-block-workshop": {
+   "class": "industrial_shed",
+   "label": "Concrete-block workshop",
+   "eras": "1945-now",
+   "wall": {
+    "material": "concrete_block",
+    "palette": [
+     {
+      "colour": "#a8a59c",
+      "weight": 0.36
+     },
+     {
+      "colour": "#e6e2d6",
+      "weight": 0.36
+     },
+     {
+      "colour": "#cecbc3",
+      "weight": 0.12
+     },
+     {
+      "colour": "#b9b9b4",
+      "weight": 0.11
+     },
+     {
+      "colour": "#c9b99a",
+      "weight": 0.05
+     }
+    ]
+   },
+   "trim": {
+    "lightness": 0.0
+   },
+   "windows": {
+    "shape": "landscape",
+    "bay_m": 4.0,
+    "storey_m": 4.5,
+    "width": 0.43,
+    "height": 0.25,
+    "sill_m": 2.0,
+    "frame_m": 0.07,
+    "panes": [
+     3,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#b8bcbd",
+      "weight": 0.41
+     },
+     {
+      "colour": "#d9d6cf",
+      "weight": 0.28
+     },
+     {
+      "colour": "#6b6f72",
+      "weight": 0.16
+     },
+     {
+      "colour": "#3f5d7a",
+      "weight": 0.15
+     }
+    ],
+    "kind": "roller",
+    "width_m": 3.5,
+    "height_m": 3.5
+   },
+   "roof": {
+    "materials": {
+     "corrugated_metal": 0.6,
+     "membrane": 0.2,
+     "fibre_cement": 0.2
+    },
+    "fallback_palette": [
+     {
+      "colour": "#c4c7c7",
+      "weight": 0.47
+     },
+     {
+      "colour": "#9a9a94",
+      "weight": 0.32
+     },
+     {
+      "colour": "#5c5c5c",
+      "weight": 0.13
+     },
+     {
+      "colour": "#a9adb0",
+      "weight": 0.08
+     }
+    ],
+    "eaves_m": 0.1
+   },
+   "typical": {
+    "storeys": 1,
+    "width_m": 18.0,
+    "depth_m": 13.0,
+    "roof_form": "gable",
+    "pitch_deg": 12.0
+   }
+  },
+  "intl-distribution-shed": {
+   "class": "industrial_shed",
+   "label": "Large distribution shed",
+   "eras": "1995-now",
+   "wall": {
+    "material": "metal_ribbed",
+    "palette": [
+     {
+      "colour": "#5a5f63",
+      "weight": 0.27
+     },
+     {
+      "colour": "#b8bcc0",
+      "weight": 0.25
+     },
+     {
+      "colour": "#f2efe6",
+      "weight": 0.2
+     },
+     {
+      "colour": "#3f5f7f",
+      "weight": 0.15
+     },
+     {
+      "colour": "#8d9196",
+      "weight": 0.08
+     },
+     {
+      "colour": "#4a5a48",
+      "weight": 0.05
+     }
+    ]
+   },
+   "trim": {
+    "lightness": -0.05
+   },
+   "windows": {
+    "shape": "ribbon",
+    "bay_m": 8.0,
+    "storey_m": 11.5,
+    "width": 0.3,
+    "height": 0.05,
+    "sill_m": 8.0,
+    "frame_m": 0.07,
+    "panes": [
+     4,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#b8bcbd",
+      "weight": 0.52
+     },
+     {
+      "colour": "#3f5d7a",
+      "weight": 0.18
+     },
+     {
+      "colour": "#4a5a48",
+      "weight": 0.15
+     },
+     {
+      "colour": "#5a5f63",
+      "weight": 0.15
+     }
+    ],
+    "kind": "roller",
+    "width_m": 3.0,
+    "height_m": 3.4
+   },
+   "roof": {
+    "materials": {
+     "membrane": 0.6,
+     "corrugated_metal": 0.4
+    },
+    "fallback_palette": [
+     {
+      "colour": "#8c8c88",
+      "weight": 0.45
+     },
+     {
+      "colour": "#b8bcbd",
+      "weight": 0.4
+     },
+     {
+      "colour": "#5a5f63",
+      "weight": 0.15
+     }
+    ],
+    "eaves_m": 0.0
+   },
+   "typical": {
+    "storeys": 1,
+    "width_m": 150.0,
+    "depth_m": 80.0,
+    "roof_form": "flat"
+   }
+  },
+  "intl-flat-roof-metal-hall": {
+   "class": "industrial_shed",
+   "label": "Flat-roofed metal-clad hall",
+   "eras": "1985-now",
+   "wall": {
+    "material": "metal_panel",
+    "palette": [
+     {
+      "colour": "#c4c7c7",
+      "weight": 0.4
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.25
+     },
+     {
+      "colour": "#e6e2d6",
+      "weight": 0.2
+     },
+     {
+      "colour": "#4a4b4d",
+      "weight": 0.15
+     }
+    ]
+   },
+   "trim": {
+    "lightness": -0.05
+   },
+   "windows": {
+    "shape": "ribbon",
+    "bay_m": 6.0,
+    "storey_m": 8.0,
+    "width": 0.7,
+    "height": 0.12,
+    "sill_m": 5.5,
+    "frame_m": 0.07,
+    "panes": [
+     4,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#8a8f93",
+      "weight": 0.4
+     },
+     {
+      "colour": "#3a3d40",
+      "weight": 0.3
+     },
+     {
+      "colour": "#b8bcbd",
+      "weight": 0.3
+     }
+    ],
+    "kind": "roller",
+    "width_m": 4.0,
+    "height_m": 4.5
+   },
+   "roof": {
+    "materials": {
+     "gravel": 0.5,
+     "green_roof": 0.25,
+     "membrane": 0.25
+    },
+    "fallback_palette": [
+     {
+      "colour": "#706a63",
+      "weight": 0.41
+     },
+     {
+      "colour": "#857e76",
+      "weight": 0.32
+     },
+     {
+      "colour": "#56514d",
+      "weight": 0.15
+     },
+     {
+      "colour": "#262527",
+      "weight": 0.12
+     }
+    ],
+    "eaves_m": 0.0
+   },
+   "typical": {
+    "storeys": 1,
+    "width_m": 60.0,
+    "depth_m": 40.0,
+    "roof_form": "flat"
+   },
+   "porch": {
+    "kind": "canopy",
+    "depth_m": 3.0,
+    "width_share": 0.15
+   }
+  },
+  "intl-shed-with-office-annex": {
+   "class": "industrial_shed",
+   "label": "Metal-clad shed with an office annex",
+   "eras": "1980-now",
+   "note": "The wing stands for the office annex; the shed itself is one tall storey.",
+   "wall": {
+    "material": "metal_ribbed",
+    "palette": [
+     {
+      "colour": "#d8d9d6",
+      "weight": 0.45
+     },
+     {
+      "colour": "#9a9da0",
+      "weight": 0.25
+     },
+     {
+      "colour": "#5a5d61",
+      "weight": 0.2
+     },
+     {
+      "colour": "#f0f0ec",
+      "weight": 0.1
+     }
+    ]
+   },
+   "trim": {
+    "lightness": -0.05
+   },
+   "windows": {
+    "shape": "ribbon",
+    "bay_m": 6.0,
+    "storey_m": 4.0,
+    "width": 0.6,
+    "height": 0.25,
+    "sill_m": 1.2,
+    "frame_m": 0.07,
+    "panes": [
+     4,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#b9bcbf",
+      "weight": 0.45
+     },
+     {
+      "colour": "#5a5d61",
+      "weight": 0.25
+     },
+     {
+      "colour": "#2c4a6e",
+      "weight": 0.15
+     },
+     {
+      "colour": "#3d5a43",
+      "weight": 0.15
+     }
+    ],
+    "kind": "roller",
+    "width_m": 4.5,
+    "height_m": 4.5
+   },
+   "roof": {
+    "materials": {
+     "membrane": 0.75,
+     "corrugated_metal": 0.25
+    },
+    "fallback_palette": [
+     {
+      "colour": "#b9bcbf",
+      "weight": 0.5
+     },
+     {
+      "colour": "#8d9399",
+      "weight": 0.3
+     },
+     {
+      "colour": "#5e6266",
+      "weight": 0.2
+     }
+    ],
+    "eaves_m": 0.0
+   },
+   "typical": {
+    "storeys": 2,
+    "width_m": 45.0,
+    "depth_m": 28.0,
+    "roof_form": "flat",
+    "plan": "L",
+    "wing_m": [
+     14.0,
+     8.0
+    ]
+   }
+  },
+  "intl-steel-farm-shed": {
+   "class": "farm_building",
+   "label": "Steel farm shed",
+   "eras": "1970-now",
+   "wall": {
+    "material": "metal_ribbed",
+    "palette": [
+     {
+      "colour": "#b8bcbd",
+      "weight": 0.42
+     },
+     {
+      "colour": "#4a5a48",
+      "weight": 0.25
+     },
+     {
+      "colour": "#8e8e8a",
+      "weight": 0.17
+     },
+     {
+      "colour": "#ecebe6",
+      "weight": 0.06
+     },
+     {
+      "colour": "#6b4f3a",
+      "weight": 0.05
+     },
+     {
+      "colour": "#a8a59c",
+      "weight": 0.05
+     }
+    ]
+   },
+   "trim": {
+    "lightness": 0.15
+   },
+   "windows": {
+    "shape": "none",
+    "bay_m": 6.0,
+    "storey_m": 5.0,
+    "width": 0.0,
+    "height": 0.0,
+    "sill_m": 0.0,
+    "frame_m": 0.05,
+    "panes": [
+     1,
+     1
+    ]
+   },
+   "door": {
+    "palette": [
+     {
+      "colour": "#b8bcbd",
+      "weight": 0.42
+     },
+     {
+      "colour": "#8a8f93",
+      "weight": 0.29
+     },
+     {
+      "colour": "#3f5d7a",
+      "weight": 0.17
+     },
+     {
+      "colour": "#4a5a48",
+      "weight": 0.12
+     }
+    ],
+    "kind": "roller",
+    "width_m": 4.5,
+    "height_m": 4.5
+   },
+   "roof": {
+    "materials": {
+     "corrugated_metal": 0.6,
+     "fibre_cement": 0.4
+    },
+    "fallback_palette": [
+     {
+      "colour": "#9a9a94",
+      "weight": 0.38
+     },
+     {
+      "colour": "#a9adb0",
+      "weight": 0.3
+     },
+     {
+      "colour": "#5a5653",
+      "weight": 0.21
+     },
+     {
+      "colour": "#d6d6d2",
+      "weight": 0.11
+     }
+    ],
+    "eaves_m": 0.3
+   },
+   "typical": {
+    "storeys": 1,
+    "width_m": 30.0,
+    "depth_m": 20.0,
+    "roof_form": "gable",
+    "pitch_deg": 15.0
+   }
+  }
+ }
 }

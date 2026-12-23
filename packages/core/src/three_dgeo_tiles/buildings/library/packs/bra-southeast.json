@@ -2089,94 +2089,9 @@
     }
    },
    {
-    "id": "intl-metal-clad-retail-box",
-    "label": "Metal-clad retail box",
+    "use": "intl-metal-clad-retail-shed",
     "weight": 0.08,
-    "wall": {
-     "material": "metal_ribbed",
-     "palette": [
-      {
-       "colour": "#d8d8d2",
-       "weight": 0.4
-      },
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.3
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#b03a2e",
-       "weight": 0.15
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "none",
-     "bay_m": 6.0,
-     "storey_m": 6.0,
-     "width": 0.0,
-     "height": 0.0,
-     "sill_m": 0.0,
-     "frame_m": 0.05,
-     "panes": [
-      1,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a4248",
-       "weight": 0.6
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.4
-      }
-     ],
-     "width_m": 4.0,
-     "height_m": 2.8,
-     "kind": "shopfront"
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 0.85,
-      "fibre_cement": 0.15
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.55
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#5e5e5a",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 3.0,
-     "width_share": 0.4
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 30.0,
-     "depth_m": 40.0,
-     "roof_form": "gable",
-     "pitch_deg": 6
-    }
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement. The survey says retail sheds and shopping centres are not covered."
    },
    {
     "id": "comercio-bloco-aparente",
@@ -2271,94 +2186,9 @@
     }
    },
    {
-    "id": "intl-glazed-showroom",
-    "label": "Glazed showroom or bank branch",
+    "use": "intl-glazed-showroom",
     "weight": 0.03,
-    "wall": {
-     "material": "glass_curtain",
-     "palette": [
-      {
-       "colour": "#5d7482",
-       "weight": 0.4
-      },
-      {
-       "colour": "#4a5a63",
-       "weight": 0.35
-      },
-      {
-       "colour": "#6f8a86",
-       "weight": 0.25
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "curtain",
-     "bay_m": 1.5,
-     "storey_m": 4.0,
-     "width": 0.95,
-     "height": 0.9,
-     "sill_m": 0.0,
-     "frame_m": 0.05,
-     "panes": [
-      1,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a4248",
-       "weight": 0.6
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.4
-      }
-     ],
-     "width_m": 1.8,
-     "height_m": 2.4,
-     "kind": "glazed"
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 0.5,
-      "concrete_slab": 0.3,
-      "membrane": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#5e5e5a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.25
-      },
-      {
-       "colour": "#a39f97",
-       "weight": 0.25
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 2.0,
-     "width_share": 0.4
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 15.0,
-     "depth_m": 20.0,
-     "roof_form": "flat"
-    }
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement (the survey's glass_curtain row, 0.03)."
    }
   ],
   "commercial_midrise": [
@@ -2458,187 +2288,20 @@
     }
    },
    {
-    "id": "intl-curtain-wall-office",
-    "label": "Glass curtain-wall office",
+    "use": "intl-curtain-wall-office",
     "weight": 0.28,
-    "wall": {
-     "material": "glass_curtain",
-     "palette": [
-      {
-       "colour": "#5d7482",
-       "weight": 0.35
-      },
-      {
-       "colour": "#4a5a63",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6f8a86",
-       "weight": 0.2
-      },
-      {
-       "colour": "#2e3a40",
-       "weight": 0.15
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "curtain",
-     "bay_m": 1.5,
-     "storey_m": 3.6,
-     "width": 0.95,
-     "height": 0.95,
-     "sill_m": 0.0,
-     "frame_m": 0.05,
-     "panes": [
-      1,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a4248",
-       "weight": 0.6
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.4
-      }
-     ],
-     "width_m": 2.0,
-     "height_m": 2.6,
-     "kind": "glazed"
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 0.5,
-      "membrane": 0.5
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a39f97",
-       "weight": 0.6
-      },
-      {
-       "colour": "#6f6f6f",
-       "weight": 0.25
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.08
-      },
-      {
-       "colour": "#5e5e5a",
-       "weight": 0.07
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 3.0,
-     "width_share": 0.3
-    },
     "typical": {
-     "storeys": 10,
-     "width_m": 30.0,
-     "depth_m": 25.0,
-     "roof_form": "flat"
-    }
+     "storeys": 10
+    },
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement (the survey's glass_curtain share 0.30 is itself judgement)."
    },
    {
-    "id": "intl-precast-ribbon-office",
-    "label": "Concrete office with ribbon windows",
+    "use": "intl-precast-ribbon-office",
     "weight": 0.2,
-    "note": "Fixed concrete sun-breakers (brise-soleil), common on Brazilian modernist offices, cannot be expressed.",
-    "wall": {
-     "material": "concrete_panel",
-     "palette": [
-      {
-       "colour": "#b0aca3",
-       "weight": 0.4
-      },
-      {
-       "colour": "#c9c4b8",
-       "weight": 0.35
-      },
-      {
-       "colour": "#8a8a86",
-       "weight": 0.25
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "ribbon",
-     "bay_m": 6.0,
-     "storey_m": 3.4,
-     "width": 0.9,
-     "height": 0.45,
-     "sill_m": 0.9,
-     "frame_m": 0.05,
-     "panes": [
-      4,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a4248",
-       "weight": 0.6
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.4
-      }
-     ],
-     "width_m": 2.0,
-     "height_m": 2.6,
-     "kind": "glazed"
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 0.6,
-      "membrane": 0.4
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a39f97",
-       "weight": 0.6
-      },
-      {
-       "colour": "#6f6f6f",
-       "weight": 0.25
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.08
-      },
-      {
-       "colour": "#5e5e5a",
-       "weight": 0.07
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 3.0,
-     "width_share": 0.4
-    },
     "typical": {
-     "storeys": 9,
-     "width_m": 30.0,
-     "depth_m": 20.0,
-     "roof_form": "flat"
-    }
+     "storeys": 9
+    },
+    "note": "Fixed concrete sun-breakers (brise-soleil), common on Brazilian modernist offices, cannot be expressed. Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement (survey concrete share 0.20)."
    },
    {
     "id": "edificio-pastilha-comercial",
@@ -3014,186 +2677,12 @@
     }
    },
    {
-    "id": "intl-curtain-wall-tower",
-    "label": "Glass curtain-wall tower",
-    "weight": 0.15,
-    "wall": {
-     "material": "glass_curtain",
-     "palette": [
-      {
-       "colour": "#5d7482",
-       "weight": 0.35
-      },
-      {
-       "colour": "#4a5a63",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6f8a86",
-       "weight": 0.2
-      },
-      {
-       "colour": "#2e3a40",
-       "weight": 0.15
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "curtain",
-     "bay_m": 1.5,
-     "storey_m": 3.8,
-     "width": 0.95,
-     "height": 0.95,
-     "sill_m": 0.0,
-     "frame_m": 0.05,
-     "panes": [
-      1,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a4248",
-       "weight": 0.6
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.4
-      }
-     ],
-     "width_m": 2.4,
-     "height_m": 2.8,
-     "kind": "glazed"
-    },
-    "roof": {
-     "materials": {
-      "membrane": 0.5,
-      "concrete_slab": 0.5
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a39f97",
-       "weight": 0.6
-      },
-      {
-       "colour": "#6f6f6f",
-       "weight": 0.25
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.08
-      },
-      {
-       "colour": "#5e5e5a",
-       "weight": 0.07
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 4.0,
-     "width_share": 0.3
-    },
-    "typical": {
-     "storeys": 28,
-     "width_m": 35.0,
-     "depth_m": 30.0,
-     "roof_form": "flat"
-    }
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.15
    },
    {
-    "id": "intl-precast-office-tower",
-    "label": "Concrete office tower with window bands",
-    "weight": 0.12,
-    "wall": {
-     "material": "concrete_panel",
-     "palette": [
-      {
-       "colour": "#b0aca3",
-       "weight": 0.4
-      },
-      {
-       "colour": "#c9c4b8",
-       "weight": 0.35
-      },
-      {
-       "colour": "#8a8a86",
-       "weight": 0.25
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "ribbon",
-     "bay_m": 6.0,
-     "storey_m": 3.5,
-     "width": 0.9,
-     "height": 0.45,
-     "sill_m": 0.9,
-     "frame_m": 0.05,
-     "panes": [
-      4,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a4248",
-       "weight": 0.6
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.4
-      }
-     ],
-     "width_m": 2.4,
-     "height_m": 2.8,
-     "kind": "glazed"
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 0.6,
-      "membrane": 0.4
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a39f97",
-       "weight": 0.6
-      },
-      {
-       "colour": "#6f6f6f",
-       "weight": 0.25
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.08
-      },
-      {
-       "colour": "#5e5e5a",
-       "weight": 0.07
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 3.0,
-     "width_share": 0.4
-    },
-    "typical": {
-     "storeys": 22,
-     "width_m": 30.0,
-     "depth_m": 25.0,
-     "roof_form": "flat"
-    }
+    "use": "intl-precast-office-tower",
+    "weight": 0.12
    },
    {
     "id": "torre-residencial-vidro",
@@ -3479,106 +2968,9 @@
     }
    },
    {
-    "id": "intl-steel-portal-shed",
-    "label": "Steel portal-frame shed",
+    "use": "intl-steel-portal-shed",
     "weight": 0.2,
-    "wall": {
-     "material": "metal_ribbed",
-     "palette": [
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.4
-      },
-      {
-       "colour": "#d8d8d2",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.15
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.15
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "base": {
-     "material": "concrete_block",
-     "height_m": 2.0,
-     "colour": "#a8a6a0"
-    },
-    "windows": {
-     "shape": "ribbon",
-     "bay_m": 6.0,
-     "storey_m": 8.0,
-     "width": 0.6,
-     "height": 0.1,
-     "sill_m": 5.5,
-     "frame_m": 0.05,
-     "panes": [
-      4,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#8a8f93",
-       "weight": 0.5
-      },
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#2f5a3a",
-       "weight": 0.1
-      }
-     ],
-     "width_m": 5.0,
-     "height_m": 5.0,
-     "kind": "roller"
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 0.9,
-      "fibre_cement": 0.1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.55
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#5e5e5a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#a39f97",
-       "weight": 0.05
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 30.0,
-     "depth_m": 60.0,
-     "roof_form": "gable",
-     "pitch_deg": 6
-    }
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement (survey metal_cladding share 0.20)."
    },
    {
     "id": "galpao-tijolo",
@@ -3677,97 +3069,15 @@
     }
    },
    {
-    "id": "intl-tilt-slab-warehouse",
-    "label": "Precast concrete warehouse",
+    "use": "intl-tilt-slab-warehouse",
     "weight": 0.1,
-    "wall": {
-     "material": "concrete_panel",
-     "palette": [
-      {
-       "colour": "#c4c1b8",
-       "weight": 0.5
-      },
-      {
-       "colour": "#a8a6a0",
-       "weight": 0.3
-      },
-      {
-       "colour": "#e2dfd6",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "ribbon",
-     "bay_m": 8.0,
-     "storey_m": 10.0,
-     "width": 0.5,
-     "height": 0.08,
-     "sill_m": 7.5,
-     "frame_m": 0.05,
-     "panes": [
-      4,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#8a8f93",
-       "weight": 0.5
-      },
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#2f5a3a",
-       "weight": 0.1
-      }
-     ],
-     "width_m": 3.0,
-     "height_m": 3.5,
-     "kind": "roller"
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 0.9,
-      "membrane": 0.1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.55
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#5e5e5a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#a39f97",
-       "weight": 0.05
-      }
-     ],
-     "eaves_m": 0.0
-    },
     "typical": {
-     "storeys": 1,
      "width_m": 60.0,
      "depth_m": 100.0,
      "roof_form": "gable",
      "pitch_deg": 4
-    }
+    },
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement (survey precast_panel share 0.10)."
    }
   ],
   "farm_building": [
@@ -4153,93 +3463,9 @@
     }
    },
    {
-    "id": "intl-sheet-farm-shed",
-    "label": "Sheet-roofed farm shed",
+    "use": "intl-steel-farm-shed",
     "weight": 0.13,
-    "wall": {
-     "material": "metal_ribbed",
-     "palette": [
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#d8d8d2",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "none",
-     "bay_m": 6.0,
-     "storey_m": 5.0,
-     "width": 0.0,
-     "height": 0.0,
-     "sill_m": 0.0,
-     "frame_m": 0.05,
-     "panes": [
-      1,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#8a8f93",
-       "weight": 0.5
-      },
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#2f5a3a",
-       "weight": 0.1
-      }
-     ],
-     "width_m": 4.0,
-     "height_m": 4.0,
-     "kind": "roller"
-    },
-    "roof": {
-     "materials": {
-      "fibre_cement": 0.7,
-      "corrugated_metal": 0.3
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#5e5e5a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.4
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 15.0,
-     "depth_m": 30.0,
-     "roof_form": "gable",
-     "pitch_deg": 10
-    }
+    "note": "Evidence for this pack's earlier own copy (its weight is kept; colours and sizes now come from the shared look): Judgement (survey: fibre cement 0.15 and metal 0.05 of farm roofs)."
    }
   ]
  },

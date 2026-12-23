@@ -129,12 +129,6 @@
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/AUS.md (aus-new-south-wales, shop_office_lowrise)"
     },
-    "block-workshop": {
-     "description": "Small workshop, panel beater or depot in bare or painted concrete block.",
-     "evidence": "The types are literature (aus-21, aus-22, aus-32); all shares are judgement. Weight from the survey's concrete block share (0.08).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/AUS.md (aus-new-south-wales, industrial_shed)"
-    },
     "brick-farmhouse": {
      "description": "Brick farmhouse, either a 19th-century homestead in local brick or stone or a post-1960 brick veneer house, with a front veranda.",
      "evidence": "The types are literature (aus-22, aus-54); all shares are judgement. Weight from the survey's brick (0.12) and half of its stone and block shares.",
@@ -266,60 +260,6 @@
      "evidence": "The weight follows the survey's pre-1950 share (0.08, judgement). Description, the U plan and the dark colours are judgement.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/AUS.md (aus-new-south-wales, apartment_block)"
-    },
-    "intl-curtain-wall-office": {
-     "description": "Glass curtain-wall office of 4-10 storeys on a 1.2-1.5 m mullion module (North Sydney, Parramatta, Macquarie Park, Canberra's Civic).",
-     "evidence": "Judgement: the survey's office row is all judgement and copies the national pattern. Weight from the survey's glass share (0.35).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/AUS.md (aus-new-south-wales, commercial_midrise)"
-    },
-    "intl-curtain-wall-tower": {
-     "description": "Glass office tower of central Sydney, North Sydney and Parramatta.",
-     "evidence": "Judgement; the survey's office row is all judgement. Towers are post-1960 because a height limit of about 45 m held until the late 1950s (literature, aus-29).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/AUS.md (aus-new-south-wales, tower)"
-    },
-    "intl-metal-clad-retail-shed": {
-     "description": "Bulky-goods store, car showroom or trade outlet: a steel portal frame clad in profiled metal with a glazed front.",
-     "evidence": "Judgement: the survey's shop row is all judgement and copies the national pattern. Weight from the survey's metal (0.07) and glass (0.05) shares.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/AUS.md (aus-new-south-wales, shop_office_lowrise)"
-    },
-    "intl-precast-office-tower": {
-     "description": "1960s-1980s tower of precast or exposed-aggregate panels with ribbon or deep-set windows.",
-     "evidence": "Judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/AUS.md (aus-new-south-wales, tower)"
-    },
-    "intl-precast-panel-apartment-block": {
-     "description": "Recent mid- and high-rise block in precast concrete panel with large glazing and stacked balconies, as at Parramatta, Zetland and Wolli Creek.",
-     "evidence": "Statistics that concrete panel is the commonest wall of new New South Wales apartments (aus-14). The weight (survey precast 0.10, glass 0.04, fibre cement 0.02 and part of concrete), colours and size are judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/AUS.md (aus-new-south-wales, apartment_block)"
-    },
-    "intl-precast-ribbon-office": {
-     "description": "1960s-1980s office block of precast spandrel panels and continuous ribbon windows; much of Canberra's government office stock looks like this.",
-     "evidence": "Judgement: the survey's office row is all judgement and copies the national pattern. Weight from the survey's precast share (0.25) and part of concrete.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/AUS.md (aus-new-south-wales, commercial_midrise)"
-    },
-    "intl-steel-portal-shed": {
-     "description": "Steel portal-frame factory or warehouse clad in profiled steel, grey, off-white, cream or green, with a roller door every 6-10 m bay.",
-     "evidence": "The types are literature (aus-21, aus-22, aus-32); all shares are judgement. Weight from the survey's metal cladding share (0.45).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/AUS.md (aus-new-south-wales, industrial_shed)"
-    },
-    "intl-tilt-slab-retail": {
-     "description": "Post-1970 neighbourhood centre, supermarket or large-format shop in painted concrete panel with a glazed entry.",
-     "evidence": "Judgement: the survey's shop row is all judgement and copies the national pattern. Weight from the survey's precast share (0.15).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/AUS.md (aus-new-south-wales, shop_office_lowrise)"
-    },
-    "intl-tilt-slab-warehouse": {
-     "description": "Tilt-up concrete panel warehouse or strata factory unit with a glazed office at one corner (western Sydney, Fyshwick and Hume in Canberra).",
-     "evidence": "The types are literature (aus-21, aus-22, aus-32); all shares are judgement. Tilt-up has been used in Australia since 1969 (aus-32). Weight from the survey's precast share (0.30).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/AUS.md (aus-new-south-wales, industrial_shed)"
     },
     "rendered-balcony-block": {
      "description": "Post-1990 concrete-framed block of 4-9 storeys with rendered walls in white, cream and grey, a share of charcoal feature walls, full-height glazing and a balcony to every flat.",
@@ -491,60 +431,6 @@
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/BRA.md"
     },
-    "intl-curtain-wall-office": {
-     "description": "Glazed office building as built worldwide since the 1980s: blue, green or dark tinted glass in aluminium frames.",
-     "evidence": "Judgement (the survey's glass_curtain share 0.30 is itself judgement).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/BRA.md"
-    },
-    "intl-curtain-wall-tower": {
-     "description": "Glazed office tower of the business districts (Avenida Paulista, Faria Lima, central Rio de Janeiro).",
-     "evidence": "Judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/BRA.md"
-    },
-    "intl-glazed-showroom": {
-     "description": "Car showroom, bank branch or chain store with a fully glazed front.",
-     "evidence": "Judgement (the survey's glass_curtain row, 0.03).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/BRA.md"
-    },
-    "intl-metal-clad-retail-box": {
-     "description": "Supermarket, building-supplies store or car dealer on an arterial road: a steel frame clad in ribbed metal sheet with a glazed entrance and a parking forecourt.",
-     "evidence": "Judgement. The survey says retail sheds and shopping centres are not covered.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/BRA.md"
-    },
-    "intl-precast-office-tower": {
-     "description": "Concrete-faced office tower of the 1960s to 1980s with continuous window bands.",
-     "evidence": "Judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/BRA.md"
-    },
-    "intl-precast-ribbon-office": {
-     "description": "Exposed-concrete or precast office and public building with continuous window bands and sun-breakers (brises).",
-     "evidence": "Judgement (survey concrete share 0.20).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/BRA.md"
-    },
-    "intl-sheet-farm-shed": {
-     "description": "Machinery, poultry or dairy shed: steel or concrete posts, sheet or part-open walls, a low two-pitch roof of fibre-cement or metal sheet.",
-     "evidence": "Judgement (survey: fibre cement 0.15 and metal 0.05 of farm roofs).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/BRA.md"
-    },
-    "intl-steel-portal-shed": {
-     "description": "Steel portal-frame factory or logistics shed clad in ribbed metal sheet above a low masonry wall.",
-     "evidence": "Judgement (survey metal_cladding share 0.20).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/BRA.md"
-    },
-    "intl-tilt-slab-warehouse": {
-     "description": "Large logistics warehouse along the motorways around Sao Paulo and Campinas: precast concrete frame and wall panels, a low-pitch metal roof, dock doors.",
-     "evidence": "Judgement (survey precast_panel share 0.10).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/BRA.md"
-    },
     "loja-pastilha": {
      "description": "Two- or three-storey commercial building of the 1950s to 1980s with the front faced in ceramic tile, a glazed shopfront and offices or a clinic above.",
      "evidence": "Judgement (the survey's tile_hung row, 0.07).",
@@ -637,78 +523,6 @@
    ],
    "licence": "CC-BY-4.0",
    "looks": {
-    "intl-big-box-retail": {
-     "description": "Large single-storey stores and mall blocks in precast concrete or metal panel, with one glazed entrance under a canopy.",
-     "evidence": "Judgement: the survey's national pattern (precast 0.10, metal cladding 0.10). Big-box stores and malls as the newer retail: literature (Ottawa).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CAN.md"
-    },
-    "intl-block-strip-retail": {
-     "description": "Single-storey painted concrete-block shops, garages and service buildings with a glazed front.",
-     "evidence": "Judgement: the survey's national pattern (concrete block 0.15), not regional evidence.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CAN.md"
-    },
-    "intl-block-workshop": {
-     "description": "Small flat-roofed workshops, garages and industrial units in painted or bare concrete block.",
-     "evidence": "Judgement: the survey's national pattern (concrete block 0.20).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CAN.md"
-    },
-    "intl-curtain-wall-office": {
-     "description": "Mid-rise offices with a glass curtain wall on a 1.5 m module.",
-     "evidence": "Judgement: the survey's national pattern (glass 0.35). Colours: the survey's colour columns (judgement), with a dark-glass share.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CAN.md"
-    },
-    "intl-curtain-wall-tower": {
-     "description": "Glass and steel office towers, as in Toronto's financial district; dark bronze or black glass is common on the towers of the 1960s to 1980s.",
-     "evidence": "Glass and steel towers in Toronto: literature. Weight and colours: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CAN.md"
-    },
-    "intl-glass-condo-tower": {
-     "description": "Condominium towers since the mid-1990s: slim, window-wall glazing in blue-grey or dark glass, glass balconies all round, on a podium.",
-     "evidence": "Condominium towers since the mid-1990s being glazed: literature (Toronto). High-rise apartments as the fastest-growing dwelling type: statistics (census 2021). Weight and colours: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CAN.md"
-    },
-    "intl-glazed-lowrise-office": {
-     "description": "Two-storey suburban offices, banks and clinics with strip glazing over render or panel.",
-     "evidence": "Judgement: the survey's national pattern (render 0.05, glass 0.05).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CAN.md"
-    },
-    "intl-metal-farm-shed": {
-     "description": "New farm buildings: drive sheds, machine sheds and long livestock barns clad and roofed in ribbed metal, in grey, off-white, red or green.",
-     "evidence": "New farm buildings being clad and roofed in metal: literature. Weight: the survey's judgement share for metal cladding (0.40). Colours: the survey's colour columns (judgement).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CAN.md"
-    },
-    "intl-precast-office-tower": {
-     "description": "Office and hotel towers in precast concrete with punched or ribbon windows.",
-     "evidence": "Judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CAN.md"
-    },
-    "intl-precast-ribbon-office": {
-     "description": "Precast-panel offices with continuous bands of windows.",
-     "evidence": "Judgement: the survey's national pattern (precast 0.25).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CAN.md"
-    },
-    "intl-steel-portal-shed": {
-     "description": "Portal-frame warehouses and workshops clad in ribbed metal, pale grey or off-white, with a low-pitched metal roof, roller doors and an office strip at the front.",
-     "evidence": "Judgement: the survey's national pattern (metal cladding 0.40). Colours: the survey's colour columns (judgement).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CAN.md"
-    },
-    "intl-tilt-slab-warehouse": {
-     "description": "Large flat-roofed distribution warehouses in precast or tilt-up concrete panels with rows of dock doors.",
-     "evidence": "Judgement: the survey's national pattern (precast 0.20). Single-storey warehouses as the usual building: literature (Ottawa).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CAN.md"
-    },
     "on-bay-and-gable": {
      "description": "The tall, narrow brick house of Ontario's old towns: two and a half storeys, a bay window under a steep front gable, in red or buff brick, with a small front porch.",
      "evidence": "Form, width (3.7 to 7.6 m), storeys, brick colours and dates: literature (bay-and-gable, Toronto; red-brick districts of Ottawa). Weight: judgement. Windows, door and roof materials: judgement.",
@@ -1124,84 +938,6 @@
      "evidence": "Judgement throughout; the survey has no statistics on non-residential buildings.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/CHE.md"
-    },
-    "intl-concrete-glass-retail": {
-     "description": "Supermarkets, shopping centres and showrooms in concrete or panel cladding with long glazed fronts and a flat gravel or planted roof.",
-     "evidence": "Judgement (the survey's concrete, precast and glass shares for the class, 0.25 together).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CHE.md"
-    },
-    "intl-curtain-wall-office": {
-     "description": "Glazed office buildings of five to eight storeys with a flat roof.",
-     "evidence": "Weight: the survey's judged glass share for offices (0.30). All judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CHE.md"
-    },
-    "intl-curtain-wall-tower": {
-     "description": "The few glass office towers of Zurich and Basel.",
-     "evidence": "Rarity: literature (about ten buildings of 100 m or more in the country). Weight and colours: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CHE.md"
-    },
-    "intl-flat-metal-clad-hall": {
-     "description": "Production and logistics halls in sandwich panels with a flat gravel, membrane or planted roof.",
-     "evidence": "Flat roofs on the largest industrial buildings: literature (national roof-area study). Weight and colours: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CHE.md"
-    },
-    "intl-metal-panel-office": {
-     "description": "Business-park offices clad in metal panels with window bands.",
-     "evidence": "Weight: the survey's judged metal share (0.10), rounded. All judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CHE.md"
-    },
-    "intl-precast-concrete-warehouse": {
-     "description": "Concrete-framed halls with precast wall panels and a flat roof.",
-     "evidence": "Weight: the survey's judged concrete plus precast share (0.35), trimmed. All judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CHE.md"
-    },
-    "intl-precast-office-tower": {
-     "description": "Older office and administration towers in concrete with window bands.",
-     "evidence": "Judgement throughout.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CHE.md"
-    },
-    "intl-precast-panel-slab-block": {
-     "description": "Large-panel estate blocks of the 1960s and 1970s (Goehner estates around Zurich, the slabs of Tscharnergut in Bern): eight storeys of exposed or painted concrete sandwich panels with loggias and a flat roof.",
-     "evidence": "Type: literature (Tscharnergut: 8-storey slabs in prefabricated elements; Goehner). Weight: the survey's judged concrete plus precast share (0.13). Colours: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CHE.md"
-    },
-    "intl-precast-residential-tower": {
-     "description": "Point towers of the post-war estates, about twenty storeys of prefabricated concrete panels with loggias.",
-     "evidence": "Type: literature (Tscharnergut, Bern: 20-storey point towers in prefabricated elements). Weight and colours: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CHE.md"
-    },
-    "intl-precast-ribbon-office": {
-     "description": "Offices and administration buildings in exposed or precast concrete with continuous window bands.",
-     "evidence": "Weight: the survey's judged concrete plus precast share (0.30), trimmed. All judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CHE.md"
-    },
-    "intl-retail-shed-metal": {
-     "description": "Edge-of-town retail and DIY sheds: a steel frame with sandwich-panel cladding, a glazed entrance under a canopy, a flat roof.",
-     "evidence": "Judgement (the survey's retail-shed kind; metal cladding 0.15 of the class by its judgement).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CHE.md"
-    },
-    "intl-steel-farm-shed": {
-     "description": "Large modern free-stall barns and machine sheds: steel or glulam frame, profiled sheet or open sides, a shallow fibre-cement or metal roof in brown or grey.",
-     "evidence": "Weight: the survey's judged metal plus concrete share (0.12). All judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CHE.md"
-    },
-    "intl-steel-portal-shed": {
-     "description": "Steel-framed workshops and stores with sheet cladding and a low gable roof of profiled metal or fibre-cement sheets.",
-     "evidence": "Weight: the survey's judged gable share for industry (0.25). All judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/CHE.md"
     }
    }
   },
@@ -1214,78 +950,6 @@
     "bergisch-slate-hung-house": {
      "description": "The Bergisches Haus of the Bergisches Land, Sauerland and Siegerland: a timber-framed house hung in dark grey slate, with white window surrounds, green shutters and a slate roof. Drawn with the hung-tile wall material in slate grey.",
      "evidence": "Share: the survey row's judgement value (tile_hung 0.06, plus a little of the exposed timber frame 0.03). Colour scheme (slate grey, white surrounds, green shutters): literature (deu-28). Windows, size: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/DEU.md"
-    },
-    "intl-curtain-wall-office": {
-     "description": "Glass curtain-wall offices of the 1990s onward (Düsseldorf Medienhafen, Cologne Rheinauhafen, business parks).",
-     "evidence": "Share: the survey row's national figure (glass 0.06), rounded by judgement. Rest: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/DEU.md"
-    },
-    "intl-curtain-wall-tower": {
-     "description": "Glass office towers (Düsseldorf, Cologne, Essen, Bonn, Dortmund). Towers are rare in the region.",
-     "evidence": "Judgement throughout; the survey has no tower row and says towers are rare outside Frankfurt.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/DEU.md"
-    },
-    "intl-glazed-retail": {
-     "description": "Car showrooms, recent retail units and small office pavilions with a full-height glazed front and a flat roof.",
-     "evidence": "Share: the survey row's national figure (glass 0.06), rounded by judgement. Rest: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/DEU.md"
-    },
-    "intl-logistics-box": {
-     "description": "Distribution centres along the motorways (Duisburg, Dortmund, Lower Rhine): very large sandwich-panel boxes with dock doors and a flat membrane roof.",
-     "evidence": "Judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/DEU.md"
-    },
-    "intl-metal-panel-office": {
-     "description": "Offices of the 1970s onward clad in flat aluminium or zinc rainscreen panels, with punched or banded windows and a flat roof.",
-     "evidence": "Share: the survey row's national figure (metal cladding 0.07). Rest: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/DEU.md"
-    },
-    "intl-metal-retail-shed": {
-     "description": "Out-of-town retail and trade sheds: profiled metal or sandwich panels, a glazed entrance bay with a canopy, a low-pitched or flat roof.",
-     "evidence": "Share: the survey row's national figure for metal cladding (0.07) raised by judgement. Rest: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/DEU.md"
-    },
-    "intl-precast-ribbon-office": {
-     "description": "Offices of the 1960s to 1980s: precast concrete or metal spandrels with continuous window bands and a flat roof.",
-     "evidence": "Share: the survey row's national figure (concrete 0.12). Rest: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/DEU.md"
-    },
-    "intl-precast-slab-block": {
-     "description": "Slab and point blocks of the 1960s and 1970s large estates (Köln-Chorweiler and smaller ones): precast or in-situ concrete, sometimes later over-clad, loggias in bands, a flat roof.",
-     "evidence": "Share: the survey row's judgement (concrete 0.04, precast 0.04, plus the fibre-cement and slate-hung shares folded in). Colours and size: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/DEU.md"
-    },
-    "intl-precast-tower": {
-     "description": "Office towers of the 1960s to 1980s with precast concrete or aluminium panels and window bands.",
-     "evidence": "Judgement throughout.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/DEU.md"
-    },
-    "intl-precast-warehouse": {
-     "description": "Halls and warehouses in precast concrete panels or exposed-aggregate concrete on a concrete frame, with a flat roof.",
-     "evidence": "Share: the survey row's national facade figures (precast 0.12, concrete 0.10, glass 0.02). Rest: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/DEU.md"
-    },
-    "intl-steel-farm-shed": {
-     "description": "Post-1960 machinery halls, cattle and pig houses: steel or timber frame, profiled metal or timber boarding above a concrete or block plinth, a shallow roof of fibre cement or metal.",
-     "evidence": "Share: the survey row's judgement (metal cladding 0.12, timber boarding 0.05). Rest: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/DEU.md"
-    },
-    "intl-steel-portal-shed": {
-     "description": "The standard metal-clad workshop or warehouse on a steel portal frame, with roller doors and a low-pitched roof.",
-     "evidence": "Share: the survey row's national facade figure (metal cladding 0.28, here 0.30 over two looks). Rest: judgement.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/DEU.md"
     },
@@ -1510,66 +1174,6 @@
     "ibiza-farmhouse": {
      "description": "The Ibiza farmhouse (casa payesa): thick whitewashed walls, flat roofs, cubic rooms added over time, a deep porch on the south side, very small windows.",
      "evidence": "Literature (esp-26). Flat 0.15 of farm roofs: survey judgement. L plan and sizes: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/ESP.md"
-    },
-    "intl-curtain-wall-office": {
-     "description": "A glass curtain-wall office block, blue-grey or dark, with a flat roof.",
-     "evidence": "Judgement: the survey's office row is one national pattern (glass curtain 0.35). Colours: survey column.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/ESP.md"
-    },
-    "intl-curtain-wall-tower": {
-     "description": "A glass office or hotel tower, as on Barcelona's seafront and Diagonal and in València.",
-     "evidence": "Judgement. The survey says only that Barcelona and València have tall offices (up to 35 storeys).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/ESP.md"
-    },
-    "intl-glazed-showroom": {
-     "description": "A car showroom or shopping-centre front: full-height glazing under a flat roof.",
-     "evidence": "Judgement (glass 0.10, national pattern).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/ESP.md"
-    },
-    "intl-metal-clad-retail-shed": {
-     "description": "A retail warehouse in profiled metal sheet, grey or in the tenant's colour, with one glazed entrance.",
-     "evidence": "Judgement (national pattern, metal cladding 0.25). Colours: survey column.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/ESP.md"
-    },
-    "intl-precast-retail-box": {
-     "description": "A free-standing supermarket or retail unit in pale precast panels with a glazed entrance front and blank sides.",
-     "evidence": "Judgement: the survey copies one national pattern (precast 0.30) and has no count of these buildings. Colours: survey column.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/ESP.md"
-    },
-    "intl-precast-ribbon-office": {
-     "description": "Bands of pale precast or in-situ concrete alternating with ribbon windows.",
-     "evidence": "Judgement (precast 0.15 plus concrete 0.10, national pattern).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/ESP.md"
-    },
-    "intl-precast-tower": {
-     "description": "A concrete-faced office or residential tower with punched or ribbon windows.",
-     "evidence": "Judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/ESP.md"
-    },
-    "intl-steel-farm-shed": {
-     "description": "A steel-framed machinery or livestock shed clad in profiled metal sheet.",
-     "evidence": "Judgement (metal cladding 0.10, corrugated metal 0.15 in the survey row).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/ESP.md"
-    },
-    "intl-steel-portal-shed": {
-     "description": "A steel portal frame clad in profiled metal sheet, grey or off-white, some blue or green.",
-     "evidence": "Judgement (metal cladding 0.25, national pattern). Colours: survey column.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/ESP.md"
-    },
-    "intl-tilt-slab-warehouse": {
-     "description": "A large flat-roofed distribution warehouse in full-height precast panels with a row of dock doors.",
-     "evidence": "Judgement (the rest of precast 0.40).",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/ESP.md"
     },
@@ -1842,90 +1446,6 @@
     "interwar-bay-semi": {
      "description": "The 1919 to 1939 semi-detached pair: brick below, often render or pebbledash above, a hipped tiled roof and a projecting two-storey bay beside a recessed porch. Drawn as the pair, with the bay as a shallow front wing.",
      "evidence": "Literature for the type (survey sources gbr-21, gbr-27); its weight is the survey's 1919-1944 era share plus part of the pre-1919 share, which is judgement. The cream palette share stands for the rendered upper floor, which the format cannot split by storey. Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/GBR.md"
-    },
-    "intl-block-workshop": {
-     "description": "Small garage or workshop in bare or painted concrete block with a corrugated sheet roof.",
-     "evidence": "Weight is the survey's concrete_block share (0.08), judgement. Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/GBR.md"
-    },
-    "intl-concrete-tower-block": {
-     "description": "Point block of 10 to 20 storeys from the 1960s, large-panel or in-situ concrete, many since over-clad in pale panels (Southend, Portsmouth, Southampton, Luton, Norwich).",
-     "evidence": "Judgement throughout: the survey has no tower class; the type is from its national text on council housing (gbr-31, gbr-32). Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/GBR.md"
-    },
-    "intl-curtain-wall-office": {
-     "description": "Glazed office of four to eight storeys on a 1.5 m module, in the centres of Reading, Cambridge, Milton Keynes-style business districts and science parks.",
-     "evidence": "Literature (gbr-34). Weight is the survey's glass_curtain share (0.22), judgement. Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/GBR.md"
-    },
-    "intl-curtain-wall-tower": {
-     "description": "Glazed office tower; in this region no more than a handful per city, of 10 to 15 storeys.",
-     "evidence": "Judgement throughout. Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/GBR.md"
-    },
-    "intl-dark-clad-distribution-shed": {
-     "description": "Logistics warehouse by a motorway junction or port (M1/A14 corridor, Thames Gateway, Felixstowe), 12 m or more to eaves, in banded grey, blue or green cladding with dock doors along one side.",
-     "evidence": "Weight from the survey's dark-grey, blue wall-colour shares within metal cladding (judgement). Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/GBR.md"
-    },
-    "intl-metal-panel-office": {
-     "description": "Business-park pavilion in silver or white profiled or flat metal panels with strip windows.",
-     "evidence": "Weight is the survey's metal_cladding share (0.10), judgement. Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/GBR.md"
-    },
-    "intl-precast-office": {
-     "description": "Post-war office slab with precast spandrel panels and continuous window bands, four to ten storeys.",
-     "evidence": "Weight is the survey's precast_panel (0.10) plus concrete (0.05) shares, judgement. Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/GBR.md"
-    },
-    "intl-precast-slab-block": {
-     "description": "Large-panel or in-situ concrete slab block of five to eight storeys with ribbon-like window bands and access balconies.",
-     "evidence": "Weight is the survey's concrete (0.05) plus precast_panel (0.07) wall shares, judgement from literature (gbr-31, gbr-32). Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/GBR.md"
-    },
-    "intl-rainscreen-apartment-block": {
-     "description": "Recent or re-clad block in metal, fibre-cement or timber-look rainscreen panels, grey, off-white, charcoal or timber brown.",
-     "evidence": "Weight is the survey's metal_cladding (0.05) plus timber_weatherboard (0.03) shares for flats, judgement. Charcoal at a quarter of the palette is my judgement. Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/GBR.md"
-    },
-    "intl-rainscreen-tower": {
-     "description": "Student-housing, hotel or apartment tower in grey, white or charcoal rainscreen panels.",
-     "evidence": "Judgement throughout. Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/GBR.md"
-    },
-    "intl-retail-shed": {
-     "description": "Steel portal-frame retail warehouse or supermarket: pale profiled metal over a brick base, eaves at 5 to 6 m, one glazed entrance bay under a canopy.",
-     "evidence": "Literature (gbr-33, gbr-35) for the form and eaves height; photo gbr-67. Weight is the survey's metal_cladding (0.13) plus glass_curtain (0.04) shares, judgement. Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/GBR.md"
-    },
-    "intl-steel-farm-shed": {
-     "description": "Steel portal-frame grain store, livestock or machinery shed: concrete-block or panel lower walls, metal sheet or spaced boarding above, grey fibre-cement roof, open bays of 4.5 to 6 m.",
-     "evidence": "Literature (gbr-52: the standard farm building since the 1950s). Weight is the survey's metal_cladding (0.17) plus concrete_block (0.15) shares, judgement. Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/GBR.md"
-    },
-    "intl-steel-portal-shed": {
-     "description": "Trading-estate unit: steel portal frame, profiled metal walls and roof in goosewing grey or white, roller-shutter doors every 6 to 10 m, a two-storey office strip at one end.",
-     "evidence": "Literature (gbr-33: portal frames hold over 90% of the single-storey market, spans 20 to 60 m, slopes from 6 degrees). The split of the survey's metal_cladding share (0.55) between this and the dark shed follows its colour shares, judgement. Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/GBR.md"
-    },
-    "intl-tilt-slab-warehouse": {
-     "description": "Warehouse or cold store walled in precast concrete panels; uncommon in Britain, where metal cladding is the norm.",
-     "evidence": "Weight is the survey's precast_panel share (0.04), judgement. Colours are the survey's (themselves judgement from photographs); windows, door and sizes are judgement.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/GBR.md"
     },
@@ -2213,78 +1733,6 @@
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/LUX.md"
     },
-    "intl-block-workshop": {
-     "description": "A small workshop or garage in painted or bare concrete block under a low fibre-cement or metal roof.",
-     "evidence": "Weight: the survey's concrete-block share (0.10), judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/LUX.md"
-    },
-    "intl-curtain-wall-office": {
-     "description": "A recent mid-rise office with a full glass curtain wall and a flat roof.",
-     "evidence": "Judgement throughout; rare outside the capital and the south.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/LUX.md"
-    },
-    "intl-curtain-wall-tower": {
-     "description": "A glass curtain-wall tower. Towers are almost absent from this region; the look is here so that a tall building still gets a facade.",
-     "evidence": "Judgement throughout. The survey has no evidence of towers in this region.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/LUX.md"
-    },
-    "intl-glazed-showroom": {
-     "description": "A car showroom or small modern office: one or two storeys of glass between rendered or block ends under a flat roof.",
-     "evidence": "Weight: judgement (the survey gives glass 0.03 and block 0.05, both judgement). Everything visual: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/LUX.md"
-    },
-    "intl-metal-panel-office": {
-     "description": "A mid-rise office or laboratory clad in flat or ribbed metal panels with ribbon windows, in an activity zone.",
-     "evidence": "Judgement throughout.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/LUX.md"
-    },
-    "intl-precast-office": {
-     "description": "A mid-rise office in precast concrete panels with ribbon windows and a flat roof.",
-     "evidence": "Judgement throughout; an international look, assumed present in the activity zones and towns.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/LUX.md"
-    },
-    "intl-precast-tower": {
-     "description": "A tower in precast concrete panels with regular windows and a flat roof.",
-     "evidence": "Judgement throughout.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/LUX.md"
-    },
-    "intl-precast-warehouse": {
-     "description": "A logistics or production hall in precast concrete panels with a flat membrane roof and dock doors.",
-     "evidence": "Weight: the survey's precast share (0.15), judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/LUX.md"
-    },
-    "intl-retail-shed": {
-     "description": "A supermarket, DIY store or garden centre at the edge of a town: one tall storey, metal or panel cladding, a flat or very low roof and a glazed entrance.",
-     "evidence": "Weight: the survey's flat (0.30) and metal-cladding and block shares, which the survey itself calls judgement; retail sheds were not looked at. Everything visual: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/LUX.md"
-    },
-    "intl-steel-farm-shed": {
-     "description": "The modern cattle or machinery shed: a steel frame with metal or timber-boarded sides, open or with wide doors, under a low metal or fibre-cement roof.",
-     "evidence": "Weight: the survey's metal-roof share (0.20), which it calls judgement; modern sheds were not surveyed. Metal roofs allowed on detached farm volumes: literature (lux-10).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/LUX.md"
-    },
-    "intl-steel-portal-shed": {
-     "description": "The steel-framed shed of the activity zones: pale ribbed metal cladding, a low two-pitch metal roof, roller doors.",
-     "evidence": "Weight: the survey's metal-cladding share (0.65) split with the annex look; the survey's shares are its reading of two photographs (lux-37, lux-39). Pitch of 10 to 25 degrees and the 12 m height limit: literature (lux-10).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/LUX.md"
-    },
-    "intl-steel-shed-office-annex": {
-     "description": "A metal-clad shed under a flat or near-flat membrane roof with a two-storey flat-roofed office block at one corner.",
-     "evidence": "Weight: judgement from the survey's flat share (0.45). Form: one photograph of unknown location (lux-39).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/LUX.md"
-    },
     "moselle-main-street-shop-house": {
      "description": "A shop, bakery, bank branch or cafe on the ground floor of a three-storey rendered town house in cream, yellow, pale blue or red, with stone surrounds and a slate roof.",
      "evidence": "Weight: judgement from the survey's render share (0.65) less the village look. Colours, storeys and shopfronts: one photograph of the main street of Remich (lux-40). No count of shops exists.",
@@ -2347,12 +1795,6 @@
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/NZL.md"
     },
-    "block-workshop": {
-     "description": "Small older workshops in concrete block or brick.",
-     "evidence": "Judgement. Version 0.2.0: weight 0.10, the concrete block share in the survey's row (itself a judged split of BRANZ's 'other').",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
     "brick-and-longrun": {
      "description": "The brick veneer house of the 1990s onward: paler or grey brick, a larger plan and a long-run steel roof, usually dark.",
      "evidence": "Wall share: statistics, as the other brick look. Roof material: statistics (sheet metal 59% of surveyed roofs). Colours: judgement; measured Christchurch roofs are 28% dark grey or black on detached houses. Version 0.2.0: L plan with a garage wing (literature: the survey's house eras give 'rectangular or L plan' from the 1970s; the wing size is judgement) and a 0.15 share of charcoal brick (judgement).",
@@ -2407,18 +1849,6 @@
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/NZL.md"
     },
-    "curtain-wall-office": {
-     "description": "The rebuilt central-city office: four to six storeys, glazed, on a base-isolated or braced frame.",
-     "evidence": "Judgement; storeys from the measured Christchurch mid-rise buildings (median height 19.5 m). Version 0.2.0: weight 0.40 (survey's judged glass share 0.45). The street canopy is judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "curtain-wall-tower": {
-     "description": "The few glazed towers; most of central Christchurch's high-rise buildings were demolished after 2011.",
-     "evidence": "Judgement. Version 0.2.0: weight 0.50.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
     "dark-clad-apartments": {
      "description": "Three-storey walk-up apartment buildings of the last ten years in the inner suburbs: charcoal or black profiled metal and sheet cladding with pale panels, steel balconies and a mono-pitch roof.",
      "evidence": "Weight: the survey's judged metal cladding and fibre-cement sheet shares (0.05 each), rounded up. Colours and everything else: judgement.",
@@ -2449,69 +1879,15 @@
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/NZL.md"
     },
-    "glazed-retail": {
-     "description": "Post-earthquake low-rise commercial buildings with full-height glazing.",
-     "evidence": "Judgement. Version 0.2.0: weight 0.15 (survey's judged glass share 0.10, rounded up for the rebuilt centre). Later in 0.2.0: weight 0.13.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
     "hay-barn": {
      "description": "The open-fronted hay and implement barn of the plains: a tall pole or steel frame under a single-pitch or gabled corrugated steel roof, clad on three sides.",
      "evidence": "Weight: judgement, taken from the survey's metal cladding share for farm buildings (0.45, itself judgement). Everything else: judgement.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/NZL.md"
     },
-    "intl-concrete-frame-office": {
-     "description": "Plastered in-situ concrete office of the 1960s to 1980s with a regular grid of punched windows; the mid-rise blocks that survived 2011. The same in many countries.",
-     "evidence": "Weight: the survey's judged in-situ concrete share for offices (0.15). Drawn with render_smooth (painted concrete). Everything else: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "intl-glazed-apartment-block": {
-     "description": "Mid-rise apartment block with a mostly glazed front and glass-fronted balconies. The same in many countries.",
-     "evidence": "Weight: the survey's judged glass share (0.05). Everything else: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "intl-metal-clad-retail-shed": {
-     "description": "Large-format shops and supermarkets built as steel sheds with profiled metal walls and a glazed, canopied entrance. The same in many countries.",
-     "evidence": "Literature (the survey: retail sheds and supermarkets are as industrial, with a glazed front; sheet-metal roofs on 61 to 91% of new non-residential buildings a year, national) and judgement. Weight: the survey's judged metal cladding share (0.10) plus the timber shop share (0.05), which has no look of its own. Later in 0.2.0: weight 0.10, the metal share alone; timber shops are now 'timber-shop'.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "intl-midrise-hotel": {
-     "description": "Mid-rise hotel or serviced apartment building in precast panels, pale or dark, with one tall window per room and a canopy over the entrance. The same in many countries.",
-     "evidence": "Judgement throughout; the weight is taken from the glass and precast shares.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "intl-ribbon-window-tower": {
-     "description": "Office tower of the 1970s and 1980s: concrete spandrels and continuous bands of windows. A few survive in central Christchurch. The same in many countries.",
-     "evidence": "Judgement. Literature only for the fact that most towers were demolished after 2011.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "metal-panel-office": {
-     "description": "Low- and mid-rise offices with profiled metal cladding.",
-     "evidence": "Judgement. Version 0.2.0: weight 0.10 (survey's judged metal share).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
     "plaster": {
      "description": "Plastered houses of the 1990s and 2000s (stucco, plastered fibre-cement or polystyrene) and fibre-cement sheet houses, often two storeys with small eaves.",
      "evidence": "Wall share: statistics (render 16% and fibre-cement sheet 5% in the Christchurch survey, pooled). Everything else: judgement. Version 0.2.0: weight 0.17 (render 0.16 plus a little of the sheet share; the rest of the fibre-cement sheet and 'other' share went to black-vertical-cladding). Dark grey render 0.08, entry and deck: judgement. Later in 0.2.0: stucco state houses and Art Deco houses still fall under this look; with seven looks there was no room to split them out.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "precast-ribbon-office": {
-     "description": "Concrete or precast offices with bands of windows.",
-     "evidence": "Judgement. Version 0.2.0: weight 0.30 (survey's judged precast share).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "precast-tower": {
-     "description": "Concrete hotel and apartment towers.",
-     "evidence": "Judgement. Version 0.2.0: weight 0.35; balconies on the apartment and hotel towers by judgement.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/NZL.md"
     },
@@ -2530,24 +1906,6 @@
     "rendered-townhouse": {
      "description": "Plastered two-storey townhouses of the 1990s and 2000s. Drawn as one house of a row.",
      "evidence": "Judgement. Version 0.2.0: weight 0.15 (the survey's judged render share); a 0.08 dark grey share added by judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "steel-shed": {
-     "description": "Portal-frame warehouses and workshops clad in profiled steel, with a low-pitched steel roof, a high strip of windows or none, and roller doors.",
-     "evidence": "Wall and roof materials: statistics (national BRANZ surveys of new non-residential buildings; no regional figures). Colours: judgement. Roof colours: measured (75% of Christchurch industrial roofs are white or light grey). Version 0.2.0: a 0.10 charcoal share for newer dark sheds (judgement); roller door size is judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "tilt-slab-retail": {
-     "description": "Large-format shops and suburban retail in precast concrete panels, with a glazed shopfront.",
-     "evidence": "Wall materials: literature (national BRANZ surveys of new non-residential buildings) and judgement. Version 0.2.0: weight 0.25 (survey's judged precast share).",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/NZL.md"
-    },
-    "tilt-slab-warehouse": {
-     "description": "Precast or tilt-up concrete warehouses.",
-     "evidence": "Statistics for the material share (national), judgement for the rest. Version 0.2.0: weight 0.30, the national precast share in the survey's row.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/NZL.md"
     },
@@ -2676,60 +2034,6 @@
     "greystone-flats": {
      "description": "Chicago greystones: two- and three-flats of the 1890s to 1920s with a front of grey Indiana limestone, brick sides and a flat roof.",
      "evidence": "Type: the survey's text. Weight and colours: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/USA.md"
-    },
-    "intl-big-box-store": {
-     "description": "Large one-storey flat-roofed stores of split-face concrete block or precast panels, blank but for a glazed entrance under a raised portal.",
-     "evidence": "Type: literature (big-box store). Wall share: CBECS published tables (concrete block or poured). Colours: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/USA.md"
-    },
-    "intl-block-workshop": {
-     "description": "Painted concrete-block garages, body shops and small warehouses with flat or bowstring roofs.",
-     "evidence": "Wall share: CBECS published tables (concrete block or poured, 15 to 18% of warehouses and service buildings nationally). Colours: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/USA.md"
-    },
-    "intl-curtain-wall-office": {
-     "description": "Glazed mid-rise offices of downtowns and suburban office parks.",
-     "evidence": "Judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/USA.md"
-    },
-    "intl-curtain-wall-tower": {
-     "description": "Glass office and apartment towers of Chicago, Minneapolis, Detroit and the other large downtowns.",
-     "evidence": "Judgement; the survey names the cities.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/USA.md"
-    },
-    "intl-metal-panel-office": {
-     "description": "Three- and four-storey offices and medical buildings in insulated metal panels.",
-     "evidence": "Judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/USA.md"
-    },
-    "intl-precast-ribbon-office": {
-     "description": "Concrete or precast-panel offices, hospitals and parking-fronted blocks with bands of dark glass.",
-     "evidence": "Judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/USA.md"
-    },
-    "intl-precast-tower": {
-     "description": "Concrete apartment, hotel and public-housing towers with punched or banded windows.",
-     "evidence": "Judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/USA.md"
-    },
-    "intl-steel-portal-shed": {
-     "description": "Pre-engineered steel warehouses, workshops and service buildings clad and roofed in ribbed steel, low gable, an office corner with windows, roller doors along one side.",
-     "evidence": "Wall and roof shares: statistics (CBECS 2018 published tables: metal panels on 52% of warehouses nationally and more in these divisions; metal roofs 66%). Colours: judgement.",
-     "status": "draft, not yet looked at by the owner",
-     "survey": "docs/reference/building-styles/USA.md"
-    },
-    "intl-tilt-slab-warehouse": {
-     "description": "Large distribution warehouses in tilt-up or precast concrete panels with a row of dock doors, along the interstate corridors (Chicago's collar counties, Columbus, Indianapolis, Kansas City).",
-     "evidence": "Type: literature (tilt-up). Share: CBECS published tables give concrete and precast together only a few per cent of buildings; raised slightly by judgement because these buildings are very large.",
      "status": "draft, not yet looked at by the owner",
      "survey": "docs/reference/building-styles/USA.md"
     },
@@ -2868,5 +2172,141 @@
    }
   }
  },
- "shared": {}
+ "shared": {
+  "intl-big-box-store": {
+   "description": "A very large one-storey store with nearly blank walls of precast panels or split-face concrete block, one glazed entrance and a flat roof.",
+   "evidence": "Judgement, drawn from the ten first packs: 2 of them had this building (can, usa). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-block-shop": {
+   "description": "A small one-storey shop, garage or service building in painted concrete block with a flat roof.",
+   "evidence": "Judgement, drawn from the ten first packs: 1 of them had this building (can). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-block-workshop": {
+   "description": "A small workshop or garage in concrete block with a roller door and a low-pitched or flat roof.",
+   "evidence": "Judgement, drawn from the ten first packs: 6 of them had this building (aus, can, gbr, lux, nzl, usa). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-concrete-frame-office": {
+   "description": "A plain rendered or painted concrete-framed office with separate, regular windows.",
+   "evidence": "Judgement, drawn from the ten first packs: 1 of them had this building (nzl). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-curtain-wall-office": {
+   "description": "A mid-rise office with a full glass curtain wall and a flat roof.",
+   "evidence": "Judgement, drawn from the ten first packs: 10 of them had this building (aus, bra, can, che, deu, esp, gbr, lux, nzl, usa). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-curtain-wall-tower": {
+   "description": "A glass curtain-wall office tower with a flat roof. Its height differs most between regions, so packs often set the storeys.",
+   "evidence": "Judgement, drawn from the ten first packs: 10 of them had this building (aus, bra, can, che, deu, esp, gbr, lux, nzl, usa). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-distribution-shed": {
+   "description": "A very large logistics building beside a motorway: a tall metal-clad box with rows of dock doors and almost no windows.",
+   "evidence": "Judgement, drawn from the ten first packs: 2 of them had this building (deu, gbr). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-flat-roof-metal-hall": {
+   "description": "A medium-sized production or trade hall clad in flat metal sandwich panels under a flat roof.",
+   "evidence": "Judgement, drawn from the ten first packs: 1 of them had this building (che). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-glass-condo-tower": {
+   "description": "A recent residential tower with window-wall glazing and glass balconies.",
+   "evidence": "Judgement, drawn from the ten first packs: 1 of them had this building (can). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-glazed-apartment-block": {
+   "description": "A recent apartment block with floor-to-ceiling glazing and glass balconies.",
+   "evidence": "Judgement, drawn from the ten first packs: 1 of them had this building (nzl). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-glazed-showroom": {
+   "description": "A car showroom, bank branch or small office with a fully glazed front and a flat roof.",
+   "evidence": "Judgement, drawn from the ten first packs: 5 of them had this building (bra, deu, esp, lux, nzl). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-lowrise-office": {
+   "description": "A two-storey suburban or business-park office with rendered or panel walls and bands of windows.",
+   "evidence": "Judgement, drawn from the ten first packs: 1 of them had this building (can). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-metal-clad-retail-shed": {
+   "description": "The retail-park or edge-of-town store: a portal-frame shed in profiled metal with a glazed entrance and a canopy. The roof is a low gable, or flat behind a parapet in some regions.",
+   "evidence": "Judgement, drawn from the ten first packs: 8 of them had this building (aus, bra, che, deu, esp, gbr, lux, nzl). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-metal-panel-office": {
+   "description": "A three- to five-storey office clad in flat metal panels with bands of windows.",
+   "evidence": "Judgement, drawn from the ten first packs: 6 of them had this building (che, deu, gbr, lux, nzl, usa). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-midrise-hotel": {
+   "description": "A mid-rise hotel or serviced-apartment block in precast panels with a regular grid of upright windows.",
+   "evidence": "Judgement, drawn from the ten first packs: 1 of them had this building (nzl). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-precast-apartment-block": {
+   "description": "A recent apartment block of precast panels with large windows and balconies on every floor, under a flat roof.",
+   "evidence": "Judgement, drawn from the ten first packs: 1 of them had this building (aus). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-precast-office-tower": {
+   "description": "An office or hotel tower of the 1960s to 1980s in precast concrete with bands of windows.",
+   "evidence": "Judgement, drawn from the ten first packs: 7 of them had this building (aus, bra, can, che, deu, esp, nzl). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-precast-residential-tower": {
+   "description": "A point tower of flats, or a hotel, in precast concrete panels with separate windows and some balconies.",
+   "evidence": "Judgement, drawn from the ten first packs: 5 of them had this building (che, gbr, lux, nzl, usa). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-precast-retail-box": {
+   "description": "A one-storey shop, supermarket or small shopping centre in precast or tilt-slab concrete panels with a glazed shopfront under a canopy.",
+   "evidence": "Judgement, drawn from the ten first packs: 4 of them had this building (aus, che, esp, nzl). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-precast-ribbon-office": {
+   "description": "A mid-rise office in precast or cast concrete with continuous bands of windows and a flat roof.",
+   "evidence": "Judgement, drawn from the ten first packs: 10 of them had this building (aus, bra, can, che, deu, esp, gbr, lux, nzl, usa). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-precast-slab-block": {
+   "description": "A long, shallow slab of flats in storey-high precast concrete panels, with regular windows, some balconies and a flat roof: the large-estate block of the 1960s and 1970s.",
+   "evidence": "Judgement, drawn from the ten first packs: 3 of them had this building (che, deu, gbr). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-rainscreen-apartment-block": {
+   "description": "A recent apartment block clad in flat metal or composite rainscreen panels, with upright windows and a flat roof.",
+   "evidence": "Judgement, drawn from the ten first packs: 1 of them had this building (gbr). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-rainscreen-tower": {
+   "description": "A recent residential or student tower clad in flat rainscreen panels with upright windows.",
+   "evidence": "Judgement, drawn from the ten first packs: 1 of them had this building (gbr). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-shed-with-office-annex": {
+   "description": "A metal-clad shed under a flat or near-flat roof with a two-storey flat-roofed office block at one corner.",
+   "evidence": "Judgement, drawn from the ten first packs: 1 of them had this building (lux). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-steel-farm-shed": {
+   "description": "A factory-made machinery store or livestock shed: a steel frame clad in profiled metal or fibre-cement sheet, a large door in the gable end and a low-pitched roof.",
+   "evidence": "Judgement, drawn from the ten first packs: 7 of them had this building (bra, can, che, deu, esp, gbr, lux). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-steel-portal-shed": {
+   "description": "The standard workshop, factory unit or warehouse: profiled metal sheet on a steel portal frame, roller doors and a low-pitched gable roof.",
+   "evidence": "Judgement, drawn from the ten first packs: 10 of them had this building (aus, bra, can, che, deu, esp, gbr, lux, nzl, usa). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  },
+  "intl-tilt-slab-warehouse": {
+   "description": "A warehouse or hall with walls of precast or tilt-up concrete panels, high strip windows, roller or dock doors and a flat or very low-pitched roof. Its size differs between regions.",
+   "evidence": "Judgement, drawn from the ten first packs: 10 of them had this building (aus, bra, can, che, deu, esp, gbr, lux, nzl, usa). Sizes are the middle of their values, the palettes hold the colours they used, and the materials are the commonest. No survey statistic covers this look; each pack's weight has its own evidence.",
+   "status": "draft, not yet looked at by the owner"
+  }
+ }
 }
