@@ -2,6 +2,22 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.84.0] — 2026-12-23
+
+- ADR 0115: the format of regional building style packs (workstream I, agreed with the Phase 2 and workstream H agents). A library folder like the tree library's; per archetype three to five weighted "looks" (wall material and colours, windows, roof materials); values for sites without LiDAR; one opt-in style key, `building.pack`. Documentation only: nothing reads a pack yet, and the steps that change products each need the owner's approval.
+
+## [0.83.0] — 2026-12-23
+
+- Tree library 1.7.0, batch 2 of the genus models (hub #47; the owner's look: "1-4 OK"): Eucalyptus, Betula, Picea (a conifer with needle cards), Carpinus and Malus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group, chosen by tree height, with its own leaf and bark texture from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Chosen by species input only (`by_shape` false). The library zip `trees-1.7.0.zip` is attached to the release.
+- Platanus × hispanica moves to `platanus_medium`; `platanus_small` lists no species and is drawn through its size group (0.82.0). `test_tables_are_consistent` counts a model reachable through its size group.
+- `docs/evidence/tree-library/`: gallery screenshots of batches 1 and 2.
+
+## [0.82.0] — 2026-12-23
+
+- Tree library rule: a model in a size group may list no species of its own (a young form of one species, say). It is drawn for its group partners' names, chosen by height. This is for library batch 5 (hub #47).
+- Taxon resolver: species synonyms (`species_fixes` in `taxa.json`, 1.3.0) are applied before any lookup. The first is *Sophora japonica* → *Styphnolobium japonicum*: European pagoda trees (18,674 in the priors) no longer take a kōwhai model listed under the bare genus *Sophora*.
+- Tests: the pinned tree-output test uses only the built-in leaf and bark kinds, so library batches that add kinds no longer move its `library.json` hash.
+
 ## [0.81.0] — 2026-12-23
 
 - Workstream I, regional building styles (ADR 0114; decision P2-35): a fourth agent, `styles`, surveys building styles by country and region, makes style packs and a building gallery, and writes the landmark policy. `docs/PHASE2-PLAN.md` gains section I, and CLAUDE.md the fourth agent's rows. Documentation only.
