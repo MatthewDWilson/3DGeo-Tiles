@@ -57,11 +57,8 @@ Apply these in order to one candidate model. Stop at the first "do not use".
 3. **Is the building's design free of copyright in the countries that matter?**
    - Every architect of the part shown died long enough ago for the longest term we care about
      (we use life + 70 as the default test, life + 100 for buildings in Mexico): go on.
-<<<<<<< HEAD
-=======
      Life + 70 everywhere is a deliberate default: it is simpler than a term per country, and it
      protects a product that is used abroad.
->>>>>>> origin/main
    - Building in the United States, built before 1 December 1990: free in the United States; for
      publication elsewhere also check the architects' death years
      ([section 3.2](#32-the-united-states-1-december-1990)).
@@ -70,11 +67,7 @@ Apply these in order to one candidate model. Stop at the first "do not use".
      commercial use, and a lawyer has confirmed it (today only Japan looks close;
      [section 4](#4-freedom-of-panorama-by-country)).
    - Architect or death year unknown: treat as in copyright, unless the building was finished
-<<<<<<< HEAD
-     before 1880.
-=======
      before 1880. The 1880 shortcut does not apply in Mexico (life + 100): there, use 1850.
->>>>>>> origin/main
 4. **Do any other rights attach to the place?** ([section 5](#5-other-rights))
    - A heritage law that restricts commercial reproduction (Italy, Greece, Egypt, Mexico; check
      others): **use with conditions** at best: permission, or keep the model out of commercial
@@ -224,11 +217,7 @@ Notes:
   or 120 from creation [5]. Elsewhere the term usually still follows the human authors.
 - **Anonymous works:** typically 70 years (or the local term) from publication [5][12][33].
 - **A firm with no named architect:** treat the author as unknown, so the building as protected,
-<<<<<<< HEAD
-  unless it was finished before 1880.
-=======
   unless it was finished before 1880 (before 1850 in Mexico, where the term is life + 100).
->>>>>>> origin/main
 
 ### 3.4 Restorations and modern additions
 
@@ -273,11 +262,7 @@ Three limits decide whether it helps a 3D tileset:
    engravings, photographs, film, broadcasts. A textured 3D mesh is none of these. Some statutes
    exclude 3D copies in so many words: Switzerland ("the depiction may not be three-dimensional"
    [17]) and Czechia (no "three-dimensional reproduction" [28]). Many exclude "reproducing a
-<<<<<<< HEAD
-   building as a building". A few are open-worded (Japan, Belgium, Portugal, Poland, Austria).
-=======
    building as a building". A few are open-worded (Japan, Belgium, Portugal, Poland, Austria; Austria's, like Japan's, does not cover rebuilding the work as a building).
->>>>>>> origin/main
    **No court decision on a digital 3D city model was found for any country.**
 2. **Commercial use.** Several countries allow only non-commercial use, or exclude use where the
    work is the main subject. 3DGeo-Tiles products are open and may be reused commercially, so we
@@ -567,11 +552,7 @@ One row per model, kept with the region's landmark list.
 | Author | name or account, and whether it is the capturer |
 | Licence | identifier **and version**, licence URL |
 | Date checked | the day the page was read |
-<<<<<<< HEAD
-| Archived copy | an archived copy or screenshot of the model page and licence, kept outside the repository |
-=======
 | Archived copy | an archived copy or screenshot of the model page and licence as they stood on the day of the check, kept outside the repository (licences on model sites can change later) |
->>>>>>> origin/main
 | Capture method | photogrammetry, laser scan, hand-modelled, unknown; with the evidence |
 | Architects | every architect of the part shown, with death years; or the construction date if unknown |
 | Building copyright | expired (which term), United States pre-1990, permission (reference), or in copyright |
