@@ -19,7 +19,7 @@ So the gallery answers "are these the right kinds of building, in the right prop
 ```
 pixi run python scripts/catalogue/building_gallery.py --out <dir> [--serve <port>]
 ```
-- The output folder is static (`index.html`, `gallery.json`, `models/<pack>.glb`) and can be hosted anywhere.
+- The output folder is static (`index.html`, `gallery.json`, `models/<pack>-<class>.glb`) and can be hosted anywhere.
 - EDDIE uses ports 3001, 5000, 5001, 5431, 6379 and 8088; choose another.
 - URL options: `pack=<id>`, `look=<class>/<look id>`, `shadows=0`, `labels=0`, `panels=0` (no side panels, for screenshots).
 

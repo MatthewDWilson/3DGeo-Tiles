@@ -362,15 +362,21 @@ def _prim(
 
 
 def pack_glb(
-    pack: Mapping[str, Any], materials: Mapping[str, Mapping[str, Any]], layout: Mapping[str, Any]
+    pack: Mapping[str, Any],
+    materials: Mapping[str, Mapping[str, Any]],
+    layout: Mapping[str, Any],
+    key: str | None = None,
 ) -> tuple[bytes, list[dict[str, Any]]]:
-    """The pack's glTF and, per slot, what was drawn (heights and materials)."""
+    """The glTF of the pack's buildings (of one class row when ``key`` is given) and, per
+    slot, what was drawn (heights and materials)."""
     looks = {(k, look["id"]): look for k, group in pack["looks"].items() for look in group}
     wall_parts: dict[tuple[str, str, str], list[Any]] = {}
     roof_parts: dict[str, list[Any]] = {}
     door_parts: list[Any] = []
     drawn: list[dict[str, Any]] = []
     for slot in layout["slots"]:
+        if key is not None and slot["key"] != key:
+            continue
         look = looks[(slot["key"], slot["look"])]
         t, w = look["typical"], look["windows"]
         eaves = int(t["storeys"]) * float(w["storey_m"])
@@ -515,8 +521,16 @@ def build_gallery(
     for pid in ids:
         pack = packs_mod.load_pack(pid, library)
         layout = pack_layout(pack)
-        glb, drawn = pack_glb(pack, materials, layout)
-        (out / "models" / f"{pid}.glb").write_bytes(glb)
+        # one model per class row, so the page can show a row on its own
+        glbs: dict[str, str] = {}
+        drawn: list[dict[str, Any]] = []
+        size = 0
+        for key in dict.fromkeys(slot["key"] for slot in layout["slots"]):
+            glb, part = pack_glb(pack, materials, layout, key)
+            glbs[key] = f"models/{pid}-{key}.glb"
+            (out / glbs[key]).write_bytes(glb)
+            drawn += part
+            size += len(glb)
         described = catalogue["packs"][pid]
         doc["packs"][pid] = {
             "id": pid,
@@ -526,8 +540,8 @@ def build_gallery(
             "evidence": pack["evidence"],
             "licence": described.get("licence"),
             "credits": described.get("credits", []),
-            "glb": f"models/{pid}.glb",
-            "bytes": len(glb),
+            "glbs": glbs,
+            "bytes": size,
             "slots": drawn,
             "labels": layout["labels"],
             "extent": layout["extent"],

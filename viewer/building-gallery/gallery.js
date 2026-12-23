@@ -128,11 +128,17 @@
   }
 
   // -- the scene -------------------------------------------------------------------------
-  const models = new Map(); // pack id -> Promise<Cesium.Model>
-  async function model(id) {
+  const models = new Map(); // "pack id/class" -> Promise<Cesium.Model>
+  // The pack's models, one per class row: [{ key, model }].
+  function model(id) {
+    return Promise.all(Object.keys(doc.packs[id].glbs).map(
+      async (key) => ({ key, model: await rowModel(id, key) })));
+  }
+  async function rowModel(pack, key) {
+    const id = `${pack}/${key}`;
     if (!models.has(id)) {
       models.set(id, Cesium.Model.fromGltfAsync({
-        url: doc.packs[id].glb,
+        url: doc.packs[pack].glbs[key],
         modelMatrix: frame,
         upAxis: Cesium.Axis.Y,
         forwardAxis: Cesium.Axis.X,
@@ -264,11 +270,21 @@
     lookFrom(local(...eye), local(...target), duration);
   }
 
+  // With a look chosen, only its class row is drawn, so nothing stands in front of it.
+  function showRows() {
+    const key = state.look ? state.look.split("/")[0] : "";
+    for (const row of shown) row.model.show = !key || row.key === key;
+    for (const [id, x] of extras) {
+      x.labels.show = id === state.pack && state.labels && !key;
+      x.figures.show = id === state.pack;
+    }
+  }
   function showLook(duration) {
     const pack = doc.packs[state.pack];
     const slots = pack.slots.filter((s) => `${s.key}/${s.look}` === state.look);
+    if (!slots.length) state.look = "";
+    showRows();
     if (!slots.length) {
-      state.look = "";
       const [e0, n0, e1, n1] = pack.extent;
       frameBox(e0, n0, e1, n1, 10, 32, duration);
       details(null);
@@ -366,19 +382,15 @@
   }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
 
   // -- state changes --------------------------------------------------------------------
-  let shown = null;
+  let shown = [];
   async function update(key) {
     test.ready = false;
     status("Loading…");
     const m = await model(state.pack);
-    if (shown && shown !== m) shown.show = false;
-    m.show = true;
+    for (const row of shown) row.model.show = false;
     shown = m;
     buildExtras(state.pack);
-    for (const [id, x] of extras) {
-      x.labels.show = id === state.pack && state.labels;
-      x.figures.show = id === state.pack;
-    }
+    showRows();
     viewer.shadows = state.shadows;
     if (key === "pack" || key === "init") {
       fillLooks();

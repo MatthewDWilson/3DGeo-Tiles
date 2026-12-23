@@ -87,9 +87,13 @@ def test_gallery_build(tmp_path: Path) -> None:
     assert doc == json.loads((out / "gallery.json").read_text(encoding="utf-8"))
     assert (out / "index.html").is_file() and (out / "gallery.js").is_file()
     for pid, rec in doc["packs"].items():
-        glb = out / rec["glb"]
-        assert glb.read_bytes()[:4] == b"glTF" and glb.stat().st_size == rec["bytes"]
-        assert (tmp_path / "again" / rec["glb"]).read_bytes() == glb.read_bytes()
+        size = 0
+        for path in rec["glbs"].values():
+            glb = out / path
+            assert glb.read_bytes()[:4] == b"glTF"
+            assert (tmp_path / "again" / path).read_bytes() == glb.read_bytes()
+            size += glb.stat().st_size
+        assert size == rec["bytes"]
         pack = packs.load_pack(pid)
         keys = {f"{k}/{look['id']}" for k, group in pack["looks"].items() for look in group}
         assert set(rec["looks"]) == keys == {f"{s['key']}/{s['look']}" for s in rec["slots"]}
