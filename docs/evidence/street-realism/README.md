@@ -92,3 +92,12 @@ Before is the furniture set above. After adds `road.kerb` to the same style (sam
 - **Seen at 1.7 m:** a continuous raised edge on both sides of residential streets at Kaiapoi and Porirua, open at side roads and driveways. In central Christchurch the kerb is broken into short pieces where footpaths meet the road. At 20 m the kerb is a thin line.
 - **Limits:** see ADR 0112.
 - `kerbs/report.json` holds the poses and frame times.
+
+## Roof relief by normal maps: tried, not adopted (ADR 0118)
+
+![roofs from 16 m up, before and with roof relief](roofs/close-up.jpg)
+
+- **Measured:** Porirua +1.29% and Christchurch 500 m +2.99% in product size; frame time unchanged; validator clean.
+- **Seen:** nothing changes in the 16 fixed street views or in eight views turned towards houses. From 16 m up, looking down on roofs, tile courses are slightly crisper (above).
+- **Result:** not adopted. See ADR 0118 for the reasons and what carries over to facades.
+
