@@ -556,6 +556,25 @@
          }
         }
        }
+      },
+      "width_m": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 8
+      },
+      "height_m": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 6
+      },
+      "kind": {
+       "enum": [
+        "single",
+        "double",
+        "glazed",
+        "roller",
+        "shopfront"
+       ]
       }
      }
     },
@@ -771,6 +790,57 @@
        "type": "number",
        "exclusiveMinimum": 0,
        "maximum": 70
+      },
+      "plan": {
+       "enum": [
+        "rect",
+        "L",
+        "T",
+        "U"
+       ],
+       "description": "Plan shape; rect when absent. L, T and U add a wing or wings to the width_m by depth_m main block."
+      },
+      "wing_m": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 2,
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 300
+       },
+       "description": "Width and projection of each wing, for plans other than rect. Default: 0.45 of the width, 0.6 of the depth."
+      }
+     }
+    },
+    "porch": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind"
+     ],
+     "description": "What stands at the front door. The first renderer ignores it; the gallery preview draws it.",
+     "properties": {
+      "kind": {
+       "enum": [
+        "stoop",
+        "porch",
+        "veranda",
+        "recessed",
+        "canopy",
+        "arcade"
+       ]
+      },
+      "depth_m": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 6
+      },
+      "width_share": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 1,
+       "description": "Share of the front wall it covers; 1 for a full veranda."
       }
      }
     }
