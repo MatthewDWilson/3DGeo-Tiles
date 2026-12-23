@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.81.0] — 2026-12-23
+
+- Workstream I, regional building styles (ADR 0114; decision P2-35): a fourth agent, `styles`, surveys building styles by country and region, makes style packs and a building gallery, and writes the landmark policy. `docs/PHASE2-PLAN.md` gains section I, and CLAUDE.md the fourth agent's rows. Documentation only.
+
 ## [0.80.0] — 2026-12-23
 
 - Tree library 1.6.0, batch 1 of the genus models (hub #47; the owner's look: "1-4 OK"): Acer, Platanus, Prunus, Tilia and Ulmus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group, chosen by tree height, with its own leaf and bark texture from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Chosen by species input only (`by_shape` false), so products without species input draw the same models as before. The library zip `trees-1.6.0.zip` is attached to the release.
