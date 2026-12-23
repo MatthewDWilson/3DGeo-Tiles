@@ -1,7 +1,7 @@
 # ADR 0117: Water waves, a normal map of the ripple pattern, as a style option (H3)
 
 - **Status:** proposed. The option is off in every shipped style. It amends plan §5.4, so the merge waits for the owner (P2-39 on #23).
-- **Date:** 2026-12-24
+- **Date:** 2026-12-23
 - **Related:** ADR 0109 (workstream H), ADR 0110 (normal maps and east tangents on the ground and the roads), issue #13 (the ripple texture), plan §5.4 (water)
 
 ## Context
@@ -38,7 +38,7 @@ glTF has no material term for a colour that changes with the view angle, and the
 
 The water stage's fingerprint gains the map's pixel size only when the style has `water.waves` (with a ripple). With the key off every fingerprint is as before.
 
-## Results (2026-12-24)
+## Results (2026-12-23)
 
 Before: the same code, style without the key. After: `"waves": {"relief_m": 0.12, "roughness": 0.1}`. Software rendering (headless Chromium, SwiftShader), eight fixed views a site.
 
