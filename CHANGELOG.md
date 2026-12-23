@@ -2,6 +2,18 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.96.0] — 2026-12-24
+
+- Building style library 0.2.0 (ADR 0115; workstream I): ten style packs with 446 looks, one region for each pilot country of the survey (Canterbury, New South Wales, South East and East England, Rhine-Ruhr, Swiss Mittelland, Luxembourg, Mediterranean Spain, Southeast Brazil, Ontario, US Midwest). Each class has five to seven looks (three to seven for towers), at the owner's request.
+- Shared looks: `library/shared.json` holds 27 buildings that are the same in many countries (curtain-wall tower, precast office, steel portal shed and others). A pack takes one with `{"use": id, "weight": w}` and may override `typical` and `wall_palette`; 116 of the 446 looks are taken this way.
+- Pack format additions, all optional: `typical.plan` (rect, L, T, U) and `typical.wing_m`, `porch`, `door.kind`, `door.width_m`, `door.height_m`; roof forms half_hip, gambrel, mansard and sawtooth; seven wall and five roof materials.
+- Gallery preview: doors with frame, leaf, glass and step; porches, verandas, canopies, arcades and balconies; eaves overhang; non-rectangular plans; each look in two colours; a row view. `scripts/catalogue/building_gallery_shots.py --sheets` writes contact sheets (`docs/evidence/building-gallery/`).
+- The owner looked at the contact sheets and approved the merge (hub #41, 2026-12-23 21:01 UTC). Nothing in a build uses the library yet, so products are unchanged.
+
+## [0.95.0] — 2026-12-24
+
+- ADR 0118 (workstream H): roof relief by normal maps was tried and is not adopted. It cost 1.3% to 3.0% of a product and changed nothing visible from street level. Documentation only; products are unchanged.
+
 ## [0.94.0] — 2026-12-24
 
 - Building style library 0.1.0 (ADR 0115, step 1; workstream I): `buildings/library/` holds the material list (12 wall and 12 roof materials), the pack schema, a lock file, and the first style pack, `nzl-canterbury` (25 looks over 8 building classes, with `no_lidar` templates for 7 classes). House wall and roof shares follow the survey in `docs/reference/building-styles/`. Packs are CC BY 4.0 and ship no image files.
