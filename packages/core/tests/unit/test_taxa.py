@@ -92,8 +92,8 @@ def test_genus_forms_give_an_archetype_and_candidate_models() -> None:
     assert "multistem" in r.models
     r = res("Phoenix roebelenii")  # not listed by the feather palm: its genus form is
     assert (r.form, r.models) == ("palm_feather", ("feather_palm",))
-    r = res("Cupressus sempervirens")  # a species rule
-    assert (r.form, r.archetype, r.via) == ("columnar", "columnar", "rule")
+    r = res("Cupressus sempervirens")  # library 1.10.0: its own model, a column
+    assert (r.model, r.archetype, r.via) == ("cupressus_sempervirens", "columnar", "species")
     r = res("Avicennia marina")
     assert (r.archetype, r.models) == ("mangrove", ())
 
@@ -162,9 +162,9 @@ def test_draw_stays_within_the_archetype_and_follows_the_weights() -> None:
 def test_draw_leaves_out_taxa_whose_models_do_not_fit_the_height() -> None:
     import numpy as np
 
-    cs = candidates({"Pittosporum": 1, "Quercus robur": 1e-9})  # multistem: up to 8 m
+    cs = candidates({"Magnolia": 1, "Quercus robur": 1e-9})  # multistem: up to 8 m
     rng = np.random.default_rng(2)
-    assert taxa.draw(rng, "round_broadleaf", 5.0, cs, MODEL_HEIGHTS)[0] == "Pittosporum"  # type: ignore[index]
+    assert taxa.draw(rng, "round_broadleaf", 5.0, cs, MODEL_HEIGHTS)[0] == "Magnolia"  # type: ignore[index]
     assert {taxa.draw(rng, "round_broadleaf", 20.0, cs, MODEL_HEIGHTS)[0] for _ in range(20)} == {  # type: ignore[index]
         "Quercus robur"
     }

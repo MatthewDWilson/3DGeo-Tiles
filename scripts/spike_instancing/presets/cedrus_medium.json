@@ -1,0 +1,45 @@
+{
+  "_note": "Cedar, mature street/park tree (deodar Cedrus deodara, Atlas cedar C. atlantica, also cedar of Lebanon C. libani): EZ-Tree 'Pine Medium' (evergreen, one branch level) with a near-straight trunk, 38 long, near-horizontal branches (93 deg from the trunk) from 8% of the height, a slight downward force so the tips droop (deodar), branch length falling with height (EZ-Tree evergreen rule) for a broad pyramid, and many leaf cards splayed sideways (70 deg) along each branch so the branches read as layered tiers with gaps between. H/W 1.49, crown to ~9% of H. Seed 12345.",
+  "branch": {
+    "levels": 1,
+    "length": {
+      "0": 24,
+      "1": 10.0
+    },
+    "radius": {
+      "0": 0.85,
+      "1": 0.45
+    },
+    "angle": {
+      "1": 93
+    },
+    "children": {
+      "0": 38
+    },
+    "start": {
+      "1": 0.08
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.08
+    },
+    "force": {
+      "strength": -0.003
+    },
+    "sections": {
+      "0": 12,
+      "1": 8
+    },
+    "segments": {
+      "0": 8,
+      "1": 4
+    }
+  },
+  "leaves": {
+    "count": 84,
+    "size": 1.05,
+    "angle": 70,
+    "start": 0.04,
+    "sizeVariance": 0.3
+  }
+}

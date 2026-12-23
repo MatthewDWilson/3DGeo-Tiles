@@ -511,6 +511,7 @@ def test_species_only_models_are_never_chosen_by_shape() -> None:
     assert len(amazon) == 17  # ADR 0096: in the library, chosen by species or state only
     # library 1.6.0 on: the genus models (a size group per genus) are species-only too
     genus = {m["name"] for m in TREE_MODELS if m.get("group")}
+    genus |= {"cupressus_sempervirens"}  # library 1.10.0: a species model outside any group
     assert {"weeping", "raintree", "crownshaft_palm", "tree_fern"} | amazon | genus == SPECIES_ONLY
     assert not SPECIES_ONLY & {n for ms in DETAIL_MODELS.values() for n in ms}
     assert {m["name"] for m in TREE_MODELS} >= SPECIES_ONLY

@@ -1,0 +1,53 @@
+{
+  "_note": "Stone pine (Pinus pinea), young (under ~25 years): EZ-Tree 'Pine Medium' (evergreen) with a short trunk (7 m), 16 ascending branches (62 deg) from 20% of it and short branchlets: the dense, rounded, globe-shaped crown of a young stone pine, before it lifts into an umbrella. H/W 0.84. Seed 12345.",
+  "branch": {
+    "levels": 2,
+    "length": {
+      "0": 7,
+      "1": 9,
+      "2": 2.5
+    },
+    "radius": {
+      "0": 0.35,
+      "1": 0.5,
+      "2": 0.5
+    },
+    "angle": {
+      "1": 62,
+      "2": 55
+    },
+    "children": {
+      "0": 16,
+      "1": 7
+    },
+    "start": {
+      "1": 0.2,
+      "2": 0.3
+    },
+    "gnarliness": {
+      "0": 0.04,
+      "1": 0.1,
+      "2": 0.1
+    },
+    "force": {
+      "strength": -0.002
+    },
+    "sections": {
+      "0": 10,
+      "1": 5,
+      "2": 3
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 3
+    }
+  },
+  "leaves": {
+    "count": 12,
+    "size": 0.7,
+    "angle": 30,
+    "start": 0.2,
+    "sizeVariance": 0.3
+  }
+}

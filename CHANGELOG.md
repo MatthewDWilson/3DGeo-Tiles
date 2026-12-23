@@ -2,6 +2,18 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.100.0] — 2026-12-24
+
+- Tree library 1.10.0, batch 5 of the genus models (hub #22, #47; the owner's look: "5, 6 and 7 OK"), ranked by frequency across the city inventories, OSM and GBIF:
+  - **New Zealand natives:** tōtara (Podocarpus), kahikatea (Dacrycarpus), Pittosporum, lancewood (Pseudopanax; its small size is the juvenile), ribbonwood (Plagianthus), lacebark (Hoheria) and kōwhai (Sophora).
+  - **Conifers:** macrocarpa (Cupressus), yew (Taxus) and Cedrus.
+  - **Broadleaves:** sweetgum (Liquidambar), walnut (Juglans), tulip tree (Liriodendron), olive (Olea) and Ginkgo.
+  - **Species models:** `cupressus_sempervirens` (Italian cypress, a column) and `pinus_pinea` with `pinus_pinea_small` (stone pine).
+
+  Each genus is a medium and a small EZ-Tree model in one size group, with its own Wikimedia Commons leaf and bark textures (CC BY, CC0 or public domain; credited in `library.json`). Chosen by species input only.
+- `taxa.json` 1.6.0: eight more `species_fixes` (impl's notes on #125); bare "Sophora" maps to kōwhai again.
+- `docs/evidence/tree-library/batch5-contact.jpg`: the batch's 35 views, including autumn ginkgo and sweetgum.
+
 ## [0.99.0] — 2026-12-24
 
 - Vegetation lattice without rows (ADR 0100 amendment; the owner, hub #24): the crown-fill and shrub lattice now has independent x and y jitter (SplitMix64) over the middle 70% of each cell, instead of tied jitters that put every filled tree on one of four diagonal lines per cell. Cell-seam duplicate trees are dropped and counted (`seam_duplicates_dropped`). Changes the trees at the Amazon sites (Tapajós: 50,555 → 50,439 trees); other sites are unchanged.

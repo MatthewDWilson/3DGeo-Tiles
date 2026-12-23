@@ -1,0 +1,78 @@
+{
+  "_note": "Walnut, mature open-grown street, park or farm tree (Juglans regia, common/English/Persian walnut, 15-25 m; also J. nigra, J. cinerea, J. ailantifolia, J. mandshurica): EZ-Tree 'Oak Large' (deciduous growth mode) with a short, stout trunk (length 24, radius 2.6), 9 heavy, slightly sinuous limbs at 48 degrees from ~20% of the height spreading wide under a slight downward force, long second-order branches and large leaves clustered toward the shoot tips (from 35% along each twig, size 3.4, standing in for the big pinnate walnut leaf): a broad, domed, rather open crown about as wide as tall (H:W 1.08), clear stem ~18% of the height, widest just above mid-height (genus batch 5, ADR 0111). Deciduous.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 24,
+      "1": 26,
+      "2": 14,
+      "3": 6
+    },
+    "radius": {
+      "0": 2.6,
+      "1": 0.7,
+      "2": 0.6,
+      "3": 0.8
+    },
+    "start": {
+      "1": 0.2,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 48,
+      "2": 50,
+      "3": 38
+    },
+    "children": {
+      "0": 9,
+      "1": 5,
+      "2": 3
+    },
+    "gnarliness": {
+      "0": 0.04,
+      "1": 0.2,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.02
+    },
+    "sections": {
+      "0": 10,
+      "1": 7,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 10,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.5,
+      "2": 0.69,
+      "3": 0.75
+    },
+    "twist": {
+      "0": 0,
+      "1": 0.1,
+      "2": 0,
+      "3": 0
+    }
+  },
+  "leaves": {
+    "count": 9,
+    "size": 3.4,
+    "angle": 45,
+    "start": 0.35
+  }
+}
