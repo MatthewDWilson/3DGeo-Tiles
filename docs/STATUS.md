@@ -27,6 +27,7 @@
   - `vegetation/library/` holds `VERSION`, `models.json` and `taxa.json` (moved, unchanged), a new `catalogue.json` and `library.lock`, plus README, CHANGELOG and LICENCE.
   - Budgets: 20k / 12k / 8k triangles per model size, and 700 for mid twins.
   - No output changes. A unit test rebuilds the 25 generated models against the lock.
+  - **FLONA check (ADR 0097 amendment, 2026-12-24):** TAP_A03 lies wholly outside the Floresta Nacional do Tapajós, 2.85 km from its boundary (ICMBio federal UC limits, December 2026). The AOI note's "National Forest" wording is to be fixed with the next Tapajós rebuild.
   - **Water memory (ADR 0080 amendment, 2026-12-23):** Franz Josef `water` peak 11.77 → 4.08 GB (bounded terrain-mesh cache #121; banded `interior_samples` #127). Output unchanged.
   - Library 1.5.0: models made here are CC BY 4.0 (the owner, hub #47); the model bytes are unchanged. A full rebuild of 1.4.0 from the local models and textures folders matched `library.lock` byte for byte.
   - Next: EZ-Tree recipes, texture sources and a `library build` command in the folder.
