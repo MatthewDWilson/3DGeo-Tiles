@@ -18,6 +18,8 @@ KNOWN_SECRET_VARS: tuple[str, ...] = (
     "LINZ_DATA_SERVICE_API_KEY",
     "LINZ_BASEMAPS_API_KEY",
     "THREEDGEO_API_TOKEN",
+    # NASA Earthdata (GEDI and other LP DAAC / ORNL DAAC downloads; P2-21)
+    "EARTHDATA_TOKEN",
 )
 
 _SECRET_NAME = re.compile(r"(KEY|TOKEN|SECRET|PASSWORD)$")
