@@ -9,6 +9,7 @@ additions from people who know the data are very welcome.
 |---|---|
 | [Country data availability](countries.md) | 87 countries and territories: route (A: open LiDAR, B: open imagery and DEM, C: global data only), LiDAR, aerial imagery, 3D buildings and licences, with [one page per country](countries.md#all-countries) and the [global fallback datasets](countries/global.md). |
 | [3D building reference](3d-buildings.md) | 88 existing 3D building datasets and 396 [landmark building models](3d-buildings-landmarks.md), with licences and whether derived 3D Tiles may be published. |
+| [Building styles by region](building-styles/README.md) | What ordinary buildings look like, by region and building class, in ten pilot countries: roof forms and materials, wall materials and colours, windows, storeys and eras, with the evidence behind each row. A first pass, not yet checked by a person. |
 | [Open urban-tree species priors](species-priors/README.md) | Genus and species shares per city from 82 open city tree inventories (8.8 M trees), with the licence and attribution of every source, plus GBIF (DOI [10.15468/dd.m3dvkv](https://doi.org/10.15468/dd.m3dvkv)), OpenStreetMap and TreeGOER layers. |
 
 ## In short
