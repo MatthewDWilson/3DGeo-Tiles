@@ -850,10 +850,13 @@ def test_card_photos_take_the_profile_colour() -> None:
     for x in range(4):
         for y in range(8):
             im.putpixel((x, y), (80 + 4 * y, 70, 95, 255))  # a dark lavender photo
+    for y in range(8):
+        im.putpixel((4, y), (60, 120, 50, 255))  # a leaf in the card
     buf = BytesIO()
     im.save(buf, "PNG")
     out = np.asarray(Image.open(BytesIO(inst.card_to_colour(buf.getvalue(), "#8B7ECF"))))
-    opaque = out[..., 3] > 127
-    assert np.allclose(out[opaque][:, :3].mean(axis=0), [0x8B, 0x7E, 0xCF], atol=1.5)
-    assert (out[~opaque][:, 3] == 0).all()  # alpha untouched
-    assert out[opaque][:, 0].std() > 0  # detail kept
+    flowers = out[:, :4]
+    assert np.allclose(flowers[..., :3].reshape(-1, 3).mean(axis=0), [0x8B, 0x7E, 0xCF], atol=1.5)
+    assert (out[:, 4] == [60, 120, 50, 255]).all()  # the leaf keeps its own colour
+    assert (out[:, 5:, 3] == 0).all()  # alpha untouched
+    assert flowers[..., 0].std() > 0  # detail kept

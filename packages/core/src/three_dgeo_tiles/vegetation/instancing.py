@@ -393,21 +393,36 @@ def flower_texture(colour: str, seed: int = 1, size: int = 256) -> bytes:
     return _png(np.asarray(im, dtype=np.uint8))  # its own colour: never tinted
 
 
+def card_flowers(rgba: npt.NDArray[np.float64]) -> npt.NDArray[np.bool_]:
+    """The flower pixels of a card photo (RGBA, 0-255): opaque, not leaf (green clearly
+    above red and blue, saturation over 0.2) and not dark twig or bark (luminance under
+    0.15). The M12 agent's rule (25 Dec 2026): many cards hold their own leaves and buds,
+    which make them read as the species."""
+    r, g, b = (rgba[..., i] / 255.0 for i in range(3))
+    mx, mn = np.maximum(np.maximum(r, g), b), np.minimum(np.minimum(r, g), b)
+    sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0.0)
+    leaf = (g > r * 1.1) & (g > b * 1.1) & (sat > 0.2)
+    dark = (0.2126 * r + 0.7152 * g + 0.0722 * b) < 0.15
+    out: npt.NDArray[np.bool_] = (rgba[..., 3] > 127) & ~leaf & ~dark
+    return out
+
+
 def card_to_colour(png: bytes, colour: str) -> bytes:
-    """A flower-card photo with the mean colour of its opaque pixels scaled, channel by
-    channel, to ``colour`` (the sourced blossom colour of its phenology profile). Photos
-    carry their own shading and the viewer lights them again, so raw cutouts render too
-    dark (jacaranda nearly black); this keeps the card's detail and the profile's colour,
-    the same colour the distant tint uses."""
+    """A flower-card photo with the mean colour of its flower pixels (:func:`card_flowers`)
+    scaled, channel by channel, to ``colour`` (the sourced blossom colour of its
+    phenology profile); leaf, bud and twig pixels keep the photo's colour. Photos carry
+    their own shading and the viewer lights them again, so raw cutouts render too dark
+    (jacaranda nearly black); this keeps the card's detail and the profile's colour, the
+    same colour the distant tint uses."""
     from PIL import Image
 
     im = np.asarray(Image.open(io.BytesIO(png)).convert("RGBA")).astype(np.float64)
-    opaque = im[..., 3] > 127
-    if not opaque.any():
+    flowers = card_flowers(im)
+    if not flowers.any():
         return png
     want = np.array([int(colour.lstrip("#")[i : i + 2], 16) for i in (0, 2, 4)], dtype=float)
-    gain = np.clip(want / np.maximum(im[opaque][:, :3].mean(axis=0), 1.0), 0.25, 4.0)
-    im[..., :3] = np.clip(im[..., :3] * gain, 0, 255)
+    gain = np.clip(want / np.maximum(im[flowers][:, :3].mean(axis=0), 1.0), 0.25, 4.0)
+    im[flowers, :3] = np.clip(im[flowers, :3] * gain, 0, 255)
     return _png(np.round(im).astype(np.uint8))
 
 
