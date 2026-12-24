@@ -17,6 +17,7 @@ from typing import Any
 
 import geopandas as gpd
 import numpy as np
+import numpy.typing as npt
 import pdal
 import rasterio
 import shapely
@@ -179,6 +180,28 @@ def water_burns(
     return out
 
 
+#: Cells outside a lowered extension that ramp down to it, so the bank is not a cliff.
+BURN_RAMP_CELLS = 2
+
+
+def burn_dem(
+    dem: npt.NDArray[np.float32], valid: npt.NDArray[np.bool_], transform: Any,
+    area: BaseGeometry, z: float,
+) -> npt.NDArray[np.float32]:  # fmt: skip
+    """``dem`` lowered to ``z`` inside ``area``, and ramped linearly back to the DEM over
+    the ``BURN_RAMP_CELLS`` cells outside it; only ever lowered."""
+    from scipy.ndimage import distance_transform_edt
+
+    inside = ~geometry_mask([area], out_shape=dem.shape, transform=transform)
+    if not inside.any():
+        return dem
+    d = np.asarray(distance_transform_edt(~inside), dtype=np.float32)
+    t = np.clip(d / (BURN_RAMP_CELLS + 1), 0.0, 1.0)
+    target = np.float32(z) + t * (dem - np.float32(z))
+    out = np.where(valid & (t < 1.0), np.minimum(dem, target), dem)
+    return out.astype(np.float32)
+
+
 def _burn_job(
     burns: list[tuple[BaseGeometry, float]], bounds: tuple[float, float, float, float]
 ) -> dict[str, Any]:
@@ -278,10 +301,7 @@ def terrain_cell(job: dict[str, Any]) -> dict[str, Any]:
         wt = ds.window_transform(win)
     valid = (dem != NODATA) & np.isfinite(dem)
     for wkb, z in job.get("burn", ()):  # under water extended from WorldCover (ADR 0097)
-        m = valid & ~geometry_mask(
-            [shapely.from_wkb(bytes.fromhex(wkb))], out_shape=dem.shape, transform=wt
-        )
-        dem[m] = np.minimum(dem[m], np.float32(z))
+        dem = burn_dem(dem, valid, wt, shapely.from_wkb(bytes.fromhex(wkb)), float(z))
     grid = sample_nodes(fill_nodata(dem, valid), wt.c, wt.f, res, bounds, job["n"])
 
     # 2. RTIN mesh. A coarse (non-leaf) mesh is lowered to the DEM inside road and
@@ -723,8 +743,11 @@ class TerrainStage:
             leaf = ctx.grid.max_level
             meshes = {c.path: str(mesh_npz_path(ws.path, c)) for c in tiles if c.level == leaf}
             # ground points under lowered water are not the terrain any more
+            # (and on the ramp beside it)
+            with rasterio.open(dem) as ds:
+                ramp_m = (BURN_RAMP_CELLS + 1) * float(ds.res[0])
             qa_wkt = (
-                ctx.aoi.nztm.difference(shapely.union_all([g for g, _ in burns])).wkt
+                ctx.aoi.nztm.difference(shapely.union_all([g for g, _ in burns]).buffer(ramp_m)).wkt
                 if burns
                 else aoi_wkt
             )

@@ -194,3 +194,15 @@ def test_terrain_is_lowered_under_the_extension_only(tmp_path) -> None:
     assert _burn_job(burns, (500.0, 500.0, 600.0, 600.0)) == {}
     none = SimpleNamespace(dir=tmp_path, outputs={"water": {"file": "water.parquet"}})
     assert water_burns(none, tmp_path / "dem.tif", shapely.box(0, 0, 1, 1)) == []  # type: ignore[arg-type]
+
+
+def test_burn_lowers_the_area_and_ramps_the_bank() -> None:
+    from three_dgeo_tiles.terrain.stage import BURN_RAMP_CELLS, burn_dem
+
+    dem = np.full((20, 20), 38.0, dtype=np.float32)
+    tf = Affine(1.0, 0, 0.0, 0, -1.0, 20.0)
+    out = burn_dem(dem, np.ones_like(dem, bool), tf, shapely.box(0, 0, 20, 10), 32.5)
+    assert (out[10:, :] == 32.5).all()  # the area (south half)
+    assert out[9, 5] == pytest.approx(32.5 + 5.5 / 3) and out[8, 5] == pytest.approx(32.5 + 11 / 3)
+    assert (out[: 10 - BURN_RAMP_CELLS, :] == 38.0).all()  # beyond the ramp: untouched
+    assert (out <= dem).all()
