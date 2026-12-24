@@ -1,6 +1,6 @@
 {
   "id": "amazon",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "scope": [
     "BR"
   ],
@@ -542,6 +542,7 @@
       "gravel",
       "sand",
       "wetland",
+      "wet_bank",
       "asphalt",
       "water"
     ],
@@ -733,6 +734,25 @@
             0.03
           ]
         ]
+      },
+      "wet_bank": {
+        "colour": "#4f5a36",
+        "evidence": 0.35,
+        "detail": 0.3,
+        "noise": [
+          [
+            12.0,
+            0.08
+          ],
+          [
+            2.0,
+            0.06
+          ],
+          [
+            0.3,
+            0.05
+          ]
+        ]
       }
     },
     "land": {
@@ -796,7 +816,8 @@
         "wetland": "wetland",
         "marsh": "wetland",
         "swamp": "wetland",
-        "reedbed": "wetland"
+        "reedbed": "wetland",
+        "wet_bank": "wet_bank"
       },
       "by_subtype": {
         "developed": "paved",
