@@ -734,8 +734,21 @@ NO_STRETCH: frozenset[str] = frozenset(m["name"] for m in TREE_MODELS if m.get("
 CROWN_GAIN: dict[str, float] = {
     m["name"]: float(m["crown_gain"]) for m in TREE_MODELS if m.get("crown_gain") is not None
 }
-#: In the fingerprint of products that draw species, so their crowns rebuild.
-CROWN_GAIN_VERSION = "1"
+#: Crown palettes (``"crown_palette"``, ``[{colour, weight}]``) of the models that set
+#: one: a drawn taxon's crown colour comes from its first model's palette instead of the
+#: style's, for species whose hue differs (blue spruce). The gain still applies after.
+CROWN_PALETTE: dict[str, list[dict[str, Any]]] = {
+    m["name"]: [dict(c) for c in m["crown_palette"]]
+    for m in TREE_MODELS
+    if m.get("crown_palette") is not None
+}
+
+
+def _crown_colours_sha() -> str:
+    """The models' crown gains and palettes, in the fingerprint of products that draw
+    species, so their crowns rebuild whenever a model's colour changes."""
+    blob = json.dumps({"gain": CROWN_GAIN, "palette": CROWN_PALETTE}, sort_keys=True)
+    return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
 
 def scaled_hex(colour: str, gain: float) -> str:
@@ -989,7 +1002,7 @@ class VegetationStage:
         if season_cfg:
             out["leaf_habit"] = LEAF_HABIT_VERSION
         if _draws_species(style_of(ctx).section("tree")):
-            out["crown_gain"] = CROWN_GAIN_VERSION
+            out["crown_colours"] = _crown_colours_sha()
         sa = ctx.config["vegetation"].get("species_areas")
         if sa:
             out["species_areas"] = leaf_habit.file_sha256(Path(str(sa["path"])).expanduser())
@@ -1243,6 +1256,8 @@ class VegetationStage:
                 palette = (sec.get("crown_palette_by_archetype") or {}).get(
                     kind, sec["crown_palette"]
                 )  # issue #31: darker conifers, lighter round broadleaf
+                if taxon_models and taxon_models[0] in CROWN_PALETTE:
+                    palette = CROWN_PALETTE[taxon_models[0]]  # same draws as the style's
                 crown_hex = pick_colour(rng, palette)
                 if taxon_models and taxon_models[0] in CROWN_GAIN:  # after the draw
                     crown_hex = scaled_hex(crown_hex, CROWN_GAIN[taxon_models[0]])
