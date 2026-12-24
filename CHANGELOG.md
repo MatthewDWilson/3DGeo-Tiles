@@ -2,6 +2,17 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.105.0] — 2026-12-24
+
+- Tree library 1.13.0, batch 8 of the genus models (hub #22, #47), the next trees by frequency across the city inventories, OSM and GBIF:
+  - **Genus models** in a medium and a small size (one size group each, chosen by tree height): Abies (fir), Sequoia (coast redwood; giant sequoia uses it too), Grevillea (silky oak), Banksia, Syzygium (lilly pilly), Eugenia, Myrcia, Umbellularia (California bay), Erythrina (coral tree), Delonix (flame tree, which leaves the generic `raintree` model), Syringa (tree lilac), Sambucus (elder), Mangifera (mango) and Tecoma (yellow bells).
+  - **Black pine** (`pinus_nigra`, `pinus_nigra_small`) and **blue spruce** (`picea_pungens`, a species model), with crown colours from `crown_palette` (0.104.0).
+
+  Textures come from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Chosen by species input only. The library zip `trees-1.13.0.zip` is attached to the release.
+- `taxa.json` 1.10.0: Eugenia, Erythrina, Mangifera and Myrcia join the genera; Tecomaria → Tecoma; 62 more `species_fixes`, among them the inventory "Eugenia" that are Syzygium and the current names *Acmena smithii* and *Waterhousea floribunda* → Syzygium.
+- `scripts/phenology/build_profiles.py` writes version 1.1.0, so regenerating from the table reproduces `phenology_profiles.json` (impl's ginkgo colours, #139).
+- `docs/evidence/tree-library/batch8-contact.jpg`: the batch's 31 models.
+
 ## [0.104.0] — 2026-12-24
 
 - Tree library: optional per-model `crown_palette` (`[{colour, weight}]`), drawn instead of the style's crown palette for a hue the style can't give (blue spruce, m12 batch 8). The vegetation fingerprint of species-drawing products now hashes every model's crown gain and palette (ADR 0111 amendment).
