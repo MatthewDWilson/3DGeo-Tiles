@@ -70,13 +70,20 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 import numpy.typing as npt
 
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
-from three_dgeo_tiles.vegetation.emergent_models import curve, draw, out, raw_top
+from three_dgeo_tiles.vegetation.emergent_models import (
+    bark_fallback,
+    curve,
+    draw,
+    out,
+    raw_top,
+    renamed,
+)
 from three_dgeo_tiles.vegetation.rosette_models import _directions, _unit, arch, ribbon
 
 if TYPE_CHECKING:
@@ -241,7 +248,7 @@ def socratea(seed: int = 241) -> Model:
     """Walking palm (*Socratea exorrhiza*): a slender smooth stem standing on an open cone
     of about 17 widely spaced diagonal stilt roots, a crownshaft and about seven plumose
     fronds of jagged, wedge-shaped pinnae."""
-    return _socratea(seed)[0]
+    return renamed(_socratea(seed)[0], {STEM: "bark_stiltpalm"})
 
 
 def _iriartea(seed: int) -> tuple[Model, dict[str, float]]:
@@ -308,10 +315,18 @@ def iriartea(seed: int = 251) -> Model:
     """Huacrapona (*Iriartea deltoidea*): a tall stem, swollen in mid-height in many
     palms, standing on a dense cone of many thin near-vertical stilt roots, under a
     crownshaft and four to seven stiff fronds of ruffled, split pinnae."""
-    return _iriartea(seed)[0]
+    return renamed(_iriartea(seed)[0], {STEM: "bark_stiltpalm"})
 
 
 #: Model name to a zero-argument maker, for the library's registration.
+#: The stilt palms' stem (a Socratea photo texture, the M12 agent's batch 11).
+MATERIALS: dict[str, dict[str, Any]] = {
+    "bark_stiltpalm": {"texture": "bark_stiltpalm.png", "alpha": False, "color": [1, 1, 1, 1]},
+}
+TEXTURES: dict[str, Callable[[], bytes]] = {
+    "bark_stiltpalm.png": bark_fallback((132, 130, 120), 24)
+}
+
 MODELS: dict[str, Callable[[], Model]] = {
     "socratea_palm": socratea,
     "iriartea_palm": iriartea,

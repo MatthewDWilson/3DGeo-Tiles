@@ -17,8 +17,10 @@ from three_dgeo_tiles.vegetation import emergent_models as em
 from three_dgeo_tiles.vegetation import instancing as inst
 
 SIZES = {"ceiba_emergent": "large", "dinizia_emergent": "large", "dipteryx_emergent": "large"}
-LEAVES = {"ceiba_emergent": "leaves_broadleaf", "dinizia_emergent": "leaves_fine",
-          "dipteryx_emergent": "leaves_broadleaf"}  # fmt: skip
+#: Each species' own bark (and leaves where it has a photo texture; batch 11)
+PARTS = {"ceiba_emergent": {"bark_ceiba", "leaves_ceiba"},
+         "dinizia_emergent": {"bark_dinizia", "leaves_fine"},
+         "dipteryx_emergent": {"bark_dipteryx", "leaves_dipteryx"}}  # fmt: skip
 MAKERS = {"ceiba_emergent": em._ceiba, "dinizia_emergent": em._dinizia,
           "dipteryx_emergent": em._dipteryx}  # fmt: skip
 
@@ -49,7 +51,7 @@ def test_budget_materials_and_mesh(name: str) -> None:
     lo, hi = m.bounds
     assert lo[1] == pytest.approx(0.0, abs=1e-4)
     assert hi[1] == pytest.approx(inst.REF_HEIGHT_M, abs=1e-3)
-    assert {q.name for q in m.parts} == {"bark", LEAVES[name]}
+    assert {q.name for q in m.parts} == PARTS[name]
     for q in m.parts:
         assert q.name in inst.MATERIALS
         assert np.isfinite(q.positions).all() and np.isfinite(q.normals).all()
@@ -71,8 +73,8 @@ def test_deterministic_and_every_variant_within_budget(name: str) -> None:
 
 
 def test_loft_winds_like_a_tube() -> None:
-    """The loft's stored normals point out and against its triangles' own winding, as
-    ``Builder.tube``'s do, so one-sided bark shows its lit face."""
+    """The loft's stored normals point out and its triangles wind the same way (glTF's
+    front face), as ``Builder.tube``'s do, so one-sided bark shows its lit face."""
     from three_dgeo_tiles.vegetation.desert_models import Builder
 
     for flip in (False, True):
@@ -85,7 +87,7 @@ def test_loft_winds_like_a_tube() -> None:
         g = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
         c = t.mean(axis=1)
         outward = c - c * np.array([0.0, 1.0, 0.0])
-        assert (np.einsum("ij,ij->i", g, outward) < 0).all()  # the winding faces in
+        assert (np.einsum("ij,ij->i", g, outward) > 0).all()  # the winding faces out
         assert (np.einsum("ij,ij->i", nrm, pos * np.array([1.0, 0.0, 1.0])) > 0).all()
 
 
