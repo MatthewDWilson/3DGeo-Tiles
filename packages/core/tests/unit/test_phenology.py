@@ -319,3 +319,19 @@ def test_viewer_table_carries_blossom() -> None:
     assert t["site"]["bloom_day"] == _site(CHRISTCHURCH).bloom
     assert t["bloom_ramp"] == ph.BLOOM_RAMP
     assert (t["bloom_near_m"], t["bloom_far_m"]) == (ph.BLOOM_NEAR_M, ph.BLOOM_FAR_M)
+
+
+def test_hawthorn_and_kowhai_flower_from_the_solstice() -> None:
+    """The M12 agent's sources (25 Dec 2026): iNaturalist flowering records put hawthorn
+    at the solstice minus about 50 days (NZ 1 Nov, UK 3 May) and kōwhai in September
+    across New Zealand, with no warmth gradient; both count from the solstice."""
+    assert ph.profile_of("Crataegus monogyna") == "crataegus"
+    assert ph.blossom_profile_of("Sophora microphylla") == "sophora"
+    for site in (CHRISTCHURCH, AUCKLAND):
+        s = _site(site)
+        assert ph.blossom_weight(_doy(11, 1), s, "crataegus") > 0.8
+        assert ph.blossom_weight(_doy(9, 20), s, "crataegus") == 0.0
+        assert ph.blossom_weight(_doy(9, 20), s, "sophora") > 0.7
+        assert ph.blossom_weight(_doy(12, 1), s, "sophora") == 0.0
+        # neither tints: small trees, flowers by card only
+        assert ph.tree_state(_doy(9, 20), s, "sophora") == (None, 1.0)

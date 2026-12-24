@@ -1,6 +1,6 @@
 {
  "version": "1.2.0",
- "_note": "Autumn phenology by genus (ADR 0092), from the M12 agent's table of 21 Dec 2026 (scripts/phenology/build_profiles.py). Offsets are days: leafout from the spring base, the others from the site's peak. Colours run from first turning to peak to late; summer green is the renderer's own. Colour words are sourced; hex colours and offsets are estimates, marked [U] in the notes where unverified. A genus maps to its first group; species named in a group map to that group. Blossom (1.2.0, hub #47 level 1): an optional 'blossom' per profile, colour, window start and end in days from the site's blossom base (the spring base, or for mild sites without a 10 °C crossing the coldest day of the 31-day smoothed series plus 50; with \"anchor\": \"solstice\", the summer solstice), strength (how much of the crown it covers) and tint (\"distant\": the colour shows on the crown from beyond BLOOM_NEAR_M, for large trees whose flowers read from afar; \"none\": no tint, flower cards only, owner on hub #47, 24 Dec 2026). Evergreen profiles carry blossom only. Blossom values for prunus, the Prunus splits, jacaranda, magnolia and metrosideros checked against sources by the M12 agent (24 Dec 2026; [V-s] = verified against sources, still site-dependent).",
+ "_note": "Autumn phenology by genus (ADR 0092), from the M12 agent's table of 21 Dec 2026 (scripts/phenology/build_profiles.py). Offsets are days: leafout from the spring base, the others from the site's peak. Colours run from first turning to peak to late; summer green is the renderer's own. Colour words are sourced; hex colours and offsets are estimates, marked [U] in the notes where unverified. A genus maps to its first group; species named in a group map to that group. Blossom (1.2.0, hub #47 level 1): an optional 'blossom' per profile, colour, window start and end in days from the site's blossom base (the spring base, or for mild sites without a 10 °C crossing the coldest day of the 31-day smoothed series plus 50; with \"anchor\": \"solstice\", the summer solstice), strength (how much of the crown it covers) and tint (\"distant\": the colour shows on the crown from beyond BLOOM_NEAR_M, for large trees whose flowers read from afar; \"none\": no tint, flower cards only, owner on hub #47, 24 Dec 2026). Evergreen profiles carry blossom only. Blossom values for prunus, the Prunus splits, jacaranda, magnolia, metrosideros, crataegus and sophora (hawthorn and kōwhai, both from the solstice: their dates do not follow spring warmth) checked against sources by the M12 agent (24 Dec 2026; [V-s] = verified against sources, still site-dependent).",
  "profiles": {
   "acer-red-orange": {
    "genus": "Acer",
@@ -72,7 +72,8 @@
     "colour": "#F3EEE2",
     "start": 16,
     "end": 32,
-    "strength": 0.35, "tint": "distant",
+    "strength": 0.35,
+    "tint": "distant",
     "words": "white candles over the leaves (A. hippocastanum); A. x carnea pink",
     "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
    }
@@ -160,9 +161,44 @@
     "colour": "#F5F2E6",
     "start": 0,
     "end": 18,
-    "strength": 0.7, "tint": "none",
+    "strength": 0.7,
+    "tint": "none",
     "words": "white bracts (C. florida, C. kousa later)",
     "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
+   }
+  },
+  "crataegus": {
+   "genus": "Crataegus",
+   "group": "hawthorn (C. monogyna, C. laevigata, C. x media)",
+   "habit": "deciduous",
+   "colours": [
+    "#A89848",
+    "#A0703A",
+    "#7E4A32"
+   ],
+   "leafout": -35,
+   "colour_start": -14,
+   "peak": -3,
+   "fall_end": 10,
+   "colour_words": "yellow to brownish-red, often dull",
+   "colour_source": "[U] estimate; autumn timing copied from sorbus (also Rosaceae), not researched",
+   "notes": "leafout [V-s, low]: UK first leaf about 4-6 weeks before the blossom base (M12 agent's report, 25 Dec 2026). Autumn fields [U].",
+   "sources": [
+    "https://nzflora.info/factsheet/Taxon/Crataegus-monogyna.html",
+    "https://www.nzpcn.org.nz/flora/species/crataegus-monogyna/",
+    "https://naturescalendar.woodlandtrust.org.uk/media/2661/nc-spring-analysis-2023-v2.pdf",
+    "https://doi.org/10.1111/1365-2745.13554",
+    "https://api.inaturalist.org/v1/observations/histogram"
+   ],
+   "blossom": {
+    "colour": "#F2EEE4",
+    "start": -70,
+    "end": -30,
+    "strength": 0.85,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "creamy white corymbs over the leaves (pink anthers); flowers about six weeks after leaf-out",
+    "notes": "dates [V-s]: iNaturalist flowering annotations (NZ n=231 median 1 Nov; UK n=986 median 3 May; DE, IE) = solstice -50 +-10 d; Flora of NZ IV Oct-Nov; Nature's Calendar 2023 UK mean first flowering 1 May; Jeffree 1960 13 May +-8 (1891-1947). Base anchor fits worse (mild sites a month early). Colour [V-s] Webb et al. 1988 words + Commons photo samples"
    }
   },
   "fagus": {
@@ -272,7 +308,8 @@
     "colour": "#8B7ECF",
     "start": 25,
     "end": 70,
-    "strength": 1.0, "tint": "distant",
+    "strength": 1.0,
+    "tint": "distant",
     "words": "lavender-blue over the whole crown, while leafless",
     "notes": "dates [V-s]: Sydney Nov peak, Grafton 27 Oct-4 Nov, NZ late Oct-early Dec, against the mild base; colour [U] from NCSU/Garden Clinic words"
    }
@@ -381,7 +418,8 @@
     "colour": "#EED3DD",
     "start": -26,
     "end": -6,
-    "strength": 0.85, "tint": "none",
+    "strength": 0.85,
+    "tint": "none",
     "words": "saucer magnolia white flushed pink-purple, before the leaves",
     "notes": "dates [V-s, low]: Smithsonian (DC full bloom 2-3 weeks before the Yoshino peak), Morton Arboretum mid-late April; colour [U] from NCSU/Morton words"
    }
@@ -409,7 +447,8 @@
     "colour": "#F4DCE4",
     "start": 2,
     "end": 16,
-    "strength": 0.9, "tint": "none",
+    "strength": 0.9,
+    "tint": "none",
     "words": "white flushed pink, with the young leaves",
     "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
    }
@@ -471,7 +510,8 @@
     "colour": "#C41E3A",
     "start": -23,
     "end": 37,
-    "strength": 0.75, "tint": "distant",
+    "strength": 0.75,
+    "tint": "distant",
     "anchor": "solstice",
     "words": "crimson stamens over the crown, late November to January",
     "notes": "dates [V-s]: RNZ (University of Auckland botanist) end Nov-end Jan, one tree ~1 month, intense ~2 weeks; NZPCN Nov-Dec; anchored on the summer solstice (flowers in summer, not with spring warmth)"
@@ -560,7 +600,8 @@
     "colour": "#F5DCE4",
     "start": -9,
     "end": 9,
-    "strength": 1.0, "tint": "none",
+    "strength": 1.0,
+    "tint": "none",
     "words": "Yoshino cherry (P. x yedoensis) white to blush, before the leaves; wild cherries and plums white",
     "notes": "dates [V-s]: JMA 1991-2020 Somei-yoshino normals (5 cities), NPS Washington, Cornwall Park and ChristchurchNZ against the ERA5 base: onset median -8 d (SD ~10), full bloom +7 d after onset; colour [U] from NPS/Clemson words"
    }
@@ -589,7 +630,8 @@
     "colour": "#F3E4E6",
     "start": -38,
     "end": -18,
-    "strength": 0.85, "tint": "none",
+    "strength": 0.85,
+    "tint": "none",
     "words": "cherry plum white (purple-leaved forms pale pink), with or just before the leaves",
     "notes": "dates [V-s, low]: NZPCN/Flora of NZ Aug-Sep vs Yoshino mid Sep-Oct; Cambridge UBG bud burst 1-4 weeks before Yoshino; colour [U]"
    }
@@ -618,7 +660,8 @@
     "colour": "#EBA9C3",
     "start": 5,
     "end": 23,
-    "strength": 0.9, "tint": "none",
+    "strength": 0.9,
+    "tint": "none",
     "words": "Kanzan-type double clear pink, with bronze young leaves",
     "notes": "dates [V-s]: NPS 'two weeks later than the Yoshino'; colour [U] from NPS/Clemson words"
    }
@@ -646,7 +689,8 @@
     "colour": "#F4F3EC",
     "start": -14,
     "end": 2,
-    "strength": 1.0, "tint": "none",
+    "strength": 1.0,
+    "tint": "none",
     "words": "white, before the leaves",
     "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
    }
@@ -719,7 +763,8 @@
     "colour": "#F2F0E2",
     "start": 28,
     "end": 42,
-    "strength": 0.5, "tint": "distant",
+    "strength": 0.5,
+    "tint": "distant",
     "words": "hanging white racemes",
     "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
    }
@@ -744,6 +789,37 @@
     "https://plants.ces.ncsu.edu/plants/salix-babylonica/"
    ]
   },
+  "sophora": {
+   "genus": "Sophora",
+   "group": "NZ tree kowhai (S. microphylla, S. tetraptera, S. chathamica, S. godleyi)",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "evergreen here: blossom only. Kōwhai are brevideciduous (NZPCN) and often flower on a part-bare crown; the thinner crown is not drawn. Non-NZ S. davidii also takes this profile (minor error).",
+   "sources": [
+    "https://www.nzpcn.org.nz/flora/species/sophora-microphylla/",
+    "https://www.nzpcn.org.nz/flora/species/sophora-tetraptera/",
+    "https://www.nzpcn.org.nz/flora/species/sophora-chathamica/",
+    "https://www.nzflora.info/factsheet/taxon/Sophora-tetraptera.html",
+    "https://www.treesandshrubsonline.org/articles/sophora/sophora-microphylla/",
+    "https://api.inaturalist.org/v1/observations/histogram"
+   ],
+   "blossom": {
+    "colour": "#DCAE1E",
+    "start": -128,
+    "end": -68,
+    "strength": 0.8,
+    "tint": "none",
+    "anchor": "solstice",
+    "words": "golden-yellow pendulous racemes in late winter to spring, often on a part-bare crown (brevideciduous)",
+    "notes": "dates [V-s]: iNaturalist flowering annotations NZ n=420 median 20 Sep (p25-p75 30 Aug-4 Oct), regional medians 6-27 Sep with no warmth gradient; NZPCN microphylla (May-)Aug-Oct, chathamica Jul-Nov; tetraptera given Oct-Dec by NZPCN but iNat (n=12) Sep-Oct [U]; colour [V-s] Allan 1961 'golden yellow' + Commons photo samples"
+   }
+  },
   "sorbus": {
    "genus": "Sorbus",
    "group": "",
@@ -767,7 +843,8 @@
     "colour": "#F2EFE2",
     "start": 20,
     "end": 34,
-    "strength": 0.45, "tint": "none",
+    "strength": 0.45,
+    "tint": "none",
     "words": "flat white corymbs over the leaves",
     "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
    }
@@ -840,6 +917,7 @@
   "Betula": "betula",
   "Carpinus": "carpinus",
   "Cornus": "cornus",
+  "Crataegus": "crataegus",
   "Fagus": "fagus",
   "Fraxinus": "fraxinus",
   "Ginkgo": "ginkgo",
@@ -862,6 +940,7 @@
   "Quercus": "quercus-red-oak",
   "Robinia": "robinia",
   "Salix": "salix",
+  "Sophora": "sophora",
   "Sorbus": "sorbus",
   "Taxodium": "taxodium",
   "Tilia": "tilia",
