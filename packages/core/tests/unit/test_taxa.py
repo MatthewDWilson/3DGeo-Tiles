@@ -56,14 +56,14 @@ def test_parse_from_fields_and_rejects_non_names() -> None:
 @pytest.mark.parametrize(
     ("name", "model", "via"),
     [
-        ("Quercus robur", "oak_medium", "species"),
+        ("Quercus robur", "quercus_medium", "species"),  # library 1.14.0
         ("Pinus radiata", "pine_mature", "species"),
         ("Pinus canariensis", "pine_medium", "genus"),
         ("Metrosideros excelsa", "pohutukawa", "species"),
         ("Washingtonia robusta", "fan_palm", "genus"),
         ("Cyathea medullaris", "tree_fern", "genus"),
         ("Archontophoenix cunninghamiana", "crownshaft_palm", "genus"),
-        ("Salix babylonica", "weeping", "species"),
+        ("Salix babylonica", "salix_babylonica", "species"),  # library 1.14.0
         ("Samanea saman", "raintree", "species"),
         ("Parkinsonia florida", "palo_verde", "genus"),
         ("Carnegiea gigantea", "saguaro", "species"),
@@ -75,6 +75,13 @@ def test_names_that_pick_a_model(name: str, model: str, via: str) -> None:
     assert r.archetype in SHAPES[model]
 
 
+def test_contorted_cultivars_are_not_weeping() -> None:
+    # library 1.14.0: corkscrew willow and contorted hazel are upright; 'Tortuosa' no
+    # longer matches the weeping rule, so they keep their species' model
+    assert res("Salix matsudana 'Tortuosa'").models == ("salix_medium",)
+    assert res("Corylus avellana 'Contorta'").form != "weeping"
+
+
 def test_a_cultivar_rule_overrides_the_species() -> None:
     r = res("Quercus robur 'Fastigiata'")
     assert (r.form, r.archetype, r.via) == ("columnar", "columnar", "rule")
@@ -82,9 +89,9 @@ def test_a_cultivar_rule_overrides_the_species() -> None:
     r = res("Populus nigra 'Italica'")  # #138: the Lombardy poplar reaches its model
     assert (r.form, r.via) == ("columnar", "rule") and "populus_nigra" in r.models
     r = res("Prunus serrulata 'Pendula'")  # a weeping cherry
-    assert (r.form, r.models) == ("weeping", ("weeping",))
-    # a cultivar with no rule keeps its species' model (library 1.6.0: prunus_small)
-    assert res(genus="Prunus", species="serrulata", cultivar="Kanzan").model == "prunus_small"
+    assert (r.form, r.models) == ("weeping", ("weeping", "salix_babylonica"))
+    # a cultivar with no rule keeps its species' model (library 1.14.0: prunus_serrulata)
+    assert res(genus="Prunus", species="serrulata", cultivar="Kanzan").model == "prunus_serrulata"
     # silver birch: upright, not weeping (library 1.7.0: its own model)
     assert res("Betula pendula").model == "betula_medium"
 
@@ -165,9 +172,9 @@ def test_draw_stays_within_the_archetype_and_follows_the_weights() -> None:
 def test_draw_leaves_out_taxa_whose_models_do_not_fit_the_height() -> None:
     import numpy as np
 
-    cs = candidates({"Magnolia": 1, "Quercus robur": 1e-9})  # multistem: up to 8 m
+    cs = candidates({"Prunus cerasifera": 1, "Quercus robur": 1e-9})  # up to 10 m
     rng = np.random.default_rng(2)
-    assert taxa.draw(rng, "round_broadleaf", 5.0, cs, MODEL_HEIGHTS)[0] == "Magnolia"  # type: ignore[index]
+    assert taxa.draw(rng, "round_broadleaf", 5.0, cs, MODEL_HEIGHTS)[0] == "Prunus cerasifera"  # type: ignore[index]
     assert {taxa.draw(rng, "round_broadleaf", 20.0, cs, MODEL_HEIGHTS)[0] for _ in range(20)} == {  # type: ignore[index]
         "Quercus robur"
     }

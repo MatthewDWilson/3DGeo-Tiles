@@ -433,8 +433,11 @@ def test_detail_models_are_data() -> None:
         grouped = m.get("group") and any(
             o.get("species") for o in TREE_MODELS if o.get("group") == m["group"]
         )
+        # library 1.14.0: a model drawn by shape may name no taxon (oak_medium, multistem:
+        # their taxa moved to the Quercus and Magnolia models)
+        by_shape = m.get("by_shape", True) and m.get("source") == "exported"
         assert m["shapes"] and (
-            m.get("species") or m.get("state") in ("dying", "dead", "cut") or grouped
+            m.get("species") or m.get("state") in ("dying", "dead", "cut") or grouped or by_shape
         ), m["name"]
     assert "cabbage_tree" in DETAIL_MODELS["round_broadleaf"]
     assert ("pine_mature", "needle", "pine") in EXPORTED_MODELS
@@ -520,6 +523,8 @@ def test_species_only_models_are_never_chosen_by_shape() -> None:
     genus |= {"brachychiton_rupestris", "corylus_medium", "corylus_small", "populus_nigra_broad"}
     genus |= {"schinus_medium", "schinus_small"}  # 1.12.0: species models, no group
     genus |= {"picea_pungens"}  # 1.13.0: blue spruce, a species model with no group
+    genus |= {"quercus_palustris", "quercus_virginiana", "salix_medium", "salix_small"}
+    genus |= {"salix_babylonica", "prunus_serrulata", "prunus_cerasifera", "acer_palmatum"}  # 1.14.0
     assert {"weeping", "raintree", "crownshaft_palm", "tree_fern"} | amazon | genus == SPECIES_ONLY
     assert not SPECIES_ONLY & {n for ms in DETAIL_MODELS.values() for n in ms}
     assert {m["name"] for m in TREE_MODELS} >= SPECIES_ONLY

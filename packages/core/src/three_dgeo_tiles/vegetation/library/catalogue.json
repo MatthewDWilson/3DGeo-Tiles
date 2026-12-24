@@ -7315,6 +7315,622 @@
     "https://en.wikipedia.org/wiki/Tecoma_capensis"
    ],
    "added_in": "1.13.0"
+  },
+  "quercus_medium": {
+   "genus": "Quercus",
+   "species": [
+    "Quercus",
+    "Quercus pedunculata",
+    "Quercus petraea",
+    "Quercus cerris",
+    "Quercus frainetto",
+    "Quercus macrocarpa",
+    "Quercus rubra",
+    "Quercus borealis",
+    "Quercus coccinea",
+    "Quercus alba",
+    "Quercus bicolor",
+    "Quercus shumardii",
+    "Quercus pubescens",
+    "Quercus acutissima",
+    "Quercus canariensis",
+    "Quercus phellos",
+    "Quercus imbricaria",
+    "Quercus castaneifolia",
+    "Quercus hispanica",
+    "Quercus turneri",
+    "Quercus muehlenbergii",
+    "Quercus velutina",
+    "Quercus nigra",
+    "Quercus pyrenaica",
+    "Quercus faginea",
+    "Quercus texana",
+    "Quercus nuttallii",
+    "Quercus macranthera",
+    "Quercus bimundorum",
+    "Quercus garryana",
+    "Quercus lobata",
+    "Quercus dentata",
+    "Quercus heterophylla",
+    "Quercus libani",
+    "Quercus falcata",
+    "Quercus variabilis",
+    "Quercus trojana",
+    "Quercus ithaburensis",
+    "Quercus montana",
+    "Quercus prinus",
+    "Quercus michauxii",
+    "Quercus stellata",
+    "Quercus lyrata",
+    "Quercus pagoda",
+    "Quercus mongolica",
+    "Quercus aliena",
+    "Quercus serrata",
+    "Quercus pontica",
+    "Quercus kelloggii",
+    "Quercus macrolepis"
+   ],
+   "family": "Fagaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Large' + overrides quercus_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_quercus.png",
+    "leaf_quercus.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Quercus_robur",
+    "https://commons.wikimedia.org/wiki/Category:Solitary_Quercus_robur",
+    "https://commons.wikimedia.org/wiki/Category:Quercus_robur_(named_individual_trees)",
+    "https://commons.wikimedia.org/wiki/Category:Quercus_robur_(trunks)"
+   ],
+   "status": "own",
+   "added_in": "1.14.0"
+  },
+  "quercus_small": {
+   "genus": "Quercus",
+   "species": [
+    "Quercus gambelii",
+    "Quercus marilandica",
+    "Quercus prinoides",
+    "Quercus ilicifolia"
+   ],
+   "family": "Fagaceae",
+   "form": "broad_round",
+   "size": "small",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides quercus_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_quercus.png",
+    "leaf_quercus.png"
+   ],
+   "references": [
+    "https://commons.wikimedia.org/wiki/Category:Young_Quercus_robur",
+    "https://en.wikipedia.org/wiki/Quercus_robur"
+   ],
+   "status": "own",
+   "added_in": "1.14.0"
+  },
+  "quercus_palustris": {
+   "genus": "Quercus_palustris",
+   "species": [
+    "Quercus palustris",
+    "Quercus ellipsoidalis"
+   ],
+   "family": "Fagaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Large' + overrides quercus_palustris.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_quercus_palustris.png",
+    "leaf_quercus_palustris.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Quercus_palustris",
+    "https://commons.wikimedia.org/wiki/Category:Quercus_palustris",
+    "https://commons.wikimedia.org/wiki/Category:Quercus_palustris_in_winter",
+    "https://commons.wikimedia.org/wiki/File:NAS-027_Quercus_palustris_clean.png"
+   ],
+   "status": "own",
+   "added_in": "1.14.0"
+  },
+  "quercus_ilex": {
+   "genus": "Quercus_ilex",
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "season": [
+    "leaf_on"
+   ],
+   "family": "Fagaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "textures": [
+    "bark_quercus_ilex.png",
+    "leaf_quercus_ilex.png"
+   ],
+   "species": [
+    "Quercus ilex",
+    "Quercus rotundifolia",
+    "Quercus ballota"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides quercus_ilex.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Quercus_ilex",
+    "https://commons.wikimedia.org/wiki/Category:Quercus_ilex",
+    "https://www.treesandshrubsonline.org/articles/quercus/quercus-ilex/"
+   ],
+   "added_in": "1.14.0"
+  },
+  "quercus_ilex_small": {
+   "genus": "Quercus_ilex",
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "season": [
+    "leaf_on"
+   ],
+   "family": "Fagaceae",
+   "form": "small_round",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "textures": [
+    "bark_quercus_ilex.png",
+    "leaf_quercus_ilex.png"
+   ],
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides quercus_ilex_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Quercus_ilex",
+    "https://commons.wikimedia.org/wiki/Category:Quercus_ilex"
+   ],
+   "added_in": "1.14.0"
+  },
+  "quercus_virginiana": {
+   "genus": "Quercus_virginiana",
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "season": [
+    "leaf_on"
+   ],
+   "family": "Fagaceae",
+   "form": "umbrella_spreading",
+   "regions": [
+    "North America",
+    "Oceania"
+   ],
+   "textures": [
+    "bark_quercus_virginiana.png",
+    "leaf_quercus_virginiana.png"
+   ],
+   "species": [
+    "Quercus virginiana",
+    "Quercus agrifolia",
+    "Quercus fusiformis",
+    "Quercus geminata"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides quercus_virginiana.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Quercus_virginiana",
+    "https://commons.wikimedia.org/wiki/Category:Quercus_virginiana",
+    "https://en.wikipedia.org/wiki/Quercus_agrifolia",
+    "https://commons.wikimedia.org/wiki/File:Starr-031108-3170-Quercus_virginiana-habit-Long_Key-Florida_(24046967744).jpg"
+   ],
+   "added_in": "1.14.0"
+  },
+  "magnolia_medium": {
+   "genus": "Magnolia",
+   "family": "Magnoliaceae",
+   "regions": [
+    "North America"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_magnolia.png",
+    "leaf_magnolia.png"
+   ],
+   "status": "own",
+   "season": [
+    "leaf_on"
+   ],
+   "form": "broad_round",
+   "species": [
+    "Magnolia grandiflora",
+    "Magnolia doltsopa",
+    "Magnolia champaca",
+    "Magnolia delavayi",
+    "Magnolia insignis",
+    "Magnolia alba",
+    "Magnolia ernestii",
+    "Magnolia cavaleriei",
+    "Magnolia maudiae",
+    "Magnolia platypetala"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Medium' + overrides magnolia_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Magnolia_grandiflora",
+    "https://commons.wikimedia.org/wiki/Category:Magnolia_grandiflora",
+    "https://www.fs.usda.gov/database/feis/plants/tree/maggra/all.html"
+   ],
+   "added_in": "1.14.0"
+  },
+  "magnolia_small": {
+   "genus": "Magnolia",
+   "family": "Magnoliaceae",
+   "regions": [
+    "North America"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_magnolia.png",
+    "leaf_magnolia.png"
+   ],
+   "status": "own",
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "form": "small_multistem",
+   "species": [
+    "Magnolia soulangeana",
+    "Magnolia kobus",
+    "Magnolia stellata",
+    "Magnolia liliiflora",
+    "Magnolia loebneri",
+    "Magnolia denudata",
+    "Magnolia kewensis",
+    "Magnolia brooklynensis",
+    "Magnolia sieboldii",
+    "Magnolia sprengeri",
+    "Magnolia dawsoniana",
+    "Magnolia campbellii",
+    "Magnolia sargentiana",
+    "Magnolia salicifolia",
+    "Magnolia wilsonii",
+    "Magnolia veitchii",
+    "Magnolia biondii",
+    "Magnolia zenii",
+    "Magnolia cylindrica",
+    "Magnolia virginiana"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides magnolia_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Magnolia_%C3%97_soulangeana",
+    "https://commons.wikimedia.org/wiki/Category:Magnolia_%C3%97_soulangeana",
+    "https://en.wikipedia.org/wiki/Magnolia_kobus"
+   ],
+   "added_in": "1.14.0"
+  },
+  "salix_medium": {
+   "genus": "Salix",
+   "family": "Salicaceae",
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "textures": [
+    "bark_salix.png",
+    "leaf_salix.png"
+   ],
+   "species": [
+    "Salix",
+    "Salix alba",
+    "Salix fragilis",
+    "Salix euxina",
+    "Salix rubens",
+    "Salix pentandra",
+    "Salix matsudana",
+    "Salix erythroflexuosa",
+    "Salix nigra",
+    "Salix amygdaloides",
+    "Salix lasiandra",
+    "Salix humboldtiana",
+    "Salix chilensis"
+   ],
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania",
+    "South America"
+   ],
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides salix_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Salix_alba",
+    "https://en.wikipedia.org/wiki/Salix_fragilis",
+    "https://commons.wikimedia.org/wiki/Category:Salix_alba",
+    "https://commons.wikimedia.org/wiki/File:Salix_alba_(white_willow),_willow_tree_with_a_thick_trunk_and_narrow_leaves_beside_water_(SaatPilot).jpg",
+    "https://commons.wikimedia.org/wiki/File:Group_of_Salix_alba_-_geograph.org.uk_-_841570.jpg"
+   ],
+   "added_in": "1.14.0"
+  },
+  "salix_small": {
+   "genus": "Salix",
+   "family": "Salicaceae",
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "textures": [
+    "bark_salix.png",
+    "leaf_salix.png"
+   ],
+   "species": [
+    "Salix caprea",
+    "Salix cinerea",
+    "Salix atrocinerea",
+    "Salix viminalis",
+    "Salix purpurea",
+    "Salix discolor",
+    "Salix aurita",
+    "Salix triandra",
+    "Salix elaeagnos",
+    "Salix rosmarinifolia",
+    "Salix daphnoides",
+    "Salix acutifolia",
+    "Salix lucida",
+    "Salix reichardtii",
+    "Salix smithiana",
+    "Salix bebbiana",
+    "Salix scouleriana",
+    "Salix hookeriana",
+    "Salix lasiolepis",
+    "Salix sitchensis",
+    "Salix exigua",
+    "Salix sericea",
+    "Salix gracilistyla",
+    "Salix integra",
+    "Salix myrsinifolia",
+    "Salix udensis",
+    "Salix sachalinensis",
+    "Salix magnifica",
+    "Salix appendiculata",
+    "Salix caesia",
+    "Salix balsamifera"
+   ],
+   "form": "small_round",
+   "size": "small",
+   "regions": [
+    "Europe"
+   ],
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides salix_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Salix_caprea",
+    "https://commons.wikimedia.org/wiki/Category:Salix_caprea"
+   ],
+   "added_in": "1.14.0"
+  },
+  "salix_babylonica": {
+   "genus": "Salix_babylonica",
+   "species": [
+    "Salix sepulcralis",
+    "Salix pendulina"
+   ],
+   "family": "Salicaceae",
+   "form": "weeping",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "South America",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides salix_babylonica.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_salix_babylonica.png",
+    "leaf_salix_babylonica.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Salix_babylonica",
+    "https://en.wikipedia.org/wiki/Salix_%C3%97_sepulcralis",
+    "https://commons.wikimedia.org/wiki/Category:Salix_babylonica",
+    "https://commons.wikimedia.org/wiki/Category:Salix_%C3%97_sepulcralis",
+    "https://selectree.calpoly.edu/tree-detail/salix-babylonica"
+   ],
+   "status": "own",
+   "added_in": "1.14.0"
+  },
+  "prunus_serrulata": {
+   "genus": "Prunus_serrulata",
+   "species": [
+    "Prunus sargentii",
+    "Prunus subhirtella"
+   ],
+   "family": "Rosaceae",
+   "form": "vase_upright",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides prunus_serrulata.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_prunus_serrulata.png",
+    "leaf_prunus_serrulata.png"
+   ],
+   "references": [
+    "https://commons.wikimedia.org/wiki/File:Kanzan_Cherry_Tree.jpg",
+    "https://commons.wikimedia.org/wiki/File:2026-08-08_09_01_07_Kanzan_Cherry_along_Terrace_Boulevard_in_the_Parkway_Village_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg",
+    "https://commons.wikimedia.org/wiki/File:Prunus_%27Kanzan%27,_Christchurch_Botanic_Gardens,_Canterbury,_New_Zealand_15.jpg",
+    "https://en.wikipedia.org/wiki/Prunus_serrulata",
+    "https://en.wikipedia.org/wiki/Prunus_%C3%97_yedoensis"
+   ],
+   "status": "own",
+   "added_in": "1.14.0"
+  },
+  "prunus_cerasifera": {
+   "genus": "Prunus_cerasifera",
+   "species": [
+    "Prunus × blireana"
+   ],
+   "family": "Rosaceae",
+   "form": "small_round",
+   "size": "small",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides prunus_cerasifera.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_prunus_cerasifera.png",
+    "leaf_prunus_cerasifera.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Prunus_cerasifera",
+    "https://commons.wikimedia.org/wiki/Category:Prunus_cerasifera",
+    "https://en.wikipedia.org/wiki/Prunus_%C3%97_blireana"
+   ],
+   "status": "own",
+   "added_in": "1.14.0"
+  },
+  "acer_palmatum": {
+   "genus": "Acer_palmatum",
+   "family": "Sapindaceae",
+   "form": "small_multistem",
+   "size": "small",
+   "regions": [
+    "Europe",
+    "North America",
+    "South America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides acer_palmatum.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_acer_palmatum.png",
+    "leaf_acer_palmatum.png"
+   ],
+   "species": [
+    "Acer japonicum",
+    "Acer shirasawanum",
+    "Acer pseudosieboldianum",
+    "Acer circinatum"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Acer_palmatum",
+    "https://commons.wikimedia.org/wiki/Category:Acer_palmatum",
+    "https://en.wikipedia.org/wiki/Acer_circinatum",
+    "https://commons.wikimedia.org/wiki/File:E20151210-0001%E2%80%94Acer_palmatum_(23038644233).jpg"
+   ],
+   "status": "own",
+   "added_in": "1.14.0"
   }
  }
 }
