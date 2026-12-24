@@ -179,15 +179,19 @@ def test_ricker_narrow_cone_of_whorls_from_low_on_the_trunk() -> None:
 
 def test_nikau_fronds_count_length_and_shuttlecock() -> None:
     """NZPCN: fronds "up to 3 m long", leaflets "ascending"; M&E 1970: "closely set and
-    ascending sharply"; the report: 10 ± 3 fronds, 2.5 ± 0.5 m, held stiffly up and out
-    with little droop, an upright shuttlecock. The drawn rachis length is measured on the
+    ascending sharply"; the report: 10 ± 3 fronds, 2.5 ± 0.5 m, held stiffly up with
+    little droop, an upright shuttlecock (drawn at 35-70 degrees, the oldest one or two
+    lower: judgements). The drawn rachis length is measured on the
     geometry."""
     facts = [nz._nikau(s)[1] for s in range(40)]
     assert all(7 <= f["fronds"] <= 13 for f in facts)
     assert 9.0 <= float(np.mean([f["fronds"] for f in facts])) <= 11.0
     for f in facts:
         assert f["frond_min"] >= 1.9 and f["frond_max"] <= 3.0 + 1e-9
-        assert f["tip_rise_min"] > 0.0  # every frond's tip above the hub: no droop
+        assert f["tip_rise_min"] > 0.0  # every frond's tip above the hub: none hang
+        # steep: all but the oldest one or two tips over 25 degrees above the hub
+        assert f["steep_share"] >= (f["fronds"] - f["old"]) / f["fronds"] - 1e-9
+        assert f["tip_el_median"] >= 35.0
     assert 2.2 <= np.mean([(f["frond_min"] + f["frond_max"]) / 2 for f in facts]) <= 2.8
     for sd in (321, 1, 2):
         m, f = nz._nikau(sd)
