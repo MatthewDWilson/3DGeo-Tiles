@@ -103,7 +103,7 @@ def test_bamboo_texture_is_deterministic_and_leaves_old_barks_alone() -> None:
     a, b = cm.TEXTURES["bark_bamboo.png"](), cm.TEXTURES["bark_bamboo.png"]()
     assert a == b and a.startswith(b"\x89PNG")
     tex = inst.texture_files().files
-    assert "bark_bamboo.png" not in tex  # merged only at registration
+    assert "bark_bamboo.png" in tex  # merged at registration (library 1.15.0)
     # existing generated barks keep their pixels (sha256 of the decoded RGBA, taken
     # before the bamboo kind was added; the PNG bytes depend on the Pillow version)
     for name, digest in OLD_BARK_PIXELS.items():

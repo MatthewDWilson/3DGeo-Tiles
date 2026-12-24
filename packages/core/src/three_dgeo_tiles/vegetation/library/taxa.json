@@ -1,13 +1,13 @@
 {
  "note": "Taxon to crown form to archetype (ADR 0091). A tree's taxon is resolved in this order: a cultivar rule here ('cultivars'); an exact species in a model's 'species' list in tree_models.json; a species rule here ('species'); a genus in a model's 'species' list; the genus's form here ('genera'). A form names its archetype and the models to choose among by crown shape (empty: every model of the archetype chosen by shape). A form with archetype null has no archetype yet: the tree keeps its shape-rule archetype. 'leaf' is the leaf habit: E evergreen, D deciduous. Betula pendula (silver birch) is not 'weeping' here although its twigs hang: its crown is upright and round (4,015 Christchurch trees would otherwise become willows). A species rule may give its own 'leaf' where it differs from its genus (Fuchsia excorticata, tree fuchsia: deciduous, unlike garden fuchsias; ADR 0104).",
  "source": "Adapted from the M12 agent's tree scan, 2026-12-20 (hub agents/3dgeo-tiles/outbox/tree-scan, scripts/archetypes.py): genus rules from CCC Tree layer, ALTO and City of Tempe genus lists, rule-based, not validated against imagery. Added here (ADR 0091 coverage check): subtropical street-tree genera from the Gold Coast and Taipei inventories (Acmena, Backhousia, Bischofia, Buckinghamia, Cupaniopsis, Flindersia, Harpullia, Hibiscus, Millettia, Pongamia, Waterhousea, Wodyetia, Xanthostemon).",
- "version": "1.11.0",
+ "version": "1.12.0",
  "forms": {
   "araucaria_tiered": {
    "description": "Symmetric conifer with horizontal whorled tiers",
    "archetype": "conifer",
    "models": [
-    "pine_medium"
+    "norfolk_pine"
    ]
   },
   "bamboo_clump": {
@@ -18,7 +18,9 @@
   "banyan": {
    "description": "Massive spreading fig with aerial prop roots and buttressed, multi-stem trunk",
    "archetype": "round_broadleaf",
-   "models": []
+   "models": [
+    "banyan"
+   ]
   },
   "broad_round": {
    "description": "Single trunk, broad rounded or oval crown (most street and park broadleaves)",
@@ -40,7 +42,8 @@
    "description": "Jointed cacti: cholla (cylindrical joints, shrubby tree form) and prickly pear (flat pads)",
    "archetype": "desert_shrub",
    "models": [
-    "prickly_pear"
+    "prickly_pear",
+    "cholla"
    ]
   },
   "columnar": {
@@ -107,7 +110,7 @@
    "description": "Thick succulent candelabra branches, leaf tufts at the tips",
    "archetype": "round_broadleaf",
    "models": [
-    "multistem"
+    "frangipani"
    ]
   },
   "mangrove": {
@@ -126,7 +129,7 @@
    "description": "Tall slender curved trunk, feather crown, coconuts",
    "archetype": "palm",
    "models": [
-    "feather_palm"
+    "coconut_palm"
    ]
   },
   "palm_crownshaft": {
@@ -188,7 +191,9 @@
   "tiered_broadleaf": {
    "description": "Broadleaf with horizontal tiers of branches (pagoda form)",
    "archetype": "round_broadleaf",
-   "models": []
+   "models": [
+    "terminalia"
+   ]
   },
   "tree_fern": {
    "description": "Single fibrous trunk with a crown of large arching fronds",
@@ -272,6 +277,14 @@
   },
   "Cupressus sempervirens": {
    "form": "columnar_conifer"
+  },
+  "Ficus benghalensis": {
+   "form": "banyan",
+   "leaf": "E"
+  },
+  "Ficus macrophylla": {
+   "form": "banyan",
+   "leaf": "E"
   },
   "Fuchsia excorticata": {
    "form": "small_multistem",
@@ -392,6 +405,10 @@
   },
   "Pinus radiata": {
    "form": "pinus_radiata"
+  },
+  "Plumeria obtusa": {
+   "form": "frangipani",
+   "leaf": "E"
   },
   "Quercus agrifolia": {
    "form": "umbrella_spreading",

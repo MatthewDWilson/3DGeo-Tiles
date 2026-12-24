@@ -7931,6 +7931,268 @@
    ],
    "status": "own",
    "added_in": "1.14.0"
+  },
+  "norfolk_pine": {
+   "genus": "Araucaria",
+   "species": [
+    "Araucaria heterophylla",
+    "Araucaria columnaris"
+   ],
+   "family": "Araucariaceae",
+   "form": "araucaria_tiered",
+   "size": "large",
+   "regions": [
+    "Oceania",
+    "North America",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.tiered_models.norfolk_pine(seed=91)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_pine.png",
+    "leaf_needle.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://en.wikipedia.org/wiki/Araucaria_heterophylla",
+    "https://en.wikipedia.org/wiki/Araucaria_columnaris"
+   ],
+   "added_in": "1.15.0",
+   "status": "own",
+   "seed": 91
+  },
+  "terminalia": {
+   "genus": "Terminalia",
+   "species": [
+    "Terminalia catappa"
+   ],
+   "family": "Combretaceae",
+   "form": "tiered_broadleaf",
+   "size": "medium",
+   "regions": [
+    "South America",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.tiered_models.terminalia(seed=92)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://en.wikipedia.org/wiki/Terminalia_catappa"
+   ],
+   "added_in": "1.15.0",
+   "status": "own",
+   "seed": 92
+  },
+  "banyan": {
+   "genus": "Ficus",
+   "species": [
+    "Ficus benghalensis",
+    "Ficus macrophylla"
+   ],
+   "family": "Moraceae",
+   "form": "banyan",
+   "size": "large",
+   "regions": [
+    "Oceania",
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.root_models.banyan(seed=91)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://en.wikipedia.org/wiki/Ficus_benghalensis",
+    "https://en.wikipedia.org/wiki/Ficus_macrophylla"
+   ],
+   "added_in": "1.15.0",
+   "status": "own",
+   "seed": 91
+  },
+  "mangrove": {
+   "genus": "Rhizophora",
+   "species": [
+    "Rhizophora mangle",
+    "Rhizophora mucronata"
+   ],
+   "family": "Rhizophoraceae",
+   "form": "mangrove",
+   "size": "medium",
+   "regions": [
+    "North America",
+    "South America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.root_models.mangrove(seed=92)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://en.wikipedia.org/wiki/Rhizophora_mangle"
+   ],
+   "added_in": "1.15.0",
+   "status": "own",
+   "seed": 92
+  },
+  "bamboo": {
+   "genus": "Phyllostachys",
+   "species": [],
+   "family": "Poaceae",
+   "form": "bamboo_clump",
+   "size": "medium",
+   "regions": [
+    "North America",
+    "Europe",
+    "Oceania",
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.clump_models.bamboo(seed=41)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "bark_bamboo.png",
+    "leaf_fine.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://en.wikipedia.org/wiki/Phyllostachys",
+    "https://en.wikipedia.org/wiki/Bambusa"
+   ],
+   "added_in": "1.15.0",
+   "status": "own",
+   "seed": 41
+  },
+  "cholla": {
+   "genus": "Cylindropuntia",
+   "species": [],
+   "family": "Cactaceae",
+   "form": "cholla_opuntia",
+   "size": "shrub",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.clump_models.cholla(seed=42)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_mesquite.png",
+    "leaf_succulent.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://en.wikipedia.org/wiki/Cylindropuntia"
+   ],
+   "added_in": "1.15.0",
+   "status": "own",
+   "seed": 42
+  },
+  "coconut_palm": {
+   "genus": "Cocos",
+   "species": [
+    "Cocos nucifera"
+   ],
+   "family": "Arecaceae",
+   "form": "palm_coconut",
+   "size": "palm",
+   "regions": [
+    "North America",
+    "South America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.tropical_models.coconut_palm(seed=91)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark_crownshaft.png",
+    "bark_palm.png",
+    "leaf_frond.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://en.wikipedia.org/wiki/Coconut"
+   ],
+   "added_in": "1.15.0",
+   "status": "own",
+   "seed": 91
+  },
+  "frangipani": {
+   "genus": "Plumeria",
+   "species": [
+    "Plumeria rubra",
+    "Plumeria obtusa"
+   ],
+   "family": "Apocynaceae",
+   "form": "frangipani",
+   "size": "small",
+   "regions": [
+    "Oceania",
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.tropical_models.frangipani(seed=92)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_strap.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://en.wikipedia.org/wiki/Plumeria_rubra",
+    "https://en.wikipedia.org/wiki/Plumeria_obtusa"
+   ],
+   "added_in": "1.15.0",
+   "status": "own",
+   "seed": 92
   }
  }
 }

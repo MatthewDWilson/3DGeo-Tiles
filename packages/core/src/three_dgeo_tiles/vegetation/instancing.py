@@ -738,6 +738,17 @@ for _k in _DATA_KINDS["bark"]:
     MATERIALS[f"bark_{_k}"] = {"texture": f"bark_{_k}.png", "alpha": False, "color": [1, 1, 1, 1]}
 
 
+def _form_materials() -> dict[str, dict[str, Any]]:
+    """Materials the generated forms add (library 1.15.0: the bamboo's culm), merged like
+    the data kinds, after ``_BUILTIN_MATERIALS``."""
+    from three_dgeo_tiles.vegetation import clump_models
+
+    return dict(clump_models.MATERIALS)
+
+
+MATERIALS.update(_form_materials())
+
+
 #: The licence of models and textures made by this project's generators (ADR 0111; the
 #: owner's decision on hub #47): CC BY 4.0 from library 1.5.0.
 MODEL_LICENCE = "CC-BY-4.0 (3DGeo-Tiles tree library, generated here)"
@@ -781,6 +792,12 @@ def texture_files(textures_dir: Path | None = None) -> TextureSet:
         "bark_crownshaft.png": bark_texture(seed=10, base=(112, 140, 92)),
         "bark_fern.png": bark_texture(seed=11, base=(66, 50, 40)),
     }
+    # generated forms with their own textures (library 1.15.0: the bamboo's culm), for
+    # the materials in use (like the data kinds below)
+    from three_dgeo_tiles.vegetation import clump_models
+
+    used = {m["texture"] for m in MATERIALS.values()}
+    files |= {n: make() for n, make in sorted(clump_models.TEXTURES.items()) if n in used}
     # kinds named only in models.json (data_kinds): generated fallbacks
     for kind, card in _DATA_KINDS["leaf"].items():
         files[f"leaf_{kind}.png"] = leaf_texture(card, seed=_kind_seed(kind))
@@ -878,11 +895,32 @@ def _rosette(name: str) -> Any:
     return make
 
 
+def _form(module: str, name: str) -> Any:
+    """A generated form of library 1.15.0 (``<module>.MODELS[name]``), imported when made."""
+
+    def make() -> Model:
+        import importlib
+
+        mod = importlib.import_module(f"three_dgeo_tiles.vegetation.{module}")
+        return mod.MODELS[name]()  # type: ignore[no-any-return]
+
+    return make
+
+
+#: The generated forms of library 1.15.0, by module.
+FORM_MODULES: dict[str, tuple[str, ...]] = {
+    "tiered_models": ("norfolk_pine", "terminalia"),
+    "root_models": ("banyan", "mangrove"),
+    "clump_models": ("bamboo", "cholla"),
+    "tropical_models": ("coconut_palm", "frangipani"),
+}
+
 GENERATED_MODELS: dict[str, Any] = {
     "cabbage_tree": cabbage_tree,
     **{n: _desert(n) for n in ("saguaro", "prickly_pear", "ocotillo")},
     **{n: _rosette(n) for n in ("fan_palm", "feather_palm", "crownshaft_palm", "tree_fern")},
     **_amazon(),
+    **{n: _form(mod, n) for mod, names in FORM_MODULES.items() for n in names},
 }
 
 
