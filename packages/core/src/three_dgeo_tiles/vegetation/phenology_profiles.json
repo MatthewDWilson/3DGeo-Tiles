@@ -1048,6 +1048,30 @@
     "notes": "solstice-anchored (southern hemisphere)"
    }
   },
+  "shorea-robusta": {
+   "genus": "Shorea",
+   "group": "sal (S. robusta)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "'seldom quite leafless' (Troup 1921): the crown thins Feb-Apr, bare only briefly on dry sites; drawn as cover 0.6 for about 4 weeks in mid-March (solstice +257..+284 north). The length is UNSOURCED (judgement). The reddish flush and the cream flowering are not drawn.",
+   "sources": [
+    "sal 'seldom quite leafless' (Troup 1921), crown thins Feb-Apr, per the M12 agent's tropics_asia_pacific.md report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 257,
+    "end": 284,
+    "cover": 0.6,
+    "words": "crown thinned in March",
+    "notes": "solstice-anchored (both hemispheres)",
+    "ramp": 7
+   }
+  },
   "sophora": {
    "genus": "Sophora",
    "group": "NZ tree kowhai (S. microphylla, S. tetraptera, S. chathamica, S. godleyi)",
@@ -1155,6 +1179,30 @@
     "https://plants.ces.ncsu.edu/plants/taxodium-distichum/"
    ]
   },
+  "tectona": {
+   "genus": "Tectona",
+   "group": "teak (T. grandis)",
+   "habit": "deciduous",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off: India/Thailand bare Feb-Apr/May (about 3 +/- 1 months; ICRAF 3-4) = solstice +225..+314 north; Java bare about Aug-Oct (inferred from litterfall Jun-Sep) = +223..+314 south: one solstice window fits both. The white flower panicles above the crown (wet season) are not drawn.",
+   "sources": [
+    "teak bare Feb-Apr/May, about 3 +/- 1 months (ICRAF: 3-4), per the M12 agent's tropics_asia_pacific.md report (25 Dec 2026)",
+    "Java leaf fall Jun-Sep (Purwanto & Tokuchi 2005), bare about Aug-Oct (inferred), per the M12 agent's tropics_asia_pacific.md report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 225,
+    "end": 314,
+    "cover": 0.0,
+    "words": "bare about three months in the dry season",
+    "notes": "solstice-anchored (both hemispheres)"
+   }
+  },
   "tilia": {
    "genus": "Tilia",
    "group": "",
@@ -1258,6 +1306,7 @@
   "Sophora": "sophora",
   "Sorbus": "sorbus",
   "Taxodium": "taxodium",
+  "Tectona": "tectona",
   "Tilia": "tilia",
   "Ulmus": "ulmus"
  },
@@ -1298,6 +1347,7 @@
   "Quercus petraea": "quercus-white",
   "Quercus robur": "quercus-white",
   "Quercus rubra": "quercus-red-oak",
+  "Shorea robusta": "shorea-robusta",
   "Swietenia macrophylla": "swietenia",
   "Vachellia xanthophloea": "vachellia-xanthophloea"
  }
