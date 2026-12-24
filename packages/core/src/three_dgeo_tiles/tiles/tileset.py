@@ -71,7 +71,12 @@ LAYERS: dict[str, LayerSpec] = {
     "terrain": LayerSpec("terrain", "REPLACE", 0.0, {}),  # measured per tile (§5.3)
     "buildings": LayerSpec("buildings", "REPLACE", 60.0, {1: 4.0, 3: 0.0}),
     "transport": LayerSpec("transport", "ADD", 30.0, {2: 0.0}),
-    "water": LayerSpec("water", "ADD", 60.0, {2: 0.0}),
+    # Water lies on the terrain, so it must load wherever the terrain is drawn. With the
+    # §5.3 start value (60) the content-less root stopped refining beyond ~2 km: far
+    # water tiles were missing in tile-shaped steps, and none showed from above, leaving
+    # the terrain's water bed (Mamirauá, hub #24). Like the terrain root (ADR 0015), it
+    # now always refines.
+    "water": LayerSpec("water", "ADD", ROOT_GEOMETRIC_ERROR, {2: 0.0}),
     "vegetation": LayerSpec("vegetation", "ADD", 40.0, {3: 0.0}),
     "barriers": LayerSpec("barriers", "ADD", 20.0, {3: 0.0}),  # ADR 0038
     # ADR 0112: small objects, so they load from nearer than the barriers do
