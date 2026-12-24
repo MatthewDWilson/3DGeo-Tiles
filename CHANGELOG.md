@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.116.0] — 2026-12-25
+
+- Generated models build to the same bytes on every CPU: the winding check (0.115.0) no longer flips zero-area triangles, whose cross product is rounding noise. Main's CI had failed on prickly pear's locked bytes; its hash is updated in the library 1.15.0 lock (nothing visible changes).
+
 ## [0.115.0] — 2026-12-25
 
 - Generated tree bark no longer renders near black: every generated form (and the mid-range twin of every model) was wound against its normals, so the viewer culled the lit outside; `Builder.add` now orients each triangle to its normals. Leaf lobes also tile their texture every metre (`LEAF_TILE_M`), so lobe crowns no longer draw leaves metres across. Library 1.15.0 lock rebuilt (generated models only). PR #159.
