@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.115.0] — 2026-12-25
+
+- Dry-season leaf-off (hub #47 iconic species; ADR 0092 amendment; phenology profiles 1.3.0): a profile may carry a `dry` window, in days from the summer solstice, during which leaf cover ramps down to its `cover` and back. It also applies at tropical sites with no autumn peak. Profiles: the baobabs (A. digitata, with the Sahel window inferred; grandidieri and its fallbacks; perrieri; gregorii) leafless; Ceiba to 0.15; Dinizia thinned to 0.7 (weak source); Swietenia macrophylla to 0.3 for 3–6 weeks (length is judgement). Sources come from the m12 agent's form reports. A tree drawn non-deciduous gets a phenology code if its profile has a dry window. The viewer's profile texture gains two rows. At sites with no peak, blossom cards now follow the blossom weight; before, they showed all year. Adding profiles shifts the profile indices, so seasonal products' codes change, as with every profile addition.
+
 ## [0.114.0] — 2026-12-25
 
 - Flower cards, blossom level 2 (hub #47; owner approved the §5.4 change, 24 December): a model with `blossom_card` in models.json gets a third instanced node in the near detail tiles, flower photos on its leaf geometry, codes flagged with blossom_flag (2^20) and the carded leaf with card_flag (2^21); cards replace leaves in the flowering window and are never tinted. Card photos' flower pixels are scaled to the profile's sourced colour at load (leaves, buds and twigs in the card keep theirs; the m12 agent's mask rule), and transparent pixels take the colour so mip levels don't darken distant cards. Generated flower texture as a fallback. Plan §5.4 amendment; ADR 0092 amendment; docs/seasons.md.
