@@ -393,6 +393,24 @@ def flower_texture(colour: str, seed: int = 1, size: int = 256) -> bytes:
     return _png(np.asarray(im, dtype=np.uint8))  # its own colour: never tinted
 
 
+def card_to_colour(png: bytes, colour: str) -> bytes:
+    """A flower-card photo with the mean colour of its opaque pixels scaled, channel by
+    channel, to ``colour`` (the sourced blossom colour of its phenology profile). Photos
+    carry their own shading and the viewer lights them again, so raw cutouts render too
+    dark (jacaranda nearly black); this keeps the card's detail and the profile's colour,
+    the same colour the distant tint uses."""
+    from PIL import Image
+
+    im = np.asarray(Image.open(io.BytesIO(png)).convert("RGBA")).astype(np.float64)
+    opaque = im[..., 3] > 127
+    if not opaque.any():
+        return png
+    want = np.array([int(colour.lstrip("#")[i : i + 2], 16) for i in (0, 2, 4)], dtype=float)
+    gain = np.clip(want / np.maximum(im[opaque][:, :3].mean(axis=0), 1.0), 0.25, 4.0)
+    im[..., :3] = np.clip(im[..., :3] * gain, 0, 255)
+    return _png(np.round(im).astype(np.uint8))
+
+
 def leaf_texture(kind: str, seed: int = 1, size: int = 256) -> bytes:
     """An alpha-masked leaf cluster: broadleaf ovals, pine needles or a single strap."""
     from PIL import Image, ImageDraw
@@ -869,6 +887,9 @@ def texture_files(textures_dir: Path | None = None) -> TextureSet:
                 raise ValueError(f"{textures_dir / name}: sha256 differs from textures.json")
             files[name] = data
             records[name] = {k: v for k, v in rec.items() if k != "sha256"}
+            kind = name.removeprefix("leaf_").removesuffix("_blossom.png")
+            if name.endswith("_blossom.png") and kind in _DATA_KINDS["blossom"]:
+                files[name] = card_to_colour(data, _DATA_KINDS["blossom"][kind])
     return TextureSet(files, records)
 
 

@@ -837,3 +837,23 @@ def test_untextured_materials_from_a_given_table(tmp_path: Path, embed: bool) ->
         inst.instanced_glb(
             tmp_path / "t" / "g.glb", pl, rows, lib, library_uri="../lib/", materials={}
         )
+
+
+def test_card_photos_take_the_profile_colour() -> None:
+    """A flower-card photo's opaque mean is scaled to the sourced blossom colour, so the
+    card and the distant tint agree and a dark photo does not render near black."""
+    from io import BytesIO
+
+    from PIL import Image
+
+    im = Image.new("RGBA", (8, 8), (0, 0, 0, 0))
+    for x in range(4):
+        for y in range(8):
+            im.putpixel((x, y), (80 + 4 * y, 70, 95, 255))  # a dark lavender photo
+    buf = BytesIO()
+    im.save(buf, "PNG")
+    out = np.asarray(Image.open(BytesIO(inst.card_to_colour(buf.getvalue(), "#8B7ECF"))))
+    opaque = out[..., 3] > 127
+    assert np.allclose(out[opaque][:, :3].mean(axis=0), [0x8B, 0x7E, 0xCF], atol=1.5)
+    assert (out[~opaque][:, 3] == 0).all()  # alpha untouched
+    assert out[opaque][:, 0].std() > 0  # detail kept

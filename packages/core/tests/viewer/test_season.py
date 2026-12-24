@@ -123,20 +123,27 @@ def _magenta(frame: np.ndarray) -> list[int]:
 
 
 def test_season_blossom_cards(season_cards_page: ViewerPage) -> None:
-    """Blossom level 2 spike: the card node shows its own (magenta) colour, untinted, in
-    the cherry's window only; the cherry without a card gets the level 1 colour."""
+    """Blossom level 2 (owner's §5.4 approval, hub #47): the card node shows its own
+    (magenta) colour, untinted, in the cherry's window only; the carded tree keeps its
+    leaves outside the window (its leaf codes carry the larger flag); the cherry without a
+    card does not tint up close (the tint is distant-only)."""
     vp = season_cards_page
     site = ph.site({"monthly_c": CHRISTCHURCH}, LAT)
     vp.page.evaluate("document.getElementById('panel').style.display = 'none'")
     b = ph.profile("prunus")["blossom"]
     assert site.bloom is not None
     bloom = (site.bloom + (b["start"] + b["end"]) // 2) % ph.YEAR
-    summer, flower = _frame(vp, 15), _frame(vp, bloom)
+    summer, flower = _frame(vp, 45), _frame(vp, bloom)
     errors = vp.page.evaluate("window.__test.errors")
     assert not errors and not [e for e in vp.console_errors if "shader" in e.lower()]
-    assert _magenta(summer) == [0, 0, 0] or max(_magenta(summer)) < 20, _magenta(summer)
+    assert max(_magenta(summer)) < 20, _magenta(summer)
     m = _magenta(flower)
     assert m[0] > 300, f"no card on the first cherry: {m}"
-    assert m[1] < 20 and m[2] < 20, m  # level 1 cherry and pōhutukawa: no magenta
-    level1 = _changed(summer, flower)[1]
-    assert level1["n"] > 300, f"the level 1 cherry did not colour: {level1}"
+    assert m[1] < 20 and m[2] < 20, m  # the other cherry and the pōhutukawa: no card
+    # the carded tree and the plain cherry look alike in summer: leaves on both
+    w = summer.shape[1]
+    dark = [int((p.sum(axis=-1) < 300).sum())  # the trees, darker than ground and sky
+            for p in (summer[:, : w // 3], summer[:, w // 3 : 2 * w // 3])]  # fmt: skip
+    assert dark[0] > 0.7 * dark[1], f"carded tree lost its leaves in summer: {dark}"
+    plain = _changed(summer, flower)[1]
+    assert plain["red_shift"] < 10, f"the plain cherry tinted up close: {plain}"

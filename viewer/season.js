@@ -72,10 +72,11 @@
       if (u_enabled < 0.5 || code < 0.5 || u_peak < 0.0) return;
       // blossom cards (level 2): the card node's code carries u_bflag, the leaf node of
       // a model with a card u_cflag; products without cards have neither
-      float bnode = u_bflag > 0.0 && code >= u_bflag ? 1.0 : 0.0;
-      code -= bnode * u_bflag;
+      // the larger flag first: a carded leaf code (code + u_cflag) is also >= u_bflag
       float card = u_cflag > 0.0 && code >= u_cflag ? 1.0 : 0.0;
       code -= card * u_cflag;
+      float bnode = u_bflag > 0.0 && code >= u_bflag ? 1.0 : 0.0;
+      code -= bnode * u_bflag;
       if (code < 0.5) {
         if (bnode > 0.5) discard;  // a tree with no seasons: no flowers
         return;
