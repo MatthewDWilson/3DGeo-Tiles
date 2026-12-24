@@ -98,21 +98,45 @@ def skin(im: Image.Image, contrast: float = 1.0) -> bytes:
     return inst._png(inst._neutral(np.round(rgba * 255).astype(np.uint8)))
 
 
-def bark(im: Image.Image) -> bytes:
+def tileable_separable(rgb: np.ndarray) -> np.ndarray:
+    """``tileable`` one axis at a time (entry key ``"tile": "separable"``): rolling along one
+    axis only puts that roll's wrap seam on the centre line, where its weight is 0, so no
+    hard cross is left near the edges (the plain version shows one on high-contrast bark)."""
+    n = rgb.shape[0]
+    t = np.abs(np.arange(n) - (n - 1) / 2) / ((n - 1) / 2)
+    w = np.clip((t - 0.5) / 0.5, 0, 1)
+    out = rgb * (1 - w[None, :, None]) + np.roll(rgb, n // 2, axis=1) * w[None, :, None]
+    return out * (1 - w[:, None, None]) + np.roll(out, n // 2, axis=0) * w[:, None, None]
+
+
+def bark(im: Image.Image, separable: bool = False, mean_colour: list[int] | None = None) -> bytes:
+    """A tileable bark square. ``mean_colour`` (sRGB 0-255): scale each channel so the
+    texture's mean is that colour, keeping the detail; for a photo taken in shade whose
+    colour is known from a sourced description (record the target as an estimate)."""
     side = min(im.size)
     im = im.crop((0, 0, side, side)).resize((SIZE, SIZE), Image.Resampling.LANCZOS)
     rgb = np.asarray(im, dtype=np.float64) / 255
-    rgb = tileable(flatten(rgb))
+    rgb = (tileable_separable if separable else tileable)(flatten(rgb))
+    if mean_colour is not None:
+        target = np.asarray(mean_colour, dtype=np.float64) / 255
+        rgb = np.clip(rgb * (target / np.maximum(rgb.reshape(-1, 3).mean(axis=0), 1e-4)), 0, 1)
     rgba = np.concatenate([rgb, np.ones((SIZE, SIZE, 1))], axis=-1)
     return inst._png(np.round(rgba * 255).astype(np.uint8))
 
 
 def needle(
-    im: Image.Image, border: bool = False, contrast: float = 1.0, fill_holes: bool = False
+    im: Image.Image,
+    border: bool = False,
+    contrast: float = 1.0,
+    fill_holes: bool = False,
+    green: float | None = None,
 ) -> bytes:
     """A leaf or needle cutout. ``border``: the background is the crop's edge colour (use
     it for a scan on pure white, where the sheet estimate finds nothing). ``contrast`` < 1
-    tones a dark, high-contrast scan down toward its mean before it is made neutral."""
+    tones a dark, high-contrast scan down toward its mean before it is made neutral.
+    ``green`` (entry ``"background": "green"``, ``green_key``): fresh foliage against a
+    mixed, blurred, non-green background: a texel is leaf where green exceeds red by more
+    than ``green`` and blue by half of it; specks are removed by a 3 px median."""
     im.thumbnail((SIZE, SIZE), Image.Resampling.LANCZOS)
     rgb = np.asarray(im, dtype=np.float64) / 255
     if border:  # a leaf on a dark or coloured background: the crop's edge texels
@@ -127,6 +151,10 @@ def needle(
         from scipy.ndimage import binary_fill_holes
 
         mask = binary_fill_holes(mask)
+    if green is not None:  # the green key in place of the sheet
+        key = (rgb[..., 1] - rgb[..., 0] > green) & (rgb[..., 1] - rgb[..., 2] > green / 2)
+        med = Image.fromarray(key.astype(np.uint8) * 255).filter(ImageFilter.MedianFilter(3))
+        mask = np.asarray(med) > 127
     alpha = mask.astype(np.uint8) * 255
     if not alpha.any() or alpha.all():
         raise SystemExit("leaf cutout found no leaf (or no background): set background or crop")
@@ -159,13 +187,14 @@ def main() -> None:
                 border=t.get("background") == "border",
                 contrast=t.get("contrast", 1.0),
                 fill_holes=t.get("fill_holes", False),
+                green=t.get("green_key", 0.04) if t.get("background") == "green" else None,
             )
         elif t["kind"] == "skin":
             blob = skin(src, t.get("contrast", 1.0))
         elif t["kind"].endswith("_blossom"):  # a flower card: colour kept (blossom level 2)
             blob = blossom_cards.png(blossom_cards.cutout(src, t)[0])
         else:
-            blob = bark(src)
+            blob = bark(src, t.get("tile") == "separable", t.get("mean_colour"))
         (a.out / t["file"]).write_bytes(blob)
         records[t["file"]] = {
             "sha256": hashlib.sha256(blob).hexdigest(),
@@ -177,6 +206,9 @@ def main() -> None:
             "processing": f"crop {t['crop']} of the upright image; make_textures.py ({t['kind']}"
             + (f", contrast {t['contrast']}" if "contrast" in t else "")
             + (", fill_holes" if t.get("fill_holes") else "")
+            + (f", green key {t.get('green_key', 0.04)}" if t.get("background") == "green" else "")
+            + (", separable tiling" if t.get("tile") == "separable" else "")
+            + (f", mean colour {t['mean_colour']}" if "mean_colour" in t else "")
             + ")",
         }
         if "leaf_hue" in t:  # read by instancing.card_to_colour: these hues are leaf

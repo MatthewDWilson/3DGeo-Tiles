@@ -16,7 +16,7 @@ from three_dgeo_tiles.vegetation import stiltpalm_models as sp
 
 SIZES = {"socratea_palm": "palm", "iriartea_palm": "palm"}
 MAKERS = {"socratea_palm": sp._socratea, "iriartea_palm": sp._iriartea}
-MATERIALS = {"bark", "bark_palm", "bark_crownshaft", "leaves_strap"}
+MATERIALS = {"bark", "bark_stiltpalm", "bark_crownshaft", "leaves_strap"}
 
 
 def _metres(m: inst.Model, facts: dict[str, float], name: str) -> np.ndarray:
