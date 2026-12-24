@@ -729,10 +729,34 @@ EVERGREEN: frozenset[str] = frozenset(m["name"] for m in TREE_MODELS if m.get("e
 #: Models drawn at their own proportions, not stretched to the measured crown (ADR 0089).
 NO_STRETCH: frozenset[str] = frozenset(m["name"] for m in TREE_MODELS if m.get("stretch") is False)
 
+#: Crown colour gains (``"crown_gain"``, under 1 darker) of the models that set one:
+#: a drawn taxon's crown colour is scaled by its first model's gain (yew, #126).
+CROWN_GAIN: dict[str, float] = {
+    m["name"]: float(m["crown_gain"]) for m in TREE_MODELS if m.get("crown_gain") is not None
+}
+#: In the fingerprint of products that draw species, so their crowns rebuild.
+CROWN_GAIN_VERSION = "1"
+
+
+def scaled_hex(colour: str, gain: float) -> str:
+    """``#rrggbb`` with each channel scaled by ``gain`` (clipped)."""
+    c = colour.lstrip("#")
+    rgb = [min(255, round(int(c[i : i + 2], 16) * gain)) for i in (0, 2, 4)]
+    return "#{:02x}{:02x}{:02x}".format(*rgb)
+
+
 #: Height ranges [min, max] (m) of the models that have one (ADR 0088).
 MODEL_HEIGHTS: dict[str, list[float]] = {
     m["name"]: m["height_m"] for m in TREE_MODELS if m.get("height_m")
 }
+
+
+def _draws_species(tree: Mapping[str, Any]) -> bool:
+    """Whether a style's tree section (or any of its context rules) has species weights."""
+    rules = tree.get("context_rules") or []
+    return bool(tree.get("species_weights")) or any(
+        (r.get("tree") or r).get("species_weights") for r in rules if isinstance(r, Mapping)
+    )
 
 
 @lru_cache(maxsize=32)
@@ -964,6 +988,8 @@ class VegetationStage:
         # ADR 0104: only products that draw seasons or name species areas change
         if season_cfg:
             out["leaf_habit"] = LEAF_HABIT_VERSION
+        if _draws_species(style_of(ctx).section("tree")):
+            out["crown_gain"] = CROWN_GAIN_VERSION
         sa = ctx.config["vegetation"].get("species_areas")
         if sa:
             out["species_areas"] = leaf_habit.file_sha256(Path(str(sa["path"])).expanduser())
@@ -1218,6 +1244,8 @@ class VegetationStage:
                     kind, sec["crown_palette"]
                 )  # issue #31: darker conifers, lighter round broadleaf
                 crown_hex = pick_colour(rng, palette)
+                if taxon_models and taxon_models[0] in CROWN_GAIN:  # after the draw
+                    crown_hex = scaled_hex(crown_hex, CROWN_GAIN[taxon_models[0]])
                 leaf_off = False
                 deciduous = False
                 if season_cfg:

@@ -1,5 +1,5 @@
 {
- "version": "1.0.0",
+ "version": "1.1.0",
  "_note": "Autumn phenology by genus (ADR 0092), from the M12 agent's table of 21 Dec 2026 (scripts/phenology/build_profiles.py). Offsets are days: leafout from the spring base, the others from the site's peak. Colours run from first turning to peak to late; summer green is the renderer's own. Colour words are sourced; hex colours and offsets are estimates, marked [U] in the notes where unverified. A genus maps to its first group; species named in a group map to that group.",
  "profiles": {
   "acer-red-orange": {
@@ -197,8 +197,8 @@
    "group": "",
    "habit": "deciduous",
    "colours": [
-    "#C8C040",
     "#F2C21A",
+    "#EEBE18",
     "#E8B417"
    ],
    "leafout": 3,
