@@ -1,15 +1,27 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Generated New Zealand trees for the tree library.
 
-- ``pohutukawa``: *Metrosideros excelsa* (and *M. robusta*, northern rātā). On open
-  coastal sites it is a broad, spreading dome, wider than tall (about 15 m tall and 25 m
-  across here), on several stout trunks that part near the ground and lean outwards.
-  Some of the lowest limbs sweep out almost horizontally a few metres above the ground.
-  Tufts of fine, reddish aerial roots hang from the trunks and limbs. The foliage is a
-  dense, lumpy shell of leaf clusters on the outside of the crown, where the crimson
-  flowers sit in December and January. Inside, the crown is open, so the trunks show
-  from below. (The form is a general description of open-grown coastal trees; it has
-  not yet been checked against a published source.)
+- ``pohutukawa``: *Metrosideros excelsa* (and *M. robusta*, northern rātā), as an
+  open-grown tree. Each claim was checked against sources by the M12 agent (25 Dec 2026;
+  Bergin & Hosking 2006, *Pohutukawa: ecology, establishment, growth, and management*,
+  NZ Indigenous Tree Bulletin 4; Allan 1961, *Flora of New Zealand* I; NZPCN; the
+  Manaaki Whenua NZ Myrtaceae key; ten NZ Tree Register trees):
+
+  - a broad dome about 15 m tall and 25 m across: NZPCN "up to 20 m tall with canopy
+    spread of 10-50 m"; register trees' spread / height median 1.6 (1.0-3.7);
+  - usually several trunks from the base (NZPCN "typically multi-trunked from base";
+    B&H "some trees have single trunks"): drawn as one short trunk forking into three to
+    five stems (15%), two to five trunks (60%) or six to ten (25%). Their outward lean
+    (32-55 degrees) is a modelling choice: no source measures it;
+  - branches "spreading, and often arching, sometimes looping over ground" (NZPCN): the
+    crown's edge falls to about 1.5 m, the lowest limbs sag towards the ground, and in
+    about one tree in three one limb rests on it (B&H: limbs loop over and take root);
+  - "'brooms' of aerial adventitious roots" (NZPCN), "reddish aerial roots frequent" (the
+    key): tufts hang from trunks and limbs, from none to full beards per tree;
+  - "a dense outer crown of foliage and twiggy, leafless lower crown" (B&H): a lumpy
+    shell of leaf clusters, open inside with bare twigs;
+  - the flowers are terminal, protruding beyond the leaves (B&H; Allan: terminal cymes),
+    so flower cards sit on that shell.
 
 Each model is an :class:`instancing.Model` in metres, with the trunk base at the origin
 and y up; the library normalises it to ``REF_HEIGHT_M``. Materials
@@ -86,7 +98,7 @@ def _pohutukawa(seed: int) -> tuple[Model, dict[str, float]]:
     ``trunks``."""
     rng = np.random.default_rng(seed)
     b = Builder()
-    top, low, crown_r = 15.0, 3.4, 12.5
+    top, low, crown_r = 15.0, 1.5, 12.5
 
     def dome(r: float) -> float:
         """Height of the crown's outer surface at radius ``r``: a broad dome whose
@@ -94,9 +106,15 @@ def _pohutukawa(seed: int) -> tuple[Model, dict[str, float]]:
         q = min(1.0, r / crown_r)
         return low + (top - low) * (1.0 - q**2) ** 0.6
 
-    # the trunks: three to five stout stems parting from a short base, leaning outwards
-    n_trunks = int(rng.integers(3, 6))
-    base_h = rng.uniform(0.5, 0.9)
+    # the trunks: one short trunk forking into 3-5 stems (15%), 2-5 trunks (60%) or 6-10
+    # (25%), parting from a short base and leaning outwards
+    habit = rng.uniform()
+    if habit < 0.15:
+        n_trunks, base_h, r_scale, n_limbs = int(rng.integers(3, 6)), rng.uniform(1.5, 2.5), 0.9, 3
+    elif habit < 0.75:
+        n_trunks, base_h, r_scale, n_limbs = int(rng.integers(2, 6)), rng.uniform(0.5, 0.9), 1.0, 3
+    else:
+        n_trunks, base_h, r_scale, n_limbs = int(rng.integers(6, 11)), rng.uniform(0.3, 0.6), 0.7, 2
     b.tube(BARK, np.array([np.zeros(3), UP * base_h * 0.5, UP * base_h]),
            np.array([1.05, 0.85, 0.75]), 14, v_scale=0.4)  # fmt: skip
     az0 = rng.uniform(0, 2 * math.pi)
@@ -112,11 +130,11 @@ def _pohutukawa(seed: int) -> tuple[Model, dict[str, float]]:
         p0 = UP * base_h * 0.8 + out * 0.25
         p2 = p0 + d * length
         stem = _curve(p0, (p0 + p2) / 2 + side + UP * 0.3, p2, 8)
-        r0 = rng.uniform(0.42, 0.55)
+        r0 = rng.uniform(0.42, 0.55) * r_scale
         b.tube(BARK, stem, np.linspace(r0, r0 * 0.62, 8), 10, v_scale=0.4)
         forks.append(p2)
-        # each trunk forks into two or three limbs climbing out to the crown's skin
-        for _ in range(int(rng.integers(2, 4))):
+        # each trunk forks into limbs climbing out to the crown's skin
+        for _ in range(int(rng.integers(n_limbs - 1, n_limbs + 1))):
             la = az + rng.uniform(-0.75, 0.75)
             lo = _out(la)
             reach = crown_r * rng.uniform(0.55, 0.82)
@@ -130,7 +148,13 @@ def _pohutukawa(seed: int) -> tuple[Model, dict[str, float]]:
             )
             limb = _curve(p2, ctrl, end, 7)
             b.tube(BARK, limb, np.linspace(r0 * 0.55, 0.07, 7), 7, v_scale=0.5)
-            tips.append((end, lo))
+            # a bare twig into the open lower crown ("twiggy, leafless lower crown")
+            p = limb[2]
+            tw = _unit(
+                lo * 0.6 - UP * rng.uniform(0.1, 0.5) + np.cross(lo, UP) * rng.uniform(-1, 1)
+            )
+            b.tube(BARK, np.array([p, p + tw * 0.9, p + tw * 1.6 + UP * 0.1]),
+                   np.array([0.05, 0.03, 0.015]), 3)  # fmt: skip
             # twigs: two short branches from the limb's outer half up into the skin
             for t in (0.55, 0.8):
                 p = limb[int(t * (len(limb) - 1))]
@@ -140,33 +164,48 @@ def _pohutukawa(seed: int) -> tuple[Model, dict[str, float]]:
                 q[1] = min(q[1], dome(rr) - 1.2)
                 b.tube(BARK, np.array([p, (p + q) / 2, q]), np.array([0.07, 0.05, 0.03]), 4)
                 tips.append((q, _unit(np.array([q[0], 0.0, q[2]]) + 1e-6)))
-    # two or three low limbs sweeping out near horizontally, typical of open-grown trees
-    for _ in range(int(rng.integers(2, 4))):
+    # two or three low limbs arching out and sagging towards the ground; in about one tree
+    # in three, one rests on it, with a tuft of roots where it touches
+    n_low = int(rng.integers(2, 4))
+    grounded = rng.uniform() < 1 / 3
+    for j in range(n_low):
         az = rng.uniform(0, 2 * math.pi)
         out = _out(az)
-        y0 = rng.uniform(1.2, 2.2)
+        y0 = rng.uniform(0.8, 2.0)
         reach = crown_r * rng.uniform(0.82, 0.95)
         p0 = UP * y0 + out * 0.5
-        end = out * reach + UP * (low + rng.uniform(0.3, 0.9))
+        touch = grounded and j == 0
+        tip_y = 0.05 if touch else rng.uniform(0.3, 1.5)
+        end = out * reach + UP * tip_y
         ctrl = (
             out * reach * 0.5
-            + UP * (y0 - rng.uniform(0.0, 0.6))
+            + UP * (y0 + rng.uniform(0.2, 0.8))  # arching up a little, then sagging
             + np.cross(out, UP) * (rng.uniform(-1.5, 1.5))
         )
         limb = _curve(p0, ctrl, end, 9)
         b.tube(BARK, limb, np.linspace(0.34, 0.06, 9), 8, v_scale=0.4)
         tips.append((end, out))
+        if touch:  # rooting where it rests on the ground
+            for k in range(5):
+                a = 2 * math.pi * k / 5
+                q = end + _out(a) * 0.25
+                b.tube(BARK, np.array([end + UP * 0.3, q + UP * 0.1, q]),
+                       np.array([0.03, 0.02, 0.01]), 3)  # fmt: skip
         for t in (0.4, 0.65, 0.85):  # leaf clumps along the limb's upper side
             p = limb[int(t * (len(limb) - 1))]
             _cluster(b, rng, p + UP * 0.6, _unit(UP + out * 0.3), rng.uniform(1.0, 1.4))
-        _roots(b, rng, limb[3], int(rng.integers(3, 6)), y0 * 0.9)
-    # aerial roots: tufts from the trunk forks and under the limbs
+    # aerial roots: from none to full beards, per tree; tufts from the trunk forks and
+    # under the limbs
+    beard = rng.uniform(0.0, 1.0)
     for f in forks:
-        _roots(b, rng, f - UP * 0.4, int(rng.integers(4, 8)), min(f[1] - 0.3, 3.2))
+        n = round(beard * int(rng.integers(4, 9)))
+        if n:
+            _roots(b, rng, f - UP * 0.4, n, min(f[1] - 0.3, 3.2))
     for end, _lo in tips[:: max(1, len(tips) // 6)]:
         hang = end - UP * 0.3
-        if hang[1] > 3.0:
-            _roots(b, rng, hang, int(rng.integers(2, 5)), 1.8)
+        n = round(beard * int(rng.integers(2, 6)))
+        if n and hang[1] > 3.0:
+            _roots(b, rng, hang, n, 1.8)
     # the crown's skin: leaf clumps over the dome, spaced evenly by area (a sunflower
     # spiral), and a skirt of clumps round the edge falling to ``low``
     n_top = 74
@@ -184,19 +223,22 @@ def _pohutukawa(seed: int) -> tuple[Model, dict[str, float]]:
     for j in range(n_skirt):
         out = _out(2 * math.pi * j / n_skirt + rng.uniform(-0.1, 0.1))
         rr = crown_r * 0.97 * rng.uniform(0.96, 1.02)
-        y = min(low + 1.6 + rng.uniform(-0.5, 0.5), dome(rr) - 0.6)
+        y = min(low + 0.9 + rng.uniform(-0.4, 0.4), dome(rr) - 0.6)
         _cluster(b, rng, out * rr + UP * y, _unit(out + UP * 0.25), rng.uniform(1.7, 2.1))
-    # inner clumps at the limb ends, so the crown is not hollow from below
-    for end, lo in tips:
+    # a few inner clumps at the twig ends, so the crown is not hollow from below, but
+    # most of the inside stays open
+    for end, lo in tips[::3]:
         _cluster(b, rng, end + UP * 0.4, _unit(UP + lo * 0.4), rng.uniform(1.1, 1.5))
     m = b.model("pohutukawa_dome", f"three_dgeo_tiles.vegetation.nz_models.pohutukawa(seed={seed})")
-    return m, {"crown_r": crown_r, "top": top, "low": low, "trunks": float(n_trunks)}
+    facts = {"crown_r": crown_r, "top": top, "low": low, "trunks": float(n_trunks),
+             "habit": habit, "grounded": float(grounded), "beard": beard}  # fmt: skip
+    return m, facts
 
 
-def pohutukawa(seed: int = 93) -> Model:
+def pohutukawa(seed: int = 105) -> Model:
     """Pōhutukawa (*Metrosideros excelsa*): about 15 m tall and 25 m across, a broad
-    dome on three to five outward-leaning trunks, with low sweeping limbs, tufts of hanging
-    aerial roots and a dense, lumpy shell of leaf clusters."""
+    dome on several outward-leaning trunks, with low limbs arching towards the ground,
+    tufts of hanging aerial roots and a dense, lumpy shell of leaf clusters."""
     return _pohutukawa(seed)[0]
 
 
