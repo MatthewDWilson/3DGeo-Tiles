@@ -185,6 +185,7 @@ class FeaturesStage:
         if ctx.entry_by_role("modelled_water", required=False) is None:
             return {}
         return {"modelled_water": MODELLED_WATER_VERSION}
+
     upstream: tuple[str, ...] = ()
     lock_roles: tuple[str, ...] = (
         "buildings", "transport", "water", *LAND_ROLES, "modelled_water"
