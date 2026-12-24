@@ -640,6 +640,87 @@ def test_seasonal_glb_splits_leaves_and_carries_phenology(tmp_path: Path) -> Non
     )
 
 
+def test_flower_cards_add_a_third_node_with_flagged_codes(tmp_path: Path) -> None:
+    """Blossom level 2 (owner's §5.4 approval, hub #47, 24 Dec 2026): a model with a
+    flower card gets a third node, its leaf geometry with the untinted card material;
+    the card node's codes add BLOSSOM_FLAG, its leaf node's add CARD_FLAG (a tree with
+    no seasons stays 0); models without a card and non-seasonal tiles are unchanged."""
+    from three_dgeo_tiles.vegetation import phenology as ph
+
+    write_model(tmp_path, "m")
+    lib = inst.write_library([inst.load_exported(tmp_path, "m", "broadleaf")], tmp_path / "a")
+    tex = inst.TextureSet(
+        {**inst.texture_files().files, "leaf_t_blossom.png": inst.flower_texture("#EBA9C3")}, {}
+    )
+    pl = [
+        inst.Placement("m", (0.0, 0.0, 0.0), 0.5, (1.0, 1.0, 1.0), 0, phenology=130),
+        inst.Placement("m", (9.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), 1, phenology=0),
+    ]
+    rows = [{"feature_id": f"tree:t:{k}", "feature_type": "tree"} for k in range(2)]
+    path = tmp_path / "t" / "c.glb"
+    inst.instanced_glb(path, pl, rows, lib, library_uri="../a/", seasonal=True,
+                       texture_set=tex, blossom_cards={"m": "t"})  # fmt: skip
+    doc = _glb_json(path)
+    data = path.read_bytes()
+    (n,) = struct.unpack("<I", data[12:16])
+    blob = data[20 + n + 8 :]
+    assert [nd["name"] for nd in doc["nodes"]] == ["m_leaves", "m_bark", "m_blossom"]
+
+    def values(node: dict[str, Any]) -> list[float]:
+        acc = node["extensions"]["EXT_mesh_gpu_instancing"]["attributes"]["_FEATURE_ID_1"]
+        a = doc["accessors"][acc]
+        v = doc["bufferViews"][a["bufferView"]]
+        return np.frombuffer(blob, "<f4", a["count"], v["byteOffset"]).tolist()
+
+    leaves, bark, card = doc["nodes"]
+    assert values(leaves) == [130.0 + ph.CARD_FLAG, 0.0]
+    assert values(bark) == [0.0, 0.0]
+    assert values(card) == [130.0 + ph.BLOSSOM_FLAG, float(ph.BLOSSOM_FLAG)]
+    assert max(ph.CARD_FLAG, ph.BLOSSOM_FLAG) * 2 < 2**24  # exact as float feature IDs
+    mats = {doc["materials"][p["material"]]["name"] for p in doc["meshes"][2]["primitives"]}
+    assert mats == {"leaves_t_blossom"}
+    (mat,) = [m for m in doc["materials"] if m["name"] == "leaves_t_blossom"]
+    assert mat["pbrMetallicRoughness"].get("baseColorFactor", [1, 1, 1, 1]) == [1, 1, 1, 1]
+    # without the card the tile is the plain seasonal one
+    inst.instanced_glb(tmp_path / "t" / "s.glb", pl, rows, lib, library_uri="../a/",
+                       seasonal=True, texture_set=tex, blossom_cards={"other": "t"})  # fmt: skip
+    assert [nd["name"] for nd in _glb_json(tmp_path / "t" / "s.glb")["nodes"]] == [
+        "m_leaves",
+        "m_bark",
+    ]
+
+
+def test_blossom_card_kinds_come_from_models_json() -> None:
+    """``blossom_card`` in models.json: material and texture names, and a generated
+    fallback in the flowering colour of the model's first species with a blossom."""
+    models = [
+        {"name": "a", "source": "exported", "leaf": "prunus", "species": ["Prunus serrulata"],
+         "blossom_card": "prunus_serrulata"},
+        {"name": "b", "source": "generated", "species": ["Metrosideros excelsa"],
+         "blossom_card": "pohutukawa"},
+        {"name": "c", "source": "exported", "leaf": "oak", "species": ["Quercus robur"]},
+        {"name": "d", "source": "exported", "leaf": "x", "species": ["Nonesuch"],
+         "blossom_card": "plain"},
+    ]  # fmt: skip
+    kinds = inst.data_kinds(models)["blossom"]
+    assert kinds == {"plain": "#FFFFFF", "pohutukawa": "#C41E3A", "prunus_serrulata": "#EBA9C3"}
+    assert inst.blossom_cards(models) == {"a": "prunus_serrulata", "b": "pohutukawa",
+                                          "d": "plain"}  # fmt: skip
+    clash = [*models, {"name": "e", "species": ["Prunus cerasifera"], "blossom_card": "pohutukawa"}]
+    with pytest.raises(ValueError, match="two colours"):
+        inst.data_kinds(clash)
+    png = inst.flower_texture("#C41E3A", seed=3)
+    assert png == inst.flower_texture("#C41E3A", seed=3)  # deterministic
+    from io import BytesIO
+
+    from PIL import Image
+
+    im = np.asarray(Image.open(BytesIO(png)).convert("RGBA")).astype(int)
+    opaque = im[im[..., 3] > 0]
+    assert 0.05 < len(opaque) / (im.shape[0] * im.shape[1]) < 0.7  # cut out
+    assert (opaque[:, 0] > opaque[:, 1] + 60).mean() > 0.9  # crimson, not tinted green
+
+
 def test_instanced_materials_take_the_style_roughness(tmp_path: Path) -> None:
     """ADR 0095 (owner, hub #24): the instanced leaves and bark use the style's tree
     roughness, as the merged crowns do, so the switch from far to near stays seamless;
@@ -690,7 +771,7 @@ def test_tree_output_is_unchanged_by_the_new_parameters(
     monkeypatch.setattr(inst, "__version__", "0.0.0")
     # only the built-in kinds: a library batch adding kinds to models.json must not move
     # the pin (each kind adds its fallback textures to every library written)
-    monkeypatch.setattr(inst, "_DATA_KINDS", {"leaf": {}, "bark": {}})
+    monkeypatch.setattr(inst, "_DATA_KINDS", {"leaf": {}, "bark": {}, "blossom": {}})
     monkeypatch.setattr(inst, "MATERIALS", dict(inst._BUILTIN_MATERIALS))
     lib = inst.write_library([inst.cabbage_tree()], tmp_path / "assets", "9.9.9")
     pl = [

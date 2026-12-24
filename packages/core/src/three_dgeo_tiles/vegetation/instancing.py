@@ -363,6 +363,36 @@ def _png(rgba: npt.NDArray[np.uint8]) -> bytes:
     return b.getvalue()
 
 
+def flower_texture(colour: str, seed: int = 1, size: int = 256) -> bytes:
+    """The generated fallback for a flower card (``leaf_<kind>_blossom.png``): alpha-cut
+    clusters of small five-petalled flowers in ``colour`` (``#RRGGBB``, the blossom
+    colour of the model's phenology profile), each a little lighter or darker, with a
+    darker eye. Photo cutouts from the library replace it (``textures.json``)."""
+    from PIL import Image, ImageDraw
+
+    rng = np.random.default_rng(seed)
+    base = np.array([int(colour.lstrip("#")[i : i + 2], 16) for i in (0, 2, 4)], dtype=float)
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for _ in range(26):  # clusters
+        cx, cy = rng.uniform(0.12, 0.88, 2) * size
+        for _ in range(int(rng.integers(4, 9))):  # flowers in the cluster
+            fx, fy = cx + rng.normal(0, size * 0.05), cy + rng.normal(0, size * 0.05)
+            r = size * rng.uniform(0.018, 0.03)
+            c = np.clip(base * rng.uniform(0.86, 1.06), 0, 255).astype(int)
+            a0 = rng.uniform(0, 2 * math.pi)
+            for k in range(5):
+                a = a0 + 2 * math.pi * k / 5
+                px, py = fx + math.cos(a) * r, fy + math.sin(a) * r
+                d.ellipse([px - r * 0.75, py - r * 0.75, px + r * 0.75, py + r * 0.75],
+                          fill=(*c, 255))  # fmt: skip
+            eye = np.clip(base * 0.6, 0, 255).astype(int)
+            d.ellipse(
+                [fx - r * 0.35, fy - r * 0.35, fx + r * 0.35, fy + r * 0.35], fill=(*eye, 255)
+            )
+    return _png(np.asarray(im, dtype=np.uint8))  # its own colour: never tinted
+
+
 def leaf_texture(kind: str, seed: int = 1, size: int = 256) -> bytes:
     """An alpha-masked leaf cluster: broadleaf ovals, pine needles or a single strap."""
     from PIL import Image, ImageDraw
@@ -711,13 +741,22 @@ def data_kinds(models: list[dict[str, Any]] | None = None) -> dict[str, dict[str
     generated fallback texture without code: ``leaves_<kind>`` (alpha) uses
     ``leaf_<kind>.png``, ``bark_<kind>`` uses ``bark_<kind>.png``. An entry's optional
     ``leaf_card`` (``broadleaf`` by default, or another :func:`leaf_texture` kind such as
-    ``needle``) picks the generated leaf. Returns ``{"leaf": {kind: card}, "bark":
-    {kind: ""}}``, sorted."""
+    ``needle``) picks the generated leaf. An entry's optional ``blossom_card`` names a
+    flower-card kind (blossom level 2): material ``leaves_<kind>_blossom``, texture
+    ``leaf_<kind>_blossom.png``, its generated fallback in the blossom colour of the
+    first of the model's species with a flowering phenology profile (white without).
+    Returns ``{"leaf": {kind: card}, "bark": {kind: ""}, "blossom": {kind: colour}}``,
+    sorted."""
     if models is None:
         models = json.loads(MODELS_PATH.read_text(encoding="utf-8"))["models"]
     leaf: dict[str, str] = {}
     bark: dict[str, str] = {}
+    blossom: dict[str, str] = {}
     for m in models:
+        if m.get("blossom_card"):
+            colour = _blossom_colour(m.get("species") or [])
+            if blossom.setdefault(m["blossom_card"], colour) != colour:
+                raise ValueError(f"models.json: blossom card {m['blossom_card']!r}: two colours")
         if m.get("source") != "exported":
             continue
         lk, bk = m.get("leaf"), m.get("bark", "broadleaf")
@@ -727,7 +766,32 @@ def data_kinds(models: list[dict[str, Any]] | None = None) -> dict[str, dict[str
                 raise ValueError(f"models.json: leaf kind {lk!r} has two leaf_card values")
         if bk and bk != "broadleaf" and f"bark_{bk}" not in _BUILTIN_MATERIALS:
             bark[bk] = ""
-    return {"leaf": dict(sorted(leaf.items())), "bark": dict(sorted(bark.items()))}
+    return {
+        "leaf": dict(sorted(leaf.items())),
+        "bark": dict(sorted(bark.items())),
+        "blossom": dict(sorted(blossom.items())),
+    }
+
+
+def _blossom_colour(species: list[str]) -> str:
+    """The blossom colour of the first taxon in ``species`` whose phenology profile
+    flowers, else white: the generated flower card's colour."""
+    from three_dgeo_tiles.vegetation import phenology
+
+    for taxon in species:
+        pid = phenology.blossom_profile_of(taxon) or phenology.profile_of(taxon)
+        b = phenology.profile(pid).get("blossom")
+        if b:
+            return str(b["colour"]).upper()
+    return "#FFFFFF"
+
+
+def blossom_cards(models: list[dict[str, Any]] | None = None) -> dict[str, str]:
+    """Model name to flower-card kind, for the models in ``models.json`` with a
+    ``blossom_card`` (blossom level 2; :func:`instanced_glb` ``blossom_cards``)."""
+    if models is None:
+        models = json.loads(MODELS_PATH.read_text(encoding="utf-8"))["models"]
+    return {m["name"]: m["blossom_card"] for m in models if m.get("blossom_card")}
 
 
 _BUILTIN_MATERIALS = dict(MATERIALS)
@@ -736,6 +800,12 @@ for _k in _DATA_KINDS["leaf"]:
     MATERIALS[f"leaves_{_k}"] = {"texture": f"leaf_{_k}.png", "alpha": True, "color": [1, 1, 1, 1]}
 for _k in _DATA_KINDS["bark"]:
     MATERIALS[f"bark_{_k}"] = {"texture": f"bark_{_k}.png", "alpha": False, "color": [1, 1, 1, 1]}
+for _k in _DATA_KINDS["blossom"]:  # untinted: a flower card keeps its own colour
+    MATERIALS[f"leaves_{_k}_blossom"] = {
+        "texture": f"leaf_{_k}_blossom.png",
+        "alpha": True,
+        "color": [1, 1, 1, 1],
+    }
 
 
 #: The licence of models and textures made by this project's generators (ADR 0111; the
@@ -786,6 +856,8 @@ def texture_files(textures_dir: Path | None = None) -> TextureSet:
         files[f"leaf_{kind}.png"] = leaf_texture(card, seed=_kind_seed(kind))
     for kind in _DATA_KINDS["bark"]:
         files[f"bark_{kind}.png"] = bark_texture(seed=_kind_seed(kind), base=_kind_bark_base(kind))
+    for kind, colour in _DATA_KINDS["blossom"].items():
+        files[f"leaf_{kind}_blossom.png"] = flower_texture(colour, seed=_kind_seed(kind))
     records: dict[str, Mapping[str, Any]] = {n: {"licence": GENERATED_TEXTURES} for n in files}
     if textures_dir is not None:
         doc = json.loads((textures_dir / "textures.json").read_text(encoding="utf-8"))
@@ -1098,6 +1170,7 @@ def instanced_glb(
     seasonal: bool = False,
     roughness: float = 0.9,
     materials: Mapping[str, Mapping[str, Any]] | None = None,
+    blossom_cards: Mapping[str, str] | None = None,
 ) -> tuple[Box, int]:
     """One node per model used, instanced; models and textures by ``uri`` under
     ``library_uri`` (or embedded with ``embed``). Returns the content box (ENU) and the
@@ -1110,8 +1183,27 @@ def instanced_glb(
 
     ``materials`` (ADR 0112): a table to use in place of :data:`MATERIALS`, for a library
     that is not trees. An entry whose ``texture`` is ``None`` gets a flat ``color``: no
-    ``baseColorTexture``, and its parts are written without ``TEXCOORD_0``."""
-    table_of = MATERIALS if materials is None else materials
+    ``baseColorTexture``, and its parts are written without ``TEXCOORD_0``.
+
+    ``blossom_cards`` (blossom level 2, owner's §5.4 approval on hub #47, 24 Dec 2026;
+    seasonal only): model name to flower-card kind (:func:`blossom_cards`).
+    Such a model gets a third node, its leaf geometry with the untinted material
+    ``leaves_<kind>_blossom`` (texture ``leaf_<kind>_blossom.png``), codes plus
+    ``phenology.BLOSSOM_FLAG``; its leaf node's codes add ``phenology.CARD_FLAG``."""
+    from three_dgeo_tiles.vegetation import phenology
+
+    cards = dict(blossom_cards or {}) if seasonal else {}
+    table_of = {
+        **(MATERIALS if materials is None else materials),
+        **{
+            f"leaves_{k}_blossom": {
+                "texture": f"leaf_{k}_blossom.png",
+                "alpha": True,
+                "color": [1, 1, 1, 1],
+            }
+            for k in cards.values()
+        },
+    }
     groups: dict[tuple[str, str, bool], list[Placement]] = {}
     for p in placements:
         groups.setdefault((p.model, p.tint or "", p.leaf_off), []).append(p)
@@ -1254,13 +1346,26 @@ def instanced_glb(
             )
         else:
             # Leaves and bark apart, sharing the transforms: the shader changes leaves only.
-            codes = np.array([p.phenology for p in ps], dtype=np.float32)
-            for kind, keep in (("leaves", True), ("bark", False)):
-                sel = [q for (part, _), q in zip(parts, prims, strict=True)
-                       if part.startswith("leaves") is keep]  # fmt: skip
+            codes = np.array([p.phenology for p in ps], dtype=np.float64)
+            card = cards.get(n) if not leaf_off else None
+            leaves = [q for (part, _), q in zip(parts, prims, strict=True)
+                      if part.startswith("leaves")]  # fmt: skip
+            bark = [q for (part, _), q in zip(parts, prims, strict=True)
+                    if not part.startswith("leaves")]  # fmt: skip
+            node_sets: list[tuple[str, list[dict[str, Any]], npt.NDArray[np.float64]]] = [
+                ("leaves", leaves, codes + (codes > 0) * (phenology.CARD_FLAG if card else 0)),
+                ("bark", bark, np.zeros(len(ps))),
+            ]
+            if card and leaves:
+                bmat = material(f"leaves_{card}_blossom", "")
+                node_sets.append(
+                    ("blossom", [{**q, "material": bmat} for q in leaves],
+                     codes + phenology.BLOSSOM_FLAG)
+                )  # fmt: skip
+            for kind, sel, pc64 in node_sets:
                 if not sel:
                     continue
-                pc = codes if keep else np.zeros(len(ps), dtype=np.float32)
+                pc = pc64.astype(np.float32)
                 meshes.append({"name": f"{label}_{kind}", "primitives": sel})
                 nodes.append(
                     {

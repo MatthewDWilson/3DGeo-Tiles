@@ -165,7 +165,12 @@ def test_viewer_table_lists_profiles_in_code_order() -> None:
     ids = [p["id"] for p in t["profiles"]]
     assert ids == ph.profile_ids() and ids[0] == ph.GENERIC
     assert t["site"]["peak_day"] == _site(BURLINGTON).peak
-    assert t["code"] == {"base": ph.CODE_BASE, "jitter_offset": ph.JITTER_OFFSET}
+    assert t["code"] == {
+        "base": ph.CODE_BASE,
+        "jitter_offset": ph.JITTER_OFFSET,
+        "blossom_flag": ph.BLOSSOM_FLAG,
+        "card_flag": ph.CARD_FLAG,
+    }
     c = ph.code("acer-red-orange", 3)
     assert t["profiles"][c // ph.CODE_BASE - 1]["id"] == "acer-red-orange"
 

@@ -169,7 +169,7 @@ def test_leaf_and_bark_kinds_from_models_json() -> None:
         {"name": "cabbage_tree", "source": "generator"},
     ]
     kinds = inst.data_kinds(models)
-    assert kinds == {"leaf": {"abies": "needle", "acer": "broadleaf"}, "bark": {"acer": ""}}
+    assert kinds == {"leaf": {"abies": "needle", "acer": "broadleaf"}, "bark": {"acer": ""}, "blossom": {}}
     with pytest.raises(ValueError, match="two leaf_card"):
         inst.data_kinds([*models, {"source": "exported", "leaf": "acer", "leaf_card": "needle"}])
     # library 1.6.0 (batch 1) adds one leaf and one bark kind per genus; the built-in
