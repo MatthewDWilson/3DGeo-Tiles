@@ -178,6 +178,13 @@ class FeaturesStage:
     # 4: optional ``land`` polygons (ADR 0033); 5: car parks from base/infrastructure
     # (issue #31); 6: rail tunnels and bridges from Overture ``rail_flags`` (#22)
     algorithm_version = "7"  # 7: licence_refs are lock source IDs (provenance, #62)
+
+    def extra_fingerprint(self, ctx: BuildContext) -> dict[str, Any]:
+        """The modelled-water rule's version (hub #24 item 2a), only where that role is
+        locked, so other products keep their fingerprints."""
+        if ctx.entry_by_role("modelled_water", required=False) is None:
+            return {}
+        return {"modelled_water": MODELLED_WATER_VERSION}
     upstream: tuple[str, ...] = ()
     lock_roles: tuple[str, ...] = (
         "buildings", "transport", "water", *LAND_ROLES, "modelled_water"
@@ -272,6 +279,9 @@ class FeaturesStage:
 
 #: Modelled water closer than this to mapped water is taken as the same water body.
 MODELLED_WATER_GAP_M = 10.0
+#: The modelled-water rule's version, in the fingerprint where the role is locked
+#: (2: parts touching mapped water are left out whole).
+MODELLED_WATER_VERSION = "2"
 
 
 def _modelled_water(
