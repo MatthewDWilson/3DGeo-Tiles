@@ -8215,9 +8215,7 @@
     "leaf_broadleaf.png"
    ],
    "references": [
-    "docs/decisions/0111-tree-library-folder.md",
-    "https://www.nzpcn.org.nz/flora/species/metrosideros-excelsa/",
-    "https://en.wikipedia.org/wiki/Metrosideros_excelsa"
+    "docs/decisions/0111-tree-library-folder.md"
    ],
    "added_in": "1.16.0",
    "status": "own",

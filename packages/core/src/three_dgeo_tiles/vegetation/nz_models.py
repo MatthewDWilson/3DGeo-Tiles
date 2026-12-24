@@ -8,8 +8,8 @@
   Tufts of fine, reddish aerial roots hang from the trunks and limbs. The foliage is a
   dense, lumpy shell of leaf clusters on the outside of the crown, where the crimson
   flowers sit in December and January. Inside, the crown is open, so the trunks show
-  from below. (Descriptions: Dawson & Lucas, *Field Guide to New Zealand's Native Trees*,
-  2011; Simpson, *Pōhutukawa & Rātā*, 2005; NZ Plant Conservation Network.)
+  from below. (The form is a general description of open-grown coastal trees; it has
+  not yet been checked against a published source.)
 
 Each model is an :class:`instancing.Model` in metres, with the trunk base at the origin
 and y up; the library normalises it to ``REF_HEIGHT_M``. Materials
