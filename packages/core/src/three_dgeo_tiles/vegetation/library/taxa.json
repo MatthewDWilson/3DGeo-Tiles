@@ -1,7 +1,7 @@
 {
  "note": "Taxon to crown form to archetype (ADR 0091). A tree's taxon is resolved in this order: a cultivar rule here ('cultivars'); an exact species in a model's 'species' list in tree_models.json; a species rule here ('species'); a genus in a model's 'species' list; the genus's form here ('genera'). A form names its archetype and the models to choose among by crown shape (empty: every model of the archetype chosen by shape). A form with archetype null has no archetype yet: the tree keeps its shape-rule archetype. 'leaf' is the leaf habit: E evergreen, D deciduous. Betula pendula (silver birch) is not 'weeping' here although its twigs hang: its crown is upright and round (4,015 Christchurch trees would otherwise become willows). A species rule may give its own 'leaf' where it differs from its genus (Fuchsia excorticata, tree fuchsia: deciduous, unlike garden fuchsias; ADR 0104).",
  "source": "Adapted from the M12 agent's tree scan, 2026-12-20 (hub agents/3dgeo-tiles/outbox/tree-scan, scripts/archetypes.py): genus rules from CCC Tree layer, ALTO and City of Tempe genus lists, rule-based, not validated against imagery. Added here (ADR 0091 coverage check): subtropical street-tree genera from the Gold Coast and Taipei inventories (Acmena, Backhousia, Bischofia, Buckinghamia, Cupaniopsis, Flindersia, Harpullia, Hibiscus, Millettia, Pongamia, Waterhousea, Wodyetia, Xanthostemon).",
- "version": "1.13.0",
+ "version": "1.14.0",
  "forms": {
   "araucaria_tiered": {
    "description": "Symmetric conifer with horizontal whorled tiers",
@@ -500,6 +500,22 @@
   "Ceiba chodatii": {
    "form": "broad_round",
    "leaf": "D"
+  },
+  "Eucalyptus regnans": {
+   "form": "tall_emergent",
+   "leaf": "E"
+  },
+  "Eucalyptus deglupta": {
+   "form": "eucalypt_open",
+   "leaf": "E"
+  },
+  "Ficus religiosa": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Vachellia xanthophloea": {
+   "form": "vase_upright",
+   "leaf": "E"
   }
  },
  "genera": {
@@ -1044,7 +1060,7 @@
    "leaf": "D"
   },
   "Fitzroya": {
-   "form": "conical_conifer",
+   "form": "columnar_conifer",
    "leaf": "E"
   },
   "Flindersia": {
@@ -1945,7 +1961,8 @@
   "Racosperma": "Acacia",
   "Rhaphiolepsis": "Rhaphiolepis",
   "Tecomaria": "Tecoma",
-  "Waterhousia": "Waterhousea"
+  "Waterhousia": "Waterhousea",
+  "Dacridium": "Dacrydium"
  },
  "species_fixes": {
   "Abies banksiana": "Pinus banksiana",
@@ -2223,6 +2240,23 @@
   "Swietenia macrophilla": "Swietenia macrophylla",
   "Swietenia mahogani": "Swietenia mahagoni",
   "Hevea braziliensis": "Hevea brasiliensis",
-  "Carapa guyanensis": "Carapa guianensis"
+  "Carapa guyanensis": "Carapa guianensis",
+  "Dacrydium cupressimum": "Dacrydium cupressinum",
+  "Dacrydium cupressium": "Dacrydium cupressinum",
+  "Fitzroya cupresoides": "Fitzroya cupressoides",
+  "Fitzroya cupressiodes": "Fitzroya cupressoides",
+  "Eucalyptus regans": "Eucalyptus regnans",
+  "Eucalyptus regnens": "Eucalyptus regnans",
+  "Eucalyptus deglupa": "Eucalyptus deglupta",
+  "Eucalyptus degulpta": "Eucalyptus deglupta",
+  "Acacia xanthophloea": "Vachellia xanthophloea",
+  "Ficus religiousa": "Ficus religiosa",
+  "Ficus religosa": "Ficus religiosa",
+  "Ficus religiosum": "Ficus religiosa",
+  "Ficus religeosa": "Ficus religiosa",
+  "Acacia xanthoploaea": "Vachellia xanthophloea",
+  "Acacia xanthophlaea": "Vachellia xanthophloea",
+  "Vachellia xanthophlaea": "Vachellia xanthophloea",
+  "Vachellia xanthophlea": "Vachellia xanthophloea"
  }
 }

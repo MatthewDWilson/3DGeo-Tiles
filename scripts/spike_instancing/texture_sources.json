@@ -4056,6 +4056,299 @@
    "background": "sky",
    "min_area": 300,
    "despill": true
+  },
+  {
+   "file": "leaf_dacrydium.png",
+   "kind": "needle",
+   "description": "Rimu (Dacrydium cupressinum) branch tip with long slender pendulous branchlets densely clothed in small scale-like leaves; herbarium sheet AK339518, Auckland War Memorial Museum (Hunua, Symonds Hill, New Zealand, 2005; lowest branch of a medium-sized forest-edge tree)",
+   "title": "Dacrydium cupressinum Lamb. (AM AK339518).jpg",
+   "crop": [
+    0.09,
+    0.12,
+    0.9,
+    0.81
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Dacrydium_cupressinum_Lamb._(AM_AK339518).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Dacrydium_cupressinum_Lamb._%28AM_AK339518%29.jpg",
+   "sha1": "0b233317ea6a6939431d54610b4dc9adea45d786",
+   "width": 5144,
+   "height": 7392,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "R. O. Gardner"
+  },
+  {
+   "file": "bark_dacrydium.png",
+   "kind": "bark",
+   "description": "Rimu (Dacrydium cupressinum) mature trunk bark: dark brown to grey-brown, peeling in long, thick, curling flakes",
+   "title": "Dacrydium cupressinum bark.jpg",
+   "crop": [
+    0.2,
+    0.1,
+    0.72,
+    0.447
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Dacrydium_cupressinum_bark.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Dacrydium_cupressinum_bark.jpg",
+   "sha1": "d10549a9a762ae7e43fb213d9349d8a33b6e2e48",
+   "width": 1365,
+   "height": 2048,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "John Barkla"
+  },
+  {
+   "file": "leaf_fitzroya.png",
+   "kind": "needle",
+   "description": "Fitzroya cupressoides (alerce), hanging sprays of scale leaves in whorls of three, wild tree, Los Ríos, Chile; photographed against a dark background; iNaturalist research grade",
+   "title": "iNaturalist photo 463245600",
+   "crop": [
+    0.0,
+    0.4,
+    0.3,
+    1.0
+   ],
+   "page": "https://www.inaturalist.org/observations/258211345",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/463245600/original.jpeg",
+   "sha1": "a4c0e40f2d5cd5a67c1d6e72c52b11a7963e0075",
+   "width": 1620,
+   "height": 1080,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "author": "Joey Santore",
+   "inaturalist": {
+    "observation": "https://www.inaturalist.org/observations/258211345",
+    "observer": "joeysantore",
+    "photo_id": 463245600,
+    "quality_grade": "research",
+    "sha1_note": "computed on download; iNaturalist publishes no checksum"
+   },
+   "background": "border"
+  },
+  {
+   "file": "bark_fitzroya.png",
+   "kind": "bark",
+   "description": "Fitzroya cupressoides (alerce), mature trunk: fibrous, furrowed bark in long vertical strips, red-brown weathering silver-grey; Futaleufú Department, Chubut, Argentina; iNaturalist research grade",
+   "title": "iNaturalist photo 584099838",
+   "crop": [
+    0.23,
+    0.42,
+    0.72,
+    0.787
+   ],
+   "page": "https://www.inaturalist.org/observations/322845051",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/584099838/original.jpg",
+   "sha1": "9a8f0cc1daddc3e185eb780f759ef5a154b2d852",
+   "width": 1536,
+   "height": 2048,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "author": "Nicolas Olejnik",
+   "inaturalist": {
+    "observation": "https://www.inaturalist.org/observations/322845051",
+    "observer": "nicoolejnik",
+    "photo_id": 584099838,
+    "quality_grade": "research",
+    "sha1_note": "computed on download; iNaturalist publishes no checksum"
+   }
+  },
+  {
+   "file": "leaf_eucalyptus_regnans.png",
+   "kind": "cutout",
+   "description": "Mountain ash (Eucalyptus regnans), a hanging spray of adult lanceolate-falcate leaves with umbels of buds, on a dark night background, Styx Valley, Tasmania (2 Dec 2022); iNaturalist research grade",
+   "title": "iNaturalist photo 246152613",
+   "crop": [
+    0.05,
+    0.11,
+    0.58,
+    0.99
+   ],
+   "page": "https://www.inaturalist.org/observations/143523305",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/246152613/original.jpeg",
+   "sha1": "e197d7766bb88a1e9e20256e37e43ce83cce961b",
+   "width": 1620,
+   "height": 1080,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "author": "Joey Santore",
+   "inaturalist": {
+    "observation": "https://www.inaturalist.org/observations/143523305",
+    "observer": "joeysantore",
+    "photo_id": 246152613,
+    "quality_grade": "research",
+    "sha1_note": "computed on download; iNaturalist publishes no checksum"
+   },
+   "background": "border"
+  },
+  {
+   "file": "bark_eucalyptus_regnans.png",
+   "kind": "bark",
+   "description": "Mountain ash (Eucalyptus regnans), smooth cream-grey upper-type bark decorticating in long strips, with pinkish fresh patches; trunk above the basal stocking, Christchurch, New Zealand (7 Jan 2023); iNaturalist research grade",
+   "title": "iNaturalist photo 251107416",
+   "crop": [
+    0.375,
+    0.72,
+    0.645,
+    0.99
+   ],
+   "page": "https://www.inaturalist.org/observations/146099837",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/251107416/original.jpeg",
+   "sha1": "3993a107b18cfb8322c9a50f37b10a5ed13e2430",
+   "width": 2048,
+   "height": 2048,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "author": "Jenny Saito",
+   "inaturalist": {
+    "observation": "https://www.inaturalist.org/observations/146099837",
+    "observer": "jennysaito",
+    "photo_id": 251107416,
+    "quality_grade": "research",
+    "sha1_note": "computed on download; iNaturalist publishes no checksum"
+   }
+  },
+  {
+   "file": "leaf_eucalyptus_deglupta.png",
+   "kind": "cutout",
+   "description": "Rainbow eucalyptus (Eucalyptus deglupta), a flowering shoot with three opposite pairs of ovate adult leaves; Auckland Museum Herbarium AK355609, cultivated tree, Nikaupara, Aitutaki, Cook Islands, 28 Aug 2014; coll. and det. A. E. Wright 14316. Image: Auckland Museum",
+   "title": "Eucalyptus deglupta Blume (AM AK355609).jpg",
+   "crop": [
+    0.13,
+    0.03,
+    0.8133,
+    0.443
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Eucalyptus_deglupta_Blume_(AM_AK355609).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Eucalyptus_deglupta_Blume_%28AM_AK355609%29.jpg",
+   "sha1": "f1329c9ff874bd6e8dc868bc213f953cc89919d8",
+   "width": 5208,
+   "height": 7408,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "A. E. Wright; Auckland Museum"
+  },
+  {
+   "file": "bark_eucalyptus_deglupta.png",
+   "kind": "bark",
+   "description": "Rainbow eucalyptus (Eucalyptus deglupta), smooth trunk bark shedding in long vertical strips: green new bark, blue-grey, purple, orange and maroon; Dole Plantation, Wahiawa, Oahu, Hawaii",
+   "title": "Eucalyptus Deglupta Tree. Dole Plantation, Plantation Rd, Wahiawa (503605) (19815297603).jpg",
+   "crop": [
+    0.0,
+    0.15,
+    1.0,
+    0.8167
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Eucalyptus_Deglupta_Tree._Dole_Plantation,_Plantation_Rd,_Wahiawa_(503605)_(19815297603).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Eucalyptus_Deglupta_Tree._Dole_Plantation%2C_Plantation_Rd%2C_Wahiawa_%28503605%29_%2819815297603%29.jpg",
+   "sha1": "f672cc99aaed47fdac72cd9b02832c38082b1a43",
+   "width": 3360,
+   "height": 5040,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "author": "Robert Linsdell",
+   "tile": "separable"
+  },
+  {
+   "file": "leaf_ficus_religiosa.png",
+   "kind": "cutout",
+   "description": "Sacred fig / peepal / bodhi tree (Ficus religiosa), a leafy shoot of broadly ovate-cordate leaves with long caudate drip tips on long slender petioles, from Auckland Museum herbarium sheet AK361016 (cultivated tree, Mount Albert, Auckland, 1995)",
+   "title": "Ficus religiosa L. (AM AK361016).jpg",
+   "crop": [
+    0.095,
+    0.055,
+    0.99,
+    0.68
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Ficus_religiosa_L._(AM_AK361016).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Ficus_religiosa_L._%28AM_AK361016%29.jpg",
+   "sha1": "9c0b6aa1ec25af65ab31e7c562875fd88a366de8",
+   "width": 5200,
+   "height": 7634,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Bill Sykes"
+  },
+  {
+   "file": "bark_ficus_religiosa.png",
+   "kind": "bark",
+   "description": "Sacred fig (Ficus religiosa) trunk bark: smooth, pale grey, fluted and ribbed where stems and roots have fused (Maui Arts and Cultural Center, Kahului, Maui, 2009)",
+   "title": "Starr-090806-3888-Ficus religiosa-trunk-Maui Arts and Cultural Center Kahului-Maui (24853543262).jpg",
+   "crop": [
+    0.22,
+    0.34,
+    0.7,
+    1.0
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Starr-090806-3888-Ficus_religiosa-trunk-Maui_Arts_and_Cultural_Center_Kahului-Maui_(24853543262).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Starr-090806-3888-Ficus_religiosa-trunk-Maui_Arts_and_Cultural_Center_Kahului-Maui_%2824853543262%29.jpg",
+   "sha1": "c3a06774cb6e98a5d1544dddef991ce8d64eb630",
+   "width": 3648,
+   "height": 2736,
+   "licence": "CC BY 3.0 us",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+   "author": "Forest and Kim Starr"
+  },
+  {
+   "file": "leaf_vachellia_xanthophloea.png",
+   "kind": "cutout",
+   "description": "Fever tree (Vachellia xanthophloea), one fresh bipinnate leaf (about five pinna pairs of tiny oblong leaflets) on a short shoot, with the tips of the next leaf cluster at the top, against a dark, blurred, brown background (Karas Region, Namibia); cut out with the opt-in green key (green_key.patch)",
+   "title": "iNaturalist photo 601165403 (observation 331401949)",
+   "crop": [
+    0.29,
+    0.47,
+    0.69,
+    0.98
+   ],
+   "page": "https://www.inaturalist.org/photos/601165403",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/601165403/original.jpg",
+   "sha1": "491a1f47c95c6aea2bf8c458d4efa8e42aa90589",
+   "width": 2048,
+   "height": 1365,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "dune_ninja (iNaturalist dune_ninja)",
+   "inaturalist": {
+    "observation": "https://www.inaturalist.org/observations/331401949",
+    "observer": "dune_ninja",
+    "photo_id": 601165403,
+    "quality_grade": "research",
+    "sha1_note": "sha1 computed on download (iNaturalist publishes no checksum)"
+   },
+   "background": "green",
+   "green_key": 0.025
+  },
+  {
+   "file": "bark_vachellia_xanthophloea.png",
+   "kind": "bark",
+   "description": "Fever tree (Vachellia xanthophloea) trunk bark: smooth, powdery greenish-yellow with fine yellow flecks, straight-on (Marloth Park, South Africa)",
+   "title": "iNaturalist photo 346710949 (observation 196931601)",
+   "crop": [
+    0.2,
+    0.0,
+    0.8,
+    0.45
+   ],
+   "page": "https://www.inaturalist.org/photos/346710949",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/346710949/original.jpg",
+   "sha1": "ccdd477c1e8a866ff484915b884f5fb278904317",
+   "width": 1536,
+   "height": 2048,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "author": "Elena_Sherehora (iNaturalist sherehora)",
+   "inaturalist": {
+    "observation": "https://www.inaturalist.org/observations/196931601",
+    "observer": "sherehora",
+    "photo_id": 346710949,
+    "quality_grade": "research",
+    "sha1_note": "sha1 computed on download (iNaturalist publishes no checksum)"
+   },
+   "mean_colour": [
+    200,
+    196,
+    110
+   ],
+   "tile": "separable"
   }
  ]
 }
