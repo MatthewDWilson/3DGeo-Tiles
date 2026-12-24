@@ -72,6 +72,16 @@ def test_leaf_colour_follows_the_style() -> None:
     assert gal.leaf_colour(["palm"], STYLE) == "#4a6b3a"  # heaviest of crown_palette
 
 
+def test_leaf_colour_uses_the_models_own_palette_and_gain() -> None:
+    """m12 batch 8: blue spruce's crown_palette and yew's crown_gain show in the gallery."""
+    spruce = {
+        "crown_palette": [{"colour": "#7A97A3", "weight": 2}, {"colour": "#62807F", "weight": 1}]
+    }
+    assert gal.leaf_colour(["conifer"], STYLE, spruce) == "#7a97a3"
+    assert gal.leaf_colour(["conifer"], STYLE, {"crown_gain": 0.5}) == "#182516"
+    assert gal.leaf_colour(["conifer"], STYLE, {}) == "#2f4a2c"
+
+
 def test_autumn_colour_from_the_phenology_profile() -> None:
     oak = gal.autumn_colour("Quercus robur")
     assert oak is not None and oak.startswith("#") and len(oak) == 7

@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.105.0] — 2026-12-24
+
+- Tree library gallery: a model's own `crown_palette` and `crown_gain` now colour it, as in the products (blue spruce, yew).
+- Tree library generators for eight new forms (hub #47): Norfolk Island pine and tropical almond (tiered whorls), banyan and mangrove (aerial and stilt roots), bamboo and cholla, coconut palm and frangipani; a procedural bamboo culm texture. Code only: m12 registers and builds them into the library later. Instanced products get new fingerprints once, because the generator files are part of them (ADR 0090).
+
 ## [0.104.0] — 2026-12-24
 
 - Tree library: optional per-model `crown_palette` (`[{colour, weight}]`), drawn instead of the style's crown palette for a hue the style can't give (blue spruce, m12 batch 8). The vegetation fingerprint of species-drawing products now hashes every model's crown gain and palette (ADR 0111 amendment).
