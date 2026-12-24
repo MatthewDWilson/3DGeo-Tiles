@@ -59,7 +59,8 @@ def test_budget_materials_and_mesh(name: str) -> None:
     lo, hi = m.bounds
     assert lo[1] == pytest.approx(0.0, abs=1e-4)
     assert hi[1] == pytest.approx(inst.REF_HEIGHT_M, abs=1e-3)
-    assert {q.name for q in m.parts} == {"bark", "leaves_broadleaf"}
+    bark = "bark_grandidieri" if name == "baobab_grandidieri" else "bark_adansonia"
+    assert {q.name for q in m.parts} == {bark, "leaves_adansonia"}
     for q in m.parts:
         assert q.name in inst.MATERIALS
         assert np.isfinite(q.positions).all() and np.isfinite(q.normals).all()

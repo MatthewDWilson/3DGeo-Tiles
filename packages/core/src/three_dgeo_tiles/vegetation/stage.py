@@ -2048,6 +2048,7 @@ class VegetationStage:
                     ws.path / uri, placements + shrubs, rows, lib,
                     library_uri=f"{depth_up}{lib_dir_uri}", embed=embed, texture_set=textures,
                     seasonal=seasonal, roughness=material.roughness,
+                    blossom_cards=inst.blossom_cards(TREE_MODELS),  # near models (level 2)
                 )  # fmt: skip
                 uris.append(uri)
                 boxes.append(box)

@@ -108,3 +108,42 @@ def test_season_far_surfaces(season_far_page: ViewerPage) -> None:
         assert a[k]["n"] > 500 and a[k]["red_shift"] > 25, f"square {k} autumn: {a[k]}"
         assert w[k]["n"] > 500, f"square {k} kept its leaves in winter: {w[k]}"
     assert a[2]["n"] < 50 and w[2]["n"] < 50, (a[2], w[2])  # the pōhutukawa: no autumn
+
+
+def _magenta(frame: np.ndarray) -> list[int]:
+    """Per third of the frame: pixels of the magenta test card (red and blue high, green
+    low), which neither the leaves nor the level 1 colours give."""
+    _, w, _ = frame.shape
+    out = []
+    for k in range(3):
+        p = frame[:, k * w // 3 : (k + 1) * w // 3]
+        r, g, b = p[..., 0], p[..., 1], p[..., 2]
+        out.append(int(((r > 110) & (b > 110) & (g < 0.6 * np.minimum(r, b))).sum()))
+    return out
+
+
+def test_season_blossom_cards(season_cards_page: ViewerPage) -> None:
+    """Blossom level 2 (owner's §5.4 approval, hub #47): the card node shows its own
+    (magenta) colour, untinted, in the cherry's window only; the carded tree keeps its
+    leaves outside the window (its leaf codes carry the larger flag); the cherry without a
+    card does not tint up close (the tint is distant-only)."""
+    vp = season_cards_page
+    site = ph.site({"monthly_c": CHRISTCHURCH}, LAT)
+    vp.page.evaluate("document.getElementById('panel').style.display = 'none'")
+    b = ph.profile("prunus")["blossom"]
+    assert site.bloom is not None
+    bloom = (site.bloom + (b["start"] + b["end"]) // 2) % ph.YEAR
+    summer, flower = _frame(vp, 45), _frame(vp, bloom)
+    errors = vp.page.evaluate("window.__test.errors")
+    assert not errors and not [e for e in vp.console_errors if "shader" in e.lower()]
+    assert max(_magenta(summer)) < 20, _magenta(summer)
+    m = _magenta(flower)
+    assert m[0] > 300, f"no card on the first cherry: {m}"
+    assert m[1] < 20 and m[2] < 20, m  # the other cherry and the pōhutukawa: no card
+    # the carded tree and the plain cherry look alike in summer: leaves on both
+    w = summer.shape[1]
+    dark = [int((p.sum(axis=-1) < 300).sum())  # the trees, darker than ground and sky
+            for p in (summer[:, : w // 3], summer[:, w // 3 : 2 * w // 3])]  # fmt: skip
+    assert dark[0] > 0.7 * dark[1], f"carded tree lost its leaves in summer: {dark}"
+    plain = _changed(summer, flower)[1]
+    assert plain["red_shift"] < 10, f"the plain cherry tinted up close: {plain}"

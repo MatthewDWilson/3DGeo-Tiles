@@ -70,6 +70,17 @@
     #if defined(HAS_INSTANCING) || defined(HAS_FEATURE_ID_1)
       float code = float(fsInput.featureIds.phenology);
       if (u_enabled < 0.5 || code < 0.5 || u_peak < 0.0) return;
+      // blossom cards (level 2): the card node's code carries u_bflag, the leaf node of
+      // a model with a card u_cflag; products without cards have neither
+      // the larger flag first: a carded leaf code (code + u_cflag) is also >= u_bflag
+      float card = u_cflag > 0.0 && code >= u_cflag ? 1.0 : 0.0;
+      code -= card * u_cflag;
+      float bnode = u_bflag > 0.0 && code >= u_bflag ? 1.0 : 0.0;
+      code -= bnode * u_bflag;
+      if (code < 0.5) {
+        if (bnode > 0.5) discard;  // a tree with no seasons: no flowers
+        return;
+      }
       float idx = floor(code / u_base) - 1.0;
       float jit = mod(code, u_base) - u_joff;
       vec4 off = floor(prof(idx, 4.0) * 255.0 + 0.5) - 128.0;
@@ -108,26 +119,32 @@
       // for large trees (blue 255) and only from afar: a tint looks wrong up close
       vec4 bwin = floor(prof(idx, 7.0) * 255.0 + 0.5);
       float far = smoothstep(u_bloomNear, u_bloomFar, length(fsInput.attributes.positionEC));
-      if (bwin.b > 200.0 && u_bloom >= 0.0 && far > 0.0) {
+      float bw = 0.0;  // how far into flower (cards follow it, whatever the tint)
+      if (bwin.b > 0.5 && u_bloom >= 0.0) {
         float bbase = bwin.a < 200.0 ? u_solstice : u_bloom;
         float bstart = bbase + jit + bwin.r - 128.0;
         float bspan = max(1.0, wrapDay(bwin.g - bwin.r));
         float bt = wrapDay(u_day - bstart);
         if (bt <= bspan) {
-          vec4 bc = prof(idx, 6.0);
+          vec4 bc = prof(idx, 6.0);  // rgb: level 1 colour, a: strength
           float ramp = max(1.0, u_bloomRamp * bspan);
-          float bw = bc.a * min(1.0, min(bt / ramp, (bspan - bt) / ramp)) * far;
-          if (bw > 0.0) {
-            material.diffuse = czm_srgbToLinear(mix(leaf, bc.rgb, bw)) * ratio;
-            cover = max(cover, bw);
+          bw = bc.a * min(1.0, min(bt / ramp, (bspan - bt) / ramp));
+          float tw = bw * far;  // level 1 tint: large trees (blue 255), from afar, no card
+          if (tw > 0.0 && bwin.b > 200.0 && card < 0.5 && bnode < 0.5) {
+            material.diffuse = czm_srgbToLinear(mix(leaf, bc.rgb, tw)) * ratio;
+            cover = max(cover, tw);
           }
         }
       }
-      if (cover < 0.999) {
-        vec3 cell = floor(fsInput.attributes.positionMC * 4.0) + jit;
-        float h = fract(sin(dot(cell, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
-        if (h >= cover) discard;
+      vec3 cell = floor(fsInput.attributes.positionMC * 4.0) + jit;
+      float h = fract(sin(dot(cell, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+      if (bnode > 0.5) {
+        // the card keeps its own colour; it shows where the hash falls under the weight
+        if (bw <= 0.0 || h >= bw) discard;
+        return;
       }
+      if (card > 0.5 && bw > 0.0 && h < bw) discard;  // the card shows here instead
+      if (cover < 0.999 && h >= cover) discard;
     #endif
     }`;
 
@@ -185,6 +202,9 @@
                       value: num("bloomfar", table.bloom_far_m == null ? 600 : table.bloom_far_m) },
         u_base: { type: Cesium.UniformType.FLOAT, value: table.code.base },
         u_joff: { type: Cesium.UniformType.FLOAT, value: table.code.jitter_offset },
+        // blossom card flags (level 2); 0 in products without them
+        u_bflag: { type: Cesium.UniformType.FLOAT, value: table.code.blossom_flag || 0 },
+        u_cflag: { type: Cesium.UniformType.FLOAT, value: table.code.card_flag || 0 },
         u_summer: { type: Cesium.UniformType.VEC3, value: new Cesium.Cartesian3(...summer) },
         u_enabled: { type: Cesium.UniformType.FLOAT, value: 1.0 },
       },
