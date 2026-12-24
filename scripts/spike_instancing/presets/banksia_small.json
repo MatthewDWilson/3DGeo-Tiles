@@ -1,0 +1,64 @@
+{
+ "_note": "Small banksia (silver banksia B. marginata, old man banksia B. serrata, heath banksia B. ericifolia; 2-8 m), also a young coast banksia: EZ-Tree 'Oak Small' with a very short, thick trunk (radius 0.9) splitting almost at the ground (level-1 start 0.08) into 5 steep, crooked stems (30 degrees, gnarliness 0.3), 5 branches per stem and 4 twigs per branch, 10 small leaf cards (size 0.9) on the outer part of each twig: a low-forked, gnarled, irregular small tree (H/W 1.4). Seed 12345 (genus batch 8, ADR 0111).",
+ "branch": {
+  "levels": 3,
+  "length": {
+   "0": 10,
+   "1": 14,
+   "2": 6,
+   "3": 2.5
+  },
+  "start": {
+   "1": 0.08,
+   "2": 0.25,
+   "3": 0.15
+  },
+  "angle": {
+   "1": 30,
+   "2": 50,
+   "3": 45
+  },
+  "children": {
+   "0": 5,
+   "1": 5,
+   "2": 4
+  },
+  "gnarliness": {
+   "0": 0.2,
+   "1": 0.3,
+   "2": 0.3,
+   "3": 0.15
+  },
+  "twist": {
+   "0": 0.1,
+   "1": 0.1
+  },
+  "force": {
+   "strength": 0.0
+  },
+  "radius": {
+   "0": 0.9
+  },
+  "taper": {
+   "0": 0.7
+  },
+  "sections": {
+   "0": 6,
+   "1": 6,
+   "2": 3,
+   "3": 2
+  },
+  "segments": {
+   "0": 6,
+   "1": 4,
+   "2": 3,
+   "3": 3
+  }
+ },
+ "leaves": {
+  "count": 10,
+  "size": 0.9,
+  "angle": 45,
+  "start": 0.35
+ }
+}

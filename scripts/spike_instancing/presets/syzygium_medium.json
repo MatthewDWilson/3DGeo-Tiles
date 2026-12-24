@@ -1,0 +1,73 @@
+{
+  "_note": "Syzygium medium: a mature street or park lilly pilly (S. smithii, the commonest by inventory count; also S. australe, S. paniculatum, S. floribundum grown as trees), about 8-14 m: EZ-Tree 'Oak Medium' in evergreen growth mode (child length falls with height, so a domed top, no leader spike), a short trunk (crown base ~0.25 H), 16 limbs at 45 deg, dense twigs and many small leaf cards (size 0.7): a dense, glossy, oval-to-rounded evergreen crown, a little taller than wide (W/H ~0.75). Seed 12345.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 11,
+      "1": 9,
+      "2": 5,
+      "3": 2.5
+    },
+    "start": {
+      "1": 0.14,
+      "2": 0.08,
+      "3": 0.05
+    },
+    "angle": {
+      "1": 45,
+      "2": 50,
+      "3": 45
+    },
+    "children": {
+      "0": 16,
+      "1": 6,
+      "2": 5
+    },
+    "radius": {
+      "0": 0.8,
+      "1": 0.55,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 7,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.1,
+      "1": 0.18,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0.05,
+      "1": 0.05,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.004
+    }
+  },
+  "leaves": {
+    "count": 7,
+    "size": 0.7,
+    "start": 0.0,
+    "angle": 40,
+    "sizeVariance": 0.3
+  }
+}

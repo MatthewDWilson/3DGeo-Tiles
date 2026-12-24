@@ -1,0 +1,73 @@
+{
+  "_note": "Mango (Mangifera indica), mature street, park and yard tree, about 10-20 m: EZ-Tree 'Oak Medium' in evergreen growth mode (child length falls with height: a dome, no leader spike), a stout short trunk (radius 1.4) clear for about a third of the height, 16 limbs at 52 deg from 18% of the stem, 6 and 5 children per level and 7 modest leaf cards (size 0.95) per twig from 30% along it (the texture is a terminal whorl of long lanceolate leaves, as mango leaves cluster at shoot tips): a large, dense, closed dome about as wide as tall (W/H 1.08). Leaf colour (dark glossy green) comes from the palette. Seed 12345 (genus batch 8, ADR 0111).",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 15,
+      "1": 17,
+      "2": 8,
+      "3": 3
+    },
+    "start": {
+      "1": 0.18,
+      "2": 0.12,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 52,
+      "2": 48,
+      "3": 45
+    },
+    "children": {
+      "0": 16,
+      "1": 6,
+      "2": 5
+    },
+    "radius": {
+      "0": 1.4,
+      "1": 0.6,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 8,
+      "1": 6,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 8,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.08,
+      "1": 0.18,
+      "2": 0.18,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.003
+    }
+  },
+  "leaves": {
+    "count": 7,
+    "size": 0.95,
+    "start": 0.3,
+    "angle": 35,
+    "sizeVariance": 0.3
+  }
+}
