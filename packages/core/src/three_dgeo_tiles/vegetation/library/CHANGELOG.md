@@ -2,6 +2,16 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.13.0]
+
+- Batch 8 (hub #22, #47), the next trees by frequency across all layers:
+  - **Genus models** in a medium and a small size (one size group each, chosen by tree height): Abies (fir), Sequoia (coast redwood; giant sequoia, *Sequoiadendron giganteum*, also uses it), Grevillea (silky oak), Banksia, Syzygium (lilly pilly, Java plum), Eugenia (pitanga), Myrcia, Umbellularia (California bay), Erythrina (coral tree), Delonix (flame tree; off the generic `raintree` model), Syringa (Japanese tree lilac; small: common lilac), Sambucus (elder), Mangifera (mango) and Tecoma (yellow bells).
+  - **Black pine:** `pinus_nigra` with `pinus_nigra_small`, in group `pinus_nigra`, on the library's needle leaf and pine bark.
+  - **Species model** (no group, every height): `picea_pungens` (blue spruce), on the picea textures; *Picea pungens* leaves `picea_medium`.
+  - **Crown colours:** blue spruce and black pine set `crown_palette` (impl's #143): blue-grey and dark green.
+  - **Textures:** from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`).
+- `taxa.json` 1.10.0: Eugenia, Erythrina, Mangifera and Myrcia join the genera; `genus_fixes` Tecomaria → Tecoma; 62 more `species_fixes`, among them the inventory "Eugenia" that are Syzygium (*E. myrtifolia* → *S. paniculatum* and 14 others), the current names *Acmena smithii* → *Syzygium smithii* and *Waterhousea floribunda* → *Syzygium floribundum*, *Syringa japonica* → *S. reticulata*, *Erythrina indica* → *E. variegata* and the old *Sequoia gigantea* names → *Sequoiadendron giganteum*.
+
 ## [1.12.0]
 
 - Batch 7 (hub #22, #47), the next trees by frequency across all layers:

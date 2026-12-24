@@ -1,7 +1,7 @@
 {
  "note": "Taxon to crown form to archetype (ADR 0091). A tree's taxon is resolved in this order: a cultivar rule here ('cultivars'); an exact species in a model's 'species' list in tree_models.json; a species rule here ('species'); a genus in a model's 'species' list; the genus's form here ('genera'). A form names its archetype and the models to choose among by crown shape (empty: every model of the archetype chosen by shape). A form with archetype null has no archetype yet: the tree keeps its shape-rule archetype. 'leaf' is the leaf habit: E evergreen, D deciduous. Betula pendula (silver birch) is not 'weeping' here although its twigs hang: its crown is upright and round (4,015 Christchurch trees would otherwise become willows). A species rule may give its own 'leaf' where it differs from its genus (Fuchsia excorticata, tree fuchsia: deciduous, unlike garden fuchsias; ADR 0104).",
  "source": "Adapted from the M12 agent's tree scan, 2026-12-20 (hub agents/3dgeo-tiles/outbox/tree-scan, scripts/archetypes.py): genus rules from CCC Tree layer, ALTO and City of Tempe genus lists, rule-based, not validated against imagery. Added here (ADR 0091 coverage check): subtropical street-tree genera from the Gold Coast and Taipei inventories (Acmena, Backhousia, Bischofia, Buckinghamia, Cupaniopsis, Flindersia, Harpullia, Hibiscus, Millettia, Pongamia, Waterhousea, Wodyetia, Xanthostemon).",
- "version": "1.9.0",
+ "version": "1.10.0",
  "forms": {
   "araucaria_tiered": {
    "description": "Symmetric conifer with horizontal whorled tiers",
@@ -783,6 +783,10 @@
    "form": "small_round",
    "leaf": "E"
   },
+  "Erythrina": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
   "Eschweilera": {
    "form": "broad_round",
    "leaf": "E"
@@ -793,6 +797,10 @@
   },
   "Eucryphia": {
    "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Eugenia": {
+   "form": "small_round",
    "leaf": "E"
   },
   "Euodia": {
@@ -1115,6 +1123,10 @@
    "form": "small_round",
    "leaf": "D"
   },
+  "Mangifera": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
   "Mariosousa": {
    "form": "desert_broadleaf",
    "leaf": "D"
@@ -1173,6 +1185,10 @@
   },
   "Myoporum": {
    "form": "small_multistem",
+   "leaf": "E"
+  },
+  "Myrcia": {
+   "form": "small_round",
    "leaf": "E"
   },
   "Myrsine": {
@@ -1691,9 +1707,16 @@
   "Plantanus": "Platanus",
   "Racosperma": "Acacia",
   "Rhaphiolepsis": "Rhaphiolepis",
+  "Tecomaria": "Tecoma",
   "Waterhousia": "Waterhousea"
  },
  "species_fixes": {
+  "Abies banksiana": "Pinus banksiana",
+  "Abies masjoani": "Abies masjoannis",
+  "Abies nephrolepsis": "Abies nephrolepis",
+  "Abies nobilis": "Abies procera",
+  "Abies nordmaniana": "Abies nordmanniana",
+  "Abies nordmanianna": "Abies nordmanniana",
   "Acacia aroma": "Vachellia aroma",
   "Acacia caven": "Vachellia caven",
   "Acacia cultiformis": "Acacia cultriformis",
@@ -1710,6 +1733,8 @@
   "Acacia robinia": "Robinia pseudoacacia",
   "Acacia spectablis": "Acacia spectabilis",
   "Acer negundo-box": "Acer negundo",
+  "Acmena ingens": "Syzygium ingens",
+  "Acmena smithii": "Syzygium smithii",
   "Ailanthus glandulosa": "Ailanthus altissima",
   "Albizia distachya": "Paraserianthes lophantha",
   "Albizia lebbek": "Albizia lebbeck",
@@ -1728,6 +1753,7 @@
   "Araucaria heterophyla": "Araucaria heterophylla",
   "Araucaria imbricata": "Araucaria araucana",
   "Arbutus xandrachnoides": "Arbutus andrachnoides",
+  "Banksia intergifolia": "Banksia integrifolia",
   "Bauhinia candicans": "Bauhinia forficata",
   "Bauhinia forticata": "Bauhinia forficata",
   "Bauhinia purpuera": "Bauhinia purpurea",
@@ -1787,10 +1813,28 @@
   "Corylus colorna": "Corylus colurna",
   "Crataegus crusgalli": "Crataegus crus-galli",
   "Crataegus lavallei": "Crataegus lavalleei",
+  "Erythrina indica": "Erythrina variegata",
+  "Eugenia aquea": "Syzygium aqueum",
+  "Eugenia aromatica": "Syzygium aromaticum",
+  "Eugenia australis": "Syzygium australe",
+  "Eugenia caryophyllata": "Syzygium aromaticum",
+  "Eugenia cumini": "Syzygium cumini",
+  "Eugenia jambolana": "Syzygium cumini",
+  "Eugenia jambos": "Syzygium jambos",
+  "Eugenia javanica": "Syzygium samarangense",
+  "Eugenia luehmannii": "Syzygium luehmannii",
+  "Eugenia malaccensis": "Syzygium malaccense",
+  "Eugenia michelii": "Eugenia uniflora",
+  "Eugenia myrtifolia": "Syzygium paniculatum",
+  "Eugenia oleosa": "Syzygium oleosum",
+  "Eugenia paniculata": "Syzygium paniculatum",
+  "Eugenia smithii": "Syzygium smithii",
+  "Eugenia ventenatii": "Syzygium floribundum",
   "Fagus grandiflora": "Fagus grandifolia",
   "Fagus sylvaticia": "Fagus sylvatica",
   "Ficus hillii": "Ficus microcarpa",
   "Ficus nitida": "Ficus microcarpa",
+  "Grevillea rosemarinifolia": "Grevillea rosmarinifolia",
   "Ilex altaclarensis": "Ilex altaclerensis",
   "Ilex alterclerensis": "Ilex altaclerensis",
   "Juniperus media": "Juniperus pfitzeriana",
@@ -1819,10 +1863,26 @@
   "Melia azerdarach": "Melia azedarach",
   "Morus bombycis": "Morus australis",
   "Morus platanifolia": "Morus alba",
+  "Myrcia fallax": "Myrcia splendens",
+  "Myrcia laruotteana": "Myrcia selloi",
+  "Myrcia neotomentosa": "Myrcia strigipes",
+  "Myrcia recurvata": "Myrcia ovata",
+  "Myrcia rostrata": "Myrcia splendens",
+  "Myrcia rotundifolia": "Myrcia guianensis",
+  "Myrcia subverticillaris": "Myrcia subalpestris",
   "Olea europea": "Olea europaea",
+  "Oreodaphne californica": "Umbellularia californica",
   "Picea omorica": "Picea omorika",
+  "Picea pugens": "Picea pungens",
+  "Picea punges": "Picea pungens",
+  "Pinus austriaca": "Pinus nigra",
+  "Pinus laricio": "Pinus nigra",
+  "Pinus nigricans": "Pinus nigra",
+  "Pinus pallasiana": "Pinus nigra",
+  "Pinus salzmannii": "Pinus nigra",
   "Pinus silvestris": "Pinus sylvestris",
   "Pinus sylvatica": "Pinus sylvestris",
+  "Poinciana regia": "Delonix regia",
   "Populus canadiensis": "Populus canadensis",
   "Populus xcanadensis": "Populus canadensis",
   "Pseudotsuga douglasii": "Pseudotsuga menziesii",
@@ -1833,6 +1893,10 @@
   "Pyrus calleriana": "Pyrus calleryana",
   "Pyrus calleryanna": "Pyrus calleryana",
   "Pyrus usseriensis": "Pyrus ussuriensis",
+  "Sambucus caerulea": "Sambucus cerulea",
+  "Sambucus glauca": "Sambucus cerulea",
+  "Sambucus nigrum": "Sambucus nigra",
+  "Sambucus peruvianus": "Sambucus peruviana",
   "Schinus dependans": "Schinus polygama",
   "Schinus dependens": "Schinus polygama",
   "Schinus latifolius": "Schinus latifolia",
@@ -1840,11 +1904,26 @@
   "Schinus polygamus": "Schinus polygama",
   "Schinus terebinthifolius": "Schinus terebinthifolia",
   "Schinus terebintifolius": "Schinus terebinthifolia",
+  "Sequoia gigantea": "Sequoiadendron giganteum",
+  "Sequoia giganteum": "Sequoiadendron giganteum",
+  "Sequoia wellingtonia": "Sequoiadendron giganteum",
   "Sophora japonica": "Styphnolobium japonicum",
   "Sophora microhylla": "Sophora microphylla",
+  "Syringa amurense": "Syringa amurensis",
+  "Syringa japonica": "Syringa reticulata",
+  "Syringa japonicum": "Syringa reticulata",
+  "Syringa pekinense": "Syringa pekinensis",
+  "Syringa vulgare": "Syringa vulgaris",
+  "Syzygium jambolanum": "Syzygium cumini",
+  "Syzygium leuhmannii": "Syzygium luehmannii",
+  "Syzygium paniculata": "Syzygium paniculatum",
+  "Tecoma capense": "Tecoma capensis",
+  "Tecomaria capensis": "Tecoma capensis",
+  "Tetranthera californica": "Umbellularia californica",
   "Thuja gigantea": "Thuja plicata",
   "Thuja orientalis": "Platycladus orientalis",
   "Thuja plicatum": "Thuja plicata",
-  "Tsuga candensis": "Tsuga canadensis"
+  "Tsuga candensis": "Tsuga canadensis",
+  "Waterhousea floribunda": "Syzygium floribundum"
  }
 }
