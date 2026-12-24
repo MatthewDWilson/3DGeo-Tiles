@@ -604,9 +604,15 @@ class WaterStage:
                     )  # fmt: skip
                     if obs is not None:
                         n_observed += 1
-                        by = float(obs_cfg["strength"]) * (
-                            np.asarray(obs, float) - np.asarray(rgba[:3], float)
-                        )
+                        target = np.asarray(obs, float)
+                        rend = obs_cfg.get("render")
+                        if rend:  # solve so the rendered water shows the observed colour
+                            target = np.clip(
+                                (target - np.asarray(rend["offset"], float))
+                                / np.asarray(rend["gain"], float),
+                                0, 255,
+                            )  # fmt: skip
+                        by = float(obs_cfg["strength"]) * (target - np.asarray(rgba[:3], float))
                         f_rgba = shifted(rgba, by) or rgba
                         f_shore, f_far = shifted(shore, by), shifted(far, by)
                 zs = []

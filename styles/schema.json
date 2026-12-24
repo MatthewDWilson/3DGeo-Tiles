@@ -463,7 +463,17 @@
             "strength": {"$ref": "#/$defs/unit"},
             "inset_m": {"type": "number", "minimum": 0},
             "min_pixels": {"type": "integer", "minimum": 1},
-            "max_value": {"type": "integer", "minimum": 1, "maximum": 255}
+            "max_value": {"type": "integer", "minimum": 1, "maximum": 255},
+            "render": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["gain", "offset"],
+              "description": "The viewer's measured response for this water (alpha, ripple and sky reflection): rendered = gain x colour + offset, per RGB channel. When given, the deep colour is solved so the rendered water shows the observed colour, instead of being the observed colour.",
+              "properties": {
+                "gain": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number", "exclusiveMinimum": 0}},
+                "offset": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}
+              }
+            }
           }
         },
         "sediment": {"type": "object", "additionalProperties": false, "required": ["colour", "reach_m", "strength"], "description": "#52: a tint near river and stream mouths, strength at the mouth and fading out reach_m away. Not applied to the rivers themselves.", "properties": {"colour": {"$ref": "#/$defs/hex"}, "reach_m": {"type": "number", "exclusiveMinimum": 0}, "strength": {"$ref": "#/$defs/unit"}}}

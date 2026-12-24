@@ -938,10 +938,22 @@
       "strength": 0.7
     },
     "observed_colour": {
-      "strength": 0.8,
+      "strength": 1.0,
       "inset_m": 30.0,
       "min_pixels": 100,
-      "max_value": 200
+      "max_value": 200,
+      "render": {
+        "gain": [
+          0.62,
+          0.64,
+          0.58
+        ],
+        "offset": [
+          58.0,
+          65.0,
+          80.0
+        ]
+      }
     }
   },
   "barrier": {
