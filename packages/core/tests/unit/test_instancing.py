@@ -523,8 +523,8 @@ def test_species_only_models_are_never_chosen_by_shape() -> None:
     genus |= {"brachychiton_rupestris", "corylus_medium", "corylus_small", "populus_nigra_broad"}
     genus |= {"schinus_medium", "schinus_small"}  # 1.12.0: species models, no group
     genus |= {"picea_pungens"}  # 1.13.0: blue spruce, a species model with no group
-    genus |= {"quercus_palustris", "quercus_virginiana", "salix_medium", "salix_small"}
-    genus |= {"salix_babylonica", "prunus_serrulata", "prunus_cerasifera", "acer_palmatum"}  # 1.14.0
+    genus |= {"quercus_palustris", "quercus_virginiana", "salix_medium", "salix_small"}  # 1.14.0
+    genus |= {"salix_babylonica", "prunus_serrulata", "prunus_cerasifera", "acer_palmatum"}
     assert {"weeping", "raintree", "crownshaft_palm", "tree_fern"} | amazon | genus == SPECIES_ONLY
     assert not SPECIES_ONLY & {n for ms in DETAIL_MODELS.values() for n in ms}
     assert {m["name"] for m in TREE_MODELS} >= SPECIES_ONLY
