@@ -1,5 +1,5 @@
 {
-  "_note": "Weeping willow (Salix babylonica and the hybrid weeping willows S. x sepulcralis incl. golden weeping willow 'Chrysocoma', S. x pendulina; 10-18 m): EZ-Tree 'Ash Medium' (deciduous) with a short, stout trunk (length 14, radius 1.5) carrying 7 stiff limbs (relative radius 1.0) from its upper 40% that ascend at 26 deg, 5 branches per limb (40 deg, relative radius 0.8, so they stay up) and 3 long, very thin whips per branch (length 17, relative radius 0.25, 25 deg). A downward force (0.04) acts in inverse proportion to the section radius, so the limbs and branches arch out while the thin whips turn down and hang as curtains. 14 small leaf cards per whip (size 0.9, angle 20, from 5% of the whip) for the narrow leaves. A broad, symmetric dome a little wider than tall (H/W 0.96); the curtains hang to about 0.15-0.3 H, and nothing goes below the trunk base (the library sets the base at the lowest vertex, so longer curtains would lift the trunk). No thick bare limbs outside the foliage. Seed 12345 (genus batch 9, ADR 0111).",
+  "_note": "Weeping willow (Salix babylonica and the hybrid weeping willows S. x sepulcralis incl. golden weeping willow 'Chrysocoma', S. x pendulina; 10-18 m): EZ-Tree 'Ash Medium' (deciduous) with a short, stout trunk (length 14, radius 1.5) carrying 7 stiff limbs (relative radius 1.0) from its upper 40% that ascend at 26 deg, 5 branches per limb (40 deg, relative radius 0.8, so they stay up) and 3 long, very thin whips per branch (length 19, relative radius 0.25, 25 deg). A downward force (0.045) acts in inverse proportion to the section radius, so the limbs and branches arch out while the thin whips turn down and hang as curtains. 14 small leaf cards per whip (size 0.9, angle 20, from 5% of the whip) for the narrow leaves. A broad, symmetric dome a little wider than tall (H/W 0.96); the curtains hang to about 0.05 H; models.json sets \"base\": \"trunk\", so the few whip tips below the trunk base lie on the ground instead of lifting the tree. No thick bare limbs outside the foliage. Seed 12345 (genus batch 9, ADR 0111).",
   "type": "deciduous",
   "branch": {
     "levels": 3,
@@ -7,7 +7,7 @@
       "0": 14,
       "1": 20,
       "2": 9,
-      "3": 17
+      "3": 19
     },
     "radius": {
       "0": 1.5,
@@ -54,7 +54,7 @@
         "y": -1,
         "z": 0
       },
-      "strength": 0.04
+      "strength": 0.045
     },
     "sections": {
       "0": 8,
