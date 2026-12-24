@@ -1267,6 +1267,30 @@
     "https://plants.ces.ncsu.edu/plants/ulmus-americana/"
    ]
   },
+  "vachellia-tortilis": {
+   "genus": "Vachellia",
+   "group": "umbrella thorn (V. tortilis)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "semi-deciduous: in north Senegal (subsp. raddiana; Do 2005, 39 trees over 5.5 years) leaf fall Jan-Apr, low in April with up to 63% of trees bare but the stand never fully bare, flush Apr-Jun before the rains: drawn as a slow thinning to cover 0.5 from mid-January to June (solstice +208..+345 north, ramp 45). Sourced for subsp. raddiana only; the milder East and southern African thinning is unsourced and drawn the same.",
+   "sources": [
+    "Do 2005 (north Senegal, subsp. raddiana), per the M12 agent's drylands.md report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 208,
+    "end": 345,
+    "cover": 0.5,
+    "ramp": 45,
+    "words": "thinned January to June",
+    "notes": "solstice-anchored"
+   }
+  },
   "vachellia-xanthophloea": {
    "genus": "Vachellia",
    "group": "fever tree (V. xanthophloea)",
@@ -1335,6 +1359,8 @@
   "Ulmus": "ulmus"
  },
  "species": {
+  "Acacia raddiana": "vachellia-tortilis",
+  "Acacia tortilis": "vachellia-tortilis",
   "Acacia xanthophloea": "vachellia-xanthophloea",
   "Acer freemanii": "acer-red-orange",
   "Acer negundo": "acer-yellow",
@@ -1375,6 +1401,7 @@
   "Swietenia macrophylla": "swietenia",
   "Taxodium huegelii": "taxodium-mucronatum",
   "Taxodium mucronatum": "taxodium-mucronatum",
+  "Vachellia tortilis": "vachellia-tortilis",
   "Vachellia xanthophloea": "vachellia-xanthophloea"
  }
 }
