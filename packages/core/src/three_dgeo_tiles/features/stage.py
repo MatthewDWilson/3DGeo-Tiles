@@ -179,7 +179,9 @@ class FeaturesStage:
     # (issue #31); 6: rail tunnels and bridges from Overture ``rail_flags`` (#22)
     algorithm_version = "7"  # 7: licence_refs are lock source IDs (provenance, #62)
     upstream: tuple[str, ...] = ()
-    lock_roles: tuple[str, ...] = ("buildings", "transport", "water", *LAND_ROLES)
+    lock_roles: tuple[str, ...] = (
+        "buildings", "transport", "water", *LAND_ROLES, "modelled_water"
+    )  # fmt: skip
     config_key = "features"
 
     @staticmethod
@@ -240,6 +242,8 @@ class FeaturesStage:
                     row["length_m"] = None if poly else fixed.length
                 row["geometry"] = fixed
                 rows.append(row)
+            if kind == "water":
+                rows += _modelled_water(ctx, halo, rows, cfg)
             rows.sort(key=lambda r: r["feature_id"])
             cols = [c for c in SCHEMAS[kind] if c != "geometry"]
             gdf = gpd.GeoDataFrame(
@@ -264,6 +268,60 @@ class FeaturesStage:
         (ws.path / "drops.json").write_text(json.dumps(drops, indent=1) + "\n", encoding="utf-8")
         out["drops"] = {"file": "drops.json", "count": len(drops)}
         return out
+
+
+#: Modelled water closer than this to mapped water is taken as the same water body.
+MODELLED_WATER_GAP_M = 10.0
+
+
+def _modelled_water(
+    ctx: BuildContext, halo: BaseGeometry, mapped: list[dict[str, Any]], cfg: Mapping[str, Any]
+) -> list[dict[str, Any]]:
+    """Water rows from the terrain model's water polygons (role ``modelled_water``; hub
+    #24 item 2a), where the mapped water has none: each part outside the mapped polygons
+    (grown by ``MODELLED_WATER_GAP_M``) and inside the halo, at least
+    ``modelled_water_min_area_m2``. Overture's water wins wherever it maps any."""
+    entry = ctx.entry_by_role("modelled_water", required=False)
+    if entry is None:
+        return []
+    gdf = gpd.read_parquet(ctx.asset_file(entry))
+    taken = shapely.union_all(
+        [r["geometry"] for r in mapped if r.get("geometry_kind") == "polygon"]
+    ).buffer(MODELLED_WATER_GAP_M)
+    min_area = float(cfg.get("modelled_water_min_area_m2", 5000.0))
+    release = str(entry.version.get("release", "") or entry.version.get("output", ""))
+    rows = []
+    for n, geom in enumerate(gdf.geometry):
+        rest = shapely.intersection(shapely.difference(geom, taken), halo)
+        for k, part in enumerate(
+            g for g in shapely.get_parts(rest) if g.geom_type == "Polygon" and g.area >= min_area
+        ):
+            rid = f"{n}.{k}"
+            rows.append(
+                {
+                    "feature_id": f"water:{entry.source_id}:{rid}",
+                    "feature_type": "water",
+                    "name": None,
+                    "class": "water",
+                    "subtype": "modelled",
+                    "source_provider": "modelled",
+                    "source_dataset": entry.source_id,
+                    "source_record_id": rid,
+                    "source_release": release,
+                    "source_properties": json.dumps(
+                        {"method": "GLO-30 flattened water (ADR 0097)"}, sort_keys=True
+                    ),
+                    "licence_refs": provenance.refs(entry.source_id),
+                    "is_intermittent": None,
+                    "is_salt": False,
+                    "repaired": False,
+                    "geometry_kind": "polygon",
+                    "area_m2": part.area,
+                    "length_m": None,
+                    "geometry": part,
+                }
+            )
+    return rows
 
 
 def _land_rows(

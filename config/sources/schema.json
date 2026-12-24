@@ -226,7 +226,8 @@
             "forest_type_grid",
             "satellite_series",
             "building_register",
-            "canopy_height_grid"
+            "canopy_height_grid",
+            "modelled_water"
           ],
           "title": "Role",
           "type": "string"

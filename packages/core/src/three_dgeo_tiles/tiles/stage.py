@@ -61,8 +61,9 @@ LAYER_SOURCES: dict[str, tuple[str, ...]] = {
     ),
     "transport": ("transport", "dem", "geoid"),
     # ADR 0066/0067: the wet-or-dry decision and the dry-bed colour read the imagery
-    # and, where locked, the Sentinel-2 series.
-    "water": ("water", "lidar", "dem", "geoid", "imagery", "satellite_series"),
+    # and, where locked, the Sentinel-2 series. Hub #24 item 2a: water found in the
+    # terrain model where the mapped water has none.
+    "water": ("water", "lidar", "dem", "geoid", "imagery", "satellite_series", "modelled_water"),
     # ADR 0073: tree contexts read land use and cover (parks, woods, wetlands,
     # mangroves), water, the roads and the context labels.
     "vegetation": (

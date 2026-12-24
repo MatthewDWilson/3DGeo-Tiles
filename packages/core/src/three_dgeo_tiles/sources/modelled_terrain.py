@@ -53,7 +53,12 @@ from three_dgeo_tiles.sources.zenodo_cog import bbox_key, extract_window
 log = get_logger(__name__)
 
 ALGORITHM = "5"  # 4: plane trend + normalised convolution, outliers dropped; 5: water out
-OUTPUTS = ("dtm", "dsm", "points")
+OUTPUTS = ("dtm", "dsm", "points", "water")
+#: The ``water`` output (hub #24 item 2a): the outline smoothing and the smallest part
+#: kept; ``params`` may override them (``water_smooth_m``, ``water_min_area_m2``). Not in
+#: ``DEFAULTS``, so the other outputs' cache keys stay as they were.
+WATER_SMOOTH_M = 15.0
+WATER_MIN_AREA_M2 = 5000.0
 DEFAULTS: dict[str, float] = {
     "res_m": 1.0,
     "veg_per_axis": 2,
@@ -177,6 +182,40 @@ def flat_water(
             resampling=Resampling.nearest,
         )
     return out.astype(bool)
+
+
+def water_polygons(
+    water: npt.NDArray[np.bool_],
+    window: tuple[float, float, float, float],
+    res: float,
+    smooth_m: float,
+    min_area_m2: float,
+) -> list[Any]:
+    """The flat-water mask as polygons (hub #24 item 2a): the cells traced, opened and
+    closed by ``smooth_m`` so GLO-30's 30 m stair steps round off, and parts under
+    ``min_area_m2`` dropped. Sorted by their lower-left corner."""
+    import shapely
+    from rasterio.features import shapes
+    from rasterio.transform import from_origin
+
+    if not water.any():
+        return []
+    x0, _, _, y1 = window
+    tf = from_origin(x0, y1, res, res)
+    parts = [
+        shapely.geometry.shape(g)
+        for g, v in shapes(water.astype(np.uint8), mask=water, transform=tf)
+        if v == 1
+    ]
+    merged = shapely.union_all(parts)
+    if smooth_m > 0:
+        merged = merged.buffer(smooth_m).buffer(-2 * smooth_m).buffer(smooth_m)
+    out = [
+        g.normalize()
+        for g in shapely.get_parts(merged)
+        if g.geom_type == "Polygon" and g.area >= min_area_m2
+    ]
+    return sorted(out, key=lambda g: (round(g.bounds[0], 3), round(g.bounds[1], 3)))
 
 
 def model_terrain(
@@ -397,6 +436,19 @@ class ModelledTerrain:
             surface = np.where(water & np.isfinite(dsm), dsm, np.nan).astype(np.float32)
             if output == "points":
                 files = write_points(dtm, chm, window, p, outdir, surface)
+            elif output == "water":  # hub #24 item 2a: water polygons for the features
+                import geopandas as gpd
+
+                polys = water_polygons(
+                    water, window, p["res_m"],
+                    float(p.get("water_smooth_m", WATER_SMOOTH_M)),
+                    float(p.get("water_min_area_m2", WATER_MIN_AREA_M2)),
+                )  # fmt: skip
+                outdir.mkdir(parents=True, exist_ok=True)
+                files = [outdir / "water.parquet"]
+                gpd.GeoDataFrame(
+                    {"part": list(range(len(polys)))}, geometry=polys, crs=crs.horizontal_crs()
+                ).to_parquet(files[0], index=False)
             else:
                 top = dtm + np.nan_to_num(chm, nan=0.0)
                 arr = dtm if output == "dtm" else np.where(np.isfinite(surface), surface, top)

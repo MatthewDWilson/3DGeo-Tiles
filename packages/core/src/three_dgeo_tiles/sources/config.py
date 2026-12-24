@@ -69,6 +69,9 @@ Role = Literal[
     "building_register",
     #: A canopy-height raster (Meta/WRI 1 m; ADR 0097): vegetation where there is no LiDAR.
     "canopy_height_grid",
+    #: Water polygons found in the terrain model (GLO-30's flattened water; ADR 0097),
+    #: added where the mapped water has none (hub #24 item 2a).
+    "modelled_water",
 ]
 
 

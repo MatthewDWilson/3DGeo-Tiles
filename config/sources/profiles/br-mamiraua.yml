@@ -11,6 +11,7 @@ sources:
   - model.mam_eba1012_dtm
   - model.mam_eba1012_dsm
   - model.mam_eba1012_points
+  - model.mam_eba1012_water    # water GLO-30 flattened, where Overture maps none (the oxbow lake)
   - copernicus.sentinel2_tci_20mkb_20240818   # ground colour evidence (10 m)
   - overture.buildings
   - overture.transportation
