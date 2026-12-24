@@ -11,7 +11,9 @@ report's section 4); that mapping belongs to the taxa table, not here.
     as wide as tall (the report's ratio about 1.1, range 0.7-1.8; Lisao 2018; PROTA:
     "spreading, rounded crowns", Baum), 9-35 m across;
   - a massive, broad trunk, DBH 3.0 ± 1.0 m (the report calls a typical mature size
-    unsourced; PROTA's bottle phase 2.8-5.5 m), with shallow vertical flutes ("cylindrical
+    unsourced; PROTA's bottle phase 2.8-5.5 m), never under 0.19 x the height (up to 4 m), so the
+    slimmer trunks go only with shorter trees (a judgement), with shallow vertical flutes
+    ("cylindrical
     or fluted, often buttressed", Baum) and a flare to about 1.2 x at the ground
     (unsourced), a bole of 25-40% of the height (3-8 m; ICRAF "a bole of 3-10 m");
   - 5-9 massive primary limbs (Baum "massive"; Abere 2023 a mean of seven branches)
@@ -142,7 +144,8 @@ def _digitata(seed: int) -> tuple[Model, dict[str, float]]:
     b = Builder()
     h = draw(rng, 16.0, 4.0, 10.0, 25.0)
     crown_r = min(35.0, max(9.0, h * draw(rng, 1.1, 0.3))) / 2
-    r = draw(rng, 3.0, 1.0) / 2
+    # DBH 3.0 ± 1.0 m, the lower values only on shorter trees: at least 0.19 x the height
+    r = min(4.0, max(draw(rng, 3.0, 1.0), 0.19 * h)) / 2
     bole = min(8.0, max(3.0, h * draw(rng, 0.32, 0.07)))
     n_limbs = int(rng.integers(5, 10))
     flutes = int(rng.integers(6, 11))
@@ -178,7 +181,7 @@ def _digitata(seed: int) -> tuple[Model, dict[str, float]]:
         p1[1] = min(p1[1], dome(rr) - 1.5)
         ctrl = p0 + d * ln * 0.45  # leaves at its angle, ascending a little at the end
         path = _crooked(rng, p0, p1, ctrl, 7, ln * 0.12)
-        r0 = r * rng.uniform(0.35, 0.48)
+        r0 = r * rng.uniform(0.4, 0.5)
         _limb(b, path, r0, 0.12, 9, 0.75)
         tips += _twigs(b, rng, path, r0, crown_r, dome, int(rng.integers(3, 5)), (1.5, 3.5),
                        (1.5, 2.1), 0.6, 1)  # fmt: skip

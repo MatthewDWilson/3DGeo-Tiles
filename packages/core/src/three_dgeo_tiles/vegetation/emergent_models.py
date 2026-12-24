@@ -10,10 +10,12 @@ gives one), so a stand of one species varies as the report says it should.
   - a straight, cylindrical, unforked bole, DBH 1.6 ± 0.5 m (PROTA "bole branchless for
     up to 35 m, straight, usually cylindrical");
   - 4-9 large plank buttresses (6 typical; Lum Young 2003 counted nine on the Moruga
-    tree), 4 ± 2 m high (one tree in 20 up to 10-13 m), reaching 2.5 ± 1 m from the trunk
-    at the ground (PROTA "large plank-like buttresses up to 3(-8) m high"), with a concave
-    top edge, each running on as a surface root for several metres. The plank thickness
-    (0.2-0.4 m) is the report's estimate, not a sourced figure;
+    tree), mostly 3-5 m high where they meet the trunk, reaching 2.5 ± 1 m from it at the
+    ground (PROTA "large plank-like buttresses up to 3(-8) m high"), with a gently
+    concave top edge, each running on as a surface root for several metres. One tree in
+    five has one plank 6-8 m high and one in 20 a giant of 10-13 m (Moruga's tallest is
+    13 m); those shares are judgements. The plank thickness (0.2-0.32 m) is within the
+    report's estimate (0.2-0.4 m), not a sourced figure;
   - branches in whorls of 3, horizontal or ascending (PROTA, PROSEA): 3-5 tiers of
     3-limb whorls; each limb leaves at 70-90 degrees from vertical and rises towards
     its tip (the angles are read from "horizontal or ascending", not measured);
@@ -40,8 +42,9 @@ gives one), so a stand of one species varies as the report says it should.
     thick main limbs that leave the bole top at 35-60 degrees from vertical. The crown's
     width (about 0.5 x the height), depth (15 ± 5 m), the limb count and angles are the
     report's estimates: no measured crown exists;
-  - fine, feathery bipinnate foliage (Lewis 2017: leaflets 12-25 mm) with open layers and
-    sky gaps: small flattened lobes of the fine-leaf texture, about a fifth skipped.
+  - fine, feathery bipinnate foliage (Lewis 2017: leaflets 12-25 mm), still open with
+    sky gaps: three-dimensional clouds of fine-leaf cards at the twig ends and part-way
+    along the twigs, about one tip cloud in eight skipped.
   The pale bark with brick-red plate scars is a texture matter, not drawn here.
 - ``dipteryx_emergent``: *Dipteryx micrantha* (shihuahuaco), species in the broad sense:
   - top 42 ± 6 m (32-50 m; Aldana 2016 to 40 m; press reports near 50 m);
@@ -78,6 +81,7 @@ import numpy.typing as npt
 from three_dgeo_tiles.vegetation.amazon_models import lobe
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
 from three_dgeo_tiles.vegetation.rosette_models import _unit
+from three_dgeo_tiles.vegetation.tiered_models import card
 
 if TYPE_CHECKING:
     from three_dgeo_tiles.vegetation.instancing import Model
@@ -169,14 +173,15 @@ def _fin_section(t: float, h: float, round_top: float) -> list[tuple[float, floa
 
 def buttress(b: Builder, rng: np.random.Generator, az: float, r_trunk: float, height: float,
              reach: float, thick: float, root_len: float, root_h: float,
-             round_top: float = 0.2, sinuous: float = 0.0) -> F:  # fmt: skip
+             round_top: float = 0.2, sinuous: float = 0.0, concave: float = 1.8) -> F:  # fmt: skip
     """One buttress at azimuth ``az``: a fin from inside the trunk (radius ``r_trunk``),
     ``height`` tall where it meets the trunk, its top edge falling in a concave curve to
     ``root_h`` at ``reach`` beyond the trunk's surface, then running on as a surface root
     ``root_len`` long, ``root_h`` high and sinking into the ground. ``thick`` is its
     thickness at the trunk (two thirds of that at the foot); ``round_top`` how rounded its
     top is (a thin plank about 0.2, a fluted ridge 0.5); ``sinuous`` a sideways wander in
-    metres. Returns the foot (where the root ends)."""
+    metres; ``concave`` how fast the top edge falls near the trunk (1 is straight, higher
+    falls faster). Returns the foot (where the root ends)."""
     o = out(az)
     side = np.cross(o, UP)
     wob = rng.uniform(-1.0, 1.0) * sinuous
@@ -189,7 +194,7 @@ def buttress(b: Builder, rng: np.random.Generator, az: float, r_trunk: float, he
             u = i / (n_b - 1)
             s = s0 + (s1 - s0) * u
             q = min(1.0, max(0.0, (s - r_trunk) / reach))
-            h = root_h + (height - root_h) * (1.0 - q) ** 1.8  # the concave top edge
+            h = root_h + (height - root_h) * (1.0 - q) ** concave  # the concave top edge
             t = thick * (1.0 - 0.35 * q)
         else:
             u = (i - n_b + 1) / n_r
@@ -239,6 +244,28 @@ def clump(b: Builder, rng: np.random.Generator, c: F, r: float, flat: float, n: 
         lobe(b, c + off + UP * rng.uniform(-0.2, 0.3) * r * flat, radii, 8, 4, mat)
 
 
+def spray(b: Builder, rng: np.random.Generator, c: F, r: float, flat: float, n: int,
+          mat: str = FINE) -> None:  # fmt: skip
+    """A three-dimensional cloud of ``n`` fine-leaf cards about ``c``, filling an
+    ellipsoid ``r`` across (half-width) and ``flat`` x that tall: each card points out
+    from the centre, tilted within 40 degrees of horizontal and rolled about its own axis,
+    so the cloud reads as feathery foliage from any side (the alpha-cut texture carries
+    the small leaflets)."""
+    for _ in range(n):
+        az = rng.uniform(0, 2 * math.pi)
+        rad = r * math.sqrt(rng.uniform(0.0, 1.0)) * 0.6
+        base = c + out(az) * rad + UP * rng.uniform(-0.5, 0.5) * r * flat
+        el = math.radians(rng.uniform(-25.0, 40.0))
+        along = out(az + rng.uniform(-0.6, 0.6)) * math.cos(el) + UP * math.sin(el)
+        roll = rng.uniform(-1.0, 1.0)
+        flat_side = np.cross(along, UP)
+        flat_side = _unit(flat_side) if np.linalg.norm(flat_side) > 1e-6 else out(az + 1.6)
+        across = _unit(
+            flat_side * math.cos(roll) + _unit(np.cross(flat_side, along)) * math.sin(roll)
+        )
+        card(b, mat, base, along, across, r * rng.uniform(0.6, 0.95), r * rng.uniform(0.4, 0.6))
+
+
 def _limb(b: Builder, path: F, r0: float, r1: float, sides: int) -> None:
     b.tube(BARK, path, np.linspace(r0, r1, len(path)), sides, v_scale=0.5)
 
@@ -256,9 +283,10 @@ def _ceiba(seed: int) -> tuple[Model, dict[str, float]]:
     crown_r = h * rng.uniform(0.5, 0.7) / 2
     bole = min(35.0, max(18.0, h - depth - rng.uniform(2.0, 7.0)))
     n_b = int(np.clip(round(rng.normal(6.0, 1.3)), 4, 9))
-    b_h = draw(rng, 4.0, 2.0, 2.0, 8.0)
-    if rng.uniform() < 0.05:  # one tree in 20: a giant buttress (Moruga: 13 m)
-        b_h = rng.uniform(10.0, 13.0)
+    # plank heights: mostly 3-5 m; one tree in five has one plank 6-8 m high, one in 20 a
+    # giant of 10-13 m (PROTA "up to 3(-8) m"; Moruga's tallest 13 m)
+    tall = rng.uniform()
+    tallest = rng.uniform(10.0, 13.0) if tall < 0.05 else rng.uniform(6.0, 8.0)
     reach = draw(rng, 2.5, 1.0, 1.0, 4.0)
     tiers = int(rng.integers(3, 6))
     # the buttresses: thin planks, evenly spread round the trunk with some wander
@@ -266,10 +294,11 @@ def _ceiba(seed: int) -> tuple[Model, dict[str, float]]:
     heights = []
     for k in range(n_b):
         az = az0 + 2 * math.pi * (k + rng.uniform(-0.22, 0.22)) / n_b
-        hk = b_h * (1.0 if k == 0 else rng.uniform(0.55, 1.0))
+        hk = tallest if (k == 0 and tall < 0.2) else draw(rng, 4.0, 1.0)
         heights.append(hk)
-        buttress(b, rng, az, r, hk, reach * rng.uniform(0.75, 1.15), rng.uniform(0.2, 0.4),
-                 rng.uniform(3.0, 6.0), rng.uniform(0.25, 0.45), 0.2, sinuous=0.35)  # fmt: skip
+        rk = reach * rng.uniform(0.8, 1.15) * (1.3 if hk > 5.5 else 1.0)
+        buttress(b, rng, az, r, hk, rk, rng.uniform(0.2, 0.32), rng.uniform(3.0, 6.0),
+                 rng.uniform(0.25, 0.45), 0.1, sinuous=0.35, concave=1.15)  # fmt: skip
     # the bole: cylindrical, little taper, a slight flare among the buttresses
     ys = np.linspace(0.0, bole, 9)
     b.tube(BARK, np.array([UP * y for y in ys]),
@@ -314,6 +343,7 @@ def _ceiba(seed: int) -> tuple[Model, dict[str, float]]:
     m = b.model("ceiba_emergent", f"three_dgeo_tiles.vegetation.emergent_models.ceiba(seed={seed})")
     facts = {"top": raw_top(b), "height": h, "dbh": 2 * r, "bole": bole, "depth": depth,
              "crown_r": crown_r, "buttresses": float(n_b), "buttress_h": max(heights),
+             "buttress_median": float(np.median(heights)),
              "reach": reach, "tiers": float(tiers), "limbs": float(limbs)}  # fmt: skip
     return m, facts
 
@@ -331,13 +361,16 @@ def _dome_crown(b: Builder, rng: np.random.Generator, base: F, n_main: int,
                 angles: tuple[float, float], crown_r: float, dome: Callable[[float], float],
                 main_r: float, leaf: str, lobe_r: tuple[float, float], flat: float,
                 per_tip: int, gap: float, layer: float,
-                fork_r: tuple[float, float] = (0.2, 0.6)) -> int:  # fmt: skip
+                fork_r: tuple[float, float] = (0.2, 0.6), cards: bool = False) -> int:  # fmt: skip
     """A crown of ``n_main`` heavy limbs leaving ``base`` (the bole top) at ``angles``
     (degrees from vertical), each forking into two or three secondary limbs that end in
     twigs under the crown's surface ``dome(radius)``; foliage clumps sit at the twig ends,
     ``gap`` of them skipped (sky gaps) and some dropped up to ``layer`` metres into the
-    crown. The forks sit between ``fork_r`` of the crown's radius from the axis. Returns
-    the number of main limbs."""
+    crown. The forks sit between ``fork_r`` of the crown's radius from the axis. With
+    ``cards``, each clump is a cloud of fine-leaf cards (:func:`spray`) in place of
+    lobes, another cloud sits half-way along most twigs, and a twig into the crown's
+    middle is drawn only where it rises less than 8 m from its fork, so no long bare pole
+    stands up from a low fork (the angelim's open crown). Returns the number of main limbs."""
     az0 = rng.uniform(0, 2 * math.pi)
     for i in range(n_main):
         az = az0 + 2 * math.pi * (i + rng.uniform(-0.2, 0.2)) / n_main
@@ -353,11 +386,15 @@ def _dome_crown(b: Builder, rng: np.random.Generator, base: F, n_main: int,
               main_r * 0.7, 9)  # fmt: skip
         # one twig up into the middle of the crown, so its top is not hollow
         ends: list[F] = []
+        mids: list[F] = []
         ra = rf * rng.uniform(0.3, 0.7)  # inward of the fork, near straight up
-        ends.append(base * np.array([1.0, 0.0, 1.0]) + o * ra
-                    + UP * (dome(ra) - lobe_r[1] * flat * 1.2))  # fmt: skip
-        _limb(b, curve(fork, (fork + ends[0]) / 2 + UP * 1.0, ends[0], 4), main_r * 0.35,
-              0.08, 5)  # fmt: skip
+        mid_end = (
+            base * np.array([1.0, 0.0, 1.0]) + o * ra + UP * (dome(ra) - lobe_r[1] * flat * 1.2)
+        )
+        if not cards or mid_end[1] - fork[1] < 8.0:
+            ends.append(mid_end)
+            _limb(b, curve(fork, (fork + mid_end) / 2 + UP * 1.0, mid_end, 4),
+                  main_r * 0.35, 0.08, 5)  # fmt: skip
         for _ in range(int(rng.integers(2, 4))):
             saz = az + rng.uniform(-0.6, 0.6)
             rs = max(rf + 2.0, crown_r * rng.uniform(0.55, 0.78))
@@ -365,19 +402,29 @@ def _dome_crown(b: Builder, rng: np.random.Generator, base: F, n_main: int,
             sp[1] = fork[1] + (dome(rs) - fork[1]) * rng.uniform(0.4, 0.55)
             _limb(b, curve(fork, (fork + sp) / 2 + UP * 1.2, sp, 5), main_r * 0.55,
                   main_r * 0.3, 6)  # fmt: skip
-            for _ in range(int(rng.integers(3, 5))):
+            for _ in range(int(rng.integers(5, 8) if cards else rng.integers(3, 5))):
                 taz = saz + rng.uniform(-0.45, 0.45)
                 rt = min(crown_r * 0.88, rs * rng.uniform(0.7, 1.4))
                 tip = base + out(taz) * rt
                 tip[1] = dome(rt) - lobe_r[1] * flat * rng.uniform(0.9, 1.3)
                 if rng.uniform() < 0.3:
                     tip[1] -= rng.uniform(0.0, layer)  # an inner layer
-                _limb(b, curve(sp, (sp + tip) / 2 + UP * 0.8, tip, 4), main_r * 0.25, 0.05, 4)
+                twig = curve(sp, (sp + tip) / 2 + UP * 0.8, tip, 4)
+                _limb(b, twig, main_r * 0.25, 0.05, 4)
                 ends.append(tip)
+                mids.append((twig[1] + twig[2]) / 2)
         for e in ends:
             if rng.uniform() < gap:
                 continue
-            clump(b, rng, e + UP * 0.3, rng.uniform(*lobe_r), flat, per_tip, leaf)
+            if cards:
+                spray(b, rng, e + UP * 0.3, rng.uniform(*lobe_r), flat, per_tip, leaf)
+            else:
+                clump(b, rng, e + UP * 0.3, rng.uniform(*lobe_r), flat, per_tip, leaf)
+        if cards:
+            for e in mids:
+                if rng.uniform() < 0.85:
+                    spray(b, rng, e + UP * 0.4, lobe_r[0] * 0.75, flat, max(4, per_tip // 2),
+                          leaf)  # fmt: skip
     return n_main
 
 
@@ -420,7 +467,8 @@ def _dinizia(seed: int) -> tuple[Model, dict[str, float]]:
 
     n_main = int(rng.integers(3, 6))
     _dome_crown(b, rng, UP * bole, n_main, (35.0, 60.0), crown_r, dome, r * 0.55, FINE,
-                (1.7, 2.4), 0.36, 3, 0.2, depth * 0.35, fork_r=(0.35, 0.7))  # fmt: skip
+                (2.4, 3.2), 0.5, 16, 0.12, depth * 0.35, fork_r=(0.35, 0.7),
+                cards=True)  # fmt: skip
     m = b.model(
         "dinizia_emergent", f"three_dgeo_tiles.vegetation.emergent_models.dinizia(seed={seed})"
     )

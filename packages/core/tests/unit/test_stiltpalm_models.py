@@ -133,4 +133,34 @@ def test_iriartea_swelling_in_some_palms_only() -> None:
 
         ratio = at(f["bulge_at"] * f["stem_h"]) / at(0.12 * f["stem_h"])
         assert lo < ratio < hi, (sd, ratio)
+        if sd == swollen:  # a long spindle: over 1.3 x the base for a fifth of the stem
+            ys = np.linspace(0.15, 0.9, 61) * f["stem_h"]
+            wide = [at(float(y)) > 1.3 * at(0.12 * f["stem_h"]) for y in ys]
+            assert sum(wide) / len(ys) * 0.75 > 0.2
     assert sp._iriartea(251)[1]["swollen"] == 1.0  # the default shows the lowland form
+
+
+def _crown_width(m: inst.Model, facts: dict[str, float]) -> float:
+    p = _metres(m, facts, "leaves_strap")
+    return float(max(np.ptp(p[:, 0]), np.ptp(p[:, 2])))
+
+
+def test_palm_crowns_have_the_sourced_frond_lengths_and_arch_up() -> None:
+    """Henderson 1990: Socratea's 7 leaves with a 1.4-2.8 m rachis (the report: 2.5 ±
+    0.5 m, a crown about 4-5 m across); Iriartea's 4-7 stiffly spreading leaves with a
+    2-4.3 m rachis (a crown about 6-7 m). The drawn rachis lengths are measured on the
+    geometry the generator built, and the fronds rise above the crownshaft."""
+    soc = [sp._socratea(s) for s in range(20)]
+    iri = [sp._iriartea(s) for s in range(20)]
+    for _, f in soc:
+        assert f["frond_min"] >= 1.8 and f["frond_max"] <= 3.3
+    assert 2.2 <= np.mean([(f["frond_min"] + f["frond_max"]) / 2 for _, f in soc]) <= 2.8
+    for _, f in iri:
+        assert f["frond_min"] >= 2.0 and f["frond_max"] <= 4.3
+    ws = [_crown_width(m, f) for m, f in soc]
+    wi = [_crown_width(m, f) for m, f in iri]
+    assert 4.0 <= float(np.mean(ws)) <= 5.0 and min(ws) > 3.3
+    assert 5.8 <= float(np.mean(wi)) <= 7.2 and min(wi) > 4.8
+    for m, f in soc + iri:  # arching up and out, not lying flat
+        leaves = _metres(m, f, "leaves_strap")
+        assert leaves[:, 1].max() > f["hub_y"] + 1.0

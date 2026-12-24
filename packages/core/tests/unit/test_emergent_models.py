@@ -95,7 +95,10 @@ def test_ceiba_plank_buttresses_and_whorls_of_three() -> None:
     facts = [em._ceiba(s)[1] for s in range(40)]
     counts = [f["buttresses"] for f in facts]
     assert all(4 <= c <= 9 for c in counts) and 5.0 <= float(np.mean(counts)) <= 7.0
-    assert all(2.0 <= f["buttress_h"] <= 13.0 for f in facts)
+    assert all(3.0 <= f["buttress_median"] <= 5.0 for f in facts)  # mostly 3-5 m
+    assert all(f["buttress_h"] <= 13.0 for f in facts)
+    tall = sum(f["buttress_h"] > 5.5 for f in facts) / len(facts)
+    assert 0.08 < tall < 0.4  # an occasional taller plank
     assert all(3 <= f["tiers"] <= 5 and f["limbs"] == 3 * f["tiers"] for f in facts)
     assert all(40.0 <= f["height"] <= 60.0 for f in facts)
     # the default tree: count the fins where they meet the ground, beyond the trunk
@@ -104,6 +107,10 @@ def test_ceiba_plank_buttresses_and_whorls_of_three() -> None:
     r = np.hypot(bark[:, 0], bark[:, 2])
     feet = bark[(bark[:, 1] < 0.05) & (r > f["dbh"] / 2 + 1.0)]
     assert _clusters(np.arctan2(feet[:, 2], feet[:, 0]), 12.0) == f["buttresses"]
+    # tall, thin planks: just outside the trunk the fins stand over 3 m high
+    near = bark[(r > f["dbh"] / 2 * 1.3 + 0.2) & (r < f["dbh"] / 2 * 1.3 + 0.6)
+                & (bark[:, 1] < 15.0)]  # fmt: skip
+    assert near[:, 1].max() > 3.0
 
 
 def test_ceiba_clear_bole_and_flat_umbrella_crown() -> None:
