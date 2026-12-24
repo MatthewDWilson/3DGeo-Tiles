@@ -159,7 +159,7 @@
    "fall_end": 10,
    "colour_words": "Gold/Yellow; 'non-showy… yellow' (A. hippocastanum)",
    "colour_source": "NCSU Plant Toolbox [V]",
-   "notes": "early browning in Europe from leaf-miner (Cameraria) damage — 'almost all horse chestnuts are affected' in Berlin (berlin.de, V-s)",
+   "notes": "early browning in Europe from leaf-miner (Cameraria) damage — 'almost all horse chestnuts are affected' in Berlin (berlin.de, V-s) card_strength 0.8 (judgement, M12 agent's card render 25 Dec): in full flower the candles/racemes cover most of the outer crown; strength stays as set for the distant tint.",
    "sources": [
     "https://plants.ces.ncsu.edu/plants/aesculus-hippocastanum/"
    ],
@@ -170,7 +170,8 @@
     "strength": 0.35,
     "tint": "distant",
     "words": "white candles over the leaves (A. hippocastanum); A. x carnea pink",
-    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
+    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out",
+    "card_strength": 0.8
    }
   },
   "alnus": {
@@ -254,6 +255,52 @@
     "cover": 0.15,
     "words": "mostly bare in the dry season",
     "notes": "solstice-anchored; timing for the northern Neotropics"
+   }
+  },
+  "colophospermum": {
+   "genus": "Colophospermum",
+   "group": "mopane (C. mopane)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "facultatively deciduous: bare Aug-Oct, up to 5 months, holding leaves in wet years; drawn as cover 0.2 (judgement for the wet-year share).",
+   "sources": [
+    "mopane facultatively deciduous, bare Aug-Oct, up to 5 months, per the M12 agent's africa.md form report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 223,
+    "end": 314,
+    "cover": 0.2,
+    "words": "mostly bare August to October",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
+  },
+  "combretum-imberbe": {
+   "genus": "Combretum",
+   "group": "leadwood (C. imberbe)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "semi-deciduous, bare about Aug-Oct (inferred in the report); cover 0.3 (judgement).",
+   "sources": [
+    "leadwood semi-deciduous, bare about Aug-Oct (inferred), per the M12 agent's africa.md form report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 223,
+    "end": 314,
+    "cover": 0.3,
+    "words": "thinned August to October",
+    "notes": "solstice-anchored (southern hemisphere)"
    }
   },
   "cornus": {
@@ -474,6 +521,29 @@
    "sources": [
     "https://plants.ces.ncsu.edu/plants/juglans-nigra/"
    ]
+  },
+  "kigelia": {
+   "genus": "Kigelia",
+   "group": "sausage tree (K. africana)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "semi-deciduous, thinning Jul-Sep (inferred, not from a phenology study); cover 0.6 (judgement).",
+   "sources": [
+    "Kigelia semi-deciduous, thinning Jul-Sep (inferred), per the M12 agent's africa.md form report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 193,
+    "end": 283,
+    "cover": 0.6,
+    "words": "thinned July to September",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
   },
   "larix": {
    "genus": "Larix",
@@ -897,7 +967,7 @@
    "fall_end": 10,
    "colour_words": "Gold/Yellow",
    "colour_source": "NCSU Plant Toolbox [V]",
-   "notes": "late leaf-out",
+   "notes": "late leaf-out card_strength 0.8 (judgement, M12 agent's card render 25 Dec): in full flower the candles/racemes cover most of the outer crown; strength stays as set for the distant tint.",
    "sources": [
     "https://plants.ces.ncsu.edu/plants/robinia-pseudoacacia/"
    ],
@@ -908,7 +978,8 @@
     "strength": 0.5,
     "tint": "distant",
     "words": "hanging white racemes",
-    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
+    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out",
+    "card_strength": 0.8
    }
   },
   "salix": {
@@ -930,6 +1001,29 @@
    "sources": [
     "https://plants.ces.ncsu.edu/plants/salix-babylonica/"
    ]
+  },
+  "sclerocarya": {
+   "genus": "Sclerocarya",
+   "group": "marula (S. birrea)",
+   "habit": "deciduous",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off, southern Africa: bare about Jun-Sep (solstice +162..+283). In the Sahel marula is bare 3-4 months (7-8 under 600 mm rain): not represented by one window.",
+   "sources": [
+    "marula deciduous, bare about Jun-Sep, per the M12 agent's africa.md form report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 162,
+    "end": 283,
+    "cover": 0.0,
+    "words": "bare June to September",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
   },
   "sophora": {
    "genus": "Sophora",
@@ -1077,6 +1171,29 @@
    "sources": [
     "https://plants.ces.ncsu.edu/plants/ulmus-americana/"
    ]
+  },
+  "vachellia-xanthophloea": {
+   "genus": "Vachellia",
+   "group": "fever tree (V. xanthophloea)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "a short partial leaf-off about Aug-Oct: UNSOURCED in the report; cover 0.6 (judgement).",
+   "sources": [
+    "fever tree short partial leaf-off about Aug-Oct (unsourced), per the M12 agent's africa.md form report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 223,
+    "end": 314,
+    "cover": 0.6,
+    "words": "partly thinned August to October",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
   }
  },
  "genera": {
@@ -1087,6 +1204,7 @@
   "Betula": "betula",
   "Carpinus": "carpinus",
   "Ceiba": "ceiba",
+  "Colophospermum": "colophospermum",
   "Cornus": "cornus",
   "Crataegus": "crataegus",
   "Dinizia": "dinizia",
@@ -1096,6 +1214,7 @@
   "Gleditsia": "gleditsia",
   "Jacaranda": "jacaranda",
   "Juglans": "juglans",
+  "Kigelia": "kigelia",
   "Larix": "larix",
   "Liquidambar": "liquidambar",
   "Liriodendron": "liriodendron",
@@ -1112,6 +1231,7 @@
   "Quercus": "quercus-red-oak",
   "Robinia": "robinia",
   "Salix": "salix",
+  "Sclerocarya": "sclerocarya",
   "Sophora": "sophora",
   "Sorbus": "sorbus",
   "Taxodium": "taxodium",
@@ -1119,6 +1239,7 @@
   "Ulmus": "ulmus"
  },
  "species": {
+  "Acacia xanthophloea": "vachellia-xanthophloea",
   "Acer freemanii": "acer-red-orange",
   "Acer negundo": "acer-yellow",
   "Acer palmatum": "acer-red-orange",
@@ -1136,6 +1257,7 @@
   "Adansonia suarezensis": "adansonia-grandidieri",
   "Adansonia za": "adansonia-grandidieri",
   "Ceiba pentandra": "ceiba",
+  "Combretum imberbe": "combretum-imberbe",
   "Dinizia excelsa": "dinizia",
   "Prunus cerasifera": "prunus-cerasifera",
   "Prunus serrulata": "prunus-serrulata",
@@ -1151,6 +1273,7 @@
   "Quercus petraea": "quercus-white",
   "Quercus robur": "quercus-white",
   "Quercus rubra": "quercus-red-oak",
-  "Swietenia macrophylla": "swietenia"
+  "Swietenia macrophylla": "swietenia",
+  "Vachellia xanthophloea": "vachellia-xanthophloea"
  }
 }

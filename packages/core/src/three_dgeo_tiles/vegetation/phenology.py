@@ -308,11 +308,16 @@ def _hex(c: str) -> np.ndarray:
     return np.array([int(c[i : i + 2], 16) for i in (0, 2, 4)], dtype=float) / 255.0
 
 
-def blossom_weight(day: int, s: Site, pid: str | None, jitter: int = 0) -> float:
+def blossom_weight(
+    day: int, s: Site, pid: str | None, jitter: int = 0, cards: bool = False
+) -> float:
     """How far into flower a tree of profile ``pid`` is on ``day`` (0-1): the profile's
     ``strength`` through its window, ramping up and down over the first and last
     BLOOM_RAMP of it; 0 outside it, without a blossom, or without a blossom base (the
-    tropics). Whatever the tint: flower cards follow this too."""
+    tropics). Whatever the tint: flower cards follow this too. With ``cards`` the
+    profile's optional ``card_strength`` replaces ``strength``: the card share of a crown
+    in full flower, where the tint's strength (set for a distant colour) would show too
+    few cards (horse chestnut, black locust)."""
     if pid is None:
         return 0.0
     b = profile(pid).get("blossom")
@@ -325,7 +330,8 @@ def blossom_weight(day: int, s: Site, pid: str | None, jitter: int = 0) -> float
     if t > span:
         return 0.0
     ramp = max(1.0, BLOOM_RAMP * span)
-    return max(0.0, float(b["strength"]) * min(1.0, t / ramp, (span - t) / ramp))
+    strength = float(b.get("card_strength", b["strength"]) if cards else b["strength"])
+    return max(0.0, strength * min(1.0, t / ramp, (span - t) / ramp))
 
 
 def dry_cover(day: int, s: Site, pid: str | None, jitter: int = 0) -> float:
@@ -544,6 +550,10 @@ def viewer_table(s: Site) -> dict[str, Any]:
                     "strength": float(b["strength"]),
                     "anchor": str(b.get("anchor", "base")),
                     "tint": str(b.get("tint", "none")),
+                    # only where a profile has one, so the other rows stay as they were
+                    **(
+                        {"card_strength": float(b["card_strength"])} if "card_strength" in b else {}
+                    ),
                 },
                 # only where a profile has one, so the other rows stay as they were
                 **(

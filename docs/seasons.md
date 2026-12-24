@@ -148,6 +148,8 @@ Some trees of the seasonally dry tropics and subtropics lose their leaves in the
 - **How it shows:** the crown thins to its cover over the ramp, stays there, and fills again at the end. The leaf colour doesn't change. Where a site also has an autumn, the lower cover wins.
 - **Timing:** the window counts from the summer solstice (21 June north, 21 December south), so it mirrors by hemisphere, as the dry seasons roughly do. The baobab is bare about May–October in southern Africa and about November–April in the Sahel.
 - **Known limit:** near the equator the solstice flips with the sign of the latitude, but dry seasons don't follow the equator exactly. So one window per species can be wrong at some near-equatorial sites. A dry season from rainfall normals would be the proper fix (future work).
+- **Africa:** marula (bare Jun–Sep), mopane (mostly bare Aug–Oct), leadwood and the fever tree (thinned Aug–Oct; the fever tree's window is unsourced) and the sausage tree (thinned Jul–Sep). The windows come from the m12 agent's report; the covers are judgement.
+- **Card strength:** a blossom's `card_strength` sets how much of the crown flowers as cards: 0.8 for horse chestnut and black locust, whose distant-tint strength is lower.
 
 ## Driving the season from live weather
 

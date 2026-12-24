@@ -5,6 +5,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 ## [0.115.0] — 2026-12-25
 
 - Dry-season leaf-off (hub #47 iconic species; ADR 0092 amendment; phenology profiles 1.3.0): a profile may carry a `dry` window, in days from the summer solstice, during which leaf cover ramps down to its `cover` and back. It also applies at tropical sites with no autumn peak. Profiles: the baobabs (A. digitata, with the Sahel window inferred; grandidieri and its fallbacks; perrieri; gregorii) leafless; Ceiba to 0.15; Dinizia thinned to 0.7 (weak source); Swietenia macrophylla to 0.3 for 3–6 weeks (length is judgement). Sources come from the m12 agent's form reports. A tree drawn non-deciduous gets a phenology code if its profile has a dry window. The viewer's profile texture gains two rows. At sites with no peak, blossom cards now follow the blossom weight; before, they showed all year. Adding profiles shifts the profile indices, so seasonal products' codes change, as with every profile addition.
+- Blossom `card_strength`: the card share of a crown in full flower, 0.8 for horse chestnut and black locust (judgement, after the m12 agent's card render); the distant tint keeps `strength`. African dry windows for marula, mopane, leadwood, fever tree (unsourced) and sausage tree.
 
 ## [0.114.0] — 2026-12-25
 

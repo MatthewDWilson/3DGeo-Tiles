@@ -488,3 +488,21 @@ def test_mahogany_species_only_brief_window() -> None:
     assert ph.tree_state(_doy(9, 25), s, "swietenia") == (None, pytest.approx(0.3))
     assert ph.tree_state(_doy(8, 1), s, "swietenia") == (None, 1.0)
     assert ph.tree_state(_doy(11, 1), s, "swietenia") == (None, 1.0)
+
+
+def test_card_strength_sets_the_card_share_only() -> None:
+    """``card_strength`` (horse chestnut, black locust: 0.8) sets how much of the crown
+    flowers as cards; the distant tint keeps ``strength``; other profiles are unchanged."""
+    s = _site(CHRISTCHURCH)
+    assert s.bloom is not None
+    for pid in ("aesculus", "robinia"):
+        b = ph.profile(pid)["blossom"]
+        day = (s.bloom + (b["start"] + b["end"]) // 2) % ph.YEAR
+        assert ph.blossom_weight(day, s, pid) == pytest.approx(b["strength"])
+        assert ph.blossom_weight(day, s, pid, cards=True) == pytest.approx(0.8)
+    b = ph.profile("prunus")["blossom"]
+    day = (s.bloom + (b["start"] + b["end"]) // 2) % ph.YEAR
+    assert ph.blossom_weight(day, s, "prunus", cards=True) == ph.blossom_weight(day, s, "prunus")
+    table = ph.viewer_table(s)
+    with_cs = [p for p in table["profiles"] if p.get("blossom") and "card_strength" in p["blossom"]]
+    assert len(with_cs) == 2 and all(p["blossom"]["card_strength"] == 0.8 for p in with_cs)

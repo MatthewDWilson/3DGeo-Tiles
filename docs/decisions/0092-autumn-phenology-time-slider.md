@@ -167,3 +167,15 @@ The `phenology` feature-ID set and `extras.phenology` add to the output contract
   - A dry season from the site's monthly rainfall normals would be better. That is future work, and it needs rainfall normals per site.
 - **Compatibility:** the logic is unchanged for every profile without `dry` (unit test `test_profiles_without_dry_are_unchanged_by_it`). Adding profiles shifts the sorted code order, as every profile addition has, so seasonal products built after this carry new codes and a new `extras.phenology`. Older viewers ignore the new rows.
 - **Evidence:** the viewer test `test_season_dry_leaf_off`: a tropical southern site with no peak, where a baobab is bare and a kapok mostly bare on 1 August, and both are in leaf in January.
+
+### Card strength and African dry windows (25 December 2026, same PR)
+- **Card strength:** a blossom may carry `card_strength`, the share of the crown that flowers as cards. Without it, cards use `strength`, which was set for the distant tint. In the m12 agent's card render on the library models, horse chestnut (0.35) and black locust (0.5) barely differed from summer, though in full flower their candles and racemes cover most of the outer crown. Both now have `card_strength` 0.8; the value is judgement, while the timing stays sourced. The viewer texture carries it in row 9 blue (0: use `strength`).
+- **African dry windows** (from the m12 agent's africa.md report; all southern Africa, solstice-anchored):
+  - marula: bare Jun–Sep;
+  - mopane: Aug–Oct at cover 0.2, since it is facultatively deciduous and holds its leaves in wet years;
+  - leadwood: Aug–Oct at 0.3, inferred;
+  - fever tree: Aug–Oct at 0.6, **unsourced**;
+  - sausage tree: Jul–Sep at 0.6, inferred.
+
+  The covers are judgement. The Sahel marula (bare 3–4 months) is not represented.
+

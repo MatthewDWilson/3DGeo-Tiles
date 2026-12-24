@@ -55,13 +55,17 @@
                    bl.anchor === "solstice" ? 128 : 255]);
       }
       const dry = p.dry;
+      // row 9 blue: the blossom's card strength (x 255; 0: the strength as for the tint)
+      const cs = bl && bl.card_strength != null ? Math.max(1, Math.round(255 * bl.card_strength)) : 0;
       if (dry) {
         const day = (v) => ((Math.round(v) % YEAR) + YEAR) % YEAR;
         const s = day(dry.start), e = day(dry.end);
         set(i, 8, [s & 255, s >> 8, e & 255, e >> 8]);
         set(i, 9, [Math.round(255 * dry.cover),
                    Math.max(0, Math.min(255, Math.round(dry.ramp == null ? 21 : dry.ramp))),
-                   0, 255]);
+                   cs, 255]);
+      } else if (cs) {
+        set(i, 9, [0, 0, cs, 0]);
       }
       cols.forEach((c, r) => set(i, r, [...hexRgb(c), 255]));
       set(i, 4, [b(p.colour_start), b(p.peak), b(p.fall_end), b(p.leafout)]);
@@ -150,7 +154,8 @@
       // for large trees (blue 255) and only from afar: a tint looks wrong up close
       vec4 bwin = floor(prof(idx, 7.0) * 255.0 + 0.5);
       float far = smoothstep(u_bloomNear, u_bloomFar, length(fsInput.attributes.positionEC));
-      float bw = 0.0;  // how far into flower (cards follow it, whatever the tint)
+      float bw = 0.0;  // how far into flower: the tint's share
+      float cw = 0.0;  // the cards' share (card strength where set, whatever the tint)
       if (bwin.b > 0.5 && u_bloom >= 0.0) {
         float bbase = bwin.a < 200.0 ? u_solstice : u_bloom;
         float bstart = bbase + jit + bwin.r - 128.0;
@@ -159,7 +164,10 @@
         if (bt <= bspan) {
           vec4 bc = prof(idx, 6.0);  // rgb: level 1 colour, a: strength
           float ramp = max(1.0, u_bloomRamp * bspan);
-          bw = bc.a * min(1.0, min(bt / ramp, (bspan - bt) / ramp));
+          float rf = min(1.0, min(bt / ramp, (bspan - bt) / ramp));
+          bw = bc.a * rf;
+          float cs = prof(idx, 9.0).b;
+          cw = (cs > 0.0 ? cs : bc.a) * rf;
           float tw = bw * far;  // level 1 tint: large trees (blue 255), from afar, no card
           // no tint without a site peak, as tree_state (cards follow blossom_weight)
           if (tw > 0.0 && bwin.b > 200.0 && card < 0.5 && bnode < 0.5 && u_peak >= 0.0) {
@@ -172,10 +180,10 @@
       float h = fract(sin(dot(cell, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
       if (bnode > 0.5) {
         // the card keeps its own colour; it shows where the hash falls under the weight
-        if (bw <= 0.0 || h >= bw) discard;
+        if (cw <= 0.0 || h >= cw) discard;
         return;
       }
-      if (card > 0.5 && bw > 0.0 && h < bw) discard;  // the card shows here instead
+      if (card > 0.5 && cw > 0.0 && h < cw) discard;  // the card shows here instead
       if (cover < 0.999 && h >= cover) discard;
     #endif
     }`;
