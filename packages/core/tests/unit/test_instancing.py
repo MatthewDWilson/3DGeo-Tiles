@@ -894,3 +894,17 @@ def test_card_leaf_hue_is_opt_in() -> None:
     rgba[0, 2] = [220, 180, 40, 255]  # gold (kowhai-like), hue about 47
     assert inst.card_flowers(rgba).tolist() == [[True, True, True]]
     assert inst.card_flowers(rgba, [10, 40]).tolist() == [[True, False, True]]
+
+
+def test_generated_forms_wind_towards_their_normals() -> None:
+    """Every generated form's triangles face the way their vertex normals do (zero-area
+    triangles aside), like the exported models, so single-sided bark is lit outside."""
+    for module in inst._form_modules():
+        for name, make in module.MODELS.items():
+            for q in make().parts:
+                p = q.positions.astype(np.float64)
+                t = q.indices.astype(np.int64).reshape(-1, 3)
+                face = np.cross(p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]])
+                real = np.linalg.norm(face, axis=1) > 1e-12
+                facing = np.einsum("ij,ij->i", face, q.normals[t].sum(axis=1))[real]
+                assert (facing > 0).all(), (name, q.name)
