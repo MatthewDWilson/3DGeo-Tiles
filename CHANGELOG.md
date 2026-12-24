@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.112.0] — 2026-12-25
+
+- Modelled terrain algorithm 6 (sites without LiDAR): ground = GLO-30 minus 0.85 × canopy height, fitted on the Tapajós and Mamirauá LiDAR comparisons. Under forest, the ground error falls from 12.9 m to 5.4 m RMSE at Tapajós and from 8.4 m to 7.6 m at Mamirauá. Locks resolved earlier keep the open fill. ADR 0097 amendment; hub #24.
+
 ## [0.111.0] — 2026-12-25
 
 - Water colour from the imagery (water stage algorithm 12): opt-in style option `water.observed_colour` tints each water body towards its median Sentinel-2 colour, calibrated by measured render samples; on in `styles/amazon.json` (0.2.0). Mamirauá's river renders brown, (123, 107, 89) against the observed (123, 109, 82). ADR 0097 amendment; hub #24 item 3.

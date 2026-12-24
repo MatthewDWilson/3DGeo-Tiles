@@ -186,3 +186,34 @@ The owner asked for the Mamirauá river to take its colour from Sentinel-2. The 
 
 Validator 0 errors; QA pass. Evidence: `docs/evidence/amazon/mamiraua-water-colour.jpg`. The river now reads close to the colour of the sand bars, as it does in the imagery.
 
+## Amendment: the ground share, algorithm 6 (hub #24, 2026-12-24)
+
+The owner approved the follow-up above ("Ground share yes", hub #24, 2026-12-23 21:31 UTC): model the no-LiDAR ground under forest as GLO-30 minus a share of the canopy height, fitted on the two LiDAR comparisons.
+
+**Decision:** modelled terrain algorithm 6.
+- **The ground:** GLO-30 minus `canopy_share` (0.85) times the canopy height, both smoothed over `smooth_m` (15 m; GLO-30 cells are 30 m). Water cells are left out of the smoothing (normalised convolution), so rivers do not pull the banks down. Water keeps its surface and nominal bed as before.
+- **The open fill** of algorithms 4 and 5 (ground from open cells, filled under the forest) stays available as `open_fill: 1`. On both comparisons it was worse: Tapajós's clearings sit above the forest floor, and Mamirauá's only open ground is the sand bars at low water.
+- **Old locks:** a lock resolved before algorithm 6 has no `canopy_share` in its parameters and keeps the open fill, so it rebuilds byte for byte. To move a site to algorithm 6, re-resolve its modelled sources (`3dgeo-tiles acquire --only ...`).
+
+**The fit** (`smooth(GLO-30 − k × smooth(CHM))` against the LiDAR ground, k from 0 to 1.5 in steps of 0.05):
+
+| Under forest | Best k | Error at k = 0.85: median / RMSE (m) |
+|---|---|---|
+| Tapajós (TAP_A03, ORNL DAAC 1644, 2018) | 1.05 | +3.36 / 6.50 |
+| Mamirauá (EBA transect 1012) | 0.65 | −2.83 / 7.67 |
+
+The sites disagree, probably because the Meta/WRI canopy heights underestimate Tapajós's taller forest more (p99 25 m against 40 m). k = 0.85 gives the lowest RMSE under forest averaged over the two sites. A site-specific share can be set in the source parameters.
+
+**Measured on the builds** (build ground minus LiDAR ground, m):
+
+| | Algorithm 5: median / RMSE | Algorithm 6: median / RMSE |
+|---|---|---|
+| Tapajós, under forest | +8.07 / 12.92 | +3.14 / 5.40 |
+| Tapajós, all | +8.45 / 13.59 | +2.78 / 6.20 |
+| Tapajós, open | +4.20 / 10.33 | +2.40 / 7.28 |
+| Mamirauá, under forest | −4.97 / 8.38 | −3.28 / 7.59 |
+| Mamirauá, all | −5.62 / 10.75 | −4.37 / 10.18 |
+| Mamirauá, open | +3.00 / 9.64 | +2.36 / 9.78 |
+
+Canopy heights are unchanged. Both builds pass QA with 0 validator errors (products `355fb4fb92fb3724`, `9482a76173ddd5a9`). Evidence: `docs/evidence/amazon/ground-share.jpg`. The forest and its regrowth sit lower at Tapajós, with no seams at the forest edges. Within about 40 m of a forest edge the smoothing blends the two levels, which is below GLO-30's resolution.
+
