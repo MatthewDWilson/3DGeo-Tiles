@@ -782,3 +782,17 @@ def test_generated_forms_are_registered_with_their_materials() -> None:
     assert clump_models.MATERIALS.items() <= inst.MATERIALS.items()
     assert not set(clump_models.MATERIALS) & set(inst._BUILTIN_MATERIALS)  # never overrides
     assert set(clump_models.TEXTURES) <= set(inst.texture_files().files)
+
+
+def test_generated_forms_wind_towards_their_normals() -> None:
+    """Every generated form's triangles face the way their vertex normals do (zero-area
+    triangles aside), like the exported models, so single-sided bark is lit outside."""
+    for module in inst._form_modules():
+        for name, make in module.MODELS.items():
+            for q in make().parts:
+                p = q.positions.astype(np.float64)
+                t = q.indices.astype(np.int64).reshape(-1, 3)
+                face = np.cross(p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]])
+                real = np.linalg.norm(face, axis=1) > 1e-12
+                facing = np.einsum("ij,ij->i", face, q.normals[t].sum(axis=1))[real]
+                assert (facing > 0).all(), (name, q.name)
