@@ -776,4 +776,5 @@ def test_generated_forms_are_registered_with_their_materials() -> None:
         assert set(module.MODELS) == set(names), mod
         assert all(n in inst.GENERATED_MODELS for n in names)
     assert clump_models.MATERIALS.items() <= inst.MATERIALS.items()
+    assert not set(clump_models.MATERIALS) & set(inst._BUILTIN_MATERIALS)  # never overrides
     assert set(clump_models.TEXTURES) <= set(inst.texture_files().files)

@@ -738,12 +738,28 @@ for _k in _DATA_KINDS["bark"]:
     MATERIALS[f"bark_{_k}"] = {"texture": f"bark_{_k}.png", "alpha": False, "color": [1, 1, 1, 1]}
 
 
-def _form_materials() -> dict[str, dict[str, Any]]:
-    """Materials the generated forms add (library 1.15.0: the bamboo's culm), merged like
-    the data kinds, after ``_BUILTIN_MATERIALS``."""
-    from three_dgeo_tiles.vegetation import clump_models
+#: The generated forms of library 1.15.0, by module.
+FORM_MODULES: dict[str, tuple[str, ...]] = {
+    "tiered_models": ("norfolk_pine", "terminalia"),
+    "root_models": ("banyan", "mangrove"),
+    "clump_models": ("bamboo", "cholla"),
+    "tropical_models": ("coconut_palm", "frangipani"),
+}
 
-    return dict(clump_models.MATERIALS)
+
+def _form_modules() -> list[Any]:
+    import importlib
+
+    return [importlib.import_module(f"three_dgeo_tiles.vegetation.{m}") for m in FORM_MODULES]
+
+
+def _form_materials() -> dict[str, dict[str, Any]]:
+    """Materials the generated forms add (each module's optional ``MATERIALS``; library
+    1.15.0: the bamboo's culm), merged like the data kinds, after ``_BUILTIN_MATERIALS``."""
+    out: dict[str, dict[str, Any]] = {}
+    for mod in _form_modules():
+        out |= getattr(mod, "MATERIALS", {})
+    return out
 
 
 MATERIALS.update(_form_materials())
@@ -792,12 +808,12 @@ def texture_files(textures_dir: Path | None = None) -> TextureSet:
         "bark_crownshaft.png": bark_texture(seed=10, base=(112, 140, 92)),
         "bark_fern.png": bark_texture(seed=11, base=(66, 50, 40)),
     }
-    # generated forms with their own textures (library 1.15.0: the bamboo's culm), for
-    # the materials in use (like the data kinds below)
-    from three_dgeo_tiles.vegetation import clump_models
-
+    # generated forms with their own textures (each module's optional ``TEXTURES``;
+    # library 1.15.0: the bamboo's culm), for the materials in use (like the data kinds)
     used = {m["texture"] for m in MATERIALS.values()}
-    files |= {n: make() for n, make in sorted(clump_models.TEXTURES.items()) if n in used}
+    for mod in _form_modules():
+        made = getattr(mod, "TEXTURES", {})
+        files |= {n: make() for n, make in sorted(made.items()) if n in used}
     # kinds named only in models.json (data_kinds): generated fallbacks
     for kind, card in _DATA_KINDS["leaf"].items():
         files[f"leaf_{kind}.png"] = leaf_texture(card, seed=_kind_seed(kind))
@@ -906,14 +922,6 @@ def _form(module: str, name: str) -> Any:
 
     return make
 
-
-#: The generated forms of library 1.15.0, by module.
-FORM_MODULES: dict[str, tuple[str, ...]] = {
-    "tiered_models": ("norfolk_pine", "terminalia"),
-    "root_models": ("banyan", "mangrove"),
-    "clump_models": ("bamboo", "cholla"),
-    "tropical_models": ("coconut_palm", "frangipani"),
-}
 
 GENERATED_MODELS: dict[str, Any] = {
     "cabbage_tree": cabbage_tree,
