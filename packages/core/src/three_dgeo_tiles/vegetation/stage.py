@@ -1286,9 +1286,12 @@ class VegetationStage:
                         leaf_off = True
                         leaf_off_trees += 1
                 pheno_code = 0
-                if slider and deciduous:
+                bloom_pid = (
+                    phenology.blossom_profile_of(taxon) if slider and not deciduous else None
+                )
+                if slider and (deciduous or bloom_pid):
                     # its own stream: a tree's dates shift by a few days, nothing else moves
-                    pid = phenology.profile_of(taxon)
+                    pid = bloom_pid if bloom_pid is not None else phenology.profile_of(taxon)
                     jit = style.rng(f"{fid}/phenology").integers(
                         -phenology.JITTER_DAYS, phenology.JITTER_DAYS + 1
                     )
@@ -2045,6 +2048,7 @@ class VegetationStage:
                     ws.path / uri, placements + shrubs, rows, lib,
                     library_uri=f"{depth_up}{lib_dir_uri}", embed=embed, texture_set=textures,
                     seasonal=seasonal, roughness=material.roughness,
+                    blossom_cards=inst.blossom_cards(TREE_MODELS),  # near models (level 2)
                 )  # fmt: skip
                 uris.append(uri)
                 boxes.append(box)

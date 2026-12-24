@@ -104,7 +104,7 @@ def _pohutukawa(seed: int) -> tuple[Model, dict[str, float]]:
         """Height of the crown's outer surface at radius ``r``: a broad dome whose
         edge falls to ``low``."""
         q = min(1.0, r / crown_r)
-        return low + (top - low) * (1.0 - q**2) ** 0.6
+        return float(low + (top - low) * (1.0 - q**2) ** 0.6)
 
     # the trunks: one short trunk forking into 3-5 stems (15%), 2-5 trunks (60%) or 6-10
     # (25%), parting from a short base and leaning outwards

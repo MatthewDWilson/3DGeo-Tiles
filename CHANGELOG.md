@@ -2,9 +2,25 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.111.0] — 2026-12-25
+## [0.116.0] — 2026-12-25
 
 - Pōhutukawa as a generated form (hub #47: the owner found the old model did not read as the species): `nz_models.pohutukawa_dome`, a broad dome about 1.6 times as wide as tall on three to five outward-leaning trunks, with low sweeping limbs and hanging aerial roots (about 10k triangles; form checked against sources by the M12 agent: Bergin & Hosking 2006, Allan 1961, NZPCN). Tree library 1.16.0: *Metrosideros excelsa* and *M. robusta* draw it (taxa 1.13.0); the exported `pohutukawa` (an oak preset) is retired. Products with trees get new fingerprints.
+
+## [0.114.0] — 2026-12-25
+
+- Flower cards, blossom level 2 (hub #47; owner approved the §5.4 change, 24 December): a model with `blossom_card` in models.json gets a third instanced node in the near detail tiles, flower photos on its leaf geometry, codes flagged with blossom_flag (2^20) and the carded leaf with card_flag (2^21); cards replace leaves in the flowering window and are never tinted. Card photos' flower pixels are scaled to the profile's sourced colour at load (leaves, buds and twigs in the card keep theirs; the m12 agent's mask rule), and transparent pixels take the colour so mip levels don't darken distant cards. Generated flower texture as a fallback. Plan §5.4 amendment; ADR 0092 amendment; docs/seasons.md.
+
+## [0.113.0] — 2026-12-25
+
+- Spring blossom, level 1 (hub #47): flowering dates and colours in the phenology profiles (1.2.0) for cherries (Yoshino, Kanzan type, cherry plum), magnolia, Callery pear, apple, dogwood, horse chestnut, rowan, black locust, jacaranda and hawthorn, and the evergreens pōhutukawa (Christmas) and kōwhai (September). Only the large trees (horse chestnut, black locust, jacaranda, pōhutukawa) tint their crowns, and only from 300 to 600 m away (owner: a tint looks wrong up close); the others wait for flower cards (ADR 0092 amendment; docs/seasons.md). Viewer URL bloom=<day>, bloomnear=<m>, bloomfar=<m>. Products built with the slider get new fingerprints.
+
+## [0.112.0] — 2026-12-25
+
+- Modelled terrain algorithm 6 (sites without LiDAR): ground = GLO-30 minus 0.85 × canopy height, fitted on the Tapajós and Mamirauá LiDAR comparisons. Under forest, the ground error falls from 12.9 m to 5.4 m RMSE at Tapajós and from 8.4 m to 7.6 m at Mamirauá. Locks resolved earlier keep the open fill. ADR 0097 amendment; hub #24.
+
+## [0.111.0] — 2026-12-25
+
+- Water colour from the imagery (water stage algorithm 12): opt-in style option `water.observed_colour` tints each water body towards its median Sentinel-2 colour, calibrated by measured render samples; on in `styles/amazon.json` (0.2.0). Mamirauá's river renders brown, (123, 107, 89) against the observed (123, 109, 82). ADR 0097 amendment; hub #24 item 3.
 
 ## [0.110.0] — 2026-12-25
 

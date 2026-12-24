@@ -12,6 +12,9 @@
 //   season=off     no seasonal shader
 //   peak=<day>     override the site's peak day (0-based day of year)
 //   spring=<day>   override the site's spring base (0-based; -1: none)
+//   bloom=<day>    override the site's blossom base (0-based; -1: no blossom)
+//   bloomnear=<m>, bloomfar=<m>  distance (metres from the eye) over which a large
+//                  tree's blossom tint fades in (defaults from the tileset, 300 and 600)
 //
 // Hook for a future live view: set window.ThreeDGeoSeason.daySource to a function
 // (JulianDate) -> day of year (or {day, peak, spring}) to drive the shader from
@@ -20,7 +23,7 @@
 
 (function () {
   const YEAR = 365;
-  const ROWS = 6; // 4 colour rows, offsets, flags
+  const ROWS = 8; // 4 colour rows, offsets, flags, blossom colour, blossom window
   const DAY0 = Date.UTC(2001, 0, 1);
 
   function hexRgb(h) {
@@ -28,8 +31,10 @@
     return [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16));
   }
 
-  // Profiles as an N x 6 RGBA8 texture: rows 0-3 colours, row 4 offsets (+128), row 5
-  // flags (autumn window, colour count).
+  // Profiles as an N x 8 RGBA8 texture: rows 0-3 colours, row 4 offsets (+128), row 5
+  // flags (autumn window, colour count), row 6 blossom colour (alpha: strength), row 7
+  // blossom window (start, end +128; blue 255: tints from afar, 128: cards only; alpha
+  // 128: from the solstice).
   function profileTexture(table) {
     const n = table.profiles.length;
     const data = new Uint8Array(n * ROWS * 4);
@@ -38,6 +43,13 @@
     const fallback = table.profiles[0].colours;  // generic, as tree_state falls back
     table.profiles.forEach((p, i) => {
       const cols = (p.colours.length ? p.colours : fallback).slice(0, 4);
+      const bl = p.blossom;
+      if (bl) {
+        set(i, 6, [...hexRgb(bl.colour), Math.round(255 * bl.strength)]);
+        // alpha: 255 counts from the blossom base, 128 from the summer solstice
+        set(i, 7, [b(bl.start), b(bl.end), bl.tint === "distant" ? 255 : 128,
+                   bl.anchor === "solstice" ? 128 : 255]);
+      }
       cols.forEach((c, r) => set(i, r, [...hexRgb(c), 255]));
       set(i, 4, [b(p.colour_start), b(p.peak), b(p.fall_end), b(p.leafout)]);
       const windowed = p.colour_start != null && p.fall_end != null;
@@ -58,41 +70,81 @@
     #if defined(HAS_INSTANCING) || defined(HAS_FEATURE_ID_1)
       float code = float(fsInput.featureIds.phenology);
       if (u_enabled < 0.5 || code < 0.5 || u_peak < 0.0) return;
+      // blossom cards (level 2): the card node's code carries u_bflag, the leaf node of
+      // a model with a card u_cflag; products without cards have neither
+      // the larger flag first: a carded leaf code (code + u_cflag) is also >= u_bflag
+      float card = u_cflag > 0.0 && code >= u_cflag ? 1.0 : 0.0;
+      code -= card * u_cflag;
+      float bnode = u_bflag > 0.0 && code >= u_bflag ? 1.0 : 0.0;
+      code -= bnode * u_bflag;
+      if (code < 0.5) {
+        if (bnode > 0.5) discard;  // a tree with no seasons: no flowers
+        return;
+      }
       float idx = floor(code / u_base) - 1.0;
       float jit = mod(code, u_base) - u_joff;
       vec4 off = floor(prof(idx, 4.0) * 255.0 + 0.5) - 128.0;
       vec4 meta = floor(prof(idx, 5.0) * 255.0 + 0.5);
-      if (meta.r < 0.5) return;  // no autumn window (e.g. jacaranda)
-      float k = u_spread;
-      float start = u_peak + jit + floor(k * off.r + 0.5);
-      float pk = u_peak + jit + floor(k * off.g + 0.5);
-      float end = u_peak + jit + floor(k * off.b + 0.5);
-      float span = max(1.0, wrapDay(end - start));
-      float t = wrapDay(u_day - start);
+      vec3 w = vec3(0.2126, 0.7152, 0.0722);
+      float ratio = clamp(dot(material.diffuse, w) / max(dot(czm_srgbToLinear(u_summer), w), 1e-3),
+                          0.4, 2.5);
       float cover = 1.0;
-      if (t <= span) {
-        float nc = max(1.0, meta.g);
-        float x = t / span * (nc - 1.0);
-        float i = min(floor(x), max(0.0, nc - 2.0));
-        vec3 c0 = prof(idx, i).rgb;
-        vec3 c1 = prof(idx, min(i + 1.0, nc - 1.0)).rgb;
-        vec3 c = mix(c0, c1, clamp(x - i, 0.0, 1.0));
-        c = c * u_value * u_intensity + u_summer * (1.0 - u_intensity);  // autumn tones only
-        vec3 w = vec3(0.2126, 0.7152, 0.0722);
-        float ratio = dot(material.diffuse, w) / max(dot(czm_srgbToLinear(u_summer), w), 1e-3);
-        material.diffuse = czm_srgbToLinear(c) * clamp(ratio, 0.4, 2.5);
-        float toPeak = min(wrapDay(pk - start), span);
-        cover = t <= toPeak ? 1.0 : max(0.0, 1.0 - (t - toPeak) / max(1.0, span - toPeak));
-      } else {
-        float leafout = u_spring >= 0.0 ? u_spring + jit + off.a : end + u_mildBare;
-        float since = wrapDay(u_day - end);
-        if (since > 0.0 && since < wrapDay(leafout - end)) cover = 0.0;
+      vec3 leaf = u_summer;  // this tree's leaf colour today (sRGB)
+      if (meta.r > 0.5) {  // an autumn window (not evergreen blossom or jacaranda)
+        float k = u_spread;
+        float start = u_peak + jit + floor(k * off.r + 0.5);
+        float pk = u_peak + jit + floor(k * off.g + 0.5);
+        float end = u_peak + jit + floor(k * off.b + 0.5);
+        float span = max(1.0, wrapDay(end - start));
+        float t = wrapDay(u_day - start);
+        if (t <= span) {
+          float nc = max(1.0, meta.g);
+          float x = t / span * (nc - 1.0);
+          float i = min(floor(x), max(0.0, nc - 2.0));
+          vec3 c0 = prof(idx, i).rgb;
+          vec3 c1 = prof(idx, min(i + 1.0, nc - 1.0)).rgb;
+          vec3 c = mix(c0, c1, clamp(x - i, 0.0, 1.0));
+          c = c * u_value * u_intensity + u_summer * (1.0 - u_intensity);  // autumn tones only
+          leaf = c;
+          material.diffuse = czm_srgbToLinear(c) * ratio;
+          float toPeak = min(wrapDay(pk - start), span);
+          cover = t <= toPeak ? 1.0 : max(0.0, 1.0 - (t - toPeak) / max(1.0, span - toPeak));
+        } else {
+          float leafout = u_spring >= 0.0 ? u_spring + jit + off.a : end + u_mildBare;
+          float since = wrapDay(u_day - end);
+          if (since > 0.0 && since < wrapDay(leafout - end)) cover = 0.0;
+        }
       }
-      if (cover < 0.999) {
-        vec3 cell = floor(fsInput.attributes.positionMC * 4.0) + jit;
-        float h = fract(sin(dot(cell, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
-        if (h >= cover) discard;
+      // blossom (hub #47): over the leaves from the blossom base + start to + end, only
+      // for large trees (blue 255) and only from afar: a tint looks wrong up close
+      vec4 bwin = floor(prof(idx, 7.0) * 255.0 + 0.5);
+      float far = smoothstep(u_bloomNear, u_bloomFar, length(fsInput.attributes.positionEC));
+      float bw = 0.0;  // how far into flower (cards follow it, whatever the tint)
+      if (bwin.b > 0.5 && u_bloom >= 0.0) {
+        float bbase = bwin.a < 200.0 ? u_solstice : u_bloom;
+        float bstart = bbase + jit + bwin.r - 128.0;
+        float bspan = max(1.0, wrapDay(bwin.g - bwin.r));
+        float bt = wrapDay(u_day - bstart);
+        if (bt <= bspan) {
+          vec4 bc = prof(idx, 6.0);  // rgb: level 1 colour, a: strength
+          float ramp = max(1.0, u_bloomRamp * bspan);
+          bw = bc.a * min(1.0, min(bt / ramp, (bspan - bt) / ramp));
+          float tw = bw * far;  // level 1 tint: large trees (blue 255), from afar, no card
+          if (tw > 0.0 && bwin.b > 200.0 && card < 0.5 && bnode < 0.5) {
+            material.diffuse = czm_srgbToLinear(mix(leaf, bc.rgb, tw)) * ratio;
+            cover = max(cover, tw);
+          }
+        }
       }
+      vec3 cell = floor(fsInput.attributes.positionMC * 4.0) + jit;
+      float h = fract(sin(dot(cell, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+      if (bnode > 0.5) {
+        // the card keeps its own colour; it shows where the hash falls under the weight
+        if (bw <= 0.0 || h >= bw) discard;
+        return;
+      }
+      if (card > 0.5 && bw > 0.0 && h < bw) discard;  // the card shows here instead
+      if (cover < 0.999 && h >= cover) discard;
     #endif
     }`;
 
@@ -122,6 +174,8 @@
     const num = (k, d) => (params.has(k) ? Number(params.get(k)) : d);
     const peak = num("peak", site.peak_day == null ? -1 : site.peak_day);
     const spring = num("spring", site.spring_day == null ? -1 : site.spring_day);
+    // products before blossom (0.107) have no bloom_day: none
+    const bloom = num("bloom", site.bloom_day == null ? -1 : site.bloom_day);
     const summer = hexRgb(table.summer).map((v) => v / 255);
     const shader = new Cesium.CustomShader({
       uniforms: {
@@ -137,8 +191,20 @@
                    value: num("autumn", table.autumn_value == null ? 1.0 : table.autumn_value) },
         u_spread: { type: Cesium.UniformType.FLOAT, value: site.spread },
         u_mildBare: { type: Cesium.UniformType.FLOAT, value: table.mild_bare_days },
+        u_bloom: { type: Cesium.UniformType.FLOAT, value: bloom },
+        u_solstice: { type: Cesium.UniformType.FLOAT,
+                      value: site.solstice_day == null ? (site.lat < 0 ? 354 : 171) : site.solstice_day },
+        u_bloomRamp: { type: Cesium.UniformType.FLOAT,
+                       value: table.bloom_ramp == null ? 0.3 : table.bloom_ramp },
+        u_bloomNear: { type: Cesium.UniformType.FLOAT,
+                       value: num("bloomnear", table.bloom_near_m == null ? 300 : table.bloom_near_m) },
+        u_bloomFar: { type: Cesium.UniformType.FLOAT,
+                      value: num("bloomfar", table.bloom_far_m == null ? 600 : table.bloom_far_m) },
         u_base: { type: Cesium.UniformType.FLOAT, value: table.code.base },
         u_joff: { type: Cesium.UniformType.FLOAT, value: table.code.jitter_offset },
+        // blossom card flags (level 2); 0 in products without them
+        u_bflag: { type: Cesium.UniformType.FLOAT, value: table.code.blossom_flag || 0 },
+        u_cflag: { type: Cesium.UniformType.FLOAT, value: table.code.card_flag || 0 },
         u_summer: { type: Cesium.UniformType.VEC3, value: new Cesium.Cartesian3(...summer) },
         u_enabled: { type: Cesium.UniformType.FLOAT, value: 1.0 },
       },

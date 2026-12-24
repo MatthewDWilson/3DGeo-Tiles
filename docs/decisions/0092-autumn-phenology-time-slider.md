@@ -95,3 +95,42 @@ The `phenology` feature-ID set and `extras.phenology` add to the output contract
 - Only instanced detail trees change. Far trees (merged meshes) and the mid-level canopy stay as built.
 - Christchurch's coldest month (5.9 °C) falls just under the maritime line (6 °C), so it is treated as continental (full colour). That is a property of the rule, not a tuning.
 - The offsets are estimates until checked against observations. A MODIS check could be done once, later, after the tiles exist.
+
+
+## Amendment (24 December 2026): spring blossom, level 1 (hub #47)
+
+- **Owner's decision:** the owner approved blossom colours as a basic view, with real flower textures for selected species to follow in the library.
+- **Data:** a profile may carry `blossom` (`colour`, `start`, `end`, `strength`). Profiles 1.2.0 add it to deciduous profiles (with the m12 agent's source check: cherry split into Yoshino, Kanzan type and cherry plum; magnolia added) and a new evergreen profile, `metrosideros`, which carries blossom only.
+- **The blossom base:** the site's spring base, or where there is none (a mild winter), the coldest day of the 31-day smoothed series plus `MILD_BLOOM_LAG` (50). The raw minimum of the interpolated series flips between months where July and August are nearly equal (Northland). A profile with `"anchor": "solstice"` counts from the summer solstice instead (`site.solstice_day`); the pōhutukawa uses it. It is written as `site.bloom_day`, and there is none in the tropics.
+- **The sum:** `tree_state` and the viewer's shader do the same sum.
+  - **Colour:** the leaf colour is mixed towards the blossom colour by `strength` × a ramp (`BLOOM_RAMP`, 30% of the window at each end).
+  - **Cover:** the leaf cover is at least that weight, so a bare crown flowers.
+  - **Texture:** the shader's profile texture gains two rows (8 in all).
+- **Evergreens that flower:** non-deciduous trees get a phenology code only through an evergreen blossom profile, so cherry laurel does not take the cherry's winter.
+- **Compatibility:** products without `bloom_day` show no blossom.
+- **Evidence:** `docs/evidence/vegetation-blossom-year.jpg`.
+- **Distance and species (owner, hub #47, 24 December 2026, before merge):** "the option A flowering doesn't look right, especially up close. For some large tree species it would be ok for a distant view, but otherwise we would need option B only." So:
+  - each blossom has `tint`, either `"distant"` (horse chestnut, black locust, jacaranda, pōhutukawa) or `"none"` (everything else);
+  - a distant tint is multiplied by a smoothstep of the eye's distance from `BLOOM_NEAR_M` (300 m) to `BLOOM_FAR_M` (600 m), written to the tileset as `bloom_near_m` and `bloom_far_m` (viewer URL `bloomnear`, `bloomfar`);
+  - `tree_state` takes `distance_m` (default: infinity, the far view), and `blossom_weight` gives the flowering share regardless of tint, for flower cards;
+  - near trees and `"none"` profiles show flowers only as cards (level 2; it needs a §5.4 change, asked separately).
+
+
+## Amendment (25 December 2026): flower cards, blossom level 2 (hub #47)
+
+- **Owner's decision:** the owner approved the §5.4 change on hub #47 (13:36 UTC, 24 December): "Yes, please make the change to the contract."
+- **What is written:**
+  - a model with `"blossom_card": "<kind>"` in `models.json` gets a third node in the near detail tiles: flower cards on the same geometry as its leaves, with material `leaves_<kind>_blossom` and texture `leaf_<kind>_blossom.png`;
+  - the card node's codes are the tree's code + `BLOSSOM_FLAG` (2^20), and that model's leaf codes are the code + `CARD_FLAG` (2^21);
+  - mid-level twins carry no cards, because the distant tint covers them for large species.
+- **Shader:**
+  - it strips the larger flag first;
+  - a card shows where its jittered hash is below the flowering weight (`blossom_weight`), and the carded leaf hides there, so flowers replace leaves rather than piling on them;
+  - cards are never tinted.
+- **Card colour:** photo cutouts carry their own shading and render too dark when lit again (the jacaranda came out near black). At load, `card_to_colour` scales the mean of the card's flower pixels, channel by channel, to the profile's sourced blossom colour. Leaf, bud and twig pixels keep the photo's colour; the flower mask is the m12 agent's rule (leaf where green clearly leads and saturation > 0.2; twig where luminance < 0.15).
+- **Non-green leaves in a card:** a card may add `"leaf_hue": [lo, hi]` (degrees) in textures.json. Pixels in that band with saturation > 0.25 also count as leaf, for example the bronze young leaves of the Kanzan card ([10, 40]). The key is opt-in per card, because a global band would catch kōwhai gold.
+- **Fallback:** a model with a card kind but no photo gets a generated flower texture in the profile's colour.
+- **Textures and mapping:** the m12 agent supplies the photo cards and adds `blossom_card` to models in a library batch after this change.
+- **Evidence:**
+  - the viewer test `test_season_blossom_cards`;
+  - a trial with the m12 agent's cherry, pōhutukawa and jacaranda cards on the real models (`docs/evidence/vegetation-flower-cards.jpg`).

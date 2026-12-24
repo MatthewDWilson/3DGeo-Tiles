@@ -40,7 +40,7 @@ def _scene(n: int = 300) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
 
 def test_terrain_under_forest_comes_from_the_open_ground() -> None:
     ground, chm, dsm = _scene()
-    dtm = mt.model_terrain(dsm, chm, dict(mt.DEFAULTS))
+    dtm = mt.model_terrain(dsm, chm, {**mt.DEFAULTS, "open_fill": 1.0})
     inner = (slice(100, 200), slice(100, 200))
     assert np.abs(dtm[inner] - ground[inner]).max() < 1.0  # not the 24 m surface
     naive = dsm - chm  # what surface minus canopy height would give
@@ -50,7 +50,7 @@ def test_terrain_under_forest_comes_from_the_open_ground() -> None:
 def test_no_open_ground_falls_back_to_surface_minus_canopy() -> None:
     ground, _, _ = _scene(60)
     chm = np.full_like(ground, 20.0)
-    dtm = mt.model_terrain(ground + chm, chm, dict(mt.DEFAULTS))
+    dtm = mt.model_terrain(ground + chm, chm, {**mt.DEFAULTS, "open_fill": 1.0})
     assert np.abs(dtm[20:40, 20:40] - ground[20:40, 20:40]).max() < 0.5
 
 
@@ -140,7 +140,7 @@ def test_outlier_open_blocks_are_dropped() -> None:
     ground, chm, dsm = _scene()
     dsm = dsm.copy()
     dsm[20:60, 240:280] -= 25.0  # a 40 m open patch, 25 m too low
-    dtm = mt.model_terrain(dsm, chm, dict(mt.DEFAULTS))
+    dtm = mt.model_terrain(dsm, chm, {**mt.DEFAULTS, "open_fill": 1.0})
     assert np.abs(dtm[30:50, 250:270] - ground[30:50, 250:270]).max() < 3.0
 
 
@@ -157,7 +157,7 @@ def test_flattened_water_is_not_ground_and_keeps_its_level() -> None:
     chm = np.zeros((n, n), dtype=np.float32)
     chm[:, 100:230] = 25.0
     dsm = ground + 0.35 * chm
-    p = dict(mt.DEFAULTS)
+    p = {**mt.DEFAULTS, "open_fill": 1.0}
     inner = (slice(50, 250), slice(150, 190))
     before = mt.model_terrain(dsm, chm, p)
     after = mt.model_terrain(dsm, chm, p, water)
@@ -165,6 +165,48 @@ def test_flattened_water_is_not_ground_and_keeps_its_level() -> None:
     assert np.abs(np.median(after[inner]) - 44.3) < 1.0
     assert np.allclose(after[water], dsm[water] - mt.DEFAULTS["water_bed_m"])  # a nominal bed
     assert np.array_equal(mt.model_terrain(dsm, chm, p, np.zeros_like(water)), before)
+
+
+def test_canopy_share_lowers_the_surface_under_forest() -> None:
+    """Algorithm 6 (hub #24): surface minus 0.85 x canopy height, smoothed; the open
+    ground keeps the surface height and water stays out of the smoothing."""
+    n = 300
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    ground = 100.0 + 0.05 * xx - 0.02 * yy
+    chm = np.zeros((n, n), dtype=np.float32)
+    chm[:, 100:] = 30.0  # a wide forest
+    dsm = ground + 0.85 * chm  # a radar surface 85% of the way up the canopy
+    p = dict(mt.DEFAULTS)
+    assert p["canopy_share"] == 0.85 and not p["open_fill"]
+    dtm = mt.model_terrain(dsm, chm, p)
+    inner, open_ = (slice(50, 250), slice(160, 270)), (slice(50, 250), slice(25, 45))
+    assert np.abs(dtm[inner] - ground[inner]).max() < 0.2
+    assert np.abs(dtm[open_] - ground[open_]).max() < 0.2
+    edge = (slice(50, 250), slice(60, 140))  # within 40 m of the forest edge: blended
+    assert np.abs(dtm[edge] - ground[edge]).max() < 0.15 * 30.0
+    # a lake on the open side, 20 m below: it does not drag the bank down
+    water = np.zeros((n, n), dtype=bool)
+    water[:, :40] = True
+    wet = dsm.copy()
+    wet[water] = ground[water] - 20.0
+    bank = (slice(50, 250), slice(42, 60))
+    near = mt.model_terrain(wet, chm, p, water)
+    assert np.abs(near[bank] - dtm[bank]).max() < 0.6  # what the lake changes (one-sided)
+    assert np.abs(mt.model_terrain(wet, chm, p)[bank] - dtm[bank]).max() > 5.0  # unmasked
+    assert np.allclose(near[water], wet[water] - p["water_bed_m"])
+
+
+def test_locks_before_algorithm_6_keep_the_open_fill() -> None:
+    """A lock's params have no canopy_share before algorithm 6: it rebuilds unchanged."""
+    _, chm, dsm = _scene()
+    old = {k: v for k, v in mt.DEFAULTS.items() if k not in ("canopy_share", "open_fill")}
+    assert np.array_equal(
+        mt.model_terrain(dsm, chm, old),
+        mt.model_terrain(dsm, chm, {**mt.DEFAULTS, "open_fill": 1.0}),
+    )
+    assert not np.array_equal(
+        mt.model_terrain(dsm, chm, old), mt.model_terrain(dsm, chm, dict(mt.DEFAULTS))
+    )
 
 
 def test_flat_water_finds_only_large_flat_areas(br: None, tmp_path: Path) -> None:

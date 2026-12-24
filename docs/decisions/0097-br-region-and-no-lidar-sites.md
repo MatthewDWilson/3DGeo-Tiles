@@ -164,3 +164,56 @@ The owner chose option (a) on hub #24 ("Mamirauá a"): a box of about 8 km² on 
 - **Canopy heights** agree under forest. Over the whole strip the build is higher, because the Meta/WRI heights put canopy over the bars and edges.
 - **Next:** a general fix for the no-LiDAR ground, for example GLO-30 minus a share of the canopy height fitted on the two comparisons. The owner deferred it (hub #24, 2026-12-23): "we will need to come back to deal with that more generally".
 
+## Amendment: water colour from the imagery (hub #24 item 3, 2026-12-24)
+
+The owner asked for the Mamirauá river to take its colour from Sentinel-2. The river is brown with sediment, but the default water drew it blue.
+
+**Decision:** a style option, `water.observed_colour`, off by default and on in `styles/amazon.json` (0.2.0).
+- **The colour:** for each water body, the median RGB of the build's imagery inside it, inset by `inset_m` (30 m) so the banks and sand bars are left out. Pixels that are empty (0) or brighter than `max_value` (200; glint and cloud) are skipped. A body with fewer than `min_pixels` (100) usable pixels keeps the style's colour.
+- **The tint:** the water's deep, shore and far colours all move by `strength` × (target − deep colour), so the gradient and ripples keep their shape. Each body records its colour and pixel count in `style_choices`. QA reports how many bodies were tinted. The imagery's licence is added to the water's licence references.
+- **The render calibration:** the viewer's transparency, ripple and sky reflection lighten the water and shift it towards blue. Set to the observed colour, the river rendered washed-out grey. `render.samples` therefore lists measured pairs of built colour and rendered colour, and each channel of the target is interpolated from them, clamped beyond the samples. The build refuses samples that are not increasing in any channel.
+  - Two fitted models were tried first and dropped: straight lines in sRGB (the river came out ochre) and straight lines in linear light (pink). Blue follows neither.
+  - The four samples come from the Mamirauá renders at the bank and overview views.
+  - A different viewer or lighting needs new samples. Without `render`, the target is the observed colour itself.
+
+**Result at Mamirauá:**
+
+| | Colour |
+|---|---|
+| Observed (Sentinel-2, 593,151 pixels) | `#7b6d52`, (123, 109, 82) |
+| Rendered before (default water) | (96, 126, 147) |
+| Rendered after | (123, 107, 89) |
+
+Validator 0 errors; QA pass. Evidence: `docs/evidence/amazon/mamiraua-water-colour.jpg`. The river now reads close to the colour of the sand bars, as it does in the imagery.
+
+## Amendment: the ground share, algorithm 6 (hub #24, 2026-12-24)
+
+The owner approved the follow-up above ("Ground share yes", hub #24, 2026-12-23 21:31 UTC): model the no-LiDAR ground under forest as GLO-30 minus a share of the canopy height, fitted on the two LiDAR comparisons.
+
+**Decision:** modelled terrain algorithm 6.
+- **The ground:** GLO-30 minus `canopy_share` (0.85) times the canopy height, both smoothed over `smooth_m` (15 m; GLO-30 cells are 30 m). Water cells are left out of the smoothing (normalised convolution), so rivers do not pull the banks down. Water keeps its surface and nominal bed as before.
+- **The open fill** of algorithms 4 and 5 (ground from open cells, filled under the forest) stays available as `open_fill: 1`. On both comparisons it was worse: Tapajós's clearings sit above the forest floor, and Mamirauá's only open ground is the sand bars at low water.
+- **Old locks:** a lock resolved before algorithm 6 has no `canopy_share` in its parameters and keeps the open fill, so it rebuilds byte for byte. To move a site to algorithm 6, re-resolve its modelled sources (`3dgeo-tiles acquire --only ...`).
+
+**The fit** (`smooth(GLO-30 − k × smooth(CHM))` against the LiDAR ground, k from 0 to 1.5 in steps of 0.05):
+
+| Under forest | Best k | Error at k = 0.85: median / RMSE (m) |
+|---|---|---|
+| Tapajós (TAP_A03, ORNL DAAC 1644, 2018) | 1.05 | +3.36 / 6.50 |
+| Mamirauá (EBA transect 1012) | 0.65 | −2.83 / 7.67 |
+
+The sites disagree, probably because the Meta/WRI canopy heights underestimate Tapajós's taller forest more (p99 25 m against 40 m). k = 0.85 gives the lowest RMSE under forest averaged over the two sites. A site-specific share can be set in the source parameters.
+
+**Measured on the builds** (build ground minus LiDAR ground, m):
+
+| | Algorithm 5: median / RMSE | Algorithm 6: median / RMSE |
+|---|---|---|
+| Tapajós, under forest | +8.07 / 12.92 | +3.14 / 5.40 |
+| Tapajós, all | +8.45 / 13.59 | +2.78 / 6.20 |
+| Tapajós, open | +4.20 / 10.33 | +2.40 / 7.28 |
+| Mamirauá, under forest | −4.97 / 8.38 | −3.28 / 7.59 |
+| Mamirauá, all | −5.62 / 10.75 | −4.37 / 10.18 |
+| Mamirauá, open | +3.00 / 9.64 | +2.36 / 9.78 |
+
+Canopy heights are unchanged. Both builds pass QA with 0 validator errors (products `355fb4fb92fb3724`, `9482a76173ddd5a9`). Evidence: `docs/evidence/amazon/ground-share.jpg`. The forest and its regrowth sit lower at Tapajós, with no seams at the forest edges. Within about 40 m of a forest edge the smoothing blends the two levels, which is below GLO-30's resolution.
+

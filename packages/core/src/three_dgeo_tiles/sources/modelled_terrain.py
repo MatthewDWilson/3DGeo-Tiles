@@ -8,12 +8,20 @@ stage runs unchanged:
 
 - **Inputs:** a surface model (Copernicus GLO-30, heights on EGM2008) and a canopy-height
   model (Meta/WRI 1 m), both read as AOI windows (``url_cog``'s ``extract_window``).
-- **Terrain (``output: dtm``):** the surface model is taken as ground where the canopy is
-  lower than ``open_max_m`` and at least ``edge_m`` from taller canopy (GLO-30 cells are
-  30 m), averaged in ``block_m`` blocks (blocks more than ``outlier_m`` from their
-  neighbourhood dropped), filled under the forest from a plane trend plus residuals
-  spread by normalised convolution with a heavy-tailed kernel, and smoothed. With no
-  open ground at all it falls back to surface minus canopy height.
+- **Terrain (``output: dtm``), canopy share (the default, algorithm 6):** the surface
+  model minus ``canopy_share`` times the canopy height, both smoothed over ``smooth_m``
+  (GLO-30 cells are 30 m), with water left out of the smoothing. GLO-30 is a radar
+  surface whose phase centre sits inside the canopy. The share 0.85 is fitted on the
+  LiDAR at Tapajós and Mamirauá (hub #24; ADR 0097): Tapajós alone gives about 1.05 and
+  Mamirauá about 0.65, and 0.85 gives the lowest RMSE under forest averaged over both.
+- **Terrain, open fill (``open_fill: 1``, algorithms 4-5):** the surface model is taken
+  as ground where the canopy is lower than ``open_max_m`` and at least ``edge_m`` from
+  taller canopy, averaged in ``block_m`` blocks (blocks more than ``outlier_m`` from
+  their neighbourhood dropped), filled under the forest from a plane trend plus
+  residuals spread by normalised convolution with a heavy-tailed kernel, and smoothed.
+  With no open ground at all it falls back to surface minus canopy height. On both
+  LiDAR comparisons it was worse than the canopy share: clearings and sand bars are not
+  at the forest floor's height.
 - **Water is not ground:** GLO-30 flattens water bodies to one height (its water edits).
   Cells of such flat areas (every 3 × 3 neighbour equal on the native grid, at least
   ``water_min_cells`` cells, grown by one cell) are not used as open ground. Their
@@ -52,7 +60,7 @@ from three_dgeo_tiles.sources.zenodo_cog import bbox_key, extract_window
 
 log = get_logger(__name__)
 
-ALGORITHM = "5"  # 4: plane trend + normalised convolution, outliers dropped; 5: water out
+ALGORITHM = "6"  # 4: plane trend + normalised convolution; 5: water out; 6: canopy share
 OUTPUTS = ("dtm", "dsm", "points")
 DEFAULTS: dict[str, float] = {
     "res_m": 1.0,
@@ -65,6 +73,8 @@ DEFAULTS: dict[str, float] = {
     "tile_m": 500.0,
     "water_min_cells": 9.0,
     "water_bed_m": 1.0,
+    "canopy_share": 0.85,
+    "open_fill": 0.0,
 }
 F32 = npt.NDArray[np.float32]
 
@@ -195,6 +205,37 @@ def model_terrain(
 def _model_land(
     dsm: F32, chm: F32, p: dict[str, float], water: npt.NDArray[np.bool_] | None
 ) -> F32:
+    legacy = "canopy_share" not in p  # locks resolved before algorithm 6 keep the open fill
+    if p.get("open_fill", 1.0 if legacy else 0.0):
+        return _open_fill(dsm, chm, p, water)
+    return _canopy_share(dsm, chm, p, water)
+
+
+def _canopy_share(
+    dsm: F32, chm: F32, p: dict[str, float], water: npt.NDArray[np.bool_] | None
+) -> F32:
+    """Surface minus ``canopy_share`` x canopy height, smoothed over ``smooth_m`` with
+    water and empty cells left out (normalised convolution); still-empty cells take the
+    median."""
+    from scipy.ndimage import gaussian_filter
+
+    sigma = p["smooth_m"] / p["res_m"]
+    share = float(p.get("canopy_share", DEFAULTS["canopy_share"]))
+    canopy = gaussian_filter(np.nan_to_num(chm, nan=0.0).astype(np.float64), sigma)
+    est = dsm.astype(np.float64) - share * canopy
+    ok = np.isfinite(est)
+    if water is not None:
+        ok &= ~water
+    if not ok.any():
+        return np.full(dsm.shape, np.nan, dtype=np.float32)
+    num = gaussian_filter(np.where(ok, est, 0.0), sigma)
+    den = gaussian_filter(ok.astype(np.float64), sigma)
+    out = np.where(den > 1e-3, num / np.maximum(den, 1e-12), np.nan)
+    out = np.where(np.isfinite(out), out, np.nanmedian(est[ok]))
+    return np.asarray(out, dtype=np.float32)
+
+
+def _open_fill(dsm: F32, chm: F32, p: dict[str, float], water: npt.NDArray[np.bool_] | None) -> F32:
     from scipy.ndimage import distance_transform_edt, gaussian_filter
 
     res = p["res_m"]
