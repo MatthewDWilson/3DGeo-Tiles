@@ -2,6 +2,43 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.103.0] — 2026-12-24
+
+- Tree library follow-up to batch 5 (#126): the stone-pine form draws the `pinus_pinea` models; a new `columnar_conifer` form (Italian and Leyland cypress, *Calocedrus*, *Libocedrus*) draws `cupressus_sempervirens`, while broadleaf fastigiate cultivars keep `columnar`, which now also draws the Lombardy poplar model `populus_nigra` (so *Populus nigra* 'Italica' reaches it, and so do the unquoted spellings "var. italica", "Italica" and "cv. Italica": `taxa.parse` now offers the word after the epithet to the cultivar rules only); Ginkgo's autumn colours are a uniform golden yellow (phenology profiles 1.1.0); yew crowns are 30% darker through a new model field `crown_gain` (taxa 1.9.0). Changes the trees where styles draw these taxa (Canterbury, eastern Ontario).
+
+## [0.102.0] — 2026-12-24
+
+- Tree library 1.12.0, batch 7 of the genus models (hub #22, #47; the owner's look: "5, 6 and 7 OK"), the next trees by frequency across the city inventories, OSM and GBIF:
+  - **Genus models** in a medium and a small size (one size group each, chosen by tree height): Cercis (redbud), Melia (chinaberry), Citrus, Ligustrum (tree privet), Amelanchier (serviceberry), Castanea (sweet chestnut), Bauhinia, Brachychiton (kurrajong), Ostrya (hop-hornbeam), Catalpa, Arbutus (madrone, strawberry tree) and Pseudotsuga (Douglas fir), plus Scots pine (`pinus_sylvestris`, `pinus_sylvestris_small`).
+  - **Species models** (no group, every height), where a genus has two forms: the weeping pepper tree (`schinus_medium`, *S. molle*, now off the generic `weeping` model) and Brazilian pepper (`schinus_small`); Turkish hazel (`corylus_medium`, a cone) and common hazel (`corylus_small`, a clump); the bottle tree (`brachychiton_rupestris`); and the broad black poplars and cottonwood (`populus_nigra_broad`). Bare *Populus nigra* now resolves to the broad form; the Lombardy column keeps its Lombardy names.
+  - **After the owner's look:** smaller leaf cards on Catalpa and Arbutus, and shorter, slimmer main limbs on the weeping pepper tree (hub #47).
+
+  Textures come from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). The Ostrya leaf is an 1812 Michaux plate that Commons marks "No known copyright restrictions" (Flickr Commons); it is recorded as public domain by age. Chosen by species input only. The library zip `trees-1.12.0.zip` is attached to the release.
+- `taxa.json` 1.8.0: 54 more `species_fixes` (misspellings and synonyms in the 15 genera, plus *Citrus citrinus* → *Melaleuca citrina*).
+- `docs/evidence/tree-library/batch7-contact.jpg`: the batch's 34 views, including autumn serviceberry and chestnut.
+
+## [0.101.0] — 2026-12-24
+
+- Tree library 1.11.0, batch 6 of the genus models (hub #22, #47; the owner's look: "5, 6 and 7 OK"), the next items by frequency across the city inventories, OSM and GBIF:
+  - **Genus models** in a medium and a small size (one size group each, chosen by tree height): Ailanthus, Ilex (holly), Lagerstroemia (crape myrtle), Acacia, Albizia, Cornus (dogwood), Ficus (street figs), Morus (mulberry), Tsuga (hemlock), Thuja, Juniperus, Araucaria, Carya (hickory, pecan) and Melaleuca (paperbark; the small size also serves the bottlebrushes, *Callistemon*).
+  - **Species models** (no group, every height): `acer_negundo` (box elder), `populus_nigra` (Lombardy poplar, chosen by its Lombardy names only) and `ficus_small` (common fig, chosen for *Ficus carica* only).
+
+  Textures come from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Chosen by species input only. The library zip `trees-1.11.0.zip` is attached to the release.
+- `taxa.json` 1.7.0: about 70 more `species_fixes` (misspellings, and synonyms such as *Acacia karroo* → *Vachellia*, *Thuja orientalis* → *Platycladus* and the bottlebrushes → *Melaleuca*).
+- `docs/evidence/tree-library/batch6-contact.jpg`: the batch's views, including autumn dogwood and a winter Lombardy poplar.
+
+## [0.100.0] — 2026-12-24
+
+- Tree library 1.10.0, batch 5 of the genus models (hub #22, #47; the owner's look: "5, 6 and 7 OK"), ranked by frequency across the city inventories, OSM and GBIF:
+  - **New Zealand natives:** tōtara (Podocarpus), kahikatea (Dacrycarpus), Pittosporum, lancewood (Pseudopanax; its small size is the juvenile), ribbonwood (Plagianthus), lacebark (Hoheria) and kōwhai (Sophora).
+  - **Conifers:** macrocarpa (Cupressus), yew (Taxus) and Cedrus.
+  - **Broadleaves:** sweetgum (Liquidambar), walnut (Juglans), tulip tree (Liriodendron), olive (Olea) and Ginkgo.
+  - **Species models:** `cupressus_sempervirens` (Italian cypress, a column) and `pinus_pinea` with `pinus_pinea_small` (stone pine).
+
+  Each genus is a medium and a small EZ-Tree model in one size group, with its own Wikimedia Commons leaf and bark textures (CC BY, CC0 or public domain; credited in `library.json`). Chosen by species input only.
+- `taxa.json` 1.6.0: eight more `species_fixes` (impl's notes on #125); bare "Sophora" maps to kōwhai again.
+- `docs/evidence/tree-library/batch5-contact.jpg`: the batch's 35 views, including autumn ginkgo and sweetgum.
+
 ## [0.99.0] — 2026-12-24
 
 - Vegetation lattice without rows (ADR 0100 amendment; the owner, hub #24): the crown-fill and shrub lattice now has independent x and y jitter (SplitMix64) over the middle 70% of each cell, instead of tied jitters that put every filled tree on one of four diagonal lines per cell. Cell-seam duplicate trees are dropped and counted (`seam_duplicates_dropped`). Changes the trees at the Amazon sites (Tapajós: 50,555 → 50,439 trees); other sites are unchanged.

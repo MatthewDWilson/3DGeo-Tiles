@@ -1,0 +1,78 @@
+{
+  "_note": "Hickory and pecan, mature street or park tree (Carya cordiformis bitternut, C. ovata shagbark, C. glabra pignut, C. illinoinensis pecan; 20-30 m): EZ-Tree 'Ash Large' (deciduous) with a tall, straight, clear trunk (length 42, radius 2.4, limbs from 32% so the clear bole is ~30% of the height), 11 ascending limbs at 44 degrees (length 28) with 4 branches each, low gnarliness, almost no downward force, and mid-sized leaves clustered on the outer twigs (9 per twig from 30% along, size 3.0, standing in for the large pinnate hickory leaf): an upright, oblong-oval, rather open crown (H:W 1.46, widest just above mid-height) with a central leader at the top (genus batch 6, ADR 0111). Pecan grown in the open is broader (H:W ~1.1-1.3); the hickory form is used because bitternut and shagbark are 80% of the species-identified Carya trees. Deciduous.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 42,
+      "1": 28,
+      "2": 11,
+      "3": 5
+    },
+    "radius": {
+      "0": 2.4,
+      "1": 0.6,
+      "2": 0.7,
+      "3": 0.9
+    },
+    "start": {
+      "1": 0.32,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 44,
+      "2": 42,
+      "3": 40
+    },
+    "children": {
+      "0": 11,
+      "1": 4,
+      "2": 3
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.15,
+      "2": 0.12,
+      "3": 0.08
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.01
+    },
+    "sections": {
+      "0": 10,
+      "1": 7,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 10,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.55,
+      "2": 0.7,
+      "3": 0.75
+    },
+    "twist": {
+      "0": 0,
+      "1": 0.05,
+      "2": 0,
+      "3": 0
+    }
+  },
+  "leaves": {
+    "count": 9,
+    "size": 3.0,
+    "angle": 40,
+    "start": 0.3
+  }
+}

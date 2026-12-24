@@ -1,0 +1,64 @@
+{
+  "_note": "Tōtara (Podocarpus totara), mature open-grown park/street tree, about 20 m: EZ-Tree 'Ash Medium' reset to a 2-level tree with a terminal leader (type deciduous only for the geometry: EZ-Tree's deciduous rule keeps child branch length constant up the trunk, giving the broad-columnar, round-topped crown of an open-grown tōtara rather than a cone). Short clear trunk (crown from ~15% of H), 28 ascending limbs (62 deg) with 5 short twigs each, dense small leaf sprays (17 cards per twig, size 0.8) for the dense dark crown. H/W ~1.7. Seed 12345.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 2,
+    "length": {
+      "0": 13.5,
+      "1": 5,
+      "2": 2
+    },
+    "radius": {
+      "0": 0.6,
+      "1": 0.45,
+      "2": 0.6
+    },
+    "angle": {
+      "1": 62,
+      "2": 50
+    },
+    "children": {
+      "0": 28,
+      "1": 5
+    },
+    "start": {
+      "1": 0.1,
+      "2": 0.15
+    },
+    "taper": {
+      "0": 0.75,
+      "1": 0.7,
+      "2": 0.7
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.12,
+      "2": 0.1
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+    },
+    "force": {
+      "strength": 0.01
+    },
+    "sections": {
+      "0": 10,
+      "1": 6,
+      "2": 3
+    },
+    "segments": {
+      "0": 8,
+      "1": 4,
+      "2": 3
+    }
+  },
+  "leaves": {
+    "count": 17,
+    "size": 0.8,
+    "sizeVariance": 0.3,
+    "angle": 40,
+    "start": 0.05
+  }
+}

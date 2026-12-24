@@ -1,0 +1,58 @@
+{
+  "_note": "Kahikatea (Dacrycarpus dacrydioides), mature tall narrow emergent conifer, about 30 m: EZ-Tree 'Pine Medium' (evergreen geometry: no terminal branch, branch length falls with height, so the crown narrows to a spire) reset to 2 levels: a straight clear bole (crown from ~30% of H, as in open-grown and forest-edge trees), 40 ascending limbs (66 deg) with 5 short twigs each and a slight downward force for the drooping branchlets, small dense leaf cards (15 per twig). Narrow conical-columnar crown, H/W ~2.6. Seed 12345.",
+  "branch": {
+    "levels": 2,
+    "length": {
+      "0": 28,
+      "1": 9,
+      "2": 2.2
+    },
+    "radius": {
+      "0": 0.7,
+      "1": 0.4,
+      "2": 0.6
+    },
+    "angle": {
+      "1": 66,
+      "2": 60
+    },
+    "children": {
+      "0": 40,
+      "1": 5
+    },
+    "start": {
+      "1": 0.26,
+      "2": 0.2
+    },
+    "taper": {
+      "0": 0.8,
+      "1": 0.7,
+      "2": 0.7
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.1,
+      "2": 0.1
+    },
+    "force": {
+      "strength": -0.01
+    },
+    "sections": {
+      "0": 10,
+      "1": 6,
+      "2": 3
+    },
+    "segments": {
+      "0": 8,
+      "1": 4,
+      "2": 3
+    }
+  },
+  "leaves": {
+    "count": 15,
+    "size": 0.8,
+    "sizeVariance": 0.3,
+    "angle": 45,
+    "start": 0.05
+  }
+}

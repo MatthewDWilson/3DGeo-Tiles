@@ -2,6 +2,31 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.12.0]
+
+- Batch 7 (hub #22, #47), the next trees by frequency across all layers:
+  - **Genus models** in a medium and a small size (one size group each, chosen by tree height): Cercis (redbud), Melia (chinaberry), Citrus, Ligustrum (tree privet; small: Japanese privet), Amelanchier (serviceberry), Castanea (sweet chestnut), Bauhinia, Brachychiton (kurrajong), Ostrya (hop-hornbeam), Catalpa (small: the globe-headed standard), Arbutus (madrone, strawberry tree) and Pseudotsuga (Douglas fir).
+  - **Scots pine:** `pinus_sylvestris` with `pinus_sylvestris_small`, in group `pinus_sylvestris`.
+  - **Species models** (no group, every height), where a genus has two forms: `schinus_medium` (weeping pepper tree, *S. molle*, now off the generic `weeping` model) and `schinus_small` (Brazilian pepper); `corylus_medium` (Turkish hazel, a cone) and `corylus_small` (common hazel, a clump); `brachychiton_rupestris` (bottle tree); `populus_nigra_broad` (the native and hybrid black poplars and cottonwood, *P. deltoides*: a broad crown; bare *Populus nigra* now resolves here, the Lombardy column keeps its Lombardy names).
+  - **Textures:** from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). The broad black poplar reuses the poplar bark and aspen leaf. The Ostrya leaf is an 1812 Michaux plate that Commons marks "No known copyright restrictions" (Flickr Commons); it is recorded as public domain by age.
+- `taxa.json` 1.8.0: 54 more `species_fixes` (misspellings and synonyms in the 15 genera, plus *Citrus citrinus* → *Melaleuca citrina*).
+
+## [1.11.0]
+
+- Batch 6 (hub #22, #47), the next items by frequency across all layers:
+  - **Genus models** in a medium and a small size (one size group each, chosen by tree height): Ailanthus, Ilex (holly), Lagerstroemia (crape myrtle), Acacia, Albizia, Cornus (dogwood), Ficus (street figs), Morus (mulberry), Tsuga (hemlock), Thuja, Juniperus, Araucaria, Carya (hickory, pecan) and Melaleuca (paperbark; the small size also serves the bottlebrushes, *Callistemon*).
+  - **Species models** (no group, every height): `acer_negundo` (box elder), `populus_nigra` (Lombardy poplar, listed by its Lombardy names only: bare *Populus nigra* is often the broad native black poplar), and `ficus_small` (common fig, deciduous, chosen for *Ficus carica* only, so young street figs keep the evergreen model).
+  - **Textures:** from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Box elder uses the maple bark, the Lombardy poplar the aspen leaf.
+- `taxa.json` 1.7.0: about 70 more `species_fixes`:
+  - misspellings in Acacia, Araucaria, Carya, Cornus, Melaleuca and others;
+  - synonyms: *Acacia karroo* → *Vachellia*, *Albizia lophantha* → *Paraserianthes*, *Thuja orientalis* → *Platycladus*, the bottlebrushes → *Melaleuca*;
+  - "Acacia robinia" → *Robinia pseudoacacia* (Spanish and Italian "acacia").
+
+## [1.10.0]
+
+- Batch 5 (hub #22, #47): New Zealand natives and conifers, ranked by frequency across the city inventories, OSM and GBIF. Genus models in a medium and a small size (one size group each, chosen by tree height): Cupressus (C. macrocarpa), Taxus, Podocarpus (tōtara), Dacrycarpus (kahikatea), Pittosporum, Pseudopanax (lancewood; the small size is the juvenile "lollipop"), Plagianthus (ribbonwood; the small size is the divaricating juvenile), Hoheria (lacebark), Sophora (kōwhai), Liquidambar, Juglans, Liriodendron, Cedrus, Olea and Ginkgo. Species models whose shape differs from their genus: `cupressus_sempervirens` (Italian cypress, a column) and `pinus_pinea` with `pinus_pinea_small` (stone pine: umbrella crown; young globe). Each has leaf and bark textures from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`); Hoheria shares the ribbonwood bark, stone pine the library's needle leaf. Chosen by species input only (`by_shape` false).
+- `taxa.json` 1.6.0: `species_fixes` for *Fagus sylvaticia*, *F. grandiflora*, *Crataegus lavallei* (to the accepted *lavalleei*), *C. crusgalli*, *Cedrus deodora*, *C. libanii*, *Sophora microhylla* and *Olea europea* (impl's review of #125). *Fagus grandifolia* (American beech, a tall tree) moves to `fagus_medium`. Bare "Sophora" resolves to the kōwhai model again, now that *Sophora japonica* goes to *Styphnolobium*. Cultivar names that parse to their species (olive 'Little Ollie', ginkgo 'Princeton Sentry') are no longer listed: they collided with the species; the small sizes are reached by height.
+
 ## [1.9.0]
 
 - Batch 4 of the genus models (hub #47): Gleditsia, Crataegus, Alnus, Corymbia and Fagus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group (chosen by tree height), with its own leaf and bark texture from Wikimedia Commons (CC BY 2.0/3.0/4.0, CC0 or public domain; each credited in `library.json`). Corymbia is evergreen. Chosen by species input only (`by_shape` false), so products without species input draw the same models as before. With batches 1–4 the library has a medium and a small model for 20 genera.

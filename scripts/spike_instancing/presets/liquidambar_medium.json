@@ -1,0 +1,78 @@
+{
+  "_note": "Liquidambar medium (sweetgum, L. styraciflua; mature street/park tree 15-25 m): EZ-Tree 'Oak Medium' in evergreen branching mode (child length falls with height along the parent, so the crown keeps a pyramidal-oval outline; 'evergreen' is EZ-Tree's branching mode only, the library model is deciduous) with a straight, persistent central leader, ~22 ascending first-order limbs from ~0.2 H, rather dense mid-sized star-leaf clusters; oval-pyramidal crown W/H ~0.6, widest in the lower third, rounded-pointed top (genus model batch 5, ADR 0111).",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 40,
+      "1": 23,
+      "2": 7,
+      "3": 3
+    },
+    "start": {
+      "1": 0.08,
+      "2": 0.2,
+      "3": 0.15
+    },
+    "angle": {
+      "1": 60,
+      "2": 45,
+      "3": 40
+    },
+    "children": {
+      "0": 24,
+      "1": 6,
+      "2": 3
+    },
+    "radius": {
+      "0": 1.1,
+      "1": 0.55,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 8,
+      "1": 6,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 8,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.08,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.01
+    }
+  },
+  "leaves": {
+    "count": 5,
+    "size": 1.7,
+    "start": 0.0,
+    "angle": 40
+  }
+}

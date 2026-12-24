@@ -1,7 +1,7 @@
 {
  "note": "Taxon to crown form to archetype (ADR 0091). A tree's taxon is resolved in this order: a cultivar rule here ('cultivars'); an exact species in a model's 'species' list in tree_models.json; a species rule here ('species'); a genus in a model's 'species' list; the genus's form here ('genera'). A form names its archetype and the models to choose among by crown shape (empty: every model of the archetype chosen by shape). A form with archetype null has no archetype yet: the tree keeps its shape-rule archetype. 'leaf' is the leaf habit: E evergreen, D deciduous. Betula pendula (silver birch) is not 'weeping' here although its twigs hang: its crown is upright and round (4,015 Christchurch trees would otherwise become willows). A species rule may give its own 'leaf' where it differs from its genus (Fuchsia excorticata, tree fuchsia: deciduous, unlike garden fuchsias; ADR 0104).",
  "source": "Adapted from the M12 agent's tree scan, 2026-12-20 (hub agents/3dgeo-tiles/outbox/tree-scan, scripts/archetypes.py): genus rules from CCC Tree layer, ALTO and City of Tempe genus lists, rule-based, not validated against imagery. Added here (ADR 0091 coverage check): subtropical street-tree genera from the Gold Coast and Taipei inventories (Acmena, Backhousia, Bischofia, Buckinghamia, Cupaniopsis, Flindersia, Harpullia, Hibiscus, Millettia, Pongamia, Waterhousea, Wodyetia, Xanthostemon).",
- "version": "1.5.0",
+ "version": "1.9.0",
  "forms": {
   "araucaria_tiered": {
    "description": "Symmetric conifer with horizontal whorled tiers",
@@ -47,7 +47,8 @@
    "description": "Narrow fastigiate crown, width under ~0.35 x height",
    "archetype": "columnar",
    "models": [
-    "aspen_medium"
+    "aspen_medium",
+    "populus_nigra"
    ]
   },
   "columnar_cactus": {
@@ -55,6 +56,13 @@
    "archetype": "columnar_succulent",
    "models": [
     "saguaro"
+   ]
+  },
+  "columnar_conifer": {
+   "description": "Narrow evergreen column of scale or needle foliage (Italian and Leyland cypress, incense cedars)",
+   "archetype": "columnar",
+   "models": [
+    "cupressus_sempervirens"
    ]
   },
   "conical_conifer": {
@@ -193,7 +201,8 @@
    "description": "Stone-pine form: bare trunk under a flat umbrella crown",
    "archetype": "conifer",
    "models": [
-    "pine_mature"
+    "pinus_pinea",
+    "pinus_pinea_small"
    ]
   },
   "umbrella_spreading": {
@@ -258,10 +267,10 @@
    "form": "weeping"
   },
   "Cupressocyparis leylandii": {
-   "form": "columnar"
+   "form": "columnar_conifer"
   },
   "Cupressus sempervirens": {
-   "form": "columnar"
+   "form": "columnar_conifer"
   },
   "Fuchsia excorticata": {
    "form": "small_multistem",
@@ -483,7 +492,7 @@
    "leaf": "E"
   },
   "Calocedrus": {
-   "form": "columnar",
+   "form": "columnar_conifer",
    "leaf": "E"
   },
   "Camellia": {
@@ -1043,7 +1052,7 @@
    "leaf": "E"
   },
   "Libocedrus": {
-   "form": "columnar",
+   "form": "columnar_conifer",
    "leaf": "E"
   },
   "Licania": {
@@ -1685,14 +1694,157 @@
   "Waterhousia": "Waterhousea"
  },
  "species_fixes": {
+  "Acacia aroma": "Vachellia aroma",
+  "Acacia caven": "Vachellia caven",
+  "Acacia cultiformis": "Acacia cultriformis",
+  "Acacia cyanophylla": "Acacia saligna",
+  "Acacia decurens": "Acacia decurrens",
+  "Acacia farnesiana": "Vachellia farnesiana",
+  "Acacia floribuna": "Acacia floribunda",
+  "Acacia karroo": "Vachellia karroo",
+  "Acacia mearsnii": "Acacia mearnsii",
+  "Acacia negundo": "Acer negundo",
+  "Acacia podalyriaefolia": "Acacia podalyriifolia",
+  "Acacia podalyrifolia": "Acacia podalyriifolia",
+  "Acacia retinoides": "Acacia retinodes",
+  "Acacia robinia": "Robinia pseudoacacia",
+  "Acacia spectablis": "Acacia spectabilis",
+  "Acer negundo-box": "Acer negundo",
+  "Ailanthus glandulosa": "Ailanthus altissima",
+  "Albizia distachya": "Paraserianthes lophantha",
+  "Albizia lebbek": "Albizia lebbeck",
+  "Albizia lophantha": "Paraserianthes lophantha",
+  "Albizia saman": "Samanea saman",
+  "Amelanchier alniflora": "Amelanchier alnifolia",
+  "Amelanchier florida": "Amelanchier alnifolia",
+  "Amelanchier grandifolia": "Amelanchier grandiflora",
+  "Amelanchier lamarchii": "Amelanchier lamarckii",
+  "Amelanchier rotundifolia": "Amelanchier ovalis",
+  "Araucaria auraucana": "Araucaria araucana",
+  "Araucaria aurocana": "Araucaria araucana",
+  "Araucaria bidwilli": "Araucaria bidwillii",
+  "Araucaria cunninghamiana": "Araucaria cunninghamii",
+  "Araucaria excelsa": "Araucaria heterophylla",
+  "Araucaria heterophyla": "Araucaria heterophylla",
+  "Araucaria imbricata": "Araucaria araucana",
+  "Arbutus xandrachnoides": "Arbutus andrachnoides",
+  "Bauhinia candicans": "Bauhinia forficata",
+  "Bauhinia forticata": "Bauhinia forficata",
+  "Bauhinia purpuera": "Bauhinia purpurea",
+  "Brachychiton acerifolia": "Brachychiton acerifolius",
+  "Brachychiton acerifolium": "Brachychiton acerifolius",
+  "Brachychiton gregori": "Brachychiton gregorii",
+  "Brachychiton populneum": "Brachychiton populneus",
+  "Brachychiton rosea": "Brachychiton roseus",
+  "Brachychiton rupestre": "Brachychiton rupestris",
+  "Callistemon citrinus": "Melaleuca citrina",
+  "Callistemon glaucus": "Melaleuca glauca",
+  "Callistemon linearis": "Melaleuca linearis",
+  "Callistemon pallidus": "Melaleuca pallida",
+  "Callistemon phoeniceus": "Melaleuca phoenicea",
+  "Callistemon rigidus": "Melaleuca linearis",
+  "Callistemon rugulosus": "Melaleuca rugulosa",
+  "Callistemon saligna": "Melaleuca salicina",
+  "Callistemon salignus": "Melaleuca salicina",
+  "Callistemon salingus": "Melaleuca salicina",
+  "Callistemon sieberi": "Melaleuca pityoides",
+  "Callistemon sierbi": "Melaleuca pityoides",
+  "Callistemon subulatus": "Melaleuca subulata",
+  "Callistemon viminalis": "Melaleuca viminalis",
+  "Callistemon viminallis": "Melaleuca viminalis",
   "Carpinus caroliana": "Carpinus caroliniana",
   "Carpinus turczaninovii": "Carpinus turczaninowii",
+  "Carya alba": "Carya tomentosa",
+  "Carya ilinoensis": "Carya illinoinensis",
+  "Carya illinionensis": "Carya illinoinensis",
+  "Carya illinoensis": "Carya illinoinensis",
+  "Carya illinoiensis": "Carya illinoinensis",
+  "Carya illioinensis": "Carya illinoinensis",
+  "Carya lacininiosa": "Carya laciniosa",
+  "Castanea vesca": "Castanea sativa",
+  "Castanea vulgaris": "Castanea sativa",
+  "Catalpa bignioides": "Catalpa bignonioides",
+  "Catalpa bignoniodes": "Catalpa bignonioides",
+  "Catalpa bignonoides": "Catalpa bignonioides",
+  "Catalpa cordifolia": "Catalpa bignonioides",
+  "Catalpa hybrida": "Catalpa erubescens",
+  "Cedrus deodora": "Cedrus deodara",
+  "Cedrus libanii": "Cedrus libani",
+  "Cercis canadersis": "Cercis canadensis",
+  "Cercis canandensis": "Cercis canadensis",
+  "Cercis reniformis": "Cercis canadensis",
+  "Cercis silliquastrum": "Cercis siliquastrum",
+  "Citrus aurantifolia": "Citrus aurantiifolia",
+  "Citrus citrinus": "Melaleuca citrina",
+  "Citrus grandis": "Citrus maxima",
+  "Citrus reshnii": "Citrus reshni",
+  "Cornus circinata": "Cornus rugosa",
+  "Cornus kausa": "Cornus kousa",
+  "Cornus kusa": "Cornus kousa",
+  "Cornus stolonifera": "Cornus sericea",
+  "Cornus venus": "Cornus kousa",
+  "Corylus avelana": "Corylus avellana",
+  "Corylus colorna": "Corylus colurna",
+  "Crataegus crusgalli": "Crataegus crus-galli",
+  "Crataegus lavallei": "Crataegus lavalleei",
+  "Fagus grandiflora": "Fagus grandifolia",
+  "Fagus sylvaticia": "Fagus sylvatica",
+  "Ficus hillii": "Ficus microcarpa",
+  "Ficus nitida": "Ficus microcarpa",
+  "Ilex altaclarensis": "Ilex altaclerensis",
+  "Ilex alterclerensis": "Ilex altaclerensis",
+  "Juniperus media": "Juniperus pfitzeriana",
+  "Juniperus salicicola": "Juniperus silicicola",
+  "Juniperus sinensis": "Juniperus chinensis",
+  "Ligustrum japonicus": "Ligustrum japonicum",
+  "Ligustrum luciden": "Ligustrum lucidum",
+  "Ligustrum sinensis": "Ligustrum sinense",
+  "Ligustrum sinese": "Ligustrum sinense",
+  "Melaleuca disosmifolia": "Melaleuca diosmifolia",
+  "Melaleuca lanceolota": "Melaleuca lanceolata",
+  "Melaleuca leucodendra": "Melaleuca leucadendra",
+  "Melaleuca linarifolia": "Melaleuca linariifolia",
+  "Melaleuca nessophila": "Melaleuca nesophila",
+  "Melaleuca pallidus": "Melaleuca pallida",
+  "Melaleuca quarosa": "Melaleuca squarrosa",
+  "Melaleuca quinquinervia": "Melaleuca quinquenervia",
+  "Melaleuca rugulosus": "Melaleuca rugulosa",
+  "Melaleuca salignus": "Melaleuca salicina",
+  "Melaleuca stypheliodes": "Melaleuca styphelioides",
+  "Melaleuca styphelliodes": "Melaleuca styphelioides",
+  "Melaleuca stypheloides": "Melaleuca styphelioides",
+  "Melia azaderach": "Melia azedarach",
+  "Melia azederach": "Melia azedarach",
+  "Melia azeradach": "Melia azedarach",
+  "Melia azerdarach": "Melia azedarach",
+  "Morus bombycis": "Morus australis",
+  "Morus platanifolia": "Morus alba",
+  "Olea europea": "Olea europaea",
   "Picea omorica": "Picea omorika",
+  "Pinus silvestris": "Pinus sylvestris",
+  "Pinus sylvatica": "Pinus sylvestris",
+  "Populus canadiensis": "Populus canadensis",
+  "Populus xcanadensis": "Populus canadensis",
+  "Pseudotsuga douglasii": "Pseudotsuga menziesii",
+  "Pseudotsuga mensziesii": "Pseudotsuga menziesii",
+  "Pseudotsuga taxifolia": "Pseudotsuga menziesii",
   "Pyrus betulaefolia": "Pyrus betulifolia",
   "Pyrus callerana": "Pyrus calleryana",
   "Pyrus calleriana": "Pyrus calleryana",
   "Pyrus calleryanna": "Pyrus calleryana",
   "Pyrus usseriensis": "Pyrus ussuriensis",
-  "Sophora japonica": "Styphnolobium japonicum"
+  "Schinus dependans": "Schinus polygama",
+  "Schinus dependens": "Schinus polygama",
+  "Schinus latifolius": "Schinus latifolia",
+  "Schinus lentiscifolius": "Schinus lentiscifolia",
+  "Schinus polygamus": "Schinus polygama",
+  "Schinus terebinthifolius": "Schinus terebinthifolia",
+  "Schinus terebintifolius": "Schinus terebinthifolia",
+  "Sophora japonica": "Styphnolobium japonicum",
+  "Sophora microhylla": "Sophora microphylla",
+  "Thuja gigantea": "Thuja plicata",
+  "Thuja orientalis": "Platycladus orientalis",
+  "Thuja plicatum": "Thuja plicata",
+  "Tsuga candensis": "Tsuga canadensis"
  }
 }

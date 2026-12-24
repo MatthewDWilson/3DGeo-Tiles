@@ -176,6 +176,10 @@ def test_leaf_and_bark_kinds_from_models_json() -> None:
     # kinds keep their materials and textures
     lib = inst.data_kinds()
     assert {"acer", "platanus", "prunus"} <= set(lib["leaf"])
-    assert set(lib["leaf"]) == set(lib["bark"])
+    # a genus may borrow another's bark or the built-in needle leaf (library 1.10.0:
+    # Hoheria uses the Plagianthus bark, the stone pine the needle leaf)
+    groups = [m for m in stage.TREE_MODELS if m.get("group") and m.get("bark")]
+    assert {m["bark"] for m in groups} <= set(lib["bark"])
+    assert {"acer", "platanus", "prunus"} <= set(lib["bark"])
     assert not set(lib["leaf"]) & {"oak", "aspen", "pinnate", "needle", "broadleaf", "fine"}
     assert inst._kind_seed("acer") == inst._kind_seed("acer") != inst._kind_seed("tilia")

@@ -77,7 +77,9 @@ def test_names_that_pick_a_model(name: str, model: str, via: str) -> None:
 def test_a_cultivar_rule_overrides_the_species() -> None:
     r = res("Quercus robur 'Fastigiata'")
     assert (r.form, r.archetype, r.via) == ("columnar", "columnar", "rule")
-    assert r.models == ("aspen_medium",)
+    assert r.models == ("aspen_medium", "populus_nigra")
+    r = res("Populus nigra 'Italica'")  # #138: the Lombardy poplar reaches its model
+    assert (r.form, r.via) == ("columnar", "rule") and "populus_nigra" in r.models
     r = res("Prunus serrulata 'Pendula'")  # a weeping cherry
     assert (r.form, r.models) == ("weeping", ("weeping",))
     # a cultivar with no rule keeps its species' model (library 1.6.0: prunus_small)
@@ -87,13 +89,13 @@ def test_a_cultivar_rule_overrides_the_species() -> None:
 
 
 def test_genus_forms_give_an_archetype_and_candidate_models() -> None:
-    r = res("Lagerstroemia indica")  # no model of its own: its genus form's models
+    r = res("Halesia carolina")  # no model of its own: its genus form's models
     assert (r.form, r.archetype, r.via, r.leaf) == ("small_round", "round_broadleaf", "form", "D")
     assert "multistem" in r.models
     r = res("Phoenix roebelenii")  # not listed by the feather palm: its genus form is
     assert (r.form, r.models) == ("palm_feather", ("feather_palm",))
-    r = res("Cupressus sempervirens")  # a species rule
-    assert (r.form, r.archetype, r.via) == ("columnar", "columnar", "rule")
+    r = res("Cupressus sempervirens")  # library 1.10.0: its own model, a column
+    assert (r.model, r.archetype, r.via) == ("cupressus_sempervirens", "columnar", "species")
     r = res("Avicennia marina")
     assert (r.archetype, r.models) == ("mangrove", ())
 
@@ -162,9 +164,9 @@ def test_draw_stays_within_the_archetype_and_follows_the_weights() -> None:
 def test_draw_leaves_out_taxa_whose_models_do_not_fit_the_height() -> None:
     import numpy as np
 
-    cs = candidates({"Pittosporum": 1, "Quercus robur": 1e-9})  # multistem: up to 8 m
+    cs = candidates({"Magnolia": 1, "Quercus robur": 1e-9})  # multistem: up to 8 m
     rng = np.random.default_rng(2)
-    assert taxa.draw(rng, "round_broadleaf", 5.0, cs, MODEL_HEIGHTS)[0] == "Pittosporum"  # type: ignore[index]
+    assert taxa.draw(rng, "round_broadleaf", 5.0, cs, MODEL_HEIGHTS)[0] == "Magnolia"  # type: ignore[index]
     assert {taxa.draw(rng, "round_broadleaf", 20.0, cs, MODEL_HEIGHTS)[0] for _ in range(20)} == {  # type: ignore[index]
         "Quercus robur"
     }
@@ -260,3 +262,54 @@ def test_species_synonyms_move_a_name_before_any_lookup() -> None:
     assert taxa.resolve(taxa.parse("Sophora microphylla"), TABLE, index, shapes).model == ("kowhai")
     for old, new in TABLE.species_fixes.items():  # every target genus is in the table
         assert len(old.split()) == len(new.split()) == 2 and new.split()[0] in TABLE.genera
+
+
+def test_columnar_conifers_and_stone_pine_use_their_models() -> None:
+    """#126 follow-up: cypresses and incense cedars draw the Italian cypress model, the
+    stone pine form its own models; broadleaf fastigiate cultivars keep 'columnar'."""
+    from three_dgeo_tiles.vegetation import stage, taxa
+
+    table = taxa.load_table()
+    assert table.forms["columnar_conifer"]["models"] == ["cupressus_sempervirens"]
+    assert table.forms["umbrella_pine"]["models"] == ["pinus_pinea", "pinus_pinea_small"]
+    for g in ("Calocedrus", "Libocedrus"):
+        assert table.genera[g]["form"] == "columnar_conifer"
+    shapes = {m["name"]: tuple(m["shapes"]) for m in stage.TREE_MODELS}
+    for form in ("columnar_conifer", "umbrella_pine"):
+        f = table.forms[form]
+        assert all(f["archetype"] in shapes[m] for m in f["models"])
+
+
+def test_yew_crowns_are_darker() -> None:
+    from three_dgeo_tiles.vegetation import stage
+
+    assert stage.CROWN_GAIN["taxus_medium"] == stage.CROWN_GAIN["taxus_small"] == 0.7
+    assert stage.scaled_hex("#64a050", 0.7) == "#467038"
+    assert stage.scaled_hex("#ffffff", 1.2) == "#ffffff"
+    assert stage._draws_species({"species_weights": {"Taxus": 1}})
+    assert stage._draws_species({"context_rules": [{"tree": {"species_weights": {"A": 1}}}]})
+    assert not stage._draws_species({"crown_palette": []})
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "Populus nigra 'Italica'",
+        "Populus nigra var. italica",
+        "Populus nigra Italica",
+        "Populus nigra italica",
+        "Populus nigra cv. Italica",
+    ],
+)
+def test_lombardy_poplar_spellings_reach_the_column(name: str) -> None:
+    """Review on #140: unquoted forms after the epithet reach the cultivar rules."""
+    r = res(name)
+    assert (r.form, r.via) == ("columnar", "rule") and "populus_nigra" in r.models
+
+
+def test_authors_and_plain_names_are_unchanged() -> None:
+    from three_dgeo_tiles.vegetation.taxa import parse
+
+    assert parse("Populus nigra L.") == parse("Populus nigra")
+    assert res("Quercus robur L.").via == res("Quercus robur").via
+    assert parse("Quercus robur Linnaeus").epithet == "robur"

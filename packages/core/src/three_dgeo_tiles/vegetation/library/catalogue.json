@@ -1101,7 +1101,6 @@
    "genus": "Salix",
    "species": [
     "Salix babylonica",
-    "Schinus molle",
     "Agonis flexuosa"
    ],
    "family": "Salicaceae",
@@ -2421,14 +2420,12 @@
    "species": [
     "Crataegus laevigata",
     "Crataegus media",
-    "Crataegus lavallei",
     "Crataegus lavalleei",
     "Crataegus carrierei",
     "Crataegus persimilis",
     "Crataegus prunifolia",
     "Crataegus mordenensis",
     "Crataegus crus-galli",
-    "Crataegus crusgalli",
     "Crataegus phaenopyrum",
     "Crataegus viridis",
     "Crataegus grignonensis",
@@ -2635,7 +2632,7 @@
    "species": [
     "Fagus",
     "Fagus sylvatica",
-    "Fagus sylvaticia",
+    "Fagus grandifolia",
     "Fagus orientalis",
     "Fagus crenata"
    ],
@@ -2671,8 +2668,6 @@
    ],
    "status": "own",
    "species": [
-    "Fagus grandifolia",
-    "Fagus grandiflora",
     "Fagus engleriana"
    ],
    "size": "small",
@@ -2684,6 +2679,3524 @@
     "https://en.wikipedia.org/wiki/Fagus_sylvatica"
    ],
    "added_in": "1.9.0"
+  },
+  "cupressus_medium": {
+   "genus": "Cupressus",
+   "family": "Cupressaceae",
+   "form": "conical_conifer",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_cupressus.png",
+    "leaf_cupressus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Cupressus",
+    "Cupressus macrocarpa",
+    "Hesperocyparis macrocarpa",
+    "Cupressus leylandii",
+    "Cupressus funebris"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides cupressus_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Cupressus_macrocarpa",
+    "https://commons.wikimedia.org/wiki/Category:Cupressus_macrocarpa_(trees)",
+    "https://www.nzpcn.org.nz/"
+   ],
+   "added_in": "1.10.0"
+  },
+  "cupressus_small": {
+   "genus": "Cupressus",
+   "family": "Cupressaceae",
+   "form": "conical_conifer",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_cupressus.png",
+    "leaf_cupressus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Cupressus arizonica",
+    "Cupressus glabra",
+    "Hesperocyparis arizonica",
+    "Hesperocyparis glabra",
+    "Cupressus lusitanica",
+    "Hesperocyparis lusitanica",
+    "Cupressus torulosa",
+    "Cupressus cashmeriana",
+    "Cupressus glauca"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides cupressus_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Cupressus_arizonica",
+    "https://en.wikipedia.org/wiki/Cupressus_torulosa",
+    "https://en.wikipedia.org/wiki/Cupressus_macrocarpa"
+   ],
+   "added_in": "1.10.0"
+  },
+  "cupressus_sempervirens": {
+   "genus": "Cupressus",
+   "family": "Cupressaceae",
+   "form": "columnar",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_cupressus.png",
+    "leaf_cupressus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Cupressus sempervirens"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides cupressus_sempervirens.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Cupressus_sempervirens",
+    "https://commons.wikimedia.org/wiki/Category:Cupressus_sempervirens"
+   ],
+   "added_in": "1.10.0"
+  },
+  "taxus_medium": {
+   "genus": "Taxus",
+   "family": "Taxaceae",
+   "form": "conical_conifer",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_taxus.png",
+    "leaf_taxus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Taxus",
+    "Taxus baccata",
+    "Taxus brevifolia"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides taxus_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Taxus_baccata",
+    "https://commons.wikimedia.org/wiki/Category:Taxus_baccata_(trees)"
+   ],
+   "added_in": "1.10.0"
+  },
+  "taxus_small": {
+   "genus": "Taxus",
+   "family": "Taxaceae",
+   "form": "conical_conifer",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_taxus.png",
+    "leaf_taxus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Taxus × media",
+    "Taxus media",
+    "Taxus cuspidata",
+    "Taxus canadensis"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides taxus_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Taxus_cuspidata",
+    "https://en.wikipedia.org/wiki/Taxus_%C3%97_media",
+    "https://en.wikipedia.org/wiki/Taxus_baccata"
+   ],
+   "added_in": "1.10.0"
+  },
+  "podocarpus_medium": {
+   "genus": "Podocarpus",
+   "family": "Podocarpaceae",
+   "form": "conical_conifer",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_podocarpus.png",
+    "leaf_podocarpus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Podocarpus",
+    "Podocarpus totara",
+    "Podocarpus elatus",
+    "Podocarpus gracilior",
+    "Podocarpus gracilor",
+    "Podocarpus henkelii",
+    "Podocarpus latifolius",
+    "Podocarpus falcatus",
+    "Podocarpus neriifolius",
+    "Podocarpus salignus",
+    "Podocarpus saligna",
+    "Podocarpus parlatorei"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides podocarpus_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Podocarpus_totara",
+    "https://www.nzpcn.org.nz/flora/species/podocarpus-totara-var-totara/",
+    "https://commons.wikimedia.org/wiki/File:Memorial_t%C5%8Dtara_tree_-_Albany_Memorial_Library.jpg",
+    "https://commons.wikimedia.org/wiki/File:Podocarpus_totara_street_tree_20250716_123114_01.jpg",
+    "https://commons.wikimedia.org/wiki/Category:Podocarpus_totara_(cultivated)"
+   ],
+   "added_in": "1.10.0"
+  },
+  "podocarpus_small": {
+   "genus": "Podocarpus",
+   "family": "Podocarpaceae",
+   "form": "conical_conifer",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_podocarpus.png",
+    "leaf_podocarpus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Podocarpus macrophyllus",
+    "Podocarpus macrophylla",
+    "Podocarpus hallii",
+    "Podocarpus laetus",
+    "Podocarpus cunninghamii",
+    "Podocarpus acutifolius",
+    "Podocarpus nivalis",
+    "Podocarpus lawrencei",
+    "Podocarpus polystachyus",
+    "Podocarpus elongatus",
+    "Podocarpus elongates"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides podocarpus_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Podocarpus_macrophyllus",
+    "https://en.wikipedia.org/wiki/Podocarpus_laetus",
+    "https://commons.wikimedia.org/wiki/Category:Podocarpus_totara_(cultivated)"
+   ],
+   "added_in": "1.10.0"
+  },
+  "dacrycarpus_medium": {
+   "genus": "Dacrycarpus",
+   "family": "Podocarpaceae",
+   "form": "conical_conifer",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_dacrycarpus.png",
+    "leaf_dacrycarpus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Dacrycarpus",
+    "Dacrycarpus dacrydioides",
+    "Podocarpus dacrydioides",
+    "Dacrycarpus imbricatus",
+    "Dacrycarpus cinctus"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Medium' + overrides dacrycarpus_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Dacrycarpus_dacrydioides",
+    "https://www.nzpcn.org.nz/flora/species/dacrycarpus-dacrydioides/",
+    "https://commons.wikimedia.org/wiki/File:Kahikatea.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dacrycarpus_dacrydioides_in_West_Coast_Region.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tallest_kahikatea,_Pirongia_Forest_-_portrait_panorama.jpg"
+   ],
+   "added_in": "1.10.0"
+  },
+  "dacrycarpus_small": {
+   "genus": "Dacrycarpus",
+   "family": "Podocarpaceae",
+   "form": "conical_conifer",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_dacrycarpus.png",
+    "leaf_dacrycarpus.png"
+   ],
+   "status": "own",
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides dacrycarpus_small.json",
+   "references": [
+    "https://commons.wikimedia.org/wiki/File:Young_kahikatea_tree,_Rosedale_Park.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dacrycarpus_dacrydioides_young_adult.jpg"
+   ],
+   "added_in": "1.10.0"
+  },
+  "pittosporum_medium": {
+   "genus": "Pittosporum",
+   "family": "Pittosporaceae",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_pittosporum.png",
+    "leaf_pittosporum.png"
+   ],
+   "status": "own",
+   "species": [
+    "Pittosporum eugenioides",
+    "Pittosporum undulatum"
+   ],
+   "form": "broad_round",
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides pittosporum_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Pittosporum_eugenioides",
+    "https://en.wikipedia.org/wiki/Pittosporum_tenuifolium",
+    "https://en.wikipedia.org/wiki/Pittosporum_undulatum",
+    "https://www.nzpcn.org.nz/flora/species/pittosporum-eugenioides/",
+    "https://commons.wikimedia.org/wiki/Category:Pittosporum_eugenioides",
+    "https://commons.wikimedia.org/wiki/Category:Pittosporum_undulatum",
+    "https://commons.wikimedia.org/wiki/File:Christchurch_Botanic_Gardens,_New_Zealand_section,_lemonwood_2016-02-04.jpg"
+   ],
+   "added_in": "1.10.0"
+  },
+  "pittosporum_small": {
+   "genus": "Pittosporum",
+   "family": "Pittosporaceae",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_pittosporum.png",
+    "leaf_pittosporum.png"
+   ],
+   "status": "own",
+   "species": [
+    "Pittosporum tenuifolium",
+    "Pittosporum crassifolium",
+    "Pittosporum tobira",
+    "Pittosporum ralphii",
+    "Pittosporum colensoi"
+   ],
+   "form": "small_multistem",
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides pittosporum_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Pittosporum_tenuifolium",
+    "https://en.wikipedia.org/wiki/Pittosporum_crassifolium",
+    "https://www.nzpcn.org.nz/flora/species/pittosporum-tenuifolium/",
+    "https://commons.wikimedia.org/wiki/Category:Pittosporum_tenuifolium",
+    "https://commons.wikimedia.org/wiki/File:Pittosporum_tenuifolium_456444824.jpg"
+   ],
+   "added_in": "1.10.0"
+  },
+  "pseudopanax_medium": {
+   "genus": "Pseudopanax",
+   "family": "Araliaceae",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_pseudopanax.png",
+    "leaf_pseudopanax.png"
+   ],
+   "status": "own",
+   "species": [
+    "Pseudopanax",
+    "Pseudopanax arboreus",
+    "Pseudopanax lessonii",
+    "Pseudopanax laetus",
+    "Pseudopanax laetum",
+    "Pseudopanax colensoi"
+   ],
+   "form": "broad_round",
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides pseudopanax_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Pseudopanax_crassifolius",
+    "https://en.wikipedia.org/wiki/Pseudopanax_arboreus",
+    "https://www.nzpcn.org.nz/flora/species/pseudopanax-crassifolius/",
+    "https://commons.wikimedia.org/wiki/File:Pseudopanaxcrassifoliusadulttree1.jpg",
+    "https://commons.wikimedia.org/wiki/File:PseudopanaxCrassifolius8.jpg",
+    "https://commons.wikimedia.org/wiki/File:Five_finger_tree,_Brookfield_Stream_Reserve.jpg"
+   ],
+   "added_in": "1.10.0"
+  },
+  "pseudopanax_small": {
+   "genus": "Pseudopanax",
+   "family": "Araliaceae",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_pseudopanax.png",
+    "leaf_pseudopanax.png"
+   ],
+   "status": "own",
+   "species": [
+    "Pseudopanax crassifolius",
+    "Pseudopanax crassifolium",
+    "Pseudopanax ferox"
+   ],
+   "form": "cabbage_tree",
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides pseudopanax_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Pseudopanax_crassifolius",
+    "https://www.nzpcn.org.nz/flora/species/pseudopanax-crassifolius/",
+    "https://commons.wikimedia.org/wiki/File:Lancewood_(Pseudopanax_crassifolius).jpg",
+    "https://commons.wikimedia.org/wiki/File:Pseudopanaxcrassifoliusjuvenileadulttransition.jpg"
+   ],
+   "added_in": "1.10.0"
+  },
+  "plagianthus_medium": {
+   "genus": "Plagianthus",
+   "species": [
+    "Plagianthus",
+    "Plagianthus regius",
+    "Plagianthus betulinus"
+   ],
+   "family": "Malvaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides plagianthus_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_plagianthus.png",
+    "leaf_plagianthus.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Plagianthus_regius",
+    "https://www.nzpcn.org.nz/flora/species/plagianthus-regius-subsp-regius/",
+    "https://commons.wikimedia.org/wiki/Category:Plagianthus_regius"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "plagianthus_small": {
+   "genus": "Plagianthus",
+   "species": [
+    "Plagianthus divaricatus"
+   ],
+   "family": "Malvaceae",
+   "form": "small_multistem",
+   "size": "small",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides plagianthus_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_plagianthus.png",
+    "leaf_plagianthus.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Plagianthus_regius",
+    "https://www.nzpcn.org.nz/flora/species/plagianthus-regius-subsp-regius/",
+    "https://commons.wikimedia.org/wiki/Category:Plagianthus_regius",
+    "https://www.nzpcn.org.nz/flora/species/plagianthus-divaricatus/"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "hoheria_medium": {
+   "genus": "Hoheria",
+   "species": [
+    "Hoheria",
+    "Hoheria angustifolia",
+    "Hoheria populnea",
+    "Hoheria lyallii",
+    "Hoheria glabrata"
+   ],
+   "family": "Malvaceae",
+   "form": "small_round",
+   "size": "medium",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides hoheria_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_hoheria.png",
+    "leaf_hoheria.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Hoheria",
+    "https://en.wikipedia.org/wiki/Hoheria_populnea",
+    "https://www.nzpcn.org.nz/flora/species/hoheria-angustifolia/",
+    "https://www.nzpcn.org.nz/flora/species/hoheria-sexstylosa/"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "hoheria_small": {
+   "genus": "Hoheria",
+   "species": [
+    "Hoheria sexstylosa",
+    "Hoheria sextylosa"
+   ],
+   "family": "Malvaceae",
+   "form": "small_multistem",
+   "size": "small",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides hoheria_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_hoheria.png",
+    "leaf_hoheria.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Hoheria",
+    "https://en.wikipedia.org/wiki/Hoheria_populnea",
+    "https://www.nzpcn.org.nz/flora/species/hoheria-angustifolia/",
+    "https://www.nzpcn.org.nz/flora/species/hoheria-sexstylosa/"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "sophora_medium": {
+   "genus": "Sophora",
+   "species": [
+    "Sophora",
+    "Sophora microphylla",
+    "Sophora tetraptera",
+    "Sophora chathamica",
+    "Sophora godleyi"
+   ],
+   "family": "Fabaceae",
+   "form": "small_round",
+   "size": "medium",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides sophora_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_sophora.png",
+    "leaf_sophora.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Sophora_microphylla",
+    "https://en.wikipedia.org/wiki/Sophora_tetraptera",
+    "https://www.nzpcn.org.nz/flora/species/sophora-microphylla/",
+    "https://commons.wikimedia.org/wiki/File:Sophora_microphylla_in_Auckland_Botanic_Gardens.jpg"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "sophora_small": {
+   "genus": "Sophora",
+   "species": [
+    "Sophora prostrata",
+    "Sophora molloyi",
+    "Sophora longicarinata",
+    "Sophora fulvida",
+    "Sophora toromiro",
+    "Sophora howinsula",
+    "Sophora davidii"
+   ],
+   "family": "Fabaceae",
+   "form": "small_round",
+   "size": "small",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides sophora_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_sophora.png",
+    "leaf_sophora.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Sophora_microphylla",
+    "https://www.nzpcn.org.nz/flora/species/sophora-tetraptera/",
+    "https://commons.wikimedia.org/wiki/File:Sophora_microphylla_02.jpg"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "liquidambar_medium": {
+   "genus": "Liquidambar",
+   "species": [
+    "Liquidambar styraciflua",
+    "Liquidambar"
+   ],
+   "family": "Altingiaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides liquidambar_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_liquidambar.png",
+    "leaf_liquidambar.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Liquidambar_styraciflua",
+    "https://plants.ces.ncsu.edu/plants/liquidambar-styraciflua/",
+    "https://www.fs.usda.gov/database/feis/plants/tree/liqsty/all.html"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "liquidambar_small": {
+   "genus": "Liquidambar",
+   "species": [
+    "Liquidambar formosana",
+    "Liquidambar orientalis",
+    "Liquidambar acalycina"
+   ],
+   "family": "Altingiaceae",
+   "form": "broad_round",
+   "size": "small",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides liquidambar_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_liquidambar.png",
+    "leaf_liquidambar.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Liquidambar_styraciflua",
+    "https://en.wikipedia.org/wiki/Liquidambar_formosana",
+    "https://en.wikipedia.org/wiki/Liquidambar_orientalis"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "juglans_medium": {
+   "genus": "Juglans",
+   "species": [
+    "Juglans",
+    "Juglans regia",
+    "Juglans nigra",
+    "Juglans cinerea",
+    "Juglans ailantifolia",
+    "Juglans ailanthifolia",
+    "Juglans mandshurica",
+    "Juglans mandschurica",
+    "Juglans hindsii",
+    "Juglans major",
+    "Juglans sieboldiana",
+    "Juglans cathayensis"
+   ],
+   "family": "Juglandaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Large' + overrides juglans_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_juglans.png",
+    "leaf_juglans.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Juglans_regia",
+    "https://en.wikipedia.org/wiki/Juglans_nigra",
+    "https://commons.wikimedia.org/wiki/Category:Juglans_regia_(trees)",
+    "https://commons.wikimedia.org/wiki/File:20130428Juglans_regia1.jpg"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "juglans_small": {
+   "genus": "Juglans",
+   "species": [
+    "Juglans microcarpa",
+    "Juglans californica"
+   ],
+   "family": "Juglandaceae",
+   "form": "broad_round",
+   "size": "small",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides juglans_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_juglans.png",
+    "leaf_juglans.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Juglans_regia",
+    "https://en.wikipedia.org/wiki/Juglans_microcarpa",
+    "https://en.wikipedia.org/wiki/Juglans_californica"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "liriodendron_medium": {
+   "genus": "Liriodendron",
+   "species": [
+    "Liriodendron",
+    "Liriodendron tulipifera",
+    "Liriodendron tulipiferia"
+   ],
+   "family": "Magnoliaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides liriodendron_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_liriodendron.png",
+    "leaf_liriodendron.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Liriodendron_tulipifera",
+    "https://commons.wikimedia.org/wiki/Category:Liriodendron_tulipifera_(trees)",
+    "https://commons.wikimedia.org/wiki/File:Tulip_Tree_(30784897081).jpg"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "liriodendron_small": {
+   "genus": "Liriodendron",
+   "species": [
+    "Liriodendron chinense"
+   ],
+   "family": "Magnoliaceae",
+   "form": "broad_round",
+   "size": "small",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides liriodendron_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_liriodendron.png",
+    "leaf_liriodendron.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Liriodendron_tulipifera",
+    "https://en.wikipedia.org/wiki/Liriodendron_chinense"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "cedrus_medium": {
+   "genus": "Cedrus",
+   "family": "Pinaceae",
+   "form": "conical_conifer",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_cedrus.png",
+    "leaf_cedrus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Cedrus",
+    "Cedrus deodara",
+    "Cedrus atlantica",
+    "Cedrus libani"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Medium' + overrides cedrus_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Cedrus_deodara",
+    "https://en.wikipedia.org/wiki/Cedrus_atlantica",
+    "https://en.wikipedia.org/wiki/Cedrus_libani",
+    "https://commons.wikimedia.org/wiki/Category:Cedrus_deodara",
+    "https://commons.wikimedia.org/wiki/File:Trunk,_branches,_and_bark_of_Cedrus_atlantica.jpg"
+   ],
+   "added_in": "1.10.0"
+  },
+  "cedrus_small": {
+   "genus": "Cedrus",
+   "family": "Pinaceae",
+   "form": "conical_conifer",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_cedrus.png",
+    "leaf_cedrus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Cedrus brevifolia"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Medium' + overrides cedrus_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Cedrus_deodara",
+    "https://en.wikipedia.org/wiki/Cedrus_brevifolia",
+    "https://commons.wikimedia.org/wiki/Category:Cedrus_atlantica"
+   ],
+   "added_in": "1.10.0"
+  },
+  "pinus_pinea": {
+   "genus": "Pinus_pinea",
+   "species": [
+    "Pinus pinea"
+   ],
+   "family": "Pinaceae",
+   "form": "umbrella_pine",
+   "regions": [
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_pinus_pinea.png",
+    "leaf_pinus_pinea.png"
+   ],
+   "status": "own",
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Medium' + overrides pinus_pinea.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Pinus_pinea",
+    "https://commons.wikimedia.org/wiki/Category:Pinus_pinea",
+    "https://commons.wikimedia.org/wiki/Category:Pinus_pinea_(bark)"
+   ],
+   "added_in": "1.10.0"
+  },
+  "pinus_pinea_small": {
+   "genus": "Pinus_pinea",
+   "species": [],
+   "family": "Pinaceae",
+   "form": "umbrella_pine",
+   "regions": [
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_pinus_pinea.png",
+    "leaf_pinus_pinea.png"
+   ],
+   "status": "own",
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Medium' + overrides pinus_pinea_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Pinus_pinea",
+    "https://commons.wikimedia.org/wiki/Category:Pinus_pinea"
+   ],
+   "added_in": "1.10.0"
+  },
+  "olea_medium": {
+   "genus": "Olea",
+   "species": [
+    "Olea",
+    "Olea europaea"
+   ],
+   "family": "Oleaceae",
+   "form": "small_round",
+   "size": "medium",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides olea_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_olea.png",
+    "leaf_olea.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Olive",
+    "https://commons.wikimedia.org/wiki/Category:Olea_europaea_trunks",
+    "https://commons.wikimedia.org/wiki/Category:Olea_europaea_(cultivated)",
+    "https://www.rhs.org.uk/plants/12039/olea-europaea/details"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "olea_small": {
+   "genus": "Olea",
+   "species": [],
+   "family": "Oleaceae",
+   "form": "small_round",
+   "size": "small",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides olea_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_olea.png",
+    "leaf_olea.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Olive",
+    "https://commons.wikimedia.org/wiki/Category:Olea_europaea_(potted)"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "ginkgo_medium": {
+   "genus": "Ginkgo",
+   "species": [
+    "Ginkgo",
+    "Ginkgo biloba",
+    "Ginko"
+   ],
+   "family": "Ginkgoaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides ginkgo_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_ginkgo.png",
+    "leaf_ginkgo.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Ginkgo_biloba",
+    "https://commons.wikimedia.org/wiki/Category:Ginkgo_biloba_by_season",
+    "https://commons.wikimedia.org/wiki/Category:Ginkgo_biloba_(trunks)"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "ginkgo_small": {
+   "genus": "Ginkgo",
+   "species": [],
+   "family": "Ginkgoaceae",
+   "form": "broad_round",
+   "size": "small",
+   "regions": [
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides ginkgo_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_ginkgo.png",
+    "leaf_ginkgo.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Ginkgo_biloba",
+    "https://commons.wikimedia.org/wiki/Category:Ginkgo_biloba_(cultivars)"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "acer_negundo": {
+   "genus": "Acer_negundo",
+   "family": "Sapindaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe",
+    "North America",
+    "South America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_acer.png",
+    "leaf_acer_negundo.png"
+   ],
+   "species": [
+    "Acer negundo"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides acer_negundo.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Acer_negundo",
+    "https://commons.wikimedia.org/wiki/Category:Acer_negundo",
+    "https://commons.wikimedia.org/wiki/Category:Acer_negundo_(trunks)",
+    "https://commons.wikimedia.org/wiki/File:Tree_Identification_-_Box_elder_-_DPLA_-_4987257f091783b1157b8bdb9146de49.jpg"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "ailanthus_medium": {
+   "genus": "Ailanthus",
+   "family": "Simaroubaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe",
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_ailanthus.png",
+    "leaf_ailanthus.png"
+   ],
+   "species": [
+    "Ailanthus",
+    "Ailanthus altissima"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides ailanthus_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Ailanthus_altissima",
+    "https://commons.wikimedia.org/wiki/Category:Ailanthus_altissima",
+    "https://commons.wikimedia.org/wiki/Category:Ailanthus_altissima_leaves",
+    "https://commons.wikimedia.org/wiki/File:Tree_Identification_-_Ailanthus_-_DPLA_-_b947a74c2b5d6cb44262ee16f35dd4c4.jpg"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "ailanthus_small": {
+   "genus": "Ailanthus",
+   "family": "Simaroubaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe",
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_ailanthus.png",
+    "leaf_ailanthus.png"
+   ],
+   "species": [
+    "Ailanthus vilmoriniana"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides ailanthus_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Ailanthus_altissima",
+    "https://commons.wikimedia.org/wiki/Category:Ailanthus_altissima",
+    "https://commons.wikimedia.org/wiki/Category:Ailanthus_altissima_leaves"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "ilex_medium": {
+   "genus": "Ilex",
+   "family": "Aquifoliaceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_ilex.png",
+    "leaf_ilex.png"
+   ],
+   "status": "own",
+   "species": [
+    "Ilex",
+    "Ilex aquifolium",
+    "Ilex × altaclerensis",
+    "Ilex altaclerensis",
+    "Ilex opaca",
+    "Ilex latifolia",
+    "Ilex perado"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Medium' + overrides ilex_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Ilex_aquifolium",
+    "https://en.wikipedia.org/wiki/Ilex_opaca",
+    "https://en.wikipedia.org/wiki/Ilex_%C3%97_altaclerensis",
+    "https://commons.wikimedia.org/wiki/Category:Ilex_aquifolium_(trees)"
+   ],
+   "added_in": "1.10.0"
+  },
+  "ilex_small": {
+   "genus": "Ilex",
+   "family": "Aquifoliaceae",
+   "form": "broad_round",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_ilex.png",
+    "leaf_ilex.png"
+   ],
+   "status": "own",
+   "species": [
+    "Ilex × meserveae",
+    "Ilex meserveae",
+    "Ilex cornuta",
+    "Ilex crenata",
+    "Ilex pernyi",
+    "Ilex fargesii",
+    "Ilex koehneana",
+    "Ilex pedunculosa",
+    "Ilex verticillata"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Medium' + overrides ilex_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Ilex_%C3%97_meserveae",
+    "https://en.wikipedia.org/wiki/Ilex_cornuta",
+    "https://en.wikipedia.org/wiki/Ilex_crenata",
+    "https://en.wikipedia.org/wiki/Ilex_aquifolium"
+   ],
+   "added_in": "1.10.0"
+  },
+  "lagerstroemia_medium": {
+   "genus": "Lagerstroemia",
+   "family": "Lythraceae",
+   "form": "small_multistem",
+   "regions": [
+    "Oceania",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_lagerstroemia.png",
+    "leaf_lagerstroemia.png"
+   ],
+   "status": "own",
+   "species": [
+    "Lagerstroemia",
+    "Lagerstroemia indica",
+    "Lagerstroemia fauriei",
+    "Lagerstroemia × fauriei",
+    "Lagerstroemia tuscarora",
+    "Lagerstroemia speciosa",
+    "Lagerstroemia subcostata"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides lagerstroemia_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Lagerstroemia_indica",
+    "https://en.wikipedia.org/wiki/Lagerstroemia",
+    "https://commons.wikimedia.org/wiki/Category:Lagerstroemia_indica"
+   ],
+   "added_in": "1.10.0"
+  },
+  "lagerstroemia_small": {
+   "genus": "Lagerstroemia",
+   "family": "Lythraceae",
+   "form": "small_multistem",
+   "regions": [
+    "Oceania",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_lagerstroemia.png",
+    "leaf_lagerstroemia.png"
+   ],
+   "status": "own",
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides lagerstroemia_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Lagerstroemia_indica",
+    "https://en.wikipedia.org/wiki/Lagerstroemia",
+    "https://commons.wikimedia.org/wiki/Category:Lagerstroemia_indica"
+   ],
+   "added_in": "1.10.0"
+  },
+  "acacia_medium": {
+   "genus": "Acacia",
+   "family": "Fabaceae",
+   "form": "broad_round",
+   "regions": [
+    "Oceania",
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_acacia.png",
+    "leaf_acacia.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Acacia_melanoxylon",
+    "https://commons.wikimedia.org/wiki/Category:Acacia_melanoxylon",
+    "https://en.wikipedia.org/wiki/Acacia_baileyana",
+    "https://en.wikipedia.org/wiki/Acacia_pycnantha",
+    "https://commons.wikimedia.org/wiki/File:Acacia_spp_Taub64.png",
+    "https://commons.wikimedia.org/wiki/File:Starr-090804-3699-Acacia_melanoxylon-trunk_and_bark-MISC_HQ_Piiholo-Maui_(24877836081).jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr-090521-9205-Acacia_melanoxylon-leaves-Polipoli-Maui_(24588978709).jpg",
+    "https://commons.wikimedia.org/wiki/File:Acacia_melanoxylon_by_Rosa_Fiveash.jpg"
+   ],
+   "status": "own",
+   "species": [
+    "Acacia",
+    "Acacia melanoxylon",
+    "Acacia implexa",
+    "Acacia mearnsii",
+    "Acacia dealbata",
+    "Acacia decurrens",
+    "Acacia elata",
+    "Acacia binervia",
+    "Acacia maidenii",
+    "Acacia falciformis",
+    "Acacia koa",
+    "Acacia mangium",
+    "Acacia auriculiformis"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides acacia_medium.json",
+   "added_in": "1.10.0"
+  },
+  "acacia_small": {
+   "genus": "Acacia",
+   "family": "Fabaceae",
+   "form": "broad_round",
+   "regions": [
+    "Oceania",
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_acacia.png",
+    "leaf_acacia.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Acacia_melanoxylon",
+    "https://commons.wikimedia.org/wiki/Category:Acacia_melanoxylon",
+    "https://en.wikipedia.org/wiki/Acacia_baileyana",
+    "https://en.wikipedia.org/wiki/Acacia_pycnantha",
+    "https://commons.wikimedia.org/wiki/File:Acacia_spp_Taub64.png",
+    "https://commons.wikimedia.org/wiki/File:Starr-090804-3699-Acacia_melanoxylon-trunk_and_bark-MISC_HQ_Piiholo-Maui_(24877836081).jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr-090521-9205-Acacia_melanoxylon-leaves-Polipoli-Maui_(24588978709).jpg",
+    "https://commons.wikimedia.org/wiki/File:Acacia_melanoxylon_by_Rosa_Fiveash.jpg"
+   ],
+   "status": "own",
+   "species": [
+    "Acacia pycnantha",
+    "Acacia baileyana",
+    "Acacia longifolia",
+    "Acacia saligna",
+    "Acacia retinodes",
+    "Acacia floribunda",
+    "Acacia iteaphylla",
+    "Acacia podalyriifolia",
+    "Acacia cognata",
+    "Acacia howittii",
+    "Acacia prominens",
+    "Acacia verniciflua",
+    "Acacia pravissima",
+    "Acacia acinacea",
+    "Acacia paradoxa",
+    "Acacia sophorae",
+    "Acacia cultriformis",
+    "Acacia boormanii",
+    "Acacia fimbriata",
+    "Acacia stricta",
+    "Acacia verticillata",
+    "Acacia cyclops",
+    "Acacia rubida",
+    "Acacia linearifolia",
+    "Acacia cardiophylla",
+    "Acacia vestita",
+    "Acacia notabilis",
+    "Acacia mucronata",
+    "Acacia buxifolia",
+    "Acacia hakeoides",
+    "Acacia spectabilis"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides acacia_small.json",
+   "added_in": "1.10.0"
+  },
+  "albizia_medium": {
+   "genus": "Albizia",
+   "family": "Fabaceae",
+   "form": "flame_tree",
+   "regions": [
+    "Europe",
+    "South America",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_albizia.png",
+    "leaf_albizia.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Albizia_julibrissin",
+    "https://commons.wikimedia.org/wiki/Category:Albizia_julibrissin",
+    "https://commons.wikimedia.org/wiki/File:00_Albizia_julibrissin-_Arbre_de_soie.JPG",
+    "https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_RMNH.ART.835_-_Albizia_julibrissin_-_Y%C5%ABshi_Ishizaki_-_Cock_Blomhoff_Collection_-_pencil_drawing_-_water_colour.jpg",
+    "https://commons.wikimedia.org/wiki/File:Albizia_julibrissin_06.jpg",
+    "https://en.wikipedia.org/wiki/Albizia_lebbeck"
+   ],
+   "status": "own",
+   "species": [
+    "Albizia julibrissin",
+    "Albizia lebbeck",
+    "Albizia procera",
+    "Albizia guachapele",
+    "Albizia niopoides"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides albizia_medium.json",
+   "added_in": "1.10.0"
+  },
+  "albizia_small": {
+   "genus": "Albizia",
+   "family": "Fabaceae",
+   "form": "flame_tree",
+   "regions": [
+    "Europe",
+    "South America",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_albizia.png",
+    "leaf_albizia.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Albizia_julibrissin",
+    "https://commons.wikimedia.org/wiki/Category:Albizia_julibrissin",
+    "https://commons.wikimedia.org/wiki/File:00_Albizia_julibrissin-_Arbre_de_soie.JPG",
+    "https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_RMNH.ART.835_-_Albizia_julibrissin_-_Y%C5%ABshi_Ishizaki_-_Cock_Blomhoff_Collection_-_pencil_drawing_-_water_colour.jpg",
+    "https://commons.wikimedia.org/wiki/File:Albizia_julibrissin_06.jpg",
+    "https://en.wikipedia.org/wiki/Albizia_lebbeck"
+   ],
+   "status": "own",
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides albizia_small.json",
+   "added_in": "1.10.0"
+  },
+  "populus_nigra": {
+   "genus": "Populus_nigra",
+   "species": [
+    "Populus italica",
+    "Populus nigra-italica",
+    "Populus pyramidalis"
+   ],
+   "family": "Salicaceae",
+   "form": "columnar",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "Oceania",
+    "South America",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Aspen Medium' + overrides populus_nigra.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_populus_nigra.png",
+    "leaf_aspen.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Populus_nigra",
+    "https://commons.wikimedia.org/wiki/Category:Populus_nigra_%27Italica%27",
+    "https://commons.wikimedia.org/wiki/File:Populus_nigra_Italica.jpg",
+    "https://commons.wikimedia.org/wiki/File:Saeulenpappel.JPG",
+    "https://commons.wikimedia.org/wiki/File:Lombardy_Poplar_Windbreak_in_Winter_-_panoramio.jpg"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "cornus_medium": {
+   "genus": "Cornus",
+   "family": "Cornaceae",
+   "regions": [
+    "North America",
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_cornus.png",
+    "leaf_cornus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Cornus",
+    "Cornus florida",
+    "Cornus kousa",
+    "Cornus nuttallii",
+    "Cornus controversa",
+    "Cornus alternifolia",
+    "Cornus capitata",
+    "Cornus rutgersensis",
+    "Cornus walteri",
+    "Cornus macrophylla"
+   ],
+   "form": "small_round",
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides cornus_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Cornus_florida",
+    "https://en.wikipedia.org/wiki/Cornus_kousa",
+    "https://commons.wikimedia.org/wiki/Category:Cornus_florida",
+    "https://commons.wikimedia.org/wiki/Category:Cornus_kousa"
+   ],
+   "added_in": "1.10.0"
+  },
+  "cornus_small": {
+   "genus": "Cornus",
+   "family": "Cornaceae",
+   "regions": [
+    "North America",
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_cornus.png",
+    "leaf_cornus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Cornus mas",
+    "Cornus officinalis",
+    "Cornus sanguinea",
+    "Cornus alba",
+    "Cornus racemosa",
+    "Cornus drummondii",
+    "Cornus sericea",
+    "Cornus amomum"
+   ],
+   "form": "small_multistem",
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides cornus_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Cornus_mas",
+    "https://commons.wikimedia.org/wiki/Category:Cornus_mas",
+    "https://commons.wikimedia.org/wiki/Category:Cornus_mas_(bark)"
+   ],
+   "added_in": "1.10.0"
+  },
+  "ficus_medium": {
+   "genus": "Ficus",
+   "species": [
+    "Ficus",
+    "Ficus microcarpa",
+    "Ficus benjamina",
+    "Ficus retusa",
+    "Ficus rubiginosa"
+   ],
+   "family": "Moraceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides ficus_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_ficus.png",
+    "leaf_ficus.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Ficus_microcarpa",
+    "https://en.wikipedia.org/wiki/Ficus_benjamina",
+    "https://commons.wikimedia.org/wiki/Category:Ficus_microcarpa_(cultivated)",
+    "https://commons.wikimedia.org/wiki/Category:Ficus_benjamina_(cultivated)",
+    "https://commons.wikimedia.org/wiki/File:Ficus_microcarpa_L.f._(AM_AK361086).jpg"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "ficus_small": {
+   "genus": "Ficus",
+   "species": [
+    "Ficus carica"
+   ],
+   "family": "Moraceae",
+   "form": "small_round",
+   "size": "small",
+   "regions": [
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides ficus_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_ficus.png",
+    "leaf_ficus.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Common_fig",
+    "https://commons.wikimedia.org/wiki/Category:Ficus_carica_(trees)",
+    "https://www.rhs.org.uk/plants/7276/ficus-carica/details"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "morus_medium": {
+   "genus": "Morus",
+   "species": [
+    "Morus",
+    "Morus alba",
+    "Morus kagayamae",
+    "Morus rubra",
+    "Morus australis"
+   ],
+   "family": "Moraceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides morus_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_morus.png",
+    "leaf_morus.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Morus_alba",
+    "https://commons.wikimedia.org/wiki/Category:Morus_alba_avenues",
+    "https://commons.wikimedia.org/wiki/Category:Allée_des_Mûriers_de_Brindejonc_(Toulouse)",
+    "https://www.rhs.org.uk/plants/11506/morus-alba/details"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "morus_small": {
+   "genus": "Morus",
+   "species": [
+    "Morus nigra"
+   ],
+   "family": "Moraceae",
+   "form": "broad_round",
+   "size": "small",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides morus_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_morus.png",
+    "leaf_morus.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Morus_nigra",
+    "https://commons.wikimedia.org/wiki/Category:Morus_nigra",
+    "https://www.rhs.org.uk/plants/11510/morus-nigra/details"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "tsuga_medium": {
+   "genus": "Tsuga",
+   "family": "Pinaceae",
+   "form": "conical_conifer",
+   "regions": [
+    "North America",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_tsuga.png",
+    "leaf_tsuga.png"
+   ],
+   "status": "own",
+   "species": [
+    "Tsuga",
+    "Tsuga canadensis",
+    "Tsuga heterophylla",
+    "Tsuga mertensiana",
+    "Tsuga chinensis",
+    "Tsuga forrestii",
+    "Tsuga dumosa"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides tsuga_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Tsuga_canadensis",
+    "https://en.wikipedia.org/wiki/Tsuga_heterophylla",
+    "https://commons.wikimedia.org/wiki/File:Tsuga_canadensis_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tsuga_heterophylla_JPG1.jpg"
+   ],
+   "added_in": "1.10.0"
+  },
+  "tsuga_small": {
+   "genus": "Tsuga",
+   "family": "Pinaceae",
+   "form": "conical_conifer",
+   "regions": [
+    "North America",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_tsuga.png",
+    "leaf_tsuga.png"
+   ],
+   "status": "own",
+   "species": [
+    "Tsuga diversifolia",
+    "Tsuga sieboldii",
+    "Tsuga caroliniana"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides tsuga_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Tsuga_canadensis",
+    "https://en.wikipedia.org/wiki/Tsuga_diversifolia",
+    "https://commons.wikimedia.org/wiki/Category:Tsuga_canadensis_(saplings)"
+   ],
+   "added_in": "1.10.0"
+  },
+  "thuja_medium": {
+   "genus": "Thuja",
+   "family": "Cupressaceae",
+   "regions": [
+    "North America",
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_thuja.png",
+    "leaf_thuja.png"
+   ],
+   "status": "own",
+   "form": "conical_conifer",
+   "species": [
+    "Thuja",
+    "Thuja occidentalis",
+    "Thuja plicata",
+    "Thuja standishii",
+    "Thuja excelsa"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides thuja_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Thuja_occidentalis",
+    "https://en.wikipedia.org/wiki/Thuja_plicata",
+    "https://commons.wikimedia.org/wiki/File:Thuja_occidentalis_(American_arborvitae)_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Thuja_plicata,_Cmentarz_Bródnowski,_Warszawa,_tree.jpg"
+   ],
+   "added_in": "1.10.0"
+  },
+  "thuja_small": {
+   "genus": "Thuja",
+   "family": "Cupressaceae",
+   "regions": [
+    "North America",
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_thuja.png",
+    "leaf_thuja.png"
+   ],
+   "status": "own",
+   "form": "conical_conifer",
+   "species": [
+    "Thuja koraiensis"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides thuja_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Thuja_occidentalis",
+    "https://commons.wikimedia.org/wiki/File:Chicago_Botanic_Gdn,_West_Flower_Walk_180723_459_Hemerocallis_'Dominic',_'Kindly_Light'_and_'Fooled_Me',_Cercis_canadensis_Redbud,_Thuja_occidentalis_'Pyramidalis'_Arborvitae.jpg"
+   ],
+   "added_in": "1.10.0"
+  },
+  "juniperus_medium": {
+   "genus": "Juniperus",
+   "family": "Cupressaceae",
+   "form": "conical_conifer",
+   "regions": [
+    "North America",
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_juniperus.png",
+    "leaf_juniperus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Juniperus",
+    "Juniperus virginiana",
+    "Juniperus scopulorum",
+    "Juniperus chinensis",
+    "Juniperus silicicola",
+    "Juniperus excelsa",
+    "Juniperus oxycedrus",
+    "Juniperus thurifera",
+    "Juniperus procera",
+    "Juniperus deppeana",
+    "Juniperus californica",
+    "Juniperus monosperma",
+    "Juniperus bermudiana",
+    "Juniperus drupacea",
+    "Juniperus foetidissima",
+    "Juniperus flaccida",
+    "Juniperus rigida",
+    "Juniperus phoenicea"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides juniperus_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Juniperus_virginiana",
+    "https://commons.wikimedia.org/wiki/File:Juniperus_virginiana_(eastern_red_cedar),_tree_(SaatPilot).jpg",
+    "https://plants.usda.gov/home/plantProfile?symbol=JUVI",
+    "https://en.wikipedia.org/wiki/Juniperus_scopulorum"
+   ],
+   "added_in": "1.10.0"
+  },
+  "juniperus_small": {
+   "genus": "Juniperus",
+   "family": "Cupressaceae",
+   "form": "conical_conifer",
+   "regions": [
+    "North America",
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_juniperus.png",
+    "leaf_juniperus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Juniperus communis",
+    "Juniperus squamata",
+    "Juniperus sabina",
+    "Juniperus pfitzeriana",
+    "Juniperus recurva",
+    "Juniperus horizontalis",
+    "Juniperus canadensis",
+    "Juniperus brevifolia",
+    "Juniperus sargentii",
+    "Juniperus macrocarpa",
+    "Juniperus tibetica"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides juniperus_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Juniperus_chinensis",
+    "https://commons.wikimedia.org/wiki/File:Juniperus_chinensis_%27Torulosa%27.jpg",
+    "https://en.wikipedia.org/wiki/Juniperus_communis"
+   ],
+   "added_in": "1.10.0"
+  },
+  "araucaria_medium": {
+   "genus": "Araucaria",
+   "family": "Araucariaceae",
+   "form": "araucaria_tiered",
+   "regions": [
+    "Oceania",
+    "South America",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_araucaria.png",
+    "leaf_araucaria.png"
+   ],
+   "status": "own",
+   "species": [
+    "Araucaria",
+    "Araucaria heterophylla",
+    "Araucaria cunninghamii",
+    "Araucaria columnaris",
+    "Araucaria angustifolia",
+    "Araucaria hunsteinii",
+    "Araucaria rulei",
+    "Araucaria balansae"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Medium' + overrides araucaria_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Araucaria_heterophylla",
+    "https://commons.wikimedia.org/wiki/Category:Araucaria_heterophylla",
+    "https://en.wikipedia.org/wiki/Araucaria_cunninghamii"
+   ],
+   "added_in": "1.10.0"
+  },
+  "araucaria_small": {
+   "genus": "Araucaria",
+   "family": "Araucariaceae",
+   "form": "araucaria_tiered",
+   "regions": [
+    "Oceania",
+    "South America",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_araucaria.png",
+    "leaf_araucaria.png"
+   ],
+   "status": "own",
+   "species": [
+    "Araucaria araucana",
+    "Araucaria bidwillii"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Medium' + overrides araucaria_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Araucaria_araucana",
+    "https://en.wikipedia.org/wiki/Araucaria_bidwillii",
+    "https://commons.wikimedia.org/wiki/Category:Araucaria_araucana"
+   ],
+   "added_in": "1.10.0"
+  },
+  "carya_medium": {
+   "genus": "Carya",
+   "species": [
+    "Carya",
+    "Carya cordiformis",
+    "Carya ovata",
+    "Carya illinoinensis",
+    "Carya laciniosa",
+    "Carya glabra",
+    "Carya tomentosa",
+    "Carya ovalis",
+    "Carya aquatica",
+    "Carya myristiciformis",
+    "Carya texana",
+    "Carya pallida",
+    "Carya cathayensis"
+   ],
+   "family": "Juglandaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Large' + overrides carya_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_carya.png",
+    "leaf_carya.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Carya_ovata",
+    "https://en.wikipedia.org/wiki/Carya_cordiformis",
+    "https://en.wikipedia.org/wiki/Pecan",
+    "https://en.wikipedia.org/wiki/Carya_glabra",
+    "https://commons.wikimedia.org/wiki/Category:Carya_ovata",
+    "https://commons.wikimedia.org/wiki/File:Carya_ovata_bark.jpg",
+    "https://commons.wikimedia.org/wiki/File:NAS-032_Carya_illinoinensis.png"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "carya_small": {
+   "genus": "Carya",
+   "species": [],
+   "family": "Juglandaceae",
+   "form": "broad_round",
+   "size": "small",
+   "regions": [],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides carya_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_carya.png",
+    "leaf_carya.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Carya_ovata",
+    "https://en.wikipedia.org/wiki/Carya_cordiformis"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "melaleuca_medium": {
+   "genus": "Melaleuca",
+   "species": [
+    "Melaleuca",
+    "Melaleuca linariifolia",
+    "Melaleuca styphelioides",
+    "Melaleuca quinquenervia",
+    "Melaleuca ericifolia",
+    "Melaleuca bracteata",
+    "Melaleuca leucadendra",
+    "Melaleuca alternifolia",
+    "Melaleuca halmaturorum",
+    "Melaleuca viridiflora",
+    "Melaleuca cajuputi",
+    "Melaleuca argentea",
+    "Melaleuca dealbata",
+    "Melaleuca decora",
+    "Melaleuca nodosa",
+    "Melaleuca parvistaminea"
+   ],
+   "family": "Myrtaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides melaleuca_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_melaleuca.png",
+    "leaf_melaleuca.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Melaleuca_linariifolia",
+    "https://en.wikipedia.org/wiki/Melaleuca_styphelioides",
+    "https://en.wikipedia.org/wiki/Melaleuca_quinquenervia",
+    "https://commons.wikimedia.org/wiki/Category:Melaleuca_linariifolia",
+    "https://commons.wikimedia.org/wiki/Category:Melaleuca_quinquenervia",
+    "https://commons.wikimedia.org/wiki/File:Starr-040713-0018-Melaleuca_quinquenervia-bark-Kopiliula-Maui_(24714323265).jpg"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "melaleuca_small": {
+   "genus": "Melaleuca",
+   "species": [
+    "Callistemon",
+    "Melaleuca armillaris",
+    "Melaleuca lanceolata",
+    "Melaleuca nesophila",
+    "Melaleuca diosmifolia",
+    "Melaleuca decussata",
+    "Melaleuca squarrosa",
+    "Melaleuca hypericifolia",
+    "Melaleuca incana",
+    "Melaleuca elliptica",
+    "Melaleuca brevifolia",
+    "Melaleuca huegelii",
+    "Melaleuca squamea",
+    "Melaleuca fulgens",
+    "Melaleuca thymifolia",
+    "Melaleuca pulchella",
+    "Melaleuca sargentii",
+    "Melaleuca citrina",
+    "Melaleuca viminalis",
+    "Melaleuca salicina",
+    "Melaleuca linearis",
+    "Melaleuca pallida",
+    "Melaleuca rugulosa",
+    "Melaleuca phoenicea",
+    "Melaleuca pityoides",
+    "Melaleuca subulata",
+    "Melaleuca glauca",
+    "Melaleuca comboynensis",
+    "Melaleuca polandii",
+    "Melaleuca macarthurii"
+   ],
+   "family": "Myrtaceae",
+   "form": "small_multistem",
+   "size": "small",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides melaleuca_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_melaleuca.png",
+    "leaf_melaleuca.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Melaleuca_armillaris",
+    "https://en.wikipedia.org/wiki/Melaleuca_viminalis",
+    "https://en.wikipedia.org/wiki/Melaleuca_citrina",
+    "https://en.wikipedia.org/wiki/Callistemon",
+    "https://commons.wikimedia.org/wiki/Category:Melaleuca_armillaris",
+    "https://commons.wikimedia.org/wiki/File:Melaleuca_armillaris_Sm._(AM_AK350858).jpg"
+   ],
+   "status": "own",
+   "added_in": "1.10.0"
+  },
+  "corylus_medium": {
+   "genus": "Corylus",
+   "species": [
+    "Corylus",
+    "Corylus colurna",
+    "Corylus colurnoides",
+    "Corylus chinensis",
+    "Corylus jacquemontii",
+    "Corylus fargesii"
+   ],
+   "family": "Betulaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides corylus_medium.json",
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_corylus.png",
+    "leaf_corylus.png"
+   ],
+   "status": "own",
+   "references": [
+    "https://en.wikipedia.org/wiki/Corylus_colurna",
+    "https://commons.wikimedia.org/wiki/Category:Corylus_colurna",
+    "https://commons.wikimedia.org/wiki/File:Turkish_hazel_(Corylus_colurna),_Planty_Park,_Basztowa_street,_Old_Town,_Krak%C3%B3w,_Poland.jpg",
+    "https://commons.wikimedia.org/wiki/File:Corylus-colurna-20-09-2009-16.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jacques_Le_Moyne_de_Morgues._Cob-nut.jpg"
+   ],
+   "added_in": "1.11.0"
+  },
+  "corylus_small": {
+   "genus": "Corylus",
+   "species": [
+    "Corylus avellana",
+    "Corylus maxima",
+    "Corylus cornuta",
+    "Corylus americana"
+   ],
+   "family": "Betulaceae",
+   "form": "small_multistem",
+   "size": "small",
+   "regions": [
+    "Europe"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides corylus_small.json",
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_corylus.png",
+    "leaf_corylus.png"
+   ],
+   "status": "own",
+   "references": [
+    "https://en.wikipedia.org/wiki/Corylus_avellana",
+    "https://en.wikipedia.org/wiki/Corylus_maxima",
+    "https://commons.wikimedia.org/wiki/Category:Corylus_avellana"
+   ],
+   "added_in": "1.11.0"
+  },
+  "cercis_medium": {
+   "genus": "Cercis",
+   "species": [
+    "Cercis",
+    "Cercis siliquastrum",
+    "Cercis canadensis",
+    "Cercis gigantea"
+   ],
+   "family": "Fabaceae",
+   "form": "small_round",
+   "size": "medium",
+   "regions": [
+    "Europe"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides cercis_medium.json",
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_cercis.png",
+    "leaf_cercis.png"
+   ],
+   "status": "own",
+   "references": [
+    "https://en.wikipedia.org/wiki/Cercis_siliquastrum",
+    "https://en.wikipedia.org/wiki/Cercis_canadensis",
+    "https://commons.wikimedia.org/wiki/Category:Cercis_siliquastrum",
+    "https://commons.wikimedia.org/wiki/Category:Cercis_canadensis"
+   ],
+   "added_in": "1.11.0"
+  },
+  "cercis_small": {
+   "genus": "Cercis",
+   "species": [
+    "Cercis chinensis",
+    "Cercis occidentalis"
+   ],
+   "family": "Fabaceae",
+   "form": "small_multistem",
+   "size": "small",
+   "regions": [
+    "Europe"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides cercis_small.json",
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_cercis.png",
+    "leaf_cercis.png"
+   ],
+   "status": "own",
+   "references": [
+    "https://en.wikipedia.org/wiki/Cercis_chinensis",
+    "https://en.wikipedia.org/wiki/Cercis_occidentalis",
+    "https://en.wikipedia.org/wiki/Cercis_siliquastrum"
+   ],
+   "added_in": "1.11.0"
+  },
+  "schinus_medium": {
+   "genus": "Schinus",
+   "family": "Anacardiaceae",
+   "form": "weeping",
+   "regions": [
+    "Oceania",
+    "Europe",
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "textures": [
+    "bark_schinus.png",
+    "leaf_schinus.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Schinus_molle",
+    "https://en.wikipedia.org/wiki/Schinus_terebinthifolia",
+    "https://commons.wikimedia.org/wiki/Category:Schinus_molle",
+    "https://commons.wikimedia.org/wiki/Category:Schinus_terebinthifolia",
+    "https://selectree.calpoly.edu/tree-detail/schinus-molle",
+    "https://selectree.calpoly.edu/tree-detail/schinus-terebinthifolius"
+   ],
+   "species": [
+    "Schinus",
+    "Schinus molle",
+    "Schinus areira"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides schinus_medium.json",
+   "added_in": "1.11.0"
+  },
+  "schinus_small": {
+   "genus": "Schinus",
+   "family": "Anacardiaceae",
+   "form": "small_round",
+   "regions": [
+    "North America",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "textures": [
+    "bark_schinus.png",
+    "leaf_schinus.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Schinus_molle",
+    "https://en.wikipedia.org/wiki/Schinus_terebinthifolia",
+    "https://commons.wikimedia.org/wiki/Category:Schinus_molle",
+    "https://commons.wikimedia.org/wiki/Category:Schinus_terebinthifolia",
+    "https://selectree.calpoly.edu/tree-detail/schinus-molle",
+    "https://selectree.calpoly.edu/tree-detail/schinus-terebinthifolius"
+   ],
+   "species": [
+    "Schinus terebinthifolia",
+    "Schinus polygama",
+    "Schinus lentiscifolia",
+    "Schinus longifolia",
+    "Schinus latifolia"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides schinus_small.json",
+   "added_in": "1.11.0"
+  },
+  "melia_medium": {
+   "genus": "Melia",
+   "family": "Meliaceae",
+   "form": "broad_round",
+   "regions": [
+    "Oceania",
+    "South America",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "textures": [
+    "bark_melia.png",
+    "leaf_melia.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Melia_azedarach",
+    "https://commons.wikimedia.org/wiki/Category:Melia_azedarach",
+    "https://selectree.calpoly.edu/tree-detail/melia-azedarach"
+   ],
+   "species": [
+    "Melia",
+    "Melia azedarach"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides melia_medium.json",
+   "added_in": "1.11.0"
+  },
+  "melia_small": {
+   "genus": "Melia",
+   "family": "Meliaceae",
+   "form": "broad_round",
+   "regions": [
+    "Oceania",
+    "South America",
+    "Europe"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "textures": [
+    "bark_melia.png",
+    "leaf_melia.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Melia_azedarach",
+    "https://commons.wikimedia.org/wiki/Category:Melia_azedarach",
+    "https://selectree.calpoly.edu/tree-detail/melia-azedarach"
+   ],
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides melia_small.json",
+   "added_in": "1.11.0"
+  },
+  "citrus_medium": {
+   "genus": "Citrus",
+   "family": "Rutaceae",
+   "form": "small_round",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_citrus.png",
+    "leaf_citrus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Citrus",
+    "Citrus × aurantium",
+    "Citrus aurantium",
+    "Citrus sinensis",
+    "Citrus × sinensis",
+    "Citrus limon",
+    "Citrus × limon",
+    "Citrus reticulata",
+    "Citrus reshni",
+    "Citrus paradisi",
+    "Citrus × paradisi",
+    "Citrus maxima",
+    "Citrus medica"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides citrus_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Bitter_orange",
+    "https://es.wikipedia.org/wiki/Citrus_%C3%97_aurantium",
+    "https://en.wikipedia.org/wiki/Orange_(fruit)",
+    "https://en.wikipedia.org/wiki/Lemon",
+    "https://commons.wikimedia.org/wiki/Category:Orange_trees",
+    "https://commons.wikimedia.org/wiki/Category:Citrus_trees"
+   ],
+   "added_in": "1.11.0"
+  },
+  "citrus_small": {
+   "genus": "Citrus",
+   "family": "Rutaceae",
+   "form": "small_round",
+   "regions": [],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_citrus.png",
+    "leaf_citrus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Citrus aurantiifolia",
+    "Citrus × aurantiifolia",
+    "Citrus latifolia",
+    "Citrus × latifolia",
+    "Citrus japonica",
+    "Citrus unshiu",
+    "Citrus clementina",
+    "Citrus deliciosa",
+    "Citrus meyeri",
+    "Citrus × microcarpa",
+    "Citrus microcarpa",
+    "Citrus australasica",
+    "Citrus glauca",
+    "Citrus trifoliata"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides citrus_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Lemon",
+    "https://en.wikipedia.org/wiki/Key_lime",
+    "https://en.wikipedia.org/wiki/Kumquat",
+    "https://commons.wikimedia.org/wiki/Category:Lemon_trees",
+    "https://commons.wikimedia.org/wiki/Category:Citrus_trees_(potted)"
+   ],
+   "added_in": "1.11.0"
+  },
+  "ligustrum_medium": {
+   "genus": "Ligustrum",
+   "family": "Oleaceae",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_ligustrum.png",
+    "leaf_ligustrum.png"
+   ],
+   "status": "own",
+   "form": "broad_round",
+   "species": [
+    "Ligustrum",
+    "Ligustrum lucidum"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides ligustrum_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Ligustrum_lucidum",
+    "https://es.wikipedia.org/wiki/Ligustrum_lucidum",
+    "https://commons.wikimedia.org/wiki/Category:Ligustrum_lucidum",
+    "https://commons.wikimedia.org/wiki/Category:Ligustrum_lucidum_of_7th_Brigade_Park,_Chermside"
+   ],
+   "added_in": "1.11.0"
+  },
+  "ligustrum_small": {
+   "genus": "Ligustrum",
+   "family": "Oleaceae",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_ligustrum.png",
+    "leaf_ligustrum.png"
+   ],
+   "status": "own",
+   "form": "small_multistem",
+   "species": [
+    "Ligustrum japonicum",
+    "Ligustrum vulgare",
+    "Ligustrum ovalifolium",
+    "Ligustrum sinense",
+    "Ligustrum ibota",
+    "Ligustrum delavayanum",
+    "Ligustrum jonandrum"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides ligustrum_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Ligustrum_japonicum",
+    "https://en.wikipedia.org/wiki/Ligustrum_vulgare",
+    "https://en.wikipedia.org/wiki/Ligustrum_ovalifolium",
+    "https://commons.wikimedia.org/wiki/Category:Ligustrum_japonicum"
+   ],
+   "added_in": "1.11.0"
+  },
+  "amelanchier_medium": {
+   "genus": "Amelanchier",
+   "species": [
+    "Amelanchier",
+    "Amelanchier arborea",
+    "Amelanchier lamarckii",
+    "Amelanchier laevis",
+    "Amelanchier grandiflora"
+   ],
+   "family": "Rosaceae",
+   "form": "small_round",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides amelanchier_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_amelanchier.png",
+    "leaf_amelanchier.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Amelanchier_arborea",
+    "https://en.wikipedia.org/wiki/Amelanchier_lamarckii",
+    "https://commons.wikimedia.org/wiki/Category:Amelanchier_lamarckii",
+    "https://commons.wikimedia.org/wiki/Category:Amelanchier_arborea",
+    "https://commons.wikimedia.org/wiki/File:Amelanchier_canadensis_leaf_fall_colour.jpg",
+    "https://commons.wikimedia.org/wiki/File:Amelanchier_canadensis_(bark),_Mount_Auburn_Cemetery.JPG"
+   ],
+   "status": "own",
+   "added_in": "1.11.0"
+  },
+  "amelanchier_small": {
+   "genus": "Amelanchier",
+   "species": [
+    "Amelanchier canadensis",
+    "Amelanchier ovalis",
+    "Amelanchier alnifolia",
+    "Amelanchier spicata"
+   ],
+   "family": "Rosaceae",
+   "form": "small_multistem",
+   "size": "small",
+   "regions": [
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides amelanchier_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_amelanchier.png",
+    "leaf_amelanchier.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Amelanchier_canadensis",
+    "https://en.wikipedia.org/wiki/Amelanchier_lamarckii",
+    "https://commons.wikimedia.org/wiki/File:Amelanchier_lamarckii_struik.jpg",
+    "https://commons.wikimedia.org/wiki/Category:Amelanchier_canadensis",
+    "https://commons.wikimedia.org/wiki/File:Amelanchier_canadensis_leaf_fall_colour.jpg",
+    "https://commons.wikimedia.org/wiki/File:Amelanchier_canadensis_(bark),_Mount_Auburn_Cemetery.JPG"
+   ],
+   "status": "own",
+   "added_in": "1.11.0"
+  },
+  "castanea_medium": {
+   "genus": "Castanea",
+   "species": [
+    "Castanea",
+    "Castanea sativa",
+    "Castanea dentata",
+    "Castanea henryi"
+   ],
+   "family": "Fagaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides castanea_medium.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_castanea.png",
+    "leaf_castanea.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Castanea_sativa",
+    "https://commons.wikimedia.org/wiki/Category:Castanea_sativa",
+    "https://commons.wikimedia.org/wiki/Category:Castanea_sativa_(trees)",
+    "https://commons.wikimedia.org/wiki/File:Sweet_chestnut_DSCF0160.JPG",
+    "https://commons.wikimedia.org/wiki/File:Castanea_sativa_L._(AM_AK357127-1).jpg"
+   ],
+   "status": "own",
+   "added_in": "1.11.0"
+  },
+  "castanea_small": {
+   "genus": "Castanea",
+   "species": [
+    "Castanea mollissima",
+    "Castanea crenata",
+    "Castanea pumila"
+   ],
+   "family": "Fagaceae",
+   "form": "broad_round",
+   "size": "small",
+   "regions": [
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Small' + overrides castanea_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_castanea.png",
+    "leaf_castanea.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Castanea_mollissima",
+    "https://en.wikipedia.org/wiki/Castanea_sativa",
+    "https://commons.wikimedia.org/wiki/Category:Castanea_mollissima",
+    "https://commons.wikimedia.org/wiki/File:Sweet_chestnut_DSCF0160.JPG",
+    "https://commons.wikimedia.org/wiki/File:Castanea_sativa_L._(AM_AK357127-1).jpg"
+   ],
+   "status": "own",
+   "added_in": "1.11.0"
+  },
+  "bauhinia_medium": {
+   "genus": "Bauhinia",
+   "family": "Fabaceae",
+   "regions": [
+    "Europe",
+    "South America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_bauhinia.png",
+    "leaf_bauhinia.png"
+   ],
+   "status": "own",
+   "references": [
+    "https://en.wikipedia.org/wiki/Bauhinia_variegata",
+    "https://en.wikipedia.org/wiki/Bauhinia_forficata",
+    "https://commons.wikimedia.org/wiki/Category:Bauhinia_forficata",
+    "https://commons.wikimedia.org/wiki/Category:Bauhinia_variegata",
+    "https://commons.wikimedia.org/wiki/File:Bauhinia_forficata_BCN.JPG"
+   ],
+   "species": [
+    "Bauhinia",
+    "Bauhinia variegata",
+    "Bauhinia forficata",
+    "Bauhinia purpurea",
+    "Bauhinia × blakeana",
+    "Bauhinia corniculata",
+    "Bauhinia aculeata"
+   ],
+   "size": "medium",
+   "form": "small_round",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides bauhinia_medium.json",
+   "added_in": "1.11.0"
+  },
+  "bauhinia_small": {
+   "genus": "Bauhinia",
+   "family": "Fabaceae",
+   "regions": [
+    "Europe",
+    "South America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_bauhinia.png",
+    "leaf_bauhinia.png"
+   ],
+   "status": "own",
+   "references": [
+    "https://en.wikipedia.org/wiki/Bauhinia_variegata",
+    "https://en.wikipedia.org/wiki/Bauhinia_forficata",
+    "https://commons.wikimedia.org/wiki/Category:Bauhinia_forficata",
+    "https://commons.wikimedia.org/wiki/Category:Bauhinia_variegata",
+    "https://commons.wikimedia.org/wiki/File:Bauhinia_forficata_BCN.JPG"
+   ],
+   "species": [],
+   "size": "small",
+   "form": "small_round",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides bauhinia_small.json",
+   "added_in": "1.11.0"
+  },
+  "brachychiton_medium": {
+   "genus": "Brachychiton",
+   "family": "Malvaceae",
+   "regions": [
+    "Europe",
+    "Oceania",
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_brachychiton.png",
+    "leaf_brachychiton.png"
+   ],
+   "status": "own",
+   "species": [
+    "Brachychiton",
+    "Brachychiton populneus",
+    "Brachychiton acerifolius",
+    "Brachychiton discolor",
+    "Brachychiton roseus",
+    "Brachychiton bidwillii",
+    "Brachychiton excellens",
+    "Brachychiton gregorii",
+    "Brachychiton garrawayae",
+    "Brachychiton collinus",
+    "Brachychiton australis"
+   ],
+   "size": "medium",
+   "form": "broad_round",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides brachychiton_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Brachychiton_populneus",
+    "https://en.wikipedia.org/wiki/Brachychiton_acerifolius",
+    "https://commons.wikimedia.org/wiki/Category:Brachychiton_populneus",
+    "https://commons.wikimedia.org/wiki/File:Brachychiton_populneus_tree_(2).jpg",
+    "https://commons.wikimedia.org/wiki/Category:Brachychiton_acerifolius"
+   ],
+   "added_in": "1.11.0"
+  },
+  "brachychiton_small": {
+   "genus": "Brachychiton",
+   "family": "Malvaceae",
+   "regions": [
+    "Europe",
+    "Oceania",
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_brachychiton.png",
+    "leaf_brachychiton.png"
+   ],
+   "status": "own",
+   "species": [],
+   "size": "small",
+   "form": "broad_round",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides brachychiton_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Brachychiton_populneus",
+    "https://en.wikipedia.org/wiki/Brachychiton_acerifolius",
+    "https://commons.wikimedia.org/wiki/Category:Brachychiton_populneus",
+    "https://commons.wikimedia.org/wiki/File:Brachychiton_populneus_tree_(2).jpg",
+    "https://commons.wikimedia.org/wiki/Category:Brachychiton_acerifolius"
+   ],
+   "added_in": "1.11.0"
+  },
+  "brachychiton_rupestris": {
+   "genus": "Brachychiton",
+   "family": "Malvaceae",
+   "regions": [
+    "Europe",
+    "Oceania",
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_brachychiton.png",
+    "leaf_brachychiton.png"
+   ],
+   "status": "own",
+   "species": [
+    "Brachychiton rupestris"
+   ],
+   "size": "medium",
+   "form": "broad_round",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides brachychiton_rupestris.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Brachychiton_rupestris",
+    "https://commons.wikimedia.org/wiki/Category:Brachychiton_rupestris"
+   ],
+   "added_in": "1.11.0"
+  },
+  "pinus_sylvestris": {
+   "genus": "Pinus_sylvestris",
+   "family": "Pinaceae",
+   "form": "pinus_radiata",
+   "regions": [
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_pinus_sylvestris.png",
+    "leaf_pinus_sylvestris.png"
+   ],
+   "status": "own",
+   "species": [
+    "Pinus sylvestris"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Medium' + overrides pinus_sylvestris.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Pinus_sylvestris",
+    "https://commons.wikimedia.org/wiki/Category:Pinus_sylvestris",
+    "https://commons.wikimedia.org/wiki/Category:Pinus_sylvestris_(bark)"
+   ],
+   "added_in": "1.11.0"
+  },
+  "pinus_sylvestris_small": {
+   "genus": "Pinus_sylvestris",
+   "family": "Pinaceae",
+   "form": "conical_conifer",
+   "regions": [
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_pinus_sylvestris.png",
+    "leaf_pinus_sylvestris.png"
+   ],
+   "status": "own",
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Medium' + overrides pinus_sylvestris_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Pinus_sylvestris",
+    "https://commons.wikimedia.org/wiki/Category:Pinus_sylvestris"
+   ],
+   "added_in": "1.11.0"
+  },
+  "populus_nigra_broad": {
+   "genus": "Populus_nigra_broad",
+   "species": [
+    "Populus nigra",
+    "Populus canadensis",
+    "Populus euramericana",
+    "Populus deltoides"
+   ],
+   "family": "Salicaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "Oceania",
+    "South America",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Aspen Medium' + overrides populus_nigra_broad.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_populus_nigra_broad.png",
+    "leaf_populus_nigra_broad.png"
+   ],
+   "references": [
+    "https://en.wikipedia.org/wiki/Populus_nigra",
+    "https://en.wikipedia.org/wiki/Populus_%C3%97_canadensis",
+    "https://commons.wikimedia.org/wiki/Category:Populus_nigra",
+    "https://commons.wikimedia.org/wiki/Category:Populus_%C3%97_canadensis"
+   ],
+   "status": "own",
+   "added_in": "1.11.0"
+  },
+  "ostrya_medium": {
+   "genus": "Ostrya",
+   "family": "Betulaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_ostrya.png",
+    "leaf_ostrya.png"
+   ],
+   "status": "own",
+   "species": [
+    "Ostrya",
+    "Ostrya carpinifolia",
+    "Ostrya japonica"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides ostrya_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Ostrya_carpinifolia",
+    "https://commons.wikimedia.org/wiki/Category:Ostrya_carpinifolia",
+    "https://commons.wikimedia.org/wiki/File:Ostrya_carpinifolia_in_Ljubljana_BG_(1).jpg",
+    "https://commons.wikimedia.org/wiki/Category:Ostrya_carpinifolia_(cultivated)"
+   ],
+   "added_in": "1.11.0"
+  },
+  "ostrya_small": {
+   "genus": "Ostrya",
+   "family": "Betulaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_ostrya.png",
+    "leaf_ostrya.png"
+   ],
+   "status": "own",
+   "species": [
+    "Ostrya virginiana",
+    "Ostrya knowltonii"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides ostrya_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Ostrya_virginiana",
+    "https://commons.wikimedia.org/wiki/Category:Ostrya_virginiana",
+    "https://commons.wikimedia.org/wiki/File:Ostrya_virginiana_(31016339365).jpg"
+   ],
+   "added_in": "1.11.0"
+  },
+  "catalpa_medium": {
+   "genus": "Catalpa",
+   "family": "Bignoniaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_catalpa.png",
+    "leaf_catalpa.png"
+   ],
+   "status": "own",
+   "species": [
+    "Catalpa",
+    "Catalpa bignonioides",
+    "Catalpa speciosa",
+    "Catalpa × erubescens",
+    "Catalpa fargesii"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides catalpa_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Catalpa_bignonioides",
+    "https://en.wikipedia.org/wiki/Catalpa_speciosa",
+    "https://commons.wikimedia.org/wiki/File:Northern_Catalpa_(32288079767).jpg",
+    "https://commons.wikimedia.org/wiki/File:Northern_Catalpa_(32288079717).jpg",
+    "https://commons.wikimedia.org/wiki/Category:Catalpa_speciosa"
+   ],
+   "added_in": "1.11.0"
+  },
+  "catalpa_small": {
+   "genus": "Catalpa",
+   "family": "Bignoniaceae",
+   "form": "broad_round",
+   "regions": [
+    "Europe",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_catalpa.png",
+    "leaf_catalpa.png"
+   ],
+   "status": "own",
+   "species": [
+    "Catalpa bungei",
+    "Catalpa ovata"
+   ],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides catalpa_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Catalpa_bignonioides",
+    "https://www.rhs.org.uk/plants/3123/catalpa-bignonioides-nana/details",
+    "https://en.wikipedia.org/wiki/Catalpa_ovata",
+    "https://en.wikipedia.org/wiki/Catalpa_bungei"
+   ],
+   "added_in": "1.11.0"
+  },
+  "arbutus_medium": {
+   "genus": "Arbutus",
+   "family": "Ericaceae",
+   "form": "small_round",
+   "regions": [
+    "North America",
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_arbutus.png",
+    "leaf_arbutus.png"
+   ],
+   "status": "own",
+   "species": [
+    "Arbutus",
+    "Arbutus unedo",
+    "Arbutus menziesii",
+    "Arbutus × andrachnoides",
+    "Arbutus andrachne",
+    "Arbutus canariensis",
+    "Arbutus xalapensis",
+    "Arbutus arizonica"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides arbutus_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Arbutus_unedo",
+    "https://en.wikipedia.org/wiki/Arbutus_menziesii",
+    "https://commons.wikimedia.org/wiki/File:Smultronträd,_Arbutus_unedo.jpg",
+    "https://commons.wikimedia.org/wiki/File:Arbutus_unedo_habitus_2009November15_SierraMadrona.jpg"
+   ],
+   "added_in": "1.11.0"
+  },
+  "arbutus_small": {
+   "genus": "Arbutus",
+   "family": "Ericaceae",
+   "form": "small_round",
+   "regions": [
+    "North America",
+    "Europe",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_arbutus.png",
+    "leaf_arbutus.png"
+   ],
+   "status": "own",
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Small' + overrides arbutus_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Arbutus_unedo",
+    "https://commons.wikimedia.org/wiki/File:Arbutus_unedo_habitus_2009November1_SierraMadrona.jpg",
+    "https://commons.wikimedia.org/wiki/File:Arbutus_menziesii_-_Dunedin_Botanic_Garden_-_Dunedin,_NZ_-_DSC04189.jpg"
+   ],
+   "added_in": "1.11.0"
+  },
+  "pseudotsuga_medium": {
+   "genus": "Pseudotsuga",
+   "family": "Pinaceae",
+   "form": "conical_conifer",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_pseudotsuga.png",
+    "leaf_pseudotsuga.png"
+   ],
+   "status": "own",
+   "species": [
+    "Pseudotsuga",
+    "Pseudotsuga menziesii",
+    "Pseudotsuga macrocarpa",
+    "Pseudotsuga japonica",
+    "Pseudotsuga sinensis"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides pseudotsuga_medium.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Pseudotsuga_menziesii",
+    "https://commons.wikimedia.org/wiki/File:A_Douglas_fir_(pseudotsuga_menziesii)_in_Churchill_Gardens,_Salisbury,_UK_adjacent_to_Churchill_Way_west.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pseudotsuga_menziesii_subsp._menziesii_bark.jpg"
+   ],
+   "added_in": "1.11.0"
+  },
+  "pseudotsuga_small": {
+   "genus": "Pseudotsuga",
+   "family": "Pinaceae",
+   "form": "conical_conifer",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_pseudotsuga.png",
+    "leaf_pseudotsuga.png"
+   ],
+   "status": "own",
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides pseudotsuga_small.json",
+   "references": [
+    "https://en.wikipedia.org/wiki/Pseudotsuga_menziesii",
+    "https://commons.wikimedia.org/wiki/File:Pseudotsuga_menziesii_Jungpflanzen_Th_Dreger.jpg"
+   ],
+   "added_in": "1.11.0"
   }
  }
 }
