@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.113.0] — 2026-12-25
+
+- Spring blossom, level 1 (hub #47): flowering dates and colours in the phenology profiles (1.2.0) for cherries (Yoshino, Kanzan type, cherry plum), magnolia, Callery pear, apple, dogwood, horse chestnut, rowan, black locust, jacaranda and hawthorn, and the evergreens pōhutukawa (Christmas) and kōwhai (September). Only the large trees (horse chestnut, black locust, jacaranda, pōhutukawa) tint their crowns, and only from 300 to 600 m away (owner: a tint looks wrong up close); the others wait for flower cards (ADR 0092 amendment; docs/seasons.md). Viewer URL bloom=<day>, bloomnear=<m>, bloomfar=<m>. Products built with the slider get new fingerprints.
+
 ## [0.112.0] — 2026-12-25
 
 - Modelled terrain algorithm 6 (sites without LiDAR): ground = GLO-30 minus 0.85 × canopy height, fitted on the Tapajós and Mamirauá LiDAR comparisons. Under forest, the ground error falls from 12.9 m to 5.4 m RMSE at Tapajós and from 8.4 m to 7.6 m at Mamirauá. Locks resolved earlier keep the open fill. ADR 0097 amendment; hub #24.

@@ -5,7 +5,9 @@ A small product of its own: one vegetation layer, one tile of procedural cabbage
 written in seasonal mode (leaves and bark apart, the phenology feature-ID set), with
 Christchurch's ERA5 normals in ``extras.phenology``. The viewer's shader must compile,
 and the leaves must colour at the peak and fall away in winter, while the evergreen and
-the bark never change.
+the bark never change. The third profile is a pōhutukawa's (the trees themselves are
+stand-ins): at Christmas its crown turns crimson from afar, never up close (owner, hub
+#47: a tint looks wrong near; near flowers are cards).
 """
 
 from __future__ import annotations
@@ -62,9 +64,16 @@ def test_season_slider(season_page: ViewerPage) -> None:
     assert vp.page.is_visible("#season")
     vp.page.evaluate("document.getElementById('panel').style.display = 'none'")
 
-    summer = _frame(vp, 15)  # mid-January: summer in Christchurch
+    summer = _frame(vp, 45)  # mid-February: summer in Christchurch, pōhutukawa over
     autumn = _frame(vp, site.peak + 3)  # just after the peak
     winter = _frame(vp, 200)  # mid-July: bare
+    christmas = _frame(vp, 357)  # 24 December: the pōhutukawa in flower
+    # the same day as if seen from afar: the tint fades in from 0 to 1 m
+    vp.page.evaluate(
+        "ThreeDGeoSeason.shader.setUniform('u_bloomNear', 0.0);"
+        "ThreeDGeoSeason.shader.setUniform('u_bloomFar', 1.0)"
+    )
+    christmas_far = _frame(vp, 357)
     errors = vp.page.evaluate("window.__test.errors")
     assert not errors and not [e for e in vp.console_errors if "shader" in e.lower()]
 
@@ -72,8 +81,14 @@ def test_season_slider(season_page: ViewerPage) -> None:
     for k in range(2):  # deciduous: red at the peak, bare in winter
         assert a[k]["n"] > 500 and a[k]["red_shift"] > 25, f"tree {k} autumn: {a[k]}"
         assert w[k]["n"] > 500, f"tree {k} kept its leaves in winter: {w[k]}"
-    # the evergreen and the bark never change
+    # the evergreen and the bark never change in autumn or winter
     assert a[2]["n"] < 50 and w[2]["n"] < 50, (a[2], w[2])
+    # blossom (hub #47): up close (the camera is within 300 m) no tint at Christmas;
+    # from afar, the pōhutukawa's crown turns red
+    near = _changed(summer, christmas)[2]
+    assert near["n"] < 50, f"pōhutukawa tinted up close: {near}"
+    x = _changed(summer, christmas_far)[2]
+    assert x["n"] > 500 and x["red_shift"] > 25, f"pōhutukawa from afar at Christmas: {x}"
 
 
 def test_season_far_surfaces(season_far_page: ViewerPage) -> None:
@@ -83,7 +98,7 @@ def test_season_far_surfaces(season_far_page: ViewerPage) -> None:
     vp = season_far_page
     site = ph.site({"monthly_c": CHRISTCHURCH}, LAT)
     vp.page.evaluate("document.getElementById('panel').style.display = 'none'")
-    summer = _frame(vp, 15)
+    summer = _frame(vp, 45)  # mid-February (the pōhutukawa flowers to late January)
     autumn = _frame(vp, site.peak + 3)
     winter = _frame(vp, 200)
     errors = vp.page.evaluate("window.__test.errors")
@@ -92,4 +107,4 @@ def test_season_far_surfaces(season_far_page: ViewerPage) -> None:
     for k in range(2):
         assert a[k]["n"] > 500 and a[k]["red_shift"] > 25, f"square {k} autumn: {a[k]}"
         assert w[k]["n"] > 500, f"square {k} kept its leaves in winter: {w[k]}"
-    assert a[2]["n"] < 50 and w[2]["n"] < 50, (a[2], w[2])  # code 0 never changes
+    assert a[2]["n"] < 50 and w[2]["n"] < 50, (a[2], w[2])  # the pōhutukawa: no autumn

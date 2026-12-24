@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import math
 
 import numpy as np
 import pytest
@@ -118,7 +119,13 @@ def test_profiles_are_consistent() -> None:
     doc = ph.profiles()
     assert doc["version"]
     for pid, p in doc["profiles"].items():
-        assert p["habit"] in ("deciduous", "semi"), pid
+        assert p["habit"] in ("deciduous", "semi", "evergreen"), pid
+        if p["habit"] == "evergreen":  # blossom only
+            assert p["blossom"] and p["colour_start"] is None and not p["colours"], pid
+        if p.get("blossom"):
+            bl = p["blossom"]
+            assert len(bl["colour"]) == 7 and bl["colour"].startswith("#"), pid
+            assert 0 < bl["strength"] <= 1 and 0 < bl["end"] - bl["start"] < 120, pid
         for c in p["colours"]:
             assert len(c) == 7 and c.startswith("#"), (pid, c)
         if p["habit"] == "deciduous":
@@ -168,3 +175,163 @@ def test_latitude_fallback_is_opposite_by_hemisphere() -> None:
     s = ph.site(ph.latitude_site(-45.0), -45.0)
     assert _date(n.peak).month == 10 and _date(s.peak).month == 4  # type: ignore[arg-type]
     assert "low confidence" in n.source
+
+
+AUCKLAND = (-36.85, [19.5, 19.9, 18.8, 16.6, 14.5, 12.4, 11.5, 11.9, 13.1, 14.4, 15.9, 18.0])
+
+
+def _doy(month: int, d: int) -> int:
+    return (dt.date(2001, month, d) - dt.date(2001, 1, 1)).days
+
+
+def test_cherry_blossom_in_christchurch() -> None:
+    """Hub #47: cherries flower at the start of October, over by November. The owner
+    (24 Dec): a tint looks wrong up close, so a small tree's flowers are cards only and
+    its leaves never take the blossom colour, near or far."""
+    s = _site(CHRISTCHURCH)
+    assert s.bloom == s.spring
+    assert ph.blossom_weight(_doy(10, 3), s, "prunus") == 1.0  # in full flower
+    assert ph.blossom_weight(_doy(11, 15), s, "prunus") == 0.0
+    assert ph.profile("prunus")["blossom"]["tint"] == "none"
+    for dist in (50.0, 1000.0, math.inf):
+        assert ph.tree_state(_doy(10, 3), s, "prunus", distance_m=dist)[0] is None
+
+
+def test_blossom_window_opens_on_a_bare_crown_and_ramps() -> None:
+    """The cherry opens its first flowers before its leaves: the blossom weight ramps up
+    while the crown is still bare, and the window ends with the tree in leaf."""
+    s = _site(CHRISTCHURCH)
+    p = ph.profile("prunus")
+    b = p["blossom"]
+    start, end = s.bloom + b["start"], s.bloom + b["end"]
+    assert ph._leaf_state(start + 1, s, p, 0) == (None, 0.0)  # bare
+    assert ph.tree_state(start + 1, s, "prunus") == (None, 0.0)  # no tint fills it
+    assert 0 < ph.blossom_weight(start + 1, s, "prunus") < 0.5  # opening
+    assert ph.blossom_weight((start + end) // 2, s, "prunus") == 1.0
+    assert ph.blossom_weight(end + 2, s, "prunus") == 0.0
+    assert ph.tree_state(end + 2, s, "prunus") == (None, 1.0)
+
+
+def test_only_large_trees_tint_and_only_from_afar() -> None:
+    """Owner, hub #47: the tint is for a distant view of large trees whose flowers read
+    from afar; it fades in between BLOOM_NEAR_M and BLOOM_FAR_M from the eye."""
+    tinted = {
+        pid
+        for pid in ph.profile_ids()
+        if (ph.profile(pid).get("blossom") or {}).get("tint") == "distant"
+    }
+    assert tinted == {"aesculus", "robinia", "jacaranda", "metrosideros"}
+    for pid in ph.profile_ids():  # every blossom says which it is
+        b = ph.profile(pid).get("blossom")
+        assert b is None or b["tint"] in ("distant", "none")
+    s = _site(AUCKLAND)
+    day = _doy(12, 25)
+    assert ph.tree_state(day, s, "metrosideros", distance_m=100.0) == (None, 1.0)
+    assert ph.tree_state(day, s, "metrosideros", distance_m=ph.BLOOM_NEAR_M)[0] is None
+    mid, _ = ph.tree_state(day, s, "metrosideros", distance_m=450.0)
+    far, _ = ph.tree_state(day, s, "metrosideros", distance_m=ph.BLOOM_FAR_M)
+    assert mid is not None and far is not None
+    assert ph.SUMMER[0] < mid[0] < far[0]  # half-way: half the crimson
+    assert ph.distance_fade(450.0) == pytest.approx(0.5)
+    assert ph.distance_fade(0.0) == 0.0 and ph.distance_fade(1e6) == 1.0
+
+
+def test_mild_sites_blossom_from_the_smoothed_coldest_day() -> None:
+    """Auckland never crosses 10 °C: the base is the smoothed minimum plus the lag, and a
+    near-tie between July and August (Northland) no longer moves it by a month."""
+    s = _site(AUCKLAND)
+    assert s.spring is None and s.bloom is not None
+    assert s.bloom == ph.bloom_day(ph.daily(AUCKLAND[1]), AUCKLAND[0], None)
+    assert ph.blossom_weight(_doy(9, 10), s, "prunus") > 0  # cherries in September
+    jul_aug = list(AUCKLAND[1])
+    jul_aug[6], jul_aug[7] = 11.9, 11.87
+    aug_jul = list(jul_aug)
+    aug_jul[6], aug_jul[7] = 11.87, 11.9
+    a, b = (ph.site({"monthly_c": m}, -35.7).bloom for m in (jul_aug, aug_jul))
+    assert a is not None and b is not None and abs(a - b) <= 7
+
+
+def test_pohutukawa_counts_from_the_solstice() -> None:
+    """M12's sources: end of November to end of January, wherever the tree grows."""
+    for site in (CHRISTCHURCH, AUCKLAND):
+        s = _site(site)
+        assert ph.tree_state(_doy(11, 20), s, "metrosideros") == (None, 1.0)
+        assert ph.tree_state(_doy(1, 10), s, "metrosideros")[0] is not None
+        assert ph.tree_state(_doy(2, 5), s, "metrosideros") == (None, 1.0)
+    assert ph.solstice_day(45.0) == _doy(6, 21) and ph.solstice_day(-45.0) == _doy(12, 21)
+
+
+def test_prunus_splits_by_species() -> None:
+    assert ph.profile_of("Prunus serrulata") == "prunus-serrulata"
+    assert ph.profile_of("Prunus cerasifera") == "prunus-cerasifera"
+    assert ph.profile_of("Prunus x yedoensis") == "prunus"
+    assert ph.profile_of("Prunus avium") == "prunus"
+    assert ph.profile_of("Magnolia stellata") == "magnolia"
+
+
+def test_partial_blossom_tints_the_leaves() -> None:
+    s = _site(CHRISTCHURCH)
+    b = ph.profile("aesculus")["blossom"]
+    colour, cover = ph.tree_state(s.bloom + (b["start"] + b["end"]) // 2, s, "aesculus")
+    assert colour is not None and cover == 1.0
+    want = ph.SUMMER * (1 - b["strength"]) + ph._hex(b["colour"]) * b["strength"]
+    assert np.allclose(colour, want)
+
+
+def test_pohutukawa_flowers_at_christmas_and_stays_evergreen() -> None:
+    for site in (CHRISTCHURCH, AUCKLAND):
+        s = _site(site)
+        colour, cover = ph.tree_state(_doy(12, 20), s, "metrosideros")
+        assert colour is not None and colour[0] > 2 * colour[1] and cover == 1.0  # red
+        assert ph.tree_state(_doy(7, 1), s, "metrosideros") == (None, 1.0)
+        assert all(ph.tree_state(d, s, "metrosideros")[1] == 1.0 for d in range(ph.YEAR))
+
+
+def test_blossom_profiles_for_evergreens() -> None:
+    assert ph.blossom_profile_of("Metrosideros excelsa") == "metrosideros"
+    assert ph.blossom_profile_of("Prunus laurocerasus") is None  # evergreen cherry laurel
+    assert ph.blossom_profile_of("Pinus radiata") is None
+    assert ph.blossom_profile_of(None) is None
+
+
+def test_no_blossom_in_the_tropics() -> None:
+    s = _site(TROPICAL)
+    assert s.bloom is None
+    assert {ph.tree_state(d, s, "jacaranda") for d in range(0, ph.YEAR, 5)} == {(None, 1.0)}
+    assert {ph.blossom_weight(d, s, "prunus") for d in range(0, ph.YEAR, 5)} == {0.0}
+
+
+def test_viewer_table_carries_blossom() -> None:
+    t = ph.viewer_table(_site(CHRISTCHURCH))
+    rows = {p["id"]: p for p in t["profiles"]}
+    assert rows["prunus"]["blossom"] == {
+        "colour": "#F5DCE4",
+        "start": -9,
+        "end": 9,
+        "strength": 1.0,
+        "anchor": "base",
+        "tint": "none",
+    }
+    assert rows["metrosideros"]["blossom"]["anchor"] == "solstice"
+    assert rows["metrosideros"]["blossom"]["tint"] == "distant"
+    assert t["site"]["solstice_day"] == ph.SOLSTICE_SOUTH
+    assert rows["betula"]["blossom"] is None
+    assert t["site"]["bloom_day"] == _site(CHRISTCHURCH).bloom
+    assert t["bloom_ramp"] == ph.BLOOM_RAMP
+    assert (t["bloom_near_m"], t["bloom_far_m"]) == (ph.BLOOM_NEAR_M, ph.BLOOM_FAR_M)
+
+
+def test_hawthorn_and_kowhai_flower_from_the_solstice() -> None:
+    """The M12 agent's sources (25 Dec 2026): iNaturalist flowering records put hawthorn
+    at the solstice minus about 50 days (NZ 1 Nov, UK 3 May) and kōwhai in September
+    across New Zealand, with no warmth gradient; both count from the solstice."""
+    assert ph.profile_of("Crataegus monogyna") == "crataegus"
+    assert ph.blossom_profile_of("Sophora microphylla") == "sophora"
+    for site in (CHRISTCHURCH, AUCKLAND):
+        s = _site(site)
+        assert ph.blossom_weight(_doy(11, 1), s, "crataegus") > 0.8
+        assert ph.blossom_weight(_doy(9, 20), s, "crataegus") == 0.0
+        assert ph.blossom_weight(_doy(9, 20), s, "sophora") > 0.7
+        assert ph.blossom_weight(_doy(12, 1), s, "sophora") == 0.0
+        # neither tints: small trees, flowers by card only
+        assert ph.tree_state(_doy(9, 20), s, "sophora") == (None, 1.0)
