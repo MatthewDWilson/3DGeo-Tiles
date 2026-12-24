@@ -40,10 +40,15 @@ class Builder:
             face = np.cross(b - a, c - a)
             nsum = np.asarray(nrm, dtype=np.float64)[tris].sum(axis=1)
             dot = np.einsum("ij,ij->i", face, nsum)
-            size = np.linalg.norm(face, axis=1) * np.linalg.norm(nsum, axis=1)
-            # only a clearly reversed triangle flips: an edge-on or zero-area one keeps
-            # its order, so rounding (which differs between CPUs) never decides the bytes
-            back = dot < -1e-6 * size
+            area = np.linalg.norm(face, axis=1)
+            size = area * np.linalg.norm(nsum, axis=1)
+            edge2 = np.max(
+                [((b - a) ** 2).sum(1), ((c - b) ** 2).sum(1), ((a - c) ** 2).sum(1)], axis=0
+            )
+            # only a clearly reversed triangle with a real area flips: an edge-on one, or a
+            # zero-area one (its cross product is rounding noise pointing anywhere), keeps
+            # its order, so rounding, which differs between CPUs, never decides the bytes
+            back = (dot < -1e-6 * size) & (area > 1e-6 * edge2)
             tris = tris.copy()
             tris[back] = tris[back][:, [0, 2, 1]]
         p = self.parts.setdefault(mat, [[], [], [], []])

@@ -921,3 +921,19 @@ def test_generated_forms_wind_towards_their_normals() -> None:
                 real = np.linalg.norm(face, axis=1) > 1e-12
                 facing = np.einsum("ij,ij->i", face, q.normals[t].sum(axis=1))[real]
                 assert (facing > 0).all(), (name, q.name)
+
+
+def test_form_materials_do_not_depend_on_import_order() -> None:
+    """Importing a form module before ``instancing`` still registers its materials: no
+    form module may import ``instancing`` at module level (a cycle would read the
+    module's ``MATERIALS`` before it is defined)."""
+    import subprocess
+    import sys
+
+    for mod in inst.FORM_MODULES:
+        code = (
+            f"import three_dgeo_tiles.vegetation.{mod} as m\n"
+            "from three_dgeo_tiles.vegetation import instancing as inst\n"
+            "assert set(getattr(m, 'MATERIALS', {})) <= set(inst.MATERIALS), m.__name__\n"
+        )
+        subprocess.run([sys.executable, "-c", code], check=True)
