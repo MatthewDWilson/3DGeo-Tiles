@@ -468,7 +468,7 @@
               "type": "object",
               "additionalProperties": false,
               "required": ["gain", "offset"],
-              "description": "The viewer's measured response for this water (alpha, ripple and sky reflection): rendered = gain x colour + offset, per RGB channel. When given, the deep colour is solved so the rendered water shows the observed colour, instead of being the observed colour.",
+              "description": "The viewer's measured response for this water (alpha, ripple and sky reflection), in linear light: lin(rendered) = gain x lin(colour) + offset per RGB channel, with lin(v) = (v / 255) ^ 2.2. When given, the deep colour is solved so the rendered water shows the observed colour, instead of being the observed colour.",
               "properties": {
                 "gain": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number", "exclusiveMinimum": 0}},
                 "offset": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}

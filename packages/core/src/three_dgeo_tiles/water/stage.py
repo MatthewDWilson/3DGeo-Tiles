@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -260,6 +260,18 @@ def shifted(colour: RGBA | None, by: npt.NDArray[np.float64]) -> RGBA | None:
         return None
     r, g, b = (int(v) for v in np.clip(np.rint(np.asarray(colour[:3], float) + by), 0, 255))
     return (r, g, b, colour[3])
+
+
+def solve_render(
+    observed: npt.NDArray[np.float64], gain: Sequence[float], offset: Sequence[float]
+) -> npt.NDArray[np.float64]:
+    """The colour (0-255 RGB) whose render shows ``observed``, for a viewer whose response
+    is lin(rendered) = gain x lin(colour) + offset per channel, lin(v) = (v / 255) ** 2.2
+    (measured on the Mamirauá renders); clipped to what a colour can give."""
+    lin = (np.asarray(observed, float) / 255.0) ** 2.2
+    base = np.clip((lin - np.asarray(offset, float)) / np.asarray(gain, float), 0.0, 1.0)
+    out: npt.NDArray[np.float64] = 255.0 * base ** (1 / 2.2)
+    return out
 
 
 def water_level(
@@ -607,11 +619,7 @@ class WaterStage:
                         target = np.asarray(obs, float)
                         rend = obs_cfg.get("render")
                         if rend:  # solve so the rendered water shows the observed colour
-                            target = np.clip(
-                                (target - np.asarray(rend["offset"], float))
-                                / np.asarray(rend["gain"], float),
-                                0, 255,
-                            )  # fmt: skip
+                            target = solve_render(target, rend["gain"], rend["offset"])
                         by = float(obs_cfg["strength"]) * (target - np.asarray(rgba[:3], float))
                         f_rgba = shifted(rgba, by) or rgba
                         f_shore, f_far = shifted(shore, by), shifted(far, by)
