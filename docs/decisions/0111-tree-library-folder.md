@@ -48,3 +48,11 @@
   - The library is still 1.4.0, with the same digest.
 - **Paths:** `taxa.TAXA_PATH`, `stage.MODELS_PATH` and `instancing.MODELS_PATH` point into the folder. Scripts that named the old files now name the new ones.
 - **m12's catalogue work** fills `catalogue.json`, and each model batch bumps `VERSION` and refreshes `library.lock`.
+
+## Amendment: crown colour fields (2026-12-24)
+
+Two optional per-model fields in `models.json` set a species' crown colour. Both apply when the model is the first model of a taxon drawn by a style's `species_weights`.
+- **`crown_gain`** (#139): a factor on the style's crown colour, under 1 darker, as for yew. It changes brightness only.
+- **`crown_palette`**: `[{colour, weight}]`, drawn instead of the style's palette, for a hue the style can't give, such as the blue-grey of *Picea pungens* (m12, batch 8). The draw takes the same random numbers as the style's, so other trees keep their colours. A gain, if also set, applies after.
+
+Products that draw species carry a hash of every model's gain and palette in the vegetation fingerprint, so their crowns rebuild whenever a model's colour changes. This replaces the fixed `crown_gain` version of #139, so those products get new IDs once.
