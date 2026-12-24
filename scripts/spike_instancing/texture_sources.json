@@ -4503,28 +4503,6 @@
    "tile": "separable"
   },
   {
-   "file": "leaf_quercus_suber.png",
-   "kind": "cutout",
-   "description": "Cork oak (Quercus suber), detached leaves on a plain blue card, Dehesa Boyal de Puertollano (Ciudad Real, Spain), 2008: two small, oval, leathery leaves with short spiny teeth, one showing the grey felted underside and one the dark upper side. Crop: the middle two of the row of four, above the acorns and the ruler. Green key -0.10 (negative: a texel is leaf unless it is clearly bluer than green or redder than green), so the blue card and its blue shadows drop out while the pale grey underside and the petioles stay",
-   "title": "Quercus suber LeavesandAcorn2 DehesaBoyaldePuertollano.jpg",
-   "crop": [
-    0.41,
-    0.21,
-    0.78,
-    0.63
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Quercus_suber_LeavesandAcorn2_DehesaBoyaldePuertollano.jpg",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Quercus_suber_LeavesandAcorn2_DehesaBoyaldePuertollano.jpg",
-   "sha1": "65ecdffdd8f53bd4a779bcdd16d932e8318a11b5",
-   "width": 3072,
-   "height": 2304,
-   "licence": "Public domain",
-   "licence_url": null,
-   "author": "Javier martin",
-   "background": "green",
-   "green_key": -0.1
-  },
-  {
    "file": "bark_quercus_suber.png",
    "kind": "bark",
    "description": "Cork oak (Quercus suber), unharvested (virgin) cork on a mature trunk, Portugal (2018): thick, pale grey, deeply and longitudinally furrowed corky bark, straight-on, filling the frame",

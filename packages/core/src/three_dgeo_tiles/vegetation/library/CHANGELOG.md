@@ -6,7 +6,7 @@ The `trees` library's own versions (see `README.md`). Package versions are in th
 
 - **Iconic species, second list, continued** (owner, hub #47, 24 Dec 2026; "keep all those you have suggested … ensure the forms are appropriate (from an ecologist's perspective)"): ten models of six species, each tuned to a sourced form report (`Forms_iconic/` reports; every number with a source, estimates marked):
   - `sequoiadendron_giganteum` (giant sequoia, old grove tree, 55–100 m) and `sequoiadendron_giganteum_small` (young spire, up to 60 m), one group: a massive column, flared at the base, with cinnamon bark under a rounded crown high up, and the narrow young cone. It was drawn as the coast redwood.
-  - `quercus_suber` (cork oak): a short trunk in thick grey furrowed cork under a broad, irregular dome, with the grey-felted leaf underside and a grey-green crown palette (an estimate). It was drawn as the holm oak.
+  - `quercus_suber` (cork oak): a short trunk in thick grey furrowed cork under a broad, irregular dome, on its own cork bark, with the holm oak's leaf spray (the two leaves are alike; the single-leaf cork oak card read 5–10× too large) and a grey-green crown palette (an estimate). It was drawn as the holm oak.
   - `tectona_grandis` (teak, natural tree, 26–60 m) and `tectona_grandis_small` (plantation and street tree): a straight clear bole under an open crown of very large leaves, the leaf card at true size.
   - `sclerocarya_birrea` (marula): a single grey trunk under a broad round crown of pinnate leaves.
   - `colophospermum_mopane` (cathedral mopane) and `colophospermum_mopane_small` (woodland mopane): an upright, narrow crown of butterfly-shaped leaves on dark, deeply fissured bark.
