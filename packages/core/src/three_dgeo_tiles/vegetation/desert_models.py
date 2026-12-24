@@ -38,9 +38,12 @@ class Builder:
         if len(tris):
             a, b, c = pos_f[tris[:, 0]], pos_f[tris[:, 1]], pos_f[tris[:, 2]]
             face = np.cross(b - a, c - a)
-            back = (
-                np.einsum("ij,ij->i", face, np.asarray(nrm, dtype=np.float64)[tris].sum(axis=1)) < 0
-            )
+            nsum = np.asarray(nrm, dtype=np.float64)[tris].sum(axis=1)
+            dot = np.einsum("ij,ij->i", face, nsum)
+            size = np.linalg.norm(face, axis=1) * np.linalg.norm(nsum, axis=1)
+            # only a clearly reversed triangle flips: an edge-on or zero-area one keeps
+            # its order, so rounding (which differs between CPUs) never decides the bytes
+            back = dot < -1e-6 * size
             tris = tris.copy()
             tris[back] = tris[back][:, [0, 2, 1]]
         p = self.parts.setdefault(mat, [[], [], [], []])
