@@ -364,7 +364,7 @@ class WaterStage:
     # 7: far colour and river-mouth sediment (#52)
     # 10: Sentinel-2 water evidence (ADR 0067); 9: dry beds (ADR 0066);
     # 8: licence_refs list every source (#62)
-    algorithm_version = "10"
+    algorithm_version = "11"  # 11: the layer root always refines (hub #24)
     writes_tileset = True  # tiles.version enters the fingerprint (ADR 0087)
     upstream: tuple[str, ...] = ("prepare", "features", "terrain")
     lock_roles: tuple[str, ...] = ("satellite_series",)

@@ -14,6 +14,7 @@ from three_dgeo_tiles.tiles.grid import Cell, Grid, GridConfig
 from three_dgeo_tiles.tiles.tileset import (
     DEFAULT_TILES_VERSION,
     LAYERS,
+    ROOT_GEOMETRIC_ERROR,
     LayerRef,
     TileContent,
     content_uri,
@@ -127,6 +128,16 @@ def test_layer_tileset_structure(grid: Grid, anchor: Anchor) -> None:
     for l1 in root["children"]:
         assert l1["content"]["uri"].startswith("tiles/1/")
         assert [c["content"]["uri"][:8] for c in l1["children"]] == ["tiles/3/"]
+
+
+def test_water_always_refines_like_the_terrain(grid: Grid, anchor: Anchor) -> None:
+    """Hub #24 (Mamirauá): water with the §5.3 start error vanished beyond ~2 km."""
+    c = grid.cell_at(2, 1571000, 5196000)
+    doc = layer_tileset(
+        LAYERS["water"], {c: TileContent("tiles/2/a.glb", Box((0, 0, 0), (1, 1, 1)))}, grid, anchor
+    )
+    assert doc["root"]["geometricError"] == ROOT_GEOMETRIC_ERROR == doc["geometricError"]
+    assert LAYERS["water"].root_error >= LAYERS["terrain"].root_error
 
 
 def test_layer_tileset_rejects_unknown_level(grid: Grid, anchor: Anchor) -> None:
