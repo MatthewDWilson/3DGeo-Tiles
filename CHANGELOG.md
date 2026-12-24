@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.116.0] — 2026-12-25
+
+- Pōhutukawa as a generated form (hub #47: the owner found the old model did not read as the species): `nz_models.pohutukawa_dome`, a broad dome about 1.6 times as wide as tall on three to five outward-leaning trunks, with low sweeping limbs and hanging aerial roots (about 10k triangles; form checked against sources by the M12 agent: Bergin & Hosking 2006, Allan 1961, NZPCN). Tree library 1.16.0: *Metrosideros excelsa* and *M. robusta* draw it (taxa 1.13.0); the exported `pohutukawa` (an oak preset) is retired. Products with trees get new fingerprints.
+
 ## [0.114.0] — 2026-12-25
 
 - Flower cards, blossom level 2 (hub #47; owner approved the §5.4 change, 24 December): a model with `blossom_card` in models.json gets a third instanced node in the near detail tiles, flower photos on its leaf geometry, codes flagged with blossom_flag (2^20) and the carded leaf with card_flag (2^21); cards replace leaves in the flowering window and are never tinted. Card photos' flower pixels are scaled to the profile's sourced colour at load (leaves, buds and twigs in the card keep theirs; the m12 agent's mask rule), and transparent pixels take the colour so mip levels don't darken distant cards. Generated flower texture as a fallback. Plan §5.4 amendment; ADR 0092 amendment; docs/seasons.md.

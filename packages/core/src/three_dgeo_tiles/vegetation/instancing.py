@@ -864,6 +864,7 @@ FORM_MODULES: dict[str, tuple[str, ...]] = {
     "root_models": ("banyan", "mangrove"),
     "clump_models": ("bamboo", "cholla"),
     "tropical_models": ("coconut_palm", "frangipani"),
+    "nz_models": ("pohutukawa_dome",),
 }
 
 
