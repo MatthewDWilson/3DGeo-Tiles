@@ -403,6 +403,9 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
         "root_models.py",
         "tiered_models.py",
         "tropical_models.py",
+        "emergent_models.py",
+        "stiltpalm_models.py",
+        "baobab_models.py",
     }
     # ADR 0095: the far season codes re-run seasonal products only
     assert "far_seasons" not in base and "far_seasons" not in extra("leaf_on")
