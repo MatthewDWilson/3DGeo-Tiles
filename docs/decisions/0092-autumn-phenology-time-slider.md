@@ -108,4 +108,9 @@ The `phenology` feature-ID set and `extras.phenology` add to the output contract
   - **Texture:** the shader's profile texture gains two rows (8 in all).
 - **Evergreens that flower:** non-deciduous trees get a phenology code only through an evergreen blossom profile, so cherry laurel does not take the cherry's winter.
 - **Compatibility:** products without `bloom_day` show no blossom.
-- **Evidence:** `docs/evidence/vegetation-blossom-viewer.jpg` (the viewer test: a pōhutukawa at Christmas) and `docs/evidence/vegetation-blossom-year.jpg`.
+- **Evidence:** `docs/evidence/vegetation-blossom-year.jpg`.
+- **Distance and species (owner, hub #47, 24 December 2026, before merge):** "the option A flowering doesn't look right, especially up close. For some large tree species it would be ok for a distant view, but otherwise we would need option B only." So:
+  - each blossom has `tint`, either `"distant"` (horse chestnut, black locust, jacaranda, pōhutukawa) or `"none"` (everything else);
+  - a distant tint is multiplied by a smoothstep of the eye's distance from `BLOOM_NEAR_M` (300 m) to `BLOOM_FAR_M` (600 m), written to the tileset as `bloom_near_m` and `bloom_far_m` (viewer URL `bloomnear`, `bloomfar`);
+  - `tree_state` takes `distance_m` (default: infinity, the far view), and `blossom_weight` gives the flowering share regardless of tint, for flower cards;
+  - near trees and `"none"` profiles show flowers only as cards (level 2; it needs a §5.4 change, asked separately).

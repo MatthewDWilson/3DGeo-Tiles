@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import math
 
 import numpy as np
 import pytest
@@ -184,27 +185,55 @@ def _doy(month: int, d: int) -> int:
 
 
 def test_cherry_blossom_in_christchurch() -> None:
-    """Hub #47 level 1: pink at the start of October, green by November."""
+    """Hub #47: cherries flower at the start of October, over by November. The owner
+    (24 Dec): a tint looks wrong up close, so a small tree's flowers are cards only and
+    its leaves never take the blossom colour, near or far."""
     s = _site(CHRISTCHURCH)
     assert s.bloom == s.spring
-    colour, cover = ph.tree_state(_doy(10, 3), s, "prunus")
-    assert colour is not None and cover == 1.0
-    assert [round(v * 255) for v in colour] == [245, 220, 228]  # the full blossom colour
-    assert ph.tree_state(_doy(11, 15), s, "prunus") == (None, 1.0)
+    assert ph.blossom_weight(_doy(10, 3), s, "prunus") == 1.0  # in full flower
+    assert ph.blossom_weight(_doy(11, 15), s, "prunus") == 0.0
+    assert ph.profile("prunus")["blossom"]["tint"] == "none"
+    for dist in (50.0, 1000.0, math.inf):
+        assert ph.tree_state(_doy(10, 3), s, "prunus", distance_m=dist)[0] is None
 
 
-def test_blossom_shows_on_a_bare_crown_and_ramps() -> None:
-    """The cherry opens its first flowers before its leaves: cover comes from the
-    blossom, ramping up; the window ends with the tree in leaf."""
+def test_blossom_window_opens_on_a_bare_crown_and_ramps() -> None:
+    """The cherry opens its first flowers before its leaves: the blossom weight ramps up
+    while the crown is still bare, and the window ends with the tree in leaf."""
     s = _site(CHRISTCHURCH)
     p = ph.profile("prunus")
     b = p["blossom"]
     start, end = s.bloom + b["start"], s.bloom + b["end"]
-    assert ph._leaf_state(start + 1, s, p, 0) == (None, 0.0)  # bare without blossom
-    _, cover = ph.tree_state(start + 1, s, "prunus")
-    assert 0 < cover < 0.5  # opening
-    assert ph.tree_state((start + end) // 2, s, "prunus")[1] == 1.0
+    assert ph._leaf_state(start + 1, s, p, 0) == (None, 0.0)  # bare
+    assert ph.tree_state(start + 1, s, "prunus") == (None, 0.0)  # no tint fills it
+    assert 0 < ph.blossom_weight(start + 1, s, "prunus") < 0.5  # opening
+    assert ph.blossom_weight((start + end) // 2, s, "prunus") == 1.0
+    assert ph.blossom_weight(end + 2, s, "prunus") == 0.0
     assert ph.tree_state(end + 2, s, "prunus") == (None, 1.0)
+
+
+def test_only_large_trees_tint_and_only_from_afar() -> None:
+    """Owner, hub #47: the tint is for a distant view of large trees whose flowers read
+    from afar; it fades in between BLOOM_NEAR_M and BLOOM_FAR_M from the eye."""
+    tinted = {
+        pid
+        for pid in ph.profile_ids()
+        if (ph.profile(pid).get("blossom") or {}).get("tint") == "distant"
+    }
+    assert tinted == {"aesculus", "robinia", "jacaranda", "metrosideros"}
+    for pid in ph.profile_ids():  # every blossom says which it is
+        b = ph.profile(pid).get("blossom")
+        assert b is None or b["tint"] in ("distant", "none")
+    s = _site(AUCKLAND)
+    day = _doy(12, 25)
+    assert ph.tree_state(day, s, "metrosideros", distance_m=100.0) == (None, 1.0)
+    assert ph.tree_state(day, s, "metrosideros", distance_m=ph.BLOOM_NEAR_M)[0] is None
+    mid, _ = ph.tree_state(day, s, "metrosideros", distance_m=450.0)
+    far, _ = ph.tree_state(day, s, "metrosideros", distance_m=ph.BLOOM_FAR_M)
+    assert mid is not None and far is not None
+    assert ph.SUMMER[0] < mid[0] < far[0]  # half-way: half the crimson
+    assert ph.distance_fade(450.0) == pytest.approx(0.5)
+    assert ph.distance_fade(0.0) == 0.0 and ph.distance_fade(1e6) == 1.0
 
 
 def test_mild_sites_blossom_from_the_smoothed_coldest_day() -> None:
@@ -213,8 +242,7 @@ def test_mild_sites_blossom_from_the_smoothed_coldest_day() -> None:
     s = _site(AUCKLAND)
     assert s.spring is None and s.bloom is not None
     assert s.bloom == ph.bloom_day(ph.daily(AUCKLAND[1]), AUCKLAND[0], None)
-    colour, _ = ph.tree_state(_doy(9, 10), s, "prunus")  # cherries in September
-    assert colour is not None and colour[0] > colour[1]
+    assert ph.blossom_weight(_doy(9, 10), s, "prunus") > 0  # cherries in September
     jul_aug = list(AUCKLAND[1])
     jul_aug[6], jul_aug[7] = 11.9, 11.87
     aug_jul = list(jul_aug)
@@ -270,6 +298,7 @@ def test_no_blossom_in_the_tropics() -> None:
     s = _site(TROPICAL)
     assert s.bloom is None
     assert {ph.tree_state(d, s, "jacaranda") for d in range(0, ph.YEAR, 5)} == {(None, 1.0)}
+    assert {ph.blossom_weight(d, s, "prunus") for d in range(0, ph.YEAR, 5)} == {0.0}
 
 
 def test_viewer_table_carries_blossom() -> None:
@@ -281,9 +310,12 @@ def test_viewer_table_carries_blossom() -> None:
         "end": 9,
         "strength": 1.0,
         "anchor": "base",
+        "tint": "none",
     }
     assert rows["metrosideros"]["blossom"]["anchor"] == "solstice"
+    assert rows["metrosideros"]["blossom"]["tint"] == "distant"
     assert t["site"]["solstice_day"] == ph.SOLSTICE_SOUTH
     assert rows["betula"]["blossom"] is None
     assert t["site"]["bloom_day"] == _site(CHRISTCHURCH).bloom
     assert t["bloom_ramp"] == ph.BLOOM_RAMP
+    assert (t["bloom_near_m"], t["bloom_far_m"]) == (ph.BLOOM_NEAR_M, ph.BLOOM_FAR_M)

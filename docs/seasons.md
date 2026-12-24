@@ -109,7 +109,7 @@ vegetation:
 
 ## Spring blossom
 
-Flowering trees colour in spring (hub #47, level 1: colour only, no flower geometry).
+Flowering trees show their flowers in season (hub #47). The owner judged (24 December 2026) that a colour tint on the leaves looks wrong up close. So the tint (level 1) is only a distant view of large trees, and near flowers come from flower cards with real flower textures (level 2, to follow).
 
 - **Which trees:** a profile in `phenology_profiles.json` may carry `blossom`: a colour, a window (`start`, `end`, in days from the site's blossom base) and a `strength`, the share of the crown it covers.
   - **Deciduous profiles with blossom:** cherry (`prunus`, blush white; `prunus-serrulata`, pink; `prunus-cerasifera`, cherry plum), magnolia, Callery pear, apple, dogwood, horse chestnut, rowan, black locust and jacaranda.
@@ -117,8 +117,9 @@ Flowering trees colour in spring (hub #47, level 1: colour only, no flower geome
 - **The blossom base:** the spring base. Where the daily mean never falls below 10 °C (Auckland), it is the coldest day of the 31-day smoothed series plus 50 days. There is no blossom in the tropics yet.
 - **Summer flowering:** a profile with `"anchor": "solstice"` counts from the summer solstice instead. The pōhutukawa uses it and flowers from late November to late January.
 - **Sources:** the m12 agent checked the cherry (Yoshino, Kanzan type, cherry plum), magnolia, jacaranda and pōhutukawa values against published flowering dates. Expect about ±10 days at any one site.
-- **How it shows:** the colour ramps up over the first 30% of the window and fades over the last 30%. Where the crown is still bare (cherries flower before their leaves), the flowers show at that share of the crown.
-- **The URL:** `bloom=<day>` moves the blossom base for one view, and `bloom=-1` turns blossom off.
+- **Which trees tint:** only `"tint": "distant"` profiles, large trees whose flowers read from afar: horse chestnut, black locust, jacaranda and pōhutukawa. Their tint fades in from 300 m to 600 m from the eye (`BLOOM_NEAR_M`, `BLOOM_FAR_M`), so it shows on far trees and the canopy surfaces, never on a tree close by. Every other flowering profile (`"tint": "none"`: the cherries, magnolia, Callery pear, apple, dogwood, rowan) never tints its leaves. Its flowers will be cards only.
+- **How it shows:** the colour ramps up over the first 30% of the window and fades over the last 30%. Where a large tree's crown is still bare (the jacaranda flowers almost leafless), the flowers show at that share of the crown.
+- **The URL:** `bloom=<day>` moves the blossom base for one view, and `bloom=-1` turns blossom off. `bloomnear=<m>` and `bloomfar=<m>` move the distance fade, for example `bloomnear=0&bloomfar=1` to see the tint up close when checking colours.
 - **Values:** the colours and dates are estimates, marked `[U]` in the table. Real flower textures for selected species are level 2 (the tree library).
 
 ![Flowering profiles through the year, Christchurch and Auckland](evidence/vegetation-blossom-year.jpg)

@@ -1,6 +1,6 @@
 {
  "version": "1.2.0",
- "_note": "Autumn phenology by genus (ADR 0092), from the M12 agent's table of 21 Dec 2026 (scripts/phenology/build_profiles.py). Offsets are days: leafout from the spring base, the others from the site's peak. Colours run from first turning to peak to late; summer green is the renderer's own. Colour words are sourced; hex colours and offsets are estimates, marked [U] in the notes where unverified. A genus maps to its first group; species named in a group map to that group. Blossom (1.2.0, hub #47 level 1): an optional 'blossom' per profile, colour, window start and end in days from the site's blossom base (the spring base, or for mild sites without a 10 °C crossing the coldest day of the 31-day smoothed series plus 50; with \"anchor\": \"solstice\", the summer solstice), and strength (how much of the crown it covers). Evergreen profiles carry blossom only. Blossom values for prunus, the Prunus splits, jacaranda, magnolia and metrosideros checked against sources by the M12 agent (24 Dec 2026; [V-s] = verified against sources, still site-dependent).",
+ "_note": "Autumn phenology by genus (ADR 0092), from the M12 agent's table of 21 Dec 2026 (scripts/phenology/build_profiles.py). Offsets are days: leafout from the spring base, the others from the site's peak. Colours run from first turning to peak to late; summer green is the renderer's own. Colour words are sourced; hex colours and offsets are estimates, marked [U] in the notes where unverified. A genus maps to its first group; species named in a group map to that group. Blossom (1.2.0, hub #47 level 1): an optional 'blossom' per profile, colour, window start and end in days from the site's blossom base (the spring base, or for mild sites without a 10 °C crossing the coldest day of the 31-day smoothed series plus 50; with \"anchor\": \"solstice\", the summer solstice), strength (how much of the crown it covers) and tint (\"distant\": the colour shows on the crown from beyond BLOOM_NEAR_M, for large trees whose flowers read from afar; \"none\": no tint, flower cards only, owner on hub #47, 24 Dec 2026). Evergreen profiles carry blossom only. Blossom values for prunus, the Prunus splits, jacaranda, magnolia and metrosideros checked against sources by the M12 agent (24 Dec 2026; [V-s] = verified against sources, still site-dependent).",
  "profiles": {
   "acer-red-orange": {
    "genus": "Acer",
@@ -72,7 +72,7 @@
     "colour": "#F3EEE2",
     "start": 16,
     "end": 32,
-    "strength": 0.35,
+    "strength": 0.35, "tint": "distant",
     "words": "white candles over the leaves (A. hippocastanum); A. x carnea pink",
     "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
    }
@@ -160,7 +160,7 @@
     "colour": "#F5F2E6",
     "start": 0,
     "end": 18,
-    "strength": 0.7,
+    "strength": 0.7, "tint": "none",
     "words": "white bracts (C. florida, C. kousa later)",
     "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
    }
@@ -272,7 +272,7 @@
     "colour": "#8B7ECF",
     "start": 25,
     "end": 70,
-    "strength": 1.0,
+    "strength": 1.0, "tint": "distant",
     "words": "lavender-blue over the whole crown, while leafless",
     "notes": "dates [V-s]: Sydney Nov peak, Grafton 27 Oct-4 Nov, NZ late Oct-early Dec, against the mild base; colour [U] from NCSU/Garden Clinic words"
    }
@@ -381,7 +381,7 @@
     "colour": "#EED3DD",
     "start": -26,
     "end": -6,
-    "strength": 0.85,
+    "strength": 0.85, "tint": "none",
     "words": "saucer magnolia white flushed pink-purple, before the leaves",
     "notes": "dates [V-s, low]: Smithsonian (DC full bloom 2-3 weeks before the Yoshino peak), Morton Arboretum mid-late April; colour [U] from NCSU/Morton words"
    }
@@ -409,7 +409,7 @@
     "colour": "#F4DCE4",
     "start": 2,
     "end": 16,
-    "strength": 0.9,
+    "strength": 0.9, "tint": "none",
     "words": "white flushed pink, with the young leaves",
     "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
    }
@@ -471,7 +471,7 @@
     "colour": "#C41E3A",
     "start": -23,
     "end": 37,
-    "strength": 0.75,
+    "strength": 0.75, "tint": "distant",
     "anchor": "solstice",
     "words": "crimson stamens over the crown, late November to January",
     "notes": "dates [V-s]: RNZ (University of Auckland botanist) end Nov-end Jan, one tree ~1 month, intense ~2 weeks; NZPCN Nov-Dec; anchored on the summer solstice (flowers in summer, not with spring warmth)"
@@ -560,7 +560,7 @@
     "colour": "#F5DCE4",
     "start": -9,
     "end": 9,
-    "strength": 1.0,
+    "strength": 1.0, "tint": "none",
     "words": "Yoshino cherry (P. x yedoensis) white to blush, before the leaves; wild cherries and plums white",
     "notes": "dates [V-s]: JMA 1991-2020 Somei-yoshino normals (5 cities), NPS Washington, Cornwall Park and ChristchurchNZ against the ERA5 base: onset median -8 d (SD ~10), full bloom +7 d after onset; colour [U] from NPS/Clemson words"
    }
@@ -589,7 +589,7 @@
     "colour": "#F3E4E6",
     "start": -38,
     "end": -18,
-    "strength": 0.85,
+    "strength": 0.85, "tint": "none",
     "words": "cherry plum white (purple-leaved forms pale pink), with or just before the leaves",
     "notes": "dates [V-s, low]: NZPCN/Flora of NZ Aug-Sep vs Yoshino mid Sep-Oct; Cambridge UBG bud burst 1-4 weeks before Yoshino; colour [U]"
    }
@@ -618,7 +618,7 @@
     "colour": "#EBA9C3",
     "start": 5,
     "end": 23,
-    "strength": 0.9,
+    "strength": 0.9, "tint": "none",
     "words": "Kanzan-type double clear pink, with bronze young leaves",
     "notes": "dates [V-s]: NPS 'two weeks later than the Yoshino'; colour [U] from NPS/Clemson words"
    }
@@ -646,7 +646,7 @@
     "colour": "#F4F3EC",
     "start": -14,
     "end": 2,
-    "strength": 1.0,
+    "strength": 1.0, "tint": "none",
     "words": "white, before the leaves",
     "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
    }
@@ -719,7 +719,7 @@
     "colour": "#F2F0E2",
     "start": 28,
     "end": 42,
-    "strength": 0.5,
+    "strength": 0.5, "tint": "distant",
     "words": "hanging white racemes",
     "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
    }
@@ -767,7 +767,7 @@
     "colour": "#F2EFE2",
     "start": 20,
     "end": 34,
-    "strength": 0.45,
+    "strength": 0.45, "tint": "none",
     "words": "flat white corymbs over the leaves",
     "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
    }

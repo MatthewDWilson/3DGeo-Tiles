@@ -13,6 +13,8 @@
 //   peak=<day>     override the site's peak day (0-based day of year)
 //   spring=<day>   override the site's spring base (0-based; -1: none)
 //   bloom=<day>    override the site's blossom base (0-based; -1: no blossom)
+//   bloomnear=<m>, bloomfar=<m>  distance (metres from the eye) over which a large
+//                  tree's blossom tint fades in (defaults from the tileset, 300 and 600)
 //
 // Hook for a future live view: set window.ThreeDGeoSeason.daySource to a function
 // (JulianDate) -> day of year (or {day, peak, spring}) to drive the shader from
@@ -31,7 +33,8 @@
 
   // Profiles as an N x 8 RGBA8 texture: rows 0-3 colours, row 4 offsets (+128), row 5
   // flags (autumn window, colour count), row 6 blossom colour (alpha: strength), row 7
-  // blossom window (start, end +128; has blossom; alpha 128: from the solstice).
+  // blossom window (start, end +128; blue 255: tints from afar, 128: cards only; alpha
+  // 128: from the solstice).
   function profileTexture(table) {
     const n = table.profiles.length;
     const data = new Uint8Array(n * ROWS * 4);
@@ -44,7 +47,8 @@
       if (bl) {
         set(i, 6, [...hexRgb(bl.colour), Math.round(255 * bl.strength)]);
         // alpha: 255 counts from the blossom base, 128 from the summer solstice
-        set(i, 7, [b(bl.start), b(bl.end), 255, bl.anchor === "solstice" ? 128 : 255]);
+        set(i, 7, [b(bl.start), b(bl.end), bl.tint === "distant" ? 255 : 128,
+                   bl.anchor === "solstice" ? 128 : 255]);
       }
       cols.forEach((c, r) => set(i, r, [...hexRgb(c), 255]));
       set(i, 4, [b(p.colour_start), b(p.peak), b(p.fall_end), b(p.leafout)]);
@@ -100,9 +104,11 @@
           if (since > 0.0 && since < wrapDay(leafout - end)) cover = 0.0;
         }
       }
-      // blossom (hub #47): over the leaves from the blossom base + start to + end
+      // blossom (hub #47): over the leaves from the blossom base + start to + end, only
+      // for large trees (blue 255) and only from afar: a tint looks wrong up close
       vec4 bwin = floor(prof(idx, 7.0) * 255.0 + 0.5);
-      if (bwin.b > 0.5 && u_bloom >= 0.0) {
+      float far = smoothstep(u_bloomNear, u_bloomFar, length(fsInput.attributes.positionEC));
+      if (bwin.b > 200.0 && u_bloom >= 0.0 && far > 0.0) {
         float bbase = bwin.a < 200.0 ? u_solstice : u_bloom;
         float bstart = bbase + jit + bwin.r - 128.0;
         float bspan = max(1.0, wrapDay(bwin.g - bwin.r));
@@ -110,7 +116,7 @@
         if (bt <= bspan) {
           vec4 bc = prof(idx, 6.0);
           float ramp = max(1.0, u_bloomRamp * bspan);
-          float bw = bc.a * min(1.0, min(bt / ramp, (bspan - bt) / ramp));
+          float bw = bc.a * min(1.0, min(bt / ramp, (bspan - bt) / ramp)) * far;
           if (bw > 0.0) {
             material.diffuse = czm_srgbToLinear(mix(leaf, bc.rgb, bw)) * ratio;
             cover = max(cover, bw);
@@ -173,6 +179,10 @@
                       value: site.solstice_day == null ? (site.lat < 0 ? 354 : 171) : site.solstice_day },
         u_bloomRamp: { type: Cesium.UniformType.FLOAT,
                        value: table.bloom_ramp == null ? 0.3 : table.bloom_ramp },
+        u_bloomNear: { type: Cesium.UniformType.FLOAT,
+                       value: num("bloomnear", table.bloom_near_m == null ? 300 : table.bloom_near_m) },
+        u_bloomFar: { type: Cesium.UniformType.FLOAT,
+                      value: num("bloomfar", table.bloom_far_m == null ? 600 : table.bloom_far_m) },
         u_base: { type: Cesium.UniformType.FLOAT, value: table.code.base },
         u_joff: { type: Cesium.UniformType.FLOAT, value: table.code.jitter_offset },
         u_summer: { type: Cesium.UniformType.VEC3, value: new Cesium.Cartesian3(...summer) },

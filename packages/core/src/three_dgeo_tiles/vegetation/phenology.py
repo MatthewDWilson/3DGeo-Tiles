@@ -15,6 +15,9 @@ source or region profile) and its latitude:
   crosses 10 °C (a mild winter) the coldest day of the 31-day smoothed series plus
   ``MILD_BLOOM_LAG`` days. A profile's optional ``blossom`` window counts from it, or
   with ``"anchor": "solstice"`` from the summer solstice (pōhutukawa flower in summer).
+  Only blossoms with ``"tint": "distant"`` (large trees whose flowers read from afar)
+  colour the crown, and only beyond ``BLOOM_NEAR_M`` from the eye; near trees, and every
+  other flowering species, show their flowers as cards (level 2).
 * **Regime**, by the coldest month: ``continental`` (full colour), ``maritime``
   (weaker), ``mild`` (weak, drawn out) or ``tropical`` (no autumn colour).
 
@@ -32,6 +35,7 @@ the viewer. A future "live" view would pass observed temperatures in place of no
 from __future__ import annotations
 
 import json
+import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from functools import lru_cache
@@ -72,6 +76,11 @@ SOLSTICE_NORTH = 171
 SOLSTICE_SOUTH = 354
 #: Share of a blossom window spent opening (and again fading): a linear ramp each end.
 BLOOM_RAMP = 0.3
+#: A ``"tint": "distant"`` blossom colours the crown only from afar (owner, hub #47, 24
+#: Dec 2026: a tint looks wrong up close): none nearer than BLOOM_NEAR_M from the eye,
+#: full beyond BLOOM_FAR_M, smoothstep between. Near trees show flowers as cards only.
+BLOOM_NEAR_M = 300.0
+BLOOM_FAR_M = 600.0
 #: Search for the autumn crossing from this north-equivalent day (mid July).
 SEARCH_FROM = 200
 
@@ -279,8 +288,35 @@ def _hex(c: str) -> np.ndarray:
     return np.array([int(c[i : i + 2], 16) for i in (0, 2, 4)], dtype=float) / 255.0
 
 
+def blossom_weight(day: int, s: Site, pid: str | None, jitter: int = 0) -> float:
+    """How far into flower a tree of profile ``pid`` is on ``day`` (0-1): the profile's
+    ``strength`` through its window, ramping up and down over the first and last
+    BLOOM_RAMP of it; 0 outside it, without a blossom, or without a blossom base (the
+    tropics). Whatever the tint: flower cards follow this too."""
+    if pid is None:
+        return 0.0
+    b = profile(pid).get("blossom")
+    if not b or s.bloom is None:
+        return 0.0
+    base = solstice_day(s.lat) if b.get("anchor") == "solstice" else s.bloom
+    start = base + jitter + int(b["start"])
+    span = max(1, (int(b["end"]) - int(b["start"])) % YEAR)
+    t = (day - start) % YEAR
+    if t > span:
+        return 0.0
+    ramp = max(1.0, BLOOM_RAMP * span)
+    return max(0.0, float(b["strength"]) * min(1.0, t / ramp, (span - t) / ramp))
+
+
+def distance_fade(distance_m: float) -> float:
+    """The share of a distant blossom tint shown at ``distance_m`` from the eye: 0 up to
+    BLOOM_NEAR_M, 1 from BLOOM_FAR_M, smoothstep between (as GLSL's)."""
+    x = min(1.0, max(0.0, (distance_m - BLOOM_NEAR_M) / (BLOOM_FAR_M - BLOOM_NEAR_M)))
+    return x * x * (3.0 - 2.0 * x)
+
+
 def tree_state(
-    day: int, s: Site, pid: str | None, jitter: int = 0
+    day: int, s: Site, pid: str | None, jitter: int = 0, distance_m: float = math.inf
 ) -> tuple[np.ndarray | None, float]:
     """A tree's leaves on ``day`` (0-based), with ``pid`` its profile (None: evergreen):
     (colour as RGB 0-1, or None for summer green; leaf cover 0-1). ``jitter`` (days)
@@ -292,25 +328,19 @@ def tree_state(
     the end of leaf fall. Leaves are back from the spring base plus the profile's
     leaf-out offset. Without a site peak (tropics) the tree stays green.
 
-    A profile's ``blossom`` then lays its colour over the leaves from the site's blossom
-    base plus ``start`` to plus ``end`` (days): ramping up and down over the first and
-    last BLOOM_RAMP of the window, by at most ``strength``; on a bare crown the flowers
-    show at that share of the leaf cover (cherry blossom before the leaves)."""
+    A profile's ``blossom`` with ``"tint": "distant"`` then lays its colour over the
+    leaves by :func:`blossom_weight` times :func:`distance_fade` of ``distance_m`` (the
+    eye's distance; the default, infinity, is the far view); on a bare crown the flowers
+    show at that share of the leaf cover. Other blossoms (``"tint": "none"``) never tint
+    the leaves: they show as flower cards."""
     if pid is None or s.peak is None:
         return None, 1.0  # evergreen, or no autumn (the tropics): never changes
     p = profile(pid)
     colour, cover = _leaf_state(day, s, p, jitter)
     b = p.get("blossom")
-    if not b or s.bloom is None:
-        return colour, cover
-    base = solstice_day(s.lat) if b.get("anchor") == "solstice" else s.bloom
-    start = base + jitter + int(b["start"])
-    span = max(1, (int(b["end"]) - int(b["start"])) % YEAR)
-    t = (day - start) % YEAR
-    if t > span:
-        return colour, cover
-    ramp = max(1.0, BLOOM_RAMP * span)
-    w = float(b["strength"]) * min(1.0, t / ramp, (span - t) / ramp)
+    if not b or b.get("tint", "none") != "distant":
+        return colour, cover  # flowers as cards only (level 2)
+    w = blossom_weight(day, s, pid, jitter) * distance_fade(distance_m)
     if w <= 0:
         return colour, cover
     leaf = SUMMER if colour is None else colour
@@ -458,6 +488,7 @@ def viewer_table(s: Site) -> dict[str, Any]:
                     "end": int(b["end"]),
                     "strength": float(b["strength"]),
                     "anchor": str(b.get("anchor", "base")),
+                    "tint": str(b.get("tint", "none")),
                 },
             }
         )
@@ -467,6 +498,8 @@ def viewer_table(s: Site) -> dict[str, Any]:
         "summer": "#4A6B35",
         "mild_bare_days": MILD_BARE_DAYS,
         "bloom_ramp": BLOOM_RAMP,
+        "bloom_near_m": BLOOM_NEAR_M,
+        "bloom_far_m": BLOOM_FAR_M,
         "code": {"base": CODE_BASE, "jitter_offset": JITTER_OFFSET},
         "profiles": rows,
     }
