@@ -3612,7 +3612,7 @@
    "added_in": "1.10.0"
   },
   "pinus_pinea": {
-   "genus": "Pinus_pinea",
+   "genus": "Pinus",
    "species": [
     "Pinus pinea"
    ],
@@ -3643,7 +3643,7 @@
    "added_in": "1.10.0"
   },
   "pinus_pinea_small": {
-   "genus": "Pinus_pinea",
+   "genus": "Pinus",
    "species": [],
    "family": "Pinaceae",
    "form": "umbrella_pine",
@@ -3793,7 +3793,7 @@
    "added_in": "1.10.0"
   },
   "acer_negundo": {
-   "genus": "Acer_negundo",
+   "genus": "Acer",
    "family": "Sapindaceae",
    "form": "broad_round",
    "regions": [
@@ -4246,7 +4246,7 @@
    "added_in": "1.10.0"
   },
   "populus_nigra": {
-   "genus": "Populus_nigra",
+   "genus": "Populus",
    "species": [
     "Populus italica",
     "Populus nigra-italica",
@@ -5809,7 +5809,7 @@
    "added_in": "1.11.0"
   },
   "pinus_sylvestris": {
-   "genus": "Pinus_sylvestris",
+   "genus": "Pinus",
    "family": "Pinaceae",
    "form": "pinus_radiata",
    "regions": [
@@ -5841,7 +5841,7 @@
    "added_in": "1.11.0"
   },
   "pinus_sylvestris_small": {
-   "genus": "Pinus_sylvestris",
+   "genus": "Pinus",
    "family": "Pinaceae",
    "form": "conical_conifer",
    "regions": [
@@ -5870,7 +5870,7 @@
    "added_in": "1.11.0"
   },
   "populus_nigra_broad": {
-   "genus": "Populus_nigra_broad",
+   "genus": "Populus",
    "species": [
     "Populus nigra",
     "Populus canadensis",
@@ -6197,7 +6197,7 @@
    "added_in": "1.11.0"
   },
   "pinus_nigra": {
-   "genus": "Pinus_nigra",
+   "genus": "Pinus",
    "source": "ez-tree",
    "seed": 12345,
    "licence": "MIT",
@@ -6230,7 +6230,7 @@
    "added_in": "1.13.0"
   },
   "pinus_nigra_small": {
-   "genus": "Pinus_nigra",
+   "genus": "Pinus",
    "source": "ez-tree",
    "seed": 12345,
    "licence": "MIT",
@@ -6259,7 +6259,7 @@
    "added_in": "1.13.0"
   },
   "picea_pungens": {
-   "genus": "Picea_pungens",
+   "genus": "Picea",
    "source": "ez-tree",
    "seed": 12345,
    "licence": "MIT",
@@ -7437,7 +7437,7 @@
    "added_in": "1.14.0"
   },
   "quercus_palustris": {
-   "genus": "Quercus_palustris",
+   "genus": "Quercus",
    "species": [
     "Quercus palustris",
     "Quercus ellipsoidalis"
@@ -7474,7 +7474,7 @@
    "added_in": "1.14.0"
   },
   "quercus_ilex": {
-   "genus": "Quercus_ilex",
+   "genus": "Quercus",
    "source": "ez-tree",
    "seed": 12345,
    "licence": "MIT",
@@ -7509,7 +7509,7 @@
    "added_in": "1.14.0"
   },
   "quercus_ilex_small": {
-   "genus": "Quercus_ilex",
+   "genus": "Quercus",
    "source": "ez-tree",
    "seed": 12345,
    "licence": "MIT",
@@ -7539,7 +7539,7 @@
    "added_in": "1.14.0"
   },
   "quercus_virginiana": {
-   "genus": "Quercus_virginiana",
+   "genus": "Quercus",
    "source": "ez-tree",
    "seed": 12345,
    "licence": "MIT",
@@ -7779,7 +7779,7 @@
    "added_in": "1.14.0"
   },
   "salix_babylonica": {
-   "genus": "Salix_babylonica",
+   "genus": "Salix",
    "species": [
     "Salix sepulcralis",
     "Salix pendulina"
@@ -7818,7 +7818,7 @@
    "added_in": "1.14.0"
   },
   "prunus_serrulata": {
-   "genus": "Prunus_serrulata",
+   "genus": "Prunus",
    "species": [
     "Prunus sargentii",
     "Prunus subhirtella"
@@ -7856,7 +7856,7 @@
    "added_in": "1.14.0"
   },
   "prunus_cerasifera": {
-   "genus": "Prunus_cerasifera",
+   "genus": "Prunus",
    "species": [
     "Prunus × blireana"
    ],
@@ -7891,7 +7891,7 @@
    "added_in": "1.14.0"
   },
   "acer_palmatum": {
-   "genus": "Acer_palmatum",
+   "genus": "Acer",
    "family": "Sapindaceae",
    "form": "small_multistem",
    "size": "small",
