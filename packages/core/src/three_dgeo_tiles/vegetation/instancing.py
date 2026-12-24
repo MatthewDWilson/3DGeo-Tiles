@@ -173,24 +173,41 @@ class Model:
         return sum(len(q.indices) // 3 for q in self.parts)
 
 
-def _normalised(parts: Sequence[Part]) -> tuple[Part, ...]:
-    """Parts scaled so the model is ``REF_HEIGHT_M`` tall, base at y = 0."""
+def _normalised(parts: Sequence[Part], base: str = "lowest") -> tuple[Part, ...]:
+    """Parts scaled so the model is ``REF_HEIGHT_M`` tall, base at y = 0.
+
+    ``base="lowest"`` puts the lowest vertex at y = 0. ``base="trunk"`` keeps the
+    model's own y = 0 (the trunk base) and lifts any vertex below it to 0, so a weeping
+    curtain that hangs too low lies on the ground instead of lifting the whole tree
+    (m12, batch 9)."""
+    if base not in ("lowest", "trunk"):
+        raise ValueError(f"model base {base!r}: expected 'lowest' or 'trunk'")
     p = np.concatenate([q.positions for q in parts])
-    y0, y1 = float(p[:, 1].min()), float(p[:, 1].max())
+    y0 = 0.0 if base == "trunk" else float(p[:, 1].min())
+    y1 = float(p[:, 1].max())
+    if y1 <= y0:
+        raise ValueError("model has no height above its base")
     k = REF_HEIGHT_M / (y1 - y0)
     out = []
     for q in parts:
         pos = q.positions.astype(np.float64)
         pos[:, 1] -= y0
+        if base == "trunk":
+            pos[:, 1] = np.maximum(pos[:, 1], 0.0)
         out.append(Part(q.name, (pos * k).astype(np.float32), q.normals, q.uvs, q.indices))
     return tuple(out)
 
 
 def load_exported(
-    directory: Path, name: str, leaf_kind: str, bark_kind: str = "broadleaf"
+    directory: Path,
+    name: str,
+    leaf_kind: str,
+    bark_kind: str = "broadleaf",
+    base: str = "lowest",
 ) -> Model:
     """A model in the spike layout (``<name>.json`` and its ``.bin`` files), written by
-    ``eztree_export.mjs`` or ``convert_gltf_tree.py``."""
+    ``eztree_export.mjs`` or ``convert_gltf_tree.py``. ``base`` is the ``models.json``
+    key of that name (see ``_normalised``)."""
     meta = json.loads((directory / f"{name}.json").read_text(encoding="utf-8"))
     parts = []
     bark = "bark" if bark_kind == "broadleaf" else f"bark_{bark_kind}"
@@ -205,7 +222,7 @@ def load_exported(
     licence = meta.get("licence", "MIT (EZ-Tree code, generated geometry); textures generated here")
     return Model(
         name,
-        _normalised(parts),
+        _normalised(parts, base),
         licence=licence,
         source=f"{meta['generator']} preset {meta['preset']!r} seed {meta['seed']}",
     )
