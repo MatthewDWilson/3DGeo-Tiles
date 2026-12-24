@@ -604,9 +604,17 @@ def _mid(m: Model, b: Any) -> Model:
 
 
 def bark_texture(
-    seed: int = 2, size: int = 128, base: tuple[int, int, int] = (92, 76, 60)
+    seed: int = 2,
+    size: int = 128,
+    base: tuple[int, int, int] = (92, 76, 60),
+    kind: str | None = None,
 ) -> bytes:
-    """Tileable bark: vertical streaks plus noise (grey-brown by default)."""
+    """Tileable bark: vertical streaks plus noise (grey-brown by default). ``kind``
+    ``"bamboo"``: a smooth culm with one node ring per tile (see :func:`_bamboo_culm`)."""
+    if kind == "bamboo":
+        return _png(_bamboo_culm(seed, size, base))
+    if kind is not None:
+        raise ValueError(f"unknown bark kind {kind!r}")
     rng = np.random.default_rng(seed)
     cols = rng.normal(0, 1, size)
     cols = np.convolve(np.tile(cols, 3), np.ones(5) / 5, mode="same")[size : 2 * size]
@@ -616,6 +624,25 @@ def bark_texture(
     rgb = np.clip(base_rgb[None, None, :] * (0.6 + 0.8 * v[..., None]), 0, 255)
     rgba = np.concatenate([rgb, np.full((size, size, 1), 255.0)], axis=-1)
     return _png(rgba.astype(np.uint8))
+
+
+def _bamboo_culm(seed: int, size: int, base: tuple[int, int, int]) -> npt.NDArray[np.uint8]:
+    """A bamboo culm (``clump_models.bamboo``): smooth and glossy, faint fine streaks,
+    and a node ring across the tile's top and bottom edge (a pale ridge over a dark
+    groove), so it tiles once per internode along v."""
+    rng = np.random.default_rng(seed)
+    cols = rng.normal(0, 1, size)
+    cols = np.convolve(np.tile(cols, 3), np.ones(3) / 3, mode="same")[size : 2 * size]
+    v = 0.62 + 0.05 * cols[None, :] + 0.03 * rng.normal(0, 1, (size, size))
+    rows = np.arange(size, dtype=np.float64)
+    d = np.minimum(rows, size - rows) / size  # distance from the node, 0..0.5
+    v += 0.12 * np.sin(math.pi * np.clip(d * 2.0, 0, 1))[:, None]  # internode sheen
+    v += np.where(rows < size * 0.03, 0.22, 0.0)[:, None]  # the ridge above the node
+    groove = (rows >= size * 0.97) | ((rows >= size * 0.03) & (rows < size * 0.06))
+    v -= np.where(groove, 0.25, 0.0)[:, None]
+    rgb = np.clip(np.array(base, dtype=np.float64)[None, None, :] * (0.5 + 0.8 * v[..., None]),
+                  0, 255)  # fmt: skip
+    return np.concatenate([rgb, np.full((size, size, 1), 255.0)], axis=-1).astype(np.uint8)
 
 
 MATERIALS: dict[str, dict[str, Any]] = {
