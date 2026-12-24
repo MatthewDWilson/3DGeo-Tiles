@@ -8206,9 +8206,7 @@
     "North America"
    ],
    "season": [
-    "leaf_on",
-    "leaf_off",
-    "autumn"
+    "leaf_on"
    ],
    "source": "ez-tree",
    "recipe": "EZ-Tree 1.1.0 preset 'Oak Large' + overrides swietenia_macrophylla.json",
@@ -8326,8 +8324,7 @@
     "Asia"
    ],
    "season": [
-    "leaf_on",
-    "leaf_off"
+    "leaf_on"
    ],
    "source": "generator",
    "recipe": "three_dgeo_tiles.vegetation.emergent_models.ceiba(seed=211)",
@@ -8489,8 +8486,7 @@
     "Africa"
    ],
    "season": [
-    "leaf_on",
-    "leaf_off"
+    "leaf_on"
    ],
    "source": "generator",
    "recipe": "three_dgeo_tiles.vegetation.baobab_models.digitata(seed=261)",
@@ -8524,8 +8520,7 @@
     "Africa"
    ],
    "season": [
-    "leaf_on",
-    "leaf_off"
+    "leaf_on"
    ],
    "source": "generator",
    "recipe": "three_dgeo_tiles.vegetation.baobab_models.grandidieri(seed=271)",
@@ -8559,8 +8554,7 @@
     "Africa"
    ],
    "season": [
-    "leaf_on",
-    "leaf_off"
+    "leaf_on"
    ],
    "source": "generator",
    "recipe": "three_dgeo_tiles.vegetation.baobab_models.gregorii(seed=281)",

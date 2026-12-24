@@ -275,16 +275,16 @@
     {"name": "cholla", "source": "generated", "leaf": "succulent", "bark": "mesquite", "shapes": ["desert_shrub"], "species": ["Cylindropuntia"], "height_m": [0, 5], "evergreen": true, "by_shape": false},
     {"name": "coconut_palm", "source": "generated", "leaf": "frond", "bark": "palm", "shapes": ["palm"], "species": ["Cocos", "Cocos nucifera"], "height_m": [0, 35], "evergreen": true, "by_shape": false},
     {"name": "frangipani", "source": "generated", "leaf": "strap", "bark": "broadleaf", "shapes": ["round_broadleaf"], "species": ["Plumeria", "Plumeria rubra", "Plumeria obtusa"], "height_m": [0, 10], "by_shape": false},
-    {"name": "swietenia_macrophylla", "source": "exported", "leaf": "swietenia", "bark": "swietenia", "shapes": ["round_broadleaf"], "species": ["Swietenia", "Swietenia macrophylla"], "height_m": [10, 60], "by_shape": false},
+    {"name": "swietenia_macrophylla", "source": "exported", "leaf": "swietenia", "bark": "swietenia", "shapes": ["round_broadleaf"], "species": ["Swietenia", "Swietenia macrophylla"], "height_m": [10, 60], "evergreen": true, "by_shape": false},
     {"name": "hevea_brasiliensis", "source": "exported", "leaf": "hevea", "bark": "hevea", "shapes": ["round_broadleaf"], "species": ["Hevea", "Hevea brasiliensis", "Hevea guianensis", "Hevea pauciflora"], "height_m": [5, 45], "evergreen": true, "by_shape": false},
     {"name": "carapa_guianensis", "source": "exported", "leaf": "carapa", "bark": "carapa", "shapes": ["round_broadleaf"], "species": ["Carapa", "Carapa guianensis", "Carapa surinamensis"], "height_m": [0, 55], "evergreen": true, "by_shape": false},
-    {"name": "ceiba_emergent", "source": "generated", "leaf": "broadleaf", "bark": "broadleaf", "shapes": ["round_broadleaf"], "species": ["Ceiba", "Ceiba pentandra"], "by_shape": false},
+    {"name": "ceiba_emergent", "source": "generated", "leaf": "broadleaf", "bark": "broadleaf", "shapes": ["round_broadleaf"], "species": ["Ceiba", "Ceiba pentandra"], "evergreen": true, "by_shape": false},
     {"name": "dinizia_emergent", "source": "generated", "leaf": "fine", "bark": "broadleaf", "shapes": ["round_broadleaf"], "species": ["Dinizia", "Dinizia excelsa"], "evergreen": true, "by_shape": false},
     {"name": "dipteryx_emergent", "source": "generated", "leaf": "broadleaf", "bark": "broadleaf", "shapes": ["round_broadleaf"], "species": ["Dipteryx", "Dipteryx micrantha"], "evergreen": true, "by_shape": false},
     {"name": "socratea_palm", "source": "generated", "leaf": "strap", "bark": "palm", "shapes": ["palm"], "species": ["Socratea", "Socratea exorrhiza"], "evergreen": true, "by_shape": false},
     {"name": "iriartea_palm", "source": "generated", "leaf": "strap", "bark": "palm", "shapes": ["palm"], "species": ["Iriartea", "Iriartea deltoidea"], "evergreen": true, "by_shape": false},
-    {"name": "baobab_digitata", "source": "generated", "leaf": "broadleaf", "bark": "broadleaf", "shapes": ["round_broadleaf"], "species": ["Adansonia", "Adansonia digitata", "Adansonia kilima"], "by_shape": false},
-    {"name": "baobab_grandidieri", "source": "generated", "leaf": "broadleaf", "bark": "broadleaf", "shapes": ["round_broadleaf"], "species": ["Adansonia grandidieri", "Adansonia za", "Adansonia perrieri", "Adansonia suarezensis"], "by_shape": false},
-    {"name": "baobab_gregorii", "source": "generated", "leaf": "broadleaf", "bark": "broadleaf", "shapes": ["round_broadleaf"], "species": ["Adansonia gregorii", "Adansonia rubrostipa", "Adansonia madagascariensis"], "by_shape": false}
+    {"name": "baobab_digitata", "source": "generated", "leaf": "broadleaf", "bark": "broadleaf", "shapes": ["round_broadleaf"], "species": ["Adansonia", "Adansonia digitata", "Adansonia kilima"], "evergreen": true, "by_shape": false},
+    {"name": "baobab_grandidieri", "source": "generated", "leaf": "broadleaf", "bark": "broadleaf", "shapes": ["round_broadleaf"], "species": ["Adansonia grandidieri", "Adansonia za", "Adansonia perrieri", "Adansonia suarezensis"], "evergreen": true, "by_shape": false},
+    {"name": "baobab_gregorii", "source": "generated", "leaf": "broadleaf", "bark": "broadleaf", "shapes": ["round_broadleaf"], "species": ["Adansonia gregorii", "Adansonia rubrostipa", "Adansonia madagascariensis"], "evergreen": true, "by_shape": false}
   ]
 }
