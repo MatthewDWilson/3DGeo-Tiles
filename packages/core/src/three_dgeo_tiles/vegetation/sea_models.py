@@ -21,7 +21,8 @@ value ± range (clipped to its range where it gives one).
     bole at 40-60 degrees from vertical: crown 30 ± 8 m across and about 20% of the
     height deep, the limb count and angles judgements (the report's estimates);
   - light, feathery foliage of small pinnate leaves (leaflets 3-4 cm, FM 1996), airy
-    enough to show the limbs: clouds of fine-leaf cards;
+    enough to show the limbs in places: 12-16 dense clouds of fine-leaf cards a limb,
+    some dropped into the crown's depth (sub-crowns), so the dome reads as a "mushroom";
   - the giant honey bee's combs (*Apis dorsata*): Starr 1987 found "groups of 1-7 nests
     per tree", "widely dispersed amongst the lower branches", hung from "the underside of
     the lofty branches" (Wallace, quoted there): 1-7 combs a tree, each a half-ellipse
@@ -138,9 +139,9 @@ def _tualang(seed: int) -> tuple[Model, dict[str, Any]]:
 
     segs, deps, _ = cap_crown(
         b, rng, UP * (bole - top_r * 0.2), n_limbs, (30.0, 50.0), crown_r, dome,
-        top_r * rng.uniform(0.4, 0.5), (9, 13), (crown_r * 0.17, crown_r * 0.22), 0.5, 0,
-        leaf=FINE, fine=True, bare=0.55, layer=depth * 0.9, climb=(0.4, 0.6),
-        limb_taper=0.8, taper=0.75, gnarl=0.06, cards=24,
+        top_r * rng.uniform(0.4, 0.5), (12, 16), (crown_r * 0.19, crown_r * 0.24), 0.55, 0,
+        leaf=FINE, fine=True, bare=0.55, layer=depth * 0.6, layer_share=0.4,
+        climb=(0.25, 0.45), limb_taper=0.8, taper=0.75, gnarl=0.06, cards=44,
     )  # fmt: skip
     # the bee combs: under the lower main limbs, widely dispersed
     combs = []
