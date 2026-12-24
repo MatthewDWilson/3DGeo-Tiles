@@ -1179,6 +1179,30 @@
     "https://plants.ces.ncsu.edu/plants/taxodium-distichum/"
    ]
   },
+  "taxodium-mucronatum": {
+   "genus": "Taxodium",
+   "group": "Montezuma cypress (T. mucronatum, now T. huegelii)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "semi-evergreen: the crown thins about 40 +/- 20% Jan-Mar at the end of the dry season, then flushes Mar-Apr (solstice +194..+283 north); an ESTIMATE, the weakest item in the report (sources disagree; no Mexican phenology study). At the cold end of its range it can be fully bare Dec-Mar: not represented. Source facts per the M12 agent's conifers.md report.",
+   "sources": [
+    "Montezuma cypress semi-evergreen, crown thinning Jan-Mar (estimate), per the M12 agent's conifers.md report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 194,
+    "end": 283,
+    "cover": 0.6,
+    "ramp": 21,
+    "words": "thinned January to March (estimate)",
+    "notes": "solstice-anchored (northern hemisphere)"
+   }
+  },
   "tectona": {
    "genus": "Tectona",
    "group": "teak (T. grandis)",
@@ -1349,6 +1373,8 @@
   "Quercus rubra": "quercus-red-oak",
   "Shorea robusta": "shorea-robusta",
   "Swietenia macrophylla": "swietenia",
+  "Taxodium huegelii": "taxodium-mucronatum",
+  "Taxodium mucronatum": "taxodium-mucronatum",
   "Vachellia xanthophloea": "vachellia-xanthophloea"
  }
 }
