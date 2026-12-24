@@ -8647,7 +8647,7 @@
    "added_in": "1.18.0"
   },
   "eucalyptus_regnans": {
-   "genus": "Eucalyptus_regnans",
+   "genus": "Eucalyptus",
    "family": "Myrtaceae",
    "form": "tall_emergent",
    "regions": [
@@ -8685,7 +8685,7 @@
    "added_in": "1.18.0"
   },
   "eucalyptus_regnans_small": {
-   "genus": "Eucalyptus_regnans",
+   "genus": "Eucalyptus",
    "family": "Myrtaceae",
    "form": "tall_emergent",
    "regions": [
@@ -8715,13 +8715,15 @@
     "https://www.inaturalist.org/observations/146099837",
     "https://www.inaturalist.org/observations/411564082"
    ],
-   "species": [],
+   "species": [
+    "Eucalyptus regnans"
+   ],
    "size": "medium",
    "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides eucalyptus_regnans_small.json",
    "added_in": "1.18.0"
   },
   "eucalyptus_deglupta": {
-   "genus": "Eucalyptus_deglupta",
+   "genus": "Eucalyptus",
    "species": [
     "Eucalyptus deglupta"
    ],
@@ -8760,7 +8762,7 @@
    "added_in": "1.18.0"
   },
   "ficus_religiosa": {
-   "genus": "Ficus_religiosa",
+   "genus": "Ficus",
    "species": [
     "Ficus religiosa"
    ],
@@ -8801,10 +8803,9 @@
    "added_in": "1.18.0"
   },
   "vachellia_xanthophloea": {
-   "genus": "Vachellia_xanthophloea",
+   "genus": "Vachellia",
    "species": [
-    "Vachellia xanthophloea",
-    "Acacia xanthophloea"
+    "Vachellia xanthophloea"
    ],
    "family": "Fabaceae",
    "form": "vase_upright",
