@@ -74,6 +74,7 @@ from three_dgeo_tiles.vegetation.emergent_models import (
     out,
     raw_top,
     renamed,
+    spray,
 )
 from three_dgeo_tiles.vegetation.rosette_models import _unit
 
@@ -132,9 +133,33 @@ def _twigs(b: Builder, rng: np.random.Generator, limb: F, r0: float, crown_r: fl
         _limb(b, curve(p, (p + q) / 2 + UP * 0.3, q, 4), r_t, 0.05, 5)
         ends.append(q)
     for e in ends:
-        clump(b, rng, e + UP * 0.2, rng.uniform(*lobe_r), flat, per)
+        foliage(b, rng, e + UP * 0.2, rng.uniform(*lobe_r), flat, per)
         tips.append(e)
     return tips
+
+
+#: Leaf-card size in the crowns (half-width of each small spray, metres; judgement): the
+#: leaf texture is one digitate leaf, so a card much bigger than this reads as one huge
+#: leaf (the first gallery render, lobes 2-5 m across).
+LEAF_SPRAY_M = 0.55
+
+
+def foliage(b: Builder, rng: np.random.Generator, c: F, r: float, flat: float, n: int) -> None:
+    """Foliage filling the volume :func:`clump` would (``n`` lobes about ``r`` across and
+    ``flat`` x that tall about ``c``), drawn as many small sprays of leaf cards."""
+    # the leaves draw from a jumped copy of the stream, and the stream itself advances
+    # exactly as clump's lobes advanced it: trunks and limbs stay as they were per seed
+    sub = np.random.Generator(rng.bit_generator.jumped())  # type: ignore[attr-defined]
+    clump(Builder(), rng, c, r, flat, n)
+    rng = sub
+    count = max(6, round(n * (r / 1.6) ** 2 * 10))
+    for _ in range(count):
+        d = rng.normal(size=3)
+        d *= rng.uniform(0.0, 1.0) ** (1 / 3) / max(float(np.linalg.norm(d)), 1e-9)
+        # kept inside the lobes' volume: the cards' own reach (about one spray size) is
+        # taken off the height, so the crown keeps its sourced top and thickness
+        p = c + np.array([d[0] * r, d[1] * max(r * flat - LEAF_SPRAY_M, 0.1), d[2] * r])
+        spray(b, rng, p, LEAF_SPRAY_M * rng.uniform(0.8, 1.2), 0.5, 4, mat=LEAF)
 
 
 # --- African baobab ----------------------------------------------------------------------
@@ -194,7 +219,7 @@ def _digitata(seed: int) -> tuple[Model, dict[str, float]]:
         q = p * np.array([1.0, 0.0, 1.0]) * 2.5 + out(rng.uniform(0, 2 * math.pi)) * 1.5
         q[1] = dome(float(np.hypot(q[0], q[2]))) - 1.5
         _limb(b, curve(p, (p + q) / 2, q, 4), r * 0.15, 0.06, 5)
-        clump(b, rng, q + UP * 0.2, rng.uniform(2.0, 2.6), 0.6, 2)
+        foliage(b, rng, q + UP * 0.2, rng.uniform(2.0, 2.6), 0.6, 2)
     m = b.model(
         "baobab_digitata", f"three_dgeo_tiles.vegetation.baobab_models.digitata(seed={seed})"
     )
@@ -254,13 +279,13 @@ def _grandidieri(seed: int) -> tuple[Model, dict[str, float]]:
             q = p + out(az + rng.uniform(-0.6, 0.6)) * rng.uniform(0.4, 1.0)
             q[1] = max(p[1] + 0.5, dome(float(np.hypot(q[0], q[2]))) - rng.uniform(0.8, 1.2))
             _limb(b, curve(p, p + (q - p) * np.array([0.3, 0.0, 0.3]), q, 4), r0 * 0.35, 0.04, 5)
-            clump(b, rng, q + UP * 0.15, rng.uniform(1.0, 1.5), 0.5, 2)
+            foliage(b, rng, q + UP * 0.15, rng.uniform(1.0, 1.5), 0.5, 2)
     for _ in range(3):  # tufts over the column's top
         q = out(rng.uniform(0, 2 * math.pi)) * top_r * rng.uniform(0.0, 0.7)
         q[1] = dome(float(np.hypot(q[0], q[2]))) - 1.0
         p = q * np.array([0.5, 0.0, 0.5]) + UP * (col + top_r * 0.3)
         _limb(b, np.array([p, (p + q) / 2, q]), top_r * 0.12, 0.04, 5)
-        clump(b, rng, q + UP * 0.15, rng.uniform(1.2, 1.6), 0.5, 2)
+        foliage(b, rng, q + UP * 0.15, rng.uniform(1.2, 1.6), 0.5, 2)
     m = b.model(
         "baobab_grandidieri",
         f"three_dgeo_tiles.vegetation.baobab_models.grandidieri(seed={seed})",
