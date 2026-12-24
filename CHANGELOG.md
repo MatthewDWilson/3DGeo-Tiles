@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.115.0] — 2026-12-25
+
+- Generated tree bark no longer renders near black: every generated form (and the mid-range twin of every model) was wound against its normals, so the viewer culled the lit outside; `Builder.add` now orients each triangle to its normals. Leaf lobes also tile their texture every metre (`LEAF_TILE_M`), so lobe crowns no longer draw leaves metres across. Library 1.15.0 lock rebuilt (generated models only). PR #159.
+
 ## [0.114.0] — 2026-12-25
 
 - Flower cards, blossom level 2 (hub #47; owner approved the §5.4 change, 24 December): a model with `blossom_card` in models.json gets a third instanced node in the near detail tiles, flower photos on its leaf geometry, codes flagged with blossom_flag (2^20) and the carded leaf with card_flag (2^21); cards replace leaves in the flowering window and are never tinted. Card photos' flower pixels are scaled to the profile's sourced colour at load (leaves, buds and twigs in the card keep theirs; the m12 agent's mask rule), and transparent pixels take the colour so mip levels don't darken distant cards. Generated flower texture as a fallback. Plan §5.4 amendment; ADR 0092 amendment; docs/seasons.md.
