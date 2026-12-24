@@ -189,7 +189,7 @@ def test_cherry_blossom_in_christchurch() -> None:
     assert s.bloom == s.spring
     colour, cover = ph.tree_state(_doy(10, 3), s, "prunus")
     assert colour is not None and cover == 1.0
-    assert [round(v * 255) for v in colour] == [243, 193, 211]  # the full blossom colour
+    assert [round(v * 255) for v in colour] == [245, 220, 228]  # the full blossom colour
     assert ph.tree_state(_doy(11, 15), s, "prunus") == (None, 1.0)
 
 
@@ -207,13 +207,38 @@ def test_blossom_shows_on_a_bare_crown_and_ramps() -> None:
     assert ph.tree_state(end + 2, s, "prunus") == (None, 1.0)
 
 
-def test_mild_sites_blossom_from_the_coldest_day() -> None:
+def test_mild_sites_blossom_from_the_smoothed_coldest_day() -> None:
+    """Auckland never crosses 10 °C: the base is the smoothed minimum plus the lag, and a
+    near-tie between July and August (Northland) no longer moves it by a month."""
     s = _site(AUCKLAND)
     assert s.spring is None and s.bloom is not None
-    coldest = int(np.argmin(ph.daily(AUCKLAND[1])))
-    assert s.bloom == (coldest + ph.MILD_BLOOM_LAG) % ph.YEAR
-    colour, _ = ph.tree_state(_doy(9, 20), s, "prunus")  # cherries in September
+    assert s.bloom == ph.bloom_day(ph.daily(AUCKLAND[1]), AUCKLAND[0], None)
+    colour, _ = ph.tree_state(_doy(9, 10), s, "prunus")  # cherries in September
     assert colour is not None and colour[0] > colour[1]
+    jul_aug = list(AUCKLAND[1])
+    jul_aug[6], jul_aug[7] = 11.9, 11.87
+    aug_jul = list(jul_aug)
+    aug_jul[6], aug_jul[7] = 11.87, 11.9
+    a, b = (ph.site({"monthly_c": m}, -35.7).bloom for m in (jul_aug, aug_jul))
+    assert a is not None and b is not None and abs(a - b) <= 7
+
+
+def test_pohutukawa_counts_from_the_solstice() -> None:
+    """M12's sources: end of November to end of January, wherever the tree grows."""
+    for site in (CHRISTCHURCH, AUCKLAND):
+        s = _site(site)
+        assert ph.tree_state(_doy(11, 20), s, "metrosideros") == (None, 1.0)
+        assert ph.tree_state(_doy(1, 10), s, "metrosideros")[0] is not None
+        assert ph.tree_state(_doy(2, 5), s, "metrosideros") == (None, 1.0)
+    assert ph.solstice_day(45.0) == _doy(6, 21) and ph.solstice_day(-45.0) == _doy(12, 21)
+
+
+def test_prunus_splits_by_species() -> None:
+    assert ph.profile_of("Prunus serrulata") == "prunus-serrulata"
+    assert ph.profile_of("Prunus cerasifera") == "prunus-cerasifera"
+    assert ph.profile_of("Prunus x yedoensis") == "prunus"
+    assert ph.profile_of("Prunus avium") == "prunus"
+    assert ph.profile_of("Magnolia stellata") == "magnolia"
 
 
 def test_partial_blossom_tints_the_leaves() -> None:
@@ -251,11 +276,14 @@ def test_viewer_table_carries_blossom() -> None:
     t = ph.viewer_table(_site(CHRISTCHURCH))
     rows = {p["id"]: p for p in t["profiles"]}
     assert rows["prunus"]["blossom"] == {
-        "colour": "#F3C1D3",
-        "start": -12,
-        "end": 6,
+        "colour": "#F5DCE4",
+        "start": -9,
+        "end": 9,
         "strength": 1.0,
+        "anchor": "base",
     }
+    assert rows["metrosideros"]["blossom"]["anchor"] == "solstice"
+    assert t["site"]["solstice_day"] == ph.SOLSTICE_SOUTH
     assert rows["betula"]["blossom"] is None
     assert t["site"]["bloom_day"] == _site(CHRISTCHURCH).bloom
     assert t["bloom_ramp"] == ph.BLOOM_RAMP

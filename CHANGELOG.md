@@ -4,7 +4,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [0.107.0] — 2026-12-24
 
-- Spring blossom, level 1 (hub #47): flowering trees colour in spring on the seasons slider: cherry, Callery pear, apple, dogwood, horse chestnut, rowan, black locust and jacaranda, and the evergreen pōhutukawa at Christmas (phenology profiles 1.2.0; ADR 0092 amendment; docs/seasons.md). Viewer URL bloom=<day>. Products built with the slider get new fingerprints.
+- Spring blossom, level 1 (hub #47): flowering trees colour in spring on the seasons slider: cherries (Yoshino, Kanzan type, cherry plum), magnolia, Callery pear, apple, dogwood, horse chestnut, rowan, black locust and jacaranda, and the evergreen pōhutukawa at Christmas (phenology profiles 1.2.0; ADR 0092 amendment; docs/seasons.md). Viewer URL bloom=<day>. Products built with the slider get new fingerprints.
 
 ## [0.106.0] — 2026-12-24
 

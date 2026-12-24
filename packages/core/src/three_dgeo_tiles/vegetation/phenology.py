@@ -12,8 +12,9 @@ source or region profile) and its latitude:
 * **Spring base** (leaf-out of the earliest genera; lower confidence): the day the
   daily mean rises through 10 °C, plus seven days.
 * **Blossom base** (hub #47, level 1): the spring base, or where the daily mean never
-  crosses 10 °C (a mild winter) the coldest day plus ``MILD_BLOOM_LAG`` days. A
-  profile's optional ``blossom`` window counts from it.
+  crosses 10 °C (a mild winter) the coldest day of the 31-day smoothed series plus
+  ``MILD_BLOOM_LAG`` days. A profile's optional ``blossom`` window counts from it, or
+  with ``"anchor": "solstice"`` from the summer solstice (pōhutukawa flower in summer).
 * **Regime**, by the coldest month: ``continental`` (full colour), ``maritime``
   (weaker), ``mild`` (weak, drawn out) or ``tropical`` (no autumn colour).
 
@@ -62,7 +63,13 @@ THRESHOLD_B = 0.2
 SPRING_C = 10.0
 SPRING_LAG = 7
 #: Blossom base where the daily mean never crosses SPRING_C: the coldest day plus this.
-MILD_BLOOM_LAG = 70  # Auckland: cherries in September, pōhutukawa at Christmas
+MILD_BLOOM_LAG = 50  # from the smoothed minimum (M12's check against sources, 24 Dec)
+#: Days of the running mean the mild-site minimum is taken on: the interpolated series
+#: is nearly flat in winter, and its raw minimum flips between months (Northland).
+BLOOM_SMOOTH_DAYS = 31
+#: The summer solstice (0-based day of year): 21 June in the north, 21 December south.
+SOLSTICE_NORTH = 171
+SOLSTICE_SOUTH = 354
 #: Share of a blossom window spent opening (and again fading): a linear ramp each end.
 BLOOM_RAMP = 0.3
 #: Search for the autumn crossing from this north-equivalent day (mid July).
@@ -132,7 +139,16 @@ def bloom_day(series: np.ndarray, lat: float, spring: int | None) -> int:
     (north-equivalent) series plus MILD_BLOOM_LAG."""
     if spring is not None:
         return spring
-    return _calendar((int(np.argmin(_north(series, lat))) + MILD_BLOOM_LAG) % YEAR, lat)
+    n = _north(series, lat)
+    half = BLOOM_SMOOTH_DAYS // 2
+    padded = np.concatenate([n[-half:], n, n[:half]])
+    smooth = np.convolve(padded, np.ones(BLOOM_SMOOTH_DAYS) / BLOOM_SMOOTH_DAYS, "valid")
+    return _calendar((int(np.argmin(smooth)) + MILD_BLOOM_LAG) % YEAR, lat)
+
+
+def solstice_day(lat: float) -> int:
+    """The summer solstice (0-based day of year) at latitude ``lat``."""
+    return SOLSTICE_SOUTH if lat < 0 else SOLSTICE_NORTH
 
 
 def regime(monthly: Sequence[float]) -> tuple[str, float, float]:
@@ -169,6 +185,7 @@ class Site:
             "threshold_c": round(self.threshold_c, 2),
             "source": self.source,
             "bloom_day": self.bloom,
+            "solstice_day": solstice_day(self.lat),
         }
 
 
@@ -286,7 +303,8 @@ def tree_state(
     b = p.get("blossom")
     if not b or s.bloom is None:
         return colour, cover
-    start = s.bloom + jitter + int(b["start"])
+    base = solstice_day(s.lat) if b.get("anchor") == "solstice" else s.bloom
+    start = base + jitter + int(b["start"])
     span = max(1, (int(b["end"]) - int(b["start"])) % YEAR)
     t = (day - start) % YEAR
     if t > span:
@@ -295,8 +313,8 @@ def tree_state(
     w = float(b["strength"]) * min(1.0, t / ramp, (span - t) / ramp)
     if w <= 0:
         return colour, cover
-    base = SUMMER if colour is None else colour
-    return base * (1 - w) + _hex(b["colour"]) * w, max(cover, w)
+    leaf = SUMMER if colour is None else colour
+    return leaf * (1 - w) + _hex(b["colour"]) * w, max(cover, w)
 
 
 def _leaf_state(
@@ -439,6 +457,7 @@ def viewer_table(s: Site) -> dict[str, Any]:
                     "start": int(b["start"]),
                     "end": int(b["end"]),
                     "strength": float(b["strength"]),
+                    "anchor": str(b.get("anchor", "base")),
                 },
             }
         )

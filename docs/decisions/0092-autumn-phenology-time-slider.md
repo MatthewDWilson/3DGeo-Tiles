@@ -100,8 +100,8 @@ The `phenology` feature-ID set and `extras.phenology` add to the output contract
 ## Amendment (24 December 2026): spring blossom, level 1 (hub #47)
 
 - **Owner's decision:** the owner approved blossom colours as a basic view, with real flower textures for selected species to follow in the library.
-- **Data:** a profile may carry `blossom` (`colour`, `start`, `end`, `strength`). Profiles 1.2.0 add it to eight deciduous profiles and a new evergreen profile, `metrosideros`, which carries blossom only.
-- **The blossom base:** the site's spring base, or where there is none (a mild winter), the coldest day plus `MILD_BLOOM_LAG` (70). It is written as `site.bloom_day`, and there is none in the tropics.
+- **Data:** a profile may carry `blossom` (`colour`, `start`, `end`, `strength`). Profiles 1.2.0 add it to deciduous profiles (with the m12 agent's source check: cherry split into Yoshino, Kanzan type and cherry plum; magnolia added) and a new evergreen profile, `metrosideros`, which carries blossom only.
+- **The blossom base:** the site's spring base, or where there is none (a mild winter), the coldest day of the 31-day smoothed series plus `MILD_BLOOM_LAG` (50). The raw minimum of the interpolated series flips between months where July and August are nearly equal (Northland). A profile with `"anchor": "solstice"` counts from the summer solstice instead (`site.solstice_day`); the pōhutukawa uses it. It is written as `site.bloom_day`, and there is none in the tropics.
 - **The sum:** `tree_state` and the viewer's shader do the same sum.
   - **Colour:** the leaf colour is mixed towards the blossom colour by `strength` × a ramp (`BLOOM_RAMP`, 30% of the window at each end).
   - **Cover:** the leaf cover is at least that weight, so a bare crown flowers.

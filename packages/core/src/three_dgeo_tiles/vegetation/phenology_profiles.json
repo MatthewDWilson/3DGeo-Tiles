@@ -1,6 +1,6 @@
 {
  "version": "1.2.0",
- "_note": "Autumn phenology by genus (ADR 0092), from the M12 agent's table of 21 Dec 2026 (scripts/phenology/build_profiles.py). Offsets are days: leafout from the spring base, the others from the site's peak. Colours run from first turning to peak to late; summer green is the renderer's own. Colour words are sourced; hex colours and offsets are estimates, marked [U] in the notes where unverified. A genus maps to its first group; species named in a group map to that group. Blossom (1.2.0, hub #47 level 1): an optional 'blossom' per profile, colour, window start and end in days from the site's blossom base (the spring base, or for mild sites without a 10 °C crossing the coldest day plus 70), and strength (how much of the crown it covers). Evergreen profiles carry blossom only.",
+ "_note": "Autumn phenology by genus (ADR 0092), from the M12 agent's table of 21 Dec 2026 (scripts/phenology/build_profiles.py). Offsets are days: leafout from the spring base, the others from the site's peak. Colours run from first turning to peak to late; summer green is the renderer's own. Colour words are sourced; hex colours and offsets are estimates, marked [U] in the notes where unverified. A genus maps to its first group; species named in a group map to that group. Blossom (1.2.0, hub #47 level 1): an optional 'blossom' per profile, colour, window start and end in days from the site's blossom base (the spring base, or for mild sites without a 10 °C crossing the coldest day of the 31-day smoothed series plus 50; with \"anchor\": \"solstice\", the summer solstice), and strength (how much of the crown it covers). Evergreen profiles carry blossom only. Blossom values for prunus, the Prunus splits, jacaranda, magnolia and metrosideros checked against sources by the M12 agent (24 Dec 2026; [V-s] = verified against sources, still site-dependent).",
  "profiles": {
   "acer-red-orange": {
    "genus": "Acer",
@@ -269,12 +269,12 @@
     "https://plants.ces.ncsu.edu/plants/jacaranda-mimosifolia/"
    ],
    "blossom": {
-    "colour": "#8E72C8",
-    "start": 40,
-    "end": 80,
+    "colour": "#8B7ECF",
+    "start": 25,
+    "end": 70,
     "strength": 1.0,
-    "words": "violet, on a nearly bare crown in late spring",
-    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
+    "words": "lavender-blue over the whole crown, while leafless",
+    "notes": "dates [V-s]: Sydney Nov peak, Grafton 27 Oct-4 Nov, NZ late Oct-early Dec, against the mild base; colour [U] from NCSU/Garden Clinic words"
    }
   },
   "juglans": {
@@ -356,6 +356,35 @@
    "sources": [
     "https://plants.ces.ncsu.edu/plants/liriodendron-tulipifera/"
    ]
+  },
+  "magnolia": {
+   "genus": "Magnolia",
+   "group": "deciduous magnolias (M. x soulangeana, M. stellata, M. kobus, M. denudata)",
+   "habit": "deciduous",
+   "colours": [
+    "#B8A848",
+    "#B8903A",
+    "#8A6A3A"
+   ],
+   "leafout": -4,
+   "colour_start": -7,
+   "peak": 3,
+   "fall_end": 18,
+   "colour_words": "Brown/Copper, Gold/Yellow; 'leaves turn yellow-brown before abscission' (M. x soulangeana)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "autumn dates [U] (generic); flowers before the leaves",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/magnolia-x-soulangeana/",
+    "https://mortonarb.org/plant-and-protect/trees-and-plants/saucer-magnolia/"
+   ],
+   "blossom": {
+    "colour": "#EED3DD",
+    "start": -26,
+    "end": -6,
+    "strength": 0.85,
+    "words": "saucer magnolia white flushed pink-purple, before the leaves",
+    "notes": "dates [V-s, low]: Smithsonian (DC full bloom 2-3 weeks before the Yoshino peak), Morton Arboretum mid-late April; colour [U] from NCSU/Morton words"
+   }
   },
   "malus": {
    "genus": "Malus",
@@ -440,11 +469,12 @@
    "sources": [],
    "blossom": {
     "colour": "#C41E3A",
-    "start": 62,
-    "end": 96,
-    "strength": 0.8,
-    "words": "crimson stamens over the crown",
-    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
+    "start": -23,
+    "end": 37,
+    "strength": 0.75,
+    "anchor": "solstice",
+    "words": "crimson stamens over the crown, late November to January",
+    "notes": "dates [V-s]: RNZ (University of Auckland botanist) end Nov-end Jan, one tree ~1 month, intense ~2 weeks; NZPCN Nov-Dec; anchored on the summer solstice (flowers in summer, not with spring warmth)"
    }
   },
   "nyssa": {
@@ -516,7 +546,7 @@
     "#D2642A",
     "#A8322A"
    ],
-   "leafout": -10,
+   "leafout": 2,
    "colour_start": -18,
    "peak": -5,
    "fall_end": 10,
@@ -527,12 +557,70 @@
     "https://plants.ces.ncsu.edu/plants/prunus-serrulata/"
    ],
    "blossom": {
-    "colour": "#F3C1D3",
-    "start": -12,
-    "end": 6,
+    "colour": "#F5DCE4",
+    "start": -9,
+    "end": 9,
     "strength": 1.0,
-    "words": "ornamental cherry pink (P. serrulata, P. x yedoensis); plums and wild cherries are whiter; flowers before or with the leaves",
-    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
+    "words": "Yoshino cherry (P. x yedoensis) white to blush, before the leaves; wild cherries and plums white",
+    "notes": "dates [V-s]: JMA 1991-2020 Somei-yoshino normals (5 cities), NPS Washington, Cornwall Park and ChristchurchNZ against the ERA5 base: onset median -8 d (SD ~10), full bloom +7 d after onset; colour [U] from NPS/Clemson words"
+   }
+  },
+  "prunus-cerasifera": {
+   "genus": "Prunus",
+   "group": "cherry plum (P. cerasifera, P. x blireana)",
+   "habit": "deciduous",
+   "colours": [
+    "#B8A048",
+    "#C08040",
+    "#8A5A3A"
+   ],
+   "leafout": -36,
+   "colour_start": -14,
+   "peak": -3,
+   "fall_end": 12,
+   "colour_words": "[U] weak",
+   "colour_source": "",
+   "notes": "flowers with the leaves, about 4 weeks before Yoshino",
+   "sources": [
+    "https://nzpcn.org.nz/flora/species/prunus-cerasifera/",
+    "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/cherry-plum/"
+   ],
+   "blossom": {
+    "colour": "#F3E4E6",
+    "start": -38,
+    "end": -18,
+    "strength": 0.85,
+    "words": "cherry plum white (purple-leaved forms pale pink), with or just before the leaves",
+    "notes": "dates [V-s, low]: NZPCN/Flora of NZ Aug-Sep vs Yoshino mid Sep-Oct; Cambridge UBG bud burst 1-4 weeks before Yoshino; colour [U]"
+   }
+  },
+  "prunus-serrulata": {
+   "genus": "Prunus",
+   "group": "Japanese flowering cherry (P. serrulata, Kanzan type)",
+   "habit": "deciduous",
+   "colours": [
+    "#D0A040",
+    "#D2642A",
+    "#A8322A"
+   ],
+   "leafout": 5,
+   "colour_start": -18,
+   "peak": -5,
+   "fall_end": 10,
+   "colour_words": "Brown/Copper, Gold/Yellow, Red/Burgundy (P. serrulata)",
+   "colour_source": "NCSU Plant Toolbox [V]",
+   "notes": "as prunus; flowers two weeks after Yoshino",
+   "sources": [
+    "https://plants.ces.ncsu.edu/plants/prunus-serrulata/",
+    "https://www.nps.gov/subjects/cherryblossom/types-of-trees.htm"
+   ],
+   "blossom": {
+    "colour": "#EBA9C3",
+    "start": 5,
+    "end": 23,
+    "strength": 0.9,
+    "words": "Kanzan-type double clear pink, with bronze young leaves",
+    "notes": "dates [V-s]: NPS 'two weeks later than the Yoshino'; colour [U] from NPS/Clemson words"
    }
   },
   "pyrus-callery": {
@@ -761,6 +849,7 @@
   "Larix": "larix",
   "Liquidambar": "liquidambar",
   "Liriodendron": "liriodendron",
+  "Magnolia": "magnolia",
   "Malus": "malus",
   "Melia": "melia",
   "Metasequoia": "metasequoia",
@@ -787,6 +876,13 @@
   "Acer rubrum": "acer-red-orange",
   "Acer saccharinum": "acer-yellow",
   "Acer saccharum": "acer-red-orange",
+  "Prunus cerasifera": "prunus-cerasifera",
+  "Prunus serrulata": "prunus-serrulata",
+  "Prunus x blireana": "prunus-cerasifera",
+  "Prunus x yedoensis": "prunus",
+  "Prunus yedoensis": "prunus",
+  "Prunus × blireana": "prunus-cerasifera",
+  "Prunus × yedoensis": "prunus",
   "Pyrus calleryana": "pyrus-callery",
   "Quercus alba": "quercus-white",
   "Quercus coccinea": "quercus-red-oak",

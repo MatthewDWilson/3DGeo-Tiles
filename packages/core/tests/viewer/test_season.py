@@ -62,7 +62,7 @@ def test_season_slider(season_page: ViewerPage) -> None:
     assert vp.page.is_visible("#season")
     vp.page.evaluate("document.getElementById('panel').style.display = 'none'")
 
-    summer = _frame(vp, 15)  # mid-January: summer in Christchurch
+    summer = _frame(vp, 45)  # mid-February: summer in Christchurch, pōhutukawa over
     autumn = _frame(vp, site.peak + 3)  # just after the peak
     winter = _frame(vp, 200)  # mid-July: bare
     christmas = _frame(vp, 357)  # 24 December: the pōhutukawa in flower
@@ -87,7 +87,7 @@ def test_season_far_surfaces(season_far_page: ViewerPage) -> None:
     vp = season_far_page
     site = ph.site({"monthly_c": CHRISTCHURCH}, LAT)
     vp.page.evaluate("document.getElementById('panel').style.display = 'none'")
-    summer = _frame(vp, 15)
+    summer = _frame(vp, 45)  # mid-February (the pōhutukawa flowers to late January)
     autumn = _frame(vp, site.peak + 3)
     winter = _frame(vp, 200)
     errors = vp.page.evaluate("window.__test.errors")

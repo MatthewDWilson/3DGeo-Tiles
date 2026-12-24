@@ -112,9 +112,11 @@ vegetation:
 Flowering trees colour in spring (hub #47, level 1: colour only, no flower geometry).
 
 - **Which trees:** a profile in `phenology_profiles.json` may carry `blossom`: a colour, a window (`start`, `end`, in days from the site's blossom base) and a `strength`, the share of the crown it covers.
-  - **Deciduous profiles with blossom:** cherry (`prunus`, pink), Callery pear, apple, dogwood, horse chestnut, rowan, black locust and jacaranda.
+  - **Deciduous profiles with blossom:** cherry (`prunus`, blush white; `prunus-serrulata`, pink; `prunus-cerasifera`, cherry plum), magnolia, Callery pear, apple, dogwood, horse chestnut, rowan, black locust and jacaranda.
   - **Evergreens:** a profile with `habit: evergreen` carries blossom only, with no autumn and no winter. The first is the pōhutukawa (`Metrosideros`, crimson at Christmas). An evergreen tree of a deciduous genus, such as cherry laurel, gets no seasons.
-- **The blossom base:** the spring base. Where the daily mean never falls below 10 °C (Auckland), it is the coldest day plus 70 days. There is no blossom in the tropics yet.
+- **The blossom base:** the spring base. Where the daily mean never falls below 10 °C (Auckland), it is the coldest day of the 31-day smoothed series plus 50 days. There is no blossom in the tropics yet.
+- **Summer flowering:** a profile with `"anchor": "solstice"` counts from the summer solstice instead. The pōhutukawa uses it and flowers from late November to late January.
+- **Sources:** the m12 agent checked the cherry (Yoshino, Kanzan type, cherry plum), magnolia, jacaranda and pōhutukawa values against published flowering dates. Expect about ±10 days at any one site.
 - **How it shows:** the colour ramps up over the first 30% of the window and fades over the last 30%. Where the crown is still bare (cherries flower before their leaves), the flowers show at that share of the crown.
 - **The URL:** `bloom=<day>` moves the blossom base for one view, and `bloom=-1` turns blossom off.
 - **Values:** the colours and dates are estimates, marked `[U]` in the table. Real flower textures for selected species are level 2 (the tree library).

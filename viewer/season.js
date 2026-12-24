@@ -31,7 +31,7 @@
 
   // Profiles as an N x 8 RGBA8 texture: rows 0-3 colours, row 4 offsets (+128), row 5
   // flags (autumn window, colour count), row 6 blossom colour (alpha: strength), row 7
-  // blossom window (start, end +128; has blossom).
+  // blossom window (start, end +128; has blossom; alpha 128: from the solstice).
   function profileTexture(table) {
     const n = table.profiles.length;
     const data = new Uint8Array(n * ROWS * 4);
@@ -43,7 +43,8 @@
       const bl = p.blossom;
       if (bl) {
         set(i, 6, [...hexRgb(bl.colour), Math.round(255 * bl.strength)]);
-        set(i, 7, [b(bl.start), b(bl.end), 255, 255]);
+        // alpha: 255 counts from the blossom base, 128 from the summer solstice
+        set(i, 7, [b(bl.start), b(bl.end), 255, bl.anchor === "solstice" ? 128 : 255]);
       }
       cols.forEach((c, r) => set(i, r, [...hexRgb(c), 255]));
       set(i, 4, [b(p.colour_start), b(p.peak), b(p.fall_end), b(p.leafout)]);
@@ -102,7 +103,8 @@
       // blossom (hub #47): over the leaves from the blossom base + start to + end
       vec4 bwin = floor(prof(idx, 7.0) * 255.0 + 0.5);
       if (bwin.b > 0.5 && u_bloom >= 0.0) {
-        float bstart = u_bloom + jit + bwin.r - 128.0;
+        float bbase = bwin.a < 200.0 ? u_solstice : u_bloom;
+        float bstart = bbase + jit + bwin.r - 128.0;
         float bspan = max(1.0, wrapDay(bwin.g - bwin.r));
         float bt = wrapDay(u_day - bstart);
         if (bt <= bspan) {
@@ -167,6 +169,8 @@
         u_spread: { type: Cesium.UniformType.FLOAT, value: site.spread },
         u_mildBare: { type: Cesium.UniformType.FLOAT, value: table.mild_bare_days },
         u_bloom: { type: Cesium.UniformType.FLOAT, value: bloom },
+        u_solstice: { type: Cesium.UniformType.FLOAT,
+                      value: site.solstice_day == null ? (site.lat < 0 ? 354 : 171) : site.solstice_day },
         u_bloomRamp: { type: Cesium.UniformType.FLOAT,
                        value: table.bloom_ramp == null ? 0.3 : table.bloom_ramp },
         u_base: { type: Cesium.UniformType.FLOAT, value: table.code.base },
