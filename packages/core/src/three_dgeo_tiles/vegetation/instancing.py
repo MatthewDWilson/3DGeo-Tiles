@@ -748,6 +748,10 @@ FORM_MODULES: dict[str, tuple[str, ...]] = {
     "emergent_models": ("ceiba_emergent", "dinizia_emergent", "dipteryx_emergent"),
     "stiltpalm_models": ("socratea_palm", "iriartea_palm"),
     "baobab_models": ("baobab_digitata", "baobab_grandidieri", "baobab_gregorii"),
+    "nzforest_models": ("kauri_mature", "kauri_ricker", "nikau_palm"),
+    "africa_models": ("quiver_tree", "kigelia_sausage"),
+    "samerica_models": ("wax_palm", "ombu", "silk_floss"),
+    "sea_models": ("tualang", "keruing"),
 }
 
 
