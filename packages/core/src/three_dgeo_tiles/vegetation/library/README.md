@@ -5,7 +5,7 @@ The instanced tree, palm, shrub and plant models that the vegetation stage place
 | File | What it is |
 |---|---|
 | `VERSION` | The library version. Bump it whenever any model, texture or the layout changes. The history is in `CHANGELOG.md`. |
-| `models.json` | Which models exist and how the stage picks them: crown shapes, species, height, evergreen, stretch, and the optional crown colour fields `crown_gain` (a brightness factor, under 1 darker) and `crown_palette` (`[{colour, weight}]`, used instead of the style's palette for a hue the style can't give, such as blue spruce). |
+| `models.json` | Which models exist and how the stage picks them: crown shapes, species, height, evergreen, stretch, and the optional crown colour fields `crown_gain` (a brightness factor, under 1 darker) and `crown_palette` (`[{colour, weight}]`, used instead of the style's palette for a hue the style can't give, such as blue spruce); and `base` (`"lowest"`, the default, puts the lowest vertex on the ground; `"trunk"` keeps the trunk base as the origin and lays anything lower on the ground, for weeping curtains). |
 | `taxa.json` | Taxon to crown form to archetype (ADR 0091): cultivar rules, species and genus forms, spelling fixes. |
 | `catalogue.json` | The description of each model for people, the coverage table and the gallery: genus, family, regions, size, source and recipe, licence, texture credits, references. Measured values are not kept here. |
 | `library.lock` | The sha256 of every file of the built library. A rebuild of this `VERSION` must give these bytes. |

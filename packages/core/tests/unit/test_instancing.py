@@ -54,6 +54,28 @@ def test_models_are_normalised(tmp_path: Path) -> None:
     assert "MIT" in m.licence
 
 
+def _part(ys: list[float]) -> inst.Part:
+    pos = np.array([[0.0, y, 0.0] for y in ys], np.float32)
+    return inst.Part(
+        "bark",
+        pos,
+        np.zeros_like(pos),
+        np.zeros((len(ys), 2), np.float32),
+        np.array([0, 1, 2], np.uint32),
+    )
+
+
+def test_trunk_base_keeps_the_origin_and_grounds_low_curtains() -> None:
+    """m12 batch 9: weeping curtains below the trunk base must not lift the tree."""
+    parts = [_part([0.0, 20.0, -4.0])]  # trunk base 0, top 20, a curtain tip 4 below
+    (low,) = inst._normalised(parts)
+    assert low.positions[:, 1].tolist() == pytest.approx([40 / 24, 10.0, 0.0])  # lifted, shrunk
+    (trunk,) = inst._normalised(parts, "trunk")
+    assert trunk.positions[:, 1].tolist() == pytest.approx([0.0, 10.0, 0.0])  # tip grounded
+    with pytest.raises(ValueError, match="expected"):
+        inst._normalised(parts, "roots")
+
+
 def test_cabbage_tree_is_deterministic() -> None:
     a, b = inst.cabbage_tree(7), inst.cabbage_tree(7)
     assert a.triangles == b.triangles > 100
