@@ -317,7 +317,13 @@ def rebuild_models(
         if spec["source"] == "exported":
             if models_dir is None:
                 raise GalleryError(f"{name}: an exported model needs --models-dir")
-            m = inst.load_exported(models_dir, name, spec["leaf"], spec.get("bark", "broadleaf"))
+            m = inst.load_exported(
+                models_dir,
+                name,
+                spec["leaf"],
+                spec.get("bark", "broadleaf"),
+                spec.get("base", "lowest"),
+            )
         else:
             m = gen[name]()
         lm = inst.library_model(m)

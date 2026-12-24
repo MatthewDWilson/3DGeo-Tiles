@@ -2,7 +2,7 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.106.0] — 2026-12-24
+## [0.107.0] — 2026-12-24
 
 - Tree library 1.13.0, batch 8 of the genus models (hub #22, #47), the next trees by frequency across the city inventories, OSM and GBIF:
   - **Genus models** in a medium and a small size (one size group each, chosen by tree height): Abies (fir), Sequoia (coast redwood; giant sequoia uses it too), Grevillea (silky oak), Banksia, Syzygium (lilly pilly), Eugenia, Myrcia, Umbellularia (California bay), Erythrina (coral tree), Delonix (flame tree, which leaves the generic `raintree` model), Syringa (tree lilac), Sambucus (elder), Mangifera (mango) and Tecoma (yellow bells).
@@ -12,6 +12,10 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 - `taxa.json` 1.10.0: Eugenia, Erythrina, Mangifera and Myrcia join the genera; Tecomaria → Tecoma; 62 more `species_fixes`, among them the inventory "Eugenia" that are Syzygium and the current names *Acmena smithii* and *Waterhousea floribunda* → Syzygium.
 - `scripts/phenology/build_profiles.py` writes version 1.1.0, so regenerating from the table reproduces `phenology_profiles.json` (impl's ginkgo colours, #139).
 - `docs/evidence/tree-library/batch8-contact.jpg`: the batch's 31 models.
+
+## [0.106.0] — 2026-12-24
+
+- Tree library: optional models.json key `base` for exported models; `"trunk"` keeps the trunk base as the origin and lays geometry below it on the ground, so weeping curtains can hang low without lifting the tree (m12, batch 9). No model uses it yet; no product change.
 
 ## [0.105.0] — 2026-12-24
 
