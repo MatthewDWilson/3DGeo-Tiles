@@ -345,3 +345,23 @@ def test_authors_and_plain_names_are_unchanged() -> None:
     assert parse("Populus nigra L.") == parse("Populus nigra")
     assert res("Quercus robur L.").via == res("Quercus robur").via
     assert parse("Quercus robur Linnaeus").epithet == "robur"
+
+
+@pytest.mark.parametrize(
+    ("name", "model"),
+    [
+        ("Ceiba pentandra", "ceiba_emergent"),
+        ("Ceiba speciosa", None),  # silk floss tree: not the kapok form (own form later)
+        ("Adansonia za", "baobab_grandidieri"),
+        ("Adansonia digitata", "baobab_digitata"),
+        ("Swietenia macrophylla", "swietenia_macrophylla"),
+        ("Swietenia mahagoni", None),  # small spherical crown: not the emergent
+        ("Hevea braziliensis", "hevea_brasiliensis"),  # species fix
+        ("Dinizia excelsa", "dinizia_emergent"),
+        ("Parkia pendula", "umbrella_emergent"),
+        ("Socratea exorrhiza", "socratea_palm"),
+    ],
+)
+def test_iconic_species_resolve(name: str, model: str | None) -> None:
+    """Library 1.16.0 (hub #47): the owner's iconic species, and their close relatives."""
+    assert res(name).model == model

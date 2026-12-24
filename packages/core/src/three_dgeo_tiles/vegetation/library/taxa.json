@@ -488,6 +488,18 @@
   },
   "Swietenia humilis": {
    "form": "broad_round"
+  },
+  "Ceiba speciosa": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Ceiba insignis": {
+   "form": "broad_round",
+   "leaf": "D"
+  },
+  "Ceiba chodatii": {
+   "form": "broad_round",
+   "leaf": "D"
   }
  },
  "genera": {
