@@ -1286,9 +1286,9 @@ class VegetationStage:
                         leaf_off = True
                         leaf_off_trees += 1
                 pheno_code = 0
-                bloom_pid = (
-                    phenology.blossom_profile_of(taxon) if slider and not deciduous else None
-                )
+                # a non-deciduous tree changes only through an evergreen blossom or a
+                # dry-season window (phenology.steady_profile_of)
+                bloom_pid = phenology.steady_profile_of(taxon) if slider and not deciduous else None
                 if slider and (deciduous or bloom_pid):
                     # its own stream: a tree's dates shift by a few days, nothing else moves
                     pid = bloom_pid if bloom_pid is not None else phenology.profile_of(taxon)

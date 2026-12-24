@@ -133,6 +133,22 @@ Flowering trees show their flowers in season (hub #47). The owner judged (24 Dec
 
 ![Flowering profiles through the year, Christchurch and Auckland](evidence/vegetation-blossom-year.jpg)
 
+## Dry-season leaf-off
+
+Some trees of the seasonally dry tropics and subtropics lose their leaves in the dry season rather than in autumn. These trees change even at tropical sites, which have no autumn.
+
+- **Which trees:** a profile in `phenology_profiles.json` may carry `dry`, a window in days from the site's summer solstice (`start`, `end`), the leaf `cover` inside it (0 bare) and a `ramp` in days at each end (default 21).
+  - **Profiles:**
+    - the baobabs: African (`adansonia-digitata`, also the default for the genus), Madagascan (`adansonia-grandidieri`, also *A. za*, *A. rubrostipa*, *A. madagascariensis* and *A. suarezensis*), *A. perrieri* and the Australian boab (`adansonia-gregorii`), all bare for 4 to 7 months;
+    - kapok (`ceiba`): mostly bare, cover 0.15, for about 12 weeks;
+    - *Dinizia*: light thinning, cover 0.7 (weak source);
+    - big-leaf mahogany (`swietenia`, *S. macrophylla* only): near-leafless, cover 0.3, for about 6 weeks (judgement).
+  - **Sources and marks:** ADR 0092, amendment "Dry-season leaf-off", gives the sources, with the inferred, weak and judgement marks.
+  - **Evergreen draws:** a tree with a dry profile gets its seasons even when the build draws it evergreen. Kapok is evergreen in the species table.
+- **How it shows:** the crown thins to its cover over the ramp, stays there, and fills again at the end. The leaf colour doesn't change. Where a site also has an autumn, the lower cover wins.
+- **Timing:** the window counts from the summer solstice (21 June north, 21 December south), so it mirrors by hemisphere, as the dry seasons roughly do. The baobab is bare about May–October in southern Africa and about November–April in the Sahel.
+- **Known limit:** near the equator the solstice flips with the sign of the latitude, but dry seasons don't follow the equator exactly. So one window per species can be wrong at some near-equatorial sites. A dry season from rainfall normals would be the proper fix (future work).
+
 ## Driving the season from live weather
 
 The tiles hold no weather. A seasonal product carries the site's **climate-normal** dates

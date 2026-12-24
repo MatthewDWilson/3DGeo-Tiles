@@ -128,7 +128,11 @@ def test_profiles_are_consistent() -> None:
             assert 0 < bl["strength"] <= 1 and 0 < bl["end"] - bl["start"] < 120, pid
         for c in p["colours"]:
             assert len(c) == 7 and c.startswith("#"), (pid, c)
-        if p["habit"] == "deciduous":
+        if p.get("dry"):  # a dry-season window, never an autumn one
+            d = p["dry"]
+            assert 0 <= d["cover"] < 1 and 0 < (d["end"] - d["start"]) % ph.YEAR < 300, pid
+            assert p["colour_start"] is None and p["fall_end"] is None, pid
+        elif p["habit"] == "deciduous":
             assert p["colours"] and p["fall_end"] is not None, pid
     for name, pid in {**doc["genera"], **doc["species"]}.items():
         assert pid in doc["profiles"], name
@@ -340,3 +344,147 @@ def test_hawthorn_and_kowhai_flower_from_the_solstice() -> None:
         assert ph.blossom_weight(_doy(12, 1), s, "sophora") == 0.0
         # neither tints: small trees, flowers by card only
         assert ph.tree_state(_doy(9, 20), s, "sophora") == (None, 1.0)
+
+
+# -- dry-season leaf-off (ADR 0092 amendment) -------------------------------------------
+
+#: Bulawayo-like (southern Africa, lat -20) and Sahel-like (lat +13) normals: tropical by
+#: the coldest month or mild, with or without a peak; the dry window counts from the
+#: solstice either way.
+SOUTHERN_AFRICA = (-20.0, [24.0, 23.5, 23.0, 21.0, 18.5, 16.0, 16.0, 18.5, 22.0, 24.0, 24.0, 24.0])
+SAHEL = (13.0, [24.0, 27.0, 30.0, 32.0, 32.0, 30.0, 27.0, 26.0, 27.0, 28.0, 27.0, 25.0])
+LLANOS = (8.0, [27.0, 28.0, 29.0, 29.0, 28.0, 27.0, 27.0, 27.0, 27.5, 27.5, 27.5, 27.0])
+
+
+@pytest.mark.parametrize("site", [SOUTHERN_AFRICA, SAHEL, LLANOS, TROPICAL])
+def test_dry_windows_need_no_autumn_peak(site: tuple[float, list[float]]) -> None:
+    s = _site(site)
+    if site in (SAHEL, LLANOS, TROPICAL):
+        assert s.peak is None  # no autumn: only the dry window changes the crown
+    covers = {ph.tree_state(d, s, "adansonia-digitata")[1] for d in range(ph.YEAR)}
+    assert min(covers) == 0.0 and max(covers) == 1.0
+
+
+def test_baobab_bare_in_the_local_dry_season() -> None:
+    south, north = _site(SOUTHERN_AFRICA), _site(SAHEL)
+    assert north.peak is None
+    assert ph.tree_state(_doy(8, 15), south, "adansonia-digitata") == (None, 0.0)
+    assert ph.tree_state(_doy(1, 15), south, "adansonia-digitata") == (None, 1.0)
+    assert ph.tree_state(_doy(2, 15), north, "adansonia-digitata") == (None, 0.0)
+    assert ph.tree_state(_doy(8, 15), north, "adansonia-digitata") == (None, 1.0)
+    # Madagascan baobabs: bare June to September only
+    assert ph.dry_cover(_doy(7, 15), south, "adansonia-grandidieri") == 0.0
+    assert ph.dry_cover(_doy(11, 15), south, "adansonia-grandidieri") == 1.0
+    assert ph.dry_cover(_doy(5, 1), south, "adansonia-grandidieri") == 1.0
+    assert ph.dry_cover(_doy(8, 1), south, "adansonia-gregorii") == 0.0
+    assert ph.dry_cover(_doy(1, 15), south, "adansonia-gregorii") == 1.0
+
+
+def test_ceiba_thins_and_dinizia_barely_does() -> None:
+    s = _site(LLANOS)
+    assert s.peak is None
+    assert ph.tree_state(_doy(2, 1), s, "ceiba") == (None, pytest.approx(0.15))
+    assert ph.tree_state(_doy(7, 1), s, "ceiba") == (None, 1.0)
+    covers = [ph.dry_cover(d, s, "dinizia") for d in range(ph.YEAR)]
+    assert min(covers) == pytest.approx(0.7) and max(covers) == 1.0
+
+
+def test_dry_window_ramps_and_jitters() -> None:
+    s = _site(SOUTHERN_AFRICA)
+    d = ph.profile("adansonia-digitata")["dry"]
+    start = (ph.solstice_day(s.lat) + d["start"]) % ph.YEAR
+    end = (ph.solstice_day(s.lat) + d["end"]) % ph.YEAR
+    r = ph.DRY_RAMP
+    assert ph.dry_cover(start, s, "adansonia-digitata") == 1.0
+    assert ph.dry_cover(start + r // 3, s, "adansonia-digitata") == pytest.approx(1 - (r // 3) / r)
+    assert ph.dry_cover(start + r, s, "adansonia-digitata") == 0.0
+    assert ph.dry_cover(end - r, s, "adansonia-digitata") == 0.0
+    assert ph.dry_cover(end - 7, s, "adansonia-digitata") == pytest.approx(1 - 7 / r)
+    assert ph.dry_cover(end + 1, s, "adansonia-digitata") == 1.0
+    # monotone down the ramp, up the other
+    down = [ph.dry_cover(start + k, s, "adansonia-digitata") for k in range(r + 1)]
+    assert down == sorted(down, reverse=True)
+    # a tree's jitter shifts the whole window
+    for j in (-ph.JITTER_DAYS, ph.JITTER_DAYS):
+        for k in (0, 5, r, 100, 180):
+            day = (start + k) % ph.YEAR
+            assert ph.dry_cover((day + j) % ph.YEAR, s, "adansonia-digitata", j) == (
+                ph.dry_cover(day, s, "adansonia-digitata")
+            )
+    # dinizia's own 14-day ramp, and the ramp never exceeds half the window
+    dz = ph.profile("dinizia")["dry"]
+    z0 = (ph.solstice_day(s.lat) + dz["start"]) % ph.YEAR
+    assert ph.dry_cover(z0 + 7, s, "dinizia") == pytest.approx(1 - 0.3 * 7 / 14)
+
+
+def test_dry_window_takes_the_minimum_with_autumn(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A profile with both would take the lower cover; no shipped profile has both, so
+    a synthetic one checks the sum (and leaves the autumn colour alone)."""
+    s = _site(BURLINGTON)
+    assert s.peak is not None
+    fake = {**ph.profile("ulmus"), "dry": {"start": 30, "end": 60, "cover": 0.4}}
+    real = ph.profile
+    monkeypatch.setattr(ph, "profile", lambda pid: fake if pid == "fake" else real(pid))
+    mid = ph.solstice_day(s.lat) + 45  # early August: in leaf, inside the dry window
+    assert ph.tree_state(mid, s, "ulmus") == (None, 1.0)
+    assert ph.tree_state(mid, s, "fake") == (None, pytest.approx(0.4))
+    assert ph.tree_state(s.peak + 3, s, "fake")[0] is not None  # autumn colour kept
+    assert ph.tree_state(20, s, "fake") == (None, 0.0)  # still bare in winter
+
+
+def test_profiles_without_dry_are_unchanged_by_it() -> None:
+    for site in (BURLINGTON, CHRISTCHURCH, TEMPE, TROPICAL, SAHEL):
+        s = _site(site)
+        for pid in ph.profile_ids():
+            if ph.profile(pid).get("dry"):
+                continue
+            assert {ph.dry_cover(d, s, pid) for d in range(0, ph.YEAR, 3)} == {1.0}
+
+
+def test_steady_profiles_add_only_dry_trees() -> None:
+    """A tree drawn non-deciduous gets a code through an evergreen blossom (as before)
+    or a dry window (new); every other taxon is as before."""
+    assert ph.steady_profile_of("Metrosideros excelsa") == "metrosideros"
+    assert ph.steady_profile_of("Prunus laurocerasus") is None
+    assert ph.steady_profile_of("Pinus radiata") is None
+    assert ph.steady_profile_of(None) is None
+    assert ph.steady_profile_of("Ceiba pentandra") == "ceiba"
+    assert ph.steady_profile_of("Ceiba") == "ceiba"
+    assert ph.steady_profile_of("Dinizia excelsa") == "dinizia"
+    assert ph.steady_profile_of("Dipteryx odorata") is None  # no leaf-habit source
+    assert ph.steady_profile_of("Adansonia") == "adansonia-digitata"
+    assert ph.steady_profile_of("Adansonia za") == "adansonia-grandidieri"
+    assert ph.steady_profile_of("Adansonia perrieri") == "adansonia-perrieri"
+    assert ph.steady_profile_of("Adansonia gregorii") == "adansonia-gregorii"
+    doc = ph.profiles()
+    for name in [*doc["genera"], *doc["species"], "Pittosporum", "Pinus"]:
+        if not ph.profile(ph.profile_of(name)).get("dry"):
+            assert ph.steady_profile_of(name) == ph.blossom_profile_of(name), name
+
+
+def test_viewer_table_carries_dry_windows() -> None:
+    t = ph.viewer_table(_site(SAHEL))
+    rows = {p["id"]: p for p in t["profiles"]}
+    assert rows["adansonia-digitata"]["dry"] == {
+        "start": 130,
+        "end": 315,
+        "cover": 0.0,
+        "ramp": ph.DRY_RAMP,
+    }
+    assert rows["dinizia"]["dry"] == {"start": 186, "end": 228, "cover": 0.7, "ramp": 14}
+    assert rows["ceiba"]["dry"]["cover"] == 0.15
+    # rows without a dry window carry no key, so they read as before
+    assert "dry" not in rows["betula"] and "dry" not in rows[ph.GENERIC]
+    assert t["site"]["solstice_day"] == ph.SOLSTICE_NORTH and t["site"]["peak_day"] is None
+
+
+def test_mahogany_species_only_brief_window() -> None:
+    """Big-leaf mahogany only (judgement on length): near-leafless about 1 Sep to mid-Oct
+    in Pará; the other Swietenia species have no profile."""
+    assert ph.steady_profile_of("Swietenia macrophylla") == "swietenia"
+    assert ph.profile_of("Swietenia mahagoni") == ph.GENERIC
+    assert ph.steady_profile_of("Swietenia humilis") is None
+    s = _site(TROPICAL)  # lat -2.9
+    assert ph.tree_state(_doy(9, 25), s, "swietenia") == (None, pytest.approx(0.3))
+    assert ph.tree_state(_doy(8, 1), s, "swietenia") == (None, 1.0)
+    assert ph.tree_state(_doy(11, 1), s, "swietenia") == (None, 1.0)

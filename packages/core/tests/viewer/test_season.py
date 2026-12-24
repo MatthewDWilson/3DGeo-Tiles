@@ -147,3 +147,45 @@ def test_season_blossom_cards(season_cards_page: ViewerPage) -> None:
     assert dark[0] > 0.7 * dark[1], f"carded tree lost its leaves in summer: {dark}"
     plain = _changed(summer, flower)[1]
     assert plain["red_shift"] < 10, f"the plain cherry tinted up close: {plain}"
+
+
+#: As in conftest's dry product: a tropical site in the south, no autumn peak.
+DRY_MONTHLY = [26.0, 26.0, 25.0, 24.0, 21.0, 18.5, 18.5, 21.0, 24.0, 26.0, 26.0, 26.0]
+DRY_LAT = -20.0
+
+
+def test_season_dry_leaf_off(season_dry_page: ViewerPage) -> None:
+    """Dry-season leaf-off (ADR 0092 amendment) at a site with no autumn peak: the
+    baobab is bare and the kapok mostly bare on 1 August (the southern dry season) and
+    both in leaf in mid-January; the evergreen never changes. The shader's cover agrees
+    with ``tree_state``."""
+    vp = season_dry_page
+    site = ph.site({"monthly_c": DRY_MONTHLY}, DRY_LAT)
+    assert site.peak is None
+    assert vp.page.evaluate("window.__test.season")["peak"] == -1
+    jan, aug = 14, 212  # 15 January, 1 August
+    assert ph.tree_state(jan, site, "adansonia-digitata") == (None, 1.0)
+    assert ph.tree_state(aug, site, "adansonia-digitata") == (None, 0.0)
+    assert ph.tree_state(jan, site, "ceiba")[1] == 1.0
+    assert abs(ph.tree_state(aug, site, "ceiba")[1] - 0.15) < 1e-9
+    vp.page.evaluate("document.getElementById('panel').style.display = 'none'")
+    wet, dry = _frame(vp, jan), _frame(vp, aug)
+    wet2 = _frame(vp, 30)  # end of January: still in leaf
+    errors = vp.page.evaluate("window.__test.errors")
+    assert not errors and not [e for e in vp.console_errors if "shader" in e.lower()]
+    leaf = [_leaves(wet), _leaves(dry)]
+    c = _changed(wet, dry)
+    # the baobab bare (cover 0), the kapok at about its cover (0.15), the evergreen as is
+    assert c[0]["n"] > 500 and leaf[1][0] <= 0.05 * leaf[0][0], ("baobab", c, leaf)
+    assert c[1]["n"] > 300 and 0.05 * leaf[0][1] < leaf[1][1] < 0.4 * leaf[0][1], ("kapok", leaf)
+    assert c[2]["n"] < 50, f"the evergreen changed: {c[2]}"
+    assert max(x["n"] for x in _changed(wet, wet2)) < 50, "changed in the wet season"
+
+
+def _leaves(frame: np.ndarray) -> list[int]:
+    """Per third of the frame: leaf pixels of the stand-in trees (pale blue-grey in this
+    light; the ground is green, the bark dark), below the horizon and above the logo."""
+    h, w, _ = frame.shape
+    g = frame[2 * h // 5 : h - 50]
+    m = (g[..., 2] > 140) & (g[..., 1] < g[..., 2] + 25)
+    return [int(m[:, k * w // 3 : (k + 1) * w // 3].sum()) for k in range(3)]
