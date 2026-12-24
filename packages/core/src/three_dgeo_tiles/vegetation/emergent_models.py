@@ -358,15 +358,26 @@ def renamed(model: Model, names: dict[str, str]) -> Model:
 
 
 def bark_fallback(base: tuple[int, int, int], seed: int) -> Callable[[], bytes]:
-    from three_dgeo_tiles.vegetation.instancing import bark_texture
+    """A generated bark texture, made when called. The import waits until then: these
+    are built at module level, and ``instancing`` imports the form modules itself."""
 
-    return lambda: bark_texture(seed=seed, base=base)
+    def make() -> bytes:
+        from three_dgeo_tiles.vegetation.instancing import bark_texture
+
+        return bark_texture(seed=seed, base=base)
+
+    return make
 
 
 def leaf_fallback(kind: str, seed: int) -> Callable[[], bytes]:
-    from three_dgeo_tiles.vegetation.instancing import leaf_texture
+    """A generated leaf texture, made when called (see :func:`bark_fallback`)."""
 
-    return lambda: leaf_texture(kind, seed=seed)
+    def make() -> bytes:
+        from three_dgeo_tiles.vegetation.instancing import leaf_texture
+
+        return leaf_texture(kind, seed=seed)
+
+    return make
 
 
 def ceiba(seed: int = 211) -> Model:
