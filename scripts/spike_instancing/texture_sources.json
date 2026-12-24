@@ -3350,6 +3350,231 @@
    "licence": "Public domain",
    "licence_url": null,
    "author": "Rotational"
+  },
+  {
+   "file": "leaf_quercus.png",
+   "kind": "cutout",
+   "description": "English oak (Quercus robur, as Q. pedunculata), a small spray of two lobed leaves (one dark, one pale) with a third small leaf below, upper part of plate 106 of D. N. F. Dietrich, Flora medica (Jena, 1829-1831), cleaned scan on plain paper; contrast 0.5 evens the dark and pale leaves",
+   "title": "Quercus robur - Flora medica, oder, Abbildung der wichtigsten officinellen Pflanzen (Pl. 106) - clean.jpg",
+   "crop": [
+    0.17,
+    0.09,
+    0.84,
+    0.475
+   ],
+   "contrast": 0.5,
+   "page": "https://commons.wikimedia.org/wiki/File:Quercus_robur_-_Flora_medica,_oder,_Abbildung_der_wichtigsten_officinellen_Pflanzen_(Pl._106)_-_clean.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Quercus_robur_-_Flora_medica%2C_oder%2C_Abbildung_der_wichtigsten_officinellen_Pflanzen_%28Pl._106%29_-_clean.jpg",
+   "sha1": "eebde23a0a360cc162cedbe401248e8fd6a40140",
+   "width": 1719,
+   "height": 2265,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "David Nathanael Friedrich Dietrich"
+  },
+  {
+   "file": "bark_quercus.png",
+   "kind": "bark",
+   "description": "Oak (Quercus robur, the native oak of the Efremov town grove, Tula Oblast, Russia) trunk bark: thick, grey-brown, deeply and irregularly furrowed into vertical ridges, straight-on, winter sun",
+   "title": "Efremov Grove - 2026 - Oak bark.jpg",
+   "crop": [
+    0.03,
+    0.3,
+    0.97,
+    0.78
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Efremov_Grove_-_2026_-_Oak_bark.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Efremov_Grove_-_2026_-_Oak_bark.jpg",
+   "sha1": "044afa37580ac69738261f0b86c4ae95d5f6fb9e",
+   "width": 2736,
+   "height": 5504,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Юрий Д.К."
+  },
+  {
+   "file": "leaf_quercus_palustris.png",
+   "kind": "cutout",
+   "description": "Pin oak (Quercus palustris), a spray of three deeply cut, bristle-tipped leaves with narrow lobes and wide sinuses, plate 27 of F. A. Michaux, The North American Sylva (1819), drawn by P.-J. Redouté, background cleaned to white (acorns and frame left out)",
+   "title": "NAS-027 Quercus palustris clean.png",
+   "crop": [
+    0.065,
+    0.05,
+    0.915,
+    0.64
+   ],
+   "background": "border",
+   "contrast": 0.6,
+   "page": "https://commons.wikimedia.org/wiki/File:NAS-027_Quercus_palustris_clean.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/NAS-027_Quercus_palustris_clean.png",
+   "sha1": "a4cc03d22fdf08defada2f4d1dd7e9ad6b80b20a",
+   "width": 2332,
+   "height": 3685,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Pierre-Joseph Redouté (illustrator), Gabriel (engraver); François André Michaux, The North American Sylva"
+  },
+  {
+   "file": "bark_quercus_palustris.png",
+   "kind": "bark",
+   "description": "Pin oak (Quercus palustris) trunk bark, Rock Creek Park, Washington DC, USA: grey-brown, finely and shallowly fissured into low flat ridges, straight-on",
+   "title": "Pin Oak (30755956030).jpg",
+   "crop": [
+    0.42,
+    0.3,
+    0.86,
+    0.98
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Pin_Oak_(30755956030).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Pin_Oak_%2830755956030%29.jpg",
+   "sha1": "d6968eb08f2dccd29bb362da24cd596920e1598e",
+   "width": 4000,
+   "height": 3000,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "author": "Katja Schulz from Washington, D. C., USA"
+  },
+  {
+   "file": "leaf_quercus_ilex.png",
+   "kind": "cutout",
+   "description": "Quercus ilex (holm oak), Auckland Museum Herbarium AK346943 (Rangitoto Island, Auckland, 2013; two seedlings); collector S H Anderson, det. E K Cameron. Image: Auckland Museum. Crop: the upper-right spray of five leathery, elliptic leaves",
+   "title": "Quercus ilex L. (AM AK346943).jpg",
+   "crop": [
+    0.52,
+    0.05,
+    0.98,
+    0.275
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Quercus_ilex_L._(AM_AK346943).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Quercus_ilex_L._%28AM_AK346943%29.jpg",
+   "sha1": "8088a9000a1df8c0f24bd2c0ee9d12323b0c46c9",
+   "width": 4696,
+   "height": 7392,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Ewen Cameron; Auckland Museum"
+  },
+  {
+   "file": "bark_quercus_ilex.png",
+   "kind": "bark",
+   "description": "Holm oak (Quercus ilex) branch bark close-up: grey bark cracked into small squarish plates (the sharp middle region of the photo)",
+   "title": "Quercus ilex´s brunch.jpg",
+   "crop": [
+    0.36,
+    0.29,
+    0.72,
+    0.492
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Quercus_ilex%C2%B4s_brunch.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Quercus_ilex%C2%B4s_brunch.jpg",
+   "sha1": "86819095c8dc858fcf82818099ff38fdb65937fd",
+   "width": 2336,
+   "height": 4160,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Mariiapulido"
+  },
+  {
+   "file": "leaf_magnolia.png",
+   "kind": "cutout",
+   "description": "Southern magnolia (Magnolia grandiflora): a single large, elliptic, leathery, glossy leaf with its petiole, photographed on a plain pale grey background",
+   "title": "FogliaMagnoliaGrandiflora.png",
+   "crop": [
+    0.0,
+    0.14,
+    0.99,
+    0.8
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:FogliaMagnoliaGrandiflora.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/FogliaMagnoliaGrandiflora.png",
+   "sha1": "fd3380e412f75909731dda29f62aaa7bf3632ac8",
+   "width": 2323,
+   "height": 1555,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Lissen"
+  },
+  {
+   "file": "bark_magnolia.png",
+   "kind": "bark",
+   "description": "Cucumber tree (Magnolia acuminata) trunk in a park: grey-brown bark with shallow, narrow, interlacing ridges and fine scales, the plated bark of a mature magnolia",
+   "title": "Magnolia acuminata trunk.JPG",
+   "crop": [
+    0.43,
+    0.25,
+    0.57,
+    0.38
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Magnolia_acuminata_trunk.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Magnolia_acuminata_trunk.JPG",
+   "sha1": "a4bf3d9d9c45fd4b30fd5a4baa5ca60260e85007",
+   "width": 2736,
+   "height": 3648,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "Crusier"
+  },
+  {
+   "file": "leaf_salix.png",
+   "kind": "cutout",
+   "description": "White willow (Salix alba), a leafy shoot with narrow, lanceolate, finely serrate leaves, scanned on a transparent (black) background; the 'Salix alba' caption at the foot is excluded",
+   "title": "Salix alba scanned leaves2.png",
+   "crop": [
+    0.0,
+    0.0,
+    1.0,
+    0.86
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Salix_alba_scanned_leaves2.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Salix_alba_scanned_leaves2.png",
+   "sha1": "844a5bf5f6aa86834f825d92ce674ae929513ab5",
+   "width": 792,
+   "height": 1023,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "Andrikkos",
+   "background": "border"
+  },
+  {
+   "file": "bark_salix.png",
+   "kind": "bark",
+   "description": "Willow (Salix) trunk bark: thick, grey, deeply and irregularly ridged and fissured bark of an old tree, straight-on; the ground at the foot is excluded",
+   "title": "- Willow's Bark 01 -.jpg",
+   "crop": [
+    0.04,
+    0.0,
+    0.54,
+    0.75
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:-_Willow%27s_Bark_01_-.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/-_Willow%27s_Bark_01_-.jpg",
+   "sha1": "cbff1ade4fb02ded40d4d8e3921251e12e933871",
+   "width": 3072,
+   "height": 2048,
+   "licence": "CC BY 2.5",
+   "licence_url": "https://creativecommons.org/licenses/by/2.5",
+   "author": "Nino Barbieri"
+  },
+  {
+   "file": "leaf_acer_palmatum.png",
+   "kind": "cutout",
+   "description": "Japanese maple (Acer palmatum), a twig with three seven-lobed palmate leaves (autumn colour), scanned on white, Berkeley, California, USA (December 2015)",
+   "title": "E20151210-0001—Acer palmatum (23038644233).jpg",
+   "crop": [
+    0.15,
+    0.17,
+    0.81,
+    0.62
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:E20151210-0001%E2%80%94Acer_palmatum_(23038644233).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/E20151210-0001%E2%80%94Acer_palmatum_%2823038644233%29.jpg",
+   "sha1": "c2324c00dceb372e24047feca83387996444a53c",
+   "width": 5896,
+   "height": 8500,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "author": "John Rusk from Berkeley, CA, United States of America",
+   "background": "border"
   }
  ]
 }

@@ -2,6 +2,18 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.109.0] — 2026-12-25
+
+- Tree library 1.14.0, batch 9 of the models (hub #22, #47): species that look clearly different inside genera the library already draws, and the oaks:
+  - **Oaks:** `quercus_medium` and `quercus_small` (English oak, *Q. robur*, 329k inventory trees, and the other deciduous broad oaks; off the generic `oak_medium`); `quercus_palustris` (pin oak); `quercus_ilex` and `quercus_ilex_small` (holm oak and the other evergreen oaks, cork oak among them); `quercus_virginiana` (live oak and coast live oak, a crown about twice as wide as tall).
+  - **Magnolia:** `magnolia_medium` (southern magnolia, evergreen) and `magnolia_small` (saucer and star magnolias, deciduous), off the generic `multistem`.
+  - **Willows:** `salix_medium`, `salix_small` and `salix_babylonica` (weeping willow, whose curtains hang to about 5% of its height, with `"base": "trunk"` from 0.106.0).
+  - **Cherries:** `prunus_serrulata` (Japanese flowering cherry) and `prunus_cerasifera` (cherry plum, purple crown), off `prunus_small`; **Japanese maple** `acer_palmatum`, off `acer_small`.
+
+  Textures come from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). The library zip `trees-1.14.0.zip` is attached to the release.
+- `taxa.json` 1.11.0: leaf habit for the evergreen oaks and the deciduous magnolias; Michelia → Magnolia; *Q. × warei* goes to the column form; 'Tortuosa' no longer counts as weeping; 58 more `species_fixes`.
+- `docs/evidence/tree-library/batch9-contact.jpg`: the batch's 14 models.
+
 ## [0.108.0] — 2026-12-25
 
 - Tree library 1.13.0, batch 8 of the genus models (hub #22, #47), the next trees by frequency across the city inventories, OSM and GBIF:

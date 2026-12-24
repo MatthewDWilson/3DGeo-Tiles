@@ -2,6 +2,18 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.14.0]
+
+- Batch 9 (hub #22, #47): species that look clearly different inside genera the library already draws, and the oaks.
+  - **Quercus** as a genus: `quercus_medium` (English oak, *Q. robur*, 329k inventory trees, and the other deciduous broad oaks) and `quercus_small`, in group `quercus`. *Q. robur* leaves the generic `oak_medium`, which stays the by-shape broadleaf.
+  - **Oak species models** (no group unless stated): `quercus_palustris` (pin oak, a pyramid with drooping lower limbs); `quercus_ilex` with `quercus_ilex_small` in group `quercus_ilex` (holm oak, and the other evergreen oaks: cork, Japanese white, ring-cup, canyon live, kermes and interior live oak); `quercus_virginiana` (live oak and coast live oak, a crown about twice as wide as tall).
+  - **Magnolia** as a genus: `magnolia_medium` (southern magnolia and the evergreen Michelia group) and `magnolia_small` (the deciduous saucer and star magnolias), in group `magnolia`. Magnolia leaves the generic `multistem`.
+  - **Salix**: `salix_medium` (white and crack willow) and `salix_small` (goat willow and the shrub willows), no group; `salix_babylonica` (weeping willow, a balanced crown of curtains that hang to about 5% of its height, with `"base": "trunk"` so the few whip tips below the trunk base lie on the ground), which leaves the generic `weeping` and joins the weeping form.
+  - **Cherries**: `prunus_serrulata` (Japanese flowering and Yoshino cherry, a flat-topped vase) and `prunus_cerasifera` (cherry plum, with a purple `crown_palette` for the 'Pissardii' and 'Nigra' that most inventories hold), off `prunus_small`.
+  - **Japanese maple**: `acer_palmatum`, a low, layered, wide crown, off `acer_small`.
+  - **Textures:** from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`).
+- `taxa.json` 1.11.0: leaf habit for the evergreen oaks (species rules `leaf` "E") and the deciduous magnolias (`leaf` "D"); the Magnolia genus form is `broad_round`; Michelia → Magnolia; *Q. × warei* goes to the column form; 'Tortuosa' no longer matches the weeping rule (corkscrew willow and contorted hazel are upright); the weeping form also draws `salix_babylonica`; 58 more `species_fixes`.
+
 ## [1.13.0]
 
 - Batch 8 (hub #22, #47), the next trees by frequency across all layers:
