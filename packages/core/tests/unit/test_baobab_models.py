@@ -88,7 +88,9 @@ def test_digitata_massive_trunk_and_broad_rounded_crown() -> None:
     assert all(5 <= f["limbs"] <= 9 for f in facts)
     assert all(f["limb_angle_min"] >= 40.0 and f["limb_angle_max"] <= 70.0 for f in facts)
     assert all(10.0 <= f["height"] <= 25.0 and 2.0 <= f["dbh"] <= 4.0 for f in facts)
-    for sd in (261, 2, 3):
+    # massive for its height: slim trunks only on short trees
+    assert all(f["dbh"] >= min(4.0, 0.19 * f["height"]) - 1e-9 for f in facts)
+    for sd in (261, 1, 2, 3):
         m, f = bm._digitata(sd)
         leaves = _metres(m, f, "leaves")
         width = max(np.ptp(leaves[:, 0]), np.ptp(leaves[:, 2]))
@@ -96,7 +98,7 @@ def test_digitata_massive_trunk_and_broad_rounded_crown() -> None:
         # massive: the trunk at breast height is a large share of the height
         dbh = 2 * _radius_at(m, f, 1.3)
         assert dbh == pytest.approx(f["dbh"], rel=0.12)
-        assert dbh / f["top"] > 0.1
+        assert dbh / f["top"] > 0.15
         # rounded: highest in the middle
         r = np.hypot(leaves[:, 0], leaves[:, 2])
         assert leaves[r < 0.25 * width / 2, 1].max() > leaves[r > 0.75 * width / 2, 1].max()

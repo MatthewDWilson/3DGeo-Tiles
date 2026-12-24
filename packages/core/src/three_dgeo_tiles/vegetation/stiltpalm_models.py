@@ -21,15 +21,19 @@ generator draws its palm's numbers per seed, uniformly within the report's value
   - a crownshaft 1.2 ± 0.3 m long (Henderson "90-150 cm"), about 1.2 x the stem
     (judgement);
   - 7 ± 2 spreading fronds (Henderson "leaves 7"; the ± is a judgement), 2.5 ± 0.5 m
-    long, rising about 30 degrees and drooping at the tips, with 20 ± 5 wedge-shaped
+    long, leaving the crownshaft at 25-65 degrees above horizontal, arching up and out
+    and drooping at the tips (angles a judgement), a crown about 4-5 m across (the
+    report's derived figure), with 20 ± 5 wedge-shaped
     pinnae a side, up to 90 x 20 cm, their tips cut off jaggedly (praemorse), set in
     several planes on adults (Zuchowski 2007, via Wikipedia, as the report gives it), so
-    the frond is plumose.
+    the frond is plumose. Only adults are drawn: the flat-pinnae juvenile form (under
+    about 5 m) is not.
 - ``iriartea_palm``: *Iriartea deltoidea*:
   - stem 20 ± 5 m (14-30 m), 22 ± 5 cm across at the base and 18 ± 4 cm at the apex,
     smooth and grey (Henderson 1990);
-  - "more or less ventricose" (Henderson): in some palms a spindle-shaped swelling
-    centred at 40-65% of the stem, 1.6-2.5 x the base diameter (at most 70 cm), the rest
+  - "more or less ventricose" (Henderson): in some palms a long spindle-shaped swelling
+    centred at 40-65% of the stem, near its full width over about a quarter of the stem
+    (its length is a judgement), 1.6-2.5 x the base diameter (at most 70 cm), the rest
     cylindrical or barely swollen (1.0-1.2 x). Henderson says lowland populations are
     usually markedly swollen; the share drawn swollen here (60%) and the swelling's
     position are judgements: no study measures them;
@@ -44,9 +48,10 @@ generator draws its palm's numbers per seed, uniformly within the report's value
     species);
   - a crownshaft 1.1 ± 0.3 m (Henderson "60-150 cm"), slightly wider than the stem
     (judgement);
-  - 5 ± 1 stiff fronds (Henderson "leaves 4-7, stiffly spreading"), 3.5 ± 0.7 m long,
-    arching only slightly, the lower ones about horizontal and the upper rising 40-60
-    degrees (judgement); 20 ± 5 pinnae a side, each split into fan segments, the
+  - 5 ± 1 stiff fronds (Henderson "leaves 4-7, stiffly spreading"), 3.5 ± 0.7 m long
+    (kept within Henderson's rachis of 2-4.3 m), leaving the crownshaft at 5-55 degrees
+    above horizontal and arching only slightly (angles a judgement), a crown about
+    6-7 m across; 20 ± 5 pinnae a side, each split into fan segments, the
     lowest one long and hanging, the others smaller and pointing up and away
     (Henderson), so the frond is ruffled.
 
@@ -134,13 +139,20 @@ def _crownshaft(b: Builder, top: F, r: float, length: float) -> F:
 
 def _frond(b: Builder, rng: np.random.Generator, hub: F, d: F, length: float, sag: float,
            pinnae: int, max_len: float, max_w: float, split: bool,
-           planes: tuple[float, ...]) -> None:  # fmt: skip
+           planes: tuple[float, ...]) -> float:  # fmt: skip
     """A pinnate frond from ``hub`` along ``d``: a thin rachis (a narrow ribbon) arching
     down by ``sag``, ``pinnae`` a side. Unsplit (*Socratea*): wedge pinnae up to
     ``max_len`` x ``max_w``, cycling through the elevations ``planes`` (degrees out of
     the frond's plane) so the frond is plumose. ``split`` (*Iriartea*): each pinna a fan
-    of segments, the lowest long and hanging, the others shorter and pointing up."""
-    pts = arch(hub, d, length, sag, 10)
+    of segments, the lowest long and hanging, the others shorter and pointing up.
+    The rachis is scaled so that its drawn length is ``length`` (``arch`` alone draws
+    it shorter when it rises and sags). Returns that drawn length."""
+
+    def arc(p: F) -> float:
+        return float(np.sum(np.linalg.norm(np.diff(p, axis=0), axis=1)))
+
+    k = length / arc(arch(np.zeros(3), d, length, sag, 10))
+    pts = arch(hub, d, length * k, sag * k, 10)
     ribbon(b, PINNA, pts, np.linspace(0.06, 0.015, len(pts)), keel=0.3)
     tang = np.gradient(pts, axis=0)
     for k in range(pinnae):
@@ -167,6 +179,7 @@ def _frond(b: Builder, rng: np.random.Generator, hub: F, d: F, length: float, sa
                 el = math.radians(rng.uniform(20.0, 60.0))
                 dd = side * sgn * math.cos(el) + nn * math.sin(el) + tt * 0.35
                 _fan(b, q, dd, tt, ln * rng.uniform(0.45, 0.7), max_w * 0.3, 1, 0.1)
+    return arc(pts)
 
 
 def _socratea(seed: int) -> tuple[Model, dict[str, float]]:
@@ -209,16 +222,18 @@ def _socratea(seed: int) -> tuple[Model, dict[str, float]]:
               rng, 5, True, broken=k >= n_roots - broken)  # fmt: skip
     top = path[-1]
     hub = _crownshaft(b, top, r_s, shaft_len)
-    for d in _directions(rng, n_fronds, 40.0, 15.0):
-        ln = frond_len * rng.uniform(0.9, 1.1)
-        _frond(b, rng, hub, d, ln, ln * rng.uniform(0.3, 0.45), n_pinnae, 0.9 * ln / 2.5,
-               0.2, False, (40.0, 5.0, -30.0))  # fmt: skip
+    drawn = []
+    for d in _directions(rng, n_fronds, 65.0, 25.0):  # arching up and out
+        ln = frond_len * rng.uniform(0.92, 1.08)
+        drawn.append(_frond(b, rng, hub, d, ln, ln * rng.uniform(0.22, 0.32), n_pinnae,
+                            0.9 * ln / 2.5, 0.2, False, (40.0, 5.0, -30.0)))  # fmt: skip
     m = b.model(
         "socratea_palm", f"three_dgeo_tiles.vegetation.stiltpalm_models.socratea(seed={seed})"
     )
     facts = {"top": raw_top(b), "stem_h": stem_h, "roots": float(n_roots), "cone": cone,
              "base_r": base_r, "fronds": float(n_fronds), "broken": float(broken),
-             "root_angle": float(np.mean(angles)), "stem_r": r_s}  # fmt: skip
+             "root_angle": float(np.mean(angles)), "stem_r": r_s,
+             "frond_min": min(drawn), "frond_max": max(drawn), "hub_y": float(hub[1])}  # fmt: skip
     return m, facts
 
 
@@ -244,13 +259,15 @@ def _iriartea(seed: int) -> tuple[Model, dict[str, float]]:
     base_r = draw(rng, 0.9, 0.2) / 2
     shaft_len = draw(rng, 1.1, 0.3)
     n_fronds = round(draw(rng, 5.0, 1.0, 4.0, 7.0))
-    frond_len = draw(rng, 3.5, 0.7)
+    frond_len = draw(rng, 3.5, 0.7, 2.2, 3.9)
     n_pinnae = round(draw(rng, 20.0, 5.0))
     lowest = rng.uniform(0.25, 0.4)
     y_foot = lowest - 0.06
-    ts = np.linspace(0.0, 1.0, 16)
+    ts = np.linspace(0.0, 1.0, 26)
     ys = y_foot + (stem_h - shaft_len - y_foot) * ts
-    radii = (r_b + (r_a - r_b) * ts) * (1.0 + (bulge - 1.0) * np.exp(-(((ts - at) / 0.2) ** 2)))
+    # a long spindle: near full width over its middle, about a quarter of the stem long
+    half = rng.uniform(0.12, 0.17)
+    radii = (r_b + (r_a - r_b) * ts) * (1.0 + (bulge - 1.0) * np.exp(-(((ts - at) / half) ** 4)))
     path = np.array([UP * y for y in ys])
     b.tube(STEM, np.vstack([path[0] - UP * r_b * 0.6, path]), np.r_[r_b * 0.5, radii], 10,
            v_scale=0.5)  # fmt: skip
@@ -271,17 +288,19 @@ def _iriartea(seed: int) -> tuple[Model, dict[str, float]]:
         _root(b, UP * y + o * r_b * 0.8, o * rf, draw(rng, 0.025, 0.008, 0.012, 0.035) / 2,
               rng.uniform(0.0, 0.03), rng, 3, rng.uniform() < 0.5)  # fmt: skip
     hub = _crownshaft(b, path[-1], r_a, shaft_len)
-    for d in _directions(rng, n_fronds, 50.0, 0.0):
-        ln = frond_len * rng.uniform(0.9, 1.1)
-        _frond(b, rng, hub, d, ln, ln * rng.uniform(0.08, 0.16), n_pinnae, ln * 0.25, 0.25,
-               True, ())  # fmt: skip
+    drawn = []
+    for d in _directions(rng, n_fronds, 55.0, 5.0):  # stiff, rising up and out
+        ln = frond_len * rng.uniform(0.92, 1.08)
+        drawn.append(_frond(b, rng, hub, d, ln, ln * rng.uniform(0.08, 0.15), n_pinnae,
+                            ln * 0.25, 0.25, True, ()))  # fmt: skip
     m = b.model(
         "iriartea_palm", f"three_dgeo_tiles.vegetation.stiltpalm_models.iriartea(seed={seed})"
     )
     facts = {"top": raw_top(b), "stem_h": stem_h, "roots": float(n_roots), "cone": cone,
              "base_r": base_r, "fronds": float(n_fronds), "swollen": float(swollen),
-             "bulge": bulge, "bulge_at": at, "stem_r": r_b,
-             "root_angle": float(np.mean(angles))}  # fmt: skip
+             "bulge": bulge, "bulge_at": at, "bulge_half": half, "stem_r": r_b,
+             "root_angle": float(np.mean(angles)), "frond_min": min(drawn),
+             "frond_max": max(drawn), "hub_y": float(hub[1])}  # fmt: skip
     return m, facts
 
 
