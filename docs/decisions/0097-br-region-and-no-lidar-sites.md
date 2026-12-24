@@ -164,3 +164,20 @@ The owner chose option (a) on hub #24 ("Mamirauá a"): a box of about 8 km² on 
 - **Canopy heights** agree under forest. Over the whole strip the build is higher, because the Meta/WRI heights put canopy over the bars and edges.
 - **Next:** a general fix for the no-LiDAR ground, for example GLO-30 minus a share of the canopy height fitted on the two comparisons. The owner deferred it (hub #24, 2026-12-23): "we will need to come back to deal with that more generally".
 
+## Amendment: water bodies from the GLO-30 water mask (hub #24 item 2a, 2026-12-24)
+
+Overture maps the Solimões at Mamirauá but not the oxbow lake behind the levee, which the modelled terrain already flattens as water (the `flat_water` mask above). The owner chose to add such water bodies from the terrain model (item 2a).
+
+**Decision:**
+- **The polygons:** the modelled terrain writes a new output, `water` (`water.parquet`). It holds the flattened-water mask traced as polygons, smoothed by an opening and closing of 15 m, with parts under 5,000 m² dropped. The constants live in the code, outside the source parameters, so existing cache keys do not change.
+- **The role:** a new source role, `modelled_water`, and a source `model.mam_eba1012_water` in `br-mamiraua.yml`.
+- **The rule:** the features stage adds a modelled part as a water feature (`water:<source>:<n>.<k>`, provider `modelled`) only when it lies inside the halo, is at least `modelled_water_min_area_m2` (5,000 m²), and stays more than 10 m from the mapped water.
+  - Holes in the mapped water count as mapped.
+  - A part that touches mapped water is left out whole. GLO-30 flattened the rivers at its own (higher) stage, so beyond a mapped bank it floods beaches and sand bars that the map and the imagery show dry. The first build added four such slivers along the Solimões and covered the sand-bar island.
+  - Extending a mapped river where Overture stops short is left for later.
+- **The fingerprint:** the features stage adds the rule's version only where the role is locked, so other products keep their IDs.
+
+**Result at Mamirauá:** one water body added, the oxbow lake, 155,625 m², level 39.5 m (median of 38,346 LiDAR water returns; the river is at 33.5 m). Validator 0 errors; QA pass. Evidence: `docs/evidence/amazon/mamiraua-modelled-water.jpg`.
+
+**Existing locks:** a lock made before this change does not list the new source, so builds from it are unchanged. To add it, run `3dgeo-tiles acquire --only model.mam_eba1012_water` with the site's profile.
+
