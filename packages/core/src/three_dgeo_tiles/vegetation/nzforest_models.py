@@ -156,21 +156,21 @@ def cap_crown(b: Builder, rng: np.random.Generator, base: F, n_limbs: int,
               spread: tuple[float, float] | None = None, layer_share: float = 0.3,
               outward: bool = False) -> tuple[list[Segment], list[float], list[int]]:  # fmt: skip
     """A crown of ``n_limbs`` limbs from ``base`` (the bole's top), each leaving it at
-    ``angles`` (degrees above horizontal) and climbing to a first fork at most ``bare``
-    of the crown's radius out, then forking (:func:`_grow`) to ``per_limb`` foliage
-    clumps set under the crown's surface ``dome(radius)`` in its own sector (some dropped
-    up to ``layer`` metres into the crown, a share ``layer_share`` of them). The first
-    fork is ``climb`` of the way up from the base to the clumps' lowest; the limb thins
-    to ``limb_taper`` there and each fork by ``taper``; with ``gnarl`` each limb is
-    kinked by up to that share of its length (a gnarled or twisted limb). A share ``gap`` of the clumps is left out (sky
-    gaps). Each clump is ``lobes`` lobes about ``clump_r`` across and ``flat`` x that
-    tall (:func:`emergent_models.clump`), or with ``fine`` a cloud of ``cards`` fine-leaf
-    cards (:func:`emergent_models.spray`). With ``spread``, each limb instead runs out
-    along its departure line to a first fork ``spread`` of the crown's radius out,
-    rising only a little more than the line (a wide, flat limb); with ``outward`` too,
-    its clumps lie outside 0.8 x that radius, so the forks spread out and up. Returns the drawn
-    segments (the limbs first), the limbs' departure angles and each twig's fork
-    depth."""
+    ``angles`` (degrees above horizontal) and climbing to a first fork at most ``bare`` of
+    the crown's radius out, then forking (:func:`_grow`) to ``per_limb`` foliage clumps set
+    under the crown's surface ``dome(radius)`` in its own sector (some dropped up to
+    ``layer`` metres into the crown, a share ``layer_share`` of them). The first fork is
+    ``climb`` of the way up from the base to the clumps' lowest; the limb thins to
+    ``limb_taper`` there and each fork by ``taper``; with ``gnarl`` each limb is kinked by
+    up to that share of its length (a gnarled or twisted limb). A share ``gap`` of the
+    clumps is left out (sky gaps). Each clump is ``lobes`` lobes about ``clump_r`` across
+    and ``flat`` x that tall (:func:`emergent_models.clump`), or with ``fine`` a cloud of
+    ``cards`` fine-leaf cards (:func:`emergent_models.spray`). With ``spread``, each limb
+    instead runs out along its departure line to a first fork ``spread`` of the crown's
+    radius out, rising only a little more than the line (a wide, flat limb); with
+    ``outward`` too, its clumps lie outside 0.8 x that radius, so the forks spread out and
+    up. Returns the drawn segments (the limbs first), the limbs' departure angles and each
+    twig's fork depth."""
     limbs: list[Segment] = []
     segs: list[Segment] = []
     deps: list[float] = []
