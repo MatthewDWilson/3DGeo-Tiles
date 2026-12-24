@@ -1286,9 +1286,12 @@ class VegetationStage:
                         leaf_off = True
                         leaf_off_trees += 1
                 pheno_code = 0
-                if slider and deciduous:
+                bloom_pid = (
+                    phenology.blossom_profile_of(taxon) if slider and not deciduous else None
+                )
+                if slider and (deciduous or bloom_pid):
                     # its own stream: a tree's dates shift by a few days, nothing else moves
-                    pid = phenology.profile_of(taxon)
+                    pid = bloom_pid if bloom_pid is not None else phenology.profile_of(taxon)
                     jit = style.rng(f"{fid}/phenology").integers(
                         -phenology.JITTER_DAYS, phenology.JITTER_DAYS + 1
                     )

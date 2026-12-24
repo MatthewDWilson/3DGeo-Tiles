@@ -1,6 +1,6 @@
 {
- "version": "1.1.0",
- "_note": "Autumn phenology by genus (ADR 0092), from the M12 agent's table of 21 Dec 2026 (scripts/phenology/build_profiles.py). Offsets are days: leafout from the spring base, the others from the site's peak. Colours run from first turning to peak to late; summer green is the renderer's own. Colour words are sourced; hex colours and offsets are estimates, marked [U] in the notes where unverified. A genus maps to its first group; species named in a group map to that group.",
+ "version": "1.2.0",
+ "_note": "Autumn phenology by genus (ADR 0092), from the M12 agent's table of 21 Dec 2026 (scripts/phenology/build_profiles.py). Offsets are days: leafout from the spring base, the others from the site's peak. Colours run from first turning to peak to late; summer green is the renderer's own. Colour words are sourced; hex colours and offsets are estimates, marked [U] in the notes where unverified. A genus maps to its first group; species named in a group map to that group. Blossom (1.2.0, hub #47 level 1): an optional 'blossom' per profile, colour, window start and end in days from the site's blossom base (the spring base, or for mild sites without a 10 °C crossing the coldest day plus 70), and strength (how much of the crown it covers). Evergreen profiles carry blossom only.",
  "profiles": {
   "acer-red-orange": {
    "genus": "Acer",
@@ -67,7 +67,15 @@
    "notes": "early browning in Europe from leaf-miner (Cameraria) damage — 'almost all horse chestnuts are affected' in Berlin (berlin.de, V-s)",
    "sources": [
     "https://plants.ces.ncsu.edu/plants/aesculus-hippocastanum/"
-   ]
+   ],
+   "blossom": {
+    "colour": "#F3EEE2",
+    "start": 16,
+    "end": 32,
+    "strength": 0.35,
+    "words": "white candles over the leaves (A. hippocastanum); A. x carnea pink",
+    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
+   }
   },
   "alnus": {
    "genus": "Alnus",
@@ -147,7 +155,15 @@
    "notes": "",
    "sources": [
     "https://plants.ces.ncsu.edu/plants/cornus-florida/"
-   ]
+   ],
+   "blossom": {
+    "colour": "#F5F2E6",
+    "start": 0,
+    "end": 18,
+    "strength": 0.7,
+    "words": "white bracts (C. florida, C. kousa later)",
+    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
+   }
   },
   "fagus": {
    "genus": "Fagus",
@@ -251,7 +267,15 @@
    "sources": [
     "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/jacaranda",
     "https://plants.ces.ncsu.edu/plants/jacaranda-mimosifolia/"
-   ]
+   ],
+   "blossom": {
+    "colour": "#8E72C8",
+    "start": 40,
+    "end": 80,
+    "strength": 1.0,
+    "words": "violet, on a nearly bare crown in late spring",
+    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
+   }
   },
   "juglans": {
    "genus": "Juglans",
@@ -351,7 +375,15 @@
    "notes": "weak colour",
    "sources": [
     "https://plants.ces.ncsu.edu/plants/malus-sargentii/"
-   ]
+   ],
+   "blossom": {
+    "colour": "#F4DCE4",
+    "start": 2,
+    "end": 16,
+    "strength": 0.9,
+    "words": "white flushed pink, with the young leaves",
+    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
+   }
   },
   "melia": {
    "genus": "Melia",
@@ -392,6 +424,28 @@
    "sources": [
     "https://plants.ces.ncsu.edu/plants/metasequoia-glyptostroboides/"
    ]
+  },
+  "metrosideros": {
+   "genus": "Metrosideros",
+   "group": "pōhutukawa (M. excelsa), rātā",
+   "habit": "evergreen",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "evergreen: blossom only (the New Zealand Christmas tree, crimson in December and January)",
+   "sources": [],
+   "blossom": {
+    "colour": "#C41E3A",
+    "start": 62,
+    "end": 96,
+    "strength": 0.8,
+    "words": "crimson stamens over the crown",
+    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
+   }
   },
   "nyssa": {
    "genus": "Nyssa",
@@ -471,7 +525,15 @@
    "notes": "early leaf-out and early colour (cherries among first to turn)",
    "sources": [
     "https://plants.ces.ncsu.edu/plants/prunus-serrulata/"
-   ]
+   ],
+   "blossom": {
+    "colour": "#F3C1D3",
+    "start": -12,
+    "end": 6,
+    "strength": 1.0,
+    "words": "ornamental cherry pink (P. serrulata, P. x yedoensis); plums and wild cherries are whiter; flowers before or with the leaves",
+    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
+   }
   },
   "pyrus-callery": {
    "genus": "Pyrus",
@@ -491,7 +553,15 @@
    "notes": "late; holds leaves into early winter in mild climates [U]",
    "sources": [
     "https://plants.ces.ncsu.edu/plants/pyrus-calleryana/"
-   ]
+   ],
+   "blossom": {
+    "colour": "#F4F3EC",
+    "start": -14,
+    "end": 2,
+    "strength": 1.0,
+    "words": "white, before the leaves",
+    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
+   }
   },
   "quercus-red-oak": {
    "genus": "Quercus",
@@ -556,7 +626,15 @@
    "notes": "late leaf-out",
    "sources": [
     "https://plants.ces.ncsu.edu/plants/robinia-pseudoacacia/"
-   ]
+   ],
+   "blossom": {
+    "colour": "#F2F0E2",
+    "start": 28,
+    "end": 42,
+    "strength": 0.5,
+    "words": "hanging white racemes",
+    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
+   }
   },
   "salix": {
    "genus": "Salix",
@@ -596,7 +674,15 @@
    "notes": "orange-red tint common in Europe [U]",
    "sources": [
     "https://plants.ces.ncsu.edu/plants/sorbus-aucuparia/"
-   ]
+   ],
+   "blossom": {
+    "colour": "#F2EFE2",
+    "start": 20,
+    "end": 34,
+    "strength": 0.45,
+    "words": "flat white corymbs over the leaves",
+    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
+   }
   },
   "taxodium": {
    "genus": "Taxodium",
@@ -678,6 +764,7 @@
   "Malus": "malus",
   "Melia": "melia",
   "Metasequoia": "metasequoia",
+  "Metrosideros": "metrosideros",
   "Nyssa": "nyssa",
   "Platanus": "platanus",
   "Populus": "populus",

@@ -5,7 +5,7 @@ A small product of its own: one vegetation layer, one tile of procedural cabbage
 written in seasonal mode (leaves and bark apart, the phenology feature-ID set), with
 Christchurch's ERA5 normals in ``extras.phenology``. The viewer's shader must compile,
 and the leaves must colour at the peak and fall away in winter, while the evergreen and
-the bark never change.
+the bark never change, except that the evergreen (a pōhutukawa) flowers at Christmas.
 """
 
 from __future__ import annotations
@@ -65,6 +65,7 @@ def test_season_slider(season_page: ViewerPage) -> None:
     summer = _frame(vp, 15)  # mid-January: summer in Christchurch
     autumn = _frame(vp, site.peak + 3)  # just after the peak
     winter = _frame(vp, 200)  # mid-July: bare
+    christmas = _frame(vp, 357)  # 24 December: the pōhutukawa in flower
     errors = vp.page.evaluate("window.__test.errors")
     assert not errors and not [e for e in vp.console_errors if "shader" in e.lower()]
 
@@ -72,8 +73,11 @@ def test_season_slider(season_page: ViewerPage) -> None:
     for k in range(2):  # deciduous: red at the peak, bare in winter
         assert a[k]["n"] > 500 and a[k]["red_shift"] > 25, f"tree {k} autumn: {a[k]}"
         assert w[k]["n"] > 500, f"tree {k} kept its leaves in winter: {w[k]}"
-    # the evergreen and the bark never change
+    # the evergreen and the bark never change in autumn or winter
     assert a[2]["n"] < 50 and w[2]["n"] < 50, (a[2], w[2])
+    # blossom (hub #47): the pōhutukawa turns red at Christmas
+    x = _changed(summer, christmas)[2]
+    assert x["n"] > 500 and x["red_shift"] > 25, f"pōhutukawa at Christmas: {x}"
 
 
 def test_season_far_surfaces(season_far_page: ViewerPage) -> None:
@@ -92,4 +96,4 @@ def test_season_far_surfaces(season_far_page: ViewerPage) -> None:
     for k in range(2):
         assert a[k]["n"] > 500 and a[k]["red_shift"] > 25, f"square {k} autumn: {a[k]}"
         assert w[k]["n"] > 500, f"square {k} kept its leaves in winter: {w[k]}"
-    assert a[2]["n"] < 50 and w[2]["n"] < 50, (a[2], w[2])  # code 0 never changes
+    assert a[2]["n"] < 50 and w[2]["n"] < 50, (a[2], w[2])  # the pōhutukawa: no autumn

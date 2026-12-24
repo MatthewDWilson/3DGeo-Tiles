@@ -95,3 +95,17 @@ The `phenology` feature-ID set and `extras.phenology` add to the output contract
 - Only instanced detail trees change. Far trees (merged meshes) and the mid-level canopy stay as built.
 - Christchurch's coldest month (5.9 °C) falls just under the maritime line (6 °C), so it is treated as continental (full colour). That is a property of the rule, not a tuning.
 - The offsets are estimates until checked against observations. A MODIS check could be done once, later, after the tiles exist.
+
+
+## Amendment (24 December 2026): spring blossom, level 1 (hub #47)
+
+- **Owner's decision:** the owner approved blossom colours as a basic view, with real flower textures for selected species to follow in the library.
+- **Data:** a profile may carry `blossom` (`colour`, `start`, `end`, `strength`). Profiles 1.2.0 add it to eight deciduous profiles and a new evergreen profile, `metrosideros`, which carries blossom only.
+- **The blossom base:** the site's spring base, or where there is none (a mild winter), the coldest day plus `MILD_BLOOM_LAG` (70). It is written as `site.bloom_day`, and there is none in the tropics.
+- **The sum:** `tree_state` and the viewer's shader do the same sum.
+  - **Colour:** the leaf colour is mixed towards the blossom colour by `strength` × a ramp (`BLOOM_RAMP`, 30% of the window at each end).
+  - **Cover:** the leaf cover is at least that weight, so a bare crown flowers.
+  - **Texture:** the shader's profile texture gains two rows (8 in all).
+- **Evergreens that flower:** non-deciduous trees get a phenology code only through an evergreen blossom profile, so cherry laurel does not take the cherry's winter.
+- **Compatibility:** products without `bloom_day` show no blossom.
+- **Evidence:** `docs/evidence/vegetation-blossom-viewer.jpg` (the viewer test: a pōhutukawa at Christmas) and `docs/evidence/vegetation-blossom-year.jpg`.

@@ -150,8 +150,9 @@ def viewer(base_url: str) -> Iterator[ViewerPage]:
 #: ERA5 1991-2020 monthly means, Christchurch (as in test_phenology).
 CHRISTCHURCH = [16.76, 16.67, 14.83, 12.04, 9.48, 6.7, 5.94, 7.11, 9.15, 11.14, 13.05, 15.42]
 LAT = -43.55
-#: Left to right: two deciduous trees, then an evergreen (code 0).
-TREES = [("acer-red-orange", -10.0), ("quercus-red-oak", 0.0), (None, 10.0)]
+#: Left to right: two deciduous trees, then an evergreen that flowers at Christmas
+#: (pōhutukawa: blossom only, hub #47).
+TREES = [("acer-red-orange", -10.0), ("quercus-red-oak", 0.0), ("metrosideros", 10.0)]
 
 
 def season_product(out: Path) -> Path:

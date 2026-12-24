@@ -11,6 +11,9 @@ source or region profile) and its latitude:
   a year, so their dates fall in the opposite months.
 * **Spring base** (leaf-out of the earliest genera; lower confidence): the day the
   daily mean rises through 10 °C, plus seven days.
+* **Blossom base** (hub #47, level 1): the spring base, or where the daily mean never
+  crosses 10 °C (a mild winter) the coldest day plus ``MILD_BLOOM_LAG`` days. A
+  profile's optional ``blossom`` window counts from it.
 * **Regime**, by the coldest month: ``continental`` (full colour), ``maritime``
   (weaker), ``mild`` (weak, drawn out) or ``tropical`` (no autumn colour).
 
@@ -58,6 +61,10 @@ THRESHOLD_B = 0.2
 #: Spring base: the daily mean rises through this (°C), plus SPRING_LAG days.
 SPRING_C = 10.0
 SPRING_LAG = 7
+#: Blossom base where the daily mean never crosses SPRING_C: the coldest day plus this.
+MILD_BLOOM_LAG = 70  # Auckland: cherries in September, pōhutukawa at Christmas
+#: Share of a blossom window spent opening (and again fading): a linear ramp each end.
+BLOOM_RAMP = 0.3
 #: Search for the autumn crossing from this north-equivalent day (mid July).
 SEARCH_FROM = 200
 
@@ -120,6 +127,14 @@ def spring_day(series: np.ndarray, lat: float, celsius: float = SPRING_C) -> int
     return _calendar((int(days[up[0] + 1]) + SPRING_LAG) % YEAR, lat)
 
 
+def bloom_day(series: np.ndarray, lat: float, spring: int | None) -> int:
+    """The blossom base (0-based day): the spring base, else the coldest day of the
+    (north-equivalent) series plus MILD_BLOOM_LAG."""
+    if spring is not None:
+        return spring
+    return _calendar((int(np.argmin(_north(series, lat))) + MILD_BLOOM_LAG) % YEAR, lat)
+
+
 def regime(monthly: Sequence[float]) -> tuple[str, float, float]:
     """(name, colour intensity, spread factor) from the coldest month."""
     cold = min(monthly)
@@ -141,6 +156,7 @@ class Site:
     spread: float
     threshold_c: float
     source: str
+    bloom: int | None = None
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -152,6 +168,7 @@ class Site:
             "spread": self.spread,
             "threshold_c": round(self.threshold_c, 2),
             "source": self.source,
+            "bloom_day": self.bloom,
         }
 
 
@@ -173,15 +190,20 @@ def site(cfg: Mapping[str, Any], lat: float) -> Site:
     spring = cfg.get("spring_day")
     if spring is None:
         spring = spring_day(series, lat, float(cfg.get("spring_c", SPRING_C)))
+    spring = None if spring is None else int(spring)
+    bloom = cfg.get("bloom_day")
+    if bloom is None and peak is not None:  # no blossom in the tropics (level 1)
+        bloom = bloom_day(series, lat, spring)
     return Site(
         lat=lat,
         peak=peak,
-        spring=None if spring is None else int(spring),
+        spring=spring,
         regime=name,
         intensity=intensity,
         spread=spread,
         threshold_c=threshold(lat, a, b),
         source=str(cfg.get("source", "")),
+        bloom=None if bloom is None else int(bloom),
     )
 
 
@@ -207,6 +229,15 @@ GENERIC_PROFILE: dict[str, Any] = {
     "peak": 3,
     "fall_end": 18,
 }
+
+
+def blossom_profile_of(taxon: str | None) -> str | None:
+    """The profile for an evergreen tree that flowers (``habit: evergreen`` with a
+    ``blossom``), else None: an evergreen of a deciduous genus (cherry laurel) gets no
+    deciduous seasons."""
+    pid = profile_of(taxon)
+    p = profile(pid)
+    return pid if p.get("habit") == "evergreen" and p.get("blossom") else None
 
 
 def profile_of(taxon: str | None) -> str:
@@ -242,12 +273,39 @@ def tree_state(
     site's peak (offsets stretched by the regime's spread); colours blend through the
     profile's list by the regime's intensity, and cover falls from the peak to zero at
     the end of leaf fall. Leaves are back from the spring base plus the profile's
-    leaf-out offset. Without a site peak (tropics) the tree stays green."""
+    leaf-out offset. Without a site peak (tropics) the tree stays green.
+
+    A profile's ``blossom`` then lays its colour over the leaves from the site's blossom
+    base plus ``start`` to plus ``end`` (days): ramping up and down over the first and
+    last BLOOM_RAMP of the window, by at most ``strength``; on a bare crown the flowers
+    show at that share of the leaf cover (cherry blossom before the leaves)."""
     if pid is None or s.peak is None:
         return None, 1.0  # evergreen, or no autumn (the tropics): never changes
     p = profile(pid)
+    colour, cover = _leaf_state(day, s, p, jitter)
+    b = p.get("blossom")
+    if not b or s.bloom is None:
+        return colour, cover
+    start = s.bloom + jitter + int(b["start"])
+    span = max(1, (int(b["end"]) - int(b["start"])) % YEAR)
+    t = (day - start) % YEAR
+    if t > span:
+        return colour, cover
+    ramp = max(1.0, BLOOM_RAMP * span)
+    w = float(b["strength"]) * min(1.0, t / ramp, (span - t) / ramp)
+    if w <= 0:
+        return colour, cover
+    base = SUMMER if colour is None else colour
+    return base * (1 - w) + _hex(b["colour"]) * w, max(cover, w)
+
+
+def _leaf_state(
+    day: int, s: Site, p: Mapping[str, Any], jitter: int
+) -> tuple[np.ndarray | None, float]:
+    """The autumn and winter part of :func:`tree_state` (``s.peak`` is set)."""
+    assert s.peak is not None
     if p.get("colour_start") is None or p.get("fall_end") is None:
-        return None, 1.0  # no autumn window (e.g. jacaranda: spring thinning only)
+        return None, 1.0  # no autumn window (evergreen blossom, jacaranda)
     k = s.spread
     start = s.peak + jitter + round(k * p["colour_start"])
     peak = s.peak + jitter + round(k * (p.get("peak") or 0))
@@ -365,6 +423,7 @@ def viewer_table(s: Site) -> dict[str, Any]:
     rows = []
     for pid in profile_ids():
         p = profile(pid)
+        b = p.get("blossom")
         rows.append(
             {
                 "id": pid,
@@ -373,6 +432,14 @@ def viewer_table(s: Site) -> dict[str, Any]:
                 "colour_start": p.get("colour_start"),
                 "peak": p.get("peak"),
                 "fall_end": p.get("fall_end"),
+                "blossom": None
+                if not b
+                else {
+                    "colour": str(b["colour"]).upper(),
+                    "start": int(b["start"]),
+                    "end": int(b["end"]),
+                    "strength": float(b["strength"]),
+                },
             }
         )
     return {
@@ -380,6 +447,7 @@ def viewer_table(s: Site) -> dict[str, Any]:
         "site": s.as_dict(),
         "summer": "#4A6B35",
         "mild_bare_days": MILD_BARE_DAYS,
+        "bloom_ramp": BLOOM_RAMP,
         "code": {"base": CODE_BASE, "jitter_offset": JITTER_OFFSET},
         "profiles": rows,
     }

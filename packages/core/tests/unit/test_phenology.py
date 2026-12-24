@@ -118,7 +118,13 @@ def test_profiles_are_consistent() -> None:
     doc = ph.profiles()
     assert doc["version"]
     for pid, p in doc["profiles"].items():
-        assert p["habit"] in ("deciduous", "semi"), pid
+        assert p["habit"] in ("deciduous", "semi", "evergreen"), pid
+        if p["habit"] == "evergreen":  # blossom only
+            assert p["blossom"] and p["colour_start"] is None and not p["colours"], pid
+        if p.get("blossom"):
+            bl = p["blossom"]
+            assert len(bl["colour"]) == 7 and bl["colour"].startswith("#"), pid
+            assert 0 < bl["strength"] <= 1 and 0 < bl["end"] - bl["start"] < 120, pid
         for c in p["colours"]:
             assert len(c) == 7 and c.startswith("#"), (pid, c)
         if p["habit"] == "deciduous":
@@ -168,3 +174,88 @@ def test_latitude_fallback_is_opposite_by_hemisphere() -> None:
     s = ph.site(ph.latitude_site(-45.0), -45.0)
     assert _date(n.peak).month == 10 and _date(s.peak).month == 4  # type: ignore[arg-type]
     assert "low confidence" in n.source
+
+
+AUCKLAND = (-36.85, [19.5, 19.9, 18.8, 16.6, 14.5, 12.4, 11.5, 11.9, 13.1, 14.4, 15.9, 18.0])
+
+
+def _doy(month: int, d: int) -> int:
+    return (dt.date(2001, month, d) - dt.date(2001, 1, 1)).days
+
+
+def test_cherry_blossom_in_christchurch() -> None:
+    """Hub #47 level 1: pink at the start of October, green by November."""
+    s = _site(CHRISTCHURCH)
+    assert s.bloom == s.spring
+    colour, cover = ph.tree_state(_doy(10, 3), s, "prunus")
+    assert colour is not None and cover == 1.0
+    assert [round(v * 255) for v in colour] == [243, 193, 211]  # the full blossom colour
+    assert ph.tree_state(_doy(11, 15), s, "prunus") == (None, 1.0)
+
+
+def test_blossom_shows_on_a_bare_crown_and_ramps() -> None:
+    """The cherry opens its first flowers before its leaves: cover comes from the
+    blossom, ramping up; the window ends with the tree in leaf."""
+    s = _site(CHRISTCHURCH)
+    p = ph.profile("prunus")
+    b = p["blossom"]
+    start, end = s.bloom + b["start"], s.bloom + b["end"]
+    assert ph._leaf_state(start + 1, s, p, 0) == (None, 0.0)  # bare without blossom
+    _, cover = ph.tree_state(start + 1, s, "prunus")
+    assert 0 < cover < 0.5  # opening
+    assert ph.tree_state((start + end) // 2, s, "prunus")[1] == 1.0
+    assert ph.tree_state(end + 2, s, "prunus") == (None, 1.0)
+
+
+def test_mild_sites_blossom_from_the_coldest_day() -> None:
+    s = _site(AUCKLAND)
+    assert s.spring is None and s.bloom is not None
+    coldest = int(np.argmin(ph.daily(AUCKLAND[1])))
+    assert s.bloom == (coldest + ph.MILD_BLOOM_LAG) % ph.YEAR
+    colour, _ = ph.tree_state(_doy(9, 20), s, "prunus")  # cherries in September
+    assert colour is not None and colour[0] > colour[1]
+
+
+def test_partial_blossom_tints_the_leaves() -> None:
+    s = _site(CHRISTCHURCH)
+    b = ph.profile("aesculus")["blossom"]
+    colour, cover = ph.tree_state(s.bloom + (b["start"] + b["end"]) // 2, s, "aesculus")
+    assert colour is not None and cover == 1.0
+    want = ph.SUMMER * (1 - b["strength"]) + ph._hex(b["colour"]) * b["strength"]
+    assert np.allclose(colour, want)
+
+
+def test_pohutukawa_flowers_at_christmas_and_stays_evergreen() -> None:
+    for site in (CHRISTCHURCH, AUCKLAND):
+        s = _site(site)
+        colour, cover = ph.tree_state(_doy(12, 20), s, "metrosideros")
+        assert colour is not None and colour[0] > 2 * colour[1] and cover == 1.0  # red
+        assert ph.tree_state(_doy(7, 1), s, "metrosideros") == (None, 1.0)
+        assert all(ph.tree_state(d, s, "metrosideros")[1] == 1.0 for d in range(ph.YEAR))
+
+
+def test_blossom_profiles_for_evergreens() -> None:
+    assert ph.blossom_profile_of("Metrosideros excelsa") == "metrosideros"
+    assert ph.blossom_profile_of("Prunus laurocerasus") is None  # evergreen cherry laurel
+    assert ph.blossom_profile_of("Pinus radiata") is None
+    assert ph.blossom_profile_of(None) is None
+
+
+def test_no_blossom_in_the_tropics() -> None:
+    s = _site(TROPICAL)
+    assert s.bloom is None
+    assert {ph.tree_state(d, s, "jacaranda") for d in range(0, ph.YEAR, 5)} == {(None, 1.0)}
+
+
+def test_viewer_table_carries_blossom() -> None:
+    t = ph.viewer_table(_site(CHRISTCHURCH))
+    rows = {p["id"]: p for p in t["profiles"]}
+    assert rows["prunus"]["blossom"] == {
+        "colour": "#F3C1D3",
+        "start": -12,
+        "end": 6,
+        "strength": 1.0,
+    }
+    assert rows["betula"]["blossom"] is None
+    assert t["site"]["bloom_day"] == _site(CHRISTCHURCH).bloom
+    assert t["bloom_ramp"] == ph.BLOOM_RAMP

@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.107.0] — 2026-12-24
+
+- Spring blossom, level 1 (hub #47): flowering trees colour in spring on the seasons slider: cherry, Callery pear, apple, dogwood, horse chestnut, rowan, black locust and jacaranda, and the evergreen pōhutukawa at Christmas (phenology profiles 1.2.0; ADR 0092 amendment; docs/seasons.md). Viewer URL bloom=<day>. Products built with the slider get new fingerprints.
+
 ## [0.106.0] — 2026-12-24
 
 - Tree library: optional models.json key `base` for exported models; `"trunk"` keeps the trunk base as the origin and lays geometry below it on the ground, so weeping curtains can hang low without lifting the tree (m12, batch 9). No model uses it yet; no product change.
