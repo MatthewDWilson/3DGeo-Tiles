@@ -1,0 +1,79 @@
+{
+  "_note": "Leadwood (Combretum imberbe), a mature open-grown savanna tree of about 15 m (form.md: 15 +/- 4 m, crown about 12 m [unsourced]): EZ-Tree 'Oak Medium' in evergreen growth mode for geometry only (no terminal leader shoot, so no spike; the 'deciduous' mode sprawled to twice the spread). A single, slightly crooked trunk (radius 0.2: DBH about 50 cm at 15 m, form 45 +/- 20 cm) forks at about a third of the height into 8 heavy, crooked (gnarliness 0.22) limbs at 48 deg (ascending to spreading), level-2 branches from 40% along each limb at 65 deg under a slight downward force (-0.01) so the branchlets droop, and short level-3 twigs: an open, irregular, lobed crown with see-through gaps (PROTA 'rather open'; WP 'rather sparse'), H:W 1.25 (percentile crown width about 12 m at 15 m). Leaf cards at true scale: size 0.23 at the export height of 10.6 = 0.33 m at 15 m, a spray of about 4.6 leaves across, so each drawn leaf is about 7 cm (real 2.5-8.5 cm, PROTA); 8 cards per twig from 20% along it. Semi-deciduous: the model is evergreen in models.json and the dry spell comes from the 'combretum-imberbe' dry profile. Seed 12345 (Batch 15, iconic species).",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "angle": {
+      "1": 48,
+      "2": 65,
+      "3": 45
+    },
+    "children": {
+      "0": 8,
+      "1": 7,
+      "2": 7
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.01
+    },
+    "gnarliness": {
+      "0": 0.06,
+      "1": 0.22,
+      "2": 0.22,
+      "3": 0.12
+    },
+    "length": {
+      "0": 9,
+      "1": 14,
+      "2": 4.5,
+      "3": 2.5
+    },
+    "radius": {
+      "0": 0.2,
+      "1": 0.7,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 8,
+      "1": 5,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 8,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "start": {
+      "1": 0.25,
+      "2": 0.4,
+      "3": 0.3
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.5,
+      "2": 0.6,
+      "3": 0.7
+    },
+    "twist": {
+      "0": 0,
+      "1": 0.05,
+      "2": 0,
+      "3": 0
+    }
+  },
+  "leaves": {
+    "count": 8,
+    "size": 0.23,
+    "sizeVariance": 0.3,
+    "angle": 40,
+    "start": 0.2
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "_note": "Golden shower tree (Cassia fistula), a mature open-grown street/park tree of about 11 m (form.md): EZ-Tree 'Oak Medium' in evergreen growth mode for geometry only (no terminal leader spike; the tree is a dry-season tree: evergreen in taxa/models, its thinning comes from a dry-season profile). A short straight trunk (radius 0.2: DBH about 40 cm at 11 m, form 35 +/- 15 cm) forks at about 31% of the height (about 3.4 m at 11 m; form bole 2.5 +/- 1 m) into 11 crooked (gnarliness 0.3) spreading limbs at 56 deg, length 12, with 5 and 6 children per level and no upward force: an open, irregular, spreading crown about as wide as tall (percentile W/H 0.97; form 0.9, 0.7-1.2), crown base at 33% of the height. 10 leaf cards per twig from 5% along the twig, size 0.30 (true scale: one card holds the upper part of one paripinnate leaf, five leaflets about 17 cm long drawn; real leaflets 7-15 cm, Konyak and Wani to 21 cm). Seed 12345 (Batch 15, iconic species).",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "angle": {
+      "1": 56,
+      "2": 48,
+      "3": 45
+    },
+    "children": {
+      "0": 11,
+      "1": 5,
+      "2": 6
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0
+    },
+    "gnarliness": {
+      "0": 0.08,
+      "1": 0.3,
+      "2": 0.25,
+      "3": 0.12
+    },
+    "length": {
+      "0": 9,
+      "1": 12,
+      "2": 6,
+      "3": 2.5
+    },
+    "radius": {
+      "0": 0.2,
+      "1": 0.7,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 8,
+      "1": 4,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "start": {
+      "1": 0.16,
+      "2": 0.3,
+      "3": 0.3
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.5,
+      "2": 0.6,
+      "3": 0.7
+    },
+    "twist": {
+      "0": 0,
+      "1": 0.05,
+      "2": 0,
+      "3": 0
+    }
+  },
+  "leaves": {
+    "count": 10,
+    "size": 0.3,
+    "sizeVariance": 0.3,
+    "angle": 40,
+    "start": 0.05
+  }
+}

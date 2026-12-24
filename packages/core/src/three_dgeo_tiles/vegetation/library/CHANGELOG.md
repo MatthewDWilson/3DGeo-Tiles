@@ -2,6 +2,21 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.20.0]
+
+- **Iconic species, second list, continued** (owner, hub #47, 24 Dec 2026): seven species models, each tuned to a sourced form report (`Forms_iconic/` reports; every number with a source, estimates marked). Drawn leaf sizes are checked against the real leaf length. Before this release none of the seven matched a model except the golden shower tree, which was drawn as a generic multi-stemmed shrub:
+  - `combretum_imberbe` (leadwood): a single, slightly crooked trunk with heavy spreading limbs under an open, irregular, grey-green crown (crown palette an estimate), on the "snakeskin" bark of small rectangular plates.
+  - `embothrium_coccineum` (notro, Chilean firebush): a small multi-stemmed evergreen tree with a flower card of its scarlet spring flowers.
+  - `cassia_fistula` (golden shower tree): an open spreading crown with a flower card of the long hanging yellow racemes. Only *Cassia fistula* maps to it. Other *Cassia* species, such as the pink-flowered ones, keep their own form, and the old *Cassia* names of *Senna* species now map to *Senna*.
+  - `paubrasilia_echinata` (pau-brasil, brazilwood): an open rounded crown of small leaflets on dark flaking bark with orange-red patches, with a flower card. "Caesalpinia echinata" now maps to it.
+  - `macadamia_integrifolia` (macadamia; also *M. tetraphylla*): the open-grown park tree that the inventories hold, with a flower card of the cream racemes.
+  - `pterocarpus_indicus` (narra, angsana): a broad dome about as wide as tall, with drooping outer shoots and a flower card of its golden bursts. Only the species maps to it; other *Pterocarpus* species keep the genus form.
+  - `cyrtophyllum_fragrans` (tembusu): near-horizontal tiers of limbs on a straight trunk (form `tiered_broadleaf`). "Fagraea fragrans" and its synonyms map to it; the genus *Fagraea* stays separate.
+- Leaf, bark and flower textures from iNaturalist research-grade observations and Wikimedia Commons (CC BY 2.0–4.0, CC0 or public domain; credited in `library.json`).
+- The leadwood, golden shower tree and narra lose some or all of their leaves in the dry season. They are evergreen in `taxa.json` and `models.json`, and their dry spells come from their dry-season profiles.
+- taxa 1.16.0: genus rules for `Combretum`, `Embothrium`, `Paubrasilia`, `Macadamia`, `Pterocarpus`, `Cyrtophyllum` and `Senna`; species rules; `Cassia` as `broad_round`; and name fixes.
+- `vegetation-genus-family.csv`: rows for Embothrium, Paubrasilia and Cyrtophyllum.
+
 ## [1.19.0]
 
 - **Iconic species, second list, continued** (owner, hub #47, 24 Dec 2026; "keep all those you have suggested … ensure the forms are appropriate (from an ecologist's perspective)"): ten models of six species, each tuned to a sourced form report (`Forms_iconic/` reports; every number with a source, estimates marked):

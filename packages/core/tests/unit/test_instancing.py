@@ -574,6 +574,15 @@ def test_species_only_models_are_never_chosen_by_shape() -> None:
         "durio_zibethinus",
         "durio_zibethinus_small",
     }  # 1.19.0
+    genus |= {
+        "combretum_imberbe",
+        "embothrium_coccineum",
+        "cassia_fistula",
+        "paubrasilia_echinata",
+        "macadamia_integrifolia",
+        "pterocarpus_indicus",
+        "cyrtophyllum_fragrans",
+    }  # 1.20.0
     assert {"weeping", "raintree", "crownshaft_palm", "tree_fern"} | amazon | genus == SPECIES_ONLY
     assert not SPECIES_ONLY & {n for ms in DETAIL_MODELS.values() for n in ms}
     assert {m["name"] for m in TREE_MODELS} >= SPECIES_ONLY
