@@ -106,7 +106,9 @@ def bark(im: Image.Image) -> bytes:
     return inst._png(np.round(rgba * 255).astype(np.uint8))
 
 
-def needle(im: Image.Image, border: bool = False, contrast: float = 1.0) -> bytes:
+def needle(
+    im: Image.Image, border: bool = False, contrast: float = 1.0, fill_holes: bool = False
+) -> bytes:
     """A leaf or needle cutout. ``border``: the background is the crop's edge colour (use
     it for a scan on pure white, where the sheet estimate finds nothing). ``contrast`` < 1
     tones a dark, high-contrast scan down toward its mean before it is made neutral."""
@@ -119,7 +121,12 @@ def needle(im: Image.Image, border: bool = False, contrast: float = 1.0) -> byte
         lum = rgb @ np.array([0.2126, 0.7152, 0.0722])
         sheet = np.median(rgb[lum > np.quantile(lum, 0.6)], axis=0)
     dist = np.linalg.norm(rgb - sheet, axis=-1)
-    alpha = (dist > 0.18).astype(np.uint8) * 255
+    mask = dist > 0.18
+    if fill_holes:  # pale highlights or a line engraving's white leaf interiors
+        from scipy.ndimage import binary_fill_holes
+
+        mask = binary_fill_holes(mask)
+    alpha = mask.astype(np.uint8) * 255
     if not alpha.any() or alpha.all():
         raise SystemExit("leaf cutout found no leaf (or no background): set background or crop")
     if contrast != 1.0:
@@ -147,7 +154,10 @@ def main() -> None:
         src = crop(fetch(t["url"], t["sha1"], a.cache), t["crop"])
         if t["kind"] in ("needle", "cutout"):
             blob = needle(
-                src, border=t.get("background") == "border", contrast=t.get("contrast", 1.0)
+                src,
+                border=t.get("background") == "border",
+                contrast=t.get("contrast", 1.0),
+                fill_holes=t.get("fill_holes", False),
             )
         elif t["kind"] == "skin":
             blob = skin(src, t.get("contrast", 1.0))
@@ -163,6 +173,7 @@ def main() -> None:
             "licence_url": t["licence_url"],
             "processing": f"crop {t['crop']} of the upright image; make_textures.py ({t['kind']}"
             + (f", contrast {t['contrast']}" if "contrast" in t else "")
+            + (", fill_holes" if t.get("fill_holes") else "")
             + ")",
         }
         sys.stdout.write(f"{t['file']} {records[t['file']]['sha256'][:12]} {len(blob)}\n")

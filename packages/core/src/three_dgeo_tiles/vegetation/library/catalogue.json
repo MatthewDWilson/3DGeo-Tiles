@@ -1067,13 +1067,11 @@
    "seed": 22
   },
   "umbrella_emergent": {
-   "genus": "Ceiba",
+   "genus": "Parkia",
    "species": [
-    "Ceiba pentandra",
-    "Parkia",
-    "Dinizia excelsa"
+    "Parkia"
    ],
-   "family": "Malvaceae",
+   "family": "Fabaceae",
    "form": "tall_emergent",
    "size": "large",
    "regions": [
@@ -8193,6 +8191,392 @@
    "added_in": "1.15.0",
    "status": "own",
    "seed": 92
+  },
+  "swietenia_macrophylla": {
+   "genus": "Swietenia",
+   "species": [
+    "Swietenia",
+    "Swietenia macrophylla"
+   ],
+   "family": "Meliaceae",
+   "form": "tall_emergent",
+   "size": "large",
+   "regions": [
+    "South America",
+    "North America"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off",
+    "autumn"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Large' + overrides swietenia_macrophylla.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_swietenia.png",
+    "leaf_swietenia.png"
+   ],
+   "references": [
+    "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=10538",
+    "https://apps.worldagroforestry.org/treedb/AFTPDFS/Swietenia_macrophylla.PDF",
+    "https://npn.rngr.net/publications/ttsm/species/PDF.2004-03-16.3348/at_download/file",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3049789/",
+    "https://commons.wikimedia.org/wiki/Category:Swietenia_macrophylla",
+    "https://commons.wikimedia.org/wiki/File:Starr-180406-0651-Swietenia_macrophylla-fruiting_habit-Airpot_Hilo-Hawaii_(26497888637).jpg",
+    "https://commons.wikimedia.org/wiki/File:Swietenia_macrophylla_(30680883066).jpg",
+    "https://www.inaturalist.org/observations/342722482"
+   ],
+   "status": "own",
+   "added_in": "1.16.0"
+  },
+  "hevea_brasiliensis": {
+   "genus": "Hevea",
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "season": [
+    "leaf_on"
+   ],
+   "family": "Euphorbiaceae",
+   "form": "broad_round",
+   "regions": [
+    "South America"
+   ],
+   "textures": [
+    "bark_hevea.png",
+    "leaf_hevea.png"
+   ],
+   "species": [
+    "Hevea",
+    "Hevea brasiliensis",
+    "Hevea guianensis",
+    "Hevea pauciflora"
+   ],
+   "size": "large",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides hevea_brasiliensis.json",
+   "references": [
+    "https://apps.worldagroforestry.org/treedb/AFTPDFS/Hevea_brasiliensis.PDF",
+    "https://prosea.prota4u.org/view.aspx?id=92",
+    "https://www.nationaalherbarium.nl/Euphorbs/specH/Hevea.htm",
+    "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/395217/1/Caracteristicasbotanicas.pdf",
+    "https://commons.wikimedia.org/wiki/File:%C3%81rbol_del_caucho_Hevea.jpg",
+    "https://commons.wikimedia.org/wiki/Category:Hevea_brasiliensis",
+    "https://www.inaturalist.org/observations/329987736",
+    "https://commons.wikimedia.org/wiki/File:Koh_Chang,_Thailand,_Rubber_tree.jpg"
+   ],
+   "added_in": "1.16.0"
+  },
+  "carapa_guianensis": {
+   "genus": "Carapa",
+   "species": [
+    "Carapa",
+    "Carapa guianensis",
+    "Carapa surinamensis"
+   ],
+   "family": "Meliaceae",
+   "form": "broad_round",
+   "size": "large",
+   "regions": [
+    "South America",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides carapa_guianensis.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_carapa.png",
+    "leaf_carapa.png"
+   ],
+   "references": [
+    "https://sweetgum.nybg.org/science/projects/fg/monograph-details/?irn=10546",
+    "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=1738",
+    "https://tropical.theferns.info/viewtropical.php?id=Carapa+guianensis",
+    "https://www.nparks.gov.sg/florafaunaweb/flora/2/7/2784",
+    "https://seer.sct.embrapa.br/index.php/pab/article/download/7005/4053",
+    "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/691600/1/499.pdf",
+    "https://commons.wikimedia.org/wiki/File:Starr-120606-6850-Carapa_guianensis-habit-Kahanu_Garden_NTBG_Hana-Maui_(25118063306).jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr-091104-9175-Carapa_guianensis-trunk_and_canopy-Kahanu_Gardens_NTBG_Kaeleku_Hana-Maui_(24870755182).jpg",
+    "https://commons.wikimedia.org/wiki/Category:Carapa_guianensis"
+   ],
+   "status": "own",
+   "added_in": "1.16.0"
+  },
+  "ceiba_emergent": {
+   "genus": "Ceiba",
+   "species": [
+    "Ceiba",
+    "Ceiba pentandra"
+   ],
+   "family": "Malvaceae",
+   "form": "tall_emergent",
+   "size": "large",
+   "regions": [
+    "South America",
+    "Africa",
+    "Asia"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.emergent_models.ceiba(seed=211)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://www.prota4u.org/database/protav8.asp?g=pe&p=Ceiba+pentandra+(L.)+Gaertn.",
+    "https://apps.worldagroforestry.org/treedb/AFTPDFS/Ceiba_pentandra.PDF"
+   ],
+   "added_in": "1.16.0",
+   "status": "own",
+   "seed": 211
+  },
+  "dinizia_emergent": {
+   "genus": "Dinizia",
+   "species": [
+    "Dinizia",
+    "Dinizia excelsa"
+   ],
+   "family": "Fabaceae",
+   "form": "tall_emergent",
+   "size": "large",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.emergent_models.dinizia(seed=221)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_fine.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://doi.org/10.1007/s12225-017-9688-5",
+    "https://doi.org/10.1002/fee.2085"
+   ],
+   "added_in": "1.16.0",
+   "status": "own",
+   "seed": 221
+  },
+  "dipteryx_emergent": {
+   "genus": "Dipteryx",
+   "species": [
+    "Dipteryx",
+    "Dipteryx micrantha"
+   ],
+   "family": "Fabaceae",
+   "form": "tall_emergent",
+   "size": "large",
+   "regions": [
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.emergent_models.dipteryx(seed=231)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md"
+   ],
+   "added_in": "1.16.0",
+   "status": "own",
+   "seed": 231
+  },
+  "socratea_palm": {
+   "genus": "Socratea",
+   "species": [
+    "Socratea",
+    "Socratea exorrhiza"
+   ],
+   "family": "Arecaceae",
+   "form": "palm_crownshaft",
+   "size": "palm",
+   "regions": [
+    "South America",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.stiltpalm_models.socratea(seed=241)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "bark_crownshaft.png",
+    "bark_palm.png",
+    "leaf_strap.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://www.scielo.sa.cr/scielo.php?script=sci_arttext&pid=S0034-77442007000300003"
+   ],
+   "added_in": "1.16.0",
+   "status": "own",
+   "seed": 241
+  },
+  "iriartea_palm": {
+   "genus": "Iriartea",
+   "species": [
+    "Iriartea",
+    "Iriartea deltoidea"
+   ],
+   "family": "Arecaceae",
+   "form": "palm_crownshaft",
+   "size": "palm",
+   "regions": [
+    "South America",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.stiltpalm_models.iriartea(seed=251)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "bark_crownshaft.png",
+    "bark_palm.png",
+    "leaf_strap.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md"
+   ],
+   "added_in": "1.16.0",
+   "status": "own",
+   "seed": 251
+  },
+  "baobab_digitata": {
+   "genus": "Adansonia",
+   "species": [
+    "Adansonia",
+    "Adansonia digitata",
+    "Adansonia kilima"
+   ],
+   "family": "Malvaceae",
+   "form": "baobab",
+   "size": "large",
+   "regions": [
+    "Africa"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.baobab_models.digitata(seed=261)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://www.biodiversitylibrary.org/part/7683",
+    "https://doi.org/10.1038/s41477-018-0170-5"
+   ],
+   "added_in": "1.16.0",
+   "status": "own",
+   "seed": 261
+  },
+  "baobab_grandidieri": {
+   "genus": "Adansonia",
+   "species": [
+    "Adansonia grandidieri",
+    "Adansonia za",
+    "Adansonia perrieri",
+    "Adansonia suarezensis"
+   ],
+   "family": "Malvaceae",
+   "form": "baobab",
+   "size": "large",
+   "regions": [
+    "Africa"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.baobab_models.grandidieri(seed=271)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://www.biodiversitylibrary.org/part/7683",
+    "https://doi.org/10.3390/f12091258"
+   ],
+   "added_in": "1.16.0",
+   "status": "own",
+   "seed": 271
+  },
+  "baobab_gregorii": {
+   "genus": "Adansonia",
+   "species": [
+    "Adansonia gregorii",
+    "Adansonia rubrostipa",
+    "Adansonia madagascariensis"
+   ],
+   "family": "Malvaceae",
+   "form": "baobab",
+   "size": "medium",
+   "regions": [
+    "Oceania",
+    "Africa"
+   ],
+   "season": [
+    "leaf_on",
+    "leaf_off"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.baobab_models.gregorii(seed=281)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://florabase.dpaw.wa.gov.au/browse/profile/4867"
+   ],
+   "added_in": "1.16.0",
+   "status": "own",
+   "seed": 281
   }
  }
 }

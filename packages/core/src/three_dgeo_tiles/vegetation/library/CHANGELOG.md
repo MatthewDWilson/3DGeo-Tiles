@@ -2,6 +2,20 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.16.0]
+
+- Batch 11 (hub #47): the owner's iconic species. Every form was checked against published sources before modelling (the M12 agent's form reports: floras, monographs and measured trees; values without a source are marked as judgements in the generators' docstrings).
+  - **Generated forms** (impl's generators, `emergent_models`, `stiltpalm_models`, `baobab_models`), CC BY 4.0:
+    - `ceiba_emergent` (kapok, *Ceiba pentandra*: a tall clear bole on plank buttresses, a flat crown of whorled limbs above the canopy);
+    - `dinizia_emergent` (angelim vermelho, *Dinizia excelsa*: fluted buttresses, fine bipinnate foliage);
+    - `dipteryx_emergent` (cumaru, *Dipteryx micrantha*);
+    - `socratea_palm` (walking palm, *Socratea exorrhiza*: an open cone of stilt roots) and `iriartea_palm` (*Iriartea deltoidea*: a dense cone of spiny stilt roots, a swollen stem on some trees);
+    - `baobab_digitata` (African baobab; also *A. kilima*), `baobab_grandidieri` (a tall column with a flat crown; also *A. za*, *A. perrieri* and *A. suarezensis*) and `baobab_gregorii` (the bottle-shaped boab; also *A. rubrostipa* and *A. madagascariensis*).
+    - *Ceiba pentandra* and *Dinizia excelsa* leave the generic `umbrella_emergent`, which keeps *Parkia*.
+  - **Species models** (EZ-Tree, no group, every height): `swietenia_macrophylla` (big-leaf mahogany: a long clear bole, an umbrella crown on heavy rising limbs), `hevea_brasiliensis` (rubber tree, the wild form: a slender bole under an open, conical crown; also *H. guianensis* and *H. pauciflora*) and `carapa_guianensis` (andiroba: a long cylindrical bole under a dense, rounded crown; also *C. surinamensis*). Leaf and bark textures are of the species itself, from Wikimedia Commons, iNaturalist research-grade observations, the Auckland Museum herbarium and a public-domain 1828 plate (each credited in `library.json`).
+- `taxa.json` 1.13.0: a `baobab` form; genera Adansonia, Dinizia, Dipteryx, Socratea, Iriartea, Swietenia, Hevea and Carapa; *Ceiba* deciduous; *Swietenia mahagoni* and *S. humilis* (small, rounded crowns) go to the broad round form; four `species_fixes`.
+- `scripts/spike_instancing/make_textures.py`: an opt-in `fill_holes` key for leaf cutouts (pale highlights on botanical plates); no existing texture changes.
+
 ## [1.15.0]
 
 - Eight generated forms (impl's generators, 0.105.0, #146), registered as library models, CC BY 4.0:
