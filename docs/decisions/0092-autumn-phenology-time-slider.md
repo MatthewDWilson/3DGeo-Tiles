@@ -128,6 +128,7 @@ The `phenology` feature-ID set and `extras.phenology` add to the output contract
   - a card shows where its jittered hash is below the flowering weight (`blossom_weight`), and the carded leaf hides there, so flowers replace leaves rather than piling on them;
   - cards are never tinted.
 - **Card colour:** photo cutouts carry their own shading and render too dark when lit again (the jacaranda came out near black). At load, `card_to_colour` scales the mean of the card's flower pixels, channel by channel, to the profile's sourced blossom colour. Leaf, bud and twig pixels keep the photo's colour; the flower mask is the m12 agent's rule (leaf where green clearly leads and saturation > 0.2; twig where luminance < 0.15).
+- **Non-green leaves in a card:** a card may add `"leaf_hue": [lo, hi]` (degrees) in textures.json. Pixels in that band with saturation > 0.25 also count as leaf, for example the bronze young leaves of the Kanzan card ([10, 40]). The key is opt-in per card, because a global band would catch kōwhai gold.
 - **Fallback:** a model with a card kind but no photo gets a generated flower texture in the profile's colour.
 - **Textures and mapping:** the m12 agent supplies the photo cards and adds `blossom_card` to models in a library batch after this change.
 - **Evidence:**

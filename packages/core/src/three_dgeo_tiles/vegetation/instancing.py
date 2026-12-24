@@ -393,21 +393,34 @@ def flower_texture(colour: str, seed: int = 1, size: int = 256) -> bytes:
     return _png(np.asarray(im, dtype=np.uint8))  # its own colour: never tinted
 
 
-def card_flowers(rgba: npt.NDArray[np.float64]) -> npt.NDArray[np.bool_]:
+def card_flowers(
+    rgba: npt.NDArray[np.float64], leaf_hue: Sequence[float] | None = None
+) -> npt.NDArray[np.bool_]:
     """The flower pixels of a card photo (RGBA, 0-255): opaque, not leaf (green clearly
     above red and blue, saturation over 0.2) and not dark twig or bark (luminance under
     0.15). The M12 agent's rule (25 Dec 2026): many cards hold their own leaves and buds,
-    which make them read as the species."""
+    which make them read as the species. ``leaf_hue`` (degrees, ``[lo, hi]``; a card's
+    textures.json key, opt-in) also counts pixels in that hue band with saturation over
+    0.25 as leaf, for leaves that are not green (the bronze young leaves of 'Kanzan')."""
     r, g, b = (rgba[..., i] / 255.0 for i in range(3))
     mx, mn = np.maximum(np.maximum(r, g), b), np.minimum(np.minimum(r, g), b)
     sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0.0)
     leaf = (g > r * 1.1) & (g > b * 1.1) & (sat > 0.2)
+    if leaf_hue is not None:
+        d = np.maximum(mx - mn, 1e-6)
+        hue = (
+            np.where(
+                mx == r, ((g - b) / d) % 6, np.where(mx == g, (b - r) / d + 2, (r - g) / d + 4)
+            )
+            * 60.0
+        )
+        leaf |= (hue >= leaf_hue[0]) & (hue <= leaf_hue[1]) & (sat > 0.25) & (mx > mn)
     dark = (0.2126 * r + 0.7152 * g + 0.0722 * b) < 0.15
     out: npt.NDArray[np.bool_] = (rgba[..., 3] > 127) & ~leaf & ~dark
     return out
 
 
-def card_to_colour(png: bytes, colour: str) -> bytes:
+def card_to_colour(png: bytes, colour: str, leaf_hue: Sequence[float] | None = None) -> bytes:
     """A flower-card photo with the mean colour of its flower pixels (:func:`card_flowers`)
     scaled, channel by channel, to ``colour`` (the sourced blossom colour of its
     phenology profile); leaf, bud and twig pixels keep the photo's colour. Photos carry
@@ -418,7 +431,7 @@ def card_to_colour(png: bytes, colour: str) -> bytes:
     from PIL import Image
 
     im = np.asarray(Image.open(io.BytesIO(png)).convert("RGBA")).astype(np.float64)
-    flowers = card_flowers(im)
+    flowers = card_flowers(im, leaf_hue)
     if not flowers.any():
         return png
     want = np.array([int(colour.lstrip("#")[i : i + 2], 16) for i in (0, 2, 4)], dtype=float)
@@ -941,7 +954,9 @@ def texture_files(textures_dir: Path | None = None) -> TextureSet:
             records[name] = {k: v for k, v in rec.items() if k != "sha256"}
             kind = name.removeprefix("leaf_").removesuffix("_blossom.png")
             if name.endswith("_blossom.png") and kind in _DATA_KINDS["blossom"]:
-                files[name] = card_to_colour(data, _DATA_KINDS["blossom"][kind])
+                files[name] = card_to_colour(
+                    data, _DATA_KINDS["blossom"][kind], rec.get("leaf_hue")
+                )
     return TextureSet(files, records)
 
 

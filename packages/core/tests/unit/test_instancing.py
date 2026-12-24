@@ -883,3 +883,14 @@ def test_card_photos_take_the_profile_colour() -> None:
     assert (out[:, 5:, 3] == 0).all()  # alpha untouched
     assert (out[:, 5:, :3] == [0x8B, 0x7E, 0xCF]).all()  # the mip bleed takes the colour
     assert flowers[..., 0].std() > 0  # detail kept
+
+
+def test_card_leaf_hue_is_opt_in() -> None:
+    """A card's ``leaf_hue`` keeps non-green leaves (bronze, hue about 25 degrees) out of
+    the flower mean; without the key they count as flower."""
+    rgba = np.zeros((1, 3, 4))
+    rgba[0, 0] = [240, 180, 200, 255]  # pink petal, hue about 340
+    rgba[0, 1] = [150, 90, 40, 255]  # bronze young leaf, hue about 27
+    rgba[0, 2] = [220, 180, 40, 255]  # gold (kowhai-like), hue about 47
+    assert inst.card_flowers(rgba).tolist() == [[True, True, True]]
+    assert inst.card_flowers(rgba, [10, 40]).tolist() == [[True, False, True]]
