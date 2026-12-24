@@ -16,7 +16,6 @@ The `trees` library's own versions (see `README.md`). Package versions are in th
 - Leaf and bark textures from iNaturalist research-grade observations, Wikimedia Commons, Naturalis and old botanical plates (CC BY 3.0–4.0, CC0 or public domain; credited in `library.json`).
 - The sycamore fig, African mahogany and sal thin or lose their leaves in the dry season. They are evergreen in `taxa.json` and `models.json`, and their dry spells come from their dry-season profiles.
 - taxa 1.17.0: genus rules for `Garcinia`, `Artocarpus` and `Khaya`; species rules; and name fixes.
-- `make_textures.py`: an opt-in `"rotate"` key (degrees), used to turn the African mahogany leaf so its stalk is at the card's base; existing textures are unchanged.
 - `vegetation-genus-family.csv`: rows for Khaya and Shorea.
 
 ## [1.20.0]

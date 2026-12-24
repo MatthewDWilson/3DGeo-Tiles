@@ -181,8 +181,6 @@ def main() -> None:
     records = {}
     for t in spec["textures"]:
         src = crop(fetch(t["url"], t["sha1"], a.cache), t["crop"])
-        if t.get("rotate"):  # degrees anticlockwise, e.g. 180 for a leaf photographed tip-down
-            src = src.rotate(t["rotate"], expand=True)
         if t["kind"] in ("needle", "cutout"):
             blob = needle(
                 src,
@@ -211,7 +209,6 @@ def main() -> None:
             + (f", green key {t.get('green_key', 0.04)}" if t.get("background") == "green" else "")
             + (", separable tiling" if t.get("tile") == "separable" else "")
             + (f", mean colour {t['mean_colour']}" if "mean_colour" in t else "")
-            + (f", rotated {t['rotate']}°" if t.get("rotate") else "")
             + ")",
         }
         if "leaf_hue" in t:  # read by instancing.card_to_colour: these hues are leaf
