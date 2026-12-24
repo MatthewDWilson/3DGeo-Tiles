@@ -58,8 +58,12 @@ draws its tree's numbers per seed, uniformly within the report's proposed value 
     dominance ... rounded or somewhat flat on top"), drawn per seed as a blend between
     the two;
   - short, contorted, pendent branches (Earle "contorted, pendent") that dip and turn up
-    at their tips, 1-3 at a time every 0.3-0.55 m up the trunk, each with 1-2 side
-    shoots (judgements), with bottlebrush tufts over the last 0.3-1 m of each shoot.
+    at their tips, 2-3 at a time every 0.28-0.48 m up the trunk, each with 1-3 side
+    shoots (judgements); the needles (15-35 mm, persisting 10-43 years; Kral) packed as
+    "long bottlebrushes" (Earle) along the outer 50-65 % of each branch and 80 % of each
+    side shoot: short tufts 0.22-0.28 m long end to end, each three narrow crossed
+    ``leaves_needle`` cards 0.12-0.17 m across hugging the shoot (the card size a
+    judgement: wider than the needles so the brush still reads at tree scale).
 - ``montezuma_cypress``: *Taxodium mucronatum*, the typical riverside tree (not the Árbol
   del Tule, which the report treats as a one-off landmark):
   - 22 ± 7 m tall (10-38 m; Dorado 1996 "10-30 m tall", Earle to 37.8 m), its crown
@@ -164,6 +168,32 @@ def _brush(b: Builder, rng: np.random.Generator, path: F, length: float, width: 
     for k in range(3):
         across = _rotate(s, d, roll + k * math.pi / 3)
         card(b, NEEDLE, base, d, across, length, width)
+
+
+def _sleeve(b: Builder, rng: np.random.Generator, path: F, outer: float, step: float,
+            width: float) -> int:  # fmt: skip
+    """Bottlebrush foliage hugging the outer ``outer`` share of the shoot ``path``: short
+    tufts ``step`` long, end to end along the shoot, each three narrow needle cards
+    crossed round it (the needles stand out about ``width / 2`` all round). Returns the
+    number of tufts."""
+    seg = np.linalg.norm(np.diff(path, axis=0), axis=1)
+    arc = np.r_[0.0, np.cumsum(seg)]
+    total = float(arc[-1])
+    s0 = total * (1.0 - outer)
+    n = max(1, round((total - s0) / step))
+    ds = (total - s0) / n
+    roll = rng.uniform(0.0, math.pi)
+    for i in range(n):
+        a, c = s0 + i * ds, s0 + (i + 1) * ds
+        pa = np.array([np.interp(a, arc, path[:, k]) for k in range(3)])
+        pc = np.array([np.interp(c, arc, path[:, k]) for k in range(3)])
+        d = _unit(pc - pa)
+        s = _perp(d)
+        roll += 0.5
+        for k in range(3):
+            across = _rotate(s, d, roll + k * math.pi / 3)
+            card(b, NEEDLE, pa - d * ds * 0.1, d, across, ds * 1.2, width)
+    return n
 
 
 def _live_limb(b: Builder, rng: np.random.Generator, p: F, centre: F, radii: tuple[float, float],
@@ -404,7 +434,7 @@ def _young(seed: int) -> tuple[Model, dict[str, Any]]:
     az = rng.uniform(0, 2 * math.pi)
     reach_max = 0.0
     while y < lead_top - 0.2:
-        for _ in range(int(rng.integers(1, 4))):
+        for _ in range(int(rng.integers(2, 4))):
             az += 2.399963 + rng.uniform(-0.3, 0.3)
             reach = env(y) * rng.uniform(0.75, 1.0)
             if reach < 0.35:
@@ -421,21 +451,23 @@ def _young(seed: int) -> tuple[Model, dict[str, Any]]:
                 path[j] += rng.normal(0.0, 0.05 * reach, 3)
             r0 = 0.018 + 0.012 * reach
             b.tube(BARK, path, np.linspace(r0, 0.01, 5), 4, v_scale=0.5)
-            _brush(b, rng, path, min(1.0, max(0.3, reach * 0.45)), rng.uniform(0.26, 0.34))
-            for _ in range(int(rng.integers(1, 3))):  # side shoots, each with a brush
+            # needles packed along the outer part of the branch (Earle "long
+            # bottlebrushes"), the tip turned up a little
+            path[-1] += UP * 0.06
+            _sleeve(b, rng, path, rng.uniform(0.5, 0.65), rng.uniform(0.22, 0.28),
+                    rng.uniform(0.13, 0.17))  # fmt: skip
+            for _ in range(int(rng.integers(1, 4))):  # side shoots, each with a brush
                 t = rng.uniform(0.35, 0.7)
                 q = path[int(t * 4)]
                 sd = _unit(o * 0.6 + out(az + rng.choice([-1.0, 1.0]) * 1.4) * 0.6 + UP * 0.2)
                 sub = _gnarled(rng, q, sd, reach * rng.uniform(0.3, 0.45), 0.3, 0.1, 3)
                 b.tube(BARK, sub, np.linspace(0.012, 0.008, 3), 3, v_scale=0.5)
-                _brush(b, rng, sub, min(0.8, max(0.3, reach * 0.35)), rng.uniform(0.22, 0.3))
-        y += rng.uniform(0.3, 0.55)
+                _sleeve(b, rng, sub, 0.8, rng.uniform(0.22, 0.28), rng.uniform(0.12, 0.16))
+        y += rng.uniform(0.28, 0.48)
     # the leader's own tufts, pointing up
     top = trunk[-1]
-    for k in range(3):
-        sd = _unit(UP * 2.0 + out(az + k * 2.1) * 0.5)
-        sub = np.array([top - UP * 0.4, top - UP * 0.4 + sd * 0.4])
-        _brush(b, rng, sub, 0.5, 0.28)
+    _sleeve(b, rng, np.array([top - UP * 1.0, top - UP * 0.5, top + UP * 0.05]), 1.0, 0.2,
+            0.14)  # fmt: skip
     m = b.model(
         "bristlecone_young", f"three_dgeo_tiles.vegetation.conifer2_models.young(seed={seed})"
     )
