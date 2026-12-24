@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.111.0] — 2026-12-25
+
+- Water colour from the imagery (water stage algorithm 12): opt-in style option `water.observed_colour` tints each water body towards its median Sentinel-2 colour, calibrated by measured render samples; on in `styles/amazon.json` (0.2.0). Mamirauá's river renders brown, (123, 107, 89) against the observed (123, 109, 82). ADR 0097 amendment; hub #24 item 3.
+
 ## [0.110.0] — 2026-12-25
 
 - Tree library 1.15.0, batch 10 (hub #47): impl's eight generated forms (0.105.0, #146) registered as library models, so the right trees draw them: `norfolk_pine` (Norfolk and Cook pine, off the generic araucaria), `terminalia` (tropical almond), `banyan` (Indian banyan, Moreton Bay fig), `mangrove` (red mangrove, with stilt roots; grey mangrove, *Avicennia*, keeps the plain mangrove shape), `bamboo` (with a new generated culm texture), `cholla`, `coconut_palm` and `frangipani`. The library zip `trees-1.15.0.zip` is attached to the release.
