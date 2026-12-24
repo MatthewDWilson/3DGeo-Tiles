@@ -4349,6 +4349,186 @@
     110
    ],
    "tile": "separable"
+  },
+  {
+   "file": "bark_ceiba.png",
+   "kind": "bark",
+   "description": "Kapok (Ceiba pentandra) mature trunk: smooth pale grey bark with scattered worn spine bases, British Virgin Islands (iNaturalist photo 352995935 on Commons)",
+   "title": "Ceiba pentandra 352995935.jpg",
+   "crop": [
+    0.27,
+    0.36,
+    0.6,
+    0.6075
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Ceiba_pentandra_352995935.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Ceiba_pentandra_352995935.jpg",
+   "sha1": "2a81d530db075fbaf25f8561e8f3faed24191d7b",
+   "width": 1536,
+   "height": 2048,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "David LaMagna",
+   "tile": "separable"
+  },
+  {
+   "file": "leaf_ceiba.png",
+   "kind": "cutout",
+   "description": "Kapok (Ceiba pentandra) palmate leaf, upper fan of leaflets, herbarium sheet AK74561, Rarotonga, Cook Islands (T.F. Cheeseman, 1899), Auckland Museum; collected as 'Bombax malabaricum', redetermined Ceiba pentandra",
+   "title": "Ceiba pentandra (L.) Gaertn. (AM AK74561).jpg",
+   "crop": [
+    0.345,
+    0.095,
+    0.75,
+    0.31
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Ceiba_pentandra_(L.)_Gaertn._(AM_AK74561).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Ceiba_pentandra_%28L.%29_Gaertn._%28AM_AK74561%29.jpg",
+   "sha1": "6a6e3130fc2e93790dd5c202e60319abbc8232fa",
+   "width": 3000,
+   "height": 4000,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Sykes, Bill"
+  },
+  {
+   "file": "bark_dinizia.png",
+   "kind": "bark",
+   "description": "Angelim-pedra (Dinizia excelsa) mature trunk: pale woody plates over brick-red underbark, Reserva Florestal Adolpho Ducke, Manaus, Brazil (2026); iNaturalist research grade, ID from the reserve's placard",
+   "title": "iNaturalist photo 727968237",
+   "crop": [
+    0.745,
+    0.56,
+    0.97,
+    0.7288
+   ],
+   "page": "https://www.inaturalist.org/observations/396942133",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/727968237/original.jpg",
+   "sha1": "a3e48e75c81651ec53fb2d76af566ad2ce686453",
+   "width": 1536,
+   "height": 2048,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "author": "Jim Moore (Maryland)",
+   "inaturalist": {
+    "observation": "https://www.inaturalist.org/observations/396942133",
+    "observer": "jimmoore",
+    "photo_id": 727968237,
+    "quality_grade": "research",
+    "sha1_note": "computed on download; iNaturalist publishes no checksum"
+   },
+   "tile": "separable"
+  },
+  {
+   "file": "bark_dipteryx.png",
+   "kind": "bark",
+   "description": "Shihuahuaco (Dipteryx, most likely D. micrantha: identified only by the Peruvian vernacular name) very old trunk: scaly, flaking salmon-grey bark on a fluted bole (2025); species not verified",
+   "title": "Shihuahuaco milenario.jpg",
+   "crop": [
+    0.36,
+    0.66,
+    0.58,
+    0.825
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Shihuahuaco_milenario.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Shihuahuaco_milenario.jpg",
+   "sha1": "cac75ce60e604178c08f2f782a614ac8758da71f",
+   "width": 2469,
+   "height": 3294,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Chanson seche",
+   "tile": "separable"
+  },
+  {
+   "file": "leaf_dipteryx.png",
+   "kind": "cutout",
+   "description": "Cumaru / tonka bean (Dipteryx odorata, as Coumarouna odorata Aubl.) pinnate leaves with the winged rachis, type specimen BM000931959, French Guiana (Aublet), Natural History Museum London",
+   "title": "Coumarouna odorata Aubl. BM000931959.jpg",
+   "crop": [
+    0.0,
+    0.065,
+    0.99,
+    0.572
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Coumarouna_odorata_Aubl._BM000931959.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Coumarouna_odorata_Aubl._BM000931959.jpg",
+   "sha1": "3e702745a9b34bf746c0245feb6710966e71e9cd",
+   "width": 6798,
+   "height": 10319,
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "author": "British Museum - Natural History Museum's Biodiversity Informatics Group."
+  },
+  {
+   "file": "bark_adansonia.png",
+   "kind": "bark",
+   "description": "African baobab (Adansonia digitata) trunk: smooth grey to grey-brown bark with pale lichen spots, Selous Game Reserve, Tanzania",
+   "title": "Adansonia digitata Bark Selous Game Reserve 3.jpg",
+   "crop": [
+    0.7,
+    0.15,
+    0.915,
+    0.437
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Adansonia_digitata_Bark_Selous_Game_Reserve_3.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Adansonia_digitata_Bark_Selous_Game_Reserve_3.jpg",
+   "sha1": "8c2733a18f8d97afe6c4509eb9a8b682b601674d",
+   "width": 2816,
+   "height": 2112,
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "author": "Awinch1001",
+   "tile": "separable"
+  },
+  {
+   "file": "leaf_adansonia.png",
+   "kind": "cutout",
+   "description": "African baobab (Adansonia digitata) digitate leaf, 7 leaflets, backlit against the sky, Ala Moana Beach Park, Oahu, Hawaii (Forest & Kim Starr, 2007)",
+   "title": "Starr 070727-7660 Adansonia digitata.jpg",
+   "crop": [
+    0.04,
+    0.36,
+    0.445,
+    0.94
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Starr_070727-7660_Adansonia_digitata.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Starr_070727-7660_Adansonia_digitata.jpg",
+   "sha1": "3901a794ea73959c04584931168808847e9747ec",
+   "width": 2816,
+   "height": 2112,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "Forest & Kim Starr",
+   "contrast": 0.5
+  },
+  {
+   "file": "bark_stiltpalm.png",
+   "kind": "bark",
+   "description": "Walking palm (Socratea exorrhiza) stem above the stilt roots: smooth pale grey with lichen patches, Bahía Ballena, Costa Rica (2022); iNaturalist research grade",
+   "title": "iNaturalist photo 237140840",
+   "crop": [
+    0.415,
+    0.01,
+    0.575,
+    0.13
+   ],
+   "page": "https://www.inaturalist.org/observations/138720290",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/237140840/original.jpeg",
+   "sha1": "639604f87fd908bdbd522d0fb954de91d205b770",
+   "width": 1536,
+   "height": 2048,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "author": "Attila Oláh",
+   "inaturalist": {
+    "observation": "https://www.inaturalist.org/observations/138720290",
+    "observer": "attilaolah",
+    "photo_id": 237140840,
+    "quality_grade": "research",
+    "sha1_note": "computed on download; iNaturalist publishes no checksum"
+   },
+   "tile": "separable"
   }
  ]
 }

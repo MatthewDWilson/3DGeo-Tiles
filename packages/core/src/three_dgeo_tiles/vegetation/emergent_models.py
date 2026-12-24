@@ -73,7 +73,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 import numpy.typing as npt
@@ -348,10 +348,31 @@ def _ceiba(seed: int) -> tuple[Model, dict[str, float]]:
     return m, facts
 
 
+def renamed(model: Model, names: dict[str, str]) -> Model:
+    """``model`` with its parts' materials renamed by ``names`` (a species' own bark and
+    leaf materials over the shared ones the builders draw with)."""
+    import dataclasses
+
+    parts = tuple(dataclasses.replace(q, name=names.get(q.name, q.name)) for q in model.parts)
+    return dataclasses.replace(model, parts=parts)
+
+
+def bark_fallback(base: tuple[int, int, int], seed: int) -> Callable[[], bytes]:
+    from three_dgeo_tiles.vegetation.instancing import bark_texture
+
+    return lambda: bark_texture(seed=seed, base=base)
+
+
+def leaf_fallback(kind: str, seed: int) -> Callable[[], bytes]:
+    from three_dgeo_tiles.vegetation.instancing import leaf_texture
+
+    return lambda: leaf_texture(kind, seed=seed)
+
+
 def ceiba(seed: int = 211) -> Model:
     """Kapok (*Ceiba pentandra*), forest emergent: plank buttresses, a long clear
     cylindrical bole and a flat umbrella crown on tiers of three-limb whorls."""
-    return _ceiba(seed)[0]
+    return renamed(_ceiba(seed)[0], {BARK: "bark_ceiba", LEAF: "leaves_ceiba"})
 
 
 # --- dome crowns (angelim vermelho, shihuahuaco) ------------------------------------------
@@ -482,7 +503,7 @@ def dinizia(seed: int = 221) -> Model:
     """Angelim vermelho (*Dinizia excelsa*): a smooth cylindrical bole on a fluted base
     with thick buttresses and raised surface roots, under a broad, open dome of fine,
     feathery foliage on a few huge limbs."""
-    return _dinizia(seed)[0]
+    return renamed(_dinizia(seed)[0], {BARK: "bark_dinizia"})
 
 
 def _dipteryx(seed: int) -> tuple[Model, dict[str, float]]:
@@ -526,10 +547,27 @@ def _dipteryx(seed: int) -> tuple[Model, dict[str, float]]:
 def dipteryx(seed: int = 231) -> Model:
     """Shihuahuaco (*Dipteryx micrantha*): a cylindrical bole on modest, thick buttresses
     under a broad, dense dome on three to five heavy limbs."""
-    return _dipteryx(seed)[0]
+    return renamed(_dipteryx(seed)[0], {BARK: "bark_dipteryx", LEAF: "leaves_dipteryx"})
 
 
 #: Model name to a zero-argument maker, for the library's registration.
+#: Species bark and leaf materials (photo textures in the library build, the M12 agent's
+#: batch 11; the generated fallbacks below in their typical colours).
+MATERIALS: dict[str, dict[str, Any]] = {
+    "bark_ceiba": {"texture": "bark_ceiba.png", "alpha": False, "color": [1, 1, 1, 1]},
+    "leaves_ceiba": {"texture": "leaf_ceiba.png", "alpha": True, "color": [1, 1, 1, 1]},
+    "bark_dinizia": {"texture": "bark_dinizia.png", "alpha": False, "color": [1, 1, 1, 1]},
+    "bark_dipteryx": {"texture": "bark_dipteryx.png", "alpha": False, "color": [1, 1, 1, 1]},
+    "leaves_dipteryx": {"texture": "leaf_dipteryx.png", "alpha": True, "color": [1, 1, 1, 1]},
+}
+TEXTURES: dict[str, Callable[[], bytes]] = {
+    "bark_ceiba.png": bark_fallback((150, 150, 140), 21),  # smooth pale grey
+    "leaf_ceiba.png": leaf_fallback("broadleaf", 21),
+    "bark_dinizia.png": bark_fallback((176, 166, 150), 22),  # pale, shedding
+    "bark_dipteryx.png": bark_fallback((166, 112, 86), 23),  # salmon
+    "leaf_dipteryx.png": leaf_fallback("broadleaf", 23),
+}
+
 MODELS: dict[str, Callable[[], Model]] = {
     "ceiba_emergent": ceiba,
     "dinizia_emergent": dinizia,
