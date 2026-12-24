@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.107.0] — 2026-12-24
+
+- Modelled terrain algorithm 6 (sites without LiDAR): ground = GLO-30 minus 0.85 × canopy height, fitted on the Tapajós and Mamirauá LiDAR comparisons. Under forest, the ground error falls from 12.9 m to 5.4 m RMSE at Tapajós and from 8.4 m to 7.6 m at Mamirauá. Locks resolved earlier keep the open fill. ADR 0097 amendment; hub #24.
+
 ## [0.104.0] — 2026-12-24
 
 - Tree library: optional per-model `crown_palette` (`[{colour, weight}]`), drawn instead of the style's crown palette for a hue the style can't give (blue spruce, m12 batch 8). The vegetation fingerprint of species-drawing products now hashes every model's crown gain and palette (ADR 0111 amendment).
