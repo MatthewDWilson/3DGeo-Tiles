@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.106.0] — 2026-12-24
+
+- Water layer always loads, like the terrain (ADR 0015 amendment; water algorithm 11): far water tiles were dropped beyond about 2 km, leaving tile-shaped dark steps on wide rivers (Mamirauá, hub #24). Water products get new fingerprints.
+
 ## [0.105.0] — 2026-12-24
 
 - Tree library gallery: a model's own `crown_palette` and `crown_gain` now colour it, as in the products (blue spruce, yew).
