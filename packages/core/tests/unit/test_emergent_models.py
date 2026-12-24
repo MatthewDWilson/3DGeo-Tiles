@@ -17,8 +17,10 @@ from three_dgeo_tiles.vegetation import emergent_models as em
 from three_dgeo_tiles.vegetation import instancing as inst
 
 SIZES = {"ceiba_emergent": "large", "dinizia_emergent": "large", "dipteryx_emergent": "large"}
-LEAVES = {"ceiba_emergent": "leaves_broadleaf", "dinizia_emergent": "leaves_fine",
-          "dipteryx_emergent": "leaves_broadleaf"}  # fmt: skip
+#: Each species' own bark (and leaves where it has a photo texture; batch 11)
+PARTS = {"ceiba_emergent": {"bark_ceiba", "leaves_ceiba"},
+         "dinizia_emergent": {"bark_dinizia", "leaves_fine"},
+         "dipteryx_emergent": {"bark_dipteryx", "leaves_dipteryx"}}  # fmt: skip
 MAKERS = {"ceiba_emergent": em._ceiba, "dinizia_emergent": em._dinizia,
           "dipteryx_emergent": em._dipteryx}  # fmt: skip
 
@@ -49,7 +51,7 @@ def test_budget_materials_and_mesh(name: str) -> None:
     lo, hi = m.bounds
     assert lo[1] == pytest.approx(0.0, abs=1e-4)
     assert hi[1] == pytest.approx(inst.REF_HEIGHT_M, abs=1e-3)
-    assert {q.name for q in m.parts} == {"bark", LEAVES[name]}
+    assert {q.name for q in m.parts} == PARTS[name]
     for q in m.parts:
         assert q.name in inst.MATERIALS
         assert np.isfinite(q.positions).all() and np.isfinite(q.normals).all()

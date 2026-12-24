@@ -57,7 +57,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 import numpy.typing as npt
@@ -65,12 +65,15 @@ import numpy.typing as npt
 from three_dgeo_tiles.vegetation.amazon_models import lobe
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
 from three_dgeo_tiles.vegetation.emergent_models import (
+    bark_fallback,
     clump,
     curve,
     draw,
     fluted_trunk,
+    leaf_fallback,
     out,
     raw_top,
+    renamed,
 )
 from three_dgeo_tiles.vegetation.rosette_models import _unit
 
@@ -204,7 +207,7 @@ def _digitata(seed: int) -> tuple[Model, dict[str, float]]:
 def digitata(seed: int = 261) -> Model:
     """African baobab (*Adansonia digitata*): a massive, broad, fluted trunk with five to
     nine crooked, fast-tapering limbs under a broad, rounded crown."""
-    return _digitata(seed)[0]
+    return renamed(_digitata(seed)[0], {BARK: "bark_adansonia", LEAF: "leaves_adansonia"})
 
 
 # --- Grandidier's baobab ---------------------------------------------------------------
@@ -271,7 +274,7 @@ def _grandidieri(seed: int) -> tuple[Model, dict[str, float]]:
 def grandidieri(seed: int = 271) -> Model:
     """Grandidier's baobab (*Adansonia grandidieri*): a tall, near-cylindrical column
     with a thin, flat crown of near-horizontal limbs radiating from its top."""
-    return _grandidieri(seed)[0]
+    return renamed(_grandidieri(seed)[0], {BARK: "bark_grandidieri", LEAF: "leaves_adansonia"})
 
 
 # --- boab ------------------------------------------------------------------------------
@@ -356,10 +359,26 @@ def gregorii(seed: int = 281) -> Model:
     """Boab (*Adansonia gregorii*): a bottle-shaped trunk swelling low and narrowing to a
     neck under the branches, often several stems fused at the base, with an irregular
     crown of stout limbs at mixed angles."""
-    return _gregorii(seed)[0]
+    return renamed(_gregorii(seed)[0], {BARK: "bark_adansonia", LEAF: "leaves_adansonia"})
 
 
 #: Model name to a zero-argument maker, for the library's registration.
+#: Baobab bark and leaves (photo textures from A. digitata, the M12 agent's batch 11;
+#: one texture for all three, A. grandidieri's redder bark by a warmer material colour).
+MATERIALS: dict[str, dict[str, Any]] = {
+    "bark_adansonia": {"texture": "bark_adansonia.png", "alpha": False, "color": [1, 1, 1, 1]},
+    "bark_grandidieri": {
+        "texture": "bark_adansonia.png",
+        "alpha": False,
+        "color": [1.0, 0.88, 0.8, 1],
+    },
+    "leaves_adansonia": {"texture": "leaf_adansonia.png", "alpha": True, "color": [1, 1, 1, 1]},
+}
+TEXTURES: dict[str, Callable[[], bytes]] = {
+    "bark_adansonia.png": bark_fallback((150, 128, 116), 26),  # smooth grey-red
+    "leaf_adansonia.png": leaf_fallback("broadleaf", 26),
+}
+
 MODELS: dict[str, Callable[[], Model]] = {
     "baobab_digitata": digitata,
     "baobab_grandidieri": grandidieri,
