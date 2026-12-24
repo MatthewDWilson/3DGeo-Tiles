@@ -3192,52 +3192,12 @@
    "author": "Forest & Kim Starr"
   },
   {
-   "file": "leaf_delonix.png",
-   "kind": "cutout",
-   "description": "Flame tree (Delonix regia), the upper half of a dried bipinnate leaf with many pinnae of small oblong leaflets on cream herbarium paper (Auckland Museum AK75369); the ruler, labels, packet and the other leaf fragments are excluded",
-   "title": "Delonix regia (Bojer) Rafin. (AM AK75369).jpg",
-   "crop": [
-    0.23,
-    0.04,
-    0.73,
-    0.33
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Delonix_regia_(Bojer)_Rafin._(AM_AK75369).jpg",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Delonix_regia_%28Bojer%29_Rafin._%28AM_AK75369%29.jpg",
-   "sha1": "736d55817b3fad37c93a68b3dffe43446443021a",
-   "width": 3000,
-   "height": 4000,
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0",
-   "author": "R. O. Gardner"
-  },
-  {
-   "file": "bark_delonix.png",
-   "kind": "bark",
-   "description": "Flame tree (Delonix regia) trunk bark: smooth to finely rough, grey to grey-brown, with shallow folds below a limb fork (Wailuku, Maui)",
-   "title": "Starr-090602-8775-Delonix regia-trunk-Wailuku-Maui (24868678691).jpg",
-   "crop": [
-    0.55,
-    0.45,
-    0.95,
-    0.85
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Starr-090602-8775-Delonix_regia-trunk-Wailuku-Maui_(24868678691).jpg",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Starr-090602-8775-Delonix_regia-trunk-Wailuku-Maui_%2824868678691%29.jpg",
-   "sha1": "6b60596ce72cb6523920b1c9babfd018a0ac4c64",
-   "width": 2112,
-   "height": 2816,
-   "licence": "CC BY 3.0 us",
-   "licence_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
-   "author": "Forest and Kim Starr"
-  },
-  {
    "file": "leaf_syringa.png",
    "kind": "cutout",
    "description": "Common lilac (Syringa vulgaris) herbarium sheet (JEPS 109316, Yosemite Valley): leafy stem with opposite, broadly ovate to heart-shaped, pointed leaves, on plain paper",
    "title": "JEPS109316 Syringa vulgaris (5553164449).jpg",
    "crop": [
-    0.14,
+    0.41,
     0.33,
     0.74,
     0.785

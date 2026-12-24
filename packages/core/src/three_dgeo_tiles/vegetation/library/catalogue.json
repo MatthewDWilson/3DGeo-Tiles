@@ -6987,8 +6987,8 @@
    "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
    "status": "own",
    "textures": [
-    "bark_delonix.png",
-    "leaf_delonix.png"
+    "bark_albizia.png",
+    "leaf_albizia.png"
    ],
    "references": [
     "https://en.wikipedia.org/wiki/Delonix_regia",
@@ -7022,8 +7022,8 @@
    "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
    "status": "own",
    "textures": [
-    "bark_delonix.png",
-    "leaf_delonix.png"
+    "bark_albizia.png",
+    "leaf_albizia.png"
    ],
    "references": [
     "https://en.wikipedia.org/wiki/Delonix_regia",
