@@ -166,15 +166,34 @@ def autumn_colour(taxon: str | None) -> str | None:
     return _hex([a * (1 - f) + b * f for a, b in zip(cols[i], cols[i + 1], strict=True)])
 
 
-def leaf_colour(shapes: Sequence[str], style: Mapping[str, Any]) -> str:
-    """The crown colour the default style gives most often to the model's first
-    archetype (``crown_palette_by_archetype``, else ``crown_palette``)."""
+def leaf_colour(
+    shapes: Sequence[str], style: Mapping[str, Any], spec: Mapping[str, Any] | None = None
+) -> str:
+    """The crown colour the products give the model most often: the heaviest colour of
+    its own ``crown_palette`` if ``spec`` (its ``models.json`` entry) sets one, else of
+    the default style's palette for its first archetype (``crown_palette_by_archetype``,
+    else ``crown_palette``); then scaled by the model's ``crown_gain``, as the stage does
+    (#139, #143)."""
+    spec = spec or {}
     tree = style.get("tree", {})
     by = tree.get("crown_palette_by_archetype") or {}
-    palette = next((by[s] for s in shapes if s in by), None) or tree.get("crown_palette") or []
-    if not palette:
-        return "#4a6b3a"
-    return str(max(palette, key=lambda p: float(p["weight"]))["colour"]).lower()
+    palette = (
+        spec.get("crown_palette")
+        or next((by[s] for s in shapes if s in by), None)
+        or tree.get("crown_palette")
+        or []
+    )
+    colour = (
+        str(max(palette, key=lambda p: float(p["weight"]))["colour"]).lower()
+        if palette
+        else "#4a6b3a"
+    )
+    gain = spec.get("crown_gain")
+    if gain is None:
+        return colour
+    c = colour.lstrip("#")
+    rgb = [min(255, round(int(c[i : i + 2], 16) * float(gain))) for i in (0, 2, 4)]
+    return "#{:02x}{:02x}{:02x}".format(*rgb)
 
 
 def model_textures(m: inst.Model, materials: Mapping[str, Mapping[str, Any]]) -> tuple[str, ...]:
@@ -298,7 +317,13 @@ def rebuild_models(
         if spec["source"] == "exported":
             if models_dir is None:
                 raise GalleryError(f"{name}: an exported model needs --models-dir")
-            m = inst.load_exported(models_dir, name, spec["leaf"], spec.get("bark", "broadleaf"))
+            m = inst.load_exported(
+                models_dir,
+                name,
+                spec["leaf"],
+                spec.get("bark", "broadleaf"),
+                spec.get("base", "lowest"),
+            )
         else:
             m = gen[name]()
         lm = inst.library_model(m)
@@ -337,7 +362,7 @@ def gallery_models(
                 height_m=h,
                 radius_m=round(max(models[name].crown_radius_m, 0.3) * h / inst.REF_HEIGHT_M, 3),
                 seasons=seasons,
-                leaf_colour=leaf_colour(spec.get("shapes") or [], style),
+                leaf_colour=leaf_colour(spec.get("shapes") or [], style, spec),
                 autumn_colour=autumn_colour(taxon) if "autumn" in seasons else None,
                 textures=model_textures(models[name], materials),
             )

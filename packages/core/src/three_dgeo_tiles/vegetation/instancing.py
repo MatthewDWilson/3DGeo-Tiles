@@ -173,24 +173,41 @@ class Model:
         return sum(len(q.indices) // 3 for q in self.parts)
 
 
-def _normalised(parts: Sequence[Part]) -> tuple[Part, ...]:
-    """Parts scaled so the model is ``REF_HEIGHT_M`` tall, base at y = 0."""
+def _normalised(parts: Sequence[Part], base: str = "lowest") -> tuple[Part, ...]:
+    """Parts scaled so the model is ``REF_HEIGHT_M`` tall, base at y = 0.
+
+    ``base="lowest"`` puts the lowest vertex at y = 0. ``base="trunk"`` keeps the
+    model's own y = 0 (the trunk base) and lifts any vertex below it to 0, so a weeping
+    curtain that hangs too low lies on the ground instead of lifting the whole tree
+    (m12, batch 9)."""
+    if base not in ("lowest", "trunk"):
+        raise ValueError(f"model base {base!r}: expected 'lowest' or 'trunk'")
     p = np.concatenate([q.positions for q in parts])
-    y0, y1 = float(p[:, 1].min()), float(p[:, 1].max())
+    y0 = 0.0 if base == "trunk" else float(p[:, 1].min())
+    y1 = float(p[:, 1].max())
+    if y1 <= y0:
+        raise ValueError("model has no height above its base")
     k = REF_HEIGHT_M / (y1 - y0)
     out = []
     for q in parts:
         pos = q.positions.astype(np.float64)
         pos[:, 1] -= y0
+        if base == "trunk":
+            pos[:, 1] = np.maximum(pos[:, 1], 0.0)
         out.append(Part(q.name, (pos * k).astype(np.float32), q.normals, q.uvs, q.indices))
     return tuple(out)
 
 
 def load_exported(
-    directory: Path, name: str, leaf_kind: str, bark_kind: str = "broadleaf"
+    directory: Path,
+    name: str,
+    leaf_kind: str,
+    bark_kind: str = "broadleaf",
+    base: str = "lowest",
 ) -> Model:
     """A model in the spike layout (``<name>.json`` and its ``.bin`` files), written by
-    ``eztree_export.mjs`` or ``convert_gltf_tree.py``."""
+    ``eztree_export.mjs`` or ``convert_gltf_tree.py``. ``base`` is the ``models.json``
+    key of that name (see ``_normalised``)."""
     meta = json.loads((directory / f"{name}.json").read_text(encoding="utf-8"))
     parts = []
     bark = "bark" if bark_kind == "broadleaf" else f"bark_{bark_kind}"
@@ -205,7 +222,7 @@ def load_exported(
     licence = meta.get("licence", "MIT (EZ-Tree code, generated geometry); textures generated here")
     return Model(
         name,
-        _normalised(parts),
+        _normalised(parts, base),
         licence=licence,
         source=f"{meta['generator']} preset {meta['preset']!r} seed {meta['seed']}",
     )
@@ -604,9 +621,17 @@ def _mid(m: Model, b: Any) -> Model:
 
 
 def bark_texture(
-    seed: int = 2, size: int = 128, base: tuple[int, int, int] = (92, 76, 60)
+    seed: int = 2,
+    size: int = 128,
+    base: tuple[int, int, int] = (92, 76, 60),
+    kind: str | None = None,
 ) -> bytes:
-    """Tileable bark: vertical streaks plus noise (grey-brown by default)."""
+    """Tileable bark: vertical streaks plus noise (grey-brown by default). ``kind``
+    ``"bamboo"``: a smooth culm with one node ring per tile (see :func:`_bamboo_culm`)."""
+    if kind == "bamboo":
+        return _png(_bamboo_culm(seed, size, base))
+    if kind is not None:
+        raise ValueError(f"unknown bark kind {kind!r}")
     rng = np.random.default_rng(seed)
     cols = rng.normal(0, 1, size)
     cols = np.convolve(np.tile(cols, 3), np.ones(5) / 5, mode="same")[size : 2 * size]
@@ -616,6 +641,25 @@ def bark_texture(
     rgb = np.clip(base_rgb[None, None, :] * (0.6 + 0.8 * v[..., None]), 0, 255)
     rgba = np.concatenate([rgb, np.full((size, size, 1), 255.0)], axis=-1)
     return _png(rgba.astype(np.uint8))
+
+
+def _bamboo_culm(seed: int, size: int, base: tuple[int, int, int]) -> npt.NDArray[np.uint8]:
+    """A bamboo culm (``clump_models.bamboo``): smooth and glossy, faint fine streaks,
+    and a node ring across the tile's top and bottom edge (a pale ridge over a dark
+    groove), so it tiles once per internode along v."""
+    rng = np.random.default_rng(seed)
+    cols = rng.normal(0, 1, size)
+    cols = np.convolve(np.tile(cols, 3), np.ones(3) / 3, mode="same")[size : 2 * size]
+    v = 0.62 + 0.05 * cols[None, :] + 0.03 * rng.normal(0, 1, (size, size))
+    rows = np.arange(size, dtype=np.float64)
+    d = np.minimum(rows, size - rows) / size  # distance from the node, 0..0.5
+    v += 0.12 * np.sin(math.pi * np.clip(d * 2.0, 0, 1))[:, None]  # internode sheen
+    v += np.where(rows < size * 0.03, 0.22, 0.0)[:, None]  # the ridge above the node
+    groove = (rows >= size * 0.97) | ((rows >= size * 0.03) & (rows < size * 0.06))
+    v -= np.where(groove, 0.25, 0.0)[:, None]
+    rgb = np.clip(np.array(base, dtype=np.float64)[None, None, :] * (0.5 + 0.8 * v[..., None]),
+                  0, 255)  # fmt: skip
+    return np.concatenate([rgb, np.full((size, size, 1), 255.0)], axis=-1).astype(np.uint8)
 
 
 MATERIALS: dict[str, dict[str, Any]] = {
@@ -694,6 +738,33 @@ for _k in _DATA_KINDS["bark"]:
     MATERIALS[f"bark_{_k}"] = {"texture": f"bark_{_k}.png", "alpha": False, "color": [1, 1, 1, 1]}
 
 
+#: The generated forms of library 1.15.0, by module.
+FORM_MODULES: dict[str, tuple[str, ...]] = {
+    "tiered_models": ("norfolk_pine", "terminalia"),
+    "root_models": ("banyan", "mangrove"),
+    "clump_models": ("bamboo", "cholla"),
+    "tropical_models": ("coconut_palm", "frangipani"),
+}
+
+
+def _form_modules() -> list[Any]:
+    import importlib
+
+    return [importlib.import_module(f"three_dgeo_tiles.vegetation.{m}") for m in FORM_MODULES]
+
+
+def _form_materials() -> dict[str, dict[str, Any]]:
+    """Materials the generated forms add (each module's optional ``MATERIALS``; library
+    1.15.0: the bamboo's culm), merged like the data kinds, after ``_BUILTIN_MATERIALS``."""
+    out: dict[str, dict[str, Any]] = {}
+    for mod in _form_modules():
+        out |= getattr(mod, "MATERIALS", {})
+    return out
+
+
+MATERIALS.update(_form_materials())
+
+
 #: The licence of models and textures made by this project's generators (ADR 0111; the
 #: owner's decision on hub #47): CC BY 4.0 from library 1.5.0.
 MODEL_LICENCE = "CC-BY-4.0 (3DGeo-Tiles tree library, generated here)"
@@ -737,6 +808,12 @@ def texture_files(textures_dir: Path | None = None) -> TextureSet:
         "bark_crownshaft.png": bark_texture(seed=10, base=(112, 140, 92)),
         "bark_fern.png": bark_texture(seed=11, base=(66, 50, 40)),
     }
+    # generated forms with their own textures (each module's optional ``TEXTURES``;
+    # library 1.15.0: the bamboo's culm), for the materials in use (like the data kinds)
+    used = {m["texture"] for m in MATERIALS.values()}
+    for mod in _form_modules():
+        made = getattr(mod, "TEXTURES", {})
+        files |= {n: make() for n, make in sorted(made.items()) if n in used}
     # kinds named only in models.json (data_kinds): generated fallbacks
     for kind, card in _DATA_KINDS["leaf"].items():
         files[f"leaf_{kind}.png"] = leaf_texture(card, seed=_kind_seed(kind))
@@ -834,11 +911,24 @@ def _rosette(name: str) -> Any:
     return make
 
 
+def _form(module: str, name: str) -> Any:
+    """A generated form of library 1.15.0 (``<module>.MODELS[name]``), imported when made."""
+
+    def make() -> Model:
+        import importlib
+
+        mod = importlib.import_module(f"three_dgeo_tiles.vegetation.{module}")
+        return mod.MODELS[name]()  # type: ignore[no-any-return]
+
+    return make
+
+
 GENERATED_MODELS: dict[str, Any] = {
     "cabbage_tree": cabbage_tree,
     **{n: _desert(n) for n in ("saguaro", "prickly_pear", "ocotillo")},
     **{n: _rosette(n) for n in ("fan_palm", "feather_palm", "crownshaft_palm", "tree_fern")},
     **_amazon(),
+    **{n: _form(mod, n) for mod, names in FORM_MODULES.items() for n in names},
 }
 
 

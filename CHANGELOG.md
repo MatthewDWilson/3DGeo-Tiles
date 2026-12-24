@@ -2,9 +2,56 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.107.0] — 2026-12-24
+## [0.112.0] — 2026-12-25
 
 - Modelled terrain algorithm 6 (sites without LiDAR): ground = GLO-30 minus 0.85 × canopy height, fitted on the Tapajós and Mamirauá LiDAR comparisons. Under forest, the ground error falls from 12.9 m to 5.4 m RMSE at Tapajós and from 8.4 m to 7.6 m at Mamirauá. Locks resolved earlier keep the open fill. ADR 0097 amendment; hub #24.
+
+## [0.111.0] — 2026-12-25
+
+- Water colour from the imagery (water stage algorithm 12): opt-in style option `water.observed_colour` tints each water body towards its median Sentinel-2 colour, calibrated by measured render samples; on in `styles/amazon.json` (0.2.0). Mamirauá's river renders brown, (123, 107, 89) against the observed (123, 109, 82). ADR 0097 amendment; hub #24 item 3.
+
+## [0.110.0] — 2026-12-25
+
+- Tree library 1.15.0, batch 10 (hub #47): impl's eight generated forms (0.105.0, #146) registered as library models, so the right trees draw them: `norfolk_pine` (Norfolk and Cook pine, off the generic araucaria), `terminalia` (tropical almond), `banyan` (Indian banyan, Moreton Bay fig), `mangrove` (red mangrove, with stilt roots; grey mangrove, *Avicennia*, keeps the plain mangrove shape), `bamboo` (with a new generated culm texture), `cholla`, `coconut_palm` and `frangipani`. The library zip `trees-1.15.0.zip` is attached to the release.
+- `vegetation/instancing.py`: `FORM_MODULES` lists the generated form modules; their factories join `GENERATED_MODELS`, and their materials and textures are merged after the built-in ones, only where a model uses them (agreed with impl).
+- `taxa.json` 1.12.0: the Norfolk pine, tiered broadleaf, banyan, coconut palm, frangipani and cholla forms draw these models; *Ficus benghalensis* and *F. macrophylla* go to the banyan form; *Plumeria obtusa* is evergreen.
+- `docs/evidence/tree-library/batch10-contact.jpg`: the batch's eight models.
+
+## [0.109.0] — 2026-12-25
+
+- Tree library 1.14.0, batch 9 of the models (hub #22, #47): species that look clearly different inside genera the library already draws, and the oaks:
+  - **Oaks:** `quercus_medium` and `quercus_small` (English oak, *Q. robur*, 329k inventory trees, and the other deciduous broad oaks; off the generic `oak_medium`); `quercus_palustris` (pin oak); `quercus_ilex` and `quercus_ilex_small` (holm oak and the other evergreen oaks, cork oak among them); `quercus_virginiana` (live oak and coast live oak, a crown about twice as wide as tall).
+  - **Magnolia:** `magnolia_medium` (southern magnolia, evergreen) and `magnolia_small` (saucer and star magnolias, deciduous), off the generic `multistem`.
+  - **Willows:** `salix_medium`, `salix_small` and `salix_babylonica` (weeping willow, whose curtains hang to about 5% of its height, with `"base": "trunk"` from 0.106.0).
+  - **Cherries:** `prunus_serrulata` (Japanese flowering cherry) and `prunus_cerasifera` (cherry plum, purple crown), off `prunus_small`; **Japanese maple** `acer_palmatum`, off `acer_small`.
+
+  Textures come from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). The library zip `trees-1.14.0.zip` is attached to the release.
+- `taxa.json` 1.11.0: leaf habit for the evergreen oaks and the deciduous magnolias; Michelia → Magnolia; *Q. × warei* goes to the column form; 'Tortuosa' no longer counts as weeping; 58 more `species_fixes`.
+- `docs/evidence/tree-library/batch9-contact.jpg`: the batch's 14 models.
+
+## [0.108.0] — 2026-12-25
+
+- Tree library 1.13.0, batch 8 of the genus models (hub #22, #47), the next trees by frequency across the city inventories, OSM and GBIF:
+  - **Genus models** in a medium and a small size (one size group each, chosen by tree height): Abies (fir), Sequoia (coast redwood; giant sequoia uses it too), Grevillea (silky oak), Banksia, Syzygium (lilly pilly), Eugenia, Myrcia, Umbellularia (California bay), Erythrina (coral tree), Delonix (flame tree, which leaves the generic `raintree` model), Syringa (tree lilac), Sambucus (elder), Mangifera (mango) and Tecoma (yellow bells).
+  - **Black pine** (`pinus_nigra`, `pinus_nigra_small`) and **blue spruce** (`picea_pungens`, a species model), with crown colours from `crown_palette` (0.104.0).
+
+  Textures come from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Chosen by species input only. The library zip `trees-1.13.0.zip` is attached to the release.
+- `taxa.json` 1.10.0: Eugenia, Erythrina, Mangifera and Myrcia join the genera; Tecomaria → Tecoma; 62 more `species_fixes`, among them the inventory "Eugenia" that are Syzygium and the current names *Acmena smithii* and *Waterhousea floribunda* → Syzygium.
+- `scripts/phenology/build_profiles.py` writes version 1.1.0, so regenerating from the table reproduces `phenology_profiles.json` (impl's ginkgo colours, #139).
+- `docs/evidence/tree-library/batch8-contact.jpg`: the batch's 31 models.
+
+## [0.107.0] — 2026-12-24
+
+- Water layer always loads, like the terrain (ADR 0015 amendment; water algorithm 11): far water tiles were dropped beyond about 2 km, leaving tile-shaped dark steps on wide rivers (Mamirauá, hub #24). Water products get new fingerprints.
+
+## [0.106.0] — 2026-12-24
+
+- Tree library: optional models.json key `base` for exported models; `"trunk"` keeps the trunk base as the origin and lays geometry below it on the ground, so weeping curtains can hang low without lifting the tree (m12, batch 9). No model uses it yet; no product change.
+
+## [0.105.0] — 2026-12-24
+
+- Tree library gallery: a model's own `crown_palette` and `crown_gain` now colour it, as in the products (blue spruce, yew).
+- Tree library generators for eight new forms (hub #47): Norfolk Island pine and tropical almond (tiered whorls), banyan and mangrove (aerial and stilt roots), bamboo and cholla, coconut palm and frangipani; a procedural bamboo culm texture. Code only: m12 registers and builds them into the library later. Instanced products get new fingerprints once, because the generator files are part of them (ADR 0090).
 
 ## [0.104.0] — 2026-12-24
 

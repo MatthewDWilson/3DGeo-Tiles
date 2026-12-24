@@ -164,6 +164,28 @@ The owner chose option (a) on hub #24 ("Mamirauá a"): a box of about 8 km² on 
 - **Canopy heights** agree under forest. Over the whole strip the build is higher, because the Meta/WRI heights put canopy over the bars and edges.
 - **Next:** a general fix for the no-LiDAR ground, for example GLO-30 minus a share of the canopy height fitted on the two comparisons. The owner deferred it (hub #24, 2026-12-23): "we will need to come back to deal with that more generally".
 
+## Amendment: water colour from the imagery (hub #24 item 3, 2026-12-24)
+
+The owner asked for the Mamirauá river to take its colour from Sentinel-2. The river is brown with sediment, but the default water drew it blue.
+
+**Decision:** a style option, `water.observed_colour`, off by default and on in `styles/amazon.json` (0.2.0).
+- **The colour:** for each water body, the median RGB of the build's imagery inside it, inset by `inset_m` (30 m) so the banks and sand bars are left out. Pixels that are empty (0) or brighter than `max_value` (200; glint and cloud) are skipped. A body with fewer than `min_pixels` (100) usable pixels keeps the style's colour.
+- **The tint:** the water's deep, shore and far colours all move by `strength` × (target − deep colour), so the gradient and ripples keep their shape. Each body records its colour and pixel count in `style_choices`. QA reports how many bodies were tinted. The imagery's licence is added to the water's licence references.
+- **The render calibration:** the viewer's transparency, ripple and sky reflection lighten the water and shift it towards blue. Set to the observed colour, the river rendered washed-out grey. `render.samples` therefore lists measured pairs of built colour and rendered colour, and each channel of the target is interpolated from them, clamped beyond the samples. The build refuses samples that are not increasing in any channel.
+  - Two fitted models were tried first and dropped: straight lines in sRGB (the river came out ochre) and straight lines in linear light (pink). Blue follows neither.
+  - The four samples come from the Mamirauá renders at the bank and overview views.
+  - A different viewer or lighting needs new samples. Without `render`, the target is the observed colour itself.
+
+**Result at Mamirauá:**
+
+| | Colour |
+|---|---|
+| Observed (Sentinel-2, 593,151 pixels) | `#7b6d52`, (123, 109, 82) |
+| Rendered before (default water) | (96, 126, 147) |
+| Rendered after | (123, 107, 89) |
+
+Validator 0 errors; QA pass. Evidence: `docs/evidence/amazon/mamiraua-water-colour.jpg`. The river now reads close to the colour of the sand bars, as it does in the imagery.
+
 ## Amendment: the ground share, algorithm 6 (hub #24, 2026-12-24)
 
 The owner approved the follow-up above ("Ground share yes", hub #24, 2026-12-23 21:31 UTC): model the no-LiDAR ground under forest as GLO-30 minus a share of the canopy height, fitted on the two LiDAR comparisons.
