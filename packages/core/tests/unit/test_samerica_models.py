@@ -204,3 +204,8 @@ def test_silk_floss_crown_about_as_wide_as_tall() -> None:
         leaves = _metres(m, f, "leaves")
         width = max(np.ptp(leaves[:, 0]), np.ptp(leaves[:, 2]))
         assert 0.65 <= width / f["top"] <= 1.45, (sd, width / f["top"])  # clumps overhang
+        # domed, not a flat umbrella: highest in the middle, and deep, clumps at mixed
+        # heights (the shape is a judgement)
+        r = np.hypot(leaves[:, 0] - np.median(leaves[:, 0]), leaves[:, 2] - np.median(leaves[:, 2]))
+        assert leaves[r < 0.25 * width / 2, 1].max() > leaves[r > 0.7 * width / 2, 1].max()
+        assert np.ptp(leaves[:, 1]) > 0.35 * width, (sd, np.ptp(leaves[:, 1]) / width)

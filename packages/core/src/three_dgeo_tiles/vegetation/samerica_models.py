@@ -50,11 +50,13 @@ draws its tree's numbers per seed, uniformly within the report's proposed value 
     Ravenna) scattered along the trunk: drawn at that size, as three-sided cones, one
     every 10-20 cm (the report's estimate) over the bole; at tile distances they are too
     small to see, but they are where the source puts them;
-  - a broad, rounded crown about as wide as tall (1.0 ± 0.25 x the height: the report's
-    estimate), on 3-5 main limbs at 40-60 degrees from vertical (estimate), branching
-    dichotomously (Carvalho "Ramificação: dicotômica"), the foliage an open-textured outer
-    shell of clumps, one in seven skipped (the report: "copa paucifoliada"; the share a
-    judgement).
+  - a broad crown about as wide as tall (1.0 ± 0.25 x the height: the report's estimate),
+    on 3-5 ascending main limbs at 40-60 degrees from vertical (estimate), branching
+    dichotomously and irregularly (Carvalho "Ramificação: dicotômica, racemosa e
+    irregular"); its shape is a judgement, as no source gives one: a domed, rounded to
+    spreading outline, deep and varying between trees, its clumps at mixed heights
+    (half of them dropped up to 55% of the crown's depth), one clump in seven left out
+    for an open texture (the report: "copa paucifoliada"; the share a judgement).
   The pink flowers and the pods are left out; the tree is drawn in leaf.
 
 Each model is an :class:`instancing.Model` in metres, trunk base at the origin, y up; the
@@ -268,16 +270,19 @@ def _silkfloss(seed: int) -> tuple[Model, dict[str, float]]:
             _spine(b, n * (radius(yy) * 0.98) + UP * yy, n, lens[-1])
             n_sp += 1
         y += spacing
-    y_edge = bole + (h - bole) * rng.uniform(0.25, 0.35)
+    # a broad, irregular, rounded to spreading crown (the shape a judgement): a deep,
+    # domed outline, clumps at mixed heights, the limbs forking early
+    y_edge = bole + (h - bole) * rng.uniform(0.05, 0.2)
+    e = rng.uniform(0.6, 1.1)  # 1: a round dome; lower: fuller shoulders
 
-    def dome(rr: float) -> float:  # broad and rounded
+    def dome(rr: float) -> float:
         q = min(1.0, rr / crown_r)
-        return float(y_edge + (h - y_edge) * (1.0 - q**2) ** 0.5)
+        return float(y_edge + (h - y_edge) * (1.0 - q**2) ** e)
 
     _, deps, _forks = cap_crown(
-        b, rng, UP * (bole - 0.2), n_limbs, (30.0, 50.0), crown_r, dome, top_r * 0.55, (7, 10),
-        (crown_r * 0.18, crown_r * 0.24), 0.55, 3, bare=0.5, layer=(h - y_edge) * 0.2,
-        climb=(0.35, 0.55), gap=1 / 7,
+        b, rng, UP * (bole - 0.2), n_limbs, (30.0, 50.0), crown_r, dome, top_r * 0.55, (6, 11),
+        (crown_r * 0.17, crown_r * 0.24), 0.65, 3, bare=0.45, layer=(h - y_edge) * 0.55,
+        layer_share=0.5, climb=(0.2, 0.4), gap=1 / 7, wander=0.35,
     )  # fmt: skip
     m = b.model("silk_floss", f"three_dgeo_tiles.vegetation.samerica_models.silkfloss(seed={seed})")
     facts = {"top": raw_top(b), "height": h, "dbh": 2 * r, "bole": bole, "crown_r": crown_r,

@@ -55,13 +55,15 @@ gives one).
     slightly bulging"; NZPCN "0.6-(1) m"), 0.7 ± 0.15 m long and 1.4-1.6 x the stem at
     mid-length (the bulge an estimate), narrowing to a short neck into the leaf bases;
   - 10 ± 3 fronds (7-13; the count is the report's estimate, no botanical source), each
-    2.5 ± 0.5 m long (NZPCN "up to 3 m"), held stiffly up and out at 60 down to 15
-    degrees above horizontal, the youngest steepest and the oldest near horizontal, with
-    little droop (the report: 30-60 degrees, the oldest near horizontal), so the crown is
-    an upright "shuttlecock". The drawn rachis length is the drawn frond length: the
-    rachis is measured and rescaled so its bending does not shorten it;
+    2.5 ± 0.5 m long (NZPCN "up to 3 m"), held stiffly and steeply up at 70 down to 35
+    degrees above horizontal, the youngest steepest, only the oldest one or two lower at
+    10-25 degrees, none hanging, with very little arch (a sag of 2-5% of the length):
+    the angles are judgements, steeper than the report's 30-60 degrees, so the crown is
+    the report's upright "shuttlecock" and not a wide fan. The drawn rachis length is
+    the drawn frond length: the rachis is measured and rescaled so its bending does not
+    shorten it;
   - 45 ± 10 leaflets a side (the report: about 40-60), up to 0.9 m (NZPCN "leaflets to
-    1 m"), "closely set and ascending sharply" (M&E): each raised 45-65 degrees out of
+    1 m"), "closely set and ascending sharply" (M&E): each raised 55-75 degrees out of
     the frond's plane (a judgement for "sharply"), so a frond is V-shaped in section.
   The inflorescences and red fruit below the crownshaft are left out.
 
@@ -89,7 +91,7 @@ import numpy.typing as npt
 from three_dgeo_tiles.vegetation.amazon_models import lobe
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
 from three_dgeo_tiles.vegetation.emergent_models import clump, curve, draw, out, raw_top, spray
-from three_dgeo_tiles.vegetation.rosette_models import _directions, _unit, arch, ribbon
+from three_dgeo_tiles.vegetation.rosette_models import _unit, arch, ribbon
 from three_dgeo_tiles.vegetation.tiered_models import card
 
 if TYPE_CHECKING:
@@ -411,10 +413,24 @@ def _nikau(seed: int) -> tuple[Model, dict[str, float]]:
     drawn, tips = [], []
 
     def ascending(tt: F, side: F, nn: F, sgn: float) -> F:
-        el = math.radians(rng.uniform(45.0, 65.0))  # "ascending sharply": a V in section
-        return side * sgn * math.cos(el) + nn * math.sin(el) + tt * 0.35
+        el = math.radians(rng.uniform(55.0, 75.0))  # "ascending sharply": a V in section
+        return side * sgn * math.cos(el) + nn * math.sin(el) + tt * 0.5
 
-    for d in _directions(rng, n_fronds, 60.0, 15.0):  # stiff, up and out; the oldest low
+    # stiff and steep: 70 down to 35 degrees above horizontal, youngest steepest; only
+    # the oldest one or two lower, at 10-25 degrees (judgements); none hang
+    n_old = int(rng.integers(1, 3))
+    tip_els: list[float] = []
+    dirs, els = [], []
+    for k in range(n_fronds):
+        if k >= n_fronds - n_old:
+            el = rng.uniform(10.0, 25.0)
+        else:
+            el = 70.0 - 35.0 * k / max(n_fronds - n_old - 1, 1) + rng.uniform(-4.0, 4.0)
+        az = k * 2.399963 + rng.uniform(-0.15, 0.15)
+        e = math.radians(el)
+        dirs.append(np.array([math.cos(az) * math.cos(e), math.sin(e), math.sin(az) * math.cos(e)]))
+        els.append(el)
+    for d in dirs:
         ln = min(3.0, frond_len * rng.uniform(0.95, 1.05))  # NZPCN "up to 3 m"
         drawn_len, tip = pinnate_frond(
             b,
@@ -422,7 +438,7 @@ def _nikau(seed: int) -> tuple[Model, dict[str, float]]:
             hub,
             d,
             ln,
-            ln * rng.uniform(0.04, 0.1),
+            ln * rng.uniform(0.02, 0.05),
             n_pinnae,
             0.9 * min(1.0, ln / 2.5),
             0.07,
@@ -430,12 +446,16 @@ def _nikau(seed: int) -> tuple[Model, dict[str, float]]:
         )
         drawn.append(drawn_len)
         tips.append(float(tip[1] - hub[1]))
+        v = tip - hub
+        tip_els.append(math.degrees(math.atan2(v[1], float(np.hypot(v[0], v[2])))))
     m = b.model("nikau_palm", f"three_dgeo_tiles.vegetation.nzforest_models.nikau(seed={seed})")
     facts = {"top": raw_top(b), "top_h": top_h, "stem_r": r_s, "shaft_len": shaft_len,
              "bulge": bulge, "fronds": float(n_fronds), "pinnae": float(n_pinnae),
              "frond_min": min(drawn), "frond_max": max(drawn), "tip_rise_min": min(tips),
              "hub_y": float(hub[1]), "rings": float(rings), "spacing": spacing,
-             "stride": float(stride)}  # fmt: skip
+             "stride": float(stride), "old": float(n_old),
+             "tip_el_median": float(np.median(tip_els)),
+             "steep_share": float(np.mean(np.array(tip_els) > 25.0))}  # fmt: skip
     return m, facts
 
 
