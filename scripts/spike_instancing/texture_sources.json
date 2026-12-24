@@ -3575,6 +3575,321 @@
    "licence_url": "https://creativecommons.org/licenses/by/2.0",
    "author": "John Rusk from Berkeley, CA, United States of America",
    "background": "border"
+  },
+  {
+   "file": "leaf_swietenia.png",
+   "kind": "cutout",
+   "description": "Big-leaf mahogany (Swietenia macrophylla), one paripinnate leaf (about four pairs of falcate, asymmetric leaflets on a slender rachis) held up against pale overcast sky at a branch tip (Andhra Pradesh, India); the lower leaves and blurred background foliage are excluded; iNaturalist research grade",
+   "title": "iNaturalist photo 624153297",
+   "crop": [
+    0.53,
+    0.0,
+    0.83,
+    0.27
+   ],
+   "page": "https://www.inaturalist.org/observations/342722482",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/624153297/original.jpg",
+   "sha1": "43d7e740165c546ee5614363ee4135cc1d1b36c9",
+   "width": 2048,
+   "height": 1365,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "Sushant More",
+   "source": "iNaturalist",
+   "observation": "https://www.inaturalist.org/observations/342722482",
+   "observer": "sushantmore",
+   "photo_id": 624153297,
+   "quality_grade": "research",
+   "attribution": "no rights reserved (CC0)",
+   "sha1_note": "computed on download; iNaturalist publishes no checksum"
+  },
+  {
+   "file": "bark_swietenia.png",
+   "kind": "bark",
+   "description": "Big-leaf mahogany (Swietenia macrophylla) trunk bark: grey-brown, scaly and shaggy with dark furrows and pale flaked patches, above the tree's species label (Lizhi Park, Shenzhen)",
+   "title": "SZ 深圳 Shenzhen 福田 Futian 红岭中路 Hongling Middle Road 荔枝公園 Lizhi Park November 2023 R12S 138.jpg",
+   "crop": [
+    0.15,
+    0.0,
+    0.67,
+    0.39
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%A6%8F%E7%94%B0_Futian_%E7%BA%A2%E5%B2%AD%E4%B8%AD%E8%B7%AF_Hongling_Middle_Road_%E8%8D%94%E6%9E%9D%E5%85%AC%E5%9C%92_Lizhi_Park_November_2023_R12S_138.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%A6%8F%E7%94%B0_Futian_%E7%BA%A2%E5%B2%AD%E4%B8%AD%E8%B7%AF_Hongling_Middle_Road_%E8%8D%94%E6%9E%9D%E5%85%AC%E5%9C%92_Lizhi_Park_November_2023_R12S_138.jpg",
+   "sha1": "71315d7c39bfcd981641771c794af767642c1eec",
+   "width": 3000,
+   "height": 4000,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "DASGAK zzo Hoamiie"
+  },
+  {
+   "file": "leaf_hevea.png",
+   "kind": "cutout",
+   "description": "Hevea brasiliensis (Para rubber tree), one trifoliolate leaf on its long petiole; Auckland Museum Herbarium AK22301 (sheet B), Fiji, June 1878. Image: Auckland Museum",
+   "title": "Hevea brasiliensis (A.Juss.) Muell. (AM AK22301-3).jpg",
+   "crop": [
+    0.2,
+    0.01,
+    0.95,
+    0.7
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Hevea_brasiliensis_(A.Juss.)_Muell._(AM_AK22301-3).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Hevea_brasiliensis_%28A.Juss.%29_Muell._%28AM_AK22301-3%29.jpg",
+   "sha1": "26ea8b36f51250c269aa43e3892f88bd115ba517",
+   "width": 5144,
+   "height": 7480,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Auckland Museum"
+  },
+  {
+   "kind": "bark",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "source": "iNaturalist",
+   "quality_grade": "research",
+   "sha1_note": "computed on download; iNaturalist publishes no checksum",
+   "file": "bark_hevea.png",
+   "description": "Hevea brasiliensis (Para rubber tree), mature untapped trunk bark, grey-brown with lichens, Novo Airão, Amazonas, Brazil (2025); iNaturalist research grade",
+   "title": "iNaturalist photo 598274524",
+   "crop": [
+    0.0,
+    0.33,
+    1.0,
+    0.89
+   ],
+   "page": "https://www.inaturalist.org/observations/329987736",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/598274524/original.jpg",
+   "sha1": "9b59b2de9b230d34a03c56eb5a1a626a0cbb4746",
+   "width": 1152,
+   "height": 2048,
+   "author": "Enrique Salazar",
+   "observation": "https://www.inaturalist.org/observations/329987736",
+   "observer": "enrique_salazar",
+   "photo_id": 598274524,
+   "attribution": "(c) Enrique Salazar, some rights reserved (CC BY)"
+  },
+  {
+   "file": "leaf_carapa.png",
+   "kind": "cutout",
+   "description": "Carapa guianensis (carapa de la Guiane), the lower part of a paripinnate leaf: red rachis with leaflets on both sides; hand-coloured engraving, pl. 446 of M. E. Descourtilz, Flore médicale des Antilles (1821-1829, this plate 1828), painted by J. Théodore Descourtilz, engraved by Gabriel; scan by the Biodiversity Heritage Library",
+   "title": "Flore médicale des Antilles, ou, Traité des plantes usuelles (10421467726).jpg",
+   "crop": [
+    0.384,
+    0.42,
+    0.912,
+    0.683
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Flore_m%C3%A9dicale_des_Antilles,_ou,_Trait%C3%A9_des_plantes_usuelles_(10421467726).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Flore_m%C3%A9dicale_des_Antilles%2C_ou%2C_Trait%C3%A9_des_plantes_usuelles_%2810421467726%29.jpg",
+   "sha1": "86f4e18e5bf1bb4e797b7577e73d0e73eb8aa7e8",
+   "width": 1571,
+   "height": 2581,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Descourtilz, J. Theodore.; Descourtilz, M. E.; Pichard.",
+   "fill_holes": true
+  },
+  {
+   "file": "bark_carapa.png",
+   "kind": "bark",
+   "description": "Carapa guianensis (andiroba, crabwood) trunk bark: grey-brown with reddish flaking strips and some lichen, Kahanu Garden NTBG, Kaeleku, Hana, Maui (2009)",
+   "title": "Starr-091104-0929-Carapa guianensis-trunk and bark-Kahanu Gardens NTBG Kaeleku Hana-Maui (24894553821).jpg",
+   "crop": [
+    0.4386,
+    0.5324,
+    0.5505,
+    0.6164
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Starr-091104-0929-Carapa_guianensis-trunk_and_bark-Kahanu_Gardens_NTBG_Kaeleku_Hana-Maui_(24894553821).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Starr-091104-0929-Carapa_guianensis-trunk_and_bark-Kahanu_Gardens_NTBG_Kaeleku_Hana-Maui_%2824894553821%29.jpg",
+   "sha1": "574fea2d88c899ce698fae5b6d7625745d44c24d",
+   "width": 2592,
+   "height": 3456,
+   "licence": "CC BY 3.0 us",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+   "author": "Forest and Kim Starr"
+  },
+  {
+   "file": "bark_ceiba.png",
+   "kind": "bark",
+   "description": "Kapok (Ceiba pentandra) mature trunk: smooth pale grey bark with scattered worn spine bases, British Virgin Islands (iNaturalist photo 352995935 on Commons)",
+   "title": "Ceiba pentandra 352995935.jpg",
+   "crop": [
+    0.27,
+    0.36,
+    0.6,
+    0.6075
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Ceiba_pentandra_352995935.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Ceiba_pentandra_352995935.jpg",
+   "sha1": "2a81d530db075fbaf25f8561e8f3faed24191d7b",
+   "width": 1536,
+   "height": 2048,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "David LaMagna",
+   "tile": "separable"
+  },
+  {
+   "file": "leaf_ceiba.png",
+   "kind": "cutout",
+   "description": "Kapok (Ceiba pentandra) palmate leaf, upper fan of leaflets, herbarium sheet AK74561, Rarotonga, Cook Islands (T.F. Cheeseman, 1899), Auckland Museum; collected as 'Bombax malabaricum', redetermined Ceiba pentandra",
+   "title": "Ceiba pentandra (L.) Gaertn. (AM AK74561).jpg",
+   "crop": [
+    0.345,
+    0.095,
+    0.75,
+    0.31
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Ceiba_pentandra_(L.)_Gaertn._(AM_AK74561).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Ceiba_pentandra_%28L.%29_Gaertn._%28AM_AK74561%29.jpg",
+   "sha1": "6a6e3130fc2e93790dd5c202e60319abbc8232fa",
+   "width": 3000,
+   "height": 4000,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Sykes, Bill"
+  },
+  {
+   "file": "bark_dinizia.png",
+   "kind": "bark",
+   "description": "Angelim-pedra (Dinizia excelsa) mature trunk: pale woody plates over brick-red underbark, Reserva Florestal Adolpho Ducke, Manaus, Brazil (2026); iNaturalist research grade, ID from the reserve's placard",
+   "title": "iNaturalist photo 727968237",
+   "crop": [
+    0.745,
+    0.56,
+    0.97,
+    0.7288
+   ],
+   "page": "https://www.inaturalist.org/observations/396942133",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/727968237/original.jpg",
+   "sha1": "a3e48e75c81651ec53fb2d76af566ad2ce686453",
+   "width": 1536,
+   "height": 2048,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "author": "Jim Moore (Maryland)",
+   "inaturalist": {
+    "observation": "https://www.inaturalist.org/observations/396942133",
+    "observer": "jimmoore",
+    "photo_id": 727968237,
+    "quality_grade": "research",
+    "sha1_note": "computed on download; iNaturalist publishes no checksum"
+   },
+   "tile": "separable"
+  },
+  {
+   "file": "bark_dipteryx.png",
+   "kind": "bark",
+   "description": "Shihuahuaco (Dipteryx, most likely D. micrantha: identified only by the Peruvian vernacular name) very old trunk: scaly, flaking salmon-grey bark on a fluted bole (2025); species not verified",
+   "title": "Shihuahuaco milenario.jpg",
+   "crop": [
+    0.36,
+    0.66,
+    0.58,
+    0.825
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Shihuahuaco_milenario.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Shihuahuaco_milenario.jpg",
+   "sha1": "cac75ce60e604178c08f2f782a614ac8758da71f",
+   "width": 2469,
+   "height": 3294,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Chanson seche",
+   "tile": "separable"
+  },
+  {
+   "file": "leaf_dipteryx.png",
+   "kind": "cutout",
+   "description": "Cumaru / tonka bean (Dipteryx odorata, as Coumarouna odorata Aubl.) pinnate leaves with the winged rachis, type specimen BM000931959, French Guiana (Aublet), Natural History Museum London",
+   "title": "Coumarouna odorata Aubl. BM000931959.jpg",
+   "crop": [
+    0.0,
+    0.065,
+    0.99,
+    0.572
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Coumarouna_odorata_Aubl._BM000931959.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Coumarouna_odorata_Aubl._BM000931959.jpg",
+   "sha1": "3e702745a9b34bf746c0245feb6710966e71e9cd",
+   "width": 6798,
+   "height": 10319,
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "author": "British Museum - Natural History Museum's Biodiversity Informatics Group."
+  },
+  {
+   "file": "bark_adansonia.png",
+   "kind": "bark",
+   "description": "African baobab (Adansonia digitata) trunk: smooth grey to grey-brown bark with pale lichen spots, Selous Game Reserve, Tanzania",
+   "title": "Adansonia digitata Bark Selous Game Reserve 3.jpg",
+   "crop": [
+    0.7,
+    0.15,
+    0.915,
+    0.437
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Adansonia_digitata_Bark_Selous_Game_Reserve_3.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Adansonia_digitata_Bark_Selous_Game_Reserve_3.jpg",
+   "sha1": "8c2733a18f8d97afe6c4509eb9a8b682b601674d",
+   "width": 2816,
+   "height": 2112,
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "author": "Awinch1001",
+   "tile": "separable"
+  },
+  {
+   "file": "leaf_adansonia.png",
+   "kind": "cutout",
+   "description": "African baobab (Adansonia digitata) digitate leaf, 7 leaflets, backlit against the sky, Ala Moana Beach Park, Oahu, Hawaii (Forest & Kim Starr, 2007)",
+   "title": "Starr 070727-7660 Adansonia digitata.jpg",
+   "crop": [
+    0.04,
+    0.36,
+    0.445,
+    0.94
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Starr_070727-7660_Adansonia_digitata.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Starr_070727-7660_Adansonia_digitata.jpg",
+   "sha1": "3901a794ea73959c04584931168808847e9747ec",
+   "width": 2816,
+   "height": 2112,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "Forest & Kim Starr",
+   "contrast": 0.5
+  },
+  {
+   "file": "bark_stiltpalm.png",
+   "kind": "bark",
+   "description": "Walking palm (Socratea exorrhiza) stem above the stilt roots: smooth pale grey with lichen patches, Bahía Ballena, Costa Rica (2022); iNaturalist research grade",
+   "title": "iNaturalist photo 237140840",
+   "crop": [
+    0.415,
+    0.01,
+    0.575,
+    0.13
+   ],
+   "page": "https://www.inaturalist.org/observations/138720290",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/237140840/original.jpeg",
+   "sha1": "639604f87fd908bdbd522d0fb954de91d205b770",
+   "width": 1536,
+   "height": 2048,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "author": "Attila Oláh",
+   "inaturalist": {
+    "observation": "https://www.inaturalist.org/observations/138720290",
+    "observer": "attilaolah",
+    "photo_id": 237140840,
+    "quality_grade": "research",
+    "sha1_note": "computed on download; iNaturalist publishes no checksum"
+   },
+   "tile": "separable"
   }
  ]
 }

@@ -118,10 +118,18 @@ Flowering trees show their flowers in season (hub #47). The owner judged (24 Dec
 - **The blossom base:** the spring base. Where the daily mean never falls below 10 °C (Auckland), it is the coldest day of the 31-day smoothed series plus 50 days. There is no blossom in the tropics yet.
 - **Summer flowering:** a profile with `"anchor": "solstice"` counts from the summer solstice instead. The pōhutukawa uses it and flowers from late November to late January.
 - **Sources:** the m12 agent checked the cherry (Yoshino, Kanzan type, cherry plum), magnolia, jacaranda, pōhutukawa, hawthorn and kōwhai values against published flowering dates (floras, NZPCN, Nature's Calendar, iNaturalist flowering records). Expect about ±10 days at any one site.
-- **Which trees tint:** only `"tint": "distant"` profiles, large trees whose flowers read from afar: horse chestnut, black locust, jacaranda and pōhutukawa. Their tint fades in from 300 m to 600 m from the eye (`BLOOM_NEAR_M`, `BLOOM_FAR_M`), so it shows on far trees and the canopy surfaces, never on a tree close by. Every other flowering profile (`"tint": "none"`: the cherries, magnolia, Callery pear, apple, dogwood, rowan) never tints its leaves. Its flowers will be cards only.
+- **Which trees tint:** only `"tint": "distant"` profiles, large trees whose flowers read from afar: horse chestnut, black locust, jacaranda and pōhutukawa. Their tint fades in from 300 m to 600 m from the eye (`BLOOM_NEAR_M`, `BLOOM_FAR_M`), so it shows on far trees and the canopy surfaces, never on a tree close by. Every other flowering profile (`"tint": "none"`: the cherries, magnolia, Callery pear, apple, dogwood, rowan) never tints its leaves. Its flowers are cards only.
 - **How it shows:** the colour ramps up over the first 30% of the window and fades over the last 30%. Where a large tree's crown is still bare (the jacaranda flowers almost leafless), the flowers show at that share of the crown.
 - **The URL:** `bloom=<day>` moves the blossom base for one view, and `bloom=-1` turns blossom off. `bloomnear=<m>` and `bloomfar=<m>` move the distance fade, for example `bloomnear=0&bloomfar=1` to see the tint up close when checking colours.
 - **Values:** the colours and dates are estimates, marked `[U]` in the table. Real flower textures for selected species are level 2 (the tree library).
+- **Flower cards (level 2):** a model whose `models.json` entry names `blossom_card` gets a third node in the near detail tiles: flower photos (`leaf_<kind>_blossom.png`, cut out by the m12 agent) on the same geometry as its leaves.
+  - **Where they show:** in the flowering window, cards replace leaves where a per-cell hash falls under the flowering weight, so a crown in full flower is mostly flowers and the rest stays leaf.
+  - **Close and far:** cards are drawn at every distance in the near tiles; large species also tint from afar (above).
+  - **Colour:** each card's flower pixels are scaled to the profile's sourced colour when the textures load; leaves, buds and twigs in the photo keep their colour. Photos carry their own shading, so without this they render far too dark.
+  - **Lighting:** a crown seen against the sun (looking north in New Zealand) looks much darker than from the sunlit side. That is the viewer's lighting, for leaves and flowers alike.
+  - **Which models:** the m12 agent assigns cards in a library batch.
+
+![Flower cards: cherry, jacaranda and pōhutukawa through the year, Christchurch, seen from the sunlit side](evidence/vegetation-flower-cards.jpg)
 
 ![Flowering profiles through the year, Christchurch and Auckland](evidence/vegetation-blossom-year.jpg)
 

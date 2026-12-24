@@ -363,6 +363,8 @@ Use the tested spike `reference/spikes/make_glb_with_metadata.py` as the startin
 
 (Amendment, 0.31.0, approved in Decisions batch 2, P2-19 (the owner on #23, 2026-12-20 21:32 UTC, option A): when a style sets `tree.season.mode: time_slider` (opt-in, ADR 0092), each instanced tree model in the detail tiles is written as two nodes, leaves and bark, sharing the instance transforms. Both carry a second instance feature-ID set, `_FEATURE_ID_1`, labelled `phenology`, with no property table: the tree's phenology code (profile and jitter) on leaves, 0 on bark and evergreens. All other products are unchanged.)
 
+(Amendment, 0.114.0, approved by the owner on hub #47, 2026-12-24 13:36 UTC ("Yes, please make the change to the contract."): in a seasonal product, a tree model whose `models.json` entry names a `blossom_card` is written in the near detail tiles with a third node, the flower cards, sharing the instance transforms. The card node's `phenology` codes are the tree's code plus `blossom_flag` (2^20); that model's leaf node codes are the code plus `card_flag` (2^21). Both flags are in `extras.phenology.code`. The card material is `leaves_<kind>_blossom` (alpha mask, not tinted) with the texture `leaf_<kind>_blossom.png`. Mid-level twins and all other products are unchanged.)
+
 ### 5.5 Feature identity
 
 | Feature | `feature_id` | Notes |
