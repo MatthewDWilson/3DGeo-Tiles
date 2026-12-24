@@ -25,10 +25,13 @@ def test_mask_becomes_smoothed_polygons_and_small_parts_drop() -> None:
 
 def test_only_water_the_mapped_polygons_lack_is_added(tmp_path) -> None:
     lake = shapely.box(0, 0, 400, 200)  # unmapped
-    river = shapely.box(500, 0, 900, 1000)  # mapped by Overture, modelled slightly wider
+    # mapped by Overture, with a sandbar (a hole); modelled wider and over the bar
+    river = shapely.box(500, 0, 900, 1000).difference(shapely.box(600, 400, 800, 600))
     f = tmp_path / "water.parquet"
     gpd.GeoDataFrame(
-        {"part": [0, 1]}, geometry=[lake, river.buffer(8)], crs=crs.horizontal_crs()
+        {"part": [0, 1, 2]},
+        geometry=[lake, shapely.box(480, 0, 1000, 1000), shapely.box(650, 450, 750, 550)],
+        crs=crs.horizontal_crs(),
     ).to_parquet(f)
     entry = SimpleNamespace(source_id="model.x_water", version={"output": "water"})
     ctx = SimpleNamespace(
@@ -37,6 +40,7 @@ def test_only_water_the_mapped_polygons_lack_is_added(tmp_path) -> None:
     )
     mapped = [{"geometry": river, "geometry_kind": "polygon"}]
     rows = _modelled_water(ctx, shapely.box(-50, -50, 1000, 1100), mapped, {})
+    # the river's wider outline touches the mapped river, the bar is inside it: both out
     assert [r["feature_id"] for r in rows] == ["water:model.x_water:0.0"]
     r = rows[0]
     assert r["source_provider"] == "modelled" and r["geometry_kind"] == "polygon"

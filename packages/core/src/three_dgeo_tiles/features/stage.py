@@ -278,23 +278,32 @@ def _modelled_water(
     ctx: BuildContext, halo: BaseGeometry, mapped: list[dict[str, Any]], cfg: Mapping[str, Any]
 ) -> list[dict[str, Any]]:
     """Water rows from the terrain model's water polygons (role ``modelled_water``; hub
-    #24 item 2a), where the mapped water has none: each part outside the mapped polygons
-    (grown by ``MODELLED_WATER_GAP_M``) and inside the halo, at least
-    ``modelled_water_min_area_m2``. Overture's water wins wherever it maps any."""
+    #24 item 2a) for water bodies the map lacks: each part inside the halo, of at least
+    ``modelled_water_min_area_m2``, that stays more than ``MODELLED_WATER_GAP_M`` from the
+    mapped polygons (their holes counted as mapped). A part touching mapped water is left
+    out whole: GLO-30 flattened the rivers at its own stage, so beyond a mapped bank it
+    floods beaches and sandbars that the map and the imagery show dry."""
     entry = ctx.entry_by_role("modelled_water", required=False)
     if entry is None:
         return []
     gdf = gpd.read_parquet(ctx.asset_file(entry))
-    taken = shapely.union_all(
-        [r["geometry"] for r in mapped if r.get("geometry_kind") == "polygon"]
-    ).buffer(MODELLED_WATER_GAP_M)
+    filled = [
+        shapely.polygons(shapely.get_exterior_ring(p))
+        for r in mapped
+        if r.get("geometry_kind") == "polygon"
+        for p in shapely.get_parts(r["geometry"])
+    ]
+    taken = shapely.union_all(filled).buffer(MODELLED_WATER_GAP_M)
+    shapely.prepare(taken)
     min_area = float(cfg.get("modelled_water_min_area_m2", 5000.0))
     release = str(entry.version.get("release", "") or entry.version.get("output", ""))
     rows = []
     for n, geom in enumerate(gdf.geometry):
-        rest = shapely.intersection(shapely.difference(geom, taken), halo)
+        rest = shapely.intersection(geom, halo)
         for k, part in enumerate(
-            g for g in shapely.get_parts(rest) if g.geom_type == "Polygon" and g.area >= min_area
+            g
+            for g in shapely.get_parts(rest)
+            if g.geom_type == "Polygon" and g.area >= min_area and not taken.intersects(g)
         ):
             rid = f"{n}.{k}"
             rows.append(
