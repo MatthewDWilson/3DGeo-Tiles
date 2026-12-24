@@ -1,0 +1,79 @@
+{
+  "_note": "African mahogany (Khaya senegalensis), a mature avenue or savanna tree drawn at about 20 m (PROTA 7(1): up to 30(-35) m; ICRAF 15-30 m): EZ-Tree 'Oak Large' (type deciduous, so the trunk tip continues as one of the crown limbs) with a straight, near-cylindrical clean bole (length 12, radius 0.45, taper 0.5, gnarliness 0.02) that forks at about 0.31 of the height into 6 heavy limbs (from the top 25% of the bole, 58 degrees, length 13) curved slightly upward (force +0.006) to fill a rounded, dense crown 0.76x as wide as the tree is tall (H:W 1.31), crown base at 0.33 of the height; 6 branches per limb and 5 twigs per branch, and 10 true-scale leaf cards per twig (size 0.39 units = about 0.25 m at 20 m: one paripinnate leaf of four leaflet pairs, so each leaflet draws about 12 cm; PROTA 5-12 cm). Briefly and partly leafless in the dry season only, drawn evergreen (dry profile proposed). Buttresses (short or absent) and the erect grey capsules are not modelled. Batch 15, ADR 0111.",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 12,
+      "1": 13,
+      "2": 5,
+      "3": 2
+    },
+    "start": {
+      "1": 0.75,
+      "2": 0.1,
+      "3": 0.1
+    },
+    "angle": {
+      "1": 58,
+      "2": 55,
+      "3": 45
+    },
+    "children": {
+      "0": 6,
+      "1": 6,
+      "2": 5
+    },
+    "radius": {
+      "0": 0.45,
+      "1": 0.6,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 2
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "taper": {
+      "0": 0.5,
+      "1": 0.6,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "gnarliness": {
+      "0": 0.02,
+      "1": 0.12,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.006
+    }
+  },
+  "leaves": {
+    "size": 0.39,
+    "count": 10,
+    "start": 0.0,
+    "angle": 40,
+    "sizeVariance": 0.3
+  }
+}

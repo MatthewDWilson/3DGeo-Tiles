@@ -9547,6 +9547,335 @@
    ],
    "status": "own",
    "added_in": "1.20.0"
+  },
+  "garcinia_mangostana": {
+   "genus": "Garcinia",
+   "family": "Clusiaceae",
+   "form": "broad_round",
+   "regions": [
+    "Asia",
+    "Oceania",
+    "South America",
+    "North America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_garcinia.png",
+    "leaf_garcinia.png"
+   ],
+   "references": [
+    "https://plantuse.plantnet.org/en/Garcinia_mangostana_(PROSEA)",
+    "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Garcinia_mangostana.PDF",
+    "https://hort.purdue.edu/newcrop/morton/mangosteen.html",
+    "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=1122",
+    "https://tropical.theferns.info/viewtropical.php?id=Garcinia+mangostana",
+    "https://commons.wikimedia.org/wiki/File:Pokok_manggis_di_SANTIKA_Hulu_Langat.jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr-110330-4207-Garcinia_mangostana-habit-Garden_of_Eden_Keanae-Maui_(25055056866).jpg",
+    "https://commons.wikimedia.org/wiki/File:Garcinia_mangostana_466038429.jpg",
+    "https://commons.wikimedia.org/wiki/File:Garcinia_mangostana_221325301.jpg",
+    "https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_L.0939721_-_Anoniem_-_Garcinia_mangostana_-_Artwork.jpeg",
+    "https://commons.wikimedia.org/wiki/File:Pokok_manggis.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mangoesteen_tree_(Garcinia_mangostana).JPG",
+    "https://www.inaturalist.org/observations/130169219"
+   ],
+   "status": "own",
+   "species": [
+    "Garcinia",
+    "Garcinia mangostana"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides garcinia_mangostana.json",
+   "added_in": "1.21.0"
+  },
+  "artocarpus_heterophyllus": {
+   "genus": "Artocarpus",
+   "species": [
+    "Artocarpus heterophyllus"
+   ],
+   "family": "Moraceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Asia",
+    "South America",
+    "North America",
+    "Africa",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides artocarpus_heterophyllus.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_artocarpus_heterophyllus.png",
+    "leaf_artocarpus_heterophyllus.png"
+   ],
+   "references": [
+    "https://plantuse.plantnet.org/en/Artocarpus_heterophyllus_(PROSEA)",
+    "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Artocarpus_heterophyllus.PDF",
+    "https://hort.purdue.edu/newcrop/morton/jackfruit_ars.html",
+    "https://npn.rngr.net/publications/ttsm/species/Artocarpus%20heterophyllus.pdf/at_download/file",
+    "https://webarchive.library.unt.edu/web/20090116105445/http://www.agroforestry.net/tti/A.heterophyllus-jackfruit.pdf",
+    "https://commons.wikimedia.org/wiki/File:Artocarpus_heterophyllus_(Jackfruit)_(28260490263).jpg",
+    "https://commons.wikimedia.org/wiki/File:Jackfruit_hanging_from_a_trunk,_Rio_de_Janeiro.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jak_or_jack_tree_(Artocarpus_heterophyllus_Lam.)_with_man_co_Wellcome_V0043042.jpg",
+    "https://commons.wikimedia.org/wiki/File:Saccus_arboreus_Rumphius_1741_Herbarium_amboinense_pl._XXX.png",
+    "https://commons.wikimedia.org/wiki/File:Starr-091104-0961-Artocarpus_heterophyllus-trunk_and_bark-Kahanu_Gardens_NTBG_Kaeleku_Hana-Maui_(24987917365).jpg"
+   ],
+   "status": "own",
+   "added_in": "1.21.0"
+  },
+  "artocarpus_altilis": {
+   "genus": "Artocarpus",
+   "species": [
+    "Artocarpus altilis"
+   ],
+   "family": "Moraceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Oceania",
+    "Asia",
+    "North America",
+    "South America",
+    "Africa"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides artocarpus_altilis.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_artocarpus_altilis.png",
+    "leaf_artocarpus_altilis.png"
+   ],
+   "references": [
+    "https://webarchive.library.unt.edu/web/20090116105445/http:/www.agroforestry.net/tti/A.altilis-breadfruit.pdf",
+    "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Artocarpus_altilis.PDF",
+    "https://plantuse.plantnet.org/en/Artocarpus_altilis_(PROSEA)",
+    "https://hort.purdue.edu/newcrop/morton/breadfruit.html",
+    "https://cgspace.cgiar.org/server/api/core/bitstreams/70952820-7ab6-435e-9dda-05c16355fc7f/content",
+    "https://www.nparks.gov.sg/florafaunaweb/flora/2/7/2731",
+    "https://www.inaturalist.org/observations/403776171",
+    "https://www.inaturalist.org/observations/136493026",
+    "https://commons.wikimedia.org/wiki/File:Starr-091104-0773-Artocarpus_altilis-habit-Kahanu_Gardens_NTBG_Kaeleku_Hana-Maui_(24360710593).jpg",
+    "https://commons.wikimedia.org/wiki/File:Artocarpus_altilis_(Parkinson)_Fosberg_(AM_AK76867).jpg",
+    "https://www.inaturalist.org/observations/239187198"
+   ],
+   "status": "own",
+   "added_in": "1.21.0"
+  },
+  "pinus_thunbergii": {
+   "genus": "Pinus",
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "season": [
+    "leaf_on"
+   ],
+   "family": "Pinaceae",
+   "form": "pinus_radiata",
+   "regions": [
+    "Asia",
+    "North America",
+    "Europe",
+    "Oceania"
+   ],
+   "textures": [
+    "bark_pinus_thunbergii.png",
+    "leaf_pinus_thunbergii.png"
+   ],
+   "species": [
+    "Pinus thunbergii"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Medium' + overrides pinus_thunbergii.json",
+   "references": [
+    "https://www.iplant.cn/foc/pdf/Pinus.pdf",
+    "https://www.conifers.org/pi/Pinus_thunbergii.php",
+    "https://www.treesandshrubsonline.org/articles/pinus/pinus-thunbergii/",
+    "https://www.pref.miyagi.jp/soshiki/bunkazai/31tukiminomatu.html",
+    "https://www.jstage.jst.go.jp/article/kaiganrin/15/1/15_15/_article/-char/en",
+    "https://en.wikipedia.org/wiki/Pinus_thunbergii",
+    "https://plants.ces.ncsu.edu/plants/pinus-thunbergii/",
+    "https://www.inaturalist.org/observations/35872821",
+    "https://www.inaturalist.org/observations/239474570"
+   ],
+   "added_in": "1.21.0"
+  },
+  "pinus_thunbergii_small": {
+   "genus": "Pinus",
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "status": "own",
+   "season": [
+    "leaf_on"
+   ],
+   "family": "Pinaceae",
+   "form": "pinus_radiata",
+   "regions": [
+    "Asia",
+    "North America",
+    "Europe",
+    "Oceania"
+   ],
+   "textures": [
+    "bark_pinus_thunbergii.png",
+    "leaf_pinus_thunbergii.png"
+   ],
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Medium' + overrides pinus_thunbergii_small.json",
+   "references": [
+    "https://www.pref.miyagi.jp/soshiki/bunkazai/31tukiminomatu.html",
+    "https://en.wikipedia.org/wiki/Pinus_thunbergii",
+    "https://plants.ces.ncsu.edu/plants/pinus-thunbergii/",
+    "https://www.inaturalist.org/observations/239474570"
+   ],
+   "added_in": "1.21.0"
+  },
+  "ficus_sycomorus": {
+   "genus": "Ficus",
+   "species": [
+    "Ficus sycomorus"
+   ],
+   "_species_note": "Only the species (and, through species_fixes, its synonyms and misspellings). Not the bare genus, which stays on ficus_medium (the street fig).",
+   "family": "Moraceae",
+   "form": "umbrella_spreading",
+   "_form_note": "Today 'Ficus sycomorus' gets the genus form broad_round. The species is a broad, low dome much wider than tall (crown about 1.5 x height, an estimate from TreeSA's 30 m wide on a 15-25 m tree), on a short trunk that soon branches (ICRAF Zambia): that is umbrella_spreading's 'wide spreading dome ... wider than tall'. Not banyan: it has no aerial prop roots. The model is reached by species, so the form matters only as the archetype fallback; broad_round is acceptable if the integrator prefers to keep the genus form.",
+   "size": "medium",
+   "regions": [
+    "Africa",
+    "Asia"
+   ],
+   "_regions_note": "Native in tropical and southern Africa (savanna rivers, ICRAF; SANBI) and in Yemen and the southern Arabian peninsula; long cultivated in Egypt and the Levant (the biblical sycamore). Inventories: Tel Aviv OSM 3 trees (plus 1 under the old genus name 'Sycomorus'), Waite Arboretum Adelaide 2.",
+   "season": [
+    "leaf_on"
+   ],
+   "habit": "evergreen",
+   "_habit_note": "Semi-deciduous (ICRAF; SANBI; ICRAF Zambia). Batch 15 rule for dry-season trees: taxa leaf E, models.json evergreen true, catalogue season [leaf_on]; the thinning comes only from a dry-season profile (none exists yet: proposed in notes.md).",
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides ficus_sycomorus.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_ficus_sycomorus.png",
+    "leaf_ficus_sycomorus.png"
+   ],
+   "references": [
+    "https://apps.worldagroforestry.org/treedb/AFTPDFS/Ficus_sycomorus.PDF",
+    "https://apps.worldagroforestry.org/usefultrees/pdflib/Ficus_sycomorus_ZAM.pdf",
+    "https://web.archive.org/web/20241011173103/https://pza.sanbi.org/ficus-sycomorus-subsp-sycomorus%C2%A0",
+    "https://treesa.org/ficus-sycomorus/",
+    "https://www.inaturalist.org/observations/209713009",
+    "https://www.inaturalist.org/observations/325321313",
+    "https://www.inaturalist.org/photos/772742720",
+    "https://www.inaturalist.org/photos/413456755",
+    "https://www.inaturalist.org/photos/351049722",
+    "https://www.inaturalist.org/taxa/Ficus-sycomorus"
+   ],
+   "status": "own",
+   "added_in": "1.21.0"
+  },
+  "khaya_senegalensis": {
+   "genus": "Khaya",
+   "species": [
+    "Khaya",
+    "Khaya senegalensis"
+   ],
+   "family": "Meliaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Africa",
+    "Oceania",
+    "Asia",
+    "North America",
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Large' + overrides khaya_senegalensis.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_khaya.png",
+    "leaf_khaya.png"
+   ],
+   "references": [
+    "https://plantuse.plantnet.org/en/Khaya_senegalensis_(PROTA)",
+    "https://plantuse.plantnet.org/en/Khaya_grandifoliola_(PROTA)",
+    "https://apps.worldagroforestry.org/treedb/AFTPDFS/Khaya_senegalensis.PDF",
+    "https://www.nparks.gov.sg/florafaunaweb/flora/2/9/2979",
+    "https://www.inaturalist.org/observations/19084994",
+    "https://www.inaturalist.org/observations/381333188",
+    "https://www.inaturalist.org/observations/402892883",
+    "https://www.inaturalist.org/observations/336944981"
+   ],
+   "status": "own",
+   "added_in": "1.21.0"
+  },
+  "shorea_robusta": {
+   "genus": "Shorea",
+   "species": [
+    "Shorea robusta"
+   ],
+   "family": "Dipterocarpaceae",
+   "form": "broad_round",
+   "size": "large",
+   "regions": [
+    "Asia"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Large' + overrides shorea_robusta.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_shorea_robusta.png",
+    "leaf_shorea_robusta.png"
+   ],
+   "references": [
+    "https://archive.org/details/in.ernet.dli.2015.220881",
+    "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Shorea_robusta.PDF",
+    "https://nepjol.info/index.php/BANKO/article/view/20544",
+    "https://essay.utwente.nl/fileshare/file/84985/shah.pdf",
+    "https://www.nparks.gov.sg/florafaunaweb/flora/6/7/6720",
+    "https://scialert.net/fulltext/?doi=ijb.2012.66.72",
+    "https://tropical.theferns.info/viewtropical.php?id=Shorea+robusta",
+    "https://www.gbif.org/species/3189684",
+    "https://www.inaturalist.org/observations/113736666",
+    "https://www.inaturalist.org/observations/318201007",
+    "https://www.inaturalist.org/observations/262351761",
+    "https://commons.wikimedia.org/wiki/File:Acharya_Jagadish_Chandra_Bose_Indian_Botanic_Garden_-_Howrah_2011-01-08_9797.JPG",
+    "https://commons.wikimedia.org/wiki/File:Shorea_robusta_Roxburgh_1819.jpg"
+   ],
+   "status": "own",
+   "added_in": "1.21.0"
   }
  }
 }

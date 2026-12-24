@@ -583,6 +583,16 @@ def test_species_only_models_are_never_chosen_by_shape() -> None:
         "pterocarpus_indicus",
         "cyrtophyllum_fragrans",
     }  # 1.20.0
+    genus |= {
+        "garcinia_mangostana",
+        "artocarpus_heterophyllus",
+        "artocarpus_altilis",
+        "pinus_thunbergii",
+        "pinus_thunbergii_small",
+        "ficus_sycomorus",
+        "khaya_senegalensis",
+        "shorea_robusta",
+    }  # 1.21.0
     assert {"weeping", "raintree", "crownshaft_palm", "tree_fern"} | amazon | genus == SPECIES_ONLY
     assert not SPECIES_ONLY & {n for ms in DETAIL_MODELS.values() for n in ms}
     assert {m["name"] for m in TREE_MODELS} >= SPECIES_ONLY

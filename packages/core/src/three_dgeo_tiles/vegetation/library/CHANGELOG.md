@@ -2,6 +2,23 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.21.0]
+
+- **Iconic species, second list, completed** (owner, hub #47, 24 Dec 2026): eight models of seven species, each tuned to a sourced form report (`Forms_iconic/` reports; every number with a source, estimates marked), with drawn leaf sizes checked against the real leaf length:
+  - `garcinia_mangostana` (mangosteen): a dense, dark-green broad pyramid on a single straight trunk (crown palette an estimate). It also takes the other *Garcinia* species, which share its form; *G. madruno* outnumbers mangosteen in the inventories. "Rheedia" now maps to *Garcinia*.
+  - `artocarpus_heterophyllus` (jackfruit): a rounded dome branching low from a stout trunk.
+  - `artocarpus_altilis` (breadfruit): a rounded dome with one large lobed leaf per card, at its true size of about 45 cm (an 1899 Rarotonga herbarium sheet). "Artocarpus communis" and "A. incisus" map to it.
+  - `pinus_thunbergii` (Japanese black pine, wild coastal tree, 9–40 m) and `pinus_thunbergii_small` (the garden and street tree the inventories mostly hold), one group: a leaning trunk with heavy wind-shaped limbs and flat tufted needle clouds, on dark plated bark.
+  - `ficus_sycomorus` (sycamore fig): a broad, dense, low dome about one and a half times as wide as tall, on a massive trunk with smooth yellowish-grey bark (form `umbrella_spreading`).
+  - `khaya_senegalensis` (African mahogany): a straight clean bole under heavy limbs and a dense rounded crown, on grey bark flaking in round scales. *K. ivorensis*, *K. anthotheca* and *K. nyasica*, forest emergents, take `tall_emergent`. "Swietenia senegalensis" now maps here, not to the Swietenia model.
+  - `shorea_robusta` (sal): a tall clean bole with no buttresses under a dome crown. Only the species maps to it; the South-East Asian *Shorea* keep their genus form.
+- Before this release, the Japanese black pine was drawn as the generic pine and the sycamore fig as the street fig. The other five matched no model.
+- Leaf and bark textures from iNaturalist research-grade observations, Wikimedia Commons, Naturalis and old botanical plates (CC BY 3.0–4.0, CC0 or public domain; credited in `library.json`).
+- The sycamore fig, African mahogany and sal thin or lose their leaves in the dry season. They are evergreen in `taxa.json` and `models.json`, and their dry spells come from their dry-season profiles.
+- taxa 1.17.0: genus rules for `Garcinia`, `Artocarpus` and `Khaya`; species rules; and name fixes.
+- `make_textures.py`: an opt-in `"rotate"` key (degrees), used to turn the African mahogany leaf so its stalk is at the card's base; existing textures are unchanged.
+- `vegetation-genus-family.csv`: rows for Khaya and Shorea.
+
 ## [1.20.0]
 
 - **Iconic species, second list, continued** (owner, hub #47, 24 Dec 2026): seven species models, each tuned to a sourced form report (`Forms_iconic/` reports; every number with a source, estimates marked). Drawn leaf sizes are checked against the real leaf length. Before this release none of the seven matched a model except the golden shower tree, which was drawn as a generic multi-stemmed shrub:

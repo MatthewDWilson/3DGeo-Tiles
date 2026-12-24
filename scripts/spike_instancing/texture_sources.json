@@ -5300,6 +5300,355 @@
    "licence": "Public domain",
    "licence_url": null,
    "author": "Wouter Hagens"
+  },
+  {
+   "file": "leaf_garcinia.png",
+   "kind": "cutout",
+   "description": "Mangosteen (Garcinia mangostana), a leafy shoot with two opposite pairs of simple, oblong-elliptic, thickly leathery leaves with a cuspidate tip and a pale midrib, a young green fruit with its persistent calyx and a flower; anonymous watercolour, Nationaal Herbarium Nederland drawing collection (Naturalis L.0939721), on plain cream paper. The upper-right shoot tip with its bud is kept; the paper edges, the pencil heading and name, and the label are outside the crop.",
+   "title": "Naturalis Biodiversity Center - L.0939721 - Anoniem - Garcinia mangostana - Artwork.jpeg",
+   "crop": [
+    0.18,
+    0.22,
+    0.822,
+    0.71
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_L.0939721_-_Anoniem_-_Garcinia_mangostana_-_Artwork.jpeg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Naturalis_Biodiversity_Center_-_L.0939721_-_Anoniem_-_Garcinia_mangostana_-_Artwork.jpeg",
+   "sha1": "84fe1c7a94b2cd58c2baf22798a5bdc01799f71d",
+   "width": 1920,
+   "height": 1562,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "Unknown artist (Naturalis Biodiversity Center)"
+  },
+  {
+   "file": "bark_garcinia.png",
+   "kind": "bark",
+   "tile": "separable",
+   "mean_colour": [
+    62,
+    48,
+    40
+   ],
+   "description": "Mangosteen (Garcinia mangostana) trunk bark, a planted tree at Ancón, Panama (iNaturalist research-grade observation 130169219, photo 221325301, 2022-08-08): the upper trunk below the crown, grey-brown and mossy, with vertical structure; the photo is focused on fruit in the foreground, so the bark is soft. Darkened with mean_colour to an ESTIMATED dark brown (native mean about [74,70,50]), because mature bark is 'dark-brown or nearly black, flaking' (ICRAF, Morton).",
+   "title": "Garcinia mangostana 221325301.jpg",
+   "crop": [
+    0.15,
+    0.33,
+    0.28,
+    0.43
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Garcinia_mangostana_221325301.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Garcinia_mangostana_221325301.jpg",
+   "sha1": "0ffbf89c6ec4cd6452cc5e64e6b2bacce6a7bf97",
+   "width": 1542,
+   "height": 2048,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "Andrew Quitmeyer (iNaturalist user dinalab)"
+  },
+  {
+   "file": "leaf_artocarpus_heterophyllus.png",
+   "kind": "cutout",
+   "fill_holes": true,
+   "description": "Jackfruit (Artocarpus heterophyllus), a leafy shoot of about ten simple, alternate, entire, elliptic to obovate leaves with pinnate veins, from the copper engraving 'Saccus arboreus' (Rumphius, Herbarium Amboinense vol. 1, tab. XXX, 1741); the cauliflorous fruit on the trunk and the lobed juvenile leaf (F) are cropped out; greyscale, leaf colour comes from the palette",
+   "title": "Saccus arboreus Rumphius 1741 Herbarium amboinense pl. XXX.png",
+   "crop": [
+    0.42,
+    0.08,
+    0.95,
+    0.407
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Saccus_arboreus_Rumphius_1741_Herbarium_amboinense_pl._XXX.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Saccus_arboreus_Rumphius_1741_Herbarium_amboinense_pl._XXX.png",
+   "sha1": "003f2e24ee66e99337ae049e65e2685fb5ac5708",
+   "width": 3306,
+   "height": 5356,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Georg Eberhard Rumphius (Herbarium Amboinense, 1741)"
+  },
+  {
+   "file": "bark_artocarpus_heterophyllus.png",
+   "kind": "bark",
+   "tile": "separable",
+   "description": "Jackfruit (Artocarpus heterophyllus) mature trunk bark: rough, somewhat scaly, with pale lichen patches (Kahanu Garden, NTBG, Hana, Maui, 2009), the lower trunk below the name tag; mean colour scaled to a dark grey-brown (110,100,88; an ESTIMATE for PROSEA's 'dark grey to greyish-brown') because the photo is green-cast by lichen and shade",
+   "title": "Starr-091104-0961-Artocarpus heterophyllus-trunk and bark-Kahanu Gardens NTBG Kaeleku Hana-Maui (24987917365).jpg",
+   "crop": [
+    0.38,
+    0.66,
+    0.62,
+    0.84
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Starr-091104-0961-Artocarpus_heterophyllus-trunk_and_bark-Kahanu_Gardens_NTBG_Kaeleku_Hana-Maui_(24987917365).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Starr-091104-0961-Artocarpus_heterophyllus-trunk_and_bark-Kahanu_Gardens_NTBG_Kaeleku_Hana-Maui_%2824987917365%29.jpg",
+   "sha1": "b098508eabbc5dd17c08df503c68d47e9c58c0ba",
+   "width": 2592,
+   "height": 3456,
+   "licence": "CC BY 3.0 us",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+   "author": "Forest and Kim Starr",
+   "mean_colour": [
+    110,
+    100,
+    88
+   ]
+  },
+  {
+   "file": "leaf_artocarpus_altilis.png",
+   "kind": "cutout",
+   "description": "Breadfruit (Artocarpus altilis), one pressed leaf, deeply pinnately lobed (three pairs of lobes and an apical lobe; two right-hand lobes folded on the sheet), 36.8 cm long; herbarium sheet AK76867 ('Kuru'; Breadfruit), Rarotonga, Cook Islands, 1899, collected by T. F. Cheeseman, Auckland War Memorial Museum herbarium. The crop leaves out the labels and scale bar and cuts off the lowest ~4 cm of the blade (straight edge at the card bottom)",
+   "title": "Artocarpus altilis (Parkinson) Fosberg (AM AK76867).jpg",
+   "crop": [
+    0.085,
+    0.024,
+    0.875,
+    0.8
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Artocarpus_altilis_(Parkinson)_Fosberg_(AM_AK76867).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Artocarpus_altilis_%28Parkinson%29_Fosberg_%28AM_AK76867%29.jpg",
+   "sha1": "fece5436851d3d5ae4043e748dfb25a9d939ac67",
+   "width": 3000,
+   "height": 4000,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Auckland Museum (specimen collected by T. F. Cheeseman)"
+  },
+  {
+   "file": "bark_artocarpus_altilis.png",
+   "kind": "bark",
+   "tile": "separable",
+   "description": "Breadfruit (Artocarpus altilis) trunk bark: smooth, pale grey with fine pale lenticels and faint vertical streaks, sunlit; Khlong Suan Phlu, Phra Nakhon Si Ayutthaya, Thailand (19 Aug 2024); iNaturalist research grade",
+   "title": "iNaturalist photo 425951767",
+   "crop": [
+    0.34,
+    0.575,
+    0.555,
+    0.675
+   ],
+   "page": "https://www.inaturalist.org/observations/239187198",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/425951767/original.jpeg",
+   "sha1": "ed57ebc0b9d834a6023daecadf59252125fcce82",
+   "width": 946,
+   "height": 2048,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Gonzalo Ganda Álvarez",
+   "inaturalist": {
+    "observation": "https://www.inaturalist.org/observations/239187198",
+    "observer": "gonza_ganda",
+    "photo_id": 425951767,
+    "quality_grade": "research",
+    "licence_as_stated": "(c) Gonzalo Ganda Álvarez, some rights reserved (CC BY)",
+    "sha1_note": "computed on download; iNaturalist publishes no checksum"
+   }
+  },
+  {
+   "file": "leaf_pinus_thunbergii.png",
+   "kind": "needle",
+   "background": "green",
+   "green_key": 0.015,
+   "description": "Japanese black pine (Pinus thunbergii): a whorl of shoot tips with paired dark green needles, against the sky (green key). iNaturalist research-grade photo; sha1 computed on download (iNaturalist publishes none). Green key 0.015 (below the 0.04 default) keeps the shaded inner needles; sky (blue) and cloud (white) fall outside the key.",
+   "title": "iNaturalist photo 148782592 (observation 96321943, research grade), Ocean Grove, NJ, USA",
+   "crop": [
+    0.54,
+    0.04,
+    0.96,
+    0.6
+   ],
+   "page": "https://www.inaturalist.org/observations/96321943",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/148782592/original.jpeg",
+   "sha1": "41f90ab95e6a292926226719c8925a878bef90b3",
+   "width": 2048,
+   "height": 1536,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "the swamp ass (iNaturalist user swampass)"
+  },
+  {
+   "file": "bark_pinus_thunbergii.png",
+   "kind": "bark",
+   "tile": "separable",
+   "description": "Japanese black pine (Pinus thunbergii): mature trunk bark, grey, in irregular scaly plates between longitudinal fissures (coastal forest, Ito, Shizuoka, Japan). iNaturalist research-grade photo; sha1 computed on download. Sunlit, so the mean is set to a darker grey (mean_colour [78,75,73], ESTIMATE from FOC 'gray-black' and Wikipedia 'dark blackish-grey').",
+   "title": "iNaturalist photo 56623709 (observation 35872821, research grade), Yawatano, Ito, Shizuoka, Japan",
+   "crop": [
+    0.37,
+    0.55,
+    0.62,
+    0.74
+   ],
+   "page": "https://www.inaturalist.org/observations/35872821",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/56623709/original.jpg",
+   "sha1": "29af53b472a05a265af3f883d4fa5521b3f0816b",
+   "width": 1536,
+   "height": 2048,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Marco Mussita (iNaturalist user belvedere04)",
+   "mean_colour": [
+    78,
+    75,
+    73
+   ]
+  },
+  {
+   "file": "leaf_ficus_sycomorus.png",
+   "kind": "cutout",
+   "description": "Sycamore fig (Ficus sycomorus) hanging leafy shoot seen from below against a clear blue sky (Maun, Botswana, April 2024): about 25 broadly ovate to near-round, entire leaves with rounded tips on short petioles along a slender branchlet. Cut out against the crop's border colour (the sky). About 11 leaves across the 512 px card (leaf length 43-50 px)",
+   "title": "iNaturalist photo 371070870 (observation 209713009)",
+   "crop": [
+    0.26,
+    0.5,
+    0.6,
+    0.98
+   ],
+   "page": "https://www.inaturalist.org/photos/371070870",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/371070870/original.jpg",
+   "sha1": "8696012489673373b1e8fd848913bc0643256bc1",
+   "width": 2048,
+   "height": 2048,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "iNaturalist user rianafourie",
+   "observation": "https://www.inaturalist.org/observations/209713009",
+   "observer": "rianafourie",
+   "photo_id": 371070870,
+   "quality_grade": "research",
+   "attribution": "no rights reserved (CC0)",
+   "background": "border",
+   "sha1_note": "sha1 computed on download (iNaturalist publishes no checksum)"
+  },
+  {
+   "file": "bark_ficus_sycomorus.png",
+   "kind": "bark",
+   "description": "Sycamore fig (Ficus sycomorus) mature trunk bark, straight-on, even light (Zambezi Region, Namibia, October 2025): smooth, powdery, yellowish to greenish grey bark with fine dark speckling, paler patches where scales have flaked off and a few healed horizontal scars. Crop: the middle of the trunk, leaving out the dark background at the left and the climbers at the right",
+   "title": "iNaturalist photo 588978503 (observation 325321313)",
+   "crop": [
+    0.22,
+    0.05,
+    0.82,
+    0.95
+   ],
+   "page": "https://www.inaturalist.org/photos/588978503",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/588978503/original.jpg",
+   "sha1": "d443e7379796ef5ee6315731d9e38a57bc367e6f",
+   "width": 2048,
+   "height": 1365,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "iNaturalist user dune_ninja",
+   "observation": "https://www.inaturalist.org/observations/325321313",
+   "observer": "dune_ninja",
+   "photo_id": 588978503,
+   "quality_grade": "research",
+   "attribution": "no rights reserved (CC0)",
+   "tile": "separable",
+   "sha1_note": "sha1 computed on download (iNaturalist publishes no checksum)"
+  },
+  {
+   "file": "leaf_khaya.png",
+   "kind": "cutout",
+   "description": "African mahogany (Khaya senegalensis), one paripinnate leaf with four pairs of opposite, oblong-elliptic, obtuse, thinly leathery leaflets on a slender pale rachis, laid against the trunk (Collines, Benin); the bark background is keyed out by the green key; iNaturalist research grade (3 agreeing identifications)",
+   "title": "iNaturalist photo 697737562",
+   "crop": [
+    0.0,
+    0.0,
+    1.0,
+    0.9
+   ],
+   "background": "green",
+   "green_key": 0.0,
+   "page": "https://www.inaturalist.org/observations/381333188",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/697737562/original.jpg",
+   "sha1": "614eb78bbc564ae2d706bfb7e728176f45c6514a",
+   "width": 1536,
+   "height": 2048,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "ONG SOS Biodiversity",
+   "source": "iNaturalist",
+   "observation": "https://www.inaturalist.org/observations/381333188",
+   "observer": "sos_biodiversity",
+   "photo_id": 697737562,
+   "quality_grade": "research",
+   "attribution": "(c) ONG SOS Biodiversity, some rights reserved (CC BY)",
+   "sha1_note": "computed on download; iNaturalist publishes no checksum",
+   "rotate": 180
+  },
+  {
+   "file": "bark_khaya.png",
+   "kind": "bark",
+   "description": "African mahogany (Khaya senegalensis) mature trunk bark: grey-brown, scaly, flaking in thin rounded scales that leave paler patches (Benin); iNaturalist research grade (3 agreeing identifications)",
+   "title": "iNaturalist photo 29284773",
+   "crop": [
+    0.25,
+    0.27,
+    0.6,
+    0.74
+   ],
+   "tile": "separable",
+   "page": "https://www.inaturalist.org/observations/19084994",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/29284773/original.jpeg",
+   "sha1": "c67dea8d5c8b99120fcafdd2260408972aa431d4",
+   "width": 1600,
+   "height": 1200,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Sunday Berlioz KAKPO",
+   "source": "iNaturalist",
+   "observation": "https://www.inaturalist.org/observations/19084994",
+   "observer": "belsun",
+   "photo_id": 29284773,
+   "quality_grade": "research",
+   "attribution": "(c) Sunday Berlioz KAKPO, some rights reserved (CC BY)",
+   "sha1_note": "computed on download; iNaturalist publishes no checksum",
+   "mean_colour": [
+    134,
+    116,
+    97
+   ]
+  },
+  {
+   "file": "leaf_shorea_robusta.png",
+   "kind": "cutout",
+   "background": "border",
+   "description": "Sal (Shorea robusta), a leafy shoot with four simple, ovate-oblong, glossy leaves (true habit: alternate, about 15-18 cm long on the plate) on its stem, hand-coloured engraving from Roxburgh, Plants of the Coast of Coromandel vol. 3, plate 212 (1819), on a cream sheet; the crop leaves out the flower panicle above (a few panicle tips stay at the top edge), the dissections and the caption below; two small clusters of green flower buds lie on two of the leaves and stay in the cutout",
+   "title": "Shorea robusta Roxburgh 1819.jpg",
+   "crop": [
+    0.075,
+    0.3,
+    0.85,
+    0.66
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Shorea_robusta_Roxburgh_1819.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Shorea_robusta_Roxburgh_1819.jpg",
+   "sha1": "8c35f5739aeb2460cd3a6c2acdc7323055a0cce3",
+   "width": 3993,
+   "height": 5427,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Roxburgh, W."
+  },
+  {
+   "file": "bark_shorea_robusta.png",
+   "kind": "bark",
+   "tile": "separable",
+   "description": "Sal (Shorea robusta) mature trunk bark: brown, rough, with long longitudinal furrows (Troup, ICRAF), on a labelled mature tree at a forest edge (Kangerghati, Bastar, Chhattisgarh, India, 4 February 2010); the crop is the bole just below the name plate, bark only",
+   "title": "iNaturalist photo 192131140 (observation 113736666)",
+   "crop": [
+    0.472,
+    0.705,
+    0.556,
+    0.768
+   ],
+   "page": "https://www.inaturalist.org/observations/113736666",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/192131140/original.jpg",
+   "sha1": "aa51bcb659b8215654aa44cdf8a29168c059198b",
+   "width": 1536,
+   "height": 2048,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Yoav Daniel Bar-Ness"
   }
  ]
 }

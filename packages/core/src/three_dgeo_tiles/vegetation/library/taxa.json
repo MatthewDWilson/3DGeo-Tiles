@@ -1,7 +1,7 @@
 {
  "note": "Taxon to crown form to archetype (ADR 0091). A tree's taxon is resolved in this order: a cultivar rule here ('cultivars'); an exact species in a model's 'species' list in tree_models.json; a species rule here ('species'); a genus in a model's 'species' list; the genus's form here ('genera'). A form names its archetype and the models to choose among by crown shape (empty: every model of the archetype chosen by shape). A form with archetype null has no archetype yet: the tree keeps its shape-rule archetype. 'leaf' is the leaf habit: E evergreen, D deciduous. Betula pendula (silver birch) is not 'weeping' here although its twigs hang: its crown is upright and round (4,015 Christchurch trees would otherwise become willows). A species rule may give its own 'leaf' where it differs from its genus (Fuchsia excorticata, tree fuchsia: deciduous, unlike garden fuchsias; ADR 0104).",
  "source": "Adapted from the M12 agent's tree scan, 2026-12-20 (hub agents/3dgeo-tiles/outbox/tree-scan, scripts/archetypes.py): genus rules from CCC Tree layer, ALTO and City of Tempe genus lists, rule-based, not validated against imagery. Added here (ADR 0091 coverage check): subtropical street-tree genera from the Gold Coast and Taipei inventories (Acmena, Backhousia, Bischofia, Buckinghamia, Cupaniopsis, Flindersia, Harpullia, Hibiscus, Millettia, Pongamia, Waterhousea, Wodyetia, Xanthostemon).",
- "version": "1.16.0",
+ "version": "1.17.0",
  "forms": {
   "araucaria_tiered": {
    "description": "Symmetric conifer with horizontal whorled tiers",
@@ -535,6 +535,35 @@
   },
   "Pterocarpus indicus": {
    "form": "broad_round",
+   "leaf": "E"
+  },
+  "Artocarpus heterophyllus": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Artocarpus altilis": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Ficus sycomorus": {
+   "form": "umbrella_spreading",
+   "leaf": "E"
+  },
+  "Khaya ivorensis": {
+   "form": "tall_emergent"
+  },
+  "Khaya anthotheca": {
+   "form": "tall_emergent"
+  },
+  "Khaya nyasica": {
+   "form": "tall_emergent"
+  },
+  "Shorea robusta": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Pinus thunbergii": {
+   "form": "pinus_radiata",
    "leaf": "E"
   }
  },
@@ -2010,6 +2039,18 @@
   "Cyrtophyllum": {
    "form": "tiered_broadleaf",
    "leaf": "E"
+  },
+  "Garcinia": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Khaya": {
+   "form": "broad_round",
+   "leaf": "E"
+  },
+  "Artocarpus": {
+   "form": "broad_round",
+   "leaf": "E"
   }
  },
  "genus_fixes": {
@@ -2030,7 +2071,8 @@
   "Colophospernum": "Colophospermum",
   "Colophosperum": "Colophospermum",
   "Embotrium": "Embothrium",
-  "Embothryum": "Embothrium"
+  "Embothryum": "Embothrium",
+  "Rheedia": "Garcinia"
  },
  "species_fixes": {
   "Abies banksiana": "Pinus banksiana",
@@ -2395,6 +2437,51 @@
   "Cyrtophyllum peregrinum": "Cyrtophyllum fragrans",
   "Fagrea fragrans": "Cyrtophyllum fragrans",
   "Fagraea fragans": "Cyrtophyllum fragrans",
-  "Cyrtophyllum fragans": "Cyrtophyllum fragrans"
+  "Cyrtophyllum fragans": "Cyrtophyllum fragrans",
+  "Garcinia mangostena": "Garcinia mangostana",
+  "Garcinia mangostiana": "Garcinia mangostana",
+  "Garcinia mangosteen": "Garcinia mangostana",
+  "Carcinia mangostiana": "Garcinia mangostana",
+  "Rheedia madruno": "Garcinia madruno",
+  "Rheedia brasiliensis": "Garcinia brasiliensis",
+  "Rheedia macrophylla": "Garcinia macrophylla",
+  "Garcinia mestoni": "Garcinia mestonii",
+  "Garcinia tinctoria": "Garcinia xanthochymus",
+  "Artocarpus heterophylla": "Artocarpus heterophyllus",
+  "Artocarpus heterophylus": "Artocarpus heterophyllus",
+  "Artocarpus heterophyllous": "Artocarpus heterophyllus",
+  "Artocarpus hetrophyllus": "Artocarpus heterophyllus",
+  "Artocarpus jaca": "Artocarpus heterophyllus",
+  "Artocarpus integra": "Artocarpus heterophyllus",
+  "Artocarpus brasiliensis": "Artocarpus heterophyllus",
+  "Artocarpus philippensis": "Artocarpus heterophyllus",
+  "Artocarpus nanca": "Artocarpus heterophyllus",
+  "Artocarpus maximus": "Artocarpus heterophyllus",
+  "Artocarpus communis": "Artocarpus altilis",
+  "Artocarpus incisus": "Artocarpus altilis",
+  "Artocarpus incisa": "Artocarpus altilis",
+  "Artocarpus incisifolius": "Artocarpus altilis",
+  "Artocarpus altillis": "Artocarpus altilis",
+  "Artocarpus altiles": "Artocarpus altilis",
+  "Artocarpus atilis": "Artocarpus altilis",
+  "Pinus thunbergiana": "Pinus thunbergii",
+  "Pinus thunbergi": "Pinus thunbergii",
+  "Ficus sycamorus": "Ficus sycomorus",
+  "Ficus sycamores": "Ficus sycomorus",
+  "Ficus sycomora": "Ficus sycomorus",
+  "Ficus sycomorous": "Ficus sycomorus",
+  "Ficus sycamore": "Ficus sycomorus",
+  "Ficus gnaphalocarpa": "Ficus sycomorus",
+  "Ficus trachyphylla": "Ficus sycomorus",
+  "Sycomorus antiquorum": "Ficus sycomorus",
+  "Swietenia senegalensis": "Khaya senegalensis",
+  "Khaya senegalenses": "Khaya senegalensis",
+  "Khaya senegalansis": "Khaya senegalensis",
+  "Khaya senegalensi": "Khaya senegalensis",
+  "Khaya ivoriensis": "Khaya ivorensis",
+  "Vatica robusta": "Shorea robusta",
+  "Dryobalanops robusta": "Shorea robusta",
+  "Shorea robustra": "Shorea robusta",
+  "Shoria robusta": "Shorea robusta"
  }
 }
