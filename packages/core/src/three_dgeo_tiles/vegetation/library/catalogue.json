@@ -6398,8 +6398,7 @@
    "status": "own",
    "species": [
     "Sequoia",
-    "Sequoia sempervirens",
-    "Sequoiadendron giganteum"
+    "Sequoia sempervirens"
    ],
    "size": "medium",
    "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides sequoia_medium.json",
@@ -8844,6 +8843,414 @@
    ],
    "status": "own",
    "added_in": "1.18.0"
+  },
+  "sequoiadendron_giganteum": {
+   "genus": "Sequoiadendron",
+   "family": "Cupressaceae",
+   "form": "conical_conifer",
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_sequoiadendron.png",
+    "leaf_sequoiadendron.png"
+   ],
+   "status": "own",
+   "references": [
+    "https://www.npshistory.com/series/science/giant-sequoia.pdf",
+    "https://www.nps.gov/seki/learn/nature/sherman.htm",
+    "https://npshistory.com/publications/seki/stagner/sec3.htm",
+    "https://www.conifers.org/cu/Sequoiadendron.php",
+    "https://ucanr.edu/site/forest-research-and-outreach/giant-sequoia-sequoiadendron-giganteum",
+    "https://commons.wikimedia.org/wiki/File:Mature_sequoia_crown.jpg",
+    "https://commons.wikimedia.org/wiki/Category:Sequoiadendron_giganteum"
+   ],
+   "regions": [
+    "North America"
+   ],
+   "size": "large",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides sequoiadendron_giganteum.json",
+   "species": [
+    "Sequoiadendron",
+    "Sequoiadendron giganteum"
+   ],
+   "added_in": "1.19.0"
+  },
+  "sequoiadendron_giganteum_small": {
+   "genus": "Sequoiadendron",
+   "family": "Cupressaceae",
+   "form": "conical_conifer",
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_sequoiadendron.png",
+    "leaf_sequoiadendron.png"
+   ],
+   "status": "own",
+   "references": [
+    "https://www.npshistory.com/series/science/giant-sequoia.pdf",
+    "https://www.nps.gov/seki/learn/nature/sherman.htm",
+    "https://npshistory.com/publications/seki/stagner/sec3.htm",
+    "https://www.conifers.org/cu/Sequoiadendron.php",
+    "https://ucanr.edu/site/forest-research-and-outreach/giant-sequoia-sequoiadendron-giganteum",
+    "https://commons.wikimedia.org/wiki/File:Mature_sequoia_crown.jpg",
+    "https://commons.wikimedia.org/wiki/Category:Sequoiadendron_giganteum"
+   ],
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Pine Small' + overrides sequoiadendron_giganteum_small.json",
+   "species": [],
+   "added_in": "1.19.0"
+  },
+  "sclerocarya_birrea": {
+   "genus": "Sclerocarya",
+   "species": [
+    "Sclerocarya",
+    "Sclerocarya birrea"
+   ],
+   "_species_note": "subsp. caffra (southern Africa), subsp. birrea (Sahel, Sudan zone) and subsp. multifoliolata (Tanzania) parse to 'Sclerocarya birrea' (checked with taxa.parse), so they need no entry of their own.",
+   "family": "Anacardiaceae",
+   "form": "broad_round",
+   "_form_note": "Sclerocarya is not in taxa.json yet. Proposed genus entry {form: broad_round, leaf: D}: single erect trunk, rounded, fairly dense crown (SANBI, PROTA). umbrella_spreading (wider than tall, often multi-trunked) and flame_tree (flat umbrella) overstate the spread of a typical tree; broad_round fits. The model is reached by species and genus, so the form matters only as the archetype fallback.",
+   "size": "medium",
+   "regions": [
+    "Africa"
+   ],
+   "_regions_note": "Native from Senegal and Ethiopia to KwaZulu-Natal and Madagascar (FZim, PROTA). Planted as a fruit tree in Israel (Kibbutz Ketura, Elifaz; Commons photos): Asia could be added if an inventory there lists it. Not in the coverage table (no street-tree inventory lists it).",
+   "season": [
+    "leaf_on"
+   ],
+   "habit": "deciduous",
+   "_habit_note": "Deciduous, bare in the dry season, no autumn colour phase. impl's #156 dry-season profile 'sclerocarya' (branch dry-season, not yet on main) draws it: bare solstice +162..+283 (about Jun-Sep, southern hemisphere), cover 0.0. Sahel trees (subsp. birrea, bare about Dec/Jan-Apr) are not represented by that window. No 'evergreen' flag.",
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides sclerocarya_birrea.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_sclerocarya.png",
+    "leaf_sclerocarya.png"
+   ],
+   "references": [
+    "https://uses.plantnet-project.org/en/Sclerocarya_birrea_(PROTA)",
+    "https://web.archive.org/web/20250225121722/https://pza.sanbi.org/sclerocarya-birrea",
+    "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=136510",
+    "https://assets.publishing.service.gov.uk/media/57a08d44e5274a27b200173f/R7227sclerocarya_monograph.pdf",
+    "https://commons.wikimedia.org/wiki/File:Marula02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kruger_Park_Scenery_-_HDR_(7645852578).jpg",
+    "https://commons.wikimedia.org/wiki/File:Marula_tree.jpg",
+    "https://commons.wikimedia.org/wiki/Category:Sclerocarya_birrea",
+    "https://www.inaturalist.org/observations/157716613",
+    "https://www.inaturalist.org/observations/324233017"
+   ],
+   "status": "own",
+   "added_in": "1.19.0"
+  },
+  "colophospermum_mopane": {
+   "genus": "Colophospermum",
+   "species": [
+    "Colophospermum",
+    "Colophospermum mopane"
+   ],
+   "family": "Fabaceae",
+   "form": "broad_round",
+   "_form_note": "No taxa form for the genus today. broad_round ('single trunk, broad rounded or oval crown') is the nearest existing form for a single straight bole under a narrow oval crown. columnar was rejected: its width rule (< 0.35 x height) is below the cathedral tree's 0.35-0.45 and it would draw poplars; vase_upright implies a short trunk. The models are reached by species and bare genus, so the form is metadata only.",
+   "regions": [
+    "Africa"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "habit": "facultatively deciduous",
+   "_habit_note": "Facultatively deciduous (Stevens et al. 2016; PROTA: leafless up to 5 months, mostly shorter; Wessels: generally bare Aug-Oct, may keep leaves in wet years). No 'evergreen' flag in models.json. impl's #156 dry profile 'colophospermum' (branch dry-season; habit semi, dry window solstice+223..+314 = about Aug-Oct in the south, cover 0.2) draws the leaf-off; it has no autumn colour list although SANBI reports 'lovely autumn and spring colours' (see notes.md). Season: leaf_on and leaf_off (thinned/bare).",
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_colophospermum.png",
+    "leaf_colophospermum.png"
+   ],
+   "references": [
+    "https://uses.plantnet-project.org/en/Colophospermum_mopane_(PROTA)",
+    "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=126560",
+    "https://web.archive.org/web/20241208024702/https://pza.sanbi.org/colophospermum-mopane",
+    "https://assets.publishing.service.gov.uk/media/57a08d55ed915d622c001921/R7822_-_Q2_-_Management_mopane_veld.pdf",
+    "https://doi.org/10.1111/aec.12302",
+    "https://apps.worldagroforestry.org/treedb/AFTPDFS/Colophospermum_mopane.PDF",
+    "https://commons.wikimedia.org/wiki/Category:Colophospermum_mopane_(woodland)",
+    "https://www.inaturalist.org/observations/123583509",
+    "https://www.inaturalist.org/observations/246958310",
+    "https://www.inaturalist.org/observations/282855452",
+    "https://www.inaturalist.org/observations/393722881",
+    "https://www.inaturalist.org/observations/124074651",
+    "https://www.inaturalist.org/observations/194327777",
+    "https://www.inaturalist.org/observations/324282348"
+   ],
+   "status": "own",
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides colophospermum_mopane.json",
+   "_size_note": "Cathedral mopane, 16 m +- 3 (12-24).",
+   "added_in": "1.19.0"
+  },
+  "colophospermum_mopane_small": {
+   "genus": "Colophospermum",
+   "species": [],
+   "family": "Fabaceae",
+   "form": "broad_round",
+   "_form_note": "No taxa form for the genus today. broad_round ('single trunk, broad rounded or oval crown') is the nearest existing form for a single straight bole under a narrow oval crown. columnar was rejected: its width rule (< 0.35 x height) is below the cathedral tree's 0.35-0.45 and it would draw poplars; vase_upright implies a short trunk. The models are reached by species and bare genus, so the form is metadata only.",
+   "regions": [
+    "Africa"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "habit": "facultatively deciduous",
+   "_habit_note": "Facultatively deciduous (Stevens et al. 2016; PROTA: leafless up to 5 months, mostly shorter; Wessels: generally bare Aug-Oct, may keep leaves in wet years). No 'evergreen' flag in models.json. impl's #156 dry profile 'colophospermum' (branch dry-season; habit semi, dry window solstice+223..+314 = about Aug-Oct in the south, cover 0.2) draws the leaf-off; it has no autumn colour list although SANBI reports 'lovely autumn and spring colours' (see notes.md). Season: leaf_on and leaf_off (thinned/bare).",
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_colophospermum.png",
+    "leaf_colophospermum.png"
+   ],
+   "references": [
+    "https://uses.plantnet-project.org/en/Colophospermum_mopane_(PROTA)",
+    "https://www.zimbabweflora.co.zw/speciesdata/species.php?species_id=126560",
+    "https://web.archive.org/web/20241208024702/https://pza.sanbi.org/colophospermum-mopane",
+    "https://assets.publishing.service.gov.uk/media/57a08d55ed915d622c001921/R7822_-_Q2_-_Management_mopane_veld.pdf",
+    "https://doi.org/10.1111/aec.12302",
+    "https://apps.worldagroforestry.org/treedb/AFTPDFS/Colophospermum_mopane.PDF",
+    "https://commons.wikimedia.org/wiki/Category:Colophospermum_mopane_(woodland)",
+    "https://www.inaturalist.org/observations/123583509",
+    "https://www.inaturalist.org/observations/246958310",
+    "https://www.inaturalist.org/observations/282855452",
+    "https://www.inaturalist.org/observations/393722881",
+    "https://www.inaturalist.org/observations/124074651",
+    "https://www.inaturalist.org/observations/194327777",
+    "https://www.inaturalist.org/observations/324282348"
+   ],
+   "status": "own",
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Ash Medium' + overrides colophospermum_mopane_small.json",
+   "_size_note": "Woodland mopane, 9 m +- 2 (6-12). Grouped model: no species (listed on colophospermum_mopane).",
+   "added_in": "1.19.0"
+  },
+  "quercus_suber": {
+   "genus": "Quercus",
+   "species": [
+    "Quercus suber"
+   ],
+   "family": "Fagaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Europe",
+    "North America",
+    "Oceania",
+    "South America"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides quercus_suber.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_quercus_suber.png",
+    "leaf_quercus_suber.png"
+   ],
+   "references": [
+    "https://www.treesandshrubsonline.org/articles/quercus/quercus-suber/",
+    "https://www.euforgen.org/species/quercus-suber",
+    "https://www.treesandshrubsonline.org/articles/quercus/quercus-ilex/",
+    "https://commons.wikimedia.org/wiki/File:Cork_-_bark_in_Portugal.jpg",
+    "https://commons.wikimedia.org/wiki/File:A_Cork_Tree_-_Apr_2011.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cork_trees_above_Monchique_(5226968475).jpg",
+    "https://commons.wikimedia.org/wiki/File:Newly_stripped_Cork_Oaks_-_Flickr_-_gailhampshire.jpg",
+    "https://www.inaturalist.org/observations/279529006",
+    "https://commons.wikimedia.org/wiki/File:Quercus_suber_LeavesandAcorn2_DehesaBoyaldePuertollano.jpg"
+   ],
+   "status": "own",
+   "added_in": "1.19.0"
+  },
+  "tectona_grandis": {
+   "genus": "Tectona",
+   "species": [
+    "Tectona",
+    "Tectona grandis"
+   ],
+   "family": "Lamiaceae",
+   "form": "broad_round",
+   "size": "large",
+   "regions": [
+    "Asia",
+    "Africa",
+    "South America",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Large' + overrides tectona_grandis.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_tectona.png",
+    "leaf_tectona.png"
+   ],
+   "references": [
+    "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Tectona_grandis.PDF",
+    "https://archive.org/details/silvicultureofin02trouuoft",
+    "https://www.fao.org/4/x4565e/x4565e03.htm",
+    "https://www.academia.edu/37512154/",
+    "https://commons.wikimedia.org/wiki/Category:Tectona_grandis",
+    "https://commons.wikimedia.org/wiki/File:Tectona_grandis_-_Kolkata_2011-05-03_2604.JPG",
+    "https://commons.wikimedia.org/wiki/File:Tectona_grandis_-_Kolkata_2011-05-03_2606.JPG",
+    "https://commons.wikimedia.org/wiki/File:Starr_030807-0063_Tectona_grandis.jpg",
+    "https://www.inaturalist.org/observations/178289663",
+    "https://www.inaturalist.org/observations/311379015"
+   ],
+   "status": "own",
+   "added_in": "1.19.0"
+  },
+  "tectona_grandis_small": {
+   "genus": "Tectona",
+   "species": [],
+   "family": "Lamiaceae",
+   "form": "broad_round",
+   "size": "medium",
+   "regions": [
+    "Asia",
+    "Africa",
+    "South America",
+    "North America",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Large' + overrides tectona_grandis_small.json",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_tectona.png",
+    "leaf_tectona.png"
+   ],
+   "references": [
+    "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Tectona_grandis.PDF",
+    "https://archive.org/details/silvicultureofin02trouuoft",
+    "https://www.fao.org/4/x4565e/x4565e03.htm",
+    "https://www.academia.edu/37512154/",
+    "https://commons.wikimedia.org/wiki/Category:Tectona_grandis",
+    "https://commons.wikimedia.org/wiki/File:Tectona_grandis_-_Kolkata_2011-05-03_2604.JPG",
+    "https://commons.wikimedia.org/wiki/File:Tectona_grandis_-_Kolkata_2011-05-03_2606.JPG",
+    "https://commons.wikimedia.org/wiki/File:Starr_030807-0063_Tectona_grandis.jpg",
+    "https://www.inaturalist.org/observations/178289663",
+    "https://www.inaturalist.org/observations/311379015"
+   ],
+   "status": "own",
+   "added_in": "1.19.0"
+  },
+  "durio_zibethinus": {
+   "genus": "Durio",
+   "family": "Malvaceae",
+   "form": "tall_emergent",
+   "regions": [
+    "Asia",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_durio.png",
+    "leaf_durio.png"
+   ],
+   "references": [
+    "https://plantuse.plantnet.org/en/Durio_zibethinus_(PROSEA)",
+    "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Durio_zibethinus.PDF",
+    "https://hort.purdue.edu/newcrop/morton/durian_ars.html",
+    "https://www.nparks.gov.sg/florafaunaweb/flora/2/8/2865",
+    "https://heritagetrees.nparks.gov.sg/heritagetrees/ht-2007-154/",
+    "https://commons.wikimedia.org/wiki/File:Durio_zibethinus_A.jpg",
+    "https://commons.wikimedia.org/wiki/File:Durian_tree.jpg",
+    "https://commons.wikimedia.org/wiki/File:Durio_zibethinus_170548527.jpg",
+    "https://commons.wikimedia.org/wiki/File:Durio_zibethinus_312172469.jpg",
+    "https://commons.wikimedia.org/wiki/File:Durio_zibethinus_62924865.jpg",
+    "https://commons.wikimedia.org/wiki/File:Durian_(Durio_zibethinus_L.);_flowering_and_fruiting_branch,_Wellcome_V0042690.jpg"
+   ],
+   "status": "own",
+   "species": [
+    "Durio",
+    "Durio zibethinus"
+   ],
+   "size": "medium",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides durio_zibethinus.json",
+   "added_in": "1.19.0"
+  },
+  "durio_zibethinus_small": {
+   "genus": "Durio",
+   "family": "Malvaceae",
+   "form": "tall_emergent",
+   "regions": [
+    "Asia",
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "ez-tree",
+   "seed": 12345,
+   "licence": "MIT",
+   "licence_url": "https://github.com/dgreenheck/ez-tree/blob/main/LICENSE",
+   "textures": [
+    "bark_durio.png",
+    "leaf_durio.png"
+   ],
+   "references": [
+    "https://plantuse.plantnet.org/en/Durio_zibethinus_(PROSEA)",
+    "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Durio_zibethinus.PDF",
+    "https://hort.purdue.edu/newcrop/morton/durian_ars.html",
+    "https://www.nparks.gov.sg/florafaunaweb/flora/2/8/2865",
+    "https://heritagetrees.nparks.gov.sg/heritagetrees/ht-2007-154/",
+    "https://commons.wikimedia.org/wiki/File:Durio_zibethinus_A.jpg",
+    "https://commons.wikimedia.org/wiki/File:Durian_tree.jpg",
+    "https://commons.wikimedia.org/wiki/File:Durio_zibethinus_170548527.jpg",
+    "https://commons.wikimedia.org/wiki/File:Durio_zibethinus_312172469.jpg",
+    "https://commons.wikimedia.org/wiki/File:Durio_zibethinus_62924865.jpg",
+    "https://commons.wikimedia.org/wiki/File:Durian_(Durio_zibethinus_L.);_flowering_and_fruiting_branch,_Wellcome_V0042690.jpg"
+   ],
+   "status": "own",
+   "species": [],
+   "size": "small",
+   "recipe": "EZ-Tree 1.1.0 preset 'Oak Medium' + overrides durio_zibethinus_small.json",
+   "added_in": "1.19.0"
   }
  }
 }
