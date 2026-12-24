@@ -467,11 +467,22 @@
             "render": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["gain", "offset"],
-              "description": "The viewer's measured response for this water (alpha, ripple and sky reflection), in linear light: lin(rendered) = gain x lin(colour) + offset per RGB channel, with lin(v) = (v / 255) ^ 2.2. When given, the deep colour is solved so the rendered water shows the observed colour, instead of being the observed colour.",
+              "required": ["samples"],
+              "description": "The viewer's measured response for this water (alpha, ripple and sky reflection): pairs of a deep colour that was built and the colour its render showed, read from renders. When given, each channel of the deep colour is interpolated from these samples so the rendered water shows the observed colour, instead of being the observed colour; beyond the samples it is clamped to the nearest one.",
               "properties": {
-                "gain": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number", "exclusiveMinimum": 0}},
-                "offset": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}
+                "samples": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["colour", "rendered"],
+                    "properties": {
+                      "colour": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "integer", "minimum": 0, "maximum": 255}},
+                      "rendered": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "integer", "minimum": 0, "maximum": 255}}
+                    }
+                  }
+                }
               }
             }
           }

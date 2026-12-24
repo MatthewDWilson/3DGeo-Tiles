@@ -263,14 +263,21 @@ def shifted(colour: RGBA | None, by: npt.NDArray[np.float64]) -> RGBA | None:
 
 
 def solve_render(
-    observed: npt.NDArray[np.float64], gain: Sequence[float], offset: Sequence[float]
+    observed: npt.NDArray[np.float64], samples: Sequence[Mapping[str, Sequence[int]]]
 ) -> npt.NDArray[np.float64]:
-    """The colour (0-255 RGB) whose render shows ``observed``, for a viewer whose response
-    is lin(rendered) = gain x lin(colour) + offset per channel, lin(v) = (v / 255) ** 2.2
-    (measured on the Mamirauá renders); clipped to what a colour can give."""
-    lin = (np.asarray(observed, float) / 255.0) ** 2.2
-    base = np.clip((lin - np.asarray(offset, float)) / np.asarray(gain, float), 0.0, 1.0)
-    out: npt.NDArray[np.float64] = 255.0 * base ** (1 / 2.2)
+    """The colour (0-255 RGB) whose render shows ``observed``, interpolated per channel
+    from measured (built colour, rendered colour) samples; clamped beyond the samples.
+    Raises if a channel's samples are not increasing (the viewer's response is)."""
+    built = np.asarray([s["colour"] for s in samples], float)
+    shown = np.asarray([s["rendered"] for s in samples], float)
+    out = np.empty(3)
+    for c in range(3):
+        order = np.argsort(shown[:, c], kind="stable")
+        xs, ys = shown[order, c], built[order, c]
+        if (np.diff(xs) <= 0).any() or (np.diff(ys) <= 0).any():
+            msg = f"water.observed_colour.render: channel {'RGB'[c]} samples are not increasing"
+            raise ValueError(msg)
+        out[c] = np.interp(float(observed[c]), xs, ys)
     return out
 
 
@@ -619,7 +626,7 @@ class WaterStage:
                         target = np.asarray(obs, float)
                         rend = obs_cfg.get("render")
                         if rend:  # solve so the rendered water shows the observed colour
-                            target = solve_render(target, rend["gain"], rend["offset"])
+                            target = solve_render(target, rend["samples"])
                         by = float(obs_cfg["strength"]) * (target - np.asarray(rgba[:3], float))
                         f_rgba = shifted(rgba, by) or rgba
                         f_shore, f_far = shifted(shore, by), shifted(far, by)

@@ -1,6 +1,7 @@
 """Hub #24 item 3: water bodies tinted towards their colour in the imagery."""
 
 import numpy as np
+import pytest
 import shapely
 from rasterio.transform import from_origin
 
@@ -39,13 +40,28 @@ def test_shifted_keeps_alpha_and_clips() -> None:
     assert shifted(None, by) is None
 
 
-def test_solve_render_inverts_the_measured_response() -> None:
+def test_solve_render_interpolates_the_measured_samples() -> None:
     from three_dgeo_tiles.water.stage import solve_render
 
-    gain, offset = [0.884, 0.848, 1.66], [0.0796, 0.1158, 0.0319]
-    base = solve_render(np.array([123.0, 109.0, 82.0]), gain, offset)
-    lin = (base / 255) ** 2.2
-    rendered = 255 * (np.asarray(gain) * lin + np.asarray(offset)) ** (1 / 2.2)
-    assert np.allclose(rendered, [123, 109, 82], atol=0.5)
-    dark = solve_render(np.array([5.0, 5.0, 5.0]), gain, offset)  # below the offset
-    assert (dark == 0).all()
+    samples = [
+        {"colour": [61, 95, 115], "rendered": [96, 126, 147]},
+        {"colour": [111, 106, 89], "rendered": [127, 133, 132]},
+        {"colour": [105, 69, 3], "rendered": [126, 112, 38]},
+        {"colour": [103, 62, 52], "rendered": [123, 104, 104]},
+    ]
+    base = solve_render(np.array([123.0, 109.0, 82.0]), samples)
+    assert np.allclose(base, [103.0, 66.375, 3 + 44 / 66 * 49])
+    # a measured sample maps back to its built colour; beyond the samples, clamped
+    assert np.allclose(solve_render(np.array([96.0, 126.0, 147.0]), samples), [61, 95, 115])
+    assert np.allclose(solve_render(np.array([0.0, 255.0, 0.0]), samples), [61, 106, 3])
+
+
+def test_solve_render_refuses_a_non_increasing_response() -> None:
+    from three_dgeo_tiles.water.stage import solve_render
+
+    bad = [
+        {"colour": [10, 10, 10], "rendered": [50, 50, 50]},
+        {"colour": [20, 20, 5], "rendered": [60, 60, 60]},
+    ]
+    with pytest.raises(ValueError, match="channel B"):
+        solve_render(np.array([55.0, 55.0, 55.0]), bad)
