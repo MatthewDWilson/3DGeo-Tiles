@@ -134,3 +134,51 @@ The `phenology` feature-ID set and `extras.phenology` add to the output contract
 - **Evidence:**
   - the viewer test `test_season_blossom_cards`;
   - a trial with the m12 agent's cherry, pōhutukawa and jacaranda cards on the real models (`docs/evidence/vegetation-flower-cards.jpg`).
+
+
+## Amendment (25 December 2026): dry-season leaf-off
+
+- **Why:** trees at sites with no autumn peak (the tropics) never changed, and nothing modelled leaf loss in a dry season. Baobabs, kapok and others in the seasonally dry tropics and subtropics are bare for months.
+- **Data (profiles 1.3.0):** a profile may carry `dry` (`start`, `end`, `cover`, optional `ramp`):
+  - a leafless or thinned window, in days from the site's **summer solstice** (`solstice_day`);
+  - `cover` is the leaf cover inside it (0 bare, 0.7 light thinning);
+  - `ramp` is the days of a linear ramp at each end (default `DRY_RAMP`, 21; never more than half the window).
+  - A tree's jitter shifts the window, as it does the other windows.
+  - Dry profiles carry no autumn window and no colours, so the leaf colour stays as it is: dry leaf-off only thins or bares the crown.
+- **The sum:** `dry_cover` gives the window's cover. `tree_state` takes the minimum of it and the autumn cover, at every site, with or without a peak. Without a peak the tree has only the dry window: no autumn and, as before, no blossom tint. The blossom tint's floor (a bare crown that flowers) is applied after the minimum.
+- **Which trees get a code:** a non-deciduous tree gets a phenology code through an evergreen blossom profile (as before), or through any profile with a `dry` window (`steady_profile_of`, used by the vegetation stage). A deciduous tree gets its taxon's profile, as before. No profile that existed before has a `dry` window, so no other tree changes. In the species table *Ceiba* is evergreen ("E"), so it needs the new path. *Adansonia* is not in the species table yet, so baobabs get codes once a library batch adds it.
+- **Viewer:** the shader's profile texture gains two rows (10 in all):
+  - row 8 holds the start and end (0–364) as low and high bytes, because days from the solstice do not fit the +128 byte offsets of the other rows;
+  - row 9 holds the cover (× 255), the ramp (days) and alpha 255 where the profile has a window.
+  - The early return on `u_peak < 0` is gone. The autumn block now needs `u_peak >= 0`, and the blossom tint too, as in `tree_state`. Without a peak, blossom cards follow `blossom_weight` (none without a blossom base); before, they showed all year at such sites.
+  - `extras.phenology` lists `dry` only on the profiles that have one, so the other rows read as before. `site.solstice_day` was already there.
+- **Profiles,** from the M12 agent's sourced reports (25 December 2026):
+  - `adansonia-digitata` (genus *Adansonia* default; *A. digitata*): leafless about 6 ± 1.5 months in the local dry season (Baum 1995: "deciduous"). Southern Africa about May–Oct (Venter & Witkowski 2019); the Sahel about Nov–May/Jun, **inferred** from the rainy season and Wickens 1982 ("leafless during most of the dry season"). The window, solstice +130..+315 with cover 0, fits both. NW Ethiopia's offset window (about Oct–Apr, Abere et al. 2023) is not represented.
+  - `adansonia-grandidieri` (*A. grandidieri*, and *A. za*, *A. rubrostipa*, *A. madagascariensis*, *A. suarezensis*): leafless June–September (Baum 1995: "In leaf from October to May. Flowering May to August"). Solstice +162..+283, cover 0.
+  - `adansonia-perrieri` (*A. perrieri*): in leaf December–April (Baum 1995), so leafless about May–November. It has its own window, +131..+344, cover 0.
+  - `adansonia-gregorii` (Australian boab): leafless about Apr/May–Nov, in leaf about Nov/Dec–Apr (FloraBase). Solstice +120..+320, cover 0.
+  - `ceiba` (genus *Ceiba*): "obligately deciduous, losing its leaves for 10–14 weeks in the dry season" (PROTA, Duvall 2011), but leaf change is "highly irregular" in wet areas, so the crown keeps a cover of 0.15. The window is about 12 weeks, set for the Neotropical dry season north of the equator (Dec–Mar, solstice +165..+250). Flowers on leafless branches and pods in the late dry season are not drawn.
+  - `dinizia` (*Dinizia*): semi-deciduous according to one secondary source citing Lorenzi (**weak source**). Light thinning at most: cover 0.7, about 6 weeks (+186..+228, ramp 14), at the same timing as ceiba.
+  - `swietenia` (*Swietenia macrophylla* only; *S. mahagoni* and *S. humilis* have no profile): dry-season deciduous, brief and variable. Sources: Pennington 1981 (Flora Neotropica 28: "a very large deciduous timber tree"); the Tropical Tree Seed Manual ("deciduous or evergreen depending on water availability"); Grogan & Loveless 2013 (snippet only, ±: in Pará, a brief leafless period each dry season); Norghauer et al. 2011 (in Pará, capsules show in the mid to late dry season "when crowns are leafless or nearly so"). No source gives the length, so it is **judgement**: near-leafless (cover 0.3) for about 6 weeks in the mid to late dry season. For Pará that is about 1 September to mid-October, solstice +254..+298, ramp 10.
+  - *Dipteryx*: no source on its leaf habit, so it stays evergreen, with no profile.
+- **Limits:**
+  - Counting from the solstice is a **climatological approximation** of the dry season. It mirrors by hemisphere, as the dry seasons of the seasonally dry tropics roughly do (southern Africa May–Oct, the Sahel Nov–May).
+  - Near the equator the solstice flips with the sign of the latitude, but dry seasons do not follow the equator exactly. So one window per species can be wrong at some near-equatorial sites.
+  - A dry season from the site's monthly rainfall normals would be better. That is future work, and it needs rainfall normals per site.
+- **Compatibility:** the logic is unchanged for every profile without `dry` (unit test `test_profiles_without_dry_are_unchanged_by_it`). Adding profiles shifts the sorted code order, as every profile addition has, so seasonal products built after this carry new codes and a new `extras.phenology`. Older viewers ignore the new rows.
+- **Evidence:** the viewer test `test_season_dry_leaf_off`: a tropical southern site with no peak, where a baobab is bare and a kapok mostly bare on 1 August, and both are in leaf in January.
+
+### Card strength and African dry windows (25 December 2026, same PR)
+- **Card strength:** a blossom may carry `card_strength`, the share of the crown that flowers as cards. Without it, cards use `strength`, which was set for the distant tint. In the m12 agent's card render on the library models, horse chestnut (0.35) and black locust (0.5) barely differed from summer, though in full flower their candles and racemes cover most of the outer crown. Both now have `card_strength` 0.8; the value is judgement, while the timing stays sourced. The viewer texture carries it in row 9 blue (0: use `strength`).
+- **African dry windows** (from the m12 agent's africa.md report; all southern Africa, solstice-anchored):
+  - marula: bare Jun–Sep;
+  - mopane: Aug–Oct at cover 0.2, since it is facultatively deciduous and holds its leaves in wet years;
+  - leadwood: Aug–Oct at 0.3, inferred;
+  - fever tree: Aug–Oct at 0.6, **unsourced**;
+  - sausage tree: Jul–Sep at 0.6, inferred.
+
+  The covers are judgement. The Sahel marula (bare 3–4 months) is not represented.
+- **Silk floss tree** (*Ceiba speciosa*, from the m12 agent's aus_samerica.md report): bare about Jun–Sep, inferred from its flowering and fruiting months. It is a species profile, so the genus *Ceiba* keeps the kapok window.
+- **Teak and sal** (from the m12 agent's tropics_asia_pacific.md report). Teak is bare about three months. India and Thailand (Feb–Apr/May, northern) and Java (Aug–Oct, inferred, southern) both fall at about solstice +225..+314, so one window fits both hemispheres. Sal is "seldom quite leafless" (Troup 1921): drawn at cover 0.6 for about four weeks in mid-March, with the length **unsourced**. Breadfruit stays evergreen, since no source gives months.
+- **Montezuma cypress** (*Taxodium mucronatum* or *huegelii*, a species profile; the bald cypress keeps its own): the crown thins to 0.6 from January to March. This is an **estimate**: sources disagree and there is no phenology study (the m12 agent's conifers.md).
+- **Umbrella thorn** (*Vachellia tortilis*): a slow thinning to 0.5 from mid-January to June, from Do 2005 (north Senegal, subsp. *raddiana*). The East and southern African thinning is milder and unsourced, and is drawn the same. Sycamore fig, *Khaya* and cork oak stay evergreen, since no source gives months (the m12 agent's drylands.md).

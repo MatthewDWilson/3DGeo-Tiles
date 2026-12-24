@@ -23,7 +23,8 @@
 
 (function () {
   const YEAR = 365;
-  const ROWS = 8; // 4 colour rows, offsets, flags, blossom colour, blossom window
+  // 4 colour rows, offsets, flags, blossom colour, blossom window, dry window (2 rows)
+  const ROWS = 10;
   const DAY0 = Date.UTC(2001, 0, 1);
 
   function hexRgb(h) {
@@ -31,10 +32,13 @@
     return [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16));
   }
 
-  // Profiles as an N x 8 RGBA8 texture: rows 0-3 colours, row 4 offsets (+128), row 5
+  // Profiles as an N x 10 RGBA8 texture: rows 0-3 colours, row 4 offsets (+128), row 5
   // flags (autumn window, colour count), row 6 blossom colour (alpha: strength), row 7
   // blossom window (start, end +128; blue 255: tints from afar, 128: cards only; alpha
-  // 128: from the solstice).
+  // 128: from the solstice), rows 8-9 the dry-season window (ADR 0092 amendment): its
+  // start and end in days from the solstice do not fit a byte, so row 8 holds each as a
+  // low and a high byte (start lo, start hi, end lo, end hi; 0-364), row 9 its cover
+  // (x 255), ramp (days) and alpha 255 where the profile has one (0 elsewhere).
   function profileTexture(table) {
     const n = table.profiles.length;
     const data = new Uint8Array(n * ROWS * 4);
@@ -49,6 +53,19 @@
         // alpha: 255 counts from the blossom base, 128 from the summer solstice
         set(i, 7, [b(bl.start), b(bl.end), bl.tint === "distant" ? 255 : 128,
                    bl.anchor === "solstice" ? 128 : 255]);
+      }
+      const dry = p.dry;
+      // row 9 blue: the blossom's card strength (x 255; 0: the strength as for the tint)
+      const cs = bl && bl.card_strength != null ? Math.max(1, Math.round(255 * bl.card_strength)) : 0;
+      if (dry) {
+        const day = (v) => ((Math.round(v) % YEAR) + YEAR) % YEAR;
+        const s = day(dry.start), e = day(dry.end);
+        set(i, 8, [s & 255, s >> 8, e & 255, e >> 8]);
+        set(i, 9, [Math.round(255 * dry.cover),
+                   Math.max(0, Math.min(255, Math.round(dry.ramp == null ? 21 : dry.ramp))),
+                   cs, 255]);
+      } else if (cs) {
+        set(i, 9, [0, 0, cs, 0]);
       }
       cols.forEach((c, r) => set(i, r, [...hexRgb(c), 255]));
       set(i, 4, [b(p.colour_start), b(p.peak), b(p.fall_end), b(p.leafout)]);
@@ -69,7 +86,8 @@
     void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
     #if defined(HAS_INSTANCING) || defined(HAS_FEATURE_ID_1)
       float code = float(fsInput.featureIds.phenology);
-      if (u_enabled < 0.5 || code < 0.5 || u_peak < 0.0) return;
+      // no early return without a peak (the tropics): a dry window still applies
+      if (u_enabled < 0.5 || code < 0.5) return;
       // blossom cards (level 2): the card node's code carries u_bflag, the leaf node of
       // a model with a card u_cflag; products without cards have neither
       // the larger flag first: a carded leaf code (code + u_cflag) is also >= u_bflag
@@ -90,7 +108,9 @@
                           0.4, 2.5);
       float cover = 1.0;
       vec3 leaf = u_summer;  // this tree's leaf colour today (sRGB)
-      if (meta.r > 0.5) {  // an autumn window (not evergreen blossom or jacaranda)
+      // an autumn window (not evergreen blossom, jacaranda or a dry-season profile),
+      // only where the site has a peak
+      if (meta.r > 0.5 && u_peak >= 0.0) {
         float k = u_spread;
         float start = u_peak + jit + floor(k * off.r + 0.5);
         float pk = u_peak + jit + floor(k * off.g + 0.5);
@@ -115,11 +135,27 @@
           if (since > 0.0 && since < wrapDay(leafout - end)) cover = 0.0;
         }
       }
+      // dry-season leaf-off (ADR 0092 amendment): from the solstice, down to the
+      // window's cover over its ramp and back; the minimum with the autumn cover, and
+      // the leaf colour as it is
+      vec4 dhi = floor(prof(idx, 9.0) * 255.0 + 0.5);
+      if (dhi.a > 127.5) {
+        vec4 dlo = floor(prof(idx, 8.0) * 255.0 + 0.5);
+        float ds = dlo.r + 256.0 * dlo.g;
+        float dspan = max(1.0, wrapDay(dlo.b + 256.0 * dlo.a - ds));
+        float dd = wrapDay(u_day - (u_solstice + jit + ds));
+        if (dd <= dspan) {
+          float dramp = max(1.0, min(dhi.g, dspan * 0.5));
+          float f = min(1.0, min(dd / dramp, (dspan - dd) / dramp));
+          cover = min(cover, 1.0 - (1.0 - dhi.r / 255.0) * f);
+        }
+      }
       // blossom (hub #47): over the leaves from the blossom base + start to + end, only
       // for large trees (blue 255) and only from afar: a tint looks wrong up close
       vec4 bwin = floor(prof(idx, 7.0) * 255.0 + 0.5);
       float far = smoothstep(u_bloomNear, u_bloomFar, length(fsInput.attributes.positionEC));
-      float bw = 0.0;  // how far into flower (cards follow it, whatever the tint)
+      float bw = 0.0;  // how far into flower: the tint's share
+      float cw = 0.0;  // the cards' share (card strength where set, whatever the tint)
       if (bwin.b > 0.5 && u_bloom >= 0.0) {
         float bbase = bwin.a < 200.0 ? u_solstice : u_bloom;
         float bstart = bbase + jit + bwin.r - 128.0;
@@ -128,9 +164,13 @@
         if (bt <= bspan) {
           vec4 bc = prof(idx, 6.0);  // rgb: level 1 colour, a: strength
           float ramp = max(1.0, u_bloomRamp * bspan);
-          bw = bc.a * min(1.0, min(bt / ramp, (bspan - bt) / ramp));
+          float rf = min(1.0, min(bt / ramp, (bspan - bt) / ramp));
+          bw = bc.a * rf;
+          float cs = prof(idx, 9.0).b;
+          cw = (cs > 0.0 ? cs : bc.a) * rf;
           float tw = bw * far;  // level 1 tint: large trees (blue 255), from afar, no card
-          if (tw > 0.0 && bwin.b > 200.0 && card < 0.5 && bnode < 0.5) {
+          // no tint without a site peak, as tree_state (cards follow blossom_weight)
+          if (tw > 0.0 && bwin.b > 200.0 && card < 0.5 && bnode < 0.5 && u_peak >= 0.0) {
             material.diffuse = czm_srgbToLinear(mix(leaf, bc.rgb, tw)) * ratio;
             cover = max(cover, tw);
           }
@@ -140,10 +180,10 @@
       float h = fract(sin(dot(cell, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
       if (bnode > 0.5) {
         // the card keeps its own colour; it shows where the hash falls under the weight
-        if (bw <= 0.0 || h >= bw) discard;
+        if (cw <= 0.0 || h >= cw) discard;
         return;
       }
-      if (card > 0.5 && bw > 0.0 && h < bw) discard;  // the card shows here instead
+      if (card > 0.5 && cw > 0.0 && h < cw) discard;  // the card shows here instead
       if (cover < 0.999 && h >= cover) discard;
     #endif
     }`;

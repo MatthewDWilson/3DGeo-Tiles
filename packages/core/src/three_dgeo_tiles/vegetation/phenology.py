@@ -18,6 +18,11 @@ source or region profile) and its latitude:
   Only blossoms with ``"tint": "distant"`` (large trees whose flowers read from afar)
   colour the crown, and only beyond ``BLOOM_NEAR_M`` from the eye; near trees, and every
   other flowering species, show their flowers as cards (level 2).
+* **Dry-season leaf-off:** a profile's optional ``dry`` window (days from the summer
+  solstice, a climatological stand-in for the dry season of the seasonally dry tropics
+  and subtropics) thins the crown to its ``cover``, with a linear ramp of ``ramp`` days
+  (default ``DRY_RAMP``) at each end. It applies with or without an autumn (it works at
+  tropical sites) and leaves the leaf colour alone.
 * **Regime**, by the coldest month: ``continental`` (full colour), ``maritime``
   (weaker), ``mild`` (weak, drawn out) or ``tropical`` (no autumn colour).
 
@@ -76,6 +81,9 @@ SOLSTICE_NORTH = 171
 SOLSTICE_SOUTH = 354
 #: Share of a blossom window spent opening (and again fading): a linear ramp each end.
 BLOOM_RAMP = 0.3
+#: Days of a dry window's linear ramp at each end (down to its cover, and back), where
+#: the profile names none; never more than half the window.
+DRY_RAMP = 21
 #: A ``"tint": "distant"`` blossom colours the crown only from afar (owner, hub #47, 24
 #: Dec 2026: a tint looks wrong up close): none nearer than BLOOM_NEAR_M from the eye,
 #: full beyond BLOOM_FAR_M, smoothstep between. Near trees show flowers as cards only.
@@ -266,6 +274,18 @@ def blossom_profile_of(taxon: str | None) -> str | None:
     return pid if p.get("habit") == "evergreen" and p.get("blossom") else None
 
 
+def steady_profile_of(taxon: str | None) -> str | None:
+    """The profile for a tree drawn non-deciduous that still changes, else None: an
+    evergreen that flowers (:func:`blossom_profile_of`), or any profile with a ``dry``
+    window (a dry season's leaf-off does not depend on the evergreen/deciduous draw,
+    and dry profiles carry no autumn window)."""
+    pid = blossom_profile_of(taxon)
+    if pid is not None:
+        return pid
+    pid = profile_of(taxon)
+    return pid if pid != GENERIC and profile(pid).get("dry") else None
+
+
 def profile_of(taxon: str | None) -> str:
     """The profile id for a taxon name (``Genus`` or ``Genus species``): the species
     group where named, else the genus, else GENERIC."""
@@ -288,11 +308,16 @@ def _hex(c: str) -> np.ndarray:
     return np.array([int(c[i : i + 2], 16) for i in (0, 2, 4)], dtype=float) / 255.0
 
 
-def blossom_weight(day: int, s: Site, pid: str | None, jitter: int = 0) -> float:
+def blossom_weight(
+    day: int, s: Site, pid: str | None, jitter: int = 0, cards: bool = False
+) -> float:
     """How far into flower a tree of profile ``pid`` is on ``day`` (0-1): the profile's
     ``strength`` through its window, ramping up and down over the first and last
     BLOOM_RAMP of it; 0 outside it, without a blossom, or without a blossom base (the
-    tropics). Whatever the tint: flower cards follow this too."""
+    tropics). Whatever the tint: flower cards follow this too. With ``cards`` the
+    profile's optional ``card_strength`` replaces ``strength``: the card share of a crown
+    in full flower, where the tint's strength (set for a distant colour) would show too
+    few cards (horse chestnut, black locust)."""
     if pid is None:
         return 0.0
     b = profile(pid).get("blossom")
@@ -305,7 +330,29 @@ def blossom_weight(day: int, s: Site, pid: str | None, jitter: int = 0) -> float
     if t > span:
         return 0.0
     ramp = max(1.0, BLOOM_RAMP * span)
-    return max(0.0, float(b["strength"]) * min(1.0, t / ramp, (span - t) / ramp))
+    strength = float(b.get("card_strength", b["strength"]) if cards else b["strength"])
+    return max(0.0, strength * min(1.0, t / ramp, (span - t) / ramp))
+
+
+def dry_cover(day: int, s: Site, pid: str | None, jitter: int = 0) -> float:
+    """A tree's leaf cover from its profile's ``dry`` window on ``day`` (0-1): 1 outside
+    the window or without one; inside, down to the window's ``cover`` over its first
+    ``ramp`` days (default DRY_RAMP, at most half the window) and back over its last.
+    The window counts from the summer solstice (:func:`solstice_day`), so it needs no
+    autumn peak and works at tropical sites."""
+    if pid is None:
+        return 1.0
+    d = profile(pid).get("dry")
+    if not d:
+        return 1.0
+    start = solstice_day(s.lat) + jitter + int(d["start"])
+    span = max(1, (int(d["end"]) - int(d["start"])) % YEAR)
+    t = (day - start) % YEAR
+    if t > span:
+        return 1.0
+    ramp = max(1.0, min(float(d.get("ramp", DRY_RAMP)), span / 2))
+    f = min(1.0, t / ramp, (span - t) / ramp)
+    return 1.0 - (1.0 - float(d["cover"])) * f
 
 
 def distance_fade(distance_m: float) -> float:
@@ -326,17 +373,25 @@ def tree_state(
     site's peak (offsets stretched by the regime's spread); colours blend through the
     profile's list by the regime's intensity, and cover falls from the peak to zero at
     the end of leaf fall. Leaves are back from the spring base plus the profile's
-    leaf-out offset. Without a site peak (tropics) the tree stays green.
+    leaf-out offset. Without a site peak (tropics) there is no autumn: the tree stays
+    green.
+
+    A profile's ``dry`` window then caps the cover (:func:`dry_cover`; the minimum of
+    the two), at every site, with or without a peak; the colour stays as it is.
 
     A profile's ``blossom`` with ``"tint": "distant"`` then lays its colour over the
     leaves by :func:`blossom_weight` times :func:`distance_fade` of ``distance_m`` (the
     eye's distance; the default, infinity, is the far view); on a bare crown the flowers
     show at that share of the leaf cover. Other blossoms (``"tint": "none"``) never tint
     the leaves: they show as flower cards."""
-    if pid is None or s.peak is None:
-        return None, 1.0  # evergreen, or no autumn (the tropics): never changes
+    if pid is None:
+        return None, 1.0  # evergreen: never changes
+    dry = dry_cover(day, s, pid, jitter)
+    if s.peak is None:
+        return None, dry  # no autumn and no blossom tint (the tropics): only a dry season
     p = profile(pid)
     colour, cover = _leaf_state(day, s, p, jitter)
+    cover = min(cover, dry)  # the flowers below still show on a bare crown
     b = p.get("blossom")
     if not b or b.get("tint", "none") != "distant":
         return colour, cover  # flowers as cards only (level 2)
@@ -477,6 +532,7 @@ def viewer_table(s: Site) -> dict[str, Any]:
     for pid in profile_ids():
         p = profile(pid)
         b = p.get("blossom")
+        d = p.get("dry")
         rows.append(
             {
                 "id": pid,
@@ -494,7 +550,24 @@ def viewer_table(s: Site) -> dict[str, Any]:
                     "strength": float(b["strength"]),
                     "anchor": str(b.get("anchor", "base")),
                     "tint": str(b.get("tint", "none")),
+                    # only where a profile has one, so the other rows stay as they were
+                    **(
+                        {"card_strength": float(b["card_strength"])} if "card_strength" in b else {}
+                    ),
                 },
+                # only where a profile has one, so the other rows stay as they were
+                **(
+                    {}
+                    if not d
+                    else {
+                        "dry": {
+                            "start": int(d["start"]),
+                            "end": int(d["end"]),
+                            "cover": float(d["cover"]),
+                            "ramp": int(d.get("ramp", DRY_RAMP)),
+                        }
+                    }
+                ),
             }
         )
     return {

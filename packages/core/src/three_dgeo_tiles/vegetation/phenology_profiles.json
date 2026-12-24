@@ -1,6 +1,6 @@
 {
- "version": "1.2.0",
- "_note": "Autumn phenology by genus (ADR 0092), from the M12 agent's table of 21 Dec 2026 (scripts/phenology/build_profiles.py). Offsets are days: leafout from the spring base, the others from the site's peak. Colours run from first turning to peak to late; summer green is the renderer's own. Colour words are sourced; hex colours and offsets are estimates, marked [U] in the notes where unverified. A genus maps to its first group; species named in a group map to that group. Blossom (1.2.0, hub #47 level 1): an optional 'blossom' per profile, colour, window start and end in days from the site's blossom base (the spring base, or for mild sites without a 10 °C crossing the coldest day of the 31-day smoothed series plus 50; with \"anchor\": \"solstice\", the summer solstice), strength (how much of the crown it covers) and tint (\"distant\": the colour shows on the crown from beyond BLOOM_NEAR_M, for large trees whose flowers read from afar; \"none\": no tint, flower cards only, owner on hub #47, 24 Dec 2026). Evergreen profiles carry blossom only. Blossom values for prunus, the Prunus splits, jacaranda, magnolia, metrosideros, crataegus and sophora (hawthorn and kōwhai, both from the solstice: their dates do not follow spring warmth) checked against sources by the M12 agent (24 Dec 2026; [V-s] = verified against sources, still site-dependent).",
+ "version": "1.3.0",
+ "_note": "Autumn phenology by genus (ADR 0092), from the M12 agent's table of 21 Dec 2026 (scripts/phenology/build_profiles.py). Offsets are days: leafout from the spring base, the others from the site's peak. Colours run from first turning to peak to late; summer green is the renderer's own. Colour words are sourced; hex colours and offsets are estimates, marked [U] in the notes where unverified. A genus maps to its first group; species named in a group map to that group. Blossom (1.2.0, hub #47 level 1): an optional 'blossom' per profile, colour, window start and end in days from the site's blossom base (the spring base, or for mild sites without a 10 °C crossing the coldest day of the 31-day smoothed series plus 50; with \"anchor\": \"solstice\", the summer solstice), strength (how much of the crown it covers) and tint (\"distant\": the colour shows on the crown from beyond BLOOM_NEAR_M, for large trees whose flowers read from afar; \"none\": no tint, flower cards only, owner on hub #47, 24 Dec 2026). Evergreen profiles carry blossom only. Blossom values for prunus, the Prunus splits, jacaranda, magnolia, metrosideros, crataegus and sophora (hawthorn and kōwhai, both from the solstice: their dates do not follow spring warmth) checked against sources by the M12 agent (24 Dec 2026; [V-s] = verified against sources, still site-dependent). Dry-season leaf-off (1.3.0, ADR 0092 amendment): an optional 'dry' per profile, a leafless (or thinned) window, start and end in days from the site's summer solstice (a climatological stand-in for the dry season), cover (0 bare, 0.7 light thinning) and ramp (days at each end, default 21); no autumn colour. Baobabs (Adansonia), kapok (Ceiba), Dinizia and big-leaf mahogany (Swietenia macrophylla; length [judgement]) from the M12 agent's sourced reports (25 Dec 2026); [inferred] and [weak source] as marked. Dipteryx: no source on its leaf habit, so evergreen (no profile).",
  "profiles": {
   "acer-red-orange": {
    "genus": "Acer",
@@ -49,6 +49,101 @@
     "https://plants.ces.ncsu.edu/plants/acer-pseudoplatanus/"
    ]
   },
+  "adansonia-digitata": {
+   "genus": "Adansonia",
+   "group": "African baobab (A. digitata)",
+   "habit": "deciduous",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off only, no autumn colour: leafless about 6 ± 1.5 months in the local dry season. Southern Africa about May-Oct; the Sahel about Nov-May/Jun [inferred: from the rainy season and Wickens 1982, 'leafless during most of the dry season']. Window +130..+315 days from the summer solstice fits both (south: about 30 Apr-31 Oct; north: about 28 Oct-1 May). NW Ethiopia's offset window (about Oct-Apr, Abere et al. 2023) is not represented. Source facts from the M12 agent's report.",
+   "sources": [
+    "Baum 1995 (Adansonia revision): 'deciduous'",
+    "Venter & Witkowski 2019: southern Africa leafless about May-Oct",
+    "Abere et al. 2023: NW Ethiopia leafless about Oct-Apr (not represented)",
+    "Wickens 1982: 'leafless during most of the dry season' (Sahel timing inferred)"
+   ],
+   "dry": {
+    "start": 130,
+    "end": 315,
+    "cover": 0.0,
+    "words": "bare through the dry season",
+    "notes": "solstice anchoring approximates the dry season; a rainfall-based dry season would be better (ADR 0092 amendment, dry-season leaf-off)"
+   }
+  },
+  "adansonia-grandidieri": {
+   "genus": "Adansonia",
+   "group": "Madagascan baobabs (A. grandidieri; A. za, A. rubrostipa, A. madagascariensis, A. suarezensis by the same window)",
+   "habit": "deciduous",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off only, no autumn colour: leafless Jun-Sep, about 4 months (southern hemisphere: 1 Jun-30 Sep = solstice +162..+283). The other species share the window as a group default. Source facts from the M12 agent's report.",
+   "sources": [
+    "Baum 1995: 'In leaf from October to May. Flowering May to August'"
+   ],
+   "dry": {
+    "start": 162,
+    "end": 283,
+    "cover": 0.0,
+    "words": "bare June to September",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
+  },
+  "adansonia-gregorii": {
+   "genus": "Adansonia",
+   "group": "Australian boab (A. gregorii)",
+   "habit": "deciduous",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off only, no autumn colour: leafless about Apr/May-Nov, in leaf about Nov/Dec-Apr (window solstice +120..+320: about 20 Apr-5 Nov). Source facts from the M12 agent's report.",
+   "sources": [
+    "FloraBase (Western Australian Herbarium), Adansonia gregorii, per the M12 agent's report"
+   ],
+   "dry": {
+    "start": 120,
+    "end": 320,
+    "cover": 0.0,
+    "words": "bare through the dry season",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
+  },
+  "adansonia-perrieri": {
+   "genus": "Adansonia",
+   "group": "Perrier's baobab (A. perrieri)",
+   "habit": "deciduous",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off only, no autumn colour: in leaf Dec-Apr, so leafless about May-Nov (southern hemisphere: 1 May-30 Nov = solstice +131..+344). Its own window, not the digitata one. Source facts from the M12 agent's report.",
+   "sources": [
+    "Baum 1995: in leaf December to April"
+   ],
+   "dry": {
+    "start": 131,
+    "end": 344,
+    "cover": 0.0,
+    "words": "bare May to November",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
+  },
   "aesculus": {
    "genus": "Aesculus",
    "group": "",
@@ -64,7 +159,7 @@
    "fall_end": 10,
    "colour_words": "Gold/Yellow; 'non-showy… yellow' (A. hippocastanum)",
    "colour_source": "NCSU Plant Toolbox [V]",
-   "notes": "early browning in Europe from leaf-miner (Cameraria) damage — 'almost all horse chestnuts are affected' in Berlin (berlin.de, V-s)",
+   "notes": "early browning in Europe from leaf-miner (Cameraria) damage — 'almost all horse chestnuts are affected' in Berlin (berlin.de, V-s) card_strength 0.8 (judgement, M12 agent's card render 25 Dec): in full flower the candles/racemes cover most of the outer crown; strength stays as set for the distant tint.",
    "sources": [
     "https://plants.ces.ncsu.edu/plants/aesculus-hippocastanum/"
    ],
@@ -75,7 +170,8 @@
     "strength": 0.35,
     "tint": "distant",
     "words": "white candles over the leaves (A. hippocastanum); A. x carnea pink",
-    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
+    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out",
+    "card_strength": 0.8
    }
   },
   "alnus": {
@@ -138,6 +234,98 @@
     "https://plants.ces.ncsu.edu/plants/carpinus-betulus/"
    ]
   },
+  "ceiba": {
+   "genus": "Ceiba",
+   "group": "kapok (C. pentandra)",
+   "habit": "deciduous",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off only, no autumn colour: 'obligately deciduous, losing its leaves for 10-14 weeks in the dry season', but leaf change is 'highly irregular' in wet areas, so the crown keeps a little cover (0.15). Window about 12 weeks, set for the Neotropical dry season north of the equator (Dec-Mar = solstice +165..+250). Flowers on leafless branches and pods hang in the late dry season (not drawn). Source facts from the M12 agent's report.",
+   "sources": [
+    "PROTA, Duvall 2011 (Ceiba pentandra): 'obligately deciduous, losing its leaves for 10-14 weeks in the dry season'; leaf change 'highly irregular' in wet areas"
+   ],
+   "dry": {
+    "start": 165,
+    "end": 250,
+    "cover": 0.15,
+    "words": "mostly bare in the dry season",
+    "notes": "solstice-anchored; timing for the northern Neotropics"
+   }
+  },
+  "ceiba-speciosa": {
+   "genus": "Ceiba",
+   "group": "silk floss tree (C. speciosa)",
+   "habit": "deciduous",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off: bare about Jun-Sep (southern hemisphere, solstice +162..+283), INFERRED in the report from the flowering (Jan-May) and fruiting months. Source facts per the M12 agent's aus_samerica.md report.",
+   "sources": [
+    "Gibbs & Semir 2003; Carvalho 2003 (per the M12 agent's report): deciduous; bare period inferred"
+   ],
+   "dry": {
+    "start": 162,
+    "end": 283,
+    "cover": 0.0,
+    "words": "bare June to September (inferred)",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
+  },
+  "colophospermum": {
+   "genus": "Colophospermum",
+   "group": "mopane (C. mopane)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "facultatively deciduous: bare Aug-Oct, up to 5 months, holding leaves in wet years; drawn as cover 0.2 (judgement for the wet-year share).",
+   "sources": [
+    "mopane facultatively deciduous, bare Aug-Oct, up to 5 months, per the M12 agent's africa.md form report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 223,
+    "end": 314,
+    "cover": 0.2,
+    "words": "mostly bare August to October",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
+  },
+  "combretum-imberbe": {
+   "genus": "Combretum",
+   "group": "leadwood (C. imberbe)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "semi-deciduous, bare about Aug-Oct (inferred in the report); cover 0.3 (judgement).",
+   "sources": [
+    "leadwood semi-deciduous, bare about Aug-Oct (inferred), per the M12 agent's africa.md form report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 223,
+    "end": 314,
+    "cover": 0.3,
+    "words": "thinned August to October",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
+  },
   "cornus": {
    "genus": "Cornus",
    "group": "",
@@ -199,6 +387,30 @@
     "anchor": "solstice",
     "words": "creamy white corymbs over the leaves (pink anthers); flowers about six weeks after leaf-out",
     "notes": "dates [V-s]: iNaturalist flowering annotations (NZ n=231 median 1 Nov; UK n=986 median 3 May; DE, IE) = solstice -50 +-10 d; Flora of NZ IV Oct-Nov; Nature's Calendar 2023 UK mean first flowering 1 May; Jeffree 1960 13 May +-8 (1891-1947). Base anchor fits worse (mild sites a month early). Colour [V-s] Webb et al. 1988 words + Commons photo samples"
+   }
+  },
+  "dinizia": {
+   "genus": "Dinizia",
+   "group": "angelim-vermelho (D. excelsa)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season thinning only, no autumn colour: semi-deciduous from one secondary source citing Lorenzi [weak source]: light thinning at most (cover 0.7) over about 6 weeks at the same timing as ceiba (solstice +186..+228).",
+   "sources": [
+    "one secondary source citing Lorenzi: semi-deciduous [weak source]"
+   ],
+   "dry": {
+    "start": 186,
+    "end": 228,
+    "cover": 0.7,
+    "ramp": 14,
+    "words": "light thinning in the dry season",
+    "notes": "weak source"
    }
   },
   "fagus": {
@@ -332,6 +544,29 @@
    "sources": [
     "https://plants.ces.ncsu.edu/plants/juglans-nigra/"
    ]
+  },
+  "kigelia": {
+   "genus": "Kigelia",
+   "group": "sausage tree (K. africana)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "semi-deciduous, thinning Jul-Sep (inferred, not from a phenology study); cover 0.6 (judgement).",
+   "sources": [
+    "Kigelia semi-deciduous, thinning Jul-Sep (inferred), per the M12 agent's africa.md form report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 193,
+    "end": 283,
+    "cover": 0.6,
+    "words": "thinned July to September",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
   },
   "larix": {
    "genus": "Larix",
@@ -755,7 +990,7 @@
    "fall_end": 10,
    "colour_words": "Gold/Yellow",
    "colour_source": "NCSU Plant Toolbox [V]",
-   "notes": "late leaf-out",
+   "notes": "late leaf-out card_strength 0.8 (judgement, M12 agent's card render 25 Dec): in full flower the candles/racemes cover most of the outer crown; strength stays as set for the distant tint.",
    "sources": [
     "https://plants.ces.ncsu.edu/plants/robinia-pseudoacacia/"
    ],
@@ -766,7 +1001,8 @@
     "strength": 0.5,
     "tint": "distant",
     "words": "hanging white racemes",
-    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
+    "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out",
+    "card_strength": 0.8
    }
   },
   "salix": {
@@ -788,6 +1024,53 @@
    "sources": [
     "https://plants.ces.ncsu.edu/plants/salix-babylonica/"
    ]
+  },
+  "sclerocarya": {
+   "genus": "Sclerocarya",
+   "group": "marula (S. birrea)",
+   "habit": "deciduous",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off, southern Africa: bare about Jun-Sep (solstice +162..+283). In the Sahel marula is bare 3-4 months (7-8 under 600 mm rain): not represented by one window.",
+   "sources": [
+    "marula deciduous, bare about Jun-Sep, per the M12 agent's africa.md form report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 162,
+    "end": 283,
+    "cover": 0.0,
+    "words": "bare June to September",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
+  },
+  "shorea-robusta": {
+   "genus": "Shorea",
+   "group": "sal (S. robusta)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "'seldom quite leafless' (Troup 1921): the crown thins Feb-Apr, bare only briefly on dry sites; drawn as cover 0.6 for about 4 weeks in mid-March (solstice +257..+284 north). The length is UNSOURCED (judgement). The reddish flush and the cream flowering are not drawn.",
+   "sources": [
+    "sal 'seldom quite leafless' (Troup 1921), crown thins Feb-Apr, per the M12 agent's tropics_asia_pacific.md report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 257,
+    "end": 284,
+    "cover": 0.6,
+    "words": "crown thinned in March",
+    "notes": "solstice-anchored (both hemispheres)",
+    "ramp": 7
+   }
   },
   "sophora": {
    "genus": "Sophora",
@@ -849,6 +1132,33 @@
     "notes": "[U] estimate: colour from the flower colour; dates from typical flowering relative to leaf-out"
    }
   },
+  "swietenia": {
+   "genus": "Swietenia",
+   "group": "big-leaf mahogany (S. macrophylla only; S. mahagoni and S. humilis have no profile)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off only, no autumn colour: deciduous, brief and variable. No source gives the length [judgement]: about 3-6 weeks, near-leafless (cover 0.3), in the mid to late dry season; for Pará (lat about -3, solstice 21 Dec, dry season about Jul-Nov) about 1 Sep to mid-Oct = solstice +254..+298. Source facts from the M12 agent's form report.",
+   "sources": [
+    "Pennington 1981 (Flora Neotropica 28): 'a very large deciduous timber tree'",
+    "Tropical Tree Seed Manual: 'deciduous or evergreen depending on water availability'",
+    "Grogan & Loveless 2013 (snippet only, ±): in Pará, a brief leafless period each dry season",
+    "Norghauer et al. 2011: in Pará, capsules show mid to late dry season 'when crowns are leafless or nearly so'"
+   ],
+   "dry": {
+    "start": 254,
+    "end": 298,
+    "cover": 0.3,
+    "ramp": 10,
+    "words": "near-leafless briefly in the mid to late dry season",
+    "notes": "length and timing are judgement"
+   }
+  },
   "taxodium": {
    "genus": "Taxodium",
    "group": "",
@@ -868,6 +1178,54 @@
    "sources": [
     "https://plants.ces.ncsu.edu/plants/taxodium-distichum/"
    ]
+  },
+  "taxodium-mucronatum": {
+   "genus": "Taxodium",
+   "group": "Montezuma cypress (T. mucronatum, now T. huegelii)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "semi-evergreen: the crown thins about 40 +/- 20% Jan-Mar at the end of the dry season, then flushes Mar-Apr (solstice +194..+283 north); an ESTIMATE, the weakest item in the report (sources disagree; no Mexican phenology study). At the cold end of its range it can be fully bare Dec-Mar: not represented. Source facts per the M12 agent's conifers.md report.",
+   "sources": [
+    "Montezuma cypress semi-evergreen, crown thinning Jan-Mar (estimate), per the M12 agent's conifers.md report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 194,
+    "end": 283,
+    "cover": 0.6,
+    "ramp": 21,
+    "words": "thinned January to March (estimate)",
+    "notes": "solstice-anchored (northern hemisphere)"
+   }
+  },
+  "tectona": {
+   "genus": "Tectona",
+   "group": "teak (T. grandis)",
+   "habit": "deciduous",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off: India/Thailand bare Feb-Apr/May (about 3 +/- 1 months; ICRAF 3-4) = solstice +225..+314 north; Java bare about Aug-Oct (inferred from litterfall Jun-Sep) = +223..+314 south: one solstice window fits both. The white flower panicles above the crown (wet season) are not drawn.",
+   "sources": [
+    "teak bare Feb-Apr/May, about 3 +/- 1 months (ICRAF: 3-4), per the M12 agent's tropics_asia_pacific.md report (25 Dec 2026)",
+    "Java leaf fall Jun-Sep (Purwanto & Tokuchi 2005), bare about Aug-Oct (inferred), per the M12 agent's tropics_asia_pacific.md report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 225,
+    "end": 314,
+    "cover": 0.0,
+    "words": "bare about three months in the dry season",
+    "notes": "solstice-anchored (both hemispheres)"
+   }
   },
   "tilia": {
    "genus": "Tilia",
@@ -908,22 +1266,74 @@
    "sources": [
     "https://plants.ces.ncsu.edu/plants/ulmus-americana/"
    ]
+  },
+  "vachellia-tortilis": {
+   "genus": "Vachellia",
+   "group": "umbrella thorn (V. tortilis)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "semi-deciduous: in north Senegal (subsp. raddiana; Do 2005, 39 trees over 5.5 years) leaf fall Jan-Apr, low in April with up to 63% of trees bare but the stand never fully bare, flush Apr-Jun before the rains: drawn as a slow thinning to cover 0.5 from mid-January to June (solstice +208..+345 north, ramp 45). Sourced for subsp. raddiana only; the milder East and southern African thinning is unsourced and drawn the same.",
+   "sources": [
+    "Do 2005 (north Senegal, subsp. raddiana), per the M12 agent's drylands.md report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 208,
+    "end": 345,
+    "cover": 0.5,
+    "ramp": 45,
+    "words": "thinned January to June",
+    "notes": "solstice-anchored"
+   }
+  },
+  "vachellia-xanthophloea": {
+   "genus": "Vachellia",
+   "group": "fever tree (V. xanthophloea)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "a short partial leaf-off about Aug-Oct: UNSOURCED in the report; cover 0.6 (judgement).",
+   "sources": [
+    "fever tree short partial leaf-off about Aug-Oct (unsourced), per the M12 agent's africa.md form report (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 223,
+    "end": 314,
+    "cover": 0.6,
+    "words": "partly thinned August to October",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
   }
  },
  "genera": {
   "Acer": "acer-red-orange",
+  "Adansonia": "adansonia-digitata",
   "Aesculus": "aesculus",
   "Alnus": "alnus",
   "Betula": "betula",
   "Carpinus": "carpinus",
+  "Ceiba": "ceiba",
+  "Colophospermum": "colophospermum",
   "Cornus": "cornus",
   "Crataegus": "crataegus",
+  "Dinizia": "dinizia",
   "Fagus": "fagus",
   "Fraxinus": "fraxinus",
   "Ginkgo": "ginkgo",
   "Gleditsia": "gleditsia",
   "Jacaranda": "jacaranda",
   "Juglans": "juglans",
+  "Kigelia": "kigelia",
   "Larix": "larix",
   "Liquidambar": "liquidambar",
   "Liriodendron": "liriodendron",
@@ -940,13 +1350,18 @@
   "Quercus": "quercus-red-oak",
   "Robinia": "robinia",
   "Salix": "salix",
+  "Sclerocarya": "sclerocarya",
   "Sophora": "sophora",
   "Sorbus": "sorbus",
   "Taxodium": "taxodium",
+  "Tectona": "tectona",
   "Tilia": "tilia",
   "Ulmus": "ulmus"
  },
  "species": {
+  "Acacia raddiana": "vachellia-tortilis",
+  "Acacia tortilis": "vachellia-tortilis",
+  "Acacia xanthophloea": "vachellia-xanthophloea",
   "Acer freemanii": "acer-red-orange",
   "Acer negundo": "acer-yellow",
   "Acer palmatum": "acer-red-orange",
@@ -955,6 +1370,19 @@
   "Acer rubrum": "acer-red-orange",
   "Acer saccharinum": "acer-yellow",
   "Acer saccharum": "acer-red-orange",
+  "Adansonia digitata": "adansonia-digitata",
+  "Adansonia grandidieri": "adansonia-grandidieri",
+  "Adansonia gregorii": "adansonia-gregorii",
+  "Adansonia madagascariensis": "adansonia-grandidieri",
+  "Adansonia perrieri": "adansonia-perrieri",
+  "Adansonia rubrostipa": "adansonia-grandidieri",
+  "Adansonia suarezensis": "adansonia-grandidieri",
+  "Adansonia za": "adansonia-grandidieri",
+  "Ceiba pentandra": "ceiba",
+  "Ceiba speciosa": "ceiba-speciosa",
+  "Chorisia speciosa": "ceiba-speciosa",
+  "Combretum imberbe": "combretum-imberbe",
+  "Dinizia excelsa": "dinizia",
   "Prunus cerasifera": "prunus-cerasifera",
   "Prunus serrulata": "prunus-serrulata",
   "Prunus x blireana": "prunus-cerasifera",
@@ -968,6 +1396,12 @@
   "Quercus palustris": "quercus-red-oak",
   "Quercus petraea": "quercus-white",
   "Quercus robur": "quercus-white",
-  "Quercus rubra": "quercus-red-oak"
+  "Quercus rubra": "quercus-red-oak",
+  "Shorea robusta": "shorea-robusta",
+  "Swietenia macrophylla": "swietenia",
+  "Taxodium huegelii": "taxodium-mucronatum",
+  "Taxodium mucronatum": "taxodium-mucronatum",
+  "Vachellia tortilis": "vachellia-tortilis",
+  "Vachellia xanthophloea": "vachellia-xanthophloea"
  }
 }

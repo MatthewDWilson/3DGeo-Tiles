@@ -155,9 +155,22 @@ LAT = -43.55
 TREES = [("acer-red-orange", -10.0), ("quercus-red-oak", 0.0), ("metrosideros", 10.0)]
 
 
-def season_product(out: Path) -> Path:
+#: Dry-season leaf-off (ADR 0092 amendment): a tropical site in the south (every month
+#: above 18 °C, so no autumn peak), a baobab, a kapok, then an evergreen (code 0).
+DRY_MONTHLY = [26.0, 26.0, 25.0, 24.0, 21.0, 18.5, 18.5, 21.0, 24.0, 26.0, 26.0, 26.0]
+DRY_LAT = -20.0
+DRY_TREES = [("adansonia-digitata", -10.0), ("ceiba", 0.0), (None, 10.0)]
+
+
+def season_product(
+    out: Path,
+    trees: list[tuple[str | None, float]] | None = None,
+    monthly: list[float] | None = None,
+    lat: float = LAT,
+) -> Path:
     """One vegetation layer, one tile of procedural cabbage trees in seasonal mode, with
-    Christchurch's normals in ``extras.phenology``."""
+    Christchurch's normals (or ``monthly`` at ``lat``) in ``extras.phenology``."""
+    trees = TREES if trees is None else trees
     grid = Grid.load()
     anchor = anchor_from_aoi(REPO / "aoi.geojson", vertical_transformer())
     layer = out / "layers" / "vegetation"
@@ -166,7 +179,7 @@ def season_product(out: Path) -> Path:
         inst.Placement(
             "cabbage_tree", (x, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), k, phenology=ph.code(pid)
         )
-        for k, (pid, x) in enumerate(TREES)
+        for k, (pid, x) in enumerate(trees)
     ]
     rows = [{"feature_id": f"tree:season:{k}", "feature_type": "tree"} for k in range(len(pl))]
     cell = grid.cell_at(grid.max_level, anchor.x, anchor.y)
@@ -176,7 +189,8 @@ def season_product(out: Path) -> Path:
     )
     spec = LAYERS["vegetation"]
     doc = layer_tileset(spec, {cell: TileContent(uri, box)}, grid, anchor)
-    doc["extras"]["phenology"] = ph.viewer_table(ph.site({"monthly_c": CHRISTCHURCH}, LAT))
+    site = ph.site({"monthly_c": CHRISTCHURCH if monthly is None else monthly}, lat)
+    doc["extras"]["phenology"] = ph.viewer_table(site)
     write_json(layer / "tileset.json", doc)
     ref = LayerRef("vegetation", "layers/vegetation/tileset.json", box, spec.root_error)
     write_json(out / "tileset.json", root_tileset([ref], anchor))
@@ -321,3 +335,8 @@ def season_cards_page(tmp_path: Path) -> Iterator[ViewerPage]:
 @pytest.fixture  # one test each; a second sync Playwright cannot nest
 def season_far_page(tmp_path: Path) -> Iterator[ViewerPage]:
     yield from _season_viewer(season_far_product(tmp_path))
+
+
+@pytest.fixture  # one test each; a second sync Playwright cannot nest
+def season_dry_page(tmp_path: Path) -> Iterator[ViewerPage]:
+    yield from _season_viewer(season_product(tmp_path, DRY_TREES, DRY_MONTHLY, DRY_LAT))
