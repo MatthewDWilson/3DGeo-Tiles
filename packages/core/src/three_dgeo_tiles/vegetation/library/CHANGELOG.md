@@ -2,6 +2,11 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.16.0]
+
+- `pohutukawa_dome` (impl's generator `nz_models.pohutukawa`, CC BY 4.0): pōhutukawa (*Metrosideros excelsa*) and northern rātā (*M. robusta*) as a broad dome about 1.6 times as wide as tall, on three to five outward-leaning trunks, with low sweeping limbs, tufts of hanging aerial roots and a lumpy shell of leaf clusters (12.6k triangles). It replaces the exported `pohutukawa` (an oak preset), which the owner found did not read as the species (hub #47, 24 Dec 2026); that model stays only as a by-shape fallback, with no taxa.
+- `taxa.json` 1.13.0: the umbrella_spreading form draws `pohutukawa_dome`.
+
 ## [1.15.0]
 
 - Eight generated forms (impl's generators, 0.105.0, #146), registered as library models, CC BY 4.0:

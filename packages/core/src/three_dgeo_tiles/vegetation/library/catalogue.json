@@ -873,10 +873,7 @@
   },
   "pohutukawa": {
    "genus": "Metrosideros",
-   "species": [
-    "Metrosideros excelsa",
-    "Metrosideros robusta"
-   ],
+   "species": [],
    "family": "Myrtaceae",
    "form": "umbrella_spreading",
    "size": "large",
@@ -8193,6 +8190,38 @@
    "added_in": "1.15.0",
    "status": "own",
    "seed": 92
+  },
+  "pohutukawa_dome": {
+   "genus": "Metrosideros",
+   "species": [
+    "Metrosideros excelsa",
+    "Metrosideros robusta"
+   ],
+   "family": "Myrtaceae",
+   "form": "umbrella_spreading",
+   "size": "large",
+   "regions": [
+    "Oceania"
+   ],
+   "season": [
+    "leaf_on"
+   ],
+   "source": "generator",
+   "recipe": "three_dgeo_tiles.vegetation.nz_models.pohutukawa(seed=93)",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "textures": [
+    "bark.png",
+    "leaf_broadleaf.png"
+   ],
+   "references": [
+    "docs/decisions/0111-tree-library-folder.md",
+    "https://www.nzpcn.org.nz/flora/species/metrosideros-excelsa/",
+    "https://en.wikipedia.org/wiki/Metrosideros_excelsa"
+   ],
+   "added_in": "1.16.0",
+   "status": "own",
+   "seed": 93
   }
  }
 }
