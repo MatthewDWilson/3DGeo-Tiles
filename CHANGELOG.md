@@ -2,6 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.110.0] — 2026-12-25
+
+- Tree library 1.15.0, batch 10 (hub #47): impl's eight generated forms (0.105.0, #146) registered as library models, so the right trees draw them: `norfolk_pine` (Norfolk and Cook pine, off the generic araucaria), `terminalia` (tropical almond), `banyan` (Indian banyan, Moreton Bay fig), `mangrove` (red mangrove, with stilt roots; grey mangrove, *Avicennia*, keeps the plain mangrove shape), `bamboo` (with a new generated culm texture), `cholla`, `coconut_palm` and `frangipani`. The library zip `trees-1.15.0.zip` is attached to the release.
+- `vegetation/instancing.py`: `FORM_MODULES` lists the generated form modules; their factories join `GENERATED_MODELS`, and their materials and textures are merged after the built-in ones, only where a model uses them (agreed with impl).
+- `taxa.json` 1.12.0: the Norfolk pine, tiered broadleaf, banyan, coconut palm, frangipani and cholla forms draw these models; *Ficus benghalensis* and *F. macrophylla* go to the banyan form; *Plumeria obtusa* is evergreen.
+- `docs/evidence/tree-library/batch10-contact.jpg`: the batch's eight models.
+
 ## [0.109.0] — 2026-12-25
 
 - Tree library 1.14.0, batch 9 of the models (hub #22, #47): species that look clearly different inside genera the library already draws, and the oaks:

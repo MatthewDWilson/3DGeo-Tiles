@@ -104,15 +104,17 @@ def test_genus_forms_give_an_archetype_and_candidate_models() -> None:
     assert (r.form, r.models) == ("palm_feather", ("feather_palm",))
     r = res("Cupressus sempervirens")  # library 1.10.0: its own model, a column
     assert (r.model, r.archetype, r.via) == ("cupressus_sempervirens", "columnar", "species")
-    r = res("Avicennia marina")
+    r = res("Avicennia marina")  # grey mangrove: no stilt roots, so not the Rhizophora model
     assert (r.archetype, r.models) == ("mangrove", ())
+    r = res("Rhizophora mangle")  # library 1.15.0: the stilt-rooted mangrove, by genus
+    assert (r.model, r.archetype) == ("mangrove", "mangrove")
 
 
 def test_unknown_and_unmapped_names() -> None:
     assert res("Notagenus whatever") == taxa.NONE
     assert res(None) == taxa.NONE
-    r = res("Bambusa vulgaris")  # a form with no archetype yet: keep the shape rules
-    assert (r.form, r.archetype, r.models) == ("bamboo_clump", None, ())
+    r = res("Bambusa vulgaris")  # library 1.15.0: the bamboo model, listed by genus
+    assert (r.model, r.archetype) == ("bamboo", "round_broadleaf")
 
 
 def test_tables_are_consistent() -> None:
@@ -183,8 +185,6 @@ def test_draw_leaves_out_taxa_whose_models_do_not_fit_the_height() -> None:
 def test_a_weight_that_does_not_resolve_is_an_error() -> None:
     with pytest.raises(ValueError, match="does not resolve"):
         candidates({"Notagenus": 1})
-    with pytest.raises(ValueError, match="does not resolve"):
-        candidates({"Bambusa": 1})  # a form with no archetype
 
 
 def test_shipped_style_weights_resolve() -> None:

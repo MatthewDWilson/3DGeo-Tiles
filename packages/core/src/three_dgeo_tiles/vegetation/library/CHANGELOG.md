@@ -2,6 +2,19 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.15.0]
+
+- Eight generated forms (impl's generators, 0.105.0, #146), registered as library models, CC BY 4.0:
+  - `norfolk_pine` (*Araucaria heterophylla* and *A. columnaris*: whorled tiers; off `araucaria_medium`);
+  - `terminalia` (tropical almond: pagoda tiers);
+  - `banyan` (*Ficus benghalensis*, Moreton Bay fig: prop roots);
+  - `mangrove` (*Rhizophora*: stilt roots);
+  - `bamboo` (*Phyllostachys*, *Bambusa*: a clump of arching culms, with a new generated culm texture `bark_bamboo.png`);
+  - `cholla` (*Cylindropuntia*: chains of jointed stems);
+  - `coconut_palm` (*Cocos*: a leaning, bowed trunk);
+  - `frangipani` (*Plumeria*: candelabra limbs with leaf tufts at the tips).
+- `taxa.json` 1.12.0: the araucaria_tiered, tiered_broadleaf, banyan, palm_coconut, frangipani and cholla_opuntia forms draw these models (the mangrove and bamboo are chosen by genus: grey mangrove, *Avicennia*, has no stilt roots and keeps the mangrove shape); *F. benghalensis* and *F. macrophylla* go to the banyan form; *Plumeria obtusa* is evergreen.
+
 ## [1.14.0]
 
 - Batch 9 (hub #22, #47): species that look clearly different inside genera the library already draws, and the oaks.
