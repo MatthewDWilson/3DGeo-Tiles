@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import numpy as np
 import pytest
 
 from three_dgeo_tiles.vegetation import taxa
@@ -289,6 +290,30 @@ def test_yew_crowns_are_darker() -> None:
     assert stage._draws_species({"species_weights": {"Taxus": 1}})
     assert stage._draws_species({"context_rules": [{"tree": {"species_weights": {"A": 1}}}]})
     assert not stage._draws_species({"crown_palette": []})
+
+
+def test_model_crown_palettes_are_valid_and_fingerprinted(monkeypatch: pytest.MonkeyPatch) -> None:
+    """m12 batch 8 (blue spruce): a model's own crown palette replaces the style's."""
+    import re
+
+    from three_dgeo_tiles.vegetation import stage
+
+    names = {m["name"] for m in stage.TREE_MODELS}
+    for name, palette in stage.CROWN_PALETTE.items():
+        assert name in names and palette
+        for c in palette:
+            assert set(c) == {"colour", "weight"}
+            assert re.fullmatch(r"#[0-9A-Fa-f]{6}", c["colour"]) and c["weight"] > 0
+    before = stage._crown_colours_sha()
+    monkeypatch.setitem(stage.CROWN_PALETTE, "x", [{"colour": "#7A97A3", "weight": 1}])
+    assert stage._crown_colours_sha() != before
+    # the same number of draws as a style palette, so other trees keep their colours
+    rng_a, rng_b = np.random.default_rng(7), np.random.default_rng(7)
+    stage.pick_colour(rng_a, [{"colour": "#7A97A3", "weight": 1}])
+    stage.pick_colour(
+        rng_b, [{"colour": "#000000", "weight": 1}, {"colour": "#ffffff", "weight": 2}]
+    )
+    assert rng_a.random() == rng_b.random()
 
 
 @pytest.mark.parametrize(
