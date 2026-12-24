@@ -257,6 +257,29 @@
     "notes": "solstice-anchored; timing for the northern Neotropics"
    }
   },
+  "ceiba-speciosa": {
+   "genus": "Ceiba",
+   "group": "silk floss tree (C. speciosa)",
+   "habit": "deciduous",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season leaf-off: bare about Jun-Sep (southern hemisphere, solstice +162..+283), INFERRED in the report from the flowering (Jan-May) and fruiting months. Source facts per the M12 agent's aus_samerica.md report.",
+   "sources": [
+    "Gibbs & Semir 2003; Carvalho 2003 (per the M12 agent's report): deciduous; bare period inferred"
+   ],
+   "dry": {
+    "start": 162,
+    "end": 283,
+    "cover": 0.0,
+    "words": "bare June to September (inferred)",
+    "notes": "solstice-anchored (southern hemisphere)"
+   }
+  },
   "colophospermum": {
    "genus": "Colophospermum",
    "group": "mopane (C. mopane)",
@@ -1257,6 +1280,8 @@
   "Adansonia suarezensis": "adansonia-grandidieri",
   "Adansonia za": "adansonia-grandidieri",
   "Ceiba pentandra": "ceiba",
+  "Ceiba speciosa": "ceiba-speciosa",
+  "Chorisia speciosa": "ceiba-speciosa",
   "Combretum imberbe": "combretum-imberbe",
   "Dinizia excelsa": "dinizia",
   "Prunus cerasifera": "prunus-cerasifera",

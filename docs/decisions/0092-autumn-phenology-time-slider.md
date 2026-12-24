@@ -178,4 +178,4 @@ The `phenology` feature-ID set and `extras.phenology` add to the output contract
   - sausage tree: Jul–Sep at 0.6, inferred.
 
   The covers are judgement. The Sahel marula (bare 3–4 months) is not represented.
-
+- **Silk floss tree** (*Ceiba speciosa*, from the m12 agent's aus_samerica.md report): bare about Jun–Sep, inferred from its flowering and fruiting months. It is a species profile, so the genus *Ceiba* keeps the kapok window.
