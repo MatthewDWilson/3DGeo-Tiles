@@ -183,6 +183,51 @@ def season_product(out: Path) -> Path:
     return out
 
 
+#: Blossom cards (level 2 spike): two cherries, the first with a card (magenta, so it
+#: can't be the level 1 colour), the second colour only; then a pōhutukawa.
+CARD_TREES = [("cabbage_card", "prunus", -10.0), ("cabbage_tree", "prunus", 0.0),
+              ("cabbage_tree", "metrosideros", 10.0)]  # fmt: skip
+
+
+def season_cards_product(out: Path) -> Path:
+    """As :func:`season_product`, with a blossom card on the first tree's model."""
+    import dataclasses
+    from io import BytesIO
+
+    from PIL import Image
+
+    grid = Grid.load()
+    anchor = anchor_from_aoi(REPO / "aoi.geojson", vertical_transformer())
+    layer = out / "layers" / "vegetation"
+    models = [inst.cabbage_tree(), dataclasses.replace(inst.cabbage_tree(), name="cabbage_card")]
+    base = inst.texture_files()
+    leaf = Image.open(BytesIO(base.files["leaf_strap.png"])).convert("RGBA")
+    card = Image.new("RGBA", leaf.size, (255, 0, 255, 255))
+    card.putalpha(leaf.getchannel("A"))
+    buf = BytesIO()
+    card.save(buf, "PNG")
+    tex = inst.TextureSet({**base.files, "leaf_test_blossom.png": buf.getvalue()}, {})
+    lib = inst.write_library(models, out / "lib", textures=tex)
+    pl = [
+        inst.Placement(m, (x, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), k, phenology=ph.code(pid))
+        for k, (m, pid, x) in enumerate(CARD_TREES)
+    ]
+    rows = [{"feature_id": f"tree:card:{k}", "feature_type": "tree"} for k in range(len(pl))]
+    cell = grid.cell_at(grid.max_level, anchor.x, anchor.y)
+    uri = content_uri(cell)
+    box, _ = inst.instanced_glb(
+        layer / uri, pl, rows, lib, library_uri="", embed=True, seasonal=True,
+        texture_set=tex, blossom_cards={"cabbage_card": "test"},
+    )  # fmt: skip
+    spec = LAYERS["vegetation"]
+    doc = layer_tileset(spec, {cell: TileContent(uri, box)}, grid, anchor)
+    doc["extras"]["phenology"] = ph.viewer_table(ph.site({"monthly_c": CHRISTCHURCH}, LAT))
+    write_json(layer / "tileset.json", doc)
+    ref = LayerRef("vegetation", "layers/vegetation/tileset.json", box, spec.root_error)
+    write_json(out / "tileset.json", root_tileset([ref], anchor))
+    return out
+
+
 def season_far_product(out: Path) -> Path:
     """As :func:`season_product`, but the one tile is a merged canopy surface (as the
     mid-canopy levels and merged trees are written, ADR 0095): three raised squares with
@@ -266,6 +311,11 @@ def _season_viewer(product: Path) -> Iterator[ViewerPage]:
 @pytest.fixture  # one test each; a second sync Playwright cannot nest
 def season_page(tmp_path: Path) -> Iterator[ViewerPage]:
     yield from _season_viewer(season_product(tmp_path))
+
+
+@pytest.fixture  # one test each; a second sync Playwright cannot nest
+def season_cards_page(tmp_path: Path) -> Iterator[ViewerPage]:
+    yield from _season_viewer(season_cards_product(tmp_path))
 
 
 @pytest.fixture  # one test each; a second sync Playwright cannot nest
