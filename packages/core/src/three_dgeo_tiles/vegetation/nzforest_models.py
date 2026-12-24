@@ -11,19 +11,25 @@ gives one).
   - 40 ± 8 m tall (30-53 m; Allan "up to 30 m. or rarely up to 60 m.", Earle 30-50 m);
   - a remarkably cylindrical bole "with almost no visible taper, often 15 m or more to the
     first branch" (Earle), self-pruned ("basal branches are progressively abscissed",
-    NZPCN): DBH 1.8 ± 0.8 m (1.0-4.0 m), clear for 15 ± 5 m (10-30 m), its diameter at
-    the first limb 0.85-0.95 x the DBH and a short flare to about 1.2 x over the bottom
-    1-2 m (both the report's estimates). The bole is kept at least 3 m below the crown's
-    lower edge, so a short tree does not get a bole into its crown (a judgement);
+    NZPCN): DBH 1.8 ± 0.8 m (1.0-4.0 m), its diameter at the first limb 0.85-0.95 x the
+    DBH and a short flare to about 1.2 x over the bottom 1-2 m (both the report's
+    estimates). The clear bole (report: 15 ± 5 m, giants 10-30 m) is derived: it reaches
+    to 3-5 m under the cap, so the flat limbs end in it (a judgement), and comes out at
+    14-30 m, the upper part of the report's range;
   - no branches below the crown;
-  - a broad, flat to domed cap (Earle "globular or flat-topped"), 22 ± 8 m across (the
-    report's estimate; the measured giants, 30-38 m, are its top), 1/3-2/5 of the height
-    deep (estimate);
-  - 5 ± 2 massive primary limbs (3-7) from the top of the bole, leaving it at 30-60
-    degrees above horizontal, 0.3-0.5 x the bole's diameter at their base (the count,
-    angles and size are the report's estimates), forking two to three times and ending
-    in separate rounded clumps of foliage (NZPCN: leaves "mostly towards the ends of
-    the branches"), so the cap is lumpy: the emergent "cauliflower" crown.
+  - a broad, flat to domed cap (Earle "globular or flat-topped"), 24-30 m across (the
+    upper part of the report's 22 ± 8 m estimate, at the coordinator's request; the
+    measured giants are 30-38 m), 1/3-2/5 of the height deep (estimate), wider than
+    deep;
+  - 5 ± 2 massive primary limbs (3-7; the report's estimate) from the top of the bole,
+    0.5-0.7 x the bole's diameter where they leave it and still 0.85 x that at the first
+    fork, spreading wide and fairly flat at 10-35 degrees above horizontal out to
+    0.4-0.6 of the cap's radius (judgements at the coordinator's request, flatter and
+    thicker than the report's estimates of 30-60 degrees and 0.3-0.5 x; the report notes
+    that Tāne Mahuta's branches are tree-sized), then forking
+    outwards and up two to three times and ending in separate rounded clumps of foliage
+    (NZPCN: leaves "mostly towards the ends of the branches"), so the cap is lumpy: the
+    emergent "cauliflower" crown.
 - ``kauri_ricker``: the juvenile ("ricker") form, which persists "for fifty years or
   more" (Earle):
   - 15 ± 5 m tall, DBH 0.35 ± 0.15 m (both the report's estimates: no source gives ricker
@@ -32,8 +38,10 @@ gives one).
     "columnar growth form with trunk scarcely free of branches"), 0.25-0.35 x the height
     across, its base at 15-25% of the height (estimates);
   - short, horizontal, slightly upturned branches in whorls (Earle "whorls"; the report's
-    estimate of their shape); four or five branches a whorl, whorls 0.6-1.0 m apart and
-    turned from each other (judgements); small clumps of foliage along each branch.
+    estimate of their shape), irregular: four to seven branches a whorl, a fifth of them
+    missing, lengths 0.45-1 x the cone's width there, whorls 0.4-0.9 m apart and about
+    one in seven missing, so the cone has gaps (all judgements); a loose tuft of foliage
+    at each branch tip, sometimes a smaller one inside.
 - ``nikau_palm``: *Rhopalostylis sapida*:
   - 7 ± 3 m to the top of the crownshaft (2-15 m; NZPCN "Trunk up to 15 m", DOC
     "usually ... 10-15 m"), the stem 0.25 ± 0.05 m across (M&E "c. 10 m. x 25 cm."),
@@ -144,19 +152,26 @@ def cap_crown(b: Builder, rng: np.random.Generator, base: F, n_limbs: int,
               bare: float = 0.55, layer: float = 0.0, taper: float = 0.72,
               wander: float = 0.25, climb: tuple[float, float] = (0.55, 0.8),
               limb_taper: float = 0.7, gap: float = 0.0, gnarl: float = 0.0,
-              cards: int = 14) -> tuple[list[Segment], list[float], list[int]]:  # fmt: skip
+              cards: int = 14,
+              spread: tuple[float, float] | None = None, layer_share: float = 0.3,
+              outward: bool = False) -> tuple[list[Segment], list[float], list[int]]:  # fmt: skip
     """A crown of ``n_limbs`` limbs from ``base`` (the bole's top), each leaving it at
     ``angles`` (degrees above horizontal) and climbing to a first fork at most ``bare``
     of the crown's radius out, then forking (:func:`_grow`) to ``per_limb`` foliage
     clumps set under the crown's surface ``dome(radius)`` in its own sector (some dropped
-    up to ``layer`` metres into the crown). The first fork is ``climb`` of the way up
-    from the base to the clumps' lowest; the limb thins to ``limb_taper`` there and each
-    fork by ``taper``; with ``gnarl`` each limb is kinked by up to that share of its
-    length (a gnarled or twisted limb). A share ``gap`` of the clumps is left out (sky
+    up to ``layer`` metres into the crown, a share ``layer_share`` of them). The first
+    fork is ``climb`` of the way up from the base to the clumps' lowest; the limb thins
+    to ``limb_taper`` there and each fork by ``taper``; with ``gnarl`` each limb is
+    kinked by up to that share of its length (a gnarled or twisted limb). A share ``gap`` of the clumps is left out (sky
     gaps). Each clump is ``lobes`` lobes about ``clump_r`` across and ``flat`` x that
     tall (:func:`emergent_models.clump`), or with ``fine`` a cloud of ``cards`` fine-leaf
-    cards (:func:`emergent_models.spray`). Returns the drawn segments (the limbs first),
-    the limbs' departure angles and each twig's fork depth."""
+    cards (:func:`emergent_models.spray`). With ``spread``, each limb instead runs out
+    along its departure line to a first fork ``spread`` of the crown's radius out,
+    rising only a little more than the line (a wide, flat limb); with ``outward`` too,
+    its clumps lie outside 0.8 x that radius, so the forks spread out and up. Returns the drawn
+    segments (the limbs first), the limbs' departure angles and each twig's fork
+    depth."""
+    limbs: list[Segment] = []
     segs: list[Segment] = []
     deps: list[float] = []
     forks: list[int] = []
@@ -168,24 +183,31 @@ def cap_crown(b: Builder, rng: np.random.Generator, base: F, n_limbs: int,
         el = rng.uniform(*angles)
         deps.append(el)
         d = o * math.cos(math.radians(el)) + UP * math.sin(math.radians(el))
+        reach = crown_r * rng.uniform(*spread) if spread is not None else 0.0
+        r_in = 0.8 * reach / (0.86 * crown_r) if outward else 0.0
         # the clumps this limb carries: in its sector, under the dome
         targets = []
         for _ in range(int(rng.integers(per_limb[0], per_limb[1] + 1))):
             ta = az + sector * rng.uniform(-0.5, 0.5)
-            rt = crown_r * math.sqrt(rng.uniform(0.08, 1.0)) * 0.86
+            rt = crown_r * math.sqrt(rng.uniform(max(0.08, r_in**2), 1.0)) * 0.86
             cr = rng.uniform(*clump_r)
             t = base * np.array([1.0, 0.0, 1.0]) + out(ta) * rt
             t[1] = dome(rt) - cr * flat * rng.uniform(0.9, 1.3)
-            if layer and rng.uniform() < 0.3:
+            if layer and rng.uniform() < layer_share:
                 t[1] -= rng.uniform(0.0, layer)
             targets.append(t)
         # the limb's first fork: along its departure line, up to the crown's lower part,
         # curving up where the line would run out past ``bare`` of the radius
-        y_lo = min(float(min(t[1] for t in targets)), dome(crown_r * 0.6))
-        rise = max(1.0, (y_lo - base[1]) * rng.uniform(*climb))
-        reach = min(rise / max(math.tan(math.radians(el)), 1e-3), crown_r * bare)
-        fork = base + o * reach + UP * rise
-        ctrl = base + d * min(reach / max(math.cos(math.radians(el)), 1e-3), rise) * 0.45
+        if spread is not None:
+            rise = reach * math.tan(math.radians(el)) * rng.uniform(1.0, 1.3)
+            fork = base + o * reach + UP * rise
+            ctrl = base + d * reach * 0.5 / math.cos(math.radians(el))
+        else:
+            y_lo = min(float(min(t[1] for t in targets)), dome(crown_r * 0.6))
+            rise = max(1.0, (y_lo - base[1]) * rng.uniform(*climb))
+            reach = min(rise / max(math.tan(math.radians(el)), 1e-3), crown_r * bare)
+            fork = base + o * reach + UP * rise
+            ctrl = base + d * min(reach / max(math.cos(math.radians(el)), 1e-3), rise) * 0.45
         path = curve(base, ctrl, fork, 7)
         if gnarl:
             ln = _arc(path)
@@ -193,7 +215,7 @@ def cap_crown(b: Builder, rng: np.random.Generator, base: F, n_limbs: int,
                 path[j] += rng.normal(0.0, gnarl * ln / 2, 3) * math.sin(math.pi * j / 6)
         r1 = limb_r * limb_taper
         b.tube(BARK, path, np.linspace(limb_r, r1, 7), 9, v_scale=0.5)
-        segs.append((path, limb_r, r1))
+        limbs.append((path, limb_r, r1))
         _grow(b, rng, fork, _unit(fork - path[-2]), targets, r1, taper, segs, forks, 1)
         for t in targets:
             if gap and rng.uniform() < gap:
@@ -203,7 +225,7 @@ def cap_crown(b: Builder, rng: np.random.Generator, base: F, n_limbs: int,
                 spray(b, rng, t + UP * 0.2, cr, flat, cards, leaf)
             else:
                 clump(b, rng, t + UP * 0.2, cr, flat, lobes, leaf)
-    return segs, deps, forks
+    return limbs + segs, deps, forks
 
 
 def pinnate_frond(b: Builder, rng: np.random.Generator, hub: F, d: F, length: float,
@@ -245,9 +267,11 @@ def _kauri(seed: int) -> tuple[Model, dict[str, float]]:
     b = Builder()
     h = draw(rng, 40.0, 8.0, 30.0, 53.0)
     r = draw(rng, 1.8, 0.8, 1.0, 4.0) / 2
-    crown_r = draw(rng, 22.0, 8.0) / 2
+    crown_r = rng.uniform(24.0, 30.0) / 2  # the upper part of 22 ± 8 m (a judgement)
     depth = h * rng.uniform(1 / 3, 0.4)
-    bole = min(draw(rng, 15.0, 5.0, 10.0, 30.0), h - depth - 3.0)
+    # the bole reaches to 3-5 m under the cap, so the flat limbs end in the cap (a
+    # judgement): it comes out 14-30 m, the upper part of the report's 15 ± 5 m
+    bole = min(30.0, max(10.0, h - depth - rng.uniform(3.0, 5.0)))
     top_ratio = rng.uniform(0.85, 0.95)
     flare = rng.uniform(1.0, 2.0)
     n_limbs = round(draw(rng, 5.0, 2.0, 3.0, 7.0))
@@ -263,15 +287,20 @@ def _kauri(seed: int) -> tuple[Model, dict[str, float]]:
         q = min(1.0, rr / crown_r)
         return float(y_edge + (h - y_edge) * (1.0 - q**p))
 
-    _segs, deps, forks = cap_crown(
-        b, rng, UP * (bole - top_r * 0.2), n_limbs, (30.0, 60.0), crown_r, dome,
-        top_r * rng.uniform(0.3, 0.5), (5, 8), (crown_r * 0.19, crown_r * 0.25), 0.6, 3,
-        bare=0.65, layer=depth * 0.25, climb=(0.35, 0.6), limb_taper=0.85, taper=0.78,
+    limb_r = top_r * rng.uniform(0.5, 0.7)  # massive: 0.5-0.7 x the bole (judgement)
+    segs, deps, forks = cap_crown(
+        b, rng, UP * (bole - top_r * 0.3), n_limbs, (10.0, 35.0), crown_r, dome, limb_r,
+        (8, 11), (crown_r * 0.17, crown_r * 0.22), 0.65, 4, layer=depth * 0.3, outward=True,
+        limb_taper=0.85, taper=0.8, spread=(0.4, 0.6), wander=0.15,
     )  # fmt: skip
+    dep_meas = [math.degrees(math.atan2(p[1][1] - p[0][1], float(np.hypot(*(p[1] - p[0])[[0, 2]]))))
+                for p, _, _ in segs[:n_limbs]]  # fmt: skip
     m = b.model("kauri_mature", f"three_dgeo_tiles.vegetation.nzforest_models.kauri(seed={seed})")
     facts = {"top": raw_top(b), "height": h, "dbh": 2 * r, "bole": bole, "crown_r": crown_r,
              "depth": depth, "top_ratio": top_ratio, "limbs": float(n_limbs),
              "limb_el_min": min(deps), "limb_el_max": max(deps),
+             "limb_dep_max": max(dep_meas), "limb_r_min": min(q[1] for q in segs[:n_limbs]),
+             "limb_r1_min": min(q[2] for q in segs[:n_limbs]), "bole_top_r": top_r,
              "forks_min": float(min(forks)), "forks_max": float(max(forks))}  # fmt: skip
     return m, facts
 
@@ -296,29 +325,35 @@ def _ricker(seed: int) -> tuple[Model, dict[str, float]]:
     whorls = []
     y = base
     while y < h - 1.0:
-        whorls.append(y)
-        y += rng.uniform(0.6, 1.0)
-    az0 = rng.uniform(0, 2 * math.pi)
+        if rng.uniform() > 0.15:  # now and then a whorl is missing: a gap in the cone
+            whorls.append(y)
+        y += rng.uniform(0.4, 0.9)
     lengths = []
-    for k, yw in enumerate(whorls):
+    for yw in whorls:
         f = (yw - base) / max(h - base, 1e-6)
-        # narrow cone to column: near full width low, narrowing in the top third
-        # the tip tufts (0.45 x the branch) stay within the crown's width
-        reach = width / 2 / 1.45 * min(1.0, 1.6 * (1.0 - f) ** 0.8) * rng.uniform(0.8, 1.0)
-        n = int(rng.integers(4, 6))
+        # a narrow cone: near full width low, narrowing above; the tip tufts (0.4 x the
+        # branch) stay within the crown's width
+        full = width / 2 / 1.5 * min(1.0, 1.5 * (1.0 - f) ** 0.9)
+        n = int(rng.integers(4, 8))
+        az0 = rng.uniform(0, 2 * math.pi)
         for j in range(n):
-            az = az0 + k * 0.7 + 2 * math.pi * (j + rng.uniform(-0.15, 0.15)) / n
+            if rng.uniform() < 0.2:  # missing or shed branches
+                continue
+            az = az0 + 2 * math.pi * (j + rng.uniform(-0.3, 0.3)) / n
             o = out(az)
+            reach = full * rng.uniform(0.45, 1.0)  # uneven lengths
             r_t = r * (1.0 - 0.85 * yw / h)
-            p0 = UP * yw + o * r_t * 0.5
-            p1 = p0 + o * reach + UP * reach * rng.uniform(0.08, 0.2)  # slightly upturned
+            p0 = UP * (yw + rng.uniform(-0.12, 0.12)) + o * r_t * 0.5
+            p1 = p0 + o * reach + UP * reach * rng.uniform(0.05, 0.35)  # slightly upturned
             path = curve(p0, p0 + o * reach * 0.55, p1, 3)
             b.tube(BARK, path, np.linspace(0.025 + 0.4 * r_t * 0.3, 0.015, 3), 4, v_scale=0.5)
             lengths.append(reach)
-            for t, k_r in ((0.5, 0.3), (1.0, 0.45)):  # a tuft at the tip, a smaller one inside
-                c = p0 + (p1 - p0) * t
-                rr = max(0.2, reach * k_r)
-                lobe(b, c, (rr, rr * 0.75, rr), 6, 3, LEAF)
+            # a loose tuft at the tip, sometimes a smaller one inside
+            rr = max(0.22, reach * rng.uniform(0.4, 0.5))
+            lobe(b, p1 + UP * rr * 0.2, (rr, rr * rng.uniform(0.7, 1.0), rr * 0.8), 6, 3, LEAF)
+            if rng.uniform() < 0.4:
+                c = p0 + (p1 - p0) * 0.5
+                lobe(b, c, (rr * 0.6, rr * 0.5, rr * 0.6), 6, 3, LEAF)
     m = b.model("kauri_ricker", f"three_dgeo_tiles.vegetation.nzforest_models.ricker(seed={seed})")
     facts = {"top": raw_top(b), "height": h, "dbh": 2 * r, "width": width, "crown_base": base,
              "whorls": float(len(whorls)), "branch_max": max(lengths)}  # fmt: skip
