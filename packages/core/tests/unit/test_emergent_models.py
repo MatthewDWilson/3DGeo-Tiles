@@ -73,8 +73,8 @@ def test_deterministic_and_every_variant_within_budget(name: str) -> None:
 
 
 def test_loft_winds_like_a_tube() -> None:
-    """The loft's stored normals point out and against its triangles' own winding, as
-    ``Builder.tube``'s do, so one-sided bark shows its lit face."""
+    """The loft's stored normals point out and its triangles wind the same way (glTF's
+    front face), as ``Builder.tube``'s do, so one-sided bark shows its lit face."""
     from three_dgeo_tiles.vegetation.desert_models import Builder
 
     for flip in (False, True):
@@ -87,7 +87,7 @@ def test_loft_winds_like_a_tube() -> None:
         g = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
         c = t.mean(axis=1)
         outward = c - c * np.array([0.0, 1.0, 0.0])
-        assert (np.einsum("ij,ij->i", g, outward) < 0).all()  # the winding faces in
+        assert (np.einsum("ij,ij->i", g, outward) > 0).all()  # the winding faces out
         assert (np.einsum("ij,ij->i", nrm, pos * np.array([1.0, 0.0, 1.0])) > 0).all()
 
 
