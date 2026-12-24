@@ -1817,7 +1817,7 @@ class VegetationStage:
 
         mdir = Path(str(cfg["models_dir"])).expanduser()
         models = [
-            inst.load_exported(mdir, m["name"], m["leaf"], m["bark"])
+            inst.load_exported(mdir, m["name"], m["leaf"], m["bark"], m.get("base", "lowest"))
             if m["source"] == "exported"
             else inst.GENERATED_MODELS[m["name"]]()
             for m in TREE_MODELS
