@@ -314,14 +314,14 @@
    "fall_end": null,
    "colour_words": "",
    "colour_source": "",
-   "notes": "semi-deciduous, bare about Aug-Oct (inferred in the report); cover 0.3 (judgement).",
+   "notes": "semi-deciduous, bare about Aug-Oct (inferred in the report); cover 0.3 (judgement). Cover 0.45 (was 0.3): some Kruger reports call leadwood near-evergreen (the M12 agent's batch 15 notes); judgement.",
    "sources": [
     "leadwood semi-deciduous, bare about Aug-Oct (inferred), per the M12 agent's africa.md form report (25 Dec 2026)"
    ],
    "dry": {
     "start": 223,
     "end": 314,
-    "cover": 0.3,
+    "cover": 0.45,
     "words": "thinned August to October",
     "notes": "solstice-anchored (southern hemisphere)"
    }
@@ -435,6 +435,29 @@
     "https://plants.ces.ncsu.edu/plants/fagus-grandifolia/"
    ]
   },
+  "ficus-sycomorus": {
+   "genus": "Ficus",
+   "group": "sycamore fig (F. sycomorus)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "semi-deciduous (ICRAF, SANBI); no source gives the months. A light thinning at the end of the local dry season is INFERRED: southern Africa Aug-Oct, north of the equator Feb-Apr, both solstice +223..+314; cover 0.75 (judgement). Irrigated trees in Egypt and the Levant may not thin: not represented. Other figs stay evergreen.",
+   "sources": [
+    "Ficus sycomorus semi-deciduous (ICRAF, SANBI), window inferred, per the M12 agent's batch 15 notes (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 223,
+    "end": 314,
+    "cover": 0.75,
+    "words": "lightly thinned late in the dry season (inferred)",
+    "notes": "solstice-anchored; window inferred"
+   }
+  },
   "fraxinus": {
    "genus": "Fraxinus",
    "group": "",
@@ -544,6 +567,30 @@
    "sources": [
     "https://plants.ces.ncsu.edu/plants/juglans-nigra/"
    ]
+  },
+  "khaya-senegalensis": {
+   "genus": "Khaya",
+   "group": "dry-zone mahogany (K. senegalensis)",
+   "habit": "semi",
+   "colours": [],
+   "leafout": null,
+   "colour_start": null,
+   "peak": null,
+   "fall_end": null,
+   "colour_words": "",
+   "colour_source": "",
+   "notes": "dry-season thinning only: leaves are lost gradually in the dry season and often replaced at once (PROTA), so the crown thins but rarely goes bare. Sudano-Sahel dry season about Nov-Mar = solstice +133..+283 north (months ESTIMATE); cover 0.75 (judgement).",
+   "sources": [
+    "Khaya senegalensis gradual dry-season leaf loss (PROTA), per the M12 agent's batch 15 notes (25 Dec 2026)"
+   ],
+   "dry": {
+    "start": 133,
+    "end": 283,
+    "cover": 0.75,
+    "ramp": 30,
+    "words": "crown thinned through the dry season, rarely bare",
+    "notes": "solstice-anchored; months and cover are estimates"
+   }
   },
   "kigelia": {
    "genus": "Kigelia",
@@ -1383,6 +1430,8 @@
   "Chorisia speciosa": "ceiba-speciosa",
   "Combretum imberbe": "combretum-imberbe",
   "Dinizia excelsa": "dinizia",
+  "Ficus sycomorus": "ficus-sycomorus",
+  "Khaya senegalensis": "khaya-senegalensis",
   "Prunus cerasifera": "prunus-cerasifera",
   "Prunus serrulata": "prunus-serrulata",
   "Prunus x blireana": "prunus-cerasifera",
