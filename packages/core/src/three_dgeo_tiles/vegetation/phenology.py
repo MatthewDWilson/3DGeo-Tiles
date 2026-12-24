@@ -337,6 +337,11 @@ LABEL = "phenology"
 #: a tree that never changes (evergreen). Integers below 2^24, exact as float feature IDs.
 CODE_BASE = 64
 JITTER_OFFSET = 32
+#: Blossom cards (level 2, spike): the card node's code is the tree's code plus
+#: BLOSSOM_FLAG; the leaf node of a model with a card adds CARD_FLAG. Both far above any
+#: plain code ((profiles + 1) * CODE_BASE) and exact as float feature IDs.
+BLOSSOM_FLAG = 1 << 20
+CARD_FLAG = 1 << 21
 #: A tree's own shift of its dates (days), drawn uniformly in ±JITTER_DAYS.
 JITTER_DAYS = 6
 
@@ -448,6 +453,11 @@ def viewer_table(s: Site) -> dict[str, Any]:
         "summer": "#4A6B35",
         "mild_bare_days": MILD_BARE_DAYS,
         "bloom_ramp": BLOOM_RAMP,
-        "code": {"base": CODE_BASE, "jitter_offset": JITTER_OFFSET},
+        "code": {
+            "base": CODE_BASE,
+            "jitter_offset": JITTER_OFFSET,
+            "blossom_flag": BLOSSOM_FLAG,
+            "card_flag": CARD_FLAG,
+        },
         "profiles": rows,
     }

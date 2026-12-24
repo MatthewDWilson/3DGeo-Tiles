@@ -1098,6 +1098,7 @@ def instanced_glb(
     seasonal: bool = False,
     roughness: float = 0.9,
     materials: Mapping[str, Mapping[str, Any]] | None = None,
+    blossom_cards: Mapping[str, str] | None = None,
 ) -> tuple[Box, int]:
     """One node per model used, instanced; models and textures by ``uri`` under
     ``library_uri`` (or embedded with ``embed``). Returns the content box (ENU) and the
@@ -1110,8 +1111,26 @@ def instanced_glb(
 
     ``materials`` (ADR 0112): a table to use in place of :data:`MATERIALS`, for a library
     that is not trees. An entry whose ``texture`` is ``None`` gets a flat ``color``: no
-    ``baseColorTexture``, and its parts are written without ``TEXCOORD_0``."""
-    table_of = MATERIALS if materials is None else materials
+    ``baseColorTexture``, and its parts are written without ``TEXCOORD_0``.
+
+    ``blossom_cards`` (blossom level 2, spike; seasonal only): model name to card kind.
+    Such a model gets a third node, its leaf geometry with the untinted material
+    ``leaves_<kind>_blossom`` (texture ``leaf_<kind>_blossom.png``), codes plus
+    ``phenology.BLOSSOM_FLAG``; its leaf node's codes add ``phenology.CARD_FLAG``."""
+    from three_dgeo_tiles.vegetation import phenology
+
+    cards = dict(blossom_cards or {}) if seasonal else {}
+    table_of = {
+        **(MATERIALS if materials is None else materials),
+        **{
+            f"leaves_{k}_blossom": {
+                "texture": f"leaf_{k}_blossom.png",
+                "alpha": True,
+                "color": [1, 1, 1, 1],
+            }
+            for k in cards.values()
+        },
+    }
     groups: dict[tuple[str, str, bool], list[Placement]] = {}
     for p in placements:
         groups.setdefault((p.model, p.tint or "", p.leaf_off), []).append(p)
@@ -1254,13 +1273,26 @@ def instanced_glb(
             )
         else:
             # Leaves and bark apart, sharing the transforms: the shader changes leaves only.
-            codes = np.array([p.phenology for p in ps], dtype=np.float32)
-            for kind, keep in (("leaves", True), ("bark", False)):
-                sel = [q for (part, _), q in zip(parts, prims, strict=True)
-                       if part.startswith("leaves") is keep]  # fmt: skip
+            codes = np.array([p.phenology for p in ps], dtype=np.float64)
+            card = cards.get(n) if not leaf_off else None
+            leaves = [q for (part, _), q in zip(parts, prims, strict=True)
+                      if part.startswith("leaves")]  # fmt: skip
+            bark = [q for (part, _), q in zip(parts, prims, strict=True)
+                    if not part.startswith("leaves")]  # fmt: skip
+            node_sets: list[tuple[str, list[dict[str, Any]], npt.NDArray[np.float64]]] = [
+                ("leaves", leaves, codes + (codes > 0) * (phenology.CARD_FLAG if card else 0)),
+                ("bark", bark, np.zeros(len(ps))),
+            ]
+            if card and leaves:
+                bmat = material(f"leaves_{card}_blossom", "")
+                node_sets.append(
+                    ("blossom", [{**q, "material": bmat} for q in leaves],
+                     codes + phenology.BLOSSOM_FLAG)
+                )  # fmt: skip
+            for kind, sel, pc64 in node_sets:
                 if not sel:
                     continue
-                pc = codes if keep else np.zeros(len(ps), dtype=np.float32)
+                pc = pc64.astype(np.float32)
                 meshes.append({"name": f"{label}_{kind}", "primitives": sel})
                 nodes.append(
                     {
