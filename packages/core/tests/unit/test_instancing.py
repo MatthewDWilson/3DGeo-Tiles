@@ -54,6 +54,28 @@ def test_models_are_normalised(tmp_path: Path) -> None:
     assert "MIT" in m.licence
 
 
+def _part(ys: list[float]) -> inst.Part:
+    pos = np.array([[0.0, y, 0.0] for y in ys], np.float32)
+    return inst.Part(
+        "bark",
+        pos,
+        np.zeros_like(pos),
+        np.zeros((len(ys), 2), np.float32),
+        np.array([0, 1, 2], np.uint32),
+    )
+
+
+def test_trunk_base_keeps_the_origin_and_grounds_low_curtains() -> None:
+    """m12 batch 9: weeping curtains below the trunk base must not lift the tree."""
+    parts = [_part([0.0, 20.0, -4.0])]  # trunk base 0, top 20, a curtain tip 4 below
+    (low,) = inst._normalised(parts)
+    assert low.positions[:, 1].tolist() == pytest.approx([40 / 24, 10.0, 0.0])  # lifted, shrunk
+    (trunk,) = inst._normalised(parts, "trunk")
+    assert trunk.positions[:, 1].tolist() == pytest.approx([0.0, 10.0, 0.0])  # tip grounded
+    with pytest.raises(ValueError, match="expected"):
+        inst._normalised(parts, "roots")
+
+
 def test_cabbage_tree_is_deterministic() -> None:
     a, b = inst.cabbage_tree(7), inst.cabbage_tree(7)
     assert a.triangles == b.triangles > 100
@@ -377,6 +399,10 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
         "desert_models.py",
         "rosette_models.py",
         "amazon_models.py",
+        "clump_models.py",
+        "root_models.py",
+        "tiered_models.py",
+        "tropical_models.py",
     }
     # ADR 0095: the far season codes re-run seasonal products only
     assert "far_seasons" not in base and "far_seasons" not in extra("leaf_on")
@@ -429,8 +455,11 @@ def test_detail_models_are_data() -> None:
         grouped = m.get("group") and any(
             o.get("species") for o in TREE_MODELS if o.get("group") == m["group"]
         )
+        # library 1.14.0: a model drawn by shape may name no taxon (oak_medium, multistem:
+        # their taxa moved to the Quercus and Magnolia models)
+        by_shape = m.get("by_shape", True) and m.get("source") == "exported"
         assert m["shapes"] and (
-            m.get("species") or m.get("state") in ("dying", "dead", "cut") or grouped
+            m.get("species") or m.get("state") in ("dying", "dead", "cut") or grouped or by_shape
         ), m["name"]
     assert "cabbage_tree" in DETAIL_MODELS["round_broadleaf"]
     assert ("pine_mature", "needle", "pine") in EXPORTED_MODELS
@@ -508,6 +537,7 @@ def test_species_only_models_are_never_chosen_by_shape() -> None:
     amazon = set(inst.GENERATED_MODELS) - {"cabbage_tree", "saguaro", "prickly_pear",
                                             "ocotillo", "fan_palm", "feather_palm",
                                             "crownshaft_palm", "tree_fern"}  # fmt: skip
+    amazon -= {n for names in inst.FORM_MODULES.values() for n in names}
     assert len(amazon) == 17  # ADR 0096: in the library, chosen by species or state only
     # library 1.6.0 on: the genus models (a size group per genus) are species-only too
     genus = {m["name"] for m in TREE_MODELS if m.get("group")}
@@ -515,6 +545,10 @@ def test_species_only_models_are_never_chosen_by_shape() -> None:
     genus |= {"acer_negundo", "ficus_small", "populus_nigra"}  # 1.11.0: the same
     genus |= {"brachychiton_rupestris", "corylus_medium", "corylus_small", "populus_nigra_broad"}
     genus |= {"schinus_medium", "schinus_small"}  # 1.12.0: species models, no group
+    genus |= {"picea_pungens"}  # 1.13.0: blue spruce, a species model with no group
+    genus |= {"quercus_palustris", "quercus_virginiana", "salix_medium", "salix_small"}  # 1.14.0
+    genus |= {"salix_babylonica", "prunus_serrulata", "prunus_cerasifera", "acer_palmatum"}
+    genus |= {n for names in inst.FORM_MODULES.values() for n in names}  # 1.15.0
     assert {"weeping", "raintree", "crownshaft_palm", "tree_fern"} | amazon | genus == SPECIES_ONLY
     assert not SPECIES_ONLY & {n for ms in DETAIL_MODELS.values() for n in ms}
     assert {m["name"] for m in TREE_MODELS} >= SPECIES_ONLY
@@ -730,3 +764,17 @@ def test_untextured_materials_from_a_given_table(tmp_path: Path, embed: bool) ->
         inst.instanced_glb(
             tmp_path / "t" / "g.glb", pl, rows, lib, library_uri="../lib/", materials={}
         )
+
+
+def test_generated_forms_are_registered_with_their_materials() -> None:
+    """Library 1.15.0: every generator module's model is in GENERATED_MODELS, and the
+    materials and textures it adds are merged into the instancing ones."""
+    from three_dgeo_tiles.vegetation import clump_models
+
+    for mod, names in inst.FORM_MODULES.items():
+        module = __import__(f"three_dgeo_tiles.vegetation.{mod}", fromlist=["MODELS"])
+        assert set(module.MODELS) == set(names), mod
+        assert all(n in inst.GENERATED_MODELS for n in names)
+    assert clump_models.MATERIALS.items() <= inst.MATERIALS.items()
+    assert not set(clump_models.MATERIALS) & set(inst._BUILTIN_MATERIALS)  # never overrides
+    assert set(clump_models.TEXTURES) <= set(inst.texture_files().files)

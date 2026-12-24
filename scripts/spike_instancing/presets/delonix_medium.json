@@ -1,0 +1,51 @@
+{
+  "_note": "Flame tree / royal poinciana, mature street or park tree (Delonix regia at 8-12 m): EZ-Tree 'Oak Medium' with growth type 'evergreen' (no terminal leader, so the top stays flat; the tree is (semi-)deciduous in the library), a stout trunk (radius 1.6) branching from about 45% of its length into 8 long limbs rising at 62 degrees and bent outwards by a slight downward force (-0.02), 10 branches per limb spread along nearly the whole limb (start 0.1) so the limbs are clothed to near their ends, 4 twigs per branch and 10 small leaf cards per twig (size 0.85) for the fine, feathery bipinnate leaves: a wide, flat-topped umbrella about 1.75x as wide as tall with drooping edges (genus batch 8, ADR 0111). Deciduous.",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 9,
+      "1": 46,
+      "2": 10,
+      "3": 4
+    },
+    "start": {
+      "1": 0.45,
+      "2": 0.1,
+      "3": 0.0
+    },
+    "angle": {
+      "1": 62,
+      "2": 45,
+      "3": 45
+    },
+    "children": {
+      "0": 8,
+      "1": 10,
+      "2": 4
+    },
+    "radius": {
+      "0": 1.6
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.02
+    },
+    "gnarliness": {
+      "0": 0.05,
+      "1": 0.15,
+      "2": 0.2,
+      "3": 0.1
+    }
+  },
+  "leaves": {
+    "size": 0.85,
+    "count": 10,
+    "start": 0.0,
+    "angle": 55
+  },
+  "type": "evergreen"
+}

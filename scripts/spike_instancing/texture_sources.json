@@ -2825,6 +2825,756 @@
    "licence": "CC BY 3.0",
    "licence_url": "https://creativecommons.org/licenses/by/3.0",
    "author": "Agnieszka Kwiecień (Nova)"
+  },
+  {
+   "file": "leaf_abies.png",
+   "kind": "needle",
+   "description": "Balsam fir (Abies balsamea): a flat spray of shoots with spreading flat needles, photographed on a black background (USDA-NRCS PLANTS Database); the right-hand spray only",
+   "title": "Abies balsamea branch.jpg",
+   "crop": [
+    0.36,
+    0.0,
+    0.88,
+    0.86
+   ],
+   "background": "border",
+   "page": "https://commons.wikimedia.org/wiki/File:Abies_balsamea_branch.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Abies_balsamea_branch.jpg",
+   "sha1": "57e2d7b4268e362b663f4faeb5f8d61eabc6dc47",
+   "width": 1650,
+   "height": 1122,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Robert H. Mohlenbrock @ USDA-NRCS PLANTS Database / USDA NRCS. 1995. Northeast wetland flora: Field office guide to plant species. Northeast National Technical Center, Chester, PA."
+  },
+  {
+   "file": "bark_abies.png",
+   "kind": "bark",
+   "description": "Silver fir (Abies alba) mature trunk bark: grey, cracked into small scaly plates with lichen flecks; Malá Fatra, Slovakia; centre of the lit trunk only",
+   "title": "Abies alba bark.JPG",
+   "crop": [
+    0.24,
+    0.3,
+    0.72,
+    0.66
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Abies_alba_bark.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Abies_alba_bark.JPG",
+   "sha1": "d7748d27e9423582303f22cb24c53b3478f9f6a7",
+   "width": 2736,
+   "height": 3648,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "Crusier"
+  },
+  {
+   "file": "leaf_sequoia.png",
+   "kind": "needle",
+   "description": "Coast redwood (Sequoia sempervirens): flash-lit sprays of flat, two-ranked needles against a dark background (Maui, planted); the dark background and shaded shoots drop out",
+   "title": "Starr 041221-1932 Sequoia sempervirens.jpg",
+   "crop": [
+    0.0,
+    0.0,
+    1.0,
+    0.86
+   ],
+   "background": "border",
+   "page": "https://commons.wikimedia.org/wiki/File:Starr_041221-1932_Sequoia_sempervirens.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Starr_041221-1932_Sequoia_sempervirens.jpg",
+   "sha1": "80d544431a71dbbcdfd2588b40f327beeae7575f",
+   "width": 2288,
+   "height": 1712,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "Forest & Kim Starr"
+  },
+  {
+   "file": "bark_sequoia.png",
+   "kind": "bark",
+   "description": "Coast redwood (Sequoia sempervirens) trunk bark: thick, fibrous, red-brown bark in long vertical ridges, Polipoli, Maui (planted forest); fills the frame",
+   "title": "Starr-090521-8373-Sequoia sempervirens-bark-Polipoli-Maui (24930115076).jpg",
+   "crop": [
+    0.05,
+    0.08,
+    0.95,
+    0.92
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Starr-090521-8373-Sequoia_sempervirens-bark-Polipoli-Maui_(24930115076).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Starr-090521-8373-Sequoia_sempervirens-bark-Polipoli-Maui_%2824930115076%29.jpg",
+   "sha1": "fa0d081f90b85fc8b92c0a38df4b3751f681d900",
+   "width": 2112,
+   "height": 2816,
+   "licence": "CC BY 3.0 us",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+   "author": "Forest and Kim Starr"
+  },
+  {
+   "file": "leaf_grevillea.png",
+   "kind": "cutout",
+   "description": "Silky oak (Grevillea robusta) leafy shoot: deeply pinnatifid, fern-like leaves with narrow lobes, dark green above and silvery beneath (Auckland Museum herbarium sheet AK360855, adult cultivated tree, Whangarei; seed packet, capsules, label, ruler and colour chart cropped off)",
+   "title": "Grevillea robusta A.Cunn. (AM AK360855).jpg",
+   "crop": [
+    0.1,
+    0.235,
+    0.995,
+    0.69
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Grevillea_robusta_A.Cunn._(AM_AK360855).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Grevillea_robusta_A.Cunn._%28AM_AK360855%29.jpg",
+   "sha1": "95496400138b42a1d2fa4bcd4df9a3bf1b603ecd",
+   "width": 5432,
+   "height": 7544,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Sara Brill",
+   "background": "border"
+  },
+  {
+   "file": "bark_grevillea.png",
+   "kind": "bark",
+   "description": "Silky oak (Grevillea robusta) trunk bark: grey-brown, finely and deeply furrowed with narrow interlacing ridges, straight-on (Karkur, Israel)",
+   "title": "Grevillea robusta trunk bark 01.jpg",
+   "crop": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Grevillea_robusta_trunk_bark_01.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Grevillea_robusta_trunk_bark_01.jpg",
+   "sha1": "2ecdb42186da647e6ba715f8c0a23c8c87ead02a",
+   "width": 1200,
+   "height": 1600,
+   "licence": "CC BY 2.5",
+   "licence_url": "https://creativecommons.org/licenses/by/2.5",
+   "author": "Rickjpelleg"
+  },
+  {
+   "file": "leaf_banksia.png",
+   "kind": "cutout",
+   "description": "Coast banksia (Banksia integrifolia) leafy shoot: stiff, obovate leaves with sharply toothed (serrated) margins in crowded whorls, green above and silvery-white beneath (Auckland Museum herbarium sheet AK347089, sapling, Great Barrier Island; seedlings, colour chart, ruler and label cropped off)",
+   "title": "Banksia integrifolia L.f. (AM AK347089).jpg",
+   "crop": [
+    0.105,
+    0.155,
+    0.48,
+    0.74
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Banksia_integrifolia_L.f._(AM_AK347089).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Banksia_integrifolia_L.f._%28AM_AK347089%29.jpg",
+   "sha1": "8ca9752674552bf512fd636a547153977d3197e6",
+   "width": 4648,
+   "height": 7392,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "P. J. de Lange",
+   "background": "border"
+  },
+  {
+   "file": "bark_banksia.png",
+   "kind": "bark",
+   "description": "Coast banksia (Banksia integrifolia subsp. monticola) trunk bark: grey, hard, finely tessellated and warty, with pale lichen, straight-on (centre of the trunk only)",
+   "title": "Banksia integrifolia subsp. monticola bark (8676754439).jpg",
+   "crop": [
+    0.3,
+    0.0,
+    0.68,
+    1.0
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Banksia_integrifolia_subsp._monticola_bark_(8676754439).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Banksia_integrifolia_subsp._monticola_bark_%288676754439%29.jpg",
+   "sha1": "15964a4992c3f921ef13342ad5465935104c4b2c",
+   "width": 3968,
+   "height": 2232,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "author": "John Tann from Sydney, Australia"
+  },
+  {
+   "file": "leaf_syzygium.png",
+   "kind": "cutout",
+   "description": "Lilly pilly (Syzygium smithii, as Acmena smithii) young shoots with opposite, elliptic, glossy evergreen leaves: left spray of Auckland Museum herbarium sheet AK339712 (plain sheet; roots, ruler, tape and label outside the crop)",
+   "title": "Acmena smithii (Poir.) Merr. and Perry (AM AK339712).jpg",
+   "crop": [
+    0.13,
+    0.14,
+    0.56,
+    0.52
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Acmena_smithii_(Poir.)_Merr._and_Perry_(AM_AK339712).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Acmena_smithii_%28Poir.%29_Merr._and_Perry_%28AM_AK339712%29.jpg",
+   "sha1": "d7fafe380cfef4ea0a39118782b802140193c76c",
+   "width": 5096,
+   "height": 7376,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "R. O. Gardner"
+  },
+  {
+   "file": "bark_syzygium.png",
+   "kind": "bark",
+   "description": "Java plum (Syzygium cumini) trunk, Hana Highway, Maui: grey-brown, finely flaking and fissured mature Syzygium bark with lichen patches; centre crop of the trunk",
+   "title": "Starr-090702-2143-Syzygium cumini-trunk-Hana Hwy-Maui (24968573365).jpg",
+   "crop": [
+    0.25,
+    0.08,
+    0.85,
+    0.85
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Starr-090702-2143-Syzygium_cumini-trunk-Hana_Hwy-Maui_(24968573365).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Starr-090702-2143-Syzygium_cumini-trunk-Hana_Hwy-Maui_%2824968573365%29.jpg",
+   "sha1": "e48730d2023662f105f10b279bdbef92f8ee6d53",
+   "width": 2736,
+   "height": 3648,
+   "licence": "CC BY 3.0 us",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+   "author": "Forest and Kim Starr"
+  },
+  {
+   "file": "leaf_eugenia.png",
+   "kind": "cutout",
+   "description": "Pitanga / Surinam cherry (Eugenia uniflora) shoot tip with two pairs of opposite, ovate, pointed leaves: Auckland Museum herbarium sheet AK74282 (Pitcairn Island, 1901); crop above the paper label, ruler and labels outside the crop",
+   "title": "Eugenia uniflora L. (AM AK74282).jpg",
+   "crop": [
+    0.3,
+    0.25,
+    0.68,
+    0.415
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Eugenia_uniflora_L._(AM_AK74282).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Eugenia_uniflora_L._%28AM_AK74282%29.jpg",
+   "sha1": "ee49a04f9e777fa13ffcb10aebeab361fe872e11",
+   "width": 3000,
+   "height": 4000,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Sykes, Bill"
+  },
+  {
+   "file": "bark_eugenia.png",
+   "kind": "bark",
+   "description": "Pitanga / Surinam cherry (Eugenia uniflora) trunk, Midway Atoll: smooth, pale grey-buff, finely mottled and flaking bark; crop of the upper trunk, away from the dark wounds and background foliage",
+   "title": "Starr 080610-8160 Eugenia uniflora.jpg",
+   "crop": [
+    0.13,
+    0.15,
+    0.37,
+    0.38
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Starr_080610-8160_Eugenia_uniflora.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Starr_080610-8160_Eugenia_uniflora.jpg",
+   "sha1": "2352399067c32dbc4d2c660d97059633d49bfd94",
+   "width": 2112,
+   "height": 2816,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "Forest & Kim Starr"
+  },
+  {
+   "file": "leaf_myrcia.png",
+   "kind": "cutout",
+   "description": "Myrcia (M. selloi, Lunarejo, Rivera, Uruguay): tip of a leafy twig with small elliptic, acuminate, entire evergreen leaves on a herbarium sheet (Facultad de Agronomía de Montevideo, CA68MVFA); the upper-right twig only, clear of flowers, tape and label",
+   "title": "Myrcia selloi-CA68MVFA-FAGRO-UDELAR.jpg",
+   "crop": [
+    0.63,
+    0.07,
+    0.86,
+    0.235
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Myrcia_selloi-CA68MVFA-FAGRO-UDELAR.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Myrcia_selloi-CA68MVFA-FAGRO-UDELAR.jpg",
+   "sha1": "6206a975a6e5608404bf9e1496618222dcc5d487",
+   "width": 1800,
+   "height": 2868,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Uruguayan Barcode of Life Initiative (specimen collected by Arley Camargo, Mateo Senseber, Sarita Nolla and Rodrigo Vargas)"
+  },
+  {
+   "file": "bark_myrcia.png",
+   "kind": "bark",
+   "description": "Guamirim (Myrcia splendens) external bark, Capão do CIFLOMA, Curitiba, Paraná: grey, finely fissured and scaly bark with moss; panel b of plate 21 in Bizarro, Miller & Blum (2021), Rodriguésia 72: e00242020; bark only, right of the leaf-detail disc and above the panel label",
+   "title": "Myrcia splendens - Bizarro et al 2021 - Figure 21.jpg",
+   "crop": [
+    0.64,
+    0.03,
+    0.89,
+    0.44
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Myrcia_splendens_-_Bizarro_et_al_2021_-_Figure_21.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Myrcia_splendens_-_Bizarro_et_al_2021_-_Figure_21.jpg",
+   "sha1": "320f86ec4372ee5f90124fc443c726c546e4cd25",
+   "width": 1702,
+   "height": 1135,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Ollyver Mauricio Rech Bizarro, Daniel Zambiazzi Miller, Christopher Thomas Blum"
+  },
+  {
+   "file": "leaf_umbellularia.png",
+   "kind": "cutout",
+   "description": "California bay laurel (Umbellularia californica), Sierra Nevada foothills: three narrow lanceolate, entire, leathery evergreen leaves fanned from their petioles, upper surface, scanned on a plain sheet; the left group only, clear of the ruler",
+   "title": "Umbellularia californica phyllum.jpg",
+   "crop": [
+    0.0,
+    0.03,
+    0.43,
+    1.0
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Umbellularia_californica_phyllum.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Umbellularia_californica_phyllum.jpg",
+   "sha1": "54dfda4be8ecca6c39e0d5051c19f16bba06fc67",
+   "width": 800,
+   "height": 600,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Splarka (English Wikipedia user; released into the public domain, PD-user-w)"
+  },
+  {
+   "file": "bark_umbellularia.png",
+   "kind": "bark",
+   "description": "California bay laurel (Umbellularia californica) main trunk, Briones Preserve: grey-brown, finely scaly bark with pale lichen; trunk only, below the leaves and above the moss",
+   "title": "Umbellularia californica trunk and bark Briones Preserve 6.jpg",
+   "crop": [
+    0.35,
+    0.38,
+    0.55,
+    0.62
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Umbellularia_californica_trunk_and_bark_Briones_Preserve_6.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Umbellularia_californica_trunk_and_bark_Briones_Preserve_6.jpg",
+   "sha1": "0dba0b744567d08f8a52f5bfd8a12783d333fb04",
+   "width": 3456,
+   "height": 4608,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Awinch1001"
+  },
+  {
+   "file": "leaf_erythrina.png",
+   "kind": "cutout",
+   "description": "Cockspur coral tree (Erythrina crista-galli), the upper part of a herbarium shoot with trifoliate leaves of elliptic, pointed leaflets on white paper (Auckland Museum AK355614); the inflorescence, seed packet, colour chart, ruler and labels are excluded",
+   "title": "Erythrina crista-galli L. (AM AK355614).jpg",
+   "crop": [
+    0.1,
+    0.03,
+    0.95,
+    0.4
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Erythrina_crista-galli_L._(AM_AK355614).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Erythrina_crista-galli_L._%28AM_AK355614%29.jpg",
+   "sha1": "badefb5dcec4dbab4bce1b676ef518fe4d89cf55",
+   "width": 5232,
+   "height": 7416,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "A. E. Wright",
+   "background": "border"
+  },
+  {
+   "file": "bark_erythrina.png",
+   "kind": "bark",
+   "description": "Cockspur coral tree (Erythrina crista-galli) trunk bark: thick, corky, grey-buff and brown, deeply and irregularly fissured into blocky ridges, straight-on (Kahului, Maui)",
+   "title": "Starr 060922-9127 Erythrina crista-galli.jpg",
+   "crop": [
+    0.06,
+    0.0,
+    0.9,
+    0.85
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Starr_060922-9127_Erythrina_crista-galli.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Starr_060922-9127_Erythrina_crista-galli.jpg",
+   "sha1": "b0008b997eec6e2c17f1f26789b2c0caa5ada89c",
+   "width": 1944,
+   "height": 2592,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "Forest & Kim Starr"
+  },
+  {
+   "file": "leaf_syringa.png",
+   "kind": "cutout",
+   "description": "Common lilac (Syringa vulgaris) herbarium sheet (JEPS 109316, Yosemite Valley): leafy stem with opposite, broadly ovate to heart-shaped, pointed leaves, on plain paper",
+   "title": "JEPS109316 Syringa vulgaris (5553164449).jpg",
+   "crop": [
+    0.41,
+    0.33,
+    0.74,
+    0.785
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:JEPS109316_Syringa_vulgaris_(5553164449).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/JEPS109316_Syringa_vulgaris_%285553164449%29.jpg",
+   "sha1": "d018e21c20a1a3cdf8d31a1a2b2ccd07737ca7cf",
+   "width": 6935,
+   "height": 9837,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "author": "Dean Wm. Taylor"
+  },
+  {
+   "file": "bark_syringa.png",
+   "kind": "bark",
+   "description": "Peking tree lilac (Syringa pekinensis 'Morton', a tree lilac close to S. reticulata) trunk at the Arnold Arboretum: glossy red-brown, cherry-like bark with rows of pale horizontal lenticels",
+   "title": "Syringa pekinensis 'Morton', Arnold Arboretum - IMG 5970.JPG",
+   "crop": [
+    0.53,
+    0.02,
+    0.665,
+    0.28
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Syringa_pekinensis_%27Morton%27,_Arnold_Arboretum_-_IMG_5970.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Syringa_pekinensis_%27Morton%27%2C_Arnold_Arboretum_-_IMG_5970.JPG",
+   "sha1": "2c4e3865496eb8d4db773a1c8f8ce36d4743f2c0",
+   "width": 3264,
+   "height": 2448,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Daderot"
+  },
+  {
+   "file": "leaf_sambucus.png",
+   "kind": "cutout",
+   "description": "Elder (Sambucus nigra) herbarium sheet (Auckland Museum AK347347, Albany, Auckland): leafy shoot of opposite pinnate leaves with 5-7 ovate, serrate leaflets, on plain paper",
+   "title": "Sambucus nigra L. (AM AK347347).jpg",
+   "crop": [
+    0.25,
+    0.0,
+    0.99,
+    0.62
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Sambucus_nigra_L._(AM_AK347347).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Sambucus_nigra_L._%28AM_AK347347%29.jpg",
+   "sha1": "1f661979fbad48e955fb2eeb939876c18d42a204",
+   "width": 4648,
+   "height": 7408,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Steve Benham"
+  },
+  {
+   "file": "bark_sambucus.png",
+   "kind": "bark",
+   "description": "Elder (Sambucus nigra) trunk: pale grey-brown, deeply furrowed, corky bark with lichen",
+   "title": "20140209Sambucus nigra05.jpg",
+   "crop": [
+    0.27,
+    0.3,
+    0.66,
+    0.62
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:20140209Sambucus_nigra05.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/20140209Sambucus_nigra05.jpg",
+   "sha1": "0647a454ccb8e5318584f16068ea83c3d2571dd1",
+   "width": 2736,
+   "height": 3648,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "AnRo0002"
+  },
+  {
+   "file": "leaf_mangifera.png",
+   "kind": "cutout",
+   "description": "Mango (Mangifera indica) herbarium sheet: a terminal whorl of six long, lanceolate, leathery leaves on a stem (Auckland Museum herbarium, coll. T. F. Cheeseman); crop above the label and scale bar",
+   "title": "Mangifera indica L. (AM AK33033).jpg",
+   "crop": [
+    0.08,
+    0.1,
+    0.895,
+    0.71
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Mangifera_indica_L._(AM_AK33033).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Mangifera_indica_L._%28AM_AK33033%29.jpg",
+   "sha1": "9a17ced86ce9795ed19f8f4cd263efdeebb7eb96",
+   "width": 3000,
+   "height": 4000,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "T. F. Cheeseman (Auckland War Memorial Museum)"
+  },
+  {
+   "file": "bark_mangifera.png",
+   "kind": "bark",
+   "description": "Mango (Mangifera indica) mature trunk, Maharashtra, India: dark grey-brown bark broken into small rough scaly plates; crop of the trunk centre",
+   "title": "Bark of Mangifera indica.jpg",
+   "crop": [
+    0.25,
+    0.0,
+    0.78,
+    0.7
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Bark_of_Mangifera_indica.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Bark_of_Mangifera_indica.jpg",
+   "sha1": "cb54a37c550f33011e14c2f5a8351c59a8733531",
+   "width": 640,
+   "height": 480,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "S. K. Gawali"
+  },
+  {
+   "file": "leaf_tecoma.png",
+   "kind": "cutout",
+   "description": "Yellow bells (Tecoma stans) herbarium sheet: a leafy shoot of pinnate leaves with lanceolate, sharply serrate leaflets (Auckland Museum herbarium, Nauru, coll. W. A. Whistler 13133); crop of the shoot above the pods, flower, ruler and label",
+   "title": "Tecoma stans (L.) Juss. ex Humb., Bonpl., et Kunth (AM AK350255).jpg",
+   "crop": [
+    0.1,
+    0.02,
+    0.995,
+    0.545
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Tecoma_stans_(L.)_Juss._ex_Humb.,_Bonpl.,_et_Kunth_(AM_AK350255).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Tecoma_stans_%28L.%29_Juss._ex_Humb.%2C_Bonpl.%2C_et_Kunth_%28AM_AK350255%29.jpg",
+   "sha1": "a2d5e85274b0789c94415b1fd268052432e539dc",
+   "width": 4792,
+   "height": 7456,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Art Whistler (Auckland War Memorial Museum)"
+  },
+  {
+   "file": "bark_tecoma.png",
+   "kind": "bark",
+   "description": "Yellow bells (Tecoma stans) mature trunk, Johannesburg garden: light brown bark in long narrow corky ridges broken into small oblong plates; crop of the upper left of the main stem",
+   "title": "Tecoma stans02.jpg",
+   "crop": [
+    0.02,
+    0.1,
+    0.5,
+    0.42
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Tecoma_stans02.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Tecoma_stans02.jpg",
+   "sha1": "9f8c175a1756761cf702416fcb7aa3bab366a7a1",
+   "width": 1024,
+   "height": 1536,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Rotational"
+  },
+  {
+   "file": "leaf_quercus.png",
+   "kind": "cutout",
+   "description": "English oak (Quercus robur, as Q. pedunculata), a small spray of two lobed leaves (one dark, one pale) with a third small leaf below, upper part of plate 106 of D. N. F. Dietrich, Flora medica (Jena, 1829-1831), cleaned scan on plain paper; contrast 0.5 evens the dark and pale leaves",
+   "title": "Quercus robur - Flora medica, oder, Abbildung der wichtigsten officinellen Pflanzen (Pl. 106) - clean.jpg",
+   "crop": [
+    0.17,
+    0.09,
+    0.84,
+    0.475
+   ],
+   "contrast": 0.5,
+   "page": "https://commons.wikimedia.org/wiki/File:Quercus_robur_-_Flora_medica,_oder,_Abbildung_der_wichtigsten_officinellen_Pflanzen_(Pl._106)_-_clean.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Quercus_robur_-_Flora_medica%2C_oder%2C_Abbildung_der_wichtigsten_officinellen_Pflanzen_%28Pl._106%29_-_clean.jpg",
+   "sha1": "eebde23a0a360cc162cedbe401248e8fd6a40140",
+   "width": 1719,
+   "height": 2265,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "David Nathanael Friedrich Dietrich"
+  },
+  {
+   "file": "bark_quercus.png",
+   "kind": "bark",
+   "description": "Oak (Quercus robur, the native oak of the Efremov town grove, Tula Oblast, Russia) trunk bark: thick, grey-brown, deeply and irregularly furrowed into vertical ridges, straight-on, winter sun",
+   "title": "Efremov Grove - 2026 - Oak bark.jpg",
+   "crop": [
+    0.03,
+    0.3,
+    0.97,
+    0.78
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Efremov_Grove_-_2026_-_Oak_bark.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Efremov_Grove_-_2026_-_Oak_bark.jpg",
+   "sha1": "044afa37580ac69738261f0b86c4ae95d5f6fb9e",
+   "width": 2736,
+   "height": 5504,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Юрий Д.К."
+  },
+  {
+   "file": "leaf_quercus_palustris.png",
+   "kind": "cutout",
+   "description": "Pin oak (Quercus palustris), a spray of three deeply cut, bristle-tipped leaves with narrow lobes and wide sinuses, plate 27 of F. A. Michaux, The North American Sylva (1819), drawn by P.-J. Redouté, background cleaned to white (acorns and frame left out)",
+   "title": "NAS-027 Quercus palustris clean.png",
+   "crop": [
+    0.065,
+    0.05,
+    0.915,
+    0.64
+   ],
+   "background": "border",
+   "contrast": 0.6,
+   "page": "https://commons.wikimedia.org/wiki/File:NAS-027_Quercus_palustris_clean.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/NAS-027_Quercus_palustris_clean.png",
+   "sha1": "a4cc03d22fdf08defada2f4d1dd7e9ad6b80b20a",
+   "width": 2332,
+   "height": 3685,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Pierre-Joseph Redouté (illustrator), Gabriel (engraver); François André Michaux, The North American Sylva"
+  },
+  {
+   "file": "bark_quercus_palustris.png",
+   "kind": "bark",
+   "description": "Pin oak (Quercus palustris) trunk bark, Rock Creek Park, Washington DC, USA: grey-brown, finely and shallowly fissured into low flat ridges, straight-on",
+   "title": "Pin Oak (30755956030).jpg",
+   "crop": [
+    0.42,
+    0.3,
+    0.86,
+    0.98
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Pin_Oak_(30755956030).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Pin_Oak_%2830755956030%29.jpg",
+   "sha1": "d6968eb08f2dccd29bb362da24cd596920e1598e",
+   "width": 4000,
+   "height": 3000,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "author": "Katja Schulz from Washington, D. C., USA"
+  },
+  {
+   "file": "leaf_quercus_ilex.png",
+   "kind": "cutout",
+   "description": "Quercus ilex (holm oak), Auckland Museum Herbarium AK346943 (Rangitoto Island, Auckland, 2013; two seedlings); collector S H Anderson, det. E K Cameron. Image: Auckland Museum. Crop: the upper-right spray of five leathery, elliptic leaves",
+   "title": "Quercus ilex L. (AM AK346943).jpg",
+   "crop": [
+    0.52,
+    0.05,
+    0.98,
+    0.275
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Quercus_ilex_L._(AM_AK346943).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Quercus_ilex_L._%28AM_AK346943%29.jpg",
+   "sha1": "8088a9000a1df8c0f24bd2c0ee9d12323b0c46c9",
+   "width": 4696,
+   "height": 7392,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Ewen Cameron; Auckland Museum"
+  },
+  {
+   "file": "bark_quercus_ilex.png",
+   "kind": "bark",
+   "description": "Holm oak (Quercus ilex) branch bark close-up: grey bark cracked into small squarish plates (the sharp middle region of the photo)",
+   "title": "Quercus ilex´s brunch.jpg",
+   "crop": [
+    0.36,
+    0.29,
+    0.72,
+    0.492
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Quercus_ilex%C2%B4s_brunch.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Quercus_ilex%C2%B4s_brunch.jpg",
+   "sha1": "86819095c8dc858fcf82818099ff38fdb65937fd",
+   "width": 2336,
+   "height": 4160,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Mariiapulido"
+  },
+  {
+   "file": "leaf_magnolia.png",
+   "kind": "cutout",
+   "description": "Southern magnolia (Magnolia grandiflora): a single large, elliptic, leathery, glossy leaf with its petiole, photographed on a plain pale grey background",
+   "title": "FogliaMagnoliaGrandiflora.png",
+   "crop": [
+    0.0,
+    0.14,
+    0.99,
+    0.8
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:FogliaMagnoliaGrandiflora.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/FogliaMagnoliaGrandiflora.png",
+   "sha1": "fd3380e412f75909731dda29f62aaa7bf3632ac8",
+   "width": 2323,
+   "height": 1555,
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Lissen"
+  },
+  {
+   "file": "bark_magnolia.png",
+   "kind": "bark",
+   "description": "Cucumber tree (Magnolia acuminata) trunk in a park: grey-brown bark with shallow, narrow, interlacing ridges and fine scales, the plated bark of a mature magnolia",
+   "title": "Magnolia acuminata trunk.JPG",
+   "crop": [
+    0.43,
+    0.25,
+    0.57,
+    0.38
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Magnolia_acuminata_trunk.JPG",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Magnolia_acuminata_trunk.JPG",
+   "sha1": "a4bf3d9d9c45fd4b30fd5a4baa5ca60260e85007",
+   "width": 2736,
+   "height": 3648,
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "author": "Crusier"
+  },
+  {
+   "file": "leaf_salix.png",
+   "kind": "cutout",
+   "description": "White willow (Salix alba), a leafy shoot with narrow, lanceolate, finely serrate leaves, scanned on a transparent (black) background; the 'Salix alba' caption at the foot is excluded",
+   "title": "Salix alba scanned leaves2.png",
+   "crop": [
+    0.0,
+    0.0,
+    1.0,
+    0.86
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Salix_alba_scanned_leaves2.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Salix_alba_scanned_leaves2.png",
+   "sha1": "844a5bf5f6aa86834f825d92ce674ae929513ab5",
+   "width": 792,
+   "height": 1023,
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "author": "Andrikkos",
+   "background": "border"
+  },
+  {
+   "file": "bark_salix.png",
+   "kind": "bark",
+   "description": "Willow (Salix) trunk bark: thick, grey, deeply and irregularly ridged and fissured bark of an old tree, straight-on; the ground at the foot is excluded",
+   "title": "- Willow's Bark 01 -.jpg",
+   "crop": [
+    0.04,
+    0.0,
+    0.54,
+    0.75
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:-_Willow%27s_Bark_01_-.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/-_Willow%27s_Bark_01_-.jpg",
+   "sha1": "cbff1ade4fb02ded40d4d8e3921251e12e933871",
+   "width": 3072,
+   "height": 2048,
+   "licence": "CC BY 2.5",
+   "licence_url": "https://creativecommons.org/licenses/by/2.5",
+   "author": "Nino Barbieri"
+  },
+  {
+   "file": "leaf_acer_palmatum.png",
+   "kind": "cutout",
+   "description": "Japanese maple (Acer palmatum), a twig with three seven-lobed palmate leaves (autumn colour), scanned on white, Berkeley, California, USA (December 2015)",
+   "title": "E20151210-0001—Acer palmatum (23038644233).jpg",
+   "crop": [
+    0.15,
+    0.17,
+    0.81,
+    0.62
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:E20151210-0001%E2%80%94Acer_palmatum_(23038644233).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/E20151210-0001%E2%80%94Acer_palmatum_%2823038644233%29.jpg",
+   "sha1": "c2324c00dceb372e24047feca83387996444a53c",
+   "width": 5896,
+   "height": 8500,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "author": "John Rusk from Berkeley, CA, United States of America",
+   "background": "border"
   }
  ]
 }

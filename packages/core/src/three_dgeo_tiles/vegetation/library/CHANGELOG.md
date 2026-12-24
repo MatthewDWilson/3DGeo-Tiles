@@ -2,6 +2,41 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.15.0]
+
+- Eight generated forms (impl's generators, 0.105.0, #146), registered as library models, CC BY 4.0:
+  - `norfolk_pine` (*Araucaria heterophylla* and *A. columnaris*: whorled tiers; off `araucaria_medium`);
+  - `terminalia` (tropical almond: pagoda tiers);
+  - `banyan` (*Ficus benghalensis*, Moreton Bay fig: prop roots);
+  - `mangrove` (*Rhizophora*: stilt roots);
+  - `bamboo` (*Phyllostachys*, *Bambusa*: a clump of arching culms, with a new generated culm texture `bark_bamboo.png`);
+  - `cholla` (*Cylindropuntia*: chains of jointed stems);
+  - `coconut_palm` (*Cocos*: a leaning, bowed trunk);
+  - `frangipani` (*Plumeria*: candelabra limbs with leaf tufts at the tips).
+- `taxa.json` 1.12.0: the araucaria_tiered, tiered_broadleaf, banyan, palm_coconut, frangipani and cholla_opuntia forms draw these models (the mangrove and bamboo are chosen by genus: grey mangrove, *Avicennia*, has no stilt roots and keeps the mangrove shape); *F. benghalensis* and *F. macrophylla* go to the banyan form; *Plumeria obtusa* is evergreen.
+
+## [1.14.0]
+
+- Batch 9 (hub #22, #47): species that look clearly different inside genera the library already draws, and the oaks.
+  - **Quercus** as a genus: `quercus_medium` (English oak, *Q. robur*, 329k inventory trees, and the other deciduous broad oaks) and `quercus_small`, in group `quercus`. *Q. robur* leaves the generic `oak_medium`, which stays the by-shape broadleaf.
+  - **Oak species models** (no group unless stated): `quercus_palustris` (pin oak, a pyramid with drooping lower limbs); `quercus_ilex` with `quercus_ilex_small` in group `quercus_ilex` (holm oak, and the other evergreen oaks: cork, Japanese white, ring-cup, canyon live, kermes and interior live oak); `quercus_virginiana` (live oak and coast live oak, a crown about twice as wide as tall).
+  - **Magnolia** as a genus: `magnolia_medium` (southern magnolia and the evergreen Michelia group) and `magnolia_small` (the deciduous saucer and star magnolias), in group `magnolia`. Magnolia leaves the generic `multistem`.
+  - **Salix**: `salix_medium` (white and crack willow) and `salix_small` (goat willow and the shrub willows), no group; `salix_babylonica` (weeping willow, a balanced crown of curtains that hang to about 5% of its height, with `"base": "trunk"` so the few whip tips below the trunk base lie on the ground), which leaves the generic `weeping` and joins the weeping form.
+  - **Cherries**: `prunus_serrulata` (Japanese flowering and Yoshino cherry, a flat-topped vase) and `prunus_cerasifera` (cherry plum, with a purple `crown_palette` for the 'Pissardii' and 'Nigra' that most inventories hold), off `prunus_small`.
+  - **Japanese maple**: `acer_palmatum`, a low, layered, wide crown, off `acer_small`.
+  - **Textures:** from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`).
+- `taxa.json` 1.11.0: leaf habit for the evergreen oaks (species rules `leaf` "E") and the deciduous magnolias (`leaf` "D"); the Magnolia genus form is `broad_round`; Michelia → Magnolia; *Q. × warei* goes to the column form; 'Tortuosa' no longer matches the weeping rule (corkscrew willow and contorted hazel are upright); the weeping form also draws `salix_babylonica`; 58 more `species_fixes`.
+
+## [1.13.0]
+
+- Batch 8 (hub #22, #47), the next trees by frequency across all layers:
+  - **Genus models** in a medium and a small size (one size group each, chosen by tree height): Abies (fir), Sequoia (coast redwood; giant sequoia, *Sequoiadendron giganteum*, also uses it), Grevillea (silky oak), Banksia, Syzygium (lilly pilly, Java plum), Eugenia (pitanga), Myrcia, Umbellularia (California bay), Erythrina (coral tree), Delonix (flame tree; off the generic `raintree` model), Syringa (Japanese tree lilac; small: common lilac), Sambucus (elder), Mangifera (mango) and Tecoma (yellow bells).
+  - **Black pine:** `pinus_nigra` with `pinus_nigra_small`, in group `pinus_nigra`, on the library's needle leaf and pine bark.
+  - **Species model** (no group, every height): `picea_pungens` (blue spruce), on the picea textures; *Picea pungens* leaves `picea_medium`.
+  - **Crown colours:** blue spruce and black pine set `crown_palette` (impl's #143): blue-grey and dark green.
+  - **Textures:** from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`).
+- `taxa.json` 1.10.0: Eugenia, Erythrina, Mangifera and Myrcia join the genera; `genus_fixes` Tecomaria → Tecoma; 62 more `species_fixes`, among them the inventory "Eugenia" that are Syzygium (*E. myrtifolia* → *S. paniculatum* and 14 others), the current names *Acmena smithii* → *Syzygium smithii* and *Waterhousea floribunda* → *Syzygium floribundum*, *Syringa japonica* → *S. reticulata*, *Erythrina indica* → *E. variegata* and the old *Sequoia gigantea* names → *Sequoiadendron giganteum*.
+
 ## [1.12.0]
 
 - Batch 7 (hub #22, #47), the next trees by frequency across all layers:

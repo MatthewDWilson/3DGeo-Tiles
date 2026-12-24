@@ -74,7 +74,7 @@ def build(rows: list[dict[str, str]]) -> dict[str, Any]:
             if m.group(1) == genus[0]:
                 species[f"{genus} {m.group(3)}"] = pid
     return {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "_note": (
             "Autumn phenology by genus (ADR 0092), from the M12 agent's table of 21 Dec "
             "2026 (scripts/phenology/build_profiles.py). Offsets are days: leafout from "
