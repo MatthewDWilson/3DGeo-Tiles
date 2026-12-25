@@ -1420,19 +1420,23 @@
      "fallback_palette": [
       {
        "colour": "#b5683c",
-       "weight": 0.4
-      },
-      {
-       "colour": "#c98a5a",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#9c5a3c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a5a50",
        "weight": 0.2
       },
       {
        "colour": "#a8785a",
-       "weight": 0.1
+       "weight": 0.15
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.15
       }
      ],
      "eaves_m": 0.5
