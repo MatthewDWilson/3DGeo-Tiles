@@ -2,6 +2,41 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.124.0] — 2026-12-26
+
+- Tree library 1.20.0 and 1.21.0: iconic species, second list (3): 17 models of 14 species.
+  - Leadwood, tembusu and narra.
+  - Notro, golden shower tree, pau-brasil and macadamia, each with a flower card.
+  - Mangosteen, which also covers the other *Garcinia*.
+  - Jackfruit, breadfruit, sycamore fig, African mahogany and sal.
+  - Japanese black pine, with an upright variant at each size, so the pines don't all lean (owner, #47).
+- The macadamia and African mahogany use leafy-shoot spray cards, so their crowns read dense (owner, #47).
+- `make_textures.py`: opt-in `rotate`, `hole_max` and `min_area` keys. Every other texture is unchanged.
+- Tree gallery: model labels are drawn 6 m nearer the eye, so low shoots no longer cut through them.
+- `docs/evidence/tree-library/batch15-contact.jpg`: the batch's models.
+
+## [0.123.0] — 2026-12-25
+
+- ADR 0120: a budget for opt-in detail (the owner's decision, hub #41, 23 December 2026). With every opt-in option on, detailed vegetation included, a product may be up to 25% larger, and its mean frame time up to 25% longer, than the same style with the option keys removed. Default products are unchanged. Each option PR reports its own cost and the running total. Replaces the 5% and 10% of ADR 0109. Plan §5.8 gains one bullet. Documentation only.
+
+## [0.122.0] — 2026-12-26
+
+- Tree library 1.19.0: iconic species, second list (2). The models are giant sequoia (grove and young spire), cork oak, teak (natural and plantation), marula, mopane (cathedral and woodland) and durian (village and orchard), each tuned to a sourced form report. Marula, mopane and teak stay evergreen in `taxa.json`, and their dry-season leaf drop comes from the dry-season profiles.
+- `docs/evidence/tree-library/batch14-contact.jpg`: the batch's models.
+
+## [0.121.0] — 2026-12-26
+
+- Tree library 1.18.0: iconic species, second list (1) (owner, hub #47, 24 Dec 2026). The models are rimu, alerce, mountain ash (old growth and regrowth), rainbow eucalyptus, sacred fig and fever tree, each tuned to a sourced form report. Rimu and alerce were drawn as a generic pine until now. "Acacia xanthophloea" now maps to the fever tree.
+- `docs/evidence/tree-library/batch13-contact.jpg`: the batch's models.
+
+## [0.120.0] — 2026-12-26
+
+- Tree library 1.17.0: flower cards on 21 models (blossom level 2; the owner's §5.4 approval on hub #47, 24 Dec 2026, and #153). In their flowering window, real flower photos replace part of the leaf cards on `prunus_serrulata`, `prunus_cerasifera`, `magnolia_small`, `jacaranda` and `pohutukawa`, and on the `_medium` and `_small` models of `pyrus`, `malus`, `cornus`, `aesculus`, `sorbus`, `robinia`, `crataegus` and `sophora`. The photos are CC0, CC BY or public domain, credited in `library.json`.
+
+## [0.119.0] — 2026-12-25
+
+- Tree library batch 11, the first iconic list (library 1.16.0; PRs #154 and #155; owner's approval on hub #47, 03:02 UTC 25 Dec). Generated forms from the M12 agent's sourced form reports: Ceiba, Dinizia and Dipteryx emergents (plank buttresses, tiered or domed crowns), Socratea and Iriartea stilt-root palms, and three baobabs (A. digitata, A. grandidieri, A. gregorii); plus the M12 agent's mahogany, rubber tree and andiroba exports. Species bark and leaf materials (bark_ceiba, leaves_ceiba, bark_dinizia, bark_dipteryx, leaves_dipteryx, bark_adansonia, bark_grandidieri, leaves_adansonia, bark_stiltpalm), with fallbacks; baobab foliage as small spray cards; registration in models.json, taxa and the catalogue. Products change where these species are placed (the Amazon and dry-tropics styles).
+
 ## [0.118.0] — 2026-12-25
 
 - Seasonal fruit on near trees (plan §5.4 amendment, approved by the owner on hub #47; ADR 0092 amendment; PR #162). A `models.json` entry may carry `"fruit": {"part": "fruit_<kind>", "profile": "<id>"}`; the export's `fruit_*` part loads with the tree (normalised by branches and leaves only) and is drawn only in seasonal near tiles, as one more instanced node `<label>_fruit` with codes + FRUIT_FLAG (2^22), shown by the shader inside the profile's `fruit` window. Never in the tree's own node, mid twins, leaf-off trees, static builds or triangle budgets. Fruit windows (solstice-anchored, estimates from published months): jackfruit Mar–Sep north, durian Jun–Aug north (a compromise near the equator), sycamore fig Jul–Dec south. Fruit materials `fruit_<kind>`, opaque, with generated fallbacks. Products change: time-slider builds' `extras.phenology` gains three profile rows and `fruit_flag`; tree content unchanged until the M12 agent's fruit models are added.
