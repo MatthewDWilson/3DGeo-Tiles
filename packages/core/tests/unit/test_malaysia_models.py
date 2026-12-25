@@ -130,13 +130,12 @@ def test_emergents_have_a_clear_bole_and_buttresses(name: str) -> None:
 def test_emergent_crowns_are_the_drawn_width(name: str) -> None:
     """The foliage spans the crown width each tree draws from the report's estimate
     (meranti and seraya 24 ± 6 m, kapur 20 ± 5 m, chengal 18 ± 5 m, at the typical
-    height): within a fifth of it, and a tenth on average (kapur: 0.7 and 0.8 at least)."""
+    height): within a fifth of it, and a tenth on average."""
     ratios = []
     for sd in range(10):
         m, f = MAKERS[name](sd)
         ratios.append(_width(m, f) / (2 * f["crown_r"]))
-    # (a kapur of only 8-10 subcrownlets need not fill its outline)
-    lo = 0.7 if name == "kapur" else 0.8
+    lo = 0.8
     assert all(lo <= r_ <= 1.2 for r_ in ratios), ratios
     assert lo + 0.1 <= float(np.mean(ratios)) <= 1.1, ratios
 
@@ -157,7 +156,7 @@ def test_meranti_and_seraya_sizes_boles_and_stout_buttresses() -> None:
     assert all(f["buttress_h"] <= 2.3 * 1.15 for f in ser)
     assert 20.0 <= float(np.mean([f["bole"] for f in low])) <= 32.0
     assert np.mean([f["buttress_h"] for f in ser]) < np.mean([f["buttress_h"] for f in low])
-    for sd in (471, 1, 2):
+    for sd in (472, 1, 2):
         m, f = my._shorea(sd)
         bark = _metres(m, f, "bark")
         # as wide as tall: the foot reaches out about as far as the buttress is tall
@@ -226,7 +225,7 @@ def test_kapur_longest_clear_bole_and_plank_buttresses() -> None:
         [f["bole"] / f["height"] for f in low]
     )
     assert all(f["buttress_h"] <= 5.0 and 4 <= f["buttresses"] <= 6 for f in facts)
-    for sd in (491, 1, 2):
+    for sd in (495, 1, 2):
         m, f = my._kapur(sd)
         bark = _metres(m, f, "bark")
         foot = bark[bark[:, 1] < 0.3]
@@ -252,7 +251,7 @@ def test_kapur_separate_subcrownlets_with_gaps() -> None:
     assert all(8 <= f["subcrowns_drawn"] <= 20 for f in facts)
     assert all(f["subcrowns_drawn"] <= f["subcrowns_asked"] for f in facts)
     assert all(3.0 <= 2 * s <= 6.0 for f in facts for _, s in f["subcrowns"])
-    for sd in (491, 1, 2, 3, 4):
+    for sd in (495, 1, 2, 3, 4):
         m, f = my._kapur(sd)
         lobes = _lobes(m, f)
         cs = np.array([p.mean(axis=0) for p in lobes])
@@ -264,19 +263,64 @@ def test_kapur_separate_subcrownlets_with_gaps() -> None:
         assert k == f["subcrowns_drawn"], (sd, k)
         assert 8 <= k <= 20
         groups = [np.concatenate([lobes[i] for i in range(n) if lab[i] == g]) for g in range(k)]
+        spans, nearest = [], []
         for g, p in enumerate(groups):
-            assert max(np.ptp(p[:, 0]), np.ptp(p[:, 2])) <= 6.05  # at most 6 m across
+            # 3-6 m across: the widest horizontal extent over eight directions
+            dirs = [(math.cos(a), math.sin(a)) for a in np.linspace(0, math.pi, 8, endpoint=False)]
+            spans.append(max(float(np.ptp(p[:, 0] * cx + p[:, 2] * cz)) for cx, cz in dirs))
             tree = cKDTree(p)
-            for q in groups[g + 1 :]:
-                gap = float(tree.query(q)[0].min())
-                assert gap >= 0.5, (sd, gap)  # a real gap between subcrownlets
-        # the crown: rather narrow for its height
-        assert _width(m, f) / f["top"] < 0.6
+            nearest.append(
+                min(float(tree.query(q)[0].min()) for j, q in enumerate(groups) if j != g)
+            )
+        assert all(2.9 <= w <= 6.05 for w in spans), (sd, spans)
+        assert float(np.mean(spans)) >= 3.8, (sd, spans)  # mean about 4.5 m
+        assert min(nearest) >= 0.5, (sd, nearest)  # a real gap between subcrownlets
+        # a typical gap 0.5-1.5 m: between the subcrownlets' spheres (as drawn), and at most
+        # 2 m vertex to vertex (the lobes' sparse vertices sit a little inside the sphere)
+        assert float(np.median(nearest)) <= 2.0, (sd, nearest)
+        cs_, rs_ = (
+            np.array([c for c, _ in f["subcrowns"]]),
+            np.array([r for _, r in f["subcrowns"]]),
+        )
+        sg = np.linalg.norm(cs_[:, None] - cs_[None], axis=2) - rs_[:, None] - rs_[None]
+        np.fill_diagonal(sg, np.inf)
+        assert sg.min() >= 0.5 - 1e-9 and float(np.median(sg.min(axis=1))) <= 1.5, sd
+    # the crown: 20 ± 5 m across at the typical 52 m (scaled with the height)
+    for sd in range(10):
+        m, f = my._kapur(sd)
+        assert 15.0 <= 2 * f["crown_r"] * 52.0 / f["height"] <= 25.0
+        assert 0.85 <= _width(m, f) / (2 * f["crown_r"]) <= 1.15, (sd, _width(m, f))
+
+
+def _side_masks(m: inst.Model, f: dict[str, Any], ax: int, px: float = 0.1) -> tuple[Any, ...]:
+    """Side view along the other horizontal axis, rasterised at ``px`` metres: the foliage
+    mask, the bark mask and the mask of the foliage's convex outline."""
+    from PIL import Image, ImageDraw
+    from scipy.spatial import ConvexHull
+
+    k = f["top"] / inst.REF_HEIGHT_M
+    tri = {q.name: (q.positions.astype(np.float64) * k)[q.indices.reshape(-1, 3)] for q in m.parts}
+    lo = min(float(t[..., ax].min()) for t in tri.values())
+    w = int((max(float(t[..., ax].max()) for t in tri.values()) - lo) / px) + 2
+    h = int(f["top"] / px) + 2
+
+    def raster(polys: Any) -> np.ndarray:
+        im = Image.new("1", (w, h))
+        d = ImageDraw.Draw(im)
+        for t in polys:
+            d.polygon([((p[0] - lo) / px, (f["top"] - p[1]) / px) for p in t], fill=1)
+        return np.asarray(im)
+
+    leaf = raster(tri["leaves_broadleaf"][..., [ax, 1]])
+    bark = raster(tri["bark"][..., [ax, 1]])
+    lv = tri["leaves_broadleaf"].reshape(-1, 3)[:, [ax, 1]]
+    hull = raster([lv[ConvexHull(lv).vertices]])
+    return leaf, bark, hull
 
 
 def test_chengal_even_dome_of_many_radiating_branches() -> None:
-    """PROSEA Neob.: "sometimes over 60 m tall", "unbranched for 30 m or more", "average
-    diameter of 90 cm", "prominently buttressed"; FM 1982: "tall stout buttresses"; the
+    """PROSEA Neob.: "sometimes over 60 m tall", "average diameter of 90 cm", "prominently
+    buttressed" (the report: bole 26 ± 6 m); FM 1982: "tall stout buttresses"; the
     crown inferred from *Hopea* (PROSEA Hopea-m: "hemispherical, with many small straight
     branches radiating from the bole apex"): the report's 8-14 branches at 40-65 degrees
     from vertical, crown 18 ± 5 m across, 40% of the height deep (estimates)."""
@@ -298,6 +342,22 @@ def test_chengal_even_dome_of_many_radiating_branches() -> None:
         assert np.hypot(*leaves[:, [0, 2]].mean(axis=0)) < 0.12 * max(wx, wz)
 
 
+def test_chengal_dome_is_filled_so_the_limbs_show_only_from_below() -> None:
+    """The report's dense, even dome (a judgement: the crown is inferred), on every seed:
+    seen from either side, the foliage covers most of its own outline, and almost no bark
+    shows through it or above it (bark with foliage under it in the same column of the
+    view); the radiating limbs show only under the dome."""
+    for sd in (501, *range(20)):
+        m, f = my._chengal(sd)
+        for ax in (0, 2):
+            leaf, bark, hull = _side_masks(m, f, ax)
+            assert (leaf & hull).sum() / hull.sum() >= 0.88, (sd, ax)
+            under = np.flipud(np.cumsum(np.flipud(leaf), axis=0) > 0)  # foliage at or below
+            seen = (bark & ~leaf & under).sum() / max(int((bark & under).sum()), 1)
+            assert seen <= 0.05, (sd, ax, seen)
+            assert (bark & ~under).any()  # the limbs and bole under the dome
+
+
 def test_hopea_flying_buttresses_and_stilt_roots() -> None:
     """TFSS: *H. nervosa* "to 30 m tall, to 1 m diameter; buttresses thin, flying
     buttresses to 2 m tall; stilt roots present"; PROSEA: "bole small, cylindrical,
@@ -313,8 +373,10 @@ def test_hopea_flying_buttresses_and_stilt_roots() -> None:
                for f in facts for _, hs, rs, _ in f["stilts"])  # fmt: skip
     assert sum(bool(f["stilts"]) for f in facts) > 20  # stilt roots are the usual thing
     assert 10 <= sum(f["bent"] for f in facts) <= 30  # "frequently crooked": about half
-    for sd in (526, 1, 2, 3):
+    for sd in (526, *range(20)):  # every tree: 4-6 thin, arched flying buttresses
         m, f = my._hopea(sd)
+        assert 4 <= len(f["flying"]) <= 6
+        assert all(1.0 <= hk <= 2.0 and 0.6 <= rk <= 1.4 for _, hk, rk, _ in f["flying"])
         bark = _metres(m, f, "bark")
         rad = np.hypot(bark[:, 0], bark[:, 2])
         az = np.arctan2(bark[:, 2], bark[:, 0])

@@ -61,23 +61,27 @@ angles** are judgements or the report's estimates throughout: no source gives on
     leaving the bole at 20-40 degrees from vertical (estimate, "rising"), kinked (twisted),
     that break up into separate **subcrownlets** with gaps between them (PROSEA Dryo.:
     "the development of many subcrownlets which subsequently develop mutual avoidance"):
-    8-20 of them (estimate), each 3-6 m across (estimate), at least 0.5-1.5 m apart
-    (estimate; no gap has been measured), packed as a cluster, each set its gap away from
-    one already placed, through the outer part of a tall, rather narrow dome ("rather
-    narrowly conical or dome-shaped", PROSEA; "immense", TFSS) 20 ± 5 m across at 52 m
-    (estimate). Each subcrownlet is a dense bunch of foliage
-    lobes ("branchlets numerous, crowded towards the ends") kept inside its own sphere, so
+    8-20 of them (estimate), each 3-6 m across (estimate; 4.5 m on average, 3-4 m for the
+    last few if the crown fills up), 0.5-1.0 m apart at least (the low half of the report's
+    0.5-1.5 m estimate, as the foliage sits a little inside each subcrownlet's sphere; no
+    gap has been measured). They fill a tall dome ("rather narrowly conical or
+    dome-shaped", PROSEA; "immense", TFSS; "like a rising thunder cloud", *D.
+    lanceolata*), 20 ± 5 m across at 52 m (estimate), widest half-way up the crown: the
+    apex one, then a ring at the widest level (so the crown spans its width), then each
+    next one set just its gap away from one already placed (a cluster), in the dome's
+    outer part. Each subcrownlet is a dense bunch of foliage lobes ("branchlets numerous,
+    crowded towards the ends") filling its own sphere, so
     the gaps are real in the geometry. Crown shyness *between* kapur trees (FRIM 2020) is a
     placement matter (the report proposes 0.5-2 m between neighbouring kapur crowns), not
     done here.
   The rust-brown, scroll-peeling bark and the small glossy leaves are texture matters.
 - ``chengal``: *Neobalanocarpus heimii*:
   - 48 ± 7 m (35-65 m; PROSEA Neob. "sometimes over 60 m", ICRAF, NParks "up to 60 m");
-  - a straight, cylindrical bole "unbranched for 30 m or more" (PROSEA Neob.), "average
-    diameter of 90 cm": DBH 0.9 ± 0.3 m (0.6-1.5 m, the upper part the report's estimate),
-    clear for 26 ± 6 m (the report's proposal, below PROSEA's "30 m or more" for good
-    trees), clipped so the crown is 40 ± 8% of the height deep (the report's 40% with the
-    ± of the other species: a judgement);
+  - a straight, cylindrical bole with an "average diameter of 90 cm" (PROSEA Neob.): DBH
+    0.9 ± 0.3 m (0.6-1.5 m, the upper part the report's estimate), clear for 26 ± 6 m
+    (the report's proposal; PROSEA's "unbranched for 30 m or more" is for good trees and
+    is not guaranteed here), clipped so the crown is 40 ± 8% of the height deep (the
+    report's 40% with the ± of the other species: a judgement);
   - "tall stout buttresses" (FM 1982 genus diagnosis; "prominently buttressed", PROSEA):
     no source gives a number; 2.5 ± 1 m reaching 1.8 ± 0.7 m (the report's estimates),
     4-7 of them (5 typical, estimate);
@@ -86,8 +90,12 @@ angles** are judgements or the report's estimates throughout: no source gives on
     *Hopea*'s crown "hemispherical, with many small straight branches radiating from the
     bole apex" (PROSEA Hopea-m), the report proposes (judgement) an even hemispherical
     dome on 8-14 medium, straight branches leaving the bole top at 40-65 degrees from
-    vertical, 18 ± 5 m across at 48 m, dense foliage. This is the weakest-supported form
-    here; the report asks for it to be checked against photographs.
+    vertical, 18 ± 5 m across at 48 m, dense foliage. Here the dome is a half-ellipsoid
+    about as deep as its radius on a rounded underside half as deep, its foliage clumps
+    spread evenly over its shell (dart throwing), dense enough that, seen from the side,
+    the limbs show only under it (judgement; tested). This is the weakest-supported form
+    here; the report asks for it to be checked against photographs. Its dark green is
+    for the leaf texture (no new material here).
   The report's 20% "irregular and low-branched" variant (clear bole 8-15 m; an estimate)
   is left out: every tree here has the long clear bole. The dark, scaly bark (the field
   cue) and the bronze flush are texture and phenology matters.
@@ -139,6 +147,7 @@ from three_dgeo_tiles.vegetation.amazon_models import lobe
 from three_dgeo_tiles.vegetation.desert_models import UP, Builder
 from three_dgeo_tiles.vegetation.emergent_models import (
     buttress,
+    clump,
     curve,
     draw,
     loft,
@@ -227,14 +236,14 @@ def _shorea(seed: int, seraya: bool = False) -> tuple[Model, dict[str, Any]]:
     return m, facts
 
 
-def meranti_red_lowland(seed: int = 471) -> Model:
+def meranti_red_lowland(seed: int = 472) -> Model:
     """Lowland red meranti (*Shorea leprosula*, *S. parvifolia*): a long, cylindrical bole
     on stout buttresses as wide as tall, under a diffuse cauliflower dome of rounded
     sub-domes on a few large ascending limbs."""
     return _shorea(seed)[0]
 
 
-def seraya_hill(seed: int = 481) -> Model:
+def seraya_hill(seed: int = 485) -> Model:
     """Hill seraya (*Shorea curtisii*): the meranti's form, a little shorter in the bole
     and denser in the crown; its sea-green crown colour is a leaf-texture matter."""
     return _shorea(seed, seraya=True)[0]
@@ -244,18 +253,60 @@ def seraya_hill(seed: int = 481) -> Model:
 
 
 def _subcrown(b: Builder, rng: np.random.Generator, c: F, sr: float) -> None:
-    """A subcrownlet: a dense bunch of foliage lobes about ``c``, all inside the sphere of
-    radius ``sr``: a central lobe, a ring of 4-6 satellites round it (0-30 degrees up) so
-    the bunch fills its sphere across, and one on top."""
-    r0 = 0.66 * sr
+    """A subcrownlet: a dense bunch of foliage lobes (twig bunches) about ``c``, all inside
+    the sphere of radius ``sr`` and filling it out to its surface: a central lobe, a ring
+    of six satellites round it (0-20 degrees up), three more at 50 degrees up, one on top
+    and one under it."""
+    r0 = 0.62 * sr
     lobe(b, c, (r0, r0 * 0.8, r0), 8, 4, LEAF)
-    n = int(rng.integers(4, 7))
     a0 = rng.uniform(0, 2 * math.pi)
-    dirs = [out(a0 + 2 * math.pi * (k + rng.uniform(-0.15, 0.15)) / n) for k in range(n)]
-    dirs = [_unit(d + UP * math.tan(math.radians(rng.uniform(0.0, 30.0)))) for d in dirs]
-    for d in [*dirs, UP]:
-        rho = sr * rng.uniform(0.4, 0.5)
-        lobe(b, c + d * (sr - rho), (rho, rho * 0.8, rho), 8, 4, LEAF)
+    ring = [out(a0 + 2 * math.pi * (k + rng.uniform(-0.1, 0.1)) / 6)
+            + UP * math.tan(math.radians(rng.uniform(0.0, 20.0))) for k in range(6)]  # fmt: skip
+    upper = [out(a0 + 2 * math.pi * (k + 0.5) / 3) * 0.64 + UP * 0.77 for k in range(3)]
+    for d in [*ring, *upper, UP, -UP * 0.6 + out(a0) * 0.3]:
+        rho = sr * rng.uniform(0.38, 0.45)
+        lobe(b, c + _unit(d) * (sr - rho), (rho, rho * 0.8, rho), 8, 4, LEAF)
+
+
+def _limbs(b: Builder, rng: np.random.Generator, base: F, groups: list[list[F]],
+           els: tuple[float, float], limb_r: float, reach_cap: float, rise: tuple[float, float],
+           gnarl: float, sides: int = 9) -> tuple[list[float], list[int]]:  # fmt: skip
+    """One limb from ``base`` per group of foliage targets: it leaves at ``els`` degrees
+    above horizontal towards the group's azimuth, runs along that line to a first fork
+    ``rise`` of the way up to the group's lowest target (at most ``reach_cap`` out), kinked
+    by up to ``gnarl`` of its length (twisted; 0 is straight), then forks to every target
+    (``nzforest_models._grow``). Returns the departure angles and each twig's fork depth."""
+    deps: list[float] = []
+    segs: list[Segment] = []
+    forks: list[int] = []
+    for targets in groups:
+        g_c = np.mean(targets, axis=0)
+        o = out(math.atan2(g_c[2], g_c[0]) + rng.uniform(-0.15, 0.15))
+        el = rng.uniform(*els)
+        deps.append(el)
+        t_el = math.tan(math.radians(el))
+        y_lo = float(min(t[1] for t in targets))
+        up = max(1.0, (y_lo - base[1]) * rng.uniform(*rise))
+        reach = min(up / t_el, reach_cap)
+        fork = base + o * reach + UP * reach * t_el
+        path = curve(base, (base + fork) / 2, fork, 7)
+        if gnarl:
+            ln = _arc(path)
+            for j in range(1, 6):
+                path[j] += rng.normal(0.0, gnarl * ln / 2, 3) * math.sin(math.pi * j / 6)
+        r1 = limb_r * 0.75
+        b.tube(BARK, path, np.linspace(limb_r, r1, 7), sides, v_scale=0.5)
+        segs.append((path, limb_r, r1))
+        _grow(b, rng, fork, _unit(fork - path[-2]), targets, r1, 0.72, segs, forks, 1)
+    return deps, forks
+
+
+def _by_azimuth(rng: np.random.Generator, pts: list[F], n: int) -> list[list[F]]:
+    """``pts`` in azimuth order (from a random start), split into ``n`` runs."""
+    order = sorted(pts, key=lambda p: math.atan2(p[2], p[0]))
+    k0 = int(rng.integers(0, len(order)))
+    order = order[k0:] + order[:k0]
+    return [[order[j] for j in run] for run in np.array_split(np.arange(len(order)), n)]
 
 
 def _kapur(seed: int) -> tuple[Model, dict[str, Any]]:
@@ -274,62 +325,46 @@ def _kapur(seed: int) -> tuple[Model, dict[str, Any]]:
     heights = _buttresses(b, rng, r, n_b, b_h, 5.0, lambda hk: reach * rng.uniform(0.85, 1.15),
                           (0.22, 0.32), (1.0, 2.0), 0.2, 1.15, 0.15)  # fmt: skip
     top_r = _bole(b, r, bole, rng.uniform(0.9, 0.96), 0.1)
-    # the subcrownlets, the apex one first: each next one set against one already placed,
-    # just its gap away (so they pack as a cluster, gaps 0.5-1.5 m), and kept if it lies in
-    # the outer part of a tall, narrow dome (an ellipsoid whose widest part is half-way up
-    # the crown) and clear of every other one by its gap
+    # the subcrownlets, inside a tall dome (an ellipsoid ``crown_r`` across, widest half-way
+    # up the crown), each clear of every other by its own gap (half-gaps 0.25-0.75 m, so
+    # 0.5-1.5 m between two): the apex one first, then a ring at the widest level (so the
+    # crown spans its width), then each next one set just its gap away from one already
+    # placed (so they pack as a cluster), kept if it lies in the dome's outer part
     yc = bole + 0.5 * depth
     ax_v = h - yc
     subs: list[tuple[F, float, float]] = []  # centre, radius, half the gap it keeps
-    sr = rng.uniform(2.0, 3.0)
-    subs.append((np.array([0.0, h - sr * 0.8, 0.0]), sr, rng.uniform(0.25, 0.75)))
+
+    def size(late: bool = False) -> float:  # 3-6 m across, 3-4 m if the dome fills up
+        return float(rng.uniform(1.5, 2.0) if late else rng.uniform(1.5, 3.0))
+
+    def fits(c: F, sr: float, g: float) -> bool:
+        return all(float(np.linalg.norm(c - p)) >= sr + rp + g + gp for p, rp, gp in subs)
+
+    sr = size()
+    subs.append((np.array([0.0, h - sr, 0.0]), sr, rng.uniform(0.25, 0.5)))
+    ring = int(min(max(3, n_sub // 2), 2 * math.pi * max(crown_r - 2.25, 1.0) // 5.5))
+    a0 = rng.uniform(0, 2 * math.pi)
+    for k in range(ring):
+        sr, g = size(), rng.uniform(0.25, 0.5)
+        c = out(a0 + 2 * math.pi * (k + rng.uniform(-0.08, 0.08)) / ring) * max(crown_r - sr, 0.5)
+        c = c + UP * (yc + rng.uniform(-0.1, 0.1) * ax_v)
+        if len(subs) < n_sub and fits(c, sr, g):
+            subs.append((c, sr, g))
     tries = 0
-    while len(subs) < n_sub and tries < 3000:
+    while len(subs) < n_sub and tries < 5000:
         tries += 1
-        sr = max(1.5, rng.uniform(1.5, 3.0) * 0.97 ** (tries // 300))
-        g = rng.uniform(0.25, 0.75)
+        sr, g = size(tries > 2500), rng.uniform(0.25, 0.5)
         q, rq, gq = subs[int(rng.integers(0, len(subs)))]
         c = q + _unit(rng.normal(0.0, 1.0, 3)) * (sr + rq + g + gq + 0.02)
-        ax_h = max(1.15 * crown_r - sr, 0.5)  # 1.15: a loose cluster fills its outline
-        e = math.hypot(math.hypot(c[0], c[2]) / ax_h, (c[1] - yc) / (ax_v - sr))
-        if not 0.4 <= e <= 1.0 or c[1] - sr < bole + 0.2 * depth:
-            continue
-        if all(float(np.linalg.norm(c - p)) >= sr + rp + g + gp for p, rp, gp in subs):
+        e = math.hypot(math.hypot(c[0], c[2]) / max(crown_r - sr, 0.5), (c[1] - yc) / (ax_v - sr))
+        if 0.5 <= e <= 1.0 and c[1] - sr >= bole + 0.15 * depth and fits(c, sr, g):
             subs.append((c, sr, g))
-    # the limbs: the other subcrownlets in azimuth order, split into ``n_limbs`` runs
-    rest = sorted(subs[1:], key=lambda s_: math.atan2(s_[0][2], s_[0][0]))
-    k0 = int(rng.integers(0, len(rest)))
-    rest = rest[k0:] + rest[:k0]
-    runs = [list(x) for x in np.array_split(np.arange(len(rest)), n_limbs)]
-    base = UP * (bole - top_r * 0.2)
-    deps: list[float] = []
-    segs: list[Segment] = []
-    forks: list[int] = []
-    apex_limb = int(rng.integers(0, n_limbs))
-    for i, run in enumerate(runs):
-        targets = [rest[j][0] - UP * rest[j][1] * 0.3 for j in run]
-        if i == apex_limb:
-            targets.append(subs[0][0] - UP * subs[0][1] * 0.3)
-        g_c = np.mean(targets, axis=0)
-        az = math.atan2(g_c[2], g_c[0]) + rng.uniform(-0.25, 0.25)
-        o = out(az)
-        el = rng.uniform(50.0, 70.0)
-        deps.append(el)
-        d = o * math.cos(math.radians(el)) + UP * math.sin(math.radians(el))
-        y_lo = float(min(t[1] for t in targets))
-        rise = max(2.0, (y_lo - base[1]) * rng.uniform(0.4, 0.6))
-        reach_l = min(rise / math.tan(math.radians(el)), crown_r * 0.45)
-        fork = base + o * reach_l + UP * rise
-        ctrl = base + d * min(reach_l / math.cos(math.radians(el)), rise) * 0.45
-        path = curve(base, ctrl, fork, 7)
-        ln = _arc(path)
-        for j in range(1, 6):  # twisted: kinked by up to an eighth of its length
-            path[j] += rng.normal(0.0, 0.12 * ln / 2, 3) * math.sin(math.pi * j / 6)
-        limb_r = top_r * rng.uniform(0.45, 0.55)
-        r1 = limb_r * 0.75
-        b.tube(BARK, path, np.linspace(limb_r, r1, 7), 9, v_scale=0.5)
-        segs.append((path, limb_r, r1))
-        _grow(b, rng, fork, _unit(fork - path[-2]), targets, r1, 0.72, segs, forks, 1)
+    # the limbs: the subcrownlets in azimuth order, split into ``n_limbs`` runs, the apex
+    # one with one of them; twig ends a little under each subcrownlet's centre
+    groups = _by_azimuth(rng, [c - UP * s_ * 0.3 for c, s_, _ in subs[1:]], n_limbs)
+    groups[int(rng.integers(0, n_limbs))].append(subs[0][0] - UP * subs[0][1] * 0.3)
+    deps, _ = _limbs(b, rng, UP * (bole - top_r * 0.2), groups, (50.0, 70.0),
+                     top_r * rng.uniform(0.45, 0.55), crown_r * 0.45, (0.4, 0.6), 0.12)  # fmt: skip
     for c, sr_k, _ in subs:
         _subcrown(b, rng, c, sr_k)
     m = b.model("kapur", f"{SRC}.kapur(seed={seed})")
@@ -343,7 +378,7 @@ def _kapur(seed: int) -> tuple[Model, dict[str, Any]]:
     return m, facts
 
 
-def kapur(seed: int = 491) -> Model:
+def kapur(seed: int = 495) -> Model:
     """Kapur (*Dryobalanops aromatica*): the longest bare column, on thin plank buttresses,
     under a tall crown of a few twisted limbs broken up into separate subcrownlets with
     gaps between them."""
@@ -368,26 +403,50 @@ def _chengal(seed: int) -> tuple[Model, dict[str, Any]]:
     heights = _buttresses(b, rng, r, n_b, b_h, 4.0, lambda hk: reach * rng.uniform(0.85, 1.15),
                           (0.4, 0.55), (0.6, 1.4), 0.3, 1.5, 0.1)  # fmt: skip
     top_r = _bole(b, r, bole, rng.uniform(0.85, 0.93), 0.12)
-    fit = crown_r / 1.09  # the clumps' outer edges, not their centres, span the crown
-    y_edge = h - max(fit * 1.1, 0.7 * depth)
+    # the dome: ``crown_r`` across, a half-ellipsoid about as deep as its radius on a
+    # rounded underside half as deep, its top at the tree's top; the
+    # limbs radiate from the bole's top to under it (the dome's shape and fill are
+    # judgements: no source describes the crown)
+    cr = 0.2 * crown_r  # foliage clump (half-width; its lobes reach about 1.6 x that)
+    rr0 = crown_r - 1.5 * cr
+    up_v = 0.95 * crown_r - 1.2 * cr
+    yc = h - 0.95 * crown_r
+    dn_v = 0.5 * crown_r
 
-    def dome(rr: float) -> float:  # evenly hemispherical
-        q = min(1.0, rr / fit)
-        return float(y_edge + (h - y_edge) * (1.0 - q**2) ** 0.5)
+    def shell(th: float, ph: float, inset: float) -> F:  # th from the top, 0-pi
+        v = up_v if th < math.pi / 2 else dn_v
+        p: F = np.array([math.sin(th) * math.cos(ph) * rr0 * inset,
+                         yc + math.cos(th) * v * inset,
+                         math.sin(th) * math.sin(ph) * rr0 * inset])  # fmt: skip
+        return p
 
-    _, deps, _ = cap_crown(
-        b, rng, UP * (bole - top_r * 0.2), n_limbs, (25.0, 50.0), fit, dome,
-        top_r * rng.uniform(0.28, 0.36), (3, 5), (fit * 0.2, fit * 0.25), 0.7, 3,
-        bare=0.65, layer=depth * 0.3, layer_share=0.35, climb=(0.3, 0.5), limb_taper=0.75,
-        taper=0.75,
-        wander=0.3,
-    )  # fmt: skip
+    # clump centres spread evenly over the dome's shell (dart throwing, at least 1.4 x a
+    # clump's half-width apart, up to 15% inside it)
+    clumps: list[F] = [shell(0.0, 0.0, 1.0)]
+    for _ in range(3000):
+        th = math.acos(rng.uniform(-1.0, 1.0))
+        p = shell(th, rng.uniform(0, 2 * math.pi), rng.uniform(0.85, 1.0))
+        if all(float(np.linalg.norm(p - q)) >= 1.4 * cr for q in clumps):
+            clumps.append(p)
+    groups = _by_azimuth(rng, [q for q in clumps if math.hypot(q[0], q[2]) > 0.3 * crown_r],
+                         n_limbs)  # fmt: skip
+    for q in clumps:  # the clumps over the bole go with the nearest limb's run
+        if math.hypot(q[0], q[2]) <= 0.3 * crown_r:
+            az = math.atan2(q[2], q[0])
+            k = min(range(n_limbs), key=lambda i: abs(math.remainder(
+                az - math.atan2(*np.mean(groups[i], axis=0)[[2, 0]]), 2 * math.pi)))  # fmt: skip
+            groups[k].append(q)
+    limb_r = top_r * rng.uniform(0.28, 0.36)
+    deps, _ = _limbs(b, rng, UP * (bole - top_r * 0.2), groups, (25.0, 50.0), limb_r,
+                     crown_r * 0.5, (0.5, 0.8), 0.0, 7)  # fmt: skip
+    for q in clumps:
+        clump(b, rng, q, cr * rng.uniform(0.9, 1.1), 0.75, 3, LEAF)
     m = b.model("chengal", f"{SRC}.chengal(seed={seed})")
     facts: dict[str, Any] = {"top": raw_top(b), "height": h, "dbh": 2 * r, "bole": bole,
                              "crown_r": crown_r, "depth": depth, "buttresses": float(n_b),
                              "buttress_h": max(heights), "reach": reach,
                              "limbs": float(n_limbs), "limb_el_min": min(deps),
-                             "limb_el_max": max(deps)}  # fmt: skip
+                             "limb_el_max": max(deps), "clumps": len(clumps)}  # fmt: skip
     return m, facts
 
 
