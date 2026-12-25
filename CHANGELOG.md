@@ -2,11 +2,15 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.123.0] — 2026-12-25
+## [0.124.0] — 2026-12-25
 
 - Country-wide building style packs (workstream I, library 0.4.0): 128 packs `<iso3>-country` (6,028 looks) for countries the survey does not cover yet, across Europe, Asia, the Pacific, Latin America and the Caribbean, Africa and the Middle East, at the owner's request (hub #41, 2026-12-23 21:51 UTC). They are first drafts from general knowledge with no sources consulted: confidence is low, and each pack's note in `docs/reference/building-styles/packs/` says which regions would need their own pack. The library now holds 199 packs.
 - Contact sheets: a strip is cropped to its buildings without the sky.
 - Nothing in a build uses the library yet, so products are unchanged.
+
+## [0.123.0] — 2026-12-25
+
+- ADR 0120: a budget for opt-in detail (the owner's decision, hub #41, 23 December 2026). With every opt-in option on, detailed vegetation included, a product may be up to 25% larger, and its mean frame time up to 25% longer, than the same style with the option keys removed. Default products are unchanged. Each option PR reports its own cost and the running total. Replaces the 5% and 10% of ADR 0109. Plan §5.8 gains one bullet. Documentation only.
 
 ## [0.122.0] — 2026-12-26
 
