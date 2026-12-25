@@ -79,8 +79,33 @@
     #if defined(HAS_INSTANCING) || defined(HAS_FEATURE_ID_1)
       float code = float(fsInput.featureIds.phenology);
       if (u_enabled < 0.5 || code < 0.5) return;
-      // fruit (§5.4 amendment, 0.118.0): the fruit node's code carries u_fflag, the
-      // largest flag, so it is stripped first; never with another flag. Fruit shows
+      // flowers (§5.4 amendment, the owner's approval on hub #47, 25 Dec 2026): the
+      // flower node's code carries u_wflag, the largest flag, so it is stripped first;
+      // never with another flag. The flowers show through the profile's blossom window
+      // exactly as a flower card does (weight with the ramp, from the solstice or the
+      // blossom base, the hash under the weight), also in the tropics from the solstice;
+      // products without flowers have no flag (0)
+      if (u_wflag > 0.0 && code >= u_wflag) {
+        code -= u_wflag;
+        if (code < 0.5) discard;  // a tree with no seasons: no flowers
+        float widx = floor(code / u_base) - 1.0;
+        float wjit = mod(code, u_base) - u_joff;
+        vec4 ww = floor(prof(widx, 7.0) * 255.0 + 0.5);
+        float wbase = ww.a < 200.0 ? u_solstice : u_bloom;
+        if (ww.b < 0.5 || wbase < 0.0) discard;  // no blossom window, or no blossom base
+        float wstart = wbase + wjit + ww.r - 128.0;
+        float wspan = max(1.0, wrapDay(ww.g - ww.r));
+        float wt = wrapDay(u_day - wstart);
+        if (wt > wspan) discard;
+        float wramp = max(1.0, u_bloomRamp * wspan);
+        float wbw = prof(widx, 6.0).a * min(1.0, min(wt / wramp, (wspan - wt) / wramp));
+        vec3 wcell = floor(fsInput.attributes.positionMC * 4.0) + wjit;
+        float wh = fract(sin(dot(wcell, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+        if (wbw <= 0.0 || wh >= wbw) discard;
+        return;  // its own colour
+      }
+      // fruit (§5.4 amendment, 0.118.0): the fruit node's code carries u_fflag, stripped
+      // after the flower flag; never with another flag. Fruit shows
       // inside its profile's window (also in the tropics, from the solstice), in its own
       // colour; products without fruit have no flag (0)
       if (u_fflag > 0.0 && code >= u_fflag) {
@@ -235,6 +260,8 @@
         u_cflag: { type: Cesium.UniformType.FLOAT, value: table.code.card_flag || 0 },
         // the fruit flag (§5.4 amendment, 0.118.0); 0 in products without fruit
         u_fflag: { type: Cesium.UniformType.FLOAT, value: table.code.fruit_flag || 0 },
+        // the flower flag (§5.4 amendment, hub #47); 0 in products without flowers
+        u_wflag: { type: Cesium.UniformType.FLOAT, value: table.code.flower_flag || 0 },
         u_summer: { type: Cesium.UniformType.VEC3, value: new Cesium.Cartesian3(...summer) },
         u_enabled: { type: Cesium.UniformType.FLOAT, value: 1.0 },
       },
