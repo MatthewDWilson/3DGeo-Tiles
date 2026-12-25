@@ -1,0 +1,176 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "nor-blokk-tegl-1965": {
+   "description": "Four-storey block of the 1960s and 1970s with brick gables and long balcony fronts.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-bygaard-pusset": {
+   "description": "Four- or five-storey rendered brick street block in warm pale colours; inner Oslo, Bergen and Trondheim.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-driftsbygning-ny": {
+   "description": "Wide new cowhouse or sheep house, boarded red or grey over concrete walls, low metal roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-farget-trehus": {
+   "description": "Two-storey house in vertical boarding painted red, ochre, grey, blue or green with white trim, often with a wing or a projecting entrance.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-ferdighus-1970": {
+   "description": "Long single-storey house on a basement set into the slope, brown or dark stained vertical boards, low roof with wide eaves: the factory-built house of the 1970s and 1980s estates. Dark variant in most cases.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-firemannsbolig": {
+   "description": "Two-storey timber house of four flats with a shared middle entrance; workers' and co-operative housing of 1920 to 1960.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-forretningsgaard-lav-pusset": {
+   "description": "Two- or three-storey rendered masonry building of a town centre, the usual rebuilding after town fires and the war.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-forretningsgaard-mur": {
+   "description": "Four- to six-storey rendered building with shops below.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-funkis-ny": {
+   "description": "Two-storey cubic house of the 2000s onwards in grey, white, black or untreated boards with large windows.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-hvitt-trehus": {
+   "description": "White-painted horizontal or vertical timber cladding on a concrete basement, one and a half storeys under a dark tiled gable roof: the commonest Norwegian house, above all on the south and west coasts. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. The type is certain.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-kjedehus-1970": {
+   "description": "One house of a chain: single-storey, dark stained boards, flat or very low roof; 1960s and 1970s. Dark variant.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-kontor-tegl": {
+   "description": "Four- to six-storey brick-faced office.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-lavblokk-pusset": {
+   "description": "Three- or four-storey rendered block with a tiled gable roof and small balconies, laid out in rows on the hillsides: the co-operative housing of the post-war years.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-leilighetsbygg-trekledd": {
+   "description": "Three- to five-storey block clad in boards, grey, white or left to weather, with deep balconies; smaller towns and new districts.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-murvilla-pusset": {
+   "description": "Two-storey rendered brick or lightweight-block house, white or grey; the functionalist villas of the 1930s and later masonry houses, mostly round Oslo.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-rekkehus-nytt-moerkt": {
+   "description": "One house of a row: three narrow storeys, dark boards, mono-pitch roof and a roof terrace.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-rekkehus-tegl": {
+   "description": "One house of a row: brick-faced, two storeys, low roof; mostly the Oslo region.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-rekkehus-tre": {
+   "description": "One house of a row: two storeys of painted or stained vertical boards.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-roed-laave": {
+   "description": "Large red-painted boarded barn with white window frames, cowhouse below and hay loft above, sheet-metal roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-stabbur": {
+   "description": "Small two-storey log or panelled store raised on posts, red, tarred or grey, some under turf.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-svart-trehus": {
+   "description": "Dark variant: black or dark brown boarded house, either new or an older house restained.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-sveitservilla": {
+   "description": "Tall two-storey panelled villa of 1870 to 1920 with a cross gable, far-projecting eaves and carved bargeboards, slate roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-tomannsbolig": {
+   "description": "A pair of dwellings in one two-storey timber house, side by side or one above the other.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-trehus-forretning": {
+   "description": "Two-storey boarded building on a small-town street with a shop on the ground floor.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-trehusrekke-by": {
+   "description": "One house of a street row in an old wooden town (Bergen, Stavanger, Trondheim, the south coast): white weatherboards, small-paned windows, red pantiles or slate.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-uthus-graatt": {
+   "description": "Small weathered grey boarded shed or boathouse; west coast and the north.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-vaaningshus-hvitt": {
+   "description": "Symmetrical two-storey white panelled farmhouse with a central porch, slate or tiled roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nor-verksted-trekledd": {
+   "description": "Boarded workshop, boat shed or quay warehouse in red, white or ochre under a metal roof; coast and small towns.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

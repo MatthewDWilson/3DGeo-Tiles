@@ -1,0 +1,152 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "cze-brick-block-fifties": {
+   "description": "Three- or four-storey rendered brick block of the two-year-plan and socialist-realist estates (Ostrava-Poruba, Havířov): regular windows, a hip or gable roof.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-brick-factory-hall": {
+   "description": "Factory hall from before 1950: brick or rendered brick walls with tall steel-framed windows under a sawtooth or low gable roof.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-catalogue-bungalow": {
+   "description": "The catalogue bungalow of the suburbs since about 2000: single storey, white or pale render, a shallow hip roof of dark or red concrete tiles, an L plan.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-cinzovni-dum": {
+   "description": "City tenement of four or five storeys with an ornamented rendered street front, tall windows and a tiled roof: Prague's Vinohrady and Žižkov, central Brno, Plzeň.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-collective-cowshed": {
+   "description": "The long, low rendered or bare-brick cowshed and store of the collective farms, with a row of small windows and a shallow gable roof of fibre cement or metal sheet, at the edge of most villages.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-dark-modern-house": {
+   "description": "Dark variant, uncommon: a recent house in anthracite render or dark-stained boards with a dark roof and no eaves.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Dark houses are rare here; the weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-dark-row-house": {
+   "description": "Dark variant. One house of a row, grey render with anthracite panels or dark boards.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-dvojdomek": {
+   "description": "Drawn as the pair. Two rendered houses under one gable or hip roof, common in interwar and post-war housing colonies.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-flat-roof-box-house": {
+   "description": "The self-built family house of the 1960s to 1980s: a two-storey box of rendered brick or block with a flat or barely pitched roof, wide three-part windows and a balcony or loggia on the front, living floor often raised over a garage.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-flat-roof-radovy-dum": {
+   "description": "One house of a row. Two-storey rendered row house with a flat roof, wide windows and a garage in the raised ground floor.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-interwar-half-hip-villa": {
+   "description": "Interwar suburban house or villa: two storeys of rendered brick under a steep half-hipped or hipped tiled roof.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-masonry-barn": {
+   "description": "Brick or stone barn, rendered or bare, with a steep tiled gable roof and a tall wagon door.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-old-town-house": {
+   "description": "One house of a row. Two- or three-storey house on a town square with a pastel rendered front, light window surrounds and a steep tiled roof, often behind a shaped gable.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-precast-concrete-hall": {
+   "description": "Hall of precast concrete columns and wall panels with strip windows and a low or flat roof, on every industrial estate of the socialist decades.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-recent-bytovy-dum": {
+   "description": "Recent developer block: white and grey render with coloured or timber-look panels, four to seven storeys, flat roof with a set-back top floor, glass-fronted balconies.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-recent-radovy-dum": {
+   "description": "One house of a row. Recent two-storey rendered row house under a tiled roof.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-recent-two-storey-house": {
+   "description": "Recent two-storey rendered house with a gable roof of concrete tiles and a garage wing.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-rodinny-dum-gable": {
+   "description": "The older ordinary family house: rendered brick, one storey with a lived-in attic or two storeys, a tiled gable roof, small canopy or steps at the door.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-statek": {
+   "description": "The old farmstead: rendered ranges of house, stable and barn around a yard closed to the street by a wall with an arched gateway, steep tiled roofs.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-tenement-commercial": {
+   "description": "City-centre building of four to six storeys, shopfronts below, offices or flats above, an ornamented or plain functionalist rendered front.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-timber-barn": {
+   "description": "Timber-framed barn clad in dark weathered vertical boards, in the foothills and mountains of the north and east.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-town-shop-house": {
+   "description": "Two- or three-storey rendered building on a town street with a shopfront below and flats above.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-village-house": {
+   "description": "The old village house: a long, low rendered range one room deep with a steep tiled roof, standing gable-end or eaves-on to the street, a gateway to the yard beside it.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cze-workers-colony-house": {
+   "description": "One house of a row. Low brick or rendered houses of the mining and factory colonies of Ostrava, Kladno and northern Bohemia.",
+   "evidence": "The writer's general knowledge of Czechia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

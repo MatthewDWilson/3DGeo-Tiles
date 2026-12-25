@@ -1,0 +1,3443 @@
+{
+ "format": 1,
+ "id": "sen-country",
+ "version": "0.1.0",
+ "region": "sen-country",
+ "name": "Senegal",
+ "description": "Country-wide first draft: plastered cement-block houses with flat slab or low sheet roofs, built-up family blocks, thatched village huts.",
+ "evidence": {
+  "survey": "none: the country is not in the building-style survey yet",
+  "confidence": "low",
+  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in Senegal, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. Weakest: slab against sheet roof shares, the baraque and trading-house looks, and the farm buildings."
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.65,
+    "2": 0.3,
+    "3": 0.05
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "flat": 0.71,
+    "shed": 0.2,
+    "hip": 0.09
+   },
+   "pitch_deg": [
+    8.0,
+    40.0
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.47,
+    "2": 0.26,
+    "3": 0.21,
+    "4": 0.06
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "flat": 0.88,
+    "gable": 0.07,
+    "hip": 0.05
+   },
+   "pitch_deg": [
+    25.0,
+    28.0
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "3": 0.052,
+    "4": 0.252,
+    "5": 0.34,
+    "6": 0.112,
+    "7": 0.084,
+    "8": 0.016,
+    "9": 0.108,
+    "11": 0.036
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "flat": 1
+   }
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.47,
+    "2": 0.228,
+    "3": 0.23,
+    "4": 0.072
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "flat": 0.82,
+    "shed": 0.12,
+    "hip": 0.06
+   },
+   "pitch_deg": [
+    6.0,
+    28.0
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.028,
+    "4": 0.084,
+    "5": 0.136,
+    "6": 0.388,
+    "7": 0.168,
+    "8": 0.152,
+    "10": 0.044
+   },
+   "storey_m": 3.3,
+   "roof_forms": {
+    "flat": 1
+   }
+  },
+  "tower": {
+   "storeys": {
+    "11": 0.1,
+    "12": 0.05,
+    "13": 0.05,
+    "14": 0.3,
+    "15": 0.15,
+    "16": 0.15,
+    "17": 0.1,
+    "18": 0.05,
+    "19": 0.05
+   },
+   "storey_m": 3.4,
+   "roof_forms": {
+    "flat": 1
+   }
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 1
+   },
+   "storey_m": 5.7,
+   "roof_forms": {
+    "gable": 0.78,
+    "shed": 0.16,
+    "flat": 0.06
+   },
+   "pitch_deg": [
+    6.0,
+    14.0
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.8,
+    "2": 0.2
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "gable": 0.38,
+    "shed": 0.36,
+    "hip": 0.26
+   },
+   "pitch_deg": [
+    8.0,
+    40.0
+   ]
+  }
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "sen-block-house-terrace-roof",
+    "label": "Block house with a flat slab roof",
+    "weight": 0.26,
+    "eras": "1970-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ebe4d0",
+       "weight": 0.308
+      },
+      {
+       "colour": "#e8d8b0",
+       "weight": 0.231
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.154
+      },
+      {
+       "colour": "#d9b890",
+       "weight": 0.077
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.154
+      },
+      {
+       "colour": "#e6b8a8",
+       "weight": 0.076
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 3.0,
+     "width": 0.32,
+     "height": 0.38,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.1
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.5,
+     "width_share": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 9.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "sen-block-house-sheet-roof",
+    "label": "Block house with a low sheet roof",
+    "weight": 0.2,
+    "eras": "1960-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#ebe4d0",
+       "weight": 0.235
+      },
+      {
+       "colour": "#e8d8b0",
+       "weight": 0.176
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.118
+      },
+      {
+       "colour": "#d9b890",
+       "weight": 0.059
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.118
+      },
+      {
+       "colour": "#e6b8a8",
+       "weight": 0.059
+      },
+      {
+       "colour": "#a8a498",
+       "weight": 0.235
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.28,
+     "height": 0.36,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.1
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "fibre_cement": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9892",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7d7b76",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a5a42",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 6.0,
+     "roof_form": "shed",
+     "pitch_deg": 8.0
+    }
+   },
+   {
+    "id": "sen-house-r-plus-one",
+    "label": "Two- or three-storey family house",
+    "weight": 0.2,
+    "eras": "1985-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ebe4d0",
+       "weight": 0.308
+      },
+      {
+       "colour": "#e8d8b0",
+       "weight": 0.231
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.154
+      },
+      {
+       "colour": "#d9b890",
+       "weight": 0.077
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.154
+      },
+      {
+       "colour": "#e6b8a8",
+       "weight": 0.076
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 3.0,
+     "width": 0.42,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "balcony with concrete balusters"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 11.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "sen-estate-villa",
+    "label": "Estate villa (SICAP, HLM), L plan",
+    "weight": 0.1,
+    "eras": "1950-1990",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#ebe4d0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8d8b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e6b8a8",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.9,
+     "width": 0.42,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "fibre_cement": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.0,
+     "width_share": 0.35
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 11.0,
+     "depth_m": 9.0,
+     "roof_form": "flat",
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      3.5
+     ]
+    }
+   },
+   {
+    "id": "sen-compound-house",
+    "label": "Family compound of rooms round a yard, U plan",
+    "weight": 0.1,
+    "eras": "1950-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#ebe4d0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e8d8b0",
+       "weight": 0.188
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.125
+      },
+      {
+       "colour": "#d9b890",
+       "weight": 0.062
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.125
+      },
+      {
+       "colour": "#e6b8a8",
+       "weight": 0.062
+      },
+      {
+       "colour": "#a8a498",
+       "weight": 0.188
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.3,
+     "storey_m": 2.8,
+     "width": 0.26,
+     "height": 0.36,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.1
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "corrugated_metal": 0.3,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.5,
+     "width_share": 0.8
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 16.0,
+     "depth_m": 8.0,
+     "roof_form": "flat",
+     "plan": "U",
+     "wing_m": [
+      5.0,
+      6.0
+     ]
+    }
+   },
+   {
+    "id": "sen-thatched-case",
+    "label": "Village hut of earth or millet stalks, thatched",
+    "weight": 0.09,
+    "eras": "to now",
+    "note": "Round plan and conical roof cannot be expressed.",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#b8936a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a87e58",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9a57a",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.8,
+     "height_m": 1.7
+    },
+    "roof": {
+     "materials": {
+      "thatch": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a8660",
+       "weight": 0.6
+      },
+      {
+       "colour": "#7d6c4c",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 4.5,
+     "depth_m": 4.5,
+     "roof_form": "hip",
+     "pitch_deg": 40.0
+    }
+   },
+   {
+    "id": "sen-modern-villa",
+    "label": "Modern white villa, L plan",
+    "weight": 0.05,
+    "eras": "1995-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f6f4ee",
+       "weight": 0.6
+      },
+      {
+       "colour": "#ebe4d0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9b89a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 3.1,
+     "width": 0.5,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.5,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "clay_pantile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "terrace balcony"
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.5,
+     "width_share": 0.35
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 14.0,
+     "depth_m": 11.0,
+     "roof_form": "flat",
+     "plan": "L",
+     "wing_m": [
+      6.0,
+      4.0
+     ]
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "sen-quarter-row-house",
+    "label": "One-storey block house built plot wall to plot wall",
+    "weight": 0.34,
+    "eras": "1955-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#ebe4d0",
+       "weight": 0.235
+      },
+      {
+       "colour": "#e8d8b0",
+       "weight": 0.176
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.118
+      },
+      {
+       "colour": "#d9b890",
+       "weight": 0.059
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.118
+      },
+      {
+       "colour": "#e6b8a8",
+       "weight": 0.059
+      },
+      {
+       "colour": "#a8a498",
+       "weight": 0.235
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.3,
+     "storey_m": 2.9,
+     "width": 0.26,
+     "height": 0.36,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.2,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "fibre_cement": 0.3,
+      "corrugated_metal": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 15.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "sen-raised-row-house",
+    "label": "Family house raised to three or four floors",
+    "weight": 0.3,
+    "eras": "1990-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ebe4d0",
+       "weight": 0.308
+      },
+      {
+       "colour": "#e8d8b0",
+       "weight": 0.231
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.154
+      },
+      {
+       "colour": "#d9b890",
+       "weight": 0.077
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.154
+      },
+      {
+       "colour": "#e6b8a8",
+       "weight": 0.076
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 3.0,
+     "width": 0.42,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.2,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "balcony with concrete balusters"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 10.0,
+     "depth_m": 15.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "sen-estate-row-house",
+    "label": "Planned-estate row house",
+    "weight": 0.14,
+    "eras": "1955-1990",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ebe4d0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8d8b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e6b8a8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9d6c0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.9,
+     "width": 0.42,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "fibre_cement": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.2,
+     "width_share": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "sen-cite-duplex-row",
+    "label": "New estate duplex in a row",
+    "weight": 0.1,
+    "eras": "2000-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f6f4ee",
+       "weight": 0.5
+      },
+      {
+       "colour": "#ebe4d0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9b890",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 3.0,
+     "width": 0.45,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 1.0,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "clay_pantile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "railed balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 7.5,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "sen-baraque",
+    "label": "Timber plank house (baraque)",
+    "weight": 0.07,
+    "eras": "1900-1960",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7a6a56",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a7a64",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5e5246",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.24,
+     "height": 0.34,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "clay_pantile": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8f969c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a5a42",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8563a",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 6.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 25.0
+    }
+   },
+   {
+    "id": "sen-colonial-town-house",
+    "label": "Saint-Louis house with a timber balcony",
+    "weight": 0.05,
+    "eras": "to 1930",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e8c890",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e6b8a8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 3.6,
+     "width": 0.36,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "shutters": 0.9
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.5,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8563a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a4a36",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b86a48",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "continuous timber balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 10.0,
+     "roof_form": "hip",
+     "pitch_deg": 28.0
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "id": "sen-family-immeuble",
+    "label": "Owner-built block of four or five floors",
+    "weight": 0.32,
+    "eras": "1995-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ebe4d0",
+       "weight": 0.308
+      },
+      {
+       "colour": "#e8d8b0",
+       "weight": 0.231
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.154
+      },
+      {
+       "colour": "#d9b890",
+       "weight": 0.077
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.154
+      },
+      {
+       "colour": "#e6b8a8",
+       "weight": 0.076
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 3.0,
+     "width": 0.42,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "balcony with concrete balusters"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 12.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "sen-residence-block",
+    "label": "Developer 'residence' of eight to ten floors",
+    "weight": 0.18,
+    "eras": "2005-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f6f4ee",
+       "weight": 0.4
+      },
+      {
+       "colour": "#ebe4d0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9b89a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.5,
+     "storey_m": 3.0,
+     "width": 0.55,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "glazed balcony"
+    },
+    "typical": {
+     "storeys": 9,
+     "width_m": 22.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "sen-tiled-immeuble",
+    "label": "Block faced in ceramic tile",
+    "weight": 0.16,
+    "eras": "2000-now",
+    "wall": {
+     "material": "ceramic_tile",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9c8a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9a57a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9c8c8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a87a5a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 3.0,
+     "width": 0.42,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "tiled balcony"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 12.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "sen-unfinished-immeuble",
+    "label": "Block lived in before it is plastered",
+    "weight": 0.14,
+    "eras": "1995-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#a8a498",
+       "weight": 0.5
+      },
+      {
+       "colour": "#98948a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a4",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 3.0,
+     "width": 0.42,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 12.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "sen-hlm-block",
+    "label": "Public walk-up block",
+    "weight": 0.12,
+    "eras": "1955-1990",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e8d8b0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#ebe4d0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9b890",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.42,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 1.0,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "recessed balcony"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 36.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "sen-plateau-block",
+    "label": "1950s town-centre block with sun-breakers",
+    "weight": 0.08,
+    "eras": "1948-1970",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ebe4d0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e8d8b0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 3.1,
+     "width": 0.6,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "loggia"
+    },
+    "typical": {
+     "storeys": 7,
+     "width_m": 24.0,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    }
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "id": "sen-boutique-row",
+    "label": "Row of one-storey boutiques",
+    "weight": 0.32,
+    "eras": "1960-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#ebe4d0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e8d8b0",
+       "weight": 0.188
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.125
+      },
+      {
+       "colour": "#d9b890",
+       "weight": 0.062
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.125
+      },
+      {
+       "colour": "#e6b8a8",
+       "weight": 0.062
+      },
+      {
+       "colour": "#a8a498",
+       "weight": 0.188
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.8,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "fibre_cement": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.2,
+     "width_share": 0.8
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 15.0,
+     "depth_m": 5.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "sen-shops-under-house",
+    "label": "Shops under a two- or three-floor house",
+    "weight": 0.26,
+    "eras": "1985-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ebe4d0",
+       "weight": 0.308
+      },
+      {
+       "colour": "#e8d8b0",
+       "weight": 0.231
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.154
+      },
+      {
+       "colour": "#d9b890",
+       "weight": 0.077
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.154
+      },
+      {
+       "colour": "#e6b8a8",
+       "weight": 0.076
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 3.0,
+     "width": 0.42,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 2.6,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "balcony with concrete balusters"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 12.0,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "sen-cantine",
+    "label": "Sheet-metal 'cantine' kiosk",
+    "weight": 0.12,
+    "eras": "1980-now",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.0,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 4.0,
+     "depth_m": 3.0,
+     "roof_form": "shed",
+     "pitch_deg": 6.0
+    }
+   },
+   {
+    "id": "sen-glazed-lowrise",
+    "label": "Low commercial block in glass and panels",
+    "weight": 0.1,
+    "eras": "2005-now",
+    "wall": {
+     "material": "metal_panel",
+     "palette": [
+      {
+       "colour": "#c4c7c7",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e6e3d8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a03a30",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 3.5,
+     "storey_m": 3.2,
+     "width": 0.85,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "frame": {
+      "colour": "#8a8f93"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.0,
+     "height_m": 2.7
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 16.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "sen-trading-house",
+    "label": "Old trading house with a veranda and tile roof",
+    "weight": 0.06,
+    "eras": "1880-1940",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e8c890",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 3.8,
+     "width": 0.36,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.8,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8563a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a4a36",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b86a48",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.5,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 18.0,
+     "depth_m": 10.0,
+     "roof_form": "hip",
+     "pitch_deg": 28.0
+    }
+   },
+   {
+    "use": "intl-block-shop",
+    "weight": 0.07
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.07
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "id": "sen-frame-midrise",
+    "label": "Plastered concrete-frame block of shops and offices",
+    "weight": 0.34,
+    "eras": "1985-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ebe4d0",
+       "weight": 0.308
+      },
+      {
+       "colour": "#e8d8b0",
+       "weight": 0.231
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.154
+      },
+      {
+       "colour": "#d9b890",
+       "weight": 0.077
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.154
+      },
+      {
+       "colour": "#e6b8a8",
+       "weight": 0.076
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 3.1,
+     "width": 0.55,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 2.8,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "slab balcony"
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 18.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "sen-glazed-midrise",
+    "label": "Office block in tinted glass and panels",
+    "weight": 0.22,
+    "eras": "2005-now",
+    "wall": {
+     "material": "glass_curtain",
+     "palette": [
+      {
+       "colour": "#4a7a9a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3f6a7a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5a8a7a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b7a86",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "curtain",
+     "bay_m": 3.6,
+     "storey_m": 3.3,
+     "width": 0.92,
+     "height": 0.8,
+     "sill_m": 0.2,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.0,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 8,
+     "width_m": 24.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "sen-sunbreaker-office",
+    "label": "Mid-century office with concrete sun-breakers",
+    "weight": 0.1,
+    "eras": "1950-1975",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ebe4d0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e8d8b0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9d0b8",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 3.6,
+     "storey_m": 3.3,
+     "width": 0.8,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.0,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 7,
+     "width_m": 30.0,
+     "depth_m": 15.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-concrete-frame-office",
+    "weight": 0.14
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.1
+   }
+  ],
+  "tower": [
+   {
+    "id": "sen-residential-tower",
+    "label": "Plastered apartment tower",
+    "weight": 0.35,
+    "eras": "1990-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f6f4ee",
+       "weight": 0.4
+      },
+      {
+       "colour": "#ebe4d0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8d8b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9b89a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.5,
+     "storey_m": 3.0,
+     "width": 0.55,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aa9c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a968c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "glazed balcony"
+    },
+    "typical": {
+     "storeys": 14,
+     "width_m": 22.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.25,
+    "typical": {
+     "storeys": 16
+    }
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.25,
+    "typical": {
+     "storeys": 15
+    },
+    "note": "Stands in for the concrete office towers of the Plateau."
+   },
+   {
+    "use": "intl-precast-residential-tower",
+    "weight": 0.15
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.38
+   },
+   {
+    "use": "intl-block-workshop",
+    "weight": 0.22
+   },
+   {
+    "id": "sen-block-warehouse",
+    "label": "Block-walled warehouse, sheet roof",
+    "weight": 0.18,
+    "eras": "1950-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#d9d0b8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c4bcaa",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a498",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 5.0,
+     "storey_m": 6.0,
+     "width": 0.6,
+     "height": 0.1,
+     "sill_m": 4.2,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.6,
+     "height_m": 4.0
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.5,
+      "corrugated_metal": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9892",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7d7b76",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a5a42",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 36.0,
+     "depth_m": 18.0,
+     "roof_form": "gable",
+     "pitch_deg": 14.0
+    }
+   },
+   {
+    "id": "sen-open-workshop",
+    "label": "Informal workshop shed",
+    "weight": 0.16,
+    "eras": "1980-now",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#8f969c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a5a42",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.4,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 6.0,
+     "roof_form": "shed",
+     "pitch_deg": 6.0
+    }
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.06
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "sen-thatched-store-hut",
+    "label": "Thatched hut for stores, cooking or animals",
+    "weight": 0.26,
+    "eras": "to now",
+    "note": "Round plan cannot be expressed.",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#b8936a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a87e58",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9a57a",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.8,
+     "height_m": 1.6
+    },
+    "roof": {
+     "materials": {
+      "thatch": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a8660",
+       "weight": 0.6
+      },
+      {
+       "colour": "#7d6c4c",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 3.5,
+     "depth_m": 3.5,
+     "roof_form": "hip",
+     "pitch_deg": 40.0
+    }
+   },
+   {
+    "id": "sen-banco-outbuilding",
+    "label": "Earth-walled store, sheet roof",
+    "weight": 0.24,
+    "eras": "1960-now",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#b8936a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a87e58",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9a57a",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 1.8
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 6.0,
+     "depth_m": 4.0,
+     "roof_form": "shed",
+     "pitch_deg": 8.0
+    }
+   },
+   {
+    "id": "sen-block-farm-store",
+    "label": "Block store with a sheet roof",
+    "weight": 0.22,
+    "eras": "1975-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#a8a498",
+       "weight": 0.5
+      },
+      {
+       "colour": "#98948a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a4",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.6,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "fibre_cement": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9892",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7d7b76",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a5a42",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 6.0,
+     "roof_form": "gable",
+     "pitch_deg": 12.0
+    }
+   },
+   {
+    "id": "sen-stock-shelter",
+    "label": "Pole-and-thatch shelter",
+    "weight": 0.12,
+    "eras": "to now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7a6a56",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a7a64",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5e5246",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "roof": {
+     "materials": {
+      "thatch": 0.7,
+      "corrugated_metal": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a8660",
+       "weight": 0.6
+      },
+      {
+       "colour": "#7d6c4c",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 6.0,
+     "depth_m": 4.0,
+     "roof_form": "shed",
+     "pitch_deg": 8.0
+    }
+   },
+   {
+    "id": "sen-poultry-house",
+    "label": "Long poultry house",
+    "weight": 0.08,
+    "eras": "1990-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#a8a498",
+       "weight": 0.5
+      },
+      {
+       "colour": "#98948a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a4",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 4.0,
+     "storey_m": 2.8,
+     "width": 0.85,
+     "height": 0.4,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.1
+      }
+     ],
+     "kind": "single",
+     "width_m": 1.0,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.7,
+      "fibre_cement": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 40.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 12.0
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.08
+   }
+  ]
+ }
+}

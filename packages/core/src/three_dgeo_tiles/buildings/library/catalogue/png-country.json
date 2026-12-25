@@ -1,0 +1,152 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "png-block-townhouse-row": {
+   "description": "One house of a row. The newer three-storey rendered townhouse of Port Moresby's hillsides, with a low single-pitch roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-bush-material-house": {
+   "description": "The village house of the coast, islands and lowlands, where most Papua New Guineans live: split-palm or woven bamboo walls on a pole frame raised on stilts, under a steep sago-leaf thatch roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement. Least sure of: its weight: most of the country's people are rural, but tiles are mostly built for towns.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-compound-apartment-block": {
+   "description": "The apartment block of Port Moresby: three or four storeys of rendered concrete with deep balconies under a low iron roof, inside a fenced and guarded compound, often stepped down a hillside.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-compound-townhouse-row": {
+   "description": "One house of a row. The company and rental townhouse of Port Moresby and Lae: a row of two-storey block or sheet-clad units inside a security fence, each with a carport and upper balcony.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-high-set-duplex": {
+   "description": "Two high-set sheet-clad dwellings under one roof, drawn as the pair; common staff housing.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-high-set-house": {
+   "description": "The standard town house of Port Moresby, Lae and every government station: a light timber-framed house clad in fibre-cement sheet or weatherboard, raised a storey on steel or concrete posts, with louvre windows, an outside stair and a low corrugated iron roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-highlands-house": {
+   "description": "The highlands village house: low, set on the ground, walls of woven cane or split timber, a thick kunai-grass thatch roof and no windows. Many are round or oval. Weathered dark; the darkest house in the pack.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement. Least sure of: its weight and its present-day share against iron-roofed houses.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-highlands-village-house": {
+   "description": "The low windowless highlands house of woven cane walls and kunai-grass thatch, among the garden plots.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-large-high-set-house": {
+   "description": "The larger senior-staff house: high-set, L-shaped, weatherboard or sheet, with a veranda in the angle and a hipped iron roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-low-set-duplex": {
+   "description": "Two low-set sheet-clad dwellings under one iron roof, drawn as the pair.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-low-set-house": {
+   "description": "The smaller government and housing-commission house: the same light sheet-clad house with louvres and an iron roof, on short stumps or a slab.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-market-shelter": {
+   "description": "The town market: long iron roofs on posts over concrete tables, open on all sides.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-modern-block-house": {
+   "description": "The newer executive house of Port Moresby and Lae: two storeys of rendered block with security grilles and an upper veranda under a hipped coloured-steel roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-open-sided-iron-shed": {
+   "description": "A steel or timber frame with an iron roof and half-height or no walls: workshops, timber yards, produce and vehicle shelters.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-plantation-labour-quarters": {
+   "description": "A long single-storey row of rooms for plantation workers, sheet-clad under an iron roof, drawn as the whole row.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-plantation-shed": {
+   "description": "The processing and store shed of an oil palm, copra, cocoa or coffee plantation: corrugated iron on a steel or timber frame.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-rendered-office-block": {
+   "description": "The office building of downtown Port Moresby, Waigani and Lae: three to six storeys of painted concrete with sunshades over bands of windows.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-settlement-house": {
+   "description": "The house of the urban settlements where much of the town population lives: a timber frame on short posts walled in corrugated iron, offcut boards or plywood, with a low iron roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-single-quarters-row": {
+   "description": "One room of a row. A long single-storey row of single rooms opening onto a shared veranda: police, plantation, mission and company quarters.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-trade-store": {
+   "description": "The trade store: a single-storey block or iron building with a barred serving front and an awning on posts, in every town, station and roadside market.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-two-storey-flats": {
+   "description": "An older two-storey block of four to eight flats: block below, sheet cladding above, louvres, an outside stair and access balcony.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-two-storey-town-building": {
+   "description": "The two-storey shop and office building of a town centre: painted concrete, grilled shopfronts under an awning, offices above.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-village-bush-house": {
+   "description": "The gardening family's house in a lowland or coastal village: woven or split-palm walls on stilts under sago thatch.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "png-village-iron-roof-house": {
+   "description": "The \"permanent\" village house: sawn timber or sheet walls on posts under a corrugated iron roof that fills a water tank.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

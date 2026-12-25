@@ -1,0 +1,242 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "ind-acp-glass-office": {
+   "description": "A commercial building of the 2000s onward: silver, blue or red composite panels with strips of reflective glass.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-acp-office-tower": {
+   "description": "A commercial tower with bands of composite panel and tinted glass.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-acp-showroom": {
+   "description": "A newer shop, bank branch, jeweller or vehicle showroom with a front of aluminium composite panels and tinted glass over a plain concrete building.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-arcaded-commercial": {
+   "description": "The stone or stuccoed commercial building of the old business districts of Mumbai, Kolkata and Chennai: tall storeys, arched windows, a covered footpath arcade.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Common only in the old port cities and some princely capitals.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-bare-frame-block": {
+   "description": "A self-built block of rented rooms or flats on the edge of a city: concrete frame and bare brick infill, only the street front plastered, if at all.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-brick-farm-store": {
+   "description": "A small bare-brick building in the fields for the tube-well pump, tools or grain.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-brick-shed-sheet-roof": {
+   "description": "The older small factory and warehouse (godown): brick walls, bare or colour-washed, steel or timber trusses, a roof of asbestos-cement or metal sheets.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-builder-floor": {
+   "description": "One house of a row: a rebuilt plot in Delhi and other northern cities with parking on the open ground floor and one flat on each of four floors, a showy front in paint, tile and stone strips.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-bungalow-l-plan": {
+   "description": "The plotted-colony house of the middle class: two storeys, a projecting wing with a car porch below and a balcony above, large grilled windows, painted white or cream with a stone or tile accent.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-cattle-shed": {
+   "description": "A low shed for cattle and fodder beside the house: brick piers or a back wall, open front, sheet or thatch roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-chawl": {
+   "description": "The old workers' tenement of Mumbai and other mill towns: single rooms along an open gallery on each floor, timber or iron railings, a tiled or sheet roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Outside Mumbai and Ahmedabad this type is rare.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-colony-quarters-row": {
+   "description": "One house of a row: government, railway or company quarters and housing-board row houses, plain two-storey fronts in weathered cream or yellow colour-wash.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-commercial-complex-lowrise": {
+   "description": "Shops on the ground floor and offices, clinics and coaching classes above, reached by an open corridor; the front is covered in signboards.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-commercial-rendered-midrise": {
+   "description": "The usual city-centre commercial building: five to seven storeys of painted concrete with bands of windows, shops below, signboards and air-conditioner units over the front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-courtyard-house": {
+   "description": "A village house of the north and west: rooms on three sides of an open court, few and small windows to the lane, a wide double door, flat roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Drawn as a U; real plans vary and the court is often closed by a wall.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-exposed-brick-house": {
+   "description": "A fired-brick house left without plaster, common across the northern plains and on town edges everywhere: one or two rooms deep, flat slab roof, small windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The share of unplastered houses is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-housing-board-flats": {
+   "description": "Long, plain four-storey blocks of public housing, colour-washed yellow or cream and streaked by the monsoon, with open stairs and residents' own enclosed balconies.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-informal-brick-row": {
+   "description": "One house of a row: a room or two per floor in bare or part-plastered brick, a roof of asbestos-cement or metal sheets, the upper room reached by an outside ladder or stair.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Informal housing ranges from sheet-and-tarpaulin shelters to four-storey brick.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-kutcha-house": {
+   "description": "The kutcha house of poorer villages, now a shrinking share: mud walls, sometimes whitewashed or painted with a coloured band, a low roof of thatch or half-round country tiles.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-mud-thatch-hut": {
+   "description": "A labourer's or small farmer's hut: mud or wattle-and-daub walls, steep thatch roof with low eaves.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-northlight-mill": {
+   "description": "A textile mill or engineering works of the colonial and early independence years: stone or brick walls and rows of north-light roofs.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Many have been cleared; the share is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-old-town-house": {
+   "description": "One house of a row in an old bazaar quarter: tall and narrow, lime-plastered and colour-washed, shuttered portrait windows, a projecting timber or iron balcony.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Old towns differ greatly between regions; this is a northern and western average.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-older-concrete-tower": {
+   "description": "An office or apartment tower of the 1970s to 1990s, as at Nariman Point in Mumbai: a weathered concrete grid of sunshades and square windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-plot-row-house": {
+   "description": "One house of a row: the commonest town house, built to both side boundaries on a narrow plot, plastered and painted front with balconies and grilles, blank side walls, flat roof with a water tank.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-poultry-shed": {
+   "description": "A long, low, mesh-sided broiler or layer shed with a sheet roof, common around the southern and western cities.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-rcc-factory-block": {
+   "description": "A flat-roofed block of two to four storeys for garments, printing, light engineering or small units in an industrial estate ('gala' buildings).",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-rcc-house-single-storey": {
+   "description": "A one-storey plastered brick house under a flat concrete slab, often with columns left standing on the roof for a later storey, and a small front veranda.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-rcc-house-two-storey": {
+   "description": "The ordinary pucca house of towns and better-off villages: brick walls in a concrete frame, plastered and painted in cream, yellow, pink or pale green, a flat roof used as a terrace with a parapet and a stair head, a front balcony and steel window grilles.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-residential-tower": {
+   "description": "The apartment tower of the big cities: fifteen to forty storeys of painted concrete in cream with brown, orange or grey bands, stacked balconies and service ducts.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-sheet-roof-shop": {
+   "description": "A one-room roadside shop, tea stall or repair shed in brick or sheet with a lean-to metal roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-shutter-shophouse": {
+   "description": "The ordinary bazaar building: rolling steel shutters and signboards at street level, two floors of rooms above with a balcony, flat roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-single-storey-shop-row": {
+   "description": "A row of small lock-up shops, each a shutter wide, under one flat slab that juts out as a canopy.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-society-midrise": {
+   "description": "A lift-served block in a gated housing society, common in Mumbai, Pune, Bengaluru, Hyderabad and the Delhi region: painted concrete with stacked balconies.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-stilt-apartment": {
+   "description": "A developer's block of the last twenty years: parking under the building on columns, four or five floors of flats, textured paint in cream with brown, grey or orange bands.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-tiled-farmhouse": {
+   "description": "The farmhouse of the Deccan, central India and the south: mud-plastered or lime-washed walls under a low roof of clay tiles, a veranda along the yard.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-tiled-roof-house": {
+   "description": "The house of Kerala, the Konkan and coastal Karnataka, and of older southern towns: plastered laterite or brick, a hipped roof of red interlocking clay tiles with deep eaves, a pillared front veranda.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-tiled-street-house": {
+   "description": "One house of a row in a southern town or village street: a long narrow house sharing side walls, a raised sitting veranda (thinnai) to the street, roof of clay tiles sloping to the street.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-village-pucca-farmhouse": {
+   "description": "A farmer's pucca house: plastered and brightly painted brick under a flat slab, a front veranda on columns, stair to the roof where crops are dried.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ind-walkup-flats": {
+   "description": "The ordinary small apartment building: a concrete frame with plastered brick infill, painted in two colours, balconies with grilles and drying clothes, water tanks on the roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in India, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

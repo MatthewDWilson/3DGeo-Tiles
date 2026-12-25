@@ -1,0 +1,9 @@
+# uzb-country (Uzbekistan): first draft, writer's general knowledge, no sources consulted
+- Looks: 49 (31 own, 18 shared uses). detached 7, attached 5, apartment 7 (2 shared), shop 7 (3 shared), midrise 6 (4 shared), tower 5 (4 shared), shed 6 (4 shared), farm 6 (1 shared).
+- Most characteristic: the single-storey courtyard house (hovli) of pale yellow brick (0.30) or clay (0.18) with a veranda on the yard side; old-quarter houses with a blank street wall and a gate; white standard-design rural houses with coloured metal-tile roofs; four-storey panel blocks with concrete sun-screens (0.25); wedding halls; white stone-faced public offices.
+- Non-rectangular houses: `uzb-hovli-yellow-brick` (L), `uzb-hovli-clay` (L), `uzb-new-two-storey-house` (U); farm `uzb-farm-courtyard-house` (U).
+- Dark: rare; `uzb-dark-modern-house` (0.04).
+- Regions that would need their own pack: Tashkent city (blocks and towers); the Fergana valley (dense brick courtyard houses); Khorezm and Karakalpakstan (flat-roofed clay houses); Samarkand, Bukhara and the south (clay, old quarters).
+- Least sure of: the weight of clay against fired brick houses today; how far the standard rural houses have spread; whether detached or attached is the right class for courtyard houses that share walls; storeys of new blocks; farm buildings.
+- Materials missing: an earth (clay on beams) flat roof, drawn with `concrete_slab` and `membrane`; rammed clay (paxsa) uses `adobe`; marble facing uses `stone_ashlar`.
+- Cannot be expressed: a house that turns its back to the street (veranda and windows on the yard side, a gate and wall on the street); the yard as part of the plot; concrete sun-screen lattices (panjara) in front of windows; timber columns and painted ceilings of the veranda; a shop built into the street side of a house.

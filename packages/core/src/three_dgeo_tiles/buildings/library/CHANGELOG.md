@@ -1,5 +1,10 @@
 # Building style library: changelog
 
+## 0.4.0 — 2026-12-25
+
+- Country-wide packs `<iso3>-country` for 128 countries the survey does not cover yet (Europe, Asia, the Pacific, Latin America and the Caribbean, Africa and the Middle East; 6,028 looks). They are first drafts from general knowledge, with no sources consulted: confidence is low, and each pack's note says which regions would need their own pack.
+- The catalogue entries of the packs moved from `catalogue.json` to one file per pack, `catalogue/<pack_id>.json` (the single file had passed the repository's 2 MB limit). `packs.load_catalogue()` reads both.
+
 ## 0.3.0 — 2026-12-24
 
 - A pack for every region of the survey: 71 packs, 3,425 looks.

@@ -1,0 +1,152 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "pol-blizniak": {
+   "description": "Drawn as the pair. Two rendered houses under one roof, from interwar colonies to recent estates.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-brick-barn": {
+   "description": "Large red-brick barn or stable with a tiled or fibre-cement gable roof, on the farms and former estates of the west and north.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-brick-era-block": {
+   "description": "Three- to five-storey block of rendered brick from before the large-panel years, with small balconies and a low hip or flat roof; socialist-realist estates and the plain blocks after them.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-brick-factory": {
+   "description": "Multi-storey red-brick mill or works building with rows of arched windows, as in Łódź, Upper Silesia, Żyrardów and Bielsko.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-brick-village-house": {
+   "description": "Single-storey or one-and-a-half-storey bare red-brick house with a tiled gable roof, standing eaves-on to the road: the villages of Greater Poland, Pomerania, Silesia, Warmia and Masuria.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-catalogue-house-gable": {
+   "description": "The catalogue house built in great numbers since the 1990s: one storey and a lived-in attic under a steep gable roof of clay, concrete or pressed-metal tile, white or cream render, often a garage in a side wing.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-dark-szeregowiec": {
+   "description": "Dark variant. One house of a row, flat-roofed, in graphite panels or dark render.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-developer-block": {
+   "description": "The blocks built in great numbers since 2000: four to eight storeys, white and grey render with graphite or timber-look panels, flat roof, glass-fronted balconies, a fenced plot.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-familok": {
+   "description": "Two- or three-storey dark red-brick block of workers' flats, with red- or green-painted window reveals, in rows through the Upper Silesian mining towns; similar brick rows in Łódź.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-flat-roof-szeregowiec": {
+   "description": "One house of a row. Two- or three-storey rendered row house with a flat roof, garage below, wide windows and a loggia.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-hollow-block-outbuilding": {
+   "description": "Small bare block or hollow-clay-block shed, garage and store in the farmyard, under a single-pitch or low gable roof.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-kamienica": {
+   "description": "The city tenement of three to five tall storeys, with an ornamented rendered front (often grey and unrepaired) or bare brick, around a narrow courtyard: Łódź, Kraków, Wrocław, Poznań, Warsaw's Praga, Szczecin.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-kamienica-commercial": {
+   "description": "Pre-war city-centre building of four to six tall storeys with shopfronts below and an ornamented rendered front.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-kostka": {
+   "description": "The self-built house of the 1960s to 1980s, found in every town and village: a two-storey box about ten metres square of rendered block, flat roof, living floor over a raised basement, a balcony on the front; grey when bare, now often insulated and painted.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-masonry-cowshed": {
+   "description": "The ordinary farm building of the family farms: a long low range of block or brick, rendered or bare, with small windows and a gable roof of fibre cement or metal sheet.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-modern-barn-house": {
+   "description": "Dark variant. The fashionable house since about 2015: a long plain gabled form with no eaves, graphite standing-seam or flat tile roof, white render with dark boards or all dark.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-multi-hip-house": {
+   "description": "House of the 1990s and 2000s on an L plan under a hipped roof of red or graphite tile with wide eaves, cream or yellow render, a columned porch.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-precast-concrete-hall": {
+   "description": "Hall of precast concrete frames and panels with strip windows and a low or flat roof.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-recent-bungalow": {
+   "description": "Recent single-storey house on an L plan under a shallow hip or gable roof of graphite tile, white render.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-recent-szeregowiec": {
+   "description": "One house of a row. Two storeys and an attic, white or grey render with graphite or timber-look panels, a gable roof of dark tile; the suburban estates of every large city.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-small-town-kamieniczka": {
+   "description": "One house of a row. Two- or three-storey rendered house on a market square or main street with a pastel front and a tiled roof with its eaves to the street.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-timber-barn": {
+   "description": "Timber-framed barn clad in grey or dark weathered vertical boards with a wide wagon door in the long side.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-timber-village-house": {
+   "description": "Single-storey log or boarded house, painted or weathered, with a gable or half-hipped roof now mostly of fibre cement or metal sheet: Podlasie, the Lublin region, Mazovia and the mountain south.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. A shrinking share of the stock; the weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pol-town-shop-house": {
+   "description": "Two- or three-storey rendered building on a town street with shopfronts below and flats above.",
+   "evidence": "The writer's general knowledge of Poland, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

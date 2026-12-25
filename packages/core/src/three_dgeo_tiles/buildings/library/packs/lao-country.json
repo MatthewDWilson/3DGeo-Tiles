@@ -1,0 +1,3453 @@
+{
+ "format": 1,
+ "id": "lao-country",
+ "version": "0.1.0",
+ "region": "lao-country",
+ "name": "Laos",
+ "description": "All of Laos as one first draft: timber houses on stilts, many with a plastered brick ground floor, villas with large coloured tiled roofs, shophouse rows, rice barns on stilts, white public buildings under steep red roofs, and tin-roofed sheds; few apartment blocks and very few towers.",
+ "evidence": {
+  "survey": "none: the country is not in the building-style survey yet",
+  "confidence": "low",
+  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in Laos, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. The apartment and tower classes (few such buildings exist) are the weakest."
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.338,
+    "2": 0.508,
+    "3": 0.154
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "gable": 0.72,
+    "hip": 0.28
+   },
+   "pitch_deg": [
+    22.0,
+    32.0
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.206,
+    "2": 0.292,
+    "3": 0.388,
+    "4": 0.114
+   },
+   "storey_m": 3.2,
+   "roof_forms": {
+    "flat": 0.57,
+    "gable": 0.23,
+    "shed": 0.2
+   },
+   "pitch_deg": [
+    10.0,
+    28.0
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "2": 0.068,
+    "3": 0.256,
+    "4": 0.224,
+    "5": 0.112,
+    "6": 0.18,
+    "7": 0.06,
+    "8": 0.02,
+    "10": 0.06,
+    "12": 0.02
+   },
+   "storey_m": 3.1,
+   "roof_forms": {
+    "flat": 0.66,
+    "gable": 0.34
+   },
+   "pitch_deg": [
+    15.0,
+    15.0
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.44,
+    "2": 0.44,
+    "3": 0.12
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 0.62,
+    "gable": 0.28,
+    "hip": 0.1
+   },
+   "pitch_deg": [
+    15.0,
+    30.0
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.028,
+    "4": 0.176,
+    "5": 0.384,
+    "6": 0.332,
+    "7": 0.08
+   },
+   "storey_m": 3.4,
+   "roof_forms": {
+    "flat": 0.84,
+    "hip": 0.16
+   },
+   "pitch_deg": [
+    30.0,
+    30.0
+   ]
+  },
+  "tower": {
+   "storeys": {
+    "14": 0.14,
+    "18": 0.48,
+    "22": 0.32,
+    "26": 0.06
+   },
+   "storey_m": 3.3,
+   "roof_forms": {
+    "flat": 1
+   }
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 1
+   },
+   "storey_m": 5.9,
+   "roof_forms": {
+    "gable": 0.94,
+    "flat": 0.06
+   },
+   "pitch_deg": [
+    8.0,
+    18.0
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.476,
+    "2": 0.416,
+    "3": 0.108
+   },
+   "storey_m": 2.4,
+   "roof_forms": {
+    "gable": 1
+   },
+   "pitch_deg": [
+    22.0,
+    32.0
+   ]
+  }
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "lao-half-masonry-stilt-house",
+    "label": "Lao house with a masonry ground floor and timber above",
+    "weight": 0.22,
+    "eras": "1985-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.278
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.222
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.167
+      },
+      {
+       "colour": "#f0d9c0",
+       "weight": 0.111
+      },
+      {
+       "colour": "#e9c39a",
+       "weight": 0.056
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.056
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.11
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.7,
+     "width": 0.38,
+     "height": 0.48,
+     "sill_m": 0.8,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "fibre_cement": 0.2,
+      "concrete_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a03a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.7
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 0.6
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 30.0
+    }
+   },
+   {
+    "id": "lao-timber-stilt-house",
+    "label": "Lao timber house on stilts",
+    "weight": 0.2,
+    "eras": "to now",
+    "note": "The lower storey stands for the open space under the house; the bare brown timber is the pack's dark variant.",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7a5a40",
+       "weight": 0.364
+      },
+      {
+       "colour": "#5e4634",
+       "weight": 0.273
+      },
+      {
+       "colour": "#8f7658",
+       "weight": 0.182
+      },
+      {
+       "colour": "#4a3a2e",
+       "weight": 0.181
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 2.5,
+     "width": 0.35,
+     "height": 0.48,
+     "sill_m": 0.8,
+     "frame_m": 0.05,
+     "shutters": 0.8
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.2,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "fibre_cement": 0.2,
+      "concrete_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a03a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.7
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 0.6
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 7.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 32.0
+    }
+   },
+   {
+    "id": "lao-rendered-villa",
+    "label": "Two-storey rendered villa with a tiled roof",
+    "weight": 0.2,
+    "eras": "1995-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.278
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.222
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.167
+      },
+      {
+       "colour": "#f0d9c0",
+       "weight": 0.111
+      },
+      {
+       "colour": "#e9c39a",
+       "weight": 0.056
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.056
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.11
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 3.2,
+     "width": 0.48,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.6,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.5,
+      "corrugated_metal": 0.4,
+      "clay_pantile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8563a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a7a4a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b86a48",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.7
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "balustraded balcony"
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 3.0,
+     "width_share": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 11.0,
+     "roof_form": "hip",
+     "pitch_deg": 30.0
+    }
+   },
+   {
+    "id": "lao-single-storey-brick-house",
+    "label": "Single-storey plastered brick house",
+    "weight": 0.16,
+    "eras": "1990-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.278
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.222
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.167
+      },
+      {
+       "colour": "#f0d9c0",
+       "weight": 0.111
+      },
+      {
+       "colour": "#e9c39a",
+       "weight": 0.056
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.056
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.11
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 3.0,
+     "width": 0.42,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.7,
+      "concrete_tile": 0.2,
+      "fibre_cement": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a03a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a7a4a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 22.0
+    }
+   },
+   {
+    "id": "lao-l-plan-villa",
+    "label": "Villa with a projecting wing, L plan",
+    "weight": 0.08,
+    "eras": "2000-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.278
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.222
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.167
+      },
+      {
+       "colour": "#f0d9c0",
+       "weight": 0.111
+      },
+      {
+       "colour": "#e9c39a",
+       "weight": 0.056
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.056
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.11
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 3.2,
+     "width": 0.48,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.6,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.5,
+      "corrugated_metal": 0.4,
+      "clay_pantile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8563a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a7a4a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b86a48",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.7
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "balustraded balcony"
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.5,
+     "width_share": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 10.0,
+     "roof_form": "hip",
+     "pitch_deg": 30.0,
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      4.0
+     ]
+    }
+   },
+   {
+    "id": "lao-stilt-house-kitchen-wing",
+    "label": "Stilt house with a kitchen wing, L plan",
+    "weight": 0.07,
+    "eras": "to now",
+    "note": "The lower storey stands for the open space under the house.",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7a5a40",
+       "weight": 0.364
+      },
+      {
+       "colour": "#5e4634",
+       "weight": 0.273
+      },
+      {
+       "colour": "#8f7658",
+       "weight": 0.182
+      },
+      {
+       "colour": "#4a3a2e",
+       "weight": 0.181
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 2.5,
+     "width": 0.35,
+     "height": 0.48,
+     "sill_m": 0.8,
+     "frame_m": 0.05,
+     "shutters": 0.8
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.2,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "fibre_cement": 0.2,
+      "concrete_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a03a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.7
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 9.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 32.0,
+     "plan": "L",
+     "wing_m": [
+      4.0,
+      4.0
+     ]
+    }
+   },
+   {
+    "id": "lao-bamboo-house",
+    "label": "Bamboo and timber house, thatch or tin",
+    "weight": 0.07,
+    "eras": "to now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#c9b07a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b59a66",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a8660",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 2.6,
+     "storey_m": 2.3,
+     "width": 0.28,
+     "height": 0.35,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "thatch": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a8660",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7d6c4c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 5.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 30.0
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "lao-shophouse",
+    "label": "Concrete shophouse",
+    "weight": 0.45,
+    "eras": "1985-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.278
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.222
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.167
+      },
+      {
+       "colour": "#f0d9c0",
+       "weight": 0.111
+      },
+      {
+       "colour": "#e9c39a",
+       "weight": 0.056
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.056
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.11
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.4,
+     "width": 0.6,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.4,
+     "height_m": 2.9
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.5,
+      "concrete_slab": 0.3,
+      "concrete_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "balcony with grille"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 4.0,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "lao-rental-room-row",
+    "label": "Row of rental rooms",
+    "weight": 0.2,
+    "eras": "2000-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#d9d0b8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5b0a4",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.5,
+     "storey_m": 2.8,
+     "width": 0.22,
+     "height": 0.3,
+     "sill_m": 1.1,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 3.5,
+     "depth_m": 6.0,
+     "roof_form": "shed",
+     "pitch_deg": 10.0
+    }
+   },
+   {
+    "id": "lao-colonial-shophouse",
+    "label": "Older two-storey shophouse",
+    "weight": 0.15,
+    "eras": "1900-1960",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9d0b8",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.2,
+     "storey_m": 3.3,
+     "width": 0.42,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.05,
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.6,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "corrugated_metal": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8563a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a4a36",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b86a48",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 4.5,
+     "depth_m": 14.0,
+     "roof_form": "gable",
+     "pitch_deg": 28.0
+    }
+   },
+   {
+    "id": "lao-modern-townhouse",
+    "label": "Modern townhouse",
+    "weight": 0.12,
+    "eras": "2010-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e6e0d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.5,
+     "storey_m": 3.3,
+     "width": 0.62,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.4,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "glass-railed balcony"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 5.0,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "lao-timber-shop-row",
+    "label": "Timber shop-dwelling in a row",
+    "weight": 0.08,
+    "eras": "to 1990",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7a5a40",
+       "weight": 0.364
+      },
+      {
+       "colour": "#5e4634",
+       "weight": 0.273
+      },
+      {
+       "colour": "#8f7658",
+       "weight": 0.182
+      },
+      {
+       "colour": "#4a3a2e",
+       "weight": 0.181
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.4,
+     "storey_m": 2.7,
+     "width": 0.4,
+     "height": 0.48,
+     "sill_m": 0.8,
+     "frame_m": 0.05,
+     "shutters": 0.8
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.6,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 4.5,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 25.0
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "id": "lao-small-apartment-block",
+    "label": "Small apartment or dormitory block",
+    "weight": 0.34,
+    "eras": "2000-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.278
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.222
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.167
+      },
+      {
+       "colour": "#f0d9c0",
+       "weight": 0.111
+      },
+      {
+       "colour": "#e9c39a",
+       "weight": 0.056
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.056
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.11
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.5,
+     "storey_m": 3.0,
+     "width": 0.45,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.5,
+      "concrete_slab": 0.3,
+      "concrete_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 1.0,
+     "kind": "access gallery"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 30.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 15.0
+    }
+   },
+   {
+    "id": "lao-serviced-apartment",
+    "label": "Serviced-apartment building",
+    "weight": 0.22,
+    "eras": "2008-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e6e0d2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9b89a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 3.1,
+     "width": 0.55,
+     "height": 0.48,
+     "sill_m": 0.8,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "concrete_tile": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "railed balcony"
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 18.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "lao-flats-over-shops",
+    "label": "Flats over a row of shops",
+    "weight": 0.16,
+    "eras": "1990-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.278
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.222
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.167
+      },
+      {
+       "colour": "#f0d9c0",
+       "weight": 0.111
+      },
+      {
+       "colour": "#e9c39a",
+       "weight": 0.056
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.056
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.11
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.3,
+     "width": 0.55,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.4,
+     "height_m": 2.9
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "corrugated_metal": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "balcony with grille"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 20.0,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "lao-older-state-flats",
+    "label": "Older state walk-up flats",
+    "weight": 0.1,
+    "eras": "1960-1990",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#d9d0b8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8e2d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b5b0a4",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.9,
+     "width": 0.4,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "corrugated_metal": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "access gallery"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 36.0,
+     "depth_m": 11.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "lao-midrise-condominium",
+    "label": "Mid-rise condominium",
+    "weight": 0.1,
+    "eras": "2014-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e6e0d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 3.1,
+     "width": 0.55,
+     "height": 0.48,
+     "sill_m": 0.8,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "glass-railed balcony"
+    },
+    "typical": {
+     "storeys": 10,
+     "width_m": 26.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-glazed-apartment-block",
+    "weight": 0.08
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "id": "lao-shophouse-shop",
+    "label": "Shophouse used for trade",
+    "weight": 0.3,
+    "eras": "1985-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.278
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.222
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.167
+      },
+      {
+       "colour": "#f0d9c0",
+       "weight": 0.111
+      },
+      {
+       "colour": "#e9c39a",
+       "weight": 0.056
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.056
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.11
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.4,
+     "width": 0.6,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.4,
+     "height_m": 2.9
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.5,
+      "concrete_slab": 0.3,
+      "concrete_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 4.0,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "lao-roadside-shop",
+    "label": "Roadside shop or noodle house",
+    "weight": 0.18,
+    "eras": "to now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#8f7658",
+       "weight": 0.4
+      },
+      {
+       "colour": "#7a5a40",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9b07a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.8
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.0,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 6.0,
+     "roof_form": "gable",
+     "pitch_deg": 18.0
+    }
+   },
+   {
+    "id": "lao-panel-front-shop",
+    "label": "Bank, mart or phone shop with a panel front",
+    "weight": 0.12,
+    "eras": "2008-now",
+    "wall": {
+     "material": "metal_panel",
+     "palette": [
+      {
+       "colour": "#c4c7c7",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a03a30",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9a23a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 4.0,
+     "storey_m": 3.6,
+     "width": 0.85,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.5,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "corrugated_metal": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "lao-market-hall",
+    "label": "Covered market (talat)",
+    "weight": 0.1,
+    "eras": "1975-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#e6e2d6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 5.0,
+     "storey_m": 4.5,
+     "width": 0.8,
+     "height": 0.2,
+     "sill_m": 3.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 3.5
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 1.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 40.0,
+     "depth_m": 30.0,
+     "roof_form": "gable",
+     "pitch_deg": 15.0
+    }
+   },
+   {
+    "id": "lao-colonial-commercial-building",
+    "label": "French-period commercial building",
+    "weight": 0.1,
+    "eras": "1900-1950",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 3.6,
+     "width": 0.4,
+     "height": 0.52,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.0,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8563a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a4a36",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b86a48",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.0,
+     "width_share": 0.8
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 16.0,
+     "depth_m": 12.0,
+     "roof_form": "hip",
+     "pitch_deg": 30.0
+    }
+   },
+   {
+    "use": "intl-block-shop",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-glazed-showroom",
+    "weight": 0.08,
+    "note": "Car and motorbike showrooms on the main roads."
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "id": "lao-rendered-commercial-midrise",
+    "label": "Rendered concrete commercial building",
+    "weight": 0.3,
+    "eras": "1995-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e6e0d2",
+       "weight": 0.4
+      },
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.4,
+     "width": 0.6,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.4,
+     "height_m": 2.9
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 18.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "lao-panel-glass-office",
+    "label": "Office in composite panel and tinted glass",
+    "weight": 0.18,
+    "eras": "2008-now",
+    "wall": {
+     "material": "metal_panel",
+     "palette": [
+      {
+       "colour": "#c4c7c7",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a03a30",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9a23a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 3.6,
+     "storey_m": 3.5,
+     "width": 0.9,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.5,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 22.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "lao-hotel-tiled-roof",
+    "label": "Hotel or ministry with a Lao-style tiled roof",
+    "weight": 0.16,
+    "eras": "1995-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 3.3,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.0,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.7,
+      "clay_pantile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8563a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a3a30",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b86a48",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.8
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "balustraded balcony"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 4.0,
+     "width_share": 0.3
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 34.0,
+     "depth_m": 18.0,
+     "roof_form": "hip",
+     "pitch_deg": 30.0
+    }
+   },
+   {
+    "use": "intl-concrete-frame-office",
+    "weight": 0.14,
+    "note": "Government offices."
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.1
+   }
+  ],
+  "tower": [
+   {
+    "id": "lao-hotel-condominium-tower",
+    "label": "Painted concrete hotel or condominium tower",
+    "weight": 0.4,
+    "eras": "2010-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e6e0d2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9b89a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 3.1,
+     "width": 0.55,
+     "height": 0.48,
+     "sill_m": 0.8,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.0,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "railed balcony"
+    },
+    "typical": {
+     "storeys": 18,
+     "width_m": 30.0,
+     "depth_m": 22.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.3,
+    "typical": {
+     "storeys": 18
+    }
+   },
+   {
+    "use": "intl-glass-condo-tower",
+    "weight": 0.3,
+    "typical": {
+     "storeys": 22
+    }
+   }
+  ],
+  "industrial_shed": [
+   {
+    "id": "lao-block-shed-tin-roof",
+    "label": "Block-walled shed with a tin roof",
+    "weight": 0.3,
+    "eras": "1980-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e6e2d6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 5.0,
+     "storey_m": 5.0,
+     "width": 0.4,
+     "height": 0.15,
+     "sill_m": 3.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 4.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 16.0,
+     "depth_m": 30.0,
+     "roof_form": "gable",
+     "pitch_deg": 15.0
+    }
+   },
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.3
+   },
+   {
+    "use": "intl-block-workshop",
+    "weight": 0.14
+   },
+   {
+    "id": "lao-sawmill-shed",
+    "label": "Open-sided sawmill or timber shed",
+    "weight": 0.1,
+    "eras": "to now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7a5a40",
+       "weight": 0.5
+      },
+      {
+       "colour": "#5e4634",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f7658",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 5.0,
+     "storey_m": 5.0,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 30.0,
+     "roof_form": "gable",
+     "pitch_deg": 18.0
+    }
+   },
+   {
+    "id": "lao-zone-factory",
+    "label": "Factory shed in an economic zone",
+    "weight": 0.1,
+    "eras": "2005-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e6e2d6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a9c8dc",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 5.0,
+     "storey_m": 5.0,
+     "width": 0.8,
+     "height": 0.25,
+     "sill_m": 1.5,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 4.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.7,
+      "standing_seam": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 50.0,
+     "depth_m": 80.0,
+     "roof_form": "gable",
+     "pitch_deg": 10.0
+    }
+   },
+   {
+    "use": "intl-distribution-shed",
+    "weight": 0.06,
+    "typical": {
+     "width_m": 90.0,
+     "depth_m": 50.0
+    }
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "lao-farm-stilt-house",
+    "label": "Farmer's timber house on stilts",
+    "weight": 0.38,
+    "eras": "to now",
+    "note": "The lower storey stands for the open space under the house.",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7a5a40",
+       "weight": 0.364
+      },
+      {
+       "colour": "#5e4634",
+       "weight": 0.273
+      },
+      {
+       "colour": "#8f7658",
+       "weight": 0.182
+      },
+      {
+       "colour": "#4a3a2e",
+       "weight": 0.181
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 2.5,
+     "width": 0.35,
+     "height": 0.48,
+     "sill_m": 0.8,
+     "frame_m": 0.05,
+     "shutters": 0.8
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.2,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.7,
+      "fibre_cement": 0.2,
+      "thatch": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.7
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 0.6
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 32.0
+    }
+   },
+   {
+    "id": "lao-farm-brick-house",
+    "label": "Farmer's house with a masonry ground floor",
+    "weight": 0.16,
+    "eras": "1995-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.278
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.222
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.167
+      },
+      {
+       "colour": "#f0d9c0",
+       "weight": 0.111
+      },
+      {
+       "colour": "#e9c39a",
+       "weight": 0.056
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.056
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.11
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.7,
+     "width": 0.38,
+     "height": 0.48,
+     "sill_m": 0.8,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "fibre_cement": 0.2,
+      "concrete_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a03a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.7
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 0.6
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 7.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 30.0
+    }
+   },
+   {
+    "id": "lao-rice-barn",
+    "label": "Rice barn on stilts",
+    "weight": 0.16,
+    "eras": "to now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7a5a40",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f7658",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9b07a",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 2.5,
+     "storey_m": 2.2,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.7,
+      "thatch": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 3.5,
+     "depth_m": 3.5,
+     "roof_form": "gable",
+     "pitch_deg": 30.0
+    }
+   },
+   {
+    "id": "lao-upland-bamboo-house",
+    "label": "Upland bamboo house",
+    "weight": 0.1,
+    "eras": "to now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#c9b07a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b59a66",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a8660",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 2.6,
+     "storey_m": 2.3,
+     "width": 0.25,
+     "height": 0.32,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "thatch": 0.5,
+      "corrugated_metal": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a8660",
+       "weight": 0.6
+      },
+      {
+       "colour": "#7d6c4c",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 5.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 32.0
+    }
+   },
+   {
+    "id": "lao-field-hut",
+    "label": "Field hut",
+    "weight": 0.1,
+    "eras": "to now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#c9b07a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b59a66",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a8660",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 2.6,
+     "storey_m": 2.2,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "roof": {
+     "materials": {
+      "thatch": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a8660",
+       "weight": 0.6
+      },
+      {
+       "colour": "#7d6c4c",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 3.5,
+     "depth_m": 3.5,
+     "roof_form": "gable",
+     "pitch_deg": 30.0
+    }
+   },
+   {
+    "id": "lao-animal-shed",
+    "label": "Animal shelter or farm shed",
+    "weight": 0.1,
+    "eras": "to now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#8f7658",
+       "weight": 0.5
+      },
+      {
+       "colour": "#7a5a40",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a8660",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.4,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 5.0,
+     "roof_form": "gable",
+     "pitch_deg": 22.0
+    }
+   }
+  ]
+ }
+}

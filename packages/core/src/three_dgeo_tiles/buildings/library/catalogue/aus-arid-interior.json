@@ -1,0 +1,80 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "block-flats-access-balcony": {
+   "description": "Two-storey row of flats in painted concrete block reached from an open access balcony under a low steel roof, like a motel.",
+   "evidence": "New regional look. The survey found no evidence for inland apartments; the compiler's knowledge and judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, apartment_block)"
+  },
+  "brick-house-metal-roof": {
+   "description": "Single-storey brick veneer house under a corrugated steel roof, 1960 to now. Orange, cream and red brick under a low hip roof; the survey's few tile roofs (0.07) sit on this look.",
+   "evidence": "New regional look with the same id and label in aus-tasmania, aus-tropical-north and aus-arid-interior (windows, door and base start from the national look 'brick-veneer-tile-house', whose label and windows fit but whose roof is tile). The survey says brick veneer and block follow iron and fibro after about 1970 and gives metal 0.90 of roofs; wall shares are empty in the survey, so the weight is judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, detached_house)"
+  },
+  "corrugated-iron-cottage": {
+   "description": "Small light-framed cottage clad and roofed in corrugated iron, painted or bare, with sash windows and a full-width front veranda: the miner's house of Broken Hill and the Goldfields.",
+   "evidence": "New regional look. The survey says inland houses are 'light framed houses clad and roofed in corrugated iron', as the compiler's judgement supported only by the general account of the material (aus-22); it leaves wall shares empty. Weight, sizes and colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, detached_house)"
+  },
+  "corrugated-iron-mine-workshop": {
+   "description": "Tall timber- or steel-framed workshop, mill or engine shed of a mine or railway yard, clad and roofed in bare or rusted corrugated iron with a steeper roof than a modern portal shed.",
+   "evidence": "New regional look. The survey: 'mine, rail and workshop sheds in corrugated steel', judgement from the general use of the material (aus-22). Sizes and colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, industrial_shed)"
+  },
+  "corrugated-iron-store": {
+   "description": "Gabled store, hall or roadhouse framed in timber and clad entirely in corrugated iron, gable to the street, with a front veranda.",
+   "evidence": "New regional look. The survey gives corrugated metal as the only shop roof and describes iron awnings; iron-walled shops are the compiler's knowledge (aus-22 for the material generally). No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, shop_office_lowrise)"
+  },
+  "fibro-company-duplex": {
+   "description": "Single-storey pair of fibro-clad dwellings under one low gabled iron roof, built by mining companies and housing commissions; drawn as the pair.",
+   "evidence": "New regional look (close to 'fibro-duplex-pair' of aus-queensland). The survey found no evidence for attached houses inland; this is the compiler's knowledge. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, attached_house)"
+  },
+  "goldfields-stone-civic-building": {
+   "description": "Town hall, post office, court house or bank of the 1890s mining boom in stone, brick or stucco with arcaded verandas, as in Broken Hill and Kalgoorlie.",
+   "evidence": "New regional look (window and door settings start from 'adelaide-stone-public-building' of aus-south-australia). No survey row; the compiler's knowledge and judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, commercial_midrise)"
+  },
+  "inland-block-house": {
+   "description": "Single-storey painted concrete block house on a slab with an L plan, a low hipped steel roof and wide verandas and eaves, as in Alice Springs and the newer mining towns.",
+   "evidence": "New regional look. The survey says block follows iron and fibro after about 1970 (judgement); the form and colours are the compiler's knowledge. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, detached_house)"
+  },
+  "iron-clad-semi-detached-cottages": {
+   "description": "Two small corrugated-iron cottages under one roof with a shared front veranda, drawn as the pair.",
+   "evidence": "New regional look; the attached version of 'corrugated-iron-cottage'. No survey evidence; the compiler's knowledge and judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, attached_house)"
+  },
+  "iron-veranda-main-street-shop": {
+   "description": "Single-storey brick, painted or stone-fronted shop of a mining-town main street (one shop of a row) with a parapet and a bull-nosed corrugated-iron veranda on posts over the footpath.",
+   "evidence": "New regional look (close to 'stone-shop-post-veranda' of aus-south-australia and 'victorian-shop-post-veranda' of aus-victoria). The survey: main streets of one- and two-storey shops and hotels with corrugated-iron awnings and balconies, characteristic of Broken Hill (aus-24), 0.70 with awnings. Weight and colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, shop_office_lowrise)"
+  },
+  "outback-stone-cottage": {
+   "description": "Single-storey cottage of random local stone with a hipped iron roof and a front veranda, in the oldest streets of Broken Hill and the South Australian inland towns.",
+   "evidence": "New regional look (close to 'stone-villa-iron-roof' of aus-south-australia, smaller and plainer). The survey says stone is found only in the older South Australian and Broken Hill buildings; the weight is judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, detached_house)"
+  },
+  "steel-station-homestead": {
+   "description": "Single-storey pastoral station homestead on a light frame clad in corrugated steel, under a low hipped steel roof that runs out over verandas on every side.",
+   "evidence": "New regional look with the same id and label in aus-tropical-north and aus-arid-interior. The survey describes pastoral station homesteads with verandas on every side (0.80 with verandas) and corrugated-steel sheds (aus-22, aus-54); wall material and colours are judgement. No web request was made: this rests on the repository survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUS.md (aus-arid-interior, farm_building)"
+  }
+ }
+}

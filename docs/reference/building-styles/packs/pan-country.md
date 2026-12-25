@@ -1,0 +1,9 @@
+# pan-country (Panama), first draft 0.1.0, writer's general knowledge, no sources
+- Looks: 47 (26 own `pan-`, 21 shared `intl-`). Houses 7, attached 6, apartments 6, shops 7, mid-rise 5, towers 5, sheds 6, farm 5.
+- Most characteristic: one-storey painted block houses under low zinc roofs, often red (`pan-casa-bloque-zinc`), and the big estates of identical small houses (`pan-casa-barriada`, `pan-casa-adosada-barriada`); very tall painted-concrete and glass residential towers (`pan-torre-residencial`, drawn at 30 storeys); tile-roofed interior houses with a porch on the street; timber houses of the Caribbean side; former Canal Zone houses with wide eaves.
+- Non-rectangular: `pan-casa-barriada` (L), `pan-casa-residencial` (L).
+- Dark: rare; a grey and charcoal share of `pan-casa-residencial` only (about 0.01 of houses).
+- Regions needing their own pack: Panama City with San Miguelito and Panama Oeste (towers, estates, the former Canal Zone); Colon and the Caribbean coast with Bocas del Toro (timber); the central provinces (Azuero, Cocle, Veraguas: tile, quincha); Chiriqui and its highlands; the indigenous comarcas and Darien (thatch, stilts).
+- Least sure of: the weight of timber houses and old timber tenements still standing; tile-profile metal versus plain zinc on estate houses; walk-up public blocks versus private apartment buildings; the mix of tower looks.
+- Materials missing: quincha (mud and straw on cane), drawn as `adobe` or `render_rough`; cane and pole walls, drawn as timber boards; painted corrugated zinc has no colour of its own beyond the fallback palette.
+- Not expressible: houses raised on posts or over water, towers on a wider parking podium, louvred windows, an upper gallery carried on posts over the pavement (drawn as arcade plus balcony), open-sided sheds, a carport under the main roof.

@@ -1,0 +1,9 @@
+# kaz-country (Kazakhstan): first draft, writer's general knowledge, no sources consulted
+- Looks: 49 (29 own, 20 shared uses). detached 7, attached 5, apartment 7 (2 shared), shop 7 (4 shared), midrise 6 (5 shared), tower 5 (4 shared), shed 6 (4 shared), farm 6 (1 shared).
+- Most characteristic: the whitewashed single-storey 'private sector' house under fibre-cement sheet (0.28); sand-lime brick houses and blocks; five-storey panel blocks (0.22) and nine-storey slab blocks (shared, 0.20); new concrete-frame housing complexes and towers; banquet halls (toikhana); long state-farm livestock sheds.
+- Non-rectangular houses: `kaz-kottedzh-brick` (L), `kaz-stone-faced-cottage` (T), `kaz-adobe-house-south` (L); farm `kaz-village-farmstead-house` (L), `kaz-sheep-wintering-shed` (U).
+- Dark: uncommon; `kaz-dark-brick-cottage` (0.06, dark brown facing brick).
+- Regions that would need their own pack: the south (Shymkent, Turkistan, Taraz, Kyzylorda: adobe, courtyard plans, low roofs, close to Uzbekistan); the north and east (timber houses, steeper roofs, grain stores); the Caspian west (Aktau, Atyrau: shell limestone, flat roofs); Astana and Almaty (new frame blocks and towers dominate).
+- Least sure of: the split between whitewashed, sand-lime brick and new brick houses; the weight of adobe in the south; attached houses (a weak class here; two-flat houses carry it); the share of five against nine-storey blocks; farm buildings.
+- Materials missing: none essential. Shell limestone and stone tile use `stone_ashlar`; cinder block under render uses `render_rough`; composite (aluminium) panel shop fronts use `metal_panel`.
+- Cannot be expressed: the enclosed side lobby (seni) as a separate small volume; brick patterns in two colours; balconies glazed in differently flat by flat; a shop floor under flats; yurts and the fenced yard with outbuildings.

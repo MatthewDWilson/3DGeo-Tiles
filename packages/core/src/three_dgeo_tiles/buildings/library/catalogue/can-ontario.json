@@ -1,0 +1,62 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "on-bay-and-gable": {
+   "description": "The tall, narrow brick house of Ontario's old towns: two and a half storeys, a bay window under a steep front gable, in red or buff brick, with a small front porch.",
+   "evidence": "Form, width (3.7 to 7.6 m), storeys, brick colours and dates: literature (bay-and-gable, Toronto; red-brick districts of Ottawa). Weight: judgement. Windows, door and roof materials: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "on-bay-and-gable-row": {
+   "description": "Semi-detached pairs and short rows of the bay-and-gable house: two and a half storeys, 4 to 6 m fronts, red or buff brick, a steep gable over each bay. Drawn as one house of a row.",
+   "evidence": "Form, width and brick colours: literature (bay-and-gable, Toronto). Weight: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "on-brick-farmhouse": {
+   "description": "The Ontario farmhouse: red or buff brick, one and a half to two storeys, a small gable over the centre door, a veranda across the front and a kitchen tail behind.",
+   "evidence": "Brick farmhouses of 1.5 to 2 storeys with gables, and the Ontario cottage with its centre gable: literature. Weight: the survey's judgement share for brick (0.10) plus the block share. L plan, veranda and colours: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "on-brick-slab-block": {
+   "description": "The lower members of the tower-in-the-park family: plain slabs of five to seven storeys faced in brick, with rows of balconies.",
+   "evidence": "Count: statistics from a report (1,155 blocks of five to seven storeys built 1945 to 1984 in southern Ontario). Brick or concrete facing and repeated balconies: literature. Balcony share: the survey's 0.80 (judgement). Weight and colours: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "on-courtyard-walk-up": {
+   "description": "Brick walk-up apartment buildings of the 1920s to 1940s around an entrance court open to the street, three to four storeys, in Toronto, Hamilton and Ottawa.",
+   "evidence": "Judgement throughout; part of the walk-up share.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "on-ontario-cottage": {
+   "description": "The storey-and-a-half brick cottage of rural and small-town Ontario: a symmetrical three-bay front, a small gable over the centre door, red or buff brick.",
+   "evidence": "Type and dates: literature (Ontario cottage). Weight: judgement, part of the survey's brick share. Colours and windows: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "on-stone-house": {
+   "description": "Houses of grey limestone or fieldstone, as in Kingston, Guelph, Perth and other old stone towns, and stone-faced houses elsewhere.",
+   "evidence": "Weight: the survey's judgement share for stone (0.04). Where stone houses cluster, and the colours: judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "on-three-storey-townhouse": {
+   "description": "Recent townhouses of three storeys with the garage on the ground floor, brick-fronted, under a hipped roof. Drawn as one house of a row.",
+   "evidence": "Judgement, within the survey's 2 to 3 storeys.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "on-timber-bank-barn": {
+   "description": "The southern Ontario barn: a tall timber frame boarded vertically, weathered grey or painted barn red, on a stone foundation storey, under a gable roof now mostly in sheet metal.",
+   "evidence": "Form and stone foundations: literature (barns of Ontario). Weight: judgement split of the survey's timber share (0.40). Colours: the survey's colour columns (judgement).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  }
+ }
+}

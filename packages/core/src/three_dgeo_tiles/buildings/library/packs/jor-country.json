@@ -1,0 +1,2752 @@
+{
+ "format": 1,
+ "id": "jor-country",
+ "version": "0.1.0",
+ "region": "jor-country",
+ "name": "Jordan",
+ "description": "Country-wide first draft: white limestone-clad houses and apartment buildings of Amman, block houses of the towns and villages.",
+ "evidence": {
+  "survey": "none: the country is not in the building-style survey yet",
+  "confidence": "low",
+  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in Jordan, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. Weakest: stone against block shares outside Amman and all farm looks."
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.394,
+    "2": 0.364,
+    "3": 0.202,
+    "4": 0.04
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "flat": 0.92,
+    "hip": 0.08
+   },
+   "pitch_deg": [
+    25.0,
+    25.0
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.112,
+    "2": 0.424,
+    "3": 0.376,
+    "4": 0.088
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "flat": 1
+   }
+  },
+  "apartment_block": {
+   "storeys": {
+    "3": 0.18,
+    "4": 0.552,
+    "5": 0.216,
+    "6": 0.02,
+    "8": 0.024,
+    "10": 0.008
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "flat": 1
+   }
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.412,
+    "2": 0.352,
+    "3": 0.196,
+    "4": 0.04
+   },
+   "storey_m": 3.8,
+   "roof_forms": {
+    "flat": 1
+   }
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "2": 0.016,
+    "3": 0.064,
+    "4": 0.064,
+    "5": 0.152,
+    "6": 0.44,
+    "7": 0.232,
+    "8": 0.032
+   },
+   "storey_m": 3.4,
+   "roof_forms": {
+    "flat": 1
+   }
+  },
+  "tower": {
+   "storeys": {
+    "12": 0.04,
+    "13": 0.07,
+    "15": 0.12,
+    "16": 0.21,
+    "18": 0.1,
+    "19": 0.07,
+    "20": 0.03,
+    "22": 0.18,
+    "25": 0.09,
+    "26": 0.06,
+    "30": 0.03
+   },
+   "storey_m": 3.4,
+   "roof_forms": {
+    "flat": 1
+   }
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.904,
+    "2": 0.072,
+    "3": 0.024
+   },
+   "storey_m": 6.1,
+   "roof_forms": {
+    "flat": 0.56,
+    "gable": 0.44
+   },
+   "pitch_deg": [
+    8.0,
+    12.0
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.8,
+    "2": 0.2
+   },
+   "storey_m": 3.6,
+   "roof_forms": {
+    "flat": 0.65,
+    "gable": 0.35
+   },
+   "pitch_deg": [
+    12.0,
+    15.0
+   ]
+  }
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "jor-stone-clad-villa",
+    "label": "Limestone-clad family house",
+    "weight": 0.3,
+    "eras": "1970-now",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#efe9da",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f4f0e6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d8cdb4",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.32,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2f2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.6,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#d8d4ca",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c2beb4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a49c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "stone-faced balcony"
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.0,
+     "width_share": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 14.0,
+     "depth_m": 13.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jor-block-house",
+    "label": "Concrete-block house, rendered or bare",
+    "weight": 0.27,
+    "eras": "1965-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#a6a39a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#94918a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b6b2a8",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2f2a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jor-stone-front-house",
+    "label": "House with a stone front and rendered sides",
+    "weight": 0.2,
+    "eras": "1975-now",
+    "note": "Stone on the front with rendered sides cannot be given (two wall materials).",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#efe9da",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8cdb4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#dcc9a0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.32,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2f2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#d8d4ca",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c2beb4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a49c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "balcony"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 12.0,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jor-rendered-farm-house",
+    "label": "Rendered village house with a veranda",
+    "weight": 0.08,
+    "eras": "1960-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e0d8c4",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d4ccb8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#eae4d4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c4bca8",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.5,
+     "width_share": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 11.0,
+     "depth_m": 6.0,
+     "roof_form": "flat",
+     "plan": "L",
+     "wing_m": [
+      4.5,
+      5.0
+     ]
+    }
+   },
+   {
+    "id": "jor-tiled-roof-villa",
+    "label": "Stone villa with a red tiled roof",
+    "weight": 0.08,
+    "eras": "1985-now",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#efe9da",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f4f0e6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d8cdb4",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 3.3,
+     "width": 0.34,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.8,
+     "height_m": 2.5
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.7,
+      "clay_barrel_tile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8563a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a4a36",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b86a48",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "stone balcony"
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.5,
+     "width_share": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 13.0,
+     "depth_m": 12.0,
+     "roof_form": "hip",
+     "pitch_deg": 25.0,
+     "plan": "L",
+     "wing_m": [
+      5.5,
+      4.5
+     ]
+    }
+   },
+   {
+    "id": "jor-old-stone-house",
+    "label": "Old rubble-stone village house",
+    "weight": 0.04,
+    "eras": "to 1950",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#c4b494",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b4a484",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d0c4a8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a09070",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 2.8,
+     "width": 0.18,
+     "height": 0.25,
+     "sill_m": 1.3,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a08a68",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8c7656",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b49c78",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 7.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jor-basalt-house",
+    "label": "Black basalt house",
+    "weight": 0.03,
+    "eras": "to now",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#3e3c3a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4c4a46",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2e2e2e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a5650",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.5
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.32,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "jor-stone-row-building",
+    "label": "Attached stone-faced family building",
+    "weight": 0.34,
+    "eras": "1965-now",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#efe9da",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f4f0e6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d8cdb4",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.32,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2f2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#d8d4ca",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c2beb4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a49c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "stone-faced balcony"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 10.0,
+     "depth_m": 13.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jor-block-row-house",
+    "label": "Attached block house, rendered",
+    "weight": 0.3,
+    "eras": "1960-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e0d8c4",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d4ccb8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#eae4d4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c4bca8",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2f2a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.0,
+     "depth_m": 11.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jor-old-yellow-stone-row",
+    "label": "Older town house in yellow stone",
+    "weight": 0.14,
+    "eras": "1890-1955",
+    "note": "Arched window heads cannot be given.",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#dcc9a0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d0ba8c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e4d4b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c0a878",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 3.3,
+     "width": 0.34,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "shutters": 0.4
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.5
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.4,
+     "kind": "iron balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 9.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jor-camp-block-house",
+    "label": "Camp-district block dwelling",
+    "weight": 0.12,
+    "eras": "1955-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#a6a39a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#94918a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b6b2a8",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 2.8,
+     "width": 0.18,
+     "height": 0.25,
+     "sill_m": 1.3,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2f2a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 9.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jor-stone-townhouse",
+    "label": "New stone-clad townhouse",
+    "weight": 0.1,
+    "eras": "2005-now",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#efe9da",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f4f0e6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d8cdb4",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 3.3,
+     "width": 0.34,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#d8d4ca",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c2beb4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a49c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "glass-railed balcony"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.5,
+     "width_share": 0.4
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 7.5,
+     "depth_m": 13.0,
+     "roof_form": "flat"
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "id": "jor-stone-apartment-building",
+    "label": "Limestone-clad apartment building",
+    "weight": 0.5,
+    "eras": "1980-now",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#efe9da",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f4f0e6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d8cdb4",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.32,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#d8d4ca",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c2beb4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a49c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "stone-faced balcony"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 22.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jor-rendered-apartment-building",
+    "label": "Rendered apartment building",
+    "weight": 0.18,
+    "eras": "1970-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e0d8c4",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d4ccb8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#eae4d4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c4bca8",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2f2a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "concrete balcony"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 18.0,
+     "depth_m": 15.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jor-stone-front-apartments",
+    "label": "Apartment building with a stone front only",
+    "weight": 0.16,
+    "eras": "1980-now",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#efe9da",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8cdb4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#dcc9a0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.32,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#d8d4ca",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c2beb4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a49c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "balcony"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 16.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jor-modern-stone-apartments",
+    "label": "Recent stone and glass apartment building",
+    "weight": 0.06,
+    "eras": "2008-now",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#f4f0e6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e8e2d4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#cfc8b8",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.8,
+     "storey_m": 3.1,
+     "width": 0.5,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#d8d4ca",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c2beb4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a49c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "glass-railed balcony"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 24.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jor-old-yellow-stone-block",
+    "label": "Older yellow-stone block over shops",
+    "weight": 0.06,
+    "eras": "1930-1970",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#dcc9a0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d0ba8c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e4d4b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c0a878",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 3.3,
+     "width": 0.34,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.2,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.4,
+     "kind": "iron balcony"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 16.0,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-precast-apartment-block",
+    "weight": 0.04
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "id": "jor-stone-shop-row",
+    "label": "Stone-faced shops with a floor above",
+    "weight": 0.3,
+    "eras": "1970-now",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#efe9da",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f4f0e6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d8cdb4",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.6,
+     "width": 0.7,
+     "height": 0.6,
+     "sill_m": 0.4,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.2,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#d8d4ca",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c2beb4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a49c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 20.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jor-rendered-shop-row",
+    "label": "Rendered or block shop row",
+    "weight": 0.24,
+    "eras": "1965-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e0d8c4",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d4ccb8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#eae4d4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c4bca8",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.6,
+     "width": 0.7,
+     "height": 0.6,
+     "sill_m": 0.4,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.0,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 20.0,
+     "depth_m": 8.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jor-shops-under-flats",
+    "label": "Shops under family flats",
+    "weight": 0.2,
+    "eras": "1975-now",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#efe9da",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8cdb4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#dcc9a0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.6,
+     "width": 0.7,
+     "height": 0.6,
+     "sill_m": 0.4,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.0,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#d8d4ca",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c2beb4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a49c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 14.0,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-precast-retail-box",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-block-shop",
+    "weight": 0.08
+   },
+   {
+    "use": "intl-glazed-showroom",
+    "weight": 0.08
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "id": "jor-stone-office-building",
+    "label": "Limestone office and commercial building",
+    "weight": 0.4,
+    "eras": "1975-now",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#efe9da",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f4f0e6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d8cdb4",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 3.3,
+     "width": 0.6,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.2,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#d8d4ca",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c2beb4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a49c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 24.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jor-stone-and-glass-office",
+    "label": "Stone office with glazed bands",
+    "weight": 0.16,
+    "eras": "2000-now",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#f4f0e6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e8e2d4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#cfc8b8",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 3.6,
+     "storey_m": 3.4,
+     "width": 0.9,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#d8d4ca",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c2beb4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a49c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 7,
+     "width_m": 28.0,
+     "depth_m": 22.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.16
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-concrete-frame-office",
+    "weight": 0.08
+   },
+   {
+    "use": "intl-metal-panel-office",
+    "weight": 0.08
+   }
+  ],
+  "tower": [
+   {
+    "id": "jor-stone-clad-tower",
+    "label": "Stone-clad hotel, office or apartment tower",
+    "weight": 0.35,
+    "eras": "1980-now",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#efe9da",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f4f0e6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d8cdb4",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 3.3,
+     "width": 0.6,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#d8d4ca",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c2beb4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a49c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 16,
+     "width_m": 30.0,
+     "depth_m": 24.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.3,
+    "typical": {
+     "storeys": 22
+    },
+    "note": "Abdali and the newer business districts."
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.2,
+    "typical": {
+     "storeys": 15
+    }
+   },
+   {
+    "use": "intl-glass-condo-tower",
+    "weight": 0.15,
+    "typical": {
+     "storeys": 25
+    }
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.32
+   },
+   {
+    "id": "jor-block-workshop-row",
+    "label": "Row of block workshops",
+    "weight": 0.24,
+    "eras": "1970-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#a6a39a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#94918a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b6b2a8",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 5.0,
+     "storey_m": 5.0,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.5,
+     "height_m": 4.5
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 30.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-block-workshop",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-shed-with-office-annex",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-flat-roof-metal-hall",
+    "weight": 0.08
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "jor-block-farm-store",
+    "label": "Block farm store",
+    "weight": 0.3,
+    "eras": "1965-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#a6a39a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#94918a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b6b2a8",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 3.0,
+     "width": 0.15,
+     "height": 0.2,
+     "sill_m": 1.6,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.4,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 6.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jor-farm-workers-house",
+    "label": "Small block farm dwelling",
+    "weight": 0.2,
+    "eras": "1965-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e0d8c4",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d4ccb8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#eae4d4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c4bca8",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 2.8,
+     "width": 0.18,
+     "height": 0.25,
+     "sill_m": 1.3,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2f2a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.0,
+     "width_share": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 6.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jor-poultry-house",
+    "label": "Long poultry house",
+    "weight": 0.2,
+    "eras": "1975-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#a6a39a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#94918a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b6b2a8",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 3.0,
+     "width": 0.15,
+     "height": 0.2,
+     "sill_m": 1.6,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.4,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.8,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 70.0,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 12.0
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.15
+   },
+   {
+    "id": "jor-old-stone-farm-building",
+    "label": "Old stone farm building",
+    "weight": 0.15,
+    "eras": "to 1960",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#c4b494",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b4a484",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d0c4a8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a09070",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 5.0,
+     "storey_m": 5.0,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a08a68",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8c7656",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b49c78",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 6.0,
+     "roof_form": "flat"
+    }
+   }
+  ]
+ }
+}

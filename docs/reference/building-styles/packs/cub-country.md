@@ -1,0 +1,10 @@
+# cub-country (Cuba), first draft 0.1.0, writer's general knowledge, no sources
+- Looks: 44 (30 own `cub-`, 14 shared `intl-`). Houses 7, attached 6, apartments 5, shops 6, mid-rise 5, towers 4, sheds 5, farm 6.
+- Most characteristic: the tall single-storey row house with a columned porch (`cub-casa-portal-corrido`), the slab-roofed house with a porch (`cub-casa-placa`), shuttered balconied fronts of central Havana (`cub-casa-de-altos`, `cub-edificio-eclectico`), public colonnades (`cub-casa-portal-publico`, `cub-comercio-portal`), five-storey panel blocks (`intl-precast-slab-block` with Cuban colours), 1950s concrete modernism (`cub-torre-vedado`), the bohio and the thatched tobacco barn.
+- Non-rectangular: `cub-casa-dos-plantas-placa`, `cub-chalet-eclectico`, `cub-casa-moderna-1950` (all L).
+- Dark: no dark look. Dark-clad houses do not occur as a type in Cuba; weathered grey shares are in the palettes instead.
+- Regions needing their own pack: Havana (colonnades, eclectic and 1950s building, towers); the colonial towns of the centre (Trinidad, Camaguey, Sancti Spiritus: tile roofs); Santiago and the east (hillside streets, timber galleries); the tobacco west.
+- Least sure of: tile against fibre cement against slab on older houses, how many country houses keep thatch, the share of timber row houses (`cub-casa-madera-adosada`), and all weights between the periods (pre-1959, 1960-1990, later).
+- Materials missing: royal-palm board (drawn as `timber_board_vertical`); pierced concrete screens and louvred (persiana) windows; flat French clay tile is taken as `clay_barrel_tile`.
+- Not expressible: classical columns, cornices and roof balustrades, storeys of 4 to 5 m on the ground floor only, windows that reach the floor behind grilles, peeling and patched paint, a different upper floor on self-extended houses, sun-breakers, open-sided sheds.
+- Note: storey heights are large on purpose (3.6 to 4.4 m in pre-1940 looks); the owner should check that the gallery draws them sensibly.

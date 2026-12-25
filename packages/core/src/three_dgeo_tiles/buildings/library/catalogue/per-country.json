@@ -1,0 +1,188 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "per-almacen-ladrillo": {
+   "description": "A factory, store or workshop behind high walls of bare or painted brick, with a light roof of metal or fibre-cement sheet on steel trusses and a large gate on the street.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-casa-adobe-pueblo": {
+   "description": "One house of a highland town street: two low storeys of adobe, whitewashed or bare, with a small timber balcony and blue woodwork under tile eaves.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-casa-adobe-sierra": {
+   "description": "A long narrow house of sun-dried earth blocks, one or two storeys, bare or with a whitewashed front, small blue or green windows and a gable roof of clay tile or, increasingly, corrugated sheet: villages and town edges of the Andes.",
+   "evidence": "The type is well known; its weight (falling as people rebuild in brick) is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-casa-campesina-adobe": {
+   "description": "The Andean smallholder's house: low bare adobe ranges with few and small openings, set at right angles around a yard, roofed in tile, corrugated sheet or, on the high plateau, grass thatch.",
+   "evidence": "The type is well known; the weight and the roof shares are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-casa-chacra-costa": {
+   "description": "A one-storey house in the irrigated valleys of the desert coast: adobe or brick, rendered or bare, with a flat roof of cane and mud or a concrete slab, since it never rains.",
+   "evidence": "Weight is judgement. Cane-and-mud roofs are not in the materials; slab and sheet stand for them. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-casa-fachada-mayolica": {
+   "description": "A three- or four-storey family building whose front is covered in glazed ceramic tile with wide windows of blue or bronze tinted glass: the finished state of a successful self-built house, in every Peruvian city.",
+   "evidence": "The type is familiar; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-casa-fila-ladrillo": {
+   "description": "One house of a continuous street in a self-built district: three storeys of bare red brick between concrete frames on a lot of 6 to 8 m, a garage or shop door below, the upper floors stepping out a little, columns standing above the roof.",
+   "evidence": "The type is very familiar; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-casa-fila-tarrajeada": {
+   "description": "The same house with its front rendered and painted and the side walls left bare, a balcony on the upper floors and a flat roof with washing lines and water tank.",
+   "evidence": "Weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-casa-ladrillo-sin-tarrajeo": {
+   "description": "A house of red solid brick between concrete columns and beams, unrendered, built in stages on its lot with a slab left ready for the next floor: the ordinary house of the newer districts of Lima and of every coastal and highland city.",
+   "evidence": "The type is very familiar; the weight and the L plan (a room added at the front) are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-casa-moderna": {
+   "description": "A recent flat-roofed house of plain white or grey volumes with dark frames, in the richer districts and the beach estates south of Lima; a share are charcoal. This is the pack's dark house.",
+   "evidence": "Dark houses are rare in Peru; this look carries them at about 0.015 of all houses. Judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-casa-selva-chacra": {
+   "description": "A board house on posts beside a river or road in the Amazon lowlands, half open, under palm thatch or corrugated sheet.",
+   "evidence": "Weight is judgement. Stilts and open sides cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-casa-selva-madera": {
+   "description": "A house of sawn boards, bare or painted, under a corrugated sheet roof with wide eaves, often raised on posts: Iquitos, Pucallpa and the river towns.",
+   "evidence": "Weight is judgement. The stilts cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-casa-sierra-calamina": {
+   "description": "A two-storey house of brick and concrete in a highland or rainforest-edge town, where it rains: the same construction as on the coast but under a low gable of corrugated sheet, the front painted or left bare.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-casa-sillar": {
+   "description": "A one-storey house of the old centre of Arequipa, built of blocks of white volcanic stone (sillar) with a vaulted or flat roof and carved door surround.",
+   "evidence": "The type is well known but confined to Arequipa; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-casa-tarrajeada": {
+   "description": "The same brick and concrete house finished: rendered and painted cream, yellow, peach, green or blue, with iron grilles at the windows, a metal door and a flat roof used as a terrace.",
+   "evidence": "Weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-casa-urbanizacion": {
+   "description": "One of a row of identical small two-storey houses of a subsidised or private estate, rendered and painted in one or two colours.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-casona-republicana": {
+   "description": "A one-storey house of the old centre of Lima, Trujillo or Ica: thick adobe and cane-and-mud walls rendered and painted, tall windows behind iron grilles, a great door to a patio, a flat earth roof behind a cornice.",
+   "evidence": "Weight is judgement. Cane-and-mud (quincha) walls and flat earth roofs are not in the materials. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-chalet-clase-media": {
+   "description": "A planned-district house of Lima, Trujillo or Arequipa: two rendered storeys with a projecting wing over the garage, timber or dark metal windows, a flat roof, sometimes a strip of clay tile along the edge.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-comercio-centro-balcon": {
+   "description": "A two-storey building of an old town centre with shops in tall doorways below and timber balconies, open or boxed in, above.",
+   "evidence": "Weight is judgement. The closed carved timber balcony of Lima cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-condominio-masivo": {
+   "description": "One of a group of identical blocks of small flats with thin cast-concrete walls, five to fifteen storeys, painted white with bands of strong colour: the subsidised estates of Lima's outer districts and the provincial cities.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-deposito-adobe": {
+   "description": "A windowless adobe store, kitchen or animal shelter with a single-pitch sheet roof, beside the farmhouse or at the edge of a walled corral.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-edificio-autoconstruido": {
+   "description": "A family house grown to four to six storeys of flats and rented rooms, in bare brick with a painted or tiled front.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-edificio-comercial-mayolica": {
+   "description": "A five- to eight-storey building of shops, workshops, stores and offices in a trading district (the garment quarter of Lima is the model), with a front of tile and tinted glass and blank brick sides.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-edificio-ladrillo-caravista": {
+   "description": "A four- to seven-storey apartment building faced in neat red brick with exposed concrete bands, timber or bronze window frames and planted balconies; residential Lima of the 1970s to 1990s.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-edificio-multifamiliar": {
+   "description": "A five- to eight-storey apartment building on one or two house lots, concrete frame with brick infill, rendered and painted, with wide sliding windows and shallow balconies: the building replacing houses across middle-class Lima.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-galeria-comercial": {
+   "description": "A three-storey building of small shops and stalls on a market street, the front in ceramic tile and tinted glass covered with signs.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-galpon-avicola": {
+   "description": "One of a row of very long low sheds with mesh and curtain sides, standing in groups on the bare desert outside the coastal cities.",
+   "evidence": "The type is familiar on the coast; the weight is judgement. Mesh sides cannot be drawn; sheet walls stand for them. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-local-con-vivienda-ladrillo": {
+   "description": "Three storeys of bare or half-finished brick on an avenue of a self-built district, roller shutters at the pavement and homes above.",
+   "evidence": "Weight is judgement. The format gives one window pattern for all floors. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-tienda-barrio": {
+   "description": "A grocery (bodega), eating place, pharmacy or workshop behind one or two steel roller shutters in a rendered and painted front with a painted or printed sign.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "per-torre-residencial": {
+   "description": "A 15- to 25-storey apartment tower of cast concrete, painted white, cream or grey with wide sliding windows and glass-railed balconies, filling a deep lot between blank side walls: Lima since about 2005.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "pry-casa-condominio": {
+   "description": "A narrow two-storey contemporary house in a short gated row, white or grey, sometimes charcoal.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-casa-corredor": {
+   "description": "The older town and village house: a row of rooms behind a full-width gallery on brick or timber posts (corredor yere), under one long tile roof.",
+   "evidence": "The type is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-casa-fachada-continua": {
+   "description": "A house of an older city block, wall to wall on the pavement line: a rendered front with a parapet hiding a sheet or tile roof that falls to the patio.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-casa-italianizante": {
+   "description": "A house of about 1880 to 1930 in central Asuncion and the old towns: one very tall storey on the street, tall shuttered openings, pilasters and a cornice with a balustraded parapet.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-casa-ladrillo-visto": {
+   "description": "The same house with its red brick left showing (ladrillo visto), sometimes sealed and glossy.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-casa-madera": {
+   "description": "A house of upright sawn boards, weathered or painted, under zinc: the eastern colonisation zones and poor edges of towns.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-casa-minimalista": {
+   "description": "A recent 'minimalist' house: plain rendered boxes with a sheet roof hidden behind parapets, large dark-framed windows. The dark share of the palette is the pack's only dark house; dark houses are rare.",
+   "evidence": "Weight and the dark share are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-casa-popular-chapa": {
+   "description": "A small house of a public housing scheme or a self-built first stage: two or three rooms in brick, bare or painted, under zinc or fibre cement.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-casa-popular-pareada": {
+   "description": "A small brick house of a state or cooperative housing estate, joined to its neighbour.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-casa-revocada-tejas": {
+   "description": "The ordinary Paraguayan house: one storey of brick, rendered and painted, iron grilles at the windows, a roof of red clay tile on timber.",
+   "evidence": "That brick and tile are the usual house materials is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-casa-rural-ladrillo": {
+   "description": "A smallholder's house: two or three brick rooms in a row behind a roofed gallery, on red earth.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-casco-estancia": {
+   "description": "The main house of a cattle estancia: long, white, one storey, with roofed galleries on posts.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-chalet": {
+   "description": "A larger house of the better districts of Asuncion and the provincial capitals, with brick trim, a tile roof and a garage wing.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-departamentos-bajos": {
+   "description": "Two or three floors of small rental flats along a side passage on an ordinary house plot.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-duplex": {
+   "description": "Two mirrored two-storey houses under one roof on a subdivided plot, the staple of new building in Greater Asuncion; rendered with brick panels. Drawn as the pair.",
+   "evidence": "The type is very familiar in the Central department; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-edificio-comercial-centro": {
+   "description": "A building of the centre of Asuncion or the shopping streets of Ciudad del Este: shops or a gallery at the street, painted concrete floors of offices above.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-edificio-ladrillo-visto": {
+   "description": "An apartment building faced in red facing brick between painted concrete bands.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-edificio-revocado": {
+   "description": "A painted concrete-frame apartment building of four to ten floors in Asuncion or a provincial capital.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-galpon-ladrillo": {
+   "description": "The ordinary galpon or deposito: brick walls, bare or rendered, under a zinc roof on steel trusses.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-local-comercial": {
+   "description": "A one-storey shop (salon comercial) on the street with a painted front, a sign band and a steel shutter.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-local-con-vivienda": {
+   "description": "A two-storey building with shuttered shops below and a flat or offices above.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-rancho-madera": {
+   "description": "The old peasant house: plank or wattle-and-mud rooms either side of an open roofed space (culata yovai), under grass thatch or, now, zinc.",
+   "evidence": "The type is well known; how many remain, and so the weight, is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-tinglado": {
+   "description": "A zinc roof on posts for cattle, machinery or produce.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "pry-torre-residencial": {
+   "description": "A residential tower of Asuncion (the centre, Villa Morra, the river front): painted concrete with glazed balconies, sometimes with brick panels.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

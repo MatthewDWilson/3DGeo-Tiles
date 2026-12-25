@@ -1,0 +1,134 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "che-ml-postwar-gable-block": {
+   "description": "The standard post-war block with two or three flats per landing: three or four storeys, plain render, regular stacked windows with shutters or roller blinds, small balconies, a low tiled gable roof, set in green space. In this region: warm rendered colours and a lower barrel-tile roof.",
+   "evidence": "Copy of the che-mittelland look of the same id and label; changed here: warm rendered colours and a lower barrel-tile roof, and the weight. The weight and any change are judgement for this region. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected. Evidence of the original look: Era and storeys: statistics (GWS: 32% built 1946-1980, 40% of multi-family houses have three storeys). Type: literature (HLS). Wall and roof colours: the survey's columns (judgement, roof greys from Zurich).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ml-rendered-row-house": {
+   "description": "One house of a row of four or five: two storeys, 5 to 6 m wide, rendered, under a tiled gable roof that runs along the row, with a small canopy over the door. In this region: warm rendered colours and a lower barrel-tile roof.",
+   "evidence": "Copy of the che-mittelland look of the same id and label; changed here: warm rendered colours and a lower barrel-tile roof, and the weight. The weight and any change are judgement for this region. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected. Evidence of the original look: Type and storeys: literature (HLS on cooperative rows and post-war estates). Shares: the survey's judged row (gable 0.75, render 0.80). Colours borrowed from the detached-house row; all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ml-semi-detached-pair": {
+   "description": "Two mirrored houses under one tiled gable roof, drawn as the pair: rendered, two storeys, a door at each end. In this region: warm rendered colours and a lower barrel-tile roof.",
+   "evidence": "Copy of the che-mittelland look of the same id and label; changed here: warm rendered colours and a lower barrel-tile roof, and the weight. The weight and any change are judgement for this region. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected. Evidence of the original look: The register does not count pairs apart from houses or rows; type and weight are judgement. Colours from the survey's detached-house columns.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ti-arcaded-town-house": {
+   "description": "A street or piazza house of Lugano, Locarno or Bellinzona standing on a ground-floor arcade with shops behind it, three floors of shuttered windows above.",
+   "evidence": "Type: the agent's knowledge; the survey has no regional evidence for shops. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ti-exposed-concrete-block": {
+   "description": "A grey fair-faced concrete block with deep loggias, of the 1960s onwards.",
+   "evidence": "Concrete share: the survey's judged 0.18 for apartments. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ti-exposed-concrete-house": {
+   "description": "A board-marked concrete house of the Ticino school and after: plain grey walls, large openings, flat roof.",
+   "evidence": "Concrete share: the survey's judged 0.05. Type: the agent's knowledge. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ti-grotto": {
+   "description": "A small stone tavern at the edge of a village or wood, with a pergola and granite tables in front.",
+   "evidence": "The agent's knowledge; a low weight. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ti-hipped-palazzina": {
+   "description": "A small block of three storeys like an enlarged villa: warm render, shuttered windows, balconies, a low hipped roof with projecting eaves.",
+   "evidence": "Hip share: the survey's judged 0.25. Storeys: GWS. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ti-hipped-villa": {
+   "description": "A square rendered villa or house of the lake shore and suburbs under a low four-sided tile roof with a projecting painted eaves board, shuttered windows, sometimes a loggia.",
+   "evidence": "Hip share: the survey's judged 0.30 for houses. Era: GWS dates 27% of the houses 1919-1945. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ti-house-l-plan": {
+   "description": "The suburban house since about 1980: an L-shaped rendered house with a garage or living wing, a covered portico in the angle, low tiled roofs.",
+   "evidence": "Type: judgement inside the survey's ranges (footprint 60-150 m2, pitch 15-30). Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ti-log-house-leventina": {
+   "description": "A squared-log house or barn on a masonry base like those north of the Alps, in the upper valleys.",
+   "evidence": "Type: literature (log houses in Leventina, Blenio and Bosco/Gurin). Log share: the survey's judged 0.08. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ti-masseria-corte": {
+   "description": "The large farmstead of the Mendrisiotto and the Sottoceneri: rendered ranges of dwellings, byres and haylofts round a yard, with arcades and open loggias to the court and barrel-tile roofs.",
+   "evidence": "Type: literature (HLS, Ballenberg: masseria a corte, many once owned by Lombard landlords). Tile roofs: the survey's judgement. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ti-nucleo-house": {
+   "description": "One house of a row: the three-storey house of a Sottoceneri village core, joined to its neighbours, compact plan, rendered front on the lane and a loggia to the inner courtyard, barrel-tile roof.",
+   "evidence": "Type: literature (the one documented example, Rancate: three storeys, attached, pitched roof, loggia to the courtyard). Render 0.70, gable 0.75, clay tile 0.75: the survey's judged shares. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ti-nucleo-shed-roof-house": {
+   "description": "One house of a row: a small rendered core house whose roof falls one way to the lane or the yard.",
+   "evidence": "Shed share: the survey's judged 0.10 for attached houses. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ti-old-town-palazzo": {
+   "description": "A four-storey town house of flats of before 1946 in ochre, pink or yellow render with painted window surrounds, tall shuttered windows, small iron balconies and a barrel-tile roof on projecting rafters.",
+   "evidence": "Era: statistics (24% of multi-family houses before 1946). Look: the agent's knowledge of Lombard town building. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ti-postwar-flat-block": {
+   "description": "The block of the boom years in Lugano, Locarno, Bellinzona and Chiasso: three to five storeys, rendered in a pale warm colour, a balcony for every flat with roller blinds or awnings, a flat roof.",
+   "evidence": "Era: statistics (GWS: 47% of multi-family houses date from 1946-1980; 35% have three storeys). Flat 0.50 and render 0.70: the survey's judged shares. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ti-rendered-house": {
+   "description": "The ordinary Ticino house: two storeys of rendered masonry in cream, yellow ochre or pale pink, portrait windows with hinged shutters, a low-pitched roof of barrel or interlocking tile with short eaves.",
+   "evidence": "Storeys: statistics (GWS: 63% of single-family houses have two storeys). Render 0.78, gable 0.50, clay tile 0.62 and the colours: the survey's judged columns (Lombard pattern; the cantonal colour guide could not be fetched). Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ti-rustico": {
+   "description": "The small farm building of the valleys and alps: dry-looking granite or gneiss walls with mortar mostly inside, a stone-slab roof, a plank door and one or two small openings. Many are holiday houses with the stone left as it was.",
+   "evidence": "Type: literature (rustico: granite walls and roof, rarely rendered; piode required on renovation). Stone 0.80 and stone slab 0.60: the survey's judged shares; wall and roof colours from its colour columns. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ti-stone-barn": {
+   "description": "A two-level stone barn on a slope: byre below, hay loft above entered from the uphill side, slab or sheet roof.",
+   "evidence": "Type: literature and the agent's knowledge. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ti-stone-nucleo-house": {
+   "description": "One house of a row: bare stone houses packed wall to wall in the villages of the northern valleys under piode roofs.",
+   "evidence": "Stone 0.30 and stone slab 0.20: the survey's judged shares; slab roofs are required in protected cores (literature). Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ti-stone-valley-house": {
+   "description": "The house of the Sopraceneri valleys (Verzasca, Maggia): bare granite or gneiss walls, rooms stacked like a tower with the kitchen below, few small windows, a heavy gable roof of piode.",
+   "evidence": "Type: literature (HLS, Ballenberg; stone-slab roofs are required in historic cores, with cantonal grants). Stone walls 0.15 and stone slab 0.12: the survey's judged shares. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  }
+ }
+}

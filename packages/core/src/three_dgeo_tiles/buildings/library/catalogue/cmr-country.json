@@ -1,0 +1,206 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "cmr-block-house-tole": {
+   "description": "The ordinary 'maison en dur' of Cameroonian towns: cement block ('parpaing'), plastered and painted, louvred windows behind steel grilles, a hipped roof of corrugated aluminium sheet with wide eaves against the rain.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-block-warehouse": {
+   "description": "A store or factory hall in the port and industrial zones of Douala (Bassa, Bonaberi) and the other towns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-estate-block": {
+   "description": "A four- or five-storey block of the public estates (Cite Verte, Biyem-Assi, Bonamoussadi, Kotto) with open stairs.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-estate-row-house": {
+   "description": "One house of a row in the public housing estates of the 1960s to 1980s in Yaounde, Douala and the provincial capitals.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-flats-over-shops": {
+   "description": "A block on a main road with shops behind steel doors below and flats above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-frame-midrise": {
+   "description": "Shops, offices, a hotel or flats in one painted block.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-glazed-panel-midrise": {
+   "description": "A bank, insurer's or telecom office of the last twenty years.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-highland-earth-block-house": {
+   "description": "The house of the West and North-West (Bamileke and Grassfields country): sun-dried red earth blocks, often left bare, under a steep four-sided roof of shining sheet.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The steep pitch is typical of the highlands; the share is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-kitchen-hut": {
+   "description": "The separate kitchen and store of a village house, of earth and poles or planks, under sheet or raffia-palm mats.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-mini-cite": {
+   "description": "Two or three storeys of single rooms and studios opening onto galleries, built for students and single workers.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-ministry-tower": {
+   "description": "A government or bank tower of the 1970s and 1980s in central Yaounde or Douala: concrete fins and bands of glass.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-northern-granary": {
+   "description": "The earth granary of the northern compounds, raised on stones.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-northern-hut": {
+   "description": "The round earth hut under conical thatch of the North and Far North, several to a walled compound.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The share is a guess; rectangular sheet-roofed rooms are replacing them.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-open-workshop": {
+   "description": "A mechanic's or joiner's shed, or the open shed of a timber yard, of used sheet on a timber frame.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-owner-immeuble": {
+   "description": "An R+3 or R+4 'immeuble' on a house plot: concrete frame and block, plastered, balconies with steel or concrete balustrades, a slab roof or a sheet roof set on it.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-pig-poultry-house": {
+   "description": "A low block shed with mesh or half-height walls, common in the West and round the big towns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-plank-house": {
+   "description": "The plank house of Douala, the Littoral, the South-West and the forest towns: overlapping sawn boards on a timber frame, weathered grey-brown or painted, on a low block or concrete base, under old sheet.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-plank-row": {
+   "description": "One room of a row of timber plank lodgings in the low-lying quarters of Douala and the coastal towns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-plank-shop": {
+   "description": "A small shop, bar or call-box of sawn planks at the roadside, with a drop-down counter shutter.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-poto-poto-house": {
+   "description": "The house of the Centre, South and East, in villages and in the unplanned quarters of Yaounde: red earth packed into a lattice of poles and raffia, sometimes plastered with cement, under corrugated sheet.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-produce-store": {
+   "description": "A cooperative's store for cocoa or coffee: block walls, double steel doors, sheet roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-raffia-shelter": {
+   "description": "An open shelter by a field or a cocoa-drying floor.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Open sides cannot be expressed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-rented-room-row": {
+   "description": "One lodging of a row: a 'chambre' or 'studio' in a line of rooms built for rent along the side of a plot, each with its door and one window.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-residence-block": {
+   "description": "A recent block of flats with a lift in Yaounde or Douala.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-residential-tower": {
+   "description": "A tower of flats or a hotel of ten to fifteen floors.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Towers are few outside the two big cities.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-shop-row": {
+   "description": "A line of lock-up shops ('boutiques') with steel doors under a sheet roof that runs out over the pavement.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-shop-with-floor": {
+   "description": "A two-storey block: shops below, offices, a clinic or flats above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-storey-row-house": {
+   "description": "One house of a row of duplexes in a developer's estate.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-storey-villa": {
+   "description": "A two-storey family house of the better quarters of Yaounde and Douala (Bastos, Bonapriso, Odza, Bonamoussadi), with balconies, columns and a large hipped roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-street-shop-house": {
+   "description": "One house of a row along a commercial street: shop or bar to the road behind a steel door, rooms behind.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-sunbreaker-office": {
+   "description": "An administrative or commercial block of the 1960s to 1980s in central Yaounde or in Bonanjo and Akwa in Douala.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-tiled-immeuble": {
+   "description": "A newer block whose street front is faced in ceramic tile against the rain and the red dust.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How common tiled fronts are is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cmr-villa-l": {
+   "description": "A one-storey villa in a walled plot in the planned quarters, with a terrace in the angle and a roof of plain or coloured sheet.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Cameroon, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

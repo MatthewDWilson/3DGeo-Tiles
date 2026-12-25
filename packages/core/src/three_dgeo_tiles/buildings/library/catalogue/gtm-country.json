@@ -1,0 +1,170 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "gtm-apartamentos-nuevos": {
+   "description": "A new apartment building of the capital's inner zones: white and grey render, dark frames, glass-railed balconies.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-bodega-block": {
+   "description": "The ordinary bodega: block walls, bare or painted, steel trusses and a lamina roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-casa-adobe-teja": {
+   "description": "The older house of the western and central highlands: thick adobe walls, whitewashed or bare, few small openings, a roofed corridor on timber posts and a tile roof, more and more replaced by lamina.",
+   "evidence": "Adobe is known to be a large and falling share of highland housing; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-casa-block-repellada": {
+   "description": "The ordinary finished house: one storey of concrete block, rendered and painted in a strong or pastel colour, metal door and window grilles, under lamina or a slab.",
+   "evidence": "That block and lamina are the commonest materials is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-casa-block-visto": {
+   "description": "A house built in stages of grey block between concrete columns, never rendered, under lamina held on timber or steel purlins, bars standing above the columns.",
+   "evidence": "The type is very familiar; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-casa-centro-parapeto": {
+   "description": "A one-storey house of the capital's old centre built after the earthquakes of 1917 and 1918: a moulded rendered front with a parapet hiding a sheet roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-casa-colonial": {
+   "description": "A house of Antigua and the old highland towns: one tall storey on the street, painted ochre, red, white or blue with a darker base, windows behind projecting grilles, a heavy tile roof over deep eaves.",
+   "evidence": "The look of Antigua is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-casa-condominio": {
+   "description": "A small two-storey house in a repeated row inside a walled estate on the edge of the capital, with a parking space in front.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-casa-de-colonia": {
+   "description": "One house of the long rows of Guatemala City, Mixco and Villa Nueva: a narrow painted block front on the pavement with a metal garage gate and a grilled window, one or two storeys.",
+   "evidence": "The type is very familiar; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-casa-de-pueblo-block": {
+   "description": "Two or three storeys of block, bare or painted on the front only, wall to wall along a town street, bars standing on the roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-casa-de-remesa": {
+   "description": "A three-storey house paid for from abroad, common in highland towns: strong paint, tinted or mirrored glass, balconies with moulded balusters, a decorated parapet.",
+   "evidence": "The type is well known in the western highlands; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-casa-lamina-fila": {
+   "description": "A minimal block house of a low-cost estate or settled squatter district, one of a row, under a single slope of lamina.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-casa-madera-lamina": {
+   "description": "A house of upright boards under lamina, in the northern lowlands, the Verapaces, the coasts and the poorest edges of towns.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-casa-residencial": {
+   "description": "A house in a gated estate around Guatemala City or Quetzaltenango: two storeys, smooth render, a slab roof or a tiled front slope. The grey and charcoal share is the pack's only dark house; dark houses are rare.",
+   "evidence": "Weight and the dark share are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-casa-rural-adobe": {
+   "description": "The highland farmhouse: adobe, bare or limewashed, almost windowless, a corridor on posts under the same tile or lamina roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-casa-rural-block": {
+   "description": "A small block house on a farm plot, bare or painted on the front, under lamina, with a roofed corridor.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-casa-rural-madera": {
+   "description": "A house of rough upright boards under lamina, in the Verapaces, Izabal and Peten.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-casa-terraza": {
+   "description": "A two- or three-storey town house with a flat concrete roof used as a terrace, a wide metal gate at the ground floor, the front painted and the sides often bare block.",
+   "evidence": "Weight and the L plan (a room built forward beside the gate) are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-comercio-colonial": {
+   "description": "A colonial-town house on the square or a main street used as shops, sometimes behind an arcade.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-edificio-apartamentos": {
+   "description": "A rendered concrete-frame apartment building of four to ten floors in the capital.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-edificio-block-por-etapas": {
+   "description": "A family building grown to three or four floors of rented rooms and flats, block left bare on the sides.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-edificio-comercial": {
+   "description": "An office and shop building of the capital's centre and of Quetzaltenango: painted concrete with bands of windows, shops at the street.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-galera": {
+   "description": "A lamina roof on posts for drying, livestock or stores.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-local-con-vivienda": {
+   "description": "A two- to four-storey block building on a market-town street with shuttered shops below.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-rancho-de-palma": {
+   "description": "A lowland house with walls of poles or cane and a steep hipped roof of palm leaf, in Peten, Alta Verapaz and Izabal.",
+   "evidence": "Still present in the northern lowlands; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-tienda-local": {
+   "description": "A one-storey shop or workshop on the street: a block front painted in a strong colour, often a brand's, with a steel shutter.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "gtm-torre-apartamentos": {
+   "description": "A residential tower of the capital's southern and eastern zones: painted concrete walls with wide windows and balconies.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

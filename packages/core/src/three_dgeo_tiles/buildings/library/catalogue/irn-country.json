@@ -1,0 +1,206 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "irn-adobe-barn": {
+   "description": "A mud-brick stable, straw store or walled-garden shelter with a flat or vaulted earth roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-adobe-lane-house": {
+   "description": "One house of a row in the old fabric of Yazd, Kashan, Kerman or a plateau village: blank mud-plastered walls on a narrow lane, a single door, rooms around an inner court.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-adobe-village-house": {
+   "description": "The old house of plateau and desert-edge villages: mud brick under mud-and-straw plaster around a yard, flat or low-domed roofs, few outside openings.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-block-animal-shed": {
+   "description": "A small bare-block shed with a lean-to sheet roof for sheep or cattle.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-brick-apartment": {
+   "description": "A three to five floor walk-up or small lift block faced in buff or red brick, older ones with steel windows, newer ones with patterned brickwork.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-brick-factory-shed": {
+   "description": "The usual hall of the industrial towns (shahrak-e sanati): buff brick walls to the eaves with steel trusses or portals and a sheet roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-brick-farm-store": {
+   "description": "A plain flat-roofed brick store, pump house or stable beside an orchard or field.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-brick-office": {
+   "description": "A government office, bank or university building in buff brick with concrete bands, four to six floors.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-brick-row-house": {
+   "description": "One house of a row: the standard urban plot house, two floors of buff facing brick built wall to wall, yard and car gate on one side of the block, steel windows, flat felt roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-brick-yard-house": {
+   "description": "The town house of the plateau: one or two floors of yellow-buff facing brick at the north end of a walled yard, steel-framed windows facing south, flat bitumen-felt roof, a steel gate on the lane.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Houses standing free of their neighbours are a minority in Iranian towns.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-caspian-house": {
+   "description": "The house of Gilan and Mazandaran: one or two floors, white or pale render, a veranda or balcony along the front and a broad galvanised or red-painted sheet hip roof for the rain.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-caspian-row-house": {
+   "description": "One house of a row in a Caspian town: rendered, a balcony over the door, a pitched galvanised sheet roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-classical-facade-apartment": {
+   "description": "An infill block dressed in white carved stone with columns and cornices, a fashion of the 2000s and 2010s in the richer districts.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-dark-brick-apartment": {
+   "description": "A newer infill block in dark brown, grey or reclaimed-look brick with planters and glass balustrades.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-dark-brick-row-house": {
+   "description": "One house of a row: a recent three-floor infill house in dark brown or grey brick with travertine bands and glass balustrades.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-dark-brick-villa": {
+   "description": "A recent architect-designed villa in dark grey or charcoal brick with timber screens. Rare.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Dark houses are rare; kept as the one low-weight dark look.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-garden-cottage": {
+   "description": "A one-floor brick room and veranda in a walled orchard (bagh), used in summer and by the gardener.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-mass-housing-block": {
+   "description": "The repeated block of the new towns and state housing estates around every large city: five to twelve floors, painted render or cement panels in beige with a colour band, set in open ground.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-panel-clad-shops": {
+   "description": "A bank branch, pharmacy, showroom or small arcade with a front of aluminium composite panels and glass.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-panel-office": {
+   "description": "A newer office building or passage (shopping arcade) in aluminium composite panels with bands of reflective glass.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-poultry-hall": {
+   "description": "A long low hall with brick or block walls, a row of small openings and a sheet roof, for broilers, layers or dairy cattle; found around most towns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-rendered-older-block": {
+   "description": "A three or four floor block from the 1960s to 1980s, cement rendered and weathered, with coolers on the roof and balconies closed in.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-rendered-row-house": {
+   "description": "One house of a row in a poorer or older quarter: cement render, grey or painted, steel door and barred windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-rendered-village-house": {
+   "description": "The newer village and small-town house: one or two floors of brick or block with steel beams, cement rendered or left grey, flat roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-shop-row": {
+   "description": "A row of small shops on a town street, brick or rendered, each with a glazed front behind a steel shutter and a sign over it.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-shops-under-flats": {
+   "description": "A two or three floor street building: shops at the ground, offices, surgeries or a flat above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-stone-clad-office": {
+   "description": "The ordinary five to eight floor office, clinic or shopping building: travertine or granite front with regular tinted windows, shops at the ground.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-stone-clad-residential-tower": {
+   "description": "The apartment tower of north and west Tehran, Mashhad, Shiraz and Tabriz: fifteen to thirty floors faced in cream stone, ceramic or brick with balconies.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-stone-front-row-house": {
+   "description": "One house of a row: two or three floors, the street front faced in cream travertine or other cut stone slabs, a garage door at the ground.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-stone-mountain-house": {
+   "description": "The stepped hillside house of Kurdistan and the Zagros: rubble stone walls, timber-framed small windows often painted blue, a flat earth roof that is the terrace of the house above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-suburban-villa": {
+   "description": "The garden villa of the Caspian coast, Damavand, Karaj's fringe and similar resort belts: two floors, light render or stone, a projecting gabled wing, red or brown tile-look roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-travertine-apartment": {
+   "description": "The standard Iranian city apartment: four to six floors on a single house plot, parking at the ground, the street front in cream travertine or granite slabs with wide windows and balconies, blank rendered sides.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "irn-workshop-row": {
+   "description": "A line of small repair shops, joineries and stores at a town's edge, each a brick bay with a steel roller door.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Iran, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

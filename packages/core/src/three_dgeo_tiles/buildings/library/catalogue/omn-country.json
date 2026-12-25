@@ -1,0 +1,170 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "omn-block-farm-store": {
+   "description": "A plain flat-roofed block range in a date garden or on a coastal-plain farm for stores, a pump and workers' rooms.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-complex-townhouse": {
+   "description": "One house of a row in a gated or resort-style complex: two floors, cream or white render, a small front court.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-cream-arched-villa": {
+   "description": "A larger villa in cream or sand render with an arcaded porch, a projecting wing and fort-like details over the entrance.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-dark-modern-villa": {
+   "description": "A recent villa faced in grey-brown or dark stone. Rare: building rules and custom keep Omani houses white or pale.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Dark houses are rare; kept as the one low-weight dark look.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-date-garden-house": {
+   "description": "A single-floor white rendered house and reception room among the palms, with a shaded front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-flats-over-shops": {
+   "description": "The commonest larger building of Muscat and the regional towns: shops at the ground and three to six floors of flats, white or cream render with arched or plain windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-livestock-shade": {
+   "description": "A low sheet-roofed shelter beside fenced pens.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-modern-villa": {
+   "description": "A recent cubic villa in white render with larger windows and little ornament, in the new districts of Muscat, Sohar and Salalah.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-mud-brick-farm-store": {
+   "description": "A small mud-brick store or animal house on the edge of the palm gardens of an interior oasis.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-mud-brick-house": {
+   "description": "A two-floor mud-brick house in the old quarter of an interior oasis town; many are empty or ruinous beside newer block houses.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How many still stand and are lived in is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-mud-brick-quarter-house": {
+   "description": "One house of a row in an old mud-brick quarter (harat) of an interior oasis, two or three floors with few openings.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Most such quarters are largely abandoned; the weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-older-balcony-block": {
+   "description": "A 1970s or 1980s block of flats in the older commercial districts, weathered render and continuous balconies.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-older-courtyard-house": {
+   "description": "A 1970s or 1980s single-floor house of rooms round a yard, rendered block, few small windows on the street.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-panel-clad-strip": {
+   "description": "A newer two-floor commercial row faced in pale composite panels.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-rendered-apartment-building": {
+   "description": "A three to five floor residential building of flats without shops, white or cream, with a few balconies and parking in front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-row-villas": {
+   "description": "One house of a short row of three to six identical rental villas built on one plot.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-shops-with-flats": {
+   "description": "Shops below and one or two floors of flats or offices above, white or cream render.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-single-floor-house": {
+   "description": "The single-floor block house of the interior and coastal towns and villages: white or cream render, flat roof, a carved or steel double door, a yard behind a wall.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-stone-clad-office": {
+   "description": "A bank, ministry or company headquarters faced in pale stone or marble.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-stone-trim-apartments": {
+   "description": "A recent six to eight floor apartment building with pale stone or stone-look cladding and tinted glass.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-strip-shops": {
+   "description": "A single-floor white row of small shops, coffee shops and laundries along a road, under uniform sign panels.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-town-attached-house": {
+   "description": "One house of a row in an older quarter of a port or interior town: one or two floors of rendered block or stone, whitewashed, a timber door on the lane.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-twin-villa": {
+   "description": "Two mirrored two-floor villas under one roof on a single plot, each with its own gate; the usual rental house of Muscat. Drawn as the pair.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-white-office-block": {
+   "description": "The ordinary Muscat office or ministry building: five to eight floors of white render with rows of tinted, often arched, windows over shops or a colonnade.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-white-tall-block": {
+   "description": "The tallest ordinary building Oman's height limits allow: ten to fourteen floors of white render with tinted windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Buildings above ten floors are few in Oman; the whole class is thin.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-white-villa": {
+   "description": "The ordinary Omani family house on a walled plot: two floors of white or off-white render, a flat roof with a parapet, modest windows, often arched, and a small porch.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "omn-workshop-row": {
+   "description": "A row of garages, tyre shops and small workshops behind roller shutters in a town's light-industrial area, whitewashed or bare block.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

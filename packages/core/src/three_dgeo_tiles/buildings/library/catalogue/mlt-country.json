@@ -1,0 +1,164 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "mlt-bungalow": {
+   "description": "Single-storey detached house of the 1960s to 1980s in the villa areas and at the edge of villages: limestone walls, a flat roof with a washroom on it, a front veranda with arches or square piers.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-dark-modern-villa": {
+   "description": "Recent cubic house with dark grey render or dark stone and metal panels beside limestone, and dark frames. Rare: dark buildings are uncommon in Malta.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-farm-store": {
+   "description": "Limestone-block store for machinery and produce with a wide steel door and a flat roof, beside the fields or the farmhouse.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-field-room": {
+   "description": "The small single room in the fields for tools, a pump and shelter: limestone ashlar or rubble, a door and at most one small opening, a flat roof. They dot the terraced fields.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Whether rooms this small appear in a site's footprints is unsure.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-garage-workshop": {
+   "description": "A deep single-storey garage of limestone block with a wide steel door at the street and a flat roof, used as a mechanic's, joiner's or panel-beater's workshop or a store; whole streets of them at the edges of towns.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-government-housing": {
+   "description": "Three- to five-storey block of the public housing estates of the 1960s to 1990s: plain limestone or rendered fronts, open access balconies or stair cores, a flat roof; estates in most towns.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-gozo-farmhouse-new": {
+   "description": "House or holiday let of the 1990s onwards built to look like a farmhouse, mostly in Gozo: new limestone ashlar, arched loggias, timber-look apertures, a flat roof and a pool.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-industrial-estate-unit": {
+   "description": "The unit of the industrial estates (Marsa, Bulebel, San Ġwann, Mrieħel, Ħal Far, Xewkija): one or two storeys of limestone or concrete block and concrete frame with a flat roof, bands of windows and roller doors.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-infill-block": {
+   "description": "The block that has replaced terraced houses street by street since the 1990s: four to six storeys on one or two house plots, a limestone or rendered front with a balcony to every flat in aluminium, steel or glass, garage doors and a common door at the street, a set-back penthouse and a flat roof; blank party walls stand above lower neighbours.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-limestone-office": {
+   "description": "Four- to six-storey office, bank or public building with a concrete frame and a front of limestone ashlar or limestone cladding, regular windows and a flat roof.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-livestock-unit": {
+   "description": "Long low pig, poultry, cattle or rabbit unit of limestone or concrete block with small high openings under a flat slab or a low sheet roof; they stand in groups in the countryside.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-maisonette": {
+   "description": "Two dwellings stacked on a house plot, each with its own street door, built from the 1960s to the 1990s: limestone or painted render, an open balcony with an iron or aluminium rail to the upper one, a garage door beside the entrances, a flat roof. One plot of a row.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-modern-terrace": {
+   "description": "Recent three-storey terraced house in smooth limestone or white render with large dark-framed windows, glass balustrades and a garage door. One house of a row.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-modern-villa": {
+   "description": "Recent detached house: white render with limestone or timber-look panels, large dark-framed sliding windows, glass balustrades, a flat roof with a pool terrace, on an L plan.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-old-shopfront": {
+   "description": "Old shop of Valletta and the town cores: a painted timber shopfront with a fascia set in the ground floor of a tall limestone house, closed balconies above.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-old-town-house": {
+   "description": "The house of Valletta, the Three Cities, Sliema, Ħamrun and the old village cores: three tall storeys of weathered limestone on a narrow front, tall louvred windows, a closed timber balcony at each upper floor, a flat roof. One house of a row.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-older-flats": {
+   "description": "Older block of flats in Sliema, Gżira, Msida, St Paul's Bay and the newer parts of every town: three or four storeys of limestone with open balconies, iron or aluminium rails and a flat roof.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-razzett": {
+   "description": "The old farmhouse ('razzett') turned into a dwelling, above all in Gozo and the western villages: thick walls of weathered limestone, few and small openings to the outside, rooms on two floors round a yard with an outside stair, a flat roof with stone waterspouts.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Roofs are stone slabs on arches or beams under a lime screed; drawn as slab.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-seafront-block": {
+   "description": "Seven- to ten-storey block along the Sliema, St Julian's, Marsaskala and St Paul's Bay fronts: a concrete frame, full-width balconies with glass balustrades or aluminium-glazed fronts, render or limestone cladding, a flat roof.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-semi-detached-villa": {
+   "description": "Two mirrored two-storey houses with side gardens and front terraces, of limestone or painted render with stone balustrades and a flat roof; the 1970s and 1980s suburbs. Drawn as the pair.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-shop-under-flats": {
+   "description": "The ordinary shop: the ground floor of a two- or three-storey limestone building in a terraced street, with an aluminium shopfront and sign, and a dwelling with a balcony above.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-terraced-house": {
+   "description": "The Maltese terraced house of the 1900s to 1980s: two storeys of limestone ashlar on a narrow plot, a flat roof behind a parapet, a painted double door with brass knockers, and over it a closed timber balcony ('gallarija') painted green, red, blue or brown, or an open stone balcony. One house of a row.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-valletta-tenement": {
+   "description": "Four- or five-storey block of flats in Valletta, Floriana and the harbour towns, some rebuilt after 1945: weathered limestone, tall storeys, closed timber balconies stacked floor on floor, a shop or door at the street.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-villa": {
+   "description": "The detached villa of the villa areas (Madliena, San Pawl tat-Tarġa, Santa Marija Estate, Balzan and Attard): two storeys of limestone, fair-faced or painted cream, a flat roof behind a parapet, open balconies with stone balusters or iron rails, an L plan round a terrace, behind a rubble or ashlar garden wall.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-village-core-house": {
+   "description": "Low one- or two-storey house of the village cores and alleys: a plain limestone front with a door, one or two small windows and perhaps an open stone balcony, a flat roof. One house of a row.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "mlt-working-farmhouse": {
+   "description": "The farmhouse still in farm use: weathered limestone, animals and stores below and rooms above reached by an outside stair, ranged on an L plan round a walled yard, flat-roofed, with later block additions.",
+   "evidence": "The writer's general knowledge of Malta, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

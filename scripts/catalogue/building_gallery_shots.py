@@ -53,15 +53,19 @@ def _strip(png: bytes, title: str) -> Any:
     is_sky = (a[..., 2] > a[..., 0] + 8) & (a[..., 2] > 150) | (a.min(axis=2) > 185)
     count = (~is_ground & ~is_sky).sum(axis=1)
     # Look below the horizon (the last row that is mostly sky or haze) and the few blended
-    # rows under it; a building that reaches the horizon keeps the whole frame above it.
+    # rows under it, so that the sky is never in a strip.
     sky_rows = np.flatnonzero(is_sky.mean(axis=1) > 0.5)
     below = int(sky_rows[-1]) + 8 if sky_rows.size else 0
     rows = np.flatnonzero(count > 3)
     rows = rows[rows >= below]
-    if rows.size and rows[0] <= below + 2:
-        rows = np.concatenate([[0], rows])
-    top, bottom = (int(rows[0]) - 14, int(rows[-1]) + 14) if len(rows) else (300, 480)
-    band = img.crop((0, max(0, top), img.width, min(img.height - 70, bottom)))
+    # The top is set by the buildings in the middle of the frame, not by a neighbour that
+    # the frame's edge cuts.
+    edge = img.width // 10
+    mid = np.flatnonzero((~is_ground & ~is_sky)[:, edge:-edge].sum(axis=1) > 3)
+    mid = mid[mid >= below]
+    top = int(mid[0]) - 14 if len(mid) else (int(rows[0]) - 14 if len(rows) else 300)
+    bottom = int(rows[-1]) + 14 if len(rows) else 480
+    band = img.crop((0, max(below - 6, top, 0), img.width, min(img.height - 70, bottom)))
     out = Image.new("RGB", (img.width, band.height + 34), (245, 245, 242))
     out.paste(band, (0, 34))
     ImageDraw.Draw(out).text((10, 6), title, fill=(20, 20, 20), font=ImageFont.load_default(16))

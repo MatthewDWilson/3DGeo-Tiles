@@ -1,0 +1,170 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "cyp-block-over-shops": {
+   "description": "Three- or four-storey block of the 1960s and 1970s on a main street with shops below, strip balconies, rendered and often weathered.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-concrete-frame-workshop": {
+   "description": "One- or two-storey unit of the industrial areas: a concrete frame with rendered block infill, a flat roof, roller doors below and an office with a balcony above.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-dark-modern-house": {
+   "description": "Recent cubic house with parts in dark grey render, dark stone facing or dark panels beside white, and dark frames. Rare.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-estate-row": {
+   "description": "The plain single-storey or two-storey rows of the government housing estates built after 1974: rendered block walls, flat roofs, a small front veranda, since altered house by house. One house of a row.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-farm-house": {
+   "description": "The house on a holding outside the village: single-storey rendered block under a flat roof with a deep veranda and stores alongside.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-farm-store": {
+   "description": "Store, packing shed or garage in the fields and at the village edge: rendered or bare concrete block under a flat slab or a low sheet-metal roof, with a steel door.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-flat-roof-house": {
+   "description": "The ordinary house since the 1960s: one or two storeys of concrete frame and brick infill, rendered white or cream, a flat roof with a solar water heater and tank, a covered veranda on columns and an upper balcony, aluminium windows with shutters.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-holiday-apartments": {
+   "description": "Two- or three-storey complex of holiday flats in the resort areas (Paphos, Protaras, Ayia Napa, Kyrenia): white or cream render, tiled or flat roofs, arched balconies, on a U plan round a pool.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-livestock-shed": {
+   "description": "Long low shed of steel posts and block dwarf walls under a single-pitch or shallow gable sheet roof, for sheep, goats, pigs or poultry; they stand in groups outside the villages.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-maisonette-row": {
+   "description": "Row of narrow two-storey houses of the 1990s onwards in the suburbs and resort areas: white or cream render, a flat roof or a tiled hip, a front veranda with a balcony over it and a parking space. One house of a row.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-modern-terrace": {
+   "description": "Recent row of cubic white houses with large dark-framed windows, glass balustrades and roof terraces. One house of a row.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-modern-villa": {
+   "description": "Recent house: white render in plain cubic volumes, large dark-framed sliding windows, a flat roof with deep overhangs, glass balustrades, on an L plan round a terrace or pool.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-new-block": {
+   "description": "The block built since about 2010: four to six storeys in white render with grey or timber-look panels, large sliding windows, glass balustrades, a set-back top floor and a flat roof; Limassol, Larnaca, Nicosia and Paphos alike.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-office-over-shops": {
+   "description": "Four- to six-storey concrete-frame block of the 1970s to 1990s on a town-centre avenue, with shops below, offices or flats above behind strip balconies or sun-breakers, rendered and flat-roofed.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-old-town-row": {
+   "description": "The house of the walled city of Nicosia and the old quarters of Larnaca and Limassol: one or two storeys of sandstone or rendered masonry to the street line, tall shuttered windows, a timber or iron balcony over the door, a flat or low tiled roof. One house of a row.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-pilotis-house": {
+   "description": "A concrete-frame house with the living floor raised on columns over an open ground floor used for parking and shade, often meant to be closed in later; flat roof, white render.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-polykatoikia": {
+   "description": "The apartment block of every town since the 1970s: three to five storeys of concrete frame on columns over ground-floor parking, rendered white or cream, with deep balconies along the front, awnings, a flat roof crowded with solar heaters and tanks.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-seafront-tower": {
+   "description": "Ten- to fourteen-storey concrete-frame tower of the 1980s to 2000s on the Limassol and Larnaca seafronts and in central Nicosia: white or cream render, balconies on every floor, a flat roof.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-semi-detached": {
+   "description": "Two mirrored two-storey houses of concrete frame, rendered white or cream, under a flat or tiled roof, each with a veranda, balcony and carport; common in every suburb. Drawn as the pair.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-shop-row": {
+   "description": "Single-storey row of small shops, kiosks and workshops of rendered block with a flat roof and metal shutters; village centres and older streets.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-shop-with-flat": {
+   "description": "Two-storey concrete-frame building on a main road with a glazed shop, café or showroom below under a projecting canopy and a flat or office above; rendered, flat-roofed, with signs across the front.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-single-storey-house": {
+   "description": "Low single-storey house of the older suburbs and of villages: rendered masonry or early concrete frame, a flat roof or a low tiled hip, a front veranda on slim columns, louvred timber shutters.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-small-block": {
+   "description": "A small block of four to eight flats in the suburbs and resort areas, two or three storeys, white or cream render, a flat roof or a low tiled hip, balconies and an outside stair.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-stone-farm-building": {
+   "description": "Old rubble-stone outbuilding or field store with few openings and a flat earth roof or a low roof of clay tile; many are disused.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-tiled-roof-villa": {
+   "description": "The suburban and village-edge house of the 1980s onwards: two storeys, cream, white or ochre render, low hip roofs of red clay tile, arched or columned verandas, on an L plan with a carport.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-village-row": {
+   "description": "Village houses of rubble stone built wall to wall along the lane, one or two storeys, with an arched doorway to the yard and a low tiled or flat roof. One house of a row.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cyp-village-stone-house": {
+   "description": "The traditional house of the hill and plain villages: one or two storeys of limestone or sandstone rubble, part rendered, small shuttered windows, a flat earth roof now concreted or a low roof of clay tile, on an L plan round a walled yard; many are restored.",
+   "evidence": "The writer's general knowledge of Cyprus, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. The mountain villages (Troodos) have steeper tiled roofs and would need their own look.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

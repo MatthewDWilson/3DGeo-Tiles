@@ -1,0 +1,170 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "grc-agrotiko-spiti": {
+   "description": "A low rendered farmhouse with a tiled roof and a vine-covered pergola, on the plains of Thessaly, Macedonia and the Peloponnese.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-apothiki": {
+   "description": "A plain store for machinery, olives or produce of concrete block or concrete frame with brick infill, bare or whitewashed, under a slab or sheet roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-didymi": {
+   "description": "A pair of houses drawn as the pair: rendered, balconied, low tiled roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-dioro-seira": {
+   "description": "One house of a row: a two- or three-storey concrete-frame house built wall to wall with its neighbours on a town street, a balcony across each floor, flat roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-grafeia-marmaro": {
+   "description": "A bank, ministry or company office of the 1950s to 1980s faced in white or grey marble with bands of windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-grafeia-polykatoikia": {
+   "description": "A city-centre block of small offices, surgeries and shops built like the apartment buildings beside it, with balconies carrying signs.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-katastima": {
+   "description": "A one- or two-storey concrete-frame shop, taverna, workshop-showroom or petrol-station building beside a main road: glazed front between columns, big signs, flat roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-katastima-katoikia": {
+   "description": "A two-storey concrete-frame building on a town street with a shop or café below and the owner's flat, with its balcony, above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-mesopolemiki": {
+   "description": "A four- to six-storey building of the 1930s in central Athens and Thessaloniki: rendered, with projecting bays (erkers) and small balconies.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-mezoneta": {
+   "description": "One house of a row: the maisonette of suburban and seaside developments since the 1990s, rendered, balconied, with a low tiled roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-monokatoikia-keramidi": {
+   "description": "The same concrete-frame house finished with a low hipped roof of red clay tile, as on most houses built since the 1980s and across the north. Drawn with an L plan.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-monokatoikia-plaka": {
+   "description": "The self-built concrete-frame family house of towns and villages everywhere: two storeys (one per generation), white or cream render, wrap-round balconies, a flat slab roof with a solar water heater and often starter bars left for another floor.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-monterna-vila": {
+   "description": "A recent house of white flat-roofed volumes with large openings and stone-faced panels, in the better suburbs and on the coast.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-neoklasiko": {
+   "description": "One house of a row: a two-storey house of 1850 to 1930 in ochre, cream or salmon render with tall shuttered windows, a marble-bracketed iron balcony over the door and a tiled roof behind a cornice.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-nisiotiko": {
+   "description": "The whitewashed flat-roofed house of the Cyclades and other Aegean islands, old or built new to the same rules: small blue, green or brown shutters and doors, an outside stair.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-nisiotiko-seira": {
+   "description": "One house of a row: a narrow whitewashed house of an island town (chora), flat-roofed, with coloured joinery and an outside stair.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-palio-isogeio": {
+   "description": "A single-storey house of stone or brick, rendered in ochre or white, with tall shuttered windows and a hipped tile roof; what remains of pre-1960 towns and plains villages.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-petrino": {
+   "description": "A two-storey house of exposed stone in the mountain and hill villages (Epirus, Pelion, the Peloponnese, Crete); roofs of tile, or of stone slab in the north-west.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-petrino-agrotiko": {
+   "description": "A two-storey stone farmhouse with the store and animals below and an outside stair, in the hills, the Mani, Crete and the islands.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-petrino-seira": {
+   "description": "One house of a row: an exposed-stone house in an old mainland or island town.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-polykatoikia": {
+   "description": "The Greek city block: a five- to seven-storey concrete-frame apartment building of the 1950s to 1970s filling its plot, with continuous balconies and canvas awnings on every floor, set-back upper storeys and a flat roof crowded with solar heaters; shops or the entrance hall below.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-polykatoikia-mikri": {
+   "description": "A three- or four-storey building of two to six flats in a small town or suburb, usually one family's, with a balcony round each floor.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-polykatoikia-nea": {
+   "description": "A block built since 2005: white and grey insulated render, glass balcony fronts, dark frames.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-polykatoikia-pilotis": {
+   "description": "The freestanding block built since the 1980s: four to six storeys raised on columns over an open parking floor (pilotis), deep balconies, pale render.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-skouro-monterno": {
+   "description": "A recent house in dark grey render or exposed concrete. Dark houses are rare in Greece; this look keeps the small share they have.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-stavlos": {
+   "description": "A long, low sheep, goat, cattle or poultry shed of block walls under corrugated metal or fibre cement.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  },
+  "grc-viotechnia-skyrodema": {
+   "description": "A one- to three-storey concrete-frame building with rendered brick infill and a flat roof, used as a workshop, small factory or store on the edge of every town.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none (the country is not in the building-style survey yet)"
+  }
+ }
+}

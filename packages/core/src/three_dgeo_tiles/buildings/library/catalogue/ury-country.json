@@ -1,0 +1,176 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "ury-almacen-esquina": {
+   "description": "The neighbourhood store or bar on a street corner: a high one-storey rendered building of about 1900 with its door in the cut-off corner, tall shuttered openings and a parapet.",
+   "evidence": "The type is familiar; the weight is judgement. The cut-off corner cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-casa-art-deco": {
+   "description": "A two-storey house of the 1930s and 1940s with a rendered front of stepped planes, horizontal bands, a curved balcony and steel windows; Montevideo has streets of them.",
+   "evidence": "Montevideo's art deco is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-casa-bloque-sin-revocar": {
+   "description": "A small house of unrendered concrete block or brick under a single-pitch sheet roof, in the informal settlements on the edges of Montevideo and the larger towns.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-casa-chapa": {
+   "description": "A small one-storey house of rendered brick or block under a low roof of zinc or fibre-cement sheet, with a room added at the front or side: the outer districts of Montevideo, the beach settlements and the towns of the interior.",
+   "evidence": "Weight and the L plan are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-casa-dos-plantas-revocada": {
+   "description": "A two-storey rendered house built up to the pavement or just behind a low wall, with a garage door, roller blinds and a balcony, often two homes one above the other.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-casa-economica-fila": {
+   "description": "A small one-storey house in a row or pair in a state or municipal housing scheme, rendered and painted, under a low sheet roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-casa-estandar": {
+   "description": "One house of the long one-storey streets built between about 1880 and 1930: a high rendered front on the pavement with a tall double door, one or two tall windows with iron balconettes, mouldings and a cornice and balustrade hiding a flat roof, rooms in a line beside patios behind.",
+   "evidence": "The type is very well known in Montevideo and the interior towns; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-casa-fila-ladrillo": {
+   "description": "A one- or two-storey house in a continuous street with a front of facing brick, sometimes with a band of render or stone, a garage and a flat roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-casa-ladrillo-visto": {
+   "description": "A low house of red facing brick with white frames and timber, flat-roofed or under a gentle tile roof; a favourite of Uruguayan architects and builders since the 1950s.",
+   "evidence": "That facing brick is widely used is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-casa-moderna": {
+   "description": "A recent house of plain white or grey volumes, large glazing and dark frames, in the gated estates of Canelones and around Punta del Este; a share are charcoal or black. This is the pack's dark house.",
+   "evidence": "Dark houses are uncommon; this look carries them at about 0.03 of all houses. Judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-casa-quincho": {
+   "description": "A holiday or all-year house with white or brick walls under a thick steep roof of reed thatch (quincho), in the resorts from the Costa de Oro to Punta del Este and Rocha.",
+   "evidence": "Thatched seaside houses are well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-casa-revocada-azotea": {
+   "description": "A one-storey house of rendered brick in white, cream or grey with roller blinds at the windows, a small front garden behind a low wall, and a flat roof terrace (azotea).",
+   "evidence": "Weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-casa-rural": {
+   "description": "A small one-storey house of rendered or bare brick under a sheet roof, alone on its holding or in one of the planned rural villages built by the national rural housing movement.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-casco-estancia": {
+   "description": "The main house of a cattle or sheep station: a long low whitewashed range of thick brick walls with tall shuttered windows, a gallery on posts along the front and a wing behind, among trees.",
+   "evidence": "The type is well known; its share among farm buildings is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-chalet-teja": {
+   "description": "A white rendered house with a steep red tile roof, a projecting gabled wing, timber shutters and a stone or brick chimney: Carrasco and the garden suburbs of Montevideo, and the resorts of the coast.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-comercio-centro": {
+   "description": "A two- or three-storey building of a main street with shopfronts below and an ornamented rendered front of tall windows and balconies above, from the decades around 1900 to the art deco years.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-complejo-habitacional": {
+   "description": "A long four-storey walk-up block of bare brick or painted concrete, one of a group among lawns, built by a cooperative or the state housing bank.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-duplex-cooperativa": {
+   "description": "One of a row of narrow two-storey houses of bare red brick with concrete lintels, built by its members in a mutual-aid housing cooperative; such estates stand in every district of Montevideo and every town.",
+   "evidence": "Cooperative brick housing is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-edificio-ladrillo-visto": {
+   "description": "A mid-rise apartment building faced in red brick with exposed concrete slab edges and deep balconies.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-edificio-oficinas-centro": {
+   "description": "A six- to ten-storey office or mixed building of the 1920s to 1950s between party walls, with a grey rendered or stone-faced front in art deco or plain modern lines: Montevideo's main avenue and old town.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-edificio-propiedad-horizontal": {
+   "description": "An eight- to twelve-storey apartment building between party walls, with a rendered or small-tile front, a balcony across every floor and roller blinds: Pocitos, the Centro and Montevideo's waterfront avenue.",
+   "evidence": "The type is very familiar; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-edificio-renta": {
+   "description": "A three- to six-storey apartment house with an ornamented or art deco rendered front, small balconies and a shop or two below, in the Centro, Cordon and the inner districts.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-galpon-chapa": {
+   "description": "A shed of corrugated galvanised sheet on a timber or steel frame, for shearing, wool, machinery and stores: the standard building of the sheep and cattle stations.",
+   "evidence": "The type is very familiar; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-galpon-ladrillo": {
+   "description": "A plain long store, stable or coach house of bare or limewashed brick under sheet, beside the homestead.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-galpon-ladrillo-chapa": {
+   "description": "A warehouse, workshop or older factory with walls of bare or rendered brick and a roof of zinc or fibre-cement sheet, pitched or arched, on steel or timber trusses.",
+   "evidence": "Weight is judgement. Arched sheet roofs cannot be drawn; a gable stands for them. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-local-con-vivienda": {
+   "description": "A two-storey rendered building on a shopping street with a glazed shopfront and roller shutter below and a flat above.",
+   "evidence": "Weight is judgement. The format gives one window pattern for all floors. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-tambo": {
+   "description": "A low milking shed and dairy room of painted block with a sheet roof, on the dairy farms of San Jose, Colonia and Florida.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ury-torre-residencial": {
+   "description": "A 15- to 25-storey apartment tower of concrete, rendered and painted pale, with a balcony across every floor: the waterfront of Montevideo and the peninsula and beaches of Punta del Este.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

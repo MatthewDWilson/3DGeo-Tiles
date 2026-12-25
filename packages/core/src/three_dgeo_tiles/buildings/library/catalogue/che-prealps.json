@@ -1,0 +1,110 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "che-pa-alp-hut": {
+   "description": "An alp hut with its byre on the summer pastures: low rubble walls, few small windows, a low roof of fibre cement, sheet metal or shingle.",
+   "evidence": "Stone share 0.05 of farm buildings: the survey's judgement. The look itself is not described in the survey: judgement from the agent's general knowledge. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-pa-appenzell-farmhouse": {
+   "description": "The Appenzell farm: a shingled house with bands of windows on the sunny front and the barn attached at right angles, standing alone in the meadows.",
+   "evidence": "Type: literature (survey source che-23). Shingle share 0.15: the survey's judgement. Wall and roof shares and colours: the survey's che-prealps columns, which are judgement. Weight, sizes and window figures: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-pa-appenzell-shingled-house": {
+   "description": "The Appenzell house: log walls hidden behind a panelled front with continuous bands of windows, the weather sides clad in small round shingles, painted white, cream or a contrasting colour, or left to weather.",
+   "evidence": "Type and paint: literature (survey source che-23). Shingle wall share 0.12: the survey's judgement. Wall and roof shares and colours: the survey's che-prealps columns, which are judgement. Weight, sizes and window figures: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-pa-chalet-style-block": {
+   "description": "A block of flats in chalet dress: boarded upper floors on a rendered ground floor, a timber balcony along each floor, one wide low gable roof with deep eaves.",
+   "evidence": "Storeys: statistics (GWS). Type: the survey says apartment buildings are rendered or timber-clad with gable roofs and balconies; shares are its judgement. Weight, sizes and window figures: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-pa-lakeside-hotel": {
+   "description": "A hotel of the first tourist age by the lake or in a resort (Brunnen, Engelberg, Seelisberg): five storeys of pale render with portrait windows and iron balconies under a mansard roof.",
+   "evidence": "Not in the survey; judgement from the agent's general knowledge. Close to che-gr-grand-hotel of che-graubunden. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-pa-log-farmhouse": {
+   "description": "The farmhouse of central Switzerland, standing apart from its barn: squared logs on a masonry ground floor, the gable front with continuous rows of windows, side galleries, a wide roof.",
+   "evidence": "Type and separate buildings: literature (survey sources che-14, che-4). Log wall share 0.45 of farm buildings: the survey's judgement. Wall and roof shares and colours: the survey's che-prealps columns, which are judgement. Weight, sizes and window figures: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-pa-log-hay-barn": {
+   "description": "A small dark log hay barn in the meadows, on a low stone footing, without windows.",
+   "evidence": "Log construction: literature (che-14, che-4). The building type, its size, weight and colours: judgement from the agent's general knowledge. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-pa-log-house-klebdach": {
+   "description": "The old central Swiss house: squared logs darkened by the sun on a masonry ground floor, the high steep gable turned to the valley, rows of small windows. This is the region's dark house.",
+   "evidence": "Type: literature (survey sources che-14, che-4). Era: statistics (GWS: 23% of houses built before 1919). Log wall share 0.12: the survey's judgement. Wall and roof shares and colours: the survey's che-prealps columns, which are judgement. Weight, sizes and window figures: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-pa-painted-timber-shop-house": {
+   "description": "A painted timber gable house with a shop on the ground floor, as in the main streets of Appenzell and the villages of the north-east.",
+   "evidence": "The survey has no regional evidence for shops. House type: literature (che-23); the shop use, the weight and the colours are judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-pa-stall-barn": {
+   "description": "The byre and hay barn that stands apart from the house: a masonry or log byre below, a boarded hay loft above, without windows, under a tile, fibre-cement or sheet-metal roof.",
+   "evidence": "Separate barns: literature (che-14). Boarded wall share 0.25: the survey's judgement. Wall and roof shares and colours: the survey's che-prealps columns, which are judgement. Weight, sizes and window figures: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-pa-textile-mill": {
+   "description": "An old textile mill of the Glarus and Appenzell valleys: a long rendered block of four or five storeys with regular rows of windows under a tiled gable roof.",
+   "evidence": "Not in the survey, which has no regional evidence for industry; judgement from the agent's general knowledge. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-pa-timber-clad-block": {
+   "description": "A newer block of flats of three or four storeys clad in vertical timber boards, natural, grey weathered or dark stained, with large windows and balconies under a low gable or flat roof.",
+   "evidence": "Era and storeys: statistics (GWS: 26% of multi-family houses built after 2000, 45% three storeys). Timber wall share 0.15: the survey's judgement. Everything else is judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-pa-timber-clad-chalet": {
+   "description": "The ordinary newer timber house of the Pre-Alps: brown boarded upper floor on a white rendered ground floor, a low wide gable roof with deep eaves, a timber balcony across the gable front.",
+   "evidence": "Type: literature (survey: newer houses are rendered or timber-clad, still gabled; chalet rules of the neighbouring Bernese Oberland, che-36, for pitch and overhang). Wall and roof shares and colours: the survey's che-prealps columns, which are judgement. Weight, sizes and window figures: judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-pa-timber-clad-workshop": {
+   "description": "A joinery, sawmill or timber-construction hall clad in vertical boards under a low fibre-cement or sheet-metal gable roof.",
+   "evidence": "Not in the survey; judgement from the agent's general knowledge. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-pa-timber-inn": {
+   "description": "A large old log-built inn with its gable to the road, on a masonry ground floor, with side galleries and wide eaves.",
+   "evidence": "The survey has no regional evidence for shops or inns. Derived from the log house (literature, che-14); everything else is judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-pa-valley-town-street-house": {
+   "description": "One house of a row in a valley town (Schwyz, Altdorf, Glarus, Stans): three storeys of rendered masonry, portrait windows with shutters, a tiled roof.",
+   "evidence": "The survey says valley towns are rendered masonry like the Mittelland and has no evidence on row houses here. The look, its weight and colours are judgement. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-pa-village-row-timber-house": {
+   "description": "One house of a row of gable-fronted timber houses in an Appenzell village (Appenzell, Herisau, Trogen, Gais): shingled or panelled, painted, with bands of small windows.",
+   "evidence": "House type: literature (survey source che-23). That such houses stand in closed rows, the weight and the colours: judgement from the agent's general knowledge. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  }
+ }
+}

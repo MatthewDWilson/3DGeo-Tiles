@@ -1,0 +1,176 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "sau-asir-stone-house": {
+   "description": "The house of the Asir, Baha and Sarawat villages: two or three floors of dark rubble stone, small openings with white-painted surrounds, flat roof; many now rendered or replaced.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-block-farm-store": {
+   "description": "A plain flat-roofed block building on a date farm or pivot-irrigated farm: stores, a pump room and workers' rooms.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-compound-townhouse": {
+   "description": "One house of a row inside a walled expatriate or company compound: two floors, white or cream render, a low red tiled roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How much of the stock compounds make up is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-dark-modern-villa": {
+   "description": "A recent villa faced in dark grey or black stone or panel with timber-look screens; a visible minority in the new districts of Riyadh, Jeddah and Khobar.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-duplex-villa": {
+   "description": "One house of a row or pair: a narrow two or three floor villa sharing its side walls, with its own gate and a strip of yard; the affordable form of the last twenty years.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-farm-rest-house": {
+   "description": "A single-floor rendered house with a reception room on a farm or walled garden plot at the edge of town.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-flats-over-shops": {
+   "description": "A street-front block with a floor of shops and a mezzanine under two to four floors of flats.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-hijazi-old-town-house": {
+   "description": "One house of a row in the old towns of Jeddah, Makkah, Taif and Yanbu: three to five floors of plastered coral or stone with projecting timber lattice bays.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-hotel-tower": {
+   "description": "The pilgrim hotel and furnished-apartment tower of Makkah and Madinah, also common in other centres: fifteen to thirty floors of cream stone or precast with regular punched windows over a shopping base.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-livestock-shade": {
+   "description": "A low sheet-roofed shelter for sheep, goats or camels beside pens, partly closed with sheet.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-modern-townhouse": {
+   "description": "One house of a row in a developer-built scheme: three floors, white render with grey panels and slot windows, a car space in front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-modern-villa": {
+   "description": "The villa of the newest districts: stacked white boxes with a projecting block, tall slot windows, dark panels and a recessed entrance, on a smaller plot.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-najdi-mud-house": {
+   "description": "The old house of central Arabian towns and farm villages: thick mud walls, tiny triangular vents and few windows, stepped parapet; surviving mainly in old quarters, many empty or restored.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-old-district-row": {
+   "description": "One house of a row in the older inner districts: two floors of rendered block built wall to wall, weathered, window air-conditioners, a steel door on the street.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-older-balcony-block": {
+   "description": "The six to ten floor block of central Jeddah, Makkah and Dammam from the oil-boom years: weathered render, continuous balconies, shops below.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-panel-clad-strip": {
+   "description": "A newer strip of shops, cafes and clinics faced in composite panels and glass, with a deep sign band and parking.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-popular-house": {
+   "description": "The older popular house of towns and villages: one floor of rendered concrete block around a yard, nearly blank to the street, a steel door in the wall.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-poultry-house": {
+   "description": "A long, closed, white insulated-panel poultry house, built in rows by the large producers.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-rendered-apartment-building": {
+   "description": "The ordinary apartment building: three to five floors on a single plot, beige render, small windows with air-conditioners, few or no balconies, parking in front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-rendered-office-block": {
+   "description": "A plain five to eight floor office, clinic or furnished-apartment block on a main road, rendered concrete with small tinted windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-shops-with-flats": {
+   "description": "Two or three floors on a main road: shops and a mezzanine below, offices or furnished flats above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-stone-clad-apartments": {
+   "description": "The same building with a yellow limestone front and a framed entrance, as in Riyadh.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-stone-clad-office": {
+   "description": "An office or government building faced in yellow limestone or granite with deep narrow windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-stone-clad-row-villa": {
+   "description": "One house of a row: the duplex villa with a yellow limestone front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-stone-clad-villa": {
+   "description": "The same villa with its street fronts faced in sawn Riyadh limestone or a similar yellow-cream stone, with a framed entrance; the norm in Riyadh and Qassim since the 1990s.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The stone-clad share outside Riyadh is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-strip-shops": {
+   "description": "A single-floor row of shops along a commercial street, glazed fronts or shutters under a continuous signboard band, parking in front.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-walled-villa": {
+   "description": "The standard Saudi family house: a cubic two-floor concrete villa filling most of a walled plot, beige or cream render, small shaded windows, a flat roof with a high parapet and a stair room.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "sau-workshop-row": {
+   "description": "The industrial-area (sanaiya) row: car repair shops, stores and small workshops in a line of rendered or bare block units with roller doors.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Saudi Arabia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

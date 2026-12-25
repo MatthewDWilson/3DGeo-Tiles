@@ -1,0 +1,152 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "ton-block-duplex-pair": {
+   "description": "Two rendered block dwellings under one iron roof, drawn as the pair; rental housing in Nuku'alofa.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-block-house": {
+   "description": "A single-storey rendered block house with louvres or aluminium sliders and a hipped iron roof; the usual choice for new building since cyclone damage to timber houses.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-block-walkup-flats": {
+   "description": "The ordinary block of flats in Tonga's capital: 2 storeys of rendered concrete block with an open stair and access balconies under a low iron roof. There are few of them.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-bush-allotment-shelter": {
+   "description": "A small timber and iron shelter or hut on the bush allotment (api uta), for tools, rest and sometimes living.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-farm-block-house": {
+   "description": "A one-storey block house on a rural allotment, often unpainted.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-farm-timber-house": {
+   "description": "A plain weatherboard or sheet house on low piles on a rural allotment.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-guesthouse-block": {
+   "description": "A two-storey guesthouse, motel or staff accommodation block with rooms off a front gallery; it stands in for flats, of which the country has few.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-new-house-dark-roof": {
+   "description": "A recent rendered house with aluminium windows and a dark colour-coated roof. The only dark variant: dark houses are rare in Tonga.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-old-iron-shed": {
+   "description": "A timber or light steel framed store, copra shed or wharf shed clad and roofed in corrugated iron, weathered and often rusted.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-old-weatherboard-villa": {
+   "description": "An early twentieth-century house of the Nuku'alofa and Neiafu town centres: white weatherboards, tall sash windows, a steep hipped iron roof (often red) and a deep veranda.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-open-iron-shed": {
+   "description": "A post-and-iron shed for squash, vanilla curing, kava drying, vehicles and pigs.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-rendered-concrete-office": {
+   "description": "The ordinary larger building of Tonga's capital: a rendered concrete frame of 3 storeys with regular windows under sun hoods and shops or a banking hall at street level.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-rental-units-row": {
+   "description": "One house of a row. Small block or sheet units under one long iron roof, let to students, workers and visitors.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-shop-with-dwelling-row": {
+   "description": "One house of a row. A narrow two-storey concrete shop in central Nuku'alofa with living rooms above, built against its neighbours.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-small-sheet-house": {
+   "description": "A small plain gabled house of fibre-cement or plywood sheet on a timber frame, strapped against cyclones; built in numbers after each major cyclone and by housing schemes.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-timber-duplex-pair": {
+   "description": "Two weatherboard or sheet dwellings under one roof, drawn as the pair; older government and mission housing.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-timber-house-low-piles": {
+   "description": "The ordinary Tongan house: a light timber frame clad in weatherboard or plywood on low concrete piles, louvre or sliding windows, a low hipped or gabled iron roof, white or pastel paint.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-town-shop-with-awning": {
+   "description": "The main-street building of Tonga's towns: two storeys of rendered concrete, shops below behind a post-supported or cantilevered footpath awning, offices, stores or flats above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-two-storey-block-house": {
+   "description": "A large two-storey rendered house, commonly built with money from family overseas, with an upper balcony, often columns, and an L-shaped plan.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-two-storey-flats": {
+   "description": "A two-storey block of small rental flats, an outside stair to an upper gallery, iron gable roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-two-storey-townhouse-row": {
+   "description": "One house of a row. A short row of two-storey rendered rental units. Rare; the writer is not sure it deserves a look of its own.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-veranda-house-with-wing": {
+   "description": "A larger timber house with a projecting front room and a veranda in the angle.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-village-store": {
+   "description": "The falekoloa, the small neighbourhood shop found on almost every street: a painted block box with a barred counter opening under a wide iron roof overhang.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "ton-weatherboard-veranda-shop": {
+   "description": "An early trading store or office of Nuku'alofa and Neiafu: white weatherboards, one or two storeys, a street veranda and a hipped iron roof. Few survive.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Tonga, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

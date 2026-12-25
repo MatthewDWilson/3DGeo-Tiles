@@ -1,0 +1,170 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "cri-apartamentos-dos-plantas": {
+   "description": "A long two-storey block of small flats, each with its own door off an outside stair and gallery, under a metal sheet roof; built on deep town lots everywhere.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-bodega-bloque-lamina": {
+   "description": "A warehouse or workshop (bodega) with painted block walls to head height or more, metal sheet above, and a sheet roof on steel trusses.",
+   "evidence": "Weight is judgement. Two wall materials on one building cannot be expressed; block stands for the whole wall. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-casa-adobe-teja": {
+   "description": "A long low limewashed house of adobe or bahareque with a blue or brown skirting band, a corridor on posts and a clay-tile roof: old Central Valley towns and villages and Guanacaste.",
+   "evidence": "The type survives in small numbers; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-casa-adosada-dos-plantas": {
+   "description": "One of a row of two-storey block houses, often a single-storey house with a floor added, with a carport or a small business below.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-casa-adosada-urbanizacion": {
+   "description": "One house of a row in an urbanizacion of the Central Valley: a 7 m front of painted render with a window, a door and a grilled carport, sharing side walls, under a metal sheet roof that runs across the row.",
+   "evidence": "The type is very familiar; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-casa-barrio-antiguo": {
+   "description": "One house of a continuous street front in an old barrio of San Jose, Heredia or Cartago: painted boards or rendered earth walls straight onto the pavement, tall windows, the iron roof's eaves over the footpath.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-casa-bloque-zinc": {
+   "description": "The ordinary Costa Rican house: one storey of rendered concrete block painted cream or a pastel, wide sliding or louvred windows, a low gable roof of corrugated or ribbed metal sheet, and a covered front with a carport behind an iron grille.",
+   "evidence": "The type is very familiar; weight and colours are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-casa-condominio": {
+   "description": "One of a row of identical two-storey townhouses in a walled condominium, white or grey with dark frames; a share have a charcoal front.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-casa-contemporanea": {
+   "description": "A recent house of plain white or grey volumes with large dark-framed glazing under a single-pitch metal roof, in the western suburbs (Escazu, Santa Ana) and on the Pacific coast; some are charcoal. The pack's dark house.",
+   "evidence": "Dark houses are rare in Costa Rica; this look carries them at about 0.02 of all houses. Judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-casa-dos-plantas": {
+   "description": "A two-storey middle-class house of block and concrete with a garage wing forward, a small balcony and a hip roof of metal sheet.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-casa-finca-bloque": {
+   "description": "The small farm's house today: one storey of painted block or post-and-panel concrete with a front corridor under the same sheet roof.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-casa-finca-madera": {
+   "description": "A farmhouse of painted or bare boards with a corridor on posts and a corrugated iron roof; in the wet lowlands it stands on posts.",
+   "evidence": "Weight is judgement. Stilts cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-casa-interes-social-adosada": {
+   "description": "One house of a row of 42 square metre subsidised houses in block or the post-and-panel system, painted in alternating pastels.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-casa-madera": {
+   "description": "An older house of tongue-and-groove boards, painted, with tall windows, a front corridor with turned posts and a corrugated iron roof: older districts of San Jose and the towns, the countryside, and (raised on posts) the Caribbean lowlands around Limon.",
+   "evidence": "The type is familiar and shrinking; its weight is judgement. Stilts cannot be drawn. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-casa-prefabricada": {
+   "description": "A small house of precast concrete posts with horizontal concrete planks slotted between them, painted, under a sheet-metal gable: the usual subsidised (bono) house, alone on its plot in towns and the countryside.",
+   "evidence": "The system is widespread in Costa Rica; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-casa-urbanizacion": {
+   "description": "A wider single-storey house in a planned suburb or gated estate, L-shaped around a double carport, with a hip roof of red sheet or clay tile.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-casona-guanacasteca": {
+   "description": "The house of a Guanacaste cattle ranch: a long low limewashed building of earth or timber with corridors on posts along its sides and a tile or iron hip roof.",
+   "evidence": "The type is known; its weight is a guess. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-condominio-vertical": {
+   "description": "A six- to twelve-storey apartment building of the last twenty years in San Jose, Escazu, Heredia or Curridabat: white and grey render, dark frames, glass balcony fronts.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-edificio-apartamentos-bajo": {
+   "description": "A small concrete-frame block of flats of three or four storeys with a painted rendered front, balconies and parking behind a gate: the usual apartment building of San Jose and its suburbs.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-edificio-centro": {
+   "description": "A four- to eight-storey concrete-frame building in central San Jose or a provincial capital, with shops below and bands of windows above, rendered and painted.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-edificio-comercial-dos-plantas": {
+   "description": "A plain concrete building on a town's shopping street with shops behind roller shutters, a canopy over the pavement and offices, a clinic or a store above.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-galeron": {
+   "description": "A galeron: a sheet roof on timber or steel posts with open or half-boarded sides, for milking, cattle, machinery, coffee or packing.",
+   "evidence": "Weight is judgement. Open sides cannot be drawn; boarded walls stand for them. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-lecheria-bloque": {
+   "description": "A low block building with openings under the eaves and a sheet roof: dairies in the highlands, pig and poultry houses, farm stores.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-local-comercial": {
+   "description": "A corner shop (pulperia), eating house (soda), hardware store or workshop: one storey of painted block with roller shutters and a sheet roof carried forward over the pavement.",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-plaza-comercial": {
+   "description": "A one- or two-storey row of glazed shop units with a covered walk, bent round a car park on a main road (plaza or centro comercial).",
+   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-rancho-lata": {
+   "description": "A house of corrugated sheet and offcuts on a timber frame in an informal settlement (precario) on the edge of San Jose.",
+   "evidence": "Informal settlements hold a small share of homes; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "cri-torre-condominio": {
+   "description": "A 15- to 25-storey apartment tower of the last two decades around La Sabana and in the eastern and western suburbs of San Jose: white and grey rendered concrete with glass balcony fronts.",
+   "evidence": "Costa Rica has few towers, nearly all recent and in greater San Jose; weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

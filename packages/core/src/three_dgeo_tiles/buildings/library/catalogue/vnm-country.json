@@ -1,0 +1,176 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "vnm-brick-walled-workshop": {
+   "description": "The small factory or craft-village workshop: rendered brick walls to the eaves with high windows, steel trusses and a metal sheet roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-collective-housing-walkup": {
+   "description": "The state-built collective housing of the 1960s to 1980s, most of it in Hanoi and the northern cities: long four- or five-storey slabs, weathered yellow render or panels, every balcony enclosed in a projecting steel cage.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-delta-timber-sheet-house": {
+   "description": "The light house along the canals and roads of the Mekong delta: timber boards, sometimes painted blue or green, or metal sheets on a timber frame, gable to the water or road, under corrugated metal.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement. Least sure of: how much of the delta's housing is still of this kind.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-farm-flat-roof-house": {
+   "description": "The newer farmhouse: the same two-storey rendered box with a front balcony that is built in the villages.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-farm-outbuilding": {
+   "description": "The low outbuilding at right angles to the farmhouse: kitchen, store and pig sty in rough rendered or bare brick under a single-pitch sheet roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-farm-stilt-house": {
+   "description": "The upland farmhouse: the timber stilt house of the mountain provinces, animals and tools kept beneath.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-farm-tile-roof-house": {
+   "description": "The farmhouse of the rice villages: the three-bay single-storey rendered house with a front veranda, facing a paved yard.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-level-four-metal-roof-house": {
+   "description": "The plain single-storey house of the south and of the edges of every town (\"level four house\"): rendered brick, long and narrow with the gable to the road, under blue, red or bare corrugated metal sheets.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-livestock-shed": {
+   "description": "The long low shed of a pig or poultry farm: a dwarf wall, open or netted sides and a sheet roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement. Least sure of: how common large livestock sheds are against household sties.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-market-hall": {
+   "description": "The town market: a broad hall with low rendered walls, high vents and a wide metal roof, open stalls round its edge.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-mini-apartment-block": {
+   "description": "The privately built small apartment block on one or two house plots in a city lane (\"mini apartments\") and the rented-room blocks like it: six to eight storeys, plain render, small balconies.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-narrow-office-hotel": {
+   "description": "The tall thin office building or small hotel on one or two tube-house plots: seven to nine storeys, a glazed or tiled street front, blank side walls standing above the neighbours.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-new-estate-row-house": {
+   "description": "One house of a row. The developer-built row of the planned new urban areas: identical four-storey houses 5 m wide in white render with French-looking mouldings and a dark mansard top floor.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-old-tile-roof-shophouse": {
+   "description": "One house of a row. The old town house of Hanoi's old quarter, Hoi An and the older market towns: narrow, deep, two low storeys, ochre limewash, timber shutters, a clay tile roof with the ridge along the street.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-painted-apartment-tower": {
+   "description": "The commercial apartment tower that fills the new districts of Hanoi and Ho Chi Minh City: 25 to 35 storeys of painted concrete with loggias and bands of colour, on a podium of shops.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-rendered-midrise-block": {
+   "description": "The resettlement and social housing block of the 2000s onward: a painted concrete slab or stubby tower of nine to twelve storeys with loggias, shops at the foot.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-roadside-single-storey-shop": {
+   "description": "A single-storey rendered shop, cafe or repair shop on a main road, open-fronted under a deep metal awning.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-shophouse-open-front": {
+   "description": "One shop of a row. The ordinary shop of every Vietnamese street: a tube house whose whole ground floor opens to the pavement behind a roller shutter, with the family's floors and signboards above.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-single-storey-row-house": {
+   "description": "One house of a row. A row of single-storey rendered houses or rented rooms sharing one low metal roof, common in the south and around industrial zones.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-thai-roof-house": {
+   "description": "The house people build today in suburbs and villages across the country: one or two storeys, white or cream render, a steep many-hipped roof of glazed red, blue-grey or dark tiles, and a projecting front wing with a porch beside it.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-three-bay-tile-roof-house": {
+   "description": "The older countryside house of the north and centre: a long single-storey block of three bays in rendered brick, limewashed yellow or cream, under a clay tile gable roof with a veranda along the front.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-timber-stilt-house": {
+   "description": "The stilt house of the northern mountains and the Central Highlands: dark unpainted timber boards on tall posts, under a broad hipped roof now mostly of fibre-cement or metal sheets. The darkest house in the pack; dark houses are otherwise rare.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement. Least sure of: the national share of stilt houses.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-tube-house-new-tall": {
+   "description": "One house of a row. The tube house as built in the last fifteen years: five storeys, white and grey render with a dark panel or timber-look strip, wide aluminium windows and glass balustrades.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-tube-house-rendered": {
+   "description": "One house of a row. The house most Vietnamese townspeople live in: a plot 4 to 5 m wide and 15 to 20 m deep, three or four storeys of rendered brick on a concrete frame, a balcony at each floor, blank side walls, a flat roof with a stair head and a metal shelter.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-tube-house-tiled-front": {
+   "description": "One house of a row. A tube house whose street front is faced in small glazed tiles, a habit of the 1990s and 2000s, strongest in the south.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-tube-house-two-storey": {
+   "description": "One house of a row. The earlier and poorer tube house: two storeys of rendered brick, a balcony, and a low pitched roof of metal, fibre-cement or tile running back from the street.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-two-storey-flat-roof-house": {
+   "description": "The house that replaced the tile-roofed one in villages and small towns: two storeys of rendered brick on a concrete frame, a balcony over the door, a flat concrete roof that often carries a light metal roof against the heat.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vnm-urban-villa": {
+   "description": "The detached villa of the new urban areas and of better-off suburbs: three storeys of rendered brick with balconies and a hipped tile roof, behind a wall and gate.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted. The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

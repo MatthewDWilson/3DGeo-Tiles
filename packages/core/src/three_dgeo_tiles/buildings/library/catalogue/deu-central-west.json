@@ -1,0 +1,104 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "central-west-boarded-barn": {
+   "description": "A barn of the half-timbered farmyards: a timber frame closed with dark vertical boards, great doors in the long side, a steep tiled or fibre-cement roof.",
+   "evidence": "Share: the survey row's timber boarding share (0.10), a little raised. The survey's window note names the boarded barn with great doors. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "central-west-core-putz-row-house": {
+   "description": "One house of a row: a two-storey house of a village or small-town core with a rough rendered front, under which there is often a timber frame, small upright windows with shutters and a steep roof.",
+   "evidence": "The survey names closed rows of rendered houses in the cores, many with frames rendered over (deu-22). Share and colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "central-west-fachwerk-row-house": {
+   "description": "One house of a row: a half-timbered town house of the Hessian and Middle Rhine cores (Marburg, Limburg, Alsfeld, Bernkastel), three storeys with the gable to the street and a dark frame.",
+   "evidence": "Share: the survey row's half-timber share (0.06) raised by judgement for the visibility of the type. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "central-west-fachwerk-shop-house": {
+   "description": "A half-timbered town-core house with a shop on the ground floor and dwelling floors above, the frame dark against white infill, the gable or the eaves to the street.",
+   "evidence": "The survey names half-timbered cores as a mark of the region (regions table) and gives no share for shop buildings; share and colours are judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "central-west-sandstone-town-house": {
+   "description": "One house of a row: a town house of 1850 to 1918 in Mainz, Wiesbaden, Trier, Kaiserslautern or Saarbrücken with a front of red or yellow sandstone or of facing brick with sandstone dressings.",
+   "evidence": "Share: the survey row's stone (0.03) and brick (0.04) shares, by judgement. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "eifel-stone-single-roof-farmhouse": {
+   "description": "The long single-roof farmhouse of the Eifel, Hunsrück and Saar country (dwelling, byre and barn in a row under one ridge): quarry-stone walls, often limewashed, a slate or tiled gable roof.",
+   "evidence": "Share: the survey row's stone share (0.15). The type is named in the survey (deu-31). Dimensions and colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "frankfurt-twenties-estate-block": {
+   "description": "A long flat-roofed block of the 1920s estates of the New Frankfurt programme (Römerstadt, Praunheim, Bornheimer Hang) and their like: smooth white or coloured render, plain square windows.",
+   "evidence": "Share: judgement; the survey does not name the type and has no era figures for the region. Known from the writer's own knowledge of the Frankfurt estates. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "hessian-fachwerk-house": {
+   "description": "A half-timbered house of a Hessian or Palatine village core: dark oak frame with white or cream infill on a stone base, a steep gable roof in tile or slate, and a lower wing at a right angle.",
+   "evidence": "Share: above the survey row's half-timber share for houses (0.05, from the IWU South figure of 3%) because the row's timber share is folded in; the L plan is judgement. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "hunsrueck-slate-hung-farmhouse": {
+   "description": "A farmhouse of the Hunsrück, Westerwald and Eifel heights with its walls hung in slate against the weather, under a slate roof.",
+   "evidence": "Share: the survey row's tile_hung share (0.05). Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "moselle-slate-hung-row-house": {
+   "description": "One house of a row in a Moselle, Middle Rhine or Hunsrück town: the front hung in dark slate, white window surrounds, slate roof.",
+   "evidence": "Share: the survey row's tile_hung share (0.03), raised by judgement. Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "palatinate-sandstone-house": {
+   "description": "A house with exposed stone walls: red sandstone in the Palatinate, Saarland and Odenwald, yellow sandstone and grey quarry stone elsewhere, with dressed surrounds and a steep gable roof.",
+   "evidence": "Share: the survey row's stone (0.03) and brick (0.03) shares together, by judgement; the row's #a86a4f is taken as the red sandstone colour. The rest is judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "palatinate-winegrower-yard": {
+   "description": "A wine-grower's or farmer's yard of Rheinhessen, the Palatinate and the Rheingau: a rendered house with red sandstone surrounds on the street and a barn wing behind, closing an L round the yard.",
+   "evidence": "Not named in the survey beyond the region row's red sandstone in the Palatinate; share (inside the row's render share) and all details are judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "putz-discounter-market": {
+   "description": "A single-storey discount food market of the kind built at the edge of every town since about 1990: rendered white walls, a glazed entrance corner and a shallow tiled gable roof with a deep overhang.",
+   "evidence": "Share: judgement, inside the survey row's render share for trade buildings (national dataNWG pattern). The national look of this type is brick-faced, which the overrides cannot change, so this is a rendered look with its own id; it is identical in deu-central-west and deu-southwest. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "putz-hip-roof-office": {
+   "description": "A rendered office, bank, town hall or administration building with punched upright windows and a tiled or slated hip roof: the usual office building of towns outside the big centres.",
+   "evidence": "Share: judgement, from the national finding that 55% of service buildings have pitched roofs (deu-8) and the survey row's hip share (0.14). Bavaria's pack has the same building under a Bavarian id; this one is identical in deu-central-west and deu-southwest apart from the roof covering. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "rhenish-massif-slate-hung-house": {
+   "description": "A house of the Rhenish Massif (Hunsrück, Eifel, Westerwald, Taunus, Moselle) with walls hung in dark grey slate and a slate roof, white window surrounds.",
+   "evidence": "Share: the survey row's tile_hung share (0.04, which stands for slate-hung walls) raised a little by judgement for slate-hung weather gables on rendered houses, which the format cannot state. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "rhine-main-sandstone-block": {
+   "description": "A pre-1918 tenement with a front of red or yellow sandstone ashlar, tall upright windows with moulded surrounds and a slated mansard roof: Frankfurt, Wiesbaden, Mainz, Saarbrücken.",
+   "evidence": "Share: the survey row's stone share (0.06). The survey note says pre-1918 blocks in these cities have sandstone or stuccoed fronts (judgement there too). Colours: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  }
+ }
+}

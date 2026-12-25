@@ -1,0 +1,50 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "bloco-administrativo-esplanada": {
+   "description": "A long, narrow, flat-roofed office slab of about ten storeys, glazed on its two long sides and closed at the ends: the repeated government block along the central axis and its like in the office sectors.",
+   "evidence": "Flat-roofed concrete and glass blocks of about ten storeys along the central axis: the survey's office row, which is judgement throughout (only bra-21 opened). Length, depth, the greenish glass, the windows and the weight are the writer's judgement. It is a repeated ordinary type, not a single landmark. No web request was made; this rests on the survey and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "bloco-superquadra-400": {
+   "description": "The lower block of the 400-series superblocks: a long plain slab of three floors of flats, reached by stairs, over a ground floor open on columns, four levels in all.",
+   "evidence": "Three floors over the columns in the 400 series: literature (bra-21). Size, wall, colours, windows and the weight are judgement. No web request was made; this rests on the survey and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "bloco-superquadra-pastilha": {
+   "description": "The same superblock slab on columns, with walls faced in small ceramic tile (pastilha) in white, blue, yellow or green.",
+   "evidence": "The form is from literature (bra-21). Ceramic-tile cladding is the survey's judgement share for apartments (0.12, written there as tile_hung); the colours rest on the survey's note that its two Brasília photographs showed tile panels, and are otherwise judgement, as are the size and the weight. No web request was made; this rests on the survey and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "bloco-superquadra-pilotis": {
+   "description": "The apartment block of the Plano Piloto superblocks (100, 200 and 300 series) and of the later districts built to the same rule: a long flat-roofed slab of six floors of flats over a ground floor left open on columns, seven levels in all, with bands of windows on the front and screened service rooms on the back.",
+   "evidence": "Six floors over an open ground floor on columns, seven levels, flat roofs and perforated-block screens: literature (survey source bra-21). Flats as 0.385 of dwellings: statistics (PNAD 2025). The block's length and depth, the rendered wall, every colour, the windows and the weight are judgement; the survey found no source for them and no usable photograph. No web request was made; this rests on the survey and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "casa-geminada-terrea-satelite": {
+   "description": "A pair of small single-storey rendered houses under one low gable roof of fibre-cement sheet or tile, on the planned lots of the satellite towns; drawn as the pair.",
+   "evidence": "The survey names small houses on planned lots in the satellite towns; the twinned form, the roof split (survey row: fibre cement 0.40, clay tile 0.20), sizes, colours and the weight are judgement. It is the same building as casa-geminada-popular of bra-centre-west, which is not a national look, so it has its own id here. No web request was made; this rests on the survey and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "casa-modernista-lago": {
+   "description": "A large single-storey or two-storey house on a wide lot by the lake (Lago Sul, Lago Norte, Park Way): long white rendered walls, wide glazing, a deep veranda and a flat slab roof with a broad overhang, on an L-shaped plan.",
+   "evidence": "Large single-storey and two-storey houses on the lake shores: the survey page, itself judgement. The look, the L plan, sizes, colours, windows and the weight are the writer's judgement. No web request was made; this rests on the survey and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  },
+  "comercio-local-superquadra": {
+   "description": "A long low flat-roofed block of small shops on the street between two superblocks, with an upper floor of offices or stores and a continuous flat canopy over the pavement.",
+   "evidence": "Judgement throughout: the survey's shop row copies the national pattern and does not describe these blocks. Form, size, colours and the weight are from the writer's knowledge of the Plano Piloto. No web request was made; this rests on the survey and the writer's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BRA.md"
+  }
+ }
+}

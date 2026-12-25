@@ -1,0 +1,206 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "bfa-banco-house-tole": {
+   "description": "The commonest house of Burkina Faso, in the unplanned ('non-loti') edges of Ouagadougou and Bobo-Dioulasso and in every village: one to three rooms of sun-dried earth brick, sometimes cement-rendered, under a nearly flat roof of corrugated sheet weighted with stones, with a steel door and small steel shutters.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-banco-row": {
+   "description": "One house of a run of small earth houses and yard walls built against one another.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-banco-store": {
+   "description": "A small banco store, kitchen or sheep house with a sheet roof in the compound.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-block-farm-store": {
+   "description": "A village cereal bank, cotton or seed store of cement block.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-block-house-parapet": {
+   "description": "The 'villa' of the planned quarters: cement block, plastered and painted in sand and ochre colours, steel louvred windows, a low sheet roof hidden behind a parapet so that the house reads as flat-roofed, in a walled plot.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-block-warehouse": {
+   "description": "A store or factory hall in the industrial zones of Ouagadougou (Kossodo, Gounghin) and Bobo-Dioulasso, or a cotton store in the west.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-celibaterium": {
+   "description": "One lodging of a row: an 'entree-couchee' or 'chambre-salon' of one or two rooms, one of six or ten in a line let to tenants, each with a steel door and a small terrace.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-cite-block": {
+   "description": "A three- or four-storey block of flats over shops in the estates built in central Ouagadougou in the 1980s.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Few exist; the weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-concession": {
+   "description": "A family compound ('cour'): ranges of rooms for several households round a yard behind a wall and steel gate.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-estate-pair": {
+   "description": "A semi-detached pair of small houses in the public estates of the 1980s (the 'cites' of the revolution) and later developers' estates.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-flat-roof-banco-house": {
+   "description": "One house of a cluster in the old quarter of Bobo-Dioulasso and the villages of the south and west (Bobo, Lobi, Kassena): thick earth walls, a flat earth roof used as a terrace, hardly any windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. An earth roof has no material; a slab in earth colours stands in. The weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-flats-over-shops": {
+   "description": "A block on a main avenue with shops behind steel doors below and flats or offices above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-frame-midrise": {
+   "description": "Shops, offices or a hotel in one painted block in central Ouagadougou.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-glazed-midrise": {
+   "description": "A bank, telecom or ministry office of the last twenty years.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-granary": {
+   "description": "The granary of every farming compound: banco or woven straw, round, raised on stones or timbers under a conical cap.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-laterite-block-house": {
+   "description": "A house of dark red laterite blocks cut from the quarry, or of compressed earth blocks, left unplastered with pointed joints; commoner in the west and in public and project buildings.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The share for private houses is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-laterite-office": {
+   "description": "A school, dispensary, town hall or office of bare red laterite or compressed earth block under an overhanging sheet roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-maquis": {
+   "description": "A maquis or buvette: a sheet or straw roof on posts over tables and chairs, with a low wall, a counter and a small block store.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Open sides cannot be expressed; the weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-market-hangar": {
+   "description": "A sheet roof on steel or timber posts over market stalls.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Open sides cannot be expressed; the weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-neo-sudanese-midrise": {
+   "description": "A public building or bank in earth-coloured render with vertical piers, after the earth mosques of the region.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-open-workshop": {
+   "description": "A mechanic's, welder's or joiner's shed of used sheet on a steel or timber frame.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-owner-immeuble": {
+   "description": "An R+2 or R+3 block on a house plot in Ouagadougou or Bobo-Dioulasso: concrete frame and block, plastered, balconies, a flat roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-poultry-house": {
+   "description": "A low block shed with mesh sides on the edge of the big towns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-rendered-tower": {
+   "description": "A ten- to fourteen-storey office or hotel in central Ouagadougou.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Very few exist; the class itself is nearly empty in Burkina Faso.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-residence-block": {
+   "description": "A four- to six-storey block of flats in central Ouagadougou or Ouaga 2000.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-round-hut": {
+   "description": "The round earth hut under a conical straw roof of Mossi and other villages, several to a compound joined by earth walls.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The share is a guess; rectangular sheet-roofed rooms are replacing them.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-shop-house-row": {
+   "description": "One house of a row on a commercial street: shop to the road, rooms and yard behind.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-shop-row": {
+   "description": "A line of lock-up shops with steel doors and a sheet awning on posts, along every tarred road and market edge.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-shop-with-floor": {
+   "description": "A two-storey block: shops below, offices or flats above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-stalk-shelter": {
+   "description": "An open shade of forked posts roofed with millet stalks or straw, for animals, fodder and people.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Open sides cannot be expressed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-storey-villa": {
+   "description": "An R+1 villa of Ouaga 2000 and the richer quarters, with balconies and columns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-tiled-immeuble": {
+   "description": "A newer block whose street front is faced in ceramic tile.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How common tiled fronts are is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "bfa-villa-l": {
+   "description": "A larger villa of the planned quarters and housing estates, with a covered terrace in the angle.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Burkina Faso, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

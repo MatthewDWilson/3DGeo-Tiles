@@ -7,8 +7,11 @@ of the kerbed roads taken together, so there is none across a junction between t
 and it is left open where another road surface (a driveway, a footpath, a side road
 without kerbs) meets the edge.
 
-Pure functions; the stage calls :func:`kerb_bands` once and :func:`kerb_mesh` per road
-piece.
+Raised footpaths (the style's ``road.footpath``) lift mapped footpath surfaces by
+``raise_m``, to the height of a kerb top, with a face around their outer edge.
+
+Pure functions; the stage calls :func:`kerb_bands` and :func:`raised_edges` once, and
+:func:`kerb_mesh` and :func:`edge_faces` per piece.
 """
 
 from __future__ import annotations
@@ -19,12 +22,16 @@ from typing import Any
 import numpy as np
 import numpy.typing as npt
 import shapely
+from scipy.spatial import cKDTree
 from shapely.geometry.base import BaseGeometry
 
 from three_dgeo_tiles.surfaces import polygonal, polygons_of, surface_height_at
 from three_dgeo_tiles.transport.rail import on_surface
 
 KERB_VERSION = "1"
+FOOTPATH_VERSION = "2"
+#: Side faces follow the edge to this tolerance (fewer, longer faces).
+EDGE_TOLERANCE_M = 0.03
 #: A kerb face goes this far below the road surface, so no gap shows on a slope.
 SINK_M = 0.1
 
@@ -113,4 +120,93 @@ def kerb_mesh(
                 verts.append(quad)
                 faces.append(np.array([[n, n + 1, n + 2], [n, n + 2, n + 3]], dtype=np.int64))
                 n += 4
+    return np.concatenate(verts), np.concatenate(faces)
+
+
+def raised_edges(
+    surfaces: Sequence[tuple[str, BaseGeometry]],
+    raised: Iterable[str],
+    within: BaseGeometry,
+) -> dict[str, BaseGeometry]:
+    """Where each raised surface needs a side face: ``{key: lines}``.
+
+    The lines are the outer edge of the raised surfaces taken together, so two raised
+    footpaths that join have no wall between them. The cut of ``within`` gets none."""
+    names = set(raised)
+    mine = [g for k, g in surfaces if k in names]
+    if not mine:
+        return {}
+    edge = shapely.union_all(mine).boundary
+    edge = shapely.difference(edge, shapely.buffer(within.boundary, 0.05))
+    out: dict[str, BaseGeometry] = {}
+    for key, g in surfaces:
+        if key not in names:
+            continue
+        part = shapely.intersection(edge, shapely.buffer(g, 1e-6))
+        lines = [ln for ln in shapely.get_parts(part) if ln.geom_type == "LineString" and ln.length]
+        if lines:
+            out[key] = shapely.MultiLineString(lines)
+    return out
+
+
+def edge_faces(
+    edges: BaseGeometry,
+    piece: BaseGeometry,
+    xyz: FloatArray,
+    tris: IndexArray,
+    depth_m: float,
+    segment_m: float = 5.0,
+) -> tuple[FloatArray, IndexArray]:
+    """Vertical faces along ``edges`` of ``piece``, from its (already raised) surface
+    (``xyz``, ``tris``) down ``depth_m``, facing away from the piece."""
+    if edges.is_empty or not len(tris):
+        return np.zeros((0, 3)), np.zeros((0, 3), dtype=np.int64)
+    tree = cKDTree(xyz[:, :2])
+    shapely.prepare(piece)
+    verts: list[FloatArray] = []
+    faces: list[IndexArray] = []
+    n = 0
+    # Rounded corners come as many short segments; a face does not need them.
+    edges = shapely.line_merge(edges) if edges.geom_type == "MultiLineString" else edges
+    edges = shapely.simplify(edges, EDGE_TOLERANCE_M)
+    for line in shapely.get_parts(shapely.segmentize(edges, segment_m)):
+        if line.geom_type != "LineString":
+            continue
+        xy = np.asarray(line.coords, dtype=np.float64)[:, :2]
+        if len(xy) < 2:
+            continue
+        z = surface_height_at(xyz, tris, xy[:, 0], xy[:, 1])
+        bad = ~np.isfinite(z)
+        if bad.any():  # a point just off the mesh edge: the nearest vertex's height
+            z[bad] = xyz[tree.query(xy[bad])[1], 2]
+        for a in range(len(xy) - 1):
+            p, q = xy[a], xy[a + 1]
+            d = q - p
+            length = float(np.hypot(d[0], d[1]))
+            if length < 1e-6:
+                continue
+            left = np.array([-d[1], d[0]]) / length
+            mid = (p + q) / 2
+            # the piece must lie on the left, so the face (normal to the right) looks out
+            if not piece.contains(shapely.Point(mid + left * 0.02)):
+                if not piece.contains(shapely.Point(mid - left * 0.02)):
+                    continue
+                p, q = q, p
+                za, zb = z[a + 1], z[a]
+            else:
+                za, zb = z[a], z[a + 1]
+            verts.append(
+                np.array(
+                    [
+                        [p[0], p[1], za - depth_m],
+                        [q[0], q[1], zb - depth_m],
+                        [q[0], q[1], zb],
+                        [p[0], p[1], za],
+                    ]
+                )
+            )
+            faces.append(np.array([[n, n + 1, n + 2], [n, n + 2, n + 3]], dtype=np.int64))
+            n += 4
+    if not verts:
+        return np.zeros((0, 3)), np.zeros((0, 3), dtype=np.int64)
     return np.concatenate(verts), np.concatenate(faces)

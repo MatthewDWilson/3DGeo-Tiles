@@ -1,0 +1,3173 @@
+{
+ "format": 1,
+ "id": "ury-country",
+ "version": "0.1.0",
+ "region": "ury-country",
+ "name": "Uruguay",
+ "description": "Uruguay as a whole: low rendered masonry houses with flat roofs behind parapets, among them the one-storey patio houses with tall doors that line the older streets of Montevideo and every town of the interior; facing brick on mid-century houses, cooperative housing and apartment buildings; modest houses under corrugated sheet; clay-tile and thatched chalets in the suburbs and seaside resorts; mid-rise apartment buildings with balconies along Montevideo's waterfront.",
+ "evidence": {
+  "survey": "none: the country is not in the building-style survey yet",
+  "confidence": "low",
+  "note": "A first draft for the whole country, weighted by where people live (greater Montevideo about half, then the coast east to Maldonado and the towns of the interior). The writer's general knowledge of the country, not the survey; no sources consulted. Every share, colour and size is judgement; nothing is measured."
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.72,
+    "2": 0.26,
+    "3": 0.02
+   },
+   "storey_m": 2.7,
+   "roof_forms": {
+    "flat": 0.4,
+    "gable": 0.35,
+    "shed": 0.15,
+    "hip": 0.1
+   },
+   "pitch_deg": [
+    8,
+    40
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.6,
+    "2": 0.35,
+    "3": 0.05
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "flat": 0.75,
+    "shed": 0.15,
+    "gable": 0.1
+   },
+   "pitch_deg": [
+    6,
+    30
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "3": 0.12,
+    "4": 0.25,
+    "5": 0.1,
+    "6": 0.1,
+    "8": 0.13,
+    "10": 0.2,
+    "12": 0.1
+   },
+   "storey_m": 2.7,
+   "roof_forms": {
+    "flat": 1.0
+   }
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.55,
+    "2": 0.35,
+    "3": 0.1
+   },
+   "storey_m": 3.4,
+   "roof_forms": {
+    "flat": 0.75,
+    "shed": 0.1,
+    "gable": 0.15
+   },
+   "pitch_deg": [
+    5,
+    18
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "4": 0.25,
+    "5": 0.2,
+    "6": 0.2,
+    "8": 0.2,
+    "10": 0.15
+   },
+   "storey_m": 3.3,
+   "roof_forms": {
+    "flat": 1.0
+   }
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.95,
+    "2": 0.05
+   },
+   "storey_m": 7.0,
+   "roof_forms": {
+    "gable": 0.8,
+    "shed": 0.1,
+    "flat": 0.1
+   },
+   "pitch_deg": [
+    6,
+    20
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.97,
+    "2": 0.03
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "gable": 0.65,
+    "hip": 0.15,
+    "shed": 0.15,
+    "flat": 0.05
+   },
+   "pitch_deg": [
+    10,
+    30
+   ]
+  }
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "ury-casa-revocada-azotea",
+    "label": "Rendered one-storey house with a flat roof",
+    "weight": 0.24,
+    "eras": "1930-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8e0cc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9d4c4",
+       "weight": 0.12
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.1
+      },
+      {
+       "colour": "#ead9b0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#edc9a0",
+       "weight": 0.06
+      },
+      {
+       "colour": "#c9d6c0",
+       "weight": 0.05
+      },
+      {
+       "colour": "#b9c9d6",
+       "weight": 0.04
+      },
+      {
+       "colour": "#d9a58a",
+       "weight": 0.03
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.6,
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 2.8,
+     "width": 0.42,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.45
+      },
+      {
+       "colour": "#4a3424",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#274a6b",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b4603c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.2,
+     "width_share": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 11.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "ury-casa-chapa",
+    "label": "Modest masonry house under a corrugated sheet roof",
+    "weight": 0.2,
+    "eras": "1940-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8e0cc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ead9b0",
+       "weight": 0.12
+      },
+      {
+       "colour": "#c9d6c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9c9d6",
+       "weight": 0.1
+      },
+      {
+       "colour": "#edc9a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.08
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.6,
+     "width": 0.38,
+     "height": 0.45,
+     "sill_m": 0.95,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.45
+      },
+      {
+       "colour": "#4a3424",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#274a6b",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.7,
+      "fibre_cement": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3f5a4a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 15,
+     "plan": "L",
+     "wing_m": [
+      4.0,
+      3.0
+     ]
+    }
+   },
+   {
+    "id": "ury-casa-ladrillo-visto",
+    "label": "Facing-brick house",
+    "weight": 0.18,
+    "eras": "1950-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8553a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b5623f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f4a36",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c27148",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 2.7,
+     "width": 0.5,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.2
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.45
+      },
+      {
+       "colour": "#4a3424",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#274a6b",
+       "weight": 0.1
+      }
+     ],
+     "width_m": 1.0,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.45,
+      "clay_barrel_tile": 0.35,
+      "corrugated_metal": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b4603c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.5,
+     "width_share": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 11.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "ury-chalet-teja",
+    "label": "Chalet with a steep clay-tile roof",
+    "weight": 0.13,
+    "eras": "1930-1975",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.55
+      },
+      {
+       "colour": "#e8e0cc",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ead9b0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a8553a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 0.6,
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 2.7,
+     "width": 0.42,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#4a3424"
+     },
+     "shutters": 0.5
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.45
+      },
+      {
+       "colour": "#4a3424",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#274a6b",
+       "weight": 0.1
+      }
+     ],
+     "width_m": 1.0,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "clay_barrel_tile": 0.55,
+      "clay_pantile": 0.35,
+      "concrete_tile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b4603c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a04a34",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 38,
+     "plan": "L",
+     "wing_m": [
+      4.5,
+      3.5
+     ]
+    }
+   },
+   {
+    "id": "ury-casa-moderna",
+    "label": "Contemporary house, white, grey or dark",
+    "weight": 0.1,
+    "eras": "2000-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.18
+      },
+      {
+       "colour": "#2f3133",
+       "weight": 0.12
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 2.8,
+     "width": 0.6,
+     "height": 0.58,
+     "sill_m": 0.6,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#2a2c2e"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2a2c2e",
+       "weight": 0.6
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      }
+     ],
+     "width_m": 1.0,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "membrane": 0.3,
+      "standing_seam": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.8,
+     "width_share": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 10.0,
+     "roof_form": "flat",
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      5.0
+     ]
+    }
+   },
+   {
+    "id": "ury-casa-bloque-sin-revocar",
+    "label": "Self-built house in bare block under sheet",
+    "weight": 0.1,
+    "eras": "1980-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#9a9892",
+       "weight": 0.55
+      },
+      {
+       "colour": "#8c8a84",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.5,
+     "width": 0.36,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.3
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.8,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3f5a4a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 7.0,
+     "depth_m": 7.0,
+     "roof_form": "shed",
+     "pitch_deg": 8
+    }
+   },
+   {
+    "id": "ury-casa-quincho",
+    "label": "Seaside house with a thatched roof",
+    "weight": 0.05,
+    "eras": "1940-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.6
+      },
+      {
+       "colour": "#e8e0cc",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a8553a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.05
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 2.6,
+     "width": 0.42,
+     "height": 0.48,
+     "sill_m": 0.85,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#4a3424"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.45
+      },
+      {
+       "colour": "#4a3424",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#274a6b",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "thatch": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8f8368",
+       "weight": 0.5
+      },
+      {
+       "colour": "#7a6f58",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a39a7c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.0,
+     "width_share": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 11.0,
+     "depth_m": 8.0,
+     "roof_form": "hip",
+     "pitch_deg": 42
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "ury-casa-estandar",
+    "label": "One-storey patio house with a tall door and parapet (one house of a row)",
+    "weight": 0.3,
+    "eras": "1880-1930",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8e0cc",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9d4c4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.12
+      },
+      {
+       "colour": "#ead9b0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#edc9a0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#c9d6c0",
+       "weight": 0.05
+      },
+      {
+       "colour": "#b9c9d6",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "material": "render_smooth",
+     "height_m": 0.9,
+     "lightness": -0.2
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.9,
+     "storey_m": 4.5,
+     "width": 0.36,
+     "height": 0.52,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3424",
+       "weight": 0.35
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.1
+      }
+     ],
+     "width_m": 1.2,
+     "height_m": 3.0,
+     "kind": "double"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "corrugated_metal": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b4603c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.7,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "ury-casa-dos-plantas-revocada",
+    "label": "Two-storey rendered street-front house (one house of a row)",
+    "weight": 0.2,
+    "eras": "1935-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8e0cc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9d4c4",
+       "weight": 0.12
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.1
+      },
+      {
+       "colour": "#ead9b0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#edc9a0",
+       "weight": 0.06
+      },
+      {
+       "colour": "#c9d6c0",
+       "weight": 0.05
+      },
+      {
+       "colour": "#b9c9d6",
+       "weight": 0.04
+      },
+      {
+       "colour": "#d9a58a",
+       "weight": 0.03
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.45,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.4
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.45
+      },
+      {
+       "colour": "#4a3424",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#274a6b",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.85,
+      "membrane": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b4603c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.4,
+     "kind": "slab balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "ury-duplex-cooperativa",
+    "label": "Brick duplex of a housing cooperative (one house of a row)",
+    "weight": 0.18,
+    "eras": "1970-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8553a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b5623f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f4a36",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c27148",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 2.9,
+     "storey_m": 2.6,
+     "width": 0.42,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.4,
+      "fibre_cement": 0.3,
+      "corrugated_metal": 0.2,
+      "clay_barrel_tile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b4603c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 5.5,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 15
+    }
+   },
+   {
+    "id": "ury-casa-fila-ladrillo",
+    "label": "Brick-fronted street house (one house of a row)",
+    "weight": 0.12,
+    "eras": "1950-1990",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8553a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b5623f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f4a36",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c27148",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.5,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.45
+      },
+      {
+       "colour": "#4a3424",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#274a6b",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.9,
+      "membrane": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b4603c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.7,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "ury-casa-economica-fila",
+    "label": "Small one-storey economy house (one house of a row)",
+    "weight": 0.12,
+    "eras": "1940-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.35
+      },
+      {
+       "colour": "#e8e0cc",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ead9b0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c9d6c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9c9d6",
+       "weight": 0.1
+      },
+      {
+       "colour": "#edc9a0",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.38,
+     "height": 0.45,
+     "sill_m": 0.95,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.45
+      },
+      {
+       "colour": "#4a3424",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#274a6b",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.5,
+      "fibre_cement": 0.3,
+      "concrete_slab": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3f5a4a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 6.5,
+     "depth_m": 8.0,
+     "roof_form": "shed",
+     "pitch_deg": 8
+    }
+   },
+   {
+    "id": "ury-casa-art-deco",
+    "label": "Art deco street house (one house of a row)",
+    "weight": 0.08,
+    "eras": "1928-1950",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8e0cc",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9d4c4",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.15
+      },
+      {
+       "colour": "#edc9a0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 3.0,
+     "width": 0.5,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      3,
+      2
+     ],
+     "frame": {
+      "colour": "#3a3d40"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3424",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ],
+     "width_m": 1.0,
+     "height_m": 2.3,
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b4603c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "curved rendered balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.7,
+     "depth_m": 13.0,
+     "roof_form": "flat"
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "id": "ury-edificio-propiedad-horizontal",
+    "label": "Mid-rise apartment building with balconies",
+    "weight": 0.3,
+    "eras": "1950-1990",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8e0cc",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d9d4c4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.15
+      },
+      {
+       "colour": "#ead9b0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a8553a",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 2.75,
+     "width": 0.6,
+     "height": 0.55,
+     "sill_m": 0.75,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "width_m": 1.8,
+     "height_m": 2.4,
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "slab balcony across the front"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.5,
+     "width_share": 0.4
+    },
+    "typical": {
+     "storeys": 10,
+     "width_m": 12.0,
+     "depth_m": 24.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "ury-edificio-renta",
+    "label": "Rendered apartment house of the 1920s to 1940s",
+    "weight": 0.2,
+    "eras": "1915-1950",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8e0cc",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9d4c4",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#edc9a0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 3.2,
+     "width": 0.36,
+     "height": 0.52,
+     "sill_m": 0.85,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.4
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a3424",
+       "weight": 0.5
+      }
+     ],
+     "width_m": 1.5,
+     "height_m": 2.8,
+     "kind": "double"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.9,
+      "membrane": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.35,
+     "kind": "small balcony with iron or rendered rail"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 12.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "ury-complejo-habitacional",
+    "label": "Walk-up block of a large housing estate",
+    "weight": 0.17,
+    "eras": "1960-1995",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8553a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b5623f",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d9d4c4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 2.9,
+     "storey_m": 2.6,
+     "width": 0.42,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3d40",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      }
+     ],
+     "width_m": 1.2,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 30.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "ury-edificio-ladrillo-visto",
+    "label": "Facing-brick apartment building",
+    "weight": 0.15,
+    "eras": "1965-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8553a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b5623f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f4a36",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c27148",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.3
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 2.7,
+     "width": 0.55,
+     "height": 0.52,
+     "sill_m": 0.8,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "width_m": 1.8,
+     "height_m": 2.4,
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "slab balcony"
+    },
+    "typical": {
+     "storeys": 9,
+     "width_m": 13.0,
+     "depth_m": 22.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-glazed-apartment-block",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-precast-apartment-block",
+    "weight": 0.06
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "id": "ury-local-con-vivienda",
+    "label": "Rendered building with a shop below and a home above",
+    "weight": 0.25,
+    "eras": "1930-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8e0cc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9d4c4",
+       "weight": 0.12
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.1
+      },
+      {
+       "colour": "#ead9b0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#edc9a0",
+       "weight": 0.06
+      },
+      {
+       "colour": "#c9d6c0",
+       "weight": 0.05
+      },
+      {
+       "colour": "#b9c9d6",
+       "weight": 0.04
+      },
+      {
+       "colour": "#d9a58a",
+       "weight": 0.03
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 3.2,
+     "width": 0.45,
+     "height": 0.45,
+     "sill_m": 0.95,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5f6468",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a33a2e",
+       "weight": 0.07
+      }
+     ],
+     "width_m": 3.0,
+     "height_m": 2.6,
+     "kind": "shopfront"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.9,
+      "membrane": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b4603c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.7,
+     "depth_m": 15.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "ury-almacen-esquina",
+    "label": "Old one-storey corner shop",
+    "weight": 0.2,
+    "eras": "1880-1935",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8e0cc",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9d4c4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#ead9b0",
+       "weight": 0.12
+      },
+      {
+       "colour": "#edc9a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9d6c0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "material": "render_smooth",
+     "height_m": 0.9,
+     "lightness": -0.2
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 4.4,
+     "width": 0.36,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3424",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      }
+     ],
+     "width_m": 1.4,
+     "height_m": 3.0,
+     "kind": "double"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b4603c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "ury-comercio-centro",
+    "label": "Ornamented commercial building of a town centre",
+    "weight": 0.18,
+    "eras": "1890-1950",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8e0cc",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9d4c4",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#edc9a0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 3.8,
+     "width": 0.38,
+     "height": 0.52,
+     "sill_m": 0.85,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "width_m": 3.0,
+     "height_m": 2.8,
+     "kind": "shopfront"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "corrugated_metal": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b4603c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.4,
+     "kind": "iron or rendered balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-block-shop",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-big-box-store",
+    "weight": 0.08
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.07
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "id": "ury-edificio-oficinas-centro",
+    "label": "Rendered or stone-faced office building of the centre",
+    "weight": 0.25,
+    "eras": "1920-1960",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#d9d4c4",
+       "weight": 0.35
+      },
+      {
+       "colour": "#e8e0cc",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 3.3,
+     "width": 0.45,
+     "height": 0.55,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#3a3d40"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "width_m": 2.0,
+     "height_m": 2.8,
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 7,
+     "width_m": 16.0,
+     "depth_m": 24.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.25
+   },
+   {
+    "use": "intl-concrete-frame-office",
+    "weight": 0.2
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-metal-panel-office",
+    "weight": 0.08
+   }
+  ],
+  "tower": [
+   {
+    "id": "ury-torre-residencial",
+    "label": "Residential tower with balconies",
+    "weight": 0.45,
+    "eras": "1960-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e8e0cc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9d4c4",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a8553a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 2.75,
+     "width": 0.62,
+     "height": 0.55,
+     "sill_m": 0.75,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "width_m": 2.0,
+     "height_m": 2.4,
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "slab balcony across the front"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.5,
+     "width_share": 0.3
+    },
+    "typical": {
+     "storeys": 18,
+     "width_m": 22.0,
+     "depth_m": 24.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-glass-condo-tower",
+    "weight": 0.2
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.2
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-precast-residential-tower",
+    "weight": 0.05
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.32
+   },
+   {
+    "id": "ury-galpon-ladrillo-chapa",
+    "label": "Brick-walled warehouse or factory under a sheet roof",
+    "weight": 0.28,
+    "eras": "1900-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8553a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b5623f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e8e0cc",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b5b2ab",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.05
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 5.0,
+     "storey_m": 6.5,
+     "width": 0.5,
+     "height": 0.12,
+     "sill_m": 4.5,
+     "frame_m": 0.05,
+     "panes": [
+      4,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5f6468",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a33a2e",
+       "weight": 0.07
+      }
+     ],
+     "width_m": 4.0,
+     "height_m": 4.5,
+     "kind": "roller"
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.7,
+      "fibre_cement": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 20.0,
+     "depth_m": 40.0,
+     "roof_form": "gable",
+     "pitch_deg": 14
+    }
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-distribution-shed",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-block-workshop",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-shed-with-office-annex",
+    "weight": 0.1
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "ury-casa-rural",
+    "label": "Small rural house under a sheet roof",
+    "weight": 0.28,
+    "eras": "1950-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.45
+      },
+      {
+       "colour": "#e8e0cc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a8553a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#ead9b0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9d6c0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.6,
+     "width": 0.36,
+     "height": 0.45,
+     "sill_m": 0.95,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.45
+      },
+      {
+       "colour": "#4a3424",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#274a6b",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "fibre_cement": 0.25,
+      "clay_barrel_tile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3f5a4a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    }
+   },
+   {
+    "id": "ury-galpon-chapa",
+    "label": "Corrugated iron farm shed",
+    "weight": 0.22,
+    "eras": "1880-now",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3f5a4a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 5.0,
+     "storey_m": 5.0,
+     "width": 0,
+     "height": 0,
+     "sill_m": 0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.6
+      },
+      {
+       "colour": "#5f6468",
+       "weight": 0.4
+      }
+     ],
+     "width_m": 3.5,
+     "height_m": 3.5,
+     "kind": "roller"
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3f5a4a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 25.0,
+     "roof_form": "gable",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "id": "ury-casco-estancia",
+    "label": "Whitewashed station homestead with a gallery",
+    "weight": 0.2,
+    "eras": "1850-1940",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f6f4ee",
+       "weight": 0.75
+      },
+      {
+       "colour": "#e8e0cc",
+       "weight": 0.15
+      },
+      {
+       "colour": "#edc9a0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#2f4a3a"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.6,
+     "storey_m": 3.6,
+     "width": 0.3,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#2f4a3a"
+     },
+     "shutters": 0.7
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a3424",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.2
+      }
+     ],
+     "width_m": 1.3,
+     "height_m": 2.6,
+     "kind": "double"
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.5,
+      "clay_barrel_tile": 0.3,
+      "concrete_slab": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b4603c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a39f97",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.5,
+     "width_share": 0.8
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 22.0,
+     "depth_m": 7.0,
+     "roof_form": "hip",
+     "pitch_deg": 20,
+     "plan": "L",
+     "wing_m": [
+      7.0,
+      8.0
+     ]
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.14
+   },
+   {
+    "id": "ury-galpon-ladrillo",
+    "label": "Old brick farm store",
+    "weight": 0.08,
+    "eras": "1870-1950",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8553a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b5623f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f4a36",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c27148",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 5.0,
+     "storey_m": 5.0,
+     "width": 0,
+     "height": 0,
+     "sill_m": 0
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3424",
+       "weight": 0.6
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.4
+      }
+     ],
+     "width_m": 2.6,
+     "height_m": 2.8,
+     "kind": "double"
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.8,
+      "clay_barrel_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3f5a4a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 18.0,
+     "roof_form": "gable",
+     "pitch_deg": 22
+    }
+   },
+   {
+    "id": "ury-tambo",
+    "label": "Dairy shed of block under sheet",
+    "weight": 0.08,
+    "eras": "1960-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a9892",
+       "weight": 0.5
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 4.0,
+     "storey_m": 3.2,
+     "width": 0.5,
+     "height": 0.2,
+     "sill_m": 1.8,
+     "frame_m": 0.05,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.6
+      },
+      {
+       "colour": "#5f6468",
+       "weight": 0.4
+      }
+     ],
+     "width_m": 2.4,
+     "height_m": 2.4,
+     "kind": "double"
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.8,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3f5a4a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 16.0,
+     "roof_form": "gable",
+     "pitch_deg": 15
+    }
+   }
+  ]
+ }
+}

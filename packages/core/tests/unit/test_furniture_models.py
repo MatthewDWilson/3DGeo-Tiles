@@ -74,7 +74,8 @@ def test_every_class_has_a_default_model() -> None:
     for row in fm.model_table().values():
         by_class.setdefault(row["class"], set()).add(row["variant"])
     assert set(by_class) == {
-        "bench", "bollard", "bus_stop", "power_pole", "street_lamp", "waste_basket"
+        "bench", "bollard", "bus_stop", "parked_car", "power_pole", "street_lamp",
+        "waste_basket",
     }  # fmt: skip
     assert all("default" in v for v in by_class.values())
 
@@ -100,6 +101,6 @@ def test_library_and_tile_are_written_through_the_tree_code(tmp_path: Path) -> N
     box, size = inst.instanced_glb(
         tmp_path / "t.glb", pl, rows, lib, library_uri="../lib/", materials=fm.MATERIALS
     )
-    # all eight models in one tile: the cost is the JSON (about 22 KB), not the geometry
-    assert size < 30000
+    # every model in one tile: the cost is the JSON (about 3 KB a model), not the geometry
+    assert size < 3200 * len(pl)
     assert box.max[2] == pytest.approx(9.0, abs=0.01)  # the power pole
