@@ -10,6 +10,8 @@
 //   captured during generate() by wrapping Tree methods on the instance. The wrappers only read
 //   the section arrays EZ-Tree already builds, so the random stream and the branch and leaf
 //   geometry are unchanged. Written to <name>.frames.json.
+// - fruit placements: 'trunk', 'limbs' (on the bark) and 'tips' (hanging below the ends of
+//   higher-level branches, frames of every level); shapes 'ellipsoid', 'blob' and 'pod' (an open tube);
 // - a fruit part, if the overrides file has a `_fruit` object (keys starting with `_` are not
 //   EZ-Tree options): <name>.fruit_<kind>.<attr>.bin with its own entry in meta.parts. The fruit
 //   uses its own seeded RNG (mulberry32 from _fruit.seed), never EZ-Tree's.
@@ -167,6 +169,28 @@ function ellipsoidMesh(segs, rings, pear) {
   return { pos: used.map((v) => pos[v]), uv: used.map((v) => uv[v]), idx: idx.map((t) => t.map((v) => remap.get(v))) };
 }
 
+// Open tube (no caps) for a pod: `sides` around, `sections` along, radius 1, y in [-1, 1],
+// bowed sideways by `curve` (in units of the radius) at the ends. sides*sections*2 triangles.
+function podMesh(sides, sections, curve) {
+  const pos = [], uv = [], idx = [];
+  for (let i = 0; i <= sections; i++) {
+    const y = 1 - (2 * i) / sections;
+    for (let j = 0; j <= sides; j++) {
+      const ph = (2 * Math.PI * j) / sides;
+      pos.push([Math.cos(ph) + curve * y * y, y, Math.sin(ph)]);
+      uv.push([j / sides, i / sections]);
+    }
+  }
+  const row = sides + 1;
+  for (let i = 0; i < sections; i++) {
+    for (let j = 0; j < sides; j++) {
+      const a = i * row + j, b = a + 1, c = a + row, d = c + 1;
+      idx.push([a, b, c], [b, d, c]);
+    }
+  }
+  return { pos, uv, idx };
+}
+
 // Lumpy icosahedron (20 triangles) for a fig cluster.
 function icoMesh() {
   const g = (1 + Math.sqrt(5)) / 2;
@@ -190,7 +214,10 @@ function buildFruit(spec, frames, H, rngSeed) {
   const [segs, rings] = spec.segments || [8, 4];
   const hang = spec.hang || 'pendant';
 
-  // The trunk axis: the level-0 frame plus its chain of leader continuations.
+  // The trunk axis: the level-0 frame plus its chain of leader continuations (levels 0-1 only;
+  // the higher-level frames are for 'tips' placement).
+  const all = frames;
+  frames = all.filter((f) => f.level <= 1);
   const trunkFrames = [];
   let tf = frames.find((f) => f.level === 0);
   while (tf) { trunkFrames.push(tf); const cur = tf; tf = frames.find((f) => f.parent === cur.id && f.kind === 'continuation'); }
@@ -207,7 +234,11 @@ function buildFruit(spec, frames, H, rngSeed) {
     for (let i = 0; i < pl.pts.length - 1; i++) obst.push([pl.pts[i].p, pl.pts[i + 1].p, pl.pts[i].r, pl.pts[i + 1].r]);
   }
 
-  const proto = shape === 'blob' ? icoMesh() : ellipsoidMesh(segs, rings, spec.pear ?? 0);
+  const proto = shape === 'blob' ? icoMesh()
+    : shape === 'pod' ? podMesh(segs, rings, spec.curve ?? 0)
+      : ellipsoidMesh(segs, rings, spec.pear ?? 0);
+  // Twigs and branches above the limbs, for 'tips' placement (frames of every level).
+  const maxLevel = Math.max(...all.map((f) => f.level));
   const placed = [];
   const counts = {};
   const P = [], N = [], UV = [], I = [];
@@ -253,6 +284,29 @@ function buildFruit(spec, frames, H, rngSeed) {
         site.seg = l.f.segments;
         site.at = (off) => atArc(l.pl, s + off);
         if (site.p.y < (g.min_m ?? 0) * uPerM || site.p.y > (g.max_m ?? 1e9) * uPerM) continue;
+      } else if (g.on === 'tips') {
+        // Near the end of a branch of the given levels (default: the twigs), hanging below it.
+        const lv = g.levels || [maxLevel];
+        if (!g._pool) {
+          g._pool = all.filter((f) => lv.includes(f.level) && f.sections && f.sections.length > 1)
+            .map((f) => ({ f, pl: polyline(f.sections) }));
+        }
+        if (!g._pool.length) break;
+        const l = g._pool[randInt(0, g._pool.length - 1)];
+        const a = g.along || [0.85, 1];
+        const s = rand(a[0], a[1]) * l.pl.len;
+        site = atArc(l.pl, s);
+        if (site.p.y < (g.min_m ?? 0) * uPerM || site.p.y > (g.max_m ?? 1e9) * uPerM) continue;
+        // Outer crown only: horizontal distance from the trunk axis at least this share of the widest.
+        if (g.outer) {
+          if (!g._rmax) g._rmax = Math.max(...g._pool.map((q) => Math.hypot(q.pl.pts.at(-1).p.x, q.pl.pts.at(-1).p.z)));
+          if (Math.hypot(site.p.x, site.p.z) < g.outer * g._rmax) continue;
+        }
+        site.on = 'tips';
+        site.seg = l.f.segments;
+        site.at = (off) => atArc(l.pl, s + off);
+        site.hang = true;
+        site.stalk = g.stalk_m || [0.05, 0.1];
       }
       const cl = g.cluster || spec.cluster || [1, 1];
       const nc = Math.min(randInt(cl[0], cl[1]), n - made);
@@ -300,7 +354,11 @@ function buildFruit(spec, frames, H, rngSeed) {
           const ul = u.clone().applyQuaternion(q.clone().invert());
           const h = Math.sqrt((ax * ul.x) ** 2 + (ay * ul.y) ** 2 + (az * ul.z) ** 2);
           const rIn = ms.r * Math.cos(Math.PI / Math.max(3, site.seg));
-          const ctr = p0.clone().addScaledVector(u, rIn + h * (spec.press ?? 0.95));
+          // Tip fruit hangs below its twig on a short stalk; bark fruit sits against the bark.
+          const ctr = site.hang
+            ? p0.clone().add(new THREE.Vector3(Math.cos(ang), 0, Math.sin(ang)).multiplyScalar(c === 0 ? 0 : 0.6 * W))
+              .add(new THREE.Vector3(0, -(rIn + rand(site.stalk[0], site.stalk[1]) * uPerM + ay), 0))
+            : p0.clone().addScaledVector(u, rIn + h * (spec.press ?? 0.95));
           const bound = Math.max(ax, ay, az);
           const minAx = Math.min(ax, az);
           // Checks: above ground, clear of other fruit, not inside the trunk or another limb.
@@ -389,11 +447,12 @@ for (const arg of presets) {
   });
   if (fruitSpec) {
     // Frames of the trunk (level 0 and its leader continuations) and the level-1 limbs.
-    const fr = frames.filter((f) => f.level <= 1).map(frameRecord);
+    const all = frames.map(frameRecord);
+    const fr = all.filter((f) => f.level <= 1);
     const frFile = `${name}.frames.json`;
     writeFileSync(join(outDir, frFile), JSON.stringify({ export_height: H, frames: fr }));
     meta.frames = frFile;
-    const r = buildFruit(fruitSpec, fr, H, Number(seedArg));
+    const r = buildFruit(fruitSpec, all, H, Number(seedArg));
     const part = `fruit_${fruitSpec.kind}`;
     const files = {};
     const flat = { position: r.P.flatMap((v) => [v.x, v.y, v.z]), normal: r.N.flatMap((v) => [v.x, v.y, v.z]), uv: r.UV.flat() };

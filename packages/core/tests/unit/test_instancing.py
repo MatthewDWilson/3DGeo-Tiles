@@ -1094,20 +1094,25 @@ def test_fruit_needs_its_part_and_a_profile_window(tmp_path: Path) -> None:
         inst.data_kinds([{**models[0], "fruit": {"part": "jack", "profile": "metrosideros"}}])
     assert inst.fruit_profiles(models) == {"a": "metrosideros"}
     assert inst.fruit_part_of(models[0]) == "fruit_jack" and inst.fruit_part_of({}) is None
-    # the shipped library (M12 fruit, library 1.21.0): trunk-borne fruit first
+    # the shipped library (M12 fruit, library 1.21.0: trunk-borne fruit; 1.22.0: twig-tip
+    # breadfruit and hanging Cassia pods)
     assert inst.data_kinds()["fruit"] == {
+        "breadfruit": "#ABBA42",
+        "cassia_pod": "#2A1E16",
         "durian": "#7F7A35",
         "fig": "#B8783F",
         "jackfruit": "#A8A040",
     }
     assert inst.fruit_profiles() == {
+        "artocarpus_altilis": "artocarpus-altilis",
         "artocarpus_heterophyllus": "artocarpus-heterophyllus",
+        "cassia_fistula": "cassia-fistula",
         "durio_zibethinus": "durio-zibethinus",
         "durio_zibethinus_small": "durio-zibethinus",
         "ficus_sycomorus": "ficus-sycomorus",
     }
     # materials and textures exactly for the kinds the shipped models name
-    kinds = ["fruit_durian", "fruit_fig", "fruit_jackfruit"]
+    kinds = ["fruit_breadfruit", "fruit_cassia_pod", "fruit_durian", "fruit_fig", "fruit_jackfruit"]
     assert sorted(k for k in inst.MATERIALS if k.startswith(inst.FRUIT_PREFIX)) == kinds
     tex = sorted(k for k in inst.texture_files().files if k.startswith(inst.FRUIT_PREFIX))
     assert tex == [f"{k}.png" for k in kinds]

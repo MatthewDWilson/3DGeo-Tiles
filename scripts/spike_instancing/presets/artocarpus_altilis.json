@@ -75,5 +75,47 @@
     "size": 0.48,
     "sizeVariance": 0.2,
     "angle": 50
+  },
+  "_fruit": {
+    "kind": "breadfruit",
+    "seed": 1,
+    "tree_height_m": 14,
+    "count": 40,
+    "size_m": [
+      0.2,
+      0.16
+    ],
+    "size_jitter": 0.25,
+    "segments": [
+      6,
+      4
+    ],
+    "hang": "pendant",
+    "tilt_deg": 15,
+    "cluster": [
+      1,
+      3
+    ],
+    "placement": [
+      {
+        "on": "tips",
+        "share": 1,
+        "levels": [
+          3
+        ],
+        "along": [
+          0.5,
+          1.0
+        ],
+        "min_m": 3,
+        "max_m": 13,
+        "outer": 0.25,
+        "stalk_m": [
+          0.05,
+          0.1
+        ]
+      }
+    ],
+    "_source": "Artocarpus_altilis/notes.md, Fruit: 18 x 15 cm +/- 5 cm (Ragone 2006; drawn 20 x 16 cm), 40 +/- 20 in the main season (derived from 150-200 a year), at the twig tips just inside the leaf tufts, singly or in twos and threes, 3-13 m up on a 14 m tree, outer crown; stalk 5-10 cm [unsourced]"
   }
 }

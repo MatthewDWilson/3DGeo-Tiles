@@ -5652,6 +5652,60 @@
    "author": "Yoav Daniel Bar-Ness"
   },
   {
+   "file": "fruit_breadfruit.png",
+   "kind": "skin",
+   "tile": "separable",
+   "description": "Breadfruit (Artocarpus altilis, 'Puou' variety) fruit surface on the tree, Samoa, 5 March 2019: the faceted, light yellow-green skin; the crop is the sunlit middle of the fruit",
+   "title": "iNaturalist photo 32673741 (observation 21137495)",
+   "crop": [
+    0.25,
+    0.43,
+    0.5,
+    0.6
+   ],
+   "page": "https://www.inaturalist.org/observations/21137495",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/32673741/original.jpg",
+   "sha1": "270402987dfaa96ec8217b66358595396eec0793",
+   "width": 1536,
+   "height": 2048,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Samuel Brown",
+   "contrast": 0.75,
+   "mean_colour": [
+    171,
+    186,
+    66
+   ]
+  },
+  {
+   "file": "fruit_cassia_pod.png",
+   "kind": "skin",
+   "tile": "separable",
+   "description": "Golden shower tree (Cassia fistula) ripe pod, dark purple-brown to black, fallen on grass, India, 17 May 2026; the crop is inside the pod, skin only",
+   "title": "iNaturalist photo 661403245 (observation 362382134)",
+   "crop": [
+    0.655,
+    0.36,
+    0.675,
+    0.39
+   ],
+   "page": "https://www.inaturalist.org/observations/362382134",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/661403245/original.jpg",
+   "sha1": "bc2568526d1b3cdc43e2131ef8cd0e0edc0f2158",
+   "width": 2048,
+   "height": 1365,
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "author": "Aparna Shyam",
+   "contrast": 0.75,
+   "mean_colour": [
+    42,
+    30,
+    22
+   ]
+  },
+  {
    "file": "fruit_jackfruit.png",
    "kind": "skin",
    "description": "Jackfruit (Artocarpus heterophyllus) fruit surface on the tree, Bengaluru, India (iNaturalist photo 272986494)",
