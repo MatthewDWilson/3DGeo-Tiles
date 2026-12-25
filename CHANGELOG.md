@@ -2,6 +2,16 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.125.0] — 2026-12-26
+
+- Fruit on trees, library side (owner, hub #47: "Yes to fruit - these are a key feature of those species", 24 Dec 2026).
+  - Jackfruit, durian (village and orchard) and sycamore fig carry a separate `fruit_<kind>` part, which the near tiles' fruit node (#162) shows only in each species' fruiting window.
+  - The fruit hangs on the trunk and inner main limbs, placed from the sourced specs.
+  - The durians carry twice the fruit at the owner's request (25 Dec).
+- `eztree_export.mjs`: an optional `_fruit` object places the fruit from branch frames captured during generation. Without it, the output is byte-identical.
+- Fruit-skin textures: CC0, CC BY 4.0 and public domain. `skin` textures gain an opt-in `mean_colour` and separable tiling.
+- `docs/evidence/tree-library/fruit-jackfruit.jpg` and `fruit-fig.jpg`: renders in and out of season.
+
 ## [0.124.0] — 2026-12-26
 
 - Tree library 1.20.0 and 1.21.0: iconic species, second list (3): 17 models of 14 species.
