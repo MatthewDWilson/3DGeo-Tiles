@@ -42,7 +42,7 @@ def _strip(png: bytes, title: str) -> Any:
     import io
 
     import numpy as np
-    from PIL import Image, ImageDraw, ImageFont
+    from PIL import Image, ImageDraw
 
     img = Image.open(io.BytesIO(png)).convert("RGB")
     a = np.asarray(img).astype(np.int16)[: img.height - 70]  # leave the logo out
@@ -67,8 +67,22 @@ def _strip(png: bytes, title: str) -> Any:
     band = img.crop((0, max(below - 6, top, 0), img.width, min(img.height - 70, bottom)))
     out = Image.new("RGB", (img.width, band.height + 34), (245, 245, 242))
     out.paste(band, (0, 34))
-    ImageDraw.Draw(out).text((10, 6), title, fill=(20, 20, 20), font=ImageFont.load_default(16))
+    ImageDraw.Draw(out).text((10, 6), title, fill=(20, 20, 20), font=_label_font())
     return out
+
+
+def _label_font() -> Any:
+    """DejaVu Sans, which has the accented letters of look names (Pillow's built-in font
+    draws a box for them); the built-in font when DejaVu Sans is missing."""
+    from PIL import ImageFont
+
+    try:
+        from matplotlib import font_manager
+
+        path = font_manager.findfont("DejaVu Sans", fallback_to_default=False)
+        return ImageFont.truetype(path, 15)
+    except (ImportError, OSError, ValueError):
+        return ImageFont.load_default(16)
 
 
 def _sheets(strips: list[Any], out: Path, pid: str) -> int:

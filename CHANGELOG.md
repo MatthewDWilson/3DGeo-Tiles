@@ -2,9 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.134.0] — 2026-12-25
+## [0.135.0] — 2026-12-26
 
 - Water colour from the imagery in the default style (ADR 0097 amendment; PR #171; owner's approval on hub #24). `styles/default.json` 1.17.0 turns on `water.observed_colour` with the Amazon style's settings and render samples (its water block is identical; renders checked within 5 per channel at Christchurch and Northland rural). Christchurch: the Avon renders (76, 88, 66) against an observed (42, 53, 41), was (112, 137, 147); Victoria Lake (93, 105, 99) against (90, 102, 92). Northland rural: the Hokianga Harbour grey-green, closer to the imagery than blue. Limits: one colour per body (the open harbour darker than the milky imagery), narrow rivers render lighter, line channels and small bodies keep the style colour. Products change: every default-style product (the style version is in every seed, so facade colours, window variants and tree jitter re-roll).
+
+## [0.134.0] — 2026-12-26
+
+- Contact sheets label looks in DejaVu Sans, so accented names such as "Münsterland" are drawn properly instead of as a box. The two Rhine-Ruhr sheets, the only committed ones with an accented name, are re-rendered. Products unchanged.
 
 ## [0.133.0] — 2026-12-26
 
