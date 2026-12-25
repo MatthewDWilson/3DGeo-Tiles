@@ -2,6 +2,20 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.138.0] — 2026-12-26
+
+- Fruit at the twig tips: breadfruit and the golden shower tree's dark pods, and Cassia's flowering season (library 1.22.0; PR #170; the owner's approval on hub #47). New fruit windows (solstice-anchored, from the M12 agent's sourced notes): breadfruit's main crop −30..+120 (an estimate from maturation times), Cassia's dark pods +163..+101 (Dec–Sep in India); Cassia's blossom −75..−10 (Apr–Jun), gold from afar. Fruit kinds breadfruit and cassia_pod. Cassia's close-up flower card is off until its hanging racemes come with the flower node. Fix: a blossom window counted from the solstice now works at sites with no autumn peak (the tropics); the viewer had drawn flower cards there all year, and the Python side had never drawn the bloom (no shipped product affected: only the eastern-ontario style is seasonal). Fix: the durian, fig and jackfruit fruit now ship their photo textures (0.129.0 shipped the generated stand-ins); a new test guards it. Products change where breadfruit or Cassia are placed, and in seasonal builds' phenology table.
+
+## [0.137.0] — 2026-12-25
+
+- Roof relief as an optional style key (workstream H, ADR 0118 amended; the owner's request on hub #41): `building.roof_texture.relief` gives each listed roof pattern a normal map of its ribs, courses, seams or stones, and `relief_px` sets how sharp it is from very close. Off in every shipped style, so default products are unchanged. Plan §5.4 gains one bullet for it.
+- Cost with the key on: product +1.3% to +3.4% at the default heights and +3.5% to +7.0% at the strong setting; frame time unchanged.
+- ADR 0120: the workstream H options measured together against the 25% opt-in budget: size +6.2% to +14.2%, frame time +8.0% to +11.1%.
+
+## [0.136.0] — 2026-12-26
+
+- Building styles (workstream I, library 0.7.0): wall and roof colours of the France, Mexico and Japan country packs checked against 97 Wikimedia Commons photographs and corrected; notes and photo provenance in `docs/reference/building-styles/photos/`. Nothing in a build uses the library yet, so products are unchanged.
+
 ## [0.135.0] — 2026-12-26
 
 - Water colour from the imagery in the default style (ADR 0097 amendment; PR #171; owner's approval on hub #24). `styles/default.json` 1.17.0 turns on `water.observed_colour` with the Amazon style's settings and render samples (its water block is identical; renders checked within 5 per channel at Christchurch and Northland rural). Christchurch: the Avon renders (76, 88, 66) against an observed (42, 53, 41), was (112, 137, 147); Victoria Lake (93, 105, 99) against (90, 102, 92). Northland rural: the Hokianga Harbour grey-green, closer to the imagery than blue. Limits: one colour per body (the open harbour darker than the milky imagery), narrow rivers render lighter, line channels and small bodies keep the style colour. Products change: every default-style product (the style version is in every seed, so facade colours, window variants and tree jitter re-roll).

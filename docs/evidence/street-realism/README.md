@@ -159,6 +159,15 @@ Twelve more positions (eight in Porirua, four in Christchurch), each from 10 m l
 - **Measured:** the mean pixel difference is at most 0.5 of 255 (the second pair above is the largest), and 0.1 or less in Christchurch.
 - **Seen:** flat roofs within about 20 m gain a faint mottled grain. Corrugated and tiled roofs look the same, because their lines already come from the colour texture.
 
+### As an optional style key (owner, hub #41, 25 December 2026)
+
+Roof relief stays available through `building.roof_texture.relief`, for views very close to a roof. Left: no relief. Right: the strong setting (corrugated 0.08 m, tile 0.10 m, 256 px maps), from 16 m looking down at 40 degrees.
+
+![Roof relief, off and strong](roofs/option-strong.jpg)
+
+- **Seen:** tile courses and corrugated ribs read as relief at the strong setting.
+- **Cost:** product +1.3% to +3.4% at the default setting and +3.5% to +7.0% at the strong one; frame time unchanged. Numbers are in ADR 0118.
+
 ## Mapped pedestrian crossings (ADR 0119; `road.markings.crossings`; 25 December 2026)
 
 Without (left) and with (right) the style key, from 8 m up: a zebra crossing and a signal crossing in central Christchurch, and two zebra crossings at a Porirua roundabout.

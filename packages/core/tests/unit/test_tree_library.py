@@ -192,3 +192,23 @@ def test_leaf_and_bark_kinds_from_models_json() -> None:
     assert {"acer", "platanus", "prunus"} <= set(lib["bark"])
     assert not set(lib["leaf"]) & {"oak", "aspen", "pinnate", "needle", "broadleaf", "fine"}
     assert inst._kind_seed("acer") == inst._kind_seed("acer") != inst._kind_seed("tilia")
+
+
+def test_fruit_with_a_photo_ships_the_photo() -> None:
+    """A fruit kind that models.json uses and texture_sources.json lists a photo for must
+    ship that photo, not the generated stand-in (0.129.0 shipped the stand-ins for
+    durian, fig and jackfruit: the textures folder's index missed the photos)."""
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[4]
+    sources = json.loads(
+        (root / "scripts/spike_instancing/texture_sources.json").read_text(encoding="utf-8")
+    )["textures"]
+    photos = {s["file"] for s in sources}
+    files = _json("library.lock")["files"]
+    for kind, colour in sorted(inst.data_kinds()["fruit"].items()):
+        name = f"{inst.FRUIT_PREFIX}{kind}.png"
+        if name not in photos:
+            continue
+        stand_in = inst.fruit_texture(colour, seed=inst._kind_seed(kind))
+        assert files[name] != hashlib.sha256(stand_in).hexdigest(), name

@@ -145,9 +145,16 @@ FRUIT_PREFIX = "fruit_"
 #: A generated fruit texture's colour for a kind not in FRUIT_KINDS whose profile's
 #: fruit window names none.
 FRUIT_COLOUR = "#7A8B3A"
-#: The fruit kinds of the M12 agent's first fruit exports (25 Dec 2026) and their
-#: generated fallback colours (its estimates); its photo-style textures replace them.
-FRUIT_KINDS: dict[str, str] = {"durian": "#7F7A35", "fig": "#B8783F", "jackfruit": "#A8A040"}
+#: The fruit kinds of the M12 agent's fruit exports (25 Dec 2026) and their generated
+#: fallback colours (its estimates); its photo-style textures replace them. Breadfruit is
+#: the mean of unripe #8DB33A and ripe #C9C24A; cassia_pod is the dark ripe pod.
+FRUIT_KINDS: dict[str, str] = {
+    "breadfruit": "#ABBA42",
+    "cassia_pod": "#2A1E16",
+    "durian": "#7F7A35",
+    "fig": "#B8783F",
+    "jackfruit": "#A8A040",
+}
 
 
 @dataclass(frozen=True)
