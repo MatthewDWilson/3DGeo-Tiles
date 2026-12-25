@@ -1,9 +1,12 @@
-# Democratic Republic of the Congo (cod-country): first draft, general knowledge only, no sources
-- Looks: 47 (11 shared `intl-`, 36 own). Houses 7, attached 6, flats 6, shops 7, mid-rise 6, towers 4, sheds 5, farm 6.
-- Most characteristic: the block house on a walled plot with rows of rented rooms; earth-brick houses under rusted tin; new frame buildings faced in ceramic tile with blue glass; shops painted in brand colours; 1950s planned townships under fibre-cement.
-- Regions needing their own pack: Kinshasa; Katanga (burnt brick, mining camps, Lubumbashi's colonial centre); the Kivus and Ituri (plank houses, lava-stone bases, brick); Kasai (adobe towns); the forest basin (pole-and-mud and palm thatch, river-port towns).
-- Least sure of: block against adobe against brick shares nationally; the plank house weight; how much of the 1950s township housing still looks as built; the farm buildings.
-- Dark variants: none included; dark-walled buildings are not a Congolese type (weathered timber and lava stone apart).
-- Materials missing: palm-leaf thatch (thatch stands in), pole-and-mud (adobe), lava-stone masonry (stone_rubble with no dark palette given), horizontal rough plank (timber_board_vertical).
-- Cannot be expressed: tile front with bare block sides; unfinished frames with starter bars; plot walls and gates; open-sided shelters and markets; sun-breakers; painted advertising as a wall pattern.
-- Weights favour the cities, as the brief asks; the pole-and-mud house is the rural majority.
+# Democratic Republic of the Congo (cod-country) 0.2.0: draft revised from the survey of 26 December 2026; confidence low
+- Looks: 47 (11 shared `intl-`, 36 own), ids unchanged; none added or dropped. Houses 7, attached 6, flats 6, shops 7, mid-rise 6, towers 4, sheds 5, farm 6.
+- Change 1, more pisé and thatch: `cod-wattle-daub-house` 0.14 to 0.20, adobe house 0.20 to 0.22 with its roof now 45% thatch (was 30%); villas down (`cod-villa-l` 0.12 to 0.07, colonial villa 0.08 to 0.05). Why: pisé 29% and adobe 28% of walls, thatch 47.5% of roofs, villas 0.1% of households (cod-1, 2024).
+- Change 2, rooms and studios on parcelles: `cod-parcelle-room-row` 0.38 to 0.44, mining-camp semi 0.14 to 0.10. Why: rooms and studios house 10% of households and 29% in Kinshasa, against 2.5% in row houses (cod-1).
+- Change 3, colonial estates: township flats 0.10 to 0.14; cité row houses keep their place but their roofs fall to 40% fibre-cement (was 60%). Why: the OCA built the first blocks of flats and two-storey houses (cod-7); fibre-cement on 3.5% of Kinshasa roofs (cod-1).
+- Smaller: block house 0.24 to 0.22 and plank house 0.08 to 0.10 (wood 11% of walls, cod-1; Goma, cod-5); farm buildings shift to pisé and thatch, plantation building 0.16 to 0.12.
+- Strongest sources: the ECVM 2024 tables of dwelling type and materials (cod-1); the Kinshasa 1-2-3 survey of 2004 (cod-2); the earth-construction thesis (cod-3).
+- Confidence low: house weights rest on the survey, apartment weights do not (no source splits the 0.7% of apartment households). Limits: households not buildings; no regional table outside Kinshasa.
+- Still judgement: every colour and size (no photograph could be viewed), roof forms, the tiled-frame blocks, and all weights for shops, mid-rise, towers and sheds.
+- Regions needing their own pack: Kinshasa (64% block walls, no thatch); Katanga (fired brick, mining towns); the Kivus and Ituri (planks, adobe, lava stone); Kasai (adobe towns); the forest basin (pisé and thatch).
+- Materials missing (from the draft): palm-leaf thatch (thatch), pole-and-mud (adobe), lava-stone masonry (stone_rubble), horizontal rough plank (timber_board_vertical).
+- Cannot be expressed (from the draft): tile front with bare block sides; unfinished frames with starter bars; plot walls and gates; open-sided shelters and markets; sun-breakers; painted advertising.

@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.133.0] — 2026-12-26
+
+- Building-style survey, country-wide, completed (workstream I, library 0.6.0): survey pages for the last 38 countries, so all 128 country-wide style packs now rest on a survey (896 rows, 3,001 sources, 658 of them statistics). 25 packs are at medium confidence and 103 at low; colours and windows remain judgement.
+- Nothing in a build uses the library yet, so products are unchanged.
+
 ## [0.132.0] — 2026-12-25
 
 - Mapped pedestrian crossings as road markings (workstream H, ADR 0119): with the style key `road.markings.crossings`, crossings that the map tags as zebra or as two lines (signal crossings) are painted on the road, and the road's other lines stop there. Off in every shipped style, so default products are unchanged; plan §5.4 is unchanged (the marks are part of the road feature, as its other lines are).

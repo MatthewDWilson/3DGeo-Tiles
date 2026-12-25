@@ -1,27 +1,26 @@
 {
  "format": 1,
  "id": "jor-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "jor-country",
  "name": "Jordan",
- "description": "Country-wide first draft: white limestone-clad houses and apartment buildings of Amman, block houses of the towns and villages.",
+ "description": "Country-wide second draft, revised from the survey. Flat-roofed concrete buildings: houses of one or two floors in cement block or concrete, buildings of flats of two to four floors, half of them faced in white or cream cut limestone, stone villas, shops under flats and a few stone and glass towers in Amman.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
-  "confidence": "low",
-  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in Jordan, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. Weakest: stone against block shares outside Amman and all farm looks."
+  "survey": "docs/reference/building-styles/JOR.md",
+  "confidence": "medium",
+  "note": "Second draft, revised from the survey (JOR.md). The weights between house looks and between apartment looks rest on the 2015 census of buildings (wall material, floors, age by type of building); the finishes, colours, roofs, sizes and windows, and every other class, are judgement. Not yet looked at by the owner."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.394,
-    "2": 0.364,
-    "3": 0.202,
-    "4": 0.04
+    "1": 0.542,
+    "2": 0.372,
+    "3": 0.086
    },
    "storey_m": 3.0,
    "roof_forms": {
-    "flat": 0.92,
-    "hip": 0.08
+    "flat": 0.97,
+    "hip": 0.03
    },
    "pitch_deg": [
     25.0,
@@ -42,12 +41,13 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.18,
-    "4": 0.552,
-    "5": 0.216,
-    "6": 0.02,
-    "8": 0.024,
-    "10": 0.008
+    "2": 0.144,
+    "3": 0.476,
+    "4": 0.284,
+    "5": 0.068,
+    "6": 0.012,
+    "8": 0.012,
+    "10": 0.004
    },
    "storey_m": 3.0,
    "roof_forms": {
@@ -137,7 +137,7 @@
    {
     "id": "jor-stone-clad-villa",
     "label": "Limestone-clad family house",
-    "weight": 0.3,
+    "weight": 0.11,
     "eras": "1970-now",
     "wall": {
      "material": "stone_ashlar",
@@ -239,7 +239,7 @@
    {
     "id": "jor-block-house",
     "label": "Concrete-block house, rendered or bare",
-    "weight": 0.27,
+    "weight": 0.36,
     "eras": "1965-now",
     "wall": {
      "material": "concrete_block",
@@ -327,9 +327,108 @@
     }
    },
    {
+    "id": "jor-two-floor-house",
+    "label": "Two-floor rendered concrete house",
+    "weight": 0.18,
+    "eras": "1980-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e9e2d2",
+       "weight": 0.35
+      },
+      {
+       "colour": "#ddd4c0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d2c4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9c0ac",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2f2a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 7.0,
+     "roof_form": "flat",
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      5.0
+     ]
+    }
+   },
+   {
     "id": "jor-stone-front-house",
     "label": "House with a stone front and rendered sides",
-    "weight": 0.2,
+    "weight": 0.11,
     "eras": "1975-now",
     "note": "Stone on the front with rendered sides cannot be given (two wall materials).",
     "wall": {
@@ -418,7 +517,7 @@
      "kind": "balcony"
     },
     "typical": {
-     "storeys": 3,
+     "storeys": 2,
      "width_m": 12.0,
      "depth_m": 14.0,
      "roof_form": "flat"
@@ -427,7 +526,7 @@
    {
     "id": "jor-rendered-farm-house",
     "label": "Rendered village house with a veranda",
-    "weight": 0.08,
+    "weight": 0.19,
     "eras": "1960-now",
     "wall": {
      "material": "render_rough",
@@ -527,7 +626,7 @@
    {
     "id": "jor-tiled-roof-villa",
     "label": "Stone villa with a red tiled roof",
-    "weight": 0.08,
+    "weight": 0.03,
     "eras": "1985-now",
     "wall": {
      "material": "stone_ashlar",
@@ -627,7 +726,7 @@
    {
     "id": "jor-old-stone-house",
     "label": "Old rubble-stone village house",
-    "weight": 0.04,
+    "weight": 0.02,
     "eras": "to 1950",
     "wall": {
      "material": "stone_rubble",
@@ -702,96 +801,6 @@
      "storeys": 1,
      "width_m": 9.0,
      "depth_m": 7.0,
-     "roof_form": "flat"
-    }
-   },
-   {
-    "id": "jor-basalt-house",
-    "label": "Black basalt house",
-    "weight": 0.03,
-    "eras": "to now",
-    "wall": {
-     "material": "stone_ashlar",
-     "palette": [
-      {
-       "colour": "#3e3c3a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#4c4a46",
-       "weight": 0.3
-      },
-      {
-       "colour": "#2e2e2e",
-       "weight": 0.2
-      },
-      {
-       "colour": "#5a5650",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.5
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.4,
-     "storey_m": 3.0,
-     "width": 0.32,
-     "height": 0.45,
-     "sill_m": 1.0,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.4
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a6a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 0.8,
-      "membrane": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b5aa98",
-       "weight": 0.4
-      },
-      {
-       "colour": "#9c9488",
-       "weight": 0.3
-      },
-      {
-       "colour": "#c8c0b0",
-       "weight": 0.2
-      },
-      {
-       "colour": "#8a8074",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 11.0,
-     "depth_m": 10.0,
      "roof_form": "flat"
     }
    }
@@ -1269,7 +1278,7 @@
    {
     "id": "jor-stone-apartment-building",
     "label": "Limestone-clad apartment building",
-    "weight": 0.5,
+    "weight": 0.32,
     "eras": "1980-now",
     "wall": {
      "material": "stone_ashlar",
@@ -1345,7 +1354,7 @@
      "kind": "stone-faced balcony"
     },
     "typical": {
-     "storeys": 4,
+     "storeys": 3,
      "width_m": 22.0,
      "depth_m": 18.0,
      "roof_form": "flat"
@@ -1354,7 +1363,7 @@
    {
     "id": "jor-rendered-apartment-building",
     "label": "Rendered apartment building",
-    "weight": 0.18,
+    "weight": 0.4,
     "eras": "1970-now",
     "wall": {
      "material": "render_rough",
@@ -1443,7 +1452,7 @@
      "kind": "concrete balcony"
     },
     "typical": {
-     "storeys": 4,
+     "storeys": 3,
      "width_m": 18.0,
      "depth_m": 15.0,
      "roof_form": "flat"
@@ -1452,7 +1461,7 @@
    {
     "id": "jor-stone-front-apartments",
     "label": "Apartment building with a stone front only",
-    "weight": 0.16,
+    "weight": 0.18,
     "eras": "1980-now",
     "wall": {
      "material": "stone_ashlar",
@@ -1537,7 +1546,7 @@
    {
     "id": "jor-modern-stone-apartments",
     "label": "Recent stone and glass apartment building",
-    "weight": 0.06,
+    "weight": 0.04,
     "eras": "2008-now",
     "wall": {
      "material": "stone_ashlar",
@@ -1618,7 +1627,7 @@
    {
     "id": "jor-old-yellow-stone-block",
     "label": "Older yellow-stone block over shops",
-    "weight": 0.06,
+    "weight": 0.04,
     "eras": "1930-1970",
     "wall": {
      "material": "stone_ashlar",
@@ -1706,7 +1715,7 @@
    },
    {
     "use": "intl-precast-apartment-block",
-    "weight": 0.04
+    "weight": 0.02
    }
   ],
   "shop_office_lowrise": [

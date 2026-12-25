@@ -6,147 +6,147 @@
  "looks": {
   "wsm-block-duplex-pair": {
    "description": "Two rendered block dwellings under one iron roof, drawn as the pair; rental and staff housing in Apia.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. The census has no attached house type (wsm-1, wsm-2).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-block-fale-palagi": {
    "description": "The ordinary closed family house: one storey of rendered or painted concrete block, banks of glass louvres, a low hipped or gabled iron roof, brightly painted.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: the 2016 census counts of all 52,123 dwellings by wall material (no walls 39.0%, wood and planks 31.5%, cement 26.9%; wsm-2) and the 2021 counts of households' main house type (wsm-1) set the weight of this look among houses; iron is 85% of roofs and thatch about 12% (wsm-2). The cement-walled looks together fell from 0.55 to 0.30, near the census 27% cement walls.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-block-house-front-veranda": {
    "description": "A larger single-storey block house with a projecting wing and a veranda or open sitting space in the angle; the house of a better-off family in and around Apia.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: the 2016 census counts of all 52,123 dwellings by wall material (no walls 39.0%, wood and planks 31.5%, cement 26.9%; wsm-2) and the 2021 counts of households' main house type (wsm-1) set the weight of this look among houses; iron is 85% of roofs and thatch about 12% (wsm-2).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-block-walkup-flats": {
    "description": "The ordinary block of flats in Samoa's capital: 3 storeys of rendered concrete block with an open stair and access balconies under a low iron roof. There are few of them.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. The census has no flat type; two-storey houses are 1.7% of buildings (wsm-2).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-farm-block-house": {
    "description": "A plain one-storey block house on a plantation or inland holding, partly unpainted.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: rural cement walls (22%) are fewer than timber (27%) (wsm-2); the look fell from 0.24 to 0.16.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-farm-timber-house": {
    "description": "An older weatherboard or sheet house on piles on a plantation.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: rural walled buildings are about half timber (wsm-2); the look rose from 0.16 to 0.24.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-guesthouse-block": {
    "description": "A two-storey guesthouse, motel or staff accommodation block with rooms off a front gallery; it stands in for flats, of which the country has few.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. The census has no flat type; two-storey houses are 1.7% of buildings (wsm-2).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-half-walled-fale": {
    "description": "A fale whose sides have been closed to sill height with block and above with louvres or shutters, the step between the open fale and the closed house.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: the 2016 census counts of all 52,123 dwellings by wall material (no walls 39.0%, wood and planks 31.5%, cement 26.9%; wsm-2) and the 2021 counts of households' main house type (wsm-1) set the weight of this look among houses; iron is 85% of roofs and thatch about 12% (wsm-2). Its share of the open buildings is judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-new-house-dark-roof": {
    "description": "A recent suburban house in white or grey render with aluminium sliding windows and a dark colour-coated roof. The only dark variant: dark houses are rare in Samoa.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: the 2016 census counts of all 52,123 dwellings by wall material (no walls 39.0%, wood and planks 31.5%, cement 26.9%; wsm-2) and the 2021 counts of households' main house type (wsm-1) set the weight of this look among houses; iron is 85% of roofs and thatch about 12% (wsm-2). The dark roof is judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-old-iron-shed": {
    "description": "A timber or light steel framed store, copra shed or wharf shed clad and roofed in corrugated iron, weathered and often rusted.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Industry is at Vaitele (wsm-6, wsm-11).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-open-fale": {
    "description": "The open Samoan fale that stands in front of or beside most family houses: timber or concrete posts on a raised platform, no walls, a hipped iron roof with rounded ends. Used for living, guests and meetings.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: the 2016 census counts of all 52,123 dwellings by wall material (no walls 39.0%, wood and planks 31.5%, cement 26.9%; wsm-2) and the 2021 counts of households' main house type (wsm-1) set the weight of this look among houses; iron is 85% of roofs and thatch about 12% (wsm-2). With the half-walled fale it carries the 39% of buildings without walls; the draft had 0.29 for the two and they are 0.39 now. Open round fale and open rectangular houses are both drawn by this look.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-open-iron-shed": {
    "description": "A post-and-iron shed for cocoa or copra drying, pigs, vehicles and tools.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-plantation-fale": {
    "description": "A small open-sided shelter on posts at the plantation or behind the house (cook house, rest fale), under iron or, less often now, thatch.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: small faleo'o are 9% to 13% of rural buildings and thatch 13% of rural roofs, with iron and thatch another 5% (wsm-2); the look rose from 0.32 to 0.34 and its thatch share from 0.2 to 0.4.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-rendered-concrete-office": {
    "description": "The ordinary larger building of Samoa's capital: a rendered concrete frame of 4 storeys with regular windows under sun hoods and shops or a banking hall at street level.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: multi-storey government and bank buildings stand in Apia (wsm-6, wsm-10); the look's form and weight are still judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-rental-flats-row": {
    "description": "One house of a row. Three to six small block units under one long iron roof, each with its own door, built for rent behind a family house.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. The census has no attached house type (wsm-1, wsm-2).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-shop-with-dwelling-row": {
    "description": "One house of a row. A narrow two-storey concrete building in Apia with a shop below and the family's rooms above, joined to its neighbours.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. The census has no attached house type (wsm-1, wsm-2).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-staff-quarters-row": {
    "description": "One house of a row. Sheet or weatherboard quarters at schools, missions and hospitals, on short piles.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. The census has no attached house type (wsm-1, wsm-2).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-timber-house-on-piles": {
    "description": "A light timber-framed house clad in weatherboard, plywood or fibre-cement sheet on short concrete piles, louvres, low iron gable roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: the 2016 census counts of all 52,123 dwellings by wall material (no walls 39.0%, wood and planks 31.5%, cement 26.9%; wsm-2) and the 2021 counts of households' main house type (wsm-1) set the weight of this look among houses; iron is 85% of roofs and thatch about 12% (wsm-2). Timber walls (wood 22.5%, planks 9.0%) are as common as cement in the census, so the draft's 0.16 became 0.31. Whether these houses stand on piles is not recorded.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-timber-veranda-shop": {
    "description": "The old trading building of the Apia waterfront: two storeys of painted weatherboard with a footpath veranda and an upper veranda under a hipped iron roof. Few survive.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Downtown Apia is named as the business centre (wsm-6).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-town-shop-with-awning": {
    "description": "The main-street building of Samoa's towns: two storeys of rendered concrete, shops below behind a post-supported or cantilevered footpath awning, offices, stores or flats above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Downtown Apia is named as the business centre (wsm-6).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-two-storey-block-house": {
    "description": "A two-storey rendered block house, often built with money sent home from abroad, with an upper balcony and an L-shaped plan.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: the 2016 census counts of all 52,123 dwellings by wall material (no walls 39.0%, wood and planks 31.5%, cement 26.9%; wsm-2) and the 2021 counts of households' main house type (wsm-1) set the weight of this look among houses; iron is 85% of roofs and thatch about 12% (wsm-2). Two-storey houses are 1.7% of buildings and 2.0% of main houses (wsm-1, wsm-2), so the draft's 0.10 was cut to 0.02.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-two-storey-flats": {
    "description": "A two-storey block of small rental flats, an outside stair to an upper gallery, iron gable roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. The census has no flat type; two-storey houses are 1.7% of buildings (wsm-2).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-two-storey-townhouse-row": {
    "description": "One house of a row. A short row of two-storey rendered units for rent to expatriates and officials. Rare; the writer is not sure it deserves a look of its own.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. The census has no attached house type (wsm-1, wsm-2).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   },
   "wsm-village-store": {
    "description": "The village or roadside store: a small painted block building with a counter under a wide roof overhang and a low iron gable roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Samoa, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Downtown Apia is named as the business centre (wsm-6).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/WSM.md"
   }
  }
 }

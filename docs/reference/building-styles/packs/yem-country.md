@@ -1,9 +1,11 @@
-# Yemen (yem-country): first draft, writer's general knowledge, no sources consulted
-- Looks: 39 (28 own, 11 shared `intl-`). Houses 7, rows 6, apartments 5, shops 5 (2 shared), mid-rise 5 (3 shared), towers 3 (all shared), sheds 5 (4 shared), farm 5 (1 shared).
-- Most characteristic: dressed stone in mixed buff, grey and pink courses on concrete frames in the highland cities; tall rubble-stone village houses; brick tower houses with white gypsum tracery; mud-brick tower houses in the east; steel double doors on every shop.
-- Regions needing their own pack later: the western highlands (Sana'a, Ibb, Taiz), the Tihama Red Sea plain, Aden and the south coast, Hadramawt and the eastern valleys. They differ more than in any other country of this group.
-- Least sure of: every national weight between these regions, the bare-block share, the dark-basalt share, towers (very few exist), war damage and what has been built since.
-- Dark variant: real in the lava country of the central plateau; one dark basalt house (0.07).
-- Left out as unsure or not expressible: Tihama reed huts as houses (only a farm look), Soviet-era panel housing in Aden, tents and camps.
+# Yemen (yem-country): second draft 0.2.0, revised from the survey (YEM.md); confidence low
+- Looks: 41 (28 own, 13 shared `intl-`); one house look dropped and one added. Houses 7, rows 6, apartments 5, shops 5 (2 shared), mid-rise 5 (3 shared), towers 3 (all shared), sheds 5 (4 shared), farm 5 (1 shared).
+- Change 1, Tihama huts: new look `yem-tihama-reed-hut` (.06). The northern Red Sea plain builds of reeds and palm wood (yem-1) and straw and cane walls are answers in the national surveys (yem-12, yem-14); the draft had them only as a farm shelter.
+- Change 2, basalt: `yem-dark-basalt-house` dropped; no source mentions dark basalt houses. A dark stone (6%) is added to the `yem-cut-stone-house` palette instead, and that look rises from .28 to .30.
+- Change 3, old Tihama towns: `yem-tihama-brick-house` cut from .08 to .05 (40% of Zabid's houses are now concrete, yem-5); the highland stone row house rises from .34 to .37.
+- Confirmed: stone below and brick above in Sana'a, about 6,500 old tower houses (yem-1, yem-2); new block houses faced with stone or brick (yem-3); villas with yards (yem-3); Shibam's mud towers of 5 to 11 floors (yem-4).
+- Strongest sources: Wikipedia on Yemeni architecture and Sana'a (yem-1, yem-3); the World Bank damage assessment (yem-11); the survey catalogues naming wall and roof materials (yem-12 to yem-15).
+- Still judgement: every weight, all colours, apartment heights, every shop, office, shed and farm look; war damage is not modelled (40% of housing damaged in 16 cities, yem-11).
+- Regions needing their own pack later: the western highlands (Sana'a, Ibb, Dhamar), Taiz (brick), Saada (mud), the Tihama plain, Aden and the south coast, Hadramawt. They differ more than in any other country of this group.
 - Materials missing: reed or palm matting walls, earth roofs (drawn as `concrete_slab` in an earth colour), multi-coloured stone coursing.
 - Format cannot express: arched coloured-glass fanlights (qamariya), gypsum friezes and whitewashed surrounds, battered walls, a brick upper part on a stone base (only `base`), roof parapets, round plans, plot walls.

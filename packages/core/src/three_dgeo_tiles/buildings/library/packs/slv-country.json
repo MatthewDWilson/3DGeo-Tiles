@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "slv-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "slv-country",
  "name": "El Salvador",
  "description": "El Salvador as a whole: low, earthquake-wary building; one-storey houses of fired clay brick or concrete block between concrete columns (sistema mixto), rendered and painted, under zinc-coated sheet or corrugated fibre-cement; very large estates of small one-storey row houses around San Salvador; adobe and cane-and-mud under clay tile in the older towns and the countryside; houses walled in metal sheet in the poorest settlements; four-storey walk-up blocks and a few towers in the capital.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/SLV.md",
   "confidence": "low",
-  "note": "A first draft for the whole country, weighted by where people live (the San Salvador metropolitan area most; Santa Ana, San Miguel and the towns of the central belt next; the northern hills and the east less). The writer's general knowledge of the country, not the survey; no sources consulted. Every share, colour and size is judgement; nothing is measured."
+  "note": "Revised from the country survey (SLV.md, 16 sources, 3 of them statistics). The weights of the house looks follow the 2024 census as reported in the press: walls of brick, block or concrete 77-79%, adobe 11.2%, metal sheet 7.9%; roofs of metal sheet 58%, asbestos-cement sheet 25%, tile 13%; independent houses 95% and flats 1.9% of occupied dwellings. The census tables themselves could not be opened, and there is no split by area; the apartment, row-house and non-residential weights, all colours, windows and sizes are judgement. No photograph could be viewed. Confidence stays low."
  },
  "no_lidar": {
   "detached_house": {
@@ -134,7 +134,7 @@
    {
     "id": "slv-casa-mixto-pintada",
     "label": "Rendered and painted brick or block house",
-    "weight": 0.3,
+    "weight": 0.31,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -239,9 +239,9 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.5,
-      "fibre_cement": 0.35,
-      "clay_barrel_tile": 0.15
+      "corrugated_metal": 0.55,
+      "fibre_cement": 0.38,
+      "clay_barrel_tile": 0.07
      },
      "fallback_palette": [
       {
@@ -283,7 +283,7 @@
    {
     "id": "slv-casa-bloque-visto",
     "label": "Bare concrete-block house",
-    "weight": 0.16,
+    "weight": 0.17,
     "eras": "1975-now",
     "wall": {
      "material": "concrete_block",
@@ -381,7 +381,7 @@
    {
     "id": "slv-casa-dos-plantas",
     "label": "Two-storey house, often built with money from abroad",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "1990-now",
     "wall": {
      "material": "render_smooth",
@@ -484,9 +484,10 @@
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.4,
-      "corrugated_metal": 0.4,
-      "clay_barrel_tile": 0.2
+      "corrugated_metal": 0.5,
+      "fibre_cement": 0.2,
+      "concrete_slab": 0.2,
+      "clay_barrel_tile": 0.1
      },
      "fallback_palette": [
       {
@@ -583,9 +584,9 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.5,
-      "fibre_cement": 0.35,
-      "clay_barrel_tile": 0.15
+      "corrugated_metal": 0.55,
+      "fibre_cement": 0.38,
+      "clay_barrel_tile": 0.07
      },
      "fallback_palette": [
       {
@@ -622,7 +623,7 @@
    {
     "id": "slv-casa-residencial",
     "label": "Suburban estate house, light or dark",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "1970-now",
     "wall": {
      "material": "render_smooth",
@@ -700,9 +701,9 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.45,
+      "clay_barrel_tile": 0.4,
       "concrete_slab": 0.2,
-      "corrugated_metal": 0.2,
+      "corrugated_metal": 0.25,
       "pressed_metal_tile": 0.15
      },
      "fallback_palette": [
@@ -746,7 +747,7 @@
    {
     "id": "slv-casa-adobe-teja",
     "label": "Adobe or cane-and-mud house with a clay-tile roof",
-    "weight": 0.1,
+    "weight": 0.12,
     "eras": "to 1985",
     "note": "Cane and mud (bahareque) is drawn as adobe.",
     "wall": {
@@ -816,8 +817,8 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.6,
-      "corrugated_metal": 0.4
+      "clay_barrel_tile": 0.55,
+      "corrugated_metal": 0.45
      },
      "fallback_palette": [
       {
@@ -1560,8 +1561,8 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.75,
-      "corrugated_metal": 0.25
+      "clay_barrel_tile": 0.6,
+      "corrugated_metal": 0.4
      },
      "fallback_palette": [
       {
@@ -2651,21 +2652,21 @@
     "use": "intl-curtain-wall-tower",
     "weight": 0.3,
     "typical": {
-     "storeys": 18
+     "storeys": 19
     }
    },
    {
     "use": "intl-glass-condo-tower",
     "weight": 0.15,
     "typical": {
-     "storeys": 22
+     "storeys": 20
     }
    },
    {
     "use": "intl-precast-office-tower",
     "weight": 0.15,
     "typical": {
-     "storeys": 14
+     "storeys": 16
     }
    }
   ],
@@ -2802,7 +2803,7 @@
    {
     "id": "slv-casa-rural-mixto",
     "label": "Rural brick or block house under sheet",
-    "weight": 0.28,
+    "weight": 0.33,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -2883,8 +2884,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.75,
-      "fibre_cement": 0.15,
+      "corrugated_metal": 0.65,
+      "fibre_cement": 0.25,
       "clay_barrel_tile": 0.1
      },
      "fallback_palette": [
@@ -3175,7 +3176,7 @@
    {
     "id": "slv-casa-rural-bahareque",
     "label": "Cane-and-mud house (bahareque)",
-    "weight": 0.1,
+    "weight": 0.05,
     "eras": "to 1990",
     "note": "Cane and mud is drawn as adobe.",
     "wall": {

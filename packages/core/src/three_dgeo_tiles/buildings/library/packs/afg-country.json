@@ -1,27 +1,27 @@
 {
  "format": 1,
  "id": "afg-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "afg-country",
  "name": "Afghanistan",
- "description": "Afghanistan as a whole: flat-roofed mud-brick houses inside walled compounds in the villages and on the edges of every town; mud and stone houses climbing the hillsides of Kabul; two and three-storey fired-brick and concrete-frame houses and shop-houses in the cities; bazaar rows of shuttered shops; and concrete blocks with mirror glass.",
+ "description": "Afghanistan as a whole: flat-roofed mud-brick houses inside walled compounds in the villages and on the edges of every town; stone-and-mud houses of the highlands; domed mud-brick houses of the west and north; mud and stone houses climbing the hillsides of Kabul; two-storey fired-brick and concrete-frame houses and shop-houses in the cities; bazaar rows of shuttered shops; and concrete blocks with mirror glass.",
  "evidence": {
-  "survey": "none (the country is not in the building-style survey yet)",
+  "survey": "docs/reference/building-styles/AFG.md",
   "confidence": "low",
-  "note": "A first draft from the writer's general knowledge of ordinary buildings in Afghanistan. It does not rest on the building-style survey and no sources were consulted. Every weight, size, material share and colour is judgement. Nothing is measured: there is no built site. Not yet looked at by the owner."
+  "note": "Revised from the country-level survey of December 2026 (desk research, not checked by a person). What rests on weighted statistics (Living Conditions Survey 2016-17): 68% of households live in a single-family house, 26% in part of a shared house and 0.5% in a flat; walls are mud brick 67%, stone with mud 18%, fired brick 11% and concrete 4%; roofs are timber and earth 72%, mud-brick domes and vaults 13%, girders with brick vaults 10%, concrete 6% and metal 0.3%; 63% of dwellings date from after 1997. What rests on literature: compounds, wall thickness, one-storey houses, Herat's domes, Kabul's dwelling typology (90% houses, 8% flats) and its Soviet blocks of four to six storeys. The weights between apartment looks are judgement, so confidence stays low. Colours are judgement: no photograph could be viewed. Nothing is measured: there is no built site. Not yet looked at by the owner."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.65,
-    "2": 0.28,
-    "3": 0.07
+    "1": 0.72,
+    "2": 0.23,
+    "3": 0.05
    },
    "storey_m": 3.0,
    "roof_forms": {
-    "flat": 0.92,
-    "hip": 0.05,
-    "shed": 0.03
+    "flat": 0.97,
+    "shed": 0.02,
+    "hip": 0.01
    },
    "pitch_deg": [
     10,
@@ -116,8 +116,8 @@
   },
   "farm_building": {
    "storeys": {
-    "1": 0.95,
-    "2": 0.05
+    "1": 0.96,
+    "2": 0.04
    },
    "storey_m": 3.0,
    "roof_forms": {
@@ -135,7 +135,7 @@
    {
     "id": "afg-mud-brick-compound-house",
     "label": "Mud-brick compound house",
-    "weight": 0.34,
+    "weight": 0.35,
     "note": "Rooms and windows face the yard; the street sees only the wall and gate.",
     "wall": {
      "material": "adobe",
@@ -236,9 +236,98 @@
     }
    },
    {
+    "id": "afg-stone-mud-village-house",
+    "label": "Stone-and-mud village house",
+    "weight": 0.13,
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#a89c8c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8a88c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8b08a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#988a78",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 2.9,
+     "width": 0.26,
+     "height": 0.38,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#6b4a32"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.4
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#c8b48c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b8a078",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a89878",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 7.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 0.4
+    }
+   },
+   {
     "id": "afg-brick-concrete-house",
     "label": "Two-storey brick and concrete house",
-    "weight": 0.2,
+    "weight": 0.16,
     "eras": "1960 to today",
     "wall": {
      "material": "render_smooth",
@@ -352,7 +441,7 @@
    {
     "id": "afg-two-storey-mud-house",
     "label": "Two-storey mud house",
-    "weight": 0.12,
+    "weight": 0.11,
     "wall": {
      "material": "adobe",
      "palette": [
@@ -453,7 +542,7 @@
    {
     "id": "afg-hillside-mud-stone-house",
     "label": "Hillside house of mud brick on stone",
-    "weight": 0.12,
+    "weight": 0.08,
     "eras": "1980 to today",
     "wall": {
      "material": "adobe",
@@ -552,7 +641,7 @@
    {
     "id": "afg-domed-mud-house",
     "label": "Domed mud-brick house",
-    "weight": 0.1,
+    "weight": 0.12,
     "note": "Drawn flat-roofed: the format has no dome.",
     "wall": {
      "material": "adobe",
@@ -645,7 +734,7 @@
    {
     "id": "afg-ornate-new-villa",
     "label": "Ornate new villa",
-    "weight": 0.08,
+    "weight": 0.05,
     "eras": "2002 to today",
     "wall": {
      "material": "ceramic_tile",
@@ -750,119 +839,13 @@
      "depth_m": 3.0,
      "width_share": 0.5
     }
-   },
-   {
-    "id": "afg-sheet-roofed-house",
-    "label": "House with a pitched sheet roof",
-    "weight": 0.04,
-    "eras": "1990 to today",
-    "wall": {
-     "material": "render_rough",
-     "palette": [
-      {
-       "colour": "#c8c4b8",
-       "weight": 0.3077
-      },
-      {
-       "colour": "#d8d4c8",
-       "weight": 0.2308
-      },
-      {
-       "colour": "#b8b4a8",
-       "weight": 0.1538
-      },
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.0769
-      },
-      {
-       "colour": "#c8b08a",
-       "weight": 0.2308
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.4,
-     "storey_m": 3.0,
-     "width": 0.34,
-     "height": 0.44,
-     "sill_m": 0.9,
-     "frame_m": 0.06,
-     "panes": [
-      2,
-      2
-     ],
-     "frame": {
-      "colour": "#3f6a8a"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.4
-      },
-      {
-       "colour": "#4a3324",
-       "weight": 0.3
-      },
-      {
-       "colour": "#3f6a8a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#2f5a3f",
-       "weight": 0.1
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8a8f93",
-       "weight": 0.5
-      },
-      {
-       "colour": "#a8aaac",
-       "weight": 0.3
-      },
-      {
-       "colour": "#3f6a8a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#7a4a3a",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.5
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 12.0,
-     "depth_m": 8.0,
-     "roof_form": "hip",
-     "pitch_deg": 15
-    },
-    "porch": {
-     "kind": "veranda",
-     "depth_m": 2.0,
-     "width_share": 0.6
-    }
    }
   ],
   "attached_house": [
    {
     "id": "afg-old-city-courtyard-house",
     "label": "Old-city courtyard house",
-    "weight": 0.34,
+    "weight": 0.3,
     "eras": "before 1970",
     "note": "The yard inside the plot is not drawn.",
     "wall": {
@@ -1061,7 +1044,7 @@
    {
     "id": "afg-city-row-house",
     "label": "City house on a full plot",
-    "weight": 0.22,
+    "weight": 0.26,
     "eras": "1975 to today",
     "wall": {
      "material": "render_smooth",
@@ -1376,7 +1359,7 @@
    {
     "id": "afg-new-concrete-frame-block",
     "label": "New concrete-frame apartment block",
-    "weight": 0.4,
+    "weight": 0.35,
     "eras": "2002 to today",
     "wall": {
      "material": "render_smooth",
@@ -1485,7 +1468,7 @@
    {
     "id": "afg-township-apartment-block",
     "label": "Township apartment block",
-    "weight": 0.2,
+    "weight": 0.17,
     "eras": "2005 to today",
     "wall": {
      "material": "render_smooth",
@@ -1583,7 +1566,7 @@
    {
     "id": "afg-prefabricated-panel-block",
     "label": "Prefabricated panel block",
-    "weight": 0.15,
+    "weight": 0.2,
     "eras": "1960 to 1990",
     "wall": {
      "material": "concrete_panel",
@@ -1689,7 +1672,7 @@
    {
     "id": "afg-flats-over-market",
     "label": "Flats over a market",
-    "weight": 0.15,
+    "weight": 0.2,
     "eras": "2002 to today",
     "wall": {
      "material": "ceramic_tile",
@@ -1785,7 +1768,7 @@
    },
    {
     "use": "intl-glazed-apartment-block",
-    "weight": 0.1,
+    "weight": 0.08,
     "note": "Blocks wholly fronted in blue or green mirror glass, a usual look of new building in the cities.",
     "wall_palette": [
      {

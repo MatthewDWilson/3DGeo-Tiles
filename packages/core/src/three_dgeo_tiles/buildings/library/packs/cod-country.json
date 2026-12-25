@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "cod-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "cod-country",
  "name": "Democratic Republic of the Congo",
- "description": "Country-wide first draft: cement-block and earth-brick houses under tin sheets, rows of rented rooms, tile-faced frame buildings, Belgian-period townships and modernist blocks, plank houses in the east.",
+ "description": "Country-wide draft, revised from the survey. One-storey traditional houses of pisé or adobe under thatch or sheet (two households in three; walls 57% earth, roofs half thatch), with cement-block and fired-brick houses and rows of rented rooms and studios on walled parcelles in Kinshasa and the towns, colonial estate rows, and new frame blocks faced in tile.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/COD.md",
   "confidence": "low",
-  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. Weakest: block, adobe and brick shares, the plank house weight, and the farm buildings."
+  "note": "Revised from the country survey of 26 December 2026 (desk research, not checked by a person). The house weights rest on the 2024 household survey (ECVM): households by type of dwelling and by wall and roof material for Kinshasa, other towns, the countryside and the country. Apartments house 0.7% of households and no source splits them by kind, so the apartment weights stay judgement and confidence stays low. The survey counts households, not buildings, and has no storeys or ages; the Kivus, Katanga and Kasai have no table. Every size and colour is judgement; no photograph could be viewed. Not yet looked at by the owner."
  },
  "no_lidar": {
   "detached_house": {
@@ -150,7 +150,7 @@
    {
     "id": "cod-block-house",
     "label": "Cement-block house under tin sheets",
-    "weight": 0.24,
+    "weight": 0.22,
     "eras": "1960-now",
     "wall": {
      "material": "render_rough",
@@ -259,7 +259,7 @@
    {
     "id": "cod-adobe-house",
     "label": "Sun-dried brick house under tin or grass",
-    "weight": 0.2,
+    "weight": 0.22,
     "eras": "to now",
     "wall": {
      "material": "adobe",
@@ -315,8 +315,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.7,
-      "thatch": 0.3
+      "corrugated_metal": 0.55,
+      "thatch": 0.45
      },
      "fallback_palette": [
       {
@@ -344,6 +344,87 @@
      "depth_m": 5.0,
      "roof_form": "gable",
      "pitch_deg": 18.0
+    }
+   },
+   {
+    "id": "cod-wattle-daub-house",
+    "label": "Pole-and-mud village house under thatch",
+    "weight": 0.2,
+    "eras": "to now",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#b08a62",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c9a57a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a7652",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a8704a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.3,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.8,
+     "height_m": 1.8
+    },
+    "roof": {
+     "materials": {
+      "thatch": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a8660",
+       "weight": 0.6
+      },
+      {
+       "colour": "#7d6c4c",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 6.0,
+     "depth_m": 4.0,
+     "roof_form": "hip",
+     "pitch_deg": 38.0
     }
    },
    {
@@ -444,90 +525,9 @@
     }
    },
    {
-    "id": "cod-wattle-daub-house",
-    "label": "Pole-and-mud village house under thatch",
-    "weight": 0.14,
-    "eras": "to now",
-    "wall": {
-     "material": "adobe",
-     "palette": [
-      {
-       "colour": "#b08a62",
-       "weight": 0.4
-      },
-      {
-       "colour": "#c9a57a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#9a7652",
-       "weight": 0.2
-      },
-      {
-       "colour": "#a8704a",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "none",
-     "bay_m": 3.0,
-     "storey_m": 2.3,
-     "width": 0.0,
-     "height": 0.0,
-     "sill_m": 0.0,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a3426",
-       "weight": 0.2
-      }
-     ],
-     "kind": "single",
-     "width_m": 0.8,
-     "height_m": 1.8
-    },
-    "roof": {
-     "materials": {
-      "thatch": 1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#9a8660",
-       "weight": 0.6
-      },
-      {
-       "colour": "#7d6c4c",
-       "weight": 0.4
-      }
-     ],
-     "eaves_m": 0.5
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 6.0,
-     "depth_m": 4.0,
-     "roof_form": "hip",
-     "pitch_deg": 38.0
-    }
-   },
-   {
     "id": "cod-plank-house",
     "label": "Timber plank house of the east",
-    "weight": 0.08,
+    "weight": 0.1,
     "eras": "1960-now",
     "wall": {
      "material": "timber_board_vertical",
@@ -629,7 +629,7 @@
    {
     "id": "cod-villa-l",
     "label": "New villa with a many-hipped coloured roof, L plan",
-    "weight": 0.12,
+    "weight": 0.07,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -737,7 +737,7 @@
    {
     "id": "cod-colonial-villa",
     "label": "Belgian-period villa, L plan",
-    "weight": 0.08,
+    "weight": 0.05,
     "eras": "1925-1960",
     "wall": {
      "material": "render_smooth",
@@ -836,7 +836,7 @@
    {
     "id": "cod-parcelle-room-row",
     "label": "Row of rented rooms on a plot",
-    "weight": 0.38,
+    "weight": 0.44,
     "eras": "1960-now",
     "wall": {
      "material": "render_rough",
@@ -943,9 +943,99 @@
     }
    },
    {
+    "id": "cod-adobe-room-row",
+    "label": "Row of adobe rooms",
+    "weight": 0.16,
+    "eras": "to now",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#b08a62",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c9a57a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a7652",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a8704a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.5,
+     "storey_m": 2.4,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.8,
+     "height_m": 1.9
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.8,
+      "thatch": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a5a42",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 3.5,
+     "depth_m": 4.5,
+     "roof_form": "gable",
+     "pitch_deg": 15.0
+    }
+   },
+   {
     "id": "cod-cite-row-house",
     "label": "1950s planned-township row house",
-    "weight": 0.16,
+    "weight": 0.14,
     "eras": "1949-1960",
     "wall": {
      "material": "render_smooth",
@@ -1017,8 +1107,8 @@
     },
     "roof": {
      "materials": {
-      "fibre_cement": 0.6,
-      "corrugated_metal": 0.4
+      "corrugated_metal": 0.6,
+      "fibre_cement": 0.4
      },
      "fallback_palette": [
       {
@@ -1045,111 +1135,9 @@
     }
    },
    {
-    "id": "cod-cite-maisonette",
-    "label": "1950s two-storey township terrace",
-    "weight": 0.1,
-    "eras": "1952-1960",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.3
-      },
-      {
-       "colour": "#ecd9a0",
-       "weight": 0.2
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.1
-      },
-      {
-       "colour": "#a9c8dc",
-       "weight": 0.2
-      },
-      {
-       "colour": "#b9d6c0",
-       "weight": 0.1
-      },
-      {
-       "colour": "#e6b8a8",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.0,
-     "storey_m": 2.7,
-     "width": 0.32,
-     "height": 0.38,
-     "sill_m": 0.9,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3f6a8a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#3a6a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.2
-      },
-      {
-       "colour": "#7a3a30",
-       "weight": 0.2
-      },
-      {
-       "colour": "#2a2a2a",
-       "weight": 0.1
-      }
-     ],
-     "kind": "single",
-     "width_m": 0.9,
-     "height_m": 2.0
-    },
-    "roof": {
-     "materials": {
-      "fibre_cement": 0.6,
-      "corrugated_metal": 0.4
-     },
-     "fallback_palette": [
-      {
-       "colour": "#9a9892",
-       "weight": 0.5
-      },
-      {
-       "colour": "#7d7b76",
-       "weight": 0.3
-      },
-      {
-       "colour": "#5e5e5a",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.3
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 5.0,
-     "depth_m": 7.0,
-     "roof_form": "gable",
-     "pitch_deg": 15.0
-    }
-   },
-   {
     "id": "cod-mining-camp-semi",
     "label": "Mining or railway camp semi-detached pair",
-    "weight": 0.14,
+    "weight": 0.1,
     "eras": "1925-1975",
     "wall": {
      "material": "brick",
@@ -1241,27 +1229,35 @@
     }
    },
    {
-    "id": "cod-adobe-room-row",
-    "label": "Row of adobe rooms",
-    "weight": 0.14,
-    "eras": "to now",
+    "id": "cod-cite-maisonette",
+    "label": "1950s two-storey township terrace",
+    "weight": 0.08,
+    "eras": "1952-1960",
     "wall": {
-     "material": "adobe",
+     "material": "render_smooth",
      "palette": [
       {
-       "colour": "#b08a62",
-       "weight": 0.4
-      },
-      {
-       "colour": "#c9a57a",
+       "colour": "#e8dcc0",
        "weight": 0.3
       },
       {
-       "colour": "#9a7652",
+       "colour": "#ecd9a0",
        "weight": 0.2
       },
       {
-       "colour": "#a8704a",
+       "colour": "#f2efe6",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a9c8dc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9d6c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e6b8a8",
        "weight": 0.1
       }
      ]
@@ -1270,62 +1266,66 @@
      "lightness": 0.15
     },
     "windows": {
-     "shape": "none",
-     "bay_m": 3.5,
-     "storey_m": 2.4,
-     "width": 0.0,
-     "height": 0.0,
-     "sill_m": 0.0,
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.7,
+     "width": 0.32,
+     "height": 0.38,
+     "sill_m": 0.9,
      "frame_m": 0.05
     },
     "door": {
      "palette": [
       {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a6a4a",
+       "colour": "#3f6a8a",
        "weight": 0.3
       },
       {
-       "colour": "#4a3426",
+       "colour": "#3a6a4a",
        "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2a2a2a",
+       "weight": 0.1
       }
      ],
      "kind": "single",
-     "width_m": 0.8,
-     "height_m": 1.9
+     "width_m": 0.9,
+     "height_m": 2.0
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.8,
-      "thatch": 0.2
+      "corrugated_metal": 0.6,
+      "fibre_cement": 0.4
      },
      "fallback_palette": [
       {
-       "colour": "#b9bdc1",
+       "colour": "#9a9892",
+       "weight": 0.5
+      },
+      {
+       "colour": "#7d7b76",
        "weight": 0.3
       },
       {
-       "colour": "#8f969c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8a5a42",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.1
+       "colour": "#5e5e5a",
+       "weight": 0.2
       }
      ],
      "eaves_m": 0.3
     },
     "typical": {
-     "storeys": 1,
-     "width_m": 3.5,
-     "depth_m": 4.5,
+     "storeys": 2,
+     "width_m": 5.0,
+     "depth_m": 7.0,
      "roof_form": "gable",
      "pitch_deg": 15.0
     }
@@ -1429,7 +1429,7 @@
    {
     "id": "cod-tiled-frame-block",
     "label": "Owner-built frame block faced in tiles",
-    "weight": 0.34,
+    "weight": 0.32,
     "eras": "2000-now",
     "wall": {
      "material": "ceramic_tile",
@@ -1644,7 +1644,7 @@
    {
     "id": "cod-colonial-modernist-block",
     "label": "1950s block with galleries and sun-breakers",
-    "weight": 0.18,
+    "weight": 0.16,
     "eras": "1948-1960",
     "wall": {
      "material": "render_smooth",
@@ -1738,93 +1738,9 @@
     }
    },
    {
-    "id": "cod-new-gombe-block",
-    "label": "New high-end apartment block",
-    "weight": 0.12,
-    "eras": "2008-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f2efe6",
-       "weight": 0.417
-      },
-      {
-       "colour": "#ebe7dc",
-       "weight": 0.25
-      },
-      {
-       "colour": "#c9b89a",
-       "weight": 0.167
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.166
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.5,
-     "storey_m": 3.0,
-     "width": 0.6,
-     "height": 0.5,
-     "sill_m": 0.9,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#5d666b",
-       "weight": 0.6
-      },
-      {
-       "colour": "#3a3d40",
-       "weight": 0.4
-      }
-     ],
-     "kind": "glazed",
-     "width_m": 1.8,
-     "height_m": 2.3
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a39f97",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#b8b2a6",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "balcony": {
-     "share": 0.8,
-     "kind": "glazed balcony"
-    },
-    "typical": {
-     "storeys": 10,
-     "width_m": 26.0,
-     "depth_m": 18.0,
-     "roof_form": "flat"
-    }
-   },
-   {
     "id": "cod-township-flats",
     "label": "1950s township block of flats, four storeys",
-    "weight": 0.1,
+    "weight": 0.14,
     "eras": "1952-1960",
     "wall": {
      "material": "render_smooth",
@@ -1923,6 +1839,90 @@
      "storeys": 4,
      "width_m": 30.0,
      "depth_m": 9.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "cod-new-gombe-block",
+    "label": "New high-end apartment block",
+    "weight": 0.12,
+    "eras": "2008-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.417
+      },
+      {
+       "colour": "#ebe7dc",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9b89a",
+       "weight": 0.167
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.166
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.5,
+     "storey_m": 3.0,
+     "width": 0.6,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "glazed balcony"
+    },
+    "typical": {
+     "storeys": 10,
+     "width_m": 26.0,
+     "depth_m": 18.0,
      "roof_form": "flat"
     }
    },
@@ -3188,7 +3188,7 @@
    {
     "id": "cod-wattle-daub-outbuilding",
     "label": "Pole-and-mud kitchen or store under thatch",
-    "weight": 0.34,
+    "weight": 0.36,
     "eras": "to now",
     "wall": {
      "material": "adobe",
@@ -3269,7 +3269,7 @@
    {
     "id": "cod-adobe-store",
     "label": "Earth-brick store under tin",
-    "weight": 0.2,
+    "weight": 0.22,
     "eras": "to now",
     "wall": {
      "material": "adobe",
@@ -3356,9 +3356,72 @@
     }
    },
    {
+    "id": "cod-palm-shelter",
+    "label": "Open shelter under palm thatch (paillote)",
+    "weight": 0.14,
+    "eras": "to now",
+    "note": "Open sides cannot be expressed; plank walls stand in.",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a08060",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "roof": {
+     "materials": {
+      "thatch": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a8660",
+       "weight": 0.6
+      },
+      {
+       "colour": "#7d6c4c",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 5.0,
+     "depth_m": 4.0,
+     "roof_form": "hip",
+     "pitch_deg": 35.0
+    }
+   },
+   {
     "id": "cod-plantation-building",
     "label": "Plantation or mission brick building",
-    "weight": 0.16,
+    "weight": 0.12,
     "eras": "1910-1960",
     "wall": {
      "material": "brick",
@@ -3442,69 +3505,6 @@
      "depth_m": 10.0,
      "roof_form": "gable",
      "pitch_deg": 20.0
-    }
-   },
-   {
-    "id": "cod-palm-shelter",
-    "label": "Open shelter under palm thatch (paillote)",
-    "weight": 0.14,
-    "eras": "to now",
-    "note": "Open sides cannot be expressed; plank walls stand in.",
-    "wall": {
-     "material": "timber_board_vertical",
-     "palette": [
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.3
-      },
-      {
-       "colour": "#a08060",
-       "weight": 0.2
-      },
-      {
-       "colour": "#4a3426",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "none",
-     "bay_m": 3.0,
-     "storey_m": 2.6,
-     "width": 0.0,
-     "height": 0.0,
-     "sill_m": 0.0,
-     "frame_m": 0.05
-    },
-    "roof": {
-     "materials": {
-      "thatch": 1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#9a8660",
-       "weight": 0.6
-      },
-      {
-       "colour": "#7d6c4c",
-       "weight": 0.4
-      }
-     ],
-     "eaves_m": 0.6
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 5.0,
-     "depth_m": 4.0,
-     "roof_form": "hip",
-     "pitch_deg": 35.0
     }
    },
    {

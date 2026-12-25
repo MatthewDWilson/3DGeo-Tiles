@@ -6,183 +6,183 @@
  "looks": {
   "mdg-arcaded-shophouse": {
    "description": "A two- or three-storey shop and office building with an arcade over the pavement, as line the main avenue of Antananarivo and the centres of Antsirabe, Toamasina, Mahajanga and Antsiranana.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-bare-brick-block": {
    "description": "A walk-up block left in bare red brick between concrete floors.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: 11.6% of dwellings are an apartment, collective house or building, 26.8% in towns and 39.9% in Analamanga (mdg-1); much of it is the tall multi-household house of Antananarivo's hills (mdg-6, mdg-7). The split between the looks is still judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-block-house": {
    "description": "The modern house of the towns everywhere, and of the coasts where means allow: concrete block or brick, plastered and painted, with a two- or four-pitch sheet roof and a small veranda.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: house weights follow the weighted 2018 census (walls earth or unfired brick 39.1%, fired brick 21.6%, stems and leaves 20.6%, planks 9.8%, sheet 3.9%, block or stone 2.6%; roofs sheet 40.2%, grass 37.9%, stems and leaves 17.8%, tile 3.1%; mdg-1). Cut from 0.18 to 0.07: block and stone walls are 2.6% of dwellings (8.2% in towns). Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-brick-shop-house": {
    "description": "The grocer's or trader's house of highland towns and roadside villages: the shop opens through wide shuttered doors under the balcony, the family lives above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-brick-warehouse": {
    "description": "A store, rice mill or older factory with plastered or bare brick walls and a trussed sheet roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-cattle-shed": {
    "description": "A rough shelter of poles for zebu, pigs or poultry beside the house.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: agricultural households' roofs are grass 44.2%, stems and leaves 20.0% and sheet 32.0% (mdg-2); the farm weights are unchanged, but the earth and brick farmhouses take more thatch. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-cite-flats": {
    "description": "The long four- and five-storey blocks of the planned estates of Antananarivo (Ampefiloha, the 67 hectares) and their fellows in the provincial towns.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: 11.6% of dwellings are an apartment, collective house or building, 26.8% in towns and 39.9% in Analamanga (mdg-1); much of it is the tall multi-household house of Antananarivo's hills (mdg-6, mdg-7). The split between the looks is still judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-cite-row-house": {
    "description": "One house of a row in a planned estate of the 1950s to 1970s.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Weight is a guess.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-colonial-block": {
    "description": "A three- or four-storey block of the 1920s to 1950s in the lower town of Antananarivo and the port towns, arcaded at the street, shuttered above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: 11.6% of dwellings are an apartment, collective house or building, 26.8% in towns and 39.9% in Analamanga (mdg-1); much of it is the tall multi-household house of Antananarivo's hills (mdg-6, mdg-7). The split between the looks is still judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-commercial-block": {
    "description": "An office and shop building of five to eight storeys in the capital and the larger towns: plastered concrete frame, bands of windows, shops below.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-earth-house": {
-   "description": "The rural highland house: walls of red laterite earth, rammed in courses or laid as sun-dried brick, two low storeys under a steep roof of grass thatch or sheets, small shuttered windows, the whole the colour of the soil.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "description": "The rural house of the highlands and much of the west: walls of red laterite earth, rammed in courses or laid as sun-dried brick, one low storey (two in the Imerina villages) under a steep roof of grass or sheets, small shuttered windows, the whole the colour of the soil.",
+   "evidence": "Survey: house weights follow the weighted 2018 census (walls earth or unfired brick 39.1%, fired brick 21.6%, stems and leaves 20.6%, planks 9.8%, sheet 3.9%, block or stone 2.6%; roofs sheet 40.2%, grass 37.9%, stems and leaves 17.8%, tile 3.1%; mdg-1). Raised from 0.16 to 0.32 (earth and unfired brick are 39% of walls), cut to one storey so that it stands for the earth house of the whole country, and given three roofs in four of grass. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-falafa-house": {
    "description": "The house of the east and north coasts: a light frame walled with flattened traveller's-palm stems (falafa) or bamboo and thatched with palm leaf, raised a little off the ground on posts, one or two rooms.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Plant-stem walls have no material; vertical boards stand in. Stilts cannot be drawn.",
+   "evidence": "Survey: house weights follow the weighted 2018 census (walls earth or unfired brick 39.1%, fired brick 21.6%, stems and leaves 20.6%, planks 9.8%, sheet 3.9%, block or stone 2.6%; roofs sheet 40.2%, grass 37.9%, stems and leaves 17.8%, tile 3.1%; mdg-1). Raised from 0.18 to 0.21: stems and leaves are 21% of walls. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-farm-brick-house": {
    "description": "The better highland farmhouse, in fired brick with the pillared veranda.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: agricultural households' roofs are grass 44.2%, stems and leaves 20.0% and sheet 32.0% (mdg-2); the farm weights are unchanged, but the earth and brick farmhouses take more thatch. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-farm-earth-house": {
    "description": "The farmhouse among the rice terraces of Imerina and the Betsileo country: red earth walls, two low storeys, a steep grass roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: agricultural households' roofs are grass 44.2%, stems and leaves 20.0% and sheet 32.0% (mdg-2); the farm weights are unchanged, but the earth and brick farmhouses take more thatch. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-farm-falafa-house": {
    "description": "The one-room house of the east-coast and northern villages, of palm stem, bamboo and leaf thatch on low posts.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: agricultural households' roofs are grass 44.2%, stems and leaves 20.0% and sheet 32.0% (mdg-2); the farm weights are unchanged, but the earth and brick farmhouses take more thatch. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-farm-plank-house": {
    "description": "The low one-room plank or reed house of the southern and western herding country.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Known only in outline.",
+   "evidence": "Survey: agricultural households' roofs are grass 44.2%, stems and leaves 20.0% and sheet 32.0% (mdg-2); the farm weights are unchanged, but the earth and brick farmhouses take more thatch. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-granary": {
    "description": "A small rice store raised on posts, of plank or plant stem under thatch.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Posts cannot be drawn.",
+   "evidence": "Survey: agricultural households' roofs are grass 44.2%, stems and leaves 20.0% and sheet 32.0% (mdg-2); the farm weights are unchanged, but the earth and brick farmhouses take more thatch. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-highland-house-l": {
    "description": "The highland brick house plastered and colour-washed in ochre, pink or cream, with a kitchen wing behind.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: house weights follow the weighted 2018 census (walls earth or unfired brick 39.1%, fired brick 21.6%, stems and leaves 20.6%, planks 9.8%, sheet 3.9%, block or stone 2.6%; roofs sheet 40.2%, grass 37.9%, stems and leaves 17.8%, tile 3.1%; mdg-1). Raised from 0.08 to 0.10 and from half clay tile to 15%. With the trano gasy it carries the 22% of fired-brick walls. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-modern-residence": {
    "description": "A newer apartment block with lifts and glazed balconies in the capital.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: 11.6% of dwellings are an apartment, collective house or building, 26.8% in towns and 39.9% in Analamanga (mdg-1); much of it is the tall multi-household house of Antananarivo's hills (mdg-6, mdg-7). The split between the looks is still judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-owner-walkup": {
    "description": "A three- to five-storey block built by one owner on a concrete frame with brick infill, plastered, balconies to the street, flats or rooms let by the floor.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: 11.6% of dwellings are an apartment, collective house or building, 26.8% in towns and 39.9% in Analamanga (mdg-1); much of it is the tall multi-household house of Antananarivo's hills (mdg-6, mdg-7). The split between the looks is still judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-plank-house": {
    "description": "A small house of sawn planks under iron sheets, sometimes painted, on short posts or a low base: common in the towns of the east coast, the forest zone and the west and south.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: house weights follow the weighted 2018 census (walls earth or unfired brick 39.1%, fired brick 21.6%, stems and leaves 20.6%, planks 9.8%, sheet 3.9%, block or stone 2.6%; roofs sheet 40.2%, grass 37.9%, stems and leaves 17.8%, tile 3.1%; mdg-1). Weight kept at 0.10 (planks 9.8%); four roofs in ten become grass, the national rural pattern. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-plank-row": {
    "description": "One house of a close-set row of plank and sheet houses in Toamasina, Mahajanga, Toliara and smaller coastal towns.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-room-row": {
    "description": "One unit of a row of small brick or plank rooms under one sheet roof, in the crowded low-lying quarters of the capital and the port towns.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-shop-row": {
    "description": "A row of plastered lock-up shops with steel or timber doors beside a market or main road.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-stall": {
    "description": "A small plank or sheet stall with a counter hatch: grocer, snack bar or repairer, along every road.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-timber-workshop": {
    "description": "An open-fronted shed of planks and sheets for joiners, metalworkers and garages.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-town-row-house": {
    "description": "One house of a row: the brick houses that climb the hills of Antananarivo and Fianarantsoa wall to wall, two or three storeys with balconies and steep roofs.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-trano-gasy": {
    "description": "The house of the central highlands (Antananarivo, Antsirabe, Fianarantsoa and the villages between): tall and narrow, of red brick, two storeys and an attic under a steep two-pitch roof of small tiles or sheets, with a veranda and upper balcony on brick pillars along the west front and painted shutters.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: house weights follow the weighted 2018 census (walls earth or unfired brick 39.1%, fired brick 21.6%, stems and leaves 20.6%, planks 9.8%, sheet 3.9%, block or stone 2.6%; roofs sheet 40.2%, grass 37.9%, stems and leaves 17.8%, tile 3.1%; mdg-1). Cut from 0.20 to 0.14 and from half clay tile to 15%: tile is 3.1% of roofs nationally, 12% in Haute Matsiatra (mdg-1). Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-villa": {
    "description": "A plastered two-storey house of the suburbs of Antananarivo and the larger towns, with a steep tiled or sheet roof, balcony and walled garden.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: house weights follow the weighted 2018 census (walls earth or unfired brick 39.1%, fired brick 21.6%, stems and leaves 20.6%, planks 9.8%, sheet 3.9%, block or stone 2.6%; roofs sheet 40.2%, grass 37.9%, stems and leaves 17.8%, tile 3.1%; mdg-1). Cut from 0.10 to 0.06. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   },
   "mdg-villa-pair": {
    "description": "Two plastered houses under one roof in the newer suburbs.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Madagascar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MDG.md"
   }
  }
 }

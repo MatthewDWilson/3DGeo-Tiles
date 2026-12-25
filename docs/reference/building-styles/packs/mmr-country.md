@@ -1,9 +1,11 @@
-# Myanmar (mmr-country): first country-wide draft, general knowledge only, no sources
-- Looks: 47 (10 shared `intl-`, 37 own): houses 7, attached 5, apartments 6, shops 7, mid-rise 6, towers 4, sheds 6, farm 6.
-- Most characteristic: the dark oiled timber house on posts and the bamboo-mat house, both under corrugated iron; Yangon's narrow six- to eight-storey walk-up with each front its own pale colour; colonial brick buildings downtown; tin roofs almost everywhere.
-- Non-rectangular houses: `mmr-l-plan-house` and `mmr-modern-villa` (both L).
-- Dark variants: earth-oiled timber is the normal finish of timber houses (the dark shares of `mmr-timber-stilt-house`, `mmr-timber-row-house`, `mmr-farm-timber-house`); dark masonry is rare.
-- Regions that need their own pack: Yangon (walk-ups, colonial core, towers); the dry zone and Mandalay; the delta (bamboo and nipa); Shan and the eastern hills (Shan and Chinese-style houses, Inle stilt houses); Kachin and Chin highlands; Rakhine and the Tanintharyi coast.
-- Least sure of: the bamboo-mat against timber against brick split nationally; the brick-infill house's share; the attached class outside town centres; whether clay tile deserves a roof share anywhere.
-- Materials missing: woven bamboo mat walls (shown as pale `timber_board_vertical`); nipa or toddy-palm leaf roofing stands as `thatch`; a folding gate stands as a `roller` door.
+# Myanmar (mmr-country) 0.2.0: revised from the survey (MMR.md)
+- Looks: 47 (10 shared `intl-`, 37 own), as in the draft: houses 7, attached 5, apartments 6, shops 7, mid-rise 6, towers 4, sheds 6, farm 6.
+- Houses: the draft gave brick houses 60% of the class; the 2014 census has wooden houses 41.2%, bamboo 37.4% and brick houses 13.3% of households. Timber now 34, bamboo 30, the brick looks 36 (urban weighting).
+- Roofs: leaf thatch is 32.9% of roofs (41.1% rural). The bamboo house's thatch share rises from 0.4 to 0.55 and the farm houses' with it; the timber house gets 0.2.
+- Flats: about 90% of Yangon's apartment buildings are walk-ups and eight storeys is the norm (old lift rule). The walk-up rises from 36 to 50 and from six to eight storeys; the colonial downtown block gets 4.3 m storeys.
+- Towers: Yangon's are 20-34 floors under a height cap; the condominium tower rises to 45.
+- Strongest sources: the census housing report (mmr-1), the 2015 living-conditions sample (mmr-2, mmr-3), Wikipedia's Yangon page (mmr-9).
+- Still judgement: every colour, size and window; roof forms; attached houses, shops, offices, sheds and farm outbuildings; brick against render; the split between the brick looks.
+- Regions that need their own pack: Yangon (walk-ups, colonial core, condominiums); the dry zone (fewest permanent walls); the delta and Rakhine (most leaf roofs); Shan, Kayah, Chin and Kachin hills (wooden walls).
+- Materials missing: woven bamboo mat walls (pale `timber_board_vertical`); nipa or toddy-palm leaf (`thatch`); a folding gate (a `roller` door).
 - Not expressible: houses on open posts (drawn as two storeys or low), the tin roof over a flat roof terrace, tiered monastery-style roofs, two wall materials, mould streaking, fronts in a different colour per floor.

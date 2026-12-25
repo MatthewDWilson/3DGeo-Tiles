@@ -1,26 +1,26 @@
 {
  "format": 1,
  "id": "mmr-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "mmr-country",
  "name": "Myanmar",
- "description": "All of Myanmar as one first draft: dark oiled timber houses on posts and bamboo-mat houses under corrugated iron, plastered brick houses in pale green, blue and cream, Yangon's narrow walk-up apartment buildings and colonial brick core, and tin-roofed sheds and markets.",
+ "description": "All of Myanmar: dark oiled timber houses on posts and woven bamboo houses under corrugated iron or leaf thatch, which together house nearly four in five households; plastered brick houses in pale green, blue and cream in the towns; Yangon's eight-storey walk-up flats, colonial brick core and condominium towers; tin-roofed sheds and markets.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/MMR.md",
   "confidence": "low",
-  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in Myanmar, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. The split between bamboo, timber and brick houses and the attached class are the weakest."
+  "note": "Revised from the country survey (docs/reference/building-styles/MMR.md). Resting on statistics: the split between timber, bamboo and brick houses and between sheet and leaf roofs (2014 census, mmr-1, and the 2015 sample, mmr-2, mmr-3), counted in households, not buildings. Resting on literature: the walk-up's weight and height and the colonial storey height (mmr-6, mmr-9), tower heights (mmr-10). Still judgement: every colour, size, window and roof form, the split between the brick looks, and the attached, shop, office, shed and farm-outbuilding looks. No photograph was viewed. Confidence stays low because the apartment weights rest on literature, not statistics. no_lidar is read off the looks' typical buildings and weights."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.416,
-    "2": 0.456,
-    "3": 0.128
+    "1": 0.44,
+    "2": 0.44,
+    "3": 0.12
    },
-   "storey_m": 2.8,
+   "storey_m": 2.6,
    "roof_forms": {
-    "gable": 0.66,
-    "hip": 0.34
+    "gable": 0.82,
+    "hip": 0.18
    },
    "pitch_deg": [
     22.0,
@@ -47,22 +47,22 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.056,
-    "4": 0.168,
-    "5": 0.128,
-    "6": 0.24,
-    "7": 0.088,
-    "8": 0.072,
-    "9": 0.048,
-    "10": 0.056,
-    "11": 0.016,
-    "12": 0.096,
-    "14": 0.032
+    "3": 0.048,
+    "4": 0.144,
+    "5": 0.048,
+    "6": 0.116,
+    "7": 0.012,
+    "8": 0.348,
+    "9": 0.036,
+    "10": 0.14,
+    "11": 0.012,
+    "12": 0.072,
+    "14": 0.024
    },
    "storey_m": 3.1,
    "roof_forms": {
-    "flat": 0.72,
-    "gable": 0.28
+    "flat": 0.76,
+    "gable": 0.24
    },
    "pitch_deg": [
     15.0,
@@ -110,14 +110,14 @@
   "tower": {
    "storeys": {
     "16": 0.05,
-    "18": 0.08,
-    "19": 0.04,
+    "18": 0.09,
+    "19": 0.03,
     "20": 0.15,
-    "22": 0.27,
-    "24": 0.17,
-    "26": 0.08,
+    "22": 0.3,
+    "24": 0.14,
+    "26": 0.09,
     "28": 0.09,
-    "29": 0.04,
+    "29": 0.03,
     "34": 0.03
    },
    "storey_m": 3.3,
@@ -142,9 +142,9 @@
   },
   "farm_building": {
    "storeys": {
-    "1": 0.644,
-    "2": 0.304,
-    "3": 0.052
+    "1": 0.62,
+    "2": 0.32,
+    "3": 0.06
    },
    "storey_m": 2.4,
    "roof_forms": {
@@ -161,7 +161,7 @@
    {
     "id": "mmr-timber-stilt-house",
     "label": "Timber house on posts, tin roof",
-    "weight": 0.22,
+    "weight": 0.34,
     "eras": "to now",
     "note": "The lower storey stands for the space under the house; the oiled dark timber is the pack's dark variant and is the usual finish.",
     "wall": {
@@ -223,8 +223,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.9,
-      "thatch": 0.1
+      "corrugated_metal": 0.8,
+      "thatch": 0.2
      },
      "fallback_palette": [
       {
@@ -270,7 +270,7 @@
    {
     "id": "mmr-bamboo-mat-house",
     "label": "Bamboo-mat house on low posts",
-    "weight": 0.18,
+    "weight": 0.3,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",
@@ -319,24 +319,24 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.6,
-      "thatch": 0.4
+      "thatch": 0.55,
+      "corrugated_metal": 0.45
      },
      "fallback_palette": [
       {
-       "colour": "#b9bdc1",
+       "colour": "#9a8660",
        "weight": 0.4
       },
       {
-       "colour": "#9a8660",
+       "colour": "#b9bdc1",
        "weight": 0.3
       },
       {
-       "colour": "#8f969c",
+       "colour": "#7d6c4c",
        "weight": 0.2
       },
       {
-       "colour": "#7d6c4c",
+       "colour": "#8f969c",
        "weight": 0.1
       }
      ],
@@ -358,7 +358,7 @@
    {
     "id": "mmr-single-storey-brick-house",
     "label": "Single-storey plastered brick house, tin roof",
-    "weight": 0.18,
+    "weight": 0.1,
     "eras": "1980-now",
     "wall": {
      "material": "render_smooth",
@@ -476,7 +476,7 @@
    {
     "id": "mmr-two-storey-rc-house",
     "label": "Two-storey concrete and brick house",
-    "weight": 0.16,
+    "weight": 0.08,
     "eras": "1990-now",
     "wall": {
      "material": "render_smooth",
@@ -595,7 +595,7 @@
    {
     "id": "mmr-l-plan-house",
     "label": "Brick house with a front wing, L plan",
-    "weight": 0.1,
+    "weight": 0.05,
     "eras": "1990-now",
     "wall": {
      "material": "render_smooth",
@@ -817,7 +817,7 @@
    {
     "id": "mmr-modern-villa",
     "label": "Modern villa, L plan",
-    "weight": 0.08,
+    "weight": 0.05,
     "eras": "2008-now",
     "wall": {
      "material": "render_smooth",
@@ -1399,7 +1399,7 @@
    {
     "id": "mmr-narrow-walkup-flats",
     "label": "Narrow walk-up apartment building",
-    "weight": 0.36,
+    "weight": 0.5,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -1491,7 +1491,7 @@
      "kind": "balcony with grille"
     },
     "typical": {
-     "storeys": 6,
+     "storeys": 8,
      "width_m": 7.6,
      "depth_m": 16.0,
      "roof_form": "flat"
@@ -1500,7 +1500,7 @@
    {
     "id": "mmr-government-housing-block",
     "label": "Government housing block",
-    "weight": 0.16,
+    "weight": 0.14,
     "eras": "1955-now",
     "wall": {
      "material": "render_smooth",
@@ -1595,7 +1595,7 @@
    {
     "id": "mmr-midrise-condominium",
     "label": "Mid-rise condominium",
-    "weight": 0.16,
+    "weight": 0.12,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -1679,7 +1679,7 @@
    {
     "id": "mmr-mini-condo",
     "label": "Eight-storey 'mini condo' with a lift",
-    "weight": 0.12,
+    "weight": 0.08,
     "eras": "2000-now",
     "wall": {
      "material": "ceramic_tile",
@@ -1763,7 +1763,7 @@
    {
     "id": "mmr-colonial-downtown-block",
     "label": "Colonial-era downtown apartment building",
-    "weight": 0.12,
+    "weight": 0.1,
     "eras": "1890-1940",
     "wall": {
      "material": "render_rough",
@@ -1796,7 +1796,7 @@
     "windows": {
      "shape": "portrait",
      "bay_m": 2.4,
-     "storey_m": 3.6,
+     "storey_m": 4.3,
      "width": 0.42,
      "height": 0.52,
      "sill_m": 0.9,
@@ -1869,7 +1869,7 @@
    },
    {
     "use": "intl-glazed-apartment-block",
-    "weight": 0.08,
+    "weight": 0.06,
     "typical": {
      "storeys": 9
     }
@@ -2669,7 +2669,7 @@
    {
     "id": "mmr-condominium-tower",
     "label": "Painted concrete condominium tower",
-    "weight": 0.4,
+    "weight": 0.45,
     "eras": "1996-now",
     "wall": {
      "material": "render_smooth",
@@ -2828,7 +2828,7 @@
    },
    {
     "use": "intl-curtain-wall-tower",
-    "weight": 0.2,
+    "weight": 0.15,
     "typical": {
      "storeys": 24
     }
@@ -3181,7 +3181,7 @@
    {
     "id": "mmr-farm-bamboo-house",
     "label": "Farmer's bamboo-mat house",
-    "weight": 0.36,
+    "weight": 0.34,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",
@@ -3230,8 +3230,8 @@
     },
     "roof": {
      "materials": {
-      "thatch": 0.5,
-      "corrugated_metal": 0.5
+      "thatch": 0.6,
+      "corrugated_metal": 0.4
      },
      "fallback_palette": [
       {
@@ -3261,7 +3261,7 @@
    {
     "id": "mmr-farm-timber-house",
     "label": "Farmer's timber house on posts",
-    "weight": 0.26,
+    "weight": 0.3,
     "eras": "to now",
     "note": "The lower storey stands for the space under the house.",
     "wall": {
@@ -3323,7 +3323,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 1
+      "corrugated_metal": 0.7,
+      "thatch": 0.3
      },
      "fallback_palette": [
       {
@@ -3428,7 +3429,7 @@
    {
     "id": "mmr-farm-brick-house",
     "label": "Farmer's brick house",
-    "weight": 0.1,
+    "weight": 0.06,
     "eras": "1995-now",
     "wall": {
      "material": "render_smooth",
@@ -3546,7 +3547,7 @@
    {
     "id": "mmr-paddy-store",
     "label": "Paddy store",
-    "weight": 0.08,
+    "weight": 0.09,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",
@@ -3629,7 +3630,7 @@
    {
     "id": "mmr-field-hut",
     "label": "Field hut",
-    "weight": 0.08,
+    "weight": 0.09,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",

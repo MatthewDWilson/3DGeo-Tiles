@@ -6,147 +6,147 @@
  "looks": {
   "pry-casa-condominio": {
    "description": "A narrow two-storey contemporary house in a short gated row, white or grey, sometimes charcoal.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class terrace_row; no source for this look"
   },
   "pry-casa-corredor": {
    "description": "The older town and village house: a row of rooms behind a full-width gallery on brick or timber posts (corredor yere), under one long tile roof.",
-   "evidence": "The type is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: the front gallery, and the gallery all round (korredor jere), are the prized form of the Paraguayan house (pry-9). Statistics: roofs in the MICS sample: clay tile 47.3%, metal sheet 30.1%, fibre-cement 13.8%, straw or palm 4.0%, slab 3.8% (pry-2). The weight (0.16 to 0.14) is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class detached_house; sources pry-2;pry-9"
   },
   "pry-casa-fachada-continua": {
    "description": "A house of an older city block, wall to wall on the pavement line: a rendered front with a parapet hiding a sheet or tile roof that falls to the patio.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class terrace_row; no source for this look"
   },
   "pry-casa-italianizante": {
    "description": "A house of about 1880 to 1930 in central Asuncion and the old towns: one very tall storey on the street, tall shuttered openings, pilasters and a cornice with a balustraded parapet.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: brick bearing-wall houses of the 19th century (pry-11). The look and weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class terrace_row; sources pry-11"
   },
   "pry-casa-ladrillo-visto": {
    "description": "The same house with its red brick left showing (ladrillo visto), sometimes sealed and glossy.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: walls in the MICS sample of 2016: brick 67.5%, timber planks 19.5%, reused wood 4.9%, rendered adobe 3.1%, palm trunk 2.4%, block 0.7% (pry-1); brick 74% and wood 25% in the household survey of 2015 (pry-4); roofs in the MICS sample: clay tile 47.3%, metal sheet 30.1%, fibre-cement 13.8%, straw or palm 4.0%, slab 3.8% (pry-2). The weight (0.20 to 0.17) and the bare finish are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class detached_house; sources pry-1;pry-2;pry-4"
   },
   "pry-casa-madera": {
    "description": "A house of upright sawn boards, weathered or painted, under zinc: the eastern colonisation zones and poor edges of towns.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: walls in the MICS sample of 2016: brick 67.5%, timber planks 19.5%, reused wood 4.9%, rendered adobe 3.1%, palm trunk 2.4%, block 0.7% (pry-1); brick 74% and wood 25% in the household survey of 2015 (pry-4). The survey raised the weight from 0.06 to 0.15, the largest change in the pack, and gave the roof fibre-cement and tile. Where timber houses stand (more in the east and the country) and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class detached_house; sources pry-1;pry-2;pry-4"
   },
   "pry-casa-minimalista": {
    "description": "A recent 'minimalist' house: plain rendered boxes with a sheet roof hidden behind parapets, large dark-framed windows. The dark share of the palette is the pack's only dark house; dark houses are rare.",
-   "evidence": "Weight and the dark share are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: roofs in the MICS sample: clay tile 47.3%, metal sheet 30.1%, fibre-cement 13.8%, straw or palm 4.0%, slab 3.8% (pry-2) (slab 3.8%). The look and the weight (0.06 to 0.07) are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class detached_house; sources pry-2"
   },
   "pry-casa-popular-chapa": {
    "description": "A small house of a public housing scheme or a self-built first stage: two or three rooms in brick, bare or painted, under zinc or fibre cement.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: roofs in the MICS sample: clay tile 47.3%, metal sheet 30.1%, fibre-cement 13.8%, straw or palm 4.0%, slab 3.8% (pry-2); sheet and fibre-cement on 57% of roofs in Caaguazu and San Pedro (pry-4). The survey changed the roof from 0.65 sheet and 0.25 fibre-cement to 0.5 and 0.45, so that the house class has about 13% fibre-cement. The weight (0.16) is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class detached_house; sources pry-1;pry-2;pry-4"
   },
   "pry-casa-popular-pareada": {
    "description": "A small brick house of a state or cooperative housing estate, joined to its neighbour.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class terrace_row; no source for this look"
   },
   "pry-casa-revocada-tejas": {
    "description": "The ordinary Paraguayan house: one storey of brick, rendered and painted, iron grilles at the windows, a roof of red clay tile on timber.",
-   "evidence": "That brick and tile are the usual house materials is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: walls in the MICS sample of 2016: brick 67.5%, timber planks 19.5%, reused wood 4.9%, rendered adobe 3.1%, palm trunk 2.4%, block 0.7% (pry-1); brick 74% and wood 25% in the household survey of 2015 (pry-4); roofs in the MICS sample: clay tile 47.3%, metal sheet 30.1%, fibre-cement 13.8%, straw or palm 4.0%, slab 3.8% (pry-2). The survey cut the weight from 0.26 to 0.22 to give room to timber, and added fibre-cement to the roof. How much brick is rendered, colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class detached_house; sources pry-1;pry-2;pry-4"
   },
   "pry-casa-rural-ladrillo": {
    "description": "A smallholder's house: two or three brick rooms in a row behind a roofed gallery, on red earth.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: brick rising and wood falling nationally (pry-4); sheet and fibre-cement 57% of roofs in Caaguazu and San Pedro (pry-4), so the survey raised fibre-cement in the roof to 0.2. Literature: the culata yobai with galleries (pry-9). The weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class rural_farm; sources pry-2;pry-4;pry-9"
   },
   "pry-casco-estancia": {
    "description": "The main house of a cattle estancia: long, white, one storey, with roofed galleries on posts.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: the gallery all round of the old country house (pry-9). The estancia look and the weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class rural_farm; sources pry-9"
   },
   "pry-chalet": {
    "description": "A larger house of the better districts of Asuncion and the provincial capitals, with brick trim, a tile roof and a garage wing.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: middle-class chalets of the 1940s, mostly one storey with a small garden and a low wall (pry-10). The two storeys, the L plan and the weight (0.10 to 0.09) are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class detached_house; sources pry-10"
   },
   "pry-departamentos-bajos": {
    "description": "Two or three floors of small rental flats along a side passage on an ordinary house plot.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class apartment; no source for this look"
   },
   "pry-duplex": {
    "description": "Two mirrored two-storey houses under one roof on a subdivided plot, the staple of new building in Greater Asuncion; rendered with brick panels. Drawn as the pair.",
-   "evidence": "The type is very familiar in the Central department; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class terrace_row; no source for this look"
   },
   "pry-edificio-comercial-centro": {
    "description": "A building of the centre of Asuncion or the shopping streets of Ciudad del Este: shops or a gallery at the street, painted concrete floors of offices above.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class office; no source for this look"
   },
   "pry-edificio-ladrillo-visto": {
    "description": "An apartment building faced in red facing brick between painted concrete bands.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class apartment; no source for this look"
   },
   "pry-edificio-revocado": {
    "description": "A painted concrete-frame apartment building of four to ten floors in Asuncion or a provincial capital.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: flats are 2.5% of occupied dwellings in 2022, up from 1% in 1992 (pry-5). Literature: new towers in Asuncion (pry-12). The look and every apartment weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class apartment; sources pry-5;pry-12"
   },
   "pry-galpon-ladrillo": {
    "description": "The ordinary galpon or deposito: brick walls, bare or rendered, under a zinc roof on steel trusses.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: over 300 maquila companies in 2024, 47% in Alto Parana and 28% in Central (pry-8). No source describes the halls: the look and every shed weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class industrial; sources pry-8"
   },
   "pry-local-comercial": {
    "description": "A one-storey shop (salon comercial) on the street with a painted front, a sign band and a steel shutter.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: the commercial centre of Ciudad del Este (pry-13). The look and weights are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class shop_commercial; sources pry-13"
   },
   "pry-local-con-vivienda": {
    "description": "A two-storey building with shuttered shops below and a flat or offices above.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class shop_commercial; no source for this look"
   },
   "pry-rancho-madera": {
    "description": "The old peasant house: plank or wattle-and-mud rooms either side of an open roofed space (culata yovai), under grass thatch or, now, zinc.",
-   "evidence": "The type is well known; how many remain, and so the weight, is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: timber about 24% of walls (pry-1); straw or palm only 4.0% of roofs (pry-2) and rustic roofs down from 13% to 7% (pry-4), so the survey cut thatch in the roof from 0.35 to 0.2. Literature: walls of earth on posts, later adobe and brick; palm roofs (pry-9). The weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class rural_farm; sources pry-1;pry-2;pry-4;pry-9"
   },
   "pry-tinglado": {
    "description": "A zinc roof on posts for cattle, machinery or produce.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class rural_farm; no source for this look"
   },
   "pry-torre-residencial": {
    "description": "A residential tower of Asuncion (the centre, Villa Morra, the river front): painted concrete with glazed balconies, sometimes with brick panels.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: 22 completed buildings of 100 m or more with 22 to 44 floors, built since 1993, almost all in Asuncion (pry-14). The survey raised the typical height from 18 to 24 storeys here and set 26 and 28 for the shared glass towers. Uses are not listed: the weights are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/PRY.md, region pry-country, class office; sources pry-14"
   }
  }
 }

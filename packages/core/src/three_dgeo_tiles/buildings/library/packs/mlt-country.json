@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "mlt-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "mlt-country",
  "name": "Malta",
  "description": "Malta: an almost continuous town of honey-coloured limestone. Terraced houses and maisonettes two or three storeys high with flat roofs, closed timber balconies and painted doors; narrow apartment blocks of four to six storeys built on the plots of demolished houses, with garage doors at the street; converted farmhouses and detached villas at the edges; pitched roofs are all but unknown.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/MLT.md",
   "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey; no sources were consulted and no web request was made. Every weight, colour, size and window figure is judgement. Nothing is measured from a built site and no person has checked it. Detached houses are a small minority; the attached and apartment classes carry the country. Gozo is included: lower, more houses, more farmhouses."
+  "note": "Version 0.2.0, revised from the country-level survey (MLT.md, 15 sources, 4 of them statistics, taken from news reports because the statistics office refused every request). EU-SILC 2021 (mlt-1) gives inhabited dwellings: 59.5% apartments or maisonettes, 35.8% semi-detached or terraced houses, about 4.7% detached and other. These and the hollow concrete block replacing limestone (mlt-8) set the attached and apartment changes; one social housing block (mlt-5) sets a storey count; towers follow the list of tall buildings (mlt-12). Every weight within a class beyond those, all colours, windows and the stone against render split, and the shop, office, industrial and farm classes are the writer's judgement. No photograph could be viewed; nothing is measured; no person has checked it. Confidence stays low."
  },
  "no_lidar": {
   "detached_house": {
@@ -41,9 +41,10 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.16,
-    "4": 0.3,
-    "5": 0.3,
+    "2": 0.08,
+    "3": 0.14,
+    "4": 0.26,
+    "5": 0.28,
     "6": 0.14,
     "8": 0.1
    },
@@ -768,7 +769,7 @@
    {
     "id": "mlt-terraced-house",
     "label": "Terraced house with a closed timber balcony",
-    "weight": 0.3,
+    "weight": 0.34,
     "eras": "1900-1985",
     "note": "The gallarija, the mark of the Maltese street, cannot be drawn.",
     "wall": {
@@ -1000,7 +1001,7 @@
    {
     "id": "mlt-old-town-house",
     "label": "Tall old town house",
-    "weight": 0.2,
+    "weight": 0.18,
     "eras": "pre-1920",
     "wall": {
      "material": "stone_ashlar",
@@ -1114,7 +1115,7 @@
    {
     "id": "mlt-semi-detached-villa",
     "label": "Pair of semi-detached villas",
-    "weight": 0.12,
+    "weight": 0.1,
     "eras": "1965-2000",
     "wall": {
      "material": "stone_ashlar",
@@ -1432,7 +1433,7 @@
    {
     "id": "mlt-infill-block",
     "label": "Narrow apartment block on a house plot",
-    "weight": 0.42,
+    "weight": 0.34,
     "eras": "1995-now",
     "note": "The garage doors at the street, the set-back penthouse and the blank party walls cannot be drawn.",
     "wall": {
@@ -1529,9 +1530,107 @@
     }
    },
    {
+    "id": "mlt-rendered-block-flats",
+    "label": "Rendered concrete-block flats",
+    "weight": 0.18,
+    "eras": "1990 onwards",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2ead0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e9dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d8d4cc",
+       "weight": 0.1
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.5,
+     "height": 0.66,
+     "sill_m": 0.2,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.95,
+     "kind": "a balcony to every flat, with a metal or glass rail"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 12.0,
+     "depth_m": 22.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.0,
+     "width_share": 0.12
+    }
+   },
+   {
     "id": "mlt-older-flats",
     "label": "Three- or four-storey flats of the 1960s to 1980s",
-    "weight": 0.22,
+    "weight": 0.18,
     "eras": "1960-1990",
     "wall": {
      "material": "stone_ashlar",
@@ -1641,7 +1740,7 @@
    {
     "id": "mlt-seafront-block",
     "label": "Seafront apartment block with glazed balconies",
-    "weight": 0.16,
+    "weight": 0.12,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -1832,7 +1931,7 @@
      "kind": "open balconies with block or iron rails"
     },
     "typical": {
-     "storeys": 4,
+     "storeys": 5,
      "width_m": 30.0,
      "depth_m": 12.0,
      "roof_form": "flat"
@@ -1846,7 +1945,7 @@
    {
     "id": "mlt-valletta-tenement",
     "label": "Old tenement with stacked timber balconies",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "pre-1960",
     "wall": {
      "material": "stone_ashlar",
@@ -2304,12 +2403,12 @@
   "tower": [
    {
     "use": "intl-glass-condo-tower",
-    "weight": 0.35,
+    "weight": 0.4,
     "note": "The few residential towers (Tigné, St Julian's, Gżira)."
    },
    {
     "use": "intl-curtain-wall-tower",
-    "weight": 0.35,
+    "weight": 0.3,
     "note": "The few office and mixed towers."
    },
    {

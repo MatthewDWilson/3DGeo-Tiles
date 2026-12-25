@@ -1,9 +1,12 @@
-# Cameroon (cmr-country): first draft, general knowledge only, no sources
-- Looks: 46 (12 shared `intl-`, 34 own). Houses 7, attached 5, flats 6, shops 7, mid-rise 6, towers 4, sheds 5, farm 6.
-- Most characteristic: the block house under a wide hipped roof of aluminium sheet; the weathered timber plank house (carabote) of Douala and the coast; the poto-poto earth-and-pole house; the steep-roofed earth-block house of the western highlands; rows of rented rooms and mini-cites.
-- Regions needing their own pack: Douala, the Littoral and South-West (plank houses, wet coast); Yaounde and the forest Centre, South and East (poto-poto); the West and North-West highlands (earth block, steep roofs, chiefdom buildings); the three northern regions (earth compounds, thatch, flat roofs, almost a different country).
-- Least sure of: the shares of plank, poto-poto and earth-block houses against cement block; the northern share; towers (few exist); farm buildings.
-- Dark variants: the weathered plank house and plank row stand as the darkest real type; dark render or brick is not a Cameroonian type.
-- Materials missing: earth on a pole lattice (adobe stands in), raffia-mat thatch (thatch), corrugated aluminium sheet as a bright material of its own (corrugated_metal in pale colours).
-- Cannot be expressed: round plans and conical roofs (and the obus huts of the Far North); open-sided shelters; houses cut into steep hillsides; plot walls; laterite staining of wall bases.
-- Weights favour Douala, Yaounde and the towns over the villages, as the brief asks.
+# Cameroon (cmr-country) 0.2.0: draft revised from the survey of 26 December 2026; confidence low
+- Looks: 46 (12 shared `intl-`, 34 own), ids unchanged; none added or dropped. Houses 7, attached 5, flats 6, shops 7, mid-rise 6, towers 4, sheds 5, farm 6.
+- Change 1, villas down, northern huts and earth up: `cmr-villa-l` 0.12 to 0.08, `cmr-storey-villa` 0.12 to 0.06, `cmr-northern-hut` 0.06 to 0.12, poto-poto 0.14 to 0.16, highland earth-block 0.12 to 0.14. Why: villas house 1.2% of households, saré compounds 20% (52 to 64% in the north), earth walls 51% (cmr-1, cmr-2, 2007).
+- Change 2, rented rooms over estates: `cmr-rented-room-row` 0.32 to 0.38, `cmr-estate-row-house` 0.20 to 0.12. Why: houses of several dwellings shelter 35% of households and 65% in Yaoundé (cmr-1); state programmes have built slowly (cmr-5).
+- Change 3, more of the north on farms: northern granary 0.10 to 0.12, pig and poultry house 0.16 to 0.14. Why: thatch on 28% of rural roofs and 39 to 42% in the north, where saré compounds dominate (cmr-1, cmr-2).
+- Smaller: plank house 0.14 to 0.12 (planks and carabote 11% nationally, 26% in Douala, cmr-2); estate block 0.18 to 0.14 (cmr-5).
+- Strongest sources: ECAM 3 tables of dwelling type and materials, 2007, via an ISSEA thesis (cmr-1, cmr-2); the social housing article (cmr-5); grassfield and Musgum pages (cmr-6, cmr-7).
+- Confidence low: house weights rest on the survey, apartment weights do not (no source splits the 3% of apartment households). Limits: 2007 figures; households not buildings.
+- Still judgement: every colour and size (no photograph could be viewed), roof forms, and all weights for flats, shops, mid-rise, towers and sheds.
+- Regions needing their own pack: Douala and the coast (block and planks); Yaoundé and the forest south and east (block and pisé); the West and North-West grassfields; the North and Far North (saré compounds, thatch).
+- Materials missing (from the draft): earth on a pole lattice (adobe), raffia-mat thatch (thatch), bright aluminium sheet (corrugated_metal in pale colours).
+- Cannot be expressed (from the draft): round plans and conical or domed roofs; open-sided shelters; houses cut into hillsides; plot walls; laterite staining of wall bases.

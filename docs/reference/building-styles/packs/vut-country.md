@@ -1,10 +1,12 @@
-# vut-country (Vanuatu): first draft, writer's general knowledge, no sources consulted
-- Looks: 42 (24 own, 18 shared). detached_house 7 (0 shared), attached_house 5 (0 shared), apartment_block 5 (2 shared), shop_office_lowrise 7 (4 shared), commercial_midrise 5 (4 shared), tower 3 (3 shared), industrial_shed 5 (4 shared), farm_building 5 (1 shared).
-- Own looks: bamboo and thatch village house, block house, iron house, sheet-clad house, L-plan veranda house, two-storey L house, U-plan dark-roof villa; duplex, rental-room and quarters rows; walk-up flats; town shop, village store, colonial veranda store; concrete office; old iron shed; four farm looks.
-- Most characteristic: the woven bamboo house under a steep natangura thatch roof; bare or painted block houses and iron houses under low iron roofs.
-- Barely existing classes (shared looks at low storeys, said in each note): tower (3 shared at 6 to 7 storeys; Vanuatu has no towers), commercial_midrise (4 of 5 shared), apartment_block (2 shared, 3 thin own); attached_house has no shared looks, so five thin own looks.
-- Regions needing their own pack: Port Vila and Luganville (block, iron, town buildings) against the rural islands (bamboo and thatch); island groups differ in house form (Tanna, Banks) beyond this draft.
-- Least sure of: thatch against iron and block nationally (0.28 thatch-walled houses); the U-plan villa; the guesthouse and townhouse looks; all colours.
-- Dark variants: rare; one low-weight villa with a dark roof and a grey wall share.
+# vut-country (Vanuatu): second draft 0.2.0, revised from the country-level survey of 26 December 2026
+- Looks: 42 (24 own, 18 shared), none added or dropped. Houses 7, attached 5, apartments 5 (2 shared), shops 7 (4 shared), mid-rise 5 (4 shared), tower 3 (all shared), sheds 5 (4 shared), farm 5 (1 shared).
+- Change 1, thatch houses up: the 2020 census gives traditional walls on 32% and thatch roofs on 40% of homes (vut-1, vut-2). The bamboo and thatch house went from 0.28 to 0.33 and its thatch share from 0.7 to 0.9; the iron house now carries 0.15 thatch.
+- Change 2, concrete down, iron up: concrete walls are 34% and metal 21%. The concrete looks went from 0.44 to 0.38, the iron house from 0.18 to 0.21, the sheet house (wood 7%) from 0.10 to 0.08.
+- Change 3, farm dwellings: half of rural houses are thatched (vut-8), so the garden thatch house rose from 0.34 to 0.38 and the plantation house fell to 0.12.
+- Found, not yet usable: 16% of households live in a house attached to others (vut-3), an unusual share no source describes; 45% of dwellings were under six years old in 2020 (vut-4).
+- Strongest sources: the 2020 census household variables (walls, roofs, living quarters, age; vut-1 to vut-4), which cover every household; a shelter survey after Cyclone Pam (vut-7).
+- Confidence stays low: flats and attached houses are counted but not described; nothing counts shops, offices or sheds; no urban and rural split of the census was reached.
+- Still judgement: every colour, window, roof form and pitch (no photograph was viewed); all attached, apartment, shop, office, shed and copra-drier weights; the U-plan villa.
+- Regions that would need their own pack: Port Vila and Luganville (iron roofs three quarters, concrete about half) against the rural islands (half thatched); island groups differ in house form beyond this draft.
 - Materials missing: woven bamboo walling (drawn as timber_board_vertical). Natangura leaf uses thatch.
 - Not expressible: woven wall patterns, Quonset huts (curved roofs), open-sided nakamal and sheds, louvres, parapets, awning posts.

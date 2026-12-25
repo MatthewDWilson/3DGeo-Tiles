@@ -6,177 +6,177 @@
  "looks": {
   "irq-arcaded-brick-shops": {
    "description": "Shops behind a street colonnade with a floor above, on the early twentieth-century main streets of Baghdad, Basra and Mosul.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (IRQ.md) found no source that describes this type: household surveys count walls and roofs of dwellings and the census counts houses and flats, but nothing counts attached houses, storeys or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-bare-block-house": {
    "description": "A one or two-storey house of bare grey block on an informal or newly divided plot at the edge of a city.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "In MICS 2018 households (unweighted) walls are cement block 40%, brick 37%, cement 14%, stone 4% and earth 2% (irq-1); brick has fallen from 51% in 2007 to 30-37% and block has risen (irq-3, irq-6). Weight raised from .12 to .22. That much of the block is left bare rather than plastered is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-block-shed-sheet-roof": {
    "description": "A livestock or fodder shed of bare block under a single slope of corrugated sheet.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (IRQ.md) found no source that describes this type: household surveys count walls and roofs of dwellings and the census counts houses and flats, but nothing counts attached houses, storeys or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-brick-commercial-block": {
    "description": "An office, hotel or mixed block of yellow brick with concrete bands and sun-shading fins.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (IRQ.md) found no source that describes this type: household surveys count walls and roofs of dwellings and the census counts houses and flats, but nothing counts attached houses, storeys or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-brick-farm-store": {
    "description": "A store, pump house or animal room of yellow brick or block with a slab roof, among the date gardens and irrigated fields.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (IRQ.md) found no source that describes this type: household surveys count walls and roofs of dwellings and the census counts houses and flats, but nothing counts attached houses, storeys or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-brick-shop-row": {
    "description": "The commonest shop: a low brick row of lock-ups behind steel shutters with sign boards across the top, along every main street.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (IRQ.md) found no source that describes this type: household surveys count walls and roofs of dwellings and the census counts houses and flats, but nothing counts attached houses, storeys or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-brick-walk-up-block": {
    "description": "A three or four-floor block of flats in yellow brick with concrete balconies: government and company housing, and flats over shops on main streets.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (IRQ.md) found no source that describes this type: household surveys count walls and roofs of dwellings and the census counts houses and flats, but nothing counts attached houses, storeys or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-brick-workshop": {
    "description": "A workshop, store or small factory of yellow brick under a low sheet roof, in the industrial quarters (hay al-sina'i) of every city.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (IRQ.md) found no source that describes this type: household surveys count walls and roofs of dwellings and the census counts houses and flats, but nothing counts attached houses, storeys or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-housing-complex-tower": {
    "description": "A residential tower of the new complexes in Erbil, Sulaymaniyah, Baghdad and Basra: fifteen to thirty floors of pale painted concrete or panel in groups of identical towers.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "15 of the 22 finished buildings of 99 m or more are in Erbil and Sulaymaniyah, some of them residential towers; 58 more are under construction in Baghdad (irq-17). The weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-investment-complex-block": {
    "description": "A block of the large new housing complexes (the new city south-east of Baghdad, the complexes around Erbil, Sulaymaniyah, Najaf and Basra): ten floors or so of pale painted concrete in ranks of identical blocks.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Weight raised from .20 to .26: Bismayah has about 100,000 flats in ten-floor buildings (irq-13) and Iraq Gate 5,160 flats in 49 buildings (irq-12); apartments are 6.6% of housing units (irq-7). Panel finish is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-mixed-use-apartment-building": {
    "description": "A private building on a commercial street: shops at the ground, three or four floors of flats, clinics and offices above, rendered or partly panel-clad.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (IRQ.md) found no source that describes this type: household surveys count walls and roofs of dwellings and the census counts houses and flats, but nothing counts attached houses, storeys or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-mud-brick-farm-building": {
    "description": "A low range of mud-brick stores and stalls along two sides of a yard, still usual in villages of the plain.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (IRQ.md) found no source that describes this type: household surveys count walls and roofs of dwellings and the census counts houses and flats, but nothing counts attached houses, storeys or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-mud-brick-village-house": {
    "description": "The older house of villages on the plain and in the north: mud brick, mud-plastered, rooms around a yard, a flat earth roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Weight cut from .06 to .02: mud-brick houses are 0.4% of housing units in the 2024 census (irq-8), down from 10.8% of clay houses in 2012 survey cases (irq-4).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-old-courtyard-house": {
    "description": "One house of a row. A house of the old quarters of Baghdad, Basra, Mosul, Najaf and Karbala: brick around a courtyard, an upper floor once with projecting timber bays; many are decayed or replaced.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Two-floor courtyard houses of pale yellow brick with timber oriels before 1958 (irq-10, irq-14); about 400 such buildings in Basra (irq-14). The weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-panel-clad-commercial-block": {
    "description": "A commercial building of four to six floors faced in composite panel and blue or mirror glass: shops, clinics, a hotel or a mall.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (IRQ.md) found no source that describes this type: household surveys count walls and roofs of dwellings and the census counts houses and flats, but nothing counts attached houses, storeys or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-panel-fronted-house": {
    "description": "A recent house with a street front of ceramic tile, brown or dark composite panel and mirror glass; it carries the small share of dark-fronted houses.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (IRQ.md) found no source that describes this type: household surveys count walls and roofs of dwellings and the census counts houses and flats, but nothing counts attached houses, storeys or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-panel-fronted-shops": {
    "description": "A shop, restaurant or clinic building refaced in bright aluminium composite panel and tinted glass, the usual commercial finish since 2003.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (IRQ.md) found no source that describes this type: household surveys count walls and roofs of dwellings and the census counts houses and flats, but nothing counts attached houses, storeys or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-poultry-house": {
    "description": "A long, low poultry house, built in groups on the plain around the cities.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (IRQ.md) found no source that describes this type: household surveys count walls and roofs of dwellings and the census counts houses and flats, but nothing counts attached houses, storeys or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-rendered-house": {
    "description": "A brick or block house rendered and painted cream, sand or pale pink, common in the south, the west and Kurdistan.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "In MICS 2018 households (unweighted) walls are cement block 40%, brick 37%, cement 14%, stone 4% and earth 2% (irq-1); brick has fallen from 51% in 2007 to 30-37% and block has risen (irq-3, irq-6). Weight raised from .17 to .24, standing for plastered block and poured cement walls; the finish and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-rendered-row-house": {
    "description": "One house of a row. The same house rendered and painted.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (IRQ.md) found no source that describes this type: household surveys count walls and roofs of dwellings and the census counts houses and flats, but nothing counts attached houses, storeys or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-shop-house": {
    "description": "Shops at the ground with a floor of flats, offices or stores above.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (IRQ.md) found no source that describes this type: household surveys count walls and roofs of dwellings and the census counts houses and flats, but nothing counts attached houses, storeys or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-state-housing-row-house": {
    "description": "One house of a row. A small brick house of the government housing districts of the 1960s to 1980s (as in Baghdad's eastern districts), most since extended upward.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (IRQ.md) found no source that describes this type: household surveys count walls and roofs of dwellings and the census counts houses and flats, but nothing counts attached houses, storeys or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-stone-fronted-row-house": {
    "description": "One house of a row. A row house faced in pale stone slabs, usual in the Kurdistan cities and Mosul.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (IRQ.md) found no source that describes this type: household surveys count walls and roofs of dwellings and the census counts houses and flats, but nothing counts attached houses, storeys or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-stone-fronted-villa": {
    "description": "A newer house faced on the street side in pale sawn limestone or marble slabs with columns and a tall porch; the fashion in Erbil, Sulaymaniyah, Duhok, Mosul and new Baghdad districts.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Stone walls are 4% of MICS 2018 and 11% of IHSES 2012 cases (irq-1, irq-3), commoner in the Kurdistan Region. Weight cut from .13 to .10; stone as a front on brick or block is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-stone-village-store": {
    "description": "A flat-roofed store or byre of rubble stone in the villages of the Kurdistan mountains.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (IRQ.md) found no source that describes this type: household surveys count walls and roofs of dwellings and the census counts houses and flats, but nothing counts attached houses, storeys or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-subdivided-plot-house": {
    "description": "One house of a row. A house on a plot cut from an older garden, five metres wide or less, in block or brick, opening straight to the street; the usual new house in Baghdad since 2003.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Weight raised from .16 to .22. After 2003 Baghdad plots of 200-800 m2 were cut into units of 50 m2 or less (irq-10), an 800 m2 plot into four houses (irq-12), and most new houses are illegal (irq-11). Sizes and finish are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-yellow-brick-house": {
    "description": "The Iraqi family house: two floors of yellow-buff fired brick, a flat roof behind a brick parapet (the roof is slept on in summer), a front garden and car space behind a wall and steel gate.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "In MICS 2018 households (unweighted) walls are cement block 40%, brick 37%, cement 14%, stone 4% and earth 2% (irq-1); brick has fallen from 51% in 2007 to 30-37% and block has risen (irq-3, irq-6). Brick looks together are cut from .48 to .38. Pale yellow brick and one or two floors are described for Baghdad houses (irq-10, irq-12). Sizes, plan split and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-yellow-brick-house-l-plan": {
    "description": "The same house with the reception room pushed forward as a wing and a porch on columns in the angle.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "In MICS 2018 households (unweighted) walls are cement block 40%, brick 37%, cement 14%, stone 4% and earth 2% (irq-1); brick has fallen from 51% in 2007 to 30-37% and block has risen (irq-3, irq-6). Brick looks together are cut from .48 to .38. Pale yellow brick and one or two floors are described for Baghdad houses (irq-10, irq-12). Sizes, plan split and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   },
   "irq-yellow-brick-row-house": {
    "description": "One house of a row. Most Iraqi city houses touch their neighbours on both sides: two floors of yellow brick the width of the plot, a small walled forecourt, a flat roof with a parapet.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (IRQ.md) found no source that describes this type: household surveys count walls and roofs of dwellings and the census counts houses and flats, but nothing counts attached houses, storeys or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/IRQ.md"
   }
  }
 }
