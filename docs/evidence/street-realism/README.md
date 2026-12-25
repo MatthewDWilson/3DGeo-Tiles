@@ -148,3 +148,22 @@ Before is the kerbs set above. After adds `road.footpath` (`footway` and `pedest
 - **Seen:** nothing changes in the 16 fixed street views or in eight views turned towards houses. From 16 m up, looking down on roofs, tile courses are slightly crisper (above).
 - **Result:** not adopted. See ADR 0118 for the reasons and what carries over to facades.
 
+### From about 10 m up (owner's question, hub #41, 23 December 2026)
+
+Twelve more positions (eight in Porirua, four in Christchurch), each from 10 m looking 8° down and from 11 m looking 20° down. Left without roof relief, right with it.
+
+![roofs from 10 m, 8° down](roofs/from-10m-pitch-8.jpg)
+
+![roofs from 11 m, 20° down](roofs/from-11m-pitch-20.jpg)
+
+- **Measured:** the mean pixel difference is at most 0.5 of 255 (the second pair above is the largest), and 0.1 or less in Christchurch.
+- **Seen:** flat roofs within about 20 m gain a faint mottled grain. Corrugated and tiled roofs look the same, because their lines already come from the colour texture.
+
+## Mapped pedestrian crossings (ADR 0119; `road.markings.crossings`; 25 December 2026)
+
+Without (left) and with (right) the style key, from 8 m up: a zebra crossing and a signal crossing in central Christchurch, and two zebra crossings at a Porirua roundabout.
+
+![Crossings, without and with](crossings/pairs.jpg)
+
+- **Seen:** zebra bars across the road between its edge lines; two lines across the road at a signal crossing; the centre and edge lines stop at each crossing.
+- **Cost:** transport layer +0.1% to +0.3%, product under +0.1%, frame time within the run-to-run spread. Numbers are in ADR 0119.
