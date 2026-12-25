@@ -704,3 +704,45 @@ def test_raised_footpaths_only_with_the_style_key(built: dict[str, Any], tmp_pat
     if validator_main() is not None:
         rep = run_validator(res["transport"].dir / "tileset.json")
         assert rep["numErrors"] == 0 and rep["numWarnings"] == 0, json.dumps(rep)[:2000]
+
+
+def test_water_waves_only_with_the_style_key(built: dict[str, Any], tmp_path: Path) -> None:
+    """ADR 0117: with ``water.waves`` the water material gains a normal map of its
+    ripples, tangents and its own roughness; the default build has none of them."""
+    import dataclasses
+
+    from three_dgeo_tiles.style import default_style_path, load_style
+    from three_dgeo_tiles.validator import run_validator, validator_main
+
+    old = built["res"]
+    for glb in _glbs(built["product"], "water"):
+        g = GLTF2().load_binary(str(glb))
+        assert g.materials[0].normalTexture is None and len(g.images) == 1
+        assert g.meshes[0].primitives[0].attributes.TANGENT is None
+
+    doc = json.loads(default_style_path().read_text(encoding="utf-8"))
+    doc["water"]["waves"] = {"relief_m": 0.12, "roughness": 0.1}
+    (tmp_path / "schema.json").write_bytes(
+        (default_style_path().parent / "schema.json").read_bytes()
+    )
+    (tmp_path / "waves.json").write_text(json.dumps(doc))
+    ctx = dataclasses.replace(built["ctx"], style=load_style(tmp_path / "waves.json"))
+    res = default_pipeline().run(ctx, until="water")
+    assert res["water"].fp != old["water"].fp and not res["water"].skipped
+    assert res["terrain"].fp == old["terrain"].fp
+    new = sorted(res["water"].dir.rglob("*.glb"))
+    was = sorted(old["water"].dir.rglob("*.glb"))
+    assert [p.name for p in new] == [p.name for p in was] and new
+    for a, b in zip(new, was, strict=True):
+        g = GLTF2().load_binary(str(a))
+        (mat,) = g.materials
+        assert mat.normalTexture is not None and len(g.images) == 2
+        assert mat.pbrMetallicRoughness.roughnessFactor == pytest.approx(0.1)
+        assert mat.alphaMode == "BLEND"
+        assert g.meshes[0].primitives[0].attributes.TANGENT is not None
+        (pa,), (pb,) = read_glb(a), read_glb(b)
+        np.testing.assert_array_equal(pa.positions, pb.positions)  # the same surface
+        assert 0 < a.stat().st_size - b.stat().st_size < 40_000
+    if validator_main() is not None:
+        rep = run_validator(res["water"].dir / "tileset.json")
+        assert rep["numErrors"] == 0 and rep["numWarnings"] == 0, json.dumps(rep)[:2000]
