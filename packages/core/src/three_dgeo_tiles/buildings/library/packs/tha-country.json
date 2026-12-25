@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "tha-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "tha-country",
  "name": "Thailand",
  "description": "Thailand as a whole, weighted by where people live: seven households in ten are in detached houses, three fifths of them rendered masonry houses of one and two storeys under coloured concrete tile or metal sheet, the rest half-masonry houses and timber houses on stilts; rows of two-storey townhouses and single-storey rented rooms, concrete shophouses of three and four storeys along every main street, five-storey rental apartment blocks, eight-storey condominiums and painted concrete condominium towers in Greater Bangkok, and steel or block sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/THA.md",
   "confidence": "low",
-  "note": "Revised from the building-style survey of Thailand (desk research, 25 December 2026; 31 sources, 5 of them statistics). Resting on statistics: the weights of masonry, half-masonry and timber houses in detached_house (construction material of dwellings in 2024, tha-1 and tha-2, from which the split of detached houses is derived), the overall share of metal against tile roofs on houses (2019 household survey, tha-4), and the half-masonry farmhouse. Still judgement: single- against two-storey houses, the split of roof tiles into concrete, fibre cement and clay, all attached-house and apartment weights beyond the size of the classes, all non-residential weights, and every colour, window and door. No photograph was viewed. The pack is national; Greater Bangkok differs most. Confidence stays low because the apartment weights are judgement. Not yet checked by a person."
+  "note": "Revised from the building-style survey of Thailand (desk research, 25 December 2026; 31 sources, 5 of them statistics). Resting on statistics: the weights of masonry, half-masonry and timber houses in detached_house (construction material of dwellings in 2024, tha-1 and tha-2, from which the split of detached houses is derived), the overall share of metal against tile roofs on houses (2019 household survey, tha-4), and the half-masonry farmhouse. Still judgement: single- against two-storey houses, the split of roof tiles into concrete, fibre cement and clay, all attached-house and apartment weights beyond the size of the classes, all non-residential weights, and every window and door. The pack is national; Greater Bangkok differs most. Confidence stays low because the apartment weights are judgement. Not yet checked by a person. Wall and roof colours of the commoner looks were then checked against 17 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/THA.md); the other colours are still judgement."
  },
  "looks": {
   "detached_house": [
@@ -22,7 +22,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.38
+       "weight": 0.33
       },
       {
        "colour": "#efe4c4",
@@ -51,6 +51,10 @@
       {
        "colour": "#e6c3bd",
        "weight": 0.04
+      },
+      {
+       "colour": "#d8c8d8",
+       "weight": 0.05
       }
      ]
     },
@@ -111,8 +115,16 @@
        "weight": 0.25
       },
       {
-       "colour": "#a5502f",
+       "colour": "#b5603a",
        "weight": 0.15
+      },
+      {
+       "colour": "#c0705a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a5502f",
+       "weight": 0.1
       },
       {
        "colour": "#6b4a3a",
@@ -120,19 +132,15 @@
       },
       {
        "colour": "#2f5d8a",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#4a4b4d",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3d6b4a",
        "weight": 0.1
       },
       {
-       "colour": "#b5603a",
-       "weight": 0.05
+       "colour": "#3d6b4a",
+       "weight": 0.03
       }
      ],
      "eaves_m": 0.8
@@ -156,14 +164,18 @@
      "palette": [
       {
        "colour": "#6b4a32",
-       "weight": 0.35
-      },
-      {
-       "colour": "#8a6a4a",
        "weight": 0.3
       },
       {
+       "colour": "#8a6a4a",
+       "weight": 0.2
+      },
+      {
        "colour": "#4a3526",
+       "weight": 0.15
+      },
+      {
+       "colour": "#504848",
        "weight": 0.15
       },
       {
@@ -279,7 +291,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.38
+       "weight": 0.33
       },
       {
        "colour": "#efe4c4",
@@ -308,6 +320,10 @@
       {
        "colour": "#e6c3bd",
        "weight": 0.04
+      },
+      {
+       "colour": "#d8c8d8",
+       "weight": 0.05
       }
      ]
     },
@@ -369,8 +385,16 @@
        "weight": 0.25
       },
       {
-       "colour": "#a5502f",
+       "colour": "#b5603a",
        "weight": 0.15
+      },
+      {
+       "colour": "#c0705a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a5502f",
+       "weight": 0.1
       },
       {
        "colour": "#6b4a3a",
@@ -378,19 +402,15 @@
       },
       {
        "colour": "#2f5d8a",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#4a4b4d",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3d6b4a",
        "weight": 0.1
       },
       {
-       "colour": "#b5603a",
-       "weight": 0.05
+       "colour": "#3d6b4a",
+       "weight": 0.03
       }
      ],
      "eaves_m": 0.7
@@ -851,7 +871,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.38
+       "weight": 0.33
       },
       {
        "colour": "#efe4c4",
@@ -880,6 +900,10 @@
       {
        "colour": "#e6c3bd",
        "weight": 0.04
+      },
+      {
+       "colour": "#d8c8d8",
+       "weight": 0.05
       }
      ]
     },
@@ -940,8 +964,16 @@
        "weight": 0.25
       },
       {
-       "colour": "#a5502f",
+       "colour": "#b5603a",
        "weight": 0.15
+      },
+      {
+       "colour": "#c0705a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a5502f",
+       "weight": 0.1
       },
       {
        "colour": "#6b4a3a",
@@ -949,19 +981,15 @@
       },
       {
        "colour": "#2f5d8a",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#4a4b4d",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3d6b4a",
        "weight": 0.1
       },
       {
-       "colour": "#b5603a",
-       "weight": 0.05
+       "colour": "#3d6b4a",
+       "weight": 0.03
       }
      ],
      "eaves_m": 0.5
@@ -1314,7 +1342,7 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.38
+       "weight": 0.33
       },
       {
        "colour": "#efe4c4",
@@ -1343,6 +1371,10 @@
       {
        "colour": "#e6c3bd",
        "weight": 0.04
+      },
+      {
+       "colour": "#d8c8d8",
+       "weight": 0.05
       }
      ]
     },
@@ -1401,8 +1433,16 @@
        "weight": 0.25
       },
       {
-       "colour": "#a5502f",
+       "colour": "#b5603a",
        "weight": 0.15
+      },
+      {
+       "colour": "#c0705a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a5502f",
+       "weight": 0.1
       },
       {
        "colour": "#6b4a3a",
@@ -1410,19 +1450,15 @@
       },
       {
        "colour": "#2f5d8a",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#4a4b4d",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3d6b4a",
        "weight": 0.1
       },
       {
-       "colour": "#b5603a",
-       "weight": 0.05
+       "colour": "#3d6b4a",
+       "weight": 0.03
       }
      ],
      "eaves_m": 0.6
@@ -1978,11 +2014,11 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#d5cfc2",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#efe4c4",
@@ -1997,12 +2033,24 @@
        "weight": 0.08
       },
       {
+       "colour": "#8fb5c8",
+       "weight": 0.05
+      },
+      {
        "colour": "#cfe0c0",
-       "weight": 0.07
+       "weight": 0.05
       },
       {
        "colour": "#e6c3bd",
-       "weight": 0.07
+       "weight": 0.04
+      },
+      {
+       "colour": "#c98a70",
+       "weight": 0.04
+      },
+      {
+       "colour": "#e0b840",
+       "weight": 0.03
       }
      ]
     },
@@ -3217,14 +3265,18 @@
      "palette": [
       {
        "colour": "#6b4a32",
-       "weight": 0.35
-      },
-      {
-       "colour": "#8a6a4a",
        "weight": 0.3
       },
       {
+       "colour": "#8a6a4a",
+       "weight": 0.2
+      },
+      {
        "colour": "#4a3526",
+       "weight": 0.15
+      },
+      {
+       "colour": "#504848",
        "weight": 0.15
       },
       {

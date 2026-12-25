@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "nga-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "nga-country",
  "name": "Nigeria",
  "description": "Country-wide draft revised from the survey: rendered and bare sandcrete-block bungalows and rooming houses under metal sheet roofs, mud houses under zinc and walled mud compounds of the north, a few duplexes, blocks of flats and storey rooming houses, lock-up shop rows and plazas, and block warehouses.",
  "evidence": {
   "survey": "docs/reference/building-styles/NGA.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/NGA.md). Resting on statistics: the wall and roof materials of households, from the weighted 2023/24 panel survey (nga-1: cement or concrete walls 61.5%, 84.1% urban and 51.1% rural, mud 41.7% rural and the majority in the North West and North East; zinc and iron sheet four roofs in five; asbestos 13.1% in the South West) and from unweighted sample counts of 2006, 2018/19 and 2021 (nga-3 to nga-6, nga-8, nga-9). These set the balance of block and mud looks among houses and farm buildings and the roof materials. Resting on unweighted sample counts only: dwelling types (nga-2) and Lagos house types (nga-7), which guide the shares of rooming houses, duplexes and flats. Resting on literature: the forms of the bungalow, rooming house, mud house and northern compound (nga-11, nga-12, nga-15 to nga-18). Still judgement: roof forms and pitches, rendered against bare block, storeys, every colour, window and size, all attached looks, the split between apartment looks, and every shop, office, tower and shed look. Confidence stays low: Nigeria has no census housing table later than 2006 and none could be opened, the dwelling-type shares are unweighted, and the apartment weights do not rest on statistics. No photograph could be viewed. Nothing is measured from a built site and no person has checked it."
+  "note": "Revised from the country survey (docs/reference/building-styles/NGA.md). Resting on statistics: the wall and roof materials of households, from the weighted 2023/24 panel survey (nga-1: cement or concrete walls 61.5%, 84.1% urban and 51.1% rural, mud 41.7% rural and the majority in the North West and North East; zinc and iron sheet four roofs in five; asbestos 13.1% in the South West) and from unweighted sample counts of 2006, 2018/19 and 2021 (nga-3 to nga-6, nga-8, nga-9). These set the balance of block and mud looks among houses and farm buildings and the roof materials. Resting on unweighted sample counts only: dwelling types (nga-2) and Lagos house types (nga-7), which guide the shares of rooming houses, duplexes and flats. Resting on literature: the forms of the bungalow, rooming house, mud house and northern compound (nga-11, nga-12, nga-15 to nga-18). Still judgement: roof forms and pitches, rendered against bare block, storeys, the colours other than those checked against photographs (below), every window and size, all attached looks, the split between apartment looks, and every shop, office, tower and shed look. Confidence stays low: Nigeria has no census housing table later than 2006 and none could be opened, the dwelling-type shares are unweighted, and the apartment weights do not rest on statistics. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/NGA.md); the other colours are still judgement."
  },
  "looks": {
   "detached_house": [
@@ -224,16 +224,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#8e8e8a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8a4a30",
+       "colour": "#a8a09a",
        "weight": 0.35
       },
       {
        "colour": "#b9bdc1",
        "weight": 0.25
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9a6a54",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a4a30",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.5
@@ -259,16 +267,24 @@
      "material": "adobe",
      "palette": [
       {
+       "colour": "#8a6f5b",
+       "weight": 0.35
+      },
+      {
        "colour": "#a8744a",
-       "weight": 0.5
+       "weight": 0.25
+      },
+      {
+       "colour": "#7e5e4f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#908276",
+       "weight": 0.1
       },
       {
        "colour": "#c09060",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8a5a44",
-       "weight": 0.2
+       "weight": 0.1
       }
      ]
     },
@@ -307,16 +323,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#8e8e8a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8a4a30",
+       "colour": "#a8a09a",
        "weight": 0.35
       },
       {
        "colour": "#b9bdc1",
        "weight": 0.25
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9a6a54",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a4a30",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.5
@@ -591,10 +615,14 @@
       },
       {
        "colour": "#3f6a4a",
-       "weight": 0.15
+       "weight": 0.07
       },
       {
        "colour": "#6b4a32",
+       "weight": 0.08
+      },
+      {
+       "colour": "#363e4c",
        "weight": 0.15
       },
       {
@@ -801,16 +829,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#8e8e8a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8a4a30",
+       "colour": "#a8a09a",
        "weight": 0.35
       },
       {
        "colour": "#b9bdc1",
        "weight": 0.25
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9a6a54",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a4a30",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.6
@@ -1004,10 +1040,14 @@
       },
       {
        "colour": "#3f6a4a",
-       "weight": 0.15
+       "weight": 0.07
       },
       {
        "colour": "#6b4a32",
+       "weight": 0.08
+      },
+      {
+       "colour": "#363e4c",
        "weight": 0.15
       },
       {
@@ -1046,16 +1086,24 @@
      "material": "adobe",
      "palette": [
       {
+       "colour": "#8a6f5b",
+       "weight": 0.35
+      },
+      {
        "colour": "#a8744a",
-       "weight": 0.5
+       "weight": 0.25
+      },
+      {
+       "colour": "#7e5e4f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#908276",
+       "weight": 0.1
       },
       {
        "colour": "#c09060",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8a5a44",
-       "weight": 0.2
+       "weight": 0.1
       }
      ]
     },
@@ -2747,20 +2795,28 @@
      },
      "fallback_palette": [
       {
+       "colour": "#c9cdcf",
+       "weight": 0.35
+      },
+      {
        "colour": "#b9bdc1",
-       "weight": 0.5
+       "weight": 0.25
       },
       {
        "colour": "#8e8e8a",
-       "weight": 0.3
+       "weight": 0.15
+      },
+      {
+       "colour": "#a8a09a",
+       "weight": 0.1
       },
       {
        "colour": "#8a3a30",
-       "weight": 0.1
+       "weight": 0.08
       },
       {
-       "colour": "#3f6a4a",
-       "weight": 0.1
+       "colour": "#4a7aa0",
+       "weight": 0.07
       }
      ],
      "eaves_m": 0.5
@@ -2786,16 +2842,24 @@
      "material": "adobe",
      "palette": [
       {
+       "colour": "#8a6f5b",
+       "weight": 0.35
+      },
+      {
        "colour": "#a8744a",
-       "weight": 0.5
+       "weight": 0.25
+      },
+      {
+       "colour": "#7e5e4f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#908276",
+       "weight": 0.1
       },
       {
        "colour": "#c09060",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8a5a44",
-       "weight": 0.2
+       "weight": 0.1
       }
      ]
     },
@@ -2830,16 +2894,24 @@
      },
      "fallback_palette": [
       {
-       "colour": "#8e8e8a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8a4a30",
+       "colour": "#a8a09a",
        "weight": 0.35
       },
       {
        "colour": "#b9bdc1",
        "weight": 0.25
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9a6a54",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a4a30",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.5
@@ -2978,11 +3050,15 @@
      "fallback_palette": [
       {
        "colour": "#9a8a68",
-       "weight": 0.5
+       "weight": 0.35
       },
       {
        "colour": "#7a6a50",
-       "weight": 0.5
+       "weight": 0.35
+      },
+      {
+       "colour": "#a89a8c",
+       "weight": 0.3
       }
      ],
      "eaves_m": 0.5

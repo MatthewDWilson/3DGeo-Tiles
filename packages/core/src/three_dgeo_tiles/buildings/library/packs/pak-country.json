@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "pak-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "pak-country",
  "name": "Pakistan",
  "description": "Country-wide pack, revised from the survey: rendered plot houses, bare-brick houses and rows, mud villages, hill houses under sheet roofs, Karachi flats and plazas.",
  "evidence": {
   "survey": "docs/reference/building-styles/PAK.md",
   "confidence": "low",
-  "note": "Version 0.2.0, revised from the country-level survey (PAK.md, 31 sources, 3 of them statistics). Household shares of wall and roof material by province (PSLM 2019-20, pak-1) now set the weight of mud houses and the roofs; World Housing Encyclopedia reports and a field inventory of northern towns (pak-6 to pak-11) set the hill looks, the storeys of small-plot rows and the apartment finishes. The statistics record material, not appearance: bare brick against render, every colour, window and size are still the writer's judgement, as are the shop, mid-rise, tower, industrial and farm classes, for which the survey found nothing. The census tables could not be opened and no photograph could be viewed. Nothing is measured from a built site and no person has checked it. Confidence stays low because the house weights rest on statistics only in part and the apartment weights not at all. no_lidar is read off the looks' typical buildings and weights."
+  "note": "Version 0.2.0, revised from the country-level survey (PAK.md, 31 sources, 3 of them statistics). Household shares of wall and roof material by province (PSLM 2019-20, pak-1) now set the weight of mud houses and the roofs; World Housing Encyclopedia reports and a field inventory of northern towns (pak-6 to pak-11) set the hill looks, the storeys of small-plot rows and the apartment finishes. The statistics record material, not appearance: bare brick against render, every window and size are still the writer's judgement, as are the shop, mid-rise, tower, industrial and farm classes, for which the survey found nothing. The census tables could not be opened. Nothing is measured from a built site and no person has checked it. Confidence stays low because the house weights rest on statistics only in part and the apartment weights not at all. no_lidar is read off the looks' typical buildings and weights. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/PAK.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -148,7 +148,7 @@
       },
       {
        "colour": "#f0ebe0",
-       "weight": 0.2
+       "weight": 0.14
       },
       {
        "colour": "#d9c8a8",
@@ -164,7 +164,15 @@
       },
       {
        "colour": "#cfe0d0",
-       "weight": 0.1
+       "weight": 0.04
+      },
+      {
+       "colour": "#d9b860",
+       "weight": 0.08
+      },
+      {
+       "colour": "#4a7aa8",
+       "weight": 0.04
       }
      ]
     },
@@ -462,16 +470,24 @@
      "material": "adobe",
      "palette": [
       {
-       "colour": "#a88c64",
-       "weight": 0.5
-      },
-      {
-       "colour": "#94784f",
+       "colour": "#c8b08a",
        "weight": 0.3
       },
       {
-       "colour": "#b89c74",
+       "colour": "#a88c64",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e0cfa8",
        "weight": 0.2
+      },
+      {
+       "colour": "#94784f",
+       "weight": 0.1
+      },
+      {
+       "colour": "#9a8c7c",
+       "weight": 0.1
       }
      ]
     },
@@ -735,15 +751,19 @@
      "palette": [
       {
        "colour": "#9c9a94",
-       "weight": 0.5
+       "weight": 0.45
       },
       {
        "colour": "#8a8882",
-       "weight": 0.3
+       "weight": 0.28
       },
       {
        "colour": "#aaa69c",
-       "weight": 0.2
+       "weight": 0.17
+      },
+      {
+       "colour": "#a89a80",
+       "weight": 0.1
       }
      ]
     },
@@ -826,7 +846,7 @@
       },
       {
        "colour": "#f0ebe0",
-       "weight": 0.2
+       "weight": 0.14
       },
       {
        "colour": "#d9c8a8",
@@ -842,7 +862,15 @@
       },
       {
        "colour": "#cfe0d0",
-       "weight": 0.1
+       "weight": 0.04
+      },
+      {
+       "colour": "#d9b860",
+       "weight": 0.08
+      },
+      {
+       "colour": "#4a7aa8",
+       "weight": 0.04
       }
      ]
     },
@@ -1028,15 +1056,15 @@
      "palette": [
       {
        "colour": "#d8d2c4",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#c8c0b0",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#e6dcc6",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#b8b2a6",
@@ -1044,7 +1072,15 @@
       },
       {
        "colour": "#cfd8dc",
-       "weight": 0.1
+       "weight": 0.05
+      },
+      {
+       "colour": "#9a958c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#cdc0a5",
+       "weight": 0.05
       }
      ]
     },
@@ -1324,16 +1360,24 @@
      "material": "adobe",
      "palette": [
       {
-       "colour": "#a88c64",
-       "weight": 0.5
-      },
-      {
-       "colour": "#94784f",
+       "colour": "#c8b08a",
        "weight": 0.3
       },
       {
-       "colour": "#b89c74",
+       "colour": "#a88c64",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e0cfa8",
        "weight": 0.2
+      },
+      {
+       "colour": "#94784f",
+       "weight": 0.1
+      },
+      {
+       "colour": "#9a8c7c",
+       "weight": 0.1
       }
      ]
     },
@@ -1404,15 +1448,15 @@
      "palette": [
       {
        "colour": "#d8d2c4",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#c8c0b0",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#e6dcc6",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#b8b2a6",
@@ -1420,7 +1464,15 @@
       },
       {
        "colour": "#cfd8dc",
-       "weight": 0.1
+       "weight": 0.05
+      },
+      {
+       "colour": "#9a958c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#cdc0a5",
+       "weight": 0.05
       }
      ]
     },
@@ -1505,7 +1557,7 @@
       },
       {
        "colour": "#f0ebe0",
-       "weight": 0.2
+       "weight": 0.14
       },
       {
        "colour": "#d9c8a8",
@@ -1521,7 +1573,15 @@
       },
       {
        "colour": "#cfe0d0",
-       "weight": 0.1
+       "weight": 0.04
+      },
+      {
+       "colour": "#d9b860",
+       "weight": 0.08
+      },
+      {
+       "colour": "#4a7aa8",
+       "weight": 0.04
       }
      ]
     },
@@ -1893,15 +1953,15 @@
      "palette": [
       {
        "colour": "#d8d2c4",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#c8c0b0",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#e6dcc6",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#b8b2a6",
@@ -1909,7 +1969,15 @@
       },
       {
        "colour": "#cfd8dc",
-       "weight": 0.1
+       "weight": 0.05
+      },
+      {
+       "colour": "#9a958c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#cdc0a5",
+       "weight": 0.05
       }
      ]
     },
@@ -2193,15 +2261,15 @@
      "palette": [
       {
        "colour": "#d8d2c4",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#c8c0b0",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#e6dcc6",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#b8b2a6",
@@ -2209,7 +2277,15 @@
       },
       {
        "colour": "#cfd8dc",
-       "weight": 0.1
+       "weight": 0.05
+      },
+      {
+       "colour": "#9a958c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#cdc0a5",
+       "weight": 0.05
       }
      ]
     },
@@ -2379,15 +2455,15 @@
      "palette": [
       {
        "colour": "#d8d2c4",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#c8c0b0",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#e6dcc6",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
        "colour": "#b8b2a6",
@@ -2395,7 +2471,15 @@
       },
       {
        "colour": "#cfd8dc",
-       "weight": 0.1
+       "weight": 0.05
+      },
+      {
+       "colour": "#9a958c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#cdc0a5",
+       "weight": 0.05
       }
      ]
     },
@@ -2790,16 +2874,24 @@
      "material": "adobe",
      "palette": [
       {
-       "colour": "#a88c64",
-       "weight": 0.5
-      },
-      {
-       "colour": "#94784f",
+       "colour": "#c8b08a",
        "weight": 0.3
       },
       {
-       "colour": "#b89c74",
+       "colour": "#a88c64",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e0cfa8",
        "weight": 0.2
+      },
+      {
+       "colour": "#94784f",
+       "weight": 0.1
+      },
+      {
+       "colour": "#9a8c7c",
+       "weight": 0.1
       }
      ]
     },
