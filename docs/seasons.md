@@ -131,6 +131,20 @@ Flowering trees show their flowers in season (hub #47). The owner judged (24 Dec
 
 ![Flower cards: cherry, jacaranda and pōhutukawa through the year, Christchurch, seen from the sunlit side](evidence/vegetation-flower-cards.jpg)
 
+## Fruit
+
+Near trees can show their fruit in season, for example jackfruit and durian hanging from the trunk, or sycamore figs in clusters on it (plan §5.4 amendment, ADR 0092 amendment, 0.118.0).
+
+- **Which trees:** only models whose `models.json` entry names `"fruit": {"part": "fruit_<kind>", "profile": "<id>"}`. Their library model has a part `fruit_<kind>` with every fruit of one tree, from the m12 agent's fruit exports (first kinds: jackfruit, durian, fig). The m12 agent adds these in a library batch. No model has fruit yet.
+- **When:** the profile's `fruit` window, `{"start": <days>, "end": <days>, "anchor": "base" | "solstice"}`.
+  - The window counts from the site's blossom base (`base`, the default) or from the summer solstice (`solstice`). It may run over the year's end, and each tree's jitter shifts it by a few days.
+  - Fruit is on or off: there is no ramp.
+  - In the tropics there is no blossom base, so use `solstice` there.
+- **Where:** only in the near detail tiles of a product built with the time slider. The fruit is a node of its own, so it shows or hides without touching the leaves. Mid-range twins, the far form and products without the slider never show fruit.
+- **The URL:** `bloom=-1` also turns off fruit whose window counts from the blossom base. `season=off` removes the seasonal shader, so fruit then shows all year, as flower cards do.
+
+![Stand-in test fruit on a test tree, inside and outside its window, and a format check with the m12 agent's jackfruit test export: not species data](evidence/vegetation-fruit-node.jpg)
+
 ![Flowering profiles through the year, Christchurch and Auckland](evidence/vegetation-blossom-year.jpg)
 
 ## Driving the season from live weather
