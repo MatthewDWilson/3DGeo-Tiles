@@ -403,6 +403,9 @@ def test_library_inputs_enter_the_fingerprint_only_when_instancing_is_on(
         "root_models.py",
         "tiered_models.py",
         "tropical_models.py",
+        "emergent_models.py",
+        "stiltpalm_models.py",
+        "baobab_models.py",
     }
     # ADR 0095: the far season codes re-run seasonal products only
     assert "far_seasons" not in base and "far_seasons" not in extra("leaf_on")
@@ -549,6 +552,7 @@ def test_species_only_models_are_never_chosen_by_shape() -> None:
     genus |= {"quercus_palustris", "quercus_virginiana", "salix_medium", "salix_small"}  # 1.14.0
     genus |= {"salix_babylonica", "prunus_serrulata", "prunus_cerasifera", "acer_palmatum"}
     genus |= {n for names in inst.FORM_MODULES.values() for n in names}  # 1.15.0
+    genus |= {"swietenia_macrophylla", "hevea_brasiliensis", "carapa_guianensis"}  # 1.16.0
     assert {"weeping", "raintree", "crownshaft_palm", "tree_fern"} | amazon | genus == SPECIES_ONLY
     assert not SPECIES_ONLY & {n for ms in DETAIL_MODELS.values() for n in ms}
     assert {m["name"] for m in TREE_MODELS} >= SPECIES_ONLY
@@ -908,6 +912,22 @@ def test_generated_forms_wind_towards_their_normals() -> None:
                 real = np.linalg.norm(face, axis=1) > 1e-12
                 facing = np.einsum("ij,ij->i", face, q.normals[t].sum(axis=1))[real]
                 assert (facing > 0).all(), (name, q.name)
+
+
+def test_form_materials_do_not_depend_on_import_order() -> None:
+    """Importing a form module before ``instancing`` still registers its materials: no
+    form module may import ``instancing`` at module level (a cycle would read the
+    module's ``MATERIALS`` before it is defined)."""
+    import subprocess
+    import sys
+
+    for mod in inst.FORM_MODULES:
+        code = (
+            f"import three_dgeo_tiles.vegetation.{mod} as m\n"
+            "from three_dgeo_tiles.vegetation import instancing as inst\n"
+            "assert set(getattr(m, 'MATERIALS', {})) <= set(inst.MATERIALS), m.__name__\n"
+        )
+        subprocess.run([sys.executable, "-c", code], check=True)
 
 
 def _write_fruit(directory: Path, name: str, ys: tuple[float, float] = (20, 22)) -> None:
