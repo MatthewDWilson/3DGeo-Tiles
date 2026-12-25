@@ -1,6 +1,6 @@
 {
  "files": {
-  "VERSION": "97a5d6e540a6120d09c39ddb667e0e8e2bac7fcc2ffef813b82e08fd60365bce",
+  "VERSION": "967d9afb101346667166f2e76e81910bc190488d7d41d50ca0072e9d92f00e32",
   "materials.json": "71a56ec9fc6ab251200bf719489974c472b929760d2b484e1a29b7eb5bed65f5",
   "national/aus.json": "d381f0dffe31e0ed89d2816f3a1d669797aac42e86001c8e0ee34ccd05dc4862",
   "national/bra.json": "e9763836d1ad611232c905a9f433efb7dc234cf9b51519777531c135dec1540c",
@@ -89,7 +89,7 @@
   "packs/eth-country.json": "4bee9e298abe9bc1d5c88372c10a61f0dc6a49f9286d333931b927561d3bdb92",
   "packs/fin-country.json": "d49d54599ea94406ddcfcabe6a9ee6a841f093114ed60f7714912bbf8b5f9402",
   "packs/fji-country.json": "0e2dc34dbfc763326247c0923913ad12bb7d7763b72320a8d5e088f99dfe3c91",
-  "packs/fra-country.json": "866ec2595ec2b06cdb4e700595245907627de30ab632289b9e54805abb69a46c",
+  "packs/fra-country.json": "8c2726aedec1a5050e15b5188e86c4020392288047dd19b6a74a5e3f45537d3f",
   "packs/gbr-london.json": "ac0db4359ceb93418ca0e11c565b1ea558f22fd6fbb8dd1f68eb015760a4c900",
   "packs/gbr-midlands.json": "6e51cd6e634f149ada7567675e9e5884a7ff56a450c10d67f2d4e6fcb5ffc3c3",
   "packs/gbr-northern-england.json": "6717ff037787365010cbc510c91c98fb44afa8289cf0b38cf64aa4f5bd05c491",
@@ -116,7 +116,7 @@
   "packs/ita-country.json": "bb4790ffd2f5684e05dc9a3fa5a2a40e1d90c58ce7a26053e325312ddf9c23bc",
   "packs/jam-country.json": "7a973bff8b45db854bf6e08d01467d9573bfeb56dd6f8a34b9fd4a2d157425c4",
   "packs/jor-country.json": "91e282f547fe03b8b217aa3b2c1500c84965e6306aeb4542f56ea7a7e9e08590",
-  "packs/jpn-country.json": "1eb31089018ffc171af046d78acad6dce6d06f0c1aa7e416efbeacd7764274b1",
+  "packs/jpn-country.json": "a122d44775b0bda26073fe8b5df6d8e608e5216a6224b9fd0ac96ecb35b2fadb",
   "packs/kaz-country.json": "4f97c7ea205b5e2a6bef76ac6ff559e7a2a59e78f5597c8b1eb645dcaf61d3fd",
   "packs/ken-country.json": "1eee690885ecf326d2369d6471502c9d954c1a794d1b637b3a7dca322daf2794",
   "packs/kgz-country.json": "92a215e950fcb498f1af75503463b12fefd36e6c72306149f9a37e94b7509a0d",
@@ -135,7 +135,7 @@
   "packs/mar-country.json": "b7ac97dd4777d9f3a33bfa04c87d5292ff8306d75fed62bbac3c71a63bca8bea",
   "packs/mda-country.json": "dd6f8cdd3ff5c110590a1613638c14e2d42bf8663e14bf776f0a7c0fc7ea654f",
   "packs/mdg-country.json": "083ea9e49a4552cbaae29e0cdfe00414037c29902f92b41c45a3fb74c4ca512a",
-  "packs/mex-country.json": "93dd334e0260e727aecfcdc80bd6f1eae1d46ca8f56253d042e2bb69a6981cfb",
+  "packs/mex-country.json": "1cdfe6d5c62f60d88c4e511eee8c2b280d39d51591f0c0560a396d935b2fea17",
   "packs/mkd-country.json": "16479893473ecbf0087ae2e4bbfea73612e2d4e4f6e688678513363985bab8a9",
   "packs/mli-country.json": "49783bda16e84dcce0ad30439529dcb6c9dfed3b85abb160802f878962c0d22b",
   "packs/mlt-country.json": "a28d50006f70f59626c306ccdffe1f11c6fbfaf3d0e9fd4082c7520752cf573f",
@@ -214,5 +214,5 @@
   "shared.json": "1cbb5dbdbe97995d2f4a4cf96f517ae1b71eb7f6af2dec6f139818ea8f080562"
  },
  "library": "building-styles",
- "version": "0.6.0"
+ "version": "0.7.0"
 }
