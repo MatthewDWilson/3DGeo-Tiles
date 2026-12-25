@@ -80,15 +80,15 @@
     "kind": "durian",
     "seed": 2,
     "tree_height_m": 12,
-    "count": 15,
+    "count": 30,
     "size_m": [
       0.22,
       0.18
     ],
     "size_jitter": 0.2,
     "segments": [
-      8,
-      4
+      6,
+      3
     ],
     "hang": "pendant",
     "tilt_deg": 8,
@@ -115,6 +115,7 @@
         "to": "crown_base"
       }
     ],
-    "_source": "Durio/notes.md, Fruit: orchard tree 'fewer and lower'; count and height range are this helper's choice"
+    "_source": "Durio/notes.md, Fruit: orchard tree 'fewer and lower'; count and height range are this helper's choice",
+    "_owner": "owner, hub #47, 25 Dec 2026 03:02Z: 'about twice as much fruit is needed' (count doubled; 6x3 segments keep tree + fruit within the size budget)"
   }
 }
