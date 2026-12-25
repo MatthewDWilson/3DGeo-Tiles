@@ -75,5 +75,50 @@
     "size": 0.36,
     "sizeVariance": 0.25,
     "angle": 40
+  },
+  "_fruit": {
+    "kind": "jackfruit",
+    "seed": 1,
+    "tree_height_m": 15,
+    "count": 15,
+    "size_m": [
+      0.4,
+      0.25
+    ],
+    "size_jitter": 0.25,
+    "segments": [
+      8,
+      4
+    ],
+    "pear": 0.12,
+    "hang": "pendant",
+    "tilt_deg": 8,
+    "cluster": [
+      2,
+      4
+    ],
+    "placement": [
+      {
+        "on": "trunk",
+        "share": 0.6,
+        "from_m": 0.5,
+        "to": "crown_base",
+        "cluster": [
+          1,
+          2
+        ]
+      },
+      {
+        "on": "limbs",
+        "share": 0.4,
+        "along": [
+          0.0,
+          0.3
+        ],
+        "max_m": 5,
+        "side": "under_flank"
+      }
+    ],
+    "_source": "Artocarpus_heterophyllus/notes.md, Fruit: 40 x 25 cm (estimate), 15 +/- 10 in season, cauliflorous: 60 % trunk 0.3 m to crown base, 40 % inner 30 % of limbs 2-5 m, pendant, clusters 2-4 [unsourced]"
   }
 }
