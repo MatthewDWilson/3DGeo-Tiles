@@ -1,0 +1,79 @@
+{
+  "_note": "Durian (Durio zibethinus), the managed orchard or backyard tree (form report: 12 +/- 3 m tall, crown 9 +/- 3 m derived from orchard spacing): EZ-Tree 'Oak Medium' in evergreen growth mode: a straight leader (length 12, radius 0.27: DBH ~3.4% of H, ~0.4 m on a 12 m tree) with 16 laterals at 75 degrees from 18% up (orchard trees kept low-branched; unsourced), length 10.5, 5 branches each and 3 twigs per branch; a broad pyramid (Roux's model, 'prominent pyramidal shape of a thriving young tree', PROSEA). Leaf cards size 0.5, 6 per twig. Measured: H:W 1.48, crown base 0.26 H, widest at ~0.45 H. Group durio (no species on this one). Seed 12345 (batch 14, iconic species, ADR 0111).",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 12,
+      "1": 10.5,
+      "2": 3.0,
+      "3": 1.0
+    },
+    "start": {
+      "1": 0.18,
+      "2": 0.12,
+      "3": 0.2
+    },
+    "angle": {
+      "1": 75,
+      "2": 50,
+      "3": 45
+    },
+    "children": {
+      "0": 16,
+      "1": 5,
+      "2": 3
+    },
+    "radius": {
+      "0": 0.27,
+      "1": 0.5,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 10,
+      "1": 6,
+      "2": 3,
+      "3": 2
+    },
+    "segments": {
+      "0": 7,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.1,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "taper": {
+      "0": 0.75,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.0
+    }
+  },
+  "leaves": {
+    "count": 6,
+    "start": 0.0,
+    "size": 0.5,
+    "sizeVariance": 0.3,
+    "angle": 40
+  }
+}

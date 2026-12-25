@@ -68,3 +68,10 @@
    - **The fix:** `Workspace.parallel_steps` now starts workers with `spawn`. That avoids forking after GDAL threads exist, and the workers are direct children. An initializer sets `PR_SET_PDEATHSIG = SIGKILL`.
 
 12. **Dependency.** `matplotlib-base` is now declared. It was already in the lock as a transitive dependency; the lock change is a build-number bump. Its `TrapezoidMapTriFinder` samples the RTIN meshes at DEM pixels and LiDAR points. Its licence (PSF-based) is AGPL-compatible.
+
+## Amendment (24 December 2026): the water layer root always refines too
+
+- **The problem (hub #24):** with the §5.3 start value (60), the water layer root stopped refining beyond about 2 km. Far water tiles were not drawn, so the river showed the terrain's dark water bed in tile-shaped steps. From directly above, no water drew at all.
+- **The change:** water lies on the terrain and must load wherever the terrain does, so its root now uses `ROOT_GEOMETRIC_ERROR`, as the terrain's does. Its tiles keep error 0.
+- **Version:** water `algorithm_version` is 11, so cached water stages rebuild.
+- **Evidence:** `docs/evidence/amazon/mamiraua-water-lod.jpg` (Mamirauá, before and after).

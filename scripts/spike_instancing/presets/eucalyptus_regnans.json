@@ -1,0 +1,79 @@
+{
+ "_note": "Mountain ash (Eucalyptus regnans), old-growth forest tree: EZ-Tree 'Ash Medium' in deciduous growth mode (a terminal leader) with a dead-straight, slowly tapering bole (trunk length 57, radius 1.1: DBH about 2.2 m at the base, about 1 m at the crown; gnarliness 0.01) clear of limbs for the lower 70% of its length; 6 large limbs rise steeply (20 deg from the stem, length 16, slightly crooked) and fork into separate clumps of foliage with gaps between them (4 branches per limb, 4 twigs per branch, short level-2/3 lengths); a slight downward force so twig tips hang; leaf cards (9 per twig, size 1.25) read as hanging sprays of lanceolate-falcate leaves. About 76 m tall and 24 m wide (H:W 3.2), lowest limb at about 52% and crown base (lowest foliage) at 65% of H. The flared, lobed base, the dark basal stocking, bark ribbons and dead tops cannot be drawn with EZ-Tree (notes.md). Seed 12345 (batch 13, ADR 0111).",
+ "type": "deciduous",
+ "branch": {
+  "levels": 3,
+  "length": {
+   "0": 57,
+   "1": 16,
+   "2": 4.5,
+   "3": 2.2
+  },
+  "start": {
+   "1": 0.7,
+   "2": 0.4,
+   "3": 0.3
+  },
+  "angle": {
+   "1": 20,
+   "2": 38,
+   "3": 40
+  },
+  "children": {
+   "0": 6,
+   "1": 4,
+   "2": 4
+  },
+  "radius": {
+   "0": 1.1,
+   "1": 0.5,
+   "2": 0.55,
+   "3": 0.6
+  },
+  "sections": {
+   "0": 16,
+   "1": 8,
+   "2": 4,
+   "3": 3
+  },
+  "segments": {
+   "0": 14,
+   "1": 6,
+   "2": 3,
+   "3": 3
+  },
+  "gnarliness": {
+   "0": 0.01,
+   "1": 0.15,
+   "2": 0.2,
+   "3": 0.12
+  },
+  "taper": {
+   "0": 0.55,
+   "1": 0.7,
+   "2": 0.7,
+   "3": 0.7
+  },
+  "twist": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 0
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+   },
+   "strength": -0.004
+  }
+ },
+ "leaves": {
+  "count": 9,
+  "start": 0.1,
+  "size": 1.25,
+  "sizeVariance": 0.35,
+  "angle": 20
+ }
+}

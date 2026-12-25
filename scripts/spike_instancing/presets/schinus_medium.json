@@ -1,0 +1,72 @@
+{
+  "_note": "Peruvian pepper tree, mature street or park tree (Schinus molle, incl. S. areira; 8-15 m): EZ-Tree 'Ash Medium' with growth type 'evergreen' (no leader, rounded top), a thick, gnarled trunk (radius 1.5, gnarliness 0.22) clear for about a quarter of the height, 9 wide-spreading limbs (62 degrees), 6 branches per limb and 3 long thin branchlets per branch, and a downward growth force (0.05; it acts in inverse proportion to branch radius, so only the thin branchlets hang): curtains of pendulous foliage, many small leaf cards (14 per branchlet, size 0.8) for the fine pinnate leaves. A broad weeping dome about as wide as tall, the hanging strands stopping about a fifth of the height above the ground (genus batch 7, ADR 0111). Evergreen.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 16,
+      "1": 18,
+      "2": 10,
+      "3": 9
+    },
+    "start": {
+      "1": 0.42,
+      "2": 0.25,
+      "3": 0.15
+    },
+    "angle": {
+      "1": 62,
+      "2": 45,
+      "3": 20
+    },
+    "children": {
+      "0": 9,
+      "1": 6,
+      "2": 3
+    },
+    "radius": {
+      "0": 1.5,
+      "1": 0.55,
+      "2": 0.6,
+      "3": 0.5
+    },
+    "gnarliness": {
+      "0": 0.22,
+      "1": 0.25,
+      "2": 0.15,
+      "3": 0.05
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "strength": 0.05
+    },
+    "sections": {
+      "0": 7,
+      "1": 7,
+      "2": 5,
+      "3": 6
+    },
+    "segments": {
+      "0": 7,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    }
+  },
+  "leaves": {
+    "size": 0.8,
+    "count": 14,
+    "start": 0.1,
+    "angle": 25
+  }
+}

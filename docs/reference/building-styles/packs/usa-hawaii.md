@@ -1,0 +1,11 @@
+# usa-hawaii: report (batch 3)
+- **Looks:** 51 (22 shared `intl-`, 15 national, 14 regional). Check: `OK usa-hawaii: 51 looks`.
+- **Regional (new):** hi-hip-roof-ranch, hi-plantation-house, hi-two-storey-hip-house, hi-stucco-tract-house, hi-block-house, hi-hip-roof-townhouse, hi-stucco-townhouse, hi-block-townhouse, hi-block-walk-up, hi-canopy-shop-block, hi-plantation-store, hi-mill-shed, hi-plantation-shed, hi-farm-cottage.
+- **Distinct:** hipped roofs on most houses with 0.8 to 0.9 m eaves; lanais (veranda) on the houses; single-wall board houses on posts under corrugated metal; white, cream, green and tan colours; concrete-block walk-ups with open galleries lead the apartments (0.40); concrete residential towers lead the towers (0.40, 25 storeys); shops with full-width canopies.
+- **National looks with overrides:** sided-ranch, sided-duplex, sided-twin-home, sided-townhouse-row, sided-walk-up (island palette, deep eaves; duplex and walk-up turned to hip), stucco-garden-walk-up, stucco-strip-mall, downtown-brick-block (3 storeys).
+- **Dark:** rare. dark-sided-modern 0.04; dark green and red-brown plantation houses are a 0.35 share of the hi-plantation-house palette.
+- **Confidence:** low. Every weight is judgement; no survey share is used or cited. The survey has no photograph, and no Hawaii evidence for shops, offices, sheds or farms.
+- **Materials missing:** none needed; louvre (jalousie) windows are drawn as banded landscape windows.
+- **Not expressible:** the double-pitched (Dickey) hip roof, a block lower storey under a timber upper one (given as a 2.6 m base), open post-and-pier underfloors, carports, false fronts, a hip over a whole row when one house is drawn.
+- **Proposals:** a `double_pitch_hip` roof form; a `louvre` window shape; an open-underfloor option for `base`.
+- **Look first at:** hi-stucco-tract-house, hi-mill-shed and hi-farm-cottage are not in the survey's text (compiler's knowledge only).

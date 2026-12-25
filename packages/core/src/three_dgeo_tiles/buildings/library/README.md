@@ -1,0 +1,44 @@
+# Building style library
+
+Regional building style packs and the materials they draw on (ADR 0115; workstream I, ADR 0114).
+
+**Nothing in a build reads this folder yet.** A style will name a pack with `building.pack` in a later step. Until then products are unchanged by anything here; the building gallery is the only reader.
+
+## Files
+
+| File | Content |
+|---|---|
+| `VERSION` | The library's version. Any change to a locked file is a new version. |
+| `materials.json` | Wall and roof materials, shared by all packs: a generator name, its parameters in metres, the real repeat, roughness and credit. |
+| `packs/<region_id>.json` | One pack per survey region. Ids are those of `docs/reference/building-styles/tables/regions.csv`. |
+| `shared.json` | Looks that are the same in many countries (ids start `intl-`): a curtain-wall tower, a steel portal shed. A pack takes one with `{"use": id, "weight": w}` and may override `typical`, `wall_palette` and `roof`. |
+| `national/<iso3>.json` | Looks used in more than one region of a country, taken the same way by that country's packs. |
+| `pack.schema.json`, `shared.schema.json`, `national.schema.json`, `materials.schema.json` | JSON Schemas. `three_dgeo_tiles.buildings.packs` validates every file and adds the cross-checks a schema cannot express. |
+| `catalogue.json` | What people write: for each look, a description, the evidence behind it and the survey page; for each material, notes. |
+| `library.lock` | The sha256 of `VERSION`, `materials.json`, the shared and national looks and every pack. A unit test compares it with the files. |
+
+## A pack
+
+A pack holds, per archetype (ADR 0075), **five to seven looks** (three to seven for towers), each with a weight. A look bundles what goes together:
+- the wall material and its colours;
+- window, frame and trim parameters, with `bay_m` and `storey_m` (the wall fitting of ADR 0078);
+- the roof materials, and the colours used where the orthophoto could not show the roof;
+- door colours;
+- `typical`: the look's typical building (storeys, width, depth, roof form), which the gallery draws.
+
+`no_lidar` gives storeys, storey height, roof forms and pitch for sites without LiDAR.
+
+Looks are few because each distinct look in a tile costs texture bytes; variety comes from the colours, which are free. `eaves_m`, `balcony`, `base` and `ground` are kept in the format and not drawn yet.
+
+A pack is a **prior** from the building-style survey (`docs/reference/building-styles/`), not a measurement. Its `evidence` block and `catalogue.json` say what stands behind each look.
+
+## Changing the library
+
+1. Edit `materials.json`, a pack or `catalogue.json`.
+2. Bump `VERSION` and add a line to `CHANGELOG.md`.
+3. Refresh the lock: `pixi run python -m three_dgeo_tiles.buildings.packs --write-lock`.
+4. Build the gallery and look: `pixi run python scripts/catalogue/building_gallery.py --out <dir> --serve <port>` (see `docs/catalogue/building-gallery.md`).
+
+## Licence
+
+See `LICENCE.md`.

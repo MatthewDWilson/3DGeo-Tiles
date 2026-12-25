@@ -1,0 +1,12 @@
+# usa-mountain-west: style pack 0.1.0 (batch 3). Check: `OK usa-mountain-west: 54 looks`
+- **Looks:** 54 (7/7/6/7/7/6/7/7 by class): shared `intl-` 17, national 29, regional 8. Written by `usa_a_gen.py`.
+- **Regional (new ids):** stucco-stone-two-storey (L), log-house, stucco-stone-townhouse, blond-brick-box-walk-up, false-front-store, mountain-lodge-hotel, log-barn, board-loafing-shed.
+- **Distinct (survey: the least distinct region; a mix of every national material, gable roofs, log and metal in the country):** mostly national looks with this region's colours (more brown, taupe and dark siding; blond and red brick) and roofs (green and brown, more standing seam); brick 0.17 of houses for Denver and Salt Lake City; recent stucco-and-stone houses 0.15; `timber_log` for the log house and log barn; false-front stores and a resort lodge; hay sheds and log barns on the ranches.
+- **Non-rectangular houses:** sided-ranch, sided-two-storey, brick-ranch, stucco-stone-two-storey (L).
+- **Dark:** a real type here. dark-sided-modern 0.05 (with half metal roofs), panel-townhouse-dark 0.12 (Denver slot homes), a tenth of the siding palette charcoal, dark-stained log and lodge walls.
+- **Confidence: low.** Every weight is judgement; no RECS microdata figure is used or cited. Colours follow the survey's columns, which are judgement.
+- **Materials missing:** manufactured stone veneer as a part-wall (given as a `stone_rubble` base); hardboard and fibre-cement lap siding (drawn `weatherboard_painted`).
+- **Cannot express:** the false front itself (a flat wall before a gable), Quonset and other arched roofs (intl-steel-farm-shed stands in), half-sunk garden levels and raised-ranch basements, two wall materials, cross gables, open-sided sheds.
+- **Left out for room:** brick bungalow and Craftsman bungalow, split-level (both folded into national ranch looks), gambrel barns, sided-gable-shop.
+- **Proposed national looks:** `stucco-stone-two-storey` and `stucco-stone-townhouse` (fit usa-midwest, usa-south-central, usa-pacific-northwest), `false-front-store` and `log-house` (fit usa-pacific-northwest, usa-alaska), a split-level and a brick bungalow (now regional in usa-midwest only).
+- **Look at first:** whether eight regional looks are enough difference from usa-midwest; towers are all shared or national.

@@ -1,0 +1,53 @@
+{
+  "_note": "Hemlock, mature street/park tree (eastern hemlock Tsuga canadensis, also western hemlock T. heterophylla): EZ-Tree 'Pine Small' (evergreen, one branch level) with a strongly tapered trunk (taper 0.95) so that a weak, slightly sideways downward force (direction x 0.35, y -1; strength 0.003) bends only the thin top into the characteristic nodding leader and droops the slender branch tips, 72 near-horizontal branches (95 deg) from 4% of the height so the crown reaches the ground, branch length falling with height (EZ-Tree evergreen rule) for a broad, soft pyramid, and many small leaf cards (48 x 0.75) for the fine, feathery flat sprays. H/W 1.85. Seed 12345.",
+  "branch": {
+    "levels": 1,
+    "length": {
+      "0": 28,
+      "1": 8.0
+    },
+    "radius": {
+      "0": 0.5,
+      "1": 0.4
+    },
+    "angle": {
+      "1": 95
+    },
+    "children": {
+      "0": 72
+    },
+    "start": {
+      "1": 0.04
+    },
+    "taper": {
+      "0": 0.95
+    },
+    "gnarliness": {
+      "0": 0,
+      "1": 0.06
+    },
+    "force": {
+      "direction": {
+        "x": 0.35,
+        "y": -1,
+        "z": 0
+      },
+      "strength": 0.003
+    },
+    "sections": {
+      "0": 14,
+      "1": 6
+    },
+    "segments": {
+      "0": 8,
+      "1": 4
+    }
+  },
+  "leaves": {
+    "count": 48,
+    "size": 0.75,
+    "angle": 60,
+    "start": 0.05,
+    "sizeVariance": 0.3
+  }
+}

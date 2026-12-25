@@ -1,0 +1,79 @@
+{
+ "_note": "Giant sequoia (Sequoiadendron giganteum), old grove tree: EZ-Tree 'Ash Medium' in deciduous growth mode (terminal leader) with a massive, almost untapered column (trunk length 66, radius 2.5: DBH about 4.9 m, 4.1 m at 0.4 H; taper 0.3, Sherman profile) bare for about half the height; 11 heavy, crooked limbs (radius 0.42, gnarliness 0.14) from the upper 45% of the trunk at 72 deg, their thin ends turned up by an upward force, each with 5 branchlets and 4 twigs in the outer part carrying dense clumps of ropy scale-leaf cards (5 per twig, size 1.4): a high, irregular, rounded crown of separate foliage masses. About 84 m tall, 29.6 m wide (H:W 2.8), lowest foliage at 49% of H. Not drawable: the swollen butt, the snag top and fire scars. Seed 12345 (iconic species batch 14, ADR 0111).",
+ "type": "deciduous",
+ "branch": {
+  "levels": 3,
+  "length": {
+   "0": 66,
+   "1": 11,
+   "2": 4,
+   "3": 1.8
+  },
+  "start": {
+   "1": 0.55,
+   "2": 0.3,
+   "3": 0.3
+  },
+  "angle": {
+   "1": 72,
+   "2": 50,
+   "3": 45
+  },
+  "children": {
+   "0": 11,
+   "1": 5,
+   "2": 4
+  },
+  "radius": {
+   "0": 2.5,
+   "1": 0.42,
+   "2": 0.5,
+   "3": 0.6
+  },
+  "sections": {
+   "0": 12,
+   "1": 6,
+   "2": 4,
+   "3": 2
+  },
+  "segments": {
+   "0": 10,
+   "1": 6,
+   "2": 4,
+   "3": 3
+  },
+  "gnarliness": {
+   "0": 0.0,
+   "1": 0.14,
+   "2": 0.15,
+   "3": 0.1
+  },
+  "taper": {
+   "0": 0.3,
+   "1": 0.7,
+   "2": 0.7,
+   "3": 0.7
+  },
+  "twist": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 0
+  },
+  "force": {
+   "direction": {
+    "x": 0,
+    "y": 1,
+    "z": 0
+   },
+   "strength": 0.02
+  }
+ },
+ "leaves": {
+  "count": 5,
+  "start": 0.2,
+  "size": 1.4,
+  "sizeVariance": 0.3,
+  "angle": 50
+ }
+}

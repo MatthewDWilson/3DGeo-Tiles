@@ -1,0 +1,79 @@
+{
+  "_note": "Angsana / narra (Pterocarpus indicus), the open-grown street and park tree (form.md; Forms_iconic/sea_emergents.md section 4; Thomson 2006): EZ-Tree 'Ash Medium' in deciduous growth mode (each branch continues as a terminal child), with a short trunk (length 6, radius 0.6: DBH about 1.1 m on a 25 m tree, at 1.3 m) that forks low into 5 large limbs from 45% of its length (the 'double-leader big branches rather close to the base', PROSEA); the limbs ascend at 22 degrees from the vertical and arch outwards, 6 branches per limb at 50 degrees and 6 thin shoots per branch (relative radius 0.35) at 40 degrees. A weak downward force (0.01), which EZ-Tree divides by the section radius, leaves the limbs up and bends only the thin outer shoots down, so the crown edge hangs a little: the 'slightly weeping' look (ICRAF: branches 'at first ascending, but eventually arch over and sometimes droop at the ends'). Leaf cards size 0.5 (about 0.54 m at 25 m: true scale for a drooping shoot of several 20-25 cm pinnate leaves), 8 per shoot from 5% of its length. Measured: H:W 0.91 (Thomson: canopy width about the same as the height in the open), crown base 0.24 H, a broad dome widest from 0.3 to 0.8 H. Not modelled: plank buttresses and the fluted base (no EZ-Tree option), the one-day yellow flowering (flower card), the pods. Seed 12345 (batch 15, iconic species, ADR 0111).",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 6,
+      "1": 14,
+      "2": 6.5,
+      "3": 4.5
+    },
+    "start": {
+      "1": 0.45,
+      "2": 0.12,
+      "3": 0.15
+    },
+    "angle": {
+      "1": 22,
+      "2": 50,
+      "3": 40
+    },
+    "children": {
+      "0": 5,
+      "1": 6,
+      "2": 6
+    },
+    "radius": {
+      "0": 0.6,
+      "1": 0.75,
+      "2": 0.6,
+      "3": 0.35
+    },
+    "sections": {
+      "0": 8,
+      "1": 6,
+      "2": 4,
+      "3": 4
+    },
+    "segments": {
+      "0": 8,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.04,
+      "1": 0.06,
+      "2": 0.1,
+      "3": 0.06
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": -1,
+        "z": 0
+      },
+      "strength": 0.01
+    }
+  },
+  "leaves": {
+    "count": 8,
+    "start": 0.05,
+    "size": 0.5,
+    "sizeVariance": 0.25,
+    "angle": 35
+  }
+}

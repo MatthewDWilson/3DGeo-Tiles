@@ -1,0 +1,79 @@
+{
+  "_note": "Jackfruit (Artocarpus heterophyllus), a mature open-grown homestead or park tree (form report: 15 +/- 4 m tall, crown 11 +/- 3 m, DBH 0.5 +/- 0.15 m; Elevitch & Manner 2006: 8-25 m, stem 30-80 cm, crown 10 m or more on old trees): EZ-Tree 'Oak Medium' in deciduous growth mode (a terminal leader continues the trunk), for a dense, rounded dome with a faint leader (conical only when young): a stout trunk (length 4.8, radius 0.31) with heavy side branches from about 1.7 m ('heavy side branching usually begins near the ground', E&M), so the lower trunk stays bare to carry the fruit; 10 main limbs at 68 degrees from the trunk (within ICRAF's 32-88 degrees), length 7.4, 5 side branches each and 4 twigs per branch, modest gnarliness. Leaf cards size 0.36 m (true scale: the Rumphius spray is about 2.6 leaf lengths across, so each leaf draws about 0.14 m, the form report's 14 cm blade), 9 per twig from the twig base. Measured: see notes.md. Not modelled: the cauliflorous fruit on the trunk and limb bases (spec in notes.md), the lobed juvenile leaves, the white latex. Seed 12345 (batch 15, iconic species, ADR 0111).",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 4.8,
+      "1": 7.4,
+      "2": 2.55,
+      "3": 0.77
+    },
+    "start": {
+      "1": 0.33,
+      "2": 0.15,
+      "3": 0.15
+    },
+    "angle": {
+      "1": 68,
+      "2": 45,
+      "3": 40
+    },
+    "children": {
+      "0": 10,
+      "1": 5,
+      "2": 4
+    },
+    "radius": {
+      "0": 0.31,
+      "1": 0.45,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 10,
+      "1": 6,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.12,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "taper": {
+      "0": 0.75,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.02
+    }
+  },
+  "leaves": {
+    "count": 9,
+    "start": 0.0,
+    "size": 0.36,
+    "sizeVariance": 0.25,
+    "angle": 40
+  }
+}

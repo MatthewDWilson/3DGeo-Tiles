@@ -1,0 +1,45 @@
+{
+  "_note": "Italian cypress (Cupressus sempervirens, fastigiate 'Stricta' form, the common street and garden form): EZ-Tree 'Pine Small' (evergreen, one branch level) with a straight leader, 90 short branches held close to the trunk (18 deg) from 3% of the height, slight upward force, and small dense scale-leaf cards: a narrow column with a pointed tip. H/W 5.9. Seed 12345.",
+  "branch": {
+    "levels": 1,
+    "length": {
+      "0": 20,
+      "1": 4.3
+    },
+    "radius": {
+      "0": 0.35,
+      "1": 0.4
+    },
+    "angle": {
+      "1": 18
+    },
+    "children": {
+      "0": 90
+    },
+    "start": {
+      "1": 0.03
+    },
+    "gnarliness": {
+      "0": 0,
+      "1": 0.03
+    },
+    "force": {
+      "strength": 0.01
+    },
+    "sections": {
+      "0": 10,
+      "1": 5
+    },
+    "segments": {
+      "0": 7,
+      "1": 4
+    }
+  },
+  "leaves": {
+    "count": 34,
+    "size": 0.75,
+    "angle": 20,
+    "start": 0.05,
+    "sizeVariance": 0.3
+  }
+}

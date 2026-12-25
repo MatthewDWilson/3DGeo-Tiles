@@ -1,0 +1,63 @@
+{
+  "_note": "Young or small silk tree (Albizia julibrissin at 3-6 m, e.g. 'Summer Chocolate', 'Ombrella'): EZ-Tree 'Oak Small' with growth type 'evergreen' (no leader), a slender clear stem forking at about a third of the height into 6 ascending-spreading limbs (55 degrees), 5 branches per limb and 5 twigs per branch, 12 small leaf cards per twig (size 0.7): a light vase crown about as wide as tall, flat on top (genus batch 6, ADR 0111). Deciduous.",
+  "type": "evergreen",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 10,
+      "1": 22,
+      "2": 9,
+      "3": 3
+    },
+    "start": {
+      "1": 0.35,
+      "2": 0.25,
+      "3": 0.15
+    },
+    "angle": {
+      "1": 55,
+      "2": 50,
+      "3": 45
+    },
+    "children": {
+      "0": 6,
+      "1": 5,
+      "2": 5
+    },
+    "radius": {
+      "0": 0.6
+    },
+    "gnarliness": {
+      "0": 0.05,
+      "1": 0.15,
+      "2": 0.2,
+      "3": 0.1
+    },
+    "sections": {
+      "0": 6,
+      "1": 6,
+      "2": 3,
+      "3": 1
+    },
+    "segments": {
+      "0": 6,
+      "1": 4,
+      "2": 3,
+      "3": 3
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.02
+    }
+  },
+  "leaves": {
+    "size": 0.7,
+    "count": 12,
+    "start": 0.0,
+    "angle": 55
+  }
+}

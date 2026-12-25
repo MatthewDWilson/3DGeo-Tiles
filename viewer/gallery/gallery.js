@@ -243,7 +243,9 @@
         horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
         verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
         // depth-tested, so trees in front hide the labels behind them; faded out in
-        // the overview, where the group names lead
+        // the overview, where the group names lead. Drawn 6 m nearer the eye, so the
+        // tree's own low shoots and leaf cards do not cut through the text.
+        eyeOffset: new Cesium.Cartesian3(0, 0, -6),
         scaleByDistance: near,
         translucencyByDistance: new Cesium.NearFarScalar(120, 1.0, 200, 0.0),
       }));

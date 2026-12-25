@@ -1,6 +1,6 @@
 {
   "id": "amazon",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "scope": [
     "BR"
   ],
@@ -542,6 +542,7 @@
       "gravel",
       "sand",
       "wetland",
+      "wet_bank",
       "asphalt",
       "water"
     ],
@@ -733,6 +734,25 @@
             0.03
           ]
         ]
+      },
+      "wet_bank": {
+        "colour": "#4f5a36",
+        "evidence": 0.35,
+        "detail": 0.3,
+        "noise": [
+          [
+            12.0,
+            0.08
+          ],
+          [
+            2.0,
+            0.06
+          ],
+          [
+            0.3,
+            0.05
+          ]
+        ]
       }
     },
     "land": {
@@ -796,7 +816,8 @@
         "wetland": "wetland",
         "marsh": "wetland",
         "swamp": "wetland",
-        "reedbed": "wetland"
+        "reedbed": "wetland",
+        "wet_bank": "wet_bank"
       },
       "by_subtype": {
         "developed": "paved",
@@ -936,6 +957,88 @@
       "colour": "#9a8a62",
       "reach_m": 400.0,
       "strength": 0.7
+    },
+    "observed_colour": {
+      "strength": 1.0,
+      "inset_m": 30.0,
+      "min_pixels": 100,
+      "max_value": 200,
+      "render": {
+        "samples": [
+          {
+            "colour": [
+              10,
+              15,
+              0
+            ],
+            "rendered": [
+              37,
+              51,
+              31
+            ]
+          },
+          {
+            "colour": [
+              45,
+              55,
+              2
+            ],
+            "rendered": [
+              83,
+              99,
+              33
+            ]
+          },
+          {
+            "colour": [
+              61,
+              95,
+              115
+            ],
+            "rendered": [
+              96,
+              126,
+              147
+            ]
+          },
+          {
+            "colour": [
+              111,
+              106,
+              89
+            ],
+            "rendered": [
+              127,
+              133,
+              132
+            ]
+          },
+          {
+            "colour": [
+              105,
+              69,
+              3
+            ],
+            "rendered": [
+              126,
+              112,
+              38
+            ]
+          },
+          {
+            "colour": [
+              103,
+              62,
+              52
+            ],
+            "rendered": [
+              123,
+              104,
+              104
+            ]
+          }
+        ]
+      }
     }
   },
   "barrier": {

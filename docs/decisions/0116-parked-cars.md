@@ -1,6 +1,6 @@
 # ADR 0116: Parked cars in car-park bays, as a style option (H3)
 
-- **Status:** proposed. The option is off in every shipped style. The PR adds models to the furniture library, so the owner looks before it merges (backlog rules, hub #41, 2026-12-23).
+- **Status:** accepted (P2-38, approved by the owner on hub #57, 25 December 2026). The option is off in every shipped style.
 - **Date:** 2026-12-23
 - **Related:** ADR 0112 (the furniture layer and its library), ADR 0109 (workstream H), ADR 0033 and issue #32 (car parks and painted bays on the ground)
 
