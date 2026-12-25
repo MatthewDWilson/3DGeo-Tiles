@@ -176,3 +176,12 @@ Without (left) and with (right) the style key, from 8 m up: a zebra crossing and
 
 - **Seen:** zebra bars across the road between its edge lines; two lines across the road at a signal crossing; the centre and edge lines stop at each crossing.
 - **Cost:** transport layer +0.1% to +0.3%, product under +0.1%, frame time within the run-to-run spread. Numbers are in ADR 0119.
+
+## Give-way and stop signs, bicycle stands (ADR 0121; `furniture.signs`, `furniture.classes`; 25 December 2026)
+
+Without (left) and with (right): a stop sign and a give-way sign at Kaiapoi, a give-way sign and a bicycle rack in central Christchurch. Eye height 1.7 m; the camera stands on the road 9 m before each sign.
+
+![Signs and bicycle stands, without and with](signs/pairs.jpg)
+
+- **Seen:** each sign stands on the left of its approach and faces the driver. A sign for the opposite direction shows its grey back.
+- **Cost:** at most +0.7% of product size; frame time within the run-to-run spread. Numbers are in ADR 0121.

@@ -113,6 +113,8 @@ class FurnitureStage:
         fp: dict[str, Any] = {"library": fm.LIBRARY_ID, "library_version": fm.LIBRARY_VERSION}
         if style_of(ctx).section(SECTION).get("parked_cars") is not None:
             fp["parked_cars"] = cars.CARS_VERSION  # only with the key (ADR 0116)
+        if style_of(ctx).section(SECTION).get("signs") is not None:
+            fp["signs"] = rules.SIGNS_VERSION  # only with the key (ADR 0121)
         return fp
 
     def run(
@@ -136,6 +138,16 @@ class FurnitureStage:
         records = ov.read_records(ctx.asset_file(entry)) if entry is not None else []
         items = rules.mapped_items(records, spec, aoi, streets, [g for *_, g in lines])
 
+        sign_spec = spec.get("signs")
+        if sign_spec:  # ADR 0121
+            taken = {it.feature_id for it in items}
+            items += [
+                it
+                for it in rules.sign_items(
+                    records, sign_spec, aoi, lines, crs.region().traffic_side
+                )
+                if it.feature_id not in taken
+            ]
         lamp_spec = spec.get("rule_lamps")
         if lamp_spec:
             lamps = [(it.x, it.y) for it in items if it.cls == "street_lamp"]

@@ -1,5 +1,9 @@
 # Furniture library changelog
 
+## [0.3.0] — 2026-12-25
+
+- Road signs and bicycle stands (ADR 0121): `give_way_sign`, `stop_sign`, `bike_stand` (one hoop) and `bike_rack` (three hoops), generated here, untextured. The 38 earlier models are byte-identical.
+
 ## [0.2.0] — 2026-12-23
 
 - Parked cars (ADR 0116): five body shapes (hatchback, sedan, SUV, ute, van) in six paint colours, 30 models of 70 triangles each, generated here. The eight earlier models are byte-identical.

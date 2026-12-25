@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "tur-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "tur-country",
  "name": "Türkiye",
  "description": "The whole country. By count most buildings are low: 44% have one storey and 30% two, and half of those standing in 2000 are masonry houses of brick, concrete block, stone or adobe, the material changing by region. By people the country lives in flats: the rendered concrete-frame apartment house of three to seven storeys with hollow-brick infill and balconies on every floor, built side by side along the street with shops below, usually under a low tiled roof; since 2000 taller estate blocks and mass-housing towers, which now house half of all households. Timber survives on the Black Sea and in old town quarters.",
  "evidence": {
   "survey": "docs/reference/building-styles/TUR.md",
   "confidence": "low",
-  "note": "Revised from the country survey (docs/reference/building-styles/TUR.md). Resting on statistics: the storeys of buildings and of households' buildings (tur-1, tur-5), building age (tur-1, tur-4), the split between masonry and concrete frame and the wall materials of each (tur-4); these set the weights of the house looks by wall material and of the apartment looks by age and height. The census is from 2000, later years are permits only, and both were read in academic tabulations, not in the statistics office's own tables. Resting on literature: the form of the ordinary apartment block and of tunnel-form blocks (tur-8 to tur-10), rural and traditional houses (tur-11, tur-12). Still judgement: tiled against flat roofs, rendered against bare walls, every colour, window and size, and all shop, office and industrial looks, for which the survey found nothing. No photograph could be viewed. Nothing is measured from a built site and no person has checked it. Confidence set to low when the pack was staged: the census is from 2000 and was read at second hand."
+  "note": "Revised from the country survey (docs/reference/building-styles/TUR.md). Resting on statistics: the storeys of buildings and of households' buildings (tur-1, tur-5), building age (tur-1, tur-4), the split between masonry and concrete frame and the wall materials of each (tur-4); these set the weights of the house looks by wall material and of the apartment looks by age and height. The census is from 2000, later years are permits only, and both were read in academic tabulations, not in the statistics office's own tables. Resting on literature: the form of the ordinary apartment block and of tunnel-form blocks (tur-8 to tur-10), rural and traditional houses (tur-11, tur-12). Still judgement: tiled against flat roofs, rendered against bare walls, the colours other than those checked against photographs (below), every window and size, and all shop, office and industrial looks, for which the survey found nothing. Nothing is measured from a built site and no person has checked it. Confidence set to low when the pack was staged: the census is from 2000 and was read at second hand. Wall and roof colours of the commoner looks were then checked against 16 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/TUR.md); the other colours are still judgement."
  },
  "no_lidar": {
   "detached_house": {
@@ -596,15 +596,19 @@
      "palette": [
       {
        "colour": "#b0a898",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#c9b99a",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#9a9a94",
-       "weight": 0.2
+       "weight": 0.15
+      },
+      {
+       "colour": "#a8908a",
+       "weight": 0.15
       },
       {
        "colour": "#d9c9a0",
@@ -889,7 +893,7 @@
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.25
+       "weight": 0.15
       },
       {
        "colour": "#e6cf8a",
@@ -914,6 +918,14 @@
       {
        "colour": "#d5d2c8",
        "weight": 0.06
+      },
+      {
+       "colour": "#b04a44",
+       "weight": 0.06
+      },
+      {
+       "colour": "#c9898e",
+       "weight": 0.04
       }
      ]
     },
@@ -1109,19 +1121,35 @@
      "palette": [
       {
        "colour": "#f2efe6",
-       "weight": 0.6
+       "weight": 0.3
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.2
+       "weight": 0.12
       },
       {
        "colour": "#e6cf8a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b04a44",
+       "weight": 0.13
+      },
+      {
+       "colour": "#c9a0a0",
        "weight": 0.1
       },
       {
+       "colour": "#93bfc4",
+       "weight": 0.07
+      },
+      {
+       "colour": "#a8b0a0",
+       "weight": 0.08
+      },
+      {
        "colour": "#c98a5a",
-       "weight": 0.1
+       "weight": 0.05
       }
      ]
     },
@@ -1305,15 +1333,19 @@
      "palette": [
       {
        "colour": "#d9c9a0",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#c9b99a",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#b0a898",
-       "weight": 0.2
+       "weight": 0.15
+      },
+      {
+       "colour": "#a8908a",
+       "weight": 0.15
       },
       {
        "colour": "#e8dcc0",
@@ -1513,31 +1545,35 @@
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
-       "colour": "#e6cf8a",
+       "colour": "#d9c9a8",
        "weight": 0.12
       },
       {
-       "colour": "#e3b9a5",
+       "colour": "#e6cf8a",
        "weight": 0.1
       },
       {
        "colour": "#d9a860",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e3b9a5",
+       "weight": 0.08
+      },
+      {
+       "colour": "#b8b6b0",
        "weight": 0.08
       },
       {
        "colour": "#c5d4b0",
-       "weight": 0.08
+       "weight": 0.04
       },
       {
        "colour": "#b8cbd6",
-       "weight": 0.06
-      },
-      {
-       "colour": "#d5d2c8",
-       "weight": 0.06
+       "weight": 0.03
       }
      ]
     },
@@ -1920,28 +1956,28 @@
      "material": "render_smooth",
      "palette": [
       {
-       "colour": "#e8dcc0",
-       "weight": 0.3
-      },
-      {
-       "colour": "#e6cf8a",
-       "weight": 0.2
+       "colour": "#f2efe6",
+       "weight": 0.35
       },
       {
        "colour": "#e3b9a5",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9706a",
        "weight": 0.15
       },
       {
-       "colour": "#f2efe6",
+       "colour": "#e8dcc0",
        "weight": 0.15
+      },
+      {
+       "colour": "#e6cf8a",
+       "weight": 0.1
       },
       {
        "colour": "#c5d4b0",
-       "weight": 0.1
-      },
-      {
-       "colour": "#d9a860",
-       "weight": 0.1
+       "weight": 0.05
       }
      ]
     },
@@ -2474,30 +2510,42 @@
      "palette": [
       {
        "colour": "#e8dcc0",
-       "weight": 0.28
+       "weight": 0.24
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.25
+       "weight": 0.19
+      },
+      {
+       "colour": "#d9c9a8",
+       "weight": 0.11
       },
       {
        "colour": "#e6cf8a",
-       "weight": 0.12
+       "weight": 0.09
       },
       {
        "colour": "#d9a860",
-       "weight": 0.1
+       "weight": 0.09
       },
       {
        "colour": "#e3b9a5",
-       "weight": 0.1
+       "weight": 0.08
       },
       {
-       "colour": "#d5d2c8",
-       "weight": 0.1
+       "colour": "#b8b6b0",
+       "weight": 0.08
       },
       {
-       "colour": "#c98a5a",
+       "colour": "#c5d4b0",
+       "weight": 0.04
+      },
+      {
+       "colour": "#b8cbd6",
+       "weight": 0.03
+      },
+      {
+       "colour": "#d9784a",
        "weight": 0.05
       }
      ]
