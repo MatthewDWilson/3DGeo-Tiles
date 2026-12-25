@@ -248,3 +248,40 @@ At Mamirauá Overture draws the Solimões' north bank as a few straight lines, a
 The mapped sand-bar island stays land. The river renders (121, 103, 84) against its observed (123, 109, 82); main renders (125, 109, 90). Terrain QA against the modelled ground points: RMSE 0.052 m (0.048 m within 1 m), with the 0.557 km² lowered strip and its ramp left out. Validator 0 errors, 0 warnings; QA pass. Evidence: `docs/evidence/amazon/mamiraua-worldcover-water-viewer.jpg` (main and this change in the viewer; `mamiraua-worldcover-water.jpg` is the earlier map of WorldCover against GLO-30 and Overture).
 
 **Locks:** WorldCover is already in Mamirauá's lock, so no `acquire` is needed. A site whose lock lacks a `land_cover_grid` source and that turns the rule on gets a warning and no change.
+
+## Amendment: water colour from the imagery in the default style (hub, 2026-12-25)
+
+The owner asked for the water colour from the imagery (above) at every site, not only with the Amazon style.
+
+**Decision:** `styles/default.json` 1.17.0 turns `water.observed_colour` on, with the same settings as `styles/amazon.json`: strength 1.0, inset 30 m, at least 100 usable pixels, pixels above 200 skipped, and the same six render samples. The other styles (canterbury, sonoran, switzerland, luxembourg, eastern-ontario) are opt-in and unchanged; each could turn it on the same way.
+
+**The samples are reused, not re-measured.** The samples depend on the viewer and on the style's water settings (alpha, roughness, ripple, shore and far colours and gradients, sediment). The default style's `water` block is identical to Amazon's apart from `observed_colour`, and the viewer is the same. The remaining difference is the sun: the viewer's fixed sun (March equinox, 11:00 local solar time) stands higher at Mamirauá (2.7° S) than at Christchurch (43.5° S) or Northland rural (35.5° S). This was checked on the main builds, which draw the default deep colour (61, 95, 115). At Mamirauá that colour renders (96, 126, 147). At the NZ sites it renders (99, 126, 144) on Victoria Lake and (91, 121, 142) and (93, 123, 144) on the Hokianga Harbour. Each is within 5 of the Mamirauá value in every channel, so the response carries over and no new samples were measured. A narrow river renders lighter, (112, 137, 147) on the Avon, because its whole surface lies within the 30 m shore gradient.
+
+**How it was measured:** the views look south (heading π, towards the sunlit side). In each view, the water is the set of pixels that change by more than 24 (sum of the RGB differences) when the viewer's water layer is hidden. The rendered colour is the median of those pixels.
+
+**Results** (products built from each site's existing lock with the default worker count; validator 0 errors and 0 warnings, QA pass on all four):
+
+| Site | Products (main → this change) | Bodies tinted |
+|---|---|---|
+| Christchurch central | `9a038d73e38cf228` → `d607ee64b4e8d6a6` | 19 of 174 polygons. The other 155 have fewer than 100 usable pixels, mostly small swimming pools; 97 channels and 9 dry beds are never tinted |
+| Northland rural | `6e68a376eb51cb01` → `a2ed4b6817d1b81f` | 3 of 3 |
+
+| Body | Observed (pixels) | Rendered, main | Rendered, this change |
+|---|---|---|---|
+| Avon / Ōtākaro (93,967 m²) | `#2a3529` (42, 53, 41) (93,626) | (112, 137, 147) | (76, 88, 66) |
+| Victoria Lake | `#5a665c` (90, 102, 92) (3,546) | (99, 126, 144) | (93, 105, 99) |
+| Hokianga Harbour (4.03 km² in the AOI), open water | `#556b55` (85, 107, 85) (3,225,965) | (91, 121, 142) | (80, 103, 89) |
+| Hokianga Harbour, tidal arm | same body | (93, 123, 144) | (82, 105, 92) |
+
+The other Christchurch bodies include the second Avon polygon, `#293528`; the Wairarapa Stream, `#32402e`; Albert Lake, `#576a4d`; Kiosk Lake, `#1b221e`; and two swimming pools, `#b0bcb4` and `#68b5bd`. Northland's tidal river is `#3e5a4f` and its small pond `#666d5b`.
+
+Evidence: `docs/evidence/water/christchurch-observed-colour.jpg` and `docs/evidence/water/northland-rural-observed-colour.jpg`. Each row shows main, this change and the imagery of the same place, rotated to face south. Victoria Lake and the harbour come within about 10 of the observed colour in every channel. They now read grey-green, as in the imagery, where main drew them blue. The Avon reads dark olive, as in the imagery, but stays about 35 lighter than observed, for the shore-gradient reason above.
+
+**Known limits:**
+- **One colour per body.** The Hokianga Harbour is one polygon covering the open harbour and a tidal arm of channels, mud flats and mangroves. Its median is a blend of the two. The open harbour, pale and milky green in the imagery (sediment and surf), renders darker and greener than it looks; the tidal arm comes closer. No size cap was added: the result is closer to the imagery than the blue was in both parts. A per-area colour (for example, the imagery smoothed over a few hundred metres) would be the fix, and is not done here.
+- **Tide and season.** The colour is whatever the imagery shows: tidal mud at low water, algae or a sediment plume on the day of capture.
+- **Narrow rivers and streams.** A river narrower than the 30 m shore gradient renders lighter than its observed colour. Its inset is empty, so the median is taken over the whole outline, which can include overhanging trees and bank shadow. That is one reason the Avon's observed colour is so dark.
+- **Small bodies** (fewer than 100 usable pixels: most swimming pools and small ponds), channels drawn from lines, and dry beds keep the style's colour.
+- **Christchurch AOI:** neither the Heathcote nor the estuary is inside `aois/christchurch-central.geojson`, so they were not checked.
+- **Seeds:** the version bump changes the style reference `default@1.17.0`. That reference is part of every §5.10 seed, so every product built with the default style also gets new generated choices, such as facade colours and window variants. This is visible in the evidence, for example as one building's new facade.
+- **Fingerprints:** the style hash changes, so the transport, water, context, buildings, vegetation and tiles stages re-run for every default-style product. Prepare, features and terrain keep their fingerprints.
