@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.118.0] — 2026-12-25
+
+- Seasonal fruit on near trees (plan §5.4 amendment, approved by the owner on hub #47; ADR 0092 amendment; PR #162). A `models.json` entry may carry `"fruit": {"part": "fruit_<kind>", "profile": "<id>"}`; the export's `fruit_*` part loads with the tree (normalised by branches and leaves only) and is drawn only in seasonal near tiles, as one more instanced node `<label>_fruit` with codes + FRUIT_FLAG (2^22), shown by the shader inside the profile's `fruit` window. Never in the tree's own node, mid twins, leaf-off trees, static builds or triangle budgets. Fruit windows (solstice-anchored, estimates from published months): jackfruit Mar–Sep north, durian Jun–Aug north (a compromise near the equator), sycamore fig Jul–Dec south. Fruit materials `fruit_<kind>`, opaque, with generated fallbacks. Products change: time-slider builds' `extras.phenology` gains three profile rows and `fruit_flag`; tree content unchanged until the M12 agent's fruit models are added.
+
 ## [0.117.0] — 2026-12-25
 
 - Mamirauá's water from ESA WorldCover 2021 (10 m), opt-in `features.worldcover_water` (ADR 0097 amendment; PR #160, replacing #142). WorldCover water touching the mapped water extends it out to WorldCover's bank (at most 500 m; mapped islands stay land), WorldCover water clear of it becomes lakes (at least 2,500 m²), land within 30 m of water gets a new `wet_bank` ground (Amazon style 0.3.0), the terrain is lowered under each extension with a 2-cell ramp, and the observed Sentinel-2 colour applies to the new water (two darker calibration samples). Mamirauá: river 2.74 → 3.29 km², an oxbow lake of 180,608 m², 313,969 m² of wet bank; validator 0 errors, terrain QA RMSE 0.052 m. Products change: Mamirauá (opt-in); Tapajós gets new terrain and water fingerprints from the style change.
