@@ -227,7 +227,7 @@ def test_only_large_trees_tint_and_only_from_afar() -> None:
         for pid in ph.profile_ids()
         if (ph.profile(pid).get("blossom") or {}).get("tint") == "distant"
     }
-    assert tinted == {"aesculus", "robinia", "jacaranda", "metrosideros"}
+    assert tinted == {"aesculus", "robinia", "jacaranda", "metrosideros", "cassia-fistula"}
     for pid in ph.profile_ids():  # every blossom says which it is
         b = ph.profile(pid).get("blossom")
         assert b is None or b["tint"] in ("distant", "none")
