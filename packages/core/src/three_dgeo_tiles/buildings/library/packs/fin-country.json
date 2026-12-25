@@ -1,0 +1,3148 @@
+{
+ "format": 1,
+ "id": "fin-country",
+ "version": "0.2.0",
+ "region": "fin-country",
+ "name": "Finland",
+ "description": "The whole of Finland: boarded one-and-a-half-storey veteran's houses, low brick houses and row houses of the 1970s and 1980s, factory-built timber houses, precast concrete apartment blocks in every town, rendered city blocks under sheet-metal roofs, red-ochre barns and log outbuildings.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/FIN.md",
+  "confidence": "medium",
+  "note": "Second draft, revised from the country survey (FIN.md, 34 sources, 9 of them statistics). Statistics stand behind the counts of buildings by type and storeys, the timber frame of 85% of residential buildings and the age shares of houses, rows and blocks (Statistics Finland; the age shares are derived from three reviews, not read from one table). Sample counts from condition surveys stand behind the finishes of precast blocks, and a trade study behind stock-wide facade materials. Roof forms, roof material shares, every colour and all shop, office, industrial and farm weights are judgement, and no photograph could be viewed. Nothing is measured from a built site and no person has checked it."
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.7,
+    "2": 0.3
+   },
+   "storey_m": 2.7,
+   "roof_forms": {
+    "gable": 0.82,
+    "hip": 0.06,
+    "flat": 0.04,
+    "shed": 0.08
+   },
+   "pitch_deg": [
+    15,
+    45
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.5,
+    "2": 0.5
+   },
+   "storey_m": 2.7,
+   "roof_forms": {
+    "gable": 0.7,
+    "shed": 0.15,
+    "flat": 0.15
+   },
+   "pitch_deg": [
+    10,
+    32
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "2": 0.18,
+    "3": 0.27,
+    "4": 0.2,
+    "5": 0.11,
+    "6": 0.09,
+    "7": 0.09,
+    "8": 0.06
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "flat": 0.6,
+    "gable": 0.27,
+    "hip": 0.1,
+    "shed": 0.03
+   },
+   "pitch_deg": [
+    15,
+    30
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.5,
+    "2": 0.35,
+    "3": 0.15
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 0.7,
+    "gable": 0.25,
+    "hip": 0.05
+   },
+   "pitch_deg": [
+    10,
+    30
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.2,
+    "4": 0.25,
+    "5": 0.25,
+    "6": 0.2,
+    "8": 0.1
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 0.8,
+    "hip": 0.12,
+    "gable": 0.08
+   },
+   "pitch_deg": [
+    20,
+    30
+   ]
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.85,
+    "2": 0.15
+   },
+   "storey_m": 6.0,
+   "roof_forms": {
+    "flat": 0.5,
+    "gable": 0.45,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    5,
+    20
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.6,
+    "2": 0.4
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "gable": 0.93,
+    "hip": 0.02,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    20,
+    38
+   ]
+  }
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "fin-rintamamiestalo",
+    "label": "Veteran's house (rintamamiestalo), one and a half storeys",
+    "weight": 0.22,
+    "eras": "1940-1960",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#e3cf8c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9c4a8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d8cdb4",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "base": {
+     "material": "concrete_block",
+     "height_m": 0.9,
+     "colour": "#9a9c98"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.7,
+     "width": 0.38,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3f5a4a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.4,
+      "asphalt_shingle": 0.25,
+      "pressed_metal_tile": 0.2,
+      "concrete_tile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.2
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4a5d4c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.5,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 45
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "fin-tiilitalo-1970",
+    "label": "Low brick house, 1970s and 1980s, L plan",
+    "weight": 0.21,
+    "eras": "1965-1990",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#e4e0d6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c4a36",
+       "weight": 0.25
+      },
+      {
+       "colour": "#cfae6c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a5238",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.25
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.6,
+     "width": 0.5,
+     "height": 0.519,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#4e3a2c"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.4,
+      "asphalt_shingle": 0.25,
+      "standing_seam": 0.23,
+      "fibre_cement": 0.12
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f3033",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 16.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 18,
+     "plan": "L",
+     "wing_m": [
+      7.0,
+      6.0
+     ]
+    }
+   },
+   {
+    "id": "fin-matala-puutalo-1970",
+    "label": "Low timber house, 1960s to 1980s, board clad",
+    "weight": 0.2,
+    "eras": "1960-1990",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#e3cf8c",
+       "weight": 0.22
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.22
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.18
+      },
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.13
+      },
+      {
+       "colour": "#b9c4a8",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.6,
+     "width": 0.5,
+     "height": 0.519,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.3,
+      "asphalt_shingle": 0.28,
+      "concrete_tile": 0.22,
+      "fibre_cement": 0.12,
+      "pressed_metal_tile": 0.08
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f3033",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 8.5,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    }
+   },
+   {
+    "id": "fin-puutalo-uusi",
+    "label": "Modern timber-clad house, L plan",
+    "weight": 0.15,
+    "eras": "1990-now",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.32
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.22
+      },
+      {
+       "colour": "#e3cf8c",
+       "weight": 0.13
+      },
+      {
+       "colour": "#7d8388",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.08
+      },
+      {
+       "colour": "#6f8593",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.7,
+     "width": 0.38,
+     "height": 0.537,
+     "sill_m": 0.8,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      1,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.6
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.3,
+      "pressed_metal_tile": 0.2,
+      "concrete_tile": 0.3,
+      "asphalt_shingle": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f3033",
+       "weight": 0.2
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      },
+      {
+       "colour": "#4a5d4c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 13.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 27,
+     "plan": "L",
+     "wing_m": [
+      6.0,
+      4.5
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "fin-punamultatalo",
+    "label": "Red-ochre country house",
+    "weight": 0.1,
+    "eras": "pre-1940",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7d2e25",
+       "weight": 0.85
+      },
+      {
+       "colour": "#d2a94e",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.7,
+     "width": 0.38,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f5a4a",
+       "weight": 0.3
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.4,
+      "pressed_metal_tile": 0.2,
+      "asphalt_shingle": 0.2,
+      "concrete_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.25
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 38
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.8,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "fin-rapattu-kivitalo",
+    "label": "Rendered masonry house, white",
+    "weight": 0.05,
+    "eras": "2000-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.6
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e9e2cf",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.4,
+     "height": 0.696,
+     "sill_m": 0.4,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#55585b"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a78a66",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.4,
+      "concrete_tile": 0.3,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2f3033",
+       "weight": 0.3
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 9.0,
+     "roof_form": "shed",
+     "pitch_deg": 12
+    }
+   },
+   {
+    "id": "fin-hirsitalo",
+    "label": "Log house",
+    "weight": 0.07,
+    "eras": "pre-1940, 1980-now",
+    "wall": {
+     "material": "timber_log",
+     "palette": [
+      {
+       "colour": "#a78a66",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b5772f",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8d8a82",
+       "weight": 0.1
+      },
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.7,
+     "width": 0.38,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.4
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.3,
+      "pressed_metal_tile": 0.2,
+      "concrete_tile": 0.3,
+      "asphalt_shingle": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f3033",
+       "weight": 0.2
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      },
+      {
+       "colour": "#4a5d4c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 30
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.0,
+     "width_share": 0.4
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "fin-rivitalo-tiili",
+    "label": "Brick row house, 1970s and 1980s",
+    "weight": 0.32,
+    "eras": "1965-1995",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9c4a36",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a5238",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e4e0d6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#cfae6c",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.25
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.5,
+     "height": 0.519,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#4e3a2c"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.4
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "asphalt_shingle": 0.4,
+      "concrete_tile": 0.35,
+      "standing_seam": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.45
+      },
+      {
+       "colour": "#2f3033",
+       "weight": 0.35
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    }
+   },
+   {
+    "id": "fin-rivitalo-puu",
+    "label": "Timber-clad row house",
+    "weight": 0.28,
+    "eras": "1980-now",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#e3cf8c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f8593",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.4,
+     "height": 0.519,
+     "sill_m": 0.8,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      1,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.3,
+      "pressed_metal_tile": 0.2,
+      "concrete_tile": 0.3,
+      "asphalt_shingle": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f3033",
+       "weight": 0.2
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      },
+      {
+       "colour": "#4a5d4c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 25
+    }
+   },
+   {
+    "id": "fin-paritalo",
+    "label": "Semi-detached pair",
+    "weight": 0.14,
+    "eras": "1960-now",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e3cf8c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.4,
+     "height": 0.519,
+     "sill_m": 0.8,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      1,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.3,
+      "pressed_metal_tile": 0.2,
+      "concrete_tile": 0.3,
+      "asphalt_shingle": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f3033",
+       "weight": 0.2
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      },
+      {
+       "colour": "#4a5d4c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 18.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 25
+    }
+   },
+   {
+    "id": "fin-rivitalo-rapattu-uusi",
+    "label": "New rendered row house",
+    "weight": 0.1,
+    "eras": "2005-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.6
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7d8388",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.4,
+     "height": 0.696,
+     "sill_m": 0.4,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#55585b"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.3
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.5,
+      "standing_seam": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.7
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 10.0,
+     "roof_form": "shed",
+     "pitch_deg": 10
+    }
+   },
+   {
+    "id": "fin-rivitalo-tumma",
+    "label": "Dark stained row house, 1970s and 1980s",
+    "weight": 0.12,
+    "eras": "1970-1990",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3a2d24",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5a5f58",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.5,
+     "height": 0.519,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8e3b2f",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "asphalt_shingle": 0.5,
+      "membrane": 0.3,
+      "standing_seam": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.8
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 9.0,
+     "roof_form": "shed",
+     "pitch_deg": 12
+    }
+   },
+   {
+    "id": "fin-puukaupunkitalo",
+    "label": "Old wooden-town street house",
+    "weight": 0.04,
+    "eras": "pre-1920",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#e3cf8c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b9c4a8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d9a79a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#6f8593",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 0.7,
+     "colour": "#9a9c98"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.4,
+     "storey_m": 3.0,
+     "width": 0.42,
+     "height": 0.533,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      3
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3f5a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.3,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.6,
+      "asphalt_shingle": 0.2,
+      "clay_pantile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a5d4c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 32
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "use": "intl-precast-slab-block",
+    "weight": 0.2,
+    "note": "The suburban estates (lahio) of the 1960s to 1980s with painted panels, the commonest precast finish (survey, fin-11).",
+    "typical": {
+     "storeys": 6
+    }
+   },
+   {
+    "id": "fin-elementtikerrostalo-pesubetoni",
+    "label": "Precast block, exposed aggregate, three or four storeys",
+    "weight": 0.13,
+    "eras": "1968-1990",
+    "note": "Exposed-aggregate (washed concrete) finish is drawn as plain concrete panel.",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#b9aa92",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a08c72",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 2.8,
+     "width": 0.5,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#4e3a2c"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      }
+     ],
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.7,
+      "gravel": 0.2,
+      "standing_seam": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a9c98",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "balcony": {
+     "share": 0.85,
+     "kind": "recessed, stacked"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 44.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "fin-rapattu-kerrostalo-1950",
+    "label": "Rendered block with a pitched roof, 1940s and 1950s",
+    "weight": 0.12,
+    "eras": "1938-1962",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e3cf8c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e9e2cf",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9c4a8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d9a79a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 2.9,
+     "width": 0.38,
+     "height": 0.534,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3f5a4a",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.5,
+      "clay_pantile": 0.3,
+      "asphalt_shingle": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a5d4c",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.35
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "small projecting"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 34.0,
+     "depth_m": 11.0,
+     "roof_form": "gable",
+     "pitch_deg": 27
+    }
+   },
+   {
+    "id": "fin-tiiliverhottu-kerrostalo",
+    "label": "Brick-faced block, 1980s and 1990s",
+    "weight": 0.14,
+    "eras": "1975-2015",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9c4a36",
+       "weight": 0.4
+      },
+      {
+       "colour": "#cfae6c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e4e0d6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a5238",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 2.8,
+     "width": 0.42,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.5
+      }
+     ],
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.5,
+      "concrete_tile": 0.3,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f3033",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.85,
+     "kind": "glazed, stacked"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 30.0,
+     "depth_m": 13.0,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    }
+   },
+   {
+    "id": "fin-kivikaupunki-kerrostalo",
+    "label": "Rendered city block, 1890 to 1935",
+    "weight": 0.07,
+    "eras": "1890-1935",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9e2cf",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d2a94e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9a79a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b8a48a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "base": {
+     "material": "stone_ashlar",
+     "height_m": 1.2,
+     "colour": "#8f8a84"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 3.2,
+     "width": 0.4,
+     "height": 0.562,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      3
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3f5a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.5,
+     "height_m": 2.7
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.85,
+      "clay_pantile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5f8a78",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 26.0,
+     "depth_m": 13.0,
+     "roof_form": "hip",
+     "pitch_deg": 30
+    }
+   },
+   {
+    "id": "fin-uusi-kerrostalo",
+    "label": "New apartment block, render or brick",
+    "weight": 0.16,
+    "eras": "2005-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7d8388",
+       "weight": 0.15
+      },
+      {
+       "colour": "#5a3a30",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 2.9,
+     "width": 0.42,
+     "height": 0.69,
+     "sill_m": 0.4,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#55585b"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.3
+      }
+     ],
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.85,
+      "green_roof": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.85
+      },
+      {
+       "colour": "#6f7d4a",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.95,
+     "kind": "glazed, full width"
+    },
+    "typical": {
+     "storeys": 7,
+     "width_m": 26.0,
+     "depth_m": 15.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "fin-pienkerrostalo",
+    "label": "Two-storey small block of flats",
+    "weight": 0.18,
+    "eras": "1960-now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#e3cf8c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9c4a36",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 2.8,
+     "width": 0.42,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.5
+      }
+     ],
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.5,
+      "concrete_tile": 0.3,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f3033",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.85,
+     "kind": "glazed, stacked"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 30.0,
+     "depth_m": 11.0,
+     "roof_form": "gable",
+     "pitch_deg": 20
+    },
+    "note": "Drawn timber clad; many are brick faced. The statistics give the count, not the look."
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "id": "fin-liikerakennus-tiili",
+    "label": "Brick shop building, flat roof",
+    "weight": 0.18,
+    "eras": "1965-1995",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9c4a36",
+       "weight": 0.4
+      },
+      {
+       "colour": "#7a5238",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e4e0d6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#cfae6c",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.6,
+     "width": 0.7,
+     "height": 0.694,
+     "sill_m": 0.5,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#55585b"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.4,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.8,
+      "gravel": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a9c98",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 36.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.8,
+     "width_share": 0.8
+    }
+   },
+   {
+    "id": "fin-puutalo-liike",
+    "label": "Timber shop house in a wooden town",
+    "weight": 0.08,
+    "eras": "pre-1920",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#e3cf8c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9c4a8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d9a79a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 3.2,
+     "width": 0.42,
+     "height": 0.547,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      3
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.0,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.75,
+      "asphalt_shingle": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.45
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.35
+      },
+      {
+       "colour": "#4a5d4c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 18.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 30
+    }
+   },
+   {
+    "id": "fin-liiketalo-rapattu",
+    "label": "Rendered two- or three-storey shop building",
+    "weight": 0.15,
+    "eras": "1935-1970",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9e2cf",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e3cf8c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 3.2,
+     "width": 0.5,
+     "height": 0.531,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#55585b"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.4,
+     "height_m": 2.5
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.5,
+      "standing_seam": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.7
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 24.0,
+     "depth_m": 13.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.24
+   },
+   {
+    "use": "intl-big-box-store",
+    "weight": 0.13
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-precast-retail-box",
+    "weight": 0.1
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.24,
+    "note": "Also the tiled and panelled town-centre commercial blocks of the 1960s and 1970s."
+   },
+   {
+    "id": "fin-toimisto-tiili",
+    "label": "Brick office block",
+    "weight": 0.14,
+    "eras": "1950-2000",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9c4a36",
+       "weight": 0.5
+      },
+      {
+       "colour": "#cfae6c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a5238",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 3.5,
+     "width": 0.6,
+     "height": 0.571,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.0,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.8,
+      "gravel": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a9c98",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 34.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "fin-liiketalo-kivikaupunki",
+    "label": "Rendered city commercial block",
+    "weight": 0.12,
+    "eras": "1890-1940",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9e2cf",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d2a94e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8a48a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "base": {
+     "material": "stone_ashlar",
+     "height_m": 3.0,
+     "colour": "#8f8a84"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 3.5,
+     "width": 0.45,
+     "height": 0.571,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      3
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.6,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.45
+      },
+      {
+       "colour": "#5f8a78",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 24.0,
+     "depth_m": 15.0,
+     "roof_form": "hip",
+     "pitch_deg": 30
+    }
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.22
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-metal-panel-office",
+    "weight": 0.18
+   }
+  ],
+  "tower": [
+   {
+    "use": "intl-precast-residential-tower",
+    "weight": 0.5,
+    "note": "283 of the 381 buildings of ten storeys or more are blocks of flats (survey, fin-1, fin-2).",
+    "typical": {
+     "storeys": 12
+    }
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.2,
+    "note": "Few in the country; city centres only.",
+    "typical": {
+     "storeys": 20
+    }
+   },
+   {
+    "use": "intl-rainscreen-tower",
+    "weight": 0.3,
+    "note": "New residential towers of the 2010s and 2020s."
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.3
+   },
+   {
+    "use": "intl-flat-roof-metal-hall",
+    "weight": 0.22
+   },
+   {
+    "use": "intl-distribution-shed",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-shed-with-office-annex",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.13,
+    "note": "Precast sandwich-panel halls."
+   },
+   {
+    "id": "fin-tiilitehdas",
+    "label": "Old red brick mill or works",
+    "weight": 0.1,
+    "eras": "1850-1940",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9c4a36",
+       "weight": 0.8
+      },
+      {
+       "colour": "#5a3a30",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.5,
+     "storey_m": 4.5,
+     "width": 0.45,
+     "height": 0.556,
+     "sill_m": 1.2,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#55585b"
+     },
+     "panes": [
+      3,
+      4
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f5a4a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.0,
+     "height_m": 3.5
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.6
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 45.0,
+     "depth_m": 18.0,
+     "roof_form": "gable",
+     "pitch_deg": 20
+    }
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "fin-navetta-punamulta",
+    "label": "Red-ochre barn and cowhouse",
+    "weight": 0.28,
+    "eras": "1880-1970",
+    "note": "The stone, brick or rendered cowhouse storey under the boarded loft is not drawn (one wall material).",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7d2e25",
+       "weight": 0.9
+      },
+      {
+       "colour": "#8f3a2c",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 3.5,
+     "width": 0.2,
+     "height": 0.371,
+     "sill_m": 1.4,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7d2e25",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.25
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.5,
+     "height_m": 3.5
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.55,
+      "standing_seam": 0.2,
+      "fibre_cement": 0.15,
+      "asphalt_shingle": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 28.0,
+     "depth_m": 11.0,
+     "roof_form": "gable",
+     "pitch_deg": 35
+    }
+   },
+   {
+    "id": "fin-paarakennus",
+    "label": "Farmhouse, long timber house",
+    "weight": 0.22,
+    "eras": "1800-1940",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#e3cf8c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.35
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 2.8,
+     "width": 0.4,
+     "height": 0.518,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      3
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.6
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.3,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.5,
+      "pressed_metal_tile": 0.2,
+      "asphalt_shingle": 0.2,
+      "concrete_tile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.3
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4a5d4c",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 18.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 35
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.2,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "fin-hirsiaitta",
+    "label": "Log granary or outbuilding",
+    "weight": 0.08,
+    "eras": "pre-1930",
+    "wall": {
+     "material": "timber_log",
+     "palette": [
+      {
+       "colour": "#7d2e25",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8d8a82",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3a2d24",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.4,
+     "width": 0.0,
+     "height": 0.333,
+     "sill_m": 1.0,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7d2e25",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8d8a82",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.2
+      }
+     ],
+     "width_m": 0.9,
+     "height_m": 1.7
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.4,
+      "asphalt_shingle": 0.3,
+      "timber_shingle": 0.2,
+      "standing_seam": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8d8a82",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 6.0,
+     "depth_m": 5.0,
+     "roof_form": "gable",
+     "pitch_deg": 35
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.2
+   },
+   {
+    "id": "fin-kivinavetta",
+    "label": "Stone or brick cowhouse",
+    "weight": 0.05,
+    "eras": "1860-1930",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#8f8a84",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9c4a36",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.5,
+     "storey_m": 3.2,
+     "width": 0.25,
+     "height": 0.344,
+     "sill_m": 1.4,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7d2e25",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.5
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.4,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "standing_seam": 0.25,
+      "fibre_cement": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.45
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 30.0,
+     "depth_m": 11.0,
+     "roof_form": "gable",
+     "pitch_deg": 35
+    }
+   },
+   {
+    "id": "fin-konehalli-puu",
+    "label": "Boarded machinery shed",
+    "weight": 0.07,
+    "eras": "1960-now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7d2e25",
+       "weight": 0.75
+      },
+      {
+       "colour": "#8a8f8c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8d8a82",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 4.5,
+     "storey_m": 4.5,
+     "width": 0.0,
+     "height": 0.489,
+     "sill_m": 1.5,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7d2e25",
+       "weight": 0.5
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 4.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9aa0a3",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 24.0,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "id": "fin-lato",
+    "label": "Field or yard barn (lato), unpainted boards or log",
+    "weight": 0.1,
+    "eras": "pre-1970",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#8d8a82",
+       "weight": 0.6
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a78a66",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.4,
+     "width": 0.0,
+     "height": 0.333,
+     "sill_m": 1.0,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7d2e25",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8d8a82",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.2
+      }
+     ],
+     "width_m": 0.9,
+     "height_m": 1.7
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "timber_shingle": 0.15,
+      "asphalt_shingle": 0.15,
+      "fibre_cement": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8d8a82",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 7.0,
+     "depth_m": 5.0,
+     "roof_form": "gable",
+     "pitch_deg": 35
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,3083 @@
+{
+ "format": 1,
+ "id": "jpn-country",
+ "version": "0.2.0",
+ "region": "jpn-country",
+ "name": "Japan",
+ "description": "The whole of Japan, weighted by where people live. Just over half of dwellings are detached houses, nearly all timber and two-storey: mortar-rendered or boarded under clay tile if built before the 1990s, clad in cream, grey and white ceramic siding under slate-like sheet or metal since, and under a single slope of dark sheet metal on the newest. The commonest apartment building is the two-storey sided walk-up; above it come concrete blocks of three to fourteen storeys, the tile-faced 'mansion', the five-storey public estate slab and residential towers. City centres add narrow 'pencil' buildings.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/JPN.md",
+  "confidence": "medium",
+  "note": "Revised from the country survey (docs/reference/building-styles/JPN.md). Resting on statistics: the split of dwellings into detached, tenement and apartment, their storeys and structure (2023 Housing and Land Survey, jpn-1 to jpn-3), the age of all dwellings (jpn-2) and plain against covered wooden houses in 2018 (jpn-4); these set the storey mixes and the weights of the house and apartment looks by era and height. Resting on sample surveys of new houses, one of them read at second hand: roof coverings, roof forms, siding and window colours (jpn-7 to jpn-10); their use for the stock is the reviser's apportioning by age, and apartment weights by building use an estimate of dwellings a building. Resting on encyclopedia articles: townhouses, estates, towers, farmhouses and storehouses. Still judgement: every colour (no photograph could be viewed and no source measures colours), roof pitch, eaves and sizes, and all shop, office, industrial and farm weights. Nothing is measured from a built site and no person has checked it."
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "jpn-mortar-kawara-house",
+    "label": "Mortar-rendered house under glazed kawara",
+    "weight": 0.3,
+    "eras": "1955-1990",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#d9d2c2",
+       "weight": 0.35
+      },
+      {
+       "colour": "#cfc8b4",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e4e0d6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9b2a0",
+       "weight": 0.2
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 2.7,
+     "width": 0.5,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#b8bcc0"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a4632",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a6a48",
+       "weight": 0.4
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.8,
+      "pressed_metal_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5a5e64",
+       "weight": 0.45
+      },
+      {
+       "colour": "#3d4046",
+       "weight": 0.25
+      },
+      {
+       "colour": "#4a5a78",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a4a34",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 9.0,
+     "depth_m": 7.5,
+     "roof_form": "hip",
+     "pitch_deg": 27.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "jpn-siding-house-gable",
+    "label": "Two-storey siding house, gable roof",
+    "weight": 0.24,
+    "eras": "1990-",
+    "wall": {
+     "material": "fibre_cement_sheet",
+     "palette": [
+      {
+       "colour": "#e6dfd0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d0c0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9c5bd",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f0eee8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b9a58c",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 2.7,
+     "width": 0.45,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3a3a"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a4632",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3a3a3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a6a48",
+       "weight": 0.3
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.5,
+      "standing_seam": 0.25,
+      "clay_pantile": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4a4c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3a3d42",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5a4a40",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f4f45",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.45
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "small upper-floor balcony for airing laundry"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 7.5,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 24.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "jpn-siding-house-hip",
+    "label": "Two-storey siding house, hip roof",
+    "weight": 0.14,
+    "eras": "1980-2010",
+    "wall": {
+     "material": "fibre_cement_sheet",
+     "palette": [
+      {
+       "colour": "#e6dfd0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d0c0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9c5bd",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f0eee8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b9a58c",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 2.7,
+     "width": 0.45,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#b8bcc0"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a4632",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3a3a3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a6a48",
+       "weight": 0.3
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.55,
+      "clay_pantile": 0.3,
+      "standing_seam": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4a4c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3a3d42",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5a4a40",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f4f45",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "small upper-floor balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 8.0,
+     "depth_m": 8.0,
+     "roof_form": "hip",
+     "pitch_deg": 24.0
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.0,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "jpn-timber-kawara-house-l",
+    "label": "Traditional timber house, L plan",
+    "weight": 0.14,
+    "eras": "pre-1980",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#3a2e26",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3a2c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2a2420",
+       "weight": 0.3
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 2.8,
+     "width": 0.6,
+     "height": 0.45,
+     "sill_m": 0.7,
+     "frame_m": 0.05,
+     "panes": [
+      3,
+      2
+     ],
+     "frame": {
+      "colour": "#5a4632"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3a2c",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a6a48",
+       "weight": 0.4
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.7,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5a5e64",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3d4046",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.9
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 14.0,
+     "depth_m": 8.0,
+     "roof_form": "hip",
+     "pitch_deg": 30.0,
+     "plan": "L",
+     "wing_m": [
+      6.0,
+      5.0
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.2,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "jpn-siding-house-shed",
+    "label": "Two-storey siding house, single-pitch metal roof",
+    "weight": 0.08,
+    "eras": "2010-",
+    "wall": {
+     "material": "fibre_cement_sheet",
+     "palette": [
+      {
+       "colour": "#e6dfd0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d0c0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9c5bd",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f0eee8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b9a58c",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 2.7,
+     "width": 0.3,
+     "height": 0.38,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#2a2c30"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a4632",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3a3a3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a6a48",
+       "weight": 0.3
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.7,
+      "fibre_cement": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3a3d42",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2a2c30",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5a5e62",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a4a40",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "small upper-floor balcony for airing laundry"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 7.5,
+     "depth_m": 8.0,
+     "roof_form": "shed",
+     "pitch_deg": 12.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.25
+    },
+    "note": "The commonest new house form since about 2020. Its roller shutters cannot be drawn."
+   },
+   {
+    "id": "jpn-siding-house-l",
+    "label": "Two-storey siding house, L plan",
+    "weight": 0.06,
+    "eras": "1990-",
+    "wall": {
+     "material": "fibre_cement_sheet",
+     "palette": [
+      {
+       "colour": "#e6dfd0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d0c0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9c5bd",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f0eee8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b9a58c",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 2.7,
+     "width": 0.45,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3a3a"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a4632",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3a3a3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a6a48",
+       "weight": 0.3
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.5,
+      "standing_seam": 0.3,
+      "clay_pantile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4a4c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3a3d42",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5a4a40",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f4f45",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.45
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "small upper-floor balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 9.5,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 24.0,
+     "plan": "L",
+     "wing_m": [
+      4.5,
+      3.0
+     ]
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "jpn-galvalume-box-house",
+    "label": "Dark metal-clad box house",
+    "weight": 0.04,
+    "eras": "2005-",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#2a2c30",
+       "weight": 0.4
+      },
+      {
+       "colour": "#1f2a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a3d42",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a5e62",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d8d4",
+       "weight": 0.1
+      }
+     ]
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 2.7,
+     "width": 0.25,
+     "height": 0.35,
+     "sill_m": 1.1,
+     "frame_m": 0.05,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3a3a"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a6a48",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2a2c30",
+       "weight": 0.5
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2c30",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d42",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.5,
+     "depth_m": 8.5,
+     "roof_form": "shed",
+     "pitch_deg": 10.0
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.2,
+     "width_share": 0.25
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "jpn-terrace-house-siding",
+    "label": "Siding-clad terrace house",
+    "weight": 0.38,
+    "eras": "1975-",
+    "wall": {
+     "material": "fibre_cement_sheet",
+     "palette": [
+      {
+       "colour": "#e6dfd0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d0c0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9c5bd",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f0eee8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b9a58c",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 2.7,
+     "storey_m": 2.7,
+     "width": 0.5,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3a3a"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a4632",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3a3a3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a6a48",
+       "weight": 0.3
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.6,
+      "standing_seam": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4a4c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3a3d42",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5a4a40",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f4f45",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "small upper-floor balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 5.4,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 22.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 0.9,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "jpn-mortar-nagaya",
+    "label": "Mortar-rendered row house",
+    "weight": 0.3,
+    "eras": "1945-1975",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#d9d2c2",
+       "weight": 0.4
+      },
+      {
+       "colour": "#cfc8b4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b9b2a0",
+       "weight": 0.3
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 2.7,
+     "storey_m": 2.6,
+     "width": 0.5,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#b8bcc0"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a4632",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f94",
+       "weight": 0.4
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.85,
+     "height_m": 1.9
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "corrugated_metal": 0.3,
+      "pressed_metal_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5a5e64",
+       "weight": 0.45
+      },
+      {
+       "colour": "#3d4046",
+       "weight": 0.25
+      },
+      {
+       "colour": "#4a5a78",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a4a34",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 4.5,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 24.0
+    }
+   },
+   {
+    "id": "jpn-machiya-townhouse",
+    "label": "Timber-fronted town house (machiya)",
+    "weight": 0.2,
+    "eras": "pre-1950",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#3a2e26",
+       "weight": 0.45
+      },
+      {
+       "colour": "#4a3a2c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#5a4632",
+       "weight": 0.2
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.5,
+     "width": 0.7,
+     "height": 0.42,
+     "sill_m": 0.8,
+     "frame_m": 0.05,
+     "panes": [
+      4,
+      2
+     ],
+     "frame": {
+      "colour": "#5a4632"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3a2c",
+       "weight": 0.7
+      },
+      {
+       "colour": "#3a2e26",
+       "weight": 0.3
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.6,
+     "height_m": 1.9
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5a5e64",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3d4046",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 5.5,
+     "depth_m": 14.0,
+     "roof_form": "gable",
+     "pitch_deg": 27.0
+    }
+   },
+   {
+    "id": "jpn-narrow-three-storey-house",
+    "label": "Narrow three-storey city house",
+    "weight": 0.08,
+    "eras": "1995-",
+    "wall": {
+     "material": "fibre_cement_sheet",
+     "palette": [
+      {
+       "colour": "#e6dfd0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9c5bd",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f0eee8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6a6c70",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b9a58c",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.5,
+     "storey_m": 2.7,
+     "width": 0.3,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3a3a"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a4632",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3a3a3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a6a48",
+       "weight": 0.3
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.5,
+      "standing_seam": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4a4c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3a3d42",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5a4a40",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f4f45",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.15
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 4.5,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 28.0
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.0,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "jpn-dark-metal-townhouse",
+    "label": "Dark metal-clad city house",
+    "weight": 0.04,
+    "eras": "2005-",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#2a2c30",
+       "weight": 0.5
+      },
+      {
+       "colour": "#1f2a3a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3a3d42",
+       "weight": 0.25
+      }
+     ]
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 2.5,
+     "storey_m": 2.7,
+     "width": 0.25,
+     "height": 0.35,
+     "sill_m": 1.1,
+     "frame_m": 0.05,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3a3a"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a6a48",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2a2c30",
+       "weight": 0.5
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2c30",
+       "weight": 1.0
+      }
+     ],
+     "eaves_m": 0.05
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 4.5,
+     "depth_m": 9.0,
+     "roof_form": "shed",
+     "pitch_deg": 8.0
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.0,
+     "width_share": 0.3
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "id": "jpn-apaato-two-storey",
+    "label": "Two-storey walk-up apartments",
+    "weight": 0.42,
+    "eras": "1970-",
+    "wall": {
+     "material": "fibre_cement_sheet",
+     "palette": [
+      {
+       "colour": "#e6dfd0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d0c0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9c5bd",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f0eee8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b9a58c",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.5,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3a3a"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a4632",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3a3a3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8ccd0",
+       "weight": 0.3
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.85,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.5,
+      "standing_seam": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4a4c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3a3d42",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5a4a40",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f4f45",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "small balcony to each flat"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 18.0,
+     "depth_m": 7.5,
+     "roof_form": "gable",
+     "pitch_deg": 18.0
+    }
+   },
+   {
+    "id": "jpn-tile-clad-mansion",
+    "label": "Tile-clad concrete 'mansion' block",
+    "weight": 0.16,
+    "eras": "1975-",
+    "wall": {
+     "material": "ceramic_tile",
+     "palette": [
+      {
+       "colour": "#c9b8a0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8846a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e0d8cc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a6a58",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9a9a98",
+       "weight": 0.1
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.9,
+     "width": 0.6,
+     "height": 0.5,
+     "sill_m": 0.6,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3a3a"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3a3a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f94",
+       "weight": 0.5
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8a8a4",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.95,
+     "kind": "continuous balcony with solid or glass front"
+    },
+    "typical": {
+     "storeys": 8,
+     "width_m": 30.0,
+     "depth_m": 13.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.0,
+     "width_share": 0.15
+    }
+   },
+   {
+    "id": "jpn-alc-three-storey-apartment",
+    "label": "Three-storey steel-frame apartments",
+    "weight": 0.15,
+    "eras": "1985-",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#e6e2d8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#cfcbc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b9b5ac",
+       "weight": 0.3
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.7,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.8,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3a3a"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a4632",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3a3a3a",
+       "weight": 0.5
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.85,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "standing_seam": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8e90",
+       "weight": 0.6
+      },
+      {
+       "colour": "#5a5e62",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "small balcony to each flat"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 16.0,
+     "depth_m": 9.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jpn-render-mansion-lowrise",
+    "label": "Low concrete apartment block",
+    "weight": 0.12,
+    "eras": "1970-",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8e4da",
+       "weight": 0.35
+      },
+      {
+       "colour": "#d0ccc2",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b8b4ac",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.55,
+     "height": 0.5,
+     "sill_m": 0.6,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3a3a"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3a3a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f94",
+       "weight": 0.5
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8a8a4",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.85,
+     "kind": "balcony with solid front"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 20.0,
+     "depth_m": 11.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jpn-danchi-slab",
+    "label": "Public housing slab block (danchi)",
+    "weight": 0.1,
+    "eras": "1955-1980",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e4dfd0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d8d4c8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#efece4",
+       "weight": 0.3
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 2.7,
+     "width": 0.55,
+     "height": 0.48,
+     "sill_m": 0.7,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#b8bcc0"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f94",
+       "weight": 0.6
+      },
+      {
+       "colour": "#6a7a8a",
+       "weight": 0.4
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8a8a4",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "continuous balcony with railing"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 48.0,
+     "depth_m": 9.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-rainscreen-apartment-block",
+    "weight": 0.05,
+    "note": "New design-led rental blocks in the big cities; judgement."
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "id": "jpn-shop-house-siding",
+    "label": "Shop with dwelling above",
+    "weight": 0.25,
+    "wall": {
+     "material": "fibre_cement_sheet",
+     "palette": [
+      {
+       "colour": "#e6dfd0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d0c0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9c5bd",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f0eee8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b9a58c",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.5,
+     "height": 0.4,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#b8bcc0"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3a3a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f0f0f0",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.0,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.4,
+      "standing_seam": 0.3,
+      "clay_pantile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4a4c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3a3d42",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5a4a40",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f4f45",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 7.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 22.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.9
+    }
+   },
+   {
+    "id": "jpn-roadside-store",
+    "label": "Single-storey roadside chain store",
+    "weight": 0.2,
+    "eras": "1985-",
+    "wall": {
+     "material": "metal_panel",
+     "palette": [
+      {
+       "colour": "#f0f0ec",
+       "weight": 0.5
+      },
+      {
+       "colour": "#d8d8d4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a6a48",
+       "weight": 0.2
+      }
+     ]
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 4.0,
+     "storey_m": 3.6,
+     "width": 0.9,
+     "height": 0.5,
+     "sill_m": 0.6,
+     "frame_m": 0.05,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3a3a"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3a3a",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8a8a",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.0,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8e90",
+       "weight": 0.6
+      },
+      {
+       "colour": "#5a5e62",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 20.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jpn-three-storey-tile-shop",
+    "label": "Three-storey tile-clad shop building",
+    "weight": 0.17,
+    "eras": "1970-",
+    "wall": {
+     "material": "ceramic_tile",
+     "palette": [
+      {
+       "colour": "#d8d0c0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8846a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f0eee8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a8a88",
+       "weight": 0.2
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 3.2,
+     "width": 0.7,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3a3a"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3a3a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f0f0f0",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.0,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8a8a4",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 7.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.15,
+    "note": "Supermarkets, drugstores and home centres; judgement."
+   },
+   {
+    "use": "intl-big-box-store",
+    "weight": 0.08,
+    "note": "Suburban shopping centres and home centres; judgement."
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.08
+   },
+   {
+    "id": "jpn-kanban-shop-old",
+    "label": "Old flat-fronted mortar shop",
+    "weight": 0.07,
+    "eras": "pre-1960",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#c9c5b8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b0b8a8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9d2c2",
+       "weight": 0.3
+      }
+     ]
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.4,
+     "storey_m": 2.8,
+     "width": 0.35,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      1,
+      2
+     ],
+     "frame": {
+      "colour": "#5a4632"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3a3a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f0f0f0",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.0,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.5,
+      "clay_pantile": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5a5e64",
+       "weight": 0.6
+      },
+      {
+       "colour": "#6a4a3a",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 5.5,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 24.0
+    }
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "id": "jpn-pencil-building",
+    "label": "Narrow 'pencil' building",
+    "weight": 0.35,
+    "eras": "1970-",
+    "wall": {
+     "material": "ceramic_tile",
+     "palette": [
+      {
+       "colour": "#d8d0c0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f0eee8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a8846a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8a88",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4a4a4c",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 3.0,
+     "storey_m": 3.3,
+     "width": 0.85,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3a3a"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3a3a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f0f0f0",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.0,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8a8a4",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 8,
+     "width_m": 8.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jpn-tile-office-block",
+    "label": "Tile-clad office block",
+    "weight": 0.2,
+    "eras": "1965-2000",
+    "wall": {
+     "material": "ceramic_tile",
+     "palette": [
+      {
+       "colour": "#d8d0c0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b0a0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a6a58",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9a9a98",
+       "weight": 0.25
+      }
+     ]
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 3.2,
+     "storey_m": 3.5,
+     "width": 0.85,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3a3a"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3a3a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f94",
+       "weight": 0.5
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8a8a4",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 8,
+     "width_m": 24.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.2
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.1,
+    "typical": {
+     "storeys": 10,
+     "width_m": 22.0,
+     "depth_m": 15.0
+    },
+    "note": "The 'business hotel' beside every station: tall and narrow; judgement."
+   }
+  ],
+  "tower": [
+   {
+    "id": "jpn-tower-mansion",
+    "label": "Residential tower ('tower mansion')",
+    "weight": 0.4,
+    "eras": "2000-",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#e0dcd2",
+       "weight": 0.35
+      },
+      {
+       "colour": "#c9c5bd",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a49c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6a6c70",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 3.2,
+     "storey_m": 3.1,
+     "width": 0.85,
+     "height": 0.5,
+     "sill_m": 0.7,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3a3a"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3a3a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f94",
+       "weight": 0.5
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.8,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8a8a4",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.95,
+     "kind": "continuous balcony with glass front"
+    },
+    "typical": {
+     "storeys": 38,
+     "width_m": 36.0,
+     "depth_m": 36.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.3
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-precast-residential-tower",
+    "weight": 0.15,
+    "note": "Fourteen- to twenty-storey tiled mansion blocks; judgement."
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.3
+   },
+   {
+    "id": "jpn-town-workshop",
+    "label": "Small town workshop (machi-koba)",
+    "weight": 0.25,
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#b8bcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d4c8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a9aa8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6a7a6a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a5a48",
+       "weight": 0.1
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.5,
+     "storey_m": 3.5,
+     "width": 0.4,
+     "height": 0.3,
+     "sill_m": 1.4,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#b8bcc0"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#9aa0a6",
+       "weight": 0.6
+      },
+      {
+       "colour": "#c8ccd0",
+       "weight": 0.4
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.5,
+     "height_m": 3.2
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "standing_seam": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8e90",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a5e62",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5a6a7a",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 14.0,
+     "roof_form": "gable",
+     "pitch_deg": 18.0
+    }
+   },
+   {
+    "id": "jpn-alc-factory",
+    "label": "Panel-walled factory",
+    "weight": 0.15,
+    "eras": "1980-",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#e6e2d8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#cfcbc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b9c4cc",
+       "weight": 0.2
+      }
+     ]
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 6.0,
+     "storey_m": 5.0,
+     "width": 0.7,
+     "height": 0.2,
+     "sill_m": 2.2,
+     "frame_m": 0.05,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#b8bcc0"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#9aa0a6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c8ccd0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f5f8a",
+       "weight": 0.2
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.5,
+     "height_m": 4.5
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8e90",
+       "weight": 0.6
+      },
+      {
+       "colour": "#b8bcc0",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 50.0,
+     "depth_m": 30.0,
+     "roof_form": "gable",
+     "pitch_deg": 6.0
+    }
+   },
+   {
+    "use": "intl-flat-roof-metal-hall",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-distribution-shed",
+    "weight": 0.1
+   },
+   {
+    "id": "jpn-sawtooth-factory",
+    "label": "Old sawtooth-roofed mill",
+    "weight": 0.05,
+    "eras": "pre-1970",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#8a8478",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8b4a8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6a5a4a",
+       "weight": 0.3
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 5.0,
+     "width": 0.5,
+     "height": 0.25,
+     "sill_m": 2.0,
+     "frame_m": 0.05,
+     "panes": [
+      3,
+      2
+     ],
+     "frame": {
+      "colour": "#b8bcc0"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#9aa0a6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c8ccd0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f5f8a",
+       "weight": 0.2
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.5,
+     "height_m": 4.5
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.7,
+      "fibre_cement": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#7a7a78",
+       "weight": 0.6
+      },
+      {
+       "colour": "#6a5a4a",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 40.0,
+     "depth_m": 30.0,
+     "roof_form": "sawtooth",
+     "pitch_deg": 25.0
+    }
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "jpn-farmhouse-kawara",
+    "label": "Large kawara-roofed farmhouse",
+    "weight": 0.3,
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e8e4d8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d9d2c2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3a2c",
+       "weight": 0.3
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 2.8,
+     "width": 0.6,
+     "height": 0.45,
+     "sill_m": 0.7,
+     "frame_m": 0.05,
+     "panes": [
+      3,
+      2
+     ],
+     "frame": {
+      "colour": "#5a4632"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3a2c",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a6a48",
+       "weight": 0.4
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.8,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5a5e64",
+       "weight": 0.45
+      },
+      {
+       "colour": "#3d4046",
+       "weight": 0.25
+      },
+      {
+       "colour": "#4a5a78",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a4a34",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.9
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 16.0,
+     "depth_m": 9.0,
+     "roof_form": "hip",
+     "pitch_deg": 30.0,
+     "plan": "L",
+     "wing_m": [
+      7.0,
+      5.0
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "jpn-timber-barn",
+    "label": "Timber-boarded barn and store (naya)",
+    "weight": 0.25,
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#4a3a2c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3a2e26",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6a5a48",
+       "weight": 0.3
+      }
+     ]
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 3.0,
+     "width": 0.15,
+     "height": 0.2,
+     "sill_m": 1.6,
+     "frame_m": 0.05,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#5a4632"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3a2c",
+       "weight": 0.7
+      },
+      {
+       "colour": "#6a5a48",
+       "weight": 0.3
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.6,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "corrugated_metal": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5a5e64",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6a4a3a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5a6a7a",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 6.0,
+     "roof_form": "gable",
+     "pitch_deg": 27.0
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.2
+   },
+   {
+    "id": "jpn-metal-covered-minka",
+    "label": "Old farmhouse with metal over thatch",
+    "weight": 0.1,
+    "eras": "pre-1950",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#4a3a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3a2e26",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8e4d8",
+       "weight": 0.2
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 2.6,
+     "width": 0.6,
+     "height": 0.42,
+     "sill_m": 0.7,
+     "frame_m": 0.05,
+     "panes": [
+      3,
+      2
+     ],
+     "frame": {
+      "colour": "#5a4632"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a3a2c",
+       "weight": 1.0
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.8,
+     "height_m": 1.9
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.85,
+      "thatch": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#7a3a2c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#4a6a8a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5a5e62",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f5f4a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 1.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 15.0,
+     "depth_m": 9.0,
+     "roof_form": "hip",
+     "pitch_deg": 42.0
+    }
+   },
+   {
+    "id": "jpn-kura-storehouse",
+    "label": "Plastered storehouse (kura)",
+    "weight": 0.1,
+    "eras": "pre-1950",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f0eee8",
+       "weight": 0.7
+      },
+      {
+       "colour": "#d9d2c2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a3a3a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.5,
+     "storey_m": 2.8,
+     "width": 0.12,
+     "height": 0.2,
+     "sill_m": 1.4,
+     "frame_m": 0.05,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3a3a"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3a3a",
+       "weight": 0.6
+      },
+      {
+       "colour": "#4a3a2c",
+       "weight": 0.4
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 1.9
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5a5e64",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3d4046",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 5.5,
+     "depth_m": 7.5,
+     "roof_form": "gable",
+     "pitch_deg": 30.0
+    }
+   },
+   {
+    "id": "jpn-sheet-implement-shed",
+    "label": "Sheet-metal implement shed",
+    "weight": 0.05,
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#b8bcc0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a9aa8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a48",
+       "weight": 0.3
+      }
+     ]
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 4.0,
+     "storey_m": 3.5,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#b8bcc0"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#9aa0a6",
+       "weight": 1.0
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.0,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8e90",
+       "weight": 0.5
+      },
+      {
+       "colour": "#5a6a7a",
+       "weight": 0.5
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 6.0,
+     "roof_form": "shed",
+     "pitch_deg": 10.0
+    }
+   }
+  ]
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.11,
+    "2": 0.85,
+    "3": 0.04
+   },
+   "storey_m": 2.7,
+   "roof_forms": {
+    "gable": 0.5,
+    "hip": 0.34,
+    "shed": 0.12,
+    "flat": 0.04
+   },
+   "pitch_deg": [
+    18,
+    30
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.2,
+    "2": 0.75,
+    "3": 0.05
+   },
+   "storey_m": 2.7,
+   "roof_forms": {
+    "gable": 0.75,
+    "shed": 0.15,
+    "flat": 0.1
+   },
+   "pitch_deg": [
+    18,
+    30
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "2": 0.5,
+    "3": 0.2,
+    "4": 0.08,
+    "5": 0.07,
+    "7": 0.07,
+    "10": 0.05,
+    "14": 0.03
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "flat": 0.7,
+    "gable": 0.25,
+    "hip": 0.05
+   },
+   "pitch_deg": [
+    15,
+    22
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.4,
+    "2": 0.4,
+    "3": 0.2
+   },
+   "storey_m": 3.6,
+   "roof_forms": {
+    "flat": 0.6,
+    "gable": 0.3,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    6,
+    24
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "4": 0.15,
+    "5": 0.15,
+    "6": 0.2,
+    "8": 0.25,
+    "10": 0.15,
+    "12": 0.1
+   },
+   "storey_m": 3.4,
+   "roof_forms": {
+    "flat": 1.0
+   }
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.7,
+    "2": 0.3
+   },
+   "storey_m": 6.0,
+   "roof_forms": {
+    "gable": 0.7,
+    "flat": 0.2,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    5,
+    18
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.5,
+    "2": 0.5
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "gable": 0.5,
+    "hip": 0.4,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    20,
+    42
+   ]
+  }
+ }
+}

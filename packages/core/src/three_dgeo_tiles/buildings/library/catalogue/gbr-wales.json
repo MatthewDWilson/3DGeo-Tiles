@@ -1,0 +1,104 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "dark-slate-stone-house": {
+   "description": "House of the Gwynedd slate districts in dark grey and purple slate-stone and igneous rubble, pale painted window surrounds, slate roof. The dark house of the region.",
+   "evidence": "Judgement; the survey names no dark house type in Wales. Weight is taken from its stone share. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "limewashed-farmhouse": {
+   "description": "White limewashed or roughcast farmhouse, slate roof, small windows, with a rear wing (Pembrokeshire, Ceredigion, Anglesey).",
+   "evidence": "Survey text (stone farmhouses, often limewashed). Weight is the survey's render (0.12) plus timber_frame_infill (0.02) shares for farm buildings. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "painted-render-house": {
+   "description": "Detached two-storey house with white or cream painted render, a gabled front wing, concrete tiles or slate: the usual newer house of the wet western side of the UK.",
+   "evidence": "Survey text (painted render; white and cream). Weight is part of the survey's render share for houses, the split within render being judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "pebbledash-bungalow": {
+   "description": "Single-storey house with dashed walls, white, cream or left grey, and a low concrete-tiled roof, with a gabled front wing: the bungalow of rural Northern Ireland and of the Welsh coast and countryside.",
+   "evidence": "Statistics for the type (bungalows 21% of dwellings in Northern Ireland, 11.5% in Wales, gbr-8); the wall finish follows gbr-27 (roughcast and dash usual in rural Ireland). Weight is judgement within the survey's render share. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "pebbledash-council-terrace": {
+   "description": "One house of a row. Council or housing-authority terrace of the inter-war and post-war estates, pebbledashed, plain gabled roof. The national look 'rendered-council-terrace' with the wall material render_pebbledash.",
+   "evidence": "Survey text (post-war public-housing terraces in brick and render; pebbledash from the 1920s, gbr-27). Weight is judgement within the survey's render share for terraces. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "pebbledash-semi": {
+   "description": "Inter-war and post-war semi-detached pair, private or council, pebbledashed all over or above a brick ground floor, hipped roof. The national look 'pebbledash-interwar-semi' with the wall material render_pebbledash.",
+   "evidence": "Literature (gbr-21, gbr-27: pebbledash common from the 1920s). Weight is part of the survey's render share for houses, the split within render being judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "pennant-stone-terrace": {
+   "description": "One house of a row. Two-storey terrace of roughly dressed grey-brown Pennant sandstone with yellow or red brick round the windows and door, Welsh slate roof: the stepped valley terraces of the south Wales coalfield, and the stone terraces of Bristol.",
+   "evidence": "Literature (gbr-53, gbr-54 for Wales; Bristol by the survey's analogy). Weight is part of the survey's stone share for terraces. The brick dressings are given as the trim colour. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "pennant-stone-works": {
+   "description": "Tall single-storey works, engine house or tinplate shed of rubble sandstone with brick arches to the windows, in the coalfield and the slate districts.",
+   "evidence": "Weight is the survey's stone share for industrial buildings (0.03), judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "slate-quarry-cottage-row": {
+   "description": "One house of a row. Low two-storey quarrymen's cottages of dark slate-stone rubble under local slate (Bethesda, Blaenau Ffestiniog, Llanberis).",
+   "evidence": "Judgement, by analogy with the survey's industrial housing sources (gbr-53). Weight is taken from the survey's stone share for terraces. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "valleys-painted-render-terrace": {
+   "description": "One house of a row. Smooth-rendered terrace painted house by house in cream, white and pale colours, in the valleys and the coastal towns.",
+   "evidence": "Survey text (stone and rendered valley terraces). Weight is part of the survey's render share for terraces (0.48); the pastel shares are judgement. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "valleys-pebbledash-terrace": {
+   "description": "One house of a row. Stone or brick terrace of the coalfield valleys whose front was later pebbledashed, often with painted window surrounds; slate or replacement concrete tiles.",
+   "evidence": "Literature (gbr-53: brick structure normally faced in rubble stone or rendered) and statistics for the type (pre-1919 terraces, gbr-7). Weight is part of the survey's render share for terraces (0.48). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "welsh-longhouse": {
+   "description": "Long, low limewashed stone range with the house at the upper end and the cowhouse at the lower, under one slate roof (mid and south Wales).",
+   "evidence": "Literature (gbr-26). Weight is judgement within the survey's stone share for farm buildings. Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "welsh-rubble-stone-house": {
+   "description": "Plain double-fronted rural or village house of rubble stone, bare or limewashed, gable chimneys, Welsh slate roof.",
+   "evidence": "Literature (gbr-26, gbr-53). Weight is most of the survey's stone share for houses (0.16). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "welsh-stone-barn": {
+   "description": "Long low range of rubble stone, bare or limewashed, slate or later sheet roof, with a wing forming a yard.",
+   "evidence": "Literature (gbr-26); no Welsh farm-building survey was opened. Weight is part of the survey's stone share for farm buildings (0.40). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "welsh-stone-farmhouse": {
+   "description": "Square-built two-storey farmhouse of rubble stone with gable chimneys and a rear wing.",
+   "evidence": "Literature (gbr-26). Weight is part of the survey's stone share for farm buildings (0.40). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  },
+  "welsh-stone-high-street-shop": {
+   "description": "Valley or market-town shop with rooms over, Pennant or other grey rubble stone with brick window surrounds, timber shopfront, slate roof.",
+   "evidence": "Weight is the survey's stone share for shops (0.20), judgement; materials by analogy with the housing sources (gbr-53). Colours are the survey's where it gives them (themselves judgement from photographs and descriptions); windows, door and sizes are judgement. Written from the survey and general knowledge; no web sources were opened.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GBR.md"
+  }
+ }
+}

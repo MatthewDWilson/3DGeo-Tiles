@@ -1,0 +1,3135 @@
+{
+ "format": 1,
+ "id": "pak-country",
+ "version": "0.2.0",
+ "region": "pak-country",
+ "name": "Pakistan",
+ "description": "Country-wide pack, revised from the survey: rendered plot houses, bare-brick houses and rows, mud villages, hill houses under sheet roofs, Karachi flats and plazas.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/PAK.md",
+  "confidence": "low",
+  "note": "Version 0.2.0, revised from the country-level survey (PAK.md, 31 sources, 3 of them statistics). Household shares of wall and roof material by province (PSLM 2019-20, pak-1) now set the weight of mud houses and the roofs; World Housing Encyclopedia reports and a field inventory of northern towns (pak-6 to pak-11) set the hill looks, the storeys of small-plot rows and the apartment finishes. The statistics record material, not appearance: bare brick against render, every colour, window and size are still the writer's judgement, as are the shop, mid-rise, tower, industrial and farm classes, for which the survey found nothing. The census tables could not be opened and no photograph could be viewed. Nothing is measured from a built site and no person has checked it. Confidence stays low because the house weights rest on statistics only in part and the apartment weights not at all. no_lidar is read off the looks' typical buildings and weights."
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.548,
+    "2": 0.368,
+    "3": 0.084
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "flat": 0.89,
+    "hip": 0.11
+   },
+   "pitch_deg": [
+    22.0,
+    25.0
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.132,
+    "2": 0.374,
+    "3": 0.366,
+    "4": 0.118,
+    "5": 0.01
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "flat": 1
+   }
+  },
+  "apartment_block": {
+   "storeys": {
+    "2": 0.028,
+    "3": 0.144,
+    "4": 0.276,
+    "5": 0.264,
+    "6": 0.112,
+    "8": 0.132,
+    "10": 0.044
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "flat": 1
+   }
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.368,
+    "2": 0.392,
+    "3": 0.204,
+    "4": 0.036
+   },
+   "storey_m": 3.8,
+   "roof_forms": {
+    "flat": 1
+   }
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.028,
+    "4": 0.156,
+    "5": 0.344,
+    "6": 0.372,
+    "7": 0.1
+   },
+   "storey_m": 3.4,
+   "roof_forms": {
+    "flat": 1
+   }
+  },
+  "tower": {
+   "storeys": {
+    "11": 0.03,
+    "13": 0.11,
+    "14": 0.09,
+    "16": 0.37,
+    "17": 0.03,
+    "19": 0.11,
+    "20": 0.12,
+    "22": 0.02,
+    "24": 0.04,
+    "28": 0.06,
+    "34": 0.02
+   },
+   "storey_m": 3.3,
+   "roof_forms": {
+    "flat": 1
+   }
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.74,
+    "2": 0.096,
+    "3": 0.128,
+    "4": 0.036
+   },
+   "storey_m": 5.5,
+   "roof_forms": {
+    "gable": 0.64,
+    "flat": 0.36
+   },
+   "pitch_deg": [
+    8.0,
+    15.0
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.8,
+    "2": 0.2
+   },
+   "storey_m": 4.1,
+   "roof_forms": {
+    "flat": 0.8,
+    "gable": 0.2
+   },
+   "pitch_deg": [
+    12.0,
+    15.0
+   ]
+  }
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "pak-rendered-plot-house",
+    "label": "Rendered house on a walled plot",
+    "weight": 0.28,
+    "eras": "1970-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f0ebe0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9c8a8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e8cfc0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#cfe0d0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2f2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.6,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "concrete terrace over the porch"
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 3.0,
+     "width_share": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 9.0,
+     "depth_m": 15.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "pak-brick-courtyard-house",
+    "label": "Bare-brick courtyard house",
+    "weight": 0.27,
+    "eras": "1960-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8573c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a4f38",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5644a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8c4a36",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.32,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2f2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.6,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.4,
+     "width_share": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 6.0,
+     "roof_form": "flat",
+     "plan": "L",
+     "wing_m": [
+      4.5,
+      6.0
+     ]
+    }
+   },
+   {
+    "id": "pak-kothi-villa",
+    "label": "Large rendered bungalow (kothi)",
+    "weight": 0.09,
+    "eras": "1985-now",
+    "note": "Stone or tile panels on part of the front cannot be given (two wall materials).",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f0ebe0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d2c4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c8b89c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.8,
+     "storey_m": 3.1,
+     "width": 0.5,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.8,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#d8d4ca",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c2beb4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a49c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "terrace"
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 4.0,
+     "width_share": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 14.0,
+     "depth_m": 14.0,
+     "roof_form": "flat",
+     "plan": "L",
+     "wing_m": [
+      6.0,
+      5.0
+     ]
+    }
+   },
+   {
+    "id": "pak-mud-village-house",
+    "label": "Mud-walled village house",
+    "weight": 0.16,
+    "eras": "to now",
+    "note": "The earth roof is drawn as concrete_slab in an earth colour (no earth-roof material).",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#a88c64",
+       "weight": 0.5
+      },
+      {
+       "colour": "#94784f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b89c74",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 2.8,
+     "width": 0.18,
+     "height": 0.25,
+     "sill_m": 1.3,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a08a68",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8c7656",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b49c78",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.0,
+     "width_share": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 5.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "pak-stone-hill-house",
+    "label": "Stone hill house with a metal roof",
+    "weight": 0.05,
+    "eras": "1950-now",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#8f8a80",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a39c8e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a756c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b0a896",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.32,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a03a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a7a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 0.8
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 9.0,
+     "depth_m": 7.0,
+     "roof_form": "hip",
+     "pitch_deg": 25.0
+    }
+   },
+   {
+    "id": "pak-hill-block-house",
+    "label": "Rendered block or timber-laced hill house with a sheet roof",
+    "weight": 0.06,
+    "eras": "1980-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8a888",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d2c4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9c9a94",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.32,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a03a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a7a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5f9a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 0.7
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 6.0,
+     "roof_form": "hip",
+     "pitch_deg": 22.0
+    }
+   },
+   {
+    "id": "pak-block-house",
+    "label": "Unplastered concrete-block house",
+    "weight": 0.09,
+    "eras": "1975-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#9c9a94",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8882",
+       "weight": 0.3
+      },
+      {
+       "colour": "#aaa69c",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2f2a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "pak-rendered-row-house",
+    "label": "Rendered row house on a small plot",
+    "weight": 0.34,
+    "eras": "1970-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f0ebe0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9c8a8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e8cfc0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#cfe0d0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2f2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.6,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "concrete balcony"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 2.5,
+     "width_share": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 7.5,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "pak-mohalla-brick-row",
+    "label": "Bare-brick row house of the old quarters",
+    "weight": 0.28,
+    "eras": "1950-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8573c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a4f38",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5644a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8c4a36",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.32,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2f2a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.3,
+     "kind": "small projecting balcony"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 5.5,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "pak-karachi-block-row",
+    "label": "Block-built row house, rendered",
+    "weight": 0.16,
+    "eras": "1960-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#d8d2c4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.1
+      },
+      {
+       "colour": "#cfd8dc",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2f2a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.4,
+     "kind": "concrete balcony"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 7.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "pak-tiled-front-row",
+    "label": "Row house with a tiled front",
+    "weight": 0.12,
+    "eras": "1990-now",
+    "wall": {
+     "material": "ceramic_tile",
+     "palette": [
+      {
+       "colour": "#e8e2d4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8c4a4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c8d4d8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e4c8b4",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8c8b0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2f2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.6,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "tiled balcony"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 2.0,
+     "width_share": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.5,
+     "depth_m": 13.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "pak-walled-city-house",
+    "label": "Old walled-city brick house",
+    "weight": 0.05,
+    "eras": "to 1947",
+    "note": "The carved timber bays (jharokha) cannot be given.",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#8c4a36",
+       "weight": 0.4
+      },
+      {
+       "colour": "#7a4030",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a5a40",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a89070",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 3.3,
+     "width": 0.34,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "shutters": 0.5
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "projecting timber balcony"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 5.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "pak-mud-row",
+    "label": "Mud-walled lane house",
+    "weight": 0.05,
+    "eras": "to now",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#a88c64",
+       "weight": 0.5
+      },
+      {
+       "colour": "#94784f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b89c74",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 2.8,
+     "width": 0.18,
+     "height": 0.25,
+     "sill_m": 1.3,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a08a68",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8c7656",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b49c78",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 7.0,
+     "depth_m": 8.0,
+     "roof_form": "flat"
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "id": "pak-walkup-flats",
+    "label": "Rendered walk-up flats over shops",
+    "weight": 0.34,
+    "eras": "1965-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#d8d2c4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.1
+      },
+      {
+       "colour": "#cfd8dc",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2f2a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "concrete balcony with grilles"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 20.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "pak-portion-block",
+    "label": "Three or four floors of family portions",
+    "weight": 0.24,
+    "eras": "1990-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f0ebe0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9c8a8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d8d8d2",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e8cfc0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#cfe0d0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2f2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.6,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "concrete balcony"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 9.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "pak-government-flats",
+    "label": "Government quarters, brick walk-up",
+    "weight": 0.14,
+    "eras": "1960-1995",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8573c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a4f38",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5644a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8c4a36",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "recessed veranda"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 30.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "pak-tiled-apartment",
+    "label": "Newer apartment block with tile and panel front",
+    "weight": 0.14,
+    "eras": "2000-now",
+    "wall": {
+     "material": "ceramic_tile",
+     "palette": [
+      {
+       "colour": "#e8e2d4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8c4a4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c8d4d8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e4c8b4",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8c8b0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.8,
+     "storey_m": 3.1,
+     "width": 0.5,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "glazed or railed balcony"
+    },
+    "typical": {
+     "storeys": 8,
+     "width_m": 24.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-precast-apartment-block",
+    "weight": 0.08
+   },
+   {
+    "id": "pak-bare-brick-flats",
+    "label": "Unplastered brick flats",
+    "weight": 0.06,
+    "eras": "1985-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8573c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a4f38",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5644a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8c4a36",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.32,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a3f44",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4a3c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2f2a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.3,
+     "kind": "small balcony"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 8.0,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    }
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "id": "pak-bazaar-shop-row",
+    "label": "Bazaar shop row with shutters",
+    "weight": 0.34,
+    "eras": "1960-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#d8d2c4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.1
+      },
+      {
+       "colour": "#cfd8dc",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.6,
+     "width": 0.7,
+     "height": 0.6,
+     "sill_m": 0.4,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.0,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 16.0,
+     "depth_m": 8.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "pak-lowrise-plaza",
+    "label": "Small plaza with a tiled or panelled front",
+    "weight": 0.18,
+    "eras": "1990-now",
+    "wall": {
+     "material": "ceramic_tile",
+     "palette": [
+      {
+       "colour": "#e8e2d4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8c4a4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c8d4d8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e4c8b4",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8c8b0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.6,
+     "width": 0.7,
+     "height": 0.6,
+     "sill_m": 0.4,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.2,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 14.0,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "pak-brick-shop-row",
+    "label": "Bare-brick shops",
+    "weight": 0.16,
+    "eras": "1970-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8573c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a4f38",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5644a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8c4a36",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.6,
+     "width": 0.7,
+     "height": 0.6,
+     "sill_m": 0.4,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.0,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 15.0,
+     "depth_m": 7.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-block-shop",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-glazed-showroom",
+    "weight": 0.08
+   },
+   {
+    "use": "intl-precast-retail-box",
+    "weight": 0.08
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.06
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "id": "pak-commercial-plaza",
+    "label": "Rendered commercial plaza",
+    "weight": 0.36,
+    "eras": "1975-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#d8d2c4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.1
+      },
+      {
+       "colour": "#cfd8dc",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 3.3,
+     "width": 0.6,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.2,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 22.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "pak-panel-plaza",
+    "label": "Plaza clad in composite panel and tinted glass",
+    "weight": 0.22,
+    "eras": "2000-now",
+    "wall": {
+     "material": "metal_panel",
+     "palette": [
+      {
+       "colour": "#c8ccd0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a03a30",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e8e8e4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5a5f64",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 3.6,
+     "storey_m": 3.4,
+     "width": 0.9,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.2,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 24.0,
+     "depth_m": 22.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-concrete-frame-office",
+    "weight": 0.14
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.08
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.08
+   }
+  ],
+  "tower": [
+   {
+    "id": "pak-rendered-residential-tower",
+    "label": "Rendered residential tower",
+    "weight": 0.4,
+    "eras": "1985-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#d8d2c4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.1
+      },
+      {
+       "colour": "#cfd8dc",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "concrete balcony"
+    },
+    "typical": {
+     "storeys": 16,
+     "width_m": 26.0,
+     "depth_m": 22.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.2,
+    "typical": {
+     "storeys": 20
+    }
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.15,
+    "typical": {
+     "storeys": 16
+    }
+   },
+   {
+    "use": "intl-precast-residential-tower",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-glass-condo-tower",
+    "weight": 0.1,
+    "typical": {
+     "storeys": 28
+    }
+   }
+  ],
+  "industrial_shed": [
+   {
+    "id": "pak-brick-factory-shed",
+    "label": "Brick-walled factory shed",
+    "weight": 0.28,
+    "eras": "1950-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8573c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a4f38",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5644a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8c4a36",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 6.0,
+     "storey_m": 6.0,
+     "width": 0.3,
+     "height": 0.15,
+     "sill_m": 3.5,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.5,
+     "height_m": 4.5
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "fibre_cement": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 30.0,
+     "depth_m": 18.0,
+     "roof_form": "gable",
+     "pitch_deg": 15.0
+    }
+   },
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.22
+   },
+   {
+    "id": "pak-concrete-frame-factory",
+    "label": "Multi-storey concrete-frame factory",
+    "weight": 0.18,
+    "eras": "1970-now",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#d8d2c4",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6dcc6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.1
+      },
+      {
+       "colour": "#cfd8dc",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 3.3,
+     "width": 0.6,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.5,
+     "height_m": 4.5
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 40.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-block-workshop",
+    "weight": 0.14
+   },
+   {
+    "use": "intl-shed-with-office-annex",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.08
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "pak-brick-farm-store",
+    "label": "Brick farm store and cattle shed",
+    "weight": 0.3,
+    "eras": "1960-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8573c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a4f38",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5644a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8c4a36",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 3.0,
+     "width": 0.15,
+     "height": 0.2,
+     "sill_m": 1.6,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.4,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.5,
+     "width_share": 0.7
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 5.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "pak-mud-cattle-shed",
+    "label": "Mud-walled animal shelter",
+    "weight": 0.25,
+    "eras": "to now",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#a88c64",
+       "weight": 0.5
+      },
+      {
+       "colour": "#94784f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b89c74",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 5.0,
+     "storey_m": 5.0,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a08a68",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8c7656",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b49c78",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 4.5,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "pak-dera-farmhouse",
+    "label": "Farm compound house (dera)",
+    "weight": 0.15,
+    "eras": "1950-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8573c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a4f38",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5644a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8c4a36",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.32,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5aa98",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c9488",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c8c0b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8074",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.5,
+     "width_share": 0.8
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 5.0,
+     "roof_form": "flat",
+     "plan": "L",
+     "wing_m": [
+      4.5,
+      6.0
+     ]
+    }
+   },
+   {
+    "id": "pak-poultry-shed",
+    "label": "Long poultry shed",
+    "weight": 0.14,
+    "eras": "1985-now",
+    "note": "The open mesh sides cannot be given.",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8573c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a4f38",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5644a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8c4a36",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 5.0,
+     "storey_m": 5.0,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.4,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.7,
+      "fibre_cement": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 90.0,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 12.0
+    }
+   },
+   {
+    "id": "pak-stone-hill-byre",
+    "label": "Stone byre of the hills",
+    "weight": 0.1,
+    "eras": "to now",
+    "note": "The earth roof is drawn as concrete_slab in an earth colour.",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#8f8a80",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a39c8e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a756c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b0a896",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 5.0,
+     "storey_m": 5.0,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a08a68",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8c7656",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b49c78",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 7.0,
+     "depth_m": 5.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.06
+   }
+  ]
+ }
+}

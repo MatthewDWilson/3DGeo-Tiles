@@ -1,0 +1,176 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "ury-almacen-esquina": {
+   "description": "The neighbourhood store or bar on a street corner: a high one-storey rendered building of about 1900 with its door in the cut-off corner, tall shuttered openings and a parapet.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class shop_commercial; no source for this look"
+  },
+  "ury-casa-art-deco": {
+   "description": "A two-storey house of the 1930s and 1940s with a rendered front of stepped planes, horizontal bands, a curved balcony and steel windows; Montevideo has streets of them.",
+   "evidence": "Literature: art deco from the mid 1920s on private houses as well as buildings, in several districts of Montevideo (ury-10, ury-11); a house or two among the photographs listed (ury-26; not viewed). Weight and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class terrace_row; sources ury-10;ury-11;ury-26"
+  },
+  "ury-casa-bloque-sin-revocar": {
+   "description": "A small house of unrendered concrete block or brick under a single-pitch sheet roof, in the informal settlements on the edges of Montevideo and the larger towns.",
+   "evidence": "Statistics: 10.0% of households live behind unfinished brick or block, 12.5% in the towns of the interior (housing survey 2006, ury-2); modest or precarious dwellings were 7.4% in 2021 (ury-6) and 6.9% of Montevideo's households have inadequate materials (ury-7). The draft's 0.10 stands. Block against brick, the roof and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class detached_house; sources ury-2;ury-6;ury-7"
+  },
+  "ury-casa-chapa": {
+   "description": "A small one-storey house of rendered brick or block under a low roof of zinc or fibre-cement sheet, with a room added at the front or side: the outer districts of Montevideo, the beach settlements and the towns of the interior.",
+   "evidence": "Statistics: light roofs cover 38.1% of households, about half of houses, and 51% in the towns of the interior (housing survey 2006, ury-2); 49% of dwellings in the interior have heavy walls under a light roof (census 2011, ury-3). The survey raised the weight from 0.20 to 0.26, making it the equal of the flat-roofed house. Metal against fibre-cement sheet, colours and the L plan are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class detached_house; sources ury-2;ury-3"
+  },
+  "ury-casa-dos-plantas-revocada": {
+   "description": "A two-storey rendered house built up to the pavement or just behind a low wall, with a garage door, roller blinds and a balcony, often two homes one above the other.",
+   "evidence": "Statistics only for slab roofs and finished walls in Montevideo (82% and 91%; housing survey 2006, ury-2). The type and its weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class terrace_row; sources ury-2"
+  },
+  "ury-casa-economica-fila": {
+   "description": "A small one-storey house in a row or pair in a state or municipal housing scheme, rendered and painted, under a low sheet roof.",
+   "evidence": "Statistics only for light roofs in general (housing survey 2006, ury-2). The type and its weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class terrace_row; sources ury-2"
+  },
+  "ury-casa-estandar": {
+   "description": "One house of the long one-storey streets built between about 1880 and 1930: a high rendered front on the pavement with a tall double door, one or two tall windows with iron balconettes, mouldings and a cornice and balustrade hiding a flat roof, rooms in a line beside patios behind.",
+   "evidence": "Literature: built mostly 1880 to 1930 on lots 8.66 m wide and 16 to 30 m deep, ceilings of 4 to 5 m, a narrow ornamented front with a tall door and tall windows (ury-9); spread through Montevideo and most towns (ury-10). Statistics: 62% of Montevideo's dwellings were over 30 years old in 2006 (housing survey 2006, ury-2). Weight raised from 0.30 to 0.34; it and the colours are judgement. 'Casas standard' is among the photographs listed (ury-25; not viewed).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class terrace_row; sources ury-9;ury-10;ury-2;ury-25"
+  },
+  "ury-casa-fila-ladrillo": {
+   "description": "A one- or two-storey house in a continuous street with a front of facing brick, sometimes with a band of render or stone, a garage and a flat roof.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class terrace_row; no source for this look"
+  },
+  "ury-casa-ladrillo-visto": {
+   "description": "A low house of red facing brick with white frames and timber, flat-roofed or under a gentle tile roof; a favourite of Uruguayan architects and builders since the 1950s.",
+   "evidence": "Statistics only for brick or block walls in general (97% of households; housing survey 2006, ury-2); the statistics do not separate facing brick from render. The type, its weight and its roof mix are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class detached_house; sources ury-2"
+  },
+  "ury-casa-moderna": {
+   "description": "A recent house of plain white or grey volumes, large glazing and dark frames, in the gated estates of Canelones and around Punta del Este; a share are charcoal or black. This is the pack's dark house.",
+   "evidence": "Statistics: 6.4% of dwellings were under five years old in 2006 (housing survey 2006, ury-2), a guide to how thin the newest layer is; weight cut from 0.10 to 0.07. The look and its dark share are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class detached_house; sources ury-2"
+  },
+  "ury-casa-quincho": {
+   "description": "A holiday or all-year house with white or brick walls under a thick steep roof of reed thatch (quincho), in the resorts from the Costa de Oro to Punta del Este and Rocha.",
+   "evidence": "Statistics: thatch roofs 1.1% of households, 1.3% in the towns of the interior (housing survey 2006, ury-2); holiday homes, which that survey misses, are over 40% of dwellings in Maldonado and Rocha (ury-4). The survey cut the weight from 0.05 to 0.03. The seaside form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class detached_house; sources ury-2;ury-4"
+  },
+  "ury-casa-revocada-azotea": {
+   "description": "A one-storey house of rendered brick in white, cream or grey with roller blinds at the windows, a small front garden behind a low wall, and a flat roof terrace (azotea).",
+   "evidence": "Statistics: finished brick or block is the wall of 87.1% of households and concrete slab the roof of 60.6%, 82% in Montevideo (housing survey 2006, ury-2); with the flats taken out, about half of houses are under slab. The survey raised the weight from 0.24 to 0.27. Render against facing brick, colours, blinds and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class detached_house; sources ury-2;ury-3"
+  },
+  "ury-casa-rural": {
+   "description": "A small one-storey house of rendered or bare brick under a sheet roof, alone on its holding or in one of the planned rural villages built by the national rural housing movement.",
+   "evidence": "Statistics: rural households have light roofs in 72.6% of cases and brick or block walls in 94% (housing survey 2006, ury-2). Literature: over 30,000 standard rural houses since 1967 with roofs of galvanised sheet (ury-15). Weight raised from 0.28 to 0.30. Colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class rural_farm; sources ury-2;ury-15"
+  },
+  "ury-casco-estancia": {
+   "description": "The main house of a cattle or sheep station: a long low whitewashed range of thick brick walls with tall shuttered windows, a gallery on posts along the front and a wing behind, among trees.",
+   "evidence": "Statistics only in that 21.0% of rural households are under slab and 49.5% of rural dwellings were over 30 years old (housing survey 2006, ury-2). The homestead type and its weight (0.18) are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class rural_farm; sources ury-2"
+  },
+  "ury-chalet-teja": {
+   "description": "A white rendered house with a steep red tile roof, a projecting gabled wing, timber shutters and a stone or brick chimney: Carrasco and the garden suburbs of Montevideo, and the resorts of the coast.",
+   "evidence": "Statistics: tile on timber is part of the light-roof class and slab 'with protection (tiles or other)' is 39.4% (housing survey 2006, ury-2), so tiled roofs cannot be counted. Literature: a garden suburb of large houses in several styles (ury-23). The survey cut the weight from 0.13 to 0.09 to make room for the sheet-roofed house. Judgement otherwise.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class detached_house; sources ury-2;ury-23"
+  },
+  "ury-comercio-centro": {
+   "description": "A two- or three-storey building of a main street with shopfronts below and an ornamented rendered front of tall windows and balconies above, from the decades around 1900 to the art deco years.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class shop_commercial; no source for this look"
+  },
+  "ury-complejo-habitacional": {
+   "description": "A long four-storey walk-up block of bare brick or painted concrete, one of a group among lawns, built by a cooperative or the state housing bank.",
+   "evidence": "Statistics: flats or houses in a complex house 7.1% of urban households against 11.0% in tall buildings (housing survey 2006, ury-2), about four in ten of flats in blocks, and estates are many low buildings, so the survey raised the weight from 0.17 to 0.24. Over 300 cooperatives in Montevideo (ury-13). The brick and painted-concrete look is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class apartment; sources ury-2;ury-13"
+  },
+  "ury-duplex-cooperativa": {
+   "description": "One of a row of narrow two-storey houses of bare red brick with concrete lintels, built by its members in a mutual-aid housing cooperative; such estates stand in every district of Montevideo and every town.",
+   "evidence": "Literature: over 500 mutual-aid cooperatives with about 20,000 families (ury-13); the main technical institute promoted duplex houses (ury-14). Statistics: 3.1% of Montevideo's households are cooperative members (ury-7). That is small against all row houses, so the survey cut the weight from 0.18 to 0.14. That the houses are bare brick is the writer's knowledge; no source read says so.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class terrace_row; sources ury-13;ury-14;ury-7"
+  },
+  "ury-edificio-ladrillo-visto": {
+   "description": "A mid-rise apartment building faced in red brick with exposed concrete slab edges and deep balconies.",
+   "evidence": "No source in the survey describes facing-brick apartment buildings: the type, its weight and colours are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class apartment; no source for this look"
+  },
+  "ury-edificio-oficinas-centro": {
+   "description": "A six- to ten-storey office or mixed building of the 1920s to 1950s between party walls, with a grey rendered or stone-faced front in art deco or plain modern lines: Montevideo's main avenue and old town.",
+   "evidence": "Literature: art deco and early modern buildings concentrated in the Centro and Ciudad Vieja (ury-10, ury-20); bank and office buildings among the photographs listed (ury-26; not viewed). Weight and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class office; sources ury-10;ury-20;ury-26"
+  },
+  "ury-edificio-propiedad-horizontal": {
+   "description": "An eight- to twelve-storey apartment building between party walls, with a rendered or small-tile front, a balcony across every floor and roller blinds: Pocitos, the Centro and Montevideo's waterfront avenue.",
+   "evidence": "Statistics: flats are 20.8% of dwellings, 43.9% in Montevideo (ury-1); flats in tall buildings house 11.0% of urban households (housing survey 2006, ury-2). Literature: ten to twenty floors along the river, built after the rules of 1946 (ury-12). Weight trimmed from 0.30 to 0.28 for the estates. Facing, balconies and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class apartment; sources ury-1;ury-2;ury-12"
+  },
+  "ury-edificio-renta": {
+   "description": "A three- to six-storey apartment house with an ornamented or art deco rendered front, small balconies and a shop or two below, in the Centro, Cordon and the inner districts.",
+   "evidence": "Literature: art deco apartment buildings in the Centro and nearby districts (ury-10); several among the photographs listed (ury-26; not viewed). Weight and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class apartment; sources ury-10;ury-26"
+  },
+  "ury-galpon-chapa": {
+   "description": "A shed of corrugated galvanised sheet on a timber or steel frame, for shearing, wool, machinery and stores: the standard building of the sheep and cattle stations.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class rural_farm; no source for this look"
+  },
+  "ury-galpon-ladrillo": {
+   "description": "A plain long store, stable or coach house of bare or limewashed brick under sheet, beside the homestead.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class rural_farm; no source for this look"
+  },
+  "ury-galpon-ladrillo-chapa": {
+   "description": "A warehouse, workshop or older factory with walls of bare or rendered brick and a roof of zinc or fibre-cement sheet, pitched or arched, on steel or timber trusses.",
+   "evidence": "Literature: brick-walled factories and depots exist under thin brick vaults in fourteen towns (ury-17), which the format draws as a gable. The ordinary brick shed under sheet, its weight and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class industrial; sources ury-17"
+  },
+  "ury-local-con-vivienda": {
+   "description": "A two-storey rendered building on a shopping street with a glazed shopfront and roller shutter below and a flat above.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class shop_commercial; no source for this look"
+  },
+  "ury-tambo": {
+   "description": "A low milking shed and dairy room of painted block with a sheet roof, on the dairy farms of San Jose, Colonia and Florida.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class rural_farm; no source for this look"
+  },
+  "ury-torre-residencial": {
+   "description": "A 15- to 25-storey apartment tower of concrete, rendered and painted pale, with a balcony across every floor: the waterfront of Montevideo and the peninsula and beaches of Punta del Este.",
+   "evidence": "Literature: apartment buildings of up to twenty floors on Montevideo's river front (ury-12); towers in Punta del Este since about 1980 (ury-18); only 12 buildings of 80 m or more, 19 to 40 floors (ury-19). Weight and the look are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/URY.md, region ury-country, class office; sources ury-12;ury-18;ury-19"
+  }
+ }
+}

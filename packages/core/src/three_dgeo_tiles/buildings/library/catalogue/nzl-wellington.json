@@ -1,0 +1,26 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "hillside-timber-house": {
+   "description": "The Wellington hill house: a narrow two-storey weatherboard house on a steep section, standing on a tall boarded subfloor on the downhill side, with a deck and a corrugated steel roof.",
+   "evidence": "New regional look. Literature and statistics for the type: the survey's Wellington row (timber preferred since at least the 1916 census; eight of ten new houses in Wellington City and five of ten in Porirua had two or more storeys in 2023, BRANZ). Weight 0.20, colours and size: judgement. Roof fallback colours: the measured Porirua palette (all buildings; mid grey 59% and dark 8% on its detached houses). No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NZL.md"
+  },
+  "state-flats": {
+   "description": "The modernist state flats of the late 1930s to the 1960s: long rendered concrete slab blocks of three to ten storeys with flat roofs and balconies, as at Berhampore and Dixon Street.",
+   "evidence": "New regional look. Literature for the type (the survey: the Berhampore flats and the ten-storey Dixon Street flats of 115 units, nzl-30). Weight 0.13, colours and size: judgement. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NZL.md"
+  },
+  "timber-row-house": {
+   "description": "The older joined houses of Wellington's inner suburbs: narrow two-storey weatherboard houses in pairs and short rows, with sash windows, a small veranda and a corrugated-iron roof. Drawn as one house of a row.",
+   "evidence": "New regional look. Literature for the existence of the type only (the survey: 'older joined houses and flats in the inner suburbs'; workers' dwellings in Petone and Newtown, nzl-30, nzl-51). Weight 0.12 and everything else: judgement. No web request was made: this rests on the survey in the repository and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/NZL.md"
+  }
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "ecu-casa-adobe-teja": {
+   "description": "The older highland house: thick adobe or rammed-earth walls, whitewashed, with blue or green woodwork, a covered corridor on posts and a heavy tile roof with deep eaves.",
+   "evidence": "Statistics: adobe is the wall of 2.6% of dwellings (ecu-4), so the weight is halved from 0.08 to 0.04. Literature: earth walls in 7.76% of rural dwellings of the central highlands, old and often abandoned (ecu-11); 36% of buildings in one southern village, under tile (ecu-12). Colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class detached_house; sources ecu-4;ecu-11;ecu-12"
+  },
+  "ecu-casa-adosada-bloque": {
+   "description": "One house of a street in a self-built district: grey block between concrete frames, unrendered, with the columns left standing above the slab.",
+   "evidence": "As for the rendered row house (ecu-9, ecu-10); the roof moves toward sheet with the national figures (ecu-4). The weight is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class terrace_row; sources ecu-4;ecu-9;ecu-10"
+  },
+  "ecu-casa-adosada-enlucida": {
+   "description": "One house of a continuous street: two or three storeys with a painted rendered front, a garage or shop door below, a balcony above, bare block side walls.",
+   "evidence": "Literature: 60 to 80% of Quito's buildings are concrete frames with flat slabs and block infill (ecu-9); 95% of residential buildings in Pichincha have three storeys or fewer (ecu-10), so the typical house is lowered from three storeys to two. National roofs (ecu-4) move this one toward sheet. Weight, render and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class terrace_row; sources ecu-4;ecu-9;ecu-10"
+  },
+  "ecu-casa-bloque-visto": {
+   "description": "A house built in stages of grey concrete or pumice block between concrete columns, unrendered, with a slab and standing columns ready for the next floor: the edges of Quito, Guayaquil and every town.",
+   "evidence": "As for the rendered house (ecu-4); at least 60% of Quito's dwellings were built informally, in frame and unreinforced block (ecu-9, ecu-10). The roof moves from a slab (0.60 to 0.35) to sheet. No source counts unrendered houses: the weight is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class detached_house; sources ecu-3;ecu-4;ecu-9;ecu-10"
+  },
+  "ecu-casa-campesina-adobe": {
+   "description": "A low house of adobe or rammed earth among small fields on the highland slopes, with a covered corridor at the front and a tile roof.",
+   "evidence": "Statistics: adobe is 2.6% of walls (ecu-4). Literature: earth in 7.76% of rural dwellings of the central highlands, over 50 years old (ecu-11); bahareque under tile of about 70 m2 in the south (ecu-12). Weight halved from 0.20 to 0.10; thatch on the roof cut to 0.05 (chozas are 0.2% of dwellings, ecu-1).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class rural_farm; sources ecu-4;ecu-11;ecu-12"
+  },
+  "ecu-casa-campo-bloque": {
+   "description": "The small farmer's house of today in every region: one storey of block, bare or painted, under zinc or fibre cement.",
+   "evidence": "Statistics: houses are 71.7% of rural dwellings (ecu-7); concrete, brick or block walls 87.4% and zinc roofs 50.2% of all dwellings (ecu-4); pressed concrete block in 43% of rural dwellings of the central highlands (2010 census, in ecu-11). Weight raised from 0.32 to 0.42. Colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class rural_farm; sources ecu-4;ecu-7;ecu-11"
+  },
+  "ecu-casa-cana-costa": {
+   "description": "A light house of split bamboo cane and timber raised a storey above the ground on posts, under zinc, with a stair up the front: the banana, rice and cacao country of the coastal plain.",
+   "evidence": "Statistics: ranchos are 10% of rural dwellings (ecu-7), defined as cane or rough timber under zinc or palm (ecu-5). Literature: timber frames with plank or flattened bamboo walls under sheet (ecu-13, ecu-16). Thatch on the roof cut from 0.20 to 0.10 (palm is about 2% of roofs, ecu-4). Colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class rural_farm; sources ecu-5;ecu-7;ecu-13;ecu-16;ecu-20"
+  },
+  "ecu-casa-cana-madera": {
+   "description": "A small timber-framed house walled in flattened bamboo cane or rough planks, bare or part painted, under a zinc roof: the census 'rancho' of the coast and the Amazon lowlands, and the prefabricated bamboo-panel house of Guayaquil's edges. Many stand on posts above wet ground.",
+   "evidence": "Added by the survey: the draft had this house only as a farm building. Statistics: ranchos are 5.5% of occupied dwellings (ecu-1), 10% of rural ones (ecu-7); timber is the wall of 5.8% of dwellings and bare cane of 3.3% (ecu-4). Literature: the census definition (ecu-5); one- and two-storey timber frames walled in planks or flattened bamboo in Manabí (ecu-13); bamboo-panel houses of Guayaquil (ecu-16). Stilt houses are photographed in the Amazon lowlands and on the coast (ecu-20, page text only). Size and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class detached_house; sources ecu-1;ecu-4;ecu-5;ecu-7;ecu-13;ecu-16;ecu-20"
+  },
+  "ecu-casa-centro-historico": {
+   "description": "One house of an old highland street (Quito, Cuenca, Riobamba, Latacunga): two storeys of whitewashed adobe with a stone base, iron or timber balconies, and tile eaves over the pavement.",
+   "evidence": "Statistics: tile is about 5% of roofs and adobe 2.6% of walls (ecu-4), so the weight is cut from 0.10 to 0.06. The page opened on Cuenca's old centre does not describe its houses (ecu-17): the look is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class terrace_row; sources ecu-4;ecu-17"
+  },
+  "ecu-casa-costa-zinc": {
+   "description": "A single airy storey of rendered block in a bright colour under a low zinc roof, with a small covered front: Guayaquil's low districts and the towns of the coastal plain.",
+   "evidence": "Statistics: zinc is the roof of half of all dwellings (ecu-4); on the coast permits give block 71% of walls, zinc 40% and fibre cement 27% of roofs (ecu-3); mediaguas, one storey under a single pitch, are 5.3% of dwellings (ecu-1, defined in ecu-5). Weight raised from 0.15 to 0.20. Colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class detached_house; sources ecu-3;ecu-4;ecu-5"
+  },
+  "ecu-casa-enlucida": {
+   "description": "The ordinary finished house: a concrete frame filled with block, rendered and painted, with aluminium sliding windows behind grilles and a slab roof used as a terrace.",
+   "evidence": "Statistics: houses and villas are 64.1% of occupied dwellings (census 2022, ecu-1); walls of concrete, brick or block are 87.4% and roofs are zinc 50.2%, concrete 28.5%, fibre cement 14.2% (household survey 2021, ecu-4), so the roof moves from a slab (0.60 to 0.40) to sheet and the typical house now has a low gable. Block leads brick in permits everywhere but the highlands (ecu-3). Literature: concrete frame, flat slab and block infill of one to three storeys (ecu-9, ecu-10). Render against bare block, and the colours, are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class detached_house; sources ecu-1;ecu-3;ecu-4;ecu-9;ecu-10"
+  },
+  "ecu-casa-ladrillo-fila": {
+   "description": "A two-storey house of orange facing brick in a continuous street of Cuenca or another southern highland town.",
+   "evidence": "Statistics: brick is 32% of highland walls in permits (ecu-3); tile about 5% of roofs (ecu-4), so tile on this roof is cut from 0.60 to 0.30. The look and weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class terrace_row; sources ecu-3;ecu-4"
+  },
+  "ecu-casa-ladrillo-teja": {
+   "description": "A two-storey house of orange facing brick with timber windows and a clay-tile roof: Cuenca, Loja and the southern highlands, and scattered through the rest.",
+   "evidence": "Statistics: brick is 32% of highland walls in permits against 8% on the coast (ecu-3); clay tile is about 5% of roofs (ecu-4), so tile on this roof is cut from 0.75 to 0.35 and the weight from 0.10 to 0.07. Tile at a slope of 20-25% in a southern highland village (ecu-12). The look is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class detached_house; sources ecu-3;ecu-4;ecu-12"
+  },
+  "ecu-casa-madera-amazonia": {
+   "description": "A house of sawn planks, bare or painted, under zinc, often raised on posts, along the roads and rivers of the eastern lowlands.",
+   "evidence": "Statistics: timber is the wall of 5.8% of dwellings (ecu-4); zinc is 52% of permitted roofs in the Amazon region (ecu-3). Stilt houses are photographed there (ecu-20, page text only). The look and weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class rural_farm; sources ecu-3;ecu-4;ecu-20"
+  },
+  "ecu-casa-urbanizacion-fila": {
+   "description": "One of the thousands of identical small one- and two-storey houses of the planned estates on the edges of Guayaquil, Quito and the provincial cities, rendered and painted in one or two colours.",
+   "evidence": "Statistics: houses are 83.8% of residential buildings permitted in 2025 and 31% of them stand in estates; 28% of new dwellings have 80 m2 or less (ecu-3). The look and weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class terrace_row; sources ecu-3"
+  },
+  "ecu-comercio-centro-historico": {
+   "description": "A two-storey whitewashed building of an old highland centre with shops in tall doorways and a row of balconies above, under tile.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class shop_commercial; no source for this look"
+  },
+  "ecu-edificio-bloque-visto": {
+   "description": "A family house grown to four or five storeys of flats and rented rooms, in bare grey block with a painted front.",
+   "evidence": "Statistics: the census counts flats inside houses with those in buildings (ecu-1). Literature: informal frame-and-block buildings of up to three storeys, and more, are most of Quito's stock (ecu-9, ecu-10). Weight raised from 0.20 to 0.26; judgement on the look.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class apartment; sources ecu-1;ecu-9;ecu-10"
+  },
+  "ecu-edificio-enlucido": {
+   "description": "A four- to seven-storey concrete-frame block with a painted rendered front, wide sliding windows and balconies.",
+   "evidence": "Statistics: flats in a house or a building are 21.1% of occupied dwellings, 32.1% of urban ones (ecu-1, ecu-7); blocks are 16.2% of residential buildings permitted in 2025 (ecu-3). Literature: buildings of four storeys or more are under 5% of Pichincha's residential buildings (ecu-10), so the typical building is lowered from five storeys to four. Weight and look are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class apartment; sources ecu-1;ecu-3;ecu-7;ecu-10"
+  },
+  "ecu-edificio-ladrillo-visto": {
+   "description": "A five- to ten-storey apartment building faced in orange brick with exposed concrete bands, in the residential districts of northern Quito and in Cuenca.",
+   "evidence": "Statistics: brick is 32% of highland walls in permits (ecu-3). No source describes facing-brick apartment buildings: weight cut from 0.10 to 0.08, the typical building from six storeys to five; judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class apartment; sources ecu-3"
+  },
+  "ecu-edificio-mixto-enlucido": {
+   "description": "A four- to seven-storey concrete building of a city centre with shops below and offices, stores, a hotel or flats above; on the coast its upper floors stand over the pavement on columns.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class office; no source for this look"
+  },
+  "ecu-edificio-soportal": {
+   "description": "A building of central Guayaquil or a coastal town whose upper floors stand on columns over the pavement, giving a shaded walk (soportal) past the shops; older ones are timber and rendered cane, newer ones concrete.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class shop_commercial; no source for this look"
+  },
+  "ecu-galpon-bloque": {
+   "description": "A warehouse, factory or workshop (galpon) with walls of bare or painted block and a sheet roof on steel trusses, with a large roller door.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class industrial; no source for this look"
+  },
+  "ecu-galpon-zinc": {
+   "description": "A long low roof on posts with mesh or half-height walls: banana packing sheds, poultry houses, milking sheds and stores.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class rural_farm; no source for this look"
+  },
+  "ecu-local-con-vivienda": {
+   "description": "Three storeys on a commercial street of a popular district, bare block or painted, roller shutters at the pavement and homes above.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class shop_commercial; no source for this look"
+  },
+  "ecu-multifamiliar-estatal": {
+   "description": "A four- or five-storey walk-up block of small flats, one of a group set among parking and greens, built by the state housing bank or the social security institute.",
+   "evidence": "No source in the survey describes state housing estates of flats: the type, its weight (cut from 0.13 to 0.10) and its look are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class apartment; no source for this look"
+  },
+  "ecu-tienda-barrio": {
+   "description": "A grocery, eating place, pharmacy or workshop behind one or two steel roller shutters in a rendered and painted front.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class shop_commercial; no source for this look"
+  },
+  "ecu-torre-residencial": {
+   "description": "A 12- to 20-storey apartment tower of concrete frame and block, rendered and painted, with wide windows and balconies: northern Quito, and Guayaquil's riverfront and newer districts.",
+   "evidence": "Literature: the 20 tallest buildings have 19 to 36 floors, 12 in Quito and 7 in Guayaquil (ecu-15, ecu-18). The lists do not give use or facing: the look and the weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class office; sources ecu-15;ecu-18"
+  },
+  "ecu-villa-urbanizacion": {
+   "description": "A two-storey developer house in a walled estate on the edge of Guayaquil or in the valleys east of Quito: white or cream render, a tiled hip roof, a wing over the garage.",
+   "evidence": "Statistics: 31% of the houses permitted in 2025 stand inside housing estates (ecu-3: formal building only). Clay tile with palm and other is 7% of roofs (ecu-4), so tile on this roof is cut from 0.60 to 0.20 and the weight from 0.10 to 0.08. The look is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class detached_house; sources ecu-3;ecu-4"
+  },
+  "ecu-vivienda-social-una-planta": {
+   "description": "A very small one-storey block house of a government housing scheme, in pairs or rows, under a sheet roof.",
+   "evidence": "Statistics: mediaguas, one storey under a single pitch with two rooms at most, are 5.3% of dwellings (ecu-1, ecu-5); 28% of dwellings permitted in 2025 have 80 m2 or less (ecu-3). Weight raised from 0.07 to 0.12 to stand for small one-storey houses in rows. The look is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ECU.md, region ecu-country, class terrace_row; sources ecu-1;ecu-3;ecu-5"
+  }
+ }
+}

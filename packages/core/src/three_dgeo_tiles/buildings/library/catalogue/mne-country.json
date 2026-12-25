@@ -1,0 +1,170 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "mne-block-byre": {
+   "description": "The byre and store beside a family house: concrete or hollow clay block, mostly unrendered, small high windows, a sheet-metal or tiled roof.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Montenegro; the weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-city-centre-block": {
+   "description": "The four- or five-storey block of central Podgorica and Nikšić from the post-war rebuilding: shops below, offices or flats above, render or stone facing, a flat roof.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Montenegro; the weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-coastal-holiday-block": {
+   "description": "The block of holiday flats of Budva, Bečići, Bar, Petrovac and the Bay of Kotor: four to eight storeys stepped up a slope, white or cream render with stone facing, a deep balcony across every flat, a flat roof or low tiles.",
+   "evidence": "Weight raised from .20 to .22 and the typical height cut from six storeys to five: 89,083 dwellings (23% of all) are for seasonal use and the coast holds 41% of all dwellings (mne-2); 8,428 of Budva's 14,591 lived-in dwellings date from 2001 or later (mne-1); tall buildings replace small houses there (mne-24). How many seasonal dwellings are flats was not read. Colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-coastal-old-town-house": {
+   "description": "One house of the old towns of Kotor, Perast, Budva, Herceg Novi and Ulcinj: three storeys of pale limestone wall to wall along a lane, green shutters, a barrel-tile roof, a shop or store below.",
+   "evidence": "Weight unchanged. Row houses hold 3.4% of lived-in dwellings (mne-1). The walled old towns of Venetian time are named in mne-19, mne-21 and mne-24, with their repair after 1979 (mne-27); none of those pages describes a house, so the form follows the stone house of mne-7. Colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-coastal-rooms-house": {
+   "description": "The house of the coast from Herceg Novi to Ulcinj, built or enlarged to let rooms and flats: three storeys in an L, white or cream render, a balcony or terrace along every floor, an outside stair, a low roof of red tile.",
+   "evidence": "Weight raised from .16 to .18: the six coastal municipalities hold 41% of all dwellings, and 89,083 dwellings (23% of all) are for seasonal use (mne-2). No source read describes this house; its form is the writer's general knowledge. Colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-coastal-stone-house": {
+   "description": "The house of the Bay of Kotor and the old coastal villages: squared grey or pale limestone, a cellar floor, a living floor and a loft, small windows with green shutters, a low roof of barrel tile; also the stone house of the karst inland (Cetinje, the villages of Skadar Lake) with the same form, and new houses faced in stone to match.",
+   "evidence": "Weight kept at .12; size and pitch sharpened. Stone is the wall of 8.7% of lived-in dwellings, flats included, and is commonest in Šavnik, Plužine, Cetinje and Andrijevica (mne-1). The Bay of Kotor house is described in mne-7: limestone walls of 50 to 100 cm, a cellar, a floor and a loft, 9 to 13 m by 6 to 8 m, two-pitch roofs of 25 to 32 degrees (28 commonest), tile after stone slab, green shutters. The Paštrovići house has small windows in stone frames and a single-pitch roof of channel tiles (mne-9), which this look does not show. Colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-coastal-stone-shop-house": {
+   "description": "The two- or three-storey stone building of the coastal old towns and waterfronts with a shop, café or restaurant below: pale limestone, green shutters, barrel tiles.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Montenegro; the weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-dark-modern-house": {
+   "description": "A recent villa in dark grey render and panels with a flat roof; rare, among the new villas above Budva and Tivat.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Montenegro; the weight, colours, sizes and window figures are all judgement. Dark houses are rare here; the look is kept at a low weight as the brief asks.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-dark-row-house": {
+   "description": "One house of a recent row in grey and anthracite render with a flat roof.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Montenegro; the weight, colours, sizes and window figures are all judgement. Rare; a guess at a low weight.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-developer-block": {
+   "description": "The block built since 2000 in Podgorica's new quarters and every larger town: five to eight storeys, insulated render in white, grey and an accent colour, some stone facing, balconies with glass or metal fronts.",
+   "evidence": "Weight cut from .30 to .26 to make room for small blocks. Recent stock is large: 24% of Podgorica's lived-in dwellings date from 2012-2023 and 58% of Budva's from 2001 or later (mne-1). Recent blocks are of reinforced concrete (mne-14). Six storeys is the upper end: 5.4% of all dwellings are above the fourth floor (mne-1). Colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-family-house": {
+   "description": "The family house built from the 1960s on around Podgorica, Nikšić and every town: two or three storeys of block on a concrete frame, rendered white, cream or a warm colour, a low tiled hip or gable roof, balconies and an outside stair.",
+   "evidence": "Weight cut from .28 to .22 to make room for the coastal, recent and mountain houses. The census supports the form in part: 63% of lived-in dwellings have block walls and 17% brick, 53% date from 1961 to 2000, and one house dwelling in four is in a house of two dwellings, one above the other (mne-1). A tenth of the roofs is now sheet metal: interviewers saw metal on 13% of households' roofs and ceramic tiles on 71% (mne-5, unweighted). The render, the hip roof and the balconies are judgement: the census does not record the finish. Colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-katun-hut": {
+   "description": "The small hut of a summer pasture settlement (katun) on the high mountains: low walls of stone or boards under a steep roof of shingle, boards or sheet metal that nearly reaches the ground.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Montenegro; the weight, colours, sizes and window figures are all judgement. Whether these appear as building footprints is uncertain.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-mountain-house": {
+   "description": "The house of the north (Žabljak, Kolašin, Pljevlja, Rožaje): a rendered or stone ground floor, often a boarded upper floor, under a steep roof of painted sheet metal, once of shingle, that sheds the snow; newer ones are A-shaped weekend houses.",
+   "evidence": "Weight raised from .12 to .14: the thirteen northern municipalities hold 21% of all dwellings (mne-2) and fewer of the blocks, and metal was the roof of 13% of the households seen in 2018, flats included (mne-5). Wood and wood-with-stone walls are commonest in Žabljak, Pljevlja and Kolašin (census chart, mne-1); houses in the north are masonry (mne-14). The steep roof is the writer's general knowledge: no source read gives a pitch. Colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-mountain-timber-barn": {
+   "description": "The barn and hay store of the northern mountains: a stone or block byre below, vertical boards above, a steep roof of sheet metal or old shingle.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Montenegro; the weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-old-factory": {
+   "description": "An older factory or workshop hall of rendered masonry with large metal-framed windows and a low gable roof.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Montenegro; the weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-old-town-low-house": {
+   "description": "One house of the old quarters of Podgorica (Stara Varoš), Cetinje, Nikšić and Pljevlja: one storey or two, rendered in white or a pastel, along the street with a gate to the yard, a tiled roof. Cetinje's are single-storey rows in soft colours.",
+   "evidence": "Weight unchanged. Ground-floor street houses and houses with attics from the 1870s on at Cetinje, now in vivid colours (mne-22), and low one- and two-storey row houses in the planned core of Nikšić (mne-25); 22% of Cetinje's dwellings are older than 1946 (mne-1). Colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-pitched-roof-block": {
+   "description": "A three-storey block of a few flats on a house plot, rendered in a warm colour under a low tiled roof; common in every town and on the coast.",
+   "evidence": "Weight raised from .08 to .20 and the height cut from four storeys to three: buildings of three to nine dwellings hold 32,281 lived-in dwellings against 85,105 in buildings of ten or more (mne-1), so by number of buildings the small ones are the majority of this class. The census does not count buildings; the weight is a cautious reading. The tiled roof follows the 71% of households under ceramic tiles (mne-5). Colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-precast-concrete-hall": {
+   "description": "The precast concrete hall of the socialist-era works (Nikšić's steelworks, Podgorica's aluminium plant, Pljevlja, Bijelo Polje); many stand empty.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Montenegro; the weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-recent-house": {
+   "description": "The house of the last twenty years: insulated and rendered white or light grey, large windows and terraces, a low tiled or flat roof, a wing with a garage.",
+   "evidence": "Weight raised from .12 to .14: 33% of lived-in dwellings with a known year date from 2001 or later (mne-1; flats included, and the year of a rebuilding replaces the first year). The form is judgement. Colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-recent-row-villa": {
+   "description": "One house of a recent terraced row above the coast or at the edge of Podgorica: two or three storeys, white render with some stone facing, terraces, a low tiled or flat roof.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Montenegro; the weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-rendered-block-socialist": {
+   "description": "The four- or five-storey block of Podgorica (rebuilt as Titograd after 1945), Nikšić, Bar and the industrial towns: rendered masonry or concrete, plain window rows, loggias, a flat or low hip roof.",
+   "evidence": "Weight cut from .18 to .16. Dwellings of 1946-1980 are a third of those with a known year (mne-1, houses included); Podgorica was rebuilt after 1945 (mne-20) and tall socialist blocks ring the core of Nikšić (mne-25). The form is judgement. Colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-semi-detached-house": {
+   "description": "Two family houses built as a pair, each of two storeys, rendered, under one low tiled roof; drawn as the pair.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Montenegro; the weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-seventies-row-house": {
+   "description": "One house of a planned row in a socialist-era estate of family houses in Podgorica, Nikšić or Bar: two storeys, rendered, a low roof, a recessed balcony.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Montenegro; the weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-stone-byre": {
+   "description": "The rubble-limestone byre and store of the karst and coastal villages: few openings, a low roof of barrel tile, stone slab or sheet metal.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Montenegro; the weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-town-shop-house": {
+   "description": "The two-storey building of a town's main street, as in Cetinje, Nikšić and Podgorica: shops at street level, a dwelling above, pastel render, a tiled roof.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Montenegro; the weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-unrendered-block-house": {
+   "description": "A family house never rendered: orange hollow clay block or grey concrete block between concrete bands, sometimes with an unfinished floor.",
+   "evidence": "Weight kept at .14, still a guess: the census gives the wall structure (blocks 63%, brick 17%, mne-1) and the household survey does not separate rendered from bare walls (mne-6). Up to a third of the housing stock is said to be built without permits (mne-17), which is not the same thing. Colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  },
+  "mne-yard-outbuilding": {
+   "description": "The small outbuilding of a house yard: store, summer kitchen, smoke-house or garage, of block under a single-pitched sheet roof.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Montenegro; the weight, colours, sizes and window figures are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MNE.md"
+  }
+ }
+}

@@ -616,11 +616,24 @@ def test_furniture_layer_only_with_the_style_section(built: dict[str, Any], tmp_
     lib = json.loads(
         (out.dir / "assets" / "furniture" / fm.LIBRARY_VERSION / "library.json").read_text()
     )
-    assert lib["library"] == "furniture" and set(lib["models"]) == set(fm.GENERATED_MODELS)
+    assert lib["library"] == "furniture" and set(lib["models"]) == {
+        n for n in fm.GENERATED_MODELS if not n.startswith("car_")
+    }  # car models are bundled only when cars are placed (ADR 0116)
 
     if validator_main() is not None:
         rep = run_validator(out.dir / "tileset.json")
         assert rep["numErrors"] == 0 and rep["numWarnings"] == 0, json.dumps(rep)[:2000]
+
+    # ADR 0116: the parked-cars key changes the fingerprint; the fixture has no car
+    # park, so the layer holds the same objects and no car model
+    doc["furniture"] = {**FURNITURE, "parked_cars": {"occupancy": 1.0}}
+    (tmp_path / "cars.json").write_text(json.dumps(doc))
+    ctx = dataclasses.replace(built["ctx"], style=load_style(tmp_path / "cars.json"))
+    with_cars = default_pipeline().run(ctx, until="furniture")["furniture"]
+    assert with_cars.fp != out.fp
+    assert with_cars.outputs["furniture"] == n
+    rows = gpd.read_parquet(with_cars.dir / with_cars.outputs["companion"])
+    assert "parked_car" not in set(rows["class"])
 
 
 def test_kerbs_only_with_the_style_key(built: dict[str, Any], tmp_path: Path) -> None:
@@ -662,6 +675,76 @@ def test_kerbs_only_with_the_style_key(built: dict[str, Any], tmp_path: Path) ->
     assert 0 < grew < 200_000
     if validator_main() is not None:
         rep = run_validator(res["transport"].dir / "tileset.json")
+        assert rep["numErrors"] == 0 and rep["numWarnings"] == 0, json.dumps(rep)[:2000]
+
+
+def test_raised_footpaths_only_with_the_style_key(built: dict[str, Any], tmp_path: Path) -> None:
+    """ADR 0112: with ``road.footpath`` mapped footpaths go up by ``raise_m`` and gain
+    side faces; the default build's QA file does not mention them."""
+    import dataclasses
+
+    from three_dgeo_tiles.style import default_style_path, load_style
+    from three_dgeo_tiles.validator import run_validator, validator_main
+
+    old = built["res"]
+    assert "raised_footpaths" not in built["tqa"]
+    doc = json.loads(default_style_path().read_text(encoding="utf-8"))
+    doc["id"] = "test-footpath"
+    doc["road"]["footpath"] = {"classes": ["footway", "pedestrian", "path"], "raise_m": 0.12}
+    (tmp_path / "schema.json").write_bytes(
+        (default_style_path().parent / "schema.json").read_bytes()
+    )
+    (tmp_path / "footpath.json").write_text(json.dumps(doc))
+    ctx = dataclasses.replace(built["ctx"], style=load_style(tmp_path / "footpath.json"))
+    res = default_pipeline().run(ctx, until="transport")
+    assert res["transport"].fp != old["transport"].fp
+    qa = json.loads((res["transport"].dir / "transport_qa.json").read_text())
+    assert qa["raised_footpaths"]["features"] >= 1
+    assert qa["raised_footpaths"]["face_triangles"] > 20
+    if validator_main() is not None:
+        rep = run_validator(res["transport"].dir / "tileset.json")
+        assert rep["numErrors"] == 0 and rep["numWarnings"] == 0, json.dumps(rep)[:2000]
+
+
+def test_water_waves_only_with_the_style_key(built: dict[str, Any], tmp_path: Path) -> None:
+    """ADR 0117: with ``water.waves`` the water material gains a normal map of its
+    ripples, tangents and its own roughness; the default build has none of them."""
+    import dataclasses
+
+    from three_dgeo_tiles.style import default_style_path, load_style
+    from three_dgeo_tiles.validator import run_validator, validator_main
+
+    old = built["res"]
+    for glb in _glbs(built["product"], "water"):
+        g = GLTF2().load_binary(str(glb))
+        assert g.materials[0].normalTexture is None and len(g.images) == 1
+        assert g.meshes[0].primitives[0].attributes.TANGENT is None
+
+    doc = json.loads(default_style_path().read_text(encoding="utf-8"))
+    doc["water"]["waves"] = {"relief_m": 0.12, "roughness": 0.1}
+    (tmp_path / "schema.json").write_bytes(
+        (default_style_path().parent / "schema.json").read_bytes()
+    )
+    (tmp_path / "waves.json").write_text(json.dumps(doc))
+    ctx = dataclasses.replace(built["ctx"], style=load_style(tmp_path / "waves.json"))
+    res = default_pipeline().run(ctx, until="water")
+    assert res["water"].fp != old["water"].fp and not res["water"].skipped
+    assert res["terrain"].fp == old["terrain"].fp
+    new = sorted(res["water"].dir.rglob("*.glb"))
+    was = sorted(old["water"].dir.rglob("*.glb"))
+    assert [p.name for p in new] == [p.name for p in was] and new
+    for a, b in zip(new, was, strict=True):
+        g = GLTF2().load_binary(str(a))
+        (mat,) = g.materials
+        assert mat.normalTexture is not None and len(g.images) == 2
+        assert mat.pbrMetallicRoughness.roughnessFactor == pytest.approx(0.1)
+        assert mat.alphaMode == "BLEND"
+        assert g.meshes[0].primitives[0].attributes.TANGENT is not None
+        (pa,), (pb,) = read_glb(a), read_glb(b)
+        np.testing.assert_array_equal(pa.positions, pb.positions)  # the same surface
+        assert 0 < a.stat().st_size - b.stat().st_size < 40_000
+    if validator_main() is not None:
+        rep = run_validator(res["water"].dir / "tileset.json")
         assert rep["numErrors"] == 0 and rep["numWarnings"] == 0, json.dumps(rep)[:2000]
 
 

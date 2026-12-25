@@ -1,0 +1,98 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "brick-apartment-tower": {
+   "description": "The post-war brick residential tower: red-brick public-housing towers in open grounds (New York, Newark, Baltimore) and the white- and buff-brick co-operative and rental towers of Manhattan, Queens, the Bronx and Fort Lee, fifteen to thirty storeys with flat walls and regular windows.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "brick-colonial-house": {
+   "description": "The centre-hall colonial of the older suburbs of Philadelphia, Baltimore, Washington and northern New Jersey: a plain two-storey box in red brick, five windows across with shutters, a centred door under a small pediment or portico, and a side-gabled shingle or slate roof.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "brick-garage-workshop": {
+   "description": "The small brick industrial building between the row houses: a one-storey auto garage, machine shop or depot built to the lot lines, a stepped brick parapet at the street, wide roller or folding doors, steel-sash windows and a flat or bowstring roof.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "brick-loft-block": {
+   "description": "The loft and warehouse-showroom buildings of lower Manhattan, Brooklyn, Philadelphia's Old City and Baltimore: six to ten storeys, brick piers or a painted cast-iron front with very large windows filling each bay, a heavy cornice and a flat roof with a water tank.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "brick-porch-rowhouse": {
+   "description": "One house of a row. The everyday row house of Philadelphia, Baltimore and Washington: two storeys of red or tan brick, about five metres wide, a flat roof behind a cornice, a front porch on brick piers or a bay over it, white trim, and marble or concrete steps. Baltimore's Formstone-faced rows belong here as the grey and buff share of the palette.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "brick-tenement-walk-up": {
+   "description": "The New York tenement and its cousins in Jersey City, Newark and Hoboken: five or six storeys of red or buff brick on a lot under eight metres wide and very deep, four windows across with stone or cast lintels, a metal cornice, iron fire escapes on the front and often a shop at street level.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "brick-twin-house": {
+   "description": "The pair of houses under one roof that fills the inner suburbs of Philadelphia, Pittsburgh, Baltimore and Buffalo: two and a half storeys of red brick or stone, a shared front gable or hipped roof, full-width front porches and a narrow side yard each.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "brownstone-row": {
+   "description": "One house of a row. The New York row house (Brooklyn, Harlem, the Upper West Side, Jersey City, Hoboken): three or four storeys over a raised basement, a front of chocolate-brown sandstone or pale limestone, tall narrow windows with heavy surrounds, a high flight of steps to double doors and a flat roof behind a bracketed cornice.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "mid-atlantic-split-level": {
+   "description": "The split-level of the 1950s to 1970s suburbs of New Jersey, Long Island, Pennsylvania and Maryland: a two-storey wing beside a one-storey wing with staggered floors, a low gable roof, a picture window and a garage under the bedrooms.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "pennsylvania-bank-barn": {
+   "description": "The big two-level barn of south-eastern Pennsylvania, Maryland and New Jersey, set into a slope so wagons drive into the upper floor: stone base and often stone gable ends, an upper floor of vertical boards painted red or white that overhangs the stable doors (the forebay), and a broad gable roof in metal or slate.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "postwar-brick-slab-block": {
+   "description": "The plain elevator block of post-war New York, northern New Jersey, Philadelphia and Washington: six to fourteen storeys of red, buff or glazed white brick, flat walls with wide steel or aluminium windows in bands, small recessed balconies on some, and a flat roof with a water tank or bulkhead.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "postwar-cape": {
+   "description": "The small one-and-a-half-storey tract house of Levittown and its like on Long Island, in New Jersey and around Philadelphia and Baltimore: a low sided box with a steep side-gabled roof holding the upper rooms, a centred door and two front windows.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "rowhouse-corner-store": {
+   "description": "The corner store, tavern or shopping-street building of the row-house cities: a two- or three-storey brick row house whose ground floor is a shopfront with a cornice or awning, often on the corner with the door cut across it, and flats above.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "stone-colonial-house": {
+   "description": "Grey-brown fieldstone and Wissahickon schist houses of south-eastern Pennsylvania, Delaware and Maryland, old farmhouses now in suburbs and the stone colonial-revival houses of the Main Line and Chestnut Hill: two storeys, deep-set windows with white frames and shutters, a steep gable roof in slate or shingle.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "stone-farmhouse": {
+   "description": "The farmhouse of the Pennsylvania German and Quaker country and of Maryland and Delaware: a plain two-storey block in fieldstone or red brick, four or five windows across with shutters, a centred door, end chimneys and a gable roof in slate, metal or shingle, often with a rear kitchen wing.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (no RECS microdata figure is used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  }
+ }
+}

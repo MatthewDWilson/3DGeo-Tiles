@@ -1,0 +1,12 @@
+# ita-country (Italy): revised from the survey, version 0.2.0, confidence low
+- Looks: 49 (32 own, 17 shared uses). detached 7, attached 6, apartment 7 (1 shared), shop 6 (4 shared), midrise 6 (4 shared), tower 4 (3 shared), shed 6 (4 shared), farm 7 (1 shared). No look added or dropped; every id is kept.
+- Non-rectangular houses: `ita-villetta-intonaco` and `ita-villa-moderna` (L); farms `ita-casale-pietra` (L) and `ita-cascina-mattoni` (U).
+- Change 1, apartments shifted to small buildings: multi-family buildings hold 4.4 dwellings on average (ita-6), so `ita-palazzina-intonaco` 0.32 to 0.40, `ita-condominio-anni60` 0.26 to 0.18 and one storey lower, tile- and brick-faced blocks 0.10 to 0.08 each; fall-back storeys moved down (three and four storeys now 57%). Two-family house 0.24 to 0.28 for the same reason.
+- Change 2, more South, less Alps: 41% of residential buildings are in the South and islands and 2.1% in Trentino-Alto Adige and Aosta (ita-3). Flat-roofed southern house 0.13 to 0.16, southern row 0.14 to 0.20, masseria 0.05 to 0.08; Alpine house 0.08 to 0.05.
+- Change 3, sizes from the literature: old-town rows narrowed to 5 by 9 m and 4.5 by 8 m (ita-7, ita-8); precast capannone 0.40 to 0.45 and redrawn 48 by 24 m (ita-10). Recent blocks 0.04 to 0.08 from the era statistics (ita-1, ita-2); recent villas cut.
+- Strongest sources: Istat census 2011 buildings by use and region (ita-3); ANCE on census dwellings by period (ita-1); Istat's 2025 note (ita-2); the TABULA country page (ita-6); three World Housing Encyclopedia reports (ita-7 to ita-9); Minghini and Tullini on precast sheds (ita-10).
+- Still judgement: every weight inside a class (the statistics only steer them), flat against tiled roofs, facing materials, all colours and sizes other than those above, and all shop, office and tower looks. Istat's tables by storeys and building type were not reached, so confidence stays low.
+- Unchanged for want of evidence: shop, midrise and tower classes.
+- Regions that would need their own pack: the Alps; the Po plain (brick, courtyard farms, sheds); the centre (stone and brick hill towns); the South and islands (flat roofs, white render); Liguria and Venice (tall coloured fronts).
+- Materials missing: none essential. Travertine uses `stone_ashlar`; exposed-aggregate panels use `concrete_panel`; clinker facing uses `ceramic_tile`.
+- Cannot be expressed: roller-shutter boxes; the mixed render and timber Alpine wall; shops under flats; half-sunk garages; attic set-backs; street porticoes; vaults, trulli and domed roofs.

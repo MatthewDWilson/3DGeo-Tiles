@@ -1,0 +1,194 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "pak-bare-brick-flats": {
+   "description": "A four-floor building of rented rooms and small flats in the dense unplanned parts of Lahore, Faisalabad and Rawalpindi, the brick never plastered.",
+   "evidence": "Supported in form only: concrete frames with brick or block infill, three to five floors in most cities and ten to twenty in Karachi, plastered, tiled or clad (pak-8); no count of flats was found. Weight, colours and windows are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-bazaar-shop-row": {
+   "description": "A row of narrow shops with roller shutters under signboards, a floor of stores or rooms above; rendered and painted, much weathered.",
+   "evidence": "Still the writer's general knowledge: the survey found nothing on this class beyond what the look's own note says; weight, colours, sizes, windows and roof are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-block-house": {
+   "description": "The cheap house of Karachi's and Peshawar's unplanned settlements and of new rural building: grey block walls left bare, flat slab or sheet roof, steel door on the lane.",
+   "evidence": "Weight .08 to .09. Concrete block is the infill and wall material of Karachi (pak-8) and the largest group in the northern survey (pak-11). Material groups rest on the PSLM 2019-20 household shares by province (pak-1) and the World Housing Encyclopedia reports (pak-6, pak-7, pak-9, pak-10); bare brick against render, colours, windows and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-brick-courtyard-house": {
+   "description": "The house of Punjab and Sindh villages and small towns: one or two floors of unplastered fired red brick around a walled yard, flat roof used for sleeping and storage, a veranda on the yard side.",
+   "evidence": "Weight .26 to .27. Walls are often left as bare brick in villages and poorer households, and single-storey houses carry light roofs on steel girders or timber (pak-6); 92% of Punjab households have burnt-brick walls and half have girder roofs (pak-1). Material groups rest on the PSLM 2019-20 household shares by province (pak-1) and the World Housing Encyclopedia reports (pak-6, pak-7, pak-9, pak-10); bare brick against render, colours, windows and sizes are judgement. The split between bare brick and rendered houses is still a guess: no source counts it.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-brick-factory-shed": {
+   "description": "The older and smaller factory, godown or mill: brick walls, sometimes rendered, steel trusses under sheet roofing.",
+   "evidence": "Still the writer's general knowledge: the survey found nothing on this class beyond what the look's own note says; weight, colours, sizes, windows and roof are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-brick-farm-store": {
+   "description": "A plain flat-roofed brick room or two on the farm for fodder, a tube-well engine or animals, with an open veranda in front.",
+   "evidence": "The survey describes rural dwellings, not farm buildings: 80% of rural Punjab households have finished walls (pak-2), 59% of Balochistan households mud walls (pak-1). Weight, form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-brick-shop-row": {
+   "description": "Single-floor unplastered brick shops along a road in a town or village, steel shutters, a tin or cloth awning.",
+   "evidence": "Still the writer's general knowledge: the survey found nothing on this class beyond what the look's own note says; weight, colours, sizes, windows and roof are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-commercial-plaza": {
+   "description": "The ordinary plaza: shops on the lower floors, offices or flats above, painted render with bands of sliding windows, signs across the front.",
+   "evidence": "Still the writer's general knowledge: the survey found nothing on this class beyond what the look's own note says; weight, colours, sizes, windows and roof are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-concrete-frame-factory": {
+   "description": "The garment, textile or sports-goods factory of Karachi, Faisalabad and Sialkot: two to four floors of concrete frame with brick infill and rows of windows.",
+   "evidence": "Still the writer's general knowledge: the survey found nothing on this class beyond what the look's own note says; weight, colours, sizes, windows and roof are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-dera-farmhouse": {
+   "description": "The landholder's outlying compound: a single-floor brick range with a deep veranda and a wing of stores, inside a brick wall.",
+   "evidence": "The survey describes rural dwellings, not farm buildings: 80% of rural Punjab households have finished walls (pak-2), 59% of Balochistan households mud walls (pak-1). Weight, form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-government-flats": {
+   "description": "Long three or four floor blocks of staff quarters in cantonments, railway colonies and Islamabad's sectors: facing brick or brick with rendered bands, open stairs.",
+   "evidence": "Supported in form only: concrete frames with brick or block infill, three to five floors in most cities and ten to twenty in Karachi, plastered, tiled or clad (pak-8); no count of flats was found. Weight, colours and windows are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-hill-block-house": {
+   "description": "The commoner house of the northern valleys today: one floor of concrete block, confined masonry or a braced timber frame with stone infill, mud-plastered or cement-rendered, under a low hipped sheet-metal roof with a veranda in front.",
+   "evidence": "New in 0.2.0. In 41 towns of Gilgit-Baltistan and Chitral about 38% of buildings were block masonry and 20% confined masonry, mostly single-storey, and about 11% of all had pitched sheet roofs (pak-11); timber-laced dhajji houses are mud-plastered, one or two floors, hipped, now roofed in sheet (pak-10). Material groups rest on the PSLM 2019-20 household shares by province (pak-1) and the World Housing Encyclopedia reports (pak-6, pak-7, pak-9, pak-10); bare brick against render, colours, windows and sizes are judgement. Flat sheet and earth roofs are commoner than pitched ones in that survey; the national weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-karachi-block-row": {
+   "description": "One house of a row: the 80 or 120 square yard house of Karachi and Hyderabad, concrete block rendered and painted in greys and creams, upper floors often added later.",
+   "evidence": "Two floors to three: plots of up to 200 square yards are built over in full, share their side walls and often carry three or more floors, a family to a floor; block is the Karachi material (pak-8). Supported in form only: small plots are built over in full with shared side walls, in brick in Punjab and block in Karachi (pak-8); 97% of urban Punjab households have finished walls (pak-2). Weight, finish, colours and windows are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-kothi-villa": {
+   "description": "The one or two kanal house of the defence and private housing schemes: a broad two-floor villa with a projecting wing, big windows, stone or tile panels on the front and a wide porch.",
+   "evidence": "Weight .12 to .09 to make room for mud and hill houses; larger single-family houses are often L, T or U in plan (pak-8). No source counts them. Material groups rest on the PSLM 2019-20 household shares by province (pak-1) and the World Housing Encyclopedia reports (pak-6, pak-7, pak-9, pak-10); bare brick against render, colours, windows and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-lowrise-plaza": {
+   "description": "A three-floor commercial building in a scheme's market: shops below, offices, clinics or academies above, the front in tile or coloured panels covered with signs.",
+   "evidence": "Still the writer's general knowledge: the survey found nothing on this class beyond what the look's own note says; weight, colours, sizes, windows and roof are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-mohalla-brick-row": {
+   "description": "One house of a row: narrow, deep and two to four floors high on a lane of a town mohalla, unplastered brick, steel or timber door straight on the street.",
+   "evidence": "Supported in form only: small plots are built over in full with shared side walls, in brick in Punjab and block in Karachi (pak-8); 97% of urban Punjab households have finished walls (pak-2). Weight, finish, colours and windows are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-mud-cattle-shed": {
+   "description": "A low mud-walled shelter and store with an earth or thatch roof on poles, beside the house yard.",
+   "evidence": "The survey describes rural dwellings, not farm buildings: 80% of rural Punjab households have finished walls (pak-2), 59% of Balochistan households mud walls (pak-1). Weight, form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-mud-row": {
+   "description": "One house of a row in a village or desert-town lane: mud walls shared with the neighbours, a single door, flat earth roof.",
+   "evidence": "Supported in form only: small plots are built over in full with shared side walls, in brick in Punjab and block in Karachi (pak-8); 97% of urban Punjab households have finished walls (pak-2). Weight, finish, colours and windows are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-mud-village-house": {
+   "description": "The katcha house of rural Sindh, south Punjab and Balochistan: thick mud or mud-plastered walls, few small openings, a flat roof of timber and reeds under earth.",
+   "evidence": "Weight .12 to .16. Raw-brick or mud walls: 7% of households in Punjab, 21% in Sindh, 20% in Khyber Pakhtunkhwa, 59% in Balochistan, about 15% in the compiler's national blend, and wood or bamboo roofs under earth about 23% (pak-1); houses standing alone are more rural than the average household. Material groups rest on the PSLM 2019-20 household shares by province (pak-1) and the World Housing Encyclopedia reports (pak-6, pak-7, pak-9, pak-10); bare brick against render, colours, windows and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-panel-plaza": {
+   "description": "A newer plaza or shopping centre faced in aluminium composite panels with blue or green reflective glass.",
+   "evidence": "Still the writer's general knowledge: the survey found nothing on this class beyond what the look's own note says; weight, colours, sizes, windows and roof are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-portion-block": {
+   "description": "A plot house built up to three or four floors and let floor by floor: painted render, a balcony on each floor, an outside or front stair.",
+   "evidence": "Supported in form only: concrete frames with brick or block infill, three to five floors in most cities and ten to twenty in Karachi, plastered, tiled or clad (pak-8); no count of flats was found. Weight, colours and windows are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-poultry-shed": {
+   "description": "A long low broiler or layer house with low brick walls, mesh or curtain sides and a sheet roof; common across Punjab.",
+   "evidence": "The survey describes rural dwellings, not farm buildings: 80% of rural Punjab households have finished walls (pak-2), 59% of Balochistan households mud walls (pak-1). Weight, form and colours are judgement. The weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-rendered-plot-house": {
+   "description": "The planned-scheme house of Pakistani cities: two floors of brick or block, rendered and painted cream, white or a pale colour, flat roof with a parapet and a stair room, a car porch behind a steel gate.",
+   "evidence": "Weight .30 to .28. A third of households have a concrete slab roof (pak-1); two floors of 3 m on a plot of about 9 by 18 m match pak-7; larger plots must stand clear of their boundaries (pak-8). Material groups rest on the PSLM 2019-20 household shares by province (pak-1) and the World Housing Encyclopedia reports (pak-6, pak-7, pak-9, pak-10); bare brick against render, colours, windows and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-rendered-residential-tower": {
+   "description": "The apartment tower of Karachi and, more recently, Lahore and Islamabad: twelve to twenty-five floors of painted concrete with balconies, parking floors below.",
+   "evidence": "Still the writer's general knowledge: the survey found nothing on this class beyond what the look's own note says; weight, colours, sizes, windows and roof are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-rendered-row-house": {
+   "description": "One house of a row: the three to five marla house, wall to wall with its neighbours, two or three floors, rendered front with a gate and a small porch, flat roof.",
+   "evidence": "Supported in form only: small plots are built over in full with shared side walls, in brick in Punjab and block in Karachi (pak-8); 97% of urban Punjab households have finished walls (pak-2). Weight, finish, colours and windows are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-stone-hill-byre": {
+   "description": "A small dry-stone or mortared stone animal house with a flat earth roof on timber, on a terraced hillside in the north.",
+   "evidence": "Roof changed from a lean-to sheet to flat earth: stone buildings with earth-on-timber roofs were about a quarter of the buildings in the northern survey, more than stone under sheet (pak-11). The survey describes rural dwellings, not farm buildings: 80% of rural Punjab households have finished walls (pak-2), 59% of Balochistan households mud walls (pak-1). Weight, form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-stone-hill-house": {
+   "description": "The house of the northern hills (Murree, Hazara, Swat, Kashmir): stone or rendered block walls under a galvanised or painted sheet roof, a timber veranda on the valley side.",
+   "evidence": "Weight .08 to .05 and the roof from gable to hip. Stone is about 5% of the built environment, with sheet on timber trusses as one of four roof kinds (pak-9); hill roofs are hipped far more often than gabled (pak-10). Material groups rest on the PSLM 2019-20 household shares by province (pak-1) and the World Housing Encyclopedia reports (pak-6, pak-7, pak-9, pak-10); bare brick against render, colours, windows and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-tiled-apartment": {
+   "description": "A recent seven to ten floor apartment project with a lift: tiled or painted front, blue or green tinted sliding windows, parking at the ground.",
+   "evidence": "Weight .10 to .14, taking the share of the shared glazed block, which is dropped: ceramic tile and metal cladding are named among the finishes of concrete-frame buildings (pak-8) and no source shows glass-walled flats. Supported in form only: concrete frames with brick or block infill, three to five floors in most cities and ten to twenty in Karachi, plastered, tiled or clad (pak-8); no count of flats was found. Weight, colours and windows are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-tiled-front-row": {
+   "description": "One house of a row: the same small-plot house with its street front faced in glazed ceramic tile, common in Punjab towns since the 1990s.",
+   "evidence": "Supported in form only: small plots are built over in full with shared side walls, in brick in Punjab and block in Karachi (pak-8); 97% of urban Punjab households have finished walls (pak-2). Weight, finish, colours and windows are judgement. How common tiled fronts are nationally is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-walkup-flats": {
+   "description": "The flat building of Karachi and the big cities: ground floor of shops and four or five floors of flats, weathered grey or cream render, galleries and balconies full of grilles and washing.",
+   "evidence": "Supported in form only: concrete frames with brick or block infill, three to five floors in most cities and ten to twenty in Karachi, plastered, tiled or clad (pak-8); no count of flats was found. Weight, colours and windows are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  },
+  "pak-walled-city-house": {
+   "description": "One house of a row in the old cores of Lahore, Peshawar and Multan: three or four floors of small old brick, tall shuttered openings and projecting timber balconies.",
+   "evidence": "Supported in form only: small plots are built over in full with shared side walls, in brick in Punjab and block in Karachi (pak-8); 97% of urban Punjab households have finished walls (pak-2). Weight, finish, colours and windows are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PAK.md"
+  }
+ }
+}

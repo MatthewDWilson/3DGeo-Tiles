@@ -1,0 +1,13 @@
+# Saudi Arabia (sau-country): second draft 0.2.0, revised from the survey (SAU.md); confidence low
+- Looks: 48 (28 own, 20 shared `intl-`). Houses 7, rows 6, apartments 6 (2 shared), shops 7 (4 shared), mid-rise 6 (4 shared), towers 5 (4 shared), sheds 6 (5 shared), farm 5 (1 shared).
+- Change 1, older houses: `sau-popular-house` raised from .13 to .29. The census class "traditional house" has 920,000 dwellings against 1.39 million villas (sau-1, sau-4), about a third of house buildings.
+- Change 2, divided villas: new look `sau-villa-of-floors` (.14). Floors and apartments inside villas are 13.2% of all dwellings, and 36% in Jazan (sau-1, sau-2); the draft had no such building.
+- Change 3, villas and old stock: `sau-walled-villa` cut from .38 to .25; `sau-najdi-mud-house` dropped (mud houses are derelict, sau-15; 90% of dwellings are reinforced concrete, sau-3); Asir stone and old Hijazi houses cut.
+- Change 4, apartments: limestone-clad buildings cut from .18 to .14 and older balcony blocks raised to .16, because 43% of apartments are in the Hejaz and 24% in Riyadh region (sau-2).
+- Change 5, colour: the limestone palette is paler, for white Riyadh stone (sau-11). Beige and yellow render is confirmed for Riyadh (sau-5).
+- Strongest sources: census 2022 by dwelling type and region (sau-1, sau-2); the 2024 housing survey (sau-3, sau-4); a paper on Riyadh house fronts 1902-2000 (sau-5).
+- Still judgement: every roof, finish and colour share, storeys of apartment buildings, the reading of "traditional house", and all attached, shop, office, shed and farm looks. No official table and no photograph could be opened.
+- Regions needing their own pack later: the Hejaz (apartments, old tower houses), Riyadh and the centre (villas, limestone), the south-west (divided villas; Asir stone houses and painted colour), the Eastern region, the north. The state's 2025 map names 19 characters.
+- Left out: Najdi mud houses (now ruins and heritage quarters), Tihama reed huts, tents, greenhouses.
+- Materials missing: none essential. Earth roofs were drawn as `concrete_slab`; that look is gone.
+- Format cannot express: the plot wall and gates (most of what the street shows), high roof parapets and stair rooms, a second door and outside stair on divided villas, projecting timber lattice bays, two wall materials on one front, open-sided livestock shades, rooftop tanks.

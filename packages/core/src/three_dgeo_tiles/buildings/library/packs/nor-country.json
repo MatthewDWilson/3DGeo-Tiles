@@ -1,0 +1,2877 @@
+{
+ "format": 1,
+ "id": "nor-country",
+ "version": "0.2.0",
+ "region": "nor-country",
+ "name": "Norway",
+ "description": "The whole of Norway: timber houses nearly everywhere, white on the coasts and red, ochre, grey or dark stained elsewhere, on concrete basements under dark tiled, slate or metal roofs; two- and four-family timber houses, rendered post-war blocks, rendered city tenements, red barns and log storehouses.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/NOR.md",
+  "confidence": "medium",
+  "note": "Second draft, revised from the country survey (NOR.md, 36 sources, 6 of them statistics). Statistics stand behind the class weights that follow building age: the construction periods of detached, row and block dwellings (Statistics Norway, 2026) and the counts of buildings by type. Literature stands behind the building types themselves. No statistics exist on wall material, roof form, roof material or colour, so the split between white, coloured and dark houses, every palette and every roof mix is judgement, and no photograph could be viewed. The shop, office and industrial looks are judgement throughout. Nothing is measured from a built site and no person has checked it."
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.4,
+    "2": 0.6
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.82,
+    "hip": 0.07,
+    "flat": 0.04,
+    "shed": 0.07
+   },
+   "pitch_deg": [
+    20,
+    40
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.1,
+    "2": 0.72,
+    "3": 0.18
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.68,
+    "shed": 0.14,
+    "flat": 0.18
+   },
+   "pitch_deg": [
+    8,
+    40
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "2": 0.05,
+    "3": 0.22,
+    "4": 0.33,
+    "5": 0.18,
+    "6": 0.12,
+    "8": 0.1
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "flat": 0.58,
+    "gable": 0.28,
+    "hip": 0.08,
+    "shed": 0.06
+   },
+   "pitch_deg": [
+    20,
+    35
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.4,
+    "2": 0.4,
+    "3": 0.2
+   },
+   "storey_m": 3.4,
+   "roof_forms": {
+    "flat": 0.55,
+    "gable": 0.3,
+    "hip": 0.15
+   },
+   "pitch_deg": [
+    10,
+    35
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.2,
+    "4": 0.25,
+    "5": 0.3,
+    "6": 0.15,
+    "8": 0.1
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 0.8,
+    "gable": 0.1,
+    "hip": 0.1
+   },
+   "pitch_deg": [
+    20,
+    35
+   ]
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.8,
+    "2": 0.2
+   },
+   "storey_m": 6.0,
+   "roof_forms": {
+    "gable": 0.5,
+    "flat": 0.45,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    5,
+    30
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.45,
+    "2": 0.55
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "gable": 0.93,
+    "hip": 0.02,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    18,
+    40
+   ]
+  }
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "nor-hvitt-trehus",
+    "label": "White timber house",
+    "weight": 0.24,
+    "eras": "1850-now",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.85
+      },
+      {
+       "colour": "#e9e2cf",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "base": {
+     "material": "concrete_block",
+     "height_m": 0.8,
+     "colour": "#9a9c98"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.9,
+     "storey_m": 2.6,
+     "width": 0.4,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3f5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a6a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.45,
+      "pressed_metal_tile": 0.13,
+      "asphalt_shingle": 0.12,
+      "fibre_cement": 0.1,
+      "slate": 0.1,
+      "standing_seam": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f3033",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6c6e70",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 7.5,
+     "roof_form": "gable",
+     "pitch_deg": 38
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "nor-farget-trehus",
+    "label": "Coloured timber house, L plan",
+    "weight": 0.25,
+    "eras": "1900-now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7d2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d2a94e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f8c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f8593",
+       "weight": 0.12
+      },
+      {
+       "colour": "#6c7d68",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8cdb4",
+       "weight": 0.13
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.9,
+     "storey_m": 2.6,
+     "width": 0.4,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.3
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.5,
+      "pressed_metal_tile": 0.15,
+      "standing_seam": 0.1,
+      "asphalt_shingle": 0.15,
+      "slate": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f3033",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6c6e70",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 30,
+     "plan": "L",
+     "wing_m": [
+      5.5,
+      4.0
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "nor-ferdighus-1970",
+    "label": "Catalogue house of the 1960s to 1980s, brown stained or repainted",
+    "weight": 0.25,
+    "eras": "1960-1990",
+    "note": "The exposed basement storey on the downhill side is not drawn.",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.12
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.18
+      },
+      {
+       "colour": "#8a8f8c",
+       "weight": 0.13
+      },
+      {
+       "colour": "#d2a94e",
+       "weight": 0.12
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "base": {
+     "material": "concrete_block",
+     "height_m": 1.2,
+     "colour": "#9a9c98"
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.5,
+     "width": 0.5,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.4
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.55,
+      "asphalt_shingle": 0.2,
+      "pressed_metal_tile": 0.13,
+      "fibre_cement": 0.12
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f3033",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 22,
+     "plan": "L",
+     "wing_m": [
+      6.0,
+      5.0
+     ]
+    }
+   },
+   {
+    "id": "nor-funkis-ny",
+    "label": "New box house, flat or mono-pitch roof",
+    "weight": 0.05,
+    "eras": "2005-now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#8a8f8c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a78a66",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.42,
+     "height": 0.722,
+     "sill_m": 0.3,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#2a2a2c"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.6
+      },
+      {
+       "colour": "#a78a66",
+       "weight": 0.4
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "standing_seam": 0.3,
+      "green_roof": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.6
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7d4a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.5,
+     "depth_m": 9.0,
+     "roof_form": "shed",
+     "pitch_deg": 8
+    }
+   },
+   {
+    "id": "nor-svart-trehus",
+    "label": "Black or dark stained gabled house",
+    "weight": 0.09,
+    "eras": "1990-now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3a2d24",
+       "weight": 0.25
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.9,
+     "storey_m": 2.6,
+     "width": 0.4,
+     "height": 0.635,
+     "sill_m": 0.5,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#2a2a2c"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#a78a66",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8e3b2f",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.5,
+      "standing_seam": 0.35,
+      "slate": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f3033",
+       "weight": 0.6
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 7.5,
+     "roof_form": "gable",
+     "pitch_deg": 35
+    }
+   },
+   {
+    "id": "nor-sveitservilla",
+    "label": "Swiss-style timber villa, T plan",
+    "weight": 0.07,
+    "eras": "1870-1920",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.45
+      },
+      {
+       "colour": "#d2a94e",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b9c4a8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.7,
+     "storey_m": 3.0,
+     "width": 0.38,
+     "height": 0.55,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      3
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f5a4a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.3
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.3,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.5,
+      "concrete_tile": 0.3,
+      "standing_seam": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4f57",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2f3033",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.9
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 32,
+     "plan": "T",
+     "wing_m": [
+      5.0,
+      3.0
+     ]
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.0,
+     "width_share": 0.4
+    }
+   },
+   {
+    "id": "nor-murvilla-pusset",
+    "label": "Rendered masonry house",
+    "weight": 0.05,
+    "eras": "1930-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e9e2cf",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e3cf8c",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.7,
+     "width": 0.4,
+     "height": 0.519,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      1,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.5
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.6,
+      "slate": 0.15,
+      "membrane": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f3033",
+       "weight": 0.55
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 9.0,
+     "roof_form": "hip",
+     "pitch_deg": 27
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "nor-rekkehus-tre",
+    "label": "Timber row house",
+    "weight": 0.26,
+    "eras": "1950-now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d2a94e",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a8f8c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.4,
+     "height": 0.519,
+     "sill_m": 0.8,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      1,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8e3b2f",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.6,
+      "asphalt_shingle": 0.25,
+      "pressed_metal_tile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f3033",
+       "weight": 0.55
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 27
+    }
+   },
+   {
+    "id": "nor-tomannsbolig",
+    "label": "Two-family timber house",
+    "weight": 0.32,
+    "eras": "1920-now",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a8f8c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d2a94e",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6f8593",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.9,
+     "storey_m": 2.6,
+     "width": 0.4,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.5,
+      "pressed_metal_tile": 0.15,
+      "standing_seam": 0.1,
+      "asphalt_shingle": 0.15,
+      "slate": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f3033",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6c6e70",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 14.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 30
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.4,
+     "width_share": 0.15
+    }
+   },
+   {
+    "id": "nor-kjedehus-1970",
+    "label": "Chain or atrium house, dark stained",
+    "weight": 0.08,
+    "eras": "1960-1985",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3a2d24",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5a5f58",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.5,
+     "width": 0.5,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8e3b2f",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "asphalt_shingle": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.8
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 11.0,
+     "depth_m": 9.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "nor-rekkehus-nytt-moerkt",
+    "label": "New row house, dark or grey boards",
+    "weight": 0.15,
+    "eras": "2005-now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a8f8c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a78a66",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.7,
+     "width": 0.42,
+     "height": 0.722,
+     "sill_m": 0.3,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#2a2a2c"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.6
+      },
+      {
+       "colour": "#a78a66",
+       "weight": 0.4
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "standing_seam": 0.3,
+      "green_roof": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.6
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7d4a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 5.5,
+     "depth_m": 10.0,
+     "roof_form": "shed",
+     "pitch_deg": 8
+    }
+   },
+   {
+    "id": "nor-trehusrekke-by",
+    "label": "Old wooden-town street house",
+    "weight": 0.06,
+    "eras": "pre-1900",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.7
+      },
+      {
+       "colour": "#d2a94e",
+       "weight": 0.12
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.08
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.2,
+     "storey_m": 2.6,
+     "width": 0.42,
+     "height": 0.519,
+     "sill_m": 0.8,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      3
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f5a4a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#2f4a6a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8e3b2f",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.6,
+      "slate": 0.25,
+      "concrete_tile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.55
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f3033",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.25
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 7.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 40
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.6,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "nor-rekkehus-tegl",
+    "label": "Brick row house, 1950s and 1960s",
+    "weight": 0.05,
+    "eras": "1950-1975",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9c4a36",
+       "weight": 0.5
+      },
+      {
+       "colour": "#cfae6c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5238",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.5,
+     "height": 0.519,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.4
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f3033",
+       "weight": 0.6
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.5,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 22
+    }
+   },
+   {
+    "id": "nor-firemannsbolig",
+    "label": "Four-family timber house",
+    "weight": 0.08,
+    "eras": "1920-1960",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d2a94e",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a8f8c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9c4a8",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.9,
+     "storey_m": 2.6,
+     "width": 0.4,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.5
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.5,
+      "pressed_metal_tile": 0.15,
+      "standing_seam": 0.1,
+      "asphalt_shingle": 0.15,
+      "slate": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f3033",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6c6e70",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 16.0,
+     "depth_m": 9.5,
+     "roof_form": "hip",
+     "pitch_deg": 30
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "id": "nor-lavblokk-pusset",
+    "label": "Rendered low block, 1945 to 1965",
+    "weight": 0.13,
+    "eras": "1945-1965",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e9e2cf",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e3cf8c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b9c4a8",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.38,
+     "height": 0.518,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      }
+     ],
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.6,
+      "slate": 0.15,
+      "standing_seam": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f3033",
+       "weight": 0.5
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.15
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "small projecting"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 40.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 27
+    }
+   },
+   {
+    "id": "nor-blokk-tegl-1965",
+    "label": "Brick or concrete four-storey block, flat roof",
+    "weight": 0.14,
+    "eras": "1960-1985",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9c4a36",
+       "weight": 0.4
+      },
+      {
+       "colour": "#cfae6c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a8782",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 2.7,
+     "width": 0.5,
+     "height": 0.519,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.8,
+      "gravel": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a9c98",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "balcony": {
+     "share": 0.85,
+     "kind": "continuous front"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 50.0,
+     "depth_m": 11.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-precast-slab-block",
+    "weight": 0.1,
+    "note": "The high slabs of the Oslo satellite towns and the larger cities."
+   },
+   {
+    "id": "nor-bygaard-pusset",
+    "label": "Rendered city tenement (bygard), 1870 to 1930",
+    "weight": 0.15,
+    "eras": "1870-1930",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9e2cf",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d2a94e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9a79a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8a48a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b9c4a8",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.5,
+     "storey_m": 3.2,
+     "width": 0.4,
+     "height": 0.562,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      3
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3f5a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.5,
+     "height_m": 2.7
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.4,
+      "standing_seam": 0.35,
+      "clay_pantile": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4f57",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.25
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 24.0,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 35
+    }
+   },
+   {
+    "id": "nor-leilighetsbygg-trekledd",
+    "label": "Timber-clad apartment building",
+    "weight": 0.2,
+    "eras": "1995-now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#8a8f8c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a78a66",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.42,
+     "height": 0.714,
+     "sill_m": 0.3,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#55585b"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.3
+      }
+     ],
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "standing_seam": 0.3,
+      "green_roof": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.6
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7d4a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "deep, glazed fronts"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 26.0,
+     "depth_m": 14.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-rainscreen-apartment-block",
+    "weight": 0.28,
+    "note": "Blocks from 2001 on hold 41% of block dwellings (survey, nor-3); their look is judgement, no source on new facades was found."
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "id": "nor-trehus-forretning",
+    "label": "Timber shop house",
+    "weight": 0.2,
+    "eras": "pre-1950",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#d2a94e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 3.0,
+     "width": 0.4,
+     "height": 0.517,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.0,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.4,
+      "slate": 0.3,
+      "clay_pantile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f3033",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 14.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 35
+    }
+   },
+   {
+    "id": "nor-forretningsgaard-lav-pusset",
+    "label": "Rendered shop building",
+    "weight": 0.2,
+    "eras": "1900-1965",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9e2cf",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e3cf8c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 3.2,
+     "width": 0.42,
+     "height": 0.531,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      1,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.4,
+     "height_m": 2.5
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.4,
+      "concrete_tile": 0.3,
+      "standing_seam": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2f3033",
+       "weight": 0.3
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 18.0,
+     "depth_m": 12.0,
+     "roof_form": "hip",
+     "pitch_deg": 25
+    }
+   },
+   {
+    "use": "intl-precast-retail-box",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.18
+   },
+   {
+    "use": "intl-big-box-store",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-glazed-showroom",
+    "weight": 0.08
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "id": "nor-forretningsgaard-mur",
+    "label": "Rendered city commercial block",
+    "weight": 0.2,
+    "eras": "1880-1940",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e9e2cf",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d2a94e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8a48a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 3.5,
+     "width": 0.45,
+     "height": 0.571,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      3
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.6,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.4,
+      "standing_seam": 0.4,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4f57",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5f8a78",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 22.0,
+     "depth_m": 14.0,
+     "roof_form": "mansard",
+     "pitch_deg": 70
+    }
+   },
+   {
+    "id": "nor-kontor-tegl",
+    "label": "Brick office block",
+    "weight": 0.14,
+    "eras": "1950-2000",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9c4a36",
+       "weight": 0.5
+      },
+      {
+       "colour": "#cfae6c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a8782",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 3.5,
+     "width": 0.6,
+     "height": 0.571,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.0,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.8,
+      "gravel": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a9c98",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 34.0,
+     "depth_m": 15.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.2
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.22
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-metal-panel-office",
+    "weight": 0.12
+   }
+  ],
+  "tower": [
+   {
+    "use": "intl-precast-residential-tower",
+    "weight": 0.5,
+    "note": "Judgement; high-rise housing of the 1960s and 1970s.",
+    "typical": {
+     "storeys": 12
+    }
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.2,
+    "note": "Few: five buildings over 100 m in the country, offices and hotels, mostly in Oslo (survey, nor-28).",
+    "typical": {
+     "storeys": 20
+    }
+   },
+   {
+    "use": "intl-rainscreen-tower",
+    "weight": 0.3,
+    "note": "New residential towers of the 2010s and 2020s."
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.34
+   },
+   {
+    "use": "intl-flat-roof-metal-hall",
+    "weight": 0.2
+   },
+   {
+    "use": "intl-distribution-shed",
+    "weight": 0.08
+   },
+   {
+    "use": "intl-shed-with-office-annex",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.1
+   },
+   {
+    "id": "nor-verksted-trekledd",
+    "label": "Timber-clad workshop or quay warehouse",
+    "weight": 0.13,
+    "eras": "pre-1980",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7d2e25",
+       "weight": 0.4
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d2a94e",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8d8a82",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a8f8c",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.5,
+     "storey_m": 3.5,
+     "width": 0.3,
+     "height": 0.457,
+     "sill_m": 1.2,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7d2e25",
+       "weight": 0.4
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.3
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.0,
+     "height_m": 3.2
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "fibre_cement": 0.2,
+      "slate": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 20.0,
+     "depth_m": 11.0,
+     "roof_form": "gable",
+     "pitch_deg": 30
+    }
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "nor-roed-laave",
+    "label": "Red barn (laave)",
+    "weight": 0.38,
+    "eras": "1870-1970",
+    "note": "The barn bridge (ramp) and the masonry byre storey are not drawn.",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7d2e25",
+       "weight": 0.85
+      },
+      {
+       "colour": "#8f3a2c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d2a94e",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 4.0,
+     "storey_m": 3.5,
+     "width": 0.2,
+     "height": 0.371,
+     "sill_m": 1.4,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7d2e25",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.5,
+     "height_m": 3.5
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "fibre_cement": 0.15,
+      "slate": 0.15,
+      "concrete_tile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.4
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.15
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f3033",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 30.0,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 35
+    }
+   },
+   {
+    "id": "nor-vaaningshus-hvitt",
+    "label": "White farmhouse",
+    "weight": 0.25,
+    "eras": "1800-1950",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.8
+      },
+      {
+       "colour": "#d2a94e",
+       "weight": 0.12
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.08
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 2.7,
+     "width": 0.4,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      3
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3f5a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a6a",
+       "weight": 0.3
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.3,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.35,
+      "concrete_tile": 0.35,
+      "corrugated_metal": 0.15,
+      "pressed_metal_tile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4f57",
+       "weight": 0.35
+      },
+      {
+       "colour": "#2f3033",
+       "weight": 0.35
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 13.0,
+     "depth_m": 7.5,
+     "roof_form": "gable",
+     "pitch_deg": 35
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.8,
+     "width_share": 0.2
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.15
+   },
+   {
+    "id": "nor-stabbur",
+    "label": "Storehouse on posts (stabbur)",
+    "weight": 0.07,
+    "eras": "pre-1920",
+    "note": "The posts and the jettied upper storey are not drawn.",
+    "wall": {
+     "material": "timber_log",
+     "palette": [
+      {
+       "colour": "#7d2e25",
+       "weight": 0.45
+      },
+      {
+       "colour": "#3a2d24",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8d8a82",
+       "weight": 0.25
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.3,
+     "width": 0.0,
+     "height": 0.304,
+     "sill_m": 1.0,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7d2e25",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3a2d24",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.3
+      }
+     ],
+     "width_m": 0.9,
+     "height_m": 1.7
+    },
+    "roof": {
+     "materials": {
+      "slate": 0.3,
+      "corrugated_metal": 0.3,
+      "green_roof": 0.25,
+      "clay_pantile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4f57",
+       "weight": 0.3
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7d4a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 5.5,
+     "depth_m": 5.0,
+     "roof_form": "gable",
+     "pitch_deg": 35
+    }
+   },
+   {
+    "id": "nor-driftsbygning-ny",
+    "label": "Modern livestock building",
+    "weight": 0.1,
+    "eras": "1990-now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#7d2e25",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f8c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a78a66",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "base": {
+     "material": "concrete_panel",
+     "height_m": 1.5,
+     "colour": "#b9b7b0"
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 4.0,
+     "width": 0.3,
+     "height": 0.375,
+     "sill_m": 1.8,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#9a9c98"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#9a9c98",
+       "weight": 0.6
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.4
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 4.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.9,
+      "fibre_cement": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9aa0a3",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 45.0,
+     "depth_m": 20.0,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    }
+   },
+   {
+    "id": "nor-uthus-graatt",
+    "label": "Unpainted boathouse or outbuilding",
+    "weight": 0.05,
+    "eras": "pre-1960",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#8d8a82",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a2d24",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.4,
+     "width": 0.0,
+     "height": 0.333,
+     "sill_m": 1.0,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8d8a82",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3a2d24",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.2,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.4,
+      "slate": 0.25,
+      "green_roof": 0.2,
+      "stone_slab": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6f7d4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6c6a64",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 5.0,
+     "roof_form": "gable",
+     "pitch_deg": 38
+    }
+   }
+  ]
+ }
+}

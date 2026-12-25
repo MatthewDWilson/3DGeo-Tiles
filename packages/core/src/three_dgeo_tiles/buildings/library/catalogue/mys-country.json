@@ -1,0 +1,194 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "mys-banglo-dua-tingkat": {
+   "description": "Two-storey detached house of rendered brick, with a projecting front wing above a car porch, an upstairs balcony and hipped concrete tile roofs; the bungalow of the suburban housing estates (taman).",
+   "evidence": "Survey, medium for the weight: detached houses were 28.3% of living quarters in 2020 (mys-1), and in 2010 only 399,817 of the 2,416,210 detached houses counted by the census were in the formal property stock (mys-7, mys-8). Developers' bungalows were therefore cut from 0.57 of the class to 0.39 and kampung and village houses raised to 0.61. The look itself, its materials, sizes and colours are judgement; no material statistic was opened and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, detached_house (mys-1, mys-7, mys-8)"
+  },
+  "mys-banglo-moden": {
+   "description": "Two- or three-storey contemporary bungalow with boxy white and grey rendered volumes, large glazing, a flat or low mono-pitch roof and a wide car porch.",
+   "evidence": "Survey, medium for the weight: detached houses were 28.3% of living quarters in 2020 (mys-1), and in 2010 only 399,817 of the 2,416,210 detached houses counted by the census were in the formal property stock (mys-7, mys-8). Developers' bungalows were therefore cut from 0.57 of the class to 0.39 and kampung and village houses raised to 0.61. The look itself, its materials, sizes and colours are judgement; no material statistic was opened and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, detached_house (mys-1, mys-7, mys-8)"
+  },
+  "mys-banglo-moden-gelap": {
+   "description": "The contemporary bungalow in charcoal render with timber-look screens. Dark houses are uncommon in Malaysia; this is the one low-weight dark look.",
+   "evidence": "Survey, medium for the weight: detached houses were 28.3% of living quarters in 2020 (mys-1), and in 2010 only 399,817 of the 2,416,210 detached houses counted by the census were in the formal property stock (mys-7, mys-8). Developers' bungalows were therefore cut from 0.57 of the class to 0.39 and kampung and village houses raised to 0.61. The look itself, its materials, sizes and colours are judgement; no material statistic was opened and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, detached_house (mys-1, mys-7, mys-8)"
+  },
+  "mys-banglo-setingkat": {
+   "description": "Single-storey detached house of rendered brick with a concrete frame, louvred or sliding windows behind grilles, a car porch at the front and a hipped roof of concrete tiles. Also stands for the self-built single-storey masonry house of villages and small towns, which more often has a metal roof.",
+   "evidence": "Survey, medium for the weight: detached houses were 28.3% of living quarters in 2020 (mys-1), and in 2010 only 399,817 of the 2,416,210 detached houses counted by the census were in the formal property stock (mys-7, mys-8). Developers' bungalows were therefore cut from 0.57 of the class to 0.39 and kampung and village houses raised to 0.61. The look itself, its materials, sizes and colours are judgement; no material statistic was opened and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, detached_house (mys-1, mys-7, mys-8)"
+  },
+  "mys-bangsal": {
+   "description": "Open-sided shed of timber or steel posts under a metal roof, for machinery, fruit collection, drying or livestock.",
+   "evidence": "Survey, low: timber kampung houses (mys-18, mys-12) and longhouses (90,278 living quarters, mys-1; many rebuilt in brick or cement, mys-19) are described; nothing was found on farm sheds. The weight, sizes and colours are judgement and unchanged.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, rural_farm (mys-1, mys-12, mys-18, mys-19)"
+  },
+  "mys-bengkel": {
+   "description": "Small workshop, vehicle repair shop or store of rendered brick with a full-width shutter and a low metal roof.",
+   "evidence": "Survey, low: terraced factories and warehouses are the most traded built industrial type (mys-11) among 126,727 industrial units (mys-10); the stock by type was not opened. The weight was raised a little (0.30 to 0.35) for the terraced factory only. Materials, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, industrial (mys-10, mys-11)"
+  },
+  "mys-flat-kos-rendah": {
+   "description": "Five-storey walk-up block of low-cost flats: painted rendered brick on a concrete frame, open access corridors and stair towers, louvre windows, drying poles and a low metal or fibre cement roof.",
+   "evidence": "Survey, medium for the weight: flats, apartments and condominiums were 21.8% of living quarters in 2020 (mys-1); flats outnumbered apartments in 2010 (744 thousand to 499 thousand, mys-7; 817,422 flats and low-cost flats in the formal stock, mys-8) and apartments took most of the growth since. Flat looks were cut from 0.50 to 0.42 of the class. Counts are dwellings, not blocks. Materials, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, apartment (mys-1, mys-7, mys-8, mys-12, mys-13)"
+  },
+  "mys-flat-lama": {
+   "description": "Four-storey walk-up flats of the older town centres and public housing schemes, rendered and now weathered, with a flat or low-pitched roof and shops sometimes at street level.",
+   "evidence": "Survey, medium for the weight: flats, apartments and condominiums were 21.8% of living quarters in 2020 (mys-1); flats outnumbered apartments in 2010 (744 thousand to 499 thousand, mys-7; 817,422 flats and low-cost flats in the formal stock, mys-8) and apartments took most of the growth since. Flat looks were cut from 0.50 to 0.42 of the class. Counts are dwellings, not blocks. Materials, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, apartment (mys-1, mys-7, mys-8, mys-12, mys-13)"
+  },
+  "mys-kedai-kayu": {
+   "description": "One unit of a row. Two-storey timber-board shophouse of the small towns and new villages, with a folding timber shop front, shuttered windows above and a metal roof.",
+   "evidence": "Survey, low: the shophouse row with a covered walkway is described in mys-17 and 125,566 living quarters are in shophouses and offices (mys-1); no count of shop buildings was opened and no photograph was viewed. The weight, materials, sizes and colours are judgement and unchanged.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, shop_commercial (mys-1, mys-17)"
+  },
+  "mys-kedai-pejabat": {
+   "description": "Row unit or block of four or five storeys of shops below and offices above, rendered and painted, with a covered walkway, bands of windows and signboards; the commercial centre of most newer townships.",
+   "evidence": "Judgement: the survey found no source on office buildings. The type, its weight, sizes and colours are the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, office (none)"
+  },
+  "mys-kedai-setingkat": {
+   "description": "Single-storey row of small shops, eating places or workshops in rendered brick with roller shutters under a metal roof with a deep front awning.",
+   "evidence": "Survey, low: the shophouse row with a covered walkway is described in mys-17 and 125,566 living quarters are in shophouses and offices (mys-1); no count of shop buildings was opened and no photograph was viewed. The weight, materials, sizes and colours are judgement and unchanged.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, shop_commercial (mys-1, mys-17)"
+  },
+  "mys-kilang-teres": {
+   "description": "One unit of a row. Terrace or semi-detached factory of the light-industrial estates: a two-storey rendered office front with a roller door, and a tall single-storey production shed behind under a metal roof.",
+   "evidence": "Survey, low: terraced factories and warehouses are the most traded built industrial type (mys-11) among 126,727 industrial units (mys-10); the stock by type was not opened. The weight was raised a little (0.30 to 0.35) for the terraced factory only. Materials, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, industrial (mys-10, mys-11)"
+  },
+  "mys-kondo-rendah": {
+   "description": "Four- to six-storey condominium block of the 1990s in cream or peach render with balconies to every flat and hipped concrete tile roofs, set round a pool and car park.",
+   "evidence": "Survey, medium for the weight: flats, apartments and condominiums were 21.8% of living quarters in 2020 (mys-1); flats outnumbered apartments in 2010 (744 thousand to 499 thousand, mys-7; 817,422 flats and low-cost flats in the formal stock, mys-8) and apartments took most of the growth since. Flat looks were cut from 0.50 to 0.42 of the class. Counts are dwellings, not blocks. Materials, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, apartment (mys-1, mys-7, mys-8, mys-12, mys-13)"
+  },
+  "mys-menara-kondo": {
+   "description": "Condominium or serviced-apartment tower of 20 to 45 storeys in painted concrete, with balconies and air-conditioner ledges to every flat, above a multi-storey car-park podium (Klang Valley, Penang, Johor Bahru, Kota Kinabalu).",
+   "evidence": "Judgement: the survey gives only the count of flats and condominiums (mys-1) and the 18-storey public block (mys-13), not towers. The type, its weight, sizes and colours are the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, apartment and office (mys-1, mys-13)"
+  },
+  "mys-pangsapuri": {
+   "description": "Apartment block of 8 to 12 storeys with lifts, painted concrete and rendered brick in cream with coloured bands, small balconies with air-conditioner ledges, and often a tiled hip over the lift core.",
+   "evidence": "Survey, medium for the weight: flats, apartments and condominiums were 21.8% of living quarters in 2020 (mys-1); flats outnumbered apartments in 2010 (744 thousand to 499 thousand, mys-7; 817,422 flats and low-cost flats in the formal stock, mys-8) and apartments took most of the growth since. Flat looks were cut from 0.50 to 0.42 of the class. Counts are dwellings, not blocks. Materials, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, apartment (mys-1, mys-7, mys-8, mys-12, mys-13)"
+  },
+  "mys-pejabat-cat": {
+   "description": "Mid-rise office, government department, hospital or college block with a concrete frame, painted rendered walls and rows of windows under concrete sun-shading ledges.",
+   "evidence": "Judgement: the survey found no source on office buildings. The type, its weight, sizes and colours are the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, office (none)"
+  },
+  "mys-reban-ayam": {
+   "description": "Long narrow poultry house with open mesh or curtained sides, or a closed tunnel-ventilated shed, under a low metal roof, usually several side by side.",
+   "evidence": "Survey, low: timber kampung houses (mys-18, mys-12) and longhouses (90,278 living quarters, mys-1; many rebuilt in brick or cement, mys-19) are described; nothing was found on farm sheds. The weight, sizes and colours are judgement and unchanged.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, rural_farm (mys-1, mys-12, mys-18, mys-19)"
+  },
+  "mys-rumah-berkembar": {
+   "description": "A pair of two-storey semi-detached houses of rendered brick, mirrored about the party wall, each with a car porch, under a hipped concrete tile roof.",
+   "evidence": "Survey, medium for the weight: 627,916 semi-detached living quarters against 3,598,545 terrace, link and cluster in 2020 (mys-1), so 0.14 of this class. The survey counts semi-detached houses as detached; the pack keeps them here. Materials, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, terrace_row (mys-1, mys-8, mys-9, mys-15, mys-16)"
+  },
+  "mys-rumah-kampung-batu": {
+   "description": "Kampung house rebuilt or extended in rendered brick: a masonry ground floor, often with a timber upper part kept from the older house, and a long gabled metal roof with a car porch.",
+   "evidence": "Survey, medium for the group, low for this look: kampung and village houses are about five in six detached houses (mys-1, mys-7, mys-8). That many have been rebuilt in masonry is the writer's knowledge; the weight was raised from 0.16 to 0.27 to carry the group. Materials, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, detached_house (mys-1, mys-7, mys-8)"
+  },
+  "mys-rumah-kampung-kayu": {
+   "description": "Malay kampung house: a timber-board house raised on posts, with a main house (rumah ibu), a kitchen wing behind and an entrance porch (anjung) with steps, tall shuttered windows and a gabled metal roof. Found in villages across the peninsula and, in plainer forms, in Sabah and Sarawak.",
+   "evidence": "Survey, medium for the group, low for this look: kampung and village houses are about five in six detached houses (mys-1, mys-7, mys-8), and the timber house on stilts is described in mys-18 and the timber rural houses of the public programme in mys-12. How the group divides between timber (0.34 with the plank house) and masonry (0.27) is judgement, as are sizes and colours.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, detached_house (mys-1, mys-7, mys-8)"
+  },
+  "mys-rumah-kampung-tani": {
+   "description": "The smallholder's kampung house in its plain form: timber boards on low posts with shuttered windows and a gabled metal roof, among fruit trees, rubber or paddy land.",
+   "evidence": "Survey, low: timber kampung houses (mys-18, mys-12) and longhouses (90,278 living quarters, mys-1; many rebuilt in brick or cement, mys-19) are described; nothing was found on farm sheds. The weight, sizes and colours are judgement and unchanged.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, rural_farm (mys-1, mys-12, mys-18, mys-19)"
+  },
+  "mys-rumah-kedai": {
+   "description": "One unit of a row. The modern shophouse (rumah kedai): a 6.1 m wide concrete-frame unit of two or three storeys, a shop behind roller shutters under a covered five-foot way, offices or flats above behind a band of windows and signboards. Built in rows in every town and housing estate.",
+   "evidence": "Survey, low: the shophouse row with a covered walkway is described in mys-17 and 125,566 living quarters are in shophouses and offices (mys-1); no count of shop buildings was opened and no photograph was viewed. The weight, materials, sizes and colours are judgement and unchanged.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, shop_commercial (mys-1, mys-17)"
+  },
+  "mys-rumah-kedai-lama": {
+   "description": "One unit of a row. Old two-storey shophouse of the town centres (George Town, Melaka, Ipoh, Kuala Lumpur, Kuching and most small towns): rendered brick, timber-shuttered upper windows, a covered five-foot way and a steep clay tile roof.",
+   "evidence": "Survey, low: the shophouse row with a covered walkway is described in mys-17 and 125,566 living quarters are in shophouses and offices (mys-1); no count of shop buildings was opened and no photograph was viewed. The weight, materials, sizes and colours are judgement and unchanged.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, shop_commercial (mys-1, mys-17)"
+  },
+  "mys-rumah-panjang": {
+   "description": "Longhouse of Sarawak in its present-day form: a very long single- or two-storey row of family rooms behind a shared covered gallery, of timber boards or rendered block under one metal roof.",
+   "evidence": "Survey, low: timber kampung houses (mys-18, mys-12) and longhouses (90,278 living quarters, mys-1; many rebuilt in brick or cement, mys-19) are described; nothing was found on farm sheds. The weight, sizes and colours are judgement and unchanged.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, rural_farm (mys-1, mys-12, mys-18, mys-19)"
+  },
+  "mys-rumah-papan": {
+   "description": "Plain single-storey house of painted timber boards on a concrete slab, with a low gabled metal roof: the house of the new villages, small towns and estate edges.",
+   "evidence": "Survey, medium for the group, low for this look: plain timber houses belong to the self-built majority of detached houses (mys-1, mys-7, mys-8, mys-12). The weight (0.12), sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, detached_house (mys-1, mys-7, mys-8)"
+  },
+  "mys-rumah-pekerja-ladang": {
+   "description": "Single-storey house of the oil-palm and rubber estates and land settlement schemes: a plain rendered or boarded box, alone or in short rows, under a low metal roof.",
+   "evidence": "Survey, low: timber kampung houses (mys-18, mys-12) and longhouses (90,278 living quarters, mys-1; many rebuilt in brick or cement, mys-19) are described; nothing was found on farm sheds. The weight, sizes and colours are judgement and unchanged.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, rural_farm (mys-1, mys-12, mys-18, mys-19)"
+  },
+  "mys-teres-dua-tingkat": {
+   "description": "One house of a row. The double-storey terrace house, on a plot about 6.7 m by 21 m (22 by 70 ft), of rendered brick with a concrete frame: a car porch and sliding door below, a balcony or window above, and a continuous concrete tile roof. The commonest urban house in Malaysia.",
+   "evidence": "Survey, medium for the weight: terrace, link and cluster houses were 37.6% of living quarters in 2020 and semi-detached 6.6% (mys-1); of terraces launched in 2024, 59% had two or three storeys and 41% one (mys-9). The form is described in mys-15 and mys-16. Materials, sizes, colours and windows are judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, terrace_row (mys-1, mys-8, mys-9, mys-15, mys-16)"
+  },
+  "mys-teres-kos-rendah": {
+   "description": "One house of a row. Small low-cost single-storey terrace house under 5 m wide with a plain rendered front, louvre windows and a low roof of fibre cement or metal sheet.",
+   "evidence": "Survey, medium for the weight: low-cost houses were 574,963 of the formal stock of 2010, about a fifth of the terraced and low-cost total (mys-8), so the weight was raised from 0.13 to 0.18. Materials, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, terrace_row (mys-1, mys-8, mys-9, mys-15, mys-16)"
+  },
+  "mys-teres-moden-kelabu": {
+   "description": "One house of a row. Recent two-storey terrace house finished in mid and dark grey render with a mono-pitch metal roof; the nearest thing to a dark house in ordinary Malaysian estates.",
+   "evidence": "Survey, medium for the weight: terrace, link and cluster houses were 37.6% of living quarters in 2020 and semi-detached 6.6% (mys-1); of terraces launched in 2024, 59% had two or three storeys and 41% one (mys-9). The form is described in mys-15 and mys-16. Materials, sizes, colours and windows are judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, terrace_row (mys-1, mys-8, mys-9, mys-15, mys-16)"
+  },
+  "mys-teres-setingkat": {
+   "description": "One house of a row. Single-storey terrace house about 6.1 m wide with a car porch, a door and one window to the front, under a long gabled concrete tile roof.",
+   "evidence": "Survey, medium for the weight: terrace, link and cluster houses were 37.6% of living quarters in 2020 and semi-detached 6.6% (mys-1); of terraces launched in 2024, 59% had two or three storeys and 41% one (mys-9). The form is described in mys-15 and mys-16. Materials, sizes, colours and windows are judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, terrace_row (mys-1, mys-8, mys-9, mys-15, mys-16)"
+  },
+  "mys-teres-tiga-tingkat": {
+   "description": "One house of a row. Three-storey terrace or strata town house in white and grey render with full-height glazing and a flat or low metal roof.",
+   "evidence": "Survey, medium for the weight: terrace, link and cluster houses were 37.6% of living quarters in 2020 and semi-detached 6.6% (mys-1); of terraces launched in 2024, 59% had two or three storeys and 41% one (mys-9). The form is described in mys-15 and mys-16. Materials, sizes, colours and windows are judgement; no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/MYS.md, mys-country, terrace_row (mys-1, mys-8, mys-9, mys-15, mys-16)"
+  }
+ }
+}

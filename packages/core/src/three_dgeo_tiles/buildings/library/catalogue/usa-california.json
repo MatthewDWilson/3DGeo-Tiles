@@ -1,0 +1,140 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "craftsman-bungalow": {
+   "description": "The California bungalow: one or one and a half storeys in wood clapboard or shingle, earth colours, a low gable roof with very deep eaves and exposed rafters, and a wide front porch on heavy tapered posts.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (the survey's residential shares rest on RECS microdata and were not used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "dark-sided-modern": {
+   "description": "Recent houses and rebuilds in charcoal, navy or black board, fibre-cement or dark stucco with black window frames; rare in California, where pale stucco rules, but a real recent type in the cities and the hills.",
+   "evidence": "Changed copy of the usa-midwest look with the same id and label; differs in weight, base, roof materials or colours. Dark houses are rare here; kept as the one low-weight dark look. Weight and colours: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "dingbat": {
+   "description": "The Los Angeles dingbat and its cousins across the state: a two- or three-storey stucco box on a single house lot, the upper floors carried on thin posts over open parking at the front, a blank or decorated street wall in pastel stucco, sliding aluminium windows, a flat roof.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement. Colours: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "flat-roof-modern": {
+   "description": "Mid-century modern tract houses (Eichler and similar): one storey, vertical board walls nearly blank to the street, glass walls to a court or garden, a flat or very low roof with broad fascias.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (the survey's residential shares rest on RECS microdata and were not used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "gable-timber-barn": {
+   "description": "Older gabled timber barns of the north coast, the Sierra foothills and the coastal valleys, in unpainted weathered redwood boards or barn red.",
+   "evidence": "Changed copy of the usa-midwest look with the same id and label; differs in weight, base, wall colours. Weight, colours and sizes: judgement; the survey has no statistic for this class. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "packing-house": {
+   "description": "Fruit, nut and vegetable packing houses, wineries' production sheds and cold stores: long sheds in corrugated metal or board, beside a road or railway siding, with loading doors along one side.",
+   "evidence": "Type, weight, colours and size: judgement; the survey has no statistic for this class. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "podium-midrise": {
+   "description": "The post-2010 '5-over-1' of the California cities: four or five timber-framed storeys over a concrete ground floor of shops or parking, in smooth stucco, fibre-cement and metal panels in white, grey, charcoal and an accent colour, flat roof.",
+   "evidence": "Changed copy of the usa-midwest look with the same id and label; differs in weight, base, wall colours. Carries the dark share of this class (a fifth of the palette). Weight: judgement (the survey's RECS-based residential shares were not used). Colours and sizes: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "prewar-stucco-apartment": {
+   "description": "Four- to six-storey apartment buildings and residential hotels of the 1910s to 1930s in San Francisco, Oakland, Los Angeles and Long Beach: stucco or buff brick, regular sash windows, fire escapes, a cornice and a flat roof.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (the survey's residential shares rest on RECS microdata and were not used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "shed-roof-townhouse": {
+   "description": "One house of a row. Townhouse groups of the 1970s in the Sea Ranch manner: steep single-pitch roofs facing different ways, vertical board or stucco walls in brown and grey, few windows to the street.",
+   "evidence": "Type: the compiler's knowledge; the survey gives shed roofs a tenth of the row houses by judgement. Weight and colours: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "sided-ranch": {
+   "description": "The wood-sided ranch house of the north coast, the Bay Area and the foothills: board or lap siding in muted colours on a slab, a low gable roof with deep eaves and a garage wing.",
+   "evidence": "Changed copy of the usa-midwest look with the same id and label; differs in weight, base, note, roof materials or colours, typical building, wall colours. Weight: judgement (the survey's RECS-based residential shares were not used). Colours and sizes: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "sided-walk-up": {
+   "description": "Timber-framed two- and three-storey apartment buildings in wood or fibre-cement siding and shingle, most common in the Bay Area and the north: open stairs, stacked balconies, gable or hip shingle roofs.",
+   "evidence": "Changed copy of the usa-midwest look with the same id and label; differs in weight, base, roof materials or colours. Weight: judgement (the survey's RECS-based residential shares were not used). Colours and sizes: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "spanish-revival-bungalow": {
+   "description": "Spanish Colonial Revival and Mission Revival houses of the 1920s and 1930s: white or cream rough stucco, a low red clay barrel-tile roof (or a flat roof behind a tiled parapet), small deep-set windows, an arched entry or porch.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (the survey's residential shares rest on RECS microdata and were not used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "spanish-tile-shop": {
+   "description": "Freestanding shops, restaurants, banks and small shopping courts in the Spanish or Mission manner: white or tan stucco, a red clay-tile hip roof, an arcade or deep porch along the front.",
+   "evidence": "Type: the survey's text or the compiler's knowledge. Weight: judgement, guided by the survey's wall shares for this class, which scale the published CBECS 2018 tables by census division. Colours, windows and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "stucco-courtyard-block": {
+   "description": "Two-storey stucco apartment buildings wrapped round a planted court or pool open to the street: Spanish Revival courts of the 1920s with tile roofs and the plainer garden courts of the 1950s.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (the survey's residential shares rest on RECS microdata and were not used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "stucco-duplex": {
+   "description": "Drawn as the pair. One-storey stucco duplexes and bungalow-court units: two small units under one low hip or gable roof, a door and a small stoop each.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (the survey's residential shares rest on RECS microdata and were not used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "stucco-industrial-unit": {
+   "description": "One-storey light-industrial and workshop buildings in stucco over timber frame or block, often several units in a row, each with a roller door and a small office window, flat or bowstring roof.",
+   "evidence": "Type: the survey's text or the compiler's knowledge. Weight: judgement, guided by the survey's wall shares for this class, which scale the published CBECS 2018 tables by census division. Colours, windows and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "stucco-main-street-block": {
+   "description": "Older main-street and streetcar-strip shop buildings: one or two storeys built to the pavement, stucco or painted brick above a glazed shopfront, a parapet with a little Spanish or Art Deco ornament, a flat roof.",
+   "evidence": "Type: the survey's text or the compiler's knowledge. Weight: judgement, guided by the survey's wall shares for this class, which scale the published CBECS 2018 tables by census division. Colours, windows and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "stucco-ranch": {
+   "description": "The post-war California tract house: one storey on a slab, stucco over timber frame in pale earth colours, wide sliding or picture windows, a low gable or hip roof with deep eaves, and a two-car garage wing facing the street.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (the survey's residential shares rest on RECS microdata and were not used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "stucco-ranch-farmhouse": {
+   "description": "Central Valley and coastal-valley farmhouses: one-storey stucco or board houses like those of the towns, under low gable or hip shingle roofs, with a porch and shade trees.",
+   "evidence": "Type, weight, colours and size: judgement; the survey has no statistic for this class. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "stucco-tile-two-storey": {
+   "description": "The tract house since 1980: two storeys close to its neighbours, stucco in beige and tan, a concrete or clay tile hip roof with short eaves, arched or square recessed entry, and a garage wing in front.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (the survey's residential shares rest on RECS microdata and were not used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "stucco-townhouse-row": {
+   "description": "One house of a row. Stucco townhouse and condominium groups: two storeys, beige and tan stucco, a shared gable or hip roof in tile or shingle, garages in front or in a rear lane.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement (the survey's residential shares rest on RECS microdata and were not used). Colours, windows, door, porch and size: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  },
+  "victorian-timber-row": {
+   "description": "One house of a row. San Francisco's Victorian and Edwardian houses: narrow, deep, two or three storeys over a raised basement or garage, painted redwood siding in many colours, a bay window, a bracketed cornice hiding a flat or low roof, and steps up to the door.",
+   "evidence": "Type: the survey's text (literature). Weight: judgement. Colours: judgement. Written without web requests, from the survey page and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/USA.md"
+  }
+ }
+}

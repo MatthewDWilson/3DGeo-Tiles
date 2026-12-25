@@ -1,0 +1,200 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "ken-apartment-tower": {
+   "description": "The fifteen- to twenty-five-storey apartment towers of the inner Nairobi suburbs, rendered concrete with glazed balconies.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: no source for this type"
+  },
+  "ken-arcade-shophouse": {
+   "description": "The bazaar-street shop of the older town centres: a shop behind an arcade over the pavement and the family's rooms above, with a dated parapet.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: no source for this type"
+  },
+  "ken-block-bungalow": {
+   "description": "A plastered and painted block or brick bungalow under a hipped roof of box-profile sheet in blue, maroon or green.",
+   "evidence": "Census 2019 walls: mud or cow dung 27.5%, stone 16.5%, concrete 16.3%, bricks 10.2% of households (ken-1, ken-2). Weight kept at 0.15 for concrete and block houses outside the towns; tile-look roofs kept at 0.10. Now on an L plan, replacing the maisonette as the second non-rectangular house; that choice, size and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-1, ken-2, ken-7"
+  },
+  "ken-brick-house": {
+   "description": "A house of locally fired red brick, the leading wall in Makueni, Kitui and Machakos and common elsewhere, with a two-pitch or hipped iron-sheet roof.",
+   "evidence": "Census 2019 walls: mud or cow dung 27.5%, stone 16.5%, concrete 16.3%, bricks 10.2% of households (ken-1, ken-2). Brick leads in Makueni (55.7%), Kitui and Machakos (ken-1), not in the west as the draft said. Weight 0.10 to 0.12. Size and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-1, ken-6"
+  },
+  "ken-commercial-plaza": {
+   "description": "The five- to eight-storey town-centre plaza of shops and offices, with bands of blue or green reflective glass between tiled or painted spandrels.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: no source for this type"
+  },
+  "ken-council-estate-row": {
+   "description": "One house of a row: the single-storey terraces of the 1940s to 1970s municipal and railway estates.",
+   "evidence": "Literature: Nairobi's ageing public housing is rows of stone houses near the centre with added rooms (ken-16, ken-28). Weight, roof and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-16, ken-28"
+  },
+  "ken-council-flats": {
+   "description": "Three- and four-storey walk-up flats of the 1950s to 1970s council, railway and civil-service estates.",
+   "evidence": "Literature: blocks built for rehousing and old public estates are named (ken-16, ken-22) but not described. Weight, form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-16, ken-22"
+  },
+  "ken-cow-shed": {
+   "description": "The zero-grazing unit and store of a highland smallholding: off-cut timber on poles under a mono-pitch iron-sheet roof, open on one side.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: no source for this type"
+  },
+  "ken-farm-block-house": {
+   "description": "The permanent farmhouse that replaces the mud one: stone, brick or block, plastered at least at the front, a hipped coloured sheet roof and a small porch.",
+   "evidence": "Census 2019 walls: mud or cow dung 27.5%, stone 16.5%, concrete 16.3%, bricks 10.2% of households (ken-1, ken-2). Permanent dwellings are 94% concrete, stone or brick (ken-15). Weight unchanged; form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-1, ken-15"
+  },
+  "ken-farm-mud-house": {
+   "description": "The main house of a smallholding: mud on poles, smoothed or plastered, under a hipped iron-sheet roof.",
+   "evidence": "Statistics: about 41% of rural houses have mud and cow-dung walls, 50 to 80% in many counties (ken-3, ken-1); 93.9% of owned dwellings were built by the household (ken-2). Weight 0.28 to 0.30. Form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-1, ken-2, ken-3"
+  },
+  "ken-farm-store-mabati": {
+   "description": "A store, kitchen or poultry house of iron sheet beside the farmhouse.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: no source for this type"
+  },
+  "ken-godown": {
+   "description": "The godown: a warehouse with stone or block walls, high-level vents or windows, a steel-trussed iron-sheet roof and a sliding or roller door.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: no source for this type"
+  },
+  "ken-jua-kali-shed": {
+   "description": "The informal-sector workshop: a pole or steel frame with an iron-sheet roof and part-sheeted sides.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: no source for this type"
+  },
+  "ken-mabati-house": {
+   "description": "A house with walls and roof of iron sheet on a timber frame, in town settlements and on smallholdings.",
+   "evidence": "Statistics: iron-sheet walls were 4.7% of the 2015-16 sample and 9.2% of rented dwellings (ken-6, ken-10), and lead in Kajiado (ken-1); the 2019 national share was not found. Weight 0.12 to 0.09. Size and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-1, ken-6, ken-10, ken-16"
+  },
+  "ken-mabati-kiosk": {
+   "description": "A small shop, food stall or workshop of iron sheet on a timber frame at the roadside.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: no source for this type"
+  },
+  "ken-makuti-house": {
+   "description": "The rectangular mud house under a hipped roof of palm-leaf (makuti) or grass thatch, of the coast and of the remoter west and north.",
+   "evidence": "Statistics: thatch or makuti roofs 13.6% of the 2015-16 sample, falling (ken-7); manyatta or traditional houses 14.0% (ken-5). Weight 0.12 to 0.10. Round and dung-plastered pastoral houses (ken-26) cannot be expressed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-5, ken-7, ken-26"
+  },
+  "ken-modern-apartments": {
+   "description": "The newer city apartment block with glazed balconies and sliding doors, white and grey render.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: no source for this type"
+  },
+  "ken-mud-house-mabati": {
+   "description": "The commonest rural house: mud on a pole frame, sometimes plastered, small shuttered windows, a hipped or two-pitch iron-sheet roof.",
+   "evidence": "Census 2019 walls: mud or cow dung 27.5%, stone 16.5%, concrete 16.3%, bricks 10.2% of households (ken-1, ken-2). About 41% of rural houses are mud (ken-3) and iron sheets roof 80.3% of households (ken-2). Weight raised from 0.24 to 0.32: by building, not household, because stone and concrete households are largely in town flats and rows. Hipped form, size and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-1, ken-2, ken-3, ken-6"
+  },
+  "ken-mud-house-thatch": {
+   "description": "The older rural house that iron sheets are replacing: mud on a pole frame under a steep hipped roof of grass or, at the coast, palm-leaf (makuti) thatch, with one door and small shuttered openings.",
+   "evidence": "New in 0.2.0. Statistics: grass, thatch or makuti roofs were 13.6% of the 2015-16 sample and manyatta or traditional houses 14.0% (ken-7, ken-5); at most 11.5% of roofs in 2019 were neither iron nor concrete (ken-2). Weight 0.07 for the rectangular ones; form, size and colours are the writer's knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-2, ken-5, ken-7, ken-26"
+  },
+  "ken-plastered-flats-tiled": {
+   "description": "The four- and five-storey middle-income apartment block in a walled compound, plastered and painted, with a hipped clay-tile roof and balconies.",
+   "evidence": "Judgement: no source describes middle-income blocks. Tiles are 2.1% of rented dwellings' roofs (ken-11), so the weight falls from 0.15 to 0.13.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-11"
+  },
+  "ken-row-maisonette": {
+   "description": "One house of a row: the two-storey maisonettes of gated estates and older housing schemes.",
+   "evidence": "Statistics: maisonettes are 0.7% of the 2015-16 sample and 1.6% of renters (ken-5, ken-9), so the weight falls from 0.25 to 0.10 and the detached maisonette is dropped. Form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-5, ken-9"
+  },
+  "ken-row-rooms-mabati": {
+   "description": "The whole row: rental rooms of iron sheet on a timber frame, the ordinary building of the informal settlements.",
+   "evidence": "Statistics: iron-sheet walls are 9.2% of rented dwellings and shanties 9.5% of renters (ken-10, ken-9); Nairobi's shacks have iron-sheet roofs and iron-sheet or mud walls, one storey, rooms of about 9 square metres (ken-16). Weight cut from 0.25 to 0.13.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-9, ken-10, ken-16"
+  },
+  "ken-row-rooms-mud": {
+   "description": "The whole row: rooms of mud on poles under rusted iron sheet, in the older parts of the settlements and in small trading centres.",
+   "evidence": "Statistics: mud with wood or cement is 17.2% of rented dwellings (ken-10); mud walls in Nairobi's shacks (ken-16). Weight raised from 0.10 to 0.15.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-10, ken-16"
+  },
+  "ken-row-rooms-stone": {
+   "description": "The whole row: a line of single rental rooms on a plot, each with a door and one window, stone or block under a mono-pitch iron-sheet roof.",
+   "evidence": "Statistics: rented dwellings in the 2012/13 housing survey sample are stone for 40.8% and brick or block for 22.6% (ken-10); the landhi, a row of rooms, housed 10.9% of the 2015-16 sample (ken-5). Weight raised from 0.25 to 0.36. Form, size and colours are the writer's knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-5, ken-9, ken-10, ken-11"
+  },
+  "ken-shop-row-veranda": {
+   "description": "The row of small shops of every market centre: block or stone, a parapet front painted in a brand's colours, steel double doors and a veranda on posts.",
+   "evidence": "Judgement: the survey found no source that describes this type or its share (see the gaps in the country page). Weight, size and every colour are the first draft's, from the writer's general knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: no source for this type"
+  },
+  "ken-shop-with-rooms-above": {
+   "description": "A two- to four-storey building on a town plot with shops on the ground floor and rooms or offices above, often with reinforcing bars left standing for another floor.",
+   "evidence": "Literature: shops occupy the ground floors of tenement buildings (ken-17). Weight, size and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-17"
+  },
+  "ken-stone-bungalow": {
+   "description": "A single-storey house of machine-cut or hand-dressed grey stone, left bare with pointed joints or plastered at the front, steel windows with grilles, a hipped roof of coloured sheet or tile.",
+   "evidence": "Census 2019 walls: mud or cow dung 27.5%, stone 16.5%, concrete 16.3%, bricks 10.2% of households (ken-1, ken-2). Stone leads in Kiambu, Mombasa, Nakuru and Murang'a (ken-1); machine-cut stone needs little plaster (ken-24). Weight cut from 0.20 to 0.14 because much of the stone share is rented rooms and flats (ken-10). Tile roofs cut from 0.35 to 0.15: tiles are 0.3 to 2.1% of sampled roofs (ken-7, ken-11). No photograph could be viewed, so colours, windows and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-1, ken-7, ken-10, ken-11, ken-24, ken-25"
+  },
+  "ken-stone-flats": {
+   "description": "Four- to six-storey blocks of flats filling a whole plot: machine-cut stone left bare at the sides and plastered or painted at the front, open stairs, small balconies, water tanks on the roof slab.",
+   "evidence": "Literature: tenements of quarry stone with steel and concrete, 5 to 10 walk-up storeys, covering the whole plot (ken-16); flats house 15.1% of renters and concrete roofs 7.5% of rented dwellings (ken-9, ken-11). Weight 0.38 to 0.33 in favour of the taller tenement. Bare sides with a finished front are the writer's knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-9, ken-11, ken-16, ken-18, ken-19"
+  },
+  "ken-swahili-plan-house": {
+   "description": "The whole building: a single-storey house of six to ten rooms on either side of a central corridor, let room by room, with a hipped iron-sheet roof and a veranda to the street; stone, block or mud walls, plastered.",
+   "evidence": "New in 0.2.0. Statistics: the 'Swahili' dwelling type housed 8.2% of the 2015-16 sample and 28.2% of renting households in 2012/13 (ken-5, ken-9), a type the draft had only as the old coral-stone town house. No source opened defines it: the corridor plan, size and colours are the writer's knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-5, ken-9"
+  },
+  "ken-swahili-town-house": {
+   "description": "One house of a row: the lime-plastered coral-stone houses of the old towns of Mombasa and Lamu, two storeys on a narrow street, with a carved door and a stone bench beside it.",
+   "evidence": "Literature: coral stone and mangrove poles, whitewashed fronts, carved doors, stone benches and balconies in Mombasa and Lamu (ken-20, ken-21). Weight 0.05 to 0.04; flat roof and size are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-20, ken-21, ken-30"
+  },
+  "ken-tenement-highrise": {
+   "description": "Seven- to nine-storey tenements of single rooms and bedsitters on one plot in the dense estates of Nairobi, brightly painted or faced with ceramic tile at the front.",
+   "evidence": "Literature: about eight floors is usual, sometimes ten, with shops below (ken-17); up to eight, back to back, no lifts (ken-18); 36% of Nairobi's households live in single-room tenements (ken-16). Weight raised from 0.20 to 0.27. Painted or tiled fronts and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-16, ken-17, ken-18"
+  },
+  "ken-timber-house": {
+   "description": "The house of the central highlands, where timber is the leading wall in Meru, Nyeri, Nyandarua and Laikipia: vertical sawn boards or off-cuts on a pole frame, weathered dark brown, under an iron-sheet roof. This is the country's dark house.",
+   "evidence": "Statistics: timber is the leading wall in Meru (57.8%), Nyeri (51.6%), Tharaka-Nithi, Laikipia, Nyandarua and Kirinyaga (ken-1); wood planks were 9.7% of the 2015-16 sample, unweighted (ken-6). Weight 0.07 to 0.11. The 2019 national share was not found; colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KEN.md: ken-1, ken-6"
+  }
+ }
+}

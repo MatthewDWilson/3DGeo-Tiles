@@ -1,0 +1,62 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "east-fachwerk-row-house": {
+   "description": "One house of a row: a half-timbered house of the Harz foreland and Thuringian towns (Quedlinburg, Wernigerode, Stolberg, Schmalkalden), eaves to the street, a steep tiled roof.",
+   "evidence": "Share: the survey row's half-timber share (0.04, judgement). Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "east-gruenderzeit-klinker-block": {
+   "description": "A four-storey tenement of 1870 to 1918 faced in yellow or red facing brick with pale stucco or sandstone surrounds, as in Leipzig, Halle, Magdeburg, Chemnitz and Görlitz.",
+   "evidence": "Share: the survey row's brick share (0.12, judgement), rounded. Colours: the survey's #c9a86a and #9c4a36. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "east-gruenderzeit-office": {
+   "description": "A stuccoed office, court, post or administration building of 1870 to 1918 with tall windows, a stone base and a slated mansard roof; still the usual public and office building in eastern town centres.",
+   "evidence": "Share: judgement, from the age of the eastern stock and the survey's mansard share for offices (0.05). Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "east-old-village-putz-house": {
+   "description": "The plain single-storey house of the Brandenburg, Saxony-Anhalt and north Saxon villages and small towns: a long rendered front with its eaves to the street, a steep plain-tiled roof, a wing running back into the yard.",
+   "evidence": "Share: judgement, guided by the Saxon census (51.6% of buildings with dwellings built to 1949, deu-2) and the survey's region note on Brandenburg's villages. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "east-small-town-row-house": {
+   "description": "One house of a row: the two-storey rendered house of the closed streets of eastern small towns, three or four windows wide, a steep plain-tiled roof, often a carriage door beside the house door.",
+   "evidence": "Share: judgement, guided by the Saxon census (half the stock built to 1949; 18.6% of buildings in a row, which also counts apartment blocks, deu-2). Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "gdr-row-house": {
+   "description": "One house of a row: a two-storey row house of the GDR period with grey-brown scratched render, many since re-rendered in pale colours.",
+   "evidence": "Share and all values: judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "gdr-type-house": {
+   "description": "The standard single-family house of the GDR (series such as EW 58 and EW 65): a compact one-and-a-half-storey house with a steep gable roof and rough grey-brown scratched render.",
+   "evidence": "Share: judgement, guided by the Saxon census (20.9% of buildings with dwellings built 1950-1989, most of them in estates of blocks). Form and colours: the writer's knowledge. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "thuringian-slate-hung-house": {
+   "description": "A house of the Thuringian Slate Mountains, the Thuringian Forest, the Vogtland and the Ore Mountains: a timber frame hung with dark blue-grey slate on walls and roof, white window surrounds.",
+   "evidence": "Share: the survey row's slate-hung share (0.04) plus part of its half-timber share, by judgement. Region: literature (deu-15). Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  },
+  "umgebinde-house": {
+   "description": "The house of Upper Lusatia and northern Bohemia's edge: a log-built living room standing inside a frame of timber posts and arches that carries a timber-framed, often slate-hung upper floor and a steep roof.",
+   "evidence": "Form and count: literature (about 19,000 survive, more than 6,000 in Upper Lusatia, deu-33). Share: the survey row's log and slate-hung shares (0.03 and 0.04), by judgement. Written from the survey and the writer's own knowledge; no web request was made.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DEU.md"
+  }
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "phl-apartment-row": {
+   "description": "One house of a row. What Filipinos call an apartment: a row of two-storey rental units, each with its own street door, in older parts of Manila and the provincial cities.",
+   "evidence": "Units in an apartment, accessoria or row house are 6.5% of occupied units; four units in five nationally are in one-storey buildings and only 2.0% in three-storey ones (phl-1). So the single-storey rowhouse is raised from .30 to .36, the two-storey townhouse cut from .28 to .20 and the three-storey one from .12 to .04. No statistic gives storeys or materials of row houses alone; the split, colours and sizes are judgement. Estates: phl-24, phl-27 (page text only).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-block-walled-warehouse": {
+   "description": "The warehouse (bodega) of port districts and provincial towns: hollow-block walls to the eaves, painted or bare, high vents, steel trusses and an iron roof.",
+   "evidence": "Judgement. The survey (PHL.md) found no source that describes or counts this type; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-boarding-house": {
+   "description": "A three- or four-storey building of rented rooms near a university or workplace, filling a narrow house lot.",
+   "evidence": "Weights raised (.25 to .36 and .08 to .14) and both drawn at three storeys: units in multi-unit residential buildings other than condominiums are 2.1% of occupied units, three times the condominium share, and only 1.5% of units are in buildings of more than three storeys (phl-1). No source read describes these buildings; the split between them, colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-concrete-block-bungalow": {
+   "description": "The ordinary Filipino house in towns and barangays: one storey of plastered and painted concrete hollow block under a low galvanised iron roof, with jalousie or sliding windows behind steel grilles and a small covered terrace at the door.",
+   "evidence": "Weight raised from .30 to .36 and the footprint cut from 72 to about 45 m2: in the 2020 census 60.4% of occupied units have outer walls of concrete, brick or stone, 79.4% are in one-storey buildings, 85.9% have galvanized iron roofs and 65% have under 50 m2 (phl-1, read at second hand). This look and the bare-block and two-storey looks together carry that 60%. The census does not name hollow block (see phl-4 for the survey category). Plaster, colours, roof form and windows are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-duplex-pair": {
+   "description": "Two houses under one roof, drawn as the pair: the duplex model of middle-income subdivisions.",
+   "evidence": "Weight raised from .10 to .18 and drawn single-storey: units in a duplex are 3.0% of occupied units against 6.5% in rows and apartments (phl-1). Its materials and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-farm-block-house": {
+   "description": "The farm family's house today: the single-storey plastered hollow-block house with a terrace, beside the road or the rice fields.",
+   "evidence": "Rural houses of three communities studied were timber-framed, clad in bamboo, woven palm or boards, on posts, with gable or hipped roofs (phl-5); the bamboo house on posts is the lowland tradition (phl-7); nationally 60.4% of units have concrete walls, 14.5% wood and 11.1% bamboo and the like, and 4.7% a thatch roof (phl-1). The wooden farmhouse is raised a little against the block one, thatch is cut on the hut and footprints are reduced. No rural table could be read: the weights are estimates and the colours judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-farm-light-material-house": {
+   "description": "The lighter farmhouse: a timber frame on short posts with board, plywood or woven bamboo walls and a galvanised iron roof.",
+   "evidence": "Rural houses of three communities studied were timber-framed, clad in bamboo, woven palm or boards, on posts, with gable or hipped roofs (phl-5); the bamboo house on posts is the lowland tradition (phl-7); nationally 60.4% of units have concrete walls, 14.5% wood and 11.1% bamboo and the like, and 4.7% a thatch roof (phl-1). The wooden farmhouse is raised a little against the block one, thatch is cut on the hut and footprints are reduced. No rural table could be read: the weights are estimates and the colours judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-farm-nipa-hut": {
+   "description": "The bamboo and thatch hut in the fields or the yard, used as a house, a rest shelter or a store.",
+   "evidence": "Rural houses of three communities studied were timber-framed, clad in bamboo, woven palm or boards, on posts, with gable or hipped roofs (phl-5); the bamboo house on posts is the lowland tradition (phl-7); nationally 60.4% of units have concrete walls, 14.5% wood and 11.1% bamboo and the like, and 4.7% a thatch roof (phl-1). The wooden farmhouse is raised a little against the block one, thatch is cut on the hut and footprints are reduced. No rural table could be read: the weights are estimates and the colours judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-half-block-half-timber-house": {
+   "description": "A small single-storey house whose walls are plastered hollow block to sill height and painted boards or plywood above, under a low galvanized iron roof: what the census counts as half concrete and half wood. Common in provincial towns and barangays.",
+   "evidence": "Added after the survey, in place of the draft's two-storey block-and-timber town house: 11.5% of occupied units have outer walls of half concrete, brick or stone and half wood, while only one unit in five is in a building of two storeys or more (phl-1). The older two-storey form descends from the house with a masonry ground floor and timber upper floor (phl-9) and is left to regional packs. That the half-and-half house is mostly this single-storey form, its colours and its size are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-informal-row-house": {
+   "description": "One house of a row. The house of the dense informal settlements of Metro Manila and other cities: a bare block ground floor and an upper floor of plywood or iron sheet, wall to wall with its neighbours.",
+   "evidence": "Weight .08 to .12: slums held 30.5% of Metro Manila's people in 1993 and 40% of Cebu City's in 1985 (phl-10); settlements stand on vacant land, along waterways and under bridges (phl-6); an example at Talisay, Cebu: phl-26 (page text only). No source read describes the materials; block below and sheet above is the writer's knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-light-material-house": {
+   "description": "The house of \"light materials\" in rural barangays and informal settlements: a timber frame clad in boards, plywood or flattened iron, unpainted or patchily painted, under a galvanised iron roof.",
+   "evidence": "Weight raised from .12 to .16: 14.5% of occupied units have wood outer walls (phl-1). Timber frame, board cladding, gable or hipped roof and floor on posts are described for three rural communities in phl-5. Smaller footprint from the census floor areas. Colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-midrise-condominium": {
+   "description": "The developer's mid-rise condominium, usually one of a cluster round a pool: six to ten storeys of painted concrete with small balconies.",
+   "evidence": "Weight .20 to .14: condominium units are 0.7% of occupied units (phl-1) and many are in towers (phl-19). Form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-nipa-hut": {
+   "description": "The small house of bamboo and woven split-bamboo (sawali) walls raised on posts, the descendant of the bahay kubo: today mostly under a galvanized iron roof, less often under steep nipa or cogon thatch.",
+   "evidence": "Weight raised from .05 to .11: 11.1% of occupied units have outer walls of bamboo, sawali, cogon or nipa (phl-1). The roof is now mostly iron, because only 4.7% of units have a cogon, nipa or anahaw roof. Form, posts and woven walls from phl-7 and phl-5. Colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-painted-condominium-tower": {
+   "description": "The condominium tower of Metro Manila and Cebu: 30 to 45 storeys of small units behind a painted concrete wall of punched windows and air-conditioner ledges, on a parking podium.",
+   "evidence": "Drawn at 28 storeys instead of 36: Metro Manila had 981 buildings of 10 to 30 storeys against 119 taller in 2000 (phl-2); the 90 or so structures of 150 m or more have mostly 37 to 60 floors and a third to a half are residential (phl-19). Weight, painted concrete and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-piggery-poultry-shed": {
+   "description": "The long low shed of a commercial piggery or broiler farm: a block dwarf wall, open or curtained sides, an iron roof.",
+   "evidence": "Judgement. The survey (PHL.md) found no source that describes or counts this type; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-public-market": {
+   "description": "The town's public market: a wide hall of concrete posts and low walls under a big metal roof, open stalls on all sides.",
+   "evidence": "Judgement. The survey (PHL.md) found no source that describes or counts this type; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-rendered-apartment-building": {
+   "description": "A privately built block of rental apartments on a city lot: three or four storeys, rendered concrete, a gated driveway down one side.",
+   "evidence": "Weights raised (.25 to .36 and .08 to .14) and both drawn at three storeys: units in multi-unit residential buildings other than condominiums are 2.1% of occupied units, three times the condominium share, and only 1.5% of units are in buildings of more than three storeys (phl-1). No source read describes these buildings; the split between them, colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-rendered-commercial-midrise": {
+   "description": "The older downtown commercial building: four to seven storeys of painted concrete with bands of aluminium windows and air-conditioner boxes, shops and a bank at street level.",
+   "evidence": "Judgement. The survey (PHL.md) found no source that describes or counts this type; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-rice-mill-warehouse": {
+   "description": "The rice mill or grain store of the lowland farming towns: tall block walls and an iron roof beside a concrete drying yard.",
+   "evidence": "Judgement. The survey (PHL.md) found no source that describes or counts this type; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-roadside-store-row": {
+   "description": "A single-storey strip of small stores, eateries and repair shops beside a highway, each a roller shutter under a shared lean-to metal roof and awning.",
+   "evidence": "Judgement. Post-war and 1970s shophouses with covered footways are noted in Manila and Baliwag (phl-15), and most small retail is the sari-sari store in the front of a house (phl-14), which is not a building look. No source read describes or counts shop buildings.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-single-storey-rowhouse": {
+   "description": "One house of a row. The socialised and low-cost housing rowhouse: a unit 3.5 to 4 m wide of plastered hollow block, one door and one window to the street, rows of them under one long metal roof.",
+   "evidence": "Units in an apartment, accessoria or row house are 6.5% of occupied units; four units in five nationally are in one-storey buildings and only 2.0% in three-storey ones (phl-1). So the single-storey rowhouse is raised from .30 to .36, the two-storey townhouse cut from .28 to .20 and the three-storey one from .12 to .04. No statistic gives storeys or materials of row houses alone; the split, colours and sizes are judgement. Estates: phl-24, phl-27 (page text only).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-subdivision-house": {
+   "description": "The single-detached model house of a gated subdivision around Manila, Cebu or Davao: two storeys in cream or white render with an accent colour, a front gable wing, a tile-profile metal roof.",
+   "evidence": "Weights cut (.22 to .11 and .14 to .04) and sizes reduced: only 16.9% of occupied units are in two-storey buildings and 2.0% in three-storey ones, and those include townhouses and apartments (phl-1). A two-storey provincial house: phl-25; a developer's estate: phl-27 (page text only). Colours, roof form and the split between the two looks are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-three-storey-townhouse": {
+   "description": "One house of a row. The newer city townhouse on a tight lot: three storeys, the ground floor mostly garage, living floors above with a balcony, flat or hidden roof.",
+   "evidence": "Units in an apartment, accessoria or row house are 6.5% of occupied units; four units in five nationally are in one-storey buildings and only 2.0% in three-storey ones (phl-1). So the single-storey rowhouse is raised from .30 to .36, the two-storey townhouse cut from .28 to .20 and the three-storey one from .12 to .04. No statistic gives storeys or materials of row houses alone; the split, colours and sizes are judgement. Estates: phl-24, phl-27 (page text only).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-two-storey-commercial-building": {
+   "description": "The commercial building of every poblacion and city street: shops with roller shutters at pavement level, offices or rooms above, a concrete canopy over the footpath, the metal roof hidden behind a parapet.",
+   "evidence": "Judgement. Post-war and 1970s shophouses with covered footways are noted in Manila and Baliwag (phl-15), and most small retail is the sari-sari store in the front of a house (phl-14), which is not a building look. No source read describes or counts shop buildings.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-two-storey-concrete-house": {
+   "description": "The two-storey family house of city lots and provincial towns: rendered hollow block on a concrete frame, an upper balcony over a carport or terrace, a hipped or gabled long-span metal roof.",
+   "evidence": "Weights cut (.22 to .11 and .14 to .04) and sizes reduced: only 16.9% of occupied units are in two-storey buildings and 2.0% in three-storey ones, and those include townhouses and apartments (phl-1). A two-storey provincial house: phl-25; a developer's estate: phl-27 (page text only). Colours, roof form and the split between the two looks are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-two-storey-townhouse": {
+   "description": "One house of a row. The two-storey townhouse of subdivisions and inner-city compounds: rendered block, a carport or small yard in front, a window or balcony over the door.",
+   "evidence": "Units in an apartment, accessoria or row house are 6.5% of occupied units; four units in five nationally are in one-storey buildings and only 2.0% in three-storey ones (phl-1). So the single-storey rowhouse is raised from .30 to .36, the two-storey townhouse cut from .28 to .20 and the three-storey one from .12 to .04. No statistic gives storeys or materials of row houses alone; the split, colours and sizes are judgement. Estates: phl-24, phl-27 (page text only).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-unplastered-block-house": {
+   "description": "A hollow-block house left grey and unplastered, built in stages as money allows; common at the edges of towns and in resettlement sites. The darkest ordinary house in the pack; black or charcoal houses are rare.",
+   "evidence": "Part of the 60.4% of units with concrete walls (phl-1); 1.4% of units were unfinished and 11.9% had no floor finish. Weight .07 to .10 and a smaller footprint; the share of houses left unplastered is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  },
+  "phl-walkup-housing-block": {
+   "description": "The public and low-cost medium-rise building: four or five storeys of painted concrete reached by open stairs and corridors, small units, washing at every window.",
+   "evidence": "Weight .25 to .20, as few units are in buildings above three storeys (phl-1). The survey found no source on public walk-up housing; form, colours and weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PHL.md"
+  }
+ }
+}

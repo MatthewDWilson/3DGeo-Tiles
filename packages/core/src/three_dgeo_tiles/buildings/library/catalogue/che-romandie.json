@@ -1,0 +1,62 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "che-ml-rendered-gable-house": {
+   "description": "The ordinary Mittelland single-family house: rendered masonry in white, cream or pale grey, two storeys, a clay- or concrete-tile gable roof, square windows with hinged shutters or roller blinds, a small canopy over the door. In this region: more clay tile on the roof (survey 0.68 clay tile).",
+   "evidence": "Copy of the che-mittelland look of the same id and label; changed here: more clay tile on the roof (survey 0.68 clay tile), and the weight. The weight and any change are judgement for this region. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected. Evidence of the original look: Storeys and eras: statistics (GWS: 62% of single-family houses have two storeys; 58% built 1946-2000). Gable and render dominance: the survey's judged shares (gable 0.70, render 0.78). Wall and roof colours: the survey's colour columns, which are themselves judgement. Windows, door, canopy, size: judgement inside the survey's ranges (footprint 70-150 m2).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ro-half-hipped-farmhouse": {
+   "description": "The large Vaud multi-purpose farmhouse: rendered dwelling, threshing floor and byre under one broad half-hipped tile roof with deep eaves over the barn doors.",
+   "evidence": "Type: literature (large multi-purpose farmhouses). Half-hip share: the survey's judged 0.25. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ro-hipped-house": {
+   "description": "A two-storey rendered house under a four-sided tile roof, portrait windows with hinged shutters, cream to pale ochre walls.",
+   "evidence": "Hip share: the survey's judged 0.20 for houses in this region (French influence, without a source). Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ro-postwar-flat-roof-block": {
+   "description": "The 1950s to 1970s block of the Geneva and Lausanne suburbs: a rendered or concrete slab of six to eight storeys with rows of loggias or balconies with roller blinds, a flat gravel roof and an open or shop ground floor.",
+   "evidence": "Height and era: statistics (GWS: 29% of the region's multi-family houses date from 1946-1980; the tallest stock in the country). Flat share: the survey's judged 0.42. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ro-stone-farmhouse": {
+   "description": "The farmhouse of the Geneva countryside and south-west Vaud: dwelling, barn and byre in one long stone range under a tile roof, a great arched barn door in the middle, small shuttered windows on the dwelling end.",
+   "evidence": "Type: literature (survey: stone is commoner in the Geneva countryside and south-west Vaud; examples of 1762-1820). Stone share: the survey's judged 0.25. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ro-stone-front-block": {
+   "description": "The tall street block of Geneva and Lausanne built after the walls came down: a dressed molasse or limestone front of five or six storeys, tall windows with iron balconies, shops or a carriage door below, a slate or zinc mansard.",
+   "evidence": "Height: statistics (GWS: 8% of multi-family houses here have seven storeys or more; a fifth of Geneva buildings have five or more). Stone 0.10 and mansard 0.12 are the survey's judged shares. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ro-stone-shop-house": {
+   "description": "A grey-green molasse or pale limestone street house of the old towns on the lake, shop windows between stone piers, three floors of tall shuttered windows above.",
+   "evidence": "Judgement and the agent's knowledge; it takes the place of the Bernese sandstone arcade house of che-mittelland. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ro-vigneron-house": {
+   "description": "The house of the wine villages of Lavaux, La Cote and the Geneva countryside: a tall narrow rendered stone house, the press and cellar behind a wide door on the ground floor, living floors above, a plain-tile roof.",
+   "evidence": "Type: literature (the survey names stone and render farm and wine villages) and the agent's knowledge. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  },
+  "che-ro-village-street-house": {
+   "description": "One house of a row: the joined rendered stone houses that line the street of a Vaud or Geneva village, two or three storeys, eaves to the street, a wide cellar or barn door beside the house door.",
+   "evidence": "Type: the agent's knowledge; the survey has no evidence on the look of attached houses in this region. Weight, colours, windows, door and sizes: judgement unless said otherwise. Written from the survey and the agent's own knowledge; no web request was made and no photograph was inspected.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CHE.md"
+  }
+ }
+}

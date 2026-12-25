@@ -1,0 +1,164 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "aut-alpine-einhof": {
+   "description": "The Tyrolean and Salzburg single-building farm: a white rendered dwelling end with a timber balcony, the boarded barn behind it, one shallow roof with wide eaves over both.",
+   "evidence": "Literature: house and barn under one roof, masonry below and timber above, shallow shingled roofs in the west (aut-15, aut-17). The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class rural_farm; sources aut-15;aut-17;aut-21"
+  },
+  "aut-alpine-wide-eaves-house": {
+   "description": "House of Tyrol, Salzburg, Carinthia and upper Styria: white rendered ground floor, a timber balcony across the gable, a shallow gable roof with eaves about a metre wide, brown frames.",
+   "evidence": "Literature on the Alpine farmhouse it copies: masonry below and timber above, shallow roofs of 18 to 22 degrees in the west (aut-15, aut-16, aut-17). No statistics give its share; the national weight, colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class detached_house; sources aut-15;aut-16;aut-17;aut-21"
+  },
+  "aut-altes-landhaus": {
+   "description": "House from before 1919 in villages and small towns: thick solid-brick or mixed masonry walls under rough render in cream and ochre, two storeys, tall two-leaf windows, a steep roof of clay tiles with close eaves.",
+   "evidence": "Added by the survey. Statistics: 12% of houses with one or two dwellings date from before 1919 (aut-4). Literature: solid brick or mixed masonry 29 to 60 cm, rendered, steep roofs often of clay tile, about 11 by 9 m on two floors (aut-5). Colours and windows are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class detached_house; sources aut-4;aut-5"
+  },
+  "aut-flat-roof-cube-house": {
+   "description": "Recent white rendered house with a flat roof, large dark-framed windows and a garage wing.",
+   "evidence": "Literature: flat and mono-pitch roofs were 21% (2007) and 29% (2013) of new timber-built houses in Lower Austria (aut-10), and the roofing trade reports a rising share of flat roofs (aut-9). The L plan, colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class detached_house; sources aut-9;aut-10"
+  },
+  "aut-flat-roof-reihenhaus": {
+   "description": "One house of a row. Recent white rendered row house with a flat roof and tall dark-framed windows.",
+   "evidence": "Literature: rising share of flat roofs in new building (aut-9). The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class terrace_row; sources aut-9"
+  },
+  "aut-gasthof": {
+   "description": "The village inn or small hotel: a broad two- or three-storey rendered building under a wide half-hip or gable roof, with balconies in the Alpine regions.",
+   "evidence": "Statistics: hotels and similar buildings are 16% of non-residential buildings, over 30% in Tyrol (aut-2). The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class shop_commercial; sources aut-2"
+  },
+  "aut-gemeindebau": {
+   "description": "Municipal and cooperative blocks from the 1920s to the 1960s: plain rendered walls, regular square windows, four to six storeys around a green court, a hip or low roof.",
+   "evidence": "Statistics: 22% of multi-dwelling buildings date from 1919 to 1960 (aut-4). Literature: Vienna has over 2,300 municipal blocks, 382 of them from 1919 to 1934, built around courts, plain rendered after 1945 (aut-12, aut-5). Colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class apartment; sources aut-4;aut-5;aut-12"
+  },
+  "aut-gruenderzeit-commercial": {
+   "description": "City-centre building of four to six tall storeys with shopfronts below and offices above, an ornamented rendered or stone-faced front and a steep roof.",
+   "evidence": "Literature on the period's street fronts (aut-5, aut-13). The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class office; sources aut-5;aut-13"
+  },
+  "aut-gruenderzeit-zinshaus": {
+   "description": "The Vienna Zinshaus, also in Graz, Linz and Innsbruck: four or five tall storeys, a rendered street front in cream, grey or ochre with window surrounds and cornices, a tiled or metal roof.",
+   "evidence": "Statistics: 21% of residential buildings with three or more dwellings date from before 1919 (aut-4); almost 29% of Vienna's dwellings do (aut-6). Literature: ornamented rendered fronts on solid brick, steep roofs often of clay tile (aut-5, aut-13). Colours and windows are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class apartment; sources aut-4;aut-5;aut-6;aut-13"
+  },
+  "aut-old-town-buergerhaus": {
+   "description": "One house of a row. Three-storey old-town house with a pastel rendered front, light surrounds to tall windows and a steep tiled roof: the main streets of every Austrian town.",
+   "evidence": "Literature: before 1919, solid masonry with ornamented rendered street fronts and steep clay-tiled roofs (aut-5). The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class terrace_row; sources aut-5"
+  },
+  "aut-postwar-putz-block": {
+   "description": "The ordinary small-town and suburban block: three or four storeys, rendered, with balconies and a tiled gable roof; in the Alpine west with wide eaves and timber balcony fronts.",
+   "evidence": "Statistics: 35% of multi-dwelling buildings date from 1961 to 1990 (aut-4). Literature: mostly masonry, rendered, pitched or flat roofs, about 16 by 12 m (aut-5). The weight was raised from .22 to .26; the split with the panel blocks is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class apartment; sources aut-4;aut-5"
+  },
+  "aut-putz-doppelhaus": {
+   "description": "Drawn as the pair. Two rendered houses under one gable roof.",
+   "evidence": "Statistics only for the frame: 12% of buildings are houses with two dwellings (aut-2), which is not the same as a semi-detached pair. The weight and all figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class terrace_row; sources aut-2"
+  },
+  "aut-putz-einfamilienhaus": {
+   "description": "The ordinary Austrian single-family house: rendered brick or clay-block walls in white or a pale pastel, two storeys, a tiled gable roof of middling pitch, a small canopy at the door.",
+   "evidence": "Statistics: houses with one or two dwellings are 77% of all buildings (aut-2) and two thirds of them date from 1945 to 2000 (aut-4). Literature: rendered hollow-brick walls and pitched roofs through those periods, about 11 by 9 to 12 by 11 m (aut-5); clay tiles under 30% of roof sales, concrete, fibre cement and metal the rest (aut-7). Colours and windows are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class detached_house; sources aut-2;aut-4;aut-5;aut-7"
+  },
+  "aut-putz-reihenhaus": {
+   "description": "One house of a row. Two-storey rendered row house with a tiled gable roof running along the row.",
+   "evidence": "Literature only: the typology has row-house models for every period, rendered, 7 by 11 to 12 by 8 m (aut-5). The register does not separate row houses (aut-4), so the weight is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class terrace_row; sources aut-5"
+  },
+  "aut-recent-hip-house": {
+   "description": "House of the last twenty-five years: white or grey render, tall windows with dark frames, a shallow hip roof of dark concrete tiles, an L plan with a garage wing.",
+   "evidence": "Statistics: 14% of houses date from after 2000 (aut-4). Literature: among timber-built houses permitted in Lower Austria in 2013, 22% had hip roofs and three quarters a mineral render front (aut-10); applying this to all recent houses is judgement, as are colours and sizes.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class detached_house; sources aut-4;aut-10"
+  },
+  "aut-recent-putz-block": {
+   "description": "Recent subsidised and private blocks: insulated white or pale render with some colour panels, four to six storeys, a flat roof, continuous balconies or loggias.",
+   "evidence": "Statistics: 22% of multi-dwelling buildings date from after 1990 (aut-4). Literature: insulated walls, flat or pitched roofs, large windows (aut-5). The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class apartment; sources aut-4;aut-5"
+  },
+  "aut-rendered-stable": {
+   "description": "Long rendered stable and store with small windows and a tiled or fibre-cement gable roof.",
+   "evidence": "No source; the writer's judgement throughout.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class rural_farm; no source for this look"
+  },
+  "aut-rendered-workshop": {
+   "description": "Older workshop or small factory of rendered brick with a low gable roof of fibre cement or metal sheet and a large door in the gable.",
+   "evidence": "Statistics only for the frame: industrial and storage buildings are 32% of non-residential buildings (aut-2). The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class industrial; sources aut-2"
+  },
+  "aut-siedlungshaus": {
+   "description": "The small settlement house of the 1920s to 1960s: one full storey and a lived-in attic under a steep gable roof, often of grey fibre-cement slates in the east, with close eaves.",
+   "evidence": "Statistics: 18% of houses date from 1919 to 1960 (aut-4). Literature: small settlement houses of plain rendered brick, 25 to 38 cm walls, steep roofs (aut-5). The fibre-cement share, colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class detached_house; sources aut-4;aut-5"
+  },
+  "aut-streckhof": {
+   "description": "Burgenland and Weinviertel: a single-storey whitewashed range one room deep, running back from the street with dwelling, stable and barn in line.",
+   "evidence": "Literature: a narrow range gable-on to the street in the Weinviertel and Burgenland, clay-tiled, with a gallery to the yard (aut-14). The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class rural_farm; sources aut-14"
+  },
+  "aut-timber-clad-house": {
+   "description": "Dark variant. House clad in vertical or shingled larch and spruce that weathers silver grey to near black: the ordinary new house in Vorarlberg and frequent across the Alpine west.",
+   "evidence": "Literature: 43% of new single-family houses in Lower Austria were timber-built in 2013 and about a quarter of those were timber-faced (aut-10); shingle and board cladding is the tradition of the Bregenzerwald (aut-15). The weight was cut from .08 to .05 on this basis; the share in the west is not known and is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class detached_house; sources aut-10;aut-15"
+  },
+  "aut-timber-reihenhaus": {
+   "description": "Dark variant. One house of a row, clad in weathered or dark-stained boards.",
+   "evidence": "Literature: 24% of multi-dwelling projects in Lower Austria, which include row houses, were timber-built in 2013 (aut-10). The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class terrace_row; sources aut-10"
+  },
+  "aut-timber-stadel": {
+   "description": "The free-standing or attached barn with a masonry base and dark weathered vertical boards above, under a broad gable roof.",
+   "evidence": "Literature: separate barns of the Paarhof and the timber farm half of the Einhof (aut-16, aut-17). The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class rural_farm; sources aut-16;aut-17"
+  },
+  "aut-town-shop-house": {
+   "description": "Two- or three-storey rendered building on a town or village main street with a shopfront on the ground floor and flats above.",
+   "evidence": "Statistics only for the frame: wholesale and retail buildings are 16% of non-residential buildings (aut-2). The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class shop_commercial; sources aut-2"
+  },
+  "aut-vierkanthof": {
+   "description": "The closed courtyard farms of Upper and Lower Austria: two-storey rendered or bare-brick ranges around a square yard under one continuous tiled roof.",
+   "evidence": "Literature: two-storey ranges around a yard between Linz, Wels, Steyr and Amstetten, walls half a metre thick, rendered or bare brick with white surrounds (aut-11). The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class rural_farm; sources aut-11"
+  },
+  "aut-village-street-house": {
+   "description": "One house of a row. The closed rows of the Weinviertel, Burgenland and eastern Lower Austria: a low single-storey rendered house with its eaves along the street and a gateway to the yard.",
+   "evidence": "Literature: the eastern street villages of Streckhof and Hakenhof houses, clay-tiled since the nineteenth century (aut-14). The weight, colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/AUT.md, region aut-country, class terrace_row; sources aut-14"
+  }
+ }
+}

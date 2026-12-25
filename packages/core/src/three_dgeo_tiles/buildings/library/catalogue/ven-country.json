@@ -1,0 +1,182 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "ven-bloque-mision-vivienda": {
+   "description": "A plain four- to six-storey block of the Gran Mision Vivienda programme, painted in panels of strong colour, in groups on city edges and infill sites.",
+   "evidence": "Literature: apartment buildings of the housing mission since 2011, with disputed totals (ven-11). Statistics: public dwellings under ten years old were 3.1% of all dwellings in 2015 against 12.7% older (ven-3), which cut the weight from 0.20 to 0.15. Colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class apartment; sources ven-3;ven-11"
+  },
+  "ven-bloque-vivienda-publica": {
+   "description": "A four-storey walk-up block of the public housing estates of the 1950s to 1980s, long and thin, with open stairs.",
+   "evidence": "Statistics: public dwellings over ten years old are 12.7% of all dwellings (ven-3), which raised the weight from 0.15 to 0.20. The walk-up form is judgement; the estates are named in ven-12.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class apartment; sources ven-3;ven-12"
+  },
+  "ven-casa-campo-bloque": {
+   "description": "A farm family's house: a small block house, painted or bare, under zinc, with a roofed front.",
+   "evidence": "National walls and roofs are assumed (ven-5, ven-6); rectangular plans under two-pitch roofs (ven-10). No rural table was reached: weight is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class rural_farm; sources ven-5;ven-6;ven-10"
+  },
+  "ven-casa-colonial-continua": {
+   "description": "A house of the old town centres (Coro, Petare, La Guaira, the Andean towns): a tall single storey on the street line, painted, with tall windows behind projecting grilles and a clay-tile roof.",
+   "evidence": "Literature: the colonial centre of Petare (ven-17); over 600 listed earth buildings in Coro (ven-19). Statistics: tile on 3.4% of roofs (ven-6), which cut the weight from 0.10 to 0.08 and tile from 0.85 to 0.60 of the roof. Colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class terrace_row; sources ven-6;ven-17;ven-19"
+  },
+  "ven-casa-de-hato": {
+   "description": "The main house of a hato or hacienda of the plains and valleys: long, low and white, with deep roofed corridors on posts and a tile or zinc roof.",
+   "evidence": "Rural houses grow around a yard (ven-10). No source describes the ranch house; tile is 3.4% of roofs nationally (ven-6). Look and weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class rural_farm; sources ven-6;ven-10"
+  },
+  "ven-casa-frisada": {
+   "description": "The ordinary town house on its own plot: one storey of rendered block painted in a pastel or strong colour, iron grilles at windows and porch, a low sheet roof or a flat slab (platabanda).",
+   "evidence": "Statistics: casas are 71.5% of dwellings (ven-1); rendered block or brick on 75.4% of households (ven-5); roofs of metal sheet 53%, slab 38%, asbestos cement 5% over all households, about 0.65, 0.25 and 0.06 for houses (ven-6). The weight rose from 0.24 to 0.40 and the roof was turned from slab first to sheet first. Colours, windows and porch are judgement. The material figures are an unweighted household file of 2000.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class detached_house; sources ven-1;ven-5;ven-6"
+  },
+  "ven-casa-interes-social": {
+   "description": "A small single-storey house of a public housing estate, one of a pair or a short row, under a low sheet roof.",
+   "evidence": "Statistics: public housing is 15.8% of dwellings (ven-3); the housing mission builds single houses as well as blocks (ven-11). Form and weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class terrace_row; sources ven-3;ven-11"
+  },
+  "ven-casa-popular-frisada": {
+   "description": "A finished house of a popular district, wall to wall on the street: painted render, iron grilles, often a balcony over the door.",
+   "evidence": "Literature: the owner-built town house of two or three storeys, 3-5 m by 12-15 m, under light sheet or a roof terrace, about 40% of the buildings of Merida (ven-8), which set the size and put sheet first on the roof. Statistics: rendered block on 75% of households (ven-5). The weight rose from 0.20 to 0.36; that such houses stand in rows elsewhere is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class terrace_row; sources ven-5;ven-6;ven-8"
+  },
+  "ven-casa-zuliana": {
+   "description": "The house of Maracaibo and the hot lowland towns: one tall airy storey painted in strong contrasting colours with the openings picked out, a covered front terrace.",
+   "evidence": "Zulia holds 12% of the dwellings of the census (ven-1) and Maracaibo is hot and semi-arid (ven-18). No source describes the house or its colours: the look and weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class detached_house; sources ven-1;ven-18"
+  },
+  "ven-casa-zuliana-continua": {
+   "description": "A house of the old districts of Maracaibo: one tall storey on the street, each front a different strong colour with white surrounds.",
+   "evidence": "Zulia holds 12% of dwellings (ven-1). No source describes the old streets of Maracaibo: look, colours and weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class terrace_row; sources ven-1;ven-18"
+  },
+  "ven-comercio-casco": {
+   "description": "A colonial or republican house on a town-centre street turned into shops.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class shop_commercial; no source for this look"
+  },
+  "ven-edificio-autoconstruido": {
+   "description": "A barrio house grown to four or five floors and let as flats, still in bare block.",
+   "evidence": "Literature: barrio buildings of three storeys and more, some far higher (ven-9); a photograph is named as a three-storey rancho (ven-25, not viewed). Weight is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class apartment; sources ven-9;ven-25"
+  },
+  "ven-edificio-obra-limpia": {
+   "description": "An apartment building of the 1970s and 1980s with a concrete frame filled with facing brick (obra limpia).",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class apartment; no source for this look"
+  },
+  "ven-edificio-oficinas-moderno": {
+   "description": "A city-centre building of the oil-boom decades: shops at the street, floors of offices or flats behind bands of windows and sun-breakers, sometimes faced in small mosaic tile.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class office; no source for this look"
+  },
+  "ven-edificio-residencial": {
+   "description": "The apartment building of the 1950s to 1980s that fills the valleys of Caracas and the centres of the other cities: a painted concrete frame, bands of windows, balconies, screen-block stair walls.",
+   "evidence": "Statistics: apartments are 13.8% of dwellings, half of them in the Capital District, Miranda and La Guaira (ven-1); private building is 19.9% of dwellings (ven-3). Caracas grew upwards for lack of land (ven-16). No source describes the building: look and weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class apartment; sources ven-1;ven-3;ven-16"
+  },
+  "ven-galpon-bloque": {
+   "description": "The ordinary galpon of an industrial zone: block walls, rendered or bare, steel trusses, a ribbed sheet roof.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class industrial; no source for this look"
+  },
+  "ven-galpon-finca": {
+   "description": "A roof on posts for cattle, poultry, drying or machinery.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class rural_farm; no source for this look"
+  },
+  "ven-local-comercial": {
+   "description": "A one-storey shop, bakery or workshop on the street: painted render and a steel roller shutter.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class shop_commercial; no source for this look"
+  },
+  "ven-local-con-vivienda": {
+   "description": "A two- or three-storey building with a shuttered shop on the street and flats above.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class shop_commercial; no source for this look"
+  },
+  "ven-quinta-platabanda": {
+   "description": "A modern house of the 1950s to 1970s: long and low under a flat slab with deep overhangs, wide windows, screen-block walls at the carport.",
+   "evidence": "Statistics: quintas are 5.2% of dwellings (ven-1), which cut this weight from 0.10 to 0.05; flat slabs are common (ven-6). The mid-century look is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class detached_house; sources ven-1;ven-6"
+  },
+  "ven-quinta-tejas": {
+   "description": "A middle-class house in an urbanizacion: white or cream render, dark timber or iron at the windows, a roof of red clay tile, behind a wall and gate.",
+   "evidence": "Statistics: quintas and casa-quintas are 5.2% of dwellings, about one house in fifteen (ven-1), and tile is on 3.4% of roofs (ven-6): the weight fell from 0.14 to 0.06 and tile from 0.85 to 0.65 of its roof. The look is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class detached_house; sources ven-1;ven-6"
+  },
+  "ven-rancho-adosado": {
+   "description": "One house of the packed hillside barrios: two to four storeys of bare clay block in a concrete frame, wall to wall with its neighbours, each floor added when money allowed.",
+   "evidence": "Literature: joined groups cover 74% of the Caracas barrio land studied and buildings of more than two storeys stand in 71% of the zones (ven-9); about 45% of Caracas lives in such settlements (ven-16); a concrete frame with hollow clay block, 3-5 m wide, 12-15 m deep, 2.8 m storeys (ven-8), which set the size here. Bare block is 10% of households nationally (ven-5), which cut the weight from 0.32 to 0.22.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class terrace_row; sources ven-5;ven-8;ven-9;ven-16"
+  },
+  "ven-rancho-bahareque": {
+   "description": "An old country house of bahareque (poles, cane and mud) or adobe, now under corrugated sheet.",
+   "evidence": "Statistics: earth walls on 5.1% of households and rural ranchos 1.4% in 2000 (ven-4, ven-5). Literature: adobe and bahareque in the dry north-west (ven-19); a house of the plains of poles and mud under corrugated sheet (ven-26, page text). Thatch was cut from 0.15 to 0.06 of the roof.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class rural_farm; sources ven-4;ven-5;ven-19;ven-26"
+  },
+  "ven-rancho-bloque": {
+   "description": "A house built in stages of red hollow clay block between concrete columns, left unrendered, under zinc sheet or a slab ready for the next floor. The house of the barrios around every city.",
+   "evidence": "Statistics: bare block or brick on 10.1% of households against 75.4% rendered (ven-5), which cut this weight from 0.24 to 0.15; 64% of dwellings self-built (ven-3). Literature: Caracas barrios of clay block, cement and sheet roofs growing by storeys (ven-9, ven-16). The roof now leads with sheet (ven-6). Size and colours are judgement. The material figures are an unweighted household file of 2000.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class detached_house; sources ven-3;ven-5;ven-6;ven-9;ven-16"
+  },
+  "ven-rancho-laminas": {
+   "description": "What the census calls a rancho: a one-room or two-room dwelling of zinc sheet, boards and other salvaged material under a low sheet roof, on the edges of every city and in the plains.",
+   "evidence": "Statistics: ranchos, dwellings of waste materials, are 9.1% of dwellings in the 2011 census (743,594; ven-1, ven-2) and 9.7% of households in 2015 (ven-3). The sources name sheet, board and cane (ven-1, ven-22) and nothing else: form, size and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class detached_house; sources ven-1;ven-2;ven-3;ven-22"
+  },
+  "ven-superbloque": {
+   "description": "A long fifteen-storey slab of the 1950s public housing estates of Caracas, its front a grid painted in panels of colour.",
+   "evidence": "Literature: the 23 de Enero estate, opened in 1956, slab blocks on Le Corbusier's model (ven-12, ven-13). The pages give no storey count: 15 storeys, the colours and the weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class office; sources ven-12;ven-13"
+  },
+  "ven-torre-residencial": {
+   "description": "A residential tower of the 1970s and 1980s, the commonest tall building of Caracas, Maracay, Valencia and Maracaibo: painted concrete, long balconies, a water tank and lift house on top.",
+   "evidence": "Literature: eight residential towers of 44 storeys with 317 flats each, 1972 (ven-14); the twenty tallest buildings have 26 to 62 floors and none is later than 1999 (ven-15). The ordinary 18-storey tower, its facing and its weight are judgement; the glass condominium tower was cut from 0.08 to 0.04 because nothing tall is recent.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class office; sources ven-14;ven-15"
+  },
+  "ven-townhouse": {
+   "description": "A two-storey house in a row inside a gated estate, rendered and painted in one scheme, with a tile roof.",
+   "evidence": "Private building is 19.9% of dwellings (ven-3). No source describes developer rows: look and weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class terrace_row; sources ven-3"
+  },
+  "ven-vivienda-rural": {
+   "description": "The small three-room block house of the rural housing programmes and their successors, with a low gable of fibre cement or zinc and a small porch at one corner. Found in every small town and village.",
+   "evidence": "Statistics: public housing is 15.8% of dwellings (ven-3); asbestos cement on 5.1% of roofs (ven-6), which cut its share here from 0.45 to 0.30. Literature: small rectangular rural houses under two-pitch roofs (ven-10). No source describes the programme house itself: form and weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/VEN.md, region ven-country, class detached_house; sources ven-3;ven-6;ven-10"
+  }
+ }
+}

@@ -1,0 +1,3058 @@
+{
+ "format": 1,
+ "id": "cze-country",
+ "version": "0.2.0",
+ "region": "cze-country",
+ "name": "Czechia",
+ "description": "Czechia: rendered brick houses, from interwar and post-war gabled houses to the boxy flat-roofed family houses of the 1960s to 1980s and today's catalogue bungalows; long single-storey village houses; large-panel estates, now insulated and painted in pastels; rendered tenements in the city centres.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/CZE.md",
+  "confidence": "medium",
+  "note": "Revised from the country survey (docs/reference/building-styles/CZE.md). Resting on census statistics (cze-1): the storeys and building periods of family houses, which set the weights of the house looks; and the wall material, storeys and periods of apartment houses, which set the weights of panel blocks against masonry blocks of each era. Resting on literature: constructions and roofs by period (cze-10), roof-covering demand (cze-13). Still judgement: the split between looks of the same era, every colour, window and size figure, the row-house weights (the census tables read do not separate them) and all non-residential weights. Nothing is measured from a built site and no person has checked it. Bohemia and Moravia are not separated."
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.39,
+    "2": 0.58,
+    "3": 0.03
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "gable": 0.52,
+    "hip": 0.2,
+    "flat": 0.22,
+    "shed": 0.06
+   },
+   "pitch_deg": [
+    20,
+    45
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.15,
+    "2": 0.65,
+    "3": 0.2
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "gable": 0.55,
+    "flat": 0.3,
+    "hip": 0.1,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    25,
+    45
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "2": 0.2,
+    "3": 0.25,
+    "4": 0.24,
+    "5": 0.12,
+    "6": 0.05,
+    "8": 0.1,
+    "12": 0.04
+   },
+   "storey_m": 2.9,
+   "roof_forms": {
+    "flat": 0.58,
+    "gable": 0.24,
+    "hip": 0.18
+   },
+   "pitch_deg": [
+    25,
+    40
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.45,
+    "2": 0.35,
+    "3": 0.2
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 0.55,
+    "gable": 0.3,
+    "hip": 0.15
+   },
+   "pitch_deg": [
+    20,
+    45
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.2,
+    "4": 0.3,
+    "5": 0.25,
+    "6": 0.15,
+    "8": 0.1
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 0.6,
+    "gable": 0.2,
+    "hip": 0.2
+   },
+   "pitch_deg": [
+    25,
+    45
+   ]
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.85,
+    "2": 0.15
+   },
+   "storey_m": 6.0,
+   "roof_forms": {
+    "flat": 0.5,
+    "gable": 0.4,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    5,
+    25
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.75,
+    "2": 0.25
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "gable": 0.85,
+    "hip": 0.08,
+    "shed": 0.07
+   },
+   "pitch_deg": [
+    15,
+    45
+   ]
+  }
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "cze-rodinny-dum-gable",
+    "label": "Rendered two-storey family house, gable roof",
+    "weight": 0.26,
+    "eras": "1920-1975",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.5,
+     "lightness": -0.25
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.38,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.3,
+      "clay_pantile": 0.3,
+      "fibre_cement": 0.2,
+      "pressed_metal_tile": 0.15,
+      "asphalt_shingle": 0.05
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 9.5,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 38.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.0,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "cze-flat-roof-box-house",
+    "label": "Boxy two-storey house, flat or very low roof",
+    "weight": 0.18,
+    "eras": "1960-1990",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c9a08a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.8,
+     "lightness": -0.25
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 2.8,
+     "width": 0.55,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.55,
+      "corrugated_metal": 0.25,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "front balcony or loggia with a metal rail"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "cze-catalogue-bungalow",
+    "label": "Recent single-storey bungalow, L plan, hip roof",
+    "weight": 0.14,
+    "eras": "2000-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f3ef",
+       "weight": 0.6
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.3,
+     "storey_m": 2.8,
+     "width": 0.38,
+     "height": 0.58,
+     "sill_m": 0.5,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.65,
+      "clay_pantile": 0.25,
+      "pressed_metal_tile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.45
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 9.0,
+     "roof_form": "hip",
+     "pitch_deg": 22.0,
+     "plan": "L",
+     "wing_m": [
+      6.0,
+      4.5
+     ]
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.2,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "cze-village-house",
+    "label": "Long single-storey village house",
+    "weight": 0.14,
+    "eras": "pre-1945",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.35
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c5d2b8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e3c1b4",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.5,
+     "lightness": -0.25
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.9,
+     "width": 0.32,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.4,
+      "plain_clay_tile": 0.25,
+      "fibre_cement": 0.2,
+      "concrete_tile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.45
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 7.0,
+     "depth_m": 18.0,
+     "roof_form": "gable",
+     "pitch_deg": 42.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.6,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "cze-recent-two-storey-house",
+    "label": "Recent two-storey house, L plan",
+    "weight": 0.14,
+    "eras": "1995-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d9b36c",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.3,
+     "storey_m": 2.8,
+     "width": 0.36,
+     "height": 0.58,
+     "sill_m": 0.5,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.6,
+      "clay_pantile": 0.3,
+      "pressed_metal_tile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.5,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 35.0,
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      3.5
+     ]
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.2,
+     "width_share": 0.2
+    }
+   },
+   {
+    "id": "cze-interwar-half-hip-villa",
+    "label": "Interwar villa, half-hipped roof",
+    "weight": 0.04,
+    "eras": "1920-1940",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.35
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9b36c",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 0.7,
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 3.0,
+     "width": 0.36,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "plain_clay_tile": 0.2,
+      "fibre_cement": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.45
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 10.0,
+     "roof_form": "half_hip",
+     "pitch_deg": 42.0
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "cze-small-house-attic",
+    "label": "Small single-storey house with an attic, steep gable roof",
+    "weight": 0.1,
+    "eras": "1920-1960",
+    "note": "The attic storey is lit from the gable ends.",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.35
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.5,
+     "lightness": -0.25
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.36,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.35,
+      "fibre_cement": 0.25,
+      "concrete_tile": 0.2,
+      "pressed_metal_tile": 0.15,
+      "asphalt_shingle": 0.05
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 8.5,
+     "roof_form": "gable",
+     "pitch_deg": 42.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.9,
+     "width_share": 0.2
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "cze-flat-roof-radovy-dum",
+    "label": "Flat-roofed row house of the 1970s and 1980s",
+    "weight": 0.28,
+    "eras": "1965-1990",
+    "note": "One house of a row.",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.55,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.7,
+      "corrugated_metal": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "front loggia"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.5,
+     "depth_m": 11.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "cze-recent-radovy-dum",
+    "label": "Recent rendered row house, gable roof",
+    "weight": 0.22,
+    "eras": "1995-now",
+    "note": "One house of a row.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.4,
+     "height": 0.58,
+     "sill_m": 0.5,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.7,
+      "clay_pantile": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 10.5,
+     "roof_form": "gable",
+     "pitch_deg": 35.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "cze-dvojdomek",
+    "label": "Rendered semi-detached pair",
+    "weight": 0.2,
+    "eras": "1920-1975",
+    "note": "Drawn as the pair.",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.35
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.38,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.4,
+      "clay_pantile": 0.35,
+      "fibre_cement": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 14.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 38.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.0,
+     "width_share": 0.12
+    }
+   },
+   {
+    "id": "cze-old-town-house",
+    "label": "Old-town burgher house, pastel front",
+    "weight": 0.16,
+    "eras": "pre-1900",
+    "note": "One house of a row. Arcades stand only on some squares; shaped front gables cannot be drawn.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ead9a0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e3c1b4",
+       "weight": 0.12
+      },
+      {
+       "colour": "#c5d2b8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d9b36c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8c7d6",
+       "weight": 0.08
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.5,
+     "storey_m": 3.2,
+     "width": 0.38,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.6,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "plain_clay_tile": 0.35,
+      "standing_seam": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.45
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 9.0,
+     "depth_m": 15.0,
+     "roof_form": "gable",
+     "pitch_deg": 45.0
+    },
+    "porch": {
+     "kind": "arcade",
+     "depth_m": 3.0,
+     "width_share": 1.0
+    }
+   },
+   {
+    "id": "cze-workers-colony-house",
+    "label": "Workers' colony house, brick or render",
+    "weight": 0.08,
+    "eras": "1880-1930",
+    "note": "One house of a row.",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#8e4a36",
+       "weight": 0.45
+      },
+      {
+       "colour": "#a5553c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.9,
+     "width": 0.34,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.4,
+      "fibre_cement": 0.35,
+      "concrete_tile": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 7.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 35.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.6,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "cze-dark-row-house",
+    "label": "Recent row house with dark cladding",
+    "weight": 0.06,
+    "eras": "2010-now",
+    "note": "Dark variant. One house of a row.",
+    "wall": {
+     "material": "metal_panel",
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.42,
+     "height": 0.6,
+     "sill_m": 0.4,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "standing_seam": 0.25,
+      "green_roof": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 11.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.3
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "use": "intl-precast-slab-block",
+    "weight": 0.28,
+    "note": "The panelák: 32% of apartment houses and about half of their dwellings (cze-1, cze-10). Most are now insulated and repainted (cze-16).",
+    "wall_palette": [
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.22
+     },
+     {
+      "colour": "#ead9a0",
+      "weight": 0.18
+     },
+     {
+      "colour": "#d6d6d2",
+      "weight": 0.18
+     },
+     {
+      "colour": "#f2efe6",
+      "weight": 0.14
+     },
+     {
+      "colour": "#c5d2b8",
+      "weight": 0.1
+     },
+     {
+      "colour": "#e3c1b4",
+      "weight": 0.1
+     },
+     {
+      "colour": "#b8c7d6",
+      "weight": 0.08
+     }
+    ]
+   },
+   {
+    "id": "cze-cinzovni-dum",
+    "label": "Pre-1920 rendered tenement",
+    "weight": 0.13,
+    "eras": "1870-1919",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ead9a0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e3c1b4",
+       "weight": 0.12
+      },
+      {
+       "colour": "#c5d2b8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d9b36c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8c7d6",
+       "weight": 0.08
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 1.0,
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 3.5,
+     "width": 0.4,
+     "height": 0.52,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.8,
+     "height_m": 2.9
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "plain_clay_tile": 0.2,
+      "standing_seam": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.45
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 18.0,
+     "depth_m": 14.0,
+     "roof_form": "gable",
+     "pitch_deg": 38.0
+    }
+   },
+   {
+    "id": "cze-interwar-najemni-dum",
+    "label": "Interwar apartment house, plain render",
+    "weight": 0.13,
+    "eras": "1920-1945",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.35
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 1.0,
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 3.0,
+     "width": 0.45,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.4
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.4,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.4,
+      "clay_pantile": 0.35,
+      "standing_seam": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 0.3,
+     "kind": "small concrete balconies"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 18.0,
+     "depth_m": 13.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "cze-brick-block-fifties",
+    "label": "Rendered brick block of the 1940s and 1950s, pitched roof",
+    "weight": 0.14,
+    "eras": "1946-1960",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9b36c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c9a08a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.9,
+     "width": 0.4,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.3,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.4,
+      "concrete_tile": 0.3,
+      "fibre_cement": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.3,
+     "kind": "small concrete balconies"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 30.0,
+     "depth_m": 11.0,
+     "roof_form": "hip",
+     "pitch_deg": 30.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.08
+    }
+   },
+   {
+    "id": "cze-recent-bytovy-dum",
+    "label": "Recent rendered block, flat roof and balconies",
+    "weight": 0.1,
+    "eras": "2000-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f3ef",
+       "weight": 0.6
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 2.9,
+     "width": 0.42,
+     "height": 0.62,
+     "sill_m": 0.4,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.5,
+      "gravel": 0.35,
+      "green_roof": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "balconies with glass or metal fronts"
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 30.0,
+     "depth_m": 15.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.1
+    }
+   },
+   {
+    "id": "cze-zdena-bytovka",
+    "label": "Small masonry apartment house of the 1960s to 1980s, flat roof",
+    "weight": 0.18,
+    "eras": "1961-1990",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c9a08a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 2.8,
+     "width": 0.5,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.3,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.7,
+      "corrugated_metal": 0.15,
+      "fibre_cement": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "loggias or small concrete balconies"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 22.0,
+     "depth_m": 11.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.08
+    }
+   },
+   {
+    "use": "intl-precast-apartment-block",
+    "weight": 0.04,
+    "note": "Point blocks of the panel estates.",
+    "wall_palette": [
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.22
+     },
+     {
+      "colour": "#ead9a0",
+      "weight": 0.18
+     },
+     {
+      "colour": "#d6d6d2",
+      "weight": 0.18
+     },
+     {
+      "colour": "#f2efe6",
+      "weight": 0.14
+     },
+     {
+      "colour": "#c5d2b8",
+      "weight": 0.1
+     },
+     {
+      "colour": "#e3c1b4",
+      "weight": 0.1
+     },
+     {
+      "colour": "#b8c7d6",
+      "weight": 0.08
+     }
+    ]
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "id": "cze-town-shop-house",
+    "label": "Rendered town house with shops below",
+    "weight": 0.28,
+    "eras": "pre-1950",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ead9a0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e3c1b4",
+       "weight": 0.12
+      },
+      {
+       "colour": "#c5d2b8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d9b36c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8c7d6",
+       "weight": 0.08
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 3.2,
+     "width": 0.38,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.4,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "concrete_tile": 0.25,
+      "standing_seam": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.45
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 11.0,
+     "depth_m": 14.0,
+     "roof_form": "gable",
+     "pitch_deg": 40.0
+    }
+   },
+   {
+    "use": "intl-precast-retail-box",
+    "weight": 0.18,
+    "note": "Stands also for the flat-roofed self-service stores and service centres of the 1970s and 1980s in villages and panel estates."
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.18
+   },
+   {
+    "use": "intl-big-box-store",
+    "weight": 0.14
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.14
+   },
+   {
+    "use": "intl-glazed-showroom",
+    "weight": 0.08
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "id": "cze-tenement-commercial",
+    "label": "City-centre commercial building, ornamented render",
+    "weight": 0.2,
+    "eras": "1880-1940",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e3c1b4",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "material": "stone_ashlar",
+     "height_m": 1.2,
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 3.7,
+     "width": 0.42,
+     "height": 0.54,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.0,
+     "height_m": 3.0
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.35,
+      "clay_pantile": 0.4,
+      "membrane": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 22.0,
+     "depth_m": 18.0,
+     "roof_form": "gable",
+     "pitch_deg": 35.0
+    }
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.22
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.22
+   },
+   {
+    "use": "intl-concrete-frame-office",
+    "weight": 0.14
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.14
+   },
+   {
+    "use": "intl-metal-panel-office",
+    "weight": 0.08
+   }
+  ],
+  "tower": [
+   {
+    "use": "intl-precast-residential-tower",
+    "weight": 0.5,
+    "note": "Panel tower blocks of twelve to twenty storeys.",
+    "wall_palette": [
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.22
+     },
+     {
+      "colour": "#ead9a0",
+      "weight": 0.18
+     },
+     {
+      "colour": "#d6d6d2",
+      "weight": 0.18
+     },
+     {
+      "colour": "#f2efe6",
+      "weight": 0.14
+     },
+     {
+      "colour": "#c5d2b8",
+      "weight": 0.1
+     },
+     {
+      "colour": "#e3c1b4",
+      "weight": 0.1
+     },
+     {
+      "colour": "#b8c7d6",
+      "weight": 0.08
+     }
+    ]
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.25,
+    "note": "Prague's Pankrác and Brno's few office towers."
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.2
+   },
+   {
+    "use": "intl-rainscreen-tower",
+    "weight": 0.05
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.3
+   },
+   {
+    "use": "intl-distribution-shed",
+    "weight": 0.14
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-flat-roof-metal-hall",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-shed-with-office-annex",
+    "weight": 0.1
+   },
+   {
+    "id": "cze-brick-factory-hall",
+    "label": "Old brick or rendered factory hall",
+    "weight": 0.12,
+    "eras": "1880-1950",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#8e4a36",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5553c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 4.0,
+     "storey_m": 6.0,
+     "width": 0.5,
+     "height": 0.55,
+     "sill_m": 1.5,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      4
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 4.2
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.35,
+      "corrugated_metal": 0.35,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 40.0,
+     "depth_m": 24.0,
+     "roof_form": "sawtooth",
+     "pitch_deg": 25.0
+    }
+   },
+   {
+    "id": "cze-precast-concrete-hall",
+    "label": "Precast concrete hall of the 1960s to 1980s",
+    "weight": 0.1,
+    "eras": "1960-1990",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.3
+      }
+     ]
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 6.0,
+     "storey_m": 6.0,
+     "width": 0.9,
+     "height": 0.2,
+     "sill_m": 3.5,
+     "frame_m": 0.07
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 4.5
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "corrugated_metal": 0.25,
+      "gravel": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 54.0,
+     "depth_m": 24.0,
+     "roof_form": "flat"
+    }
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "cze-collective-cowshed",
+    "label": "Long cowshed of the collective farms",
+    "weight": 0.3,
+    "eras": "1955-1989",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.35
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a5553c",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.5,
+     "storey_m": 3.2,
+     "width": 0.35,
+     "height": 0.22,
+     "sill_m": 1.6,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.0,
+     "height_m": 3.0
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.5,
+      "corrugated_metal": 0.4,
+      "membrane": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 60.0,
+     "depth_m": 14.0,
+     "roof_form": "gable",
+     "pitch_deg": 18.0
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.22
+   },
+   {
+    "id": "cze-statek",
+    "label": "Courtyard farmstead, rendered",
+    "weight": 0.2,
+    "eras": "pre-1930",
+    "note": "The gateway wall across the open side cannot be drawn.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e3c1b4",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 3.0,
+     "width": 0.3,
+     "height": 0.4,
+     "sill_m": 1.0,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.8,
+     "height_m": 3.0
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.45,
+      "plain_clay_tile": 0.25,
+      "fibre_cement": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.45
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 24.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 42.0,
+     "plan": "U",
+     "wing_m": [
+      7.5,
+      16.0
+     ]
+    }
+   },
+   {
+    "id": "cze-masonry-barn",
+    "label": "Masonry barn, steep roof",
+    "weight": 0.18,
+    "eras": "pre-1950",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a5553c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 5.0,
+     "storey_m": 5.0,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.07
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.2,
+     "height_m": 3.6
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.4,
+      "fibre_cement": 0.35,
+      "corrugated_metal": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.45
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 16.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 42.0
+    }
+   },
+   {
+    "id": "cze-timber-barn",
+    "label": "Boarded timber barn",
+    "weight": 0.1,
+    "eras": "pre-1950",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#3b2e25",
+       "weight": 0.4
+      },
+      {
+       "colour": "#5a4030",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a7a6a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 5.0,
+     "storey_m": 4.5,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.07
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.2,
+     "height_m": 3.4
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.4,
+      "corrugated_metal": 0.35,
+      "clay_pantile": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 40.0
+    }
+   }
+  ]
+ }
+}

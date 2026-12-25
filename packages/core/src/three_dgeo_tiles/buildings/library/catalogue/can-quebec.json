@@ -1,0 +1,92 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "on-brick-bungalow": {
+   "description": "A one-storey post-war bungalow or ranch house in brick over a raised basement, with a picture window and a low asphalt-shingle roof with wide eaves.",
+   "evidence": "Changed copy of the can-ontario look of the same id: a two-slope (gable) roof under 30 degrees with a wider overhang, a gallery under the overhang, and brick, artificial-stone and buff colours. Post-war bungalow form (one storey over a basement, roof under 30 degrees, asphalt shingles, wide overhang, brick or artificial masonry): literature (Ville de Quebec type sheet). Weight: the survey's judgement shares for brick (0.35) and stone (0.10), split by judgement. Colours, windows and sizes: judgement, as in the Ontario pack. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "on-brick-walk-up": {
+   "description": "A three-storey brick walk-up apartment building with a flat roof, a central entrance and slab balconies.",
+   "evidence": "Changed copy of the can-ontario look of the same id: Quebec brick colours with more buff and grey. Weight: judgement; the post-1950 walk-up block shares the low-rise stock with the plexes. Colours, windows and sizes: judgement, as in the Ontario pack. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "on-gambrel-barn": {
+   "description": "A timber barn under a gambrel roof, boarded and painted red or left to weather, with a hay loft above the stable.",
+   "evidence": "Changed copy of the can-ontario look of the same id: no stone foundation storey (a low concrete base). Weight: about half of the survey's judgement share for gambrel roofs (0.30). Colours, windows and sizes: judgement, as in the Ontario pack. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "qc-duplex-plex": {
+   "description": "A two-storey plex of two stacked flats (or four in a wider building), flat-roofed, in red or buff brick with a balcony over the entrance.",
+   "evidence": "Flats in duplexes 7.2% of dwellings: statistics (census 2021). Form: literature (plex). Weight and colours: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "qc-farmhouse-gallery": {
+   "description": "The farmhouse of the Quebec countryside: one storey under a tall steep metal roof, white wood walls, a full gallery and a summer-kitchen wing behind.",
+   "evidence": "Form: literature, as the detached look qc-steep-roof-farmhouse, here with its rear wing. Weight: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "qc-flat-roof-town-house": {
+   "description": "One house of a row: a two- or three-storey town house built to the pavement across the whole lot, with a brick front, windows aligned from floor to floor and a flat roof behind a cornice. Side and rear walls are often board or sheet metal.",
+   "evidence": "Form (2 to 3 storeys, flat or low roof under 15 degrees, brick front, aligned windows): literature (Ville de Quebec type sheet). Weight: judgement from the survey's flat-roof (0.70) and brick (0.65) shares. Colours, windows, door, porch and size: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "qc-greystone-plex": {
+   "description": "A plex of three storeys with a front of grey limestone, an outside stair and stacked balconies.",
+   "evidence": "Weight: the survey's judgement share for stone (0.08). Form: literature (plex). Colours, windows, door, porch and size: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "qc-greystone-row": {
+   "description": "One house of a row: a three-storey Montreal row house faced in grey limestone, with tall windows, a cornice or false mansard and an outside stair to the first floor.",
+   "evidence": "Three-storey grey stone rows with outside stairs in Montreal: literature and one reference photograph cited by the survey (not sampled). Weight: judgement, from the survey's stone share (0.25). Colours, windows, door, porch and size: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "qc-jumele-pair": {
+   "description": "A semi-detached pair (drawn as the pair): two mirrored houses in brick, often with siding above, under one low two-slope roof.",
+   "evidence": "Semi-detached dwellings being 5.3% of dwellings, twice the row houses: statistics (census 2021). Look and weight: judgement. Colours, windows, door, porch and size: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "qc-long-timber-barn": {
+   "description": "The Quebec barn: long and low, in tight boarded timber, often painted in bright colours or whitewashed, with ventilation cupolas on the ridge.",
+   "evidence": "Form (long, low, tight boarded timber, bright paint, ridge cupolas): literature. Weight: judgement from the survey's timber share (0.45). Colours: the survey's judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "qc-mansard-house": {
+   "description": "A village or small-town house of one storey and a mansard attic, in clapboard or brick, with a gallery across the front and a rear kitchen wing.",
+   "evidence": "Weight: the survey's judgement share for mansard roofs (0.06). Colours, windows, door, porch and size: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "qc-steep-roof-farmhouse": {
+   "description": "The traditional Quebec house: one storey under a tall, steep roof with upturned (bellcast) eaves and dormers, wood walls painted white or pale, a sheet-metal roof in silver, red or green, and a full-width gallery.",
+   "evidence": "Form (1 to 1.5 storeys under a tall steep roof, bellcast eaves, wood walls, sheet-metal roofs): literature. Weight: judgement, guided by the survey's metal-roof share (0.14). Colours, windows, door, porch and size: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "qc-stone-house": {
+   "description": "An early stone house of the St. Lawrence valley: thick rubble walls, small casement windows, end chimneys and a steep metal or shingle roof. Also stands for later houses faced in stone.",
+   "evidence": "Early survivors being stone: literature. Weight: judgement, about half of the survey's stone share (0.10); the rest is artificial masonry on bungalows. Colours, windows, door, porch and size: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  },
+  "qc-triplex-outside-stair": {
+   "description": "The plex: three storeys of stacked flats, each with its own street door, a brick front, a flat roof behind a sheet-metal or wood cornice, stacked balconies and an outside iron stair, often curved, to the upper flats. Built in continuous rows.",
+   "evidence": "Form (2 to 4 storeys, flat roof with cornice, brick, outside or inside stairs, stacked balconies): literature (Ville de Quebec type sheet; Montreal). Low-rise apartments 33% of dwellings: statistics (census 2021). Balcony share 0.85 and colours: the survey's judgement. Weight: judgement. No web request was made; this rests on the survey and the compiler's own knowledge.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CAN.md"
+  }
+ }
+}

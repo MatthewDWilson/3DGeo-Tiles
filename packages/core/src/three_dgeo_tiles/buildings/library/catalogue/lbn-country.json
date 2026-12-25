@@ -1,0 +1,188 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "lbn-balcony-apartment-block": {
+   "description": "The standard Lebanese apartment building: six to ten floors of concrete frame on an open or shop-filled ground floor, a deep balcony across the front of every flat, hung with striped awning curtains; water tanks and dishes on the roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-balcony-residential-tower": {
+   "description": "The apartment tower of Beirut and its hills: fourteen to twenty floors, stone-clad or rendered, a deep balcony to every flat.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-bare-block-house": {
+   "description": "A house left in bare grey block and concrete, common in the Bekaa, Akkar and the south, with columns standing for the next floor.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-bare-block-infill-building": {
+   "description": "One building of a row. Bare block and concrete, built up floor by floor in the informal suburbs, the camps and poor town quarters.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-block-farm-store": {
+   "description": "A store or packing room of bare block with a slab roof among orchards, terraces and the fields of the Bekaa.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-block-shed-sheet-roof": {
+   "description": "A cattle or fodder shed of block under corrugated sheet.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-central-hall-house": {
+   "description": "The Lebanese house of 1860 to 1930: a near-square block of yellow sandstone or limestone, a hipped roof of red Marseille tile, three arches at the centre of the front, green or blue shutters.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-concrete-frame-factory": {
+   "description": "A workshop, print works or small factory of two to four concrete floors with wide windows, in the industrial quarters of the Beirut suburbs, where land is too dear for sheds.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-dark-basalt-house": {
+   "description": "The dark variant: a house of black basalt with pale joints and limestone trim, in the Akkar plain and around Tripoli's hinterland. Dark houses are otherwise rare in Lebanon.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement. The writer is fairly sure basalt building occurs in Akkar; its share is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-informal-apartment-block": {
+   "description": "A block of the southern suburbs of Beirut and the edges of Tripoli and Saida: bare or partly rendered block, floors added over time.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-mandate-apartment-block": {
+   "description": "A walk-up block of the 1920s to 1940s: ochre plaster or sandstone, curved or arcaded concrete balconies, shutters.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-mandate-commercial-block": {
+   "description": "A stone-fronted block of the late Ottoman and Mandate centres (rebuilt central Beirut, Tripoli's Tell): shops under an arcade, offices behind tall windows.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-modernist-apartment-block": {
+   "description": "A block of the pre-war boom in Beirut (Hamra, Achrafieh): horizontal bands of windows and balconies, pilotis, worn render with concrete screens.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-old-flat-roof-stone-house": {
+   "description": "The older farmhouse of the mountain and the Bekaa: one floor of roughly dressed stone, small windows, a flat roof once of rolled earth and now a slab.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-old-stone-farmhouse-store": {
+   "description": "An older stone building of an estate or a silk-raising house, under red tile, now a store.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement. The writer is unsure how common these remain; the weight is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-old-town-stone-house": {
+   "description": "One house of a row. A sandstone house on the lanes of Tripoli, Saida, Tyre, Byblos and the mountain towns, with a vaulted shop or store at the ground.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-poultry-house": {
+   "description": "A long poultry house with open mesh sides, common in the Bekaa, Akkar and the south.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-rendered-family-building": {
+   "description": "One building of a street row. Three to five floors of rendered concrete with a balcony across each floor and a shop or garage below.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-rendered-family-house": {
+   "description": "The village and suburb family house: two or three floors of concrete frame and block, rendered and painted, a flat to each floor for one branch of the family, wide balconies, starter bars on the roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-roadside-shop-row": {
+   "description": "A low row of lock-up shops, garages and snack bars along a main road, with starter bars left on the roof.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-shops-under-flats": {
+   "description": "Shops behind roller shutters and glass under two floors of flats with balconies, along the main road of every town.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-souk-stone-shops": {
+   "description": "One unit of a row. A sandstone shop of the souks of Tripoli, Saida, Byblos and Zahle, with a room above.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-stone-clad-apartment-block": {
+   "description": "The same block faced in pale limestone slabs, the usual finish since the 1990s, with glass or iron balcony rails.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-stone-clad-office-block": {
+   "description": "A commercial building of five to eight floors faced in pale limestone with dark glazing: offices, clinics and banks over shops.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-stone-faced-family-building": {
+   "description": "One building of a street row. The same building faced in pale limestone on the street side.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-stone-faced-shop-building": {
+   "description": "A bank branch, showroom or shop building of two floors faced in pale limestone with large glazing.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-stone-faced-villa": {
+   "description": "A villa faced in pale sawn limestone, two floors, an L plan with a terrace and a columned porch; built with money from abroad across the mountain and the south.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-stone-terrace-store": {
+   "description": "A small flat-roofed store or shelter of rubble stone among olive and fruit terraces in the mountain.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-stone-villa-tile-roof": {
+   "description": "The same villa under a hipped roof of bright red tile, often with arched windows; the look of the Mount Lebanon towns.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "lbn-tile-roof-town-house": {
+   "description": "One house of a row. The plastered central-hall house of old Beirut and the towns: two or three floors, triple arches with a balcony, shutters, red tile.",
+   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

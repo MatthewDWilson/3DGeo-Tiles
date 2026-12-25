@@ -1,0 +1,79 @@
+{
+  "_note": "Sal (Shorea robusta), a forest-grown canopy tree of the sal forests of India and Nepal (form report: 26 +/- 5 m tall, crown 8.7 +/- 1.6 m [derived, Shah 2011], crown base 11 +/- 4 m, DBH 0.55 +/- 0.15 m, no buttresses), one model for every height: EZ-Tree 'Oak Large', type deciduous (geometry only: the trunk tip continues as a crown limb; the model is drawn evergreen, its dry-season thinning comes from the phenology profile). A straight, clean, cylindrical bole (length 21, radius 0.36, gnarliness 0.01, no twist; DBH/H 0.022, about 0.57 m on a 26 m tree) clear to 0.44 H, then 7 stout limbs from the top 58% of the trunk rising at 22 degrees from the trunk (68 degrees above horizontal, as in the reference photos; the report's 40-60 degrees is unsourced), length 8.5, with 5 branches each at 40 degrees and 5 twigs per branch: a dense, rounded dome, widest at 0.62 H. Measured: H 30.8 units, H:W 2.9 (report about 3.0, 2.2-4.0), crown base 0.46 H (report 0.42, 0.27-0.57). Leaf cards: a 4-leaf spray, size 0.55 units = 0.46 m at 26 m, leaves about 0.45 of the card across, so each leaf draws about 0.21 m (report 18 +/- 4 cm, 10-25). Weak downward force (-0.004) rounds the top without bending the trunk. Seed 12345 (batch 15, iconic species, ADR 0111).",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 21,
+      "1": 8.5,
+      "2": 3.0,
+      "3": 1.6
+    },
+    "start": {
+      "1": 0.42,
+      "2": 0.25,
+      "3": 0.15
+    },
+    "angle": {
+      "1": 22,
+      "2": 40,
+      "3": 45
+    },
+    "children": {
+      "0": 7,
+      "1": 5,
+      "2": 5
+    },
+    "radius": {
+      "0": 0.36,
+      "1": 0.6,
+      "2": 0.6,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 10,
+      "1": 6,
+      "2": 4,
+      "3": 2
+    },
+    "segments": {
+      "0": 8,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "taper": {
+      "0": 0.6,
+      "1": 0.6,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "gnarliness": {
+      "0": 0.01,
+      "1": 0.12,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": -0.004
+    }
+  },
+  "leaves": {
+    "size": 0.55,
+    "count": 10,
+    "start": 0.1,
+    "angle": 40,
+    "sizeVariance": 0.25
+  }
+}

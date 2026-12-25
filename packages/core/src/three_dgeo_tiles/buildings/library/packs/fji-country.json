@@ -1,0 +1,2713 @@
+{
+ "format": 1,
+ "id": "fji-country",
+ "version": "0.2.0",
+ "region": "fji-country",
+ "name": "Fiji",
+ "description": "Fiji as a whole: single-storey houses of corrugated iron on a timber frame, of rendered concrete block and of painted timber on short piles, in about the shares the 2017 census gives (metal 36%, concrete 37%, wood 24% of walls), nearly all under low corrugated iron roofs with louvre windows; a few duplexes and rows of rental flats; block walk-up flats; two-storey concrete main-street shops with footpath awnings; a small core of concrete offices and a handful of taller buildings in Suva.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/FJI.md",
+  "confidence": "low",
+  "note": "Second draft, revised from the country-level survey of 25 December 2026. The weights of the detached houses and of the farm dwellings now rest on the 2017 census counts of households by wall material (all households for houses, rural households for farms; fji-1) and house sizes on the median floor areas given there. Confidence stays low because nothing counts or describes attached houses, flats, shops, offices or sheds: those weights, and every colour, window, roof form and pitch in the pack, are still the writer's judgement. No photograph was viewed and nothing is measured. Thatched bures stay out: the census finds traditional walls on 0.6% of homes."
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.82,
+    "2": 0.18
+   },
+   "storey_m": 2.7,
+   "roof_forms": {
+    "gable": 0.5,
+    "hip": 0.42,
+    "shed": 0.08
+   },
+   "pitch_deg": [
+    12,
+    25
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.7,
+    "2": 0.3
+   },
+   "storey_m": 2.7,
+   "roof_forms": {
+    "gable": 0.55,
+    "hip": 0.4,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    12,
+    22
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "2": 0.35,
+    "3": 0.4,
+    "4": 0.2,
+    "6": 0.05
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "hip": 0.45,
+    "gable": 0.3,
+    "flat": 0.25
+   },
+   "pitch_deg": [
+    10,
+    22
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.5,
+    "2": 0.45,
+    "3": 0.05
+   },
+   "storey_m": 3.3,
+   "roof_forms": {
+    "flat": 0.4,
+    "gable": 0.35,
+    "shed": 0.15,
+    "hip": 0.1
+   },
+   "pitch_deg": [
+    6,
+    20
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.3,
+    "4": 0.3,
+    "5": 0.2,
+    "6": 0.2
+   },
+   "storey_m": 3.4,
+   "roof_forms": {
+    "flat": 0.9,
+    "hip": 0.1
+   },
+   "pitch_deg": [
+    8,
+    20
+   ]
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.93,
+    "2": 0.07
+   },
+   "storey_m": 6.5,
+   "roof_forms": {
+    "gable": 0.82,
+    "shed": 0.1,
+    "flat": 0.08
+   },
+   "pitch_deg": [
+    6,
+    20
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 1.0
+   },
+   "storey_m": 2.7,
+   "roof_forms": {
+    "gable": 0.7,
+    "hip": 0.15,
+    "shed": 0.15
+   },
+   "pitch_deg": [
+    10,
+    25
+   ]
+  }
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "fji-corrugated-iron-house",
+    "label": "Timber-framed house clad in corrugated iron",
+    "weight": 0.36,
+    "eras": "1930-now",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2ead6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.13
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.12
+      }
+     ]
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.5,
+     "width": 0.3,
+     "height": 0.35,
+     "sill_m": 0.9,
+     "frame_m": 0.06
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a3526",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a6b4a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.45
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.35
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 6.5,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    }
+   },
+   {
+    "id": "fji-concrete-block-house",
+    "label": "Single-storey rendered concrete block house",
+    "weight": 0.22,
+    "eras": "1965-now",
+    "note": "Louvre banks are drawn as landscape windows with four panes across.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2ead6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.14
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.13
+      },
+      {
+       "colour": "#f0dd9a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e9c9c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d2bf",
+       "weight": 0.08
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      4,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3a2e28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.8,
+     "width_share": 0.35
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.32
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.22
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.18
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.5,
+     "depth_m": 7.5,
+     "roof_form": "hip",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "id": "fji-timber-house-on-piles",
+    "label": "Painted timber house on short piles",
+    "weight": 0.2,
+    "eras": "1945-now",
+    "note": "Fibre-cement sheet walling is drawn with the weatherboard look.",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f2ead6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.14
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.13
+      },
+      {
+       "colour": "#f0dd9a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e9c9c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d2bf",
+       "weight": 0.08
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.7,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      4,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3a2e28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.2
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.32
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.22
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.18
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.5,
+     "depth_m": 6.5,
+     "roof_form": "gable",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "id": "fji-two-storey-block-house",
+    "label": "Two-storey concrete block house",
+    "weight": 0.1,
+    "eras": "1975-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2ead6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.14
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.13
+      },
+      {
+       "colour": "#f0dd9a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e9c9c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d2bf",
+       "weight": 0.08
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 2.8,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3a2e28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.0,
+     "width_share": 0.5
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "upper veranda"
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.32
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.22
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.18
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 8.5,
+     "roof_form": "hip",
+     "pitch_deg": 20,
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      2.5
+     ]
+    }
+   },
+   {
+    "id": "fji-modern-rendered-house",
+    "label": "Newer rendered house with a broad low roof",
+    "weight": 0.06,
+    "eras": "2000-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#f2ead6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9d7d0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b8b6b0",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.5,
+     "storey_m": 2.7,
+     "width": 0.55,
+     "height": 0.55,
+     "sill_m": 0.6,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3a2e28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.1
+      }
+     ],
+     "kind": "single",
+     "width_m": 1.0
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 2.5,
+     "width_share": 0.4
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.8,
+      "standing_seam": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#4a4d50",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.75
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 15.0,
+     "depth_m": 9.0,
+     "roof_form": "hip",
+     "pitch_deg": 18,
+     "plan": "L",
+     "wing_m": [
+      6.0,
+      4.0
+     ]
+    }
+   },
+   {
+    "id": "fji-high-set-timber-house",
+    "label": "Older timber house raised on tall posts",
+    "weight": 0.06,
+    "eras": "1910-1970",
+    "note": "Drawn as two storeys; the base stands for the open or walled-in under-storey.",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#f2ead6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.15
+      }
+     ]
+    },
+    "base": {
+     "material": "concrete_block",
+     "height_m": 2.5,
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.35,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3a2e28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.0,
+     "width_share": 0.6
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.32
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.22
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.18
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 8.0,
+     "roof_form": "hip",
+     "pitch_deg": 22
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "fji-block-duplex-pair",
+    "label": "Single-storey concrete block duplex",
+    "weight": 0.3,
+    "eras": "1970-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2ead6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.14
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.13
+      },
+      {
+       "colour": "#f0dd9a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e9c9c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d2bf",
+       "weight": 0.08
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      4,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3a2e28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.25
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.32
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.22
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.18
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 16.0,
+     "depth_m": 8.0,
+     "roof_form": "hip",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "id": "fji-block-flats-row",
+    "label": "Single-storey row of rental flats",
+    "weight": 0.25,
+    "eras": "1975-now",
+    "note": "One house of a row.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2ead6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.14
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.13
+      },
+      {
+       "colour": "#f0dd9a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e9c9c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d2bf",
+       "weight": 0.08
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 2.5,
+     "storey_m": 2.7,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3a2e28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.2,
+     "width_share": 1.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.32
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.22
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.18
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 5.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 15
+    }
+   },
+   {
+    "id": "fji-two-storey-townhouse-row",
+    "label": "Two-storey rendered townhouse row",
+    "weight": 0.15,
+    "eras": "1995-now",
+    "note": "One house of a row.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#f2ead6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9d7d0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#b8b6b0",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 2.8,
+     "storey_m": 2.8,
+     "width": 0.55,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3a2e28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.2,
+     "width_share": 0.5
+    },
+    "balcony": {
+     "share": 0.4,
+     "kind": "upper balcony"
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.32
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.22
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.18
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 5.5,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    }
+   },
+   {
+    "id": "fji-timber-duplex-pair",
+    "label": "Timber duplex on short piles",
+    "weight": 0.15,
+    "eras": "1950-1985",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f2ead6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.14
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.13
+      },
+      {
+       "colour": "#f0dd9a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e9c9c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d2bf",
+       "weight": 0.08
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.7,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      4,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3a2e28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.15
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.32
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.22
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.18
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 15.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "id": "fji-public-rental-row",
+    "label": "Two-storey public rental row",
+    "weight": 0.15,
+    "eras": "1965-1995",
+    "note": "One house of a row.",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#f2ead6",
+       "weight": 0.35
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d8d2bf",
+       "weight": 0.2
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 2.6,
+     "storey_m": 2.7,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3a2e28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.32
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.22
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.18
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 5.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 15
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "id": "fji-block-walkup-flats",
+    "label": "Three-storey concrete block walk-up flats",
+    "weight": 0.4,
+    "eras": "1975-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2ead6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.14
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.13
+      },
+      {
+       "colour": "#f0dd9a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e9c9c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d2bf",
+       "weight": 0.08
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 2.8,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.15
+      }
+     ]
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "balconies and open stairs"
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.85,
+      "concrete_slab": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.32
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.22
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.18
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 22.0,
+     "depth_m": 10.0,
+     "roof_form": "hip",
+     "pitch_deg": 18
+    }
+   },
+   {
+    "id": "fji-two-storey-four-flat-block",
+    "label": "Two-storey block of four flats",
+    "weight": 0.2,
+    "eras": "1975-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2ead6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.14
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.13
+      },
+      {
+       "colour": "#f0dd9a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e9c9c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d2bf",
+       "weight": 0.08
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3a2e28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "upper landing and balcony"
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.32
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.22
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.18
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 14.0,
+     "depth_m": 9.0,
+     "roof_form": "hip",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "id": "fji-public-rental-block",
+    "label": "Four-storey public rental block with access balconies",
+    "weight": 0.2,
+    "eras": "1965-2020",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#f2ead6",
+       "weight": 0.35
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d8d2bf",
+       "weight": 0.2
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.5,
+     "height": 0.4,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.15
+      }
+     ]
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "access balconies"
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "concrete_slab": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.32
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.22
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.18
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 36.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 12
+    }
+   },
+   {
+    "use": "intl-precast-apartment-block",
+    "weight": 0.1,
+    "note": "Shared look; the weight is the writer's judgement, no sources consulted.",
+    "typical": {
+     "storeys": 6
+    }
+   },
+   {
+    "use": "intl-rainscreen-apartment-block",
+    "weight": 0.1,
+    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "id": "fji-town-shop-with-awning",
+    "label": "Two-storey concrete town shop with a footpath awning",
+    "weight": 0.35,
+    "eras": "1940-now",
+    "note": "One shop of a row. The parapet hiding the iron roof is drawn as a flat roof.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2ead6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f0dd9a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e9c9c0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.5,
+     "storey_m": 3.2,
+     "width": 0.55,
+     "height": 0.4,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4b4d50",
+       "weight": 0.6
+      },
+      {
+       "colour": "#a9a9a6",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.5,
+     "height_m": 2.6
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.5,
+     "width_share": 1.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.8,
+      "concrete_slab": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.32
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.22
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.18
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 9.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "fji-single-storey-shop",
+    "label": "Single-storey block shop with an awning",
+    "weight": 0.2,
+    "eras": "1960-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2ead6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.14
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.13
+      },
+      {
+       "colour": "#f0dd9a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e9c9c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d2bf",
+       "weight": 0.08
+      }
+     ]
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 4.0,
+     "storey_m": 3.2,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.06
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4b4d50",
+       "weight": 0.6
+      },
+      {
+       "colour": "#a9a9a6",
+       "weight": 0.4
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 3.5,
+     "height_m": 2.5
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.5,
+     "width_share": 1.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.32
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.22
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.18
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 14.0,
+     "roof_form": "gable",
+     "pitch_deg": 12
+    }
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.12,
+    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+   },
+   {
+    "use": "intl-block-shop",
+    "weight": 0.1,
+    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+   },
+   {
+    "id": "fji-roadside-canteen",
+    "label": "Small timber and iron roadside store",
+    "weight": 0.1,
+    "eras": "1950-now",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2ead6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.13
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.12
+      }
+     ]
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.5,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.06
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a3526",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a6b4a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.2,
+     "width_share": 0.8
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.5
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 5.0,
+     "depth_m": 4.0,
+     "roof_form": "shed",
+     "pitch_deg": 10
+    }
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.08,
+    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+   },
+   {
+    "use": "intl-big-box-store",
+    "weight": 0.05,
+    "note": "Shared look; the weight is the writer's judgement, no sources consulted.",
+    "typical": {
+     "width_m": 60.0,
+     "depth_m": 45.0
+    }
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "id": "fji-rendered-concrete-office",
+    "label": "Rendered concrete office building of three to six storeys",
+    "weight": 0.35,
+    "eras": "1960-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2ead6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8d2bf",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.4,
+     "width": 0.65,
+     "height": 0.45,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4b4d50",
+       "weight": 0.6
+      },
+      {
+       "colour": "#a9a9a6",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 2.0,
+     "height_m": 2.5
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.5,
+     "width_share": 1.0
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "corrugated_metal": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b0aea6",
+       "weight": 0.6
+      },
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 20.0,
+     "depth_m": 24.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-concrete-frame-office",
+    "weight": 0.25,
+    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.15,
+    "note": "Shared look; the weight is the writer's judgement, no sources consulted.",
+    "typical": {
+     "storeys": 4
+    }
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.15,
+    "note": "Shared look; the weight is the writer's judgement, no sources consulted.",
+    "typical": {
+     "storeys": 5
+    }
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.1,
+    "note": "Shared look; the weight is the writer's judgement, no sources consulted.",
+    "typical": {
+     "storeys": 5
+    }
+   }
+  ],
+  "tower": [
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.45,
+    "note": "Shared look. Fiji's few tall buildings are in central Suva and reach about 12 to 17 storeys; the weight is the writer's judgement.",
+    "typical": {
+     "storeys": 15
+    }
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.3,
+    "note": "Shared look; the weight is the writer's judgement, no sources consulted.",
+    "typical": {
+     "storeys": 17
+    }
+   },
+   {
+    "use": "intl-precast-residential-tower",
+    "weight": 0.25,
+    "note": "Shared look; the weight is the writer's judgement, no sources consulted.",
+    "typical": {
+     "storeys": 10
+    }
+   }
+  ],
+  "industrial_shed": [
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.45,
+    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+   },
+   {
+    "use": "intl-block-workshop",
+    "weight": 0.2,
+    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+   },
+   {
+    "id": "fji-old-iron-shed",
+    "label": "Older corrugated iron shed on a timber or steel frame",
+    "weight": 0.12,
+    "eras": "1920-1980",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9c9c98",
+       "weight": 0.2
+      }
+     ]
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 5.0,
+     "storey_m": 5.0,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.06
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#b5b8b8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.1
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 4.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.5
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 18.0,
+     "depth_m": 30.0,
+     "roof_form": "gable",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "use": "intl-shed-with-office-annex",
+    "weight": 0.1,
+    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+   },
+   {
+    "use": "intl-flat-roof-metal-hall",
+    "weight": 0.08,
+    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.05,
+    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "fji-farm-iron-house",
+    "label": "Corrugated iron farmhouse",
+    "weight": 0.33,
+    "eras": "1930-now",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2ead6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.13
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.12
+      }
+     ]
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.5,
+     "width": 0.3,
+     "height": 0.35,
+     "sill_m": 0.9,
+     "frame_m": 0.06
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4a3526",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a6b4a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 0.6
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.45
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.35
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 6.0,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    }
+   },
+   {
+    "id": "fji-farm-timber-house",
+    "label": "Timber village house on piles",
+    "weight": 0.2,
+    "eras": "1950-now",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f2ead6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.14
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.13
+      },
+      {
+       "colour": "#f0dd9a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e9c9c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d2bf",
+       "weight": 0.08
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.7,
+     "width": 0.45,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      4,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3a2e28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.2
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.32
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.22
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.18
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 6.5,
+     "roof_form": "gable",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "id": "fji-open-iron-shed",
+    "label": "Open-sided iron-roofed farm shed",
+    "weight": 0.18,
+    "eras": "1940-now",
+    "note": "Open sides are not expressible; drawn with ribbed metal walls.",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.4
+      }
+     ]
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 4.0,
+     "storey_m": 3.2,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.06
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.5
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 6.0,
+     "roof_form": "gable",
+     "pitch_deg": 15
+    }
+   },
+   {
+    "id": "fji-farm-block-house",
+    "label": "Concrete block farmhouse",
+    "weight": 0.17,
+    "eras": "1970-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2ead6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.14
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.13
+      },
+      {
+       "colour": "#f0dd9a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e9c9c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d8d2bf",
+       "weight": 0.08
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      4,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3a2e28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.8,
+     "width_share": 0.4
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.32
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.22
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.18
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.18
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 11.0,
+     "depth_m": 8.0,
+     "roof_form": "hip",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.12,
+    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+   }
+  ]
+ }
+}

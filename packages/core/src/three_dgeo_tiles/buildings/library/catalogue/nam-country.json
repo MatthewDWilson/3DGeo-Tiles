@@ -1,0 +1,200 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "nam-backyard-room-row": {
+   "description": "One room of a row built behind a township house for rent.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-brick-base-shed": {
+   "description": "The usual factory or warehouse of the industrial areas: a portal frame sheeted in profiled steel above a wall of facing brick about two metres high.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-coast-holiday-flats": {
+   "description": "A low flat-roofed block of holiday flats at Swakopmund.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-coast-holiday-row": {
+   "description": "One house of a row at Swakopmund, Langstrand or Henties Bay: white or sand render and a flat roof (it barely rains).",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-concrete-office": {
+   "description": "An office block of the Windhoek centre: exposed aggregate or painted concrete with bands of bronze-tinted windows, shops at the pavement.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-cuca-shop": {
+   "description": "A small bar or shop of zinc sheets or painted block, with a hand-painted name, in lines along the northern roads and in every informal settlement.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-face-brick-flats": {
+   "description": "A block in facing brick with concrete balcony slabs in Windhoek West and the centre.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-face-brick-house": {
+   "description": "A house in unplastered facing brick, as built for state and company staff from the 1960s to the 1980s and in mining towns.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-face-brick-office": {
+   "description": "A government or company office in facing brick.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-farm-worker-house": {
+   "description": "A small block or brick house, one of a short line behind the farmyard.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-farmhouse": {
+   "description": "The house of a commercial cattle or sheep farm: whitewashed thick walls, a hipped corrugated roof and a wide stoep, with later wings.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-fish-factory": {
+   "description": "A large plain white-painted processing shed at Walvis Bay or Luderitz harbour.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Weight is a guess; it matters only on the coast.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-german-shop-building": {
+   "description": "A two-storey plastered building of about 1900 to 1914 in Swakopmund, Luderitz and central Windhoek, with a steep red-painted iron roof and decorated gables.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-homestead-store-hut": {
+   "description": "A store, kitchen or sleeping hut of a northern homestead, or the raised basket granary for mahangu under a grass cap.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-hostel-block": {
+   "description": "A long plain block of rooms for workers or students, from the contract-labour compounds to school and university hostels.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-iron-farm-shed": {
+   "description": "A shed of corrugated sheets on steel or gum poles for vehicles, wool or fodder.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-main-street-shop": {
+   "description": "The shop of a town's main street: a plastered front with a parapet and sign, shop windows under a canopy over the pavement, a low sheet roof behind.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-mini-unit-row": {
+   "description": "A line of plastered units, each with a roller door, let to small businesses.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-modern-house-dark": {
+   "description": "A house of the new Windhoek suburbs (Kleine Kuppe, Auasblick) and of Swakopmund's extensions: box forms in grey or charcoal and white render, big aluminium windows.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The dark share is a guess; charcoal render is a real but minor fashion.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-new-apartments": {
+   "description": "A recent block in Windhoek or on the Swakopmund and Walvis Bay fronts: white and grey render, glass balustrades, parking beneath.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-northern-block-house": {
+   "description": "The modern house of a homestead in the Owambo regions, Kavango and Zambezi: cement block, bare or plastered, under zinc sheets, standing among older huts.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-rendered-walkup": {
+   "description": "The ordinary block of flats of Windhoek and the larger towns: three storeys, open stairs and galleries, plaster and a low sheet roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-shack-row": {
+   "description": "One room of a line of zinc rooms let in an informal settlement.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-stone-kraal-building": {
+   "description": "A store, dairy or shearing shed of local stone on an old farm in the south and centre.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How common against iron sheds is a guess.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-strip-mall": {
+   "description": "A row of shops behind a covered walkway facing a car park.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-suburban-house-l": {
+   "description": "The one-storey family house of the older suburbs of Windhoek and of the towns: plastered brick, steel or aluminium windows with burglar bars, a covered stoep, a low sheet or tile roof, a garage wing and a boundary wall.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-thatched-hut": {
+   "description": "A hut of a northern homestead: mopane poles or mud walls and a conical grass roof, one of several inside a palisade.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Counted low because the brief weights towns; most rural northern homesteads have them.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-townhouse-complex-single": {
+   "description": "One house of a row in a walled sectional-title complex, the commonest new housing of Windhoek and the coast: plastered, with a carport and a small yard.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-townhouse-duplex": {
+   "description": "One house of a row of duplexes in a complex.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-township-house": {
+   "description": "The small house of Katutura, Khomasdal, Kuisebmond and every town's former township and of the low-cost schemes since: plastered brick or block painted in a strong colour, steel windows, a low sheet roof, a fenced plot.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-township-semi": {
+   "description": "A pair of small municipal houses in a former township.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "nam-zinc-shack": {
+   "description": "The dwelling of the informal settlements round Windhoek, Walvis Bay, Rundu and the northern towns: zinc sheets on a timber or steel frame, one or two rooms, a nearly flat roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Namibia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

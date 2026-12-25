@@ -1,0 +1,158 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "alb-berat-hillside-house": {
+   "description": "One house of the old hillside quarters of Berat and, in stone, Gjirokastër: a stone base, a whitewashed upper floor with a close row of windows, a low tiled or stone roof, each house stepping above the next.",
+   "evidence": "The old quarters of Berat, houses with many large windows on the castle hill, are described in alb-14, without materials. Weight .07 (was .08). Materials, colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-block-byre": {
+   "description": "The byre and store beside a village house: concrete block or hollow brick, unrendered, small openings, a low roof of sheet metal or tile.",
+   "evidence": "Judgement. The survey (ALB.md) found no source that describes this type: the censuses record type of building, floors and period only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-coastal-holiday-block": {
+   "description": "The block of holiday flats along the beaches of Durrës, Golem, Vlorë, Sarandë and Shëngjin: six to ten storeys, white or cream render, a deep balcony across every flat.",
+   "evidence": "Weight cut from .16 to .12. Hotels were 20 of the 102 non-residential buildings permitted in a quarter of 2024 (alb-3) and Sarandë's building boom is in alb-16; no source describes the blocks. Form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-communist-brick-block": {
+   "description": "The block of the 1960s to 1980s in every town: four to six storeys without a lift, of red or pale silicate brick left bare, plain window rows, small balconies since glazed in, a flat roof; many have been rendered or painted since.",
+   "evidence": "Weight raised from .26 to .34: 61% of apartment buildings with a known date in 2011 were built before 1991 (alb-2). Template designs of three to five storeys in red clay or white silicate brick, storeys of 2.8 to 3.0 m and flat slab roofs are from alb-5, alb-6 and alb-8. Whether the brick is bare or rendered, and the colours, are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-communist-factory-hall": {
+   "description": "The brick and concrete hall of a state factory, mine works or machine station from before 1990: bare brick between concrete frames, large metal windows, a low gable or vaulted roof; many derelict, some reused.",
+   "evidence": "Judgement. The survey (ALB.md) found no source that describes this type: the censuses record type of building, floors and period only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-communist-row-house": {
+   "description": "One house of a one- or two-storey row built for workers of a state farm, mine or factory: brick, bare or rendered, a low tiled roof, since altered house by house.",
+   "evidence": "The census counts 15,692 row or terraced houses, 2.5% of residential buildings, and 60% of those with a known date are from before 1991 (alb-1, alb-2, alb-5); nothing was read on their form. Weight raised from .18 to .32 for the 34% built from 1961 to 1990. Form, materials and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-cooperative-stable": {
+   "description": "The long low stable or store of a communist-era cooperative or state farm on the lowland (Myzeqe, the Shkodër and Korçë plains): brick, bare or limewashed, a row of small windows, a low tiled or fibre-cement roof; many are ruins.",
+   "evidence": "Judgement. The survey (ALB.md) found no source that describes this type: the censuses record type of building, floors and period only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-developer-block": {
+   "description": "The block built since the late 1990s wherever land was free in Tirana, Durrës, Vlorë and every town centre: eight to twelve storeys on a concrete frame, render in two or three strong colours, a balcony to every flat, shops below.",
+   "evidence": "Weight cut from .34 to .28 and typical height from 9 storeys to 8: 27% of dated apartment buildings were from 2001 to 2011 (alb-2), with more since, and buildings of six to ten floors outnumber taller ones eleven to one (alb-6). Concrete frame, plastered hollow-brick infill, flat roof and balconies cantilevered 1 to 2 m are from alb-7. Colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-flat-roof-house": {
+   "description": "A house of one floor built since the 1990s: concrete frame or brick walls, rendered in white or a pale colour, under a flat concrete slab used as a terrace and often left ready for another floor.",
+   "evidence": "Changed from two storeys to one and raised from .16 to .24. A plain concrete roof is one of the two roofs of the reference single-storey house (alb-5), and flat slabs on low houses are named by alb-6 and alb-8; 58% of dated detached houses are from 1991 to 2011 (alb-2). The split between this look and the tiled one is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-frame-house-tiled": {
+   "description": "The family house built since the 1990s across the lowland and around every town: two or three storeys on a concrete frame with hollow-brick infill, rendered in cream, yellow, peach or a stronger colour, long balconies with balusters, a low hip roof of red tile.",
+   "evidence": "Weight cut from .26 to .08: only 10.2% of residential buildings had two floors in 2011 and 3.5% three to five (alb-6). The two-storey villa of over 100 m2 a floor under tiles is the strategy's second reference type (alb-5). Balconies, colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-italian-era-civic-block": {
+   "description": "The three- or four-storey building of the 1930s and 1940s along Tirana's main boulevard and in the centres of Durrës, Vlorë and Korçë: plain rendered fronts in ochre, yellow and dark red, regular windows, a low hip roof.",
+   "evidence": "Judgement. The survey (ALB.md) found no source that describes this type: the censuses record type of building, floors and period only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-old-bazaar-shop": {
+   "description": "The one- or two-storey shop row of an old bazaar, as in Korçë, Krujë, Gjirokastër and Shkodër: stone or render, timber shutters and doors, a low tiled roof with eaves.",
+   "evidence": "Judgement. The survey (ALB.md) found no source that describes this type: the censuses record type of building, floors and period only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-open-pole-shed": {
+   "description": "A light open shed of poles and boards under sheet metal for hay, maize and tools.",
+   "evidence": "Judgement. The survey (ALB.md) found no source that describes this type: the censuses record type of building, floors and period only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-painted-block": {
+   "description": "A communist-era block whose front was painted in strong colours, stripes and shapes, as begun in Tirana after 2000 and copied in other towns.",
+   "evidence": "The same blocks; the painting of Tirana's fronts in bright colours from 2000 is in alb-12 and on the page of one photograph (alb-22, not viewed). Weight kept at .12. The colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-recent-villa": {
+   "description": "The villa of the suburbs of Tirana and the coast: two storeys in an L, smooth render in white or a warm colour, a low tiled hip roof, terraces and a walled garden with a gate.",
+   "evidence": "Weight cut from .14 to .04: two-storey houses are a tenth of buildings (alb-6) and houses of one or two dwellings were 152 of the 317 new buildings permitted in a quarter of 2024 (alb-3). Form, colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-resort-row-villa": {
+   "description": "One house of a recent row in a gated suburb near Tirana or a resort on the coast: two storeys, white render, a low tiled or flat roof, a terrace.",
+   "evidence": "The census counts 15,692 row or terraced houses, 2.5% of residential buildings, and 60% of those with a known date are from before 1991 (alb-1, alb-2, alb-5); nothing was read on their form. Weight cut from .20 to .13: 15% of dated row houses are from 2001 to 2011. Form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-shop-below-house": {
+   "description": "The two- or three-storey frame building along every main road and town street: shops, a café or a workshop behind wide openings at street level, the family's dwellings above with balconies, a flat roof or low tiles.",
+   "evidence": "Judgement. The survey (ALB.md) found no source that describes this type: the censuses record type of building, floors and period only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-single-storey-brick-house": {
+   "description": "The commonest building in the country: a house of one floor in brick, or a small concrete frame with brick infill, rendered in white, cream or a warm colour, under a low four-sided roof of red clay tile on timber; a few steps up to the door.",
+   "evidence": "Added after the survey. 85.3% of residential buildings had one floor at the 2011 census (alb-2, alb-6) and the renovation strategy's first reference type is a single-storey house of red brick under a tiled roof (alb-5); the draft had no such look. With the other two single-storey looks it puts 80% of houses at one floor. Render, colours and sizes are judgement; no source gives the share of tiled against flat roofs.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-small-old-house": {
+   "description": "The small house of the villages and old town edges, built before 1990: one storey of brick or stone, rendered or whitewashed, a low tiled roof, often enlarged since by a wing.",
+   "evidence": "Weight raised from .13 to .26: 42% of detached houses with a known date were built before 1991 (2011 census, alb-2) and nearly all buildings of those decades have one floor (alb-6). Timber roofs with clay tiles on low houses are from alb-6 and alb-8. The wing, colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-stone-byre": {
+   "description": "The rubble-stone byre of the hill and mountain villages, north and south: few openings, hay above, a low roof of stone slab, tile or sheet metal.",
+   "evidence": "Judgement. The survey (ALB.md) found no source that describes this type: the censuses record type of building, floors and period only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-stone-house": {
+   "description": "The stone house of the southern and mountain towns and villages (Gjirokastër, Përmet, Korçë's hills, the northern highlands): grey or pale limestone, two storeys, small windows, a low roof of stone slab in the south and of tile or sheet metal elsewhere.",
+   "evidence": "Weight cut from .08 to .04: 9% of dated detached houses are from before 1961 (alb-2), and stone is a subgroup of the brick house in alb-5. Tall stone houses under stone-slab roofs are described for Gjirokastër (alb-11). Colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-town-row-house": {
+   "description": "One house of the old street fronts of Shkodër, Korçë, Elbasan and Tirana's old lanes: two storeys, rendered, timber shutters, a low tiled roof with eaves, a shop or a gate below.",
+   "evidence": "The census counts 15,692 row or terraced houses, 2.5% of residential buildings, and 60% of those with a known date are from before 1991 (alb-1, alb-2, alb-5); nothing was read on their form. Weight raised from .20 to .24 for the 26% from before 1961. Form, materials and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-two-family-house": {
+   "description": "Two households of one family, typically brothers, in a pair of joined frame houses of two or three storeys, each with its own stair and balconies, rendered in different colours; drawn as the pair.",
+   "evidence": "The census counts 15,692 row or terraced houses, 2.5% of residential buildings, and 60% of those with a known date are from before 1991 (alb-1, alb-2, alb-5); nothing was read on their form. Lowered from three storeys to two (3.5% of buildings have three to five floors, alb-6) and from .26 to .24. Semi-detached houses are 88,028 dwellings (alb-1). Form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-unfinished-frame-house": {
+   "description": "The same house unfinished: a grey concrete frame filled with red hollow brick, bare, sometimes with an open ground floor or an empty upper floor, and columns standing above the flat slab for a floor to come.",
+   "evidence": "Weight cut from .18 to .04 with the other two-storey houses (alb-6). Building without permits and floors added later are reported (alb-6, alb-13), and squatters' houses of several storeys at Bathore (alb-17); no source counts houses left unfinished. The bare brick look is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  },
+  "alb-yard-outbuilding": {
+   "description": "The small outbuilding of a house yard: store, kitchen, hen house or garage, of block under a single-pitched sheet roof or a slab.",
+   "evidence": "Judgement. The survey (ALB.md) found no source that describes this type: the censuses record type of building, floors and period only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ALB.md"
+  }
+ }
+}

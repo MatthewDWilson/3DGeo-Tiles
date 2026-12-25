@@ -1,0 +1,194 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "blr-block-yard-shed": {
+   "description": "The newer outbuilding of the village plot: a shed, summer kitchen or garage of concrete blocks or white brick under a single-pitch or low gable roof of sheet metal.",
+   "evidence": "Judgement. The survey (BLR.md) has one household survey of wall and roof material (blr-1, blr-2) and descriptions of blocks of flats; it found nothing on this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-boarded-barn": {
+   "description": "Timber-framed barn clad in unpainted vertical boards, weathered grey, with tall double doors and a gable roof of fibre cement or sheet metal.",
+   "evidence": "Judgement. The survey (BLR.md) has one household survey of wall and roof material (blr-1, blr-2) and descriptions of blocks of flats; it found nothing on this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-boarded-village-house": {
+   "description": "The village and small-town house: a single-storey log house under painted horizontal or vertical boards in yellow, green, blue or brown, with white window surrounds and corner boards, three windows to the street in the gable end, a gable roof of fibre-cement sheet and a boarded or glazed porch at the side.",
+   "evidence": "Weight .20 to .26 after the survey: 12.9% of surveyed households have timber walls (blr-1); if houses hold about a third of households that is two fifths of houses, shared between this look (.26) and the bare log house (.14). The third is the writer's assumption, and empty village houses are not in a household survey. Roof covering from the survey: of the pitched roofs of households surveyed in 2019, 77% were asbestos-cement sheet, 21% metal and 1.6% tile (blr-2; unweighted, and low blocks are among them). Fibre cement .65 to .8. Boarding, paint and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-brick-walk-up": {
+   "description": "Four- or five-storey walk-up block of white sand-lime brick with a low hipped roof of fibre-cement sheet or a flat felt roof, small balconies and several stair entrances; in every town.",
+   "evidence": "Revised from the survey. Weight .20 to .26: brick is the wall of 34.0% of households against 37.7% for concrete (blr-1), and brick blocks are smaller, so more numerous. Roof changed from flat felt to a low hipped roof, half of them in fibre-cement sheet: pitched roofs cover 46% of households (blr-2), more than can live in houses, and the first brick mass series had pitched roofs (blr-16). The exact split, the hip form and the colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-collective-farm-cowshed": {
+   "description": "The long low cowshed, sty or store of the collective and state farms: white sand-lime brick or concrete panels, a row of small windows, a shallow gable roof of fibre-cement sheet. The farms still work, so most are in use and many are re-roofed in sheet metal.",
+   "evidence": "Judgement. The survey (BLR.md) has one household survey of wall and roof material (blr-1, blr-2) and descriptions of blocks of flats; it found nothing on this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-dacha": {
+   "description": "The small summer house of the garden plots round every city: a boarded or brick ground floor and an attic room under a gambrel or steep gable roof of fibre cement or sheet metal.",
+   "evidence": "Judgement; dachas are not in a household survey. Weight .08 to .05 to make room for the timber houses the survey supports.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-dark-modern-house": {
+   "description": "The recent 'barnhouse' and its kin: a plain gable or flat-roofed house in black or charcoal boards, dark brick or graphite render with large dark-framed windows. Rare; in the new settlements round Minsk.",
+   "evidence": "Judgement; no source. Weight .06 to .04.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-dark-townhouse": {
+   "description": "Recent row faced in dark brown or graphite brick or clinker slips with dark window frames and a flat or low roof; in the newer developments round Minsk. One house of a row.",
+   "evidence": "Partly from the survey: two-storey flat-roofed panel townhouses of 105 to 120 m2 are being built by the state builder on the edge of Minsk (blr-14). Weight .10 to .12; the dark brick is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-frame-and-brick-block": {
+   "description": "Recent six- to ten-storey block with a concrete frame, walls of aerated block faced in render or yellow and red brick, glazed loggias and a flat roof; infill and smaller estates.",
+   "evidence": "Judgement for the look; monolithic construction is named among the structures used (blr-10). Weight .08 to .06.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-garage-row": {
+   "description": "A long single-storey row of lock-up garages of white brick or concrete blocks with steel doors and a flat or single-pitch roof; garage co-operatives fill the edges of every town.",
+   "evidence": "Judgement. The survey (BLR.md) has one household survey of wall and roof material (blr-1, blr-2) and descriptions of blocks of flats; it found nothing on this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-kattedzh": {
+   "description": "The house of the new suburbs and cottage settlements round Minsk and the regional cities: aerated-block walls faced in render or in yellow, red or brown brick, two storeys or one and an attic, a gable or hip roof of metal tile, on an L plan with a garage wing.",
+   "evidence": "Partly from the survey: individual houses were 52.6% of the floor area completed in early 2026 (blr-7), and cottage settlements ring Minsk (blr-10). Tile is 0.7% of all roofs (blr-2), so concrete tile .15 to .05 and metal tile .65 to .85. Weight (.20), form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-log-house": {
+   "description": "The older village house left as bare logs, weathered grey-brown, with painted surrounds and a gable roof of fibre-cement sheet: commonest in Polesia and the emptier north and east. Dark by nature.",
+   "evidence": "Weight .10 to .14 after the survey, with the boarded house: timber walls for 12.9% of households (blr-1); pine or spruce logs on oak sills (blr-11), a two-slope roof (blr-17). Roof covering from the survey: of the pitched roofs of households surveyed in 2019, 77% were asbestos-cement sheet, 21% metal and 1.6% tile (blr-2; unweighted, and low blocks are among them). Fibre cement .75 to .85. Bare against boarded is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-log-outbuilding": {
+   "description": "The low log outbuilding of the village plot: byre, store or bathhouse of bare grey logs with few openings under a gable roof of fibre cement.",
+   "evidence": "Judgement. The survey (BLR.md) has one household survey of wall and roof material (blr-1, blr-2) and descriptions of blocks of flats; it found nothing on this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-monolith-tower": {
+   "description": "The tower of Minsk's newest quarters: nineteen to twenty-five storeys with a cast concrete frame, rendered or panel-faced walls in white, grey and a strong accent colour, glazed loggias and a flat roof.",
+   "evidence": "Judgement for the look and its 20 storeys; a monolithic-frame tower is planned in Minsk (blr-12). Weight .30 to .26, since the sources describe panel towers as the common kind (blr-13).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-new-duplex": {
+   "description": "Two mirrored two-storey houses under one gable or hip roof of metal tile, rendered in pale colours, each with a garage; in the cottage settlements. Drawn as the pair.",
+   "evidence": "Judgement. The survey (BLR.md) has one household survey of wall and roof material (blr-1, blr-2) and descriptions of blocks of flats; it found nothing on this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-new-panel-block": {
+   "description": "The block of today's estates in Minsk and the regional cities: nine or ten storeys of large panels painted in bands and fields of white, yellow, orange, green or blue, with glazed loggias and a flat roof.",
+   "evidence": "Partly from the survey: panel building continues, with series of up to 19 and 24 storeys (blr-12, blr-13). Weight .16 to .14 by count. Painted colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-old-shop-house": {
+   "description": "One- or two-storey rendered brick house of the old trading streets with a shop below, a hip or gable roof of sheet metal and plaster surrounds; restored in the town centres.",
+   "evidence": "Judgement. The survey (BLR.md) has one household survey of wall and roof material (blr-1, blr-2) and descriptions of blocks of flats; it found nothing on this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-old-town-house": {
+   "description": "The rendered brick house of the old streets of Grodno, Brest, Pinsk and the small towns of the west: one or two storeys built wall to wall along the street under a gable or hip roof of sheet metal. One house of a row.",
+   "evidence": "Judgement. The survey (BLR.md) has one household survey of wall and roof material (blr-1, blr-2) and descriptions of blocks of flats; it found nothing on this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-precast-concrete-hall": {
+   "description": "Factory or depot hall of precast concrete frames and wall panels with strip windows and a flat or very low roof; most are still in use, since the large state works carried on.",
+   "evidence": "Judgement. The survey (BLR.md) has one household survey of wall and roof material (blr-1, blr-2) and descriptions of blocks of flats; it found nothing on this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-red-brick-factory": {
+   "description": "Two- or three-storey red-brick mill, distillery, brewery or workshop of before 1940 with segment-headed windows and a low gable roof of sheet metal.",
+   "evidence": "Judgement. The survey (BLR.md) has one household survey of wall and roof material (blr-1, blr-2) and descriptions of blocks of flats; it found nothing on this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-shopping-centre": {
+   "description": "The 'torgovy tsentr' of the 2000s and 2010s: three or four storeys of composite panels and glass in strong colours, few windows above the ground floor, a flat roof.",
+   "evidence": "Judgement. The survey (BLR.md) has one household survey of wall and roof material (blr-1, blr-2) and descriptions of blocks of flats; it found nothing on this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-siding-house": {
+   "description": "A log or brick house of any age re-clad in pale vinyl or metal siding with plastic windows and a new metal-tile roof; by now a common sight in villages and private sectors.",
+   "evidence": "Weight .12 to .07 after the survey: plastic panels were the wall of 1.4% of households in 2019 (blr-1), about one house in twenty-five; some allowance is made for the years since. Roof: more fibre cement (.1 to .25), since re-cladding does not always bring a new roof (judgement).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-silicate-brick-house": {
+   "description": "The private house of the 1960s to 1980s in every town's private sector and in the larger villages: one storey and an attic, or two storeys, of bare white sand-lime brick, sometimes with red-brick patterns, under a gable roof of fibre-cement sheet or newer metal tile, with a boarded gable and a small enclosed porch.",
+   "evidence": "Partly from the survey: brick is the wall of 34.0% of households and covered brick or block of 11.2% (blr-1), houses and blocks together, so the weight (.24) is not fixed by it. Roof covering from the survey: of the pitched roofs of households surveyed in 2019, 77% were asbestos-cement sheet, 21% metal and 1.6% tile (blr-2; unweighted, and low blocks are among them). Fibre cement .5 to .72. White brick and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-silicate-brick-workshop": {
+   "description": "Workshop, repair hall or machine shed of white sand-lime brick with a flat or low roof and tall doors, in every industrial quarter and farm machinery yard.",
+   "evidence": "Judgement. The survey (BLR.md) has one household survey of wall and roof material (blr-1, blr-2) and descriptions of blocks of flats; it found nothing on this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-stalin-era-block": {
+   "description": "Three- to five-storey rendered brick block of the post-war rebuilding, with tall storeys, plaster surrounds and cornice and a hip roof of sheet metal: the centres of Minsk and of most towns, which were rebuilt after 1944.",
+   "evidence": "Partly from the survey: Minsk was about 80% destroyed and rebuilt in the Stalin-era manner (blr-9, blr-18). Weight, storeys and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-stalin-era-civic": {
+   "description": "Four- or five-storey rendered block of the rebuilt centres, with a rusticated base, pilasters, a heavy cornice and a hip roof of sheet metal: offices, institutes, district executive committees; Minsk's main avenue is lined with them.",
+   "evidence": "Partly from the survey: the 1940s-1950s ensemble of the main avenue of Minsk (blr-9, blr-18). Weight, storeys and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-townhouse": {
+   "description": "Two-storey row of the new suburban settlements round Minsk, Brest and Grodno: rendered or brick-faced, a gable roof of metal tile, a garage in each house. One house of a row.",
+   "evidence": "Judgement. The survey (BLR.md) has one household survey of wall and roof material (blr-1, blr-2) and descriptions of blocks of flats; it found nothing on this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-two-flat-house": {
+   "description": "The semi-detached house of the collective- and state-farm settlements and the agro-towns: single-storey, of white sand-lime brick or painted panels, a gable roof of fibre cement or metal tile, a door and porch at each end. Drawn as the pair.",
+   "evidence": "Judgement. The survey (BLR.md) has one household survey of wall and roof material (blr-1, blr-2) and descriptions of blocks of flats; it found nothing on this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-two-storey-block": {
+   "description": "Two-storey block of white brick or render with two stair entrances and a gable or hip roof of fibre cement: the small towns, the post-war quarters and the farm settlements.",
+   "evidence": "Weight .08 to .10 after the survey, for the same reason as the brick walk-up: more pitched sheet roofs than houses can account for (blr-2). Three-storey blocks of 1950 to 1995 are one of the types in blr-4. Form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-univermag": {
+   "description": "The Soviet 'univermag' or 'dom byta' of every district town: two storeys, a glazed upper band between concrete or tiled spandrels, a flat roof; many since re-clad in panels.",
+   "evidence": "Judgement. The survey (BLR.md) has one household survey of wall and roof material (blr-1, blr-2) and descriptions of blocks of flats; it found nothing on this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  },
+  "blr-village-shop": {
+   "description": "The 'magazin' of villages, farm settlements and housing estates: a single-storey box of white sand-lime brick with a few wide windows, a flat or low roof and a canopy over the door.",
+   "evidence": "Judgement. The survey (BLR.md) has one household survey of wall and roof material (blr-1, blr-2) and descriptions of blocks of flats; it found nothing on this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BLR.md"
+  }
+ }
+}

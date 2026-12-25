@@ -1,0 +1,194 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "kgz-barrack-row": {
+   "description": "A long single-storey row of four to eight small dwellings under one roof, built for workers in mining and factory towns and at railway stations. Drawn as the whole row.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Kyrgyzstan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (no source for this look)"
+  },
+  "kgz-brick-four-storey-block": {
+   "description": "A three to five-storey walk-up block of sand-lime or red brick with a low pitched fibre-cement roof.",
+   "evidence": "Literature: masonry blocks of three and four storeys, mostly of the 1960s, about 60 by 12 m, storeys of 2.7 m, windows 1.2 m square (kgz-11); masonry is the commonest type in Bishkek (kgz-20). The size, storey height, window and the weight (raised from 0.16) follow this. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (kgz-11, kgz-20)"
+  },
+  "kgz-brick-house": {
+   "description": "A single-storey house of sand-lime or red brick with a gabled fibre-cement roof, in the towns and the larger villages of the Chuy valley.",
+   "evidence": "Literature: over half of buildings are masonry (kgz-18); unreinforced masonry is the commonest residential type in every district of Bishkek (kgz-20). Statistics: brick and block walls in the 2018 sample (kgz-3, labels unreliable). The weight was raised from 0.14 on this. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (kgz-3, kgz-18, kgz-20)"
+  },
+  "kgz-brick-workshop": {
+   "description": "A single-storey workshop, grain store or vehicle garage of sand-lime or red brick with metal gates.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Kyrgyzstan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (no source for this look)"
+  },
+  "kgz-clay-byre": {
+   "description": "A low unplastered byre, sheep pen and fodder store of mud brick at the back of a household plot.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Kyrgyzstan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (no source for this look)"
+  },
+  "kgz-collective-livestock-shed": {
+   "description": "A long, low cattle or sheep shed of brick or precast panel under fibre-cement sheet, many now roofless or reused.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Kyrgyzstan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (no source for this look)"
+  },
+  "kgz-container-market-row": {
+   "description": "A row of a bazaar built from shipping containers stacked two high, the lower one the stall and the upper the store, under a light metal roof over the aisle; the form of Dordoy in Bishkek, Kara-Suu near Osh and many town markets.",
+   "evidence": "Literature: Dordoy market is built of 6,000-7,000 shipping containers stacked two high, shop below and store above (kgz-26). The weight is judgement. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (kgz-26)"
+  },
+  "kgz-dark-modern-house": {
+   "description": "A new architect-designed house in dark panel or dark brick with large windows, in the costlier southern suburbs of Bishkek. Rare.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Kyrgyzstan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (no source for this look)"
+  },
+  "kgz-farm-household": {
+   "description": "A village household: the whitewashed house with a wing of summer kitchen, store and byre along the yard, hay stacked on the byre roof.",
+   "evidence": "Statistics: 94.5% of rural households live in an individual house (kgz-1). Literature: up to 80% of rural houses are of clay (kgz-18). Nothing was found on the yard buildings. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (kgz-1, kgz-18)"
+  },
+  "kgz-feast-hall": {
+   "description": "A hall for weddings and memorial feasts (toikana) or a large roadside restaurant: one or two tall storeys, a rendered front with columns and arched windows.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Kyrgyzstan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (no source for this look)"
+  },
+  "kgz-hay-shed": {
+   "description": "A roof on timber poles with part-boarded sides for hay and machinery.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Kyrgyzstan; its weight, sizes and colours are judgement. The open sides cannot be drawn.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (no source for this look)"
+  },
+  "kgz-house-with-shop": {
+   "description": "One building of a main-street row: a shop, cafe or repair bay below and the family's rooms above or behind.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Kyrgyzstan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (no source for this look)"
+  },
+  "kgz-new-brick-faced-block": {
+   "description": "A new block of seven to twelve storeys: a concrete frame filled with brick and faced in red, orange and yellow brick in patterns, or rendered in strong colours, with glazed-in balconies.",
+   "evidence": "Literature: a building boom of new blocks in Bishkek since the 2010s, while most residents still live in Soviet-era flats (kgz-23). The weight was lowered from 0.22 on this; the brick facing is judgement. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (kgz-23)"
+  },
+  "kgz-new-business-centre": {
+   "description": "A new office and shop building of five to eight storeys in Bishkek or Osh: a concrete frame faced in tile or composite panel with blue or bronze tinted glass.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Kyrgyzstan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (no source for this look)"
+  },
+  "kgz-new-residential-tower": {
+   "description": "A tower of the new housing of Bishkek and Osh: a concrete frame of twelve to sixteen storeys with brick infill, faced in patterned red and yellow brick or bright render, balconies glazed in.",
+   "evidence": "Literature: premium towers in the south of Bishkek since the 2010s (kgz-23); cast concrete blocks of up to 18 storeys, often 12 (kgz-13). The brick facing and the weight are judgement. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (kgz-13, kgz-23)"
+  },
+  "kgz-new-settlement-house": {
+   "description": "A self-built house of the new settlements (novostroiki) round Bishkek and Osh: clay block or brick, roughly plastered or left bare for years, plastic windows, a roof of coloured profiled metal, a plot fenced with sheet metal.",
+   "evidence": "Literature: about 48 new residential areas round Bishkek hold 27.9% of the city, in houses built without approved designs (kgz-21); half-built houses (kgz-22); houses of 90-100 m2 with four or five rooms (kgz-17). Statistics: metal is the roof of 20% of sampled households (kgz-2). The weight was raised from 0.18. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (kgz-2, kgz-17, kgz-21, kgz-22)"
+  },
+  "kgz-new-townhouse": {
+   "description": "One house of a row in a new estate on the southern edge of Bishkek.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Kyrgyzstan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (no source for this look)"
+  },
+  "kgz-new-two-storey-house": {
+   "description": "A new house of two storeys, or one with rooms in a steep roof, in facing brick or render with a metal-tile roof, in the better suburbs of Bishkek and the resort villages of Issyk-Kul.",
+   "evidence": "Literature: brick houses of one or two storeys with irregular plans, built since about 1990 in all parts of the country (kgz-9); new houses with concrete foundations and plastic windows (kgz-18). The weight is judgement. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (kgz-9, kgz-18)"
+  },
+  "kgz-panel-five-storey-block": {
+   "description": "A four or five-storey walk-up block of large precast panels from the earthquake-zone series built in Frunze: grey or pebble-faced panels, deep loggias, patterned concrete screens on the stairs; in every microdistrict of Bishkek and in the regional towns.",
+   "evidence": "Literature: panel blocks of five to nine storeys built from 1965, about 40 by 11 m, storeys of 3 m, windows 1.8 by 1.5 m on a 3.6 m panel, 35-40% of multi-storey housing in Bishkek and fewer elsewhere (kgz-12); the size, storey height and window were set from this. Statistics: 20.7% of households in flats (kgz-1); concrete slab covers under half of them, so sheet roofing was raised (kgz-2). Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (kgz-1, kgz-2, kgz-12)"
+  },
+  "kgz-shepherds-winter-station": {
+   "description": "A long sheep shed (koshara) with a small herders' house at one end, standing alone in a mountain valley or on the winter pastures.",
+   "evidence": "Literature: metal roofs with open gables on old houses of two mountain villages (kgz-17), on which the roof mix was moved towards metal; yurts serve the summer pastures and are not drawn (kgz-16). The building itself is judgement. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (kgz-16, kgz-17)"
+  },
+  "kgz-shop": {
+   "description": "A single-storey shop, pharmacy, cafe or car-parts store of brick or sandwich panel with a front of composite panel and plastic glazing.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Kyrgyzstan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (no source for this look)"
+  },
+  "kgz-southern-courtyard-house": {
+   "description": "The house of Osh, Jalal-Abad and Batken regions: clay or brick rooms in a row with a wing along the yard and a veranda on posts facing it, a low roof, a gate to the lane.",
+   "evidence": "Literature: earthen houses dominate the countryside (kgz-18); the Commons views filed as adobe houses are from southern villages (kgz-30; images not viewed). The courtyard plan and the weight are judgement. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (kgz-18, kgz-30)"
+  },
+  "kgz-southern-street-house": {
+   "description": "One house of a row in the old neighbourhoods of Osh, Uzgen and Jalal-Abad: houses wall to wall along a lane, a nearly blank plastered street wall with a gate, rooms opening on an inner yard.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Kyrgyzstan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (no source for this look)"
+  },
+  "kgz-soviet-admin-block": {
+   "description": "An administration, institute or design-office slab of the 1960s to 1980s: a regular grid of windows between concrete fins, pale stone or pebble-faced panels.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Kyrgyzstan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (no source for this look)"
+  },
+  "kgz-soviet-panel-hall": {
+   "description": "A standard factory, depot or machine-station hall of precast columns and wall panels with bands of glazing and a flat roof, many now part empty or used as markets.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Kyrgyzstan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (no source for this look)"
+  },
+  "kgz-soviet-service-building": {
+   "description": "A two-storey department store, house of services, canteen or village club of the 1960s to 1980s with bands of glazing.",
+   "evidence": "No source in the survey describes this look. It is the writer's general knowledge of ordinary buildings in Kyrgyzstan; its weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (no source for this look)"
+  },
+  "kgz-stalin-era-block": {
+   "description": "A three or four-storey rendered block with tall storeys, cornices and plaster ornament on the central avenues of Bishkek.",
+   "evidence": "Literature: brick housing of 1920-1957 in the cities (kgz-10). The three and four-storey form, the ornament and the weight are judgement. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (kgz-10)"
+  },
+  "kgz-timber-settler-house": {
+   "description": "A boarded log house of the Russian and Ukrainian settler villages (Karakol, the Issyk-Kul shore, the Chuy valley, Talas): painted blue or green, carved white window surrounds and shutters, a gabled roof.",
+   "evidence": "Statistics: timber walls are 0.7% of sampled households (kgz-3); the weight was cut from 0.08 to 0.03 on this. Literature: wooden houses with carved porches at Karakol (kgz-25). Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (kgz-3, kgz-25)"
+  },
+  "kgz-two-family-house": {
+   "description": "A single-storey pair of dwellings under one gabled fibre-cement roof, each half with its own porch and garden plot, in state-farm villages and the older streets of the towns. Drawn as the pair.",
+   "evidence": "Statistics: 1.0% of households live in part of an individual house (kgz-1), so the whole class is small. Nothing describes the building; the form and the weight are judgement. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (kgz-1)"
+  },
+  "kgz-two-storey-flats": {
+   "description": "A two-storey rendered block of eight to sixteen flats with a hipped roof, in the mining and factory towns (Kara-Balta, Tokmok, Kyzyl-Kiya, Mailuu-Suu, Tash-Kumyr) and the older streets of Bishkek.",
+   "evidence": "Literature: two-storey brick flats of 1920-1957, about 30 by 12 m, storeys of 3.5 m, large windows, about 5% of residential buildings in Bishkek and 5-7% in other cities (kgz-10). The size, storey height and window follow this. Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (kgz-10)"
+  },
+  "kgz-whitewashed-clay-house": {
+   "description": "The ordinary village house of the north: one storey of mud brick or clay and straw (saman), plastered and whitewashed, blue or white window frames, a gabled roof of grey fibre-cement sheet with boarded gable ends, a glazed entrance veranda.",
+   "evidence": "Statistics: 75.5% of households live in an individual house (kgz-1); roofs of sampled households are 69% fibre-cement sheet and 20% metal (kgz-2), and the roof mix was moved towards sheet on this. Literature: about 40% of buildings are earthen, up to 80% of rural houses (kgz-18); one storey of about 3 m, about 10 by 10 m, windows about 1.0-1.2 by 1.2 m (kgz-8, kgz-17). Colours and anything not named here are the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/KGZ.md (kgz-1, kgz-2, kgz-8, kgz-17, kgz-18)"
+  }
+ }
+}

@@ -1,0 +1,3181 @@
+{
+ "format": 1,
+ "id": "jam-country",
+ "version": "0.2.0",
+ "region": "jam-country",
+ "name": "Jamaica",
+ "description": "Jamaica as a whole: single-storey houses of reinforced concrete block, rendered and painted in creams and pastels, with louvre windows behind burglar bars and a grilled veranda, under hip or gable roofs of metal sheet (zinc) or under a flat concrete slab; older board houses with verandas; rows of small concrete scheme houses; town shops with a covered piazza over the pavement; few tall buildings outside New Kingston.",
+ "evidence": {
+  "survey": "docs/reference/building-styles/JAM.md",
+  "confidence": "low",
+  "note": "Revised from the country survey (docs/reference/building-styles/JAM.md). Resting on statistics: block against board houses (2011 census, housing units by wall material, jam-2); the share of houses under a concrete slab (2011 household sample, not weighted, jam-5); block against board country dwellings (the same census table, ten country parishes, jam-2). Resting on literature: the gable roof, its pitch and one storey as the norm for the block house (jam-11); the height of new apartment buildings and towers (jam-13, jam-14, jam-17). Still judgement: every weight among attached houses, flats, shops, offices and sheds, hip against gable, and every colour, window and size. No photograph was viewed, nothing is measured from a built site and no person has checked it. The census is of 2011: the 2025 hurricane destroyed many board houses in the west. Weighted by where people live (Kingston, St Andrew, Portmore and Spanish Town most)."
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.72,
+    "2": 0.27,
+    "3": 0.01
+   },
+   "storey_m": 2.7,
+   "roof_forms": {
+    "gable": 0.42,
+    "hip": 0.3,
+    "flat": 0.24,
+    "shed": 0.04
+   },
+   "pitch_deg": [
+    15,
+    30
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.55,
+    "2": 0.43,
+    "3": 0.02
+   },
+   "storey_m": 2.7,
+   "roof_forms": {
+    "gable": 0.4,
+    "hip": 0.25,
+    "flat": 0.3,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    10,
+    28
+   ]
+  },
+  "apartment_block": {
+   "storeys": {
+    "2": 0.15,
+    "3": 0.35,
+    "4": 0.3,
+    "6": 0.1,
+    "8": 0.06,
+    "10": 0.04
+   },
+   "storey_m": 2.8,
+   "roof_forms": {
+    "flat": 0.6,
+    "hip": 0.25,
+    "gable": 0.15
+   },
+   "pitch_deg": [
+    12,
+    25
+   ]
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.5,
+    "2": 0.42,
+    "3": 0.08
+   },
+   "storey_m": 3.2,
+   "roof_forms": {
+    "flat": 0.45,
+    "gable": 0.3,
+    "hip": 0.15,
+    "shed": 0.1
+   },
+   "pitch_deg": [
+    8,
+    25
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "4": 0.35,
+    "5": 0.25,
+    "6": 0.2,
+    "8": 0.12,
+    "10": 0.08
+   },
+   "storey_m": 3.4,
+   "roof_forms": {
+    "flat": 1.0
+   }
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.93,
+    "2": 0.07
+   },
+   "storey_m": 6.5,
+   "roof_forms": {
+    "gable": 0.8,
+    "shed": 0.1,
+    "flat": 0.1
+   },
+   "pitch_deg": [
+    8,
+    20
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.9,
+    "2": 0.1
+   },
+   "storey_m": 2.6,
+   "roof_forms": {
+    "gable": 0.55,
+    "hip": 0.25,
+    "shed": 0.15,
+    "flat": 0.05
+   },
+   "pitch_deg": [
+    12,
+    30
+   ]
+  }
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "jam-block-house-zinc",
+    "label": "Rendered block house under a zinc roof",
+    "weight": 0.28,
+    "eras": "1955-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f0e2c0",
+       "weight": 0.18
+      },
+      {
+       "colour": "#f0c9a0",
+       "weight": 0.12
+      },
+      {
+       "colour": "#edd9a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2c4b0",
+       "weight": 0.09
+      },
+      {
+       "colour": "#b9d4c0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.08
+      },
+      {
+       "colour": "#e6c25a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#d98a6a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#8fc4c0",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.4,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#274a6b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.05
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.8,
+      "standing_seam": 0.1,
+      "pressed_metal_tile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.38
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a33a2e",
+       "weight": 0.14
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#3a4a6a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.0,
+     "width_share": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 11.0,
+     "roof_form": "gable",
+     "pitch_deg": 22
+    }
+   },
+   {
+    "id": "jam-slab-roof-house",
+    "label": "Rendered block house with a flat concrete roof",
+    "weight": 0.14,
+    "eras": "1965-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f0e2c0",
+       "weight": 0.18
+      },
+      {
+       "colour": "#f0c9a0",
+       "weight": 0.12
+      },
+      {
+       "colour": "#edd9a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2c4b0",
+       "weight": 0.09
+      },
+      {
+       "colour": "#b9d4c0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.08
+      },
+      {
+       "colour": "#e6c25a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#d98a6a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#8fc4c0",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.4,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#274a6b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.05
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.0,
+     "width_share": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 11.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jam-two-storey-block-house",
+    "label": "Two-storey rendered block house",
+    "weight": 0.13,
+    "eras": "1970-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f0e2c0",
+       "weight": 0.18
+      },
+      {
+       "colour": "#f0c9a0",
+       "weight": 0.12
+      },
+      {
+       "colour": "#edd9a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2c4b0",
+       "weight": 0.09
+      },
+      {
+       "colour": "#b9d4c0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.08
+      },
+      {
+       "colour": "#e6c25a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#d98a6a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#8fc4c0",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.42,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#274a6b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.05
+      }
+     ],
+     "width_m": 1.0
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.4,
+      "corrugated_metal": 0.4,
+      "pressed_metal_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.38
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a33a2e",
+       "weight": 0.14
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#3a4a6a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "slab balcony with a balustrade"
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.2,
+     "width_share": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 11.0,
+     "roof_form": "hip",
+     "pitch_deg": 20,
+     "plan": "L",
+     "wing_m": [
+      4.5,
+      3.0
+     ]
+    }
+   },
+   {
+    "id": "jam-scheme-house",
+    "label": "Small concrete scheme house",
+    "weight": 0.1,
+    "eras": "1970-now",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.22
+      },
+      {
+       "colour": "#f0e2c0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f0c9a0",
+       "weight": 0.14
+      },
+      {
+       "colour": "#b9d4c0",
+       "weight": 0.12
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.12
+      },
+      {
+       "colour": "#f2c4b0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.5,
+     "width": 0.38,
+     "height": 0.4,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#274a6b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.05
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "corrugated_metal": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#9a9da0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a33a2e",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 7.0,
+     "depth_m": 7.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jam-board-house",
+    "label": "Timber board house with a veranda",
+    "weight": 0.2,
+    "eras": "1880-1965",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.16
+      },
+      {
+       "colour": "#b9d4c0",
+       "weight": 0.14
+      },
+      {
+       "colour": "#edd9a0",
+       "weight": 0.14
+      },
+      {
+       "colour": "#f2c4b0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8fc4c0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#8a7a66",
+       "weight": 0.18
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.7,
+     "width": 0.32,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#274a6b",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.38
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a33a2e",
+       "weight": 0.14
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#3a4a6a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 7.0,
+     "depth_m": 6.0,
+     "roof_form": "hip",
+     "pitch_deg": 28
+    }
+   },
+   {
+    "id": "jam-uptown-house",
+    "label": "Large suburban house",
+    "weight": 0.09,
+    "eras": "1950-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#f0e2c0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f0c9a0",
+       "weight": 0.12
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2c4b0",
+       "weight": 0.08
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.5,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.7
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      }
+     ],
+     "width_m": 1.5,
+     "height_m": 2.3,
+     "kind": "double"
+    },
+    "roof": {
+     "materials": {
+      "pressed_metal_tile": 0.35,
+      "standing_seam": 0.25,
+      "concrete_tile": 0.2,
+      "timber_shingle": 0.1,
+      "asphalt_shingle": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#7a3b32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5a5f63",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9a9da0",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "balcony": {
+     "share": 0.4,
+     "kind": "balcony with a balustrade"
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.5,
+     "width_share": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 16.0,
+     "depth_m": 11.0,
+     "roof_form": "hip",
+     "pitch_deg": 25,
+     "plan": "L",
+     "wing_m": [
+      6.0,
+      5.0
+     ]
+    }
+   },
+   {
+    "id": "jam-contemporary-house",
+    "label": "Contemporary house, white, grey or dark",
+    "weight": 0.06,
+    "eras": "2010-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.55
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.22
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.13
+      },
+      {
+       "colour": "#2f3133",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.8,
+     "storey_m": 3.0,
+     "width": 0.55,
+     "height": 0.55,
+     "sill_m": 0.7,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#2a2c2e"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2a2c2e",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      }
+     ],
+     "width_m": 1.1,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "standing_seam": 0.3,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#5a5f63",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f3133",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.5,
+     "width_share": 0.3
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "jam-scheme-unit",
+    "label": "Single-storey scheme house joined to its neighbours (one house of a row)",
+    "weight": 0.3,
+    "eras": "1965-now",
+    "wall": {
+     "material": "concrete_panel",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f0e2c0",
+       "weight": 0.18
+      },
+      {
+       "colour": "#f0c9a0",
+       "weight": 0.14
+      },
+      {
+       "colour": "#b9d4c0",
+       "weight": 0.12
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.12
+      },
+      {
+       "colour": "#f2c4b0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#edd9a0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.06
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.5,
+     "width": 0.38,
+     "height": 0.4,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#274a6b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.05
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.55
+      },
+      {
+       "colour": "#9a9da0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a33a2e",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.15
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.5,
+     "width_share": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 6.0,
+     "depth_m": 9.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jam-townhouse",
+    "label": "Townhouse in a gated complex (one house of a row)",
+    "weight": 0.3,
+    "eras": "1975-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f0e2c0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f0c9a0",
+       "weight": 0.14
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.11
+      },
+      {
+       "colour": "#f2c4b0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.42,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.4
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "pressed_metal_tile": 0.35,
+      "corrugated_metal": 0.3,
+      "standing_seam": 0.15,
+      "concrete_slab": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#7a3b32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#9a9da0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#5a5f63",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.4,
+     "kind": "slab balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 22
+    }
+   },
+   {
+    "id": "jam-duplex",
+    "label": "Semi-detached pair of block houses",
+    "weight": 0.17,
+    "eras": "1960-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f0e2c0",
+       "weight": 0.18
+      },
+      {
+       "colour": "#f0c9a0",
+       "weight": 0.12
+      },
+      {
+       "colour": "#edd9a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2c4b0",
+       "weight": 0.09
+      },
+      {
+       "colour": "#b9d4c0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.08
+      },
+      {
+       "colour": "#e6c25a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#d98a6a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#8fc4c0",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.7,
+     "width": 0.4,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#274a6b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.05
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.65,
+      "concrete_slab": 0.35
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.38
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a33a2e",
+       "weight": 0.14
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#3a4a6a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 9.0,
+     "roof_form": "hip",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "id": "jam-scheme-terrace-two-storey",
+    "label": "Two-storey scheme terrace (one house of a row)",
+    "weight": 0.15,
+    "eras": "1965-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f0e2c0",
+       "weight": 0.18
+      },
+      {
+       "colour": "#f0c9a0",
+       "weight": 0.12
+      },
+      {
+       "colour": "#edd9a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2c4b0",
+       "weight": 0.09
+      },
+      {
+       "colour": "#b9d4c0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.08
+      },
+      {
+       "colour": "#e6c25a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#d98a6a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#8fc4c0",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 2.8,
+     "storey_m": 2.6,
+     "width": 0.4,
+     "height": 0.4,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#274a6b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.05
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.55,
+      "concrete_slab": 0.45
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.38
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a33a2e",
+       "weight": 0.14
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#3a4a6a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 5.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    }
+   },
+   {
+    "id": "jam-board-row-house",
+    "label": "Close-set board house on a town lane (one house of a row)",
+    "weight": 0.08,
+    "eras": "1900-1970",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.16
+      },
+      {
+       "colour": "#b9d4c0",
+       "weight": 0.14
+      },
+      {
+       "colour": "#edd9a0",
+       "weight": 0.14
+      },
+      {
+       "colour": "#f2c4b0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8fc4c0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#8a7a66",
+       "weight": 0.18
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 2.6,
+     "width": 0.32,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#274a6b",
+       "weight": 0.25
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.5,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 5.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 25
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "id": "jam-walk-up-block",
+    "label": "Three- or four-storey rendered walk-up block",
+    "weight": 0.4,
+    "eras": "1965-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f0e2c0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f0c9a0",
+       "weight": 0.12
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2c4b0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.45,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "width_m": 1.4,
+     "height_m": 2.2,
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "corrugated_metal": 0.25,
+      "pressed_metal_tile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "slab balcony"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 20.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jam-government-housing-block",
+    "label": "Plain concrete housing-estate block",
+    "weight": 0.2,
+    "eras": "1962-2008",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f0e2c0",
+       "weight": 0.28
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.24
+      },
+      {
+       "colour": "#f0c9a0",
+       "weight": 0.14
+      },
+      {
+       "colour": "#b9d4c0",
+       "weight": 0.12
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.12
+      },
+      {
+       "colour": "#f2c4b0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.4,
+     "height": 0.4,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      }
+     ],
+     "width_m": 1.1
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "access gallery"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 30.0,
+     "depth_m": 9.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jam-new-condo-block",
+    "label": "Recent mid-rise apartment building",
+    "weight": 0.2,
+    "eras": "2010-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f0e2c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9a078",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.6,
+     "height": 0.55,
+     "sill_m": 0.7,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#2a2c2e"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "width_m": 1.8,
+     "height_m": 2.4,
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "glass-fronted"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.5,
+     "width_share": 0.3
+    },
+    "typical": {
+     "storeys": 8,
+     "width_m": 22.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-precast-apartment-block",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-glazed-apartment-block",
+    "weight": 0.1
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "id": "jam-concrete-shop",
+    "label": "Single-storey concrete shop behind grilles",
+    "weight": 0.25,
+    "eras": "1955-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f0e2c0",
+       "weight": 0.18
+      },
+      {
+       "colour": "#f0c9a0",
+       "weight": 0.12
+      },
+      {
+       "colour": "#edd9a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2c4b0",
+       "weight": 0.09
+      },
+      {
+       "colour": "#b9d4c0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.08
+      },
+      {
+       "colour": "#e6c25a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#d98a6a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#8fc4c0",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 3.2,
+     "width": 0.55,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5f6468",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a33a2e",
+       "weight": 0.07
+      }
+     ],
+     "width_m": 2.6,
+     "height_m": 2.5,
+     "kind": "roller"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.55,
+      "corrugated_metal": 0.45
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.8,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "jam-piazza-shop",
+    "label": "Two-storey town shop with a covered piazza",
+    "weight": 0.25,
+    "eras": "1900-1975",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f0e2c0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f0c9a0",
+       "weight": 0.14
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.12
+      },
+      {
+       "colour": "#edd9a0",
+       "weight": 0.12
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.12
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 3.2,
+     "width": 0.42,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5f6468",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a33a2e",
+       "weight": 0.07
+      }
+     ],
+     "width_m": 2.8,
+     "height_m": 2.6,
+     "kind": "roller"
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "concrete_slab": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.38
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a33a2e",
+       "weight": 0.14
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#3a4a6a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "porch": {
+     "kind": "arcade",
+     "depth_m": 2.5,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 18.0,
+     "roof_form": "hip",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "id": "jam-plaza",
+    "label": "Two-storey shopping plaza around a car park",
+    "weight": 0.15,
+    "eras": "1970-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f0e2c0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f0c9a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.5,
+     "storey_m": 3.4,
+     "width": 0.7,
+     "height": 0.55,
+     "sill_m": 0.5,
+     "frame_m": 0.05,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3d40"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "width_m": 2.2,
+     "height_m": 2.4,
+     "kind": "shopfront"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "access gallery"
+    },
+    "porch": {
+     "kind": "arcade",
+     "depth_m": 2.5,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 36.0,
+     "depth_m": 12.0,
+     "roof_form": "flat",
+     "plan": "L",
+     "wing_m": [
+      12.0,
+      12.0
+     ]
+    }
+   },
+   {
+    "id": "jam-board-shop",
+    "label": "Country board shop or bar",
+    "weight": 0.1,
+    "eras": "to now",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.18
+      },
+      {
+       "colour": "#e6c25a",
+       "weight": 0.16
+      },
+      {
+       "colour": "#b9d4c0",
+       "weight": 0.16
+      },
+      {
+       "colour": "#d98a6a",
+       "weight": 0.14
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.14
+      },
+      {
+       "colour": "#8a7a66",
+       "weight": 0.22
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.4,
+     "height": 0.4,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      1,
+      1
+     ],
+     "shutters": 0.8
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.25
+      }
+     ],
+     "width_m": 1.6,
+     "height_m": 2.1,
+     "kind": "double"
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a33a2e",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 6.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 22
+    }
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.09
+   },
+   {
+    "use": "intl-big-box-store",
+    "weight": 0.08
+   },
+   {
+    "use": "intl-block-shop",
+    "weight": 0.08
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "id": "jam-concrete-office-block",
+    "label": "Painted concrete office block with sun-shading",
+    "weight": 0.3,
+    "eras": "1960-1995",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f0e2c0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 3.4,
+     "width": 0.62,
+     "height": 0.48,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#3a3d40"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "width_m": 2.0,
+     "height_m": 2.5,
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.5,
+     "width_share": 0.5
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 22.0,
+     "depth_m": 24.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-concrete-frame-office",
+    "weight": 0.25
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.2
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-precast-ribbon-office",
+    "weight": 0.1
+   }
+  ],
+  "tower": [
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.3,
+    "note": "The office towers of New Kingston and the Kingston waterfront, mostly of the 1970s and 1980s."
+   },
+   {
+    "id": "jam-residential-tower",
+    "label": "Painted concrete residential or hotel tower with balconies",
+    "weight": 0.35,
+    "eras": "1970-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.55
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f0e2c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 3.0,
+     "width": 0.6,
+     "height": 0.55,
+     "sill_m": 0.7,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#2a2c2e"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      }
+     ],
+     "width_m": 2.0,
+     "height_m": 2.5,
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "projecting slab"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 3.0,
+     "width_share": 0.4
+    },
+    "typical": {
+     "storeys": 18,
+     "width_m": 24.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.2
+   },
+   {
+    "use": "intl-glass-condo-tower",
+    "weight": 0.15
+   }
+  ],
+  "industrial_shed": [
+   {
+    "id": "jam-block-and-zinc-warehouse",
+    "label": "Block-walled warehouse under a zinc roof",
+    "weight": 0.3,
+    "eras": "1955-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#e6e2d6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#f0e2c0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.1
+      },
+      {
+       "colour": "#9a9690",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.05
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 5.0,
+     "storey_m": 6.0,
+     "width": 0.5,
+     "height": 0.12,
+     "sill_m": 4.2,
+     "frame_m": 0.05,
+     "panes": [
+      4,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.2
+      },
+      {
+       "colour": "#5f6468",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a33a2e",
+       "weight": 0.07
+      }
+     ],
+     "width_m": 4.0,
+     "height_m": 4.2,
+     "kind": "roller"
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 18.0,
+     "depth_m": 30.0,
+     "roof_form": "gable",
+     "pitch_deg": 14
+    }
+   },
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.3
+   },
+   {
+    "use": "intl-block-workshop",
+    "weight": 0.15
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-shed-with-office-annex",
+    "weight": 0.08
+   },
+   {
+    "use": "intl-distribution-shed",
+    "weight": 0.07
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "jam-farm-block-house",
+    "label": "Country block house with a veranda",
+    "weight": 0.38,
+    "eras": "1960-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f0e2c0",
+       "weight": 0.18
+      },
+      {
+       "colour": "#f0c9a0",
+       "weight": 0.12
+      },
+      {
+       "colour": "#edd9a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2c4b0",
+       "weight": 0.09
+      },
+      {
+       "colour": "#b9d4c0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.08
+      },
+      {
+       "colour": "#e6c25a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#d98a6a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#8fc4c0",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.6,
+     "width": 0.38,
+     "height": 0.42,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#274a6b",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.05
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.75,
+      "concrete_slab": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.38
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a33a2e",
+       "weight": 0.14
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#3a4a6a",
+       "weight": 0.05
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.05
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 0.8
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 8.0,
+     "roof_form": "hip",
+     "pitch_deg": 20
+    }
+   },
+   {
+    "id": "jam-farm-board-house",
+    "label": "Small board house on piers",
+    "weight": 0.17,
+    "eras": "to 1970",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.16
+      },
+      {
+       "colour": "#b9d4c0",
+       "weight": 0.14
+      },
+      {
+       "colour": "#edd9a0",
+       "weight": 0.14
+      },
+      {
+       "colour": "#f2c4b0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8fc4c0",
+       "weight": 0.08
+      },
+      {
+       "colour": "#8a7a66",
+       "weight": 0.18
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 2.5,
+     "width": 0.32,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.4
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.25
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.45
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a33a2e",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.5,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 6.0,
+     "depth_m": 5.0,
+     "roof_form": "hip",
+     "pitch_deg": 28
+    }
+   },
+   {
+    "id": "jam-zinc-shed",
+    "label": "Open shed of posts and zinc",
+    "weight": 0.2,
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 5.0,
+     "storey_m": 5.0,
+     "width": 0,
+     "height": 0,
+     "sill_m": 0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 6.0,
+     "depth_m": 12.0,
+     "roof_form": "shed",
+     "pitch_deg": 10
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.15
+   },
+   {
+    "id": "jam-block-animal-house",
+    "label": "Block poultry or pig house",
+    "weight": 0.1,
+    "eras": "1965-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#b9b4aa",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e6e2d6",
+       "weight": 0.5
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "ribbon",
+     "bay_m": 4.0,
+     "storey_m": 2.8,
+     "width": 0.7,
+     "height": 0.3,
+     "sill_m": 1.2,
+     "frame_m": 0.05,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9da0",
+       "weight": 0.6
+      },
+      {
+       "colour": "#b8bcbd",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 36.0,
+     "roof_form": "gable",
+     "pitch_deg": 15
+    }
+   }
+  ]
+ }
+}

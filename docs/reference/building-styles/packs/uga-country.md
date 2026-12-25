@@ -1,0 +1,12 @@
+# uga-country: Uganda (second draft, revised from the survey; version 0.2.0)
+- Looks: 49 (31 own, 18 shared). Houses: bare brick .22, mud on poles .19, round thatched hut .18, sun-dried brick .17 (new), plastered bungalow .13 (L), brick with wing .07 (L), storeyed villa .04 (L).
+- Survey changes, houses: weights now follow household statistics (burnt brick 45-48%, unburnt brick about 21%, mud and pole 21-28%; iron sheets 73-78%, thatch 23-27%). Burnt-brick houses fall from .72 to .46; a sun-dried brick house is added; huts rise from .10 to .18 (15.8% of sampled households); a quarter of mud-on-pole houses are thatched; the villa falls from .09 to .04 (tiles are 0.3% of roofs).
+- Dropped: the older staff bungalow (.05), to make room; no source opened mentions it.
+- Survey changes, rows: tenements against semi-detached houses are 10.8% to 4.3% of sampled households, so rented-room rows are .74 and the estate pair rises to .18; the two-storey estate row falls to .08.
+- Survey changes, other: the shopping arcade rises to .36 of mid-rise (247 arcades in central Kampala); tower storeys fall to 12-18 (the 20 tallest buildings have 9-34 floors, median about 14). The mud house takes the size, eaves and pitch of one measured village house.
+- Strongest sources: UBOS household survey 2019/20 (uga-3), panel survey 2019-20 data dictionary (uga-4 to uga-6), service delivery survey 2021 (uga-7), UN-Habitat housing profile 2010 (uga-8), a measured village house (uga-13).
+- Still judgement: bare against plastered brick; all colours, windows, roof forms and pitches; every apartment, shop, office, industrial and farm-shed weight. No photograph could be viewed; the 2024 census report was too large to fetch.
+- Confidence: low. House and row weights rest on statistics (partly unweighted sample counts); apartment weights do not.
+- Regions that need their own pack: greater Kampala and Buganda (brick, tenements, apartments, arcades), the north and north-east (thatched mud homesteads; Gulu was 64% grass-roofed about 2010), the south-west highlands, Karamoja.
+- Materials missing: mud-and-wattle and sun-dried brick (both drawn as adobe); wire-mesh open walls; papyrus and reed.
+- Cannot be expressed: round huts with conical roofs; a plastered front on bare-brick sides (two wall materials); raised shop-front parapets; unfinished upper floors with starter bars.

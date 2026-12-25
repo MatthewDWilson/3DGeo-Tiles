@@ -1,0 +1,170 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "isr-arab-town-family-house": {
+   "description": "The family house of the Arab towns and villages of the Galilee, the Triangle and the Negev: two to four floors added a generation at a time, limestone-clad or rendered, an open or parking ground floor, a flat roof with tanks and columns for the next floor.",
+   "evidence": "Weight raised from .18 to .28. Arab localities hold 14.4% of residents; 75.8% of their households own their home, and 52.8% of the plots marketed for low-rise building in 2016-2019 were in them (isr-7), while only 24% of all households live in a house of any kind (isr-6): houses in Arab localities must be about a third of all houses. That is the survey's inference, not a published figure. The house itself (floors added by generation, stone cladding, flat roof) was not described in any source that could be opened; form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-basalt-house": {
+   "description": "The dark variant: a house of black basalt with pale joints and trim, in the Golan, the eastern Galilee and round the Sea of Galilee. Dark houses are otherwise rare in Israel.",
+   "evidence": "Judgement. The survey (ISR.md) found no source that describes this type: the register of dwellings and buildings records size and place, not roofs, walls or colours, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-bauhaus-block": {
+   "description": "The block of central Tel Aviv, Haifa's Carmel and Ramat Gan: three or four floors of white render, long balconies with rounded ends, a strip stair window, often on columns.",
+   "evidence": "Flat roof, white or light render, long shaded balconies, small recessed windows and columns under the building are from isr-12. Weight cut from .10 to .05: the White City has over 4,000 such buildings (isr-12), a few per cent of the country's apartment buildings even with those of Haifa and Jerusalem added. Sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-concrete-industrial-building": {
+   "description": "The two to four floor concrete building of the older industrial zones, let floor by floor to workshops and offices: precast or rendered bands with strip windows, loading doors at the ground.",
+   "evidence": "Judgement. The survey (ISR.md) found no source that describes this type: the register of dwellings and buildings records size and place, not roofs, walls or colours, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-cottage-row": {
+   "description": "One house of a row. The 'cottage' row of the 1980s and after in every town: two floors and a roof room, white render, a red tiled roof, a small front garden and a parking space.",
+   "evidence": "11% of households live in a two-family or terraced house (CBS household survey 2018-2019, isr-6), which confirms the class is common; red-tiled row houses are a long-standing model (isr-23). No source splits the class or describes the houses: weight, form and colours are judgement, unchanged.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-flat-roof-rendered-house": {
+   "description": "A one or two floor rendered house with a flat roof and a solar water heater, from the small early houses of the towns to plain later ones.",
+   "evidence": "Self-designed houses on state plots since the late 1960s, of very mixed look (isr-17), and flat-roofed housing since the Mandate (isr-10) stand behind this look. Weight cut from .24 to .20 to make room for houses in Arab localities; the split between flat and tiled roofs is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-jerusalem-stone-block": {
+   "description": "The apartment building of Jerusalem and the hill towns: four to eight floors faced in pale limestone, deep-set windows, often stepped on the slope.",
+   "evidence": "Stone facing is required on every building in Jerusalem (isr-11), which has about 8% of the country's dwellings (isr-5); with the stone-faced blocks of other hill towns the weight is set at .13 (was .15). The palette follows the described white, cream and yellow stone (isr-11, isr-23); the share outside Jerusalem is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-jerusalem-stone-villa": {
+   "description": "A house faced in pale Jerusalem limestone, as required in Jerusalem and common in the hill towns round it, with a tiled or flat roof.",
+   "evidence": "Stone facing has been required on every building in Jerusalem since 1918; the stone runs from white and cream to yellow, pink and tawny (isr-11, isr-23). Jerusalem has about 8% of dwellings (isr-5), most of them flats, so the weight is cut from .10 to .08. Roof and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-kibbutz-row-house": {
+   "description": "One house of a row. A small members' dwelling in a kibbutz row of three or four under one low roof, set in lawns.",
+   "evidence": "Kibbutz dwellings in rows round a shared lawn, the early ones of white plastered concrete with flat roofs (isr-22), later white with red roofs (isr-23); 270 kibbutzim in 2010 (isr-20). Weight and colours are judgement, unchanged.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-modern-cubic-villa": {
+   "description": "A recent house in the neo-Bauhaus manner: white cubes, dark-framed full-height glazing, a flat roof.",
+   "evidence": "Judgement. The survey (ISR.md) found no source that describes this type: the register of dwellings and buildings records size and place, not roofs, walls or colours, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-modern-townhouse": {
+   "description": "One house of a row. A recent three-floor town house: white render, dark frames, a roof terrace.",
+   "evidence": "Judgement. The survey (ISR.md) found no source that describes this type: the register of dwellings and buildings records size and place, not roofs, walls or colours, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-moshav-block-store": {
+   "description": "A plain concrete-block store or old cowshed behind a moshav house, under a low sheet or asbestos-cement roof.",
+   "evidence": "Judgement. The survey (ISR.md) found no source that describes this type: the register of dwellings and buildings records size and place, not roofs, walls or colours, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-moshav-small-house": {
+   "description": "The small first house of the moshavim, kibbutzim and early garden suburbs: one floor of rendered block under a red tiled gable, a porch on posts.",
+   "evidence": "Small white houses with red roofs in kibbutzim and moshavim (isr-23, isr-24); 448 moshavim in 1986 (isr-19). Weight unchanged; sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-new-balcony-block": {
+   "description": "The building of new districts since about 2000: eight or nine floors over a lobby, cladding of pale stone or large tile with grey accents, large open 'sun balconies' staggered up the front.",
+   "evidence": "Buildings of 21 dwellings and more are 13% of buildings in the large cities and those of 41 and more reach 9% in Bat Yam and Ashdod (isr-2, isr-4); the stock grew by 19.6% in ten years (isr-4). Weight raised from .17 to .20 with the shared rainscreen block dropped into it. Cladding, balconies and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-old-flat-roof-row-house": {
+   "description": "One house of a row. A plain state-built row or patio house of the development towns and older estates, one or two floors.",
+   "evidence": "Judgement. The survey (ISR.md) found no source that describes this type: the register of dwellings and buildings records size and place, not roofs, walls or colours, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-open-cowshed": {
+   "description": "The dairy shed of kibbutzim and moshavim: a very wide high roof on steel posts with an open ridge, open on all sides for air.",
+   "evidence": "A kibbutz keeps its cowshed, packing house and factory at the edge of the settlement (isr-22); kibbutzim produce 40% of farm output (isr-20). That confirms the type exists; no source describes the building. Weight, form and colours are judgement, unchanged.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-packing-house": {
+   "description": "The fruit, vegetable or flower packing house with cold rooms, on a kibbutz yard or a moshav plot.",
+   "evidence": "A kibbutz keeps its cowshed, packing house and factory at the edge of the settlement (isr-22); kibbutzim produce 40% of farm output (isr-20). That confirms the type exists; no source describes the building. Weight, form and colours are judgement, unchanged.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-poultry-house": {
+   "description": "The long low poultry house (lul) found beside most moshav farms: sheet or block walls with a ventilation band and curtains, a low sheet roof.",
+   "evidence": "Judgement. The survey (ISR.md) found no source that describes this type: the register of dwellings and buildings records size and place, not roofs, walls or colours, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-rendered-block-1980s": {
+   "description": "The lift-served building of the 1970s to 1990s: a compact H or square plan of six to nine floors, sprayed render or small mosaic, deep balconies.",
+   "evidence": "Stands for the middle of the size range: 6 to 20 dwellings is the commonest size of multi-dwelling building (56%, isr-2). Weight unchanged; period, finish and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-rendered-tile-roof-house": {
+   "description": "The private house of suburbs, moshavim, community villages and 'build your own home' districts: two floors of white or cream render, an L plan, a red tiled roof, roller blinds, a solar water heater.",
+   "evidence": "White walls and red tiled roofs are the stated model for houses in kibbutzim and moshavim and for Jewish housing generally (isr-23, isr-24); private suburban houses date from the 1980s (isr-22). Weight cut from .30 to .26 to make room for houses in Arab localities. The split between tiled and flat roofs is not in any source; it is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-residential-balcony-tower": {
+   "description": "The residential tower of the coastal plain's new districts and renewal sites: fifteen to forty floors, pale tile or stone cladding, staggered open balconies, glass balustrades.",
+   "evidence": "Of 105 completed buildings over 120 m, 43 are residential, 51 offices and 11 mixed, most of 33 to 50 floors (isr-13, the survey's tally); below that height towers are mostly residential, and buildings of 41 dwellings and more are 4% to 9% of buildings in the coastal cities (isr-4). The draft's split of about 63% residential to 37% office is kept. Cladding and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-shikun-block": {
+   "description": "The state housing block (shikun) of the 1950s to 1970s in every town: three or four floors, long and shallow, two flats to a stair, often raised on columns, grey-cream render, balconies since closed in with shutters, solar heaters in rows on the roof.",
+   "evidence": "The public housing block is called the commonest dwelling form (isr-15): rows of plain concrete tenements, the long ones called 'train' (isr-10, isr-14), a stair between each pair of flats (isr-16), four floors without a lift (isr-15). Weight cut from .28 to .17: only 18% of multi-dwelling buildings in the large cities hold 21 to 50 dwellings (isr-2), which is the size of this long block. About 31% of dwellings predate 1980 (isr-8, isr-2). Columns, render and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-shop-strip": {
+   "description": "The neighbourhood commercial centre or main-street row: glass shopfronts under a concrete canopy and a band of signs.",
+   "evidence": "Judgement. The survey (ISR.md) found no source that describes this type: the register of dwellings and buildings records size and place, not roofs, walls or colours, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-small-walkup-block": {
+   "description": "The small apartment house of the older districts of every town: three floors, one or two stairs with two flats to a landing, eight to sixteen flats in all, grey-cream sprayed render, a flat roof with solar heaters, balconies since closed in.",
+   "evidence": "Added after the survey. Of the buildings with three dwellings or more in cities of 100,000 and over, 23% hold 3-5 dwellings and 56% hold 6-20 (CBS register 2018, isr-2), and the stock older than the 1980 code averages under seven flats a building (810,000 flats in 120,000 buildings, isr-8); the draft had only the long block for that period. Two flats to a stair and light from two sides are from isr-16. Its weight within the period, finish and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-stone-clad-office": {
+   "description": "An office, public building or hotel faced in pale limestone with bands of glazing: the rule in Jerusalem, common elsewhere.",
+   "evidence": "Judgement. The survey (ISR.md) found no source that describes this type: the register of dwellings and buildings records size and place, not roofs, walls or colours, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-stone-clad-terrace-house": {
+   "description": "One house of a row. A stone-faced house in a stepped hillside terrace, in Jerusalem's neighbourhoods and the hill towns.",
+   "evidence": "Judgement. The survey (ISR.md) found no source that describes this type: the register of dwellings and buildings records size and place, not roofs, walls or colours, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  },
+  "isr-two-family-house": {
+   "description": "The pair, drawn as the pair: two mirrored houses on one plot under one tiled roof, the commonest form of new private house.",
+   "evidence": "11% of households live in a two-family or terraced house (CBS household survey 2018-2019, isr-6), which confirms the class is common; red-tiled row houses are a long-standing model (isr-23). No source splits the class or describes the houses: weight, form and colours are judgement, unchanged.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISR.md"
+  }
+ }
+}

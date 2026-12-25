@@ -1,0 +1,152 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "vut-bamboo-thatch-house": {
+   "description": "The ordinary rural house: a pole frame on the ground or a low coral-stone base, walls of woven split bamboo, small shuttered openings and a steep natangura thatch roof with deep eaves. Most of the country's people are rural and many still live in such houses, increasingly with iron roofs.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-block-duplex-pair": {
+   "description": "Two block dwellings under one iron roof, drawn as the pair; rental and employer housing in Port Vila.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-block-house": {
+   "description": "The permanent house of town and village: one storey of block, rendered and painted or left bare, with louvres and a low iron roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-block-house-with-veranda": {
+   "description": "A larger rendered block house with a projecting wing and a covered veranda; suburban Port Vila.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-block-walkup-flats": {
+   "description": "The ordinary block of flats in Vanuatu's capital: 3 storeys of rendered concrete block with an open stair and access balconies under a low iron roof. There are few of them.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-colonial-veranda-store": {
+   "description": "A trading house of the condominium years in Port Vila or Luganville: painted weatherboard or sheet, two storeys, a street veranda and upper veranda, hipped iron roof. Few survive.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-copra-drier-shed": {
+   "description": "A long iron-roofed shed for drying copra or cocoa and storing sacks.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-farm-block-house": {
+   "description": "A plain block house at a farm, plantation or cattle station, often unpainted.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-garden-thatch-house": {
+   "description": "A small bamboo and thatch building: the separate kitchen house of a village household, or a shelter at the gardens.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-guesthouse-block": {
+   "description": "A two-storey guesthouse, motel or staff accommodation block with rooms off a front gallery; it stands in for flats, of which the country has few.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-iron-house": {
+   "description": "A timber-framed house walled and roofed in corrugated iron, new or second-hand: the house of the Port Vila and Luganville settlements and of many villages after cyclones.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-old-iron-shed": {
+   "description": "A timber or light steel framed store, copra shed or wharf shed clad and roofed in corrugated iron, weathered and often rusted.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-plantation-house": {
+   "description": "The manager's or owner's house of a coconut or cattle plantation on Efate or Santo: timber or sheet walls, a wide hipped iron roof and verandas.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-rendered-concrete-office": {
+   "description": "The ordinary larger building of Vanuatu's capital: a rendered concrete frame of 4 storeys with regular windows under sun hoods and shops or a banking hall at street level.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-rental-rooms-row": {
+   "description": "One house of a row. A long low row of single rooms or small units in block or iron under one roof, let to workers in the Port Vila and Luganville settlements.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-sheet-clad-house": {
+   "description": "A timber-framed house clad in fibre-cement or plywood sheet on a slab or low piles; housing scheme, mission and government housing.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-shop-with-dwelling-row": {
+   "description": "One house of a row. A narrow two-storey concrete shop of central Port Vila or Luganville's main street with the trader's rooms above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-staff-quarters-row": {
+   "description": "One house of a row. Fibre-cement quarters at schools, missions, plantations and hospitals.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-town-shop-with-awning": {
+   "description": "The main-street building of Vanuatu's towns: two storeys of rendered concrete, shops below behind a post-supported or cantilevered footpath awning, offices, stores or flats above.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-two-storey-flats": {
+   "description": "A two-storey block of small rental flats, an outside stair to an upper gallery, iron gable roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-two-storey-house": {
+   "description": "A two-storey rendered block house on a sloping Port Vila plot, with an upper veranda facing the view.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-two-storey-townhouse-row": {
+   "description": "One house of a row. A short row of two-storey rendered units for rent in Port Vila. Rare; the writer is not sure it deserves a look of its own.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-villa-dark-roof": {
+   "description": "A recent expatriate or well-off family's house: white or grey render, wide sliding doors, deep eaves, dark colour-coated roof. The only dark variant: dark houses are rare in Vanuatu.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  },
+  "vut-village-store": {
+   "description": "The village or roadside store: a small block or iron building with a counter hatch and a low iron roof.",
+   "evidence": "The writer's general knowledge of ordinary buildings in Vanuatu, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "none: the country is not in the building-style survey yet"
+  }
+ }
+}

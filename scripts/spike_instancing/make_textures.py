@@ -88,13 +88,27 @@ def tileable(rgb: np.ndarray) -> np.ndarray:
     return rgb * (1 - w) + shifted * w
 
 
-def skin(im: Image.Image, contrast: float = 1.0) -> bytes:
+def skin(
+    im: Image.Image,
+    contrast: float = 1.0,
+    separable: bool = False,
+    mean_colour: list[int] | None = None,
+) -> bytes:
+    """A tileable, opaque surface. Neutral grey (the material's colour tints it) unless
+    ``mean_colour`` (sRGB 0-255) is given: then each channel is scaled so the mean is that
+    colour and the colour is kept, for untinted materials such as fruit."""
     side = min(im.size)
     im = im.crop((0, 0, side, side)).resize((SIZE, SIZE), Image.Resampling.LANCZOS)
-    rgb = tileable(flatten(np.asarray(im, dtype=np.float64) / 255))
+    flat = flatten(np.asarray(im, dtype=np.float64) / 255)
+    rgb = tileable_separable(flat) if separable else tileable(flat)
     mean = rgb.mean(axis=(0, 1))
     rgb = np.clip(mean + (rgb - mean) * contrast, 0, 1)  # spines and shadows toned down
+    if mean_colour is not None:
+        target = np.asarray(mean_colour, dtype=np.float64) / 255
+        rgb = np.clip(rgb * (target / np.maximum(rgb.reshape(-1, 3).mean(axis=0), 1e-4)), 0, 1)
     rgba = np.concatenate([rgb, np.ones((SIZE, SIZE, 1))], axis=-1)
+    if mean_colour is not None:
+        return inst._png(np.round(rgba * 255).astype(np.uint8))
     return inst._png(inst._neutral(np.round(rgba * 255).astype(np.uint8)))
 
 
@@ -130,6 +144,8 @@ def needle(
     contrast: float = 1.0,
     fill_holes: bool = False,
     green: float | None = None,
+    min_area: int = 0,
+    hole_max: int = 0,
 ) -> bytes:
     """A leaf or needle cutout. ``border``: the background is the crop's edge colour (use
     it for a scan on pure white, where the sheet estimate finds nothing). ``contrast`` < 1
@@ -155,6 +171,22 @@ def needle(
         key = (rgb[..., 1] - rgb[..., 0] > green) & (rgb[..., 1] - rgb[..., 2] > green / 2)
         med = Image.fromarray(key.astype(np.uint8) * 255).filter(ImageFilter.MedianFilter(3))
         mask = np.asarray(med) > 127
+        # Opt-in (``hole_max``, ``min_area``), so earlier green-key cards are unchanged; e.g.
+        # the macadamia spray card, whose glossy flash highlights are not green.
+        if hole_max or min_area:
+            from scipy.ndimage import binary_fill_holes, label
+
+            if fill_holes and hole_max:  # only holes up to hole_max texels: shadowed gaps stay open
+                holes = binary_fill_holes(mask) & ~mask
+                lab, _ = label(holes)
+                sizes = np.bincount(lab.ravel())
+                sizes[0] = hole_max + 1
+                mask = mask | (sizes[lab] <= hole_max)
+            if min_area:  # drop specks and stray foliage smaller than min_area texels
+                lab, _ = label(mask)
+                sizes = np.bincount(lab.ravel())
+                sizes[0] = 0
+                mask = sizes[lab] >= min_area
     alpha = mask.astype(np.uint8) * 255
     if not alpha.any() or alpha.all():
         raise SystemExit("leaf cutout found no leaf (or no background): set background or crop")
@@ -181,6 +213,8 @@ def main() -> None:
     records = {}
     for t in spec["textures"]:
         src = crop(fetch(t["url"], t["sha1"], a.cache), t["crop"])
+        if t.get("rotate"):  # degrees anticlockwise, e.g. 180 for a leaf photographed tip-down
+            src = src.rotate(t["rotate"], expand=True)
         if t["kind"] in ("needle", "cutout"):
             blob = needle(
                 src,
@@ -188,9 +222,12 @@ def main() -> None:
                 contrast=t.get("contrast", 1.0),
                 fill_holes=t.get("fill_holes", False),
                 green=t.get("green_key", 0.04) if t.get("background") == "green" else None,
+                min_area=t.get("min_area", 0),
+                hole_max=t.get("hole_max", 0),
             )
         elif t["kind"] == "skin":
-            blob = skin(src, t.get("contrast", 1.0))
+            separable = t.get("tile") == "separable"
+            blob = skin(src, t.get("contrast", 1.0), separable, t.get("mean_colour"))
         elif t["kind"].endswith("_blossom"):  # a flower card: colour kept (blossom level 2)
             blob = blossom_cards.png(blossom_cards.cutout(src, t)[0])
         else:
@@ -206,9 +243,12 @@ def main() -> None:
             "processing": f"crop {t['crop']} of the upright image; make_textures.py ({t['kind']}"
             + (f", contrast {t['contrast']}" if "contrast" in t else "")
             + (", fill_holes" if t.get("fill_holes") else "")
+            + (f", min_area {t['min_area']}" if t.get("min_area") else "")
+            + (f", hole_max {t['hole_max']}" if t.get("hole_max") else "")
             + (f", green key {t.get('green_key', 0.04)}" if t.get("background") == "green" else "")
             + (", separable tiling" if t.get("tile") == "separable" else "")
             + (f", mean colour {t['mean_colour']}" if "mean_colour" in t else "")
+            + (f", rotated {t['rotate']}°" if t.get("rotate") else "")
             + ")",
         }
         if "leaf_hue" in t:  # read by instancing.card_to_colour: these hues are leaf

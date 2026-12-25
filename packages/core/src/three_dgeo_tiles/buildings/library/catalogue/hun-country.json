@@ -1,0 +1,152 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "hun-berhaz": {
+   "description": "The pre-1914 tenement of inner Budapest, also in Szeged, Debrecen and Miskolc: four or five very tall storeys, an ornamented rendered street front in grey, ochre or cream, flats reached from open galleries round an inner court.",
+   "evidence": "Multi-storey eclectic blocks are typical of Budapest and the main cities (hun-3); a third of Budapest dwellings are older than 1946 (hun-1). Larger pre-1945 buildings of traditional construction are about a tenth of multi-dwelling buildings (KSH in hun-3), so the weight went from .22 to .16. The galleried court, colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-berhaz-commercial": {
+   "description": "Pre-1914 city-centre building of four to six tall storeys, shopfronts below, an ornamented rendered or stone-faced front.",
+   "evidence": "Judgement. The survey (HUN.md) found no source that describes this type, and no Hungarian statistic records roof form, roof covering or colour; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-brick-block-fifties": {
+   "description": "Three- or four-storey rendered brick block with regular windows and a hip or flat roof, in the new towns (Dunaújváros, Tatabánya, Kazincbarcika) and the estates before the panel years.",
+   "evidence": "Stands for the estates before large panels: brick, then medium block and cast concrete (hun-3, hun-14), four or five storeys (hun-13). Block and cast-concrete buildings hold 6.6% of dwellings (hun-1) and are 9% of multi-dwelling buildings (hun-3); weight raised from .16 to .20. Colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-brick-factory-hall": {
+   "description": "Brick or rendered-brick works hall from before 1950 with tall windows and a sawtooth or low gable roof.",
+   "evidence": "Judgement. The survey (HUN.md) found no source that describes this type, and no Hungarian statistic records roof form, roof covering or colour; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-collective-stable": {
+   "description": "The long low rendered or bare-brick stable, sty and store of the collective farms, with a row of small windows and a shallow gable roof of fibre cement, at the edge of most villages.",
+   "evidence": "Judgement. The survey (HUN.md) found no source that describes this type, and no Hungarian statistic records roof form, roof covering or colour; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-eighties-two-storey-house": {
+   "description": "Self-built two-storey house with a lived-in attic under a steep gable roof, rendered, with a wide balcony on the gable front and a garage in the ground floor.",
+   "evidence": "Houses of 1980-2001 are 22% of the stock (KSH in hun-3); weight cut from .20 to .18. Two-storey houses of 100-200 m2 for several generations followed the cube house in the 1980s (hun-9, hun-12), with lived-in attics (hun-3). Colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-ikerhaz": {
+   "description": "Drawn as the pair. Two rendered houses under one roof; many are a divided family house.",
+   "evidence": "Judgement. The survey (HUN.md) found no source that describes this type, and no Hungarian statistic records roof form, roof covering or colour; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-interwar-villa": {
+   "description": "Two-storey rendered villa under a steep hip roof, in the Buda hills and the garden suburbs of the larger towns.",
+   "evidence": "Houses older than 1945 are 26% of the stock (KSH in hun-3); this look takes .06 of it by judgement. No source read describes it.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-kockahaz": {
+   "description": "The Kádár-era cube house, the commonest house in the country: about ten metres square, one raised storey, rough render in cream, yellow or grey, two wide street windows, a pyramid roof of clay tile or fibre-cement slate, the door at the side.",
+   "evidence": "The best supported look of the pack. Square plan of 8 to 10 m, one storey on a plinth over a cellar, two three-part street windows and a tent roof: hun-8, hun-9, hun-11. B30 block walls: hun-8. Two-tone scraped stone-dust render: hun-10. 600,000 to a million built (hun-10), about 844,000 quoted as standing (hun-8), against 2.53 million houses (KSH in hun-3): a third, so the weight stays at .33. Roof coverings and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-long-peasant-house": {
+   "description": "The old village house: a narrow whitewashed single-storey range, gable-end to the street with two small windows, running back along the plot with a columned veranda down the yard side; walls of adobe or brick, roof of clay tile.",
+   "evidence": "Weight raised from .14 to .20. Adobe dwellings were 14.9% of occupied dwellings in 2011 and 29.5% in villages, over 70% of them older than 1960 (hun-1), about a fifth of all houses; houses older than 1945 are 26% (KSH in hun-3). The single-storey range of adobe, brick or stone with an empty attic is hun-3, the side veranda and gable roof hun-15. Colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-masonry-barn": {
+   "description": "Brick or stone barn, rendered or bare, with a tiled gable roof and a tall wagon door, behind the house in the villages of Transdanubia and the northern hills.",
+   "evidence": "Judgement. The survey (HUN.md) found no source that describes this type, and no Hungarian statistic records roof form, roof covering or colour; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-old-town-house": {
+   "description": "One house of a row. Two-storey baroque or classicist town house with a yellow or pastel rendered front and an arched gateway, in the centres of Győr, Sopron, Eger, Pécs and the like.",
+   "evidence": "Judgement. The survey (HUN.md) found no source that describes this type, and no Hungarian statistic records roof form, roof covering or colour; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-postwar-gable-house": {
+   "description": "The house built between the peasant house and the cube house: a short single-storey range with its gable and two windows to the street, of brick or adobe under cream or grey render, a tiled gable roof, the door on the yard side.",
+   "evidence": "Added after the survey: houses of 1945-1979 are 43% of the stock (KSH in hun-3), more than the cube house alone, and 11.7% of dwellings date from 1946-1960 (hun-1). No source read describes the type; form, materials and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-precast-concrete-hall": {
+   "description": "Hall of precast concrete frames and panels with strip windows and a low or flat roof.",
+   "evidence": "Judgement. The survey (HUN.md) found no source that describes this type, and no Hungarian statistic records roof form, roof covering or colour; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-recent-bungalow": {
+   "description": "Recent single-storey house on an L plan: white render, anthracite frames, a low hip or gable roof of dark tile.",
+   "evidence": "Weight cut from .08 to .05 with the other houses built since 2001 (under a tenth of the stock; KSH in hun-3). Plain modern houses as the latest type: hun-12. The rest is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-recent-hip-house": {
+   "description": "The 'Mediterranean' house of the 2000s: yellow, peach or terracotta render, a low hip roof of red or brown concrete tile with wide eaves, an L plan with a covered terrace.",
+   "evidence": "Weight cut from .14 to .08: houses built since 2001 are under a tenth of the stock (KSH in hun-3; hun-2). Single-storey 'Mediterranean' houses after 2000 are named in hun-12. Colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-recent-row-house": {
+   "description": "One house of a row. Recent two-storey row house with white render, anthracite frames and a low-pitched or flat roof.",
+   "evidence": "Judgement. The survey (HUN.md) found no source that describes this type, and no Hungarian statistic records roof form, roof covering or colour; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-recent-tarsashaz": {
+   "description": "Recent block of three to five storeys: white, grey or warm-coloured render, balconies with glass or metal fronts, a flat or low hip roof; built on single plots in towns and suburbs.",
+   "evidence": "Multi-dwelling buildings of 2001-2011 are 9% by number (KSH in hun-3); concrete frames with block infill since 1990 (hun-3). Weight cut from .20 to .16. Colours and balconies are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-small-tarsashaz": {
+   "description": "A three-storey rendered block of six to nine flats under a tiled hip or gable roof, built on single plots in towns and large villages before 1990.",
+   "evidence": "Added after the survey: buildings of 4-9 dwellings are 44% of multi-dwelling buildings by number (KSH in hun-3), and the draft had only the recent ones. No source read describes them; form, materials and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-sorhaz": {
+   "description": "One house of a row. Two-storey rendered row house with a tiled gable roof, from the 1970s on.",
+   "evidence": "Judgement. The survey (HUN.md) found no source that describes this type, and no Hungarian statistic records roof form, roof covering or colour; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-tanya": {
+   "description": "The isolated farmstead: a long whitewashed single-storey house of adobe with a tiled gable roof and a veranda along the yard side, stable and store in line under the same roof.",
+   "evidence": "The farmstead with house, stable, barn and granary is hun-16; earth walls and gable roofs are the Great Plain tradition (hun-15), and adobe is 35-40% of dwellings in three Plain counties (hun-1). The weight is judgement; how many still stand was not found.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-town-shop-house": {
+   "description": "One- or two-storey rendered building on a town main street with shopfronts below.",
+   "evidence": "Judgement. The survey (HUN.md) found no source that describes this type, and no Hungarian statistic records roof form, roof covering or colour; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-town-street-house": {
+   "description": "One house of a row. The streets of every Hungarian town outside the centre: low rendered single-storey houses joined in a row, eaves to the street, three or four tall windows with plaster surrounds and a wide wooden gateway to the yard.",
+   "evidence": "Judgement. The survey (HUN.md) found no source that describes this type, and no Hungarian statistic records roof form, roof covering or colour; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  },
+  "hun-yard-outbuilding": {
+   "description": "The low range of summer kitchen, sty, hen house and store behind every village house: rendered or bare block with a single-pitch or low gable roof.",
+   "evidence": "Judgement. The survey (HUN.md) found no source that describes this type, and no Hungarian statistic records roof form, roof covering or colour; the weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/HUN.md"
+  }
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "srb-brick-faced-block": {
+   "description": "Block of four to eight storeys faced in red or yellow brick with concrete bands and loggias, on the later estates (New Belgrade's Bežanija blocks, Cerak, Novi Sad).",
+   "evidence": "Brick-faced towers stand in the Sava blocks of New Belgrade (srb-16). The weight (.10), the period and the loggias are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-city-centre-block": {
+   "description": "Four- to six-storey city-centre building of about 1890 to 1941 with shopfronts below and an ornamented or modernist rendered front.",
+   "evidence": "Judgement. The survey (SRB.md) found no source that describes this type: the census records kind, floors, wall material and period only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-cooperative-farm-hall": {
+   "description": "Long low masonry or precast range with rows of small windows and a low roof of fibre cement or sheet, on the large state and cooperative farms, chiefly in Vojvodina.",
+   "evidence": "Judgement. The survey (SRB.md) found no source that describes this type: the census records kind, floors, wall material and period only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-corn-crib": {
+   "description": "Long narrow crib for drying maize cobs, with walls of spaced timber slats or wire mesh, raised on posts or a masonry base under a tiled gable roof; one stands in almost every farm yard in Vojvodina, Mačva, Šumadija and the Morava valley.",
+   "evidence": "Judgement. A granary is named among the buildings of a Vojvodina farmstead (srb-19); no source read describes the corn crib or says whether it shows as a building footprint.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-dark-row-house": {
+   "description": "Dark variant. One house of a row, flat-roofed, in anthracite panels with white render.",
+   "evidence": "Judgement. The census does not separate row houses; TABULA estimates 117,000 terraced houses, 5.2% of residential buildings, and does not describe them (srb-6). Weight cut from .06 to .03; nothing read shows dark cladding.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-developer-block": {
+   "description": "The block built in great numbers since 2000 on former house plots and new quarters: five to eight storeys of concrete frame and block, white and grey render with coloured or dark panels, glass-fronted balconies, a recessed top floor.",
+   "evidence": "Multi-family buildings of 1991 to 2011 are 21.7% of the type (srb-6); since then 86.6% of new dwellings are in buildings of three or more (srb-4), 644,375 dwellings date from after 2000 and a third of them are in the Belgrade region (srb-2). Weight .26 unchanged; typical height cut from 6 to 5 storeys because dwellings above the fourth floor are few (srb-2). Form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-dvojna-kuca": {
+   "description": "Drawn as the pair. Two houses of hollow block under one tiled roof, rendered or with one half still bare.",
+   "evidence": "Judgement. The survey (SRB.md) found no source that describes this type: the census records kind, floors, wall material and period only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-family-house": {
+   "description": "The family house built from the 1960s on, everywhere outside Vojvodina's old village cores: two storeys (often a third added for a son's family) of hollow clay block, rendered in white, cream, yellow or a stronger colour, a hip or gable roof of red interlocking tile, balconies with balusters or metal rails, an outside stair.",
+   "evidence": "Weight cut from .28 to .14: only 16% of residential buildings have more than one storey (srb-1). Hollow clay block with concrete ties and slabs from the 1960s is from srb-9; streets of houses that differ in height, ornament and colour from srb-12. Roof, balconies, colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-ground-floor-gable-house": {
+   "description": "The later single-storey family house: hollow clay block under rough render in white, cream or yellow, a gable roof of red interlocking tile steep enough for rooms or storage under it.",
+   "evidence": "Added after the survey, so that single-storey looks are 78% of houses against the census's 84% of residential buildings (srb-1); the census release does not say whether a lived-in roof space counts as a floor, which is why the look has one. Hollow clay block from the 1960s is from srb-9. Roof, render, colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-interwar-apartment-house": {
+   "description": "Four- or five-storey rendered apartment house of the 1920s and 1930s in a closed street row, with academic ornament or plain modernist bands and rounded balconies: central Belgrade, Novi Sad, Niš.",
+   "evidence": "Solid brick masonry to the 1950s (srb-9); 290,559 dwellings are older than 1946 (srb-2). Weight .12 unchanged; form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-masonry-byre": {
+   "description": "Low range of brick or hollow block, bare or rendered, with small windows and a tiled gable roof, for a few cattle or pigs with a store beside.",
+   "evidence": "Judgement. The survey (SRB.md) found no source that describes this type: the census records kind, floors, wall material and period only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-old-factory": {
+   "description": "Two- or three-storey brick works, mill or brewery building, bare or rendered, with rows of tall windows.",
+   "evidence": "Judgement. The survey (SRB.md) found no source that describes this type: the census records kind, floors, wall material and period only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-old-town-house": {
+   "description": "One house of a row. Two-storey rendered house of the old trading streets with a shop below, plaster ornament and a tiled roof: Zemun, Novi Sad, Sombor, Subotica, Niš, Kragujevac.",
+   "evidence": "Judgement. The census does not separate row houses; TABULA estimates 117,000 terraced houses, 5.2% of residential buildings, and does not describe them (srb-6). Weight raised from .14 to .16.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-old-village-house": {
+   "description": "Old house of the Šumadija and Morava villages: one low whitewashed storey of timber frame and wattle or adobe on a stone base, a porch (sometimes arched) along the front, a broad low four-sided roof of barrel tile.",
+   "evidence": "Adobe (79,719) and wooden (41,372) residential buildings are 5.3% of the stock (srb-1), which supports the .06. A timber frame with wattle, mud or adobe infill, plastered white, under a four-sided hip roof of about 30 degrees in barrel tile, with a porch: srb-11, srb-12, srb-13, srb-14. Sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-precast-concrete-hall": {
+   "description": "Hall of precast concrete frames and panels with strip windows and a low or flat roof, in the industrial zones laid out under socialism; many now half used.",
+   "evidence": "Judgement. The survey (SRB.md) found no source that describes this type: the census records kind, floors, wall material and period only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-recent-house": {
+   "description": "House built since 2000: two storeys on an L plan, smooth render in white, grey or warm colours on insulation, a low hip or gable roof of red or dark tile, a terrace in the angle.",
+   "evidence": "Weight cut from .16 to .08: residential buildings built after 2000 are 242,015, 10.7% of the stock (srb-1), and houses of 1991 to 2011 are 12.1% (srb-6). A dwelling in a new one-dwelling building has 139.6 m2 (srb-4). Form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-recent-row-house": {
+   "description": "One house of a row. Two- or three-storey row house of recent estates round Belgrade and Novi Sad: white or grey render, a low tiled or flat roof.",
+   "evidence": "Judgement. The census does not separate row houses; TABULA estimates 117,000 terraced houses, 5.2% of residential buildings, and does not describe them (srb-6). Weight cut from .16 to .10: buildings built after 2000 are 10.7% of the stock (srb-1).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-rendered-block-fifties": {
+   "description": "Three- to five-storey block of rendered brick with regular windows, small balconies and a hip roof of tile or a flat roof.",
+   "evidence": "With the interwar house it stands for the 30% of multi-family buildings older than 1971 (srb-6), in masonry with concrete floors (srb-9). Weight .16 unchanged. Roof, render and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-seventies-row-house": {
+   "description": "One house of a row. Two- or three-storey row house of the planned estates of the 1970s and 1980s, rendered or faced in brick, with a garage below, a loggia and a low-pitched roof.",
+   "evidence": "Judgement. The census does not separate row houses; TABULA estimates 117,000 terraced houses, 5.2% of residential buildings, and does not describe them (srb-6). Weight raised from .14 to .15.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-small-hip-house": {
+   "description": "The modest house of the 1950s and 1960s: one storey about nine metres square, rendered, two windows to the street, a four-sided tile roof; often with later additions.",
+   "evidence": "Weight raised from .13 to .26: 84% of residential buildings are single-storey and 88.4% have walls of brick, concrete or stone (2022 census, srb-1); 47.5% of houses are older than 1971 (TABULA estimate, srb-6). The pyramid roof, render, colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-timber-barn": {
+   "description": "Timber-framed barn or hay store clad in weathered boards, under a tiled or sheet roof; hill and mountain districts of western and southern Serbia.",
+   "evidence": "Judgement. Log building under steep shingle roofs is described for houses of the western mountains (srb-12, srb-13, srb-14) and small log outbuildings exist as a photograph category (srb-21); no barn is described.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-town-shop-house": {
+   "description": "One- or two-storey rendered building on a town main street with shopfronts below and flats above.",
+   "evidence": "Judgement. The survey (SRB.md) found no source that describes this type: the census records kind, floors, wall material and period only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-unrendered-block-house": {
+   "description": "The same house left without render: orange hollow clay block between grey concrete bands, lived in on one floor while the others wait, sometimes for decades; a mark of every town edge and village.",
+   "evidence": "Judgement. No source counts houses left without render; 16.3% of buildings have wall insulation (srb-6), which says little about the rest. Weight cut from .18 to .13 and typical height from two storeys to one, after the census's 84% single-storey (srb-1).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-vojvodina-long-house": {
+   "description": "The Pannonian house of Vojvodina's planned villages: single-storey, rendered over brick or rammed earth, either gable-end to the street or (as here) with a long street front and a wing back into the yard, tall windows with plaster surrounds, a steep clay-tile roof, a columned porch on the yard side.",
+   "evidence": "Earth-walled buildings (rammed clay, wattle or adobe) are 221,214, 9.8% of residential buildings, mostly in Vojvodina, which also has 40,618 of the 59,841 buildings older than 1919 (srb-1); the weight stays .13 to include the brick houses of the same form. Changed after the survey to stand gable to the street, 6 m wide and 16 m deep (5 to 6 m by 15 to 18 m, rammed earth, steep gable roof, porch to the yard: srb-10, srb-11, srb-19). Roof covering and colours are judgement; old roofs were of reed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-vojvodina-street-row": {
+   "description": "One house of a row. The streets of Vojvodina's towns and of older towns elsewhere: low rendered single-storey houses joined wall to wall, eaves to the street, three or four tall windows with plaster surrounds and a wide wooden gateway to the yard.",
+   "evidence": "Judgement. The census does not separate row houses; TABULA estimates 117,000 terraced houses, 5.2% of residential buildings, and does not describe them (srb-6). Weight raised from .30 to .36 as the recent looks were cut. Vojvodina holds most of the oldest and of the earth-walled buildings (srb-1), and its houses stand on narrow deep plots along the street (srb-10).",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  },
+  "srb-yard-outbuilding": {
+   "description": "Small block shed, summer kitchen or garage in the house yard, bare or rendered, under a single-pitch roof.",
+   "evidence": "Judgement. The survey (SRB.md) found no source that describes this type: the census records kind, floors, wall material and period only, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SRB.md"
+  }
+ }
+}

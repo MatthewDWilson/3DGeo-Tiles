@@ -1,0 +1,188 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "per-almacen-ladrillo": {
+   "description": "A factory, store or workshop behind high walls of bare or painted brick, with a light roof of metal or fibre-cement sheet on steel trusses and a large gate on the street.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class industrial; no source for this look"
+  },
+  "per-casa-adobe-pueblo": {
+   "description": "One house of a highland town street: two low storeys of adobe, whitewashed or bare, with a small timber balcony and blue woodwork under tile eaves.",
+   "evidence": "Statistics: adobe is 15.1% of urban walls; clay tile is on 3.8% of urban roofs and 20.7% of rural ones (per-1), so sheet now leads this roof. The town house, its balcony and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class terrace_row; sources per-1"
+  },
+  "per-casa-adobe-sierra": {
+   "description": "A long narrow house of sun-dried earth blocks, one or two storeys, bare or with a whitewashed front, small blue or green windows and a gable roof of clay tile or, increasingly, corrugated sheet: villages and town edges of the Andes.",
+   "evidence": "Statistics: adobe or rammed earth is the wall of 27.9% of occupied dwellings, 15.1% of urban and 69.5% of rural ones (per-1), so the weight rises from 0.16 to 0.26; rural roofs are sheet 61%, tile 21%, thatch 11%, so sheet now leads this roof. Literature: one storey, about 9 by 8 m, walls 3 m high (per-6); one door and two small windows (per-11); the typical house is lowered from two storeys to one. Colours and woodwork are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class detached_house; sources per-1;per-2;per-6;per-11"
+  },
+  "per-casa-campesina-adobe": {
+   "description": "The Andean smallholder's house: low bare adobe ranges with few and small openings, set at right angles around a yard, roofed in tile, corrugated sheet or, on the high plateau, grass thatch.",
+   "evidence": "Statistics: adobe or rammed earth is the wall of 69.5% of rural dwellings; rural roofs are sheet 61.2%, tile 20.7%, thatch 11.4% (per-1). Weight raised from 0.35 to 0.42 and sheet from 0.50 to 0.60 of the roof. Literature: one-room buildings of 23-28 m2 round a yard (per-11); one storey (per-6). Colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class rural_farm; sources per-1;per-2;per-6;per-11"
+  },
+  "per-casa-chacra-costa": {
+   "description": "A one-storey house in the irrigated valleys of the desert coast: adobe or brick, rendered or bare, with a flat roof of cane and mud or a concrete slab, since it never rains.",
+   "evidence": "Statistics: brick or block is 8.0% of rural walls and concrete 3.2% of rural roofs; cane or mats under mud cover 58,493 dwellings in Ica (per-1). Weight cut from 0.20 to 0.12. The look is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class rural_farm; sources per-1"
+  },
+  "per-casa-fachada-mayolica": {
+   "description": "A three- or four-storey family building whose front is covered in glazed ceramic tile with wide windows of blue or bronze tinted glass: the finished state of a successful self-built house, in every Peruvian city.",
+   "evidence": "No source in the survey describes the tiled and tinted-glass front: the type, its weight and colours are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class terrace_row; no source for this look"
+  },
+  "per-casa-fila-ladrillo": {
+   "description": "One house of a continuous street in a self-built district: three storeys of bare red brick between concrete frames on a lot of 6 to 8 m, a garage or shop door below, the upper floors stepping out a little, columns standing above the roof.",
+   "evidence": "Statistics: 70.6% of urban walls are brick or block and 55.1% of urban roofs concrete (per-1). Survey of Lima's buildings: one storey 28%, two 46%, three 20% (per-3), so the typical house is lowered from three storeys to two. Literature: built against the neighbours (per-4); bare side walls and standing columns (per-9); lots of 125-150 m2 (per-7). The weight is judgement guided by per-7.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class terrace_row; sources per-1;per-3;per-4;per-7;per-9"
+  },
+  "per-casa-fila-tarrajeada": {
+   "description": "The same house with its front rendered and painted and the side walls left bare, a balcony on the upper floors and a flat roof with washing lines and water tank.",
+   "evidence": "As for the bare row house (per-1, per-3); a painted front with bare sides is described in per-9. The colours and balcony are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class terrace_row; sources per-1;per-3;per-7;per-9"
+  },
+  "per-casa-ladrillo-sin-tarrajeo": {
+   "description": "A house of red solid brick between concrete columns and beams, unrendered, built in stages on its lot with a slab left ready for the next floor: the ordinary house of the newer districts of Lima and of every coastal and highland city.",
+   "evidence": "Statistics: brick or cement block is the wall of 55.8% of occupied dwellings and concrete the roof of 42.8% (census 2017, per-1). Survey: 30% of city dwellings are self-built and unfinished against 46% finished or conventional (per-7), the guide for bare against rendered. Literature: two or three storeys, 10-15 by 5-10 m, rectangular or L plan (per-4); bare brick and columns above the roof (per-9). Weight cut from 0.27 to 0.22 to make room for adobe. Colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class detached_house; sources per-1;per-4;per-7;per-9"
+  },
+  "per-casa-selva-chacra": {
+   "description": "A board house on posts beside a river or road in the Amazon lowlands, half open, under palm thatch or corrugated sheet.",
+   "evidence": "Statistics: timber is 14.0% of rural walls and thatch 11.4% of rural roofs (per-1); thatch on this roof is cut from 0.45 to 0.30. The look is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class rural_farm; sources per-1"
+  },
+  "per-casa-selva-madera": {
+   "description": "A house of sawn boards, bare or painted, under a corrugated sheet roof with wide eaves, often raised on posts: Iquitos, Pucallpa and the river towns.",
+   "evidence": "Statistics: timber is the wall of 9.5% of occupied dwellings, 72% in Ucayali and 60% in Loreto; in Loreto sheet covers 74% of roofs and palm thatch 17% (per-1). Weight raised from 0.08 to 0.10 and thatch from 0.15 to 0.20. Stilt houses at Iquitos (per-19). No description of the house was found: form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class detached_house; sources per-1;per-19"
+  },
+  "per-casa-sierra-calamina": {
+   "description": "A two-storey house of brick and concrete in a highland or rainforest-edge town, where it rains: the same construction as on the coast but under a low gable of corrugated sheet, the front painted or left bare.",
+   "evidence": "Statistics: sheet covers 39.2% of dwellings and 32.4% of urban ones; brick or block reaches 25 to 50% of walls in highland departments (per-1). The house type and its weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class detached_house; sources per-1"
+  },
+  "per-casa-sillar": {
+   "description": "A one-storey house of the old centre of Arequipa, built of blocks of white volcanic stone (sillar) with a vaulted or flat roof and carved door surround.",
+   "evidence": "Statistics: stone or sillar in mortar is 0.6% of the country's walls (per-1), so the weight is cut from 0.03 to 0.02. Literature: white volcanic stone of Arequipa's old buildings (per-16). The look is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class terrace_row; sources per-1;per-16"
+  },
+  "per-casa-tarrajeada": {
+   "description": "The same brick and concrete house finished: rendered and painted cream, yellow, peach, green or blue, with iron grilles at the windows, a metal door and a flat roof used as a terrace.",
+   "evidence": "As for the bare brick house (per-1, per-4); finished self-built and conventional dwellings are 46% of city dwellings (per-7). Weight cut from 0.24 to 0.19. The colours, the base band and the balcony are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class detached_house; sources per-1;per-4;per-7"
+  },
+  "per-casa-urbanizacion": {
+   "description": "One of a row of identical small two-storey houses of a subsidised or private estate, rendered and painted in one or two colours.",
+   "evidence": "Subsidised houses start at 35 m2 on lots of 66 m2 with a 5.5 m front (per-12); conventional building is 29% of city dwellings (per-7). The weight and look are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class terrace_row; sources per-7;per-12"
+  },
+  "per-casona-republicana": {
+   "description": "A one-storey house of the old centre of Lima, Trujillo or Ica: thick adobe and cane-and-mud walls rendered and painted, tall windows behind iron grilles, a great door to a patio, a flat earth roof behind a cornice.",
+   "evidence": "Statistics: cane and mud (quincha) is 2.1% of walls and falling (per-1). Literature: quincha as the coastal towns' technique after earthquakes (per-15). Weight cut from 0.05 to 0.04; the look is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class terrace_row; sources per-1;per-15"
+  },
+  "per-chalet-clase-media": {
+   "description": "A planned-district house of Lima, Trujillo or Arequipa: two rendered storeys with a projecting wing over the garage, timber or dark metal windows, a flat roof, sometimes a strip of clay tile along the edge.",
+   "evidence": "Survey: 29% of city dwellings were built conventionally, flats included (per-7). Weight cut from 0.10 to 0.06; the type, its L plan and its look are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class detached_house; sources per-7"
+  },
+  "per-comercio-centro-balcon": {
+   "description": "A two-storey building of an old town centre with shops in tall doorways below and timber balconies, open or boxed in, above.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class shop_commercial; no source for this look"
+  },
+  "per-condominio-masivo": {
+   "description": "One of a group of identical blocks of small flats with thin cast-concrete walls, five to fifteen storeys, painted white with bands of strong colour: the subsidised estates of Lima's outer districts and the provincial cities.",
+   "evidence": "Statistics: flats more than doubled between 2007 and 2017 (per-1). Subsidised flats start at 40 m2 (per-12). No source describes the cast-concrete estate block: weight cut from 0.20 to 0.14, judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class apartment; sources per-1;per-12"
+  },
+  "per-deposito-adobe": {
+   "description": "A windowless adobe store, kitchen or animal shelter with a single-pitch sheet roof, beside the farmhouse or at the edge of a walled corral.",
+   "evidence": "Adobe as for the farmhouse (per-1); stores and pens stand round the same yard (per-11). No count of farm outbuildings exists: the weight is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class rural_farm; sources per-1;per-11"
+  },
+  "per-edificio-autoconstruido": {
+   "description": "A family house grown to four to six storeys of flats and rented rooms, in bare brick with a painted or tiled front.",
+   "evidence": "Survey: four-storey masonry buildings are 3.0% of Lima's buildings, three times the four-storey concrete ones (per-3); owners intend 2.4 to 2.7 storeys on average and keep adding (per-7, per-9). Weight raised from 0.22 to 0.30 and the typical height cut from five storeys to four.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class apartment; sources per-3;per-7;per-9"
+  },
+  "per-edificio-comercial-mayolica": {
+   "description": "A five- to eight-storey building of shops, workshops, stores and offices in a trading district (the garment quarter of Lima is the model), with a front of tile and tinted glass and blank brick sides.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class office; no source for this look"
+  },
+  "per-edificio-ladrillo-caravista": {
+   "description": "A four- to seven-storey apartment building faced in neat red brick with exposed concrete bands, timber or bronze window frames and planted balconies; residential Lima of the 1970s to 1990s.",
+   "evidence": "No source in the survey describes facing-brick apartment buildings: the type, its weight (cut from 0.10 to 0.08) and its look are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class apartment; no source for this look"
+  },
+  "per-edificio-multifamiliar": {
+   "description": "A five- to eight-storey apartment building on one or two house lots, concrete frame with brick infill, rendered and painted, with wide sliding windows and shallow balconies: the building replacing houses across middle-class Lima.",
+   "evidence": "Statistics: flats are 8.1% of dwellings, 24.4% in Lima province (per-1). Literature: the usual block is confined masonry of four to six storeys, about 20 by 12 m, 2.7 m storeys (per-5), so the typical building is lowered from six storeys to five. Survey: 63% of Lima's buildings of four storeys or more have four (per-3). The weight, render and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class apartment; sources per-1;per-3;per-5"
+  },
+  "per-galeria-comercial": {
+   "description": "A three-storey building of small shops and stalls on a market street, the front in ceramic tile and tinted glass covered with signs.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class shop_commercial; no source for this look"
+  },
+  "per-galpon-avicola": {
+   "description": "One of a row of very long low sheds with mesh and curtain sides, standing in groups on the bare desert outside the coastal cities.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class rural_farm; no source for this look"
+  },
+  "per-local-con-vivienda-ladrillo": {
+   "description": "Three storeys of bare or half-finished brick on an avenue of a self-built district, roller shutters at the pavement and homes above.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class shop_commercial; no source for this look"
+  },
+  "per-modulo-provisional": {
+   "description": "A one-room shelter of prefabricated timber or plywood panels, or of woven reed mats on poles, under a single slope of corrugated sheet: the first house on a new lot high on the hillsides of Lima and at the edge of the coastal cities, replaced in brick when the family can.",
+   "evidence": "Added by the survey: the draft left it out as unsure. Timber and mat shelters are 8.3% of the buildings of 40 Lima districts (per-3); plywood, sheet or mats are 3.1% of the country's walls and improvised dwellings 1.3% (per-1); 24% of city dwellings are classed precarious (per-7). Size, colours and the single-pitch roof are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class detached_house; sources per-1;per-3;per-7"
+  },
+  "per-tienda-barrio": {
+   "description": "A grocery (bodega), eating place, pharmacy or workshop behind one or two steel roller shutters in a rendered and painted front with a painted or printed sign.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class shop_commercial; no source for this look"
+  },
+  "per-torre-residencial": {
+   "description": "A 15- to 25-storey apartment tower of cast concrete, painted white, cream or grey with wide sliding windows and glass-railed balconies, filling a deep lot between blank side walls: Lima since about 2005.",
+   "evidence": "Literature: 20 buildings of 100-140 m, all in Lima; about 18 of 30 storeys (per-13, per-18); buildings over 15 storeys are 0.1% of Lima's (per-3). The lists do not give use or facing: the look and the weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/PER.md, region per-country, class office; sources per-3;per-13;per-18"
+  }
+ }
+}

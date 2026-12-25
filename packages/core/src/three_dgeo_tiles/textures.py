@@ -179,16 +179,24 @@ def _stands(seed: int, size: int, window: float, contrast: float) -> npt.NDArray
     return np.minimum(rgb, 1.0)
 
 
-def _water_rgb(seed: int, size: int, contrast: float) -> npt.NDArray[np.float64]:
-    """Soft ripples (review on #13): wave crests stretched across the wind (x), with
-    finer chop, slightly cooler in the troughs. Tiles seamlessly."""
+def water_waves(seed: int, size: int) -> npt.NDArray[np.float64]:
+    """The ripple pattern as a field from -1 (trough) to 1 (crest): wave crests
+    stretched across the wind (x), with finer chop. Tiles seamlessly. It is the
+    brightness of :func:`water` and the height behind the wave normal map (ADR 0117)."""
     rng = np.random.Generator(np.random.PCG64(seed))
     f = rng.standard_normal((size, size))
     waves = ndimage.gaussian_filter(f, (size / 64, size / 16), mode="wrap")
     chop = ndimage.gaussian_filter(rng.standard_normal((size, size)), size / 128, mode="wrap")
     w = (waves - waves.mean()) / (waves.std() or 1.0)
     c = (chop - chop.mean()) / (chop.std() or 1.0)
-    shade = np.tanh(0.7 * w + 0.3 * c)  # -1 trough .. 1 crest
+    shade: npt.NDArray[np.float64] = np.tanh(0.7 * w + 0.3 * c)
+    return shade
+
+
+def _water_rgb(seed: int, size: int, contrast: float) -> npt.NDArray[np.float64]:
+    """Soft ripples (review on #13): wave crests stretched across the wind (x), with
+    finer chop, slightly cooler in the troughs. Tiles seamlessly."""
+    shade = water_waves(seed, size)  # -1 trough .. 1 crest
     lum = 1.0 - contrast * 0.5 * (1.0 - shade)
     rgb = np.stack([lum * 0.98, lum, np.minimum(lum * 1.02, 1.0)], axis=-1)
     return rgb

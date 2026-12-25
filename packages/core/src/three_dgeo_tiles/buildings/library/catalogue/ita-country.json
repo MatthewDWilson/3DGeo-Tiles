@@ -1,0 +1,200 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "ita-bifamiliare": {
+   "description": "A pair of semi-detached houses drawn as the pair: rendered, hipped tile roof.",
+   "evidence": "Small multi-family buildings are very common (4.4 dwellings a building, ita-6); the side-by-side pair and its weight are judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-6)"
+  },
+  "ita-capannone-prefabbricato": {
+   "description": "The standard Italian factory or warehouse unit: precast concrete columns and beams, horizontal or vertical precast wall panels (grey, or with exposed aggregate), a high strip of windows and a nearly flat roof.",
+   "evidence": "Raised from 0.40 and resized from the literature: most industrial buildings are single-storey precast concrete frames with concrete cladding panels; case buildings have columns of 7 to 9.5 m, girder spans of 15 to 24 m and a plan of 60 by 24 m (ita-10, ita-24). Productive buildings are 2.1% of buildings in use (ita-3). The weight, roof covering and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-10, ita-24, ita-3)"
+  },
+  "ita-casa-alpina": {
+   "description": "The house of the Alpine valleys (Trentino-Alto Adige, Aosta, upper Lombardy and Veneto): white roughcast walls, timber balconies across the gable end, wide eaves and a broad gabled roof.",
+   "evidence": "Cut from 0.08: Trentino-Alto Adige and Aosta hold 2.1% of residential buildings (ita-3); the Alpine parts of other regions are added by judgement. No source on the look was read. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-3)"
+  },
+  "ita-casa-bassa-sud": {
+   "description": "One house of a row: a one- or two-storey white or cream house with a flat terrace roof, on the straight streets of southern and island towns.",
+   "evidence": "Raised from 0.14: 41% of residential buildings are in the South and the islands (ita-3), whose people have long lived in large, dense rural towns (ita-2). The look and the exact weight are judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-3, ita-2)"
+  },
+  "ita-casa-bottega": {
+   "description": "A two-storey rendered building with a shop or bar on the ground floor and a flat above, on a town or village street.",
+   "evidence": "The house with a shop window is a named type (casa bottega, ita-17) and shop fronts close with roller shutters (ita-15); the weight is judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-17, ita-15)"
+  },
+  "ita-casa-capanna-intonaco": {
+   "description": "A plain rectangular two-storey rendered house under a gabled clay-tile roof, often with one flat per floor (the casa bifamiliare) and an outside stair or balcony.",
+   "evidence": "Raised from 0.24: multi-family buildings are 46% of residential buildings and hold only 4.4 dwellings each (ita-6), so the house of two to four flats is a main type; the period follows the dwelling statistics (ita-1). The exact weight is judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-6, ita-1)"
+  },
+  "ita-casa-colonica-intonaco": {
+   "description": "A plain two-storey rendered farmhouse with a tiled gable roof, found throughout the country, with the store or byre under the same roof.",
+   "evidence": "The sharecroppers' house is a named type and the examples given were painted red (ita-14): a red was added to the palette. Everything else is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-14)"
+  },
+  "ita-casa-di-borgo-intonaco": {
+   "description": "One house of a row: a three-storey house on an old-town or village street, rendered in ochre, yellow or pink, green or brown shutters, eaves to the street.",
+   "evidence": "Size sharpened from the literature: fronts of 3-4 m, depths of 8-9 m, three storeys of about 3 m, a two-pitch tiled roof falling to front and back (ita-8, ita-7); drawn 5 m wide so that two windows fit. Render, colours and the weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-8, ita-7)"
+  },
+  "ita-casa-di-borgo-pietra": {
+   "description": "One house of a row: exposed-stone house of a hill town or mountain village.",
+   "evidence": "From the literature: hill-town stone rows with fronts of about 4 m, depths of 6 m and more, two to five storeys of about 3 m, squared stone in lime mortar, heavy tile on timber (ita-7, ita-9). The weight and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-7, ita-9)"
+  },
+  "ita-casa-pietra": {
+   "description": "An older village or country house of exposed rubble stone with small shuttered windows and a gabled roof of coppi; common in the hills of central Italy, Liguria and the pre-Alps.",
+   "evidence": "57.2% of residential buildings are of load-bearing masonry (ita-2) and stone in lime mortar under tile is the old building of central Italy (ita-7); how much of it is left unrendered is judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-2, ita-7)"
+  },
+  "ita-casa-sud-tetto-piano": {
+   "description": "The concrete-frame house of Puglia, Calabria, Sicily and Sardinia: two storeys, white or cream render (sometimes left unfinished), balconies and a flat terrace roof.",
+   "evidence": "Raised from 0.13: the South and the islands hold 41% of residential buildings (ita-3), with the highest rates of self-building without a permit (ita-2, ita-23). How many southern houses have a flat roof is not in any source read: the weight is judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-3, ita-2, ita-23)"
+  },
+  "ita-casale-pietra": {
+   "description": "The stone farmhouse of Tuscany, Umbria, Marche and Lazio: two storeys of rubble stone with brick dressings, small windows, a low roof of coppi, often with an added wing.",
+   "evidence": "Stone in lime mortar under tile is the old building of central Italy (ita-7); 14.2% of residential buildings stand among scattered houses (ita-2). No source on the farmhouse itself was read: form, weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-7, ita-2)"
+  },
+  "ita-cascina-mattoni": {
+   "description": "The courtyard farm of the Po plain (Lombardy, Piedmont, Emilia): long two-storey brick ranges of house, byre and open-fronted hay barn around a yard. Drawn as a U.",
+   "evidence": "From the literature: masonry ranges of dwellings, byres, haylofts and stores round a yard, mainly in Lombardy and Piedmont with few in Emilia-Romagna, mostly of the 1700s and 1800s (ita-11). Cut from 0.22 for that narrower extent. Brick, the weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-11)"
+  },
+  "ita-condominio-anni60": {
+   "description": "A six- to nine-storey concrete-frame condominium of the 1955 to 1980 building boom: rendered or small-tile facade, long balconies, roller shutters, flat roof.",
+   "evidence": "Cut from 0.26 and drawn a storey lower: with 4.4 dwellings to the average multi-family building (ita-6), large blocks are a minority by count, though they hold many of the dwellings of 1946-1990 (ita-1). Stacked projecting balconies are noted on a post-war block (ita-28). Flat roof and weight are judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-6, ita-1, ita-28)"
+  },
+  "ita-condominio-cortina": {
+   "description": "A block faced in thin facing brick (cortina), typical of Rome's suburbs and of public housing in Emilia and the north.",
+   "evidence": "Public housing of 1949-1963 used local materials (about 355,000 dwellings, ita-18); that this means facing brick, and the weight, are judgement. Cut from 0.10 with the other large blocks (ita-6). Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-18, ita-6)"
+  },
+  "ita-condominio-klinker": {
+   "description": "A condominium faced with clinker or small ceramic tile in beige, brown or olive, as built in Milan, Turin and other northern cities in the 1950s to 1970s.",
+   "evidence": "Judgement: no source on tile facing was read. Cut from 0.10 with the other large blocks (ita-6). Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-6)"
+  },
+  "ita-fabbrica-shed": {
+   "description": "A rendered or brick factory of 1900 to 1960 with large multi-pane windows and a sawtooth (shed) roof.",
+   "evidence": "Masonry sheds are the earliest kind (ita-24) and sawtooth roofs occur (ita-10); the weight is judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-24, ita-10)"
+  },
+  "ita-maso-alpino": {
+   "description": "The Alpine farm (maso, baita): a weathered timber barn on a stone base under a broad, wide-eaved gable.",
+   "evidence": "About 13,300 Alpine farm holdings in Alto Adige alone (ita-22); the buildings are not described in the page read. The look and weight are judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-22)"
+  },
+  "ita-masseria": {
+   "description": "The whitewashed, thick-walled farm of Puglia, Basilicata and Sicily with few openings and a flat or vaulted roof.",
+   "evidence": "Raised from 0.05: a walled courtyard farm in stone or brick found across Puglia, Campania, Basilicata, northern Calabria, Sicily and Molise (ita-12), in the macro-areas that hold 41% of buildings (ita-3). Whitewash and flat or vaulted roofs are not in that page; white-limed roofs are described for Pantelleria (ita-21). The look and weight are judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-12, ita-3, ita-21)"
+  },
+  "ita-negozio-intonaco": {
+   "description": "A single-storey rendered shop, bar, pizzeria or trattoria beside a road, glazed front, often with an awning or pergola.",
+   "evidence": "Judgement. The survey has only a count: commercial buildings are 1.8% of buildings in use (ita-3). Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-3)"
+  },
+  "ita-palazzina-intonaco": {
+   "description": "The small apartment building found in every Italian town: three to five storeys, rendered, a balcony for each flat, roller shutters, a low hipped tile roof.",
+   "evidence": "Raised from 0.32: multi-family buildings hold 4.4 dwellings on average (ita-6), so the building of four or five storeys with a flat or two a floor (ita-16) is the main type by count; two thirds of dwellings date from 1946-1990 (ita-1). Roller blinds are the usual window closure (ita-15). Roof form, balconies and the exact weight are judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-6, ita-16, ita-1, ita-15)"
+  },
+  "ita-palazzina-moderna": {
+   "description": "A block built since 2005: white and grey insulated render, deep loggias with glass fronts.",
+   "evidence": "Raised from 0.04: 7.9% of dwellings were built in 2001-2011 (ita-1) and 11.4% since 2000 by 2021 (ita-2). The look is judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-1, ita-2)"
+  },
+  "ita-palazzo-ottocento": {
+   "description": "A four- to six-storey block of the historic centre or the nineteenth-century extensions: tall storeys, shuttered portrait windows, stone or stucco surrounds, a big street door.",
+   "evidence": "20.7% of dwellings date from before 1946 (ita-1), houses included, which bounds this look; old masonry blocks of three to five storeys and gallery-access blocks are described (ita-9, ita-19). The weight is unchanged and is judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-1, ita-9, ita-19)"
+  },
+  "ita-palazzo-uffici-intonaco": {
+   "description": "A four-storey rendered palazzo of the historic centre used by a bank, a public body or shops and offices.",
+   "evidence": "Judgement only; the survey found nothing on offices in old buildings. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md: no source bears on this look"
+  },
+  "ita-schiera-mattoni": {
+   "description": "One house of a row: facing-brick row house, commonest in Emilia-Romagna, Veneto and the Po plain.",
+   "evidence": "Brick is the old walling of the Marche and Emilia-Romagna (ita-8); the modern facing-brick row and its weight are judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-8)"
+  },
+  "ita-stalla-prefabbricata": {
+   "description": "A long, low cattle or pig shed of concrete block or precast frames under a fibre-cement or metal roof.",
+   "evidence": "Judgement only; the survey found nothing on modern farm sheds. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md: no source bears on this look"
+  },
+  "ita-torre-residenziale": {
+   "description": "A twelve- to eighteen-storey residential tower of the 1960s and 1970s on a city's edge: rendered concrete frame, balconies on every floor, roller shutters.",
+   "evidence": "Judgement only; the tables by storeys were not reached and no source on towers was read. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md: no source bears on this look"
+  },
+  "ita-uffici-pietra": {
+   "description": "A bank, insurance or public office of the 1930s to 1960s faced in travertine or pale limestone, with a regular grid of tall windows.",
+   "evidence": "Judgement. The survey has only a count: office buildings are 0.4% of buildings in use (ita-3). Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-3)"
+  },
+  "ita-villa-moderna": {
+   "description": "A recent architect-designed or developer house: white render, large dark-framed windows, a flat or very low roof, L-shaped.",
+   "evidence": "Cut from 0.08: dwellings built since 2000 are 8 to 11% of the stock (ita-1, ita-2) and only some are of this kind. The look itself is judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-1, ita-2)"
+  },
+  "ita-villa-scura": {
+   "description": "A recent house in dark grey render or panels. Dark houses are rare in Italy; this look keeps the small share they have.",
+   "evidence": "Judgement only; the survey found nothing on dark houses. Kept at a token weight. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md: no source bears on this look"
+  },
+  "ita-villetta-a-schiera": {
+   "description": "One house of a row: the villetta a schiera of the suburbs since the 1970s, two storeys (often over a half-sunk garage), rendered in warm colours, tiled gable roof.",
+   "evidence": "The type is described (narrow front, deep plan, garden behind: ita-17); no count of row houses was found, so the weight is judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-17)"
+  },
+  "ita-villetta-intonaco": {
+   "description": "The ordinary suburban and small-town family house since the 1960s: two storeys of rendered hollow-clay-block masonry in cream, yellow ochre or peach, shuttered windows, a balcony on the upper floor and a low hipped roof of clay tile. Drawn with an L plan.",
+   "evidence": "Statistics give the frame only: 6.5 million single-family buildings (ita-6) and two thirds of dwellings from 1946-1990 (ita-1). Clay tile on low pitches (ita-20) and white and yellow walls leading the photograph categories (ita-26) agree with the look. The weight is judgement. Sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ITA.md (ita-1, ita-6, ita-20, ita-26)"
+  }
+ }
+}

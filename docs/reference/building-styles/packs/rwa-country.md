@@ -1,0 +1,12 @@
+# rwa-country: Rwanda (second draft, revised from the survey; version 0.2.0)
+- Looks: 46 (29 own, 17 shared). Houses: plastered mud brick .29 (L), bare mud brick with sheets .23, mud on poles .17, planned-village house .12, bare mud brick with tiles .10, face brick .06 (L), villa .03 (L).
+- Survey changes, houses: weights now follow the 2022 census (earth walls with cement 44%, bare mud brick 31%, bare mud on poles 18%, burnt brick 4%). Mud on poles rises from .06 to .17; face brick falls from .10 to .06 and the two-storey villa from .10 to .03 (0.16% of households live in a storeyed building).
+- Survey changes, roofs: the census has iron sheets 74% and local clay tiles 26%; tile shares across the house looks are set to give 26%, and pressed metal tile is removed from the plastered house (industrial tiles are 0.2%).
+- Survey changes, rows: one in ten households shares a house, in compounds of plastered mud-brick rooms under iron sheets, so that row rises from .40 to .62; the brick room row and the four-family model house fall to .06 each.
+- Survey changes, other: a mud-on-poles farm house is added (31% of rural households; farm dwellings now carry the rural 34% of tiled roofs); tower storeys fall to 12-15 (the country's tallest building had 20 in 2013); no_lidar no longer spreads one-storey houses to two storeys.
+- Strongest sources: NISR census 2022 housing tables (rwa-1), EICV7 2023/24 (rwa-3), the Kigali unplanned-settlements survey (rwa-4), the adobe rules of 2022 (rwa-8).
+- Still judgement: every colour (including the blue roofs), windows, roof forms and pitches; that 'with cement' means plastered; all apartment, shop, office, industrial and farm-shed weights. No photograph could be viewed.
+- Confidence: low. House, row and farm-dwelling weights rest on census counts; apartment weights do not.
+- Regions that need their own pack: Kigali (shared compounds, planned estates, commercial buildings); the Southern and Western Provinces for their tiled roofs (61% and 41%) against the all-sheet east.
+- Materials missing: none badly; mud brick with a mud plaster and mud on poles are drawn as adobe.
+- Cannot be expressed: houses stepped down steep slopes on stone retaining walls; outside stairs; brick walls with concrete bands (two wall materials).

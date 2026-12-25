@@ -1,0 +1,158 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "isl-blokk-concrete": {
+   "description": "Three- or four-storey concrete block of walk-up flats with several stairs, rendered and painted pale, a concrete balcony to each flat and a very low corrugated metal roof.",
+   "evidence": "Survey: the commonest block. 53% of dwellings are in buildings of three or more dwellings, 28% of all dwellings date from 1961-1980 and 22% from 1981-2000 (isl-2, isl-3); in the capital area 95% of dwellings are in concrete buildings and 56% in buildings of 3-5 storeys (isl-9). The largest estate, Breiðholt, was built in 1966-1985 (isl-20). Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-concrete-bungalow-l": {
+   "description": "Single-storey concrete house of the 1960s to 1980s suburbs on an L plan with a garage wing, big living-room windows and a very low corrugated metal roof.",
+   "evidence": "Survey: the 2021 census gives concrete as the outer wall of 81% of dwellings and wood as 9%, nearly all of it houses (isl-1, isl-2), so about three house dwellings in four are concrete; the weight follows that and the periods of construction (isl-3). The finish and the roof rest on descriptions (isl-12, isl-13, isl-16). Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-concrete-byre": {
+   "description": "Long low concrete byre or sheep house with small high windows and a corrugated metal roof, usually painted to match the farmhouse; often joined to a hay barn.",
+   "evidence": "Survey: concrete replaced turf on farms between about 1900 and the 1930s (isl-11, isl-17, isl-18); outside the capital region 64% of dwellings are concrete and 19% wood (isl-1). Outbuildings are not described in any source opened: type and weight are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-concrete-farmhouse": {
+   "description": "The farmhouse of most Icelandic farms: white rendered concrete, two storeys or one with an attic, red corrugated metal gable roof.",
+   "evidence": "Survey: concrete replaced turf on farms between about 1900 and the 1930s (isl-11, isl-17, isl-18); outside the capital region 64% of dwellings are concrete and 19% wood (isl-1). Outbuildings are not described in any source opened: type and weight are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-concrete-shop": {
+   "description": "Two-storey rendered concrete building with shopfronts below and offices or flats above, the ordinary main-street building of Icelandic towns.",
+   "evidence": "Survey: no statistics and almost no description of shops was found. Type and weight are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-concrete-workshop": {
+   "description": "In-situ concrete workshop, freezing plant or fish-processing building at the harbour: rendered and painted white, a band of high windows, low corrugated metal roof.",
+   "evidence": "Survey: no source opened describes industrial buildings. Type and weight are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-corrugated-clad-block": {
+   "description": "Concrete block of flats whose weather-beaten walls have been overclad in profiled metal sheet, three to five storeys, with glazed-in balconies.",
+   "evidence": "Survey: blocks are concrete (isl-9). How many older blocks have been overclad in metal sheet is not counted anywhere; the type and its weight are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-corrugated-farmhouse": {
+   "description": "Older timber farmhouse on a stone base, clad in painted corrugated iron, steep red roof.",
+   "evidence": "Survey: iron-clad timber houses date from about 1890 to 1935 (isl-13, isl-14) and only 1.9% of dwellings are from before 1919 and 8.4% from 1919-1945 (isl-3), so the type is a minority. Painted colours are described in isl-14; the palette itself is judgement. Timber is commoner outside the capital (19% of dwellings, isl-1). Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-corrugated-harbour-shed": {
+   "description": "Timber-framed store or boat shed by the harbour, walls and roof of corrugated iron, painted red, black or left grey.",
+   "evidence": "Survey: no source opened describes industrial buildings. Type and weight are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-corrugated-hay-barn": {
+   "description": "Tall hay barn of corrugated iron on a timber or steel frame, with a concrete plinth and big doors in the gable.",
+   "evidence": "Survey: concrete replaced turf on farms between about 1900 and the 1930s (isl-11, isl-17, isl-18); outside the capital region 64% of dwellings are concrete and 19% wood (isl-1). Outbuildings are not described in any source opened: type and weight are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-corrugated-shop": {
+   "description": "Old-town timber building clad in painted corrugated iron with a shopfront or café below and rooms above.",
+   "evidence": "Survey: iron-clad timber houses date from about 1890 to 1935 (isl-13, isl-14) and only 1.9% of dwellings are from before 1919 and 8.4% from 1919-1945 (isl-3), so the draft's weight was halved. Painted colours are described in isl-14; the palette itself is judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-corrugated-timber-house": {
+   "description": "Timber-framed house of the old town centres, walls and roof both of painted corrugated iron, white-framed sash-like windows with moulded surrounds, steep gable roof, on a rendered stone or concrete base.",
+   "evidence": "Survey: iron-clad timber houses date from about 1890 to 1935 (isl-13, isl-14) and only 1.9% of dwellings are from before 1919 and 8.4% from 1919-1945 (isl-3), so the draft's weight was halved. Painted colours are described in isl-14; the palette itself is judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-corrugated-town-row": {
+   "description": "One house of an old-town street row: timber frame clad in painted corrugated iron, eaves to the street, steep roof.",
+   "evidence": "Survey: iron-clad timber houses date from about 1890 to 1935 (isl-13, isl-14) and only 1.9% of dwellings are from before 1919 and 8.4% from 1919-1945 (isl-3), so the draft's weight was halved. Painted colours are described in isl-14; the palette itself is judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-dark-clad-house": {
+   "description": "Black or charcoal house, boarded in dark-stained timber or dark metal, with a plain gable or shed roof of the same colour. A real and growing type in new suburbs and among summer houses.",
+   "evidence": "Survey: timber is the wall of 9.4% of dwellings, about a fifth of house dwellings, 19% outside the capital region and 33% in the south (isl-1, isl-2); in the southern lowland timber leads again among houses built after 1980 (isl-10). The weight follows that; the cladding is judgement. Recent timber and zinc cladding is mentioned in isl-15; the dark colour is judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-dark-radhus": {
+   "description": "One house of a row clad in black or charcoal metal or dark boards, with a shed or flat roof.",
+   "evidence": "Survey: no table separates terraced or paired houses; the census counts each as a one-dwelling building and 18.5% of people lived in semi-detached or terraced houses in 2018 (isl-2, isl-6). The type and its weight are judgement by analogy with detached houses of the same years. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-flat-modern-house": {
+   "description": "Two-storey flat-roofed concrete house of the newer suburbs, white or grey with large dark-framed windows and panels of timber or metal cladding.",
+   "evidence": "Survey: the 2021 census gives concrete as the outer wall of 81% of dwellings and wood as 9%, nearly all of it houses (isl-1, isl-2), so about three house dwellings in four are concrete; the weight follows that and the periods of construction (isl-3). The finish and the roof rest on descriptions (isl-12, isl-13, isl-16). 26% of dwellings date from after 2000 (isl-3), most of them flats; flat roofs were long judged unsuitable (isl-15). Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-parhus": {
+   "description": "Semi-detached pair in rendered concrete, two storeys, mirrored about the party wall, low hip or gable roof of corrugated metal.",
+   "evidence": "Survey: no table separates terraced or paired houses; the census counts each as a one-dwelling building and 18.5% of people lived in semi-detached or terraced houses in 2018 (isl-2, isl-6). The type and its weight are judgement by analogy with detached houses of the same years. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-radhus-concrete": {
+   "description": "One house of a row: rendered concrete, one or two storeys, wide windows, low corrugated metal roof running along the row, garage in the front.",
+   "evidence": "Survey: no table separates terraced or paired houses; the census counts each as a one-dwelling building and 18.5% of people lived in semi-detached or terraced houses in 2018 (isl-2, isl-6). The type and its weight are judgement by analogy with detached houses of the same years. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-radhus-flat-modern": {
+   "description": "One house of a row: flat-roofed, two storeys, white or grey render with panels of timber or metal cladding and dark window frames.",
+   "evidence": "Survey: no table separates terraced or paired houses; the census counts each as a one-dwelling building and 18.5% of people lived in semi-detached or terraced houses in 2018 (isl-2, isl-6). The type and its weight are judgement by analogy with detached houses of the same years. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-rendered-concrete-house": {
+   "description": "The ordinary Icelandic house: in-situ concrete, rendered and painted pale, one or two storeys (often with a half-sunk ground floor), wide windows and a low gable roof of painted corrugated metal.",
+   "evidence": "Survey: the 2021 census gives concrete as the outer wall of 81% of dwellings and wood as 9%, nearly all of it houses (isl-1, isl-2), so about three house dwellings in four are concrete; the weight follows that and the periods of construction (isl-3). The finish and the roof rest on descriptions (isl-12, isl-13, isl-16). Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-steinad-block": {
+   "description": "Three-storey concrete apartment house of the 1930s to 1950s (including the workers' housing blocks), stone-dashed grey with white frames and a hip roof.",
+   "evidence": "Survey: the first apartment blocks are the stone-dashed functionalist ones of the 1930s to 1950s, with raised low roofs, corner windows and arched balconies (isl-16); 13% of dwellings date from 1946-1960 (isl-3), which bounds the weight. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-steinad-house": {
+   "description": "Two-storey concrete house of the 1930s to 1950s, dashed with crushed stone and shell (steinað) so that it stays grey and unpainted, white window frames, hip roof of corrugated metal. Often two flats.",
+   "evidence": "Survey: the 2021 census gives concrete as the outer wall of 81% of dwellings and wood as 9%, nearly all of it houses (isl-1, isl-2), so about three house dwellings in four are concrete; the weight follows that and the periods of construction (isl-3). The finish and the roof rest on descriptions (isl-12, isl-13, isl-16). The stone-dashed finish of the 1930s to 1950s is described in isl-12 and isl-16; 21% of dwellings date from 1919-1960 (isl-3), which bounds the weight. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-steinad-office": {
+   "description": "Four-storey concrete commercial or public building of the 1930s to 1950s, stone-dashed grey, with regular upright windows.",
+   "evidence": "Survey: the stone-dashed finish is described for public and residential buildings of the 1930s to 1950s (isl-12, isl-16). Its weight among offices is judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-steinad-pair": {
+   "description": "Adjoining concrete houses of two or three storeys in the 1930s to 1950s districts of Reykjavík, stone-dashed grey, with corner windows and hip roofs; a flat on each floor.",
+   "evidence": "Survey: the stone-dashed finish of the 1930s to 1950s is described in isl-12 and isl-16 and 21% of dwellings date from 1919-1960 (isl-3). That it is common on paired houses is judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  },
+  "isl-timber-clad-house": {
+   "description": "Timber-framed house, often a kit, with vertical board cladding stained brown or painted, common in small towns and as the newer house in the countryside; gable roof of corrugated metal.",
+   "evidence": "Survey: timber is the wall of 9.4% of dwellings, about a fifth of house dwellings, 19% outside the capital region and 33% in the south (isl-1, isl-2); in the southern lowland timber leads again among houses built after 1980 (isl-10). The weight follows that; the cladding is judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ISL.md"
+  }
+ }
+}

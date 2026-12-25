@@ -1,0 +1,188 @@
+{
+ "credits": [
+  "3DGeo-Tiles building style library"
+ ],
+ "licence": "CC-BY-4.0",
+ "looks": {
+  "egy-belle-epoque-block": {
+   "description": "The European-style block of downtown Cairo, Alexandria and Port Said: five to seven tall floors of stone and stucco, shuttered French windows, iron balconies, shops at the ground.",
+   "evidence": "Literature: the European-style centre of Cairo of the late 19th and early 20th century (egy-16). A small district; weight lowered from 0.06 to 0.05.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-brick-animal-shed": {
+   "description": "A long low cattle or buffalo shed of red brick under a single-pitch sheet roof, open slots under the eaves.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-brick-farmhouse": {
+   "description": "The farm family's house among the fields of the Delta and the valley: bare red brick in a concrete frame, two floors, animals and fodder at the ground or on the roof.",
+   "evidence": "Literature: frame and fired-brick houses have replaced mud brick in the villages (egy-10, egy-11). Weight raised from 0.30 to 0.38; sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-brick-infill-row-house": {
+   "description": "One house of a row. A family building wall to wall with its neighbours in informal districts and villages: a concrete frame and bare red brick, three to five floors, one flat a floor, a workshop or shop at the ground.",
+   "evidence": "Literature and statistics: frame and red-brick houses of three or four floors attached on three sides, left unfinished (egy-11); about 2.7 units a building in the 2017 census (egy-4); bare brick common enough for a national order to paint it (egy-24, egy-25). Weight raised from 0.35 to 0.44; sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-brick-shop-row": {
+   "description": "Shops and workshops in bare red brick and concrete frame, a storey of stores or rooms above.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-brick-workshop": {
+   "description": "A small workshop or store of bare red brick in a concrete frame, a wide steel door, a slab or sheet roof.",
+   "evidence": "Dataset: the exposure model classes most industrial buildings as masonry or concrete and three quarters as single-storey (egy-8); it is a model. Weight is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-coastal-white-chalet": {
+   "description": "The holiday house of the north coast and the Red Sea resorts: white render, two floors, a roof terrace, often in rows inside a compound.",
+   "evidence": "Press: white was the colour ordered for the coastal governorates in 2019 (egy-24). The type and its weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-compound-townhouse": {
+   "description": "One house of a row. The developer town house of the new cities: beige render, two floors and a roof room, a small front garden.",
+   "evidence": "Literature: compounds of the new towns (egy-15). Weight lowered a little; judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-compound-villa": {
+   "description": "The developer villa of the desert new cities (New Cairo, Sixth of October, Sheikh Zayed): two floors of smooth beige or cream render, an L plan, a flat roof behind a parapet.",
+   "evidence": "Literature: gated compounds of villas in the desert new towns (egy-13, egy-15), without numbers. Weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-compound-villa-tile-roof": {
+   "description": "The same villa with a low hipped roof of red clay or concrete tile, in gated compounds and on the north coast.",
+   "evidence": "Literature: compounds of the new towns (egy-15). No source gives the share of tiled roofs; weight lowered a little and still judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-concrete-frame-factory": {
+   "description": "The factory of the industrial zones (Tenth of Ramadan, Sixth of October, Mahalla): a rendered concrete frame of one or two tall floors with bands of windows.",
+   "evidence": "Literature: 5,083 factories in the zones of one new town (egy-19); their construction is not described. Judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-desert-farm-packhouse": {
+   "description": "The packing and cold store of the reclaimed desert farms along the desert roads.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-mud-brick-farm-store": {
+   "description": "A low mud-brick store, byre or fodder house with a reed and mud roof, nearly windowless.",
+   "evidence": "Literature: mud brick with a roof of palm poles, reeds and mud, small high openings (egy-11), now largely replaced (egy-10). Weight lowered from 0.30 to 0.20; how much remains is not known.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-mud-brick-row-house": {
+   "description": "One house of a row. Mud-brick houses built against each other along a village lane, one or two floors, nearly blank to the street.",
+   "evidence": "Literature: mud-brick houses attached on two or three sides were the old village fabric (egy-11), now largely replaced (egy-10). Weight lowered from 0.05 to 0.03.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-mud-brick-village-house": {
+   "description": "The older village house of the valley and the oases: sun-dried mud brick, mud-plastered, one or two floors, small openings, a flat roof of palm trunks and reed under mud.",
+   "evidence": "Literature: the one-storey mud-brick house was the village norm into the 1970s (75% of dwellings one storey, egy-11) and has since been largely replaced (egy-10). Weight halved from 0.10 to 0.05; how much remains is not known.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-new-city-apartment-block": {
+   "description": "The plot-by-plot apartment building of the new cities: ground and four or five floors, beige render with moulded cornices and stone trim, a garage floor.",
+   "evidence": "Literature: 49 new towns (egy-13); apartments beside villas in the compounds (egy-15). Weight and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-old-town-house": {
+   "description": "One house of a row. The older house of town centres and of Alexandria, Rosetta and the canal cities: limestone or brick under worn render, tall shuttered windows, timber balconies.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-poultry-house": {
+   "description": "The long narrow poultry house of the Delta edge and the desert farms: block walls, a continuous ventilation band, a low sheet roof.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-public-housing-walkup": {
+   "description": "The state housing block (masakin) built in estates from the 1960s and in the new cities since: five or six floors without a lift, long and shallow, plain rendered walls in one or two colours.",
+   "evidence": "Statistics: the public sector built 23% of units in 2020/21 (egy-12), much of it in the new towns. Weight 0.12 here and 0.12 for the new-town block; form and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-red-brick-frame-house": {
+   "description": "The family house of the villages and the edges of towns: a concrete frame filled with bare fired red brick, two to four floors, a flat roof with columns left standing for the next floor.",
+   "evidence": "Literature and press: concrete frames with fired brick dominate building, also in villages (egy-10); village houses of frame and red brick left unfinished (egy-11); the 2019 order to paint bare facades (egy-24, egy-25). Weight raised from 0.30 to 0.33 on that; the split with render, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-red-brick-informal-block": {
+   "description": "The block of the informal districts of greater Cairo, Alexandria and the Delta towns: a concrete frame filled with bare red brick, six to twelve floors on a small plot, blank side walls, only the street front sometimes rendered.",
+   "evidence": "Statistics and press: 75.7% of households in the 2017 census sample live in apartments (egy-1); 54% of units built in 2020/21 were informal (egy-12); red-brick buildings house up to 11 million people in Cairo (egy-25). Weight raised from 0.32 to 0.40 and the typical height lowered from 8 to 6 floors, since buildings average 2.7 units (egy-4). The exact weight, sizes and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-rendered-frame-block": {
+   "description": "The ordinary formal block: concrete frame, brick infill, cement render in dusty beige, ochre or grey, a balcony to every flat, shops at the ground, satellite dishes on the roof.",
+   "evidence": "Statistics and press as for the bare block (egy-1, egy-12); palette set to the 2019 colours (egy-24). Typical height lowered from 7 to 6 floors. Weight is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-rendered-office-block": {
+   "description": "The ordinary office, clinic or government building: concrete frame, rendered walls gone dusty, bands of windows with air-conditioning units, shops at the ground.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-rendered-residential-tower": {
+   "description": "The apartment tower of Cairo, Giza and the Alexandria seafront: twelve to twenty floors of rendered concrete frame on a small plot, a balcony to every flat.",
+   "evidence": "Literature: residential towers up to 49 floors in the new capital (egy-17). The ordinary rendered tower and its weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-rendered-row-house": {
+   "description": "One house of a row. The same building rendered and painted, with shutters and a balcony on each floor; the ordinary street of a provincial town.",
+   "evidence": "Literature: the plastered and painted version of the same building (egy-11); palette set to the 2019 colours (egy-24). Weight is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-rendered-village-house": {
+   "description": "The same concrete-frame house finished: cement render painted beige, ochre or pale green, timber or metal louvred shutters, a flat roof used for storage.",
+   "evidence": "Literature: wealthier owners plaster and paint their houses (egy-11). Palette changed to the colours ordered in 2019, dark and light beige and white (egy-24); hex values and the weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-stone-clad-office": {
+   "description": "A bank, ministry or company office faced in pale limestone or marble slabs.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-street-shop-row": {
+   "description": "A row of small shops and workshops opening straight onto the street: one bay each, a steel roller shutter, a signboard above.",
+   "evidence": "Statistics: about 833,000 buildings were in business use in 2017 (egy-4). The look and its weight are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-twin-villa": {
+   "description": "The pair, drawn as the pair: two mirrored villas under one flat roof, sold as a 'twin house' in the new cities.",
+   "evidence": "Literature: compounds of the new towns (egy-15). Weight is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  },
+  "egy-villa-dark-stone": {
+   "description": "A villa faced in brown or dark stone slabs with pale trim. The dark variant: dark houses are rare in Egypt, and this look carries their whole share.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EGY.md"
+  }
+ }
+}

@@ -1,0 +1,12 @@
+# twn-country (Taiwan): revised from the survey, version 0.2.0
+- Looks: 47 (31 own, 16 shared uses). Detached 7, attached 6, apartment 6, shop 6, midrise 6, tower 4, shed 6, farm 6. Confidence: low.
+- Survey: `TWN.md`, 26 sources, 3 official statistics. No official table of dwellings by building type, storeys or wall material was found, so the house and apartment weights are not on statistics and confidence stays low.
+- Strongest sources: World Housing Encyclopedia reports on the arcaded street house and the high-rise (twn-8 to twn-10), the Kaohsiung row-house study (twn-7), the Taoyuan tile survey (twn-12), the ministry's age figures (twn-4, twn-5).
+- Change 1, row houses resized: depth 15-16 m to 12 m (street houses are 4.5 m by about 10 m), `twn-toutian-modern` to three storeys and 5 m by 10 m (68% of new ones are three floors and a roof stair room); `no_lidar` attached storeys raised (four or five with added floors); `twn-shophouse-arcade` 0.22 to 0.25.
+- Change 2, apartments: `twn-public-housing-slab` 0.08 to 0.05 (about 390,000 public dwellings of 9.48 million); rainscreen block 0.04 to 0.06 and tower block 0.20 to 0.21 (lift buildings are two thirds of purchases); lift block to 12 storeys and tower block to 15 (towers are typically 12, up to 20).
+- Change 3, industry: `twn-sheet-metal-factory` 0.40 to 0.45, block workshop and distribution shed to 0.05 each (sheet metal is the usual factory building; over 40,000 small unregistered factories).
+- Unchanged for lack of evidence: detached, shop, midrise, tower and farm weights; every palette, roof form and window.
+- Still judgement: the split between tile, washed pebble and paint; flat roofs against sheet-metal covers; the whole detached class; all non-residential classes. No photograph was viewed.
+- Regions needing their own pack: Greater Taipei (walk-ups, lift blocks, towers; 74% of dwellings thirty years or older); the east and mountain townships (lower, more sheet metal); Kinmen, Matsu and Penghu (stone and Fujian-style houses).
+- Materials missing: small mosaic tile and terrazzo or washed-stone finish (`ceramic_tile`, `render_pebbledash` used); ribbed colour-steel sheet is covered by `metal_ribbed` and `corrugated_metal`.
+- Not expressible: sheet-metal rooftop rooms on flat roofs (drawn as a mixed roof material); a 4 m ground floor under 3 m upper floors; iron window cages; signboards; swept ridge ends; ornamented parapets of old shop-houses; a row house's bare side walls.
