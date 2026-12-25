@@ -309,14 +309,17 @@ def _hex(c: str) -> np.ndarray:
 def blossom_weight(day: int, s: Site, pid: str | None, jitter: int = 0) -> float:
     """How far into flower a tree of profile ``pid`` is on ``day`` (0-1): the profile's
     ``strength`` through its window, ramping up and down over the first and last
-    BLOOM_RAMP of it; 0 outside it, without a blossom, or without a blossom base (the
-    tropics). Whatever the tint: flower cards follow this too."""
+    BLOOM_RAMP of it; 0 outside it, without a blossom, or, for a window counted from the
+    blossom base, without one (the tropics; a window from the solstice works there).
+    Whatever the tint: flower cards follow this too."""
     if pid is None:
         return 0.0
     b = profile(pid).get("blossom")
-    if not b or s.bloom is None:
+    if not b:
         return 0.0
     base = solstice_day(s.lat) if b.get("anchor") == "solstice" else s.bloom
+    if base is None:
+        return 0.0
     start = base + jitter + int(b["start"])
     span = max(1, (int(b["end"]) - int(b["start"])) % YEAR)
     t = (day - start) % YEAR
@@ -386,10 +389,11 @@ def tree_state(
     eye's distance; the default, infinity, is the far view); on a bare crown the flowers
     show at that share of the leaf cover. Other blossoms (``"tint": "none"``) never tint
     the leaves: they show as flower cards."""
-    if pid is None or s.peak is None:
-        return None, 1.0  # evergreen, or no autumn (the tropics): never changes
+    if pid is None:
+        return None, 1.0  # evergreen: never changes
     p = profile(pid)
-    colour, cover = _leaf_state(day, s, p, jitter)
+    # no site peak (the tropics): no autumn, but a blossom from the solstice still shows
+    colour, cover = (None, 1.0) if s.peak is None else _leaf_state(day, s, p, jitter)
     b = p.get("blossom")
     if not b or b.get("tint", "none") != "distant":
         return colour, cover  # flowers as cards only (level 2)
