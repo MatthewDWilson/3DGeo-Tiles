@@ -36,6 +36,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import blossom_cards  # the sibling module (this script's folder is on sys.path)
 import numpy as np
 from PIL import Image, ImageFilter, ImageOps
 
@@ -190,6 +191,8 @@ def main() -> None:
             )
         elif t["kind"] == "skin":
             blob = skin(src, t.get("contrast", 1.0))
+        elif t["kind"].endswith("_blossom"):  # a flower card: colour kept (blossom level 2)
+            blob = blossom_cards.png(blossom_cards.cutout(src, t)[0])
         else:
             blob = bark(src, t.get("tile") == "separable", t.get("mean_colour"))
         (a.out / t["file"]).write_bytes(blob)
@@ -208,6 +211,8 @@ def main() -> None:
             + (f", mean colour {t['mean_colour']}" if "mean_colour" in t else "")
             + ")",
         }
+        if "leaf_hue" in t:  # read by instancing.card_to_colour: these hues are leaf
+            records[t["file"]]["leaf_hue"] = t["leaf_hue"]
         sys.stdout.write(f"{t['file']} {records[t['file']]['sha256'][:12]} {len(blob)}\n")
     doc = {"textures": dict(sorted(records.items()))}
     (a.out / "textures.json").write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")

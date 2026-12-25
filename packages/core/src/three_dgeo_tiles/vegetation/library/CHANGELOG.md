@@ -2,6 +2,14 @@
 
 The `trees` library's own versions (see `README.md`). Package versions are in the repository's `CHANGELOG.md`.
 
+## [1.17.0]
+
+- **Flower cards** (blossom level 2; owner's §5.4 approval on hub #47, 24 Dec 2026; impl's #153): 21 models name a `blossom_card`, so in their flowering window real flower photos replace part of the leaves up close. Kinds and models:
+  - `prunus_serrulata` (double pink 'Kanzan', with its bronze young leaves kept as leaf through `leaf_hue`), `prunus_cerasifera`, `magnolia_small`, `jacaranda` and `pohutukawa`, one model each;
+  - `pyrus`, `malus`, `cornus` (*C. florida* bracts), `aesculus` (horse chestnut candles), `sorbus`, `robinia`, `crataegus` and `sophora` (kōwhai), on each genus's `_medium` and `_small` models.
+  - The 13 card photos are of the species itself, from Wikimedia Commons and iNaturalist research-grade observations (CC0, CC BY or public domain; each credited in `library.json`). The library scales each card's flower pixels to the species' sourced blossom colour; leaves, buds and twigs keep the photo's colour.
+- `scripts/spike_instancing/blossom_cards.py`: the colour-preserving cutout for texture entries of kind `<kind>_blossom` (`make_textures.py`); an entry's `leaf_hue` is carried into `textures.json`.
+
 ## [1.16.0]
 
 - Batch 11 (hub #47): the owner's iconic species. Every form was checked against published sources before modelling (the M12 agent's form reports: floras, monographs and measured trees; values without a source are marked as judgements in the generators' docstrings).
