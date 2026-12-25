@@ -4,9 +4,8 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 ## [0.128.0] — 2026-12-25
 
-- Building-style survey, country-wide (workstream I, library 0.5.0): survey pages and tables for 42 countries, each as one region `<iso3>-country` (294 rows, 1,124 sources, 251 of them statistics), in `docs/reference/building-styles/`.
-- Their 42 country-wide style packs are revised from the surveys (pack version 0.2.0): weights between looks follow census and register figures where they exist. 12 packs are at medium confidence and 30 at low. No photograph could be viewed, so colours and windows remain judgement.
-- Nothing in a build uses the library yet, so products are unchanged.
+- Water waves, as a style option (workstream H, ADR 0117): with `water.waves` (`relief_m`, optional `roughness`) the water material gains a normal map of its own ripple pattern and tangents, so the surface shows wave relief and glints. About 23 KB a water tile (+0.2% to +0.5% of a product at the three test sites); frame time unchanged in software rendering. No shipped style sets the key, so default products are unchanged. Plan §5.4 is amended.
+
 
 ## [0.127.0] — 2026-12-25
 
