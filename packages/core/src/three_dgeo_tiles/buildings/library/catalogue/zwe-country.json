@@ -6,183 +6,183 @@
  "looks": {
   "zwe-avenues-flats": {
    "description": "A three- or four-storey block of the 1950s to 1970s in the Avenues of Harare, central Bulawayo and Mutare: plastered brick, steel windows, cantilevered balconies, open stairs.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: flats and town houses hold 3.4% of households, 5.6% in towns (zwe-1); there are mid-century flats in the Avenues (zwe-7), blocks in Mbare (zwe-9) and new walk-ups since the 2019 policy (zwe-5). The looks' forms are judgement. Cut from 0.34 to 0.30 to make room for the township flats. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-brick-factory-sawtooth": {
    "description": "The factory of the old industrial areas (Workington, Southerton, Graniteside, Belmont, Kelvin): face-brick walls with high steel windows and a north-light roof of asbestos cement.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-cluster-house": {
    "description": "One house of a row in a gated complex of cluster homes or garden flats, the usual new housing of Harare's middle-income suburbs.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: semi-detached houses hold 9.6% of households (17.5% in towns) and cluster houses only 0.6% (zwe-1); hostels hold 1.7% of sampled respondents (zwe-3). The split among the row looks is judgement. Cut from 0.16 to 0.08: cluster houses are 0.6% of households. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-face-brick-flats": {
    "description": "A walk-up block in red face brick with concrete balcony and stair slabs, council, railway, police or private.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: flats and town houses hold 3.4% of households, 5.6% in towns (zwe-1); there are mid-century flats in the Avenues (zwe-7), blocks in Mbare (zwe-9) and new walk-ups since the 2019 policy (zwe-5). The looks' forms are judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-farm-compound-row": {
    "description": "A row of brick rooms for farm workers in the farm compound.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural households are in mixed (1.13 million) and traditional (0.58 million) homesteads (zwe-1); tobacco barns are fired with wood or coal (zwe-11) but no source describes their form. The farm weights are unchanged and still judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-farmhouse-veranda": {
    "description": "The homestead of a commercial farm: a long plastered bungalow with a deep veranda under painted iron or thatch.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural households are in mixed (1.13 million) and traditional (0.58 million) homesteads (zwe-1); tobacco barns are fired with wood or coal (zwe-11) but no source describes their form. The farm weights are unchanged and still judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-flat-slab-tower": {
    "description": "A 12- to 18-storey slab of the 1960s and 1970s: flats in the Avenues, hotels and plain office slabs in the centre of Harare.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The split between tower types is a guess.",
+   "evidence": "Survey: the tallest buildings have 18 to 28 floors (zwe-6); tower storeys are set to 18-24. The looks themselves are judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-general-dealer": {
    "description": "The store, grinding mill or bottle store of a rural business centre: a plain brick box with a stepped front gable painted with the owner's name, and a veranda.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-homestead-brick-house": {
    "description": "The rectangular brick house of a rural homestead, with an asbestos or zinc roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural households are in mixed (1.13 million) and traditional (0.58 million) homesteads (zwe-1); tobacco barns are fired with wood or coal (zwe-11) but no source describes their form. The farm weights are unchanged and still judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-homestead-round-hut": {
    "description": "The kitchen or sleeping hut of a homestead: round, of brick or pole and daga, with a conical thatch roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural households are in mixed (1.13 million) and traditional (0.58 million) homesteads (zwe-1); tobacco barns are fired with wood or coal (zwe-11) but no source describes their form. The farm weights are unchanged and still judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-hostel-row": {
    "description": "One room of a long barrack-like row built for single workers in the old townships and at mines, now family housing.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How much of this survives is a guess.",
+   "evidence": "Survey: semi-detached houses hold 9.6% of households (17.5% in towns) and cluster houses only 0.6% (zwe-1); hostels hold 1.7% of sampled respondents (zwe-3). The split among the row looks is judgement. Raised from 0.06 to 0.08 on the hostel share. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-iron-roof-veranda-house": {
    "description": "A house of the first half of the twentieth century in the older suburbs of Bulawayo, Harare, Mutare and Gweru: brick, a painted corrugated-iron hip roof and a veranda across the front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the weight follows the 2022 census (zwe-1): households in detached houses 39.0%, mixed homesteads 30.3%, traditional 15.5%; strong roofs (asbestos, tiles) 50.1%, moderate (metal, concrete) 31.3%, weak (thatch) 18.7%; strong walls (burnt brick, block) 90.4%. Afrobarometer splits roofs into asbestos 46%, metal 21%, thatch 21%, tiles 8% (zwe-2). Cut from 0.06 to 0.05 to make room; no source describes it. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-kitchen-hut": {
    "description": "The round brick or pole-and-daga hut under a conical thatch roof that stands in every rural homestead as kitchen and gathering room.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the weight follows the 2022 census (zwe-1): households in detached houses 39.0%, mixed homesteads 30.3%, traditional 15.5%; strong roofs (asbestos, tiles) 50.1%, moderate (metal, concrete) 31.3%, weak (thatch) 18.7%; strong walls (burnt brick, block) 90.4%. Afrobarometer splits roofs into asbestos 46%, metal 21%, thatch 21%, tiles 8% (zwe-2). Raised from 0.09 to 0.16: traditional dwellings are 15.5% of households and huts stand in most mixed homesteads; thatch is 19-21% of roofs. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-lodger-room-row": {
    "description": "One room of a row: brick rooms for lodgers along the back of a high-density stand, each with a door and a window under a single-pitch roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: semi-detached houses hold 9.6% of households (17.5% in towns) and cluster houses only 0.6% (zwe-1); hostels hold 1.7% of sampled respondents (zwe-3). The split among the row looks is judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-modernist-office": {
    "description": "The office block of the Federation and UDI years in central Harare and Bulawayo: a concrete frame with mosaic or painted spandrels, window hoods and shops under a canopy.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-new-apartment-block": {
    "description": "A private three- or four-storey block in a walled complex in Harare's suburbs.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: flats and town houses hold 3.4% of households, 5.6% in towns (zwe-1); there are mid-century flats in the Avenues (zwe-7), blocks in Mbare (zwe-9) and new walk-ups since the 2019 policy (zwe-5). The looks' forms are judgement. Raised from 0.18 to 0.20 for the new walk-ups. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-owner-built-brick-house": {
    "description": "A larger house built in stages on a new stand at the edge of town: unplastered common brick for years, later plastered, with a chromadek or IBR roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the weight follows the 2022 census (zwe-1): households in detached houses 39.0%, mixed homesteads 30.3%, traditional 15.5%; strong roofs (asbestos, tiles) 50.1%, moderate (metal, concrete) 31.3%, weak (thatch) 18.7%; strong walls (burnt brick, block) 90.4%. Afrobarometer splits roofs into asbestos 46%, metal 21%, thatch 21%, tiles 8% (zwe-2). Cut from 0.20 to 0.16; asbestos-cement raised to half its roofs, after the Afrobarometer split. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-pavement-veranda-shop": {
    "description": "One- and two-storey shops of the early town centres (Bulawayo above all, Gweru, Mutare, Masvingo) with a covered pavement on posts and a parapet.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-poultry-house": {
    "description": "A long chicken run with low brick walls, wire mesh above and a sheet roof, on plots and small farms around the towns.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural households are in mixed (1.13 million) and traditional (0.58 million) homesteads (zwe-1); tobacco barns are fired with wood or coal (zwe-11) but no source describes their form. The farm weights are unchanged and still judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-rural-brick-house": {
    "description": "The rectangular 'four-corner' house of a communal-area homestead: farm brick, often plastered and painted on the front, an asbestos or zinc roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the weight follows the 2022 census (zwe-1): households in detached houses 39.0%, mixed homesteads 30.3%, traditional 15.5%; strong roofs (asbestos, tiles) 50.1%, moderate (metal, concrete) 31.3%, weak (thatch) 18.7%; strong walls (burnt brick, block) 90.4%. Afrobarometer splits roofs into asbestos 46%, metal 21%, thatch 21%, tiles 8% (zwe-2). Raised from 0.14 to 0.22: mixed homesteads hold 30% of households. A tenth of its roofs are thatch. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-suburban-bungalow-l": {
    "description": "The bungalow of the leafy low-density suburbs of Harare and Bulawayo: a long plastered brick house with a bedroom wing, steel windows, a veranda and a tiled or asbestos hip roof, on an acre behind a wall.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the weight follows the 2022 census (zwe-1): households in detached houses 39.0%, mixed homesteads 30.3%, traditional 15.5%; strong roofs (asbestos, tiles) 50.1%, moderate (metal, concrete) 31.3%, weak (thatch) 18.7%; strong walls (burnt brick, block) 90.4%. Afrobarometer splits roofs into asbestos 46%, metal 21%, thatch 21%, tiles 8% (zwe-2). Cut from 0.14 to 0.12; its tiled share keeps the class near the sampled 8% of tiles. The L plan is judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-suburban-duplex": {
    "description": "A plastered pair of houses with tiled or asbestos roofs in the inner suburbs and the Avenues of Harare and in Bulawayo's suburbs.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: semi-detached houses hold 9.6% of households (17.5% in towns) and cluster houses only 0.6% (zwe-1); hostels hold 1.7% of sampled respondents (zwe-3). The split among the row looks is judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-tall-flats": {
    "description": "A taller lift block of the 1960s and 1970s in the Avenues and central Bulawayo.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: flats and town houses hold 3.4% of households, 5.6% in towns (zwe-1); there are mid-century flats in the Avenues (zwe-7), blocks in Mbare (zwe-9) and new walk-ups since the 2019 policy (zwe-5). The looks' forms are judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-tiled-villa-l": {
    "description": "A large new house of the northern suburbs of Harare or of a gated estate: two storeys, plastered, big windows, a complex tiled roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the weight follows the 2022 census (zwe-1): households in detached houses 39.0%, mixed homesteads 30.3%, traditional 15.5%; strong roofs (asbestos, tiles) 50.1%, moderate (metal, concrete) 31.3%, weak (thatch) 18.7%; strong walls (burnt brick, block) 90.4%. Afrobarometer splits roofs into asbestos 46%, metal 21%, thatch 21%, tiles 8% (zwe-2). Cut from 0.07 to 0.05: tiles are about 8% of sampled roofs. The L plan is judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-tobacco-barn": {
    "description": "A tall, narrow, windowless brick barn for flue-curing tobacco, usually in a joined row of several with a furnace lean-to, on farms across Mashonaland.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural households are in mixed (1.13 million) and traditional (0.58 million) homesteads (zwe-1); tobacco barns are fired with wood or coal (zwe-11) but no source describes their form. The farm weights are unchanged and still judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-township-core-house": {
    "description": "The house of the high-density suburbs (Highfield, Glen View, Chitungwiza, Luveve, Sakubva): a four-room house of common brick, bare or plastered, steel windows, a low asbestos-cement gable roof, on a small fenced stand.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the weight follows the 2022 census (zwe-1): households in detached houses 39.0%, mixed homesteads 30.3%, traditional 15.5%; strong roofs (asbestos, tiles) 50.1%, moderate (metal, concrete) 31.3%, weak (thatch) 18.7%; strong walls (burnt brick, block) 90.4%. Afrobarometer splits roofs into asbestos 46%, metal 21%, thatch 21%, tiles 8% (zwe-2). Cut from 0.30 to 0.24 to make room for rural houses; asbestos-cement on 0.8 of its roofs fits the urban strong-roof share of about 75% and the Harare guide (zwe-10). Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-township-flats": {
    "description": "Long three- and four-storey blocks of small rooms on access galleries, built as workers' hostels (the Mbare flats, the Bulawayo hostels) and now crowded family housing.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: flats and town houses hold 3.4% of households, 5.6% in towns (zwe-1); there are mid-century flats in the Avenues (zwe-7), blocks in Mbare (zwe-9) and new walk-ups since the 2019 policy (zwe-5). The looks' forms are judgement. Raised from 0.16 to 0.22 for the Mbare blocks and the new walk-ups. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-township-semi": {
    "description": "A pair of two- or four-room houses under one asbestos roof, the commonest unit of the older municipal townships (Mbare, Mufakose, Mzilikazi, Mpopoma).",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: semi-detached houses hold 9.6% of households (17.5% in towns) and cluster houses only 0.6% (zwe-1); hostels hold 1.7% of sampled respondents (zwe-3). The split among the row looks is judgement. Raised from 0.36 to 0.44. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-township-shop-row": {
    "description": "A row of shops, butchery and bottle store behind a continuous veranda on steel or brick posts, at the centre of every high-density suburb.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   },
   "zwe-township-terrace": {
    "description": "One house of a row: the single-storey terraces of the oldest townships (Makokoba, Mbare National, Sakubva).",
-   "evidence": "The writer's general knowledge of ordinary buildings in Zimbabwe, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: semi-detached houses hold 9.6% of households (17.5% in towns) and cluster houses only 0.6% (zwe-1); hostels hold 1.7% of sampled respondents (zwe-3). The split among the row looks is judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ZWE.md"
   }
  }
 }

@@ -6,225 +6,225 @@
  "looks": {
   "mmr-bamboo-mat-house": {
    "description": "The commonest cheap house in the delta, the dry zone and the edges of the cities: a bamboo or timber frame walled in woven bamboo mats, raised a little off the ground, under nipa or toddy-palm thatch or tin.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Woven bamboo matting has no material; pale timber boards stand for it.",
+   "evidence": "Bamboo houses are 37.4% of households and bamboo walls 51.2%; leaf roofs are 32.9% (mmr-1, with the sample mmr-2, mmr-3); wood, bamboo and leaves are the indigenous materials (mmr-8). The thatch share of the roof follows the census; size and colours are judgement. Woven bamboo matting has no material; pale timber boards stand for it.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / detached_house; sources mmr-1;mmr-2;mmr-3;mmr-8"
   },
   "mmr-brick-nogging-house": {
    "description": "A two-storey house of dark timber posts and rails with plastered brick panels between, common in older town wards of Upper Myanmar and Yangon's suburbs.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How common it still is against all-timber houses is a guess.",
+   "evidence": "Brick nogging is one of the building types of Sagaing (mmr-5); the look is taken to stand for part of the census's semi-pucca houses (6.5% of households, mmr-1), which the report read does not define. The weight is judgement. How common it still is against all-timber houses is a guess.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / detached_house; sources mmr-1;mmr-5"
   },
   "mmr-brick-shed-tin-roof": {
    "description": "Stores, workshops, oil mills and small factories: plastered brick walls under steel or timber trusses and corrugated iron.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / industrial; no source for this look"
   },
   "mmr-cattle-shed": {
    "description": "A post-and-thatch shelter for the draught oxen beside the house.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / rural_farm; no source for this look"
   },
   "mmr-colonial-arcaded-shop": {
    "description": "A two-storey brick shop building of the British period in Yangon, Mawlamyine, Pathein or Mandalay, with a covered pavement and shuttered upper windows.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Downtown Yangon's colonial blocks have shops below and dwellings above (mmr-9); the two-storey form outside Yangon, the weight and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / shop_commercial; sources mmr-9"
   },
   "mmr-colonial-commercial": {
    "description": "A red-brick or stuccoed bank, trading house or government office of downtown Yangon with tall storeys and arched windows.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Yangon's large stock of colonial-era buildings (mmr-9, mmr-11); this look's weight, brick against stucco and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / office; sources mmr-9;mmr-11"
   },
   "mmr-colonial-downtown-block": {
    "description": "A three- or four-storey brick building of the downtown Yangon grid with tall shuttered windows, stucco ornament and iron balconies, weathered and overgrown.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Downtown colonial buildings are four storeys of mixed use with 4.3 m ceilings and mezzanines; about 200 are on the 1996 heritage list (mmr-9, mmr-11). The weight, colours and ornament are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / apartment; sources mmr-9;mmr-11"
   },
   "mmr-condominium-tower": {
    "description": "The Yangon condominium tower of eighteen to thirty storeys in painted concrete with balconies.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Most high-rises are condominiums (mmr-7, mmr-9); towers are 20-34 floors under a 127 m height cap near the Shwedagon (mmr-10). Materials and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / office; sources mmr-7;mmr-9;mmr-10"
   },
   "mmr-farm-bamboo-house": {
    "description": "The village house of the delta and the dry zone: bamboo frame and woven mat walls on low posts, thatch of nipa or toddy palm, or tin.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Woven bamboo matting has no material; pale timber boards stand for it.",
+   "evidence": "Bamboo houses are 42.7% of rural households; 41.1% of rural roofs are leaf and 56.8% of rural walls semi-permanent, mostly bamboo (mmr-1); indigenous materials (mmr-8). Size and colours are judgement. Woven bamboo matting has no material; pale timber boards stand for it.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / rural_farm; sources mmr-1;mmr-8"
   },
   "mmr-farm-brick-house": {
    "description": "A newer plastered brick house under coloured tin in a prosperous village.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Brick and semi-pucca houses are about 9% of rural households (mmr-1); form and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / rural_farm; sources mmr-1"
   },
   "mmr-farm-timber-house": {
    "description": "The better village house: oiled timber boards on tall posts under a tin roof, bullock cart and loom beneath.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Wooden houses are 42.7% of rural households (mmr-1); timber is 61% of buildings in Sagaing (mmr-5). Posts, size and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / rural_farm; sources mmr-1;mmr-5"
   },
   "mmr-field-hut": {
    "description": "A small bamboo and thatch shelter in the fields, used in the growing season.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / rural_farm; no source for this look"
   },
   "mmr-garment-factory": {
    "description": "A long low factory in the industrial zones of Yangon (Hlaing Tharyar, Shwepyithar) and Bago.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "28 industrial zones and 5 industrial wards with about 8,035 enterprises (mmr-12); the buildings themselves are not described: form, size and weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / industrial; sources mmr-12"
   },
   "mmr-government-housing-block": {
    "description": "Long four-storey blocks of staff and public housing with open stairs, in Yangon's townships, Naypyidaw and the larger towns.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / apartment; no source for this look"
   },
   "mmr-hostel-room-row": {
    "description": "One room of a row: lines of rented rooms of bamboo mat, boards or tin for factory workers in the industrial townships of Yangon.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / terrace_row; no source for this look"
   },
   "mmr-l-plan-house": {
    "description": "A two-storey house with a room pushed forward and the entrance in the angle.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Brick houses (bungalow or brick house 6.8%, semi-pucca house 6.5% of households) and their urban share (13.3%) are census statistics (mmr-1); the split between the brick looks, the form, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / detached_house; sources mmr-1"
   },
   "mmr-low-cost-row-housing": {
    "description": "One house of a row: single-storey government and satellite-town housing in brick under tin, since altered by each household.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / terrace_row; no source for this look"
   },
   "mmr-market-hall": {
    "description": "The town market: rows of stalls under wide tin roofs on steel or timber trusses.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / shop_commercial; no source for this look"
   },
   "mmr-midrise-condominium": {
    "description": "A lift-served block of ten to eighteen storeys from the 2010s.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Yangon had 176 buildings of nine storeys or more, over 90 residential, with shops on the lower floors (mmr-7); condominiums are those with lifts, mostly in the northern townships (mmr-9). The weight, height and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / apartment; sources mmr-7;mmr-9"
   },
   "mmr-mini-condo": {
    "description": "A taller version of the walk-up on two or three lots, with a lift and a tiled or painted front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / apartment; no source for this look"
   },
   "mmr-modern-townhouse": {
    "description": "One house of a row in a developer's estate: three storeys with a car space, white and grey paint and glass rails.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / terrace_row; no source for this look"
   },
   "mmr-modern-villa": {
    "description": "A large recent house in white and grey with big glazing, in the gated estates of Yangon, Mandalay and Naypyidaw.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Brick houses (bungalow or brick house 6.8%, semi-pucca house 6.5% of households) and their urban share (13.3%) are census statistics (mmr-1); the split between the brick looks, the form, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / detached_house; sources mmr-1"
   },
   "mmr-narrow-walkup-flats": {
    "description": "The Yangon building: five to eight storeys without a lift on one or two narrow lots, one flat per floor per lot, each front painted or tiled its own colour and streaked by the monsoon, grilled balconies, a tin roof over the top terrace.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "About 90% of Yangon's apartment buildings are walk-ups (mmr-6); the eight-storey walk-up is the city's hallmark because lifts were required above eight storeys until 2008 (mmr-9); flats hold 12.4% of urban households (mmr-1). Lot width, colours and the tin roof over the terrace are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / apartment; sources mmr-1;mmr-6;mmr-9"
   },
   "mmr-older-office-hotel-tower": {
    "description": "A hotel or office tower of the 1990s opening with concrete bands and tinted ribbon windows.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "The list of tallest buildings starts in 1999 and includes several hotels (mmr-10); the look's materials and weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / office; sources mmr-10"
   },
   "mmr-paddy-store": {
    "description": "A small raised granary of bamboo mat or boards.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / rural_farm; no source for this look"
   },
   "mmr-panel-front-shop": {
    "description": "A bank branch, phone shop or convenience store behind composite panels and glass.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / shop_commercial; no source for this look"
   },
   "mmr-panel-glass-office": {
    "description": "A bank or company office with a panel and blue-glass front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / office; no source for this look"
   },
   "mmr-rendered-commercial-midrise": {
    "description": "Shops, clinics, tuition schools and offices in five to eight storeys of painted or tiled concrete.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / office; no source for this look"
   },
   "mmr-rice-mill": {
    "description": "A tall mill clad and roofed in corrugated iron, often rusted, with a chimney and a paddy godown, along the delta's rivers and railways.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / industrial; no source for this look"
   },
   "mmr-sawmill-shed": {
    "description": "A long tin roof on timber posts, part boarded, over a sawmill, boatyard or store.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / industrial; no source for this look"
   },
   "mmr-shophouse-shop": {
    "description": "One house of a row of shops with a folding gate and signboard, a store or dwelling above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / shop_commercial; no source for this look"
   },
   "mmr-single-storey-brick-house": {
    "description": "A ground-level brick house, plastered and painted in pale green, blue or cream, under coloured metal sheets, with grilled windows.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Brick houses (bungalow or brick house 6.8%, semi-pucca house 6.5% of households) and their urban share (13.3%) are census statistics (mmr-1); the split between the brick looks, the form, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / detached_house; sources mmr-1"
   },
   "mmr-teashop-stall": {
    "description": "A single-storey tea shop, eating house or store of timber, bamboo and tin, open to the road.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / shop_commercial; no source for this look"
   },
   "mmr-timber-row-house": {
    "description": "One house of a row: the older timber shop-dwelling of market towns, an open shop front below and a shuttered boarded room above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / terrace_row; no source for this look"
   },
   "mmr-timber-stilt-house": {
    "description": "The ordinary house of villages and town wards: a boarded timber floor raised on posts, the wood darkened with earth oil, shuttered windows, a corrugated iron gable or hip roof, the space below used for storage or walled in later.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Wooden houses are 41.2% of households and wood walls 21.6% (mmr-1); most floors are wood or bamboo, so raised (mmr-4); timber is 61% of buildings in Sagaing (mmr-5). The weight follows the census; posts, size, roof form, colours and windows are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / detached_house; sources mmr-1;mmr-4;mmr-5;mmr-8"
   },
   "mmr-town-shophouse-row": {
    "description": "One house of a row: the concrete and brick row building of town centres, two to four storeys, a folding gate below, grilled balconies above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / terrace_row; no source for this look"
   },
   "mmr-two-storey-rc-house": {
    "description": "The better-off family's house in Yangon's and Mandalay's suburbs and in every town: a concrete frame with plastered brick, a balcony over the car porch, a hipped roof of coloured metal sheets.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Myanmar, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Brick houses (bungalow or brick house 6.8%, semi-pucca house 6.5% of households) and their urban share (13.3%) are census statistics (mmr-1); the split between the brick looks, the form, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MMR.md, row mmr-country / detached_house; sources mmr-1"
   }
  }
 }

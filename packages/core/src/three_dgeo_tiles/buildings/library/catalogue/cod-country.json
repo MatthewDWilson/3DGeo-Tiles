@@ -6,219 +6,219 @@
  "looks": {
   "cod-adobe-house": {
    "description": "A house of unfired earth bricks, bare or mud-plastered: the commonest house of Lubumbashi's outer districts, Mbuji-Mayi, Kananga and the towns of the interior.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: adobe brick walls for 28.1% of households (18.3% urban, 32.6% rural), thatch roofs for 47.5% (cod-1). Weight 0.20 to 0.22; roof now 55% sheet and 45% thatch (was 70 and 30).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-adobe-room-row": {
    "description": "One room of a row of earth-brick rooms in the towns of Kasai and Katanga.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: adobe and pisé walls for 25.7% of urban households (cod-1). Weight 0.14 to 0.16.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-adobe-store": {
    "description": "A store of sun-dried brick for maize, cassava or tools.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: as the wattle-and-daub outbuilding (cod-1). Weight 0.20 to 0.22.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-block-house": {
    "description": "The house of a Kinshasa plot (parcelle) and of most city districts: cement block, plastered and painted at the front or left bare, steel windows with grilles, a low roof of corrugated sheets (toles), behind a wall.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: modern houses on parcelles are 16.7% of households and 52.3% in Kinshasa; concrete or cement block walls 12.0% nationally, 34.8% urban and 64.1% in Kinshasa (cod-1); block replaced fired brick in Kinshasa after the early 1990s (cod-3). Weight 0.24 to 0.22. The plastered share and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-boutique-row": {
    "description": "A line of one-room shops on the front of a plot, opening by steel doors, painted all over in the colours of a phone company, a beer or a paint brand.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-brick-depot": {
    "description": "A warehouse, workshop or works building of the colonial years at river ports, railway yards and in Limete and the Katanga works: brick or rendered walls, steel trusses, rusted sheets.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Literature: brick making in Lubumbashi (cod-8). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-burnt-brick-house": {
    "description": "A house of locally fired red brick, unplastered, as built in Katanga, the Kivus, Ituri and at missions everywhere.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: fired brick or stabilised block for 14.1% of households, 33.9% in towns outside Kinshasa (cod-1); 29.6% in Kongo Central (cod-3). Weight unchanged at 0.14.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-cite-maisonette": {
    "description": "One house of a two-storey row in the same planned townships.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Literature: the OCA estates of Matete, Bandalungwa and Lemba introduced two-storey houses (cod-7). Weight 0.10 to 0.08; roof as the cité row house.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-cite-row-house": {
    "description": "One house of a row in a planned township of the 1950s housing office (Lemba, Matete, Bandalungwa in Kinshasa; Ruashi in Lubumbashi): small rendered houses under fibre-cement sheets.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics and literature: ONL row houses 2.5% of households, 3.7% in Kinshasa (cod-1); the OCA built over 40,000 homes by 1959, with twin houses and single-level rows (cod-7). Weight 0.16 to 0.14; roof now 60% sheet and 40% fibre-cement (fibre-cement 3.5% of Kinshasa roofs in 2024, cod-1; 14.7% in planned quarters in 2004, cod-2).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-colonial-modernist-block": {
    "description": "A slab block of the 1950s in Gombe, central Lubumbashi and Bukavu: concrete frame, galleries, pierced screens, weathered paint.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Literature: Gombe kept its European character as the historical centre (cod-7). Weight 0.18 to 0.16; judgement otherwise.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-colonial-veranda-shop": {
    "description": "The trading building of the old commercial streets (Kinshasa's Avenue du Commerce, Lubumbashi, Kisangani, Mbandaka): shops behind a colonnade, a flat or store above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-colonial-villa": {
    "description": "A one-storey villa of the 1930s to 1950s in the former European quarters (Gombe, Lubumbashi, Bukavu, Kisangani): rendered brick, a deep veranda, wide eaves.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics and literature: villas 0.1% of households (cod-1); the colonial European quarters of Gombe and Lubumbashi (cod-7, cod-8). Weight 0.08 to 0.05.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-depot-shop": {
    "description": "A deep store for drinks, cement or flour with a wide shuttered front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-kiosk": {
    "description": "A small stall of planks or sheets, or a container, selling phone credit, bread or drinks, at every corner.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-mine-plant-shed": {
    "description": "A tall sheeted steel building of the copper and cobalt works of Katanga.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Weight is a guess.",
+   "evidence": "Literature: copper smelting at Lubumbashi (cod-8). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-mining-camp-semi": {
    "description": "A pair of company houses in a workers' camp of the Katanga copper towns, the railways or a plantation: brick, bare or limewashed.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Literature: the cités of Kenia, Katuba and Ruashi in Lubumbashi (cod-8). No source opened describes the mining camps; weight 0.14 to 0.10.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-modernist-office": {
    "description": "An office block of the Boulevard du 30 Juin and of central Lubumbashi: concrete frame, ribbon windows behind sun-breakers.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-modernist-tower": {
    "description": "An office or residential tower of the late colonial and Mobutu years in Gombe: concrete frame with fins or precast panels.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-new-gombe-block": {
    "description": "A recent guarded apartment building in Gombe, Ngaliema or the Lubumbashi golf district.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-new-residential-tower": {
    "description": "An apartment tower built in Gombe since about 2010.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-new-town-house": {
    "description": "One house of a row in a new gated estate at Kinshasa or Lubumbashi.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Still rare; the weight may be too high.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-open-workshop": {
    "description": "A roof of sheets on posts over a garage, timber yard or carpentry shop.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-palm-shelter": {
    "description": "A roof of palm leaves on posts for meeting, cooking or drying.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: thatch on 66.2% of rural roofs (cod-1). Weight unchanged; the shelter is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-panel-glass-midrise": {
    "description": "A bank, telecom or ministry building since about 2008.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-parcelle-room-row": {
    "description": "One room of a row: several households rent one or two rooms each along the side of a plot, sharing the yard; block or adobe, tin roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: rooms without outbuildings and studios house 9.9% of households and 28.9% in Kinshasa (cod-1); 77.9% of Kinshasa households lived on parcelles in 2004 (cod-2). Weight 0.38 to 0.44.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-plank-barn": {
    "description": "A shed of rough planks under tin on the dairy farms and smallholdings of the Kivus and Ituri.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Counted for the east only.",
+   "evidence": "Statistics: wood walls for 11.8% of rural households (cod-1). Weight unchanged; the barn is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-plank-house": {
    "description": "A house of sawn eucalyptus or forest planks on a timber frame under tin, the ordinary house of Goma, Bukavu, Butembo and the Kivu highlands, often on a base of dark lava stone.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The national weight is a guess; in Goma it is the main type.",
+   "evidence": "Statistics and literature: wood or planks for 11.0% of households (cod-1); plank-house quarters in Goma (cod-5). Weight 0.08 to 0.10.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-plantation-building": {
    "description": "A long brick store, drying house or workshop of a colonial palm-oil, coffee or rubber plantation or a mission farm, many now half used.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How many remain in use is a guess.",
+   "evidence": "Statistics: fired brick for 10.1% of rural households (cod-1). Plantation buildings are in no source; weight 0.16 to 0.12.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-rendered-walkup": {
    "description": "An older or plainer block of flats or rooms, plastered and painted.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-shop-house": {
    "description": "A frame building with shuttered shops below and rooms, a clinic, a church or a small hotel above; tiled or plastered front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-tiled-frame-block": {
    "description": "The new building of every Kinshasa commune and of Lubumbashi and Goma: a concrete frame of three to six storeys with flats over shops, the front faced in ceramic tiles with blue or green glass and steel balustrades, the sides bare block.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement. Apartments house 0.7% of households and 3.0% in Kinshasa (cod-1). Weight 0.34 to 0.32.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-tiled-frame-midrise": {
    "description": "A commercial building of five to eight storeys in central Kinshasa or Lubumbashi: shops and galleries below, offices, a hotel or flats above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-township-flats": {
    "description": "A walk-up block of the planned townships of the 1950s, with open stairs.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Literature: the OCA built the first collective apartment buildings in Bandalungwa, Matete and Lemba, 1954-1960 (cod-7). Weight 0.10 to 0.14.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-villa-l": {
    "description": "A one- or two-storey villa of the better districts and new allotments: plastered block, columns at the porch, tiled trim, a steep roof of blue, red or green sheets.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: villas house 0.1% of households (cod-1). Weight 0.12 to 0.07; what remains stands for the larger modern houses on parcelles, which is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-wattle-daub-house": {
    "description": "The rectangular village house of the forest and savanna: a frame of poles filled with mud under a roof of palm leaf or grass, in a line along the road.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Kept low because the brief weights towns; it is the majority house in the countryside.",
+   "evidence": "Statistics and literature: pisé walls for 29.1% of households, the largest single class, and 39.3% of rural ones (cod-1); wattle and daub in North Kivu (cod-4). Weight 0.14 to 0.20.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   },
   "cod-wattle-daub-outbuilding": {
    "description": "The small second building of a village household: kitchen, store or goat house.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Democratic Republic of the Congo, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: rural walls pisé 39.3% and adobe 32.6%, rural roofs 66.2% thatch (cod-1). The outbuilding itself is in no source; weight 0.34 to 0.36.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/COD.md"
   }
  }
 }

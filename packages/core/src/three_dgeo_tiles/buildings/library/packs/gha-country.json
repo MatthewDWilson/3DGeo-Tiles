@@ -1,133 +1,21 @@
 {
  "format": 1,
  "id": "gha-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "gha-country",
  "name": "Ghana",
- "description": "Country-wide first draft: single-storey compound houses of rooms round a courtyard, rendered sandcrete-block bungalows and storey houses under aluminium sheet roofs, mud houses under rusted sheet in the villages, storey compound houses with continuous verandas, walk-up flats, rows of stores and container shops, and block warehouses.",
+ "description": "Country-wide draft revised from the survey: single-storey rendered sandcrete-block houses and mud houses under metal sheet roofs, compound houses of rooms round a courtyard, a few storey houses, semi-detached estate houses, walk-up flats and multi-storey compounds, container shops, timber kiosks and rows of stores, and block warehouses.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/GHA.md",
   "confidence": "low",
-  "note": "This pack rests on the writer's general knowledge of Ghanaian buildings, not on the survey, and no sources were consulted. Every weight, size and colour is judgement. First draft, not yet looked at by the owner."
+  "note": "Revised from the country survey (docs/reference/building-styles/GHA.md). Resting on statistics, the 2021 census: dwelling units by type, outer wall and roof, urban, rural and by region (gha-1: detached 63.3%, compound rooms 20.9%, semi-detached 8.0%, flats 3.1%; cement block or concrete 64.1%, mud or earth 29.6%; metal sheet 82.1%, slate or asbestos 8.8%, thatch 3.1%), and structures by type and completion (gha-2: 95.8% of conventional detached and semi-detached structures have a ground floor only; containers, kiosks and wooden structures are a fifth of all structures; about 12% of structures in residential use are roofed but unfinished). These set the weights of the house, semi-detached, farm and small-shop looks, the roof materials and the storeys in no_lidar. Resting on literature: the compound house and its decline (gha-3 to gha-5), sandcrete and sheet roofs (gha-4, gha-6, gha-9), containers (gha-10, gha-11). Still judgement: roof forms and pitches, every colour, window and size, the split between apartment looks, block-built shops, and every office, tower and shed look. Confidence stays low although the house weights rest on the census: the census counts flats and tall structures but nothing tells the apartment looks apart, so their weights are judgement. No photograph could be viewed. Nothing is measured from a built site and no person has checked it."
  },
  "looks": {
   "detached_house": [
    {
-    "id": "gha-compound-house",
-    "label": "Single-storey compound house",
-    "weight": 0.27,
-    "note": "The fourth side, with the gate and the shared kitchen and bath, is not drawn.",
-    "wall": {
-     "material": "render_rough",
-     "palette": [
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.3
-      },
-      {
-       "colour": "#e6c25a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#e8b890",
-       "weight": 0.15
-      },
-      {
-       "colour": "#a8a59c",
-       "weight": 0.15
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.1
-      },
-      {
-       "colour": "#9a9690",
-       "weight": 0.15
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.3,
-     "storey_m": 2.8,
-     "width": 0.28,
-     "height": 0.34,
-     "sill_m": 1.0,
-     "frame_m": 0.05,
-     "panes": [
-      2,
-      2
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a4b4d",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3f6a4a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.15
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8a4a30",
-       "weight": 0.35
-      },
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.25
-      }
-     ],
-     "eaves_m": 0.6
-    },
-    "porch": {
-     "kind": "veranda",
-     "depth_m": 1.5,
-     "width_share": 0.8
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 18.0,
-     "depth_m": 5.0,
-     "roof_form": "gable",
-     "pitch_deg": 15,
-     "plan": "U",
-     "wing_m": [
-      5.0,
-      10.0
-     ]
-    }
-   },
-   {
     "id": "gha-block-bungalow",
     "label": "Self-contained rendered bungalow",
-    "weight": 0.22,
+    "weight": 0.27,
     "wall": {
      "material": "render_smooth",
      "palette": [
@@ -207,8 +95,9 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.85,
-      "pressed_metal_tile": 0.15
+      "corrugated_metal": 0.77,
+      "fibre_cement": 0.13,
+      "pressed_metal_tile": 0.1
      },
      "fallback_palette": [
       {
@@ -259,7 +148,7 @@
    {
     "id": "gha-mud-house-zinc",
     "label": "Mud house, rusted sheet roof",
-    "weight": 0.14,
+    "weight": 0.22,
     "wall": {
      "material": "adobe",
      "palette": [
@@ -332,6 +221,119 @@
      "depth_m": 5.0,
      "roof_form": "gable",
      "pitch_deg": 18
+    }
+   },
+   {
+    "id": "gha-compound-house",
+    "label": "Single-storey compound house",
+    "weight": 0.18,
+    "note": "The fourth side, with the gate and the shared kitchen and bath, is not drawn.",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e6c25a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e8b890",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.1
+      },
+      {
+       "colour": "#9a9690",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.3,
+     "storey_m": 2.8,
+     "width": 0.28,
+     "height": 0.34,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a4b4d",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3f6a4a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.82,
+      "fibre_cement": 0.18
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a4a30",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.5,
+     "width_share": 0.8
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 18.0,
+     "depth_m": 5.0,
+     "roof_form": "gable",
+     "pitch_deg": 15,
+     "plan": "U",
+     "wing_m": [
+      5.0,
+      10.0
+     ]
     }
    },
    {
@@ -424,9 +426,191 @@
     }
    },
    {
+    "id": "gha-northern-compound",
+    "label": "Northern mud compound, sheet roof",
+    "weight": 0.09,
+    "note": "Mud roofs are drawn with concrete_slab in a mud colour; the round rooms of the same compounds cannot be expressed.",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#c09060",
+       "weight": 0.5
+      },
+      {
+       "colour": "#a8744a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#d8c8a8",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.5,
+     "storey_m": 2.6,
+     "width": 0.12,
+     "height": 0.16,
+     "sill_m": 1.4,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.5
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.75,
+      "thatch": 0.15,
+      "concrete_slab": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c09060",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a8a68",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 12.0,
+     "depth_m": 4.5,
+     "roof_form": "gable",
+     "plan": "L",
+     "wing_m": [
+      4.5,
+      6.0
+     ],
+     "pitch_deg": 12
+    }
+   },
+   {
+    "id": "gha-estate-house",
+    "label": "Estate bungalow",
+    "weight": 0.06,
+    "eras": "1955-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d8c8a8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e8b890",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.42,
+     "height": 0.4,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#4f3a2c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#4a4b4d",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "pressed_metal_tile": 0.4,
+      "corrugated_metal": 0.4,
+      "fibre_cement": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a3a30",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f6f6f",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a4a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 11.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 20
+    }
+   },
+   {
     "id": "gha-storey-house",
     "label": "Two-storey self-contained house",
-    "weight": 0.12,
+    "weight": 0.05,
     "eras": "1985-now",
     "wall": {
      "material": "render_smooth",
@@ -550,12 +734,14 @@
       4.0
      ]
     }
-   },
+   }
+  ],
+  "attached_house": [
    {
-    "id": "gha-estate-house",
-    "label": "Estate bungalow",
-    "weight": 0.07,
-    "eras": "1955-now",
+    "id": "gha-estate-semi",
+    "label": "Semi-detached estate pair",
+    "weight": 0.35,
+    "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
      "palette": [
@@ -565,7 +751,7 @@
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#d8c8a8",
@@ -573,7 +759,7 @@
       },
       {
        "colour": "#e8b890",
-       "weight": 0.15
+       "weight": 0.2
       }
      ]
     },
@@ -597,44 +783,56 @@
      "palette": [
       {
        "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#4f3a2c",
-       "weight": 0.2
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.15
+       "weight": 0.3
       },
       {
        "colour": "#4a4b4d",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3f6a4a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8e8e8a",
        "weight": 0.15
       }
      ]
     },
     "roof": {
      "materials": {
-      "pressed_metal_tile": 0.4,
-      "corrugated_metal": 0.4,
-      "fibre_cement": 0.2
+      "corrugated_metal": 0.65,
+      "fibre_cement": 0.2,
+      "pressed_metal_tile": 0.15
      },
      "fallback_palette": [
       {
+       "colour": "#b9bdc1",
+       "weight": 0.25
+      },
+      {
        "colour": "#8a3a30",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6f6f6f",
        "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.15
       },
       {
        "colour": "#3f6a4a",
-       "weight": 0.2
+       "weight": 0.15
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.15
       }
      ],
      "eaves_m": 0.5
@@ -642,98 +840,16 @@
     "porch": {
      "kind": "porch",
      "depth_m": 1.5,
-     "width_share": 0.3
+     "width_share": 0.25
     },
     "typical": {
      "storeys": 1,
-     "width_m": 11.0,
-     "depth_m": 9.0,
+     "width_m": 16.0,
+     "depth_m": 8.0,
      "roof_form": "gable",
      "pitch_deg": 20
     }
    },
-   {
-    "id": "gha-northern-compound",
-    "label": "Northern mud compound house",
-    "weight": 0.05,
-    "note": "Mud roofs are drawn with concrete_slab in a mud colour; the round rooms of the same compounds cannot be expressed.",
-    "wall": {
-     "material": "adobe",
-     "palette": [
-      {
-       "colour": "#c09060",
-       "weight": 0.5
-      },
-      {
-       "colour": "#a8744a",
-       "weight": 0.35
-      },
-      {
-       "colour": "#d8c8a8",
-       "weight": 0.15
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.0
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.5,
-     "storey_m": 2.6,
-     "width": 0.12,
-     "height": 0.16,
-     "sill_m": 1.4,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.5
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 0.5,
-      "concrete_slab": 0.3,
-      "thatch": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.5
-      },
-      {
-       "colour": "#c09060",
-       "weight": 0.3
-      },
-      {
-       "colour": "#9a8a68",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.1
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 12.0,
-     "depth_m": 4.5,
-     "roof_form": "flat",
-     "plan": "L",
-     "wing_m": [
-      4.5,
-      6.0
-     ]
-    }
-   }
-  ],
-  "attached_house": [
    {
     "id": "gha-row-of-rooms",
     "label": "Row of chamber-and-hall rooms",
@@ -833,9 +949,91 @@
     }
    },
    {
+    "id": "gha-old-town-row",
+    "label": "Old-quarter houses, joined",
+    "weight": 0.15,
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a9690",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e6c25a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c09060",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.22,
+     "height": 0.3,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "shutters": 0.4
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f6a4a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a4a30",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 20
+    }
+   },
+   {
     "id": "gha-storey-compound",
     "label": "Two-storey compound house with verandas",
-    "weight": 0.22,
+    "weight": 0.12,
     "eras": "1920-1980",
     "wall": {
      "material": "render_rough",
@@ -938,122 +1136,9 @@
     }
    },
    {
-    "id": "gha-estate-semi",
-    "label": "Semi-detached estate pair",
-    "weight": 0.18,
-    "eras": "1950-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.35
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.25
-      },
-      {
-       "colour": "#d8c8a8",
-       "weight": 0.2
-      },
-      {
-       "colour": "#e8b890",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.0,
-     "storey_m": 2.8,
-     "width": 0.42,
-     "height": 0.4,
-     "sill_m": 1.0,
-     "frame_m": 0.05,
-     "panes": [
-      2,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a4b4d",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3f6a4a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.15
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 0.6,
-      "fibre_cement": 0.2,
-      "pressed_metal_tile": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.25
-      },
-      {
-       "colour": "#8a3a30",
-       "weight": 0.2
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3f6a4a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.1
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.15
-      }
-     ],
-     "eaves_m": 0.5
-    },
-    "porch": {
-     "kind": "porch",
-     "depth_m": 1.5,
-     "width_share": 0.25
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 16.0,
-     "depth_m": 8.0,
-     "roof_form": "gable",
-     "pitch_deg": 20
-    }
-   },
-   {
     "id": "gha-townhouse",
     "label": "Townhouse in a gated community",
-    "weight": 0.18,
+    "weight": 0.08,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -1157,95 +1242,13 @@
      "roof_form": "gable",
      "pitch_deg": 24
     }
-   },
-   {
-    "id": "gha-old-town-row",
-    "label": "Old-quarter houses, joined",
-    "weight": 0.12,
-    "wall": {
-     "material": "render_rough",
-     "palette": [
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.3
-      },
-      {
-       "colour": "#9a9690",
-       "weight": 0.25
-      },
-      {
-       "colour": "#e6c25a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#a9c7dc",
-       "weight": 0.15
-      },
-      {
-       "colour": "#c09060",
-       "weight": 0.15
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.0
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.0,
-     "storey_m": 2.6,
-     "width": 0.22,
-     "height": 0.3,
-     "sill_m": 1.0,
-     "frame_m": 0.05,
-     "shutters": 0.4
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#3f6a4a",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8a4a30",
-       "weight": 0.6
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.4
-      }
-     ],
-     "eaves_m": 0.3
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 8.0,
-     "depth_m": 9.0,
-     "roof_form": "gable",
-     "pitch_deg": 20
-    }
    }
   ],
   "apartment_block": [
    {
     "id": "gha-walkup-flats",
     "label": "Rendered walk-up flats",
-    "weight": 0.35,
+    "weight": 0.4,
     "wall": {
      "material": "render_smooth",
      "palette": [
@@ -1374,7 +1377,7 @@
    {
     "id": "gha-multi-storey-compound",
     "label": "Multi-storey compound house",
-    "weight": 0.2,
+    "weight": 0.23,
     "wall": {
      "material": "render_rough",
      "palette": [
@@ -1473,95 +1476,6 @@
      "depth_m": 16.0,
      "roof_form": "hip",
      "pitch_deg": 20
-    }
-   },
-   {
-    "id": "gha-modern-apartments",
-    "label": "Recent apartment block",
-    "weight": 0.2,
-    "eras": "2008-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f2efe6",
-       "weight": 0.4
-      },
-      {
-       "colour": "#9a9690",
-       "weight": 0.25
-      },
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.15
-      },
-      {
-       "colour": "#4a4b4d",
-       "weight": 0.1
-      },
-      {
-       "colour": "#c47a50",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.4,
-     "storey_m": 3.1,
-     "width": 0.55,
-     "height": 0.5,
-     "sill_m": 0.8,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#4a4b4d",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.2
-      }
-     ],
-     "kind": "glazed",
-     "width_m": 1.6,
-     "height_m": 2.3
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 0.6,
-      "corrugated_metal": 0.4
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a39f97",
-       "weight": 0.6
-      },
-      {
-       "colour": "#4a4b4d",
-       "weight": 0.4
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "balcony": {
-     "share": 0.8,
-     "kind": "glass"
-    },
-    "typical": {
-     "storeys": 6,
-     "width_m": 24.0,
-     "depth_m": 16.0,
-     "roof_form": "flat"
     }
    },
    {
@@ -1668,6 +1582,95 @@
     }
    },
    {
+    "id": "gha-modern-apartments",
+    "label": "Recent apartment block",
+    "weight": 0.12,
+    "eras": "2008-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9690",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#4a4b4d",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c47a50",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 3.1,
+     "width": 0.55,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4a4b4d",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.6
+      },
+      {
+       "colour": "#4a4b4d",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "glass"
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 24.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   },
+   {
     "id": "gha-unrendered-flats",
     "label": "Unrendered block of flats",
     "weight": 0.1,
@@ -1763,9 +1766,92 @@
   ],
   "shop_office_lowrise": [
    {
+    "id": "gha-container-shop",
+    "label": "Container shop",
+    "weight": 0.28,
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a02c2c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e6c25a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a4a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.5
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.0,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.6
+      },
+      {
+       "colour": "#8a4a30",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 6.0,
+     "depth_m": 2.5,
+     "roof_form": "flat"
+    }
+   },
+   {
     "id": "gha-store-row",
     "label": "Row of stores",
-    "weight": 0.3,
+    "weight": 0.24,
     "wall": {
      "material": "concrete_block",
      "palette": [
@@ -1874,7 +1960,7 @@
    {
     "id": "gha-storey-shop-building",
     "label": "Storey building with shops below",
-    "weight": 0.2,
+    "weight": 0.14,
     "wall": {
      "material": "render_smooth",
      "palette": [
@@ -1985,23 +2071,18 @@
     }
    },
    {
-    "id": "gha-container-shop",
-    "label": "Container or timber kiosk shop",
-    "weight": 0.18,
-    "note": "Timber kiosks are drawn with the same metal wall.",
+    "id": "gha-timber-kiosk",
+    "label": "Timber kiosk or wooden store",
+    "weight": 0.14,
     "wall": {
-     "material": "metal_ribbed",
+     "material": "timber_board_vertical",
      "palette": [
       {
+       "colour": "#8a6a48",
+       "weight": 0.3
+      },
+      {
        "colour": "#2f5a8a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#a02c2c",
-       "weight": 0.2
-      },
-      {
-       "colour": "#e6c25a",
        "weight": 0.2
       },
       {
@@ -2009,11 +2090,15 @@
        "weight": 0.15
       },
       {
-       "colour": "#f2efe6",
+       "colour": "#e6c25a",
        "weight": 0.15
       },
       {
-       "colour": "#8e8e8a",
+       "colour": "#a02c2c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2efe6",
        "weight": 0.1
       }
      ]
@@ -2063,117 +2148,23 @@
     },
     "typical": {
      "storeys": 1,
-     "width_m": 6.0,
-     "depth_m": 2.5,
-     "roof_form": "flat"
-    }
-   },
-   {
-    "id": "gha-colonial-trading-house",
-    "label": "Old two-storey trading house",
-    "weight": 0.07,
-    "eras": "1880-1950",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.35
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.25
-      },
-      {
-       "colour": "#e6c25a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#9a9690",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.0,
-     "storey_m": 3.5,
-     "width": 0.34,
-     "height": 0.46,
-     "sill_m": 1.0,
-     "frame_m": 0.05,
-     "panes": [
-      2,
-      2
-     ],
-     "shutters": 0.4
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.6
-      },
-      {
-       "colour": "#3f6a4a",
-       "weight": 0.4
-      }
-     ],
-     "kind": "double",
-     "width_m": 1.8,
-     "height_m": 2.5
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8a4a30",
-       "weight": 0.35
-      },
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.25
-      }
-     ],
-     "eaves_m": 0.4
-    },
-    "balcony": {
-     "share": 0.8,
-     "kind": "veranda"
-    },
-    "porch": {
-     "kind": "arcade",
-     "depth_m": 2.2,
-     "width_share": 1.0
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 12.0,
-     "depth_m": 16.0,
-     "roof_form": "hip",
-     "pitch_deg": 22
+     "width_m": 4.0,
+     "depth_m": 3.0,
+     "roof_form": "shed",
+     "pitch_deg": 8
     }
    },
    {
     "use": "intl-block-shop",
-    "weight": 0.1
+    "weight": 0.09
    },
    {
     "use": "intl-lowrise-office",
-    "weight": 0.1
+    "weight": 0.07
    },
    {
     "use": "intl-big-box-store",
-    "weight": 0.05,
+    "weight": 0.04,
     "note": "Supermarkets and shopping malls."
    }
   ],
@@ -2505,93 +2496,9 @@
   ],
   "farm_building": [
    {
-    "id": "gha-village-mud-house",
-    "label": "Village mud house, rusted sheet roof",
-    "weight": 0.3,
-    "wall": {
-     "material": "adobe",
-     "palette": [
-      {
-       "colour": "#a8744a",
-       "weight": 0.5
-      },
-      {
-       "colour": "#c09060",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8a5a44",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.0
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.0,
-     "storey_m": 2.5,
-     "width": 0.2,
-     "height": 0.28,
-     "sill_m": 1.0,
-     "frame_m": 0.05,
-     "shutters": 0.3
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.7
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.3
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8a4a30",
-       "weight": 0.35
-      },
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.25
-      }
-     ],
-     "eaves_m": 0.5
-    },
-    "porch": {
-     "kind": "veranda",
-     "depth_m": 1.5,
-     "width_share": 0.8
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 12.0,
-     "depth_m": 5.0,
-     "roof_form": "gable",
-     "pitch_deg": 18,
-     "plan": "L",
-     "wing_m": [
-      4.5,
-      6.0
-     ]
-    }
-   },
-   {
     "id": "gha-village-block-house",
     "label": "Village block house",
-    "weight": 0.2,
+    "weight": 0.3,
     "wall": {
      "material": "render_rough",
      "palette": [
@@ -2695,9 +2602,9 @@
     }
    },
    {
-    "id": "gha-mud-thatch-house",
-    "label": "Mud house with a thatched roof",
-    "weight": 0.15,
+    "id": "gha-village-mud-house",
+    "label": "Village mud house, rusted sheet roof",
+    "weight": 0.28,
     "wall": {
      "material": "adobe",
      "palette": [
@@ -2707,7 +2614,11 @@
       },
       {
        "colour": "#c09060",
-       "weight": 0.5
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.2
       }
      ]
     },
@@ -2717,48 +2628,67 @@
     "windows": {
      "shape": "square",
      "bay_m": 3.0,
-     "storey_m": 2.3,
-     "width": 0.12,
-     "height": 0.2,
-     "sill_m": 1.2,
-     "frame_m": 0.05
+     "storey_m": 2.5,
+     "width": 0.2,
+     "height": 0.28,
+     "sill_m": 1.0,
+     "frame_m": 0.05,
+     "shutters": 0.3
     },
     "door": {
      "palette": [
       {
        "colour": "#6b4a32",
-       "weight": 1.0
+       "weight": 0.7
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.3
       }
      ]
     },
     "roof": {
      "materials": {
-      "thatch": 1.0
+      "corrugated_metal": 1.0
      },
      "fallback_palette": [
       {
-       "colour": "#9a8a68",
-       "weight": 0.5
+       "colour": "#8e8e8a",
+       "weight": 0.4
       },
       {
-       "colour": "#7a6a50",
-       "weight": 0.5
+       "colour": "#8a4a30",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.25
       }
      ],
      "eaves_m": 0.5
     },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.5,
+     "width_share": 0.8
+    },
     "typical": {
      "storeys": 1,
-     "width_m": 7.0,
-     "depth_m": 4.5,
-     "roof_form": "hip",
-     "pitch_deg": 40
+     "width_m": 12.0,
+     "depth_m": 5.0,
+     "roof_form": "gable",
+     "pitch_deg": 18,
+     "plan": "L",
+     "wing_m": [
+      4.5,
+      6.0
+     ]
     }
    },
    {
     "id": "gha-poultry-house",
     "label": "Poultry house",
-    "weight": 0.13,
+    "weight": 0.12,
     "wall": {
      "material": "concrete_block",
      "palette": [
@@ -2826,7 +2756,7 @@
     },
     "typical": {
      "storeys": 1,
-     "width_m": 9.0,
+     "width_m": 8.0,
      "depth_m": 30.0,
      "roof_form": "gable",
      "pitch_deg": 15
@@ -2880,9 +2810,9 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.5,
-      "concrete_slab": 0.3,
-      "thatch": 0.2
+      "corrugated_metal": 0.75,
+      "thatch": 0.15,
+      "concrete_slab": 0.1
      },
      "fallback_palette": [
       {
@@ -2904,33 +2834,95 @@
      "storeys": 1,
      "width_m": 12.0,
      "depth_m": 4.5,
-     "roof_form": "flat",
+     "roof_form": "gable",
      "plan": "L",
      "wing_m": [
       4.5,
       6.0
-     ]
+     ],
+     "pitch_deg": 12
     }
    },
    {
     "use": "intl-steel-farm-shed",
     "weight": 0.1
+   },
+   {
+    "id": "gha-mud-thatch-house",
+    "label": "Mud house with a thatched roof",
+    "weight": 0.08,
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#a8744a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c09060",
+       "weight": 0.5
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.3,
+     "width": 0.12,
+     "height": 0.2,
+     "sill_m": 1.2,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 1.0
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "thatch": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a8a68",
+       "weight": 0.5
+      },
+      {
+       "colour": "#7a6a50",
+       "weight": 0.5
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 7.0,
+     "depth_m": 4.5,
+     "roof_form": "hip",
+     "pitch_deg": 40
+    }
    }
   ]
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.84,
-    "2": 0.15,
-    "3": 0.01
+    "1": 0.95,
+    "2": 0.045,
+    "3": 0.005
    },
    "storey_m": 2.9,
    "roof_forms": {
-    "gable": 0.45,
-    "hip": 0.4,
-    "flat": 0.08,
-    "shed": 0.07
+    "gable": 0.5,
+    "hip": 0.38,
+    "shed": 0.08,
+    "flat": 0.04
    },
    "pitch_deg": [
     12,
@@ -2939,9 +2931,9 @@
   },
   "attached_house": {
    "storeys": {
-    "1": 0.6,
-    "2": 0.37,
-    "3": 0.03
+    "1": 0.85,
+    "2": 0.13,
+    "3": 0.02
    },
    "storey_m": 2.9,
    "roof_forms": {
@@ -2956,11 +2948,11 @@
   },
   "apartment_block": {
    "storeys": {
-    "2": 0.2,
-    "3": 0.4,
-    "4": 0.25,
-    "6": 0.1,
-    "8": 0.05
+    "2": 0.3,
+    "3": 0.42,
+    "4": 0.2,
+    "6": 0.06,
+    "8": 0.02
    },
    "storey_m": 3.0,
    "roof_forms": {
@@ -2975,10 +2967,10 @@
   },
   "shop_office_lowrise": {
    "storeys": {
-    "1": 0.6,
-    "2": 0.22,
-    "3": 0.15,
-    "4": 0.03
+    "1": 0.72,
+    "2": 0.15,
+    "3": 0.11,
+    "4": 0.02
    },
    "storey_m": 3.1,
    "roof_forms": {
@@ -3038,10 +3030,10 @@
    },
    "storey_m": 2.6,
    "roof_forms": {
-    "gable": 0.55,
+    "gable": 0.6,
     "hip": 0.25,
-    "flat": 0.12,
-    "shed": 0.08
+    "shed": 0.1,
+    "flat": 0.05
    },
    "pitch_deg": [
     15,

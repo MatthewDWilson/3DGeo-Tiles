@@ -1,9 +1,11 @@
-# nic-country (Nicaragua), first draft 0.1.0, writer's general knowledge, no sources
-- Looks: 45 (27 own `nic-`, 18 shared `intl-`). Houses 7, attached 5, apartments 5, shops 7, mid-rise 5, towers 3, sheds 6, farm 7.
-- Most characteristic: zinc sheet on almost every roof; the half-and-half house with block below and boards above (`nic-casa-minifalda`); houses of concrete posts and slotted panels (`nic-casa-loseta`); very tall one-storey colonial houses in strong colours under tile in Leon and Granada (`nic-casa-colonial`); plank houses; painted timber houses on posts on the Caribbean coast (`nic-casa-madera-caribe`); tobacco barns in the north (`nic-galeron-de-tabaco`).
-- Non-rectangular: `nic-casa-bloque-repellada` (L), `nic-casa-residencial` (L).
-- Dark: rare; only a grey and charcoal share of `nic-casa-residencial` and of the newer apartment look.
-- Regions needing their own pack: Managua (low and spread out since 1972); the colonial Pacific towns (Leon, Granada, Masaya); the northern and central highlands (adobe, timber, tile); the Caribbean coast (timber on posts, different in culture and climate).
-- Least sure of: the weights of the half-and-half and post-and-panel houses; the L plan of the ordinary house; apartment buildings and towers altogether (very few exist: the tower class has 3 looks at reduced heights only because the format asks); the tobacco barn's size.
-- Materials missing: earth-filled timber frame (taquezal) and quarry-stone block (piedra cantera), drawn as `render_rough` and `render_smooth`; small slotted concrete panels, drawn as `concrete_panel`.
+# nic-country (Nicaragua) 0.2.0: revised from the country survey (NIC.md: 19 sources, 3 statistics); confidence low
+- Looks: 45 (27 own `nic-`, 18 shared `intl-`). Houses 7 (2 L-plan), attached 5, apartments 5, shops 7, mid-rise 5, towers 3, sheds 6, farm 7. One look is new, one is dropped, the other ids are kept. Written by `hti2_gen_nic.py`.
+- Change 1, quarry stone: piedra cantera is the wall of 10.3% of dwellings in 2022 (nic-2) and the draft had no look for it. `nic-casa-piedra-cantera` (`stone_ashlar`) is added at 0.10; `nic-casa-loseta` (slotted concrete panels, about 1% in the 2005 sample, nic-4) is dropped to stay within seven looks.
+- Change 2, block and minifalda: block is 42.4% and brick 10.8% of walls, minifalda 6.2% (nic-2). The rendered block house rises from 0.26 to 0.36; `nic-casa-minifalda` falls from 0.16 to 0.07.
+- Change 3, zinc: zinc covers 94.7% of roofs and tile 4.0% (nic-2). The estate house becomes mostly zinc, tile falls in the colonial looks (0.75 to 0.65, 0.7 to 0.6) and the rural adobe house (0.55 to 0.40). On farms timber rises from 0.25 to 0.30 (rural walls 40.2% wood in 2005, nic-1) and the palm rancho falls from 0.08 to 0.04.
+- Strongest sources: INIDE's housing report of the 2021-22 household survey (nic-2); the UN table of the 2005 census by urban and rural (nic-1); the Banco Central table by income (nic-3); World Housing Encyclopedia reports 148 and 137 (nic-7, nic-8).
+- Confidence stays low: house weights rest on statistics, but flats are only known to be under 1% of dwellings, so the apartment weights rest on none.
+- Still judgement: rendered against bare block; every colour, window, roof form and size; all row-house, apartment, shop, mid-rise, tower, shed and farm-shed weights. No photograph could be viewed.
+- Regions needing their own pack: Managua (block, estates); the Pacific colonial towns (adobe and taquezal under tile); the northern hills (adobe); the rural centre and the Caribbean coast (timber, houses on posts).
+- Materials missing: earth-filled timber frame (taquezal), drawn as `render_rough`; small slotted concrete panels (no longer drawn).
 - Not expressible: two wall materials on one wall (the half-and-half house uses `base` for its masonry part), houses raised on posts, grilled porches, corner houses with doors on two streets, open-sided sheds and ventilated barn walls.

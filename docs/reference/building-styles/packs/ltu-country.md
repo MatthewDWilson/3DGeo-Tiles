@@ -1,9 +1,12 @@
-# ltu-country (Lithuania): first draft, writer's general knowledge only, no sources consulted
-- Looks, 49: 30 own, 19 shared (`intl-`). Houses 7 (2 L-plan), rows 5, apartments 7, shops 7, mid-rise 6, towers 5, sheds 7, farms 5.
-- Most characteristic: the two-storey white- or yellow-brick house of the 1960s to 1980s; painted boarded village houses with a small glazed porch; many recent row houses and blocks in white render with clinker slips; panel estates; pastel old-town houses.
-- Dark variants: house faced in dark clinker (0.10), dark row house (0.14); clinker facing is a real local habit, weights guessed.
-- Regions that would need their own pack: Vilnius (baroque old town, the most new building); Kaunas (interwar modernism); Klaipėda and the coast (brick, timber-frame, Curonian Spit fishermen's houses in brown and blue boards with reed thatch); Žemaitija and Aukštaitija villages differ in house form.
-- Least sure of: all shares; clinker against render in new building; the weight of the Alytus panel house; whether old-town houses belong at 0.14 of attached houses.
-- Five Soviet-era looks are shared with the Estonia, Latvia and Russia drafts but for weight (see the Estonia report): candidates for shared looks.
-- Materials missing: sand-lime and yellow brick (palette shares of `brick`); clinker slips (dark `brick`); painted prefabricated panels (drawn as `render_rough`).
-- Format cannot express: render with clinker or boarded parts (two wall materials); the glazed porch; decorated gable boards and surrounds; attic gable windows.
+# ltu-country (Lithuania): version 0.2.0, revised from the survey (LTU.md); draft, not checked by a person
+- Looks: 49 (23 shared `intl-`, 26 own). Own: 7 detached (2 L-plan), 5 attached, 5 apartment, 1 shop, 1 mid-rise, 3 industrial, 4 farm. Confidence stays low.
+- Change 1, blocks are smaller and older by count: 59% of the 41,021 multi-apartment buildings have under 1,000 m², 35% are from before 1961 and 9.6% from after 1992 (ltu-4). New look `ltu-small-block-of-flats` (.22); recent blocks .30 to .12 (shared rainscreen block dropped); panel slab .34 to .26; brick walk-up .12 to .17; two-storey blocks 8% to 22% in `no_lidar`.
+- Change 2, offices are Soviet-era: 60.7% of office buildings are from 1961 to 1992 and 16.8% from after 1992 (ltu-7). Precast ribbon office .18 to .30, concrete-frame office .12 to .22, curtain-wall office .30 to .14, old rendered city building .16 to .20.
+- Change 3, houses lean older and pairs outweigh rows: about 150,000 pre-war farmsteads outlived the clearances, against 529,592 houses (ltu-5, ltu-11, ltu-12), so the boarded village house goes .18 to .25 and the three recent houses .42 to .34 (clinker house .10 to .06, unsupported). Paired house .22 to .40 (two-dwelling buildings hold 4.0% of dwellings, ltu-1); recent row houses .48 to .36.
+- Smaller changes: fibre-cement roofing up on the Soviet brick house and the village house (about 1 million tonnes of asbestos cement in place, 6% removed by 2014, ltu-17); Soviet halls and workshops .22 to .36 of sheds, on indirect evidence (ltu-6, ltu-13); houses in `no_lidar` 55% single-storey (mean floor area 130 m², ltu-5).
+- Strongest sources: Eurostat census and EU-SILC tables (ltu-1 to ltu-3); the property-register tables quoted in four papers (ltu-4 to ltu-7); Drėmaitė and Kriaučiūnas on rural settlements (ltu-11, ltu-12).
+- Still judgement: houses by period; brick against panel; every wall material, roof form, colour, window and size; the weight of the Alytus house; the whole shop, tower, industrial and farm classes. No photograph could be viewed.
+- Regions that would need their own pack: Vilnius (baroque old town, most new building); Kaunas (about 12,000 interwar buildings, ltu-22); Klaipėda and the Curonian Spit (brick, timber-frame, fishermen's houses); Žemaitija and Aukštaitija villages.
+- Five Soviet-era looks are shared with the Estonia, Latvia and Russia drafts but for weight: candidates for shared looks.
+- Materials missing: sand-lime and yellow brick (palette shades of `brick`); clinker slips (dark `brick`); painted prefabricated panels (drawn as `render_rough`).
+- The format cannot express: render with clinker or boarded parts (two wall materials); the glazed porch; decorated gable boards and surrounds; attic gable windows.

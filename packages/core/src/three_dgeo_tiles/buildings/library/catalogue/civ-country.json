@@ -6,207 +6,213 @@
  "looks": {
   "civ-banco-house-tole": {
    "description": "The village and small-town house: red earth on a frame of poles, or earth blocks, sometimes cement-washed, rectangular, under rusting corrugated sheet.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Earth walls are 37.3% of dwellings in 2015 (29.7% in 2008), more than twice the share of traditional huts, so many earth houses have sheet roofs (civ-1). Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
-  },
-  "civ-bare-block-house": {
-   "description": "A house of bare cement block on a new plot at the edge of town, lived in before it is finished.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1"
   },
   "civ-block-house-tole": {
    "description": "The ordinary 'maison en dur' of Ivorian towns: cement block, plastered and painted, louvred or steel-shuttered windows, a low hipped or gabled roof of corrugated sheet.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "The weights of this class follow the dwelling types of the 2015 household survey (civ-1): house standing alone 16.7% of households, traditional hut 16.4%, villa 7.6%, shared yard 28.3% (part of it here, most in the attached class). Nationally 75.8% of roofs are sheet metal and 16.7% plant fibre; 45.7% of walls are cement and 41% earth. Roof form is judgement. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-2"
   },
   "civ-block-warehouse": {
    "description": "A store or factory hall in the port and industrial zones (Vridi, Yopougon, San-Pedro), or a cocoa and coffee exporter's warehouse.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Still the writer's general knowledge: the survey found no statistics and no description of this type. Weight, colours, sizes and windows are all judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: no source describes this type"
   },
   "civ-cocoa-store": {
    "description": "A cooperative's or buyer's store for cocoa, coffee or cashew: block walls, double steel doors, sheet roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Unchanged from the draft. Nationally 16.7% of dwellings have plant-fibre roofs and 41% earth walls, nearly all of them outside Abidjan (civ-1, civ-2), and rural buildings are described as often of wood and thatch (civ-20); the draft's mix agrees with that. No source describes farm outbuildings. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-20"
   },
   "civ-colonial-trading-house": {
    "description": "A two-storey trading house of the colonial period, as in Grand-Bassam and the old centres of the southern towns: shop below, shuttered rooms and a veranda above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Few survive; kept at a low weight.",
+   "evidence": "Grand-Bassam's colonial quarter exists and is largely abandoned (civ-18); no source describes the houses. Form and weight are judgement. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them. Few survive; kept at a low weight.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-18"
   },
   "civ-cour-commune": {
    "description": "The commonest dwelling of Abidjan's popular quarters (Abobo, Yopougon, Adjame, Koumassi): ranges of one- and two-room lodgings round a shared yard with common taps and wash places, under long sheet roofs.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "The shared yard is the commonest dwelling: 28.3% of households nationally in 2015 (37.7% in 2008), 42.7% of dwellings in greater Abidjan in 2015 and 55.6% of people listed round Abidjan in 2019 (civ-1, civ-3, civ-2). How much of it stands as a U-shaped building, and so its weight in this class, is judgement. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-2; civ-3"
   },
   "civ-cour-commune-row": {
    "description": "One house of a row: a 'chambre-salon' of two rooms in a line of lodgings along the side of a shared yard.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "The weights of this class follow the 2015 household survey (civ-1): shared yard 28.3% of households, rows built by private owners 23.3%, rows built by housing companies 0.9%. Round Abidjan 92.8% of roofs are sheet metal and 89% of walls hard (civ-2). Roof form is judgement. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-2; civ-3"
   },
   "civ-estate-band-house": {
    "description": "One house of a row in the public estates of the 1960s to 1980s (SICOGI, SOGEFIHA) in Yopougon, Port-Bouet, Koumassi and the inland towns: one storey, small yard, since much altered.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Rows built by housing companies are 0.9% of households in 2015 (2.5% in 2008) (civ-1); SICOGI and SOGEFIHA built such estates in Yopougon (civ-17). The weight is cut from 26 to 5. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-17"
   },
   "civ-estate-block": {
    "description": "A long four- or five-storey block of the public housing estates of the 1960s to 1980s, with open stairs, galleries and pierced concrete screens.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "SICOGI and SOGEFIHA built estates of flats in Yopougon (civ-17). Concrete roofs are rarer than flats in the surveys (civ-1, civ-2), so the roof is now mostly sheet. The galleries, the weight and the rest are judgement. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-2; civ-17"
   },
   "civ-estate-duplex-row": {
    "description": "One house of a row of duplexes in a developer's 'cite' of the last thirty years.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Rows built by housing companies are 0.9% of households in 2015 (civ-1); the weight is cut from 18 to 5. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1"
   },
   "civ-flats-over-shops": {
    "description": "A block on a main road with shops behind roller doors below and flats above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Flats are 5.0% of households (civ-1). Concrete roofs are only 1.6% of dwellings nationally and 5.1% round Abidjan (civ-1, civ-2), so most blocks of flats must carry a sheet roof; the roof of this look follows that inference. Its weight against the other blocks is judgement. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-2"
   },
   "civ-frame-midrise": {
    "description": "Shops, offices, a hotel or flats in one painted block.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Still the writer's general knowledge: the survey found no statistics and no description of this type. Weight, colours, sizes and windows are all judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: no source describes this type"
   },
   "civ-glazed-midrise": {
    "description": "A bank or company office of the last twenty years.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Still the writer's general knowledge: the survey found no statistics and no description of this type. Weight, colours, sizes and windows are all judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: no source describes this type"
   },
   "civ-kitchen-hut": {
    "description": "A small earth outbuilding behind the house for cooking and stores.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Unchanged from the draft. Nationally 16.7% of dwellings have plant-fibre roofs and 41% earth walls, nearly all of them outside Abidjan (civ-1, civ-2), and rural buildings are described as often of wood and thatch (civ-20); the draft's mix agrees with that. No source describes farm outbuildings. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-20"
   },
   "civ-maquis": {
    "description": "A maquis: a roof of sheet or palm thatch on posts over tables, with a low wall or screen and a small block kitchen.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Open sides cannot be expressed; the weight is a guess.",
+   "evidence": "Still the writer's general knowledge: the survey found no statistics and no description of this type. Weight, colours, sizes and windows are all judgement. Open sides cannot be expressed; the weight is a guess.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: no source describes this type"
   },
   "civ-midcentury-flats": {
    "description": "A slab of flats of the 1950s to 1970s in the Plateau, Treichville or Marcory, with loggias, fins and louvres.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Flats are 5.0% of households (civ-1). Concrete roofs are only 1.6% of dwellings nationally and 5.1% round Abidjan (civ-1, civ-2), so most blocks of flats must carry a sheet roof; the roof of this look follows that inference. Its weight against the other blocks is judgement. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-2"
   },
   "civ-northern-granary": {
    "description": "The raised earth granary of the northern savanna villages.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Unchanged from the draft. Nationally 16.7% of dwellings have plant-fibre roofs and 41% earth walls, nearly all of them outside Abidjan (civ-1, civ-2), and rural buildings are described as often of wood and thatch (civ-20); the draft's mix agrees with that. No source describes farm outbuildings. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-20"
   },
   "civ-northern-round-hut": {
    "description": "The round earth hut under a conical thatch roof of Senoufo and Malinke villages.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The share is a guess; sheet-roofed rectangular houses have replaced many.",
+   "evidence": "Traditional huts are 16.4% of households and plant-fibre roofs 16.7% of dwellings (civ-1); Senufo houses of the north are described as round and of earth (civ-19). The weight is raised from 4 to 12; how many huts are round is judgement. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-19"
   },
   "civ-open-workshop": {
    "description": "A mechanic's, welder's or joiner's shed of used sheet on a timber or steel frame.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Still the writer's general knowledge: the survey found no statistics and no description of this type. Weight, colours, sizes and windows are all judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: no source describes this type"
   },
   "civ-owner-immeuble": {
-   "description": "An R+3 or R+4 'immeuble' put up by a private owner on a house plot: concrete frame and block, plastered, balconies, a flat roof with water tanks and dishes.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "description": "An R+3 or R+4 'immeuble' put up by a private owner on a house plot: concrete frame and block, plastered, balconies, a low sheet roof over the top floor or a flat slab with water tanks and dishes.",
+   "evidence": "Flats are 5.0% of households (civ-1). Concrete roofs are only 1.6% of dwellings nationally and 5.1% round Abidjan (civ-1, civ-2), so most blocks of flats must carry a sheet roof; the roof of this look follows that inference. Its weight against the other blocks is judgement. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-2"
   },
   "civ-plantation-shelter": {
    "description": "An open shelter at a plantation camp or beside a field.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Open sides cannot be expressed.",
+   "evidence": "Unchanged from the draft. Nationally 16.7% of dwellings have plant-fibre roofs and 41% earth walls, nearly all of them outside Abidjan (civ-1, civ-2), and rural buildings are described as often of wood and thatch (civ-20); the draft's mix agrees with that. No source describes farm outbuildings. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them. Open sides cannot be expressed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-20"
   },
   "civ-plateau-concrete-tower": {
    "description": "A tower of the 1970s and early 1980s in the Abidjan Plateau: ribbed or finned concrete with bands of tinted glass.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "The Plateau's towers are functionalist office blocks from two booms, the late 1960s to 1977 and 1982 to 1985; eleven of the twelve listed have 23 to 30 storeys (civ-14, civ-15); five are government towers finished in 1977 and 1984 (civ-16). The typical height is raised to 24 storeys. The concrete facade is judgement: no source gives materials. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-14; civ-15; civ-16"
   },
   "civ-poultry-house": {
    "description": "A low block shed with wire-mesh sides, round Abidjan and the towns.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Weight is a guess.",
+   "evidence": "Unchanged from the draft. Nationally 16.7% of dwellings have plant-fibre roofs and 41% earth walls, nearly all of them outside Abidjan (civ-1, civ-2), and rural buildings are described as often of wood and thatch (civ-20); the draft's mix agrees with that. No source describes farm outbuildings. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them. Weight is a guess.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-20"
+  },
+  "civ-private-band-house": {
+   "description": "One dwelling of two or three rooms in a row put up by a private owner for rent or for the family, each with its own door and small yard, under one long sheet roof.",
+   "evidence": "New in 0.2.0. Rows built by private owners are 23.3% of households in 2015, up from 11.3% in 2008 (civ-1); rows are 27.6% of dwellings in greater Abidjan (civ-3). The draft had only estate rows. Its form is judgement. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-3"
   },
   "civ-residence-block": {
    "description": "A recent block of flats with a lift in Cocody, Marcory or the Riviera: white and grey plaster, glazed balconies.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Flats are 5.0% of households (civ-1). Concrete roofs are only 1.6% of dwellings nationally and 5.1% round Abidjan (civ-1, civ-2), so most blocks of flats must carry a sheet roof; the roof of this look follows that inference. Its weight against the other blocks is judgement. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-2"
   },
   "civ-residential-tower": {
    "description": "A tower of flats of twelve to twenty floors in Abidjan.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Abidjan had 190 high-rises in 2011; the twelve tallest listed are of 13 to 30 storeys, ten of them offices and most of 1976 to 1984 (civ-14). No source gives facade materials: the wall, the weight and the rest are judgement. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-14; civ-15"
   },
   "civ-shop-house-row": {
    "description": "One house of a row along a commercial street: a shop or workshop with a steel door to the pavement, rooms behind.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "The weights of this class follow the 2015 household survey (civ-1): shared yard 28.3% of households, rows built by private owners 23.3%, rows built by housing companies 0.9%. Round Abidjan 92.8% of roofs are sheet metal and 89% of walls hard (civ-2). Roof form is judgement. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-2; civ-3"
   },
   "civ-shop-row": {
    "description": "A line of lock-up shops with steel doors under a sheet roof and a canopy, along every commercial street and market edge.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Still the writer's general knowledge: the survey found no statistics and no description of this type. Weight, colours, sizes and windows are all judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: no source describes this type"
   },
   "civ-shop-with-floor": {
    "description": "A two-storey block: shops below, offices, a clinic or flats above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Still the writer's general knowledge: the survey found no statistics and no description of this type. Weight, colours, sizes and windows are all judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: no source describes this type"
   },
   "civ-sunbreaker-office": {
    "description": "An office or administrative block of the 1960s and 1970s in the Abidjan Plateau, its fronts a grid of fins and louvres.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Still the writer's general knowledge: the survey found no statistics and no description of this type. Weight, colours, sizes and windows are all judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: no source describes this type"
+  },
+  "civ-thatched-earth-house": {
+   "description": "The traditional house of the villages where it is not round: earth on a frame of poles, a steep roof of palm leaf or grass.",
+   "evidence": "New in 0.2.0. Traditional huts are 16.4% of households and plant-fibre roofs 16.7% of dwellings (civ-1); rural buildings are described as often thatched (civ-20). The draft gave thatch 4% of this class. The split between this rectangular house and the round hut is judgement. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-20"
   },
   "civ-tiled-immeuble": {
    "description": "A newer owner-built block whose street front is faced in ceramic tile.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How common tiled fronts are is a guess.",
+   "evidence": "Flats are 5.0% of households (civ-1). Concrete roofs are only 1.6% of dwellings nationally and 5.1% round Abidjan (civ-1, civ-2), so most blocks of flats must carry a sheet roof; the roof of this look follows that inference. Its weight against the other blocks is judgement. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them. How common tiled fronts are is a guess.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-2"
   },
   "civ-twin-villa": {
    "description": "A semi-detached pair of three-room villas in a planned estate.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "The weights of this class follow the 2015 household survey (civ-1): shared yard 28.3% of households, rows built by private owners 23.3%, rows built by housing companies 0.9%. Round Abidjan 92.8% of roofs are sheet metal and 89% of walls hard (civ-2). Roof form is judgement. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-2; civ-3"
   },
   "civ-villa-basse": {
    "description": "A one-storey villa on its own walled plot, in the planned quarters and estates: plastered block, a terrace in the angle, a roof of coloured profiled sheet or tile.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Villas are 7.6% of households nationally (civ-1) and 4.2% of people round Abidjan (civ-2); the weight of the two villa looks is cut from 26 to 15 to match. Tile is 0.4% of roofs, so the roof is now mostly sheet. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-2; civ-13"
   },
   "civ-villa-duplex": {
    "description": "The 'duplex' of Cocody, Riviera, Angre and Bingerville: two storeys, white or cream with a stone or coloured accent, balcony, roof of coloured sheet or tile.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Côte d'Ivoire, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Villas are 7.6% of households nationally (civ-1) and 4.2% of people round Abidjan (civ-2); the weight of the two villa looks is cut from 26 to 15 to match. The split between one and two storeys is judgement. Colours, sizes, windows and the door are the writer's judgement: no photograph could be viewed and no source gives them.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/CIV.md: civ-1; civ-2; civ-13"
   }
  }
 }

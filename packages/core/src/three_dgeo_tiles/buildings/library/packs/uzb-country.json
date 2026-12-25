@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "uzb-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "uzb-country",
  "name": "Uzbekistan",
  "description": "Uzbekistan as a whole: single-storey courtyard houses (hovli) of pale yellow fired brick or of clay, turned inward behind a street wall and gate; white standard-design rural houses; four-storey Soviet panel and brick blocks with sun-screens; and new beige blocks and towers in Tashkent and the regional capitals.",
  "evidence": {
-  "survey": "none (the country is not in the building-style survey yet)",
-  "confidence": "low",
-  "note": "A first draft from the writer's general knowledge of ordinary buildings in Uzbekistan. It does not rest on the building-style survey and no sources were consulted. Every weight, size, material share and colour is judgement. Nothing is measured: there is no built site. Not yet looked at by the owner."
+  "survey": "docs/reference/building-styles/UZB.md",
+  "confidence": "medium",
+  "note": "Revised from the country-level survey of December 2026 (desk research, not checked by a person). What rests on statistics: 79.9% of dwellings are individual houses and 88% of households live in one; about 70% of residential buildings are of earth (pakhsa, mud or unfired brick) and the living fund is 42% loam, 27% unfired brick, 18% burnt brick and 13% concrete; 46,476 blocks of flats, 27% of five storeys or more; roofs of sampled households 70% fibre-cement sheet and 13% metal (unweighted); plaster is the commonest wall finish. The house and apartment weights rest on these, so confidence is medium; the look of walls (plastered earth against bare brick), roof forms and every colour are judgement: no photograph could be viewed. Nothing is measured: there is no built site. Not yet looked at by the owner."
  },
  "no_lidar": {
   "detached_house": {
@@ -47,12 +47,12 @@
   },
   "apartment_block": {
    "storeys": {
-    "2": 0.08,
-    "3": 0.07,
-    "4": 0.4,
-    "5": 0.15,
+    "2": 0.12,
+    "3": 0.08,
+    "4": 0.5,
+    "5": 0.06,
     "7": 0.1,
-    "9": 0.2
+    "9": 0.14
    },
    "storey_m": 2.9,
    "roof_forms": {
@@ -141,7 +141,7 @@
    {
     "id": "uzb-hovli-yellow-brick",
     "label": "Yellow-brick courtyard house",
-    "weight": 0.3,
+    "weight": 0.16,
     "eras": "1960 to today",
     "note": "The veranda faces the yard, not the street.",
     "wall": {
@@ -210,9 +210,9 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.5,
-      "fibre_cement": 0.3,
-      "pressed_metal_tile": 0.2
+      "fibre_cement": 0.6,
+      "corrugated_metal": 0.3,
+      "pressed_metal_tile": 0.1
      },
      "fallback_palette": [
       {
@@ -259,7 +259,7 @@
    {
     "id": "uzb-hovli-clay",
     "label": "Clay-walled courtyard house",
-    "weight": 0.18,
+    "weight": 0.38,
     "eras": "before 1995",
     "wall": {
      "material": "adobe",
@@ -327,8 +327,8 @@
     },
     "roof": {
      "materials": {
-      "fibre_cement": 0.6,
-      "corrugated_metal": 0.4
+      "fibre_cement": 0.8,
+      "corrugated_metal": 0.2
      },
      "fallback_palette": [
       {
@@ -367,7 +367,7 @@
    {
     "id": "uzb-new-two-storey-house",
     "label": "New two-storey house",
-    "weight": 0.16,
+    "weight": 0.13,
     "eras": "2000 to today",
     "wall": {
      "material": "render_smooth",
@@ -482,7 +482,7 @@
    {
     "id": "uzb-standard-rural-house",
     "label": "Standard-design rural house",
-    "weight": 0.14,
+    "weight": 0.07,
     "eras": "2009 to today",
     "wall": {
      "material": "render_smooth",
@@ -581,7 +581,7 @@
    {
     "id": "uzb-soviet-rendered-house",
     "label": "Soviet-era rendered house",
-    "weight": 0.12,
+    "weight": 0.16,
     "eras": "1950 to 1990",
     "wall": {
      "material": "render_rough",
@@ -684,7 +684,7 @@
    {
     "id": "uzb-flat-roofed-clay-house",
     "label": "Flat-roofed clay house of the west",
-    "weight": 0.06,
+    "weight": 0.07,
     "eras": "before 1990",
     "wall": {
      "material": "adobe",
@@ -772,7 +772,7 @@
    {
     "id": "uzb-dark-modern-house",
     "label": "Dark modern house",
-    "weight": 0.04,
+    "weight": 0.03,
     "eras": "2015 to today",
     "wall": {
      "material": "brick",
@@ -1396,7 +1396,7 @@
    {
     "id": "uzb-four-storey-panel-block",
     "label": "Four-storey panel block with sun-screens",
-    "weight": 0.25,
+    "weight": 0.3,
     "eras": "1960 to 1990",
     "wall": {
      "material": "concrete_panel",
@@ -1503,7 +1503,7 @@
    {
     "id": "uzb-new-housing-block",
     "label": "New rendered housing block",
-    "weight": 0.25,
+    "weight": 0.14,
     "eras": "2010 to today",
     "wall": {
      "material": "render_smooth",
@@ -1619,7 +1619,7 @@
    },
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.15,
+    "weight": 0.12,
     "note": "Nine-storey panel blocks of the 1970s and 1980s.",
     "typical": {
      "storeys": 9,
@@ -1631,7 +1631,7 @@
    {
     "id": "uzb-four-storey-brick-block",
     "label": "Four-storey brick block",
-    "weight": 0.15,
+    "weight": 0.23,
     "eras": "1955 to 1980",
     "wall": {
      "material": "brick",
@@ -1735,7 +1735,7 @@
    {
     "id": "uzb-two-storey-flats",
     "label": "Two-storey post-war flats",
-    "weight": 0.08,
+    "weight": 0.12,
     "eras": "1945 to 1960",
     "wall": {
      "material": "render_rough",
@@ -1845,7 +1845,7 @@
    },
    {
     "use": "intl-rainscreen-apartment-block",
-    "weight": 0.07,
+    "weight": 0.04,
     "note": "Newer blocks with a panel or tile-faced front.",
     "typical": {
      "storeys": 9,

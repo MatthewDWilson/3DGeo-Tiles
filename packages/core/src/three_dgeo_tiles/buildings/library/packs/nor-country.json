@@ -1,20 +1,20 @@
 {
  "format": 1,
  "id": "nor-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "nor-country",
  "name": "Norway",
  "description": "The whole of Norway: timber houses nearly everywhere, white on the coasts and red, ochre, grey or dark stained elsewhere, on concrete basements under dark tiled, slate or metal roofs; two- and four-family timber houses, rendered post-war blocks, rendered city tenements, red barns and log storehouses.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
-  "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey: no sources were consulted and no web request was made. Every share, size and colour is judgement. Nothing is measured from a built site and no person has checked it."
+  "survey": "docs/reference/building-styles/NOR.md",
+  "confidence": "medium",
+  "note": "Second draft, revised from the country survey (NOR.md, 36 sources, 6 of them statistics). Statistics stand behind the class weights that follow building age: the construction periods of detached, row and block dwellings (Statistics Norway, 2026) and the counts of buildings by type. Literature stands behind the building types themselves. No statistics exist on wall material, roof form, roof material or colour, so the split between white, coloured and dark houses, every palette and every roof mix is judgement, and no photograph could be viewed. The shop, office and industrial looks are judgement throughout. Nothing is measured from a built site and no person has checked it."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.45,
-    "2": 0.55
+    "1": 0.4,
+    "2": 0.6
    },
    "storey_m": 2.6,
    "roof_forms": {
@@ -30,8 +30,8 @@
   },
   "attached_house": {
    "storeys": {
-    "1": 0.12,
-    "2": 0.7,
+    "1": 0.1,
+    "2": 0.72,
     "3": 0.18
    },
    "storey_m": 2.6,
@@ -47,19 +47,19 @@
   },
   "apartment_block": {
    "storeys": {
-    "2": 0.08,
-    "3": 0.27,
-    "4": 0.35,
-    "5": 0.15,
-    "6": 0.08,
-    "8": 0.07
+    "2": 0.05,
+    "3": 0.22,
+    "4": 0.33,
+    "5": 0.18,
+    "6": 0.12,
+    "8": 0.1
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "gable": 0.4,
-    "flat": 0.45,
-    "hip": 0.1,
-    "shed": 0.05
+    "flat": 0.58,
+    "gable": 0.28,
+    "hip": 0.08,
+    "shed": 0.06
    },
    "pitch_deg": [
     20,
@@ -140,7 +140,7 @@
    {
     "id": "nor-hvitt-trehus",
     "label": "White timber house",
-    "weight": 0.26,
+    "weight": 0.24,
     "eras": "1850-now",
     "wall": {
      "material": "weatherboard_painted",
@@ -201,11 +201,12 @@
     },
     "roof": {
      "materials": {
-      "concrete_tile": 0.5,
-      "pressed_metal_tile": 0.15,
-      "standing_seam": 0.1,
-      "asphalt_shingle": 0.15,
-      "slate": 0.1
+      "concrete_tile": 0.45,
+      "pressed_metal_tile": 0.13,
+      "asphalt_shingle": 0.12,
+      "fibre_cement": 0.1,
+      "slate": 0.1,
+      "standing_seam": 0.1
      },
      "fallback_palette": [
       {
@@ -233,8 +234,8 @@
     },
     "typical": {
      "storeys": 1,
-     "width_m": 11.0,
-     "depth_m": 8.0,
+     "width_m": 10.0,
+     "depth_m": 7.5,
      "roof_form": "gable",
      "pitch_deg": 38
     },
@@ -247,7 +248,7 @@
    {
     "id": "nor-farget-trehus",
     "label": "Coloured timber house, L plan",
-    "weight": 0.24,
+    "weight": 0.25,
     "eras": "1900-now",
     "wall": {
      "material": "timber_board_vertical",
@@ -365,32 +366,36 @@
    },
    {
     "id": "nor-ferdighus-1970",
-    "label": "Catalogue house of the 1970s and 1980s, brown stained",
-    "weight": 0.15,
-    "eras": "1965-1990",
+    "label": "Catalogue house of the 1960s to 1980s, brown stained or repainted",
+    "weight": 0.25,
+    "eras": "1960-1990",
     "note": "The exposed basement storey on the downhill side is not drawn.",
     "wall": {
      "material": "timber_board_vertical",
      "palette": [
       {
        "colour": "#4e3a2c",
-       "weight": 0.4
+       "weight": 0.3
       },
       {
        "colour": "#6b4a32",
-       "weight": 0.2
+       "weight": 0.12
       },
       {
        "colour": "#7d2e25",
        "weight": 0.15
       },
       {
-       "colour": "#5a5f58",
-       "weight": 0.1
+       "colour": "#f1efe8",
+       "weight": 0.18
+      },
+      {
+       "colour": "#8a8f8c",
+       "weight": 0.13
       },
       {
        "colour": "#d2a94e",
-       "weight": 0.15
+       "weight": 0.12
       }
      ]
     },
@@ -428,9 +433,10 @@
     },
     "roof": {
      "materials": {
-      "concrete_tile": 0.6,
-      "asphalt_shingle": 0.25,
-      "pressed_metal_tile": 0.15
+      "concrete_tile": 0.55,
+      "asphalt_shingle": 0.2,
+      "pressed_metal_tile": 0.13,
+      "fibre_cement": 0.12
      },
      "fallback_palette": [
       {
@@ -464,7 +470,7 @@
    {
     "id": "nor-funkis-ny",
     "label": "New box house, flat or mono-pitch roof",
-    "weight": 0.1,
+    "weight": 0.05,
     "eras": "2005-now",
     "wall": {
      "material": "timber_board_vertical",
@@ -538,8 +544,8 @@
     },
     "typical": {
      "storeys": 2,
-     "width_m": 10.0,
-     "depth_m": 8.0,
+     "width_m": 10.5,
+     "depth_m": 9.0,
      "roof_form": "shed",
      "pitch_deg": 8
     }
@@ -547,7 +553,7 @@
    {
     "id": "nor-svart-trehus",
     "label": "Black or dark stained gabled house",
-    "weight": 0.1,
+    "weight": 0.09,
     "eras": "1990-now",
     "wall": {
      "material": "timber_board_vertical",
@@ -734,7 +740,7 @@
    {
     "id": "nor-murvilla-pusset",
     "label": "Rendered masonry house",
-    "weight": 0.08,
+    "weight": 0.05,
     "eras": "1930-now",
     "wall": {
      "material": "render_smooth",
@@ -823,7 +829,7 @@
    {
     "id": "nor-rekkehus-tre",
     "label": "Timber row house",
-    "weight": 0.34,
+    "weight": 0.26,
     "eras": "1950-now",
     "wall": {
      "material": "timber_board_vertical",
@@ -918,7 +924,7 @@
    {
     "id": "nor-tomannsbolig",
     "label": "Two-family timber house",
-    "weight": 0.24,
+    "weight": 0.32,
     "eras": "1920-now",
     "wall": {
      "material": "weatherboard_painted",
@@ -1024,7 +1030,7 @@
    {
     "id": "nor-kjedehus-1970",
     "label": "Chain or atrium house, dark stained",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "1960-1985",
     "wall": {
      "material": "timber_board_vertical",
@@ -1101,7 +1107,7 @@
    {
     "id": "nor-rekkehus-nytt-moerkt",
     "label": "New row house, dark or grey boards",
-    "weight": 0.12,
+    "weight": 0.15,
     "eras": "2005-now",
     "wall": {
      "material": "timber_board_vertical",
@@ -1184,7 +1190,7 @@
    {
     "id": "nor-trehusrekke-by",
     "label": "Old wooden-town street house",
-    "weight": 0.12,
+    "weight": 0.06,
     "eras": "pre-1900",
     "wall": {
      "material": "weatherboard_painted",
@@ -1284,7 +1290,7 @@
    {
     "id": "nor-rekkehus-tegl",
     "label": "Brick row house, 1950s and 1960s",
-    "weight": 0.08,
+    "weight": 0.05,
     "eras": "1950-1975",
     "wall": {
      "material": "brick",
@@ -1354,13 +1360,110 @@
      "roof_form": "gable",
      "pitch_deg": 22
     }
+   },
+   {
+    "id": "nor-firemannsbolig",
+    "label": "Four-family timber house",
+    "weight": 0.08,
+    "eras": "1920-1960",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d2a94e",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a8f8c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9c4a8",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.9,
+     "storey_m": 2.6,
+     "width": 0.4,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.5
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.5,
+      "pressed_metal_tile": 0.15,
+      "standing_seam": 0.1,
+      "asphalt_shingle": 0.15,
+      "slate": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f3033",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6c6e70",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 16.0,
+     "depth_m": 9.5,
+     "roof_form": "hip",
+     "pitch_deg": 30
+    }
    }
   ],
   "apartment_block": [
    {
     "id": "nor-lavblokk-pusset",
     "label": "Rendered low block, 1945 to 1965",
-    "weight": 0.26,
+    "weight": 0.13,
     "eras": "1945-1965",
     "wall": {
      "material": "render_rough",
@@ -1460,7 +1563,7 @@
    {
     "id": "nor-blokk-tegl-1965",
     "label": "Brick or concrete four-storey block, flat roof",
-    "weight": 0.16,
+    "weight": 0.14,
     "eras": "1960-1985",
     "wall": {
      "material": "brick",
@@ -1541,13 +1644,13 @@
    },
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.12,
+    "weight": 0.1,
     "note": "The high slabs of the Oslo satellite towns and the larger cities."
    },
    {
     "id": "nor-bygaard-pusset",
     "label": "Rendered city tenement (bygard), 1870 to 1930",
-    "weight": 0.16,
+    "weight": 0.15,
     "eras": "1870-1930",
     "wall": {
      "material": "render_smooth",
@@ -1649,7 +1752,7 @@
    {
     "id": "nor-leilighetsbygg-trekledd",
     "label": "Timber-clad apartment building",
-    "weight": 0.12,
+    "weight": 0.2,
     "eras": "1995-now",
     "wall": {
      "material": "timber_board_vertical",
@@ -1743,104 +1846,8 @@
    },
    {
     "use": "intl-rainscreen-apartment-block",
-    "weight": 0.12
-   },
-   {
-    "id": "nor-firemannsbolig",
-    "label": "Four-family timber house",
-    "weight": 0.06,
-    "eras": "1920-1960",
-    "wall": {
-     "material": "weatherboard_painted",
-     "palette": [
-      {
-       "colour": "#f1efe8",
-       "weight": 0.4
-      },
-      {
-       "colour": "#d2a94e",
-       "weight": 0.25
-      },
-      {
-       "colour": "#8a8f8c",
-       "weight": 0.2
-      },
-      {
-       "colour": "#b9c4a8",
-       "weight": 0.15
-      }
-     ]
-    },
-    "trim": {
-     "colour": "#f1efe8"
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 2.9,
-     "storey_m": 2.6,
-     "width": 0.4,
-     "height": 0.5,
-     "sill_m": 0.85,
-     "frame_m": 0.07,
-     "frame": {
-      "colour": "#f1efe8"
-     },
-     "panes": [
-      2,
-      2
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#4e3a2c",
-       "weight": 0.5
-      },
-      {
-       "colour": "#f1efe8",
-       "weight": 0.5
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "concrete_tile": 0.5,
-      "pressed_metal_tile": 0.15,
-      "standing_seam": 0.1,
-      "asphalt_shingle": 0.15,
-      "slate": 0.1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#2f3033",
-       "weight": 0.45
-      },
-      {
-       "colour": "#6c6e70",
-       "weight": 0.15
-      },
-      {
-       "colour": "#a5492f",
-       "weight": 0.15
-      },
-      {
-       "colour": "#2a2a2c",
-       "weight": 0.15
-      },
-      {
-       "colour": "#4a4f57",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.4
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 16.0,
-     "depth_m": 9.5,
-     "roof_form": "hip",
-     "pitch_deg": 30
-    }
+    "weight": 0.28,
+    "note": "Blocks from 2001 on hold 41% of block dwellings (survey, nor-3); their look is judgement, no source on new facades was found."
    }
   ],
   "shop_office_lowrise": [
@@ -2252,7 +2259,7 @@
   "tower": [
    {
     "use": "intl-precast-residential-tower",
-    "weight": 0.4,
+    "weight": 0.5,
     "note": "Judgement; high-rise housing of the 1960s and 1970s.",
     "typical": {
      "storeys": 12
@@ -2260,15 +2267,15 @@
    },
    {
     "use": "intl-curtain-wall-tower",
-    "weight": 0.35,
-    "note": "Few in the country; city centres only.",
+    "weight": 0.2,
+    "note": "Few: five buildings over 100 m in the country, offices and hotels, mostly in Oslo (survey, nor-28).",
     "typical": {
      "storeys": 20
     }
    },
    {
     "use": "intl-rainscreen-tower",
-    "weight": 0.25,
+    "weight": 0.3,
     "note": "New residential towers of the 2010s and 2020s."
    }
   ],

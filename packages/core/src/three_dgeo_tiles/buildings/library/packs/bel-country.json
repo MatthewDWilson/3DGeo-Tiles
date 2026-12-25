@@ -1,40 +1,52 @@
 {
  "format": 1,
  "id": "bel-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "bel-country",
  "name": "Belgium",
  "description": "Belgium as a whole: facing brick everywhere, in terraced houses along the streets and roads, semi-detached pairs and detached villas; brick-faced apartment blocks with concrete balconies; stone and slate in the Ardennes; brick long farms and square courtyard farms.",
  "evidence": {
-  "survey": "none: this country is not in the building-style survey yet",
-  "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey; no sources were consulted and nothing is measured. Every share, size and colour is judgement. Weights follow population, so Flanders and Brussels count most. The stone districts of southern Wallonia, the coast and Brussels would each merit their own pack."
+  "survey": "docs/reference/building-styles/BEL.md",
+  "confidence": "medium",
+  "note": "Country-wide pack, revised from the country-level survey (BEL.md, 24 sources, 6 of them statistics). What rests on statistics: the weights of the house and apartment looks by period and by type (closed against half-open houses, open houses by period, the share built after 1981), house footprints and the small size of apartment buildings, all from the 2026 land-register tables (bel-1, bel-2) and an audit of detached houses (bel-9). What rests on literature: brick-faced cavity walls, the post-war house types, the farm types. What is still judgement: the split between looks of one period, roof materials, every colour, all looks since 1990 and all non-residential classes. Nothing is measured and no photograph was viewed. The stone districts of southern Wallonia, the coast and Brussels would each merit their own pack."
  },
  "looks": {
   "detached_house": [
    {
     "id": "bel-villa-brique-rouge",
-    "label": "Red-brown brick villa",
-    "weight": 0.3,
-    "eras": "1950-now",
+    "label": "Brick villa, red-brown or buff",
+    "weight": 0.38,
+    "eras": "1945-now",
     "wall": {
      "material": "brick",
      "palette": [
       {
        "colour": "#9c4a36",
-       "weight": 0.4
+       "weight": 0.3
       },
       {
        "colour": "#8a4a3a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#6e3b30",
        "weight": 0.2
       },
       {
+       "colour": "#6e3b30",
+       "weight": 0.12
+      },
+      {
        "colour": "#b5583a",
-       "weight": 0.15
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9a86a",
+       "weight": 0.14
+      },
+      {
+       "colour": "#d9c29a",
+       "weight": 0.08
+      },
+      {
+       "colour": "#b89a6a",
+       "weight": 0.06
       }
      ]
     },
@@ -45,8 +57,8 @@
      "shape": "landscape",
      "bay_m": 3.2,
      "storey_m": 2.7,
-     "width": 0.5,
-     "height": 0.5,
+     "width": 0.42,
+     "height": 0.45,
      "sill_m": 0.9,
      "frame_m": 0.07,
      "panes": [
@@ -88,33 +100,37 @@
     },
     "roof": {
      "materials": {
-      "concrete_tile": 0.5,
-      "clay_pantile": 0.5
+      "clay_pantile": 0.6,
+      "concrete_tile": 0.4
      },
      "fallback_palette": [
       {
        "colour": "#a5492f",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#7a3b2a",
-       "weight": 0.2
+       "weight": 0.18
       },
       {
        "colour": "#3d3f43",
-       "weight": 0.35
+       "weight": 0.37
       },
       {
        "colour": "#6b4a3a",
-       "weight": 0.15
+       "weight": 0.12
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.08
       }
      ],
      "eaves_m": 0.4
     },
     "typical": {
      "storeys": 2,
-     "width_m": 11.0,
-     "depth_m": 9.0,
+     "width_m": 12.0,
+     "depth_m": 10.0,
      "roof_form": "gable",
      "pitch_deg": 42.0
     },
@@ -125,116 +141,9 @@
     }
    },
    {
-    "id": "bel-villa-brique-claire",
-    "label": "Yellow or buff brick villa",
-    "weight": 0.15,
-    "eras": "1960-now",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#c9a86a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#d9c29a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#b89a6a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#c9b9a0",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.2,
-     "storey_m": 2.7,
-     "width": 0.5,
-     "height": 0.5,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ],
-     "frame": {
-      "colour": "#f2f0ea"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.25
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.2
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#243a55",
-       "weight": 0.08
-      },
-      {
-       "colour": "#7a2a26",
-       "weight": 0.07
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "concrete_tile": 0.55,
-      "clay_pantile": 0.45
-     },
-     "fallback_palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#3a3d40",
-       "weight": 0.25
-      },
-      {
-       "colour": "#4a4f57",
-       "weight": 0.15
-      }
-     ],
-     "eaves_m": 0.4
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 11.0,
-     "depth_m": 9.0,
-     "roof_form": "gable",
-     "pitch_deg": 40.0
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 1.0,
-     "width_share": 0.2
-    }
-   },
-   {
     "id": "bel-fermette",
     "label": "Fermette: long low farmhouse-style house",
-    "weight": 0.14,
+    "weight": 0.13,
     "eras": "1965-2000",
     "wall": {
      "material": "brick",
@@ -413,8 +322,8 @@
     },
     "typical": {
      "storeys": 2,
-     "width_m": 11.0,
-     "depth_m": 9.0,
+     "width_m": 12.0,
+     "depth_m": 10.0,
      "roof_form": "flat"
     },
     "porch": {
@@ -426,7 +335,7 @@
    {
     "id": "bel-bungalow-brique",
     "label": "Brick bungalow",
-    "weight": 0.1,
+    "weight": 0.11,
     "eras": "1960-1985",
     "wall": {
      "material": "brick",
@@ -498,9 +407,10 @@
     },
     "roof": {
      "materials": {
-      "concrete_tile": 0.6,
-      "fibre_cement": 0.2,
-      "membrane": 0.2
+      "concrete_tile": 0.5,
+      "asphalt_shingle": 0.2,
+      "fibre_cement": 0.15,
+      "membrane": 0.15
      },
      "fallback_palette": [
       {
@@ -537,9 +447,122 @@
     }
    },
    {
+    "id": "bel-maison-ancienne-brique",
+    "label": "Old brick detached house",
+    "weight": 0.1,
+    "eras": "pre-1945",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#8a4a3a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6e3b30",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9c4a36",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.9,
+     "width": 0.36,
+     "height": 0.52,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "shutters": 0.2,
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.08
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.07
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.75,
+      "slate": 0.15,
+      "fibre_cement": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9a9a94",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.15
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 42.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.5,
+     "width_share": 0.15
+    }
+   },
+   {
     "id": "bel-maison-pierre-ardenne",
     "label": "Stone house of the Ardennes and Condroz",
-    "weight": 0.1,
+    "weight": 0.07,
     "eras": "pre-1950",
     "wall": {
      "material": "stone_rubble",
@@ -714,8 +737,8 @@
     },
     "typical": {
      "storeys": 2,
-     "width_m": 11.0,
-     "depth_m": 9.0,
+     "width_m": 12.0,
+     "depth_m": 10.0,
      "roof_form": "gable",
      "pitch_deg": 40.0
     },
@@ -730,7 +753,7 @@
    {
     "id": "bel-rijwoning-brique",
     "label": "Brick terraced house",
-    "weight": 0.34,
+    "weight": 0.26,
     "eras": "1880-1960",
     "wall": {
      "material": "brick",
@@ -829,7 +852,7 @@
     "typical": {
      "storeys": 2,
      "width_m": 6.0,
-     "depth_m": 10.0,
+     "depth_m": 12.0,
      "roof_form": "gable",
      "pitch_deg": 40.0
     },
@@ -842,7 +865,7 @@
    {
     "id": "bel-halfopen-brique",
     "label": "Semi-detached brick pair",
-    "weight": 0.18,
+    "weight": 0.3,
     "eras": "1950-now",
     "wall": {
      "material": "brick",
@@ -914,8 +937,8 @@
     },
     "roof": {
      "materials": {
-      "concrete_tile": 0.55,
-      "clay_pantile": 0.45
+      "concrete_tile": 0.45,
+      "clay_pantile": 0.55
      },
      "fallback_palette": [
       {
@@ -939,8 +962,8 @@
     },
     "typical": {
      "storeys": 2,
-     "width_m": 14.0,
-     "depth_m": 9.0,
+     "width_m": 16.0,
+     "depth_m": 11.0,
      "roof_form": "gable",
      "pitch_deg": 40.0
     },
@@ -953,7 +976,7 @@
    {
     "id": "bel-maison-bourgeoise",
     "label": "Bourgeois town house",
-    "weight": 0.14,
+    "weight": 0.09,
     "eras": "1870-1930",
     "wall": {
      "material": "render_smooth",
@@ -1065,7 +1088,7 @@
    {
     "id": "bel-rijwoning-facade-peinte",
     "label": "Painted or rendered terraced house",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "1880-1960",
     "wall": {
      "material": "render_smooth",
@@ -1181,7 +1204,7 @@
    {
     "id": "bel-maison-ouvriere",
     "label": "Workers' row house",
-    "weight": 0.12,
+    "weight": 0.15,
     "eras": "1860-1930",
     "wall": {
      "material": "brick",
@@ -1271,8 +1294,8 @@
     },
     "typical": {
      "storeys": 2,
-     "width_m": 4.8,
-     "depth_m": 8.0,
+     "width_m": 5.0,
+     "depth_m": 10.0,
      "roof_form": "gable",
      "pitch_deg": 38.0
     },
@@ -1374,7 +1397,7 @@
    {
     "id": "bel-appartement-brique-1960",
     "label": "Brick-faced block with concrete balconies",
-    "weight": 0.28,
+    "weight": 0.3,
     "eras": "1955-1985",
     "wall": {
      "material": "brick",
@@ -1457,8 +1480,8 @@
      "kind": "concrete balconies across the front"
     },
     "typical": {
-     "storeys": 6,
-     "width_m": 24.0,
+     "storeys": 5,
+     "width_m": 18.0,
      "depth_m": 13.0,
      "roof_form": "flat"
     },
@@ -1662,7 +1685,7 @@
    {
     "id": "bel-immeuble-ancien-enduit",
     "label": "Old town apartment building",
-    "weight": 0.12,
+    "weight": 0.18,
     "eras": "1890-1940",
     "wall": {
      "material": "render_smooth",
@@ -1764,12 +1787,12 @@
    },
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.12,
-    "note": "Social housing slabs of the 1960s and 1970s."
+    "weight": 0.06,
+    "note": "Social housing slabs of the 1960s and 1970s; halved, since the average building holds under seven dwellings."
    },
    {
     "use": "intl-precast-apartment-block",
-    "weight": 0.1
+    "weight": 0.08
    }
   ],
   "shop_office_lowrise": [
@@ -2701,13 +2724,13 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.2,
-    "4": 0.3,
+    "3": 0.3,
+    "4": 0.32,
     "5": 0.15,
-    "6": 0.12,
-    "8": 0.12,
-    "10": 0.06,
-    "12": 0.05
+    "6": 0.1,
+    "8": 0.07,
+    "10": 0.04,
+    "12": 0.02
    },
    "storey_m": 2.9,
    "roof_forms": {

@@ -10,7 +10,7 @@ Regional building style packs and the materials they draw on (ADR 0115; workstre
 |---|---|
 | `VERSION` | The library's version. Any change to a locked file is a new version. |
 | `materials.json` | Wall and roof materials, shared by all packs: a generator name, its parameters in metres, the real repeat, roughness and credit. |
-| `packs/<region_id>.json` | One pack per survey region; ids are those of `docs/reference/building-styles/tables/regions.csv`. For a country the survey does not cover yet, one country-wide pack `<iso3>-country`, written from general knowledge and marked low confidence until the survey reaches it. |
+| `packs/<region_id>.json` | One pack per survey region; ids are those of `docs/reference/building-styles/tables/regions.csv`. For a country without survey regions, one country-wide pack `<iso3>-country`: revised from the country's survey page (`docs/reference/building-styles/<ISO3>.md`, one region for the whole country). |
 | `shared.json` | Looks that are the same in many countries (ids start `intl-`): a curtain-wall tower, a steel portal shed. A pack takes one with `{"use": id, "weight": w}` and may override `typical`, `wall_palette` and `roof`. |
 | `national/<iso3>.json` | Looks used in more than one region of a country, taken the same way by that country's packs. |
 | `pack.schema.json`, `shared.schema.json`, `national.schema.json`, `materials.schema.json` | JSON Schemas. `three_dgeo_tiles.buildings.packs` validates every file and adds the cross-checks a schema cannot express. |

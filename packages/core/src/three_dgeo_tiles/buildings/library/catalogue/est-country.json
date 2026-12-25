@@ -4,161 +4,167 @@
  ],
  "licence": "CC-BY-4.0",
  "looks": {
-  "est-black-timber-house": {
-   "description": "Dark variant, a real and growing type: a plain gabled house clad in black or tarred-brown vertical boards with a black sheet-metal roof and no eaves.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
-  },
   "est-boarded-barn": {
    "description": "Timber barn, hay shed or store in grey weathered or red-painted vertical boards.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement: none of the 30 sources of the survey (7 of them statistics) describes this look or gives its share. Weight, colours, sizes and window figures are kept from the first draft, which was the writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-brick-walk-up": {
-   "description": "Four- or five-storey walk-up block of white sand-lime or red brick with a flat or very low roof, small balconies and several stair entrances; in every town, and in two- and three-storey form in the former collective-farm settlements.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. The split between brick and panel walk-ups is unsure.",
+   "description": "Three- to five-storey walk-up block of white sand-lime brick (later of ash blocks) with a low gable roof, small balconies and several stair entrances; series 1-317 and its kin, in almost every town.",
+   "evidence": "Series 1-317: two to five storeys, sand-lime brick, low gable roofs, built mainly 1960-1970 in almost every town (est-14, est-15, est-27); the roof was changed from flat to a low gable for that reason. Flats of 1961-1990 are about 62% of all flats (est-2), so the Soviet-era looks rose from 0.50 to 0.64; the split between brick and panel is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-city-stone-building": {
    "description": "Three- to five-storey rendered building of 1890 to 1940 in the centres of Tallinn, Tartu and Pärnu, with shopfronts below; plain 1930s fronts are as common as ornamented ones.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement: none of the 30 sources of the survey (7 of them statistics) describes this look or gives its share. Weight, colours, sizes and window figures are kept from the first draft, which was the writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-collective-farm-cowshed": {
    "description": "The long low cowshed, sty or store of the collective and state farms: white sand-lime brick or concrete panels, a row of small windows, a shallow gable roof of fibre-cement sheet; many are ruinous, others re-roofed and in use.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement: none of the 30 sources of the survey (7 of them statistics) describes this look or gives its share. Weight, colours, sizes and window figures are kept from the first draft, which was the writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-dark-row-house": {
    "description": "Dark variant. One house of a row, in black or dark grey boards with a flat roof.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement: none of the 30 sources of the survey (7 of them statistics) describes this look or gives its share. Weight, colours, sizes and window figures are kept from the first draft, which was the writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-farmhouse": {
    "description": "The country house: a long low single-storey log house, boarded and painted or left grey, under a gable or half-hipped roof now of fibre cement or sheet metal (once thatch or shingle).",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Thatch survives mostly on the islands and in the west.",
+   "evidence": "Long low log farmhouses with half-hipped roofs are described for the south (est-19) and log houses were the main rural type before the war (est-9). Roof materials follow the surveyed log houses: asbestos-cement sheet 74%, metal 14%, shingle 3%, reed 3% (est-9). The weight within the pre-war 0.30 is judgement, as are colours and sizes.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-fieldstone-byre": {
    "description": "Byre or stable with walls of split granite fieldstone (limestone in the north and on the islands), boarded gables and a fibre-cement or sheet-metal gable roof; on farms and former manors.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement: none of the 30 sources of the survey (7 of them statistics) describes this look or gives its share. Weight, colours, sizes and window figures are kept from the first draft, which was the writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-individual-house-fifties": {
    "description": "The self-built 'individuaalelamu' of the garden suburbs (Nõmme, Tartu's Tammelinn and every town): one storey and a lived-in attic under a steep gable roof of fibre-cement sheet, rough render in grey, cream or yellow, a small enclosed porch.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Houses of the 1950s in rows with uniform gable roofs are mentioned in est-20; nothing else describes them. Houses of 1946-1990 are about 0.48 of the stock by derivation from census figures (est-1, est-2, est-9), so the three Soviet-era looks rose from 0.36 to 0.46; the split between them is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-limestone-factory": {
    "description": "Mill, works or warehouse of grey limestone or red brick from before 1940, of two to four storeys with rows of arched windows: Tallinn's port and rail quarters, Narva, Sindi.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Narva's are red brick; the palette carries a brick share.",
+   "evidence": "Judgement: none of the 30 sources of the survey (7 of them statistics) describes this look or gives its share. Weight, colours, sizes and window figures are kept from the first draft, which was the writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-log-granary": {
    "description": "Small log store, granary or sauna in the farmyard, grey unpainted logs under a gable roof.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement: none of the 30 sources of the survey (7 of them statistics) describes this look or gives its share. Weight, colours, sizes and window figures are kept from the first draft, which was the writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-new-apartment-block": {
    "description": "Block of three to six storeys built since 2000: white or grey render with timber-boarded or dark panelled parts, a flat roof, balconies with glass or slatted fronts.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "About 30,000 flats per decade since 1990 against 90,000 to 120,000 per decade in 1961-1990 (est-2), and 11.2% of the 17,167 buildings added in 2012-2021 are blocks (est-1): the recent looks fell from 0.28 to 0.16 and the shared rainscreen block was dropped. No source describes new blocks; the look is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-new-render-house": {
    "description": "Recent white- or grey-rendered house with parts in timber boards, large dark-framed windows and a flat or single-pitch roof, on an L plan.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Lowered with the other recent looks (0.38 to 0.24 together) because houses since 1990 are about 0.22 of the stock (est-1, est-2). No source describes new houses; the look is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-new-row-house": {
    "description": "One house of a row. Two-storey row house of the new suburbs: light render or boards with darker boarded panels, a flat or single-pitch roof, a canopy over the door.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement: none of the 30 sources of the survey (7 of them statistics) describes this look or gives its share. Weight, colours, sizes and window figures are kept from the first draft, which was the writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-new-timber-house": {
    "description": "The house of the new suburbs around Tallinn and Tartu: timber frame or block, horizontal or vertical boards in white, grey, pale yellow or Swedish red, a gable roof of dark sheet metal or concrete tile, an L plan with a carport or terrace wing.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Houses since 1990 are about 0.22 of the stock: 10,000 to 30,000 houses were completed per decade and about 14,100 in 2012-2021 (est-1, est-2), so the recent looks fell from 0.38 to 0.24. The black boarded house of the first draft is now a 0.14 share of this look's palette. No source describes new houses; the look is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-old-boarded-house": {
    "description": "Pre-war timber house of one or one-and-a-half storeys with painted horizontal boards, white corner boards and window surrounds, a gable roof of sheet metal or fibre cement and a glazed porch: small towns, the resort towns and older suburbs.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "About 30% of detached houses are older than the Second World War and 61% of all have a timber structure (est-9, est-10), so the two pre-war timber looks together rose from 0.26 to 0.30. Boarding and limestone or granite foundations are as found on surveyed log houses (est-9); the roof now leans to asbestos-cement sheet, 74% in that sample. Colours and windows are judgement; no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-old-town-house": {
    "description": "One house of a row. Two- or three-storey limestone house, rendered and painted in pale colours, with a steep clay-tiled roof: the old towns of Tallinn, Tartu, Pärnu, Kuressaare and Haapsalu.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement: none of the 30 sources of the survey (7 of them statistics) describes this look or gives its share. Weight, colours, sizes and window figures are kept from the first draft, which was the writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-paired-house": {
    "description": "Drawn as the pair. Two houses under one gable roof, rendered or boarded, from the 1950s to today.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement: none of the 30 sources of the survey (7 of them statistics) describes this look or gives its share. Weight, colours, sizes and window figures are kept from the first draft, which was the writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
+  },
+  "est-postwar-boarded-house": {
+   "description": "Self-built timber house of the first Soviet decades: log or frame walls under painted horizontal boards, one storey and an attic under a steep gable roof of asbestos-cement sheet, a small enclosed porch.",
+   "evidence": "Added by the revision. 61% of detached houses have a timber structure (est-10) while only 30% are pre-war (est-9), so a good part of the Soviet-era houses must be timber, which the first draft drew only in render and brick. No source describes the look: form, boarding, colours and the weight of 0.13 are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-precast-concrete-hall": {
    "description": "Factory or depot hall of precast concrete frames and wall panels with strip windows and a flat or very low roof; many stand part empty.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement: none of the 30 sources of the survey (7 of them statistics) describes this look or gives its share. Weight, colours, sizes and window figures are kept from the first draft, which was the writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-rendered-shop-house": {
    "description": "Two- or three-storey rendered stone or brick building on a town street, shopfronts below.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement: none of the 30 sources of the survey (7 of them statistics) describes this look or gives its share. Weight, colours, sizes and window figures are kept from the first draft, which was the writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-silicate-brick-house": {
    "description": "Two-storey house of bare white sand-lime brick with a low gable or flat roof, wide windows, a garage in the ground floor and a balcony; the late-Soviet private house.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Sand-lime brick was made in Estonia from 1910 and its quality varied in the 1980s (est-16, est-20); houses were limited to 90 m2 until 1987 (est-20). No source gives the share of brick houses: the weight is judgement inside the 0.46 of Soviet-era houses.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-silicate-brick-workshop": {
    "description": "Workshop, repair hall or garage block of white sand-lime brick with a flat or low roof and tall doors, in every industrial quarter and former collective-farm yard.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement: none of the 30 sources of the survey (7 of them statistics) describes this look or gives its share. Weight, colours, sizes and window figures are kept from the first draft, which was the writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-soviet-row-house": {
    "description": "One house of a row. Two-storey row house of white sand-lime brick with boarded panels under the windows and a flat or low roof, built by collective farms and co-operatives.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement: none of the 30 sources of the survey (7 of them statistics) describes this look or gives its share. Weight, colours, sizes and window figures are kept from the first draft, which was the writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-stalin-era-block": {
    "description": "Two- to five-storey rendered brick block of the first post-war years, with tall storeys, plaster surrounds and cornice and a hip roof of sheet metal or fibre cement.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Flats from before 1961 are about a fifth of all flats (est-2); this look and the wooden apartment house share that. No source describes blocks of the 1940s and 1950s: the look is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
+  },
+  "est-two-storey-brick-block": {
+   "description": "Two-storey block with one stair and eight flats, of white sand-lime brick under a low gable roof of asbestos-cement sheet; built mainly in the countryside and in small towns.",
+   "evidence": "Added by the revision: a two-storey version of the walk-up with one stair and eight flats was built mainly in the countryside (est-15), and blocks on Hiiumaa average nine flats (est-1). Its weight of 0.12, colours and sizes are judgement; no count was found.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-wooden-apartment-house": {
    "description": "The 'Tallinn house' and its kin (Kalamaja, Pelgulinn, Tartu's Karlova and Supilinn, Pärnu): two- or three-storey boarded timber house of several flats, symmetrical about a central stair (in Tallinn of limestone), painted boards with white surrounds, a sheet-metal roof.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "About 1,000 Lender houses of 1900-1914 (two storeys, horizontal boards, limestone plinth, gable roof) and over 500 Tallinn houses of 1920-1935 (timber with a stone stairwell) remain in Tallinn (est-12, est-13); workers' wooden apartment houses in Kalamaja date from after 1870 (est-24). Flats from before 1961 are about a fifth (est-2). Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   },
   "est-wooden-shop-house": {
    "description": "One- or two-storey boarded timber house on a small-town main street with a shop below.",
-   "evidence": "The writer's general knowledge of Estonia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement: none of the 30 sources of the survey (7 of them statistics) describes this look or gives its share. Weight, colours, sizes and window figures are kept from the first draft, which was the writer's general knowledge.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/EST.md"
   }
  }
 }

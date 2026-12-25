@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "chl-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "chl-country",
  "name": "Chile",
  "description": "Chile as a whole: low houses of rendered or bare brick masonry and of timber, almost all under light pitched roofs of zinc sheet; paired and row social housing; walk-up housing blocks; tall concrete apartment towers in Santiago and the coastal cities; steel sheds; adobe and timber farmhouses.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/CHL.md",
   "confidence": "low",
-  "note": "A first draft for the whole country, weighted by where people live (Santiago and the central valley most). The writer's general knowledge of the country, not the survey; no sources consulted. Every share, colour and size is judgement; nothing is measured."
+  "note": "Revised from the country survey (docs/reference/building-styles/CHL.md). Resting on statistics: houses against flats (census 2024, chl-1); detached houses, pairs and rows (household survey 2022, older people only, chl-6); masonry, timber-framed and adobe houses and the height and material of apartment buildings (census and permit model, chl-8; chl-1; chl-7); roof coverings (chl-1, chl-6); rural walls (chl-8). Still judgement: bare against rendered brick, the cladding of timber houses, every colour, window and size, and all shop, office and shed weights. No photograph was viewed, nothing is measured from a built site and no person has checked it. Weighted by where people live (Santiago and the central valley most). Confidence set to low when the pack was staged: the split between detached, paired and row houses comes from a table for people aged 60 and over only."
  },
  "no_lidar": {
   "detached_house": {
@@ -51,10 +51,12 @@
    "storeys": {
     "3": 0.2,
     "4": 0.3,
-    "5": 0.2,
+    "5": 0.14,
     "7": 0.12,
-    "9": 0.1,
-    "12": 0.08
+    "9": 0.08,
+    "12": 0.08,
+    "16": 0.05,
+    "20": 0.03
    },
    "storey_m": 2.6,
    "roof_forms": {
@@ -135,7 +137,7 @@
    {
     "id": "chl-casa-albanileria-un-piso",
     "label": "Single-storey rendered masonry house under a zinc roof",
-    "weight": 0.26,
+    "weight": 0.25,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -259,7 +261,7 @@
    {
     "id": "chl-casa-dos-pisos-mixta",
     "label": "Two-storey house, masonry below and a light upper floor",
-    "weight": 0.2,
+    "weight": 0.18,
     "eras": "1970-now",
     "wall": {
      "material": "render_smooth",
@@ -343,10 +345,10 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.6,
-      "concrete_tile": 0.2,
-      "asphalt_shingle": 0.1,
-      "fibre_cement": 0.1
+      "corrugated_metal": 0.7,
+      "concrete_tile": 0.12,
+      "asphalt_shingle": 0.06,
+      "fibre_cement": 0.12
      },
      "fallback_palette": [
       {
@@ -383,7 +385,7 @@
    {
     "id": "chl-casa-madera-tinglado",
     "label": "Painted weatherboard house under a zinc roof",
-    "weight": 0.16,
+    "weight": 0.18,
     "eras": "1900-now",
     "wall": {
      "material": "weatherboard_painted",
@@ -569,8 +571,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.6,
-      "concrete_tile": 0.2,
+      "corrugated_metal": 0.7,
+      "concrete_tile": 0.1,
       "fibre_cement": 0.2
      },
      "fallback_palette": [
@@ -602,13 +604,18 @@
      "width_m": 8.5,
      "depth_m": 8.0,
      "roof_form": "gable",
-     "pitch_deg": 20
+     "pitch_deg": 20,
+     "plan": "L",
+     "wing_m": [
+      3.5,
+      3.0
+     ]
     }
    },
    {
     "id": "chl-casa-liviana-fibrocemento",
     "label": "Light timber house clad in fibre-cement or zinc sheet",
-    "weight": 0.1,
+    "weight": 0.11,
     "eras": "1965-now",
     "wall": {
      "material": "fibre_cement_sheet",
@@ -915,7 +922,7 @@
    {
     "id": "chl-casa-pareada-un-piso",
     "label": "Pair of single-storey social houses",
-    "weight": 0.28,
+    "weight": 0.34,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -1034,7 +1041,7 @@
    {
     "id": "chl-casa-pareada-dos-pisos",
     "label": "Pair of two-storey houses",
-    "weight": 0.22,
+    "weight": 0.28,
     "eras": "1980-now",
     "wall": {
      "material": "render_smooth",
@@ -1154,7 +1161,7 @@
    {
     "id": "chl-vivienda-social-hilera",
     "label": "Two-storey brick social row house (one house of a row)",
-    "weight": 0.2,
+    "weight": 0.17,
     "eras": "1980-2005",
     "wall": {
      "material": "brick",
@@ -1245,7 +1252,7 @@
    {
     "id": "chl-casa-continua-adobe",
     "label": "Old continuous-front house of one tall storey (one house of a row)",
-    "weight": 0.14,
+    "weight": 0.08,
     "eras": "to 1940",
     "wall": {
      "material": "adobe",
@@ -1363,7 +1370,7 @@
    {
     "id": "chl-townhouse-nuevo",
     "label": "New three-storey row house (one house of a row)",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -1444,7 +1451,7 @@
    {
     "id": "chl-casa-cerro-calamina",
     "label": "Hill house clad in painted corrugated iron (one house of a row)",
-    "weight": 0.06,
+    "weight": 0.05,
     "eras": "1880-1940",
     "wall": {
      "material": "metal_ribbed",
@@ -1567,7 +1574,7 @@
    {
     "id": "chl-block-social",
     "label": "Walk-up social housing block",
-    "weight": 0.3,
+    "weight": 0.28,
     "eras": "1960-now",
     "wall": {
      "material": "brick",
@@ -1665,7 +1672,7 @@
    {
     "id": "chl-edificio-hormigon-balcones",
     "label": "Concrete apartment building with balconies",
-    "weight": 0.3,
+    "weight": 0.34,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -1766,7 +1773,7 @@
    {
     "id": "chl-edificio-ladrillo",
     "label": "Brick-faced apartment building",
-    "weight": 0.12,
+    "weight": 0.1,
     "eras": "1975-2000",
     "wall": {
      "material": "brick",
@@ -1855,7 +1862,7 @@
    {
     "id": "chl-edificio-antiguo-centro",
     "label": "Older rendered city apartment building",
-    "weight": 0.1,
+    "weight": 0.07,
     "eras": "1925-1960",
     "wall": {
      "material": "render_smooth",
@@ -1958,11 +1965,11 @@
    },
    {
     "use": "intl-precast-apartment-block",
-    "weight": 0.1
+    "weight": 0.08
    },
    {
     "use": "intl-glazed-apartment-block",
-    "weight": 0.08
+    "weight": 0.13
    }
   ],
   "shop_office_lowrise": [
@@ -2538,7 +2545,7 @@
    {
     "id": "chl-torre-residencial-hormigon",
     "label": "Concrete residential tower with balconies",
-    "weight": 0.5,
+    "weight": 0.55,
     "eras": "1990-now",
     "wall": {
      "material": "render_smooth",
@@ -2626,7 +2633,7 @@
      "width_share": 0.2
     },
     "typical": {
-     "storeys": 24,
+     "storeys": 28,
      "width_m": 40.0,
      "depth_m": 16.0,
      "roof_form": "flat"
@@ -2634,15 +2641,15 @@
    },
    {
     "use": "intl-curtain-wall-tower",
-    "weight": 0.22
+    "weight": 0.2
    },
    {
     "use": "intl-glass-condo-tower",
-    "weight": 0.18
+    "weight": 0.17
    },
    {
     "use": "intl-precast-office-tower",
-    "weight": 0.1
+    "weight": 0.08
    }
   ],
   "industrial_shed": [
@@ -2773,7 +2780,7 @@
    {
     "id": "chl-casa-campo-madera",
     "label": "Timber farmhouse under a zinc roof",
-    "weight": 0.25,
+    "weight": 0.31,
     "eras": "1900-now",
     "wall": {
      "material": "weatherboard_painted",
@@ -2984,7 +2991,7 @@
    {
     "id": "chl-casa-campo-albanileria",
     "label": "Masonry farmhouse under a zinc roof",
-    "weight": 0.15,
+    "weight": 0.17,
     "eras": "1970-now",
     "wall": {
      "material": "render_smooth",
@@ -3103,7 +3110,7 @@
    {
     "id": "chl-casa-patronal-adobe",
     "label": "Adobe estate house with a corridor on posts",
-    "weight": 0.15,
+    "weight": 0.07,
     "eras": "to 1930",
     "wall": {
      "material": "adobe",

@@ -6,213 +6,213 @@
  "looks": {
   "lao-animal-shed": {
    "description": "A post-and-tin shelter for buffalo, cattle, pigs or the hand tractor.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / rural_farm; no source for this look"
   },
   "lao-bamboo-house": {
    "description": "The upland and poor rural house: a timber frame walled in split or woven bamboo, on low posts or on the ground, under grass thatch or tin.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Woven bamboo has no material; pale timber boards stand for it.",
+   "evidence": "Bamboo walls are 14.2% of households, a third in Oudomxay and Bokeo, and light roofs 7.6% (lao-1); bamboo lattice and mat walls in the 2017 sample (lao-3, lao-11). Size and colours are judgement. Woven bamboo has no material; pale timber boards stand for it.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / detached_house; sources lao-1;lao-3;lao-11"
   },
   "lao-block-shed-tin-roof": {
    "description": "Stores, repair shops, rice mills and small factories in plastered block or brick under steel trusses and tin.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / industrial; no source for this look"
   },
   "lao-colonial-commercial-building": {
    "description": "An ochre or white building with shuttered windows and a tiled hip roof in the old quarters of the Mekong towns.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / shop_commercial; no source for this look"
   },
   "lao-colonial-shophouse": {
    "description": "One house of a row: the French-period and Chinese-Vietnamese shophouse of Luang Prabang, Vientiane, Thakhek, Savannakhet and Pakse, with louvred shutters, folding timber doors and a tiled roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Colonial row houses of thick plastered brick with stucco ornament under gable or hip roofs of clay tile, double-lap tile or zinc; 3.5-4.0 m floor to floor, 16-24 m deep (lao-7, Thakhek only). The weight and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / terrace_row; sources lao-7"
   },
   "lao-farm-brick-house": {
    "description": "A village house rebuilt with a plastered brick ground floor, or wholly in brick.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Brick or concrete walls are 28.7% of rural households with roads (lao-1); half-brick and brick village houses are increasing (lao-4). Form and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / rural_farm; sources lao-1;lao-4"
   },
   "lao-farm-stilt-house": {
    "description": "The village house: boarded timber on tall posts under tin, the loom, buffalo and firewood below.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Rural walls are wood in 52-64% of households; rural roofs zinc about 55% and tile or sipax 28-35% (lao-1); stilt houses the majority in a village (lao-4). Size and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / rural_farm; sources lao-1;lao-4"
   },
   "lao-field-hut": {
    "description": "A small raised shelter of bamboo and thatch in the paddy or upland field.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / rural_farm; no source for this look"
   },
   "lao-flats-over-shops": {
    "description": "A block of shophouses built as one, with let rooms and flats on the upper floors.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / apartment; no source for this look"
   },
   "lao-half-masonry-stilt-house": {
-   "description": "Today's commonest lowland house: the old timber house on posts with the ground floor walled in plastered brick, the upper floor still boarded, a wide gable roof of coloured metal sheets or tiles and a veranda.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The upper floor is timber; only one wall material can be shown.",
+   "description": "A common and growing lowland house: the old timber house on posts with the ground floor walled in plastered brick, the upper floor still boarded, a wide gable roof of coloured metal sheets or tiles and a veranda.",
+   "evidence": "Stilt houses rebuilt as two-storey half-brick houses are increasing in a village north of Vientiane (lao-4); half-wood, half-concrete houses on posts in Vientiane (lao-5). The roof shares follow the census and the 2017 sample: zinc about half, fibre-cement sheet most of the rest, ceramic tile about 1% (lao-1, lao-2). How many there are is judgement. The upper floor is timber; only one wall material can be shown.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / detached_house; sources lao-1;lao-2;lao-4;lao-5"
   },
   "lao-hotel-condominium-tower": {
    "description": "One of the few towers of Vientiane and the special economic zones: fourteen to twenty-five storeys of painted concrete and glass.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Very few tall buildings: four listed in Vientiane, the tallest a 138 m hotel (lao-10). Materials and weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / office; sources lao-10"
   },
   "lao-hotel-tiled-roof": {
    "description": "A white four- to six-storey hotel, bank or government building crowned with a steep red-tiled roof in the national style.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / office; no source for this look"
   },
   "lao-l-plan-villa": {
    "description": "A larger villa with a forward wing and the entrance porch in the angle.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Brick or concrete walls are 41.2% of households, 69.1% in towns (lao-1); modern ground-level reinforced-concrete houses in Vientiane (lao-5, lao-6). The weight, roof colours and form are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / detached_house; sources lao-1;lao-5;lao-6"
   },
   "lao-market-hall": {
    "description": "The town market: stalls under wide tin roofs on steel trusses.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / shop_commercial; no source for this look"
   },
   "lao-midrise-condominium": {
    "description": "A recent lift-served condominium block, mostly Chinese-built, in Vientiane and the border zones.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / apartment; no source for this look"
   },
   "lao-modern-townhouse": {
    "description": "One house of a row in a recent estate or along a new road in Vientiane.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / terrace_row; no source for this look"
   },
   "lao-older-state-flats": {
    "description": "Plain three- to five-storey staff housing blocks of the 1960s to 1980s in Vientiane.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Rare; the writer is not sure how many stand.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement. Rare; the writer is not sure how many stand.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / apartment; no source for this look"
   },
   "lao-panel-front-shop": {
    "description": "A bank branch, minimart or phone shop behind composite panels and glass.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / shop_commercial; no source for this look"
   },
   "lao-panel-glass-office": {
    "description": "A bank or company office with a panel and glass front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / office; no source for this look"
   },
   "lao-rendered-commercial-midrise": {
    "description": "Shops, offices and clinics in four to seven storeys of painted concrete.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / office; no source for this look"
   },
   "lao-rendered-villa": {
    "description": "The new house of Vientiane's suburbs and the provincial towns: plastered brick on a concrete frame, columns and a balcony, a big hipped or stepped-gable roof of red or blue tiles or metal tile sheets, a walled yard.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Brick or concrete walls are 41.2% of households, 69.1% in towns (lao-1); modern ground-level reinforced-concrete houses in Vientiane (lao-5, lao-6). The weight, roof colours and form are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / detached_house; sources lao-1;lao-5;lao-6"
   },
   "lao-rental-room-row": {
    "description": "One room of a row: single-storey lines of rented rooms for students and workers in Vientiane and the provincial capitals.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / terrace_row; no source for this look"
   },
   "lao-rice-barn": {
    "description": "The small raised granary of boards or bamboo that stands beside nearly every village house.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / rural_farm; no source for this look"
   },
   "lao-roadside-shop": {
    "description": "A single-storey shop of timber, block and tin, open at the front under an awning.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / shop_commercial; no source for this look"
   },
   "lao-sawmill-shed": {
    "description": "A long tin roof on timber posts, part boarded, over a sawmill or furniture works.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / industrial; no source for this look"
   },
   "lao-serviced-apartment": {
    "description": "A five- to eight-storey apartment building in central Vientiane.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / apartment; no source for this look"
   },
   "lao-shophouse": {
    "description": "One house of a row: the two- to four-storey shophouse of every town centre and main road, a folding gate below and balconies above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Modern row houses on a concrete frame with half-brick walls, fronts of 3.0-4.5 m and 16-24 m deep, shops below (lao-7, Thakhek only). The weight, storeys and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / terrace_row; sources lao-7"
   },
   "lao-shophouse-shop": {
    "description": "One house of a row: a shop, restaurant or workshop open to the street under a signboard, a dwelling above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Shops below and dwellings above in the row houses of Thakhek (lao-7). The weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / shop_commercial; sources lao-7"
   },
   "lao-single-storey-brick-house": {
    "description": "A ground-level house of plastered brick or block under coloured sheets with a tiled front terrace.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "One-storey brick houses are increasing in villages (lao-4) and house single families in Vientiane (lao-6). The weight, size and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / detached_house; sources lao-4;lao-6"
   },
   "lao-small-apartment-block": {
    "description": "Two to four storeys of rooms or small flats off an open gallery, let to students, workers and foreigners; apartments are few in Laos.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / apartment; no source for this look"
   },
   "lao-stilt-house-kitchen-wing": {
    "description": "A timber house on posts with a lower kitchen wing joined to it by the veranda.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / detached_house; no source for this look"
   },
   "lao-timber-shop-row": {
    "description": "One house of a row in a small market town: an open shop below, a boarded room above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours, sizes, windows and roof shares are the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / terrace_row; no source for this look"
   },
   "lao-timber-stilt-house": {
    "description": "The traditional lowland Lao house: a boarded timber living floor on tall posts, a veranda reached by an outside stair, shuttered windows, the bare wood weathered brown.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Wood walls are 43.3% of households and 52-64% in rural areas (lao-1, lao-3); the stilt house is still the majority in a village surveyed (lao-4). The roof shares follow the census and the 2017 sample: zinc about half, fibre-cement sheet most of the rest, ceramic tile about 1% (lao-1, lao-2). Size, colours and windows are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / detached_house; sources lao-1;lao-2;lao-3;lao-4"
   },
   "lao-upland-bamboo-house": {
    "description": "A hill village house of timber posts and woven bamboo under grass thatch or tin; some groups build on the ground, others on posts.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Woven bamboo has no material; the differences between ethnic groups are not shown.",
+   "evidence": "Bamboo walls are 24.7% and light roofs 18.1% of households in rural areas without roads, a third of walls in Oudomxay and Bokeo (lao-1). Size and colours are judgement. Woven bamboo has no material; the differences between ethnic groups are not shown.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / rural_farm; sources lao-1"
   },
   "lao-zone-factory": {
    "description": "A long low garment, electronics or food factory near Vientiane or Savannakhet.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Laos, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Twelve special economic zones, five round Vientiane (lao-8); only 18 of 178 companies in the zones in 2023 were industrial (lao-9). The buildings are not described.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LAO.md, row lao-country / industrial; sources lao-8;lao-9"
   }
  }
 }

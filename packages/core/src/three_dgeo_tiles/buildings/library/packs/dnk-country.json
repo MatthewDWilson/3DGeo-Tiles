@@ -1,27 +1,27 @@
 {
  "format": 1,
  "id": "dnk-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "dnk-country",
  "name": "Denmark",
- "description": "The whole of Denmark: yellow and red brick bungalows and row houses under low fibre cement or tiled roofs, red brick city blocks, yellow brick park blocks, colour-washed market-town houses, and whitewashed, timber-framed and thatched farms.",
+ "description": "The whole of Denmark: yellow and red brick bungalows and row houses under low fibre cement or tiled roofs, older red brick villas with steep tiled roofs, red brick city blocks, yellow brick park blocks, colour-washed market-town houses, and whitewashed, timber-framed and thatched farms.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/DNK.md",
   "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey: no sources were consulted and no web request was made. Every share, size and colour is judgement. Nothing is measured from a built site and no person has checked it."
+  "note": "Version 0.2.0, revised from the country survey (DNK.md, 24 sources). The weights of the house, row-house and apartment looks follow the building register's counts by type and construction period (2012, through the TABULA typology) and the register count of fibre cement roofs; forms and materials of the house types follow Danish house-type literature. Wall material shares, brick colours, all other colours and the shop, office, tower, industrial and farm classes are still the writer's judgement: Statistics Denmark's own tables could not be reached. Nothing is measured from a built site and no person has checked it. Confidence set to low when the pack was staged: the weights rest on building periods only; no wall or roof statistic was reached."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.8,
-    "2": 0.2
+    "1": 0.85,
+    "2": 0.15
    },
    "storey_m": 2.7,
    "roof_forms": {
-    "gable": 0.62,
-    "hip": 0.25,
-    "flat": 0.08,
-    "shed": 0.05
+    "gable": 0.68,
+    "hip": 0.24,
+    "flat": 0.04,
+    "shed": 0.04
    },
    "pitch_deg": [
     20,
@@ -36,8 +36,8 @@
    },
    "storey_m": 2.7,
    "roof_forms": {
-    "gable": 0.65,
-    "shed": 0.15,
+    "gable": 0.62,
+    "shed": 0.18,
     "flat": 0.15,
     "hip": 0.05
    },
@@ -49,16 +49,16 @@
   "apartment_block": {
    "storeys": {
     "3": 0.3,
-    "4": 0.3,
-    "5": 0.25,
+    "4": 0.25,
+    "5": 0.3,
     "6": 0.1,
     "8": 0.05
    },
    "storey_m": 2.9,
    "roof_forms": {
-    "gable": 0.5,
-    "flat": 0.35,
-    "hip": 0.15
+    "gable": 0.65,
+    "flat": 0.22,
+    "hip": 0.13
    },
    "pitch_deg": [
     25,
@@ -139,7 +139,7 @@
    {
     "id": "dnk-parcelhus-gul-mursten",
     "label": "Yellow brick bungalow (parcelhus), 1960s and 1970s",
-    "weight": 0.3,
+    "weight": 0.27,
     "eras": "1960-1980",
     "wall": {
      "material": "brick",
@@ -199,26 +199,26 @@
     },
     "roof": {
      "materials": {
-      "fibre_cement": 0.45,
-      "concrete_tile": 0.35,
-      "clay_pantile": 0.1,
+      "fibre_cement": 0.65,
+      "concrete_tile": 0.2,
+      "clay_pantile": 0.05,
       "membrane": 0.1
      },
      "fallback_palette": [
       {
-       "colour": "#8c8c88",
+       "colour": "#2a2a2c",
        "weight": 0.4
       },
       {
+       "colour": "#8c8c88",
+       "weight": 0.3
+      },
+      {
        "colour": "#2f3033",
-       "weight": 0.25
+       "weight": 0.15
       },
       {
        "colour": "#a5492f",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6c6e70",
        "weight": 0.15
       }
      ],
@@ -240,7 +240,7 @@
    {
     "id": "dnk-vinkelhus-rod-mursten",
     "label": "Red brick L-plan bungalow (vinkelhus)",
-    "weight": 0.2,
+    "weight": 0.17,
     "eras": "1960-2000",
     "wall": {
      "material": "brick",
@@ -300,22 +300,26 @@
     },
     "roof": {
      "materials": {
-      "concrete_tile": 0.5,
-      "fibre_cement": 0.3,
+      "fibre_cement": 0.45,
+      "concrete_tile": 0.35,
       "clay_pantile": 0.2
      },
      "fallback_palette": [
       {
-       "colour": "#2f3033",
-       "weight": 0.4
-      },
-      {
-       "colour": "#a5492f",
-       "weight": 0.3
+       "colour": "#2a2a2c",
+       "weight": 0.25
       },
       {
        "colour": "#8c8c88",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f3033",
        "weight": 0.3
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.25
       }
      ],
      "eaves_m": 0.6
@@ -336,8 +340,8 @@
    {
     "id": "dnk-murermestervilla",
     "label": "Master-builder's villa, red brick, steep tiled roof",
-    "weight": 0.13,
-    "eras": "1910-1940",
+    "weight": 0.2,
+    "eras": "1900-1940",
     "wall": {
      "material": "brick",
      "palette": [
@@ -347,11 +351,11 @@
       },
       {
        "colour": "#5a3a30",
-       "weight": 0.15
+       "weight": 0.1
       },
       {
        "colour": "#cfae6c",
-       "weight": 0.2
+       "weight": 0.25
       }
      ]
     },
@@ -415,14 +419,14 @@
        "weight": 0.15
       }
      ],
-     "eaves_m": 0.35
+     "eaves_m": 0.1
     },
     "typical": {
      "storeys": 1,
      "width_m": 9.5,
      "depth_m": 8.5,
      "roof_form": "half_hip",
-     "pitch_deg": 48
+     "pitch_deg": 45
     },
     "porch": {
      "kind": "stoop",
@@ -432,7 +436,7 @@
    },
    {
     "id": "dnk-bungalow-1930",
-    "label": "Bungalow on a high basement, hipped roof",
+    "label": "Bungalow on a high basement, low pyramid or hipped roof",
     "weight": 0.08,
     "eras": "1925-1950",
     "wall": {
@@ -490,22 +494,27 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.55,
-      "fibre_cement": 0.25,
-      "concrete_tile": 0.2
+      "fibre_cement": 0.4,
+      "membrane": 0.25,
+      "clay_pantile": 0.25,
+      "concrete_tile": 0.1
      },
      "fallback_palette": [
       {
-       "colour": "#a5492f",
-       "weight": 0.55
+       "colour": "#8c8c88",
+       "weight": 0.4
       },
       {
-       "colour": "#8c8c88",
+       "colour": "#2a2a2c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a5492f",
        "weight": 0.25
       },
       {
        "colour": "#2f3033",
-       "weight": 0.2
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.4
@@ -515,7 +524,7 @@
      "width_m": 10.0,
      "depth_m": 9.0,
      "roof_form": "hip",
-     "pitch_deg": 30
+     "pitch_deg": 25
     },
     "porch": {
      "kind": "stoop",
@@ -524,9 +533,102 @@
     }
    },
    {
+    "id": "dnk-statslaanshus-1950",
+    "label": "State-loan house and 1950s villa, one and a half storeys",
+    "weight": 0.13,
+    "eras": "1938-1960",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9c4a36",
+       "weight": 0.5
+      },
+      {
+       "colour": "#cfae6c",
+       "weight": 0.5
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "base": {
+     "material": "render_smooth",
+     "height_m": 0.6,
+     "colour": "#9a9c98"
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.7,
+     "width": 0.42,
+     "height": 0.519,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     },
+     "panes": [
+      1,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f1efe8",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3f5a4a",
+       "weight": 0.25
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.75,
+      "concrete_tile": 0.15,
+      "fibre_cement": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.75
+      },
+      {
+       "colour": "#2f3033",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.35
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.5,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 45
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.0,
+     "width_share": 0.15
+    }
+   },
+   {
     "id": "dnk-typehus-nyere",
     "label": "Newer catalogue house, brick, black tiled roof",
-    "weight": 0.16,
+    "weight": 0.11,
     "eras": "1990-now",
     "note": "Black glazed tile is drawn as a black tile colour.",
     "wall": {
@@ -623,7 +725,7 @@
    {
     "id": "dnk-sort-traehus",
     "label": "Black timber-clad house",
-    "weight": 0.08,
+    "weight": 0.04,
     "eras": "1970-now",
     "wall": {
      "material": "timber_board_vertical",
@@ -694,96 +796,14 @@
      "roof_form": "gable",
      "pitch_deg": 30
     }
-   },
-   {
-    "id": "dnk-straataekt-laengehus",
-    "label": "Whitewashed thatched long house",
-    "weight": 0.05,
-    "eras": "pre-1900",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f1efe8",
-       "weight": 0.75
-      },
-      {
-       "colour": "#e8d9a0",
-       "weight": 0.15
-      },
-      {
-       "colour": "#c9897a",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.25
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 2.4,
-     "storey_m": 2.4,
-     "width": 0.4,
-     "height": 0.479,
-     "sill_m": 0.8,
-     "frame_m": 0.07,
-     "frame": {
-      "colour": "#f1efe8"
-     },
-     "panes": [
-      2,
-      2
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3f5a4a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#2f4a6a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#2a2a2c",
-       "weight": 0.3
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "thatch": 0.75,
-      "clay_pantile": 0.25
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8a7a5c",
-       "weight": 0.75
-      },
-      {
-       "colour": "#a5492f",
-       "weight": 0.25
-      }
-     ],
-     "eaves_m": 0.5
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 16.0,
-     "depth_m": 6.5,
-     "roof_form": "half_hip",
-     "pitch_deg": 50
-    }
    }
   ],
   "attached_house": [
    {
     "id": "dnk-raekkehus-gul-mursten",
     "label": "Yellow brick row house",
-    "weight": 0.3,
-    "eras": "1950-1980",
+    "weight": 0.24,
+    "eras": "1950-1998",
     "wall": {
      "material": "brick",
      "palette": [
@@ -838,18 +858,22 @@
     },
     "roof": {
      "materials": {
-      "fibre_cement": 0.4,
+      "fibre_cement": 0.45,
       "concrete_tile": 0.3,
-      "clay_pantile": 0.3
+      "clay_pantile": 0.25
      },
      "fallback_palette": [
       {
        "colour": "#8c8c88",
-       "weight": 0.4
+       "weight": 0.25
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.2
       },
       {
        "colour": "#a5492f",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#2f3033",
@@ -869,7 +893,7 @@
    {
     "id": "dnk-raekkehus-rod-mursten",
     "label": "Red brick row house",
-    "weight": 0.22,
+    "weight": 0.24,
     "eras": "1920-2000",
     "wall": {
      "material": "brick",
@@ -925,18 +949,18 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.5,
-      "concrete_tile": 0.3,
+      "clay_pantile": 0.45,
+      "concrete_tile": 0.35,
       "fibre_cement": 0.2
      },
      "fallback_palette": [
       {
        "colour": "#a5492f",
-       "weight": 0.5
+       "weight": 0.45
       },
       {
        "colour": "#2f3033",
-       "weight": 0.3
+       "weight": 0.35
       },
       {
        "colour": "#8c8c88",
@@ -956,8 +980,8 @@
    {
     "id": "dnk-taet-lav-trae",
     "label": "Low-dense cluster house, dark boarding",
-    "weight": 0.15,
-    "eras": "1970-1990",
+    "weight": 0.2,
+    "eras": "1970-1998",
     "wall": {
      "material": "timber_board_vertical",
      "palette": [
@@ -1039,7 +1063,7 @@
    {
     "id": "dnk-dobbelthus-mursten",
     "label": "Semi-detached brick pair",
-    "weight": 0.12,
+    "weight": 0.08,
     "eras": "1920-1960",
     "wall": {
      "material": "brick",
@@ -1125,7 +1149,7 @@
    {
     "id": "dnk-byhus-pudset",
     "label": "Old town street house, colour-washed",
-    "weight": 0.13,
+    "weight": 0.08,
     "eras": "pre-1900",
     "wall": {
      "material": "render_smooth",
@@ -1220,8 +1244,8 @@
    {
     "id": "dnk-raekkehus-nyere",
     "label": "New row house, dark or pale brick, flat roof",
-    "weight": 0.08,
-    "eras": "2005-now",
+    "weight": 0.16,
+    "eras": "1999-now",
     "wall": {
      "material": "brick",
      "palette": [
@@ -1308,7 +1332,7 @@
    {
     "id": "dnk-etagehus-rod-mursten",
     "label": "Red brick city block, 1890 to 1940",
-    "weight": 0.26,
+    "weight": 0.3,
     "eras": "1890-1940",
     "wall": {
      "material": "brick",
@@ -1402,7 +1426,7 @@
    {
     "id": "dnk-etagehus-gul-mursten",
     "label": "Yellow brick park block, 1940s to 1960s",
-    "weight": 0.24,
+    "weight": 0.2,
     "eras": "1940-1965",
     "wall": {
      "material": "brick",
@@ -1481,8 +1505,8 @@
    },
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.16,
-    "note": "The industrialised estates of the 1960s and 1970s; in Denmark mostly four storeys.",
+    "weight": 0.12,
+    "note": "The system-built estates of the 1960s and 1970s; in Denmark mostly four storeys. Weight cut from 0.16: 10% of apartment buildings (23% of the floor area) date from 1961-1978 (survey source dnk-1).",
     "typical": {
      "storeys": 4,
      "width_m": 60.0
@@ -1491,7 +1515,7 @@
    {
     "id": "dnk-etagehus-pudset-1880",
     "label": "Rendered tenement block, 1860 to 1900",
-    "weight": 0.12,
+    "weight": 0.16,
     "eras": "1860-1900",
     "wall": {
      "material": "render_smooth",
@@ -1583,10 +1607,94 @@
     }
    },
    {
+    "id": "dnk-etagehus-1980-mursten",
+    "label": "Low brick block of the 1980s and 1990s, pitched roof",
+    "weight": 0.1,
+    "eras": "1979-1998",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#9c4a36",
+       "weight": 0.45
+      },
+      {
+       "colour": "#cfae6c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e4e0d6",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.42,
+     "height": 0.518,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.5
+      }
+     ],
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.5,
+      "fibre_cement": 0.3,
+      "clay_pantile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f3033",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "projecting"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 30.0,
+     "depth_m": 11.0,
+     "roof_form": "gable",
+     "pitch_deg": 30
+    }
+   },
+   {
     "id": "dnk-etagehus-nyere-mursten",
     "label": "New brick apartment block, flat roof",
-    "weight": 0.14,
-    "eras": "2000-now",
+    "weight": 0.08,
+    "eras": "1999-now",
     "wall": {
      "material": "brick",
      "palette": [
@@ -1674,7 +1782,8 @@
    },
    {
     "use": "intl-rainscreen-apartment-block",
-    "weight": 0.08
+    "weight": 0.04,
+    "note": "Weight cut from 0.08 with the other new block (survey source dnk-1)."
    }
   ],
   "shop_office_lowrise": [

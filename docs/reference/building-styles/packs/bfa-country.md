@@ -1,9 +1,12 @@
-# Burkina Faso (bfa-country): first draft, general knowledge only, no sources
-- Looks: 43 (10 shared `intl-`, 33 own). Houses 7, attached 5, flats 5, shops 7, mid-rise 5, towers 3, sheds 5, farm 6.
-- Most characteristic: the small banco house under a nearly flat sheet roof weighted with stones; the plastered block villa whose sheet roof hides behind a parapet; the celibaterium row of rented rooms; bare red laterite-block and pressed-earth-block buildings; round thatched huts and granaries in the villages.
-- Regions needing their own pack: Ouagadougou and the Mossi plateau (banco and block, round huts); Bobo-Dioulasso and the west and south-west (flat earth roofs, laterite block, Bobo and Lobi earth houses); the Kassena south (painted flat-roofed earth compounds, folded into one look); the Sahelian north (earth houses, mat tents, left out).
-- Least sure of: the share of round huts and of flat earth roofs; how many private houses are of laterite block; the 1980s public blocks; towers (the class is nearly empty); farm buildings.
-- Dark variants: the laterite-block house and public building (dark red) are the only dark-walled types; given a low weight.
-- Materials missing: cut laterite block and compressed earth block (stone_ashlar in red stands in), flat earth roof (concrete_slab in earth colours), woven straw wall and mat (adobe or thatch).
-- Cannot be expressed: a low sheet roof behind a parapet (drawn flat); round plans and conical roofs; painted wall decoration; open-sided shelters and maquis; compound walls; stones holding roofs down.
-- Weights favour Ouagadougou, Bobo-Dioulasso and the towns over the villages, as the brief asks.
+# Burkina Faso (bfa-country) 0.2.0: draft revised from the survey of 26 December 2026; confidence low
+- Looks: 43 (10 shared `intl-`, 33 own), ids unchanged; none added or dropped. Houses 7, attached 5, flats 5, shops 7, mid-rise 5, towers 3, sheds 5, farm 6.
+- Change 1, block houses up, huts down: `bfa-block-house-parapet` 0.24 to 0.30, `bfa-villa-l` 0.10 to 0.12, `bfa-round-hut` 0.10 to 0.06. Why: cement or semi-dur walls for 79% of urban households and villas for 11% (15% in Ouagadougou); huts 7% of households, almost all rural (bfa-1, 2019 census).
+- Change 2, rows of rooms are urban: `bfa-celibaterium` 0.36 to 0.40 and the shop-house row 0.16 to 0.20; `bfa-banco-row` 0.22 to 0.16. Why: buildings of several dwellings are 18% of urban and 27% of Bobo-Dioulasso households, and urban walls only 20.5% banco (bfa-1).
+- Change 3, farm buildings: banco store 0.22 to 0.26, block farm store 0.14 to 0.10. Why: rural walls 68.5% banco, 12.9% cement (bfa-1).
+- Smaller: banco house under sheet 0.32 to 0.30 and compound 0.12 to 0.10 as the pack leans to the towns; estate pair 0.16 to 0.14 (the Cité An III estate is of single villas, bfa-4).
+- Strongest sources: the 2019 census tables VI.11 to VI.23 and VII.42 (bfa-1, bfa-2); the Cité An III thesis (bfa-4); Lobi and Kassena pages (bfa-8, bfa-10).
+- Confidence low: house weights rest on the census, but apartment blocks (0.6% of households) have no source for their kinds. Limits: households not buildings; no materials by type, no storeys or ages.
+- Still judgement: every colour and size (no photograph could be viewed), roof forms (parapets), the célibatorium reading, and all weights for flats, shops, mid-rise, towers and sheds.
+- Regions needing their own pack: Ouagadougou and the Mossi plateau; Bobo-Dioulasso and the west (71% cement walls); the Lobi and Kassena south (flat-roofed earth compounds); the Sahelian north.
+- Materials missing (from the draft): cut laterite and compressed earth block (stone_ashlar in red), flat earth roof (concrete_slab in earth colours), woven straw wall and mat.
+- Cannot be expressed (from the draft): a low sheet roof behind a parapet; round plans and conical roofs; painted wall decoration; open-sided shelters and maquis; compound walls; stones holding roofs down.

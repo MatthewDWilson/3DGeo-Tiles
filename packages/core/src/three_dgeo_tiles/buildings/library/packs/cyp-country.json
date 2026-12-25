@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "cyp-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "cyp-country",
  "name": "Cyprus",
  "description": "Cyprus: concrete-frame houses and small apartment blocks, rendered white or cream, with flat roofs carrying solar water heaters and tanks or with low hip roofs of clay tile; deep verandas and balconies, shutters, open ground floors for parking; stone houses round courtyards in the villages and old town cores; recent glass towers in Limassol.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/CYP.md",
   "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey; no sources were consulted and no web request was made. Every weight, colour, size and window figure is judgement. Nothing is measured from a built site and no person has checked it. The whole island is treated as one: building north and south of the buffer zone differs little in the ordinary classes. Nicosia, Limassol, Larnaca and Paphos weigh most."
+  "note": "Version 0.2.0, revised from the country-level survey (CYP.md, 16 sources, 6 of them statistics). The 2021 census gives dwellings by type of building (cyp-4): 39.4% in detached houses, 13.5% in two-dwelling houses, 31.9% in apartment buildings, 6.6% in mixed-use buildings. These set the weight of semi-detached houses and of shops with flats; the World Housing Encyclopedia sets the size and storeys of the ordinary block (cyp-6). The census gives no roof, wall, storey or period figure, so the weights of looks within the house and apartment classes, all colours, windows and roof coverings, and the industrial and farm classes are still the writer's judgement. Covers the government-controlled area by statistics and the north by assumption. No photograph could be viewed; nothing is measured; no person has checked it. Confidence stays low."
  },
  "no_lidar": {
   "detached_house": {
@@ -19,8 +19,8 @@
    },
    "storey_m": 3.0,
    "roof_forms": {
-    "flat": 0.58,
-    "hip": 0.3,
+    "flat": 0.62,
+    "hip": 0.26,
     "gable": 0.1,
     "shed": 0.02
    },
@@ -48,11 +48,12 @@
   },
   "apartment_block": {
    "storeys": {
-    "2": 0.14,
-    "3": 0.28,
-    "4": 0.3,
-    "5": 0.18,
-    "6": 0.1
+    "2": 0.06,
+    "3": 0.18,
+    "4": 0.34,
+    "5": 0.28,
+    "6": 0.1,
+    "8": 0.04
    },
    "storey_m": 3.0,
    "roof_forms": {
@@ -137,7 +138,7 @@
    {
     "id": "cyp-flat-roof-house",
     "label": "Concrete-frame house with a flat roof",
-    "weight": 0.3,
+    "weight": 0.34,
     "eras": "1960-now",
     "note": "The solar heater and water tank on the roof cannot be drawn.",
     "wall": {
@@ -249,7 +250,7 @@
    {
     "id": "cyp-tiled-roof-villa",
     "label": "Two-storey house with a tiled hip roof, L plan",
-    "weight": 0.26,
+    "weight": 0.22,
     "eras": "1980-now",
     "wall": {
      "material": "render_smooth",
@@ -571,7 +572,7 @@
    {
     "id": "cyp-village-stone-house",
     "label": "Village stone house round a yard, L plan",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "pre-1950",
     "wall": {
      "material": "stone_rubble",
@@ -676,7 +677,7 @@
    {
     "id": "cyp-pilotis-house",
     "label": "House raised over an open ground floor",
-    "weight": 0.06,
+    "weight": 0.08,
     "eras": "1965-2000",
     "note": "The open ground floor cannot be drawn; it is shown as a closed storey.",
     "wall": {
@@ -878,7 +879,7 @@
    {
     "id": "cyp-maisonette-row",
     "label": "Row of two-storey maisonettes",
-    "weight": 0.3,
+    "weight": 0.24,
     "eras": "1990-now",
     "wall": {
      "material": "render_smooth",
@@ -990,7 +991,7 @@
    {
     "id": "cyp-semi-detached",
     "label": "Pair of two-storey houses",
-    "weight": 0.26,
+    "weight": 0.36,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -1102,7 +1103,7 @@
    {
     "id": "cyp-old-town-row",
     "label": "Old town house on the street",
-    "weight": 0.16,
+    "weight": 0.14,
     "eras": "pre-1940",
     "wall": {
      "material": "render_smooth",
@@ -1204,7 +1205,7 @@
    {
     "id": "cyp-estate-row",
     "label": "Single-storey row of the 1970s housing estates",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "1975-1990",
     "wall": {
      "material": "render_smooth",
@@ -1497,7 +1498,7 @@
    {
     "id": "cyp-polykatoikia",
     "label": "Apartment block with balconies over an open ground floor",
-    "weight": 0.4,
+    "weight": 0.44,
     "eras": "1970-2010",
     "note": "The open ground floor on columns cannot be drawn.",
     "wall": {
@@ -1588,7 +1589,7 @@
     "typical": {
      "storeys": 4,
      "width_m": 18.0,
-     "depth_m": 16.0,
+     "depth_m": 12.0,
      "roof_form": "flat"
     },
     "porch": {
@@ -1600,7 +1601,7 @@
    {
     "id": "cyp-small-block",
     "label": "Two- or three-storey block of a few flats",
-    "weight": 0.22,
+    "weight": 0.18,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -2024,7 +2025,7 @@
    {
     "id": "cyp-shop-with-flat",
     "label": "Shop with a flat or offices above",
-    "weight": 0.26,
+    "weight": 0.3,
     "eras": "1965-now",
     "wall": {
      "material": "render_smooth",
@@ -2126,7 +2127,7 @@
    {
     "id": "cyp-shop-row",
     "label": "Single-storey row of shops",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -2228,7 +2229,7 @@
    },
    {
     "use": "intl-glazed-showroom",
-    "weight": 0.14,
+    "weight": 0.12,
     "note": "Car and furniture showrooms along the main avenues."
    },
    {
@@ -2369,7 +2370,7 @@
    {
     "id": "cyp-seafront-tower",
     "label": "Rendered apartment or hotel tower with balconies",
-    "weight": 0.4,
+    "weight": 0.38,
     "eras": "1980-2010",
     "wall": {
      "material": "render_smooth",
@@ -2466,12 +2467,12 @@
    },
    {
     "use": "intl-glass-condo-tower",
-    "weight": 0.35,
+    "weight": 0.34,
     "note": "Limassol's recent seafront residential towers."
    },
    {
     "use": "intl-curtain-wall-tower",
-    "weight": 0.25
+    "weight": 0.28
    }
   ],
   "industrial_shed": [

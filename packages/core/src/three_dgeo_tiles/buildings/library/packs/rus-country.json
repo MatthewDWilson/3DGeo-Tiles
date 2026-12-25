@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "rus-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "rus-country",
  "name": "Russia",
  "description": "Russia: a country of apartment blocks, from five-storey walk-ups of brick and large panels to nine- and seventeen-storey panel slabs and the very large recent towers; in villages, small towns and city outskirts single-storey log and boarded houses with three front windows, brick houses in the south, houses re-clad in siding with metal-tile roofs, dachas, and the large brick 'cottages' built since the 1990s.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/RUS.md",
   "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey; no sources were consulted and no web request was made. Every weight, colour, size and window figure is judgement. Nothing is measured from a built site and no person has checked it. Three quarters of the people live in towns, most of them in flats, so the apartment and tower classes matter most. One pack cannot do justice to the regions; the looks are weighted towards European Russia, where most people live."
+  "note": "Revised from the country-level survey (RUS.md) on 25 December 2026. The survey could open no official statistics: the statistics office's site and every other .ru address tried did not answer. It rests on a journal article that reports the 1989 census and the 2015 stock of large cities, on World Housing Encyclopedia reports and on encyclopedia pages. These support the types and the direction of the weights but not the weights themselves, so every weight, colour, size and window figure is still the writer's judgement and confidence stays low. Nothing is measured from a built site and no person has checked it. The looks are weighted towards European Russia."
  },
  "no_lidar": {
   "detached_house": {
@@ -142,7 +142,7 @@
    {
     "id": "rus-siding-house",
     "label": "House clad in siding, metal-tile roof",
-    "weight": 0.2,
+    "weight": 0.21,
     "eras": "1995-now",
     "wall": {
      "material": "weatherboard_painted",
@@ -254,7 +254,7 @@
    {
     "id": "rus-brick-house",
     "label": "Single-storey brick house, hip or gable roof, L plan",
-    "weight": 0.19,
+    "weight": 0.2,
     "eras": "1950-now",
     "wall": {
      "material": "brick",
@@ -813,7 +813,7 @@
    {
     "id": "rus-barnhouse-dark",
     "label": "Recent 'barnhouse' in dark cladding",
-    "weight": 0.05,
+    "weight": 0.03,
     "eras": "2015-now",
     "wall": {
      "material": "timber_board_vertical",
@@ -914,7 +914,7 @@
    {
     "id": "rus-two-flat-house",
     "label": "Single-storey house of two flats",
-    "weight": 0.36,
+    "weight": 0.42,
     "eras": "1955-1992",
     "note": "Drawn as the pair. The two halves usually differ in colour and roof today.",
     "wall": {
@@ -1020,7 +1020,7 @@
    {
     "id": "rus-townhouse",
     "label": "Recent townhouse, brick or render",
-    "weight": 0.3,
+    "weight": 0.24,
     "eras": "2000-now",
     "note": "One house of a row.",
     "wall": {
@@ -1129,7 +1129,7 @@
    {
     "id": "rus-old-town-house",
     "label": "Old-town merchant's house, brick below",
-    "weight": 0.14,
+    "weight": 0.16,
     "eras": "pre-1917",
     "note": "The brick-below, timber-above house cannot be stated (two wall materials).",
     "wall": {
@@ -1346,7 +1346,7 @@
    {
     "id": "rus-dark-townhouse",
     "label": "Recent townhouse in dark brick",
-    "weight": 0.08,
+    "weight": 0.06,
     "eras": "2012-now",
     "note": "Dark variant. One house of a row.",
     "wall": {
@@ -1438,8 +1438,8 @@
   "apartment_block": [
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.3,
-    "note": "The nine-storey panel slab of the 1970s and 1980s and the five-storey panel 'khrushchevka': the commonest homes in the country. Mostly bare grey, tile-faced or with painted joints; balconies glazed one by one.",
+    "weight": 0.27,
+    "note": "Nine-storey large-panel slab. Weight .27 (was .30) after the survey: in the 1989 census of the urban RSFSR 40% of people lived behind concrete outer walls and 41% behind stone or brick (rus-1). Series of 9 to 17 storeys were built from 1965 to the 1990s (rus-8); a panel block is about 12 m deep (rus-10).",
     "typical": {
      "storeys": 9,
      "width_m": 84.0,
@@ -1471,7 +1471,7 @@
    {
     "id": "rus-brick-walk-up",
     "label": "Five-storey brick walk-up block of the 1960s to 1980s",
-    "weight": 0.18,
+    "weight": 0.2,
     "eras": "1958-1990",
     "wall": {
      "material": "brick",
@@ -1686,7 +1686,7 @@
    {
     "id": "rus-recent-brick-block",
     "label": "Brick-faced block of the 1990s to 2010s",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "1992-now",
     "wall": {
      "material": "brick",
@@ -1816,7 +1816,7 @@
    {
     "id": "rus-two-storey-block",
     "label": "Two-storey block of eight to sixteen flats",
-    "weight": 0.1,
+    "weight": 0.14,
     "eras": "1930-1975",
     "wall": {
      "material": "render_rough",
@@ -1919,7 +1919,7 @@
    },
    {
     "use": "intl-rainscreen-apartment-block",
-    "weight": 0.08,
+    "weight": 0.07,
     "note": "Recent mid-rise blocks with ventilated panel fronts in several colours."
    }
   ],
@@ -2291,7 +2291,7 @@
    {
     "id": "rus-monolith-tower",
     "label": "Recent large residential tower, coloured panels or render",
-    "weight": 0.34,
+    "weight": 0.38,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -2392,7 +2392,7 @@
    },
    {
     "use": "intl-curtain-wall-tower",
-    "weight": 0.1,
+    "weight": 0.07,
     "note": "Moscow above all; a few in other large cities."
    },
    {
@@ -2401,7 +2401,7 @@
    },
    {
     "use": "intl-glass-condo-tower",
-    "weight": 0.06
+    "weight": 0.05
    },
    {
     "use": "intl-rainscreen-tower",

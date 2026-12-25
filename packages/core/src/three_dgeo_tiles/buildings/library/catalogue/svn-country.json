@@ -6,159 +6,159 @@
  "looks": {
   "svn-alpine-house": {
    "description": "House of Gorenjska and the upper Savinja and Koroška valleys: white rendered masonry below, the gable and a long balcony in dark timber, a broad gable roof with very wide eaves, grey or dark tile or slates.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Shares the oldest age class (31% of single-unit houses, svn-5) and later houses built in the same manner (svn-8). The split between the regional old houses is judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-barn-with-timber-loft": {
    "description": "The usual farm building beside the house: a rendered or stone byre below and a hay loft above walled in dark vertical boards, under a steep tiled gable roof with wide eaves.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Whether a base this tall draws well is not known.",
+   "evidence": "Weight raised: small family farms with a few livestock units are the rule (svn-6). Form is judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-blok-sixties": {
    "description": "Four- or five-storey block of rendered brick or cast concrete with loggias or balconies and a flat or low-pitched roof, in every town; many now insulated and repainted.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight from the second age class (24% of multi-unit buildings, svn-5). svn-11 describes the brick blocks of 1920-1965: four to six storeys, 25-90 m long and 10-13 m deep in two to five stair sections, 2.85 m a storey, openings about 30% of the long walls, timber pitched or concrete flat roofs. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-city-centre-block": {
    "description": "Four- or five-storey city-centre building of about 1890 to 1940 with shopfronts below and a rendered front, Secession ornament or plain modernist.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement; svn-18 reports only recent office completions and vacancy in Ljubljana. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-dark-modern-house": {
    "description": "Dark variant. Recent architect or prefabricated timber house: a plain gabled form with no eaves in dark-stained boards or anthracite render with white, or a flat-roofed box.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. The weight is a guess.",
+   "evidence": "Weight cut: the newest two age classes were 5% of single-unit houses in 2009 and about 25,100 dwellings in houses were added in 2011-2021 (svn-4, svn-5). svn-8 describes the modern house since the late 1990s: composite plan, flat, shed or curved roof, mixed materials. The dark colour is judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-dark-row-house": {
    "description": "Dark variant. One house of a row, in dark boards or anthracite panels.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No statistic separates row or semi-detached houses in Slovenia; the weight is judgement. The types are defined in svn-9, and the row-house variant of the new town house is named in svn-8. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-dvojcek": {
    "description": "Drawn as the pair. Two rendered houses under one gable roof, old and recent.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No statistic separates row or semi-detached houses in Slovenia; the weight is judgement. The types are defined in svn-9, and the row-house variant of the new town house is named in svn-8. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-karst-stone-house": {
    "description": "House of the Karst, the Vipava valley, the Brda hills and Slovenian Istria: two storeys of pale limestone, bare or rendered in ochre and pink, small shuttered windows, a low-pitched roof of barrel tile with almost no eaves.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Shares the oldest age class (31% of single-unit houses, svn-5). svn-12 describes rubble-stone houses of two or three storeys, 9-13 m by 6-10 m, with ceramic tile roofs and few openings; svn-16 the enclosed courtyard and stone surrounds of the Karst house. The Obalno-kraška region has the lowest share of dwellings in one-dwelling houses (svn-1), hence a slightly lower weight. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-littoral-village-row": {
    "description": "One house of a row. Two- or three-storey stone or rendered house in the tight rows of the Karst and coastal villages and of Piran, Koper and Izola, with shutters and a barrel-tile roof.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No statistic separates row or semi-detached houses in Slovenia; the weight is judgement. The types are defined in svn-9, and the row-house variant of the new town house is named in svn-8. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-old-factory": {
    "description": "Two- or three-storey rendered works or mill building with rows of tall many-paned windows.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No source found; judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-old-farmhouse": {
    "description": "The older farmhouse of central Slovenia, Dolenjska and Štajerska: a broad one-and-a-half-storey rendered house with small windows in stone or painted surrounds under a steep roof with clipped gables.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight raised: the oldest age class is 31% of single-unit houses (svn-5), shared with the Alpine, Pannonian and Karst houses. svn-8 describes the adapted farmhouse of about 1900: rectangular, steep gable roof in clay tile, ground floor or one upper floor. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-old-town-house": {
    "description": "One house of a row. Two- or three-storey rendered town house with a pastel front and plaster surrounds, eaves to the street, shop or gateway below: Ljubljana, Ptuj, Škofja Loka, Kranj, Celje and the market towns.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No statistic separates row or semi-detached houses in Slovenia; the weight is judgement. The types are defined in svn-9, and the row-house variant of the new town house is named in svn-8. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-pannonian-house": {
    "description": "Single-storey house of Prekmurje, Prlekija and the Drava plain: a long low rendered range, often bent into an L round the yard, under a gable or half-hipped roof of clay tile.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Shares the oldest age class (31% of single-unit houses, svn-5). The Pomurska region has the highest share of occupied dwellings in one-dwelling houses, 74.9% (svn-1). The split between the regional old houses is judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-precast-concrete-hall": {
    "description": "Hall of precast concrete frames and panels with strip windows and a low or flat roof, in the industrial zones laid out under socialism; many now half used.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No source found; judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-prewar-tenement": {
    "description": "Three- or four-storey rendered tenement of about 1880 to 1940 in a closed street row, ornamented or plain modernist: Ljubljana, Maribor, Celje.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight raised: the oldest age class is 46% of multi-unit buildings and 32% of their dwellings, with 9 dwellings a building (svn-5). Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-recent-block": {
    "description": "Block of three to six storeys built since 2000: white render with grey, anthracite or timber parts, a flat roof, deep loggias with glass fronts.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight cut: the fifth age class is 5.6% of multi-unit buildings (svn-5) and 11,300 dwellings in multi-dwelling buildings were added in 2011-2021 (svn-4). Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-recent-cowshed": {
    "description": "Long rendered block cowshed or machine shed of the family farm, with small windows and a gable roof of fibre cement, tile or sheet metal.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "The farm structure (67,576 holdings of 7.0 ha on average, 44,976 with livestock at 9.1 livestock units each, 1,210 holdings over 50 units; svn-6) supports small family-farm buildings over large sheds; the weight itself is judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-recent-house": {
    "description": "House built since the 1990s: one storey and a lived-in attic, or two storeys, under a gable roof of the pitch the local plan demands, white or pale render, an L plan with a garage or carport wing.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight from the register and census (svn-4, svn-5): the fourth age class is 25% of single-unit houses and the newest about 5 to 10%. svn-8 describes the houses of the late 1980s and 1990s as closer to the farmhouse in form and roof pitch. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-self-built-house": {
-   "description": "The house that makes the Slovenian settled landscape: built by its owners in the 1960s to 1980s, two full storeys and an attic over a half-sunk garage basement, white or cream render, a steep gable roof of red or grey tile or fibre-cement slates, a long balcony with a timber rail and flower boxes.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "description": "The house that makes the Slovenian settled landscape: built by its owners in the 1960s to 1980s, square or rectangular, two full storeys over a raised or half-sunk basement, white or cream render, a gable roof of 25 to 30 degrees in pale corrugated fibre-cement sheet or in tile, a long balcony with a timber rail and flower boxes, large square windows.",
+   "evidence": "Weight from the register (svn-5): the second and third age classes are 39% of single-unit houses. svn-10 puts confined-masonry houses built since the 1970s at about 40% of the housing stock, one or two storeys, 10-14 m by 8-12 m, 2.75 m a storey. Roof changed from the survey: svn-8 describes the type as square in plan, one or two storeys on a raised ground floor, with a gable roof of 25 to 30 degrees often in pale corrugated sheet, a balcony and large square windows. svn-17 reports that asbestos-cement roofing may still cover a quarter of buildings. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-toplar-hayrack": {
    "description": "The Slovenian hayrack: an open timber frame of posts and horizontal rails, here the double form joined under one tiled gable roof with a boarded loft, used for drying hay and keeping carts; on farms through most of the country except the coast and the north-east.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Whether hayracks appear as building footprints at all depends on the source data.",
+   "evidence": "Types and spread from svn-14 and svn-15: single and double (toplar) hayracks, mainly timber, across Slovenia except Prekmurje, eastern Styria and the Littoral; hence a slightly lower national weight. Whether they appear as building footprints is not known. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-town-shop-house": {
    "description": "Two- or three-storey rendered building on a town street or square with shopfronts below and flats above, pastel front, steep tiled roof.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No source on ordinary shop buildings was found; weight and form are judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-vila-blok": {
    "description": "Three-storey block of six to twelve flats under a tiled gable roof with wide eaves and balconies, looking like a very large house; common in small towns and the Alpine resorts.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight from the fourth age class (12% of multi-unit buildings, svn-5). The 'vila blok' is defined in svn-9. Form is judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-vrstna-hisa-recent": {
    "description": "One house of a row. Recent two-storey row house with white render, grey or timber parts, a gable or flat roof.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No statistic separates row or semi-detached houses in Slovenia; the weight is judgement. The types are defined in svn-9, and the row-house variant of the new town house is named in svn-8. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-vrstna-hisa-seventies": {
    "description": "One house of a row. Two-storey rendered row house with an attic under a gable or stepped single-pitch roof, a garage in the front and a small balcony: the planned estates of Ljubljana, Maribor and the larger towns.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No statistic separates row or semi-detached houses in Slovenia; the weight is judgement. The types are defined in svn-9, and the row-house variant of the new town house is named in svn-8. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-yard-outbuilding": {
    "description": "Small shed, wood store or garage of block or boards beside the house.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "The farm structure (67,576 holdings of 7.0 ha on average, 44,976 with livestock at 9.1 livestock units each, 1,210 holdings over 50 units; svn-6) supports small family-farm buildings over large sheds; the weight itself is judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   },
   "svn-zidanica": {
    "description": "Small rendered or timber cottage with a cellar on a vineyard slope, under a steep tiled gable roof: Dolenjska, Bela krajina, Posavje, Haloze and the Slovenske gorice hills, where they stand in hundreds.",
-   "evidence": "The writer's general knowledge of Slovenia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "The farm structure (67,576 holdings of 7.0 ha on average, 44,976 with livestock at 9.1 livestock units each, 1,210 holdings over 50 units; svn-6) supports small family-farm buildings over large sheds; the weight itself is judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVN.md"
   }
  }
 }

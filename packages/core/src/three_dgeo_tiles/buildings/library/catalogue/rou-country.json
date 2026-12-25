@@ -6,177 +6,183 @@
  "looks": {
   "rou-bloc-caramida": {
    "description": "Three- or four-storey brick block of the first socialist estates (cvartal), rendered, with upright windows, small balconies and a tiled hip roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: brick-infill blocks of 1956-1963 and three- to four-storey blocks in small towns are described in rou-10 and rou-18. The pitched roof and the weight are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-bloc-interbelic": {
    "description": "Interwar modernist block of central Bucharest and a few other cities: six to eight storeys, smooth grey render, horizontal windows and rounded balconies.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: interwar concrete-frame blocks of five to ten upper floors with a 3 m storey, about 300 buildings in Bucharest (rou-14). The weight was cut to match so small a number. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-bloc-nou": {
    "description": "Developer block of six to ten storeys in concrete frame with block infill, white render with grey panels, glass or bar balconies, top floor set back.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: more than half of new dwellings are in blocks of over three storeys (rou-6) and 4% of dwellings dated from 2000 on in 2011 (rou-4). The weight was cut a little; the look is judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-bloc-p10": {
    "description": "Long slab of ground floor and ten storeys in large precast panels with exposed-aggregate or painted finish, lined along the boulevards of every city, often with shops on the ground floor; balconies glazed in one by one.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: 39% of dwellings are in buildings of three or more dwellings (rou-1); the renovation strategy counts 92,332 blocks of up to five storeys and 61,554 taller ones, 63% with five storeys and 16% with eleven or more (rou-3, rou-4). Storey height and windows as a quarter of the facade are from rou-7 to rou-10. The weight follows the storey shares. Ten- and eleven-storey slab blocks are described in rou-7 to rou-9; the weight was cut to the 16% of blocks with eleven storeys or more. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
+  },
+  "rou-bloc-p8": {
+   "description": "Block of ground floor and seven or eight storeys in panels or cast concrete, the height of the estates built between the 1977 earthquake and 1990; shops on the ground floor along the boulevards, balconies glazed in one by one.",
+   "evidence": "Survey: 39% of dwellings are in buildings of three or more dwellings (rou-1); the renovation strategy counts 92,332 blocks of up to five storeys and 61,554 taller ones, 63% with five storeys and 16% with eleven or more (rou-3, rou-4). Storey height and windows as a quarter of the facade are from rou-7 to rou-10. The weight follows the storey shares. Added by the survey: a quarter of blocks have six to ten storeys (rou-3, rou-4) and blocks of eight to ten storeys mark the estates of 1977-1990 (rou-17); the draft had no look of that height. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-bloc-reabilitat": {
    "description": "Panel or brick block of the socialist decades after thermal rehabilitation: polystyrene and thin render in cream, yellow or orange with contrasting bands, PVC windows, the balconies glazed in.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: 39% of dwellings are in buildings of three or more dwellings (rou-1); the renovation strategy counts 92,332 blocks of up to five storeys and 61,554 taller ones, 63% with five storeys and 16% with eleven or more (rou-3, rou-4). Storey height and windows as a quarter of the facade are from rou-7 to rou-10. The weight follows the storey shares. About 7% of blocks were renovated by 2020 nationally and about 28% of Bucharest's blocks in 2010-2014 (rou-3, rou-25, rou-26), so the weight was cut from 0.22 to 0.16. The pastel bands are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-casa-anii70": {
    "description": "Brick house of the socialist decades in villages and town outskirts: one raised storey over a cellar, narrow front with two or three windows to the street and the long side to the yard, sprayed cement render, hip roof of tile or fibre-cement sheet, glazed entrance verandah.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: 42% of dwellings in 2011 dated from 1961-1980 and 14% from 1981-1989 (rou-4), and single-family houses are 97% of residential buildings (rou-3); the weight was raised to follow the age of the stock. Metal tile was raised in the roof mix for the reason given by rou-22 and rou-23. That the house of those decades has this form is judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-casa-antracit": {
    "description": "Anthracite-rendered or dark-panelled house with a plain gable or flat roof. Rare: a few in the newest suburbs.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: 62% of people live in detached houses (rou-2), but only about one dwelling in nine dated from after 1989 in 2011 (rou-4), so the draft's weight for post-1990 houses was cut. The loss of the porch and the single block with a balcony are described in rou-21; metal tile is 75% of roofing sold (rou-22). Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-casa-gospodarie": {
    "description": "The house of a household farm: single-storey, limewashed, with a porch along the yard side and a summer kitchen or store wing making an L.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: the village household, one storey, plastered frame-and-infill or adobe, with a porch (rou-5, rou-17, rou-21). Metal tile was raised in the roof mix (rou-22, rou-23). The L plan and the weight are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-casa-lemn": {
    "description": "Log or squared-timber house of Maramureș, Bucovina and the Apuseni: low walls left dark or boarded, a carved porch, and a tall hip roof of shingle now often replaced by sheet.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: timber-only houses are about a quarter of the traditional 43% of residential buildings, some 10% of the stock (rou-5); log walls and shingle belong to the wooded Carpathians (rou-20). Many are plastered, so the visible share is lower; the weight is judgement within that bound. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-casa-moderna": {
    "description": "White cubic house of the new suburbs around Bucharest, Cluj and Timișoara: flat or very low roof, large anthracite-framed windows, some timber-look or grey panels.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: 62% of people live in detached houses (rou-2), but only about one dwelling in nine dated from after 1989 in 2011 (rou-4), so the draft's weight for post-1990 houses was cut. The loss of the porch and the single block with a balcony are described in rou-21; metal tile is 75% of roofing sold (rou-22). Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-casa-negustor": {
    "description": "One house of an old-centre street: two storeys, shop below and dwelling above, stuccoed front with cornice and window surrounds, roof of seamed metal or tile.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: the two-storey brick town house of the 1930s is described in rou-12 (10-15 m by 5-7 m, often semi-detached, zinc-plated sheet roof, openings a third of the wall). Its weight is judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-casa-neterminata": {
    "description": "House lived in before it is finished: bare hollow clay block or aerated block walls with concrete ring beams showing, roofed and glazed but not yet rendered. Common at village and town edges.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: 62% of people live in detached houses (rou-2), but only about one dwelling in nine dated from after 1989 in 2011 (rou-4), so the draft's weight for post-1990 houses was cut. The loss of the porch and the single block with a balcony are described in rou-21; metal tile is 75% of roofing sold (rou-22). Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-casa-saseasca": {
    "description": "One house of a continuous village or small-town street front in Transylvania and the Banat (Saxon, Swabian and Hungarian villages): gable or eaves to the street, pastel render with a stucco frame, two shuttered windows, a high arched cart gate beside it, steep roof of plain clay tile.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: Saxon villages are compact street villages of brick and stone under red clay tile (rou-19). The house form and its weight are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-casa-taraneasca": {
    "description": "Single-storey village house of brick, adobe or wattle, rendered and limewashed white, blue, green or yellow, with a timber-posted porch (prispă) along the long side to the yard and a hip roof now of tile, fibre-cement sheet or metal.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: traditional houses of timber, timber frame with infill or adobe were 43% of residential buildings in the 2011 census, one storey and plastered (rou-5); 31% of dwellings predate 1961 (rou-4) and three single-family buildings in four are rural (rou-3). The porch and plan are described in rou-17 and rou-21. The weight was raised to follow those shares. About 85% of roof sales in 2010 went onto existing buildings and metal profile is 75% of sales (rou-22, rou-23), so metal tile was raised in the roof mix. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-casa-vagon": {
    "description": "One house of a street row: single high storey with two or three tall stuccoed windows to the street, the rooms running back along the plot, the entrance from the yard at the side. The ordinary old house of Bucharest and the towns of Wallachia and Moldavia.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: described in rou-13: one storey of about 3.5 m, 3.5-5 m wide and 20-25 m long, brick, entrance on the long side, built from the late nineteenth century to 1947 in the towns of the south. Width and depth were changed to match. Its weight is judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-case-insiruite": {
    "description": "One house of a row in a developer estate: two storeys and an attic room, rendered, a parking space in front.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: a small class in the statistics, with 1.8% of dwellings in two-dwelling buildings and 1.0% of people in semi-detached houses (rou-1, rou-2); street-front houses built wall to wall are counted as single houses. The type and its weight are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-cladire-eclectica": {
    "description": "Three- or four-storey building of the old city centres (Bucharest's French-influenced eclectic, the Secession of Transylvanian and Banat cities): shops below, rich stucco above, a mansard of seamed metal.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: eclectic buildings of 1866-1914 in Bucharest and the county towns are described in rou-17. The weight is judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-colonie-muncitoreasca": {
    "description": "One house of a single-storey row built for miners and factory workers (Jiu Valley, Reșița, Hunedoara, the oil towns): plain render, one door and two windows, shared gable roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: a small class in the statistics, with 1.8% of dwellings in two-dwelling buildings and 1.0% of people in semi-detached houses (rou-1, rou-2); street-front houses built wall to wall are counted as single houses. The type and its weight are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-complex-comercial": {
    "description": "Two-storey concrete and glass shop complex at the centre of a housing estate or small town, glazed ground floor under a deep concrete fascia, now subdivided and covered in signs.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: no counts; shops on the ground floor of blocks are described in rou-10. Type and weight are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-duplex-nou": {
    "description": "Semi-detached pair of the new estates around the big cities: two storeys, white or grey render with a darker panel, anthracite windows, low hip roof of metal tile.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: a small class in the statistics, with 1.8% of dwellings in two-dwelling buildings and 1.0% of people in semi-detached houses (rou-1, rou-2); street-front houses built wall to wall are counted as single houses. The type and its weight are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-fabrica-caramida": {
    "description": "Red-brick factory, mill or depot of before 1945 with tall arched windows and a gable roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: only the modern logistics stock is documented (7.75 million m2, rou-27); older factories are not described in any source opened. Type and weight are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-gospodarie-lemn": {
    "description": "Log farmhouse of Maramureș, Bucovina and the Carpathian valleys, with a posted porch and a very tall shingle roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: timber-only houses are about 10% of residential buildings (rou-5), in the wooded Carpathians (rou-20). The weight was raised a little; the outbuildings are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-grajd-cap": {
    "description": "Long low shed of a former collective or state farm (CAP, IAS): brick or concrete panel walls, a row of small windows, fibre-cement sheet roof; many derelict or reused.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: the farm is the village household, 3.8 million rural single-family buildings (rou-3), of timber frame with infill, adobe or timber, plastered, one storey (rou-5, rou-20). Outbuildings are not described in any source opened: type and weight are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-grajd-caramida": {
    "description": "Low brick stable, sty and store along the side of the yard, rendered or bare, small high windows, tile or fibre-cement roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: the farm is the village household, 3.8 million rural single-family buildings (rou-3), of timber frame with infill, adobe or timber, plastered, one storey (rou-5, rou-20). Outbuildings are not described in any source opened: type and weight are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-hala-industriala": {
    "description": "Hall of a socialist-era industrial platform: precast concrete frame on a six-metre grid, concrete or brick-infill walls, long bands of steel-framed glazing, flat or barely pitched roof. Many stand half empty or re-clad.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: only the modern logistics stock is documented (7.75 million m2, rou-27); older factories are not described in any source opened. Type and weight are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-magazin-parter": {
    "description": "Single-storey rendered shop, bar or pharmacy (magazin mixt) of villages and neighbourhoods, wide PVC shop windows, low metal-tile or flat roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: no counts; shops on the ground floor of blocks are described in rou-10. Type and weight are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-pravalie-veche": {
    "description": "Two-storey stuccoed building of an old commercial street, shopfronts below, cornice and window surrounds above.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: no counts; shops on the ground floor of blocks are described in rou-10. Type and weight are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-sura-lemn": {
    "description": "Boarded timber barn at the back of the yard, weathered grey-brown, with tall double doors for a cart and a steep roof of tile, shingle or sheet.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: the farm is the village household, 3.8 million rural single-family buildings (rou-3), of timber frame with infill, adobe or timber, plastered, one storey (rou-5, rou-20). Outbuildings are not described in any source opened: type and weight are judgement. Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   },
   "rou-vila-noua": {
    "description": "Two-storey house (ground floor and attic storey, or ground and upper floor) of the villages and town edges built since the 1990s: block or brick, insulated and rendered in white, cream or a strong pastel, PVC windows, a broken hip roof of metal tile, on an L plan with a balcony over the entrance.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey: the country is not in the survey yet and no sources were consulted. Type, materials, sizes, colours and weight are all judgement.",
+   "evidence": "Survey: 62% of people live in detached houses (rou-2), but only about one dwelling in nine dated from after 1989 in 2011 (rou-4), so the draft's weight for post-1990 houses was cut. The loss of the porch and the single block with a balcony are described in rou-21; metal tile is 75% of roofing sold (rou-22). Sizes, colours and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (country not in the survey yet)"
+   "survey": "docs/reference/building-styles/ROU.md"
   }
  }
 }

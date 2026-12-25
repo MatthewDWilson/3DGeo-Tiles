@@ -1,9 +1,13 @@
-# Bangladesh (bgd-country): first country-wide draft, general knowledge only, no sources
-- Looks: 45 (8 shared `intl-`, 37 own): houses 6, attached 5, apartments 6, shops 6, mid-rise 6, towers 4, sheds 6, farm 6.
-- Most characteristic: the corrugated-iron village house on a raised plinth, the brick house under a tin roof, and Dhaka's six-storey plastered flats with grilled verandas filling each plot.
-- Non-rectangular houses: `bgd-semi-pucca-house` (L), `bgd-two-storey-house` (L); also `bgd-semi-pucca-farmhouse` (L).
-- Dark variants: none; dark-walled houses are not a type here (rusted tin and damp-stained plaster are the darkest).
-- Regions that need their own pack: Dhaka (and Chattogram) metropolitan; the Chittagong Hill Tracts (stilted bamboo and timber houses); the north-west Barind (mud houses); Sylhet (remittance houses, tea estates); the coastal south.
-- Least sure of: the split between tin, bamboo, mud and brick walls in villages; how much low-income housing is tin rooms against brick rows; the mid-rise and tower mix; old-town row houses.
+# bgd-country (Bangladesh) 0.2.0: revised from the survey (docs/reference/building-styles/BGD.md); confidence low
+- Looks: 46 (38 own, 8 shared uses). Detached 7, attached 5, apartment 6, shop 6 (1 shared), mid-rise 6 (3 shared), tower 4 (2 shared), shed 6 (2 shared), farm 6.
+- Change 1, house walls: `bgd-tin-house` 0.30 to 0.44 (tin walls are 43% of households in the 2022 survey, 51% rural); `bgd-bamboo-mat-house` 0.12 to 0.04 (bamboo and jute stick 3%); new `bgd-bare-brick-tin-house` (0.12, brick 9% of walls; the World Housing Encyclopedia's one-storey brick house under tin).
+- Change 2, house roofs and storeys: flat concrete roofs cut from 0.26 to 0.14 of houses (cement roofs are 20% of households, many of them flats) and two-storey houses from 0.08 to 0.05; `bgd-semi-pucca-house` now has the four-slope roof, so `no_lidar` gives hip roofs a share.
+- Change 3, flats and towers: blocks of seven storeys or more cut from 0.30 to 0.10 of apartment looks, because they are under 1% of structures in the Dhaka planning area against 15% for two to six storeys; four-storey walk-ups up from 0.06 to 0.14. Office towers now outweigh residential ones.
+- Strongest sources: the Demographic and Health Survey 2022, table 2.1 (bgd-1); the exposure model built on the 2022 census (bgd-7); Banglapedia on rural houses and on housing, with the 2001 census (bgd-3, bgd-4); World Housing Encyclopedia reports 91 and 143 (bgd-9, bgd-10).
+- Why low: the house weights follow a national survey, but the apartment weights rest on a newspaper's report of one survey of Dhaka, and the census tables could not be opened.
+- Still judgement: two-slope against four-slope roofs; plastered against bare brick; tiled fronts; every colour, window and size (no photograph could be viewed); rows of rented rooms; all shop, office and shed looks.
+- Non-rectangular houses: `bgd-semi-pucca-house`, `bgd-bare-brick-tin-house`, `bgd-two-storey-house` (L); farm `bgd-semi-pucca-farmhouse` (L). Dark variants: none.
+- Regions that would need their own pack: Dhaka and Chattogram metropolitan; the western mud belt and the Barind; Sylhet (timber-framed plastered houses); the southern delta (all-sheet and timber houses); the Chittagong Hill Tracts (stilted bamboo and timber houses).
+- Left out: stilt houses, Sylhet's Assam-type house, timber houses of Barishal, two-storey mud houses.
 - Materials missing: woven bamboo mat and jute-stick walling (`timber_board_vertical` stands in); corrugated iron as a wall is `metal_ribbed`.
-- Not expressible: a homestead of several small buildings round a yard, raised earth mounds, steel grilles closing verandas, open parking floors, a tiled or plastered front with bare brick sides, signboards over shop fronts.
+- Not expressible: a homestead of several small buildings round a yard, raised earth mounds, steel grilles closing verandas, open parking floors, a plastered or tiled front with bare brick sides, signboards over shop fronts, shops under factory floors.

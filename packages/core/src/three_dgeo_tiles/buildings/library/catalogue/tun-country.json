@@ -6,213 +6,213 @@
  "looks": {
   "tun-arcade-building": {
    "description": "A French-period building with a pavement arcade under the upper floors, on the main avenues of Tunis, Sfax, Sousse and Bizerte.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Literature: the main avenue of the European town with cafés, hotels and stores (tun-14). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-brick-house-unrendered": {
    "description": "The same house before it is finished, as it stands for years in the outer quarters and villages: red twelve-hole brick between concrete posts, columns left above the roof for the next floor.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics and literature: 26.3% of households name brick as their outer wall (tun-5); self-built facades in Tunis often show bare brick, beams and starter bars (tun-7); hollow extruded brick at every level of building (tun-6). Weight 0.22 (was 0.25). Reading the survey answer as bare brick is a judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-brick-row-unfinished": {
    "description": "One house of a row, the upper floor unrendered.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics and literature: brick named as the outer wall by 26.3% of households (tun-5); unfinished self-built facades in Tunis (tun-7). Weight doubled from 0.05 to 0.10. Reading the survey answer as bare brick is a judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-brick-stock-shed": {
    "description": "A sheep or cattle shed of bare brick with a single-pitch sheet roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-brick-workshop": {
    "description": "A mechanic's or joiner's workshop behind roller shutters.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-cite-block": {
    "description": "A long plain block of a state estate.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics and literature: 18% of today's apartments were added between 1975 and 1994 (tun-1, tun-2); unpainted housing blocks of up to ten floors (tun-7). Weight 0.14 (was 0.16).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-colonial-farm-building": {
    "description": "A long stable and store of a French-period estate in the Medjerda valley and the north, under interlocking tiles.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How many remain in use is a guess.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-colonial-immeuble": {
    "description": "A block of the French-period centre of Tunis and the port towns: tall shuttered windows, iron balconies, stucco ornament or Art Deco lines, shops below.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: only 12% of today's apartments existed in 1975 (tun-1, tun-2), and the European town of Tunis dates from 1881 (tun-9, tun-14). Weight lowered from 0.12 to 0.08.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-colonial-town-house": {
    "description": "One house of a row in the French- and Italian-built quarters of Tunis, Bizerte, Sfax and Sousse: tall shuttered windows, iron balconies, a tile roof or terrace.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: dwellings completed by 1955 were 5.6% of the 2014 stock (tun-1), which has grown by 30% since (tun-2). Weight lowered from 0.08 to 0.05.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-factory-block": {
    "description": "The textile or components factory of the industrial zones: a rendered concrete frame with strips of windows.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-family-flats-brick": {
    "description": "A flat a floor for the households of one family, the top still bare.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Literature: individually built low apartment buildings and floors added without permits (tun-6); unfinished brick facades (tun-7). Weight 0.11 (was 0.12); judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-farm-store-white": {
    "description": "A store, stable or pump house of brick or stone beside the farmhouse.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-glazed-lowrise": {
    "description": "A car showroom, bank or clinic of the new business districts.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-glazed-office": {
    "description": "A headquarters of the lakeside and northern business districts of Tunis: tinted glass between panels of beige stone or composite.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Literature: offices and embassies at the Berges du Lac (tun-14); office towers and hotels from the 1970s (tun-9). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-houch": {
    "description": "The traditional one-storey house of villages and old suburbs: rooms round a yard, nearly blank limewashed walls outside, a studded door.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Vaulted roofs of the Sahel and south cannot be expressed; a flat roof stands in.",
+   "evidence": "Statistics: courtyard houses (houch, dar arbi, borj) are 15.9% of dwellings in 2024 and 39.2% of rural ones, 458,400 in the countryside (tun-2); built around a court on one or two floors (tun-6). Weight raised from 0.10 to 0.18, the rural courtyard houses' share of villas plus rural courtyard houses being about 0.29 with the stone house and the menzel. Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-immeuble-white": {
    "description": "The usual block of flats: rendered and white with blue or brown joinery, balconies with iron or masonry railings, shops or parking below.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: apartments are 8.4% of dwellings; 70% of them were added after 1994 (tun-1, tun-2); buildings usually of four to nine floors with two to four flats a floor (tun-6). Weight 0.36 (was 0.34). The split between kinds of recent building and the colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-local-row": {
    "description": "A line of garages, workshops and shops with steel roller shutters, often the base of a house not yet built.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-medina-house": {
    "description": "One house of the old walled town: blank limewashed walls on the lane, a studded blue or yellow door, a few grilled or screened windows high up.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: urban courtyard houses are 219,300 dwellings, 5.1% of all, against 2.09 million attached houses (tun-2); few outer windows, roof terraces (tun-9, tun-13). Weight lowered from 0.16 to 0.09.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-menzel": {
    "description": "The fortified whitewashed farmhouse of Djerba, square round a court with corner rooms under vaults and domes.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Counted for Djerba and the south-east only.",
+   "evidence": "Literature: the courtyard house of the Djerba holding, square or rectangular, windowless to the outside, under vaults and domes, limewashed yearly (tun-10). Vaults cannot be drawn. Weight unchanged and judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-office-white": {
    "description": "An administration, bank or mixed office block with rows of windows and sun-shading.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-popular-row-house": {
    "description": "One house of a row in the dense self-built quarters round every town: one or two storeys wall to wall, white or still bare brick, a steel door and garage shutter.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: attached houses and floors of them are 49.1% of dwellings in 2024 and 58.3% of urban ones (tun-2); most houses in Tunis have a first floor and some a second (tun-7). Weight raised from 0.40 to 0.44. Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-poultry-house": {
    "description": "A long low shed with side openings, common round Sfax, the Sahel and Cap Bon.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-residence-standing": {
    "description": "A six- to eight-storey block of the new districts of Tunis, Sousse and Sfax, with glazed balconies, stone-faced base and arcaded shops.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics as for the white apartment building (tun-1, tun-2): half of today's apartments were added between 1994 and 2014; developers build mostly middle-class and up-market flats (tun-6). Weight raised from 0.20 to 0.26.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-residential-tower": {
    "description": "A block of flats of ten to fifteen floors in Tunis, Sfax or Sousse.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Literature: only seven buildings reach 16 floors, all hotels, banks, a government building or mixed use (tun-17, a list without sources); housing blocks of up to ten floors (tun-7). Weight lowered from 0.30 to 0.18 and the office towers raised.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-resort-hotel": {
    "description": "A long low hotel of the tourist zones with rows of balconied rooms round gardens and pools.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Literature: hotels from the 1970s (tun-9). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-seaside-residence": {
    "description": "A low block of holiday flats round a court in Hammamet, Sousse, Monastir or Djerba, white with blue woodwork and arched loggias.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-shops-under-house": {
    "description": "The building of every main street: roller-shuttered shops, cafes and workshops below, flats above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Literature: shops line the streets of the medina and the main avenue of Tunis (tun-13, tun-14). The look and its weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-social-row-house": {
    "description": "One house of a row in a state-built estate, since raised and altered.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Literature: the national housing company had built about 261,000 dwellings by 2010, some 8% of the 2014 stock, part of them flats; ground-floor rehousing schemes of the 1980s that owners extend (tun-6, tun-7). Weight 0.14 (was 0.16).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-souk-shop": {
    "description": "Small open-fronted shops along a medina lane or market street, with timber or steel leaves and an awning.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Vaulted souk roofs cannot be expressed.",
+   "evidence": "Literature: shops of about 3 m2 along medina streets (tun-13). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-stone-farm-shed": {
    "description": "An old dry-country store or fold of rubble stone.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: roofs of wood, tile or vault on 6.3% of rural dwellings (tun-1); stone in lime the wall of 9.3% of households (tun-5). The shed itself is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-stone-house-rural": {
    "description": "A low house of rubble limestone in the interior and the south, part limewashed.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: stone in lime or cement is the outer wall of 9.3% of households (tun-5); older walls of stone, older roofs of wood beams (tun-6). Weight unchanged at 0.06; where these houses stand is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-villa-etage": {
    "description": "A two-storey villa, the upper floor a separate flat for a son's household reached by an outside stair, with balconies and arched openings.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Literature and statistics: villas are generally of two to four floors, some with a dwelling on each (tun-6); most houses in Tunis have a first floor (tun-7); villas 26.1% of dwellings (tun-2). Weight raised from 0.16 to 0.18.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-villa-jumelee": {
    "description": "A pair of two-storey villas in a planned suburb, drawn as the pair.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: the census type 'logement jumelé' covers pairs as well as rows, 49.1% of dwellings (tun-2). Weight raised from 0.15 to 0.18; the share of pairs within the type is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-villa-tiled": {
    "description": "A larger villa of the northern suburbs and the coast with pitched or part-pitched roofs of glazed green or red tile.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: roofs of wood, tile or vault cover 3.3% of dwellings (tun-1) and tiles 0.9% of households (tun-4). Weight halved from 0.08 to 0.04.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   },
   "tun-villa-white": {
    "description": "The ordinary Tunisian house: brick infill on a concrete frame, rendered and painted white, blue or brown joinery with wrought-iron grilles, a flat roof terrace, behind a garden wall.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Tunisia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: villas and duplexes are 26.1% of dwellings in 2024 (tun-2); slab roofs on 96.4% of dwellings (tun-1); 61% of households name cement as their outer wall (tun-5, case counts), read as render. Whitewash and white with blue joinery are described for Djerba, the medinas and Sidi Bou Said (tun-10, tun-11, tun-18). Weight 0.29 (was 0.32) once courtyard houses took their census share. Hex values and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/TUN.md"
   }
  }
 }

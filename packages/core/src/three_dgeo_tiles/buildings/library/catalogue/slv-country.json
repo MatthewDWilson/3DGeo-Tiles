@@ -6,165 +6,165 @@
  "looks": {
   "slv-apartamentos-nuevos": {
    "description": "A new apartment building of the west of San Salvador and Antiguo Cuscatlan: white and grey render, dark frames, glass-railed balconies.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class apartment; no source for this look"
   },
   "slv-bodega-mixto": {
    "description": "The ordinary bodega: walls of block or brick between concrete columns, bare or painted, steel trusses and a sheet roof.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: 156 free-zone companies in 14 zones in 2021, mostly textiles, chiefly in Olocuilta, Ciudad Arce and Ilopango (slv-3). No source describes the halls: the look and every shed weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class industrial; sources slv-3"
   },
   "slv-casa-adobe-teja": {
    "description": "The older house of small towns and villages: adobe or bahareque walls, limewashed or painted, a corridor on timber posts, a tile roof. Many fell in the earthquakes of 2001.",
-   "evidence": "Known to be a falling share; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: adobe is 11.2% of walls in 2024 (slv-2), so the survey raised the weight from 0.10 to 0.12. Literature: one storey, rural 5 x 6 m and urban on 15 x 30 m plots, storey about 3 m, tile or sheet on timber (slv-4); bahareque about 5% of buildings in 2004 (slv-5). Photographs of an adobe house and a bahareque house were found but not viewed (slv-13, slv-15). Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class detached_house; sources slv-2;slv-4;slv-5;slv-13;slv-15"
   },
   "slv-casa-bloque-visto": {
    "description": "A house of grey block between concrete columns, never rendered, under sheet on steel purlins.",
-   "evidence": "The type is very familiar; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: 2024 census as reported: walls of brick, block or concrete 77-79%, adobe 11.2% (15.3% in 2007), metal sheet 7.9%; roofs of metal sheet 58%, asbestos-cement sheet 25%, tile 13% (slv-1, slv-2). The weight (0.16 to 0.17) and the share left bare are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class detached_house; sources slv-1;slv-2"
   },
   "slv-casa-comunidad": {
    "description": "A small house of bare block and sheet built wall to wall in a settled comunidad.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class terrace_row; no source for this look"
   },
   "slv-casa-condominio": {
    "description": "A two-storey house in a repeated row inside a walled estate on the edges of the capital, with a parking space in front.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class terrace_row; no source for this look"
   },
   "slv-casa-de-colonia": {
    "description": "A middle-class row house of San Salvador, Santa Ana or San Miguel: a painted front with a carport behind a steel gate and a grilled window.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class terrace_row; no source for this look"
   },
   "slv-casa-de-lamina": {
    "description": "A house of corrugated sheet nailed to a timber frame, in the informal settlements along railways, ravines and roadsides and in the countryside after the earthquakes.",
-   "evidence": "Sheet-walled houses are known to be a real share of the poorest housing; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: metal sheet is the wall of 7.9% of dwellings (143,604) in 2024, up from 6.5% in 2007 (slv-2); the weight (0.08) follows it.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class detached_house; sources slv-2"
   },
   "slv-casa-de-pueblo": {
    "description": "A house of Suchitoto, Ataco, Juayua or the older streets of any town: one tall storey of rendered adobe or bahareque on the pavement, painted white or a colour with a darker base, under tile.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: urban adobe houses on plots of 15 x 30 m (slv-4); adobe courtyard houses of Suchitoto (slv-10). Statistics: tile 13% of roofs (slv-1), so the tile share of the roof fell from 0.75 to 0.6. The weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class terrace_row; sources slv-1;slv-4;slv-10"
   },
   "slv-casa-de-urbanizacion": {
    "description": "One house of the long rows of the estates of Soyapango, Ilopango, Apopa and San Martin: a front about five metres wide with a door, a window and a grilled porch, one storey under fibre-cement or sheet.",
-   "evidence": "The type is very familiar and houses a large share of the capital; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: independent houses are 95% of occupied dwellings, row houses not counted apart (slv-1). Literature: Soyapango, the largest municipality, a satellite city (slv-11). The look and weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class terrace_row; sources slv-1;slv-11"
   },
   "slv-casa-dos-plantas": {
    "description": "A two-storey painted house with a balcony with balusters and a wide steel gate, common in the towns of the east and north where families receive money from abroad.",
-   "evidence": "The type is well known; the weight and the L plan are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: slab is at most about 4% of roofs (slv-1), so the survey changed the roof from 0.4 slab to mostly sheet and cut the weight from 0.14 to 0.12. A photograph of a remittance house was found but not viewed (slv-14). The L plan, balcony and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class detached_house; sources slv-1;slv-14"
   },
   "slv-casa-fila-dos-plantas": {
    "description": "An estate house given a second floor on a concrete slab, with a balcony or a grilled window above.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class terrace_row; no source for this look"
   },
   "slv-casa-ladrillo-visto": {
    "description": "A house of red fired brick between grey concrete columns and beams, left without render.",
-   "evidence": "Fired clay brick is known to be a main walling material; the bare share and the weight are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: 2024 census as reported: walls of brick, block or concrete 77-79%, adobe 11.2% (15.3% in 2007), metal sheet 7.9%; roofs of metal sheet 58%, asbestos-cement sheet 25%, tile 13% (slv-1, slv-2). The census does not split brick from block: the weight and the bare finish are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class detached_house; sources slv-1;slv-2"
   },
   "slv-casa-mixto-pintada": {
    "description": "The ordinary finished house: one storey of clay brick or block between concrete columns, rendered and painted, steel door and window grilles, under zinc-coated sheet or fibre-cement.",
-   "evidence": "That this construction is the commonest is well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: 2024 census as reported: walls of brick, block or concrete 77-79%, adobe 11.2% (15.3% in 2007), metal sheet 7.9%; roofs of metal sheet 58%, asbestos-cement sheet 25%, tile 13% (slv-1, slv-2). Literature: reinforced masonry houses came through the 2001 earthquakes well (slv-6). The survey moved the shared house roof to sheet 0.55, fibre-cement 0.38, tile 0.07 (from 0.5, 0.35, 0.15) so that the house class meets the census roof shares. How much masonry is rendered, colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class detached_house; sources slv-1;slv-2;slv-6"
   },
   "slv-casa-residencial": {
    "description": "A house of the western districts of San Salvador, Santa Tecla and Antiguo Cuscatlan: smooth render, a tiled hipped roof, a carport behind a wall. The grey and charcoal share is the pack's only dark house; dark houses are rare.",
-   "evidence": "Weight and the dark share are judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: the wealthier districts of the capital (slv-8). The look, the weight (cut from 0.10 to 0.08 to give room to adobe) and the dark share are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class detached_house; sources slv-8"
   },
   "slv-casa-rural-adobe": {
    "description": "The farmhouse of the northern hills and the coffee country: adobe, bare or limewashed, almost windowless, a corridor on posts under the same tile roof.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: adobe 11.2% of all walls in 2024 (slv-2). Literature: rural adobe houses of about 5 x 6 m with openings on two walls (slv-4); adobe and bahareque houses were most of the 271,000 destroyed or damaged in 2001 (slv-6, slv-7). The rural weight (0.25) is an estimate above the national share.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class rural_farm; sources slv-2;slv-4;slv-6;slv-7"
   },
   "slv-casa-rural-bahareque": {
    "description": "A frame of poles and cane filled and plastered with mud, under tile or sheet.",
-   "evidence": "Known to survive in the countryside; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: bahareque 33.1% of buildings in 1971, about 11% in 1994 and 5% in 2004, 9% in the country; one storey, 8-10 m by 4-8 m, gable roof, tile replaced by sheet (slv-5); a surveyed house of 5.45 x 3.40 m (slv-6). A photograph of a typical small house was found but not viewed (slv-16). The survey cut the weight from 0.10 to 0.05.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class rural_farm; sources slv-5;slv-6;slv-16"
   },
   "slv-casa-rural-lamina": {
    "description": "A house of corrugated sheet on a timber frame, the commonest replacement for an earth house lost to an earthquake or for a first house on a new plot.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: sheet walls 7.9% of all dwellings in 2024 (slv-2); the rural share is an estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class rural_farm; sources slv-2"
   },
   "slv-casa-rural-mixto": {
    "description": "A small house of brick or block on a farm plot, painted on the front, under sheet, with a roofed corridor.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: 2024 census as reported: walls of brick, block or concrete 77-79%, adobe 11.2% (15.3% in 2007), metal sheet 7.9%; roofs of metal sheet 58%, asbestos-cement sheet 25%, tile 13% (slv-1, slv-2). No rural split was opened; the survey raised the weight from 0.28 to 0.33 as bahareque fell, and added fibre-cement to the roof. The rural weights are estimates above the national ones.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class rural_farm; sources slv-1;slv-2"
   },
   "slv-comercio-portal": {
    "description": "An old house on the square or a main street of a town, used as shops, its tile roof carried over the pavement on posts or arches (portal).",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class shop_commercial; no source for this look"
   },
   "slv-edificio-apartamentos": {
    "description": "A rendered concrete-frame apartment building of four to seven floors in the capital.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class apartment; no source for this look"
   },
   "slv-edificio-comercial": {
    "description": "An office and shop building of San Salvador, Santa Ana and San Miguel: painted concrete with bands of windows and shops at the street.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class office; no source for this look"
   },
   "slv-galera": {
    "description": "A sheet roof on posts for drying, livestock or stores.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class rural_farm; no source for this look"
   },
   "slv-local-con-vivienda": {
    "description": "A two-storey building on a market street with shuttered shops below.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class shop_commercial; no source for this look"
   },
   "slv-multifamiliar": {
    "description": "A long four-storey block of flats without lifts, in rows on the estates of Mejicanos (Zacamil), Soyapango and Ciudad Delgado: painted render, open stairs, washing on the balconies.",
-   "evidence": "The four-storey estates are well known; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Statistics: flats are 1.9% of occupied dwellings in 2024 (slv-1). No source describes the walk-ups: the look and the apartment weights are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class apartment; sources slv-1"
   },
   "slv-tienda-local": {
    "description": "A one-storey shop, workshop or eating place on the street: a front painted in a strong colour, often a brand's, with a steel shutter.",
-   "evidence": "Weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "No source in the survey describes this look: the type, its weight, colours and sizes are the pack writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class shop_commercial; no source for this look"
   },
   "slv-torre-apartamentos": {
    "description": "A residential tower of the west of San Salvador: painted concrete walls with wide windows and balconies.",
-   "evidence": "Towers are few and only in the capital; the weight is judgement. The writer's general knowledge of the country, not the survey; no sources consulted.",
+   "evidence": "Literature: high-rises in Escalon and San Benito; the tallest named have 19 or 20 floors (slv-8, slv-9). The shared towers are now 16 to 20 storeys typical. Uses are not listed: the weights are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLV.md, region slv-country, class office; sources slv-8;slv-9"
   }
  }
 }

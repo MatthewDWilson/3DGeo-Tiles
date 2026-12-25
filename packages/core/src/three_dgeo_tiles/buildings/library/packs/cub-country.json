@@ -1,27 +1,27 @@
 {
  "format": 1,
  "id": "cub-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "cub-country",
  "name": "Cuba",
- "description": "Cuba as a whole: rendered masonry painted in pastels and much weathered; flat concrete roofs in the cities; single-storey houses with a columned front porch (portal), in rows in the older districts; tall shuttered windows behind iron grilles; four- and five-storey prefabricated blocks from the 1960s to the 1980s; clay tile in the colonial towns; fibre-cement sheet and palm thatch in the countryside.",
+ "description": "Cuba as a whole: rendered masonry painted in pastels and much weathered; flat concrete roofs on half of all dwellings and on nearly all in Havana, fibre-cement and metal sheet on most of the rest; single-storey houses with a columned front porch (portal), in rows in the older districts; tall shuttered windows behind iron grilles; four- and five-storey prefabricated blocks from the 1960s to the 1980s; clay tile in the colonial towns; palm board and thatch in the countryside.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/CUB.md",
   "confidence": "low",
-  "note": "A first draft for the whole country, weighted by where people live (Havana most, then Santiago, Holguin, Camaguey, Santa Clara and the other provincial cities, then the countryside). The writer's general knowledge of the country, not the survey; no sources consulted. Every share, colour and size is judgement; nothing is measured."
+  "note": "Revised from the country survey (docs/reference/building-styles/CUB.md). Resting on statistics for all dwellings, not for houses alone: roofs of concrete slab 52%, fibre-cement sheet 25%, metal sheet 13%, clay tile 5% and palm thatch 3% (unweighted survey counts, cub-2), which the ministry's count of 51% heavy and 49% light roofs confirms, with 89% heavy in Havana (cub-1); walls of masonry 81% and of timber or palm board 16% (cub-3). Resting on literature: the state's building systems and their storeys (cub-6), rural house types and tobacco houses (cub-7), columned porches (cub-9, cub-10), tall buildings (cub-13, cub-19). Still judgement: how the roof shares divide between houses and apartments (no table of dwelling types was reached), every apartment, shop, office and shed weight, and every colour, window and size. No photograph was viewed, nothing is measured from a built site and no person has checked it. Weighted by where people live (Havana holds 19% of dwellings, cub-1; 76% are urban)."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.8,
-    "2": 0.2
+    "1": 0.82,
+    "2": 0.18
    },
    "storey_m": 3.0,
    "roof_forms": {
-    "flat": 0.5,
-    "gable": 0.35,
-    "hip": 0.1,
-    "shed": 0.05
+    "flat": 0.45,
+    "gable": 0.4,
+    "hip": 0.08,
+    "shed": 0.07
    },
    "pitch_deg": [
     12,
@@ -49,8 +49,8 @@
    "storeys": {
     "2": 0.1,
     "3": 0.15,
-    "4": 0.3,
-    "5": 0.35,
+    "4": 0.35,
+    "5": 0.3,
     "6": 0.05,
     "8": 0.05
    },
@@ -127,7 +127,7 @@
    {
     "id": "cub-casa-placa",
     "label": "Single-storey masonry house with a flat concrete roof and a front porch",
-    "weight": 0.27,
+    "weight": 0.24,
     "eras": "1940-now",
     "wall": {
      "material": "render_smooth",
@@ -259,7 +259,7 @@
    {
     "id": "cub-casa-portal-tejas",
     "label": "Older provincial house with a porch and a pitched roof",
-    "weight": 0.18,
+    "weight": 0.14,
     "eras": "1900-1950",
     "wall": {
      "material": "render_smooth",
@@ -355,9 +355,9 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.45,
-      "fibre_cement": 0.4,
-      "corrugated_metal": 0.15
+      "fibre_cement": 0.45,
+      "clay_barrel_tile": 0.3,
+      "corrugated_metal": 0.25
      },
      "fallback_palette": [
       {
@@ -395,7 +395,7 @@
    {
     "id": "cub-casa-dos-plantas-placa",
     "label": "Two-storey house, the upper home added later",
-    "weight": 0.13,
+    "weight": 0.1,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -537,7 +537,7 @@
    {
     "id": "cub-casa-madera",
     "label": "Timber board house",
-    "weight": 0.12,
+    "weight": 0.15,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",
@@ -615,10 +615,10 @@
     },
     "roof": {
      "materials": {
-      "fibre_cement": 0.5,
-      "corrugated_metal": 0.25,
-      "thatch": 0.15,
-      "clay_barrel_tile": 0.1
+      "fibre_cement": 0.45,
+      "corrugated_metal": 0.3,
+      "thatch": 0.2,
+      "clay_barrel_tile": 0.05
      },
      "fallback_palette": [
       {
@@ -655,8 +655,8 @@
    },
    {
     "id": "cub-casa-mamposteria-fibrocemento",
-    "label": "Block house under fibre-cement sheet",
-    "weight": 0.1,
+    "label": "Block house under fibre-cement or metal sheet",
+    "weight": 0.22,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -737,21 +737,25 @@
     },
     "roof": {
      "materials": {
-      "fibre_cement": 0.75,
-      "corrugated_metal": 0.25
+      "fibre_cement": 0.7,
+      "corrugated_metal": 0.3
      },
      "fallback_palette": [
       {
        "colour": "#8e8e8a",
-       "weight": 0.5
+       "weight": 0.45
       },
       {
        "colour": "#a39f97",
-       "weight": 0.3
+       "weight": 0.25
+      },
+      {
+       "colour": "#9a9da0",
+       "weight": 0.15
       },
       {
        "colour": "#6f6f6c",
-       "weight": 0.2
+       "weight": 0.15
       }
      ],
      "eaves_m": 0.3
@@ -772,7 +776,7 @@
    {
     "id": "cub-chalet-eclectico",
     "label": "Early twentieth-century villa with a columned porch",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "1900-1935",
     "note": "Balustrades, cornices and columns cannot be drawn; the porch stands for the columned portal.",
     "wall": {
@@ -884,7 +888,7 @@
    {
     "id": "cub-casa-moderna-1950",
     "label": "Modern house of the 1950s",
-    "weight": 0.1,
+    "weight": 0.07,
     "eras": "1945-1960",
     "wall": {
      "material": "render_smooth",
@@ -990,7 +994,7 @@
    {
     "id": "cub-casa-portal-corrido",
     "label": "Row house with a columned front porch (one house of a row)",
-    "weight": 0.26,
+    "weight": 0.27,
     "eras": "1890-1940",
     "wall": {
      "material": "render_smooth",
@@ -1078,8 +1082,8 @@
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.85,
-      "clay_barrel_tile": 0.15
+      "concrete_slab": 0.9,
+      "fibre_cement": 0.1
      },
      "fallback_palette": [
       {
@@ -1240,7 +1244,7 @@
    {
     "id": "cub-casa-placa-adosada",
     "label": "Flat-roofed street-front house of block (one house of a row)",
-    "weight": 0.2,
+    "weight": 0.25,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -1335,8 +1339,8 @@
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.9,
-      "fibre_cement": 0.1
+      "concrete_slab": 0.8,
+      "fibre_cement": 0.2
      },
      "fallback_palette": [
       {
@@ -1373,7 +1377,7 @@
    {
     "id": "cub-casa-colonial-tejas",
     "label": "Colonial single-storey house under clay tile (one house of a row)",
-    "weight": 0.16,
+    "weight": 0.1,
     "eras": "1750-1900",
     "wall": {
      "material": "render_rough",
@@ -1449,8 +1453,8 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.9,
-      "fibre_cement": 0.1
+      "clay_barrel_tile": 0.75,
+      "fibre_cement": 0.25
      },
      "fallback_palette": [
       {
@@ -1692,9 +1696,9 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.4,
-      "fibre_cement": 0.35,
-      "clay_barrel_tile": 0.25
+      "corrugated_metal": 0.5,
+      "fibre_cement": 0.4,
+      "clay_barrel_tile": 0.1
      },
      "fallback_palette": [
       {
@@ -1735,7 +1739,7 @@
     "use": "intl-precast-slab-block",
     "weight": 0.3,
     "typical": {
-     "storeys": 5
+     "storeys": 4
     },
     "wall_palette": [
      {
@@ -1763,7 +1767,7 @@
       "weight": 0.12
      }
     ],
-    "note": "Gran Panel and similar large-panel blocks of the 1960s to 1980s, mostly five storeys without a lift, painted in pastels and weathered (Alamar, Jose Marti in Santiago, every provincial town)."
+    "note": "Gran Panel and similar large-panel blocks of the 1960s to 1980s, four and five storeys without a lift (the standard Gran Panel 4 block has four: survey source cub-6), painted in pastels and weathered (Alamar, Jose Marti in Santiago, every provincial town)."
    },
    {
     "id": "cub-edificio-microbrigada",
@@ -3111,7 +3115,7 @@
    {
     "id": "cub-casa-campesina-mamposteria",
     "label": "Rural block house with a porch",
-    "weight": 0.3,
+    "weight": 0.33,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -3240,7 +3244,7 @@
    {
     "id": "cub-bohio",
     "label": "Board-and-thatch country house (bohio)",
-    "weight": 0.25,
+    "weight": 0.22,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",
@@ -3302,22 +3306,22 @@
     },
     "roof": {
      "materials": {
-      "thatch": 0.4,
-      "fibre_cement": 0.35,
-      "corrugated_metal": 0.25
+      "thatch": 0.5,
+      "fibre_cement": 0.3,
+      "corrugated_metal": 0.2
      },
      "fallback_palette": [
       {
        "colour": "#8a7a5a",
-       "weight": 0.4
+       "weight": 0.5
       },
       {
        "colour": "#8e8e8a",
-       "weight": 0.35
+       "weight": 0.3
       },
       {
        "colour": "#9a9da0",
-       "weight": 0.25
+       "weight": 0.2
       }
      ],
      "eaves_m": 0.5

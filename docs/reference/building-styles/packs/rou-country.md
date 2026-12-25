@@ -1,10 +1,13 @@
-# rou-country (Romania): first draft, writer's general knowledge, no sources consulted
-- Looks: 51 (29 own, 22 shared uses). Detached 7, attached 6, apartment 7 (2 shared), shop 7 (4 shared), midrise 6 (5 shared), tower 5 (all shared), shed 7 (5 shared), farm 6 (1 shared).
-- Most characteristic: five- and eleven-storey panel blocks, grey or insulated and repainted in pastel bands; single-storey rendered village houses with a porch (prispă); post-1990 villas with metal-tile roofs; long narrow "wagon" town houses; Transylvanian street-front houses with cart gates.
-- Dark variants: rare; one low-weight look `rou-casa-antracit` (0.04).
-- Non-rectangular houses: `rou-vila-noua`, `rou-casa-moderna` (L); farm `rou-casa-gospodarie` (L).
-- Regions that would need their own pack: Transylvania and the Banat (Saxon/Swabian/Hungarian rows, plain clay tile, Secession centres); Maramureș and Bucovina (timber, shingle); Bucharest (interwar modernist and eclectic stock); Dobrogea and the Danube plain (adobe, reed thatch, left out here).
-- Least sure of: the split between grey and rehabilitated blocks; the weight of unrendered houses; roof-material shares (tile against fibre cement against metal tile); all colours.
-- Left out for lack of room or certainty: interwar villas, neo-Romanian houses, Roma "palaces", Danube Delta reed-thatched houses.
-- Materials missing: none essential (aerated-concrete block stood in by `hollow_clay_block`).
+# rou-country (Romania): revised from the survey, version 0.2.0
+- Looks: 51 (30 own, 21 shared uses). Detached 7, attached 6, apartment 7 (1 shared), shop 7 (4 shared), midrise 6 (5 shared), tower 5 (all shared), shed 7 (5 shared), farm 6 (1 shared). Confidence: low.
+- Survey: `ROU.md`, 37 sources, 2 statistics. Strongest: Eurostat census 2011 and EU-SILC 2024 (rou-1, rou-2); the renovation strategy's building counts quoted in rou-3; 2011 census age and construction quoted in rou-4 and rou-5; eight World Housing Encyclopedia reports (rou-7 to rou-14).
+- Change 1, houses follow the age of the stock: post-1990 looks cut from 0.48 to 0.28 in all (`rou-vila-noua` 0.26 to 0.16); the old village house raised 0.24 to 0.34 and the 1960s-80s house 0.22 to 0.30. Only one dwelling in nine postdated 1989 in 2011, and 43% of residential buildings were traditional construction.
+- Change 2, apartments follow the counts of blocks by height: new `rou-bloc-p8` (0.16) for the six- to ten-storey quarter of blocks; eleven-storey slab 0.20 to 0.16 (16% of blocks); rehabilitated block 0.22 to 0.16 (7% renovated nationally, 28% in Bucharest); rainscreen block dropped; `no_lidar` storeys reset.
+- Change 3, roofs and the wagon house: metal tile raised to 0.30 on the old village house, the 1960s-80s house and the farmhouse (75% of roofing sold is metal profile, most of it onto old houses); `rou-casa-vagon` resized to 5.5 m by 22 m from its typology report.
+- Also: towers shifted to glass offices (curtain wall 0.30 to 0.40; eight of the ten tallest date from 2008 on); attached class re-weighted towards the old town types; `no_lidar` detached storeys to 65% one storey.
+- Why confidence stays low: the census tables were not reached; shares are second-hand and from 2011.
+- Still judgement: roof materials on standing buildings, every colour and size, shops, offices, sheds, farm outbuildings. No photograph was viewed.
+- Regions that would need their own pack: Transylvania and the Banat; Maramureș and Bucovina; Bucharest; Dobrogea and the Danube plain (adobe, reed thatch, left out here).
+- Left out: interwar villas, neo-Romanian houses, Roma "palaces", Danube Delta reed-thatched houses.
+- Materials missing: none essential (aerated-concrete block stood in by `hollow_clay_block`; earth-infilled frame shown as render).
 - Not expressible: glazed-in balconies as a share, a cart gate beside the house, two-colour banded render, the porch on the long yard side instead of the street front.

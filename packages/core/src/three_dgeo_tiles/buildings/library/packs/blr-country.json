@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "blr-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "blr-country",
  "name": "Belarus",
- "description": "Belarus: a country of apartment blocks, from five-storey walk-ups of white sand-lime brick and large panels to the painted-panel estates and towers of Minsk; rebuilt Stalin-era town centres; white-brick private houses, boarded and painted log village houses, houses re-clad in siding, recent brick or rendered 'cottages'; collective-farm yards that are still worked.",
+ "description": "Belarus: a country of apartment blocks, from five-storey walk-ups of white sand-lime brick under low sheet roofs and large-panel slabs to the painted-panel estates and 19-storey towers of Minsk; rebuilt Stalin-era town centres; boarded and bare log village houses, white-brick private houses, recent brick or rendered 'cottages'; asbestos-cement sheet on three pitched roofs in four.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/BLR.md",
   "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey; no sources were consulted and no web request was made. Every weight, colour, size and window figure is judgement. Nothing is measured from a built site and no person has checked it. Minsk holds about a fifth of the people and four in five live in towns, so blocks weigh most."
+  "note": "Version 0.2.0, revised from the country-level survey (BLR.md). One household survey of 2019 gives wall and roof material (blr-1, blr-2), and it moved the house and apartment weights and the roof coverings. Confidence stays low: the counts are unweighted and are of households, not buildings; turning them into weights needs an assumed share of households in houses; the statistics office could not be reached; and no photograph could be viewed. Every colour, size and window figure is judgement. Nothing is measured from a built site and no person has checked it."
  },
  "no_lidar": {
   "detached_house": {
@@ -36,9 +36,9 @@
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "gable": 0.7,
+    "gable": 0.68,
     "hip": 0.12,
-    "flat": 0.12,
+    "flat": 0.14,
     "shed": 0.06
    },
    "pitch_deg": [
@@ -57,9 +57,9 @@
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "flat": 0.86,
-    "gable": 0.06,
-    "hip": 0.08
+    "flat": 0.76,
+    "hip": 0.14,
+    "gable": 0.1
    },
    "pitch_deg": [
     20,
@@ -198,9 +198,9 @@
     },
     "roof": {
      "materials": {
-      "fibre_cement": 0.5,
-      "pressed_metal_tile": 0.4,
-      "standing_seam": 0.1
+      "fibre_cement": 0.72,
+      "pressed_metal_tile": 0.23,
+      "standing_seam": 0.05
      },
      "fallback_palette": [
       {
@@ -242,7 +242,7 @@
    {
     "id": "blr-boarded-village-house",
     "label": "Painted boarded log house",
-    "weight": 0.2,
+    "weight": 0.26,
     "eras": "pre-1970",
     "note": "The carved and painted window surrounds are only a trim colour here.",
     "wall": {
@@ -317,9 +317,9 @@
     },
     "roof": {
      "materials": {
-      "fibre_cement": 0.65,
-      "pressed_metal_tile": 0.25,
-      "standing_seam": 0.1
+      "fibre_cement": 0.8,
+      "pressed_metal_tile": 0.15,
+      "standing_seam": 0.05
      },
      "fallback_palette": [
       {
@@ -422,9 +422,9 @@
     },
     "roof": {
      "materials": {
-      "pressed_metal_tile": 0.65,
-      "asphalt_shingle": 0.2,
-      "concrete_tile": 0.15
+      "pressed_metal_tile": 0.85,
+      "asphalt_shingle": 0.1,
+      "concrete_tile": 0.05
      },
      "fallback_palette": [
       {
@@ -471,7 +471,7 @@
    {
     "id": "blr-siding-house",
     "label": "Older house re-clad in siding",
-    "weight": 0.12,
+    "weight": 0.07,
     "eras": "re-clad 2000-now",
     "wall": {
      "material": "weatherboard_painted",
@@ -543,9 +543,9 @@
     },
     "roof": {
      "materials": {
-      "pressed_metal_tile": 0.7,
-      "corrugated_metal": 0.2,
-      "fibre_cement": 0.1
+      "pressed_metal_tile": 0.6,
+      "fibre_cement": 0.25,
+      "corrugated_metal": 0.15
      },
      "fallback_palette": [
       {
@@ -587,7 +587,7 @@
    {
     "id": "blr-log-house",
     "label": "Bare log house, weathered",
-    "weight": 0.1,
+    "weight": 0.14,
     "eras": "pre-1960",
     "wall": {
      "material": "timber_log",
@@ -648,9 +648,9 @@
     },
     "roof": {
      "materials": {
-      "fibre_cement": 0.75,
-      "corrugated_metal": 0.15,
-      "pressed_metal_tile": 0.1
+      "fibre_cement": 0.85,
+      "corrugated_metal": 0.1,
+      "pressed_metal_tile": 0.05
      },
      "fallback_palette": [
       {
@@ -688,7 +688,7 @@
    {
     "id": "blr-dacha",
     "label": "Dacha house with a broken roof",
-    "weight": 0.08,
+    "weight": 0.05,
     "eras": "1965-2000",
     "wall": {
      "material": "weatherboard_painted",
@@ -804,7 +804,7 @@
    {
     "id": "blr-dark-modern-house",
     "label": "Recent dark boarded or rendered house, L plan",
-    "weight": 0.06,
+    "weight": 0.04,
     "eras": "2012-now",
     "wall": {
      "material": "timber_board_vertical",
@@ -1009,7 +1009,7 @@
    {
     "id": "blr-townhouse",
     "label": "Recent townhouse row",
-    "weight": 0.26,
+    "weight": 0.24,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -1331,7 +1331,7 @@
    {
     "id": "blr-dark-townhouse",
     "label": "Recent townhouse row in dark brick",
-    "weight": 0.1,
+    "weight": 0.12,
     "eras": "2010-now",
     "wall": {
      "material": "brick",
@@ -1427,8 +1427,8 @@
   "apartment_block": [
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.28,
-    "note": "The nine-storey large-panel slab of the 1970s and 1980s, the commonest block in every city.",
+    "weight": 0.24,
+    "note": "The nine-storey large-panel slab of the 1970s and 1980s. Survey: 37.7% of households have concrete walls (blr-1); nine- to twelve-storey blocks of 1950 to 1995 are a standard type (blr-4). Weight .28 to .24 by count of buildings.",
     "typical": {
      "storeys": 9,
      "width_m": 72.0
@@ -1437,7 +1437,7 @@
    {
     "id": "blr-brick-walk-up",
     "label": "Five-storey walk-up of the 1960s to 1980s",
-    "weight": 0.2,
+    "weight": 0.26,
     "eras": "1958-1990",
     "wall": {
      "material": "brick",
@@ -1498,8 +1498,8 @@
     },
     "roof": {
      "materials": {
-      "membrane": 0.6,
-      "fibre_cement": 0.25,
+      "fibre_cement": 0.5,
+      "membrane": 0.35,
       "corrugated_metal": 0.15
      },
      "fallback_palette": [
@@ -1516,7 +1516,7 @@
        "weight": 0.2
       }
      ],
-     "eaves_m": 0.2
+     "eaves_m": 0.4
     },
     "balcony": {
      "share": 0.5,
@@ -1526,7 +1526,8 @@
      "storeys": 5,
      "width_m": 60.0,
      "depth_m": 12.0,
-     "roof_form": "flat"
+     "roof_form": "hip",
+     "pitch_deg": 22.0
     },
     "porch": {
      "kind": "canopy",
@@ -1537,7 +1538,7 @@
    {
     "id": "blr-new-panel-block",
     "label": "Recent painted large-panel block",
-    "weight": 0.16,
+    "weight": 0.14,
     "eras": "2000-now",
     "note": "The painted colour fields are one colour per building here.",
     "wall": {
@@ -1756,7 +1757,7 @@
    {
     "id": "blr-two-storey-block",
     "label": "Two-storey block of eight or twelve flats",
-    "weight": 0.08,
+    "weight": 0.1,
     "eras": "1948-1985",
     "wall": {
      "material": "brick",
@@ -1849,7 +1850,7 @@
    {
     "id": "blr-frame-and-brick-block",
     "label": "Recent block of concrete frame and brick or render",
-    "weight": 0.08,
+    "weight": 0.06,
     "eras": "1998-now",
     "wall": {
      "material": "render_smooth",
@@ -2477,16 +2478,16 @@
   "tower": [
    {
     "use": "intl-precast-residential-tower",
-    "weight": 0.42,
-    "note": "Twelve- to nineteen-storey large-panel point and slab blocks, Soviet and recent.",
+    "weight": 0.46,
+    "note": "Large-panel point blocks. Survey: the 19-storey M111-90 tower is numerous in Minsk and other cities, and newer series run to 24 storeys (blr-12, blr-13); storeys 16 to 19, weight .42 to .46.",
     "typical": {
-     "storeys": 16
+     "storeys": 19
     }
    },
    {
     "id": "blr-monolith-tower",
     "label": "Recent concrete-frame residential tower",
-    "weight": 0.3,
+    "weight": 0.26,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",

@@ -6,159 +6,159 @@
  "looks": {
   "bel-appartement-brique-1960": {
    "description": "The post-war Belgian apartment building: a concrete frame faced in yellow or red brick, wide windows, concrete balcony slabs across the front, a flat roof.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Apartment buildings hold 6.7 dwellings on average and 36.5% date from after 1981 (bel-1). The block was made smaller (five floors, 18 m) to suit that average. No source describes its materials: the look is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-appartement-crepi-blanc": {
    "description": "The white rendered block with long terraces, common at the coast and in new town-centre schemes.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Judgement: the survey found no source that describes or counts this look.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-appartement-recent-brique": {
    "description": "The three- or four-storey brick block of recent years, in town and village alike, with glazed balconies and a set-back top floor; a share is dark brick.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The dark share is in the palette (0.15).",
+   "evidence": "Apartment buildings hold 6.7 dwellings on average and 36.5% date from after 1981 (bel-1). Three quarters of Flemish dwellings built in 2023 were flats (bel-11). The look is judgement; the dark share is in the palette (0.15).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-bungalow-brique": {
    "description": "The single-storey brick bungalow of 1960s and 1970s ribbon development, with wide windows and a low roof.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Era weight fitted to counts of open houses (bel-1, bel-9): 17% from before 1945, 19% from 1945-1969, 25% from 1970-1990, 39% since. The single-storey house with a separate garage on a rectangular or L-shaped plan is named the bungalow in the audit of 1970-1990 houses (bel-9). Bitumen shingle added to the roof because the same audit reports it widely; the share is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-ferme-carree": {
    "description": "The closed square farm of Hesbaye, Brabant and Hainaut: house, barn and stables round a yard behind a gate, brick often whitewashed, on a stone plinth.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. U plan stands for the closed square.",
+   "evidence": "Closed square of ranges round a yard behind a gate, in brick or stone, in Haspengouw, Brabant, Hainaut and the Condroz (bel-17). Whitewash, the weight and colours are judgement. U plan stands for the closed square.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-ferme-pierre-ardenne": {
    "description": "House and byre under one slate roof in grey sandstone or schist, in the Ardennes and the Condroz.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Judgement: the survey found no source that describes or counts this look.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-fermette": {
    "description": "The 'fermette' of the Flemish and Brabant countryside: a long, low house in reclaimed-looking or whitewashed brick, small-paned shuttered windows, a steep pantile roof, a wing making an L.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. L plan and sizes are judgement.",
+   "evidence": "Era weight fitted to counts of open houses (bel-1, bel-9): 17% from before 1945, 19% from 1945-1969, 25% from 1970-1990, 39% since. One floor and an attic with dormers, bare or painted brick, red tiles, small-paned windows with shutters (bel-14); the single-storey, rectangular or L-shaped house in washed old brick is the audited type of 1970-1990 (bel-9). Fermette and bungalow together carry that period at 0.24. The split between them and the sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-halfopen-brique": {
    "description": "A semi-detached pair ('halfopen bebouwing', 'trois façades'), drawn as the pair: brick, two floors, a tiled gable roof.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Weight fitted to the land register (bel-1, bel-2): closed houses are 54% and half-open houses 46% of this class by building, 11% of closed houses date from after 1981, and a quarter cover less than 65 m2. Raised from 0.18: there are 1.02 million half-open houses, so about 0.51 million pairs against 1.18 million closed houses (bel-1). The pair was enlarged: 53% of half-open houses cover more than 104 m2 each (bel-2); half-open ribbons are the typical Flemish form (bel-15). Brick and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-hoeve-langgevel": {
    "description": "The Flemish and Kempen long farm: house, byre and barn in one low brick range under a steep pantile roof, sometimes whitewashed, with green or red-and-white shutters.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "House, byre and barn in one brick range with the doors in the long wall, thatch replaced by tiles, in the Kempen, Hageland and Flanders (bel-18). The weight and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-immeuble-ancien-enduit": {
    "description": "The older rendered or stone-fronted apartment building of the city centres and boulevards (Brussels, Antwerp, Liège), four to six floors under a mansard.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Apartment buildings hold 6.7 dwellings on average and 36.5% date from after 1981 (bel-1). Raised from 0.12: 49% of Brussels dwellings date from before 1946 (bel-7) and Brussels has a sixth of the country's apartment buildings (bel-1). The look is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-immeuble-commercial-ancien": {
    "description": "Banks, stores and offices in the stone-fronted buildings of the city centres.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Judgement: the survey found no source that describes or counts this look.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-kantoor-brique-laag": {
    "description": "A two-storey flat-roofed brick office, bank branch or practice.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Judgement: the survey found no source that describes or counts this look.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
+  },
+  "bel-maison-ancienne-brique": {
+   "description": "The detached brick house from before 1945 in villages and along old roads: two floors of upright windows under a steep pantile roof, the brick darkened or whitewashed.",
+   "evidence": "Era weight fitted to counts of open houses (bel-1, bel-9): 17% from before 1945, 19% from 1945-1969, 25% from 1970-1990, 39% since. New look: the draft had only the Ardennes stone house for the 17% of open houses built before 1945 (bel-9), and the register counts farms with open houses (bel-1). Its look is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-maison-bourgeoise": {
    "description": "One house of a row: the tall three-bay town house of Brussels and the other cities, high ceilings, a rendered, painted or stone-trimmed brick front, a raised ground floor.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Judgement: the survey found no source that describes or counts this look.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-maison-ouvriere": {
    "description": "One house of a row: the small two-up two-down brick house of the industrial and mining districts (Charleroi, Liège, the Borinage, Ghent's mill quarters), in darkened brick.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Weight fitted to the land register (bel-1, bel-2): closed houses are 54% and half-open houses 46% of this class by building, 11% of closed houses date from after 1981, and a quarter cover less than 65 m2. Narrow two-storey brick houses in long rows (bel-19, bel-23); raised from 0.12 and enlarged to 50 m2 because 26% of closed houses cover less than 65 m2 but only 5% less than 45 m2 (bel-2). Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-maison-pierre-ardenne": {
    "description": "The grey sandstone or limestone house of southern Wallonia under a slate roof.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Its share follows the population of the stone districts, by judgement.",
+   "evidence": "Era weight fitted to counts of open houses (bel-1, bel-9): 17% from before 1945, 19% from 1945-1969, 25% from 1970-1990, 39% since. Open houses dominate in the Ardennes (68% of residential buildings in one commune, bel-3), but no source opened describes stone walls or slate there: the look and its share are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-rijwoning-brique": {
    "description": "One house of a row: the brick terraced house that lines Belgian streets in town and along the roads, two bays wide, two or three floors, every house a little different from its neighbour.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The commonest Belgian house type by the writer's estimate.",
+   "evidence": "Weight fitted to the land register (bel-1, bel-2): closed houses are 54% and half-open houses 46% of this class by building, 11% of closed houses date from after 1981, and a quarter cover less than 65 m2. Depth raised so that the footprint falls in the commonest class, 65 to 104 m2 (bel-2). Brick, colours and windows are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-rijwoning-facade-peinte": {
    "description": "One house of a row: the same terraced house with its brick front painted or rendered white or grey.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Judgement: the survey found no source that describes or counts this look.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-rijwoning-recente-sombre": {
    "description": "One house of a row: the recent infill or estate row house in dark or grey brick with a flat roof and black frames.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Judgement: the survey found no source that describes or counts this look.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-schuur-brique": {
    "description": "The brick barn with a tall cart door that stands beside the farmhouse.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Judgement: the survey found no source that describes or counts this look.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-usine-brique": {
    "description": "The older brick factory, mill or workshop of the textile and metal towns, under a saw-tooth roof.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. How many remain in use is not known to the writer.",
+   "evidence": "How many remain in use is not known to the writer.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
-  },
-  "bel-villa-brique-claire": {
-   "description": "The same house in yellow, buff or sand-coloured brick, usually with a dark roof.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-villa-brique-rouge": {
-   "description": "The ordinary Belgian detached house ('open bebouwing', 'quatre façades'): facing brick in red-brown shades, two floors or one with a tall roof, a tiled gable roof.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Belgium builds mostly in facing brick; the share is judgement.",
+   "description": "The ordinary Belgian detached house ('open bebouwing', 'quatre façades'): a rectangular two-storey house in facing brick, mostly red-brown and a share buff, with an unused attic under a steep tiled gable roof.",
+   "evidence": "Era weight fitted to counts of open houses (bel-1, bel-9): 17% from before 1945, 19% from 1945-1969, 25% from 1970-1990, 39% since. The two-storey gabled house in red brick and clay tile is the audited type of 1945-1969 (bel-9); brick-faced cavity walls throughout (bel-9, bel-10). Windows made smaller: glazing is 10-12% of the envelope (bel-9). Footprint raised: 88% of open houses cover more than 104 m2 (bel-2). The buff brick villa of the draft is folded in here, to make room for the old brick house; the buff share and all colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-villa-brique-sombre": {
    "description": "The recent house in dark brown, grey-black or anthracite long-format brick with black frames and a dark tile or flat roof.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Dark brick is a real fashion in recent Flemish building; the weight is judgement.",
+   "evidence": "Era weight fitted to counts of open houses (bel-1, bel-9): 17% from before 1945, 19% from 1945-1969, 25% from 1970-1990, 39% since. No source opened describes houses since 1990: dark brick and its weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-villa-moderne-crepi": {
    "description": "The recent cubic house: white render or white-painted brick, black frames, a flat roof.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Era weight fitted to counts of open houses (bel-1, bel-9): 17% from before 1945, 19% from 1945-1969, 25% from 1970-1990, 39% since. No source opened describes houses since 1990: this look and its share of that period are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-winkelhuis-brique": {
    "description": "A shopfront in the ground floor of a brick terraced house, with flats above: the shop of every Belgian shopping street.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Judgement: the survey found no source that describes or counts this look.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   },
   "bel-winkelhuis-enduit": {
    "description": "The same with a rendered or painted front.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Judgement: the survey found no source that describes or counts this look.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BEL.md"
   }
  }
 }

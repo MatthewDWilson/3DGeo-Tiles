@@ -6,219 +6,219 @@
  "looks": {
   "eth-bare-frame-flats": {
    "description": "A concrete frame with bare block infill, lived in before it is finished.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the condominium programme is the only apartment type with a source: concrete frame with plastered masonry infill and metal-framed windows (eth-7), ground plus two to ground plus four floors (eth-8), 171,000 units by 2011 (eth-7) and nearly 400,000 in twelve years (eth-8). No statistic counts flats, so the weights between looks are judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-block-house": {
    "description": "A one-storey house of hollow concrete block (HCB), plastered and painted, with steel-framed windows and a hipped corrugated roof, in a walled compound.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: wood and mud (chika) is the wall of 73.9% of housing units in the 2007 census (eth-1) and of 68.1% and 64.0% of the households sampled in 2015-16 and 2018-19 (eth-5, eth-3); stone and mud 7 to 10%; plastered blocks 1.2%, 4.6% and 12.1%; corrugated iron roofs 38.3%, 63.7% and 70.5%, thatch 50.8%, 25.1% and 16.8% (eth-1, eth-6, eth-4). The weight of this look's wall and roof among houses follows those figures; the samples are case counts, not weighted, and the census is old, so the weight leans on them without resting on them. Cut from 0.18 to 0.09: plastered block is 1.2% of 2007 units (13.0% in Addis Ababa, eth-2) and 12.1% of the latest sample, and this look shares it with the villa.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-block-room-row": {
    "description": "One room of a row: rented rooms of plastered block along a compound wall, each with a steel door and one window under a single-pitch roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source counts row houses. The weight follows the urban housing units of the 2007 census read for this class: wood and mud 80.0%, plastered hollow block 5.5%, stone and mud 4.3%, stone and cement 3.8% (eth-1); kebele rental housing of mud and wood is most of the inner city (eth-7). Reading the urban shares for rows is judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-block-warehouse": {
    "description": "A grain, coffee or cooperative store: plastered block or stone walls with high vents, steel trusses and a tin roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-chika-house": {
    "description": "The ordinary house of Ethiopian towns and of much of the countryside: eucalyptus poles plastered with mud and straw (chika), left earth-coloured or painted, small steel or timber windows, a low corrugated-iron roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: wood and mud (chika) is the wall of 73.9% of housing units in the 2007 census (eth-1) and of 68.1% and 64.0% of the households sampled in 2015-16 and 2018-19 (eth-5, eth-3); stone and mud 7 to 10%; plastered blocks 1.2%, 4.6% and 12.1%; corrugated iron roofs 38.3%, 63.7% and 70.5%, thatch 50.8%, 25.1% and 16.8% (eth-1, eth-6, eth-4). The weight of this look's wall and roof among houses follows those figures; the samples are case counts, not weighted, and the census is old, so the weight leans on them without resting on them. Raised from 0.34 to 0.43. Its size was cut to about 30 m2 because 53.1% of housing units had one room in 2007 and 29.2% two (eth-1); the size itself is judgement. Chika walls with eucalyptus rafters under corrugated iron are described in eth-7.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-chika-house-l": {
    "description": "The same mud-and-pole house, painted, with a service wing of kitchen and rented rooms set at a right angle in the compound.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: wood and mud (chika) is the wall of 73.9% of housing units in the 2007 census (eth-1) and of 68.1% and 64.0% of the households sampled in 2015-16 and 2018-19 (eth-5, eth-3); stone and mud 7 to 10%; plastered blocks 1.2%, 4.6% and 12.1%; corrugated iron roofs 38.3%, 63.7% and 70.5%, thatch 50.8%, 25.1% and 16.8% (eth-1, eth-6, eth-4). The weight of this look's wall and roof among houses follows those figures; the samples are case counts, not weighted, and the census is old, so the weight leans on them without resting on them.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-chika-outbuilding": {
    "description": "A mud-and-pole building for animals, fodder and cooking beside the house.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural housing units in 2007 had walls of wood and mud (72.5%), wood and thatch (15.5%) and stone and mud (7.8%) and roofs of thatch (61.4%) and corrugated iron (25.8%) (eth-1); later samples of all households show iron at 64 to 71% (eth-6, eth-4). Livestock slept in the room with people in 48.6% of rural units (eth-1), so outbuildings are few. Nothing counts outbuildings; the weight is the writer's judgement guided by the rural house figures.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-condominium-block": {
    "description": "The government condominium of the integrated housing programme: a G+4 walk-up of hollow block on a concrete frame, plastered and painted in two-colour bands, open stairs and access galleries, a low tin roof. Whole districts of Addis Ababa and every regional town have them.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the condominium programme is the only apartment type with a source: concrete frame with plastered masonry infill and metal-framed windows (eth-7), ground plus two to ground plus four floors (eth-8), 171,000 units by 2011 (eth-7) and nearly 400,000 in twelve years (eth-8). No statistic counts flats, so the weights between looks are judgement. Raised from 0.45 to 0.52; five floors is the top of the reported range.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-condominium-tall": {
    "description": "The later 20/80 and 40/60 condominium blocks with lifts.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the condominium programme is the only apartment type with a source: concrete frame with plastered masonry infill and metal-framed windows (eth-7), ground plus two to ground plus four floors (eth-8), 171,000 units by 2011 (eth-7) and nearly 400,000 in twelve years (eth-8). No statistic counts flats, so the weights between looks are judgement. Eight-storey blocks were proposed by 2011 (eth-7); how many were built is not known.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-cooperative-store": {
    "description": "A block-walled store of a farmers' cooperative or union.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural housing units in 2007 had walls of wood and mud (72.5%), wood and thatch (15.5%) and stone and mud (7.8%) and roofs of thatch (61.4%) and corrugated iron (25.8%) (eth-1); later samples of all households show iron at 64 to 71% (eth-6, eth-4). Livestock slept in the room with people in 48.6% of rural units (eth-1), so outbuildings are few. Nothing counts outbuildings; the weight is the writer's judgement guided by the rural house figures.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-cooperative-terrace": {
    "description": "One house of a row built by a housing cooperative: two storeys of plastered block on a concrete frame.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source counts row houses. The weight follows the urban housing units of the 2007 census read for this class: wood and mud 80.0%, plastered hollow block 5.5%, stone and mud 4.3%, stone and cement 3.8% (eth-1); kebele rental housing of mud and wood is most of the inner city (eth-7). Reading the urban shares for rows is judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-estate-apartment": {
    "description": "A private apartment block in Addis Ababa: plaster, tinted glass, glazed balconies.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the condominium programme is the only apartment type with a source: concrete frame with plastered masonry infill and metal-framed windows (eth-7), ground plus two to ground plus four floors (eth-8), 171,000 units by 2011 (eth-7) and nearly 400,000 in twelve years (eth-8). No statistic counts flats, so the weights between looks are judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-estate-town-house": {
    "description": "One house of a row in a developer's estate on the edge of Addis Ababa: G+1 or G+2 with a small front yard.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source counts row houses. The weight follows the urban housing units of the 2007 census read for this class: wood and mud 80.0%, plastered hollow block 5.5%, stone and mud 4.3%, stone and cement 3.8% (eth-1); kebele rental housing of mud and wood is most of the inner city (eth-7). Reading the urban shares for rows is judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-frame-midrise": {
    "description": "A plastered block with rows of steel or aluminium windows: offices, a hotel or a college.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Addis Ababa is described as in a boom of tall buildings and malls (eth-9).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-glazed-midrise": {
    "description": "The Addis Ababa commercial building of the last twenty years: a concrete frame faced in blue or green reflective glass with bands of aluminium composite panel, shops in the lower floors.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Addis Ababa is described as in a boom of tall buildings and malls (eth-9).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-glazed-mixed-lowrise": {
    "description": "The same building dressed in reflective blue or green glass and aluminium composite panel, as built since about 2005.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Condominium sites carry commercial units (eth-7).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-harar-town-house": {
    "description": "One house of the walled town of Harar: stone and mud walls, limewashed in white or pastel colours, nearly blank to the lane, flat roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Counted for the east only; weight is a guess.",
+   "evidence": "Survey: no source counts row houses. The weight follows the urban housing units of the 2007 census read for this class: wood and mud 80.0%, plastered hollow block 5.5%, stone and mud 4.3%, stone and cement 3.8% (eth-1); kebele rental housing of mud and wood is most of the inner city (eth-7). Reading the urban shares for rows is judgement. Harar's whitewashed or painted stone houses in near-continuous compounds are described in eth-11; that source does not say the roofs are flat.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-hidmo": {
    "description": "The traditional farmhouse of Tigray: thick dry or mud-mortared stone walls and a flat roof of timber and earth.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. An earth roof has no material; a slab in earth colours stands in.",
+   "evidence": "Survey: wood and mud (chika) is the wall of 73.9% of housing units in the 2007 census (eth-1) and of 68.1% and 64.0% of the households sampled in 2015-16 and 2018-19 (eth-5, eth-3); stone and mud 7 to 10%; plastered blocks 1.2%, 4.6% and 12.1%; corrugated iron roofs 38.3%, 63.7% and 70.5%, thatch 50.8%, 25.1% and 16.8% (eth-1, eth-6, eth-4). The weight of this look's wall and roof among houses follows those figures; the samples are case counts, not weighted, and the census is old, so the weight leans on them without resting on them. Cut from 0.07 to 0.04: wood-and-mud (earth) roofs are 4 to 5% of all roofs and 34.5% of Tigray's (eth-1).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-highland-stone-house": {
    "description": "A house of rubble stone in mud mortar, as built in Tigray, Wollo and Gondar towns and villages, now roofed in corrugated iron.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: wood and mud (chika) is the wall of 73.9% of housing units in the 2007 census (eth-1) and of 68.1% and 64.0% of the households sampled in 2015-16 and 2018-19 (eth-5, eth-3); stone and mud 7 to 10%; plastered blocks 1.2%, 4.6% and 12.1%; corrugated iron roofs 38.3%, 63.7% and 70.5%, thatch 50.8%, 25.1% and 16.8% (eth-1, eth-6, eth-4). The weight of this look's wall and roof among houses follows those figures; the samples are case counts, not weighted, and the census is old, so the weight leans on them without resting on them. Stone and mud is two thirds of Tigray's walls (eth-1); the stone-and-timber tradition of the north is in eth-10.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-industrial-park-shed": {
    "description": "One of the identical large steel sheds of the government industrial parks (garments, leather), in rows.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: Hawassa Industrial Park has 37 sheds, 22 of 11,000 m2 and 12 of 5,500 m2 (eth-13); this look's footprint is the smaller of the two. Its weight among sheds is judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-italian-arcade-shop": {
    "description": "A two-storey plastered building with a ground-floor arcade or deep veranda, from the Italian years, in the Piazza quarter of Addis Ababa, Gondar, Jimma and Dire Dawa.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How many survive is a guess.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Condominium sites carry commercial units (eth-7).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-kebele-row-house": {
    "description": "One house of a row: the old inner-city housing of Addis Ababa and other towns, a line of one- or two-room mud-and-pole dwellings sharing walls and a rusted roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source counts row houses. The weight follows the urban housing units of the 2007 census read for this class: wood and mud 80.0%, plastered hollow block 5.5%, stone and mud 4.3%, stone and cement 3.8% (eth-1); kebele rental housing of mud and wood is most of the inner city (eth-7). Reading the urban shares for rows is judgement. Raised from 0.40 to 0.58.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-low-cost-row": {
    "description": "One house of a row of low-cost or resettlement housing: unplastered block, tin roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source counts row houses. The weight follows the urban housing units of the 2007 census read for this class: wood and mud 80.0%, plastered hollow block 5.5%, stone and mud 4.3%, stone and cement 3.8% (eth-1); kebele rental housing of mud and wood is most of the inner city (eth-7). Reading the urban shares for rows is judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-mixed-use-g2": {
    "description": "The building of every main road: shops with steel shutters below, offices, a cafe or rooms above, a balcony across the front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Condominium sites carry commercial units (eth-7).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-owner-flats": {
    "description": "A small block of rented flats, often with a shop or the owner's flat below.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the condominium programme is the only apartment type with a source: concrete frame with plastered masonry infill and metal-framed windows (eth-7), ground plus two to ground plus four floors (eth-8), 171,000 units by 2011 (eth-7) and nearly 400,000 in twelve years (eth-8). No statistic counts flats, so the weights between looks are judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-panel-glass-tower": {
    "description": "A tower of fifteen to twenty-five storeys faced in tinted glass and aluminium composite panel.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Three buildings pass 100 m: 209.3 m with 49 floors above ground, 117.7 m and 103 m (eth-14, eth-15).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-pole-cattle-shelter": {
    "description": "A rough shelter of poles with a tin or thatch roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Open sides cannot be expressed; pole walls stand in.",
+   "evidence": "Survey: rural housing units in 2007 had walls of wood and mud (72.5%), wood and thatch (15.5%) and stone and mud (7.8%) and roofs of thatch (61.4%) and corrugated iron (25.8%) (eth-1); later samples of all households show iron at 64 to 71% (eth-6, eth-4). Livestock slept in the room with people in 48.6% of rural units (eth-1), so outbuildings are few. Nothing counts outbuildings; the weight is the writer's judgement guided by the rural house figures.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-quarters-block": {
    "description": "A long three-storey block of university, army or factory quarters.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the condominium programme is the only apartment type with a source: concrete frame with plastered masonry infill and metal-framed windows (eth-7), ground plus two to ground plus four floors (eth-8), 171,000 units by 2011 (eth-7) and nearly 400,000 in twelve years (eth-8). No statistic counts flats, so the weights between looks are judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-shop-row": {
    "description": "A line of one-room shops, bars and workshops of chika or block facing the road, each with a double steel or timber door, the roof carried forward as a shade.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Condominium sites carry commercial units (eth-7).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-stone-byre": {
    "description": "A dry-stone or mud-mortared animal house and store.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural housing units in 2007 had walls of wood and mud (72.5%), wood and thatch (15.5%) and stone and mud (7.8%) and roofs of thatch (61.4%) and corrugated iron (25.8%) (eth-1); later samples of all households show iron at 64 to 71% (eth-6, eth-4). Livestock slept in the room with people in 48.6% of rural units (eth-1), so outbuildings are few. Nothing counts outbuildings; the weight is the writer's judgement guided by the rural house figures.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-thatched-store-hut": {
    "description": "A small round thatched hut used as kitchen, store or animal house.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural housing units in 2007 had walls of wood and mud (72.5%), wood and thatch (15.5%) and stone and mud (7.8%) and roofs of thatch (61.4%) and corrugated iron (25.8%) (eth-1); later samples of all households show iron at 64 to 71% (eth-6, eth-4). Livestock slept in the room with people in 48.6% of rural units (eth-1), so outbuildings are few. Nothing counts outbuildings; the weight is the writer's judgement guided by the rural house figures. Raised from 0.25 to 0.32.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-tin-kiosk": {
    "description": "A small shop of sheet metal or a cut-down shipping container at the roadside.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Condominium sites carry commercial units (eth-7).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-tin-workshop": {
    "description": "A metalwork, wood or vehicle workshop of corrugated sheet on eucalyptus poles.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-tukul": {
    "description": "The round country house of poles and mud, or of split bamboo in the south, under a conical thatch roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The national share is a guess; tin roofs have replaced thatch widely.",
+   "evidence": "Survey: wood and mud (chika) is the wall of 73.9% of housing units in the 2007 census (eth-1) and of 68.1% and 64.0% of the households sampled in 2015-16 and 2018-19 (eth-5, eth-3); stone and mud 7 to 10%; plastered blocks 1.2%, 4.6% and 12.1%; corrugated iron roofs 38.3%, 63.7% and 70.5%, thatch 50.8%, 25.1% and 16.8% (eth-1, eth-6, eth-4). The weight of this look's wall and roof among houses follows those figures; the samples are case counts, not weighted, and the census is old, so the weight leans on them without resting on them. Raised from 0.12 to 0.20 to stand for all thatched houses, including the wood-and-thatch and bamboo-walled ones (7 to 15% of walls). The round plan is from eth-18 and eth-9; how many thatched houses are round is not known.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-unfinished-midrise": {
    "description": "A frame with bare block infill, the lower floors trading while the rest waits.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Addis Ababa is described as in a boom of tall buildings and malls (eth-9).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   },
   "eth-villa-compound": {
    "description": "A G+1 villa of the Addis Ababa suburbs and real-estate estates: plastered block on a concrete frame, stone-clad base, balcony, coloured sheet or tile-pattern roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Ethiopia, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: wood and mud (chika) is the wall of 73.9% of housing units in the 2007 census (eth-1) and of 68.1% and 64.0% of the households sampled in 2015-16 and 2018-19 (eth-5, eth-3); stone and mud 7 to 10%; plastered blocks 1.2%, 4.6% and 12.1%; corrugated iron roofs 38.3%, 63.7% and 70.5%, thatch 50.8%, 25.1% and 16.8% (eth-1, eth-6, eth-4). The weight of this look's wall and roof among houses follows those figures; the samples are case counts, not weighted, and the census is old, so the weight leans on them without resting on them. Cut from 0.10 to 0.03 with the other block house; the stock is predominantly single storey (eth-7) and no source counts two-storey houses.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/ETH.md"
   }
  }
 }

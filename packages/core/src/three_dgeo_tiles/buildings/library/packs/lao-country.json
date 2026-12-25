@@ -1,26 +1,26 @@
 {
  "format": 1,
  "id": "lao-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "lao-country",
  "name": "Laos",
- "description": "All of Laos as one first draft: timber houses on stilts, many with a plastered brick ground floor, villas with large coloured tiled roofs, shophouse rows, rice barns on stilts, white public buildings under steep red roofs, and tin-roofed sheds; few apartment blocks and very few towers.",
+ "description": "All of Laos: timber houses on stilts, many with a plastered brick ground floor, and bamboo houses in the uplands, under zinc or fibre-cement sheets; villas with large coloured roofs; shophouse rows; rice barns on stilts; white public buildings under steep red-tiled roofs; few apartment blocks and very few towers.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/LAO.md",
   "confidence": "low",
-  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in Laos, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. The apartment and tower classes (few such buildings exist) are the weakest."
+  "note": "Revised from the country survey (docs/reference/building-styles/LAO.md). Resting on statistics: the split between wood, masonry and bamboo walls and between zinc, fibre-cement and light roofs, for the country and rural areas (2015 census, lao-1; 2017 sample, lao-2, lao-3), counted in households, not buildings. Resting on literature: village and Vientiane house types (lao-4 to lao-6), row-house dimensions in one town (lao-7). Still judgement: every colour, size, window and roof form, the share of half-masonry houses, and the apartment, shop, office, tower, shed and farm-outbuilding looks. No photograph was viewed. Confidence stays low because the apartment weights rest on nothing. no_lidar is read off the looks' typical buildings and weights."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.338,
-    "2": 0.508,
-    "3": 0.154
+    "1": 0.356,
+    "2": 0.496,
+    "3": 0.148
    },
-   "storey_m": 2.8,
+   "storey_m": 2.7,
    "roof_forms": {
-    "gable": 0.72,
-    "hip": 0.28
+    "gable": 0.8,
+    "hip": 0.2
    },
    "pitch_deg": [
     22.0,
@@ -34,7 +34,7 @@
     "3": 0.388,
     "4": 0.114
    },
-   "storey_m": 3.2,
+   "storey_m": 3.3,
    "roof_forms": {
     "flat": 0.57,
     "gable": 0.23,
@@ -130,9 +130,9 @@
   },
   "farm_building": {
    "storeys": {
-    "1": 0.476,
-    "2": 0.416,
-    "3": 0.108
+    "1": 0.5,
+    "2": 0.4,
+    "3": 0.1
    },
    "storey_m": 2.4,
    "roof_forms": {
@@ -149,7 +149,7 @@
    {
     "id": "lao-half-masonry-stilt-house",
     "label": "Lao house with a masonry ground floor and timber above",
-    "weight": 0.22,
+    "weight": 0.2,
     "eras": "1985-now",
     "wall": {
      "material": "render_smooth",
@@ -217,30 +217,34 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.6,
-      "fibre_cement": 0.2,
-      "concrete_tile": 0.2
+      "corrugated_metal": 0.5,
+      "fibre_cement": 0.45,
+      "concrete_tile": 0.05
      },
      "fallback_palette": [
       {
        "colour": "#b9bdc1",
-       "weight": 0.3
+       "weight": 0.273
+      },
+      {
+       "colour": "#9a9892",
+       "weight": 0.182
       },
       {
        "colour": "#a03a30",
-       "weight": 0.2
+       "weight": 0.182
       },
       {
        "colour": "#8f969c",
-       "weight": 0.2
+       "weight": 0.091
       },
       {
        "colour": "#2f5f9a",
-       "weight": 0.2
+       "weight": 0.182
       },
       {
        "colour": "#7a5a4a",
-       "weight": 0.1
+       "weight": 0.09
       }
      ],
      "eaves_m": 0.7
@@ -261,7 +265,7 @@
    {
     "id": "lao-timber-stilt-house",
     "label": "Lao timber house on stilts",
-    "weight": 0.2,
+    "weight": 0.26,
     "eras": "to now",
     "note": "The lower storey stands for the open space under the house; the bare brown timber is the pack's dark variant.",
     "wall": {
@@ -319,30 +323,34 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.6,
-      "fibre_cement": 0.2,
-      "concrete_tile": 0.2
+      "corrugated_metal": 0.5,
+      "fibre_cement": 0.45,
+      "concrete_tile": 0.05
      },
      "fallback_palette": [
       {
        "colour": "#b9bdc1",
-       "weight": 0.3
+       "weight": 0.273
+      },
+      {
+       "colour": "#9a9892",
+       "weight": 0.182
       },
       {
        "colour": "#a03a30",
-       "weight": 0.2
+       "weight": 0.182
       },
       {
        "colour": "#8f969c",
-       "weight": 0.2
+       "weight": 0.091
       },
       {
        "colour": "#2f5f9a",
-       "weight": 0.2
+       "weight": 0.182
       },
       {
        "colour": "#7a5a4a",
-       "weight": 0.1
+       "weight": 0.09
       }
      ],
      "eaves_m": 0.7
@@ -363,7 +371,7 @@
    {
     "id": "lao-rendered-villa",
     "label": "Two-storey rendered villa with a tiled roof",
-    "weight": 0.2,
+    "weight": 0.14,
     "eras": "1995-now",
     "wall": {
      "material": "render_smooth",
@@ -431,9 +439,9 @@
     },
     "roof": {
      "materials": {
-      "concrete_tile": 0.5,
       "corrugated_metal": 0.4,
-      "clay_pantile": 0.1
+      "fibre_cement": 0.3,
+      "concrete_tile": 0.3
      },
      "fallback_palette": [
       {
@@ -479,7 +487,7 @@
    {
     "id": "lao-single-storey-brick-house",
     "label": "Single-storey plastered brick house",
-    "weight": 0.16,
+    "weight": 0.13,
     "eras": "1990-now",
     "wall": {
      "material": "render_smooth",
@@ -551,9 +559,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.7,
-      "concrete_tile": 0.2,
-      "fibre_cement": 0.1
+      "corrugated_metal": 0.6,
+      "fibre_cement": 0.4
      },
      "fallback_palette": [
       {
@@ -595,7 +602,7 @@
    {
     "id": "lao-l-plan-villa",
     "label": "Villa with a projecting wing, L plan",
-    "weight": 0.08,
+    "weight": 0.06,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -663,9 +670,9 @@
     },
     "roof": {
      "materials": {
-      "concrete_tile": 0.5,
       "corrugated_metal": 0.4,
-      "clay_pantile": 0.1
+      "fibre_cement": 0.3,
+      "concrete_tile": 0.3
      },
      "fallback_palette": [
       {
@@ -716,7 +723,7 @@
    {
     "id": "lao-stilt-house-kitchen-wing",
     "label": "Stilt house with a kitchen wing, L plan",
-    "weight": 0.07,
+    "weight": 0.08,
     "eras": "to now",
     "note": "The lower storey stands for the open space under the house.",
     "wall": {
@@ -774,30 +781,34 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.6,
-      "fibre_cement": 0.2,
-      "concrete_tile": 0.2
+      "corrugated_metal": 0.5,
+      "fibre_cement": 0.45,
+      "concrete_tile": 0.05
      },
      "fallback_palette": [
       {
        "colour": "#b9bdc1",
-       "weight": 0.3
+       "weight": 0.273
+      },
+      {
+       "colour": "#9a9892",
+       "weight": 0.182
       },
       {
        "colour": "#a03a30",
-       "weight": 0.2
+       "weight": 0.182
       },
       {
        "colour": "#8f969c",
-       "weight": 0.2
+       "weight": 0.091
       },
       {
        "colour": "#2f5f9a",
-       "weight": 0.2
+       "weight": 0.182
       },
       {
        "colour": "#7a5a4a",
-       "weight": 0.1
+       "weight": 0.09
       }
      ],
      "eaves_m": 0.7
@@ -823,7 +834,7 @@
    {
     "id": "lao-bamboo-house",
     "label": "Bamboo and timber house, thatch or tin",
-    "weight": 0.07,
+    "weight": 0.13,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",
@@ -982,7 +993,7 @@
      "materials": {
       "corrugated_metal": 0.5,
       "concrete_slab": 0.3,
-      "concrete_tile": 0.2
+      "fibre_cement": 0.2
      },
      "fallback_palette": [
       {
@@ -1011,7 +1022,7 @@
     "typical": {
      "storeys": 3,
      "width_m": 4.0,
-     "depth_m": 14.0,
+     "depth_m": 18.0,
      "roof_form": "flat"
     }
    },
@@ -1133,7 +1144,7 @@
     "windows": {
      "shape": "portrait",
      "bay_m": 2.2,
-     "storey_m": 3.3,
+     "storey_m": 3.7,
      "width": 0.42,
      "height": 0.5,
      "sill_m": 0.8,
@@ -1161,8 +1172,9 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.5,
-      "corrugated_metal": 0.5
+      "clay_pantile": 0.4,
+      "fibre_cement": 0.3,
+      "corrugated_metal": 0.3
      },
      "fallback_palette": [
       {
@@ -1182,8 +1194,8 @@
     },
     "typical": {
      "storeys": 2,
-     "width_m": 4.5,
-     "depth_m": 14.0,
+     "width_m": 4.0,
+     "depth_m": 18.0,
      "roof_form": "gable",
      "pitch_deg": 28.0
     }
@@ -1920,7 +1932,7 @@
      "materials": {
       "corrugated_metal": 0.5,
       "concrete_slab": 0.3,
-      "concrete_tile": 0.2
+      "fibre_cement": 0.2
      },
      "fallback_palette": [
       {
@@ -1950,7 +1962,7 @@
     "typical": {
      "storeys": 2,
      "width_m": 4.0,
-     "depth_m": 14.0,
+     "depth_m": 18.0,
      "roof_form": "flat"
     }
    },
@@ -2958,7 +2970,7 @@
    {
     "id": "lao-farm-stilt-house",
     "label": "Farmer's timber house on stilts",
-    "weight": 0.38,
+    "weight": 0.36,
     "eras": "to now",
     "note": "The lower storey stands for the open space under the house.",
     "wall": {
@@ -3016,8 +3028,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.7,
-      "fibre_cement": 0.2,
+      "corrugated_metal": 0.5,
+      "fibre_cement": 0.4,
       "thatch": 0.1
      },
      "fallback_palette": [
@@ -3056,7 +3068,7 @@
    {
     "id": "lao-farm-brick-house",
     "label": "Farmer's house with a masonry ground floor",
-    "weight": 0.16,
+    "weight": 0.14,
     "eras": "1995-now",
     "wall": {
      "material": "render_smooth",
@@ -3124,30 +3136,34 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.6,
-      "fibre_cement": 0.2,
-      "concrete_tile": 0.2
+      "corrugated_metal": 0.5,
+      "fibre_cement": 0.45,
+      "concrete_tile": 0.05
      },
      "fallback_palette": [
       {
        "colour": "#b9bdc1",
-       "weight": 0.3
+       "weight": 0.273
+      },
+      {
+       "colour": "#9a9892",
+       "weight": 0.182
       },
       {
        "colour": "#a03a30",
-       "weight": 0.2
+       "weight": 0.182
       },
       {
        "colour": "#8f969c",
-       "weight": 0.2
+       "weight": 0.091
       },
       {
        "colour": "#2f5f9a",
-       "weight": 0.2
+       "weight": 0.182
       },
       {
        "colour": "#7a5a4a",
-       "weight": 0.1
+       "weight": 0.09
       }
      ],
      "eaves_m": 0.7
@@ -3168,7 +3184,7 @@
    {
     "id": "lao-rice-barn",
     "label": "Rice barn on stilts",
-    "weight": 0.16,
+    "weight": 0.14,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",
@@ -3251,7 +3267,7 @@
    {
     "id": "lao-upland-bamboo-house",
     "label": "Upland bamboo house",
-    "weight": 0.1,
+    "weight": 0.14,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",
@@ -3385,7 +3401,7 @@
    {
     "id": "lao-animal-shed",
     "label": "Animal shelter or farm shed",
-    "weight": 0.1,
+    "weight": 0.12,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",

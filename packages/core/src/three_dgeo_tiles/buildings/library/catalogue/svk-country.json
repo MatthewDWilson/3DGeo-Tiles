@@ -6,147 +6,147 @@
  "looks": {
   "svk-attic-house-recent": {
    "description": "House of the 1990s and 2000s: one storey and a lived-in attic under a steep gable roof, cream or yellow render, a garage wing making an L.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight shares the 2001-2020 census band (about 17% of houses, svk-1, svk-4) with svk-bungalow and a part of 1981-2000; the form is judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-bata-brick-house": {
    "description": "Drawn as the pair. The two-family house of the Baťa company towns (Svit, Partizánske) and similar factory colonies: a plain two-storey cube of bare red brick with a flat or low roof.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Confined to a few towns; the weight may be too high.",
+   "evidence": "Weight cut: confined to a few company towns, and the one source opened on such a town (svk-24) does not describe the houses. Still judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-brick-block-fifties": {
    "description": "Three- or four-storey block of rendered brick from before the panel years, with regular windows, plaster ornament and a hip roof of tile or sheet metal: the socialist-realist quarters of the industrial towns.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight raised: 57% of apartment buildings are not panel-built (svk-6); blocks of 1945-1960 rose to six floors, mainly with sloping roofs (svk-11). Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-bungalow": {
    "description": "The single-storey catalogue house built in great numbers since about 2005 on new plots round every town: an L plan, white or pale render, a low hip roof of dark or red concrete tile with wide eaves, a covered terrace in the angle.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight cut to match the census: houses from 2001-2020 are about 17% of all houses (svk-1, svk-4), shared with svk-attic-house-recent. The bungalow form is judgement; svk-20 gives 100-120 m2 for a new catalogue house. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-city-centre-block": {
    "description": "Four- or five-storey city-centre building of about 1890 to 1940 with shopfronts below and an ornamented or plain functionalist rendered front.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement; the only figures are the size and class split of the Bratislava office stock (svk-9). Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-cooperative-cowshed": {
    "description": "The farmyard of the former cooperative at the edge of nearly every village: long low ranges of rendered brick or block with rows of small windows and a low gable roof of fibre cement or sheet metal.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Legal entities farm 80% of the land (svk-8), which supports the cooperative yard as the main farm building; form and weight are judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-dark-row-house": {
    "description": "Dark variant. One house of a row, flat-roofed, in anthracite render or panels.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No statistic separates row or semi-detached houses in Slovakia; the weight is judgement. That the square house was also joined into pairs and rows is from svk-19. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-developer-block": {
    "description": "Block of four to eight storeys built since 2000: white and grey render with anthracite or timber-look panels, a flat roof, loggias and glass-fronted balconies.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight cut a little: under 10% of houses of all kinds date from the last ten years (svk-1). Form is judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-dvojdom": {
    "description": "Drawn as the pair. Two rendered houses under one hip or gable roof, from interwar and 1950s workers' colonies to recent estates.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No statistic separates row or semi-detached houses in Slovakia; the weight is judgement. That the square house was also joined into pairs and rows is from svk-19. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-gable-house-eighties": {
    "description": "Larger self-built house of the late 1970s to 1990s: two storeys and a lived-in attic under a steep gable roof, rendered, a balcony with a timber or metal rail across the gable front, garage in the basement.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "The pitched-roof 'Orava' variant on three floors is described in svk-19 and svk-20. Weight shares the 1961-2000 census bands (svk-1, svk-4); the split is judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
+  },
+  "svk-kocka-flat-roof": {
+   "description": "The 'kocka' (cube): the commonest larger family house of the 1970s and 1980s, two identical floors over a partly sunk basement under a flat roof, brick or block walls under rough render, a front balcony with a metal rail. Often over 200 m2 of floor area and built for two generations.",
+   "evidence": "Added from the survey: svk-20 calls the two-storey flat-roofed cube the commonest type of the 1970s and 1980s, svk-19 describes the partly sunk basement, the balconies and floor areas over 200 m2. Weight shares the 1961-1980 census band (svk-1, svk-4); the split with the pyramid-roofed house is judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-log-house": {
    "description": "Single-storey log house (drevenica), dark-stained or weathered with pale chinking, a steep gable roof with a boarded gable, of timber shingle once and sheet metal now: Orava, Kysuce, Liptov, Spiš and Horehronie; many are now weekend cottages.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. A small share of the lived-in stock; the weight is a guess.",
+   "evidence": "Weight cut to match the census: 3% of houses have timber bearing walls, 4% in the Prešov region (svk-4, svk-5). Form from svk-15, svk-16 and svk-17. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-long-village-house": {
    "description": "The older village house: a narrow single-storey range with its gable end and two windows to the street, running back along the plot, rendered over brick or adobe, a gable or half-hipped roof of clay tile or fibre-cement slates.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight raised to match the census: about 18% of houses date from before 1946 and 6.5% have adobe bearing walls (svk-4). The form (long, three rooms in a row, lime-washed, gable or hipped) is from svk-15. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
-  },
-  "svk-modern-flat-house": {
-   "description": "Dark variant. Recent two-storey flat-roofed house of white render with anthracite render or panel parts and large dark-framed windows; wholly dark houses are rare.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Dark houses are uncommon here; the weight is a guess.",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-old-factory": {
    "description": "Two- or three-storey works building of brick, rendered or bare, with tall many-paned windows.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement; svk-10 gives only the size of the modern logistics stock. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-precast-concrete-hall": {
    "description": "Hall of precast concrete frames and panels with strip windows and a low or flat roof, in the industrial zones laid out under socialism; many now half used.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Judgement; svk-10 gives only the size of the modern logistics stock. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-precast-farm-hall": {
    "description": "Hall of precast concrete frames with block or panel infill, used as a grain store, machine shed or large cowshed on the cooperative yards.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Legal entities farm 80% of the land (svk-8); form and weight are judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-prewar-tenement": {
    "description": "Three- or four-storey rendered tenement in a closed street row, ornamented before 1914 or plain functionalist of the 1930s: Bratislava's old suburbs, Košice.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Typical height lowered from four storeys to three: multi-family houses from before 1945 were mainly two and three storeys, brick with sloping roofs (svk-11). Weight is judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-radovy-dom-recent": {
    "description": "One house of a row. Two-storey row house on the new estates round Bratislava and the regional towns: white or grey render, anthracite frames, a flat or low-pitched roof.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No statistic separates row or semi-detached houses in Slovakia; the weight is judgement. That the square house was also joined into pairs and rows is from svk-19. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-radovy-dom-seventies": {
    "description": "One house of a row. Two- or three-storey rendered row house with a flat roof, a garage below, wide windows and a loggia.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No statistic separates row or semi-detached houses in Slovakia; the weight is judgement. That the square house was also joined into pairs and rows is from svk-19. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-square-house": {
-   "description": "The self-built house of the 1960s to 1980s that fills Slovak villages and town edges: a two-storey box about ten metres square over a raised basement, rough render (grey 'brizolit' or now insulated and painted), a low pyramid roof of fibre-cement slates or sheet metal, a balcony or loggia on the front.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "description": "The self-built square house of the 1960s to 1980s under a low pyramid or hip roof: a two-storey box about ten metres square over a raised basement, rough render (grey 'brizolit' or now insulated and painted), fibre-cement slates or sheet metal on the roof, a balcony or loggia on the front. The flat-roofed version is svk-kocka-flat-roof.",
+   "evidence": "Weight from the census: 29% of houses date from 1961-1980 (svk-1, svk-4), shared with svk-kocka-flat-roof and svk-gable-house-eighties. The type and its spread are described in svk-18, svk-19 and svk-20; none of them describes the pyramid roof, so its share against the flat roof is judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-timber-barn": {
    "description": "Timber-framed or log barn clad in grey or dark weathered boards, with a wide wagon door in the long side, at the back of the village plot.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Barns closing the rear of the plot are described in svk-15; weight is judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-town-shop-house": {
    "description": "Two-storey rendered building on a town main street or square with shopfronts below and flats above, pastel front.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No source on ordinary shop buildings was found; weight and form are judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-town-square-house": {
    "description": "One house of a row. Two-storey rendered house on a town square or main street with a pastel front, plaster window surrounds and an arched gateway; the roof ridge runs along the street.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "No statistic separates row or semi-detached houses in Slovakia; the weight is judgement. That the square house was also joined into pairs and rows is from svk-19. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   },
   "svk-yard-outbuilding": {
    "description": "Small bare or rendered block shed, summer kitchen, sty and store behind the village house, under a single-pitch roof.",
-   "evidence": "The writer's general knowledge of Slovakia, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Legal entities (cooperatives and companies) farm 80% of the land (svk-8), which supports large shed types over small farm buildings; the weight itself is judgement. Colours, window figures and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SVK.md"
   }
  }
 }

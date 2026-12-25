@@ -1,20 +1,20 @@
 {
  "format": 1,
  "id": "mda-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "mda-country",
  "name": "Moldova",
  "description": "Moldova: a country of villages and of one large city. Single-storey houses of sawn shell limestone or adobe, rendered and painted white, blue or green, under hip roofs of fibre-cement sheet or metal tile, with a veranda and a gated yard; larger new houses built with money earned abroad, many left in bare limestone block; in Chișinău and Bălți walk-up and panel blocks faced in the same pale limestone, and recent tall blocks.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/MDA.md",
   "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey; no sources were consulted and no web request was made. Every weight, colour, size and window figure is judgement. Nothing is measured from a built site and no person has checked it. More than half the people live in villages, so houses weigh more here than in the neighbouring countries; Chișinău holds about a quarter of the people. Transnistria and Gagauzia are covered by the same looks."
+  "note": "Version 0.2.0, revised from the country-level survey (MDA.md, 14 sources, 6 of them statistics). Census 2024 (mda-2) gives residential buildings (97.7% houses), apartment buildings by storeys and buildings by period; census 2014 (mda-1, mda-3) gives dwellings by wall material, stone and adobe the main ones. These set the house weights by wall material and period and the apartment weights and storeys. The wall-material labels of mda-1 are read from a scrambled infographic and the split between houses and flats is derived. Roof coverings, colours, windows and sizes, and the shop, office, industrial and farm classes are the writer's judgement. Transnistria is outside the statistics. No photograph could be viewed; nothing is measured; no person has checked it. Confidence set to low when the pack was staged: the census wall-material labels were read from a scrambled text layout, and their split between houses and flats is the compiler's derivation."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.68,
-    "2": 0.32
+    "1": 0.76,
+    "2": 0.24
    },
    "storey_m": 2.9,
    "roof_forms": {
@@ -48,12 +48,16 @@
   },
   "apartment_block": {
    "storeys": {
-    "2": 0.06,
-    "4": 0.08,
-    "5": 0.4,
-    "9": 0.26,
-    "10": 0.1,
-    "12": 0.1
+    "2": 0.18,
+    "3": 0.08,
+    "4": 0.11,
+    "5": 0.31,
+    "6": 0.02,
+    "7": 0.02,
+    "9": 0.11,
+    "10": 0.06,
+    "12": 0.06,
+    "16": 0.05
    },
    "storey_m": 2.8,
    "roof_forms": {
@@ -140,7 +144,7 @@
    {
     "id": "mda-casa-de-piatra",
     "label": "Rendered limestone house with a hip roof",
-    "weight": 0.26,
+    "weight": 0.28,
     "eras": "1960-1995",
     "note": "The cut sheet-metal eaves and gable ornaments cannot be drawn.",
     "wall": {
@@ -258,7 +262,7 @@
    {
     "id": "mda-casa-noua",
     "label": "Recent two-storey house, L plan",
-    "weight": 0.22,
+    "weight": 0.12,
     "eras": "1995-now",
     "wall": {
      "material": "render_smooth",
@@ -375,7 +379,7 @@
    {
     "id": "mda-casa-cotilet",
     "label": "House of bare limestone block, unrendered",
-    "weight": 0.16,
+    "weight": 0.14,
     "eras": "1985-now",
     "wall": {
      "material": "stone_ashlar",
@@ -480,7 +484,7 @@
    {
     "id": "mda-casa-batraneasca",
     "label": "Old lime-washed house with a veranda",
-    "weight": 0.16,
+    "weight": 0.26,
     "eras": "pre-1960",
     "wall": {
      "material": "adobe",
@@ -590,7 +594,7 @@
    {
     "id": "mda-casa-anii80",
     "label": "Late-Soviet house with an attic storey",
-    "weight": 0.12,
+    "weight": 0.14,
     "eras": "1970-1992",
     "wall": {
      "material": "render_rough",
@@ -699,7 +703,7 @@
    {
     "id": "mda-vila-moderna",
     "label": "Recent flat-roofed rendered house, L plan",
-    "weight": 0.05,
+    "weight": 0.04,
     "eras": "2008-now",
     "wall": {
      "material": "render_smooth",
@@ -795,7 +799,7 @@
    {
     "id": "mda-casa-antracit",
     "label": "Recent house in graphite render",
-    "weight": 0.03,
+    "weight": 0.02,
     "eras": "2014-now",
     "wall": {
      "material": "render_smooth",
@@ -889,7 +893,7 @@
    {
     "id": "mda-casa-doua-familii",
     "label": "Two-family house",
-    "weight": 0.3,
+    "weight": 0.36,
     "eras": "1955-1990",
     "wall": {
      "material": "render_smooth",
@@ -1002,7 +1006,7 @@
    {
     "id": "mda-townhouse-nou",
     "label": "Recent townhouse row",
-    "weight": 0.28,
+    "weight": 0.18,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -1110,7 +1114,7 @@
    {
     "id": "mda-casa-de-targ",
     "label": "Old single-storey town house on the street",
-    "weight": 0.2,
+    "weight": 0.24,
     "eras": "pre-1940",
     "wall": {
      "material": "render_smooth",
@@ -1417,7 +1421,7 @@
    {
     "id": "mda-bloc-cotilet",
     "label": "Five-storey walk-up of bare limestone block",
-    "weight": 0.26,
+    "weight": 0.3,
     "eras": "1958-1990",
     "wall": {
      "material": "stone_ashlar",
@@ -1512,7 +1516,7 @@
    },
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.2,
+    "weight": 0.16,
     "note": "The nine-storey large-panel slab of Botanica, Ciocana, Rîșcani and Buiucani.",
     "typical": {
      "storeys": 9,
@@ -1522,7 +1526,7 @@
    {
     "id": "mda-bloc-nou",
     "label": "Recent rendered block of ten to sixteen storeys",
-    "weight": 0.2,
+    "weight": 0.14,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -1620,7 +1624,7 @@
    {
     "id": "mda-bloc-mansardat",
     "label": "Walk-up block with an added attic storey",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "1960-1990, raised 1995-2010",
     "note": "The attic storey's windows in the roof skirt cannot be drawn.",
     "wall": {
@@ -1725,7 +1729,7 @@
    {
     "id": "mda-bloc-stalinist",
     "label": "Rendered block of the 1940s and 1950s",
-    "weight": 0.07,
+    "weight": 0.08,
     "eras": "1945-1958",
     "wall": {
      "material": "render_smooth",
@@ -1836,7 +1840,7 @@
    {
     "id": "mda-bloc-doua-etaje",
     "label": "Two-storey block of eight flats",
-    "weight": 0.07,
+    "weight": 0.14,
     "eras": "1950-1985",
     "wall": {
      "material": "render_smooth",

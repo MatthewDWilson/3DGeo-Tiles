@@ -27,7 +27,7 @@ from __future__ import annotations
 
 import dataclasses
 import json
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -43,13 +43,16 @@ from shapely.geometry.base import BaseGeometry
 from three_dgeo_tiles import crs, provenance
 from three_dgeo_tiles.crs import Anchor, vertical_transformer
 from three_dgeo_tiles.detail import DETAIL_VERSION, normal_map_png, speckle_gain, speckle_png
+from three_dgeo_tiles.features import overture as ov
 from three_dgeo_tiles.features.stage import geo_metadata
 from three_dgeo_tiles.gltf.writer import GltfEncoding, MaterialSpec, TextureSlot, TextureSpec
+from three_dgeo_tiles.layout import at_grade_parts
 from three_dgeo_tiles.logging import get_logger
 from three_dgeo_tiles.pipeline.runner import (
     BuildContext,
     StageResult,
     Workspace,
+    _lock_inputs,
     style_of,
 )
 from three_dgeo_tiles.style import Style
@@ -78,6 +81,7 @@ from three_dgeo_tiles.tiles.tileset import (
     tiles_version,
     write_json,
 )
+from three_dgeo_tiles.transport import crossings as crossings_mod
 from three_dgeo_tiles.transport.bridges import (
     DECK,
     GROUND,
@@ -497,6 +501,11 @@ class TransportStage:
             extra["road_detail"] = DETAIL_VERSION
         if road.get("kerb"):  # ADR 0112
             extra["road_kerb"] = KERB_VERSION
+        if (road.get("markings") or {}).get("crossings"):  # ADR 0119
+            extra["crossings"] = {
+                "version": crossings_mod.CROSSINGS_VERSION,
+                "lock": _lock_inputs(ctx, ("infrastructure",)),
+            }
         if road.get("footpath"):  # ADR 0112
             extra["road_footpath"] = FOOTPATH_VERSION
         return extra
@@ -615,7 +624,9 @@ class TransportStage:
             fid: shapely.to_wkb(sleepers(ln, rows[fid], cfg), hex=True)
             for fid, ln in rail_lines.items()
         }
-        marks = self._markings(rows, cfg, halo)
+        crossing_points = self._crossing_points(ctx, cfg, halo)
+        crossing_stats: dict[str, int] = {}
+        marks = self._markings(rows, cfg, halo, crossing_points, crossing_stats)
         kerbs: dict[str, str] = {}
         if cfg.get("kerb"):  # ADR 0112: along paved roads of the listed classes
             kspec = cfg["kerb"]
@@ -845,6 +856,17 @@ class TransportStage:
             ),
             "triangles": n_mark_tris,
         }
+        if cfg["markings"].get("crossings"):  # ADR 0119; only when on
+            qa["crossings"] = {
+                "mapped": len(crossing_points),
+                "by_kind": {
+                    k: sum(1 for p in crossing_points if p[3] == k)
+                    for k in sorted({p[3] for p in crossing_points})
+                },
+                "drawn": crossing_stats.get("drawn", 0),
+                "roads": crossing_stats.get("roads", 0),
+                "polygons": crossing_stats.get("polygons", 0),
+            }
         if cfg.get("kerb"):  # ADR 0112; only when on, so the default QA file is unchanged
             width = float(cfg["kerb"]["width_m"])
             area = sum(shapely.from_wkb(bytes.fromhex(w)).area for w in kerbs.values())
@@ -872,8 +894,25 @@ class TransportStage:
         }
 
     @staticmethod
+    def _crossing_points(
+        ctx: BuildContext, cfg: Mapping[str, Any], halo: BaseGeometry
+    ) -> list[tuple[str, float, float, str]]:
+        """The mapped crossings to mark (ADR 0119): none unless the style sets
+        ``road.markings.crossings`` and the lock has an infrastructure source."""
+        if not (cfg.get("markings") or {}).get("crossings"):
+            return []
+        entry = ctx.entry_by_role("infrastructure", required=False)
+        if entry is None:
+            return []
+        return crossings_mod.mapped_crossings(ov.read_records(ctx.asset_file(entry)), halo)
+
+    @staticmethod
     def _markings(
-        rows: Mapping[str, Mapping[str, Any]], cfg: Mapping[str, Any], halo: BaseGeometry
+        rows: Mapping[str, Mapping[str, Any]],
+        cfg: Mapping[str, Any],
+        halo: BaseGeometry,
+        crossing_points: Sequence[tuple[str, float, float, str]] = (),
+        crossing_stats: dict[str, int] | None = None,
     ) -> dict[str, str]:
         """WKB of each road's marking polygons (ADR 0032); roads without any are left out."""
         spec = cfg.get("markings") or {}
@@ -890,11 +929,32 @@ class TransportStage:
             if rec.get("class") in spec["by_class"] and ln.geom_type == "LineString":
                 roads.append(Road(fid, ln, width_for(rec, cfg), priority_key(rec, cfg)[0]))
         mouths, give = junction_marks(roads, spec)  # issue #31
+        cross: dict[str, list[BaseGeometry]] = {}
+        areas: dict[str, list[BaseGeometry]] = {}
+        if crossing_points:  # ADR 0119: on the at-grade parts of marked roads only
+            ground = [
+                Road(r.fid, part, r.width, r.rank)
+                for r in roads
+                for part in at_grade_parts(rows[r.fid])
+                if part.geom_type == "LineString"
+            ]
+            cross = crossings_mod.crossing_marks(crossing_points, ground, spec["crossings"], areas)
+            if crossing_stats is not None:
+                crossing_stats["drawn"] = sum(len(v) for v in areas.values())
+                crossing_stats["roads"] = len(cross)
+                crossing_stats["polygons"] = sum(len(v) for v in cross.values())
+        clear = shapely.union_all([a for v in areas.values() for a in v]) if areas else None
         out = {}
         for fid, line in lines.items():
             rec = rows[fid]
             extra = [robust_intersection(g, halo) for g in give.get(fid, [])]
             g = road_markings(line, rec, width_for(rec, cfg), spec, mouths.get(fid), extra)
+            # every road's lines stop at a crossing, also a neighbour's (ADR 0119)
+            if clear is not None and not g.is_empty and g.intersects(clear):
+                g = polygonal(shapely.difference(g, clear), min_area=0.0)
+            if fid in cross:
+                bars = [robust_intersection(c, halo) for c in cross[fid]]
+                g = polygonal(shapely.union_all([g, *bars]), min_area=0.0)
             if not g.is_empty:
                 out[fid] = shapely.to_wkb(g, hex=True)
         return out

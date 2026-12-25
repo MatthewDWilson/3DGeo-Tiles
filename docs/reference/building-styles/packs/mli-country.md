@@ -1,9 +1,12 @@
-# Mali (mli-country): first draft, general knowledge only, no sources
-- Looks: 42 (10 shared `intl-`, 32 own). Houses 7, attached 5, flats 5, shops 6, mid-rise 5, towers 3, sheds 5, farm 6.
-- Most characteristic: the banco house with a flat earth roof and almost blank walls; the family concession round a yard; sand-coloured block houses with a slab or a hidden sheet roof; ochre neo-Sudanese fronts with pilasters on public and commercial buildings; earth granaries.
-- Regions needing their own pack: Bamako (block, flats, the few towers); the inland Niger delta and river towns (Djenne, Mopti, Segou, Timbuktu: storeyed banco town houses); the south (Sikasso, Kayes: round thatched huts, more sheet roofs); the Dogon country (stone and banco cliff villages, left out); the Saharan north (stone and earth houses, tents, left out).
-- Least sure of: the split between earth roofs, slabs and sheet in the towns; the remaining share of round huts; towers (the class is nearly empty); farm buildings.
-- Dark variants: none; walls are earth and sand coloured throughout, and a dark house is not a Malian type.
-- Materials missing: flat earth roof on timber (concrete_slab in earth colours stands in), banco plaster with its hand-smoothed surface (adobe), millet-stalk thatch and woven mat (thatch).
-- Cannot be expressed: pilasters, pinnacles, crested parapets and projecting timber (toron) of the Sudanese style; round plans and conical roofs; open-sided shelters; courtyard walls and vestibules; water spouts.
-- Weights favour Bamako and the towns over the villages, as the brief asks.
+# Mali (mli-country) 0.2.0: draft revised from the survey of 26 December 2026; confidence medium
+- Looks: 42 (10 shared `intl-`, 32 own), ids unchanged; none added or dropped. Houses 7, attached 5, flats 5, shops 6, mid-rise 5, towers 3, sheds 5, farm 6.
+- Change 1, more earth under sheet: `mli-banco-house-tole` 0.16 to 0.22 and `mli-banco-flat-roof-house` 0.24 to 0.26; villa 0.10 to 0.08. Why: banco walls for 67% of households, and 0.34 million banco-walled households under sheet; villas 2.7% (mli-1, 2009 census).
+- Change 2, social housing cut: `mli-social-housing-pair` 0.16 to 0.06, `mli-social-house` 0.06 to 0.04; the banco street row and rented-room row rise. Why: only 7,469 social dwellings built by 2015 (mli-6), while concessions house 52% of households, 72% of them banco (mli-1).
+- Change 3, roofs: block house now 60% sheet and 40% slab, concession 55% earth or slab and 45% sheet; no-LiDAR attached roofs 64% flat. Why: urban cement-walled households are 62% sheet, 37% slab; national roofs 45% earth, 31% sheet (mli-1).
+- Smaller: owner-built block 0.42 to 0.48 and developer residence 0.16 to 0.10 (a third of 'apartment buildings' are banco or semi-dur, mli-1); banco farm store up, block farm store down (rural cement walls 5%, mli-1).
+- Strongest sources: the 2009 census habitat tables H-8 and H-9 (mli-1); farm survey counts 2017 (mli-2, mli-3); Djenné and Dogon pages (mli-12, mli-13).
+- Confidence medium: house and apartment weights rest on census types and walls by type. Limits: households not buildings; 2009 (the 2022 report could not be fetched); no storeys or ages.
+- Still judgement: every colour and size (no photograph could be viewed), roof forms, and all weights for shops, mid-rise, towers and sheds.
+- Regions needing their own pack: Bamako (61% cement walls, 70% sheet roofs); the inland delta towns (storeyed earth houses); the south (banco under sheet); the Dogon country; the Saharan north.
+- Materials missing (from the draft): flat earth roof on timber (concrete_slab in earth colours), hand-smoothed banco plaster (adobe), millet-stalk thatch and woven mat (thatch).
+- Cannot be expressed (from the draft): pilasters, pinnacles, crested parapets and toron; round plans and conical roofs; open-sided shelters; courtyard walls and vestibules; water spouts.
