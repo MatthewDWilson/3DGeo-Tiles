@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.120.0] — 2026-12-26
+
+- Tree library 1.17.0: flower cards on 21 models (blossom level 2; the owner's §5.4 approval on hub #47, 24 Dec 2026, and #153). In their flowering window, real flower photos replace part of the leaf cards on `prunus_serrulata`, `prunus_cerasifera`, `magnolia_small`, `jacaranda` and `pohutukawa`, and on the `_medium` and `_small` models of `pyrus`, `malus`, `cornus`, `aesculus`, `sorbus`, `robinia`, `crataegus` and `sophora`. The photos are CC0, CC BY or public domain, credited in `library.json`.
+
 ## [0.119.0] — 2026-12-25
 
 - Tree library batch 11, the first iconic list (library 1.16.0; PRs #154 and #155; owner's approval on hub #47, 03:02 UTC 25 Dec). Generated forms from the M12 agent's sourced form reports: Ceiba, Dinizia and Dipteryx emergents (plank buttresses, tiered or domed crowns), Socratea and Iriartea stilt-root palms, and three baobabs (A. digitata, A. grandidieri, A. gregorii); plus the M12 agent's mahogany, rubber tree and andiroba exports. Species bark and leaf materials (bark_ceiba, leaves_ceiba, bark_dinizia, bark_dipteryx, leaves_dipteryx, bark_adansonia, bark_grandidieri, leaves_adansonia, bark_stiltpalm), with fallbacks; baobab foliage as small spray cards; registration in models.json, taxa and the catalogue. Products change where these species are placed (the Amazon and dry-tropics styles).
