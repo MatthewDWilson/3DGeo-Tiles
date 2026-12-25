@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "jpn-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "jpn-country",
  "name": "Japan",
  "description": "The whole of Japan, weighted by where people live. Just over half of dwellings are detached houses, nearly all timber and two-storey: mortar-rendered or boarded under clay tile if built before the 1990s, clad in cream, grey and white ceramic siding under slate-like sheet or metal since, and under a single slope of dark sheet metal on the newest. The commonest apartment building is the two-storey sided walk-up; above it come concrete blocks of three to fourteen storeys, the tile-faced 'mansion', the five-storey public estate slab and residential towers. City centres add narrow 'pencil' buildings.",
  "evidence": {
   "survey": "docs/reference/building-styles/JPN.md",
   "confidence": "medium",
-  "note": "Revised from the country survey (docs/reference/building-styles/JPN.md). Resting on statistics: the split of dwellings into detached, tenement and apartment, their storeys and structure (2023 Housing and Land Survey, jpn-1 to jpn-3), the age of all dwellings (jpn-2) and plain against covered wooden houses in 2018 (jpn-4); these set the storey mixes and the weights of the house and apartment looks by era and height. Resting on sample surveys of new houses, one of them read at second hand: roof coverings, roof forms, siding and window colours (jpn-7 to jpn-10); their use for the stock is the reviser's apportioning by age, and apartment weights by building use an estimate of dwellings a building. Resting on encyclopedia articles: townhouses, estates, towers, farmhouses and storehouses. Still judgement: every colour (no photograph could be viewed and no source measures colours), roof pitch, eaves and sizes, and all shop, office, industrial and farm weights. Nothing is measured from a built site and no person has checked it."
+  "note": "Revised from the country survey (docs/reference/building-styles/JPN.md). Resting on statistics: the split of dwellings into detached, tenement and apartment, their storeys and structure (2023 Housing and Land Survey, jpn-1 to jpn-3), the age of all dwellings (jpn-2) and plain against covered wooden houses in 2018 (jpn-4); these set the storey mixes and the weights of the house and apartment looks by era and height. Resting on sample surveys of new houses, one of them read at second hand: roof coverings, roof forms, siding and window colours (jpn-7 to jpn-10); their use for the stock is the reviser's apportioning by age, and apartment weights by building use an estimate of dwellings a building. Resting on encyclopedia articles: townhouses, estates, towers, farmhouses and storehouses. Still judgement: colours other than those checked against photographs (below), roof pitch, eaves and sizes, and all shop, office, industrial and farm weights. Nothing is measured from a built site and no person has checked it. Wall and roof colours of the commoner looks were then checked against 25 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/JPN.md); the other colours are still judgement."
  },
  "looks": {
   "detached_house": [
@@ -76,20 +76,20 @@
      },
      "fallback_palette": [
       {
-       "colour": "#5a5e64",
+       "colour": "#64666b",
        "weight": 0.45
       },
       {
        "colour": "#3d4046",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#4a5a78",
        "weight": 0.15
       },
       {
-       "colour": "#7a4a34",
-       "weight": 0.15
+       "colour": "#8a5a48",
+       "weight": 0.2
       }
      ],
      "eaves_m": 0.6
@@ -117,15 +117,15 @@
      "palette": [
       {
        "colour": "#e6dfd0",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#d8d0c0",
-       "weight": 0.2
+       "weight": 0.18
       },
       {
        "colour": "#c9c5bd",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#f0eee8",
@@ -133,7 +133,15 @@
       },
       {
        "colour": "#b9a58c",
-       "weight": 0.15
+       "weight": 0.13
+      },
+      {
+       "colour": "#4a4644",
+       "weight": 0.07
+      },
+      {
+       "colour": "#5a4438",
+       "weight": 0.05
       }
      ]
     },
@@ -180,12 +188,12 @@
      },
      "fallback_palette": [
       {
-       "colour": "#4a4a4c",
-       "weight": 0.4
+       "colour": "#5e646b",
+       "weight": 0.35
       },
       {
-       "colour": "#3a3d42",
-       "weight": 0.25
+       "colour": "#4a4a4c",
+       "weight": 0.3
       },
       {
        "colour": "#5a4a40",
@@ -225,15 +233,15 @@
      "palette": [
       {
        "colour": "#e6dfd0",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#d8d0c0",
-       "weight": 0.2
+       "weight": 0.18
       },
       {
        "colour": "#c9c5bd",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#f0eee8",
@@ -241,7 +249,15 @@
       },
       {
        "colour": "#b9a58c",
-       "weight": 0.15
+       "weight": 0.13
+      },
+      {
+       "colour": "#4a4644",
+       "weight": 0.07
+      },
+      {
+       "colour": "#5a4438",
+       "weight": 0.05
       }
      ]
     },
@@ -288,12 +304,12 @@
      },
      "fallback_palette": [
       {
-       "colour": "#4a4a4c",
-       "weight": 0.4
+       "colour": "#5e646b",
+       "weight": 0.35
       },
       {
-       "colour": "#3a3d42",
-       "weight": 0.25
+       "colour": "#4a4a4c",
+       "weight": 0.3
       },
       {
        "colour": "#5a4a40",
@@ -528,15 +544,15 @@
      "palette": [
       {
        "colour": "#e6dfd0",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#d8d0c0",
-       "weight": 0.2
+       "weight": 0.18
       },
       {
        "colour": "#c9c5bd",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#f0eee8",
@@ -544,7 +560,15 @@
       },
       {
        "colour": "#b9a58c",
-       "weight": 0.15
+       "weight": 0.13
+      },
+      {
+       "colour": "#4a4644",
+       "weight": 0.07
+      },
+      {
+       "colour": "#5a4438",
+       "weight": 0.05
       }
      ]
     },
@@ -591,12 +615,12 @@
      },
      "fallback_palette": [
       {
-       "colour": "#4a4a4c",
-       "weight": 0.4
+       "colour": "#5e646b",
+       "weight": 0.35
       },
       {
-       "colour": "#3a3d42",
-       "weight": 0.25
+       "colour": "#4a4a4c",
+       "weight": 0.3
       },
       {
        "colour": "#5a4a40",
@@ -733,15 +757,15 @@
      "palette": [
       {
        "colour": "#e6dfd0",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#d8d0c0",
-       "weight": 0.2
+       "weight": 0.18
       },
       {
        "colour": "#c9c5bd",
-       "weight": 0.2
+       "weight": 0.17
       },
       {
        "colour": "#f0eee8",
@@ -749,7 +773,15 @@
       },
       {
        "colour": "#b9a58c",
-       "weight": 0.15
+       "weight": 0.13
+      },
+      {
+       "colour": "#4a4644",
+       "weight": 0.07
+      },
+      {
+       "colour": "#5a4438",
+       "weight": 0.05
       }
      ]
     },
@@ -795,12 +827,12 @@
      },
      "fallback_palette": [
       {
-       "colour": "#4a4a4c",
-       "weight": 0.4
+       "colour": "#5e646b",
+       "weight": 0.35
       },
       {
-       "colour": "#3a3d42",
-       "weight": 0.25
+       "colour": "#4a4a4c",
+       "weight": 0.3
       },
       {
        "colour": "#5a4a40",
@@ -892,7 +924,7 @@
      "fallback_palette": [
       {
        "colour": "#5a5e64",
-       "weight": 0.45
+       "weight": 0.2
       },
       {
        "colour": "#3d4046",
@@ -905,6 +937,10 @@
       {
        "colour": "#7a4a34",
        "weight": 0.15
+      },
+      {
+       "colour": "#7f695f",
+       "weight": 0.25
       }
      ],
      "eaves_m": 0.4
@@ -1289,19 +1325,23 @@
      "palette": [
       {
        "colour": "#c9b8a0",
-       "weight": 0.3
-      },
-      {
-       "colour": "#a8846a",
        "weight": 0.25
       },
       {
-       "colour": "#e0d8cc",
+       "colour": "#be926d",
        "weight": 0.2
       },
       {
-       "colour": "#8a6a58",
+       "colour": "#a8846a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e0d8cc",
        "weight": 0.15
+      },
+      {
+       "colour": "#8a6a58",
+       "weight": 0.1
       },
       {
        "colour": "#9a9a98",
@@ -1549,15 +1589,19 @@
      "palette": [
       {
        "colour": "#e4dfd0",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#d8d4c8",
-       "weight": 0.3
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9beab",
+       "weight": 0.2
       },
       {
        "colour": "#efece4",
-       "weight": 0.3
+       "weight": 0.2
       }
      ]
     },
@@ -1971,11 +2015,15 @@
      "fallback_palette": [
       {
        "colour": "#5a5e64",
-       "weight": 0.6
+       "weight": 0.35
       },
       {
        "colour": "#6a4a3a",
        "weight": 0.4
+      },
+      {
+       "colour": "#7f695f",
+       "weight": 0.25
       }
      ],
      "eaves_m": 0.1
@@ -2605,20 +2653,20 @@
      },
      "fallback_palette": [
       {
-       "colour": "#5a5e64",
+       "colour": "#64666b",
        "weight": 0.45
       },
       {
        "colour": "#3d4046",
-       "weight": 0.25
+       "weight": 0.2
       },
       {
        "colour": "#4a5a78",
        "weight": 0.15
       },
       {
-       "colour": "#7a4a34",
-       "weight": 0.15
+       "colour": "#8a5a48",
+       "weight": 0.2
       }
      ],
      "eaves_m": 0.9
