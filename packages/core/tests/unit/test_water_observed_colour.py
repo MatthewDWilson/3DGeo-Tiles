@@ -54,6 +54,11 @@ def test_solve_render_interpolates_the_measured_samples() -> None:
     # a measured sample maps back to its built colour; beyond the samples, clamped
     assert np.allclose(solve_render(np.array([96.0, 126.0, 147.0]), samples), [61, 95, 115])
     assert np.allclose(solve_render(np.array([0.0, 255.0, 0.0]), samples), [61, 106, 3])
+    # a colour darker than every sample is lifted on all channels alike, so a dark green
+    # lake does not turn olive (ADR 0097 amendment): (33, 47, 38) + 63 = (96, 110, 101)
+    dark = solve_render(np.array([33.0, 47.0, 38.0]), samples)
+    assert np.allclose(dark, [61, 62 + 6 / 8 * 7, 3 + 63 / 66 * 49])
+    assert dark[1] > dark[0] and dark[2] > 40  # still green-blue, not olive (B was 3)
 
 
 def test_solve_render_refuses_a_non_increasing_response() -> None:
