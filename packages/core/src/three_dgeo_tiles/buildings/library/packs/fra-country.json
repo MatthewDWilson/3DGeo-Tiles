@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "fra-country",
- "version": "0.2.0",
+ "version": "0.3.0",
  "region": "fra-country",
  "name": "France",
  "description": "Metropolitan France as a whole: rendered pavillons under tile in most of the country, slate in the west and barrel tile in the south; rendered and stone town houses, brick rows in the north; Haussmann stone blocks, post-war slabs and recent rendered residences; stone farms and steel sheds.",
  "evidence": {
   "survey": "docs/reference/building-styles/FRA.md",
   "confidence": "medium",
-  "note": "Country-wide pack, revised from the country-level survey (FRA.md, 34 sources, 8 of them statistics). What rests on statistics: the era weights of the house and apartment looks, fitted to the 2023 census (fra-3) and, for apartment buildings, to counts of buildings by period (fra-9); house sizes (fra-4); the near absence of flat roofs on houses (fra-8). What rests on trade figures: clay tile against concrete tile and slate (fra-10, fra-11). What is still judgement: the split between regional variants, wall materials, every colour, windows, shutters, and all non-residential classes. Nothing is measured and no photograph was viewed. The half-timbered houses of Alsace and Normandy, Alpine chalets, Basque houses and the overseas departments are left out; they need regional packs."
+  "note": "Country-wide pack, revised from the country-level survey (FRA.md, 34 sources, 8 of them statistics). What rests on statistics: the era weights of the house and apartment looks, fitted to the 2023 census (fra-3) and, for apartment buildings, to counts of buildings by period (fra-9); house sizes (fra-4); the near absence of flat roofs on houses (fra-8). What rests on trade figures: clay tile against concrete tile and slate (fra-10, fra-11). What is still judgement: the split between regional variants, wall materials, every colour, windows, shutters, and all non-residential classes. The half-timbered houses of Alsace and Normandy, Alpine chalets, Basque houses and the overseas departments are left out; they need regional packs. Wall and roof colours of the commoner looks were then checked against 40 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/FRA.md); the other colours are still judgement."
  },
  "looks": {
   "detached_house": [
@@ -110,11 +110,11 @@
       },
       {
        "colour": "#7a3b2a",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
-       "colour": "#6b4a3a",
-       "weight": 0.1
+       "colour": "#c88a68",
+       "weight": 0.15
       }
      ],
      "eaves_m": 0.4
@@ -209,12 +209,16 @@
      },
      "fallback_palette": [
       {
-       "colour": "#4a4f57",
-       "weight": 0.6
+       "colour": "#5a6066",
+       "weight": 0.5
       },
       {
-       "colour": "#3d3f43",
-       "weight": 0.4
+       "colour": "#4a4f57",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7d838c",
+       "weight": 0.2
       }
      ],
      "eaves_m": 0.3
@@ -579,23 +583,27 @@
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.25
+       "weight": 0.22
       },
       {
        "colour": "#d9c9a8",
        "weight": 0.2
       },
       {
-       "colour": "#ead9a0",
+       "colour": "#c9c6bd",
+       "weight": 0.12
+      },
+      {
+       "colour": "#a8a39c",
        "weight": 0.1
       },
       {
-       "colour": "#d9b67a",
-       "weight": 0.08
+       "colour": "#ead9a0",
+       "weight": 0.03
       },
       {
-       "colour": "#c9c6bd",
-       "weight": 0.07
+       "colour": "#d9b67a",
+       "weight": 0.03
       }
      ]
     },
@@ -656,8 +664,12 @@
      },
      "fallback_palette": [
       {
+       "colour": "#7a5a50",
+       "weight": 0.25
+      },
+      {
        "colour": "#a5492f",
-       "weight": 0.4
+       "weight": 0.15
       },
       {
        "colour": "#7a3b2a",
@@ -816,23 +828,31 @@
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.25
+       "weight": 0.17
       },
       {
        "colour": "#d9c9a8",
        "weight": 0.2
       },
       {
-       "colour": "#ead9a0",
+       "colour": "#c9c6bd",
+       "weight": 0.12
+      },
+      {
+       "colour": "#a8a39c",
        "weight": 0.1
       },
       {
-       "colour": "#d9b67a",
-       "weight": 0.08
+       "colour": "#ead9a0",
+       "weight": 0.03
       },
       {
-       "colour": "#c9c6bd",
-       "weight": 0.07
+       "colour": "#d9b67a",
+       "weight": 0.03
+      },
+      {
+       "colour": "#d9b4a4",
+       "weight": 0.05
       }
      ]
     },
@@ -892,8 +912,12 @@
      },
      "fallback_palette": [
       {
+       "colour": "#7a5a50",
+       "weight": 0.25
+      },
+      {
        "colour": "#a5492f",
-       "weight": 0.4
+       "weight": 0.15
       },
       {
        "colour": "#7a3b2a",
@@ -928,16 +952,20 @@
      "material": "brick",
      "palette": [
       {
-       "colour": "#9c4a36",
-       "weight": 0.5
+       "colour": "#a8764f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#9a6a55",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8b6f60",
+       "weight": 0.2
       },
       {
        "colour": "#b5583a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#6e3b30",
-       "weight": 0.2
+       "weight": 0.1
       },
       {
        "colour": "#c9a86a",
@@ -999,20 +1027,20 @@
      },
      "fallback_palette": [
       {
-       "colour": "#a5492f",
-       "weight": 0.4
+       "colour": "#8a6a62",
+       "weight": 0.35
       },
       {
-       "colour": "#b5683c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#7a3b2a",
+       "colour": "#686069",
        "weight": 0.2
       },
       {
-       "colour": "#6b4a3a",
-       "weight": 0.1
+       "colour": "#50535a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8673c",
+       "weight": 0.25
       }
      ],
      "eaves_m": 0.2
@@ -1044,7 +1072,7 @@
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.35
+       "weight": 0.2
       },
       {
        "colour": "#d9c9a8",
@@ -1053,6 +1081,10 @@
       {
        "colour": "#c9c6bd",
        "weight": 0.1
+      },
+      {
+       "colour": "#a8764f",
+       "weight": 0.15
       }
      ]
     },
@@ -1153,11 +1185,15 @@
      "palette": [
       {
        "colour": "#d9cdb0",
-       "weight": 0.45
+       "weight": 0.25
       },
       {
        "colour": "#c9bb9a",
        "weight": 0.3
+      },
+      {
+       "colour": "#a8957a",
+       "weight": 0.2
       },
       {
        "colour": "#b8ad98",
@@ -1431,12 +1467,16 @@
      },
      "fallback_palette": [
       {
-       "colour": "#4a4f57",
-       "weight": 0.6
+       "colour": "#5a6066",
+       "weight": 0.5
       },
       {
-       "colour": "#3d3f43",
-       "weight": 0.4
+       "colour": "#4a4f57",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7d838c",
+       "weight": 0.2
       }
      ],
      "eaves_m": 0.2
@@ -2108,11 +2148,15 @@
      "palette": [
       {
        "colour": "#d9cdb0",
-       "weight": 0.45
+       "weight": 0.25
       },
       {
        "colour": "#c9bb9a",
        "weight": 0.3
+      },
+      {
+       "colour": "#a8957a",
+       "weight": 0.2
       },
       {
        "colour": "#b8ad98",
@@ -2206,16 +2250,20 @@
      "material": "brick",
      "palette": [
       {
-       "colour": "#9c4a36",
-       "weight": 0.5
+       "colour": "#a8764f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#9a6a55",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8b6f60",
+       "weight": 0.2
       },
       {
        "colour": "#b5583a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#6e3b30",
-       "weight": 0.2
+       "weight": 0.1
       },
       {
        "colour": "#c9a86a",
@@ -2572,11 +2620,11 @@
      "palette": [
       {
        "colour": "#c9bb9a",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#b8ad98",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#9a948a",
@@ -2584,6 +2632,10 @@
       },
       {
        "colour": "#d9cdb0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a6e4c",
        "weight": 0.1
       }
      ]
