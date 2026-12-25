@@ -78,6 +78,7 @@ Builds of the three evidence sites at 0.121.0 with the street style, without and
 ## Limits
 
 - **A crossing tagged only "marked" is not drawn.** Mappers who have not yet moved to `crossing:markings` leave many real zebras out. A later option could draw these by rule; that needs the owner's view on drawing what the data does not state.
+- **Lines are cut in plan view.** A bridge or deck that passes over a crossing on the ground loses its own lines above the crossing's rectangle. None of the three evidence sites has such a case; cutting only at-grade roads is the fix if one appears (review note by the Phase 2 agent).
 - **Width is the road's modelled width.** Where the mapped road is one line for two carriageways, the bars span both and the median.
 - **Direction is the road's direction at the point.** A crossing set at an angle to the road is drawn square to it.
 - **Signalised crossings get their two lines but no stop line and no signal.** Signals are models, and wait with the signs and bike stands for the owner's decision on the parked cars (P2-38), which touches the same furniture library.
