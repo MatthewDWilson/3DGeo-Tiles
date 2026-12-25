@@ -119,10 +119,12 @@ def _split(start: F, d: F, targets: list[F], k: int) -> list[list[F]]:
         v = v - d * float(v @ d)
         if float(np.linalg.norm(v)) < 1e-9:
             v = t - start - d * float((t - start) @ d)
-        angs.append(math.atan2(float(v @ other), float(v @ side)))
-    order = sorted(range(len(targets)), key=lambda i: angs[i])
+        # rounded so that ties (symmetric targets) are exact on every machine: the last
+        # bit of a float differs between CPUs, and would reorder them
+        angs.append(round(math.atan2(float(v @ other), float(v @ side)), 9))
+    order = sorted(range(len(targets)), key=lambda i: (angs[i], i))
     a = [angs[i] for i in order]
-    gaps = [(a[(j + 1) % len(a)] - a[j]) % (2 * math.pi) for j in range(len(a))]
+    gaps = [round((a[(j + 1) % len(a)] - a[j]) % (2 * math.pi), 9) for j in range(len(a))]
     s0 = (int(np.argmax(gaps)) + 1) % len(a)
     order = order[s0:] + order[:s0]
     bounds = np.linspace(0, len(order), k + 1).round().astype(int)
