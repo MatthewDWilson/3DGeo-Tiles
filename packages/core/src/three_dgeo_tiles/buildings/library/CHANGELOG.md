@@ -2,7 +2,7 @@
 
 ## 0.5.0 — 2026-12-25
 
-- 42 country-wide packs revised from their country surveys (pack version 0.2.0): weights between looks now follow census and register figures where they exist, some looks were added or dropped, and each look's catalogue entry names its evidence. 12 packs are at medium confidence and 30 at low; colours and windows are judgement in all of them, because no photograph could be viewed.
+- 62 country-wide packs revised from their country surveys (pack version 0.2.0): weights between looks now follow census and register figures where they exist, some looks were added or dropped, and each look's catalogue entry names its evidence. 18 packs are at medium confidence and 44 at low; colours and windows are judgement in all of them, because no photograph could be viewed.
 
 ## 0.4.0 — 2026-12-25
 

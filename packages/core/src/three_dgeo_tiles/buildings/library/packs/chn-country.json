@@ -1,21 +1,116 @@
 {
  "format": 1,
  "id": "chn-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "chn-country",
  "name": "China",
- "description": "The whole of China, weighted by where people live: painted and tile-faced six-storey walk-up slabs, estates of thirty-storey residential towers, self-built two- and three-storey village houses with white-tiled fronts, single-storey brick courtyard houses of the north, street rows of roller-door shops, and steel sheds with blue roofs.",
+ "description": "The whole of China, weighted by where people live: single-storey brick village houses of the north (seven village households in ten lived on one floor in 2010) and two- and three-storey houses of the south with tiled fronts; six-storey brick-and-concrete walk-up slabs of the 1980s and 1990s, painted or tile-faced; estates of concrete lift blocks and thirty-storey towers built since 2000; street rows of roller-door shops; and steel sheds under blue and red coated-steel roofs.",
  "evidence": {
-  "survey": "none: this country is not in the survey yet",
-  "confidence": "low",
-  "note": "A first draft written from the writer's general knowledge of the country's ordinary buildings, not from the survey: the country is not in the survey yet and no sources were consulted. Every weight, size, material share and colour is judgement. Nothing is measured. Not yet checked by a person."
+  "survey": "docs/reference/building-styles/CHN.md",
+  "confidence": "medium",
+  "note": "Revised from the country-level survey (CHN.md, 31 sources, 10 of them official statistics). The house and apartment weights now rest on the 2010 census tables of households by storeys, load-bearing structure and period built, for cities, towns and villages (chn-1 to chn-8), on the 2016 agricultural census of farm housing by structure (chn-9) and on the 2020 share of households with a lift (chn-12); hence medium. Limits: the census counts households, not buildings, does not separate detached from attached houses and gives structure, not finish; the 2020 tables by storeys were not read, so the decade since 2010 is covered only by the lift figure. Every colour, window, roof-form share, finish split (paint, tile, bare brick) and non-residential weight is judgement; no photograph was viewed. One pack for the whole country is very coarse. Not yet checked by a person."
  },
  "looks": {
   "detached_house": [
    {
+    "id": "chn-north-brick-house",
+    "label": "Single-storey northern brick house",
+    "weight": 0.31,
+    "eras": "1970-",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8523a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a4a38",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b8684a",
+       "weight": 0.25
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 3.0,
+     "width": 0.65,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.05,
+     "panes": [
+      3,
+      2
+     ],
+     "frame": {
+      "colour": "#e8e8e8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a2f2a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#5a4632",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a8f94",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a8782a",
+       "weight": 0.15
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.5,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.6,
+      "concrete_tile": 0.2,
+      "corrugated_metal": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9c4a34",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a3a2c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4a6a9a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a7a78",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 13.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 25.0
+    }
+   },
+   {
     "id": "chn-village-tile-house",
     "label": "Self-built village house with tiled front",
-    "weight": 0.25,
+    "weight": 0.2,
     "eras": "1990-",
     "wall": {
      "material": "ceramic_tile",
@@ -117,7 +212,7 @@
    {
     "id": "chn-village-villa-pitched",
     "label": "New village house, glazed tile hip roof",
-    "weight": 0.23,
+    "weight": 0.19,
     "eras": "2000-",
     "wall": {
      "material": "render_smooth",
@@ -218,104 +313,9 @@
     }
    },
    {
-    "id": "chn-north-brick-house",
-    "label": "Single-storey northern brick house",
-    "weight": 0.2,
-    "eras": "1970-",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#a8523a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#9a4a38",
-       "weight": 0.35
-      },
-      {
-       "colour": "#b8684a",
-       "weight": 0.25
-      }
-     ]
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.3,
-     "storey_m": 3.0,
-     "width": 0.65,
-     "height": 0.5,
-     "sill_m": 0.8,
-     "frame_m": 0.05,
-     "panes": [
-      3,
-      2
-     ],
-     "frame": {
-      "colour": "#e8e8e8"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#8a2f2a",
-       "weight": 0.35
-      },
-      {
-       "colour": "#5a4632",
-       "weight": 0.25
-      },
-      {
-       "colour": "#8a8f94",
-       "weight": 0.25
-      },
-      {
-       "colour": "#a8782a",
-       "weight": 0.15
-      }
-     ],
-     "kind": "double",
-     "width_m": 1.5,
-     "height_m": 2.2
-    },
-    "roof": {
-     "materials": {
-      "clay_pantile": 0.6,
-      "concrete_tile": 0.2,
-      "corrugated_metal": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#9c4a34",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a3a2c",
-       "weight": 0.2
-      },
-      {
-       "colour": "#4a6a9a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#7a7a78",
-       "weight": 0.15
-      }
-     ],
-     "eaves_m": 0.4
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 13.0,
-     "depth_m": 7.0,
-     "roof_form": "gable",
-     "pitch_deg": 25.0
-    }
-   },
-   {
     "id": "chn-flat-roof-courtyard-house",
     "label": "Flat-roofed house of the dry north and west",
-    "weight": 0.1,
+    "weight": 0.14,
     "eras": "1975-",
     "wall": {
      "material": "render_smooth",
@@ -501,7 +501,7 @@
    {
     "id": "chn-grey-brick-courtyard",
     "label": "Old grey-brick courtyard house",
-    "weight": 0.07,
+    "weight": 0.03,
     "eras": "pre-1950",
     "wall": {
      "material": "brick",
@@ -583,7 +583,7 @@
    {
     "id": "chn-earth-house",
     "label": "Earth-walled house",
-    "weight": 0.05,
+    "weight": 0.03,
     "eras": "pre-1985",
     "wall": {
      "material": "adobe",
@@ -647,7 +647,7 @@
      "eaves_m": 0.6
     },
     "typical": {
-     "storeys": 2,
+     "storeys": 1,
      "width_m": 12.0,
      "depth_m": 7.0,
      "roof_form": "gable",
@@ -659,7 +659,7 @@
    {
     "id": "chn-town-row-house-tile",
     "label": "Tile-faced town row house with shop",
-    "weight": 0.35,
+    "weight": 0.36,
     "eras": "1990-",
     "wall": {
      "material": "ceramic_tile",
@@ -746,9 +746,100 @@
     }
    },
    {
+    "id": "chn-north-single-storey-row",
+    "label": "Single-storey brick row house",
+    "weight": 0.24,
+    "eras": "pre-1990",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#7a7a78",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a8523a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#9a4a38",
+       "weight": 0.25
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.9,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      3,
+      2
+     ],
+     "frame": {
+      "colour": "#e8e8e8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a2f2a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#5a4632",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a8f94",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a8782a",
+       "weight": 0.15
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.5,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.5,
+      "clay_barrel_tile": 0.3,
+      "corrugated_metal": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5a5a58",
+       "weight": 0.45
+      },
+      {
+       "colour": "#9c4a34",
+       "weight": 0.35
+      },
+      {
+       "colour": "#4a6a9a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 6.0,
+     "roof_form": "gable",
+     "pitch_deg": 27.0
+    }
+   },
+   {
     "id": "chn-estate-townhouse",
     "label": "Estate town house",
-    "weight": 0.2,
+    "weight": 0.22,
     "eras": "2000-",
     "wall": {
      "material": "render_smooth",
@@ -841,100 +932,9 @@
     }
    },
    {
-    "id": "chn-north-single-storey-row",
-    "label": "Single-storey brick row house",
-    "weight": 0.18,
-    "eras": "pre-1990",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#7a7a78",
-       "weight": 0.4
-      },
-      {
-       "colour": "#a8523a",
-       "weight": 0.35
-      },
-      {
-       "colour": "#9a4a38",
-       "weight": 0.25
-      }
-     ]
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.2,
-     "storey_m": 2.9,
-     "width": 0.5,
-     "height": 0.45,
-     "sill_m": 0.9,
-     "frame_m": 0.05,
-     "panes": [
-      3,
-      2
-     ],
-     "frame": {
-      "colour": "#e8e8e8"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#8a2f2a",
-       "weight": 0.35
-      },
-      {
-       "colour": "#5a4632",
-       "weight": 0.25
-      },
-      {
-       "colour": "#8a8f94",
-       "weight": 0.25
-      },
-      {
-       "colour": "#a8782a",
-       "weight": 0.15
-      }
-     ],
-     "kind": "double",
-     "width_m": 1.5,
-     "height_m": 2.2
-    },
-    "roof": {
-     "materials": {
-      "clay_pantile": 0.5,
-      "clay_barrel_tile": 0.3,
-      "corrugated_metal": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#5a5a58",
-       "weight": 0.45
-      },
-      {
-       "colour": "#9c4a34",
-       "weight": 0.35
-      },
-      {
-       "colour": "#4a6a9a",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.3
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 9.0,
-     "depth_m": 6.0,
-     "roof_form": "gable",
-     "pitch_deg": 27.0
-    }
-   },
-   {
     "id": "chn-arcade-shophouse",
     "label": "Southern arcade shop-house (qilou)",
-    "weight": 0.15,
+    "weight": 0.12,
     "eras": "1910-1995",
     "wall": {
      "material": "render_smooth",
@@ -1024,7 +1024,7 @@
    {
     "id": "chn-lane-house-brick",
     "label": "Brick lane house",
-    "weight": 0.12,
+    "weight": 0.06,
     "eras": "1900-1949",
     "wall": {
      "material": "brick",
@@ -1188,7 +1188,7 @@
     },
     "typical": {
      "storeys": 6,
-     "width_m": 50.0,
+     "width_m": 48.0,
      "depth_m": 12.0,
      "roof_form": "flat"
     }
@@ -1196,7 +1196,7 @@
    {
     "id": "chn-midrise-slab-painted",
     "label": "Painted eleven- to eighteen-storey block",
-    "weight": 0.22,
+    "weight": 0.25,
     "eras": "2000-",
     "wall": {
      "material": "render_smooth",
@@ -1371,89 +1371,8 @@
     },
     "typical": {
      "storeys": 6,
-     "width_m": 45.0,
+     "width_m": 48.0,
      "depth_m": 12.0,
-     "roof_form": "flat"
-    }
-   },
-   {
-    "id": "chn-brick-walkup-old",
-    "label": "Old red-brick walk-up block",
-    "weight": 0.1,
-    "eras": "1950-1988",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#a8523a",
-       "weight": 0.4
-      },
-      {
-       "colour": "#9a4a38",
-       "weight": 0.35
-      },
-      {
-       "colour": "#b8684a",
-       "weight": 0.25
-      }
-     ]
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.3,
-     "storey_m": 2.8,
-     "width": 0.45,
-     "height": 0.48,
-     "sill_m": 0.9,
-     "frame_m": 0.05,
-     "panes": [
-      2,
-      2
-     ],
-     "frame": {
-      "colour": "#e8e8e8"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#5a5e62",
-       "weight": 0.6
-      },
-      {
-       "colour": "#6a3a2c",
-       "weight": 0.4
-      }
-     ],
-     "kind": "single",
-     "width_m": 1.1,
-     "height_m": 2.1
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 0.6,
-      "clay_pantile": 0.4
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a8a8a4",
-       "weight": 0.6
-      },
-      {
-       "colour": "#9c4a34",
-       "weight": 0.4
-      }
-     ],
-     "eaves_m": 0.3
-    },
-    "balcony": {
-     "share": 0.5,
-     "kind": "small concrete balcony"
-    },
-    "typical": {
-     "storeys": 5,
-     "width_m": 45.0,
-     "depth_m": 11.0,
      "roof_form": "flat"
     }
    },
@@ -1531,6 +1450,87 @@
      "storeys": 7,
      "width_m": 12.0,
      "depth_m": 14.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "chn-brick-walkup-old",
+    "label": "Old red-brick walk-up block",
+    "weight": 0.07,
+    "eras": "1950-1988",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8523a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a4a38",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b8684a",
+       "weight": 0.25
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.3,
+     "storey_m": 2.8,
+     "width": 0.45,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.05,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#e8e8e8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a5e62",
+       "weight": 0.6
+      },
+      {
+       "colour": "#6a3a2c",
+       "weight": 0.4
+      }
+     ],
+     "kind": "single",
+     "width_m": 1.1,
+     "height_m": 2.1
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "clay_pantile": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a8a8a4",
+       "weight": 0.6
+      },
+      {
+       "colour": "#9c4a34",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "small concrete balcony"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 48.0,
+     "depth_m": 12.0,
      "roof_form": "flat"
     }
    },
@@ -1622,7 +1622,7 @@
     },
     "typical": {
      "storeys": 6,
-     "width_m": 50.0,
+     "width_m": 48.0,
      "depth_m": 12.0,
      "roof_form": "hip",
      "pitch_deg": 25.0
@@ -2289,7 +2289,7 @@
    {
     "id": "chn-colour-steel-shed",
     "label": "Steel shed with blue roof",
-    "weight": 0.35,
+    "weight": 0.4,
     "eras": "1995-",
     "wall": {
      "material": "metal_ribbed",
@@ -2355,19 +2355,19 @@
      "fallback_palette": [
       {
        "colour": "#3f5f9a",
-       "weight": 0.6
+       "weight": 0.5
       },
       {
        "colour": "#5a7ab0",
-       "weight": 0.15
-      },
-      {
-       "colour": "#8c8e90",
-       "weight": 0.15
+       "weight": 0.12
       },
       {
        "colour": "#8a3a30",
-       "weight": 0.1
+       "weight": 0.25
+      },
+      {
+       "colour": "#8c8e90",
+       "weight": 0.13
       }
      ],
      "eaves_m": 0.2
@@ -2383,7 +2383,7 @@
    {
     "id": "chn-multistorey-factory",
     "label": "Multi-storey concrete factory",
-    "weight": 0.2,
+    "weight": 0.18,
     "eras": "1985-",
     "wall": {
      "material": "render_smooth",
@@ -2480,7 +2480,7 @@
    {
     "id": "chn-brick-factory-old",
     "label": "Old red-brick factory",
-    "weight": 0.1,
+    "weight": 0.07,
     "eras": "1950-1990",
     "wall": {
      "material": "brick",
@@ -2569,7 +2569,7 @@
    {
     "id": "chn-farmhouse-north-l",
     "label": "Single-storey brick farmhouse with wing",
-    "weight": 0.3,
+    "weight": 0.33,
     "wall": {
      "material": "brick",
      "palette": [
@@ -2840,7 +2840,7 @@
    {
     "id": "chn-colour-steel-farm-shed",
     "label": "Coated-steel farm shed",
-    "weight": 0.1,
+    "weight": 0.12,
     "eras": "2000-",
     "wall": {
      "material": "metal_ribbed",
@@ -2917,7 +2917,7 @@
    {
     "id": "chn-earth-farm-store",
     "label": "Earth-walled farm store",
-    "weight": 0.1,
+    "weight": 0.05,
     "eras": "pre-1985",
     "wall": {
      "material": "adobe",
@@ -2990,10 +2990,10 @@
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.4,
-    "2": 0.3,
-    "3": 0.25,
-    "4": 0.05
+    "1": 0.55,
+    "2": 0.27,
+    "3": 0.15,
+    "4": 0.03
    },
    "storey_m": 3.1,
    "roof_forms": {
@@ -3008,10 +3008,10 @@
   },
   "attached_house": {
    "storeys": {
-    "1": 0.2,
-    "2": 0.2,
-    "3": 0.4,
-    "4": 0.2
+    "1": 0.3,
+    "2": 0.25,
+    "3": 0.3,
+    "4": 0.15
    },
    "storey_m": 3.1,
    "roof_forms": {
@@ -3027,12 +3027,12 @@
   "apartment_block": {
    "storeys": {
     "5": 0.1,
-    "6": 0.4,
+    "6": 0.38,
     "7": 0.1,
     "11": 0.1,
     "16": 0.12,
-    "18": 0.1,
-    "24": 0.08
+    "18": 0.11,
+    "24": 0.09
    },
    "storey_m": 2.9,
    "roof_forms": {

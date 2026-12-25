@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "twn-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "twn-country",
  "name": "Taiwan",
- "description": "The whole of Taiwan: three- and four-storey concrete row houses (toutian) faced in small tile or washed pebble, shop-houses over a continuous pavement arcade, four- and five-storey walk-up flats with window cages and sheet-metal rooftop rooms, tile-clad apartment towers, red-brick courtyard farmhouses and sheet-metal factories among the fields.",
+ "description": "The whole of Taiwan: concrete row houses of three to five storeys (toutian), 4.5 m wide and faced in small tile or washed pebble, many over a continuous pavement arcade; four- and five-storey walk-up flats and tile-clad lift blocks and towers of 12 to 20 storeys; red-brick courtyard farmhouses; and steel-framed sheet-metal factories, farm stores and rooftop rooms. Six dwellings in ten are thirty years old or more.",
  "evidence": {
-  "survey": "none: this country is not in the survey yet",
+  "survey": "docs/reference/building-styles/TWN.md",
   "confidence": "low",
-  "note": "A first draft written from the writer's general knowledge of the country's ordinary buildings, not from the survey: the country is not in the survey yet and no sources were consulted. Every weight, size, material share and colour is judgement. Nothing is measured. Not yet checked by a person."
+  "note": "Revised from the country-level survey (TWN.md, 26 sources, 3 of them official statistics). The survey found no official table of dwellings by building type, storeys or wall material, so the house and apartment weights still rest on literature and judgement and confidence stays low. Supported by sources: the row house as about half of housing outside Taipei, its plan and storeys, the tower's storeys, tile as the facing of three quarters of older high-rises, the age of the stock (59% thirty years or older) and sheet metal as the usual factory building. Every colour, window, roof-form share and non-residential weight is judgement; no photograph was viewed. Not yet checked by a person."
  },
  "looks": {
   "detached_house": [
@@ -796,14 +796,14 @@
     "typical": {
      "storeys": 3,
      "width_m": 4.5,
-     "depth_m": 15.0,
+     "depth_m": 12.0,
      "roof_form": "flat"
     }
    },
    {
     "id": "twn-shophouse-arcade",
     "label": "Shop-house over a pavement arcade",
-    "weight": 0.22,
+    "weight": 0.25,
     "eras": "1960-",
     "wall": {
      "material": "ceramic_tile",
@@ -901,7 +901,7 @@
     "typical": {
      "storeys": 4,
      "width_m": 4.5,
-     "depth_m": 16.0,
+     "depth_m": 12.0,
      "roof_form": "flat"
     },
     "porch": {
@@ -913,7 +913,7 @@
    {
     "id": "twn-toutian-pebble",
     "label": "Washed-pebble row house",
-    "weight": 0.2,
+    "weight": 0.18,
     "eras": "1955-1985",
     "wall": {
      "material": "render_pebbledash",
@@ -999,7 +999,7 @@
     "typical": {
      "storeys": 2,
      "width_m": 4.5,
-     "depth_m": 14.0,
+     "depth_m": 12.0,
      "roof_form": "flat"
     }
    },
@@ -1092,14 +1092,14 @@
     "typical": {
      "storeys": 3,
      "width_m": 4.5,
-     "depth_m": 14.0,
+     "depth_m": 12.0,
      "roof_form": "flat"
     }
    },
    {
     "id": "twn-toutian-modern",
     "label": "New stone- and tile-faced row house",
-    "weight": 0.08,
+    "weight": 0.07,
     "eras": "2005-",
     "wall": {
      "material": "ceramic_tile",
@@ -1175,9 +1175,9 @@
      "kind": "glass-fronted balcony"
     },
     "typical": {
-     "storeys": 4,
+     "storeys": 3,
      "width_m": 5.0,
-     "depth_m": 15.0,
+     "depth_m": 10.0,
      "roof_form": "flat"
     }
    },
@@ -1258,7 +1258,7 @@
     "typical": {
      "storeys": 2,
      "width_m": 4.5,
-     "depth_m": 18.0,
+     "depth_m": 14.0,
      "roof_form": "gable",
      "pitch_deg": 22.0
     },
@@ -1455,7 +1455,7 @@
      "kind": "balcony, many enclosed"
     },
     "typical": {
-     "storeys": 10,
+     "storeys": 12,
      "width_m": 26.0,
      "depth_m": 18.0,
      "roof_form": "flat"
@@ -1469,7 +1469,7 @@
    {
     "id": "twn-apartment-tower-block",
     "label": "Twelve- to fifteen-storey estate block",
-    "weight": 0.2,
+    "weight": 0.21,
     "eras": "1995-",
     "wall": {
      "material": "ceramic_tile",
@@ -1549,7 +1549,7 @@
      "kind": "balcony with glass or solid front"
     },
     "typical": {
-     "storeys": 14,
+     "storeys": 15,
      "width_m": 30.0,
      "depth_m": 20.0,
      "roof_form": "flat"
@@ -1646,9 +1646,14 @@
     }
    },
    {
+    "use": "intl-rainscreen-apartment-block",
+    "weight": 0.06,
+    "note": "New social housing and design-led blocks; judgement."
+   },
+   {
     "id": "twn-public-housing-slab",
     "label": "Public housing slab",
-    "weight": 0.08,
+    "weight": 0.05,
     "eras": "1975-2000",
     "wall": {
      "material": "concrete_panel",
@@ -1725,11 +1730,6 @@
      "depth_m": 14.0,
      "roof_form": "flat"
     }
-   },
-   {
-    "use": "intl-rainscreen-apartment-block",
-    "weight": 0.04,
-    "note": "New social housing and design-led blocks; judgement."
    }
   ],
   "shop_office_lowrise": [
@@ -2339,7 +2339,7 @@
    {
     "id": "twn-sheet-metal-factory",
     "label": "Sheet-metal factory",
-    "weight": 0.4,
+    "weight": 0.45,
     "wall": {
      "material": "metal_ribbed",
      "palette": [
@@ -2532,11 +2532,11 @@
    },
    {
     "use": "intl-block-workshop",
-    "weight": 0.08
+    "weight": 0.05
    },
    {
     "use": "intl-distribution-shed",
-    "weight": 0.07
+    "weight": 0.05
    }
   ],
   "farm_building": [
@@ -2971,10 +2971,10 @@
   },
   "attached_house": {
    "storeys": {
-    "2": 0.25,
-    "3": 0.45,
-    "4": 0.25,
-    "5": 0.05
+    "2": 0.18,
+    "3": 0.42,
+    "4": 0.3,
+    "5": 0.1
    },
    "storey_m": 3.1,
    "roof_forms": {
@@ -2989,13 +2989,13 @@
   },
   "apartment_block": {
    "storeys": {
-    "4": 0.25,
+    "4": 0.22,
     "5": 0.25,
-    "7": 0.15,
-    "10": 0.12,
-    "12": 0.1,
-    "14": 0.08,
-    "18": 0.05
+    "7": 0.12,
+    "10": 0.08,
+    "12": 0.15,
+    "14": 0.1,
+    "18": 0.08
    },
    "storey_m": 3.0,
    "roof_forms": {

@@ -1,27 +1,27 @@
 {
  "format": 1,
  "id": "ecu-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "ecu-country",
  "name": "Ecuador",
- "description": "Ecuador as a whole: concrete-frame houses walled in grey concrete block, left bare or rendered and painted, with a flat slab ready for another floor in the highlands and a zinc roof on the coast; brick and clay tile in Cuenca and the southern highlands; whitewashed adobe under tile in the old highland towns; arcaded street fronts in Guayaquil and the coastal towns; cane and timber houses on posts in the coastal and Amazon countryside.",
+ "description": "Ecuador as a whole: concrete-frame houses walled in concrete block, bare grey or rendered and painted, more often under zinc sheet than under a concrete slab; brick and clay tile in the southern highlands; light cane and timber houses under zinc on the coast and in the Amazon lowlands; a little surviving earth building in the highlands.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/ECU.md",
   "confidence": "low",
-  "note": "A first draft for the whole country, weighted by where people live (Guayaquil and the coast and Quito and the highlands about equally, the Amazon lowlands little). The writer's general knowledge of the country, not the survey; no sources consulted. Every share, colour and size is judgement; nothing is measured."
+  "note": "Revised from the country survey (docs/reference/building-styles/ECU.md). Resting on statistics: houses against flats and the shares of ranchos and mediaguas (census 2022: ecu-1, ecu-2); the roof and wall materials of all dwellings (a household survey of December 2021, ecu-4, national only); block against brick and the roof mix by region among buildings permitted in 2025 (ecu-3: formal building only). Resting on literature: Quito's low concrete-frame and block buildings (ecu-9, ecu-10), highland earth building (ecu-11, ecu-12), coastal timber and bamboo houses (ecu-13, ecu-16). Still judgement: bare block against render, the weight of each apartment and tower look, every colour, window and door, and all shop, mid-rise, shed and farm-shed looks. No photograph could be viewed, nothing is measured from a built site and no person has checked it. Confidence stays low because the apartment weights do not rest on statistics."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.45,
-    "2": 0.42,
-    "3": 0.13
+    "1": 0.55,
+    "2": 0.35,
+    "3": 0.1
    },
    "storey_m": 2.6,
    "roof_forms": {
-    "flat": 0.45,
-    "gable": 0.35,
-    "shed": 0.12,
+    "gable": 0.45,
+    "flat": 0.25,
+    "shed": 0.22,
     "hip": 0.08
    },
    "pitch_deg": [
@@ -31,16 +31,16 @@
   },
   "attached_house": {
    "storeys": {
-    "1": 0.22,
+    "1": 0.3,
     "2": 0.45,
-    "3": 0.25,
-    "4": 0.08
+    "3": 0.2,
+    "4": 0.05
    },
    "storey_m": 2.6,
    "roof_forms": {
-    "flat": 0.6,
-    "gable": 0.25,
-    "shed": 0.15
+    "flat": 0.45,
+    "gable": 0.3,
+    "shed": 0.25
    },
    "pitch_deg": [
     8,
@@ -49,12 +49,12 @@
   },
   "apartment_block": {
    "storeys": {
-    "4": 0.3,
-    "5": 0.25,
-    "6": 0.15,
-    "8": 0.12,
-    "10": 0.1,
-    "12": 0.08
+    "4": 0.5,
+    "5": 0.22,
+    "6": 0.1,
+    "8": 0.08,
+    "10": 0.06,
+    "12": 0.04
    },
    "storey_m": 2.6,
    "roof_forms": {
@@ -135,7 +135,7 @@
    {
     "id": "ecu-casa-enlucida",
     "label": "Rendered and painted block house",
-    "weight": 0.27,
+    "weight": 0.26,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -236,8 +236,8 @@
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.6,
-      "corrugated_metal": 0.25,
+      "corrugated_metal": 0.45,
+      "concrete_slab": 0.4,
       "fibre_cement": 0.15
      },
      "fallback_palette": [
@@ -264,7 +264,8 @@
      "storeys": 2,
      "width_m": 8.0,
      "depth_m": 11.0,
-     "roof_form": "flat"
+     "roof_form": "gable",
+     "pitch_deg": 12
     }
    },
    {
@@ -330,9 +331,9 @@
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.6,
-      "corrugated_metal": 0.3,
-      "fibre_cement": 0.1
+      "corrugated_metal": 0.5,
+      "concrete_slab": 0.35,
+      "fibre_cement": 0.15
      },
      "fallback_palette": [
       {
@@ -365,7 +366,7 @@
    {
     "id": "ecu-casa-costa-zinc",
     "label": "Coastal one-storey painted house under zinc",
-    "weight": 0.15,
+    "weight": 0.2,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -496,7 +497,7 @@
    {
     "id": "ecu-villa-urbanizacion",
     "label": "House in a gated estate",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "1985-now",
     "wall": {
      "material": "render_smooth",
@@ -566,9 +567,10 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.6,
-      "concrete_tile": 0.2,
-      "concrete_slab": 0.2
+      "concrete_slab": 0.4,
+      "fibre_cement": 0.3,
+      "clay_barrel_tile": 0.2,
+      "concrete_tile": 0.1
      },
      "fallback_palette": [
       {
@@ -606,8 +608,8 @@
    },
    {
     "id": "ecu-casa-ladrillo-teja",
-    "label": "Brick house with a clay-tile roof",
-    "weight": 0.1,
+    "label": "Highland brick house under tile or sheet",
+    "weight": 0.07,
     "eras": "1960-now",
     "wall": {
      "material": "brick",
@@ -675,8 +677,9 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.75,
-      "fibre_cement": 0.15,
+      "clay_barrel_tile": 0.35,
+      "fibre_cement": 0.35,
+      "corrugated_metal": 0.2,
       "concrete_slab": 0.1
      },
      "fallback_palette": [
@@ -706,7 +709,7 @@
    {
     "id": "ecu-casa-adobe-teja",
     "label": "Whitewashed earth-walled house under tile",
-    "weight": 0.08,
+    "weight": 0.04,
     "eras": "to 1960",
     "wall": {
      "material": "render_rough",
@@ -771,8 +774,8 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.85,
-      "corrugated_metal": 0.15
+      "clay_barrel_tile": 0.7,
+      "corrugated_metal": 0.3
      },
      "fallback_palette": [
       {
@@ -809,95 +812,100 @@
     }
    },
    {
-    "id": "ecu-casa-moderna",
-    "label": "Contemporary house, white, grey or dark",
-    "weight": 0.05,
-    "eras": "2005-now",
+    "id": "ecu-casa-cana-madera",
+    "label": "Light house of cane or planks on posts, under zinc",
+    "weight": 0.1,
+    "eras": "1950-now",
+    "note": "Flattened bamboo cane is not in the materials: vertical boards stand for it. The posts cannot be drawn.",
     "wall": {
-     "material": "render_smooth",
+     "material": "timber_board_vertical",
      "palette": [
       {
+       "colour": "#b5a070",
+       "weight": 0.35
+      },
+      {
+       "colour": "#9c8a5e",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8a7a66",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.08
+      },
+      {
        "colour": "#f2efe6",
-       "weight": 0.5
-      },
-      {
-       "colour": "#b5b2ab",
-       "weight": 0.22
-      },
-      {
-       "colour": "#4b4d50",
-       "weight": 0.17
-      },
-      {
-       "colour": "#2f3133",
-       "weight": 0.11
+       "weight": 0.07
       }
      ]
     },
     "trim": {
-     "lightness": -0.1
+     "lightness": 0.0
     },
     "windows": {
-     "shape": "landscape",
-     "bay_m": 3.8,
-     "storey_m": 2.8,
-     "width": 0.55,
-     "height": 0.55,
-     "sill_m": 0.7,
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.4,
+     "width": 0.3,
+     "height": 0.4,
+     "sill_m": 0.95,
      "frame_m": 0.05,
      "panes": [
-      2,
+      1,
       1
      ],
-     "frame": {
-      "colour": "#2a2c2e"
-     }
+     "shutters": 0.4
     },
     "door": {
      "palette": [
       {
-       "colour": "#2a2c2e",
-       "weight": 0.6
+       "colour": "#7a5a3c",
+       "weight": 0.7
       },
       {
-       "colour": "#6b4a32",
-       "weight": 0.4
+       "colour": "#3f6f9a",
+       "weight": 0.3
       }
-     ],
-     "width_m": 1.0,
-     "height_m": 2.3
+     ]
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.7,
-      "membrane": 0.3
+      "corrugated_metal": 0.9,
+      "thatch": 0.1
      },
      "fallback_palette": [
       {
-       "colour": "#a39f97",
-       "weight": 0.6
+       "colour": "#9a9da0",
+       "weight": 0.45
       },
       {
-       "colour": "#8e8e8a",
-       "weight": 0.2
+       "colour": "#b8bcbd",
+       "weight": 0.25
       },
       {
-       "colour": "#5e5e5a",
-       "weight": 0.2
+       "colour": "#8a5a44",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.15
       }
      ],
-     "eaves_m": 0.0
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 1.5,
-     "width_share": 0.3
+     "eaves_m": 0.6
     },
     "typical": {
-     "storeys": 2,
-     "width_m": 10.0,
-     "depth_m": 11.0,
-     "roof_form": "flat"
+     "storeys": 1,
+     "width_m": 5.0,
+     "depth_m": 6.0,
+     "roof_form": "gable",
+     "pitch_deg": 20
     }
    }
   ],
@@ -1009,9 +1017,9 @@
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.7,
-      "corrugated_metal": 0.2,
-      "fibre_cement": 0.1
+      "concrete_slab": 0.5,
+      "corrugated_metal": 0.3,
+      "fibre_cement": 0.2
      },
      "fallback_palette": [
       {
@@ -1034,7 +1042,7 @@
      "kind": "slab balcony with iron rail"
     },
     "typical": {
-     "storeys": 3,
+     "storeys": 2,
      "width_m": 7.0,
      "depth_m": 14.0,
      "roof_form": "flat"
@@ -1106,8 +1114,9 @@
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.7,
-      "corrugated_metal": 0.3
+      "concrete_slab": 0.5,
+      "corrugated_metal": 0.4,
+      "fibre_cement": 0.1
      },
      "fallback_palette": [
       {
@@ -1217,8 +1226,8 @@
      "materials": {
       "fibre_cement": 0.4,
       "corrugated_metal": 0.3,
-      "concrete_slab": 0.2,
-      "clay_barrel_tile": 0.1
+      "concrete_slab": 0.25,
+      "clay_barrel_tile": 0.05
      },
      "fallback_palette": [
       {
@@ -1247,7 +1256,7 @@
    {
     "id": "ecu-casa-centro-historico",
     "label": "Old-town house with a balcony and tile eaves (one house of a row)",
-    "weight": 0.1,
+    "weight": 0.06,
     "eras": "to 1940",
     "wall": {
      "material": "render_smooth",
@@ -1356,7 +1365,7 @@
    {
     "id": "ecu-casa-ladrillo-fila",
     "label": "Brick street-front house (one house of a row)",
-    "weight": 0.08,
+    "weight": 0.07,
     "eras": "1960-now",
     "wall": {
      "material": "brick",
@@ -1427,9 +1436,10 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.6,
+      "clay_barrel_tile": 0.3,
+      "fibre_cement": 0.3,
       "concrete_slab": 0.25,
-      "fibre_cement": 0.15
+      "corrugated_metal": 0.15
      },
      "fallback_palette": [
       {
@@ -1458,7 +1468,7 @@
    {
     "id": "ecu-vivienda-social-una-planta",
     "label": "Small state-built house (one house of a row)",
-    "weight": 0.07,
+    "weight": 0.12,
     "eras": "1990-now",
     "wall": {
      "material": "render_smooth",
@@ -1567,7 +1577,7 @@
    {
     "id": "ecu-edificio-enlucido",
     "label": "Rendered and painted apartment building",
-    "weight": 0.35,
+    "weight": 0.39,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -1662,7 +1672,7 @@
      "kind": "slab balcony"
     },
     "typical": {
-     "storeys": 5,
+     "storeys": 4,
      "width_m": 13.0,
      "depth_m": 20.0,
      "roof_form": "flat"
@@ -1671,7 +1681,7 @@
    {
     "id": "ecu-edificio-bloque-visto",
     "label": "Self-built block of flats in bare block",
-    "weight": 0.2,
+    "weight": 0.26,
     "eras": "1985-now",
     "wall": {
      "material": "concrete_block",
@@ -1770,7 +1780,7 @@
    {
     "id": "ecu-multifamiliar-estatal",
     "label": "Walk-up block of a state housing estate",
-    "weight": 0.13,
+    "weight": 0.1,
     "eras": "1965-1995",
     "wall": {
      "material": "render_smooth",
@@ -1862,7 +1872,7 @@
    {
     "id": "ecu-edificio-ladrillo-visto",
     "label": "Facing-brick apartment building",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "1975-2005",
     "wall": {
      "material": "brick",
@@ -1944,7 +1954,7 @@
      "kind": "recessed or small projecting"
     },
     "typical": {
-     "storeys": 6,
+     "storeys": 5,
      "width_m": 16.0,
      "depth_m": 18.0,
      "roof_form": "flat"
@@ -1952,11 +1962,11 @@
    },
    {
     "use": "intl-glazed-apartment-block",
-    "weight": 0.15
+    "weight": 0.14
    },
    {
     "use": "intl-precast-apartment-block",
-    "weight": 0.07
+    "weight": 0.03
    }
   ],
   "shop_office_lowrise": [
@@ -2830,7 +2840,7 @@
    {
     "id": "ecu-casa-campo-bloque",
     "label": "Rural block house under a sheet roof",
-    "weight": 0.32,
+    "weight": 0.42,
     "eras": "1970-now",
     "wall": {
      "material": "concrete_block",
@@ -2942,7 +2952,7 @@
    {
     "id": "ecu-casa-campesina-adobe",
     "label": "Highland farmhouse of adobe under tile",
-    "weight": 0.2,
+    "weight": 0.1,
     "eras": "to 1990",
     "wall": {
      "material": "adobe",
@@ -2999,8 +3009,8 @@
     "roof": {
      "materials": {
       "clay_barrel_tile": 0.6,
-      "corrugated_metal": 0.3,
-      "thatch": 0.1
+      "corrugated_metal": 0.35,
+      "thatch": 0.05
      },
      "fallback_palette": [
       {
@@ -3043,7 +3053,7 @@
    {
     "id": "ecu-casa-cana-costa",
     "label": "Cane and timber house on posts",
-    "weight": 0.18,
+    "weight": 0.16,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",
@@ -3097,8 +3107,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.8,
-      "thatch": 0.2
+      "corrugated_metal": 0.9,
+      "thatch": 0.1
      },
      "fallback_palette": [
       {
@@ -3286,7 +3296,7 @@
    },
    {
     "use": "intl-steel-farm-shed",
-    "weight": 0.08
+    "weight": 0.1
    }
   ]
  }
