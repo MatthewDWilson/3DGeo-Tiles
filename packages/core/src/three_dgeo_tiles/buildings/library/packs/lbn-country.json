@@ -1,21 +1,21 @@
 {
  "format": 1,
  "id": "lbn-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "lbn-country",
  "name": "Lebanon",
- "description": "Country-wide first draft. A dense, mostly urban country: concrete apartment blocks of six to twelve floors with deep balconies and awning curtains fill Beirut, its suburbs and the coastal cities, faced in pale limestone or painted render; in the mountains and villages, limestone-faced villas and family buildings, many with red tile hipped roofs; older stone houses with red Marseille-tile roofs and triple-arched windows; unfinished block buildings with starter bars everywhere.",
+ "description": "Country-wide second draft, revised from the survey. A country of flats: concrete-frame apartment buildings of six to ten floors with balconies across their fronts, older Mandate and modernist blocks, stone houses with red-tiled hipped roofs and the triple-arched central hall house, and residential towers in Beirut.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/LBN.md",
   "confidence": "low",
-  "note": "First draft from the writer's general knowledge, not the survey: no sources were consulted and nothing is measured. Every weight, size and colour is judgement. Not yet looked at by the owner."
+  "note": "Second draft, revised from the survey (LBN.md). Only the type and age of dwellings rest on statistics; the weights between looks, materials, colours, sizes and windows are judgement guided by descriptions. Not yet looked at by the owner."
  },
  "looks": {
   "detached_house": [
    {
     "id": "lbn-rendered-family-house",
     "label": "Rendered concrete family house with a flat roof",
-    "weight": 0.26,
+    "weight": 0.28,
     "eras": "1965-now",
     "wall": {
      "material": "render_smooth",
@@ -117,7 +117,7 @@
    {
     "id": "lbn-stone-faced-villa",
     "label": "Limestone-faced villa with a flat roof",
-    "weight": 0.22,
+    "weight": 0.2,
     "eras": "1980-now",
     "wall": {
      "material": "stone_ashlar",
@@ -224,7 +224,7 @@
    {
     "id": "lbn-stone-villa-tile-roof",
     "label": "Limestone-faced villa with a red tile roof",
-    "weight": 0.17,
+    "weight": 0.2,
     "eras": "1985-now",
     "note": "Arched window heads cannot be given.",
     "wall": {
@@ -328,7 +328,7 @@
    {
     "id": "lbn-central-hall-house",
     "label": "Old stone house with a red tile roof",
-    "weight": 0.12,
+    "weight": 0.1,
     "eras": "1860-1935",
     "note": "The triple arcade of the central hall cannot be given.",
     "wall": {
@@ -419,7 +419,7 @@
    {
     "id": "lbn-bare-block-house",
     "label": "Unrendered concrete-block house",
-    "weight": 0.13,
+    "weight": 0.14,
     "eras": "1980-now",
     "wall": {
      "material": "concrete_block",
@@ -509,7 +509,7 @@
    {
     "id": "lbn-old-flat-roof-stone-house",
     "label": "Old flat-roofed stone village house",
-    "weight": 0.06,
+    "weight": 0.08,
     "eras": "to 1940",
     "wall": {
      "material": "stone_rubble",
@@ -530,91 +530,6 @@
     },
     "trim": {
      "lightness": 0.1
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 4.0,
-     "storey_m": 3.0,
-     "width": 0.18,
-     "height": 0.25,
-     "sill_m": 1.3,
-     "frame_m": 0.07,
-     "panes": [
-      1,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#4a3526",
-       "weight": 0.3
-      },
-      {
-       "colour": "#3a3f44",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b5aa98",
-       "weight": 0.4
-      },
-      {
-       "colour": "#9c9488",
-       "weight": 0.3
-      },
-      {
-       "colour": "#c8c0b0",
-       "weight": 0.2
-      },
-      {
-       "colour": "#8a8074",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 11.0,
-     "depth_m": 8.0,
-     "roof_form": "flat"
-    }
-   },
-   {
-    "id": "lbn-dark-basalt-house",
-    "label": "Black basalt house of the north",
-    "weight": 0.04,
-    "eras": "to 1950",
-    "wall": {
-     "material": "stone_ashlar",
-     "palette": [
-      {
-       "colour": "#4a4844",
-       "weight": 0.4
-      },
-      {
-       "colour": "#3d3c3a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#5a5650",
-       "weight": 0.3
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.4
     },
     "windows": {
      "shape": "square",
@@ -1170,7 +1085,7 @@
    {
     "id": "lbn-balcony-apartment-block",
     "label": "Rendered apartment block with deep balconies",
-    "weight": 0.34,
+    "weight": 0.32,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -1271,7 +1186,7 @@
    {
     "id": "lbn-stone-clad-apartment-block",
     "label": "Limestone-clad apartment block",
-    "weight": 0.24,
+    "weight": 0.2,
     "eras": "1990-now",
     "wall": {
      "material": "stone_ashlar",
@@ -1368,7 +1283,7 @@
    {
     "id": "lbn-modernist-apartment-block",
     "label": "1950s to 1970s modernist apartment block",
-    "weight": 0.15,
+    "weight": 0.2,
     "eras": "1950-1975",
     "wall": {
      "material": "render_smooth",
@@ -1652,7 +1567,7 @@
    },
    {
     "use": "intl-glazed-apartment-block",
-    "weight": 0.06,
+    "weight": 0.07,
     "note": "New luxury blocks in central Beirut and on the coast."
    }
   ],
@@ -2383,15 +2298,15 @@
    },
    {
     "use": "intl-glass-condo-tower",
-    "weight": 0.24
+    "weight": 0.3
    },
    {
     "use": "intl-curtain-wall-tower",
-    "weight": 0.16
+    "weight": 0.18
    },
    {
     "use": "intl-precast-office-tower",
-    "weight": 0.18,
+    "weight": 0.1,
     "note": "Office towers of the 1960s and 1970s."
    }
   ],
@@ -2948,20 +2863,19 @@
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.2,
-    "2": 0.45,
-    "3": 0.3,
-    "4": 0.05
+    "1": 0.192,
+    "2": 0.456,
+    "3": 0.296,
+    "4": 0.056
    },
    "storey_m": 3.2,
    "roof_forms": {
-    "flat": 0.65,
-    "hip": 0.3,
-    "gable": 0.05
+    "flat": 0.7,
+    "hip": 0.3
    },
    "pitch_deg": [
-    22,
-    32
+    27,
+    30
    ]
   },
   "attached_house": {
@@ -2983,23 +2897,18 @@
   },
   "apartment_block": {
    "storeys": {
-    "4": 0.1,
-    "5": 0.15,
-    "6": 0.2,
-    "7": 0.15,
-    "8": 0.15,
-    "9": 0.1,
-    "10": 0.15
+    "3": 0.018,
+    "4": 0.054,
+    "5": 0.056,
+    "6": 0.258,
+    "7": 0.158,
+    "8": 0.352,
+    "10": 0.104
    },
    "storey_m": 3.1,
    "roof_forms": {
-    "flat": 0.92,
-    "hip": 0.08
-   },
-   "pitch_deg": [
-    22,
-    30
-   ]
+    "flat": 1
+   }
   },
   "shop_office_lowrise": {
    "storeys": {
@@ -3033,16 +2942,21 @@
   },
   "tower": {
    "storeys": {
-    "12": 0.25,
-    "14": 0.2,
-    "16": 0.2,
-    "20": 0.2,
-    "25": 0.1,
-    "30": 0.05
+    "13": 0.084,
+    "16": 0.272,
+    "19": 0.084,
+    "20": 0.06,
+    "21": 0.036,
+    "24": 0.02,
+    "26": 0.108,
+    "28": 0.06,
+    "31": 0.036,
+    "35": 0.18,
+    "42": 0.06
    },
    "storey_m": 3.2,
    "roof_forms": {
-    "flat": 1.0
+    "flat": 1
    }
   },
   "industrial_shed": {

@@ -1,9 +1,12 @@
-# zmb-country: Zambia (first draft, writer's knowledge, no sources)
-- Looks: 48 (31 own, 17 shared). Houses: plastered block under iron .30, bare-block compound house .26, low-density bungalow .13 (L), mine township house .10, tiled villa .08 (L), burnt-brick village house .08, mud and thatch .05.
-- Other own looks: 5 attached (rented-room row, township semi, gated townhouse, flatlets, council terrace), 4 flats, 3 shops, sunscreen office, slab tower, brick factory, 6 farm.
-- Most characteristic: bare concrete block under nearly flat iron sheets in the compounds; the repeated asbestos-roofed mine township house; shop rows painted in advertisers' colours; 1970s concrete towers on Cairo Road.
-- Regions that need their own pack: Copperbelt (mine townships, more asbestos roofs), Lusaka (compounds, new estates), rural Zambia as a whole (burnt brick and thatch; Western Province reed and thatch).
-- Least sure of: the split between plastered and bare block houses; the rural share inside detached_house (kept low because the pack is weighted to towns); every non-residential weight; tower types.
-- Dark: dark houses are rare; a small grey share sits in the tiled villa's palette only.
-- Materials missing: none essential; IBR sheet is drawn as corrugated_metal, pole-and-mud as adobe.
+# zmb-country: Zambia (second draft, revised from the survey; version 0.2.0)
+- Looks: 46 (28 own, 18 shared). Houses: burnt-brick house .24, mud-walled thatched house .22, plastered block house .17, sun-dried brick house .16 (new), bare block compound house .09, suburban bungalow .08 (L), villa .04 (L).
+- Survey changes, houses: the 2022 census counts huts 23.8% and thatch 28.9% of units, burnt brick 35% and mud brick 23% of walls, block 20%. Burnt brick rises from .08 to .24 and the thatched mud house from .05 to .22; a sun-dried brick house is added; block houses fall from .56 to .26; the villa falls to .04 and loses most tiles (tiles 0.2% of sampled roofs).
+- Dropped: the mine township house (.10), to make room; its walls and roofs are carried by the block house (asbestos-cement raised to .3) and the sun-dried brick house.
+- Survey changes, rows: semi-detached and terraced units are 17% of units (31% in towns), so the council terrace rises to .20 and the semi to .28; the two-storey gated town house falls to .10.
+- Survey changes, farm and towers: rural units are 41% huts and half thatched, so the hut rises to .28 and the village house's thatch to .4; tower storeys follow Findeco House (23) and a 58 m tower (14-15).
+- Strongest sources: ZamStats 2022 census housing tables (zmb-1), UN-Habitat housing profile 2012 (zmb-7), Afrobarometer 2022 and FinScope 2015 samples (zmb-3 to zmb-5).
+- Still judgement: plastered against bare block; all colours, windows, roof forms and pitches; every apartment, shop, office and industrial weight. No photograph could be viewed.
+- Confidence: low. House, row and farm-dwelling weights rest on census counts; apartment weights do not.
+- Regions that need their own pack: Lusaka and the Copperbelt (block, council and mine terraces, asbestos-cement) against the rural provinces (huts, thatch, mud brick).
+- Materials missing: none essential; IBR sheet is drawn as corrugated_metal, sun-dried brick and pole-and-mud as adobe.
 - Cannot be expressed: round huts and conical roofs; sheets weighted with stones; boundary walls; half-height walls with mesh (poultry houses); advertising paint on shops.

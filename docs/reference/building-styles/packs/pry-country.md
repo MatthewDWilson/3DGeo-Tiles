@@ -1,9 +1,11 @@
-# pry-country (Paraguay), first draft 0.1.0, writer's general knowledge, no sources
-- Looks: 44 (24 own `pry-`, 20 shared `intl-`). Houses 7, attached 5, apartments 5, shops 7, mid-rise 5, towers 4, sheds 6, farm 5.
-- Most characteristic: one-storey houses of solid red brick, rendered or left as facing brick, under clay tile (`pry-casa-revocada-tejas`, `pry-casa-ladrillo-visto`); the roofed front gallery (`pry-casa-corredor`); the two-storey duplex pair of Greater Asuncion (`pry-duplex`); the tall classical street fronts of old Asuncion (`pry-casa-italianizante`).
-- Non-rectangular: `pry-chalet` (L), `pry-casa-minimalista` (L), `pry-casco-estancia` (L).
-- Dark: rare; a charcoal share of `pry-casa-minimalista` and `pry-casa-condominio` (about 0.02 of houses).
-- Regions needing their own pack: Greater Asuncion and Central; the eastern farm belt (Alto Parana, Itapua: timber houses, immigrant colonies, grain stores) with Ciudad del Este; the Chaco (Mennonite colonies, estancias), which this pack does not represent.
-- Least sure of: tile versus zinc roof shares today; facing brick versus render; the weight of timber houses; how much of the old thatched rural house remains; the mid-rise and tower mix.
+# pry-country (Paraguay) 0.2.0: revised from the country survey (PRY.md: 17 sources, 5 statistics and 3 microdata variables); confidence low
+- Looks: 44 (24 own `pry-`, 20 shared `intl-`). Houses 7 (2 L-plan), attached 5, apartments 5, shops 7, mid-rise 5, towers 4, sheds 6, farm 5. No look is added or dropped; all ids are kept. Written by `hti2_gen_pry.py`.
+- Change 1, timber: about a quarter of walls are timber (MICS 2016, pry-1; 25% in the 2015 survey, pry-4). `pry-casa-madera` rises from 0.06 to 0.15, the largest change; the rendered, facing-brick and gallery houses fall by 0.02 to 0.04 each.
+- Change 2, fibre-cement: 13.8% of roofs are fibre-cement and 30.1% sheet (pry-2), and sheet and fibre-cement cover 57% of roofs in Caaguazu and San Pedro (pry-4). The small sheet-roofed house goes from 0.25 to 0.45 fibre-cement; fibre-cement is added to the rendered, timber and rural brick houses.
+- Change 3, thatch and towers: straw is 4.0% of roofs and rustic roofs fell from 13% to 7% (pry-2, pry-4); thatch in the rural rancho falls from 0.35 to 0.2. Paraguay has 22 towers of 100 m or more with 22 to 44 floors (pry-14); typical tower heights rise from 18 to 24 to 28 storeys.
+- Strongest sources: the MICS 2016 wall, roof and floor variables (pry-1 to pry-3); ABC Color's report of the household survey 2002-2015 (pry-4); press reports of the 2022 census (pry-5, pry-7); the culata yobai article (pry-9).
+- Confidence stays low: the house weights rest on statistics (unweighted MICS shares, close to the 2015 survey), but flats are only counted (2.5%) and the apartment looks rest on none.
+- Still judgement: how much brick is rendered; every colour, window and size; the rural split of every material; all row-house, apartment, shop, mid-rise, tower, shed and farm weights. No photograph could be viewed.
+- Regions needing their own pack: Greater Asuncion and Central (brick, flats, towers); the eastern belt of Caaguazu, San Pedro and Alto Parana (timber, sheet and fibre-cement); the Chaco (Mennonite colonies, no statistics).
 - Materials missing: wattle-and-mud (estaqueo), drawn as timber boards; tile laid on flat bricks (tejuelon) needs nothing extra.
 - Not expressible: a parapet in front of a pitched roof (the old city fronts are drawn with a low shed roof), the open room between two closed rooms of the old rural house, two wall materials on one front (render with brick panels), open-sided sheds, silos.

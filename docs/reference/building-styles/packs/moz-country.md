@@ -1,9 +1,11 @@
-# moz-country: Mozambique (first draft, writer's knowledge, no sources)
-- Looks: 49 (34 own, 15 shared). Houses: bare block under zinc .32, wattle-and-daub under thatch .20, plastered house with veranda .18, reed house .08, colonial villa .08 (L), new villa .08 (L), wood-and-zinc house .06.
-- Other own looks: 6 attached (room row, colonial pair, terrace, condominium, old-town house, macuti house), 4 flats, 4 shops (loja row, cantina, arcade building, barraca), modernist office, modernist flat tower, armazem, 5 farm.
-- Most characteristic: the split between the 'cement city' of Portuguese modernist blocks with deep balconies and the bairros of bare block and zinc; reed and thatch; verandaed cantinas.
-- Regions that need their own pack: Maputo and Matola (blocks, towers, bairros), the centre (Beira, Zambezia), the north (Nampula, Cabo Delgado: macuti and Swahili coast towns, Ilha de Mocambique), the rural interior.
-- Least sure of: the rural share in detached_house (the country is still mostly rural, but the pack is weighted to towns); how common reed and wood-and-zinc houses still are; all non-residential weights.
-- Dark: dark houses are not a type here; none included.
+# moz-country: Mozambique (second draft, revised from the survey; version 0.2.0)
+- Looks: 46 (29 own, 17 shared). Houses: adobe block .30 (new), pau-a-pique .18, bare block under zinc .15, burnt brick .14 (new), plastered with veranda .10 (now L), reed .09, new villa .04 (L).
+- Survey changes, houses: weights now follow IOF 2022 (adobe 32%, pau-a-pique 20%, block 21%, brick 16%, reed 9%). The bare block house falls from .32 to .15; adobe-block and burnt-brick houses are added. Thatch across the houses rises from about .18 to .49 (grass and palm roof 52% of homes).
+- Dropped: the wood-and-zinc house (.06; 1.6% of homes) and the colonial villa (.08; tiles roof 0.3% of homes, slabs 1.6%). The plastered veranda house takes an L plan instead.
+- Survey changes, other: the colonial pair loses its clay tiles to fibre cement; the precast office tower is set to 19 storeys (Maputo's tallest named buildings have 19 and 22).
+- Strongest sources: INE IOF 2022 and 2019/20 (moz-1, moz-2), UN-Habitat housing profile 2018 (moz-3), Morton 2018 on Maputo's suburbs (moz-10).
+- Still judgement: bare against plastered block; colours, windows, roof forms and pitches; every row, flat, shop, office, industrial and farm weight. No photograph could be viewed.
+- Confidence: low. House weights rest on weighted statistics; apartment weights do not.
+- Regions that need their own pack: Maputo and Matola (block 88-93%, slab roofs, flats, towers); the south (reed, Inhambane and Gaza); the centre (brick in Tete and Manica, pau-a-pique in Sofala); the north (adobe and grass, Swahili coast towns).
 - Materials missing: reed (canico) walls, drawn as timber_board_vertical; palm thatch (macuti), drawn as thatch; coral stone with lime, drawn as render_rough.
 - Cannot be expressed: round houses; pierced-block grilles and brise-soleil; stained and patched paint; reed fences; roofs weighted with blocks.

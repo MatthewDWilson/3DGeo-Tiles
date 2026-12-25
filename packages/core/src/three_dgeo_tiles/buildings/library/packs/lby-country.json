@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "lby-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "lby-country",
  "name": "Libya",
- "description": "Country-wide first draft. Nearly everyone lives on the coast, in Tripoli, Benghazi and Misrata: flat-roofed villas of rendered concrete block in cream and beige behind compound walls, family buildings over roller-shutter shops, state housing blocks of the 1970s and 1980s, unfinished grey block everywhere; white medinas and Italian-colonial arcaded streets in the old centres; earth and stone in the Nafusa hills and the Saharan oases.",
+ "description": "Country-wide second draft, revised from the survey. Nearly everyone lives on the coast, in Tripoli, Benghazi and Misrata: flat-roofed houses of two or three floors in rendered or bare concrete block behind compound walls, family buildings over roller-shutter shops, state apartment blocks of the 1970s and 1980s, unfinished grey frames from projects stopped in 2011; medinas and Italian-period streets in the old centres.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/LBY.md",
   "confidence": "low",
-  "note": "First draft from the writer's general knowledge, not the survey: no sources were consulted and nothing is measured. Every weight, size and colour is judgement. Not yet looked at by the owner."
+  "note": "Second draft of a country-wide pack, revised from the country survey (LBY.md, 15 sources, none of them official statistics: Libya's housing tables could not be reached). The house-type split rests on one questionnaire of 109 owners in the north and the apartment weights on counts of state building in 1975-1986; everything else, including all colours and the split between render and bare block, is judgement. No photograph could be viewed. Not yet looked at by the owner."
  },
  "looks": {
   "detached_house": [
@@ -233,7 +233,7 @@
    {
     "id": "lby-bare-block-house",
     "label": "Unrendered concrete-block house",
-    "weight": 0.16,
+    "weight": 0.19,
     "eras": "1990-now",
     "wall": {
      "material": "concrete_block",
@@ -314,7 +314,7 @@
      "eaves_m": 0.0
     },
     "typical": {
-     "storeys": 2,
+     "storeys": 3,
      "width_m": 12.0,
      "depth_m": 12.0,
      "roof_form": "flat"
@@ -607,7 +607,7 @@
    {
     "id": "lby-oasis-earth-house",
     "label": "Earth or stone house of the oases and hills",
-    "weight": 0.05,
+    "weight": 0.02,
     "eras": "to 1970",
     "note": "The earth and palm roof is drawn as a slab in an earth colour.",
     "wall": {
@@ -691,7 +691,7 @@
    {
     "id": "lby-rendered-row-building",
     "label": "Rendered family building over shops",
-    "weight": 0.34,
+    "weight": 0.36,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -800,7 +800,7 @@
    {
     "id": "lby-bare-block-row-building",
     "label": "Unrendered block building in a row",
-    "weight": 0.2,
+    "weight": 0.22,
     "eras": "1990-now",
     "wall": {
      "material": "concrete_block",
@@ -1072,7 +1072,7 @@
    {
     "id": "lby-italian-colonial-town-house",
     "label": "Italian-colonial arcaded street house",
-    "weight": 0.1,
+    "weight": 0.06,
     "eras": "1920-1942",
     "wall": {
      "material": "render_smooth",
@@ -1288,7 +1288,7 @@
    {
     "id": "lby-state-housing-block",
     "label": "Rendered state housing block",
-    "weight": 0.32,
+    "weight": 0.34,
     "eras": "1970-1990",
     "wall": {
      "material": "render_rough",
@@ -1390,7 +1390,7 @@
    {
     "id": "lby-private-apartment-block",
     "label": "Private rendered apartment block over shops",
-    "weight": 0.25,
+    "weight": 0.21,
     "eras": "1990-now",
     "wall": {
      "material": "render_smooth",
@@ -1495,7 +1495,7 @@
    {
     "id": "lby-bare-frame-apartment-block",
     "label": "Unfinished concrete-block apartment building",
-    "weight": 0.1,
+    "weight": 0.13,
     "eras": "1995-now",
     "wall": {
      "material": "concrete_block",
@@ -1592,7 +1592,7 @@
    {
     "id": "lby-italian-colonial-apartment-block",
     "label": "Italian-colonial apartment block",
-    "weight": 0.07,
+    "weight": 0.06,
     "eras": "1920-1942",
     "wall": {
      "material": "render_smooth",
@@ -2822,48 +2822,40 @@
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.35,
-    "2": 0.5,
-    "3": 0.15
+    "1": 0.27,
+    "2": 0.452,
+    "3": 0.24,
+    "4": 0.038
    },
-   "storey_m": 3.2,
+   "storey_m": 3.1,
    "roof_forms": {
-    "flat": 0.96,
-    "hip": 0.04
-   },
-   "pitch_deg": [
-    15,
-    25
-   ]
+    "flat": 1
+   }
   },
   "attached_house": {
    "storeys": {
-    "1": 0.25,
-    "2": 0.45,
-    "3": 0.25,
-    "4": 0.05
+    "1": 0.072,
+    "2": 0.344,
+    "3": 0.456,
+    "4": 0.128
    },
-   "storey_m": 3.2,
+   "storey_m": 3.1,
    "roof_forms": {
-    "flat": 0.98,
-    "gable": 0.02
-   },
-   "pitch_deg": [
-    15,
-    25
-   ]
+    "flat": 1
+   }
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.2,
-    "4": 0.35,
-    "5": 0.25,
-    "6": 0.1,
-    "8": 0.1
+    "3": 0.106,
+    "4": 0.36,
+    "5": 0.232,
+    "6": 0.094,
+    "8": 0.156,
+    "10": 0.052
    },
    "storey_m": 3.0,
    "roof_forms": {
-    "flat": 1.0
+    "flat": 1
    }
   },
   "shop_office_lowrise": {

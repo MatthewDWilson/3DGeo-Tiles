@@ -6,165 +6,165 @@
  "looks": {
   "omn-block-farm-store": {
    "description": "A plain flat-roofed block range in a date garden or on a coastal-plain farm for stores, a pump and workers' rooms.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Date palms hold 45% of the cultivated area and the Batinah coast two fifths of it (omn-13), so a garden house and store among palms is plausible; no source describes the buildings. Weight, form and colours are judgement, unchanged.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-complex-townhouse": {
    "description": "One house of a row in a gated or resort-style complex: two floors, cream or white render, a small front court.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (OMN.md) found no source that describes this type: the census counts villas, twin villas and multi-storey buildings, not shops, sheds, farms or finishes, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-cream-arched-villa": {
    "description": "A larger villa in cream or sand render with an arcaded porch, a projecting wing and fort-like details over the entrance.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Villas and Arabian houses are 541,259 of Oman's 755,722 buildings (E-Census 2020, omn-1). The standard plot is 600 m2 with 5 m and 3 m setbacks, 40% cover and two floors and 8 m at most (omn-3), which fits two floors and the footprint. White and its shades need no approval and Muscat asks for them (omn-4, omn-5, omn-6). Beige and light brown are allowed on inner streets (omn-5) and are the traditional light browns (omn-6). Weight unchanged at .12; arches cannot be drawn; the share is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-dark-modern-villa": {
    "description": "A recent villa faced in grey-brown or dark stone. Rare: building rules and custom keep Omani houses white or pale.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Dark houses are rare; kept as the one low-weight dark look.",
+   "evidence": "Paint other than white, grey, beige or light brown, and ornamental stone, need municipal approval (omn-5, omn-7). Weight cut from .03 to .02; the look is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-date-garden-house": {
    "description": "A single-floor white rendered house and reception room among the palms, with a shaded front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Date palms hold 45% of the cultivated area and the Batinah coast two fifths of it (omn-13), so a garden house and store among palms is plausible; no source describes the buildings. Weight, form and colours are judgement, unchanged.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-flats-over-shops": {
    "description": "The commonest larger building of Muscat and the regional towns: shops at the ground and three to six floors of flats, white or cream render with arched or plain windows.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Multi-storey buildings are 52,584 of 755,722 (omn-1) and hold 42.6% of Muscat's units (omn-2). The capital's code limits height to eight floors (omn-3) and new projects reach 10 to 12 (omn-9); Muscat's white request was aimed at apartment owners (omn-6). Weight unchanged; heights and the split between looks are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-livestock-shade": {
    "description": "A low sheet-roofed shelter beside fenced pens.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (OMN.md) found no source that describes this type: the census counts villas, twin villas and multi-storey buildings, not shops, sheds, farms or finishes, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-modern-villa": {
    "description": "A recent cubic villa in white render with larger windows and little ornament, in the new districts of Muscat, Sohar and Salalah.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Villas and Arabian houses are 541,259 of Oman's 755,722 buildings (E-Census 2020, omn-1). The standard plot is 600 m2 with 5 m and 3 m setbacks, 40% cover and two floors and 8 m at most (omn-3), which fits two floors and the footprint. White and its shades need no approval and Muscat asks for them (omn-4, omn-5, omn-6). Weight raised from .12 to .13 for the many villas built on lottery plots (92% of 2009 permits were single villas, omn-3). Form and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-mud-brick-farm-store": {
    "description": "A small mud-brick store or animal house on the edge of the palm gardens of an interior oasis.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The weight is a guess.",
+   "evidence": "Judgement. The survey (OMN.md) found no source that describes this type: the census counts villas, twin villas and multi-storey buildings, not shops, sheds, farms or finishes, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-mud-brick-house": {
    "description": "A two-floor mud-brick house in the old quarter of an interior oasis town; many are empty or ruinous beside newer block houses.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How many still stand and are lived in is a guess.",
+   "evidence": "Over 1,000 old mud-built quarters stand, but most houses are empty or let to workers (omn-11). Weight cut (house .05 to .02, attached .08 to .04). Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-mud-brick-quarter-house": {
    "description": "One house of a row in an old mud-brick quarter (harat) of an interior oasis, two or three floors with few openings.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Most such quarters are largely abandoned; the weight is a guess.",
+   "evidence": "Over 1,000 old mud-built quarters stand, but most houses are empty or let to workers (omn-11). Weight cut (house .05 to .02, attached .08 to .04). Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-older-balcony-block": {
    "description": "A 1970s or 1980s block of flats in the older commercial districts, weathered render and continuous balconies.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Multi-storey buildings are 52,584 of 755,722 (omn-1) and hold 42.6% of Muscat's units (omn-2). The capital's code limits height to eight floors (omn-3) and new projects reach 10 to 12 (omn-9); Muscat's white request was aimed at apartment owners (omn-6). Weight unchanged; ages, stone panels and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-older-courtyard-house": {
    "description": "A 1970s or 1980s single-floor house of rooms round a yard, rendered block, few small windows on the street.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Part of the census's Arabian houses (omn-1, omn-3); weight unchanged at .10. The courtyard plan, single floor and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-panel-clad-strip": {
    "description": "A newer two-floor commercial row faced in pale composite panels.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (OMN.md) found no source that describes this type: the census counts villas, twin villas and multi-storey buildings, not shops, sheds, farms or finishes, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-rendered-apartment-building": {
    "description": "A three to five floor residential building of flats without shops, white or cream, with a few balconies and parking in front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Multi-storey buildings are 52,584 of 755,722 (omn-1) and hold 42.6% of Muscat's units (omn-2). The capital's code limits height to eight floors (omn-3) and new projects reach 10 to 12 (omn-9); Muscat's white request was aimed at apartment owners (omn-6). Weight unchanged; heights and the split between looks are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-row-villas": {
    "description": "One house of a short row of three to six identical rental villas built on one plot.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (OMN.md) found no source that describes this type: the census counts villas, twin villas and multi-storey buildings, not shops, sheds, farms or finishes, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-shops-with-flats": {
    "description": "Shops below and one or two floors of flats or offices above, white or cream render.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (OMN.md) found no source that describes this type: the census counts villas, twin villas and multi-storey buildings, not shops, sheds, farms or finishes, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-single-floor-house": {
    "description": "The single-floor block house of the interior and coastal towns and villages: white or cream render, flat roof, a carved or steel double door, a yard behind a wall.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "The census counts the Arabian house beside the villa (omn-1); the press report gives 633,299 Arabian-house units, a figure that does not reconcile with its own total, and about 22% of Omanis surveyed in Muttrah live in one (omn-3). Reading the class as this plainer older house, and the weight, raised from .22 to .30, are the survey's judgement. Single floor and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-stone-clad-office": {
    "description": "A bank, ministry or company headquarters faced in pale stone or marble.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (OMN.md) found no source that describes this type: the census counts villas, twin villas and multi-storey buildings, not shops, sheds, farms or finishes, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-stone-trim-apartments": {
    "description": "A recent six to eight floor apartment building with pale stone or stone-look cladding and tinted glass.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Multi-storey buildings are 52,584 of 755,722 (omn-1) and hold 42.6% of Muscat's units (omn-2). The capital's code limits height to eight floors (omn-3) and new projects reach 10 to 12 (omn-9); Muscat's white request was aimed at apartment owners (omn-6). Weight unchanged; ages, stone panels and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-strip-shops": {
    "description": "A single-floor white row of small shops, coffee shops and laundries along a road, under uniform sign panels.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (OMN.md) found no source that describes this type: the census counts villas, twin villas and multi-storey buildings, not shops, sheds, farms or finishes, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-town-attached-house": {
    "description": "One house of a row in an older quarter of a port or interior town: one or two floors of rendered block or stone, whitewashed, a timber door on the lane.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Old quarters built wall to wall, such as Muttrah, where 22% of those surveyed live in Arabian houses (omn-3). Weight cut from .22 to .18; form and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-twin-villa": {
    "description": "Two mirrored two-floor villas under one roof on a single plot, each with its own gate; the usual rental house of Muscat. Drawn as the pair.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Twin villas are 46,020 buildings, 6.1% of all (omn-1), allowed on standard plots from about 2009 and commonest in Bawshar (omn-3); no other attached type is counted. Weight raised from .40 to .50. Two floors and the white palette follow the rules (omn-3, omn-4); sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-white-office-block": {
    "description": "The ordinary Muscat office or ministry building: five to eight floors of white render with rows of tinted, often arched, windows over shops or a colonnade.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (OMN.md) found no source that describes this type: the census counts villas, twin villas and multi-storey buildings, not shops, sheds, farms or finishes, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-white-tall-block": {
    "description": "The tallest ordinary building Oman's height limits allow: ten to fourteen floors of white render with tinted windows.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Buildings above ten floors are few in Oman; the whole class is thin.",
+   "evidence": "The tallest buildings are about 12 to 14 floors (omn-9) and the tallest listed is a 53 m hotel (omn-10), which fits twelve floors. Weight unchanged; colours follow the white rule (omn-4).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-white-villa": {
    "description": "The ordinary Omani family house on a walled plot: two floors of white or off-white render, a flat roof with a parapet, modest windows, often arched, and a small porch.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Villas and Arabian houses are 541,259 of Oman's 755,722 buildings (E-Census 2020, omn-1). The standard plot is 600 m2 with 5 m and 3 m setbacks, 40% cover and two floors and 8 m at most (omn-3), which fits two floors and the footprint. White and its shades need no approval and Muscat asks for them (omn-4, omn-5, omn-6). Weight cut from .34 to .31 to make room for the Arabian house; the split between villa looks, the windows and the hex values are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   },
   "omn-workshop-row": {
    "description": "A row of garages, tyre shops and small workshops behind roller shutters in a town's light-industrial area, whitewashed or bare block.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Oman, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Judgement. The survey (OMN.md) found no source that describes this type: the census counts villas, twin villas and multi-storey buildings, not shops, sheds, farms or finishes, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/OMN.md"
   }
  }
 }

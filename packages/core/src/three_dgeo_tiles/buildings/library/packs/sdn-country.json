@@ -1,27 +1,27 @@
 {
  "format": 1,
  "id": "sdn-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "sdn-country",
  "name": "Sudan",
- "description": "Country-wide first draft: flat-roofed courtyard houses of red brick and of mud (jalous) behind walls and steel gates, round thatched houses of the savanna, Nubian courtyard houses, storeyed villas and blocks of family flats in greater Khartoum, souq shop rows with shaded fronts, brick warehouses and village farm buildings.",
+ "description": "Country-wide second draft, revised from the 2014 MICS survey: round thatched houses and cane-walled houses of the west, south and east, flat-roofed mud courtyard houses (jalous) of the north and centre, red-brick courtyard houses behind walls and steel gates in the towns, storeyed villas and blocks of family flats in greater Khartoum, souq shop rows, brick warehouses and village farm buildings.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/SDN.md",
   "confidence": "low",
-  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in Sudan, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. Least sure: the split of brick, mud and thatch; war damage since 2023 is not reflected."
+  "note": "Second draft of a country-wide pack, revised from the country survey (SDN.md, 14 sources, 4 of them statistics). What rests on statistics: the house weights between thatched, mud and finished (brick, plastered) houses, set to the weighted wall and roof shares of the 2014 MICS survey, and the rural farm weights. The survey is of 2014, before the war. Apartment, shop, office, shed and tower weights, all colours and the split inside the finished houses are judgement. No photograph could be viewed. Not yet looked at by the owner."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.74,
-    "2": 0.24,
-    "3": 0.02
+    "1": 0.77,
+    "2": 0.22,
+    "3": 0.01
    },
-   "storey_m": 3.0,
+   "storey_m": 2.9,
    "roof_forms": {
-    "flat": 0.8,
-    "hip": 0.14,
-    "shed": 0.06
+    "flat": 0.64,
+    "hip": 0.32,
+    "shed": 0.04
    },
    "pitch_deg": [
     8.0,
@@ -34,7 +34,7 @@
     "2": 0.26,
     "3": 0.03
    },
-   "storey_m": 3.1,
+   "storey_m": 3.3,
    "roof_forms": {
     "flat": 0.75,
     "shed": 0.25
@@ -128,11 +128,11 @@
     "1": 0.8,
     "2": 0.2
    },
-   "storey_m": 2.9,
+   "storey_m": 2.8,
    "roof_forms": {
     "flat": 0.4,
-    "shed": 0.3,
-    "hip": 0.25,
+    "hip": 0.34,
+    "shed": 0.21,
     "gable": 0.05
    },
    "pitch_deg": [
@@ -146,7 +146,7 @@
    {
     "id": "sdn-brick-hosh-house",
     "label": "Red-brick courtyard house, flat roof, L plan",
-    "weight": 0.26,
+    "weight": 0.16,
     "eras": "1940-now",
     "wall": {
      "material": "brick",
@@ -175,7 +175,7 @@
     "windows": {
      "shape": "portrait",
      "bay_m": 3.5,
-     "storey_m": 3.2,
+     "storey_m": 3.8,
      "width": 0.26,
      "height": 0.42,
      "sill_m": 0.9,
@@ -250,7 +250,7 @@
    {
     "id": "sdn-jalous-house",
     "label": "Mud (jalous) flat-roofed house",
-    "weight": 0.24,
+    "weight": 0.3,
     "eras": "to now",
     "wall": {
      "material": "adobe",
@@ -343,7 +343,7 @@
    {
     "id": "sdn-plastered-house",
     "label": "Plastered and painted brick house, flat roof",
-    "weight": 0.14,
+    "weight": 0.1,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -446,7 +446,7 @@
    {
     "id": "sdn-tukul",
     "label": "Round thatched house (gutiya), drawn square",
-    "weight": 0.14,
+    "weight": 0.32,
     "eras": "to now",
     "note": "A round plan and conical roof cannot be expressed; a square with a steep hip stands in.",
     "wall": {
@@ -528,7 +528,7 @@
    {
     "id": "sdn-villa",
     "label": "Two- or three-storey villa, L plan",
-    "weight": 0.1,
+    "weight": 0.05,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -634,7 +634,7 @@
    {
     "id": "sdn-nubian-house",
     "label": "Nubian courtyard house, U plan",
-    "weight": 0.06,
+    "weight": 0.03,
     "eras": "to now",
     "wall": {
      "material": "adobe",
@@ -731,7 +731,7 @@
    {
     "id": "sdn-brick-house-zinc",
     "label": "Brick house under a single-pitch zinc roof",
-    "weight": 0.06,
+    "weight": 0.04,
     "eras": "1960-now",
     "wall": {
      "material": "brick",
@@ -856,7 +856,7 @@
     "windows": {
      "shape": "portrait",
      "bay_m": 3.5,
-     "storey_m": 3.2,
+     "storey_m": 3.8,
      "width": 0.22,
      "height": 0.4,
      "sill_m": 1.0,
@@ -2492,7 +2492,7 @@
    {
     "id": "sdn-farm-jalous-house",
     "label": "Village mud house, flat roof",
-    "weight": 0.3,
+    "weight": 0.28,
     "eras": "to now",
     "wall": {
      "material": "adobe",
@@ -2585,7 +2585,7 @@
    {
     "id": "sdn-farm-tukul",
     "label": "Thatched round house or store, drawn square",
-    "weight": 0.25,
+    "weight": 0.34,
     "eras": "to now",
     "note": "A round plan and conical roof cannot be expressed; a square with a steep hip stands in.",
     "wall": {
@@ -2667,7 +2667,7 @@
    {
     "id": "sdn-farm-brick-house",
     "label": "Farm or scheme house of red brick",
-    "weight": 0.2,
+    "weight": 0.12,
     "eras": "1950-now",
     "wall": {
      "material": "brick",
@@ -2762,7 +2762,7 @@
    {
     "id": "sdn-rakuba",
     "label": "Open shade shelter (rakuba)",
-    "weight": 0.1,
+    "weight": 0.12,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",
@@ -2819,7 +2819,7 @@
    {
     "id": "sdn-farm-store",
     "label": "Mud or brick crop store",
-    "weight": 0.1,
+    "weight": 0.09,
     "eras": "to now",
     "wall": {
      "material": "adobe",

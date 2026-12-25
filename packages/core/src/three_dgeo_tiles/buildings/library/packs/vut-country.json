@@ -1,21 +1,21 @@
 {
  "format": 1,
  "id": "vut-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "vut-country",
  "name": "Vanuatu",
- "description": "Vanuatu as a whole: village houses of woven bamboo under natangura thatch, single-storey block houses with iron roofs, and corrugated iron houses in the settlements of Port Vila and Luganville and in villages; two-storey concrete main-street shops; a small core of concrete offices and hotels of up to about six or seven storeys in Port Vila.",
+ "description": "Vanuatu as a whole: in about equal numbers, village houses of woven bamboo under steep natangura thatch, and single-storey houses of concrete block or corrugated iron sheet under low iron roofs, many of them rebuilt since Cyclones Pam and Harold; two-storey concrete main-street shops in Port Vila and Luganville; a small core of concrete offices and hotels in Port Vila.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/VUT.md",
   "confidence": "low",
-  "note": "First draft of a country-wide pack. The country is not in the building-style survey: every look, weight, colour and size is the writer's general knowledge, not the survey, with no sources consulted and no web request made. Nothing is measured and nothing has been checked by a person. Most people are rural, so the thatched village house carries a large weight although the format weights towns first. Churches and nakamal meeting houses are left out, and so are the wartime Quonset huts of Luganville (curved roofs are not expressible). Attached houses, apartment blocks, mid-rise offices and towers barely exist in Vanuatu; those classes use shared looks at low storeys to meet the format."
+  "note": "Second draft, revised from the country-level survey of 26 December 2026. The weights of the houses now rest on the 2020 census counts of households by wall and roof material (vut-1, vut-2): concrete 34%, traditional 32%, metal 21% of walls; metal 55% and thatch 40% of roofs. The farm dwellings lean on the housing policy (half of rural houses thatched; vut-8) and a cyclone survey (vut-7). Confidence stays low because flats (1.4% of households) and the 16% of households in houses attached to other houses are counted but not described, and nothing counts shops, offices or sheds: those weights, and every colour, window, roof form and pitch, are still the writer's judgement. No photograph was viewed and nothing is measured."
  },
  "looks": {
   "detached_house": [
    {
     "id": "vut-bamboo-thatch-house",
     "label": "Village house of woven bamboo and natangura thatch",
-    "weight": 0.28,
+    "weight": 0.33,
     "eras": "to now",
     "note": "Woven bamboo walling is not in the library: drawn as vertical timber boards. The natangura (sago palm) leaf roof uses thatch.",
     "wall": {
@@ -62,8 +62,8 @@
     },
     "roof": {
      "materials": {
-      "thatch": 0.7,
-      "corrugated_metal": 0.3
+      "thatch": 0.9,
+      "corrugated_metal": 0.1
      },
      "fallback_palette": [
       {
@@ -92,7 +92,7 @@
    {
     "id": "vut-block-house",
     "label": "Concrete block house with an iron roof",
-    "weight": 0.24,
+    "weight": 0.22,
     "eras": "1975-now",
     "note": "Louvre banks are drawn as landscape windows with four panes.",
     "wall": {
@@ -213,7 +213,7 @@
    {
     "id": "vut-iron-house",
     "label": "Corrugated iron house",
-    "weight": 0.18,
+    "weight": 0.21,
     "eras": "1970-now",
     "wall": {
      "material": "metal_ribbed",
@@ -267,7 +267,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 1.0
+      "corrugated_metal": 0.85,
+      "thatch": 0.15
      },
      "fallback_palette": [
       {
@@ -291,12 +292,13 @@
      "depth_m": 5.0,
      "roof_form": "gable",
      "pitch_deg": 15
-    }
+    },
+    "note": "Survey: thatch roofs (40%) outnumber traditional walls (32%), so some sheet-walled houses carry thatch (vut-1, vut-2)."
    },
    {
     "id": "vut-sheet-clad-house",
     "label": "Timber-framed sheet-clad house",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "1960-now",
     "wall": {
      "material": "fibre_cement_sheet",
@@ -408,7 +410,7 @@
    {
     "id": "vut-block-house-with-veranda",
     "label": "Block house with a wing and a veranda",
-    "weight": 0.09,
+    "weight": 0.08,
     "eras": "1980-now",
     "wall": {
      "material": "render_smooth",
@@ -536,7 +538,7 @@
    {
     "id": "vut-two-storey-house",
     "label": "Two-storey rendered house",
-    "weight": 0.06,
+    "weight": 0.04,
     "eras": "1985-now",
     "wall": {
      "material": "render_smooth",
@@ -653,7 +655,7 @@
    {
     "id": "vut-villa-dark-roof",
     "label": "Newer villa with a dark steel roof",
-    "weight": 0.05,
+    "weight": 0.04,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -2317,7 +2319,7 @@
    {
     "id": "vut-garden-thatch-house",
     "label": "Thatched garden or kitchen house",
-    "weight": 0.34,
+    "weight": 0.38,
     "eras": "to now",
     "note": "Woven bamboo walling is not in the library: drawn as vertical timber boards. The natangura (sago palm) leaf roof uses thatch.",
     "wall": {
@@ -2389,185 +2391,6 @@
      "depth_m": 3.5,
      "roof_form": "gable",
      "pitch_deg": 38
-    }
-   },
-   {
-    "id": "vut-plantation-house",
-    "label": "Plantation house with verandas",
-    "weight": 0.14,
-    "eras": "1910-1975",
-    "wall": {
-     "material": "weatherboard_painted",
-     "palette": [
-      {
-       "colour": "#f4f1e8",
-       "weight": 0.6
-      },
-      {
-       "colour": "#f2ead6",
-       "weight": 0.4
-      }
-     ]
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.0,
-     "storey_m": 3.0,
-     "width": 0.33,
-     "height": 0.5,
-     "sill_m": 0.8,
-     "frame_m": 0.06,
-     "panes": [
-      2,
-      2
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.35
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a2e28",
-       "weight": 0.15
-      },
-      {
-       "colour": "#2f5a45",
-       "weight": 0.1
-      },
-      {
-       "colour": "#2c4f7a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#8a8d8f",
-       "weight": 0.1
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b5b7b6",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8a5a44",
-       "weight": 0.45
-      },
-      {
-       "colour": "#9c3b32",
-       "weight": 0.15
-      }
-     ],
-     "eaves_m": 0.8
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 14.0,
-     "depth_m": 9.0,
-     "roof_form": "hip",
-     "pitch_deg": 24
-    },
-    "porch": {
-     "kind": "veranda",
-     "depth_m": 2.4,
-     "width_share": 1.0
-    }
-   },
-   {
-    "id": "vut-copra-drier-shed",
-    "label": "Copra drier and plantation shed",
-    "weight": 0.2,
-    "eras": "1920-now",
-    "note": "Partly open sides are not expressible; drawn with ribbed metal walls.",
-    "wall": {
-     "material": "metal_ribbed",
-     "palette": [
-      {
-       "colour": "#a9abaa",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8a5a44",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6f7f8a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#5d7a5f",
-       "weight": 0.15
-      }
-     ]
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 4.0,
-     "storey_m": 3.2,
-     "width": 0.3,
-     "height": 0.25,
-     "sill_m": 1.7,
-     "frame_m": 0.06,
-     "panes": [
-      2,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#8a8f93",
-       "weight": 0.6
-      },
-      {
-       "colour": "#3f6b4c",
-       "weight": 0.2
-      },
-      {
-       "colour": "#35629b",
-       "weight": 0.2
-      }
-     ],
-     "kind": "roller",
-     "width_m": 3.0,
-     "height_m": 2.7
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b5b7b6",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8a5a44",
-       "weight": 0.45
-      },
-      {
-       "colour": "#9c3b32",
-       "weight": 0.15
-      }
-     ],
-     "eaves_m": 0.4
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 16.0,
-     "depth_m": 7.0,
-     "roof_form": "gable",
-     "pitch_deg": 18
     }
    },
    {
@@ -2659,6 +2482,185 @@
      "depth_m": 7.0,
      "roof_form": "gable",
      "pitch_deg": 16
+    }
+   },
+   {
+    "id": "vut-copra-drier-shed",
+    "label": "Copra drier and plantation shed",
+    "weight": 0.18,
+    "eras": "1920-now",
+    "note": "Partly open sides are not expressible; drawn with ribbed metal walls.",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#a9abaa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7f8a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#5d7a5f",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.2,
+     "width": 0.3,
+     "height": 0.25,
+     "sill_m": 1.7,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.2
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.0,
+     "height_m": 2.7
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.45
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 16.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    }
+   },
+   {
+    "id": "vut-plantation-house",
+    "label": "Plantation house with verandas",
+    "weight": 0.12,
+    "eras": "1910-1975",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2ead6",
+       "weight": 0.4
+      }
+     ]
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 3.0,
+     "width": 0.33,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a2e28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.45
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.8
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 9.0,
+     "roof_form": "hip",
+     "pitch_deg": 24
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.4,
+     "width_share": 1.0
     }
    },
    {

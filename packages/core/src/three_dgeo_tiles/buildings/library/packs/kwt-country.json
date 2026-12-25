@@ -1,22 +1,22 @@
 {
  "format": 1,
  "id": "kwt-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "kwt-country",
  "name": "Kuwait",
- "description": "Country-wide first draft: large three-floor villas in render, beige stone or older sand-coloured brick, tall investment apartment buildings, glass towers.",
+ "description": "Country-wide second draft, revised from the survey. Large flat-roofed family villas of up to three floors behind plot walls, rendered or faced in beige stone, many of them state-built; investment apartment buildings of six to twelve floors in a few districts; strip shops and co-operative centres; office towers in Kuwait City.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/KWT.md",
   "confidence": "low",
-  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in Kuwait, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. Weakest: the sand-brick, stone-clad and dark shares, beach chalets and all farm looks."
+  "note": "Second draft, revised from the survey (KWT.md). The shares of villas and apartment buildings, the number of state-built houses and the housing rules rest on official counts and rules; the weights between looks, finishes, colours, sizes and windows are judgement. Not yet looked at by the owner."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.06,
-    "2": 0.32,
-    "3": 0.48,
-    "4": 0.14
+    "1": 0.072,
+    "2": 0.344,
+    "3": 0.456,
+    "4": 0.128
    },
    "storey_m": 3.2,
    "roof_forms": {
@@ -42,14 +42,14 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.036,
-    "4": 0.14,
-    "5": 0.132,
-    "6": 0.116,
+    "3": 0.028,
+    "4": 0.116,
+    "5": 0.124,
+    "6": 0.124,
     "7": 0.02,
-    "8": 0.28,
+    "8": 0.304,
     "9": 0.06,
-    "10": 0.168,
+    "10": 0.176,
     "11": 0.02,
     "12": 0.028
    },
@@ -143,7 +143,7 @@
    {
     "id": "kwt-rendered-villa",
     "label": "Large rendered family villa",
-    "weight": 0.28,
+    "weight": 0.26,
     "eras": "1985-now",
     "wall": {
      "material": "render_smooth",
@@ -233,7 +233,7 @@
    {
     "id": "kwt-stone-clad-villa",
     "label": "Villa faced in beige stone",
-    "weight": 0.2,
+    "weight": 0.18,
     "eras": "1995-now",
     "wall": {
      "material": "stone_ashlar",
@@ -323,7 +323,7 @@
    {
     "id": "kwt-modern-villa",
     "label": "Recent white and grey modern villa",
-    "weight": 0.16,
+    "weight": 0.14,
     "eras": "2010-now",
     "note": "Dark panel and timber-look accents on the white front cannot be given (two wall materials).",
     "wall": {
@@ -415,7 +415,7 @@
    {
     "id": "kwt-sand-brick-villa",
     "label": "Older villa in sand-coloured brick",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "1960-1990",
     "wall": {
      "material": "brick",
@@ -511,7 +511,7 @@
    {
     "id": "kwt-government-house",
     "label": "Government-built standard house",
-    "weight": 0.12,
+    "weight": 0.2,
     "eras": "1970-now",
     "wall": {
      "material": "render_smooth",
@@ -1234,7 +1234,7 @@
    {
     "id": "kwt-rendered-apartment-building",
     "label": "Rendered apartment building",
-    "weight": 0.32,
+    "weight": 0.36,
     "eras": "1985-now",
     "wall": {
      "material": "render_smooth",
@@ -1319,7 +1319,7 @@
    {
     "id": "kwt-older-brick-block",
     "label": "Older block faced in sand-coloured brick",
-    "weight": 0.18,
+    "weight": 0.14,
     "eras": "1960-1990",
     "wall": {
      "material": "brick",

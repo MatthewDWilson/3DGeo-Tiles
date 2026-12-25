@@ -1,26 +1,26 @@
 {
  "format": 1,
  "id": "khm-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "khm-country",
  "name": "Cambodia",
- "description": "All of Cambodia as one first draft: timber houses on stilts under steep tile or tin gables, plastered villas with coloured tiled hip roofs, the narrow row flat-house with a shop below, gated-estate link houses, Phnom Penh's condominium towers and the long white garment-factory sheds.",
+ "description": "All of Cambodia: timber houses on stilts under steep tile or sheet gables, many walled in brick or metal sheet below, plastered villas with coloured tiled hip roofs, the narrow row shophouse with a shop below, gated-estate row houses, Phnom Penh's flats over shops and condominium towers, and the long white garment-factory sheds.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/KHM.md",
   "confidence": "low",
-  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in Cambodia, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. The roof-material split and the apartment and farm classes are the weakest."
+  "note": "Revised from the country survey (docs/reference/building-styles/KHM.md). Resting on statistics: the split between wood, masonry and metal-sheet walls and between iron, tile and fibre-cement roofs, for the country and for rural dwellings, and dwelling floor area (CSES 2021, khm-1; 2012 sample khm-2, khm-3); counted in dwellings, not buildings. Resting on literature: stilt-house form and size (khm-4, khm-5), shophouse and borey forms (khm-6 to khm-10), tower heights (khm-12). Still judgement: every colour, size, window and roof form, the split between stilt, walled-below and ground-level houses, and the apartment, shop, office, shed and farm-outbuilding looks. No photograph was viewed. Confidence stays low because the apartment weights do not rest on statistics. no_lidar is read off the looks' typical buildings and weights."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.344,
-    "2": 0.504,
-    "3": 0.152
+    "1": 0.308,
+    "2": 0.528,
+    "3": 0.164
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "gable": 0.73,
-    "hip": 0.27
+    "gable": 0.79,
+    "hip": 0.21
    },
    "pitch_deg": [
     20.0,
@@ -49,10 +49,10 @@
   "apartment_block": {
    "storeys": {
     "2": 0.028,
-    "3": 0.104,
-    "4": 0.148,
-    "5": 0.2,
-    "6": 0.084,
+    "3": 0.096,
+    "4": 0.132,
+    "5": 0.216,
+    "6": 0.092,
     "7": 0.096,
     "8": 0.068,
     "9": 0.072,
@@ -134,11 +134,11 @@
   },
   "farm_building": {
    "storeys": {
-    "1": 0.56,
-    "2": 0.36,
-    "3": 0.08
+    "1": 0.5,
+    "2": 0.4,
+    "3": 0.1
    },
-   "storey_m": 2.6,
+   "storey_m": 2.5,
    "roof_forms": {
     "gable": 1
    },
@@ -153,7 +153,7 @@
    {
     "id": "khm-timber-stilt-house",
     "label": "Khmer timber house on stilts",
-    "weight": 0.24,
+    "weight": 0.26,
     "eras": "to now",
     "note": "The lower storey stands for the open space under the house, which the format cannot show; the unpainted brown timber is the pack's dark variant.",
     "wall": {
@@ -220,8 +220,8 @@
     "roof": {
      "materials": {
       "corrugated_metal": 0.5,
-      "clay_pantile": 0.3,
-      "fibre_cement": 0.2
+      "clay_pantile": 0.4,
+      "fibre_cement": 0.1
      },
      "fallback_palette": [
       {
@@ -250,16 +250,111 @@
     },
     "typical": {
      "storeys": 2,
-     "width_m": 7.0,
+     "width_m": 6.0,
      "depth_m": 9.0,
      "roof_form": "gable",
      "pitch_deg": 35.0
     }
    },
    {
+    "id": "khm-sheet-clad-stilt-house",
+    "label": "Timber-framed stilt house clad in metal sheet",
+    "weight": 0.12,
+    "eras": "2000-now",
+    "note": "The lower storey stands for the space under the house.",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 2.6,
+     "storey_m": 2.5,
+     "width": 0.3,
+     "height": 0.4,
+     "sill_m": 0.8,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.2,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.2,
+     "width_share": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 30.0
+    }
+   },
+   {
     "id": "khm-stilt-house-walled-ground",
     "label": "Stilt house with the ground floor walled in",
-    "weight": 0.16,
+    "weight": 0.14,
     "eras": "1990-now",
     "wall": {
      "material": "render_smooth",
@@ -332,8 +427,8 @@
     "roof": {
      "materials": {
       "corrugated_metal": 0.5,
-      "clay_pantile": 0.3,
-      "fibre_cement": 0.2
+      "clay_pantile": 0.4,
+      "fibre_cement": 0.1
      },
      "fallback_palette": [
       {
@@ -371,7 +466,7 @@
    {
     "id": "khm-rendered-villa",
     "label": "Two-storey rendered villa with a tiled hip roof",
-    "weight": 0.18,
+    "weight": 0.14,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -491,7 +586,7 @@
    {
     "id": "khm-single-storey-brick-house",
     "label": "Single-storey plastered brick house, sheet roof",
-    "weight": 0.16,
+    "weight": 0.18,
     "eras": "1995-now",
     "wall": {
      "material": "render_smooth",
@@ -603,7 +698,7 @@
     "typical": {
      "storeys": 1,
      "width_m": 6.0,
-     "depth_m": 12.0,
+     "depth_m": 10.0,
      "roof_form": "gable",
      "pitch_deg": 20.0
     }
@@ -611,7 +706,7 @@
    {
     "id": "khm-l-plan-villa",
     "label": "Villa with a projecting wing, L plan",
-    "weight": 0.09,
+    "weight": 0.07,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -803,8 +898,8 @@
     "roof": {
      "materials": {
       "corrugated_metal": 0.5,
-      "clay_pantile": 0.3,
-      "fibre_cement": 0.2
+      "clay_pantile": 0.4,
+      "fibre_cement": 0.1
      },
      "fallback_palette": [
       {
@@ -842,93 +937,6 @@
       4.0,
       4.0
      ]
-    }
-   },
-   {
-    "id": "khm-palm-thatch-house",
-    "label": "Small house of palm leaf or sheet on low stilts",
-    "weight": 0.08,
-    "eras": "to now",
-    "wall": {
-     "material": "timber_board_vertical",
-     "palette": [
-      {
-       "colour": "#9a8660",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8f7658",
-       "weight": 0.3
-      },
-      {
-       "colour": "#7a5a40",
-       "weight": 0.2
-      },
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 2.6,
-     "storey_m": 2.3,
-     "width": 0.28,
-     "height": 0.35,
-     "sill_m": 0.9,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a3426",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 0.6,
-      "thatch": 0.4
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8f969c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#7a5a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3f6a8a",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.5
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 5.0,
-     "depth_m": 6.0,
-     "roof_form": "gable",
-     "pitch_deg": 30.0
     }
    }
   ],
@@ -1415,7 +1423,7 @@
    {
     "id": "khm-flats-over-shops",
     "label": "Block of flats over shops",
-    "weight": 0.3,
+    "weight": 0.34,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -1778,7 +1786,7 @@
    {
     "id": "khm-1960s-municipal-flats",
     "label": "1960s modernist walk-up flats",
-    "weight": 0.1,
+    "weight": 0.06,
     "eras": "1958-1972",
     "wall": {
      "material": "render_rough",
@@ -3127,7 +3135,7 @@
    {
     "id": "khm-farm-stilt-house",
     "label": "Farmer's timber house on stilts",
-    "weight": 0.4,
+    "weight": 0.38,
     "eras": "to now",
     "note": "The lower storey stands for the open space under the house.",
     "wall": {
@@ -3194,8 +3202,8 @@
     "roof": {
      "materials": {
       "corrugated_metal": 0.5,
-      "clay_pantile": 0.3,
-      "fibre_cement": 0.2
+      "clay_pantile": 0.4,
+      "fibre_cement": 0.1
      },
      "fallback_palette": [
       {
@@ -3231,9 +3239,95 @@
     }
    },
    {
+    "id": "khm-farm-sheet-clad-house",
+    "label": "Farmer's house clad in metal sheet",
+    "weight": 0.12,
+    "eras": "2000-now",
+    "note": "The lower storey stands for the space under the house.",
+    "wall": {
+     "material": "metal_ribbed",
+     "palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 2.6,
+     "storey_m": 2.5,
+     "width": 0.3,
+     "height": 0.4,
+     "sill_m": 0.8,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.2,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 30.0
+    }
+   },
+   {
     "id": "khm-farm-brick-house",
     "label": "Farmer's brick house at ground level",
-    "weight": 0.18,
+    "weight": 0.12,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -3419,7 +3513,7 @@
    {
     "id": "khm-palm-thatch-farm-hut",
     "label": "Thatched field hut or poor farmhouse",
-    "weight": 0.1,
+    "weight": 0.06,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",

@@ -1,9 +1,12 @@
-# zwe-country: Zimbabwe (first draft, writer's knowledge, no sources)
-- Looks: 50 (33 own, 17 shared). Houses: township core house .30, owner-built brick house .20, low-density bungalow .14 (L), rural brick house .14, round kitchen hut .09, tiled villa .07 (L), early iron-roof veranda house .06.
-- Other own looks: 6 attached (township semi and terrace, cluster house, lodgers' rooms, duplex, hostel row), 5 flats, 3 shops, modernist office, slab tower, sawtooth brick factory, 6 farm (with the tobacco barn).
-- Most characteristic: common brick everywhere, bare or plastered, under grey asbestos-cement sheets; the homestead pairing of a rectangular house and a round thatched kitchen; Avenues walk-up flats; tall brick tobacco barns.
-- Regions that need their own pack: Harare (high-density suburbs, Avenues flats, northern suburbs), Bulawayo and Matabeleland (older iron-roofed stock, pavement verandas, drier rural building), the Eastern Highlands, the rural communal areas.
-- Least sure of: the asbestos-to-iron split on roofs; the weight of the owner-built house; how much old hostel housing survives; every non-residential weight.
-- Dark: dark houses are rare; a small grey share sits in the tiled villa's palette only.
+# zwe-country: Zimbabwe (second draft, revised from the survey; version 0.2.0)
+- Looks: 47 (30 own, 17 shared). Houses: township core house .24, rural brick house .22, owner-built brick house .16, thatched round hut .16, suburban bungalow .12 (L), villa .05 (L), iron-roof veranda house .05.
+- Survey changes, houses: mixed homesteads hold 30% and traditional dwellings 15.5% of households (2022 census), so the rural brick house rises from .14 to .22 and the hut from .09 to .16; township and owner-built houses fall from .50 to .40.
+- Survey changes, roofs: asbestos-cement is the main roof (46% of sampled homes; strong roofs 50%), metal about a quarter, thatch a fifth, tiles 8%; the owner-built house is now half asbestos-cement and the rural house a tenth thatch.
+- Survey changes, rows: semi-detached houses hold 9.6% of households and cluster houses 0.6%, so the semi rises from .36 to .44 and the cluster house falls from .16 to .08.
+- Survey changes, other: township walk-ups rise from .16 to .22 (Mbare blocks, the 2019 multi-storey policy); tower storeys follow the tallest buildings (18-28 floors): 18, 20 and 24.
+- Strongest sources: ZimStat 2022 census living conditions report (zwe-1), Afrobarometer 2022 (zwe-2, zwe-3), Manyunzu 2022 on Harare's walk-ups (zwe-5).
+- Still judgement: the split of asbestos from tiles beyond one sample; bare against plastered brick; all colours, windows, roof forms and pitches; every shop, office, industrial and farm weight. No photograph could be viewed.
+- Confidence: low. House and row weights rest on census counts; apartment weights do not.
+- Regions that need their own pack: Harare and Bulawayo (asbestos-cement township houses, flats, towers) against the rural provinces, above all Matabeleland North (53% thatch or wood roofs, 41% mud walls).
 - Materials missing: none essential; pole-and-daga is drawn as brick or adobe colours.
 - Cannot be expressed: round huts and conical roofs; stepped parapet shop fronts; tobacco barns as a joined row with lean-tos; unfinished houses; boundary walls.

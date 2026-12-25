@@ -6,183 +6,177 @@
  "looks": {
   "lbn-balcony-apartment-block": {
    "description": "The standard Lebanese apartment building: six to ten floors of concrete frame on an open or shop-filled ground floor, a deep balcony across the front of every flat, hung with striped awning curtains; water tanks and dishes on the roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Apartments are 86% of dwellings (lbn-1). Concrete frames with balconies across the whole front are the common type from the 1950s (lbn-4, lbn-5). Weight .32 (was .34), storeys, colours and awnings are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-balcony-residential-tower": {
    "description": "The apartment tower of Beirut and its hills: fourteen to twenty floors, stone-clad or rendered, a deep balcony to every flat.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "56 buildings of 80 m or more, 18 to 52 floors, 53 in Beirut, 48 of them finished 2000-2019; the tallest residential one is named (lbn-11). The share of balconied residential towers is judgement; the old precast office tower is cut from .18 to .10 because only three of the tall buildings predate 1990.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-bare-block-house": {
    "description": "A house left in bare grey block and concrete, common in the Bekaa, Akkar and the south, with columns standing for the next floor.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Houses are 12% of dwellings (lbn-1) and no source describes the ordinary new concrete house; the split between rendered, stone-faced and bare block houses and the weights (moved by up to .02 to absorb the dropped basalt house) are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-bare-block-infill-building": {
    "description": "One building of a row. Bare block and concrete, built up floor by floor in the informal suburbs, the camps and poor town quarters.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (LBN.md) found no source that describes this type: the only national statistic gives dwellings by type and age, and nothing counts buildings, walls, roofs or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-block-farm-store": {
    "description": "A store or packing room of bare block with a slab roof among orchards, terraces and the fields of the Bekaa.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (LBN.md) found no source that describes this type: the only national statistic gives dwellings by type and age, and nothing counts buildings, walls, roofs or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-block-shed-sheet-roof": {
    "description": "A cattle or fodder shed of block under corrugated sheet.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (LBN.md) found no source that describes this type: the only national statistic gives dwellings by type and age, and nothing counts buildings, walls, roofs or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-central-hall-house": {
    "description": "The Lebanese house of 1860 to 1930: a near-square block of yellow sandstone or limestone, a hipped roof of red Marseille tile, three arches at the centre of the front, green or blue shutters.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "The 19th-century house with a central hall, three arched openings, dressed stone or ochre coats and a pyramidal red Marseille-tile roof (lbn-2, lbn-3, lbn-7). A third of dwellings are at least 50 years old (lbn-1), but none is counted by type; the weight (.10, was .12) and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-concrete-frame-factory": {
    "description": "A workshop, print works or small factory of two to four concrete floors with wide windows, in the industrial quarters of the Beirut suburbs, where land is too dear for sheds.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (LBN.md) found no source that describes this type: the only national statistic gives dwellings by type and age, and nothing counts buildings, walls, roofs or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
-  },
-  "lbn-dark-basalt-house": {
-   "description": "The dark variant: a house of black basalt with pale joints and limestone trim, in the Akkar plain and around Tripoli's hinterland. Dark houses are otherwise rare in Lebanon.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement. The writer is fairly sure basalt building occurs in Akkar; its share is a guess.",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-informal-apartment-block": {
    "description": "A block of the southern suburbs of Beirut and the edges of Tripoli and Saida: bare or partly rendered block, floors added over time.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Unregulated vertical growth in and round the old camps of Beirut (lbn-10) and dense southern suburbs (lbn-12). The weight and the bare block finish are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-mandate-apartment-block": {
    "description": "A walk-up block of the 1920s to 1940s: ochre plaster or sandstone, curved or arcaded concrete balconies, shutters.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Four-floor apartment buildings of ochre limestone from the 1920s with colonnades and ironwork (lbn-6); thin marble balconies (lbn-2). The weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-mandate-commercial-block": {
    "description": "A stone-fronted block of the late Ottoman and Mandate centres (rebuilt central Beirut, Tripoli's Tell): shops under an arcade, offices behind tall windows.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (LBN.md) found no source that describes this type: the only national statistic gives dwellings by type and age, and nothing counts buildings, walls, roofs or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-modernist-apartment-block": {
    "description": "A block of the pre-war boom in Beirut (Hamra, Achrafieh): horizontal bands of windows and balconies, pilotis, worn render with concrete screens.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Weight raised from .15 to .20: a third of dwellings are at least 50 years old (lbn-1), and the 1950-1976 concrete apartment building with ribbon windows, terraces and sun screens is well described (lbn-4, lbn-5).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-old-flat-roof-stone-house": {
    "description": "The older farmhouse of the mountain and the Bekaa: one floor of roughly dressed stone, small windows, a flat roof once of rolled earth and now a slab.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Houses are 12% of dwellings (lbn-1) and no source describes the ordinary new concrete house; the split between rendered, stone-faced and bare block houses and the weights (moved by up to .02 to absorb the dropped basalt house) are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-old-stone-farmhouse-store": {
    "description": "An older stone building of an estate or a silk-raising house, under red tile, now a store.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement. The writer is unsure how common these remain; the weight is a guess.",
+   "evidence": "Judgement. The survey (LBN.md) found no source that describes this type: the only national statistic gives dwellings by type and age, and nothing counts buildings, walls, roofs or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-old-town-stone-house": {
    "description": "One house of a row. A sandstone house on the lanes of Tripoli, Saida, Tyre, Byblos and the mountain towns, with a vaulted shop or store at the ground.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (LBN.md) found no source that describes this type: the only national statistic gives dwellings by type and age, and nothing counts buildings, walls, roofs or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-poultry-house": {
    "description": "A long poultry house with open mesh sides, common in the Bekaa, Akkar and the south.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (LBN.md) found no source that describes this type: the only national statistic gives dwellings by type and age, and nothing counts buildings, walls, roofs or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-rendered-family-building": {
    "description": "One building of a street row. Three to five floors of rendered concrete with a balcony across each floor and a shop or garage below.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (LBN.md) found no source that describes this type: the only national statistic gives dwellings by type and age, and nothing counts buildings, walls, roofs or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-rendered-family-house": {
    "description": "The village and suburb family house: two or three floors of concrete frame and block, rendered and painted, a flat to each floor for one branch of the family, wide balconies, starter bars on the roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Houses are 12% of dwellings (lbn-1) and no source describes the ordinary new concrete house; the split between rendered, stone-faced and bare block houses and the weights (moved by up to .02 to absorb the dropped basalt house) are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-roadside-shop-row": {
    "description": "A low row of lock-up shops, garages and snack bars along a main road, with starter bars left on the roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (LBN.md) found no source that describes this type: the only national statistic gives dwellings by type and age, and nothing counts buildings, walls, roofs or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-shops-under-flats": {
    "description": "Shops behind roller shutters and glass under two floors of flats with balconies, along the main road of every town.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (LBN.md) found no source that describes this type: the only national statistic gives dwellings by type and age, and nothing counts buildings, walls, roofs or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-souk-stone-shops": {
    "description": "One unit of a row. A sandstone shop of the souks of Tripoli, Saida, Byblos and Zahle, with a room above.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (LBN.md) found no source that describes this type: the only national statistic gives dwellings by type and age, and nothing counts buildings, walls, roofs or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-stone-clad-apartment-block": {
    "description": "The same block faced in pale limestone slabs, the usual finish since the 1990s, with glass or iron balcony rails.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Weight cut from .24 to .20. Stone on new blocks is not described in any source opened; judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-stone-clad-office-block": {
    "description": "A commercial building of five to eight floors faced in pale limestone with dark glazing: offices, clinics and banks over shops.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (LBN.md) found no source that describes this type: the only national statistic gives dwellings by type and age, and nothing counts buildings, walls, roofs or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-stone-faced-family-building": {
    "description": "One building of a street row. The same building faced in pale limestone on the street side.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (LBN.md) found no source that describes this type: the only national statistic gives dwellings by type and age, and nothing counts buildings, walls, roofs or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-stone-faced-shop-building": {
    "description": "A bank branch, showroom or shop building of two floors faced in pale limestone with large glazing.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (LBN.md) found no source that describes this type: the only national statistic gives dwellings by type and age, and nothing counts buildings, walls, roofs or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-stone-faced-villa": {
    "description": "A villa faced in pale sawn limestone, two floors, an L plan with a terrace and a columned porch; built with money from abroad across the mountain and the south.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Houses are 12% of dwellings (lbn-1) and no source describes the ordinary new concrete house; the split between rendered, stone-faced and bare block houses and the weights (moved by up to .02 to absorb the dropped basalt house) are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-stone-terrace-store": {
    "description": "A small flat-roofed store or shelter of rubble stone among olive and fruit terraces in the mountain.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (LBN.md) found no source that describes this type: the only national statistic gives dwellings by type and age, and nothing counts buildings, walls, roofs or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-stone-villa-tile-roof": {
    "description": "The same villa under a hipped roof of bright red tile, often with arched windows; the look of the Mount Lebanon towns.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Weight raised from .17 to .20. Chouf municipalities require limestone and red tile roofs on new houses, and over 70% of buildings there since 2000 meet the rule (lbn-8). Its share outside the Chouf, the sizes and the colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   },
   "lbn-tile-roof-town-house": {
    "description": "One house of a row. The plastered central-hall house of old Beirut and the towns: two or three floors, triple arches with a balcony, shutters, red tile.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (LBN.md) found no source that describes this type: the only national statistic gives dwellings by type and age, and nothing counts buildings, walls, roofs or non-residential buildings. No photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate, unchanged from the first draft.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/LBN.md"
   }
  }
 }

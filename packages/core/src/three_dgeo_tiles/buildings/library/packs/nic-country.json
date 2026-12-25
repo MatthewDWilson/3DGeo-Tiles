@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "nic-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "nic-country",
  "name": "Nicaragua",
- "description": "Nicaragua as a whole: a low country of one-storey houses under corrugated zinc sheet; block or brick between concrete columns, painted or bare, in Managua and the Pacific towns; the half-and-half house (minifalda) with a block lower wall and boards above; houses of concrete posts and slotted panels; plank houses in the countryside; one-storey colonial houses of earth and timber under clay tile in Leon, Granada and Masaya; painted timber houses on posts on the Caribbean coast; very few tall buildings.",
+ "description": "Nicaragua as a whole: a low country of one-storey houses under corrugated zinc sheet; block or brick between concrete columns, painted or bare, in Managua and the Pacific towns; the half-and-half house (minifalda) with a block lower wall and boards above; houses of quarry-stone blocks; plank houses in the countryside; one-storey colonial houses of earth and timber under clay tile in Leon, Granada and Masaya; painted timber houses on posts on the Caribbean coast; very few tall buildings.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/NIC.md",
   "confidence": "low",
-  "note": "A first draft for the whole country, weighted by where people live (Managua and the Pacific lowland towns most; the northern and central highlands next; the Caribbean coast least). The writer's general knowledge of the country, not the survey; no sources consulted. Every share, colour and size is judgement; nothing is measured."
+  "note": "Revised from the country survey (NIC.md, 19 sources, 3 of them statistics). The weights of the house looks follow the 2022 household survey: walls of concrete block 42.4%, wood 14.3%, brick 10.8%, quarry stone 10.3%, adobe or taquezal 8.4%, block and boards (minifalda) 6.2%; roofs of zinc 94.7%, tile 4.0%; the farm looks follow the rural walls of the 2005 census (wood 40.2%). Houses are 99% of dwellings; no statistics describe flats, so the apartment weights, the row-house weights, every non-residential class, all colours, windows and sizes are judgement. No photograph could be viewed. Confidence stays low."
  },
  "no_lidar": {
   "detached_house": {
@@ -131,7 +131,7 @@
    {
     "id": "nic-casa-bloque-repellada",
     "label": "Rendered and painted block or brick house",
-    "weight": 0.26,
+    "weight": 0.36,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -283,7 +283,7 @@
    {
     "id": "nic-casa-bloque-visto",
     "label": "Bare concrete-block house",
-    "weight": 0.19,
+    "weight": 0.18,
     "eras": "1975-now",
     "wall": {
      "material": "concrete_block",
@@ -380,7 +380,7 @@
    {
     "id": "nic-casa-minifalda",
     "label": "Half-and-half house: block below, boards above (minifalda)",
-    "weight": 0.16,
+    "weight": 0.07,
     "eras": "1973-now",
     "note": "The masonry lower wall is given as the base; two wall materials on one wall cannot be expressed otherwise.",
     "wall": {
@@ -682,10 +682,10 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.5,
-      "pressed_metal_tile": 0.2,
-      "clay_barrel_tile": 0.2,
-      "standing_seam": 0.1
+      "corrugated_metal": 0.7,
+      "pressed_metal_tile": 0.15,
+      "clay_barrel_tile": 0.1,
+      "standing_seam": 0.05
      },
      "fallback_palette": [
       {
@@ -726,51 +726,58 @@
     }
    },
    {
-    "id": "nic-casa-loseta",
-    "label": "House of concrete posts and slotted panels",
-    "weight": 0.09,
-    "eras": "1980-now",
-    "note": "Panels are about 1 m wide and 0.5 m high between posts, finer than the library's concrete panel.",
+    "id": "nic-casa-piedra-cantera",
+    "label": "House of quarry-stone blocks (piedra cantera)",
+    "weight": 0.1,
+    "eras": "1900-now",
+    "note": "Where the front is rendered the house reads as the rendered block house.",
     "wall": {
-     "material": "concrete_panel",
+     "material": "stone_ashlar",
      "palette": [
       {
-       "colour": "#a8a59e",
-       "weight": 0.35
+       "colour": "#b8a58a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a8957a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9b89c",
+       "weight": 0.15
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.2
-      },
-      {
-       "colour": "#a9c7dc",
-       "weight": 0.15
-      },
-      {
-       "colour": "#9cc4a4",
-       "weight": 0.15
+       "weight": 0.1
       },
       {
        "colour": "#e6c25a",
-       "weight": 0.15
+       "weight": 0.05
+      },
+      {
+       "colour": "#a9c7dc",
+       "weight": 0.05
       }
      ]
     },
     "trim": {
-     "lightness": -0.05
+     "lightness": 0.0
     },
     "windows": {
      "shape": "square",
      "bay_m": 3.0,
-     "storey_m": 2.4,
-     "width": 0.34,
-     "height": 0.4,
+     "storey_m": 2.6,
+     "width": 0.38,
+     "height": 0.42,
      "sill_m": 1.0,
      "frame_m": 0.05,
      "panes": [
       2,
       1
-     ]
+     ],
+     "frame": {
+      "colour": "#3a3d40"
+     }
     },
     "door": {
      "palette": [
@@ -830,16 +837,16 @@
     },
     "typical": {
      "storeys": 1,
-     "width_m": 6.0,
-     "depth_m": 7.0,
+     "width_m": 7.0,
+     "depth_m": 9.0,
      "roof_form": "gable",
-     "pitch_deg": 12
+     "pitch_deg": 14
     }
    },
    {
     "id": "nic-casa-madera-caribe",
     "label": "Painted timber house on posts of the Caribbean coast",
-    "weight": 0.06,
+    "weight": 0.05,
     "eras": "1900-now",
     "note": "Raised on posts 0.5 to 2.5 m above the ground, which the format cannot express.",
     "wall": {
@@ -1208,8 +1215,8 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.75,
-      "corrugated_metal": 0.25
+      "clay_barrel_tile": 0.65,
+      "corrugated_metal": 0.35
      },
      "fallback_palette": [
       {
@@ -2322,8 +2329,8 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.7,
-      "corrugated_metal": 0.3
+      "clay_barrel_tile": 0.6,
+      "corrugated_metal": 0.4
      },
      "fallback_palette": [
       {
@@ -2734,7 +2741,7 @@
    {
     "id": "nic-casa-rural-madera",
     "label": "Rural plank house under zinc sheet",
-    "weight": 0.25,
+    "weight": 0.3,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",
@@ -2822,7 +2829,7 @@
    {
     "id": "nic-casa-rural-bloque",
     "label": "Rural block house under zinc sheet",
-    "weight": 0.22,
+    "weight": 0.23,
     "eras": "1975-now",
     "wall": {
      "material": "concrete_block",
@@ -2995,8 +3002,8 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.55,
-      "corrugated_metal": 0.45
+      "clay_barrel_tile": 0.4,
+      "corrugated_metal": 0.6
      },
      "fallback_palette": [
       {
@@ -3030,7 +3037,7 @@
    {
     "id": "nic-galera",
     "label": "Open-sided farm shed under zinc sheet",
-    "weight": 0.12,
+    "weight": 0.1,
     "wall": {
      "material": "timber_board_vertical",
      "palette": [
@@ -3103,7 +3110,7 @@
    {
     "id": "nic-rancho-de-palma",
     "label": "Pole-walled house or shelter under palm thatch",
-    "weight": 0.08,
+    "weight": 0.04,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",

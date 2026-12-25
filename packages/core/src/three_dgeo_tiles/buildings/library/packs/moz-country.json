@@ -1,27 +1,27 @@
 {
  "format": 1,
  "id": "moz-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "moz-country",
  "name": "Mozambique",
- "description": "Country-wide first draft for Mozambique: bare block houses under zinc sheets in the bairros, pole-and-mud and thatch in the countryside, Portuguese modernist blocks in the cement cities.",
+ "description": "Country-wide second draft, revised from the survey: one-storey houses of sun-dried adobe, pau-a-pique, cement block, burnt brick and reed, about half under grass thatch and half under zinc; Portuguese modernist blocks of flats in the cement cities; shop rows with verandas, cantinas, warehouses and smallholding buildings.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/MOZ.md",
   "confidence": "low",
-  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in Mozambique, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. Least sure: the rural share, how common reed and wood-and-zinc houses still are, and all non-residential weights."
+  "note": "Second draft, revised from the country-level survey of 26 December 2026. The detached-house weights now rest on the weighted wall and roof shares of the household budget surveys IOF 2022 and 2019/20 (moz-1, moz-2), with IOF 2014/15 and the 2007 dwelling types as reported by UN-Habitat (moz-3). Confidence stays low because the apartment weights rest only on a 2007 statement that flats are about 10% of Maputo's dwellings, and dwelling type itself is not tabulated. Every colour, window, roof form and pitch, the split of block into bare and plastered, and all row, shop, office, industrial and farm weights are still the writer's judgement. No photograph could be viewed and nothing is measured. no_lidar is read off the looks' typical buildings and weights."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.752,
-    "2": 0.232,
-    "3": 0.016
+    "1": 0.776,
+    "2": 0.216,
+    "3": 0.008
    },
-   "storey_m": 2.6,
+   "storey_m": 2.5,
    "roof_forms": {
-    "hip": 0.42,
-    "shed": 0.32,
-    "gable": 0.26
+    "hip": 0.66,
+    "gable": 0.19,
+    "shed": 0.15
    },
    "pitch_deg": [
     8.0,
@@ -103,9 +103,12 @@
   "tower": {
    "storeys": {
     "14": 0.07,
-    "18": 0.34,
-    "22": 0.46,
-    "26": 0.13
+    "15": 0.08,
+    "18": 0.26,
+    "19": 0.24,
+    "22": 0.22,
+    "23": 0.08,
+    "26": 0.05
    },
    "storey_m": 3.4,
    "roof_forms": {
@@ -147,9 +150,195 @@
  "looks": {
   "detached_house": [
    {
+    "id": "moz-adobe-house",
+    "label": "Adobe-block house, grass or zinc roof",
+    "weight": 0.3,
+    "eras": "to now",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#a8744a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#b8865a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#94643e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c49a6e",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.5,
+     "storey_m": 2.3,
+     "width": 0.12,
+     "height": 0.2,
+     "sill_m": 1.1,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.75,
+     "height_m": 1.8
+    },
+    "roof": {
+     "materials": {
+      "thatch": 0.75,
+      "corrugated_metal": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a8660",
+       "weight": 0.5
+      },
+      {
+       "colour": "#7d6c4c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a5a42",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.0,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 5.0,
+     "roof_form": "hip",
+     "pitch_deg": 32.0
+    }
+   },
+   {
+    "id": "moz-pau-a-pique-house",
+    "label": "Wattle-and-daub house under grass thatch",
+    "weight": 0.18,
+    "eras": "to now",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#a88462",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b8946e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#94704e",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c4a47e",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.5,
+     "storey_m": 2.3,
+     "width": 0.12,
+     "height": 0.2,
+     "sill_m": 1.1,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.75,
+     "height_m": 1.8
+    },
+    "roof": {
+     "materials": {
+      "thatch": 0.85,
+      "corrugated_metal": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a8660",
+       "weight": 0.55
+      },
+      {
+       "colour": "#7d6c4c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.0,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 7.0,
+     "depth_m": 4.5,
+     "roof_form": "hip",
+     "pitch_deg": 38.0
+    }
+   },
+   {
     "id": "moz-block-house-zinc",
     "label": "Bare block house with a sheet roof",
-    "weight": 0.32,
+    "weight": 0.15,
     "eras": "1980-now",
     "wall": {
      "material": "concrete_block",
@@ -240,9 +429,111 @@
     }
    },
    {
+    "id": "moz-brick-house",
+    "label": "Burnt-brick house, zinc or grass roof",
+    "weight": 0.14,
+    "eras": "1980-now",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#a8583a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b86a48",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f4a34",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c27a55",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.3,
+     "height": 0.38,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2a2a2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.8,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.55,
+      "thatch": 0.45
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a5a42",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9a8660",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7d6c4c",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.5,
+     "depth_m": 5.5,
+     "roof_form": "hip",
+     "pitch_deg": 25.0
+    }
+   },
+   {
     "id": "moz-plastered-house-veranda",
     "label": "Plastered, painted block house with a veranda",
-    "weight": 0.18,
+    "weight": 0.1,
     "eras": "1980-now",
     "wall": {
      "material": "render_smooth",
@@ -306,8 +597,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.8,
-      "fibre_cement": 0.2
+      "corrugated_metal": 0.85,
+      "fibre_cement": 0.15
      },
      "fallback_palette": [
       {
@@ -343,100 +634,18 @@
      "width_m": 11.0,
      "depth_m": 7.0,
      "roof_form": "gable",
-     "pitch_deg": 15.0
-    }
-   },
-   {
-    "id": "moz-pau-a-pique-house",
-    "label": "Wattle-and-daub house under grass thatch",
-    "weight": 0.2,
-    "eras": "to now",
-    "wall": {
-     "material": "adobe",
-     "palette": [
-      {
-       "colour": "#a88462",
-       "weight": 0.4
-      },
-      {
-       "colour": "#b8946e",
-       "weight": 0.3
-      },
-      {
-       "colour": "#94704e",
-       "weight": 0.2
-      },
-      {
-       "colour": "#c4a47e",
-       "weight": 0.1
-      }
+     "pitch_deg": 15.0,
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      4.0
      ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.5,
-     "storey_m": 2.3,
-     "width": 0.12,
-     "height": 0.2,
-     "sill_m": 1.1,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a3426",
-       "weight": 0.2
-      }
-     ],
-     "kind": "single",
-     "width_m": 0.75,
-     "height_m": 1.8
-    },
-    "roof": {
-     "materials": {
-      "thatch": 0.8,
-      "corrugated_metal": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#9a8660",
-       "weight": 0.6
-      },
-      {
-       "colour": "#7d6c4c",
-       "weight": 0.4
-      }
-     ],
-     "eaves_m": 0.6
-    },
-    "porch": {
-     "kind": "veranda",
-     "depth_m": 1.0,
-     "width_share": 1.0
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 7.0,
-     "depth_m": 4.5,
-     "roof_form": "hip",
-     "pitch_deg": 38.0
     }
    },
    {
     "id": "moz-reed-house",
     "label": "Reed (canico) house",
-    "weight": 0.08,
+    "weight": 0.09,
     "eras": "to now",
     "note": "Reed walls have no material; vertical timber boards in reed colours stand in.",
     "wall": {
@@ -493,25 +702,29 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.7,
-      "thatch": 0.3
+      "thatch": 0.5,
+      "corrugated_metal": 0.5
      },
      "fallback_palette": [
       {
+       "colour": "#9a8660",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7d6c4c",
+       "weight": 0.15
+      },
+      {
        "colour": "#b9bdc1",
-       "weight": 0.3
+       "weight": 0.2
       },
       {
        "colour": "#8f969c",
-       "weight": 0.3
+       "weight": 0.15
       },
       {
        "colour": "#8a5a42",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.1
+       "weight": 0.15
       }
      ],
      "eaves_m": 0.4
@@ -525,106 +738,9 @@
     }
    },
    {
-    "id": "moz-colonial-vivenda-l",
-    "label": "Colonial-era villa (vivenda), L plan",
-    "weight": 0.08,
-    "eras": "1935-1975",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f0ece0",
-       "weight": 0.4
-      },
-      {
-       "colour": "#ecd9a0",
-       "weight": 0.2
-      },
-      {
-       "colour": "#e6c8a0",
-       "weight": 0.2
-      },
-      {
-       "colour": "#d9d0b8",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.4,
-     "storey_m": 2.9,
-     "width": 0.46,
-     "height": 0.45,
-     "sill_m": 0.9,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a3426",
-       "weight": 0.2
-      }
-     ],
-     "kind": "single",
-     "width_m": 1.0,
-     "height_m": 2.1
-    },
-    "roof": {
-     "materials": {
-      "clay_pantile": 0.5,
-      "fibre_cement": 0.3,
-      "concrete_slab": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a8563a",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a4a36",
-       "weight": 0.3
-      },
-      {
-       "colour": "#b86a48",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.5
-    },
-    "porch": {
-     "kind": "porch",
-     "depth_m": 2.0,
-     "width_share": 0.35
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 15.0,
-     "depth_m": 9.0,
-     "roof_form": "hip",
-     "pitch_deg": 24.0,
-     "plan": "L",
-     "wing_m": [
-      6.0,
-      4.0
-     ]
-    }
-   },
-   {
     "id": "moz-new-villa-l",
     "label": "New two-storey villa, L plan",
-    "weight": 0.08,
+    "weight": 0.04,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -728,104 +844,6 @@
       6.0,
       4.0
      ]
-    }
-   },
-   {
-    "id": "moz-wood-and-zinc-house",
-    "label": "Wood-and-zinc house",
-    "weight": 0.06,
-    "eras": "1900-1960",
-    "wall": {
-     "material": "metal_ribbed",
-     "palette": [
-      {
-       "colour": "#8f969c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a6a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3f6a8a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#8a5a42",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.0,
-     "storey_m": 2.8,
-     "width": 0.3,
-     "height": 0.45,
-     "sill_m": 0.9,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a3426",
-       "weight": 0.2
-      }
-     ],
-     "kind": "single",
-     "width_m": 0.85,
-     "height_m": 2.0
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8f969c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8a5a42",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.4
-    },
-    "porch": {
-     "kind": "veranda",
-     "depth_m": 1.5,
-     "width_share": 0.8
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 8.0,
-     "depth_m": 7.0,
-     "roof_form": "hip",
-     "pitch_deg": 25.0
     }
    }
   ],
@@ -994,26 +1012,21 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.4,
-      "fibre_cement": 0.4,
-      "corrugated_metal": 0.2
+      "fibre_cement": 0.5,
+      "corrugated_metal": 0.5
      },
      "fallback_palette": [
       {
-       "colour": "#a8563a",
-       "weight": 0.357
-      },
-      {
-       "colour": "#8a4a36",
-       "weight": 0.214
-      },
-      {
-       "colour": "#b86a48",
-       "weight": 0.143
-      },
-      {
        "colour": "#9a9892",
-       "weight": 0.286
+       "weight": 0.4
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
       }
      ],
      "eaves_m": 0.4
@@ -2342,7 +2355,7 @@
     "use": "intl-precast-office-tower",
     "weight": 0.4,
     "typical": {
-     "storeys": 22
+     "storeys": 19
     },
     "note": "The concrete office towers of the 1970s to 1990s in Mozambique's largest centres."
    },
