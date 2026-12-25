@@ -6,165 +6,159 @@
  "looks": {
   "bih-austro-hungarian-apartment-house": {
    "description": "The three- or four-storey apartment house of the Austro-Hungarian street fronts of Sarajevo, Banja Luka, Mostar and Tuzla: moulded render in pastel colours, tall windows, shops below.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight kept at .08. Buildings from before 1946 are few (1.5% by the TABULA estimate, bih-1), but the Austro-Hungarian centres of Sarajevo, Banja Luka and Mostar are named in bih-9 to bih-12; the weight is judgement. Colours, sizes and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-austro-hungarian-town-house": {
    "description": "One house of a closed street front from the Austro-Hungarian decades: two storeys, tall windows with moulded surrounds, pastel render, a tiled roof.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight cut from .16 to .14, as for the other pre-1946 looks (bih-3). Austro-Hungarian street fronts in historicist and Secession styles are named for Sarajevo, Banja Luka and Mostar (bih-9, bih-10, bih-11, bih-12). Colours, sizes and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-carsija-shop": {
    "description": "The single-storey shop of an old market quarter (čaršija), as in Sarajevo's Baščaršija and Mostar's Kujundžiluk: a timber front that opens fully, a low tiled roof with deep eaves.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Found only in a few old towns; the weight is a guess.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Bosnia and Herzegovina; the weight, colours, sizes and window figures are all judgement. Found only in a few old towns; the weight is a guess.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-city-centre-block": {
    "description": "The four- or five-storey rendered or stone-faced block of a city centre, Austro-Hungarian or interwar: shops below, offices or flats above, a hip roof.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Bosnia and Herzegovina; the weight, colours, sizes and window figures are all judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-cooperative-farm-hall": {
    "description": "The long low livestock or store hall of a socialist-era state farm, mostly on the Sava plain (Posavina, Semberija): rendered masonry, a row of small windows, a low fibre-cement roof.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Bosnia and Herzegovina; the weight, colours, sizes and window figures are all judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
-  },
-  "bih-dark-modern-house": {
-   "description": "A recent architect-designed house in anthracite render with a flat roof; rare, seen at the edges of Sarajevo, Banja Luka and Mostar.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Dark houses are rare here; the look is kept at a low weight as the brief asks.",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
-  },
-  "bih-dark-row-house": {
-   "description": "One house of a recent row in grey and anthracite render with a flat roof.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. Rare; a guess at a low weight.",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-developer-block": {
    "description": "The block built since 2000 in every city: five to eight storeys, insulated render in white, grey and an accent colour, balconies with glass or metal fronts, a flat or low roof.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight cut from .26 to .17: buildings of four or more dwellings from 1992-2014 are 21% of such buildings and hold 24% of their dwellings (TABULA estimate, bih-1). Insulated render on concrete or block walls is the typology's recent block (bih-2). Balconies are judgement. Colours, sizes and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-family-house": {
-   "description": "The family house built from the 1960s on in every town edge and village: two storeys and often a third, of hollow clay block, rendered white, cream, yellow or a stronger colour, a fairly steep gable or hip roof of red interlocking tile, balconies along the front, an outside stair.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "description": "The family house built from the 1960s on in every town edge and village: a ground floor and one upper floor, sometimes a third, of hollow clay block, rendered white, cream, yellow or a stronger colour, a gable roof of red clay tile, balconies along the front, an outside stair.",
+   "evidence": "Weight cut from .30 to .20: in Republika Srpska 52% of buildings with dwellings are a ground floor only and 43% have one floor above it (bih-3). Hollow clay block with concrete ring beams after about 1970 and the timber gable roof with clay tiles are the typology's typical house (bih-2); clay tile covers 88% of roofs in Republika Srpska (bih-3) and 85% of the households seen in the national survey (bih-5). Balconies and the outside stair are judgement. Colours, sizes and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
+  },
+  "bih-ground-floor-house": {
+   "description": "The commonest house by count: a ground floor only, of solid brick before about 1970 and hollow clay block after, plastered, under a tiled gable roof whose attic is often lived in; a covered entrance set back in the front.",
+   "evidence": "New in 0.2.0: 52% of buildings with dwellings in Republika Srpska are a ground floor only (bih-3; a lived-in roof space is not counted as a storey), and the typology's typical houses include a single-floor house with a covered, set-back entrance and a house of a ground floor with a lived-in attic (bih-2). The count is for one entity; the weight assumes the Federation is similar. Colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-herzegovina-stone-house": {
    "description": "The house of Herzegovina's karst: squared grey limestone, small windows with shutters, a low roof of barrel tile or stone slab; newer houses there are rendered white with the same roof.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight cut from .08 to .04: stone was the outer wall of 1.5% of the households seen in the national survey (bih-4), and roofs of stone, wood or straw are 0.3% in Republika Srpska (bih-3). No source read describes the Herzegovinian house; its form is still the writer's general knowledge. Colours, sizes and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-house-with-wing": {
    "description": "A family house enlarged for a second household: an L of two blocks under joined tiled gable roofs, rendered, with balconies and an outside stair in the angle.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight cut from .12 to .10 with the other two-storey houses (bih-3). In Republika Srpska 17% of dwellings are in buildings of two dwellings (bih-3), which fits a house for two households; the L plan is judgement. Colours, sizes and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-mahala-row-house": {
    "description": "One house of the old residential quarters (mahale) on the slopes of Sarajevo, Travnik, Mostar and other old towns: whitewashed, the upper floor with a band of windows, a steep or low tiled roof with deep eaves, a gate to a walled yard.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight cut from .16 to .14: buildings from before 1946 are 4% of those with dwellings in Republika Srpska (bih-3). The Ottoman house with a timber-framed upper floor, a courtyard and a wooden roof is described in bih-9, and Mostar's with an upper living floor and a veranda in bih-11. Colours, sizes and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-masonry-byre": {
    "description": "The byre and store beside a family house: hollow clay or concrete block, often unrendered, small high windows, a tiled or sheet-metal gable roof, hay under the roof.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Bosnia and Herzegovina; the weight, colours, sizes and window figures are all judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-old-factory": {
    "description": "An older factory or workshop hall of rendered masonry with large metal-framed windows and a low gable roof of fibre cement or sheet metal.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Bosnia and Herzegovina; the weight, colours, sizes and window figures are all judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-pitched-roof-block": {
    "description": "The block of the reconstruction years and after: four or five storeys of rendered masonry in a warm colour under a tiled pitched roof with flats in the attic.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight cut from .12 to .09 with the other blocks built since 1992 (bih-1). A recent block with a part-pitched roof is in the typology (bih-2), there in sheet metal; floors added to older brick blocks after 1996 are reported for Sarajevo (bih-7). Colours, sizes and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-precast-concrete-hall": {
    "description": "The precast concrete hall of the socialist-era industrial zones (Zenica, Tuzla, Banja Luka, Sarajevo's western edge); many damaged in the war, stand empty or are reused.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Bosnia and Herzegovina; the weight, colours, sizes and window figures are all judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-recent-house": {
-   "description": "The house of the last twenty years: insulated and rendered white or light grey, large windows, a tiled hip roof of lower pitch, a wing with a garage or terrace.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "description": "The finished house of the last twenty years: insulated and rendered white or light grey, large windows, a tiled gable roof of lower pitch, a wing with a garage or terrace.",
+   "evidence": "Weight cut from .14 to .12 and the roof changed from hip to gable: 31% of houses date from 1992-2014 (TABULA estimate, bih-1), but the typology says most of them are unfinished and gives the period's typical house a gable roof and contact insulation (bih-2); 28% of buildings have wall insulation (bih-1). The wing is judgement. Colours, sizes and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-recent-row-house": {
    "description": "One house of a recent developer row at a city edge: two storeys and an attic, white or pastel render, a tiled gable roof.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight cut from .20 to .18: houses of 1992-2014 are 31% of the stock and many are unfinished (bih-1, bih-2). The gable roof and clay-block walls follow the typology's row house (bih-2). Colours, sizes and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-rendered-block-fifties": {
    "description": "The early socialist block: four or five storeys of rendered masonry, plain window rows, small balconies, a low hip roof of tile or sheet metal, or a flat roof.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight doubled from .18 to .36: 49% of buildings of four or more dwellings are older than 1971 (TABULA estimate, bih-1; they hold a third of the flats). Four storeys of plastered brick or hollow block under a hip roof is the typology's early block (bih-2); in Republika Srpska almost all blocks have four or five storeys (bih-3); brick blocks of the 1920s to 1960s are about 6% of Sarajevo's stock (bih-7). Colours, sizes and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-semi-detached-house": {
    "description": "Two family houses built as a pair (dvojna kuća), each of two storeys, rendered, under one tiled gable roof; drawn as the pair.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight from .26 to .28 after the dark row house was dropped. Row houses are 3.7% of residential buildings (TABULA estimate, bih-1); the typology's typical row house has a gable roof and the walls of the houses of its period (bih-2). Whether pairs are common is judgement. Colours, sizes and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-seventies-row-house": {
    "description": "One house of a planned row in a socialist-era estate of family houses: two storeys, rendered, a low gable roof, a garage in the ground floor.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Weight raised from .16 to .26: 53% of houses of up to three dwellings date from 1971 to 1991 (TABULA estimate, bih-1). The typology's row house of those years has a gable roof, one to three storeys and plastered brick or clay-block walls (bih-2). The garage and recessed balcony are judgement. Colours, sizes and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
-  },
-  "bih-steep-roof-house": {
-   "description": "The older house of central and northern Bosnia: one storey over a low ground floor, whitewashed, under a steep four-sided roof, once of timber shingle and now mostly tile or sheet metal.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. How many still stand and are lived in is a guess.",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-stone-byre": {
    "description": "The small stone byre or store of Herzegovina's karst: rubble limestone, few openings, a low roof of stone slab, barrel tile or sheet metal.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Bosnia and Herzegovina; the weight, colours, sizes and window figures are all judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-timber-barn": {
    "description": "The boarded timber barn and hay store of the Bosnian hills: vertical boards on a frame, often over a masonry byre, a steep roof of tile, sheet metal or old shingle.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Bosnia and Herzegovina; the weight, colours, sizes and window figures are all judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-town-shop-house": {
    "description": "The two-storey building of a town's main street: shops at street level, a dwelling or offices above, pastel render, a tiled roof.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Bosnia and Herzegovina; the weight, colours, sizes and window figures are all judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-unrendered-block-house": {
-   "description": "The same house never rendered: orange hollow clay block between grey concrete bands, often with one floor lived in and the rest waiting; very common, the more so in houses rebuilt after the war.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement. The share of unrendered houses is a guess.",
+   "description": "The two-storey family house never rendered: orange hollow clay block between grey concrete bands, often with one floor lived in and the rest waiting; very common, the more so in houses rebuilt after the war.",
+   "evidence": "Bare-walled houses go from .20 to .32 of the class, in two looks: interviewers saw bare bricks on 19% and bare cement blocks on 11% of 5,778 households' outer walls in 2011-2012, flats included (bih-4, unweighted), and the typology says a great number of family houses, above all those of 1992-2014, were never finished (bih-2). The split between one and two storeys is judgement. Colours, sizes and window figures are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
+  },
+  "bih-unrendered-ground-floor-house": {
+   "description": "A ground-floor house left bare: hollow clay block or grey concrete block under a tiled or sheet-metal gable roof, the attic unfinished, sometimes with starter bars for a floor to come.",
+   "evidence": "New in 0.2.0, from the same two counts: half of the buildings are a ground floor only (bih-3) and three in ten households' walls were bare brick or block (bih-4). No source crosses the two, so the weight is judgement. Colours, sizes and window figures are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/BIH.md"
   },
   "bih-yard-outbuilding": {
    "description": "The small outbuilding of a house yard: summer kitchen, store, smoke-house or garage, of block or boards under a single- or double-pitched roof.",
-   "evidence": "The writer's general knowledge of Bosnia and Herzegovina, not the survey; no sources consulted. The weight, colours, sizes and window figures are all judgement.",
+   "evidence": "Not changed by the survey: no source read describes this building. It is still the writer's general knowledge of Bosnia and Herzegovina; the weight, colours, sizes and window figures are all judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BIH.md"
   }
  }
 }

@@ -1,28 +1,28 @@
 {
  "format": 1,
  "id": "ven-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "ven-country",
  "name": "Venezuela",
  "description": "Venezuela as a whole: a very urban country of the coastal range and the oil cities. Self-built houses of bare red clay block under zinc or a slab climb the hillsides; rendered and painted houses with a flat slab (platabanda) or a sheet roof fill the towns; suburban quintas carry clay tile; the cities have many rendered concrete apartment buildings and residential towers with balconies from the 1950s to the 1980s, and the state housing blocks of the 2010s.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/VEN.md",
   "confidence": "low",
-  "note": "A first draft for the whole country, weighted by where people live (Caracas and the central coastal cities, Maracaibo, Valencia, Barquisimeto, Maracay most). The writer's general knowledge of the country, not the survey; no sources consulted. Every share, colour and size is judgement; nothing is measured."
+  "note": "Revised from the country survey (docs/reference/building-styles/VEN.md). Resting on statistics: houses (casas) 71.5%, quintas 5.2%, apartments 13.8% and ranchos of waste materials 9.1% of the dwellings of the 2011 census (ven-1); in an unweighted household file of 2000, walls of rendered block or brick 75%, bare block or brick 10%, earth 5%, and roofs of metal sheet 53%, flat slab 38%, asbestos cement 5%, tile 3% (ven-5, ven-6); 64% of dwellings self-built, 16% public, 20% private (ven-3). Resting on literature: the owner-built town house of two or three storeys, 3-5 m by 12-15 m (ven-8), the Caracas barrios (ven-9), the superblocks and towers (ven-12 to ven-15). Still judgement: the split between looks inside those shares, roof forms, every colour, window and size, every apartment and tower weight, and all shop, office, shed and farm looks. The material figures are 26 years old; no photograph was viewed, nothing is measured from a built site and no person has checked it. Weighted by where people live (Caracas and the central coastal cities, Maracaibo, Valencia, Barquisimeto, Maracay most)."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.55,
-    "2": 0.35,
-    "3": 0.1
+    "1": 0.6,
+    "2": 0.32,
+    "3": 0.08
    },
-   "storey_m": 2.6,
+   "storey_m": 2.7,
    "roof_forms": {
-    "flat": 0.4,
-    "gable": 0.3,
-    "shed": 0.2,
-    "hip": 0.1
+    "flat": 0.28,
+    "gable": 0.37,
+    "shed": 0.27,
+    "hip": 0.08
    },
    "pitch_deg": [
     8,
@@ -32,15 +32,15 @@
   "attached_house": {
    "storeys": {
     "1": 0.25,
-    "2": 0.4,
+    "2": 0.42,
     "3": 0.25,
-    "4": 0.1
+    "4": 0.08
    },
-   "storey_m": 2.6,
+   "storey_m": 2.8,
    "roof_forms": {
-    "flat": 0.6,
-    "shed": 0.2,
-    "gable": 0.2
+    "flat": 0.4,
+    "shed": 0.35,
+    "gable": 0.25
    },
    "pitch_deg": [
     8,
@@ -129,7 +129,7 @@
    {
     "id": "ven-rancho-bloque",
     "label": "Self-built house in bare clay block",
-    "weight": 0.24,
+    "weight": 0.15,
     "eras": "1960-now",
     "wall": {
      "material": "hollow_clay_block",
@@ -189,8 +189,8 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.55,
-      "concrete_slab": 0.45
+      "corrugated_metal": 0.7,
+      "concrete_slab": 0.3
      },
      "fallback_palette": [
       {
@@ -222,7 +222,7 @@
    {
     "id": "ven-casa-frisada",
     "label": "Rendered and painted house with a slab or sheet roof",
-    "weight": 0.24,
+    "weight": 0.4,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -323,22 +323,26 @@
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.45,
-      "corrugated_metal": 0.35,
-      "fibre_cement": 0.2
+      "corrugated_metal": 0.59,
+      "concrete_slab": 0.33,
+      "fibre_cement": 0.08
      },
      "fallback_palette": [
       {
+       "colour": "#9a9da0",
+       "weight": 0.4
+      },
+      {
        "colour": "#a39f97",
-       "weight": 0.6
+       "weight": 0.3
       },
       {
-       "colour": "#8e8e8a",
-       "weight": 0.2
+       "colour": "#b8bcbd",
+       "weight": 0.15
       },
       {
-       "colour": "#5e5e5a",
-       "weight": 0.2
+       "colour": "#8a5a44",
+       "weight": 0.15
       }
      ],
      "eaves_m": 0.2
@@ -352,13 +356,14 @@
      "storeys": 1,
      "width_m": 8.0,
      "depth_m": 12.0,
-     "roof_form": "flat"
+     "roof_form": "shed",
+     "pitch_deg": 8
     }
    },
    {
     "id": "ven-vivienda-rural",
     "label": "Small state-built rural or small-town house",
-    "weight": 0.14,
+    "weight": 0.17,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -435,21 +440,25 @@
     },
     "roof": {
      "materials": {
-      "fibre_cement": 0.45,
-      "corrugated_metal": 0.55
+      "corrugated_metal": 0.7,
+      "fibre_cement": 0.3
      },
      "fallback_palette": [
       {
-       "colour": "#8e8e8a",
-       "weight": 0.5
+       "colour": "#9a9da0",
+       "weight": 0.45
       },
       {
-       "colour": "#a39f97",
+       "colour": "#8e8e8a",
        "weight": 0.3
       },
       {
-       "colour": "#6f6f6c",
-       "weight": 0.2
+       "colour": "#b8bcbd",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.1
       }
      ],
      "eaves_m": 0.4
@@ -470,7 +479,7 @@
    {
     "id": "ven-quinta-tejas",
     "label": "Suburban quinta with a clay-tile roof",
-    "weight": 0.14,
+    "weight": 0.06,
     "eras": "1945-now",
     "wall": {
      "material": "render_smooth",
@@ -540,8 +549,9 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.85,
-      "concrete_tile": 0.15
+      "clay_barrel_tile": 0.65,
+      "concrete_slab": 0.25,
+      "concrete_tile": 0.1
      },
      "fallback_palette": [
       {
@@ -580,7 +590,7 @@
    {
     "id": "ven-quinta-platabanda",
     "label": "Mid-century flat-roofed quinta",
-    "weight": 0.1,
+    "weight": 0.05,
     "eras": "1950-1980",
     "wall": {
      "material": "render_smooth",
@@ -693,7 +703,7 @@
    {
     "id": "ven-casa-zuliana",
     "label": "Brightly painted one-storey house of the hot west",
-    "weight": 0.08,
+    "weight": 0.07,
     "eras": "1900-now",
     "wall": {
      "material": "render_smooth",
@@ -781,9 +791,9 @@
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.5,
-      "corrugated_metal": 0.35,
-      "clay_barrel_tile": 0.15
+      "corrugated_metal": 0.5,
+      "concrete_slab": 0.4,
+      "clay_barrel_tile": 0.1
      },
      "fallback_palette": [
       {
@@ -814,95 +824,105 @@
     }
    },
    {
-    "id": "ven-casa-moderna",
-    "label": "Contemporary house, white, grey or dark",
-    "weight": 0.06,
-    "eras": "2000-now",
+    "id": "ven-rancho-laminas",
+    "label": "Shack of metal sheet and boards",
+    "weight": 0.1,
+    "eras": "to now",
+    "note": "New in 0.2.0: ranchos of waste materials are 9.1% of the dwellings of the 2011 census, and the draft had none. It replaces ven-casa-moderna, which no source supports.",
     "wall": {
-     "material": "render_smooth",
+     "material": "metal_ribbed",
      "palette": [
       {
-       "colour": "#f2efe6",
-       "weight": 0.5
+       "colour": "#9a9da0",
+       "weight": 0.35
       },
       {
-       "colour": "#b5b2ab",
+       "colour": "#8a8f93",
        "weight": 0.2
       },
       {
-       "colour": "#4b4d50",
-       "weight": 0.18
+       "colour": "#8a5a44",
+       "weight": 0.2
       },
       {
-       "colour": "#2f3133",
-       "weight": 0.12
+       "colour": "#7a5a3c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#5f6468",
+       "weight": 0.1
       }
      ]
     },
     "trim": {
-     "lightness": -0.1
+     "lightness": -0.05
     },
     "windows": {
-     "shape": "landscape",
-     "bay_m": 3.8,
-     "storey_m": 2.8,
-     "width": 0.55,
-     "height": 0.55,
-     "sill_m": 0.7,
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.3,
+     "width": 0.25,
+     "height": 0.35,
+     "sill_m": 1.0,
      "frame_m": 0.05,
      "panes": [
-      2,
+      1,
       1
      ],
      "frame": {
-      "colour": "#2a2c2e"
+      "colour": "#3a3d40"
      }
     },
     "door": {
      "palette": [
       {
-       "colour": "#2a2c2e",
-       "weight": 0.6
+       "colour": "#3a3d40",
+       "weight": 0.4
       },
       {
-       "colour": "#6b4a32",
-       "weight": 0.4
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f5a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a33a2e",
+       "weight": 0.15
       }
-     ],
-     "width_m": 1.0,
-     "height_m": 2.3
+     ]
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.6,
-      "membrane": 0.4
+      "corrugated_metal": 1.0
      },
      "fallback_palette": [
       {
-       "colour": "#a39f97",
-       "weight": 0.6
+       "colour": "#9a9da0",
+       "weight": 0.45
       },
       {
-       "colour": "#8e8e8a",
-       "weight": 0.2
+       "colour": "#b8bcbd",
+       "weight": 0.25
       },
       {
-       "colour": "#5e5e5a",
-       "weight": 0.2
+       "colour": "#8a5a44",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a3b32",
+       "weight": 0.15
       }
      ],
-     "eaves_m": 0.0
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 1.5,
-     "width_share": 0.3
+     "eaves_m": 0.2
     },
     "typical": {
-     "storeys": 2,
-     "width_m": 10.0,
-     "depth_m": 11.0,
-     "roof_form": "flat"
+     "storeys": 1,
+     "width_m": 5.0,
+     "depth_m": 7.0,
+     "roof_form": "shed",
+     "pitch_deg": 8
     }
    }
   ],
@@ -910,7 +930,7 @@
    {
     "id": "ven-rancho-adosado",
     "label": "Stacked self-built house in bare clay block (one house of a row)",
-    "weight": 0.32,
+    "weight": 0.22,
     "eras": "1960-now",
     "wall": {
      "material": "hollow_clay_block",
@@ -934,9 +954,9 @@
     },
     "windows": {
      "shape": "square",
-     "bay_m": 2.6,
-     "storey_m": 2.5,
-     "width": 0.4,
+     "bay_m": 2.25,
+     "storey_m": 2.8,
+     "width": 0.42,
      "height": 0.4,
      "sill_m": 1.0,
      "frame_m": 0.05,
@@ -970,8 +990,8 @@
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.55,
-      "corrugated_metal": 0.45
+      "corrugated_metal": 0.55,
+      "concrete_slab": 0.45
      },
      "fallback_palette": [
       {
@@ -991,15 +1011,15 @@
     },
     "typical": {
      "storeys": 3,
-     "width_m": 5.0,
-     "depth_m": 9.0,
+     "width_m": 4.5,
+     "depth_m": 13.0,
      "roof_form": "flat"
     }
    },
    {
     "id": "ven-casa-popular-frisada",
     "label": "Rendered and painted street-front house (one house of a row)",
-    "weight": 0.2,
+    "weight": 0.36,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -1056,10 +1076,10 @@
     },
     "windows": {
      "shape": "square",
-     "bay_m": 3.0,
-     "storey_m": 2.6,
+     "bay_m": 2.5,
+     "storey_m": 2.8,
      "width": 0.42,
-     "height": 0.42,
+     "height": 0.4,
      "sill_m": 1.0,
      "frame_m": 0.05,
      "panes": [
@@ -1100,9 +1120,9 @@
     },
     "roof": {
      "materials": {
-      "concrete_slab": 0.6,
-      "corrugated_metal": 0.25,
-      "fibre_cement": 0.15
+      "corrugated_metal": 0.5,
+      "concrete_slab": 0.42,
+      "fibre_cement": 0.08
      },
      "fallback_palette": [
       {
@@ -1126,7 +1146,7 @@
     },
     "typical": {
      "storeys": 2,
-     "width_m": 6.5,
+     "width_m": 5.0,
      "depth_m": 13.0,
      "roof_form": "flat"
     }
@@ -1134,7 +1154,7 @@
    {
     "id": "ven-townhouse",
     "label": "Developer town house (one house of a row)",
-    "weight": 0.16,
+    "weight": 0.12,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -1241,7 +1261,7 @@
    {
     "id": "ven-casa-interes-social",
     "label": "Small state-built house (one of a pair or row)",
-    "weight": 0.14,
+    "weight": 0.16,
     "eras": "1970-now",
     "wall": {
      "material": "render_smooth",
@@ -1352,7 +1372,7 @@
    {
     "id": "ven-casa-colonial-continua",
     "label": "Old-town house of one storey with a tile roof (one house of a row)",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "to 1930",
     "wall": {
      "material": "render_rough",
@@ -1441,8 +1461,8 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.85,
-      "corrugated_metal": 0.15
+      "clay_barrel_tile": 0.6,
+      "corrugated_metal": 0.4
      },
      "fallback_palette": [
       {
@@ -1471,7 +1491,7 @@
    {
     "id": "ven-casa-zuliana-continua",
     "label": "Brightly painted street-front house of the west (one house of a row)",
-    "weight": 0.08,
+    "weight": 0.06,
     "eras": "1880-1950",
     "wall": {
      "material": "render_smooth",
@@ -1700,7 +1720,7 @@
    {
     "id": "ven-bloque-mision-vivienda",
     "label": "State housing block of the 2010s",
-    "weight": 0.2,
+    "weight": 0.15,
     "eras": "2011-now",
     "wall": {
      "material": "render_smooth",
@@ -1807,7 +1827,7 @@
    {
     "id": "ven-bloque-vivienda-publica",
     "label": "Older walk-up public housing block",
-    "weight": 0.15,
+    "weight": 0.2,
     "eras": "1950-1990",
     "wall": {
      "material": "render_smooth",
@@ -1999,7 +2019,7 @@
    {
     "id": "ven-edificio-obra-limpia",
     "label": "Apartment building with facing-brick panels",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "1970-1995",
     "wall": {
      "material": "brick",
@@ -2094,7 +2114,7 @@
    },
    {
     "use": "intl-precast-apartment-block",
-    "weight": 0.05
+    "weight": 0.07
    }
   ],
   "shop_office_lowrise": [
@@ -2807,11 +2827,11 @@
    },
    {
     "use": "intl-precast-office-tower",
-    "weight": 0.15
+    "weight": 0.19
    },
    {
     "use": "intl-glass-condo-tower",
-    "weight": 0.08
+    "weight": 0.04
    }
   ],
   "industrial_shed": [
@@ -2942,7 +2962,7 @@
    {
     "id": "ven-casa-campo-bloque",
     "label": "Rural block house under zinc",
-    "weight": 0.35,
+    "weight": 0.38,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -3127,7 +3147,7 @@
    {
     "id": "ven-casa-de-hato",
     "label": "Ranch house with roofed corridors",
-    "weight": 0.15,
+    "weight": 0.12,
     "eras": "to 1960",
     "wall": {
      "material": "render_rough",
@@ -3285,9 +3305,9 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.75,
-      "thatch": 0.15,
-      "clay_barrel_tile": 0.1
+      "corrugated_metal": 0.88,
+      "thatch": 0.06,
+      "clay_barrel_tile": 0.06
      },
      "fallback_palette": [
       {

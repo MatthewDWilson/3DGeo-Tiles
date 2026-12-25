@@ -1,20 +1,20 @@
 {
  "format": 1,
  "id": "ltu-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "ltu-country",
  "name": "Lithuania",
- "description": "Lithuania: two-storey white- and yellow-brick houses of the Soviet years, painted boarded village houses with a small glazed porch, many new rendered and clinker-faced houses, large-panel estates in every city, a large stock of recent blocks, rendered old-town houses in Vilnius and Kaunas; fibre-cement, metal-tile and clay-tile roofs.",
+ "description": "Lithuania: by count a land of private houses, two-storey white- and yellow-brick houses of the Soviet years and old boarded village houses first, then recent rendered houses; small two-storey blocks, brick walk-ups and large-panel estates of 1961 to 1992 in every town; rendered old-town and interwar buildings in Vilnius and Kaunas; fibre-cement sheet roofs on most buildings older than 1990.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/LTU.md",
   "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey; no sources were consulted and no web request was made. Every weight, colour, size and window figure is judgement. Nothing is measured from a built site and no person has checked it. Vilnius, Kaunas and Klaipėda weigh most."
+  "note": "Version 0.2.0, revised from the country-level survey (LTU.md). Statistics support the kinds of building, their size bands and, for blocks of flats and offices, their periods (Eurostat; the property register as quoted in ltu-4 to ltu-7). Confidence stays low: no source gives houses by period or any wall material, roof form, covering or colour, and no photograph could be viewed, so the house weights and every colour, size and window figure are judgement. Nothing is measured from a built site and no person has checked it."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.45,
-    "2": 0.55
+    "1": 0.55,
+    "2": 0.45
    },
    "storey_m": 2.8,
    "roof_forms": {
@@ -48,18 +48,18 @@
   },
   "apartment_block": {
    "storeys": {
-    "2": 0.08,
-    "3": 0.08,
+    "2": 0.22,
+    "3": 0.1,
     "4": 0.1,
-    "5": 0.4,
-    "6": 0.06,
-    "9": 0.28
+    "5": 0.34,
+    "6": 0.04,
+    "9": 0.2
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "flat": 0.8,
-    "gable": 0.1,
-    "hip": 0.1
+    "flat": 0.68,
+    "gable": 0.2,
+    "hip": 0.12
    },
    "pitch_deg": [
     20,
@@ -140,7 +140,7 @@
    {
     "id": "ltu-soviet-brick-house",
     "label": "Two-storey white- or yellow-brick house",
-    "weight": 0.24,
+    "weight": 0.25,
     "eras": "1960-1992",
     "wall": {
      "material": "brick",
@@ -202,9 +202,9 @@
     },
     "roof": {
      "materials": {
-      "fibre_cement": 0.5,
-      "pressed_metal_tile": 0.3,
-      "standing_seam": 0.2
+      "fibre_cement": 0.6,
+      "pressed_metal_tile": 0.28,
+      "standing_seam": 0.12
      },
      "fallback_palette": [
       {
@@ -246,7 +246,7 @@
    {
     "id": "ltu-new-render-house",
     "label": "Recent rendered house, dark roof, L plan",
-    "weight": 0.2,
+    "weight": 0.17,
     "eras": "1998-now",
     "wall": {
      "material": "render_smooth",
@@ -351,7 +351,7 @@
    {
     "id": "ltu-boarded-village-house",
     "label": "Painted boarded village house with a glazed porch",
-    "weight": 0.18,
+    "weight": 0.25,
     "eras": "pre-1965",
     "wall": {
      "material": "weatherboard_painted",
@@ -425,9 +425,9 @@
     },
     "roof": {
      "materials": {
-      "fibre_cement": 0.6,
-      "pressed_metal_tile": 0.25,
-      "standing_seam": 0.15
+      "fibre_cement": 0.68,
+      "pressed_metal_tile": 0.22,
+      "standing_seam": 0.1
      },
      "fallback_palette": [
       {
@@ -465,7 +465,7 @@
    {
     "id": "ltu-new-hip-house",
     "label": "House of the 1990s and 2000s, hip roof, L plan",
-    "weight": 0.12,
+    "weight": 0.11,
     "eras": "1990-2008",
     "wall": {
      "material": "render_smooth",
@@ -578,7 +578,7 @@
    {
     "id": "ltu-clinker-house",
     "label": "Recent house faced in dark clinker",
-    "weight": 0.1,
+    "weight": 0.06,
     "eras": "2008-now",
     "wall": {
      "material": "brick",
@@ -883,7 +883,7 @@
    {
     "id": "ltu-new-row-house",
     "label": "Recent row house (kotedžas), render",
-    "weight": 0.34,
+    "weight": 0.26,
     "eras": "2000-now",
     "note": "One house of a row.",
     "wall": {
@@ -979,7 +979,7 @@
    {
     "id": "ltu-paired-house",
     "label": "Semi-detached pair",
-    "weight": 0.22,
+    "weight": 0.4,
     "eras": "1955-now",
     "note": "Drawn as the pair.",
     "wall": {
@@ -1077,7 +1077,7 @@
    {
     "id": "ltu-soviet-row-house",
     "label": "Brick row house of the 1970s and 1980s",
-    "weight": 0.16,
+    "weight": 0.12,
     "eras": "1965-1992",
     "note": "One house of a row.",
     "wall": {
@@ -1166,7 +1166,7 @@
    {
     "id": "ltu-old-town-house",
     "label": "Old-town rendered house, pastel front",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "pre-1900",
     "note": "One house of a row. The door is the gateway.",
     "wall": {
@@ -1277,7 +1277,7 @@
    {
     "id": "ltu-dark-row-house",
     "label": "Recent row house in dark clinker or panels",
-    "weight": 0.14,
+    "weight": 0.1,
     "eras": "2010-now",
     "note": "Dark variant. One house of a row.",
     "wall": {
@@ -1369,8 +1369,8 @@
   "apartment_block": [
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.34,
-    "note": "The large-panel estates (Lazdynai, Žirmūnai, Karoliniškės, Šilainiai): five-storey walk-ups and nine-storey slabs, grey, with more and more insulated and painted.",
+    "weight": 0.26,
+    "note": "The large-panel estates of 1961 to 1992 (Lazdynai and the like): five-storey walk-ups and nine-storey slabs. Survey: 55.3% of multi-apartment buildings are of this period (ltu-4), mostly 5 to 12 storeys (ltu-10); weight .34 to .26 because by count small blocks outnumber them.",
     "wall_palette": [
      {
       "colour": "#d6d6d2",
@@ -1401,7 +1401,7 @@
    {
     "id": "ltu-new-apartment-block",
     "label": "Recent block, render and clinker",
-    "weight": 0.24,
+    "weight": 0.12,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -1503,7 +1503,7 @@
    {
     "id": "ltu-brick-walk-up",
     "label": "Five-storey brick walk-up block of the 1960s to 1980s",
-    "weight": 0.12,
+    "weight": 0.17,
     "eras": "1958-1990",
     "wall": {
      "material": "brick",
@@ -1601,9 +1601,114 @@
     }
    },
    {
+    "id": "ltu-small-block-of-flats",
+    "label": "Two-storey block of four to twelve flats",
+    "weight": 0.22,
+    "eras": "1945-1990",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#e4e2dc",
+       "weight": 0.35
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d9c08a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.1
+      }
+     ]
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.7,
+     "width": 0.45,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6f7072",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.6,
+      "pressed_metal_tile": 0.25,
+      "standing_seam": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.2,
+     "kind": "small concrete balconies"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 28.0,
+     "depth_m": 11.0,
+     "roof_form": "gable",
+     "pitch_deg": 28.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.08
+    }
+   },
+   {
     "id": "ltu-stalin-era-block",
     "label": "Rendered block of the 1940s and 1950s",
-    "weight": 0.06,
+    "weight": 0.07,
     "eras": "1945-1958",
     "wall": {
      "material": "render_smooth",
@@ -1832,19 +1937,15 @@
    },
    {
     "use": "intl-precast-apartment-block",
-    "weight": 0.08,
+    "weight": 0.06,
     "note": "Point blocks and the later panel series."
-   },
-   {
-    "use": "intl-rainscreen-apartment-block",
-    "weight": 0.06
    }
   ],
   "shop_office_lowrise": [
    {
     "id": "ltu-town-shop-house",
     "label": "Small-town house with a shop",
-    "weight": 0.14,
+    "weight": 0.18,
     "eras": "pre-1945",
     "wall": {
      "material": "render_smooth",
@@ -1958,7 +2059,7 @@
    },
    {
     "use": "intl-big-box-store",
-    "weight": 0.16
+    "weight": 0.14
    },
    {
     "use": "intl-precast-retail-box",
@@ -1971,7 +2072,7 @@
    },
    {
     "use": "intl-glazed-showroom",
-    "weight": 0.1
+    "weight": 0.08
    },
    {
     "use": "intl-block-shop",
@@ -1981,28 +2082,30 @@
   "commercial_midrise": [
    {
     "use": "intl-curtain-wall-office",
-    "weight": 0.3
+    "weight": 0.14,
+    "note": "Recent glazed office. Survey: 16.8% of office buildings are from after 1992 (ltu-7); weight .30 to .14."
    },
    {
     "use": "intl-precast-ribbon-office",
-    "weight": 0.18
+    "weight": 0.3,
+    "note": "Soviet-era administrative block. Survey: 60.7% of office buildings are from 1961 to 1992 (ltu-7); weight .18 to .30, with the concrete-frame office .12 to .22."
    },
    {
     "use": "intl-metal-panel-office",
-    "weight": 0.12
+    "weight": 0.06
    },
    {
     "use": "intl-concrete-frame-office",
-    "weight": 0.12
+    "weight": 0.22
    },
    {
     "use": "intl-midrise-hotel",
-    "weight": 0.12
+    "weight": 0.08
    },
    {
     "id": "ltu-city-rendered-building",
     "label": "City-centre rendered building with shops",
-    "weight": 0.16,
+    "weight": 0.2,
     "eras": "1880-1940",
     "wall": {
      "material": "render_smooth",
@@ -2135,7 +2238,7 @@
    {
     "id": "ltu-precast-concrete-hall",
     "label": "Precast concrete hall of the 1960s to 1980s",
-    "weight": 0.12,
+    "weight": 0.2,
     "eras": "1960-1990",
     "wall": {
      "material": "concrete_panel",
@@ -2214,7 +2317,7 @@
    {
     "id": "ltu-silicate-brick-workshop",
     "label": "White-brick workshop or garage hall",
-    "weight": 0.1,
+    "weight": 0.16,
     "eras": "1955-1990",
     "wall": {
      "material": "brick",
@@ -2296,15 +2399,15 @@
    },
    {
     "use": "intl-steel-portal-shed",
-    "weight": 0.34
+    "weight": 0.28
    },
    {
     "use": "intl-distribution-shed",
-    "weight": 0.18
+    "weight": 0.14
    },
    {
     "use": "intl-flat-roof-metal-hall",
-    "weight": 0.1
+    "weight": 0.08
    },
    {
     "use": "intl-shed-with-office-annex",
@@ -2313,7 +2416,7 @@
    {
     "id": "ltu-brick-factory",
     "label": "Old brick factory",
-    "weight": 0.08,
+    "weight": 0.06,
     "eras": "1870-1940",
     "wall": {
      "material": "brick",
@@ -2410,7 +2513,7 @@
    {
     "id": "ltu-collective-farm-cowshed",
     "label": "Long cowshed of the collective farms",
-    "weight": 0.3,
+    "weight": 0.32,
     "eras": "1955-1990",
     "wall": {
      "material": "brick",
@@ -2496,12 +2599,12 @@
    },
    {
     "use": "intl-steel-farm-shed",
-    "weight": 0.24
+    "weight": 0.2
    },
    {
     "id": "ltu-boarded-barn",
     "label": "Grey boarded barn",
-    "weight": 0.22,
+    "weight": 0.24,
     "eras": "pre-1980",
     "wall": {
      "material": "timber_board_vertical",

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "geo-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "geo-country",
  "name": "Georgia",
  "description": "Georgia (the country) as a whole: two-storey village houses of concrete block, rendered or bare, with a full-width balcony and an outside stair under a hipped tin roof; raised timber houses in the west; brick houses with carved wooden balconies in old Tbilisi and Kakheti; Soviet panel blocks grown over with self-built extensions; and new frame blocks and towers in Tbilisi and Batumi.",
  "evidence": {
-  "survey": "none (the country is not in the building-style survey yet)",
+  "survey": "docs/reference/building-styles/GEO.md",
   "confidence": "low",
-  "note": "A first draft from the writer's general knowledge of ordinary buildings in Georgia. It does not rest on the building-style survey and no sources were consulted. Every weight, size, material share and colour is judgement. Nothing is measured: there is no built site. Not yet looked at by the owner."
+  "note": "Version 0.2.0, revised from the country-level survey (GEO.md, 26 sources, 5 of them statistics). Geostat's 2022 household energy survey (geo-1) gives dwelling type, period and wall material for towns and villages, and an unweighted 2018 sample gives roof and wall material (geo-2, geo-3). They now set the share of recent houses and blocks, the weight of timber, brick and stone houses, and the share of fibre-cement sheet and tile on house roofs. They count households, not buildings, and record nothing of form or finish: the split between one and two-storey houses, rendered and bare block, every roof form, colour, window and size, the kinds of block, and the attached, shop, office, industrial and farm classes are still the writer's judgement. No photograph could be viewed. Nothing is measured from a built site and no person has checked it. Confidence stays low because the weights rest on statistics only in part."
  },
  "no_lidar": {
   "detached_house": {
@@ -49,13 +49,13 @@
   },
   "apartment_block": {
    "storeys": {
-    "2": 0.07,
-    "3": 0.06,
-    "4": 0.1,
-    "5": 0.25,
-    "8": 0.15,
+    "2": 0.08,
+    "3": 0.07,
+    "4": 0.11,
+    "5": 0.28,
+    "8": 0.14,
     "9": 0.2,
-    "12": 0.17
+    "12": 0.12
    },
    "storey_m": 2.9,
    "roof_forms": {
@@ -143,7 +143,7 @@
    {
     "id": "geo-two-storey-balcony-house",
     "label": "Two-storey rendered house with a long balcony",
-    "weight": 0.27,
+    "weight": 0.3,
     "eras": "1955 to today",
     "wall": {
      "material": "render_smooth",
@@ -215,26 +215,35 @@
     },
     "roof": {
      "materials": {
-      "standing_seam": 0.6,
-      "corrugated_metal": 0.3,
-      "pressed_metal_tile": 0.1
+      "standing_seam": 0.35,
+      "corrugated_metal": 0.22,
+      "fibre_cement": 0.38,
+      "clay_pantile": 0.05
      },
      "fallback_palette": [
       {
        "colour": "#8a8f93",
-       "weight": 0.4
+       "weight": 0.25
       },
       {
-       "colour": "#a8aaac",
-       "weight": 0.2
+       "colour": "#9a9a94",
+       "weight": 0.25
+      },
+      {
+       "colour": "#84847e",
+       "weight": 0.1667
       },
       {
        "colour": "#7a4a3a",
-       "weight": 0.3
+       "weight": 0.1667
       },
       {
-       "colour": "#6a3a30",
-       "weight": 0.1
+       "colour": "#a8aaac",
+       "weight": 0.0833
+      },
+      {
+       "colour": "#b0aea6",
+       "weight": 0.0833
       }
      ],
      "eaves_m": 0.6
@@ -259,7 +268,7 @@
    {
     "id": "geo-bare-block-house",
     "label": "Unrendered concrete-block house",
-    "weight": 0.17,
+    "weight": 0.19,
     "eras": "1960 to today",
     "wall": {
      "material": "concrete_block",
@@ -327,26 +336,35 @@
     },
     "roof": {
      "materials": {
-      "standing_seam": 0.5,
-      "corrugated_metal": 0.4,
-      "fibre_cement": 0.1
+      "standing_seam": 0.35,
+      "corrugated_metal": 0.22,
+      "fibre_cement": 0.38,
+      "clay_pantile": 0.05
      },
      "fallback_palette": [
       {
        "colour": "#8a8f93",
-       "weight": 0.4
+       "weight": 0.25
       },
       {
-       "colour": "#a8aaac",
-       "weight": 0.2
+       "colour": "#9a9a94",
+       "weight": 0.25
+      },
+      {
+       "colour": "#84847e",
+       "weight": 0.1667
       },
       {
        "colour": "#7a4a3a",
-       "weight": 0.3
+       "weight": 0.1667
       },
       {
-       "colour": "#6a3a30",
-       "weight": 0.1
+       "colour": "#a8aaac",
+       "weight": 0.0833
+      },
+      {
+       "colour": "#b0aea6",
+       "weight": 0.0833
       }
      ],
      "eaves_m": 0.5
@@ -371,7 +389,7 @@
    {
     "id": "geo-new-suburban-house",
     "label": "New rendered house",
-    "weight": 0.17,
+    "weight": 0.08,
     "eras": "2000 to today",
     "wall": {
      "material": "render_smooth",
@@ -476,7 +494,7 @@
    {
     "id": "geo-single-storey-house",
     "label": "Single-storey house with a tin roof",
-    "weight": 0.14,
+    "weight": 0.21,
     "eras": "1930 to 1990",
     "wall": {
      "material": "render_rough",
@@ -552,26 +570,35 @@
     },
     "roof": {
      "materials": {
-      "standing_seam": 0.6,
-      "corrugated_metal": 0.3,
-      "fibre_cement": 0.1
+      "standing_seam": 0.35,
+      "corrugated_metal": 0.22,
+      "fibre_cement": 0.38,
+      "clay_pantile": 0.05
      },
      "fallback_palette": [
       {
        "colour": "#8a8f93",
-       "weight": 0.4
+       "weight": 0.25
       },
       {
-       "colour": "#a8aaac",
-       "weight": 0.2
+       "colour": "#9a9a94",
+       "weight": 0.25
+      },
+      {
+       "colour": "#84847e",
+       "weight": 0.1667
       },
       {
        "colour": "#7a4a3a",
-       "weight": 0.3
+       "weight": 0.1667
       },
       {
-       "colour": "#6a3a30",
-       "weight": 0.1
+       "colour": "#a8aaac",
+       "weight": 0.0833
+      },
+      {
+       "colour": "#b0aea6",
+       "weight": 0.0833
       }
      ],
      "eaves_m": 0.5
@@ -595,9 +622,126 @@
     }
    },
    {
+    "id": "geo-stone-village-house",
+    "label": "Stone village house",
+    "weight": 0.1,
+    "eras": "before 1970",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#8a8478",
+       "weight": 0.4
+      },
+      {
+       "colour": "#7a7670",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a9488",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6a6866",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 3.2,
+     "width": 0.3,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#4a3324",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.1
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.35,
+      "corrugated_metal": 0.22,
+      "fibre_cement": 0.38,
+      "clay_pantile": 0.05
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.25
+      },
+      {
+       "colour": "#9a9a94",
+       "weight": 0.25
+      },
+      {
+       "colour": "#84847e",
+       "weight": 0.1667
+      },
+      {
+       "colour": "#7a4a3a",
+       "weight": 0.1667
+      },
+      {
+       "colour": "#a8aaac",
+       "weight": 0.0833
+      },
+      {
+       "colour": "#b0aea6",
+       "weight": 0.0833
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 11.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 25
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.8,
+     "width_share": 0.6
+    }
+   },
+   {
     "id": "geo-oda-house",
     "label": "Raised timber house of the west",
-    "weight": 0.1,
+    "weight": 0.06,
     "eras": "before 1960",
     "wall": {
      "material": "weatherboard_painted",
@@ -667,9 +811,10 @@
     },
     "roof": {
      "materials": {
-      "standing_seam": 0.6,
-      "corrugated_metal": 0.3,
-      "timber_shingle": 0.1
+      "standing_seam": 0.5,
+      "corrugated_metal": 0.25,
+      "fibre_cement": 0.2,
+      "timber_shingle": 0.05
      },
      "fallback_palette": [
       {
@@ -707,7 +852,7 @@
    {
     "id": "geo-kakhetian-brick-house",
     "label": "Brick and cobble house with a wooden balcony",
-    "weight": 0.1,
+    "weight": 0.06,
     "eras": "before 1960",
     "wall": {
      "material": "brick",
@@ -783,8 +928,9 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.6,
+      "clay_pantile": 0.4,
       "standing_seam": 0.3,
+      "fibre_cement": 0.2,
       "corrugated_metal": 0.1
      },
      "fallback_palette": [
@@ -822,89 +968,6 @@
      "kind": "veranda",
      "depth_m": 2.2,
      "width_share": 1.0
-    }
-   },
-   {
-    "id": "geo-dark-modern-house",
-    "label": "Dark modern house",
-    "weight": 0.05,
-    "eras": "2012 to today",
-    "wall": {
-     "material": "timber_board_vertical",
-     "palette": [
-      {
-       "colour": "#3a3838",
-       "weight": 0.4
-      },
-      {
-       "colour": "#4a4036",
-       "weight": 0.3
-      },
-      {
-       "colour": "#2f3133",
-       "weight": 0.3
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.0
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.8,
-     "storey_m": 3.0,
-     "width": 0.5,
-     "height": 0.58,
-     "sill_m": 0.6,
-     "frame_m": 0.06,
-     "panes": [
-      2,
-      1
-     ],
-     "frame": {
-      "colour": "#2f3133"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#2f3133",
-       "weight": 0.6
-      },
-      {
-       "colour": "#4a3324",
-       "weight": 0.4
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "standing_seam": 0.7,
-      "membrane": 0.3
-     },
-     "fallback_palette": [
-      {
-       "colour": "#3a3838",
-       "weight": 0.6
-      },
-      {
-       "colour": "#55585c",
-       "weight": 0.4
-      }
-     ],
-     "eaves_m": 0.2
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 12.0,
-     "depth_m": 9.0,
-     "roof_form": "gable",
-     "pitch_deg": 30
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 1.5,
-     "width_share": 0.25
     }
    }
   ],
@@ -1464,7 +1527,7 @@
    {
     "id": "geo-new-frame-block",
     "label": "New frame-and-block apartment block",
-    "weight": 0.22,
+    "weight": 0.14,
     "eras": "2004 to today",
     "wall": {
      "material": "render_smooth",
@@ -1569,7 +1632,7 @@
    {
     "id": "geo-khrushchovka",
     "label": "Five-storey block with built-on extensions",
-    "weight": 0.2,
+    "weight": 0.24,
     "eras": "1958 to 1980",
     "wall": {
      "material": "concrete_panel",
@@ -1675,7 +1738,7 @@
    },
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.2,
+    "weight": 0.24,
     "note": "Eight and nine-storey panel blocks of the outer districts of Tbilisi, Rustavi, Kutaisi and Batumi.",
     "typical": {
      "storeys": 9,
@@ -1789,7 +1852,7 @@
    {
     "id": "geo-old-stucco-tenement",
     "label": "Old stuccoed apartment house",
-    "weight": 0.1,
+    "weight": 0.09,
     "eras": "1870 to 1917",
     "wall": {
      "material": "render_smooth",
@@ -1907,7 +1970,7 @@
    {
     "id": "geo-stalin-era-block",
     "label": "Stalin-era block",
-    "weight": 0.08,
+    "weight": 0.09,
     "eras": "1935 to 1958",
     "wall": {
      "material": "stone_ashlar",

@@ -6,201 +6,201 @@
  "looks": {
   "dza-bare-block-apartment-building": {
    "description": "A privately built block of four to six floors still in bare hollow block and concrete, shops at the ground, upper floors partly empty.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature: self-built houses grow into house-buildings by adding floors (dza-10) and stand unfinished (dza-12). Weight 0.09 (was 0.12) as programme housing took its share (dza-7); grey block added to the palette (dza-4).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-bare-block-frame-house": {
    "description": "The self-built family house on a subdivision plot: a concrete frame filled with bare red hollow clay block, two to four floors, garages or a shop at the ground, a flat roof with starter bars left for another floor. It stands unrendered for years.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Statistics and literature: individual houses are 60.3% of occupied dwellings (dza-2); the frame house of 1 to 3 storeys with hollow clay infill and a tall ground floor for parking or trade (dza-8); houses lived in for years behind bare brick (dza-12). In 2018-19, 22% of households named brick and 8% concrete block as their wall against 57% cement (dza-6), so the weight goes from 0.27 to 0.26 and the rendered house rises; grey block added to the palette (31% of walls were concrete block in 2012-13, dza-4). Reading 'cement' as render is a judgement; sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-bare-block-row-building": {
    "description": "One house of a row. The family building of the urban fringe, wall to wall with its neighbours: bare hollow block in a concrete frame, three or four floors, roller-shuttered garages or shops at the ground.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "As the bare frame house (dza-2, dza-6, dza-8, dza-12); built wall to wall in subdivisions, with garages turned into shops (dza-2). Weight 0.27 (was 0.30); grey block added to the palette (dza-4). The census does not separate attached from detached houses, so the share in rows is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-block-and-frame-workshop": {
    "description": "A workshop or depot in a small-industry zone: a concrete frame filled with bare hollow block under a low sheet roof, steel doors to the yard.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-block-farm-store": {
    "description": "A store, stable or pump house of bare concrete or hollow block with a slab roof, beside the farmhouse.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-block-shed-sheet-roof": {
    "description": "A byre or store of bare hollow block under corrugated fibre-cement or metal sheet.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-colonial-apartment-block": {
    "description": "The city-centre block of Algiers, Oran, Annaba and Constantine: five or six floors, white render with mouldings, blue shutters and iron balconies on every window.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature: 4 to 6 storeys of 3.5 m, about 25 by 15 m, rubble stone walls, clay tiles on timber, openings a quarter of the wall, built before the 1950s in Algiers, Oran, Constantine and Annaba (dza-9). Typical size and roof changed to that (hip, tiles); weight 0.10 (was 0.12) since the stock has tripled since 1999 (dza-7). White render and blue shutters are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-colonial-arcade-shops": {
    "description": "Shops under a street arcade with two floors of shuttered windows above, on the main streets of colonial-era centres.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature: arcaded streets built in central Algiers from the 1860s (dza-20). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-colonial-cite-row-house": {
    "description": "One house of a row. A small house of the 1950s housing estates and resettlement villages: one floor, render, a low tiled gable; most are now extended.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature and statistics: rehousing estates of the 1959 Constantine Plan (dza-15); sheet roofs on 6.5 to 8% of households (dza-3, dza-5), so the roof is now half fibre-cement sheet. Weight 0.08 (was 0.06); judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-colonial-commercial-block": {
    "description": "A city-centre block of the colonial period used as offices, a bank or a hotel over shops: white mouldings, tall windows, iron balconies, often over an arcade.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature: colonial boulevards and arcaded streets of Algiers (dza-20). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-colonial-farmstead": {
    "description": "The farm of the colonial plains (Mitidja, the Oran and Annaba plains): long rendered ranges under red tile around a yard, later a state farm.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-colonial-town-house": {
    "description": "One house of a row. The street house of colonial-era town centres: two floors of white or cream render, tall shuttered windows, an iron balcony, a tile roof to the street.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature: colonial-era streets of the northern centres (dza-20); the stock dates from before the 1950s (dza-9). Weight lowered a little, from 0.12 to 0.10, with tiles on 5 to 6% of households (dza-5). Judgement otherwise.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
-  },
-  "dza-colonial-villa": {
-   "description": "The colonial-era house of the northern towns: rendered masonry, tall shuttered windows, a hipped roof of red Marseille tile, a small garden behind a wall.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-grand-ensemble-bar": {
    "description": "The long slab of the late-colonial and early-independence estates: eight or more floors, a grid of loggias and landscape windows, worn pale render.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature: the cités of the 1959 Constantine Plan (dza-15). Weight lowered from 0.10 to 0.07 for the same reason as the colonial block (dza-2, dza-7); judgement otherwise.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-haouch-courtyard-house": {
    "description": "The older one-storey house of villages and small towns (haouch): rooms around a yard, lime-washed or rendered walls nearly blank to the street, a flat or low tiled roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Statistics and literature: traditional houses were 13.8% of occupied dwellings in 2008, 20% of the population in 1998 and 14.5% in 2008 (dza-1, dza-2); the house of rooms around a yard that later turned outward (dza-10). Weight 0.13 (was 0.10). Form and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-kabyle-stone-house": {
    "description": "The mountain house of Kabylie and the Aures: rubble stone, small openings, a low gabled roof of red clay tile.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement. Its national share is a guess; most such villages are now mostly concrete houses.",
+   "evidence": "Literature and statistics: Kabyle stone houses with pitched tiled roofs (dza-15), now largely replaced by concrete houses (dza-14); stone walls for 6 to 11% of households, tiles for 5 to 6% (dza-3 to dza-6). Weight lowered from 0.06 to 0.04. Sizes and colours are judgement; the photograph page (dza-26) could not be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-ksar-earth-row-house": {
    "description": "One house of a row. Earth and stone houses packed along the lanes of the oasis towns and the M'zab, blank to the street, with roof terraces.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature and statistics: houses of one standard size in the walled towns of the M'zab, whitewashed (dza-15, dza-17); dried-earth walls fell from 5.6% to 1.2% of households between the two surveys (dza-4, dza-6). Weight halved from 0.06 to 0.03; a lime colour added to the palette.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-lotissement-twin-villa": {
    "description": "The pair, drawn as the pair: two mirrored rendered houses of two floors on a planned subdivision.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature: villas aligned on the street in housing cooperatives at Oran, some unfinished (dza-2). Weight 0.12 (was 0.10); judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-market-stall-row": {
    "description": "A low row of lock-up shops and workshops, each behind a steel shutter, at markets and along roads out of town.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-medina-house": {
    "description": "One house of a row. The house of the old towns (the Casbah of Algiers, Constantine, Tlemcen): lime-washed walls with few small windows, built around a patio, a roof terrace.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature: the patio house of the old town of Algiers, attached, about two floors on 30 to 60 m2, lime-finished, with an earth roof terrace; 1,200 counted in 1962 and many since lost (dza-16). Weight halved from 0.08 to 0.04.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-mixed-use-rendered-block": {
    "description": "A private commercial building on a main street: shops and showrooms below, offices, clinics and a hotel above, painted render with wide windows.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-oasis-earth-store": {
    "description": "A store or animal shelter of earth brick in the palm groves of the south.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature: earth building in the Aurès and the south (dza-15); dried-earth walls down to 1.2% of households (dza-6). Weight unchanged and judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-poultry-house": {
    "description": "A long, low poultry house with a band of mesh openings under the eaves, common across the northern plains and high plateaux.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Not covered by any source the survey opened: weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-private-apartment-block": {
    "description": "A developer's block on a city street: five to seven floors of painted render with wide balconies over a ground floor of shops.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Statistics: free promotional housing was 138,000 dwellings of the 1999 to 2018 total (dza-7). Weight lowered from 0.18 to 0.14; form and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-rendered-row-building": {
    "description": "One house of a row. The same building rendered and painted, with a balcony to each floor.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "As the rendered house (dza-2, dza-5, dza-6): cement named as the wall by 57% of households. Weight raised from 0.28 to 0.36. The share in rows, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-rendered-shop-house": {
    "description": "Shops behind roller shutters under two floors of painted render with balconies, along every main street.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature: trade at the foot of houses (dza-2, dza-8). Weight and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-rendered-villa-flat-roof": {
    "description": "The same house finished: cement render painted cream, ochre, pink or white, balconies with balusters, roller shutters or louvred shutters, a flat roof terrace.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Statistics: individual houses are 60.3% of occupied dwellings (dza-2); 57% of households name cement as their outer wall (dza-6, case counts), read here as cement render; slab roofs on 81 to 86% of households (dza-3, dza-5). Weight raised from 0.27 to 0.36. The reading of the wall answer, the sizes and the colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-saharan-ochre-house": {
    "description": "The house of the Saharan towns (Ghardaia, Biskra, Ouargla, Adrar): block or earth under ochre, sand or red-earth render, small windows, a walled roof terrace.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature: oasis towns growing by private subdivisions (dza-18); low houses in the Souf (dza-19). Nothing opened gives the ochre finish or a share; weight and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
+  },
+  "dza-sheet-roof-block-house": {
+   "description": "A one-storey house of rendered or bare block under a low roof of fibre-cement or corrugated metal sheet: older rural houses, self-built houses at the edge of towns and the better precarious housing.",
+   "evidence": "New in 0.2.0. Statistics: zinc or fibre-cement sheet roofs 6.5 to 8% of households, more than tiles (dza-3, dza-5); precarious buildings 4.0% of occupied dwellings in 2008 and 561,000 counted in 2007 (dza-1, dza-2). It replaces the colonial villa of the draft, a third tiled house that no source supported. What the house looks like, its size and colours are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-shutter-shop-house": {
    "description": "The commonest shop: a row of roller shutters at the foot of an unfinished family building, one floor of block above.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature: the ground floor of the frame house is 4 to 5 m high and used for parking or trade (dza-8); garages on main roads become shops (dza-2). Weight unchanged and judgement; grey block added to the palette (dza-4).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-social-housing-block": {
    "description": "The block of the state housing programmes (social rental, AADL, LPP) that ring every city: five floors or more of rendered concrete in cream with bands of ochre, pink or pale green, small loggias, satellite dishes.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Statistics: about 1.9 million public rental, LPP, LPA, AADL and promotional dwellings were completed from 1999 to 2018 (dza-7, a minister's statement) against 1.0 million occupied flats in 2008 (dza-2); flats of 70 and 85 m2 (dza-22). Weight raised from 0.30 to 0.46. No source gives the height or finish of the blocks: storeys, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-state-housing-tower": {
    "description": "The tower of the AADL and LPP estates: twelve to sixteen floors of concrete rendered cream with coloured bands, small loggias.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature: towers of 21 to 37 floors, nearly all since 2009, in Algiers and Oran (dza-23, a list without uses). Nothing opened describes housing towers of the state programmes; weight, height and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-stone-farm-building": {
    "description": "An older store or stable of rubble stone under clay tile, in Kabylie, the Aures and the Tell hills.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Literature: tile-roofed stone building of Kabylie (dza-10, dza-15). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   },
   "dza-villa-tile-roof": {
    "description": "A villa of the northern coast and the Tell: two floors of render under a low hipped roof of red interlocking tile, an L plan with a porch in the angle.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources consulted. Weight, sizes and colours are judgement.",
+   "evidence": "Statistics: tiles roof only 5 to 6% of households (dza-3, dza-5), and the draft gave tiled houses 0.28 in all. Weight halved from 0.15 to 0.07. Form, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/DZA.md"
   }
  }
 }

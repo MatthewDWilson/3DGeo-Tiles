@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "kaz-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "kaz-country",
  "name": "Kazakhstan",
  "description": "Kazakhstan as a whole: single-storey whitewashed and sand-lime brick houses of the 'private sector' under fibre-cement or metal roofs, new brick and stone-faced cottages, five-storey and nine-storey Soviet panel and brick blocks, and the new concrete-frame housing complexes of Astana, Almaty and Shymkent.",
  "evidence": {
-  "survey": "none (the country is not in the building-style survey yet)",
-  "confidence": "low",
-  "note": "A first draft from the writer's general knowledge of ordinary buildings in Kazakhstan. It does not rest on the building-style survey and no sources were consulted. Every weight, size, material share and colour is judgement. Nothing is measured: there is no built site. Not yet looked at by the owner."
+  "survey": "docs/reference/building-styles/KAZ.md",
+  "confidence": "medium",
+  "note": "Revised from the country-level survey (KAZ.md) on 25 December 2026. The weights of the detached, attached and apartment classes now rest on the housing register of the Bureau of National Statistics at 1 January 2026 (kaz-1): houses by kind, number of flats, outer-wall material, year of commissioning and floor area. Roof material rests on a 2015 household sample (kaz-5). Storeys, roof forms, every colour, window figure and size, and all of the shop, mid-rise, tower, shed and farm classes remain the writer's judgement: no source describes them and no photograph could be viewed. Nothing is measured from a built site and no person has checked it."
  },
  "no_lidar": {
   "detached_house": {
@@ -56,9 +56,9 @@
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "flat": 0.75,
-    "gable": 0.13,
-    "hip": 0.12
+    "flat": 0.62,
+    "gable": 0.22,
+    "hip": 0.16
    },
    "pitch_deg": [
     15,
@@ -140,7 +140,7 @@
    {
     "id": "kaz-whitewashed-house",
     "label": "Whitewashed single-storey house",
-    "weight": 0.28,
+    "weight": 0.36,
     "eras": "1950 to 1995",
     "wall": {
      "material": "render_rough",
@@ -245,7 +245,7 @@
    {
     "id": "kaz-silicate-brick-house",
     "label": "Sand-lime brick house, hipped roof",
-    "weight": 0.18,
+    "weight": 0.13,
     "eras": "1965 to 2000",
     "wall": {
      "material": "brick",
@@ -349,7 +349,7 @@
    {
     "id": "kaz-kottedzh-brick",
     "label": "New cottage of facing brick",
-    "weight": 0.2,
+    "weight": 0.16,
     "eras": "1995 to today",
     "wall": {
      "material": "brick",
@@ -573,7 +573,7 @@
    {
     "id": "kaz-adobe-house-south",
     "label": "Adobe house of the south",
-    "weight": 0.1,
+    "weight": 0.13,
     "eras": "before 1990",
     "wall": {
      "material": "adobe",
@@ -682,7 +682,7 @@
    {
     "id": "kaz-timber-house-north",
     "label": "Timber house of the north and east",
-    "weight": 0.08,
+    "weight": 0.06,
     "eras": "before 1970",
     "wall": {
      "material": "timber_log",
@@ -885,7 +885,7 @@
    {
     "id": "kaz-two-flat-house",
     "label": "Two-flat state-farm house",
-    "weight": 0.4,
+    "weight": 0.58,
     "eras": "1955 to 1990",
     "wall": {
      "material": "render_rough",
@@ -992,7 +992,7 @@
    {
     "id": "kaz-townhouse-new",
     "label": "New townhouse",
-    "weight": 0.25,
+    "weight": 0.13,
     "eras": "2005 to today",
     "wall": {
      "material": "render_smooth",
@@ -1096,7 +1096,7 @@
    {
     "id": "kaz-brick-duplex-new",
     "label": "New brick semi-detached pair",
-    "weight": 0.15,
+    "weight": 0.1,
     "eras": "2000 to today",
     "wall": {
      "material": "brick",
@@ -1199,7 +1199,7 @@
    {
     "id": "kaz-four-flat-row",
     "label": "Single-storey row of four flats",
-    "weight": 0.12,
+    "weight": 0.13,
     "eras": "1955 to 1985",
     "wall": {
      "material": "brick",
@@ -1293,7 +1293,7 @@
    {
     "id": "kaz-merchant-brick-house",
     "label": "Old brick town house",
-    "weight": 0.08,
+    "weight": 0.06,
     "eras": "1870 to 1917",
     "wall": {
      "material": "brick",
@@ -1392,7 +1392,7 @@
    {
     "id": "kaz-khrushchevka-panel",
     "label": "Five-storey panel block",
-    "weight": 0.22,
+    "weight": 0.1,
     "eras": "1958 to 1985",
     "wall": {
      "material": "concrete_panel",
@@ -1498,8 +1498,8 @@
    },
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.2,
-    "note": "The nine-storey panel block of the 1970s and 1980s micro-districts.",
+    "weight": 0.07,
+    "note": "Nine-storey large-panel slab. Weight cut from .20 to .07 after the survey: large panel is 7.8% of the floor area of multi-flat houses and 7,892 buildings (housing register, kaz-1). Sections of about 35 by 13 m and 3 m a storey are described for Almaty and the south (kaz-9).",
     "typical": {
      "storeys": 9,
      "width_m": 70.0,
@@ -1510,7 +1510,7 @@
    {
     "id": "kaz-new-frame-block",
     "label": "New concrete-frame housing block",
-    "weight": 0.22,
+    "weight": 0.2,
     "eras": "2005 to today",
     "wall": {
      "material": "render_smooth",
@@ -1627,7 +1627,7 @@
    {
     "id": "kaz-khrushchevka-brick",
     "label": "Five-storey sand-lime brick block",
-    "weight": 0.12,
+    "weight": 0.3,
     "eras": "1958 to 1980",
     "wall": {
      "material": "brick",
@@ -1727,7 +1727,7 @@
    {
     "id": "kaz-two-storey-flats",
     "label": "Two-storey post-war flats",
-    "weight": 0.1,
+    "weight": 0.18,
     "eras": "1945 to 1960",
     "wall": {
      "material": "render_rough",
@@ -1838,7 +1838,7 @@
    {
     "id": "kaz-stalinka",
     "label": "Stalin-era rendered block",
-    "weight": 0.07,
+    "weight": 0.08,
     "eras": "1935 to 1958",
     "wall": {
      "material": "render_smooth",
@@ -1944,7 +1944,7 @@
    {
     "use": "intl-rainscreen-apartment-block",
     "weight": 0.07,
-    "note": "Newer mid-rise blocks faced with a ventilated panel or porcelain-tile front.",
+    "note": "Recent block with a ventilated facade. Weight unchanged at .07 and judgement; with kaz-new-frame-block it stands for the cast-concrete blocks that are 22% of multi-flat floor area (kaz-1).",
     "typical": {
      "storeys": 9,
      "width_m": 40.0,
