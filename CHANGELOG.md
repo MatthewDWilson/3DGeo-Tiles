@@ -2,6 +2,13 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.132.0] — 2026-12-25
+
+- Mapped pedestrian crossings as road markings (workstream H, ADR 0119): with the style key `road.markings.crossings`, crossings that the map tags as zebra or as two lines (signal crossings) are painted on the road, and the road's other lines stop there. Off in every shipped style, so default products are unchanged; plan §5.4 is unchanged (the marks are part of the road feature, as its other lines are).
+- Cost with the key on (Porirua, Christchurch 500 m, Kaiapoi): transport layer +0.1% to +0.3%, product under +0.1%, frame time unchanged.
+- Evidence: roof relief seen from about 10 m up (ADR 0118), for the owner's question on hub #41.
+- Fix: two older headings in this file (0.94.0 and 0.87.0) had been renumbered by mistake in 0.125.0 and 0.126.0; they are restored.
+
 ## [0.131.0] — 2026-12-26
 
 - Building gallery contact sheets (workstream I): the crop no longer treats pale walls and roofs below the horizon as sky, so large low buildings (retail sheds, warehouses, factories) are drawn whole instead of as a thin strip. The 20 committed sheets in `docs/evidence/building-gallery/` are re-rendered.
@@ -224,7 +231,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - ADR 0118 (workstream H): roof relief by normal maps was tried and is not adopted. It cost 1.3% to 3.0% of a product and changed nothing visible from street level. Documentation only; products are unchanged.
 
-## [0.126.0] — 2026-12-25
+## [0.94.0] — 2026-12-24
 
 - Building style library 0.1.0 (ADR 0115, step 1; workstream I): `buildings/library/` holds the material list (12 wall and 12 roof materials), the pack schema, a lock file, and the first style pack, `nzl-canterbury` (25 looks over 8 building classes, with `no_lidar` templates for 7 classes). House wall and roof shares follow the survey in `docs/reference/building-styles/`. Packs are CC BY 4.0 and ship no image files.
 - `buildings/templates.py` (flat, shed, gable and hip template shapes) and `buildings/packs.py` (load and check packs; `python -m three_dgeo_tiles.buildings.packs --write-lock`).
@@ -257,7 +264,7 @@ All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows
 
 - Building-style survey (workstream I, part 1): `docs/reference/building-styles/` with the method, ten pilot countries (NZL, AUS, USA, CAN, CHE, LUX, DEU, GBR, ESP, BRA; 71 regions, 497 region-and-class rows, 521 sources) and measured statistics from 12 of our own products. A first pass by desk research: no row has high confidence, and roof forms, colours and the non-residential classes are judgement almost everywhere. `scripts/catalogue/building_styles_join.py` joins and checks the tables; `scripts/catalogue/building_style_stats.py` reads the measured statistics from built products. No product changes.
 
-## [0.125.0] — 2026-12-25
+## [0.87.0] — 2026-12-23
 
 - Tree library 1.8.0, batch 3 of the genus models (hub #47; the owner's look: "1-4 OK"): Pyrus, Aesculus, Celtis, Robinia and Sorbus, each as a `<genus>_medium` and a `<genus>_small` EZ-Tree model in one size group, chosen by tree height, with its own leaf and bark texture from Wikimedia Commons (CC BY, CC0 or public domain; each credited in `library.json`). Chosen by species input only (`by_shape` false). The library zip `trees-1.8.0.zip` is attached to the release.
 - `taxa.json` 1.4.0: the Pyrus genus form changes from `small_round` to `broad_round` (Callery pear is a 10–15 m tree); the pear names found in the inventories (Callery pear spellings and cultivars) are listed on the pear models; `species_fixes` gains three misspellings (Carpinus caroliana, Carpinus turczaninovii, Picea omorica), which leave the model lists.

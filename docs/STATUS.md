@@ -507,6 +507,12 @@ Runs beside the Phase 2 and M12 agents at the owner's request (hub #41, 23 Decem
   - **For facades:** only relief at the scale of window reveals and bays is worth a normal map; a compact tangent encoding will be proposed to the Phase 2 agent first.
 - **Opt-in budget (ADR 0120, 2026-12-25):** the owner's decision on hub #41 (23 December 2026): with every opt-in option on, vegetation included, a product may be up to 25% larger than without them. The same figure is applied to frame time. It replaces the 5% and 10% of ADR 0109. Default products are unchanged. Each option PR reports its own cost and the running total.
   - **Owed:** one build per site with every workstream H option on, to state how much of the 25% street-level detail uses.
+- **H3, mapped pedestrian crossings (ADR 0119; 0.132.0):** with `road.markings.crossings`, crossings mapped as zebra or as two lines are painted on the road and the road's other lines stop there. No style file sets it; plan §5.4 is unchanged.
+  - **Measured (0.121.0 base, street style without and with the key; validator 0 errors, 0 warnings on all six builds):** drawn crossings Porirua 22, Christchurch sub-area 37, Kaiapoi 10. Transport layer +0.1% to +0.3%, product under +0.1%, frame time within the run-to-run spread.
+  - **Seen:** `docs/evidence/street-realism/crossings/pairs.jpg`. Bars and lines sit square to the road, between its edge lines.
+  - **Not drawn:** crossings tagged only "marked" (no marking type), crossings on bridges, and a second crossing within `min_gap_m` on the same road.
+- **LiDAR intensity, looked at for markings and surfaces (spike, 23 December 2026; in ADR 0119 under Alternatives):** point density decides. Christchurch (21 ground points per m²) shows painted markings clearly at 0.25 m; Porirua (6 per m²) shows zebra bars and long lane lines only; Kaiapoi (3 per m²) shows none. Not used yet.
+- **Roof relief (owner, hub #41, 25 December 2026):** to stay available as an optional, tunable style key for views very close to a roof. In work on branch `h3-roof-relief`.
 
 ## Workstream I, regional building styles (agent `styles`; from 2026-12-23, ADR 0114)
 - **Approved** by the owner on hub #41 (2026-12-23 04:23 UTC); recorded as P2-35 on #23. Plan: `docs/PHASE2-PLAN.md` section I.
