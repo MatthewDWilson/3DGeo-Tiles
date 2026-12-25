@@ -451,3 +451,63 @@ def test_solstice_blossom_works_in_the_tropics() -> None:
     far, _ = ph.tree_state(_doy(5, 15), s, "cassia-fistula")
     assert far is not None  # tinted towards gold from afar
     assert ph.tree_state(_doy(2, 15), s, "cassia-fistula") == (None, 1.0)
+
+
+def test_flower_flag_never_collides() -> None:
+    """§5.4 amendment (hub #47, 25 Dec 2026): FLOWER_FLAG is 2^23, the largest flag; each
+    flag is one bit above every plain code, the flower code (a plain code + the flag,
+    never with another flag) stays below 2^24 and exact as a float32 feature ID, and
+    stripping the flags largest first recovers the plain code."""
+    flags = [ph.BLOSSOM_FLAG, ph.CARD_FLAG, ph.FRUIT_FLAG, ph.FLOWER_FLAG]
+    assert ph.FLOWER_FLAG == 2**23 and flags == sorted(flags) and len(set(flags)) == 4
+    top = (len(ph.profile_ids()) + 1) * ph.CODE_BASE  # above every plain code
+    assert top < ph.BLOSSOM_FLAG
+    assert all(a & b == 0 for i, a in enumerate(flags) for b in flags[i + 1 :])
+    biggest = ph.code(ph.profile_ids()[-1], ph.CODE_BASE - ph.JITTER_OFFSET - 1) + ph.FLOWER_FLAG
+    assert biggest < 2**24 and float(np.float32(biggest)) == biggest
+    for c in (ph.code("cassia-fistula", -6), ph.code("ulmus", 5)):
+        flowered = c + ph.FLOWER_FLAG
+        for f in reversed(flags):  # the shader's order
+            if f == ph.FLOWER_FLAG:
+                assert flowered >= f
+                flowered -= f
+            else:
+                assert flowered < f  # never mistaken for a lower flag once stripped
+        assert flowered == c
+
+
+def test_viewer_table_lists_flower_flag_only_with_flowers() -> None:
+    """``code.flower_flag`` only where a tree has a flower node; every row and every
+    other key exactly as before otherwise."""
+    s = _site(TROPICAL)
+    plain, flowered = ph.viewer_table(s), ph.viewer_table(s, flowers=True)
+    assert "flower_flag" not in plain["code"]
+    assert flowered["code"] == {**plain["code"], "flower_flag": ph.FLOWER_FLAG}
+    assert {k: v for k, v in flowered.items() if k != "code"} == {
+        k: v for k, v in plain.items() if k != "code"
+    }
+    assert ph.viewer_table(s, flowers=False) == plain
+
+
+def test_flower_follows_the_blossom_window_in_the_tropics() -> None:
+    """The flower node's rule is the card's (``blossom_weight``): a solstice-anchored
+    window (Cassia fistula) opens at a peakless tropical site, with no blossom base."""
+    north = ph.site({"monthly_c": [26.5, 28.0, 29.5, 30.5, 30.0, 29.5, 29.0, 29.0, 28.5,
+                                   28.0, 27.5, 26.0]}, 13.7)  # fmt: skip
+    assert north.peak is None and north.bloom is None
+    may15, feb15 = _doy(5, 15), _doy(2, 15)
+    assert ph.blossom_weight(may15, north, "cassia-fistula") > 0.5
+    assert ph.blossom_weight(feb15, north, "cassia-fistula") == 0.0
+    # Cassia is evergreen with a blossom: its trees get a code (the flower node's)
+    assert ph.blossom_profile_of("Cassia fistula") == "cassia-fistula"
+
+
+def test_a_flower_model_codes_a_tree_without_an_autumn(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A tree whose candidate models have flowers gets the flower profile as its code
+    where that profile has no autumn; an autumn profile never codes it."""
+    from three_dgeo_tiles.vegetation import stage
+
+    assert stage.FLOWER_PROFILES == {}  # the shipped library names no flower yet
+    monkeypatch.setattr(stage, "FLOWER_PROFILES", {"a": "ulmus", "b": "cassia-fistula"})
+    assert stage._evergreen_flower_profile(["x", "a", "b"]) == "cassia-fistula"
+    assert stage._evergreen_flower_profile(["a", "x"]) is None

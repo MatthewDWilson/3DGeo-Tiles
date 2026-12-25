@@ -42,6 +42,7 @@ def build(models_dir: Path, textures_dir: Path | None, out: Path) -> dict:
             m["bark"],
             m.get("base", "lowest"),
             fruit_part=inst.fruit_part_of(m),
+            flower_part=inst.flower_part_of(m),
         )
         if m["source"] == "exported"
         else inst.GENERATED_MODELS[m["name"]]()

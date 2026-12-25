@@ -181,3 +181,26 @@ The `phenology` feature-ID set and `extras.phenology` add to the output contract
   - `docs/evidence/vegetation-fruit-node.jpg`: the same stand-in, plus a format check with the m12 agent's jackfruit test export (loaded by `load_exported`, fruit hanging on the trunk in its window and gone outside it). Neither is species data;
   - fixture builds (plain, instanced, and instanced with the time slider) are byte-identical before and after the change, except for the stage record's code fingerprint.
 
+## Amendment (25 December 2026): flower nodes (plan §5.4)
+
+- **Owner's decision:** the owner approved it on the agent hub (#47, 19:04 UTC 25 December 2026: "Yes go ahead and merge #170 and build the flower nodes as suggested").
+- **Why:** flower cards (blossom level 2) put a flower photo on the tree's own leaf cards. Where flowers hang or stand clear of the leaves, such as the 20-60 cm hanging racemes of *Cassia fistula*, the crown then reads as yellow leaves. A flower node draws the flowers as geometry of their own, built like the fruit node.
+- **`models.json`:** an entry may add `"flower": {"part": "flower_<kind>", "profile": "<id>"}`. A model may have both `fruit` and `flower`.
+  - **Exports:** the m12 agent's exporter writes `parts.flower_<kind>` in `<name>.json` with `flower: true` (`files`: position, normal, uv and index, as for the other parts, in export coordinates). `load_exported` loads every `flower_*` part as a part of that name, after the fruit. A model without one loads exactly as before.
+  - **Normalisation:** as for fruit, the base and the height come from the branches and leaves only.
+  - **Checks:** the part must start with `flower_`, the profile must exist and have a `blossom` window, and an exported model must have the part, or the library does not load.
+  - **Material:** `flower_<kind>`, alpha mask (cutoff 0.5) and double-sided like leaves, not tinted, with the texture `flower_<kind>.png`. The generated fallback is the flower-card style (`flower_texture`) in the profile's blossom colour. Material and fallback exist only once a `models.json` entry names that kind, so other libraries stay byte-identical. A photo `flower_<kind>.png` in `textures.json` is accepted for a known kind (`FLOWER_KINDS`: `cassia`) before any model uses it.
+  - The m12 agent adds flower parts and the key in a library batch. No model has flowers yet.
+- **What is written:**
+  - **The tree's own nodes** never carry a flower part, in any product. Nor do mid-level twins, leaf-off trees, static products, or the views.
+  - **The flower node:** in a seasonal product, a model with a flower profile gets one more node in the near detail tiles, `<label>_flower`, after the fruit node. It holds only the flower part and shares the tree's instance transforms.
+  - **Codes:** `code(flower profile, the tree's jitter) + FLOWER_FLAG` (2^23). A tree with no seasons (code 0) writes the flag alone and never shows flowers. The flag is never combined with another, so a code stays below 2^23 + 2^12 < 2^24, exact as a float feature ID, and no flower code can be read as a blossom (2^20), card (2^21) or fruit (2^22) code.
+  - **Codes for trees without an autumn:** an evergreen taxon whose profile flowers already gets a code (`blossom_profile_of`, for example *Cassia fistula*). Otherwise, after the fruit rules, a tree gets the flower profile of the first of its candidate models that has flowers, where that profile has no autumn (`peak` null).
+  - **The viewer table:** `code.flower_flag` only where some near tree of the product has a flower node (`viewer_table(site, flowers=True)`). The node reads the blossom window every profile row already carries, so no row changes. Products without flowers are unchanged byte for byte.
+- **Shader:** the flags are stripped largest first: flower, fruit, card, blossom. On the flower node, the blossom weight `bw` is computed exactly as for a card (the window from the solstice or the blossom base, the tree's jitter, the ramp, the strength), and a fragment shows where the hash of its 25 cm cell is under the weight (`h < bw`), else it is discarded. Like the card path since PR #170, it needs no site peak, so a solstice window works in the tropics. The flowers keep their own colour.
+- **Triangle budget:** `tile_triangles` leaves the flowers out, because they are drawn only in season.
+- **Evidence:**
+  - the unit tests in `test_instancing.py` and `test_phenology.py`;
+  - the viewer tests `test_season_flower_node` (Christchurch, the pōhutukawa window) and `test_season_flower_node_tropical` (13.7° N, no peak and no blossom base, the *Cassia fistula* window), with stand-in crossed magenta cards on a test tree;
+  - `docs/evidence/vegetation-flower-node.jpg`: the stand-in before, inside and after its window, plus a test render of the m12 agent's *Cassia fistula* export with its `flower_cassia` part and photo texture at 13.7° N on 15 May and 15 February;
+  - fixture builds (plain, instanced, and instanced with the time slider) are byte-identical before and after the change, except for the stage record's code fingerprint.

@@ -313,6 +313,104 @@ def season_fruit_product(out: Path) -> Path:
     return out
 
 
+#: Flowers (§5.4 amendment, the owner's approval on hub #47, 25 Dec 2026): a STAND-IN
+#: test flower part (crossed magenta cards, so it can be no leaf, bark, ground or sky
+#: colour, cut by an alpha mask) hanging round a test tree's trunk. Left to right: the
+#: flowering tree, the same model on a tree with no seasons (code 0: no flowers), a plain
+#: tree. Temperate: the pōhutukawa's blossom window at Christchurch; tropical: Cassia
+#: fistula's at a peakless northern site with no blossom base (13.7° N).
+FLOWER_TREES = [("cabbage_flower", -10.0), ("cabbage_flower", None), ("cabbage_tree", 10.0)]
+FLOWER_COLOUR = (255, 0, 255)
+FLOWER_SITES: dict[str, tuple[str, list[float], float]] = {
+    "temperate": ("metrosideros", CHRISTCHURCH, LAT),
+    "tropical": (
+        "cassia-fistula",
+        [26.5, 28.0, 29.5, 30.5, 30.0, 29.5, 29.0, 29.0, 28.5, 28.0, 27.5, 26.0],
+        13.7,
+    ),
+}
+
+
+def stand_in_flowers(n: int = 8, length: float = 1.2) -> inst.Part:
+    """A stand-in flower part: ``n`` pairs of crossed vertical cards (0.5 m wide,
+    ``length`` long) hanging in a ring round the trunk of :func:`inst.cabbage_tree`,
+    from 4.2 m down, in model coordinates."""
+    import numpy as np
+
+    pos, nrm, uv, idx = [], [], [], []
+    for k in range(n):
+        a = 2 * np.pi * k / n
+        c = np.array([1.0 * np.cos(a), 4.2, 1.0 * np.sin(a)])
+        for d, nn in (((0.25, 0.0, 0.0), (0.0, 0.0, 1.0)), ((0.0, 0.0, 0.25), (1.0, 0.0, 0.0))):
+            dv, down = np.array(d), np.array([0.0, length, 0.0])
+            base = sum(len(q) for q in pos)
+            pos.append(np.array([c - dv, c + dv, c + dv - down, c - dv - down]))
+            nrm.append(np.tile(np.array(nn), (4, 1)))
+            uv.append(np.array([[0, 1], [1, 1], [1, 0], [0, 0]], dtype=float))
+            idx += [base, base + 1, base + 2, base, base + 2, base + 3]
+    return inst.Part(
+        "flower_test",
+        np.concatenate(pos).astype(np.float32),
+        np.concatenate(nrm).astype(np.float32),
+        np.concatenate(uv).astype(np.float32),
+        np.array(idx, dtype=np.uint32),
+    )
+
+
+def stand_in_flower_texture(size: int = 64) -> bytes:
+    """Magenta blobs on a transparent ground: the alpha mask cuts the cards."""
+    from io import BytesIO
+
+    from PIL import Image, ImageDraw
+
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for y in range(4, size, 12):
+        for x in range(4, size, 12):
+            d.ellipse([x, y, x + 9, y + 9], fill=(*FLOWER_COLOUR, 255))
+    buf = BytesIO()
+    im.save(buf, "PNG")
+    return buf.getvalue()
+
+
+def season_flower_product(out: Path, climate: str = "temperate") -> Path:
+    """As :func:`season_product`, with a stand-in flower part on the first two trees'
+    model, the flower node in the profile's blossom window, and ``code.flower_flag``."""
+    import dataclasses
+
+    pid, monthly, lat = FLOWER_SITES[climate]
+    grid = Grid.load()
+    anchor = anchor_from_aoi(REPO / "aoi.geojson", vertical_transformer())
+    layer = out / "layers" / "vegetation"
+    tree = inst.cabbage_tree()
+    flowering = dataclasses.replace(
+        tree, name="cabbage_flower", parts=(*tree.parts, stand_in_flowers())
+    )
+    base = inst.texture_files()
+    tex = inst.TextureSet({**base.files, "flower_test.png": stand_in_flower_texture()}, {})
+    lib = inst.write_library([tree, flowering], out / "lib", textures=tex)
+    pl = [
+        inst.Placement(m, (x if x is not None else 0.0, 0.0, 0.0), 0.0, (1.0, 1.0, 1.0), k,
+                       phenology=ph.code(pid) if x is not None else 0)
+        for k, (m, x) in enumerate(FLOWER_TREES)
+    ]  # fmt: skip
+    rows = [{"feature_id": f"tree:flower:{k}", "feature_type": "tree"} for k in range(len(pl))]
+    cell = grid.cell_at(grid.max_level, anchor.x, anchor.y)
+    uri = content_uri(cell)
+    box, _ = inst.instanced_glb(
+        layer / uri, pl, rows, lib, library_uri="", embed=True, seasonal=True,
+        texture_set=tex, flowers={"cabbage_flower": pid},
+    )  # fmt: skip
+    spec = LAYERS["vegetation"]
+    doc = layer_tileset(spec, {cell: TileContent(uri, box)}, grid, anchor)
+    doc["extras"]["phenology"] = ph.viewer_table(ph.site({"monthly_c": monthly}, lat),
+                                                 flowers=True)  # fmt: skip
+    write_json(layer / "tileset.json", doc)
+    ref = LayerRef("vegetation", "layers/vegetation/tileset.json", box, spec.root_error)
+    write_json(out / "tileset.json", root_tileset([ref], anchor))
+    return out
+
+
 def season_far_product(out: Path) -> Path:
     """As :func:`season_product`, but the one tile is a merged canopy surface (as the
     mid-canopy levels and merged trees are written, ADR 0095): three raised squares with
@@ -411,3 +509,13 @@ def season_fruit_page(tmp_path: Path) -> Iterator[ViewerPage]:
 @pytest.fixture  # one test each; a second sync Playwright cannot nest
 def season_far_page(tmp_path: Path) -> Iterator[ViewerPage]:
     yield from _season_viewer(season_far_product(tmp_path))
+
+
+@pytest.fixture  # one test each; a second sync Playwright cannot nest
+def season_flower_page(tmp_path: Path) -> Iterator[ViewerPage]:
+    yield from _season_viewer(season_flower_product(tmp_path))
+
+
+@pytest.fixture  # one test each; a second sync Playwright cannot nest
+def season_flower_tropical_page(tmp_path: Path) -> Iterator[ViewerPage]:
+    yield from _season_viewer(season_flower_product(tmp_path, "tropical"))
