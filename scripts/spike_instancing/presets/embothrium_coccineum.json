@@ -1,0 +1,79 @@
+{
+  "_note": "Notro / Chilean firebush (Embothrium coccineum), a small evergreen tree: EZ-Tree 'Ash Small' with a short main stem (length 4, radius 0.25: about 0.22 m across near the base on a 7 m tree) that forks at about 27% of the height into 5 steep, nearly straight stems (16 degrees from vertical, gnarliness 0.09), each with 8 short side shoots ascending at 33 degrees and 4 twigs; a slight upward pull (0.015). 4 leaf cards per twig, size 0.55 (about 0.24 m on a 7 m tree): true scale for the leaf card, a shoot of lanceolate leaves about 22-26 cm across (leaves about 10 cm). Narrow, upright, oval crown: 16.4 units tall, 6.7 wide (W/H 0.41; form report 0.4-0.5 EST; RHS 'Norquinco' 2.5-4 m spread at 8-12 m = about 0.3), crown base 27% of H. Seed 12345 (iconic species batch 15, ADR 0111).",
+  "type": "deciduous",
+  "branch": {
+    "levels": 3,
+    "length": {
+      "0": 4,
+      "1": 9,
+      "2": 1.9,
+      "3": 0.9
+    },
+    "start": {
+      "1": 0.1,
+      "2": 0.25,
+      "3": 0.2
+    },
+    "angle": {
+      "1": 16,
+      "2": 33,
+      "3": 40
+    },
+    "children": {
+      "0": 5,
+      "1": 8,
+      "2": 4
+    },
+    "radius": {
+      "0": 0.25,
+      "1": 0.6,
+      "2": 0.5,
+      "3": 0.6
+    },
+    "sections": {
+      "0": 6,
+      "1": 8,
+      "2": 4,
+      "3": 3
+    },
+    "segments": {
+      "0": 6,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "gnarliness": {
+      "0": 0.03,
+      "1": 0.09,
+      "2": 0.15,
+      "3": 0.1
+    },
+    "taper": {
+      "0": 0.7,
+      "1": 0.7,
+      "2": 0.7,
+      "3": 0.7
+    },
+    "twist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "force": {
+      "direction": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.015
+    }
+  },
+  "leaves": {
+    "count": 4,
+    "start": 0.1,
+    "size": 0.55,
+    "sizeVariance": 0.3,
+    "angle": 40
+  }
+}

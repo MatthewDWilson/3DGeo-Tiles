@@ -2,12 +2,25 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
-## [0.124.0] — 2026-12-25
+## [0.125.0] — 2026-12-25
 
 - Country-wide building style packs (workstream I, library 0.4.0): 128 packs `<iso3>-country` (6,028 looks) for countries the survey does not cover yet, across Europe, Asia, the Pacific, Latin America and the Caribbean, Africa and the Middle East, at the owner's request (hub #41, 2026-12-23 21:51 UTC). They are first drafts from general knowledge with no sources consulted: confidence is low, and each pack's note in `docs/reference/building-styles/packs/` says which regions would need their own pack. The library now holds 199 packs.
 - Contact sheets: a strip is cropped to its buildings without the sky.
 - The library's catalogue is split: each pack's entries are in `catalogue/<pack_id>.json` (`packs.load_catalogue()`), because the single file passed the 2 MB limit on tracked files.
 - Nothing in a build uses the library yet, so products are unchanged.
+
+## [0.124.0] — 2026-12-26
+
+- Tree library 1.20.0 and 1.21.0: iconic species, second list (3): 17 models of 14 species.
+  - Leadwood, tembusu and narra.
+  - Notro, golden shower tree, pau-brasil and macadamia, each with a flower card.
+  - Mangosteen, which also covers the other *Garcinia*.
+  - Jackfruit, breadfruit, sycamore fig, African mahogany and sal.
+  - Japanese black pine, with an upright variant at each size, so the pines don't all lean (owner, #47).
+- The macadamia and African mahogany use leafy-shoot spray cards, so their crowns read dense (owner, #47).
+- `make_textures.py`: opt-in `rotate`, `hole_max` and `min_area` keys. Every other texture is unchanged.
+- Tree gallery: model labels are drawn 6 m nearer the eye, so low shoots no longer cut through them.
+- `docs/evidence/tree-library/batch15-contact.jpg`: the batch's models.
 
 ## [0.123.0] — 2026-12-25
 
