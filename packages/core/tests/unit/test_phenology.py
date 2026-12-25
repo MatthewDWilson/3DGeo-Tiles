@@ -120,8 +120,9 @@ def test_profiles_are_consistent() -> None:
     assert doc["version"]
     for pid, p in doc["profiles"].items():
         assert p["habit"] in ("deciduous", "semi", "evergreen"), pid
-        if p["habit"] == "evergreen":  # blossom only
-            assert p["blossom"] and p["colour_start"] is None and not p["colours"], pid
+        if p["habit"] == "evergreen":  # blossom or fruit only, never an autumn
+            assert p.get("blossom") or p.get("fruit"), pid
+            assert p["colour_start"] is None and not p["colours"], pid
         if p.get("blossom"):
             bl = p["blossom"]
             assert len(bl["colour"]) == 7 and bl["colour"].startswith("#"), pid
@@ -170,6 +171,7 @@ def test_viewer_table_lists_profiles_in_code_order() -> None:
         "jitter_offset": ph.JITTER_OFFSET,
         "blossom_flag": ph.BLOSSOM_FLAG,
         "card_flag": ph.CARD_FLAG,
+        "fruit_flag": ph.FRUIT_FLAG,  # jackfruit, durian and sycamore fig have windows
     }
     c = ph.code("acer-red-orange", 3)
     assert t["profiles"][c // ph.CODE_BASE - 1]["id"] == "acer-red-orange"
@@ -340,3 +342,95 @@ def test_hawthorn_and_kowhai_flower_from_the_solstice() -> None:
         assert ph.blossom_weight(_doy(12, 1), s, "sophora") == 0.0
         # neither tints: small trees, flowers by card only
         assert ph.tree_state(_doy(9, 20), s, "sophora") == (None, 1.0)
+
+
+def _with_fruit(monkeypatch: pytest.MonkeyPatch, **windows: dict[str, object]) -> None:
+    """The profile table with the real fruit windows removed, the given ``fruit``
+    windows added and a ``test-evergreen`` profile, mapped from the genus ``Testfruit``."""
+    import copy
+
+    doc = copy.deepcopy(ph.profiles())
+    for p in doc["profiles"].values():
+        p.pop("fruit", None)
+    doc["profiles"]["test-evergreen"] = {"habit": "evergreen", "colours": []}
+    doc["genera"]["Testfruit"] = "test-evergreen"
+    for pid, w in windows.items():
+        doc["profiles"][pid]["fruit"] = w
+    monkeypatch.setattr(ph, "profiles", lambda: doc)
+
+
+def test_fruit_window_from_the_base_and_the_solstice(monkeypatch: pytest.MonkeyPatch) -> None:
+    """§5.4 amendment (0.117.0): a profile's ``fruit`` window counts from the blossom
+    base, or the solstice; the tree's jitter shifts it; ends included; no ramp."""
+    _with_fruit(
+        monkeypatch,
+        **{"test-evergreen": {"start": -20, "end": 40, "anchor": "solstice"},
+           "ulmus": {"start": 30, "end": 90}},
+    )  # fmt: skip
+    s = _site(CHRISTCHURCH)
+    sol = ph.solstice_day(s.lat)
+    assert sol == _doy(12, 21)
+    on = [d for d in range(ph.YEAR) if ph.fruit_on(d, s, "test-evergreen")]
+    # over the year's end: 1 December to 30 January (61 days, ends included)
+    assert len(on) == 61 and (sol - 20) % ph.YEAR in on and (sol + 40) % ph.YEAR in on
+    assert (sol - 21) % ph.YEAR not in on and (sol + 41) % ph.YEAR not in on
+    assert ph.fruit_on((sol + 43) % ph.YEAR, s, "test-evergreen", jitter=3)
+    assert not ph.fruit_on((sol - 20) % ph.YEAR, s, "test-evergreen", jitter=3)
+    assert s.bloom is not None
+    assert ph.fruit_on((s.bloom + 30) % ph.YEAR, s, "ulmus")
+    assert not ph.fruit_on((s.bloom + 29) % ph.YEAR, s, "ulmus")
+    assert not ph.fruit_on(s.bloom + 60, s, "acer-red-orange")  # no window
+    assert not ph.fruit_on(s.bloom + 60, s, None)
+    # the tropics: no blossom base, so a base-anchored window never opens; the solstice
+    # anchor still does
+    t = _site(TROPICAL)
+    assert t.bloom is None
+    assert not any(ph.fruit_on(d, t, "ulmus") for d in range(ph.YEAR))
+    assert ph.fruit_on(ph.solstice_day(t.lat), t, "test-evergreen")
+
+
+def test_fruit_window_is_checked(monkeypatch: pytest.MonkeyPatch) -> None:
+    _with_fruit(monkeypatch, ulmus={"start": 0, "end": 400})
+    with pytest.raises(ValueError, match="fruit end"):
+        ph.fruit_window("ulmus")
+    _with_fruit(monkeypatch, ulmus={"start": 0, "end": 10, "anchor": "equinox"})
+    with pytest.raises(ValueError, match="fruit anchor"):
+        ph.fruit_window("ulmus")
+
+
+def test_fruit_profiles_for_evergreens(monkeypatch: pytest.MonkeyPatch) -> None:
+    """An evergreen that fruits gets a profile (and so a code) for its fruit node; a
+    deciduous profile's fruit never codes an evergreen tree."""
+    assert ph.fruit_profile_of("Testfruit") is None  # nothing has fruit yet
+    _with_fruit(
+        monkeypatch,
+        **{"test-evergreen": {"start": 0, "end": 30}, "ulmus": {"start": 0, "end": 30}},
+    )
+    assert ph.fruit_profile_of("Testfruit indica") == "test-evergreen"
+    assert ph.fruit_profile_of("Ulmus glabra") is None
+    assert ph.fruit_profile_of("Pinus radiata") is None
+
+
+def test_viewer_table_rows_carry_fruit_only_where_a_profile_has_it(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    s = _site(CHRISTCHURCH)
+    _with_fruit(monkeypatch)  # a table with no fruit window anywhere
+    plain = ph.viewer_table(s)
+    assert "fruit_flag" not in plain["code"]  # other products stay as they were
+    assert not any("fruit" in r for r in plain["profiles"])
+    _with_fruit(monkeypatch, ulmus={"start": -10, "end": 200, "anchor": "solstice"})
+    t = ph.viewer_table(s)
+    assert t["code"]["fruit_flag"] == ph.FRUIT_FLAG
+    rows = {r["id"]: r for r in t["profiles"]}
+    assert rows["ulmus"]["fruit"] == {"start": -10, "end": 200, "anchor": "solstice"}
+    before = {r["id"]: r for r in plain["profiles"]}
+    for pid, r in rows.items():  # every other row as it was
+        if pid not in ("ulmus", "test-evergreen"):
+            assert r == before[pid], pid
+    # the flags never collide: the largest plain code is far below the smallest flag,
+    # and the fruit code (never combined with another flag) stays exact as a float
+    top = (len(ph.profile_ids()) + 1) * ph.CODE_BASE
+    assert top < ph.BLOSSOM_FLAG < ph.CARD_FLAG < ph.FRUIT_FLAG
+    assert ph.FRUIT_FLAG + top < 2**24
+    assert len({ph.BLOSSOM_FLAG, ph.CARD_FLAG, ph.FRUIT_FLAG}) == 3

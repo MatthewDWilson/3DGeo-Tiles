@@ -23,7 +23,7 @@
 
 (function () {
   const YEAR = 365;
-  const ROWS = 8; // 4 colour rows, offsets, flags, blossom colour, blossom window
+  const ROWS = 9; // 4 colour rows, offsets, flags, blossom colour, blossom window, fruit
   const DAY0 = Date.UTC(2001, 0, 1);
 
   function hexRgb(h) {
@@ -34,7 +34,9 @@
   // Profiles as an N x 8 RGBA8 texture: rows 0-3 colours, row 4 offsets (+128), row 5
   // flags (autumn window, colour count), row 6 blossom colour (alpha: strength), row 7
   // blossom window (start, end +128; blue 255: tints from afar, 128: cards only; alpha
-  // 128: from the solstice).
+  // 128: from the solstice), row 8 the fruit window (§5.4 amendment, 0.117.0): start and
+  // end as days 0-364 (low bytes in red and green; blue: bit 0 the start's high bit,
+  // bit 1 the end's, bit 2 set: from the solstice; alpha 255 where the profile has one).
   function profileTexture(table) {
     const n = table.profiles.length;
     const data = new Uint8Array(n * ROWS * 4);
@@ -49,6 +51,13 @@
         // alpha: 255 counts from the blossom base, 128 from the summer solstice
         set(i, 7, [b(bl.start), b(bl.end), bl.tint === "distant" ? 255 : 128,
                    bl.anchor === "solstice" ? 128 : 255]);
+      }
+      const fr = p.fruit;
+      if (fr) {
+        const day = (v) => ((Math.round(v) % YEAR) + YEAR) % YEAR;
+        const s = day(fr.start), e = day(fr.end);
+        set(i, 8, [s & 255, e & 255, (s >> 8) + 2 * (e >> 8) + (fr.anchor === "solstice" ? 4 : 0),
+                   255]);
       }
       cols.forEach((c, r) => set(i, r, [...hexRgb(c), 255]));
       set(i, 4, [b(p.colour_start), b(p.peak), b(p.fall_end), b(p.leafout)]);
@@ -69,7 +78,25 @@
     void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
     #if defined(HAS_INSTANCING) || defined(HAS_FEATURE_ID_1)
       float code = float(fsInput.featureIds.phenology);
-      if (u_enabled < 0.5 || code < 0.5 || u_peak < 0.0) return;
+      if (u_enabled < 0.5 || code < 0.5) return;
+      // fruit (§5.4 amendment, 0.117.0): the fruit node's code carries u_fflag, the
+      // largest flag, so it is stripped first; never with another flag. Fruit shows
+      // inside its profile's window (also in the tropics, from the solstice), in its own
+      // colour; products without fruit have no flag (0)
+      if (u_fflag > 0.0 && code >= u_fflag) {
+        code -= u_fflag;
+        if (code < 0.5) discard;  // a tree with no seasons: no fruit
+        float fidx = floor(code / u_base) - 1.0;
+        vec4 fw = floor(prof(fidx, 8.0) * 255.0 + 0.5);
+        float fbase = fw.b > 3.5 ? u_solstice : u_bloom;
+        if (fw.a < 127.5 || fbase < 0.0) discard;  // no window, or no blossom base
+        float fs = fw.r + 256.0 * mod(fw.b, 2.0);
+        float fe = fw.g + 256.0 * mod(floor(fw.b / 2.0), 2.0);
+        float ft = wrapDay(u_day - (fbase + mod(code, u_base) - u_joff + fs));
+        if (ft > max(1.0, wrapDay(fe - fs))) discard;
+        return;
+      }
+      if (u_peak < 0.0) return;
       // blossom cards (level 2): the card node's code carries u_bflag, the leaf node of
       // a model with a card u_cflag; products without cards have neither
       // the larger flag first: a carded leaf code (code + u_cflag) is also >= u_bflag
@@ -205,6 +232,8 @@
         // blossom card flags (level 2); 0 in products without them
         u_bflag: { type: Cesium.UniformType.FLOAT, value: table.code.blossom_flag || 0 },
         u_cflag: { type: Cesium.UniformType.FLOAT, value: table.code.card_flag || 0 },
+        // the fruit flag (§5.4 amendment, 0.117.0); 0 in products without fruit
+        u_fflag: { type: Cesium.UniformType.FLOAT, value: table.code.fruit_flag || 0 },
         u_summer: { type: Cesium.UniformType.VEC3, value: new Cesium.Cartesian3(...summer) },
         u_enabled: { type: Cesium.UniformType.FLOAT, value: 1.0 },
       },
