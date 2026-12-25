@@ -2,6 +2,11 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.131.0] — 2026-12-26
+
+- Building gallery contact sheets (workstream I): the crop no longer treats pale walls and roofs below the horizon as sky, so large low buildings (retail sheds, warehouses, factories) are drawn whole instead of as a thin strip. The 20 committed sheets in `docs/evidence/building-gallery/` are re-rendered.
+- Products are unchanged.
+
 ## [0.130.0] — 2026-12-26
 
 - Building-style survey, country-wide (workstream I, library 0.5.0): survey pages and tables for 90 countries, each as one region `<iso3>-country` (630 rows, 2,388 sources, 499 of them statistics), in `docs/reference/building-styles/`.
