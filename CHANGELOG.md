@@ -2,6 +2,10 @@
 
 All notable changes to 3DGeo-Tiles are recorded here. The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org); see `VERSIONING.md` for the project's policy and why it starts at 0.1.0.
 
+## [0.134.0] — 2026-12-26
+
+- Contact sheets label looks in DejaVu Sans, so accented names such as "Münsterland" are drawn properly instead of as a box. The two Rhine-Ruhr sheets, the only committed ones with an accented name, are re-rendered. Products unchanged.
+
 ## [0.133.0] — 2026-12-26
 
 - Building-style survey, country-wide, completed (workstream I, library 0.6.0): survey pages for the last 38 countries, so all 128 country-wide style packs now rest on a survey (896 rows, 3,001 sources, 658 of them statistics). 25 packs are at medium confidence and 103 at low; colours and windows remain judgement.
