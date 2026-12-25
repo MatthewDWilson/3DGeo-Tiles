@@ -1253,6 +1253,10 @@ def test_flower_part_is_its_own_node_in_seasonal_tiles_only(tmp_path: Path) -> N
     (fm,) = [x for x in doc["materials"] if x["name"] == "flower_test"]
     assert fm["alphaMode"] == "MASK" and fm["alphaCutoff"] == 0.5 and fm["doubleSided"] is True
     assert fm["pbrMetallicRoughness"]["baseColorFactor"] == [1, 1, 1, 1]  # not tinted
+    # brightened: its own texture as an emissive term; no other material has one
+    assert fm["emissiveFactor"] == [inst.FLOWER_EMISSIVE] * 3
+    assert fm["emissiveTexture"] == fm["pbrMetallicRoughness"]["baseColorTexture"]
+    assert all("emissiveFactor" not in x for x in doc["materials"] if x is not fm)
     img = doc["images"][doc["textures"][fm["pbrMetallicRoughness"]["baseColorTexture"]["index"]]
                         ["source"]]  # fmt: skip
     assert img["uri"] == "../a/flower_test.png"
