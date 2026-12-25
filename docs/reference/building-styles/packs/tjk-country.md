@@ -1,0 +1,9 @@
+# tjk-country (Tajikistan): first draft, writer's general knowledge, no sources consulted
+- Looks: 48 (31 own, 17 shared uses). detached 7, attached 5, apartment 7 (2 shared), shop 7 (3 shared), midrise 6 (4 shared), tower 4 (3 shared), shed 6 (4 shared), farm 6 (1 shared).
+- Most characteristic: the clay courtyard house (havli) with a veranda on the yard side (0.30); the clay house with a sheet roof raised over an open loft; flat-roofed stone and clay mountain houses; new two-storey houses with bright metal roofs; four-storey brick and panel blocks; white columned public buildings and beige towers of rebuilt Dushanbe; teahouses with a columned veranda.
+- Non-rectangular houses: `tjk-clay-courtyard-house` (L), `tjk-brick-courtyard-house` (L), `tjk-new-two-storey-house` (L); farm `tjk-farm-courtyard-house` (U).
+- Dark: very rare; `tjk-dark-modern-house` (0.03).
+- Regions that would need their own pack: Dushanbe (blocks, towers); Sughd and the Fergana valley edge (Khujand, Istaravshan: brick and clay old quarters); Khatlon (cotton-valley clay houses); the mountains (Zarafshan, Rasht, and above all Gorno-Badakhshan with the Pamiri house).
+- Least sure of: how common the raised roof with an open loft is nationally; clay against fired brick today; roof-form shares; storeys of new blocks; whether the Stalin-era blocks of Dushanbe still stand in number.
+- Materials missing: an earth (clay on beams) flat roof, drawn with `concrete_slab` and `membrane`; rammed clay (pakhsa) uses `adobe`; stone laid in clay uses `stone_rubble`.
+- Cannot be expressed: a house that turns its back to the street (wall and gate outside, veranda inside); an open loft between wall top and roof; the Pamiri house's stepped roof light; concrete sun-screens in front of windows; carved veranda columns; villages stepped up a slope with roofs as terraces.

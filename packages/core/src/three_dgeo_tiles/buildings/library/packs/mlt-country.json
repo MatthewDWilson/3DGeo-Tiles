@@ -1,0 +1,2899 @@
+{
+ "format": 1,
+ "id": "mlt-country",
+ "version": "0.1.0",
+ "region": "mlt-country",
+ "name": "Malta",
+ "description": "Malta: an almost continuous town of honey-coloured limestone. Terraced houses and maisonettes two or three storeys high with flat roofs, closed timber balconies and painted doors; narrow apartment blocks of four to six storeys built on the plots of demolished houses, with garage doors at the street; converted farmhouses and detached villas at the edges; pitched roofs are all but unknown.",
+ "evidence": {
+  "survey": "none: the country is not in the building-style survey yet",
+  "confidence": "low",
+  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey; no sources were consulted and no web request was made. Every weight, colour, size and window figure is judgement. Nothing is measured from a built site and no person has checked it. Detached houses are a small minority; the attached and apartment classes carry the country. Gozo is included: lower, more houses, more farmhouses."
+ },
+ "no_lidar": {
+  "detached_house": {
+   "storeys": {
+    "1": 0.3,
+    "2": 0.62,
+    "3": 0.08
+   },
+   "storey_m": 3.2,
+   "roof_forms": {
+    "flat": 0.98,
+    "hip": 0.02
+   },
+   "pitch_deg": [
+    15,
+    25
+   ]
+  },
+  "attached_house": {
+   "storeys": {
+    "1": 0.08,
+    "2": 0.6,
+    "3": 0.28,
+    "4": 0.04
+   },
+   "storey_m": 3.2,
+   "roof_forms": {
+    "flat": 1.0
+   }
+  },
+  "apartment_block": {
+   "storeys": {
+    "3": 0.16,
+    "4": 0.3,
+    "5": 0.3,
+    "6": 0.14,
+    "8": 0.1
+   },
+   "storey_m": 3.0,
+   "roof_forms": {
+    "flat": 1.0
+   }
+  },
+  "shop_office_lowrise": {
+   "storeys": {
+    "1": 0.4,
+    "2": 0.4,
+    "3": 0.2
+   },
+   "storey_m": 3.6,
+   "roof_forms": {
+    "flat": 0.95,
+    "gable": 0.05
+   },
+   "pitch_deg": [
+    5,
+    15
+   ]
+  },
+  "commercial_midrise": {
+   "storeys": {
+    "3": 0.2,
+    "4": 0.3,
+    "5": 0.25,
+    "6": 0.15,
+    "8": 0.1
+   },
+   "storey_m": 3.5,
+   "roof_forms": {
+    "flat": 1.0
+   }
+  },
+  "industrial_shed": {
+   "storeys": {
+    "1": 0.7,
+    "2": 0.3
+   },
+   "storey_m": 5.5,
+   "roof_forms": {
+    "flat": 0.72,
+    "gable": 0.25,
+    "shed": 0.03
+   },
+   "pitch_deg": [
+    5,
+    15
+   ]
+  },
+  "farm_building": {
+   "storeys": {
+    "1": 0.8,
+    "2": 0.2
+   },
+   "storey_m": 3.2,
+   "roof_forms": {
+    "flat": 0.85,
+    "gable": 0.1,
+    "shed": 0.05
+   },
+   "pitch_deg": [
+    5,
+    15
+   ]
+  }
+ },
+ "looks": {
+  "detached_house": [
+   {
+    "id": "mlt-villa",
+    "label": "Detached two-storey villa, L plan",
+    "weight": 0.3,
+    "eras": "1960-2005",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e9d9b0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9c08a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9b58a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.08
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.6,
+     "storey_m": 3.2,
+     "width": 0.36,
+     "height": 0.56,
+     "sill_m": 0.8,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.5
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a2a26",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2a4a6b",
+       "weight": 0.18
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9a25a",
+       "weight": 0.08
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.3,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "open balcony with stone balusters or an iron rail"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 13.0,
+     "depth_m": 11.0,
+     "roof_form": "flat",
+     "plan": "L",
+     "wing_m": [
+      6.0,
+      5.0
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.8,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "mlt-bungalow",
+    "label": "Single-storey villa or bungalow",
+    "weight": 0.2,
+    "eras": "1960-1990",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e9d9b0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9c08a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9b58a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.08
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.6,
+     "storey_m": 3.3,
+     "width": 0.36,
+     "height": 0.52,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.5
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a2a26",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2a4a6b",
+       "weight": 0.18
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9a25a",
+       "weight": 0.08
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.75,
+      "membrane": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 2.0,
+     "width_share": 0.5
+    }
+   },
+   {
+    "id": "mlt-razzett",
+    "label": "Converted farmhouse round a yard, U plan",
+    "weight": 0.18,
+    "eras": "pre-1920",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#d9c08a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#c9b58a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8a27a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 4.0,
+     "storey_m": 3.4,
+     "width": 0.2,
+     "height": 0.4,
+     "sill_m": 1.2,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#6b4a32"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a2a26",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2a4a6b",
+       "weight": 0.18
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9a25a",
+       "weight": 0.08
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.3,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "stone_slab": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 14.0,
+     "depth_m": 12.0,
+     "roof_form": "flat",
+     "plan": "U",
+     "wing_m": [
+      4.5,
+      5.0
+     ]
+    }
+   },
+   {
+    "id": "mlt-modern-villa",
+    "label": "Recent white villa with large glazing, L plan",
+    "weight": 0.14,
+    "eras": "2005-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f6f5f0",
+       "weight": 0.6
+      },
+      {
+       "colour": "#ece6d4",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e9d9b0",
+       "weight": 0.2
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.2,
+     "width": 0.6,
+     "height": 0.68,
+     "sill_m": 0.3,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "membrane": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "terrace with a glass balustrade"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 13.0,
+     "depth_m": 11.0,
+     "roof_form": "flat",
+     "plan": "L",
+     "wing_m": [
+      6.0,
+      5.0
+     ]
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.5,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "mlt-gozo-farmhouse-new",
+    "label": "Recent house built in the farmhouse manner",
+    "weight": 0.12,
+    "eras": "1990-now",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e9d9b0",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#efe2c0",
+       "weight": 0.2
+      }
+     ]
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.8,
+     "storey_m": 3.2,
+     "width": 0.3,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#6b4a32"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a2a26",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2a4a6b",
+       "weight": 0.18
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9a25a",
+       "weight": 0.08
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.3,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.4,
+     "kind": "arched loggia on the upper floor"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "arcade",
+     "depth_m": 2.2,
+     "width_share": 0.6
+    }
+   },
+   {
+    "id": "mlt-dark-modern-villa",
+    "label": "Recent villa with dark cladding",
+    "weight": 0.06,
+    "eras": "2012-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#4a4c50",
+       "weight": 0.45
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.25
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.2,
+     "width": 0.6,
+     "height": 0.68,
+     "sill_m": 0.3,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#2f3033"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "membrane": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 12.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.5,
+     "width_share": 0.25
+    }
+   }
+  ],
+  "attached_house": [
+   {
+    "id": "mlt-terraced-house",
+    "label": "Terraced house with a closed timber balcony",
+    "weight": 0.3,
+    "eras": "1900-1985",
+    "note": "The gallarija, the mark of the Maltese street, cannot be drawn.",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e9d9b0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9c08a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9b58a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.08
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 3.5,
+     "width": 0.32,
+     "height": 0.5,
+     "sill_m": 1.0,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#2f4a3a"
+     },
+     "shutters": 0.5
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a2a26",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2a4a6b",
+       "weight": 0.18
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9a25a",
+       "weight": 0.08
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.2,
+     "height_m": 2.5
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.75,
+      "membrane": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "closed timber balcony (gallarija) or open stone balcony over the door"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.5,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.6,
+     "width_share": 0.3
+    }
+   },
+   {
+    "id": "mlt-maisonette",
+    "label": "Pair of maisonettes, one over the other",
+    "weight": 0.24,
+    "eras": "1960-2000",
+    "note": "The garage door beside the two front doors cannot be drawn.",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e9d9b0",
+       "weight": 0.35
+      },
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f2ead0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d9c08a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 3.1,
+     "width": 0.4,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a2a26",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2a4a6b",
+       "weight": 0.18
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9a25a",
+       "weight": 0.08
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.75,
+      "membrane": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "open balcony with an iron or aluminium rail"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 7.5,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.6,
+     "width_share": 0.35
+    }
+   },
+   {
+    "id": "mlt-old-town-house",
+    "label": "Tall old town house",
+    "weight": 0.2,
+    "eras": "pre-1920",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#d9c08a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#c9b58a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8a27a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.08
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 4.0,
+     "width": 0.32,
+     "height": 0.5,
+     "sill_m": 1.0,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#2f4a3a"
+     },
+     "shutters": 0.7
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a2a26",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2a4a6b",
+       "weight": 0.18
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9a25a",
+       "weight": 0.08
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.3,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "stone_slab": 0.2,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "closed timber balconies (gallariji), some iron balconies"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 6.0,
+     "depth_m": 16.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "mlt-semi-detached-villa",
+    "label": "Pair of semi-detached villas",
+    "weight": 0.12,
+    "eras": "1965-2000",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e9d9b0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9c08a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9b58a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.08
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.6,
+     "storey_m": 3.2,
+     "width": 0.36,
+     "height": 0.54,
+     "sill_m": 0.8,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.4
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a2a26",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2a4a6b",
+       "weight": 0.18
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9a25a",
+       "weight": 0.08
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.75,
+      "membrane": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "open balcony with stone balusters"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 17.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.8,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "mlt-village-core-house",
+    "label": "Plain old village house",
+    "weight": 0.1,
+    "eras": "pre-1900",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#d9c08a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#c9b58a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8a27a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.6,
+     "storey_m": 3.4,
+     "width": 0.24,
+     "height": 0.42,
+     "sill_m": 1.1,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#6b4a32"
+     },
+     "shutters": 0.4
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a2a26",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2a4a6b",
+       "weight": 0.18
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9a25a",
+       "weight": 0.08
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.2,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "stone_slab": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 7.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "mlt-modern-terrace",
+    "label": "Recent terraced house with dark apertures",
+    "weight": 0.04,
+    "eras": "2008-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f6f5f0",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e9d9b0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ece6d4",
+       "weight": 0.2
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 3.1,
+     "width": 0.58,
+     "height": 0.64,
+     "sill_m": 0.3,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "membrane": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "balcony with a glass balustrade"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 7.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.0,
+     "width_share": 0.3
+    }
+   }
+  ],
+  "apartment_block": [
+   {
+    "id": "mlt-infill-block",
+    "label": "Narrow apartment block on a house plot",
+    "weight": 0.42,
+    "eras": "1995-now",
+    "note": "The garage doors at the street, the set-back penthouse and the blank party walls cannot be drawn.",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e9d9b0",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2ead0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.2
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.6,
+     "storey_m": 3.0,
+     "width": 0.5,
+     "height": 0.66,
+     "sill_m": 0.2,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.95,
+     "kind": "a balcony to every flat, with a metal or glass rail"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 12.0,
+     "depth_m": 22.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.0,
+     "width_share": 0.12
+    }
+   },
+   {
+    "id": "mlt-older-flats",
+    "label": "Three- or four-storey flats of the 1960s to 1980s",
+    "weight": 0.22,
+    "eras": "1960-1990",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e9d9b0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9c08a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9b58a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.5,
+     "storey_m": 3.0,
+     "width": 0.42,
+     "height": 0.52,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     },
+     "shutters": 0.3
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a2a26",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2a4a6b",
+       "weight": 0.18
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9a25a",
+       "weight": 0.08
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.3,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.75,
+      "membrane": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "open balconies with iron or aluminium rails"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 14.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "mlt-seafront-block",
+    "label": "Seafront apartment block with glazed balconies",
+    "weight": 0.16,
+    "eras": "1975-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.45
+      },
+      {
+       "colour": "#e9d9b0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ece6d4",
+       "weight": 0.25
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.0,
+     "width": 0.64,
+     "height": 0.66,
+     "sill_m": 0.2,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#8c8c88"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 1.0,
+     "kind": "full-width balconies with glass balustrades"
+    },
+    "typical": {
+     "storeys": 8,
+     "width_m": 16.0,
+     "depth_m": 24.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.2,
+     "width_share": 0.15
+    }
+   },
+   {
+    "id": "mlt-government-housing",
+    "label": "Housing-estate block",
+    "weight": 0.1,
+    "eras": "1960-1995",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e9d9b0",
+       "weight": 0.35
+      },
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9c08a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2ead0",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.4,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a2a26",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2a4a6b",
+       "weight": 0.18
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9a25a",
+       "weight": 0.08
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "open balconies with block or iron rails"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 30.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.0,
+     "width_share": 0.06
+    }
+   },
+   {
+    "id": "mlt-valletta-tenement",
+    "label": "Old tenement with stacked timber balconies",
+    "weight": 0.1,
+    "eras": "pre-1960",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#d9c08a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#c9b58a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8a27a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.08
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 3.8,
+     "width": 0.34,
+     "height": 0.5,
+     "sill_m": 1.0,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#2f4a3a"
+     },
+     "shutters": 0.6
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a2a26",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2a4a6b",
+       "weight": 0.18
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9a25a",
+       "weight": 0.08
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "membrane": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "closed timber balconies stacked floor on floor"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 12.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    }
+   }
+  ],
+  "shop_office_lowrise": [
+   {
+    "id": "mlt-shop-under-flats",
+    "label": "Shop under a maisonette or flats",
+    "weight": 0.3,
+    "eras": "1950-now",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e9d9b0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9c08a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9b58a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 3.3,
+     "width": 0.42,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.4,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.75,
+      "membrane": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "open or closed balcony above the shop"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 8.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "mlt-old-shopfront",
+    "label": "Old shop with a timber front in a town house",
+    "weight": 0.16,
+    "eras": "pre-1940",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#d9c08a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#c9b58a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8a27a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.08
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 4.0,
+     "width": 0.32,
+     "height": 0.5,
+     "sill_m": 1.0,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#2f4a3a"
+     },
+     "shutters": 0.5
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a2a26",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2a4a6b",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.4,
+     "height_m": 2.8
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.7,
+      "stone_slab": 0.3
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.9,
+     "kind": "closed timber balconies"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 6.0,
+     "depth_m": 15.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-glazed-showroom",
+    "weight": 0.14,
+    "note": "Car, furniture and bathroom showrooms on the arterial roads."
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-precast-retail-box",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-big-box-store",
+    "weight": 0.1,
+    "note": "Supermarkets; smaller than the shared look's typical size.",
+    "typical": {
+     "width_m": 60.0,
+     "depth_m": 40.0
+    }
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.08
+   }
+  ],
+  "commercial_midrise": [
+   {
+    "id": "mlt-limestone-office",
+    "label": "Office block faced in limestone",
+    "weight": 0.18,
+    "eras": "1955-now",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e9d9b0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9c08a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9b58a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.4,
+     "storey_m": 3.5,
+     "width": 0.44,
+     "height": 0.56,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      2
+     ],
+     "frame": {
+      "colour": "#8c8c88"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 24.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.5,
+     "width_share": 0.2
+    }
+   },
+   {
+    "use": "intl-concrete-frame-office",
+    "weight": 0.26
+   },
+   {
+    "use": "intl-curtain-wall-office",
+    "weight": 0.26,
+    "note": "The business blocks of Sliema, St Julian's, Mrieħel and Ta' Xbiex."
+   },
+   {
+    "use": "intl-midrise-hotel",
+    "weight": 0.2,
+    "note": "Hotels of St Julian's, Sliema, Buġibba and Mellieħa."
+   },
+   {
+    "use": "intl-metal-panel-office",
+    "weight": 0.1
+   }
+  ],
+  "tower": [
+   {
+    "use": "intl-glass-condo-tower",
+    "weight": 0.35,
+    "note": "The few residential towers (Tigné, St Julian's, Gżira)."
+   },
+   {
+    "use": "intl-curtain-wall-tower",
+    "weight": 0.35,
+    "note": "The few office and mixed towers."
+   },
+   {
+    "use": "intl-rainscreen-tower",
+    "weight": 0.3
+   }
+  ],
+  "industrial_shed": [
+   {
+    "id": "mlt-industrial-estate-unit",
+    "label": "Flat-roofed factory unit of limestone and concrete",
+    "weight": 0.3,
+    "eras": "1960-now",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.35
+      },
+      {
+       "colour": "#d9c08a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e9d9b0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 5.0,
+     "storey_m": 4.5,
+     "width": 0.6,
+     "height": 0.3,
+     "sill_m": 2.2,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#8c8c88"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ],
+     "kind": "roller",
+     "width_m": 4.0,
+     "height_m": 4.5
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "membrane": 0.25,
+      "corrugated_metal": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 40.0,
+     "depth_m": 25.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "mlt-garage-workshop",
+    "label": "Street garage used as a workshop or store",
+    "weight": 0.18,
+    "eras": "1960-now",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e9d9b0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9c08a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9b58a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 5.0,
+     "storey_m": 4.0,
+     "width": 0.1,
+     "height": 0.1,
+     "sill_m": 1.5,
+     "frame_m": 0.07
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.2,
+     "height_m": 3.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.85,
+      "membrane": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 7.0,
+     "depth_m": 20.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-steel-portal-shed",
+    "weight": 0.2
+   },
+   {
+    "use": "intl-shed-with-office-annex",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.12
+   },
+   {
+    "use": "intl-block-workshop",
+    "weight": 0.08
+   }
+  ],
+  "farm_building": [
+   {
+    "id": "mlt-working-farmhouse",
+    "label": "Working farmhouse round a yard, L plan",
+    "weight": 0.26,
+    "eras": "pre-1940",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#d9c08a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#c9b58a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8a27a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 4.0,
+     "storey_m": 3.4,
+     "width": 0.18,
+     "height": 0.36,
+     "sill_m": 1.3,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      2
+     ],
+     "frame": {
+      "colour": "#6b4a32"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7a2a26",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.22
+      },
+      {
+       "colour": "#2a4a6b",
+       "weight": 0.18
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c9a25a",
+       "weight": 0.08
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "stone_slab": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 14.0,
+     "depth_m": 6.0,
+     "roof_form": "flat",
+     "plan": "L",
+     "wing_m": [
+      5.0,
+      6.0
+     ]
+    }
+   },
+   {
+    "id": "mlt-field-room",
+    "label": "Field room",
+    "weight": 0.24,
+    "eras": "pre-now",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#d9c08a",
+       "weight": 0.35
+      },
+      {
+       "colour": "#c9b58a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8a27a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 4.0,
+     "storey_m": 2.8,
+     "width": 0.1,
+     "height": 0.1,
+     "sill_m": 1.2,
+     "frame_m": 0.07
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.3
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.6,
+      "stone_slab": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 4.5,
+     "depth_m": 4.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "mlt-livestock-unit",
+    "label": "Low block-built livestock unit",
+    "weight": 0.22,
+    "eras": "1965-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#d9cfae",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.3
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 4.0,
+     "storey_m": 3.2,
+     "width": 0.4,
+     "height": 0.2,
+     "sill_m": 2.0,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.6,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "corrugated_metal": 0.35,
+      "fibre_cement": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 40.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "mlt-farm-store",
+    "label": "Farm store or garage with a steel door",
+    "weight": 0.18,
+    "eras": "1970-now",
+    "wall": {
+     "material": "stone_ashlar",
+     "palette": [
+      {
+       "colour": "#e9d9b0",
+       "weight": 0.4
+      },
+      {
+       "colour": "#e2cfa0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d9c08a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9b58a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 5.0,
+     "storey_m": 4.0,
+     "width": 0.1,
+     "height": 0.1,
+     "sill_m": 1.5,
+     "frame_m": 0.07
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      }
+     ],
+     "kind": "roller",
+     "width_m": 3.2,
+     "height_m": 3.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.85,
+      "corrugated_metal": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b8b4aa",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9a9790",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7175",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.1
+   }
+  ]
+ }
+}

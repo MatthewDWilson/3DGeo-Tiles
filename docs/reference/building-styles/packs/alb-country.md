@@ -1,0 +1,8 @@
+# alb-country (Albania): first draft, writer's general knowledge, no sources, not the survey
+- Looks: 48 (22 shared `intl-`, 26 own). Own: 7 detached, 6 attached, 4 apartment, 2 shop, 1 mid-rise, 1 industrial, 5 farm; towers are all shared.
+- Most characteristic: the two- or three-storey concrete-frame house with hollow-brick infill, rendered under low tiles (0.26), unfinished with bare brick and columns left for another floor (0.18), or with a flat terrace roof (0.16); five-storey bare-brick blocks of the communist decades; tall developer blocks in strong colours (0.34) and Tirana's repainted fronts; white holiday-flat blocks on the coast; stone houses of the south.
+- Regions that would need their own pack: Tirana and Durrës; the coast (Vlorë, Sarandë, the Riviera); the south (Gjirokastër, Berat, Përmet: stone, stone slab roofs); Korçë and the south-east; the northern mountains.
+- Least sure of: the whole attached-house class (row houses are not a strong type in Albania); the shares of unfinished and flat-roofed houses; the 1930s rendered block (mostly public buildings); the tower mix (the shared precast tower stands in for rendered frame towers); all colours.
+- Dark variants: rare; one low-weight dark detached look (0.05) and one dark row look (0.08), both guesses.
+- Materials missing: pale silicate brick (given as a pale colour of `brick`); plastic-film greenhouses, very common on the lowland, have no material and are left out; concrete bunkers are left out.
+- The format cannot express: the bare concrete frame around brick infill; open ground floors and columns standing above the roof; water tanks on roofs; fronts painted in patterns of several colours; balconies glazed in flat by flat.
