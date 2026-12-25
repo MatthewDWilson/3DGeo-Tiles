@@ -6,189 +6,189 @@
  "looks": {
   "arm-basalt-village-house": {
    "description": "A low house of dark grey basalt rubble in lime mortar with a fibre-cement or tin roof, in the high villages round Lake Sevan and on the plateaux.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Basalt is named with tuff as the country's building stone (arm-12); Gegharkunik marz, round Lake Sevan, has 9.9% of the houses (arm-1). Weight .10 (was .08); the fibre-cement sheet roof is supported only in kind (arm-23, arm-27). Otherwise judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-black-tuff-house": {
    "description": "A house of black or dark grey tuff, often with red or orange tuff at the corners, window surrounds and cornice; the house of Gyumri and the Shirak plain, and common in Aragatsotn. The country's own dark variant.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Black tuff is the stone of 19th-century Gyumri and of old public buildings (arm-12, arm-13, arm-16). Shirak marz has 9.5% of the country's houses (arm-1) and not all are of black tuff, so the weight is cut from .10 to .06. Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-block-outbuilding": {
    "description": "A bare-block store, garage, fruit-drying room or animal shed in the yard of a household in the Ararat valley.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (ARM.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-collective-livestock-shed": {
    "description": "A long, low cattle, sheep or poultry shed of tuff block or precast panel under fibre-cement sheet; many are derelict.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (ARM.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-farmhouse-byre-below": {
    "description": "A village household's house: byre, store and cellar on the ground floor, living rooms above behind a balcony with an outside stair.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (ARM.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
+  },
+  "arm-five-storey-panel-block": {
+   "description": "A four or five-storey walk-up block of large concrete panels, grey with the joints showing, some panels faced or tinted in tuff colours, balconies glazed in one by one, a low pitched roof.",
+   "evidence": "Added after the survey: 1,075 panel blocks have three to five storeys, 10% of blocks of three storeys or more (arm-1), and the draft had no look for them. Colours, windows and the low pitched roof are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-garden-house": {
    "description": "A small summer house on a garden plot outside Yerevan or another town: block or tuff, a room over a store, an open terrace.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (ARM.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-gyumri-black-tuff-town-house": {
    "description": "One house of a street in old Gyumri: black tuff walls with red tuff bands, arches and cornice, a carved door, a timber or iron balcony over the gateway.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "The Kumayri district of Gyumri has more than a thousand buildings of the 19th and early 20th centuries in red and black tuff, nearly all of which survived 1988 (arm-16). One town only: weight cut from .20 to .16. Storeys, balcony and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
-  },
-  "arm-late-soviet-stone-faced-block": {
-   "description": "A nine to twelve-storey frame block of the 1970s and 1980s with tuff-faced end walls and bands of loggias across the front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-new-stone-and-glass-office": {
    "description": "A new business centre, bank or hotel in central Yerevan: thin tuff or travertine facing between tall dark-framed windows.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (ARM.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-new-stone-clad-block": {
    "description": "A new block of eight to fourteen storeys: a concrete frame faced with thin sawn tuff or travertine, large windows, glass balcony fronts, shops below.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Weight cut from .16 to .07: only 6% of multi-apartment buildings were commissioned in 2001 to 2020 and 95 monolithic buildings had nine storeys or more in 2020 (arm-1). Central Yerevan has had many new multi-storey buildings since 2000 (arm-14) and the figures stop before the present boom, so the weight is kept above the count. Stone facing and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-new-stone-clad-house": {
    "description": "A new house on the edge of Yerevan or in the Ararat valley: two storeys faced with sawn tuff or cream travertine, arched windows or a columned entrance, a metal-tile roof, an L-shaped plan behind a high wall and gate.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The statistics give no building period for houses; only 1% of multi-apartment buildings date from 2011 to 2020 (arm-1), so the weight is cut from .12 to .10.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-new-stone-clad-tower": {
    "description": "A new residential tower of Yerevan: a concrete frame faced with sawn tuff or travertine, glass balcony fronts, fourteen to twenty-two storeys.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Central Yerevan has had many new multi-storey buildings since 2000 (arm-14); the 2020 statistics count 95 monolithic buildings of nine storeys or more (arm-1). Height, stone facing, colours and the weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-old-quarter-row-house": {
    "description": "One house of a row in the older low districts of Yerevan and the provincial towns: a single storey of stone or mud brick, rendered or tuff-faced, wall to wall on a narrow street with a yard behind.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Kond in Yerevan is described as narrow streets of houses with walls of clay and small stones and simple wooden balconies (arm-12, arm-18). Such houses are counted as houses in the statistics, so the weight (.18, was .22) is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-open-hay-barn": {
    "description": "A tall hay store beside the house: a tin roof and part-sheeted sides on steel or timber posts over a low stone wall.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (ARM.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-post-earthquake-block": {
-   "description": "A three to five-storey rendered block built after the 1988 earthquake in Gyumri, Spitak and Vanadzor, in districts of repeated blocks with pitched metal roofs.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "description": "A three to five-storey block of monolithic concrete, rendered, built after the 1988 earthquake in Gyumri, Spitak and Vanadzor under a four-storey limit, in districts of repeated blocks.",
+   "evidence": "Weight raised from .05 to .09: 1,001 blocks of three to five storeys are of monolithic concrete (9.5%), 475 of all monolithic blocks are in Gyumri and 349 in Vanadzor (arm-1); rebuilding after 1988 was limited to four storeys (arm-17). Render, colours and the pitched roof are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-rendered-house": {
    "description": "A one or two-storey house of block or rubble stone, rendered and painted pale, with a veranda and a low tin or fibre-cement roof; usual in the Ararat valley villages.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Weight raised from .20 to .24: 22% of the country's houses are in Ararat and Armavir marzes and 18% in Lori and Tavush (arm-1), where the literature has whitewashed or plastered houses (arm-11, arm-20). The share of rendered against stone-faced houses is not recorded anywhere; form, roof and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-shop": {
    "description": "A single-storey grocery, bakery, pharmacy or cafe of block or tuff with a glazed front and a signboard.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (ARM.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-soviet-factory-hall": {
    "description": "A standard factory hall of precast columns and panels, often with tuff end walls and bands of glazing; a large share stand empty.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "The survey found only that factories were many and many are gone: 130 destroyed in 1988 (arm-17), one in Dilijan empty since the 1990s (arm-20). The building itself, its weight and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-soviet-tuff-department-store": {
    "description": "A two-storey department store, house of services, canteen or cinema of the 1960s to 1980s: a concrete frame with tuff-faced walls and wide bands of glazing.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (ARM.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-soviet-tuff-office": {
    "description": "An administration, institute, ministry or bank of the 1930s to 1980s faced with pink or orange tuff: an arcade or tall arched openings at the base, carved bands, close-set tall windows.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Soviet government and civic buildings of Yerevan are of tuff, neoclassical from 1926 to the 1950s and modernist later (arm-12, arm-14); Vanadzor's centre was rebuilt with administrative buildings in the 1950s (arm-21). No count: the weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-stalin-era-tuff-block": {
    "description": "A three to five-storey block of finely cut pink tuff with arched ground-floor openings, carved capitals and cornices, and arched loggias, on the central streets of Yerevan, Gyumri and Vanadzor.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "8.7% of multi-apartment buildings were commissioned by 1950 and 29% in 1951 to 1970 (arm-1); Soviet buildings of the 1920s to 1950s in Yerevan are of tuff in a neoclassical manner (arm-12, arm-14). Weight .10 (was .12); arches, colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-stone-byre": {
    "description": "A low byre of rubble basalt or tuff offcuts with a tin lean-to roof, hay and dung-fuel cakes stacked beside or on top.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (ARM.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-stone-town-house-balcony": {
    "description": "One house of an old street in Goris, Dilijan, Meghri or Ashtarak: two storeys of stone with arched ground-floor openings and a carved timber balcony across the upper floor.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Old houses with carved wooden balconies are described in Dilijan, Lori and Syunik, with gabled tile roofs in Dilijan (arm-11, arm-20). Weight .14 (was .18): judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-townhouse-new": {
    "description": "One house of a row in a new estate in or near Yerevan, faced with sawn tuff or travertine.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. Only 1% of multi-apartment buildings were commissioned in 2011 to 2020 (arm-1); weight cut from .12 to .07.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-tuff-house": {
    "description": "The ordinary Armenian house: one or two storeys of squared pink or orange tuff blocks with pointed joints, a glazed or open balcony upstairs, a low hipped roof of seamed tin.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Tuff is the dominant building stone of Yerevan and Gyumri (arm-13) and houses are large (mean 167 m2 in total area, arm-1), which fits two storeys. No statistic gives the wall or roof material of houses: the weight (.32, was .30), the tin roof and the colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-tuff-shop-row": {
    "description": "A one or two-storey tuff building on an old trading street (Gyumri, Yerevan, Goris, Vanadzor): arched shop openings below, rooms above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (ARM.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-tuff-walk-up-block": {
    "description": "The commonest flat: a four or five-storey walk-up block of the 1950s to 1970s with walls of tuff blocks, balconies glazed in and extended one by one, a low tin roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Weight raised from .28 to .34. Of 10,536 blocks of three storeys or more, 5,445 are stone-walled blocks of three to five storeys (52%), and blocks of three to five storeys have pitched roofs in 90% of cases (2020 statistics, arm-1). Stone series of 1958 to 1970 have 2.7 m storeys and plans of 35 to 50 m by 11 m (arm-7), and a later series ran to 1988 (arm-9). This look shares the stone blocks with arm-stalin-era-tuff-block. Tuff colours, roof covering and balconies are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-tuff-workshop": {
    "description": "A single-storey workshop, garage, winery building or store with walls of tuff blocks and metal gates.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey (ARM.md) found no statistics and no description for this type, and no photograph could be viewed. The weight, colours, sizes and window figures are the writer's estimate.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-two-family-tuff-house": {
    "description": "A single-storey pair of flats of tuff under one hipped roof, in factory and state-farm settlements and resettlement villages. Drawn as the pair.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Weight raised from .28 to .45. The 2020 housing statistics count 8,647 multi-apartment buildings of one storey (3,796) and two storeys (4,851): 89% have stone walls and 87% pitched roofs, and three quarters are in villages (arm-1). Taking them as this look is the compiler's reading; hip against gable, the tin roof and the colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-two-storey-tuff-flats": {
    "description": "A two or three-storey block of eight to sixteen flats in tuff with a hipped roof, in the industrial and mining towns (Alaverdi, Kapan, Kajaran, Vanadzor).",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "4,851 multi-apartment buildings have two storeys, 89% of them stone (arm-1); most are taken as attached houses and a share as small blocks, which is the compiler's split. Weight .08 (was .07). Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   },
   "arm-village-balcony-house": {
    "description": "A village house of rough stone with cut-stone corners: stores and byre below, living rooms above behind a full-width timber or iron balcony reached by an outside stair. Usual in Lori, Tavush, Syunik and Vayots Dzor.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Armenia, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Wooden balconies and outside stairs are described for the old houses of Lori, Dilijan and Syunik (arm-11, arm-12); those of Lori are said to be whitewashed, so the bare-stone variant drawn here is cut from .14 to .12. Weight, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/ARM.md"
   }
  }
 }

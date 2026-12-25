@@ -6,171 +6,171 @@
  "looks": {
   "fra-commerce-brique": {
    "description": "A shopfront under a red-brick front: the north, Picardy, Toulouse and Albi (pink brick).",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Judgement: the survey found no source that describes or counts this look.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-commerce-enduit": {
    "description": "The shop of every high street: a shopfront across the ground floor of a rendered house, two floors of shuttered windows above.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Shopfronts in the ground floor of street houses (fra-14). The weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-commerce-pierre": {
    "description": "A shopfront under a dressed-limestone front, in the centres of stone-built towns.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Judgement: the survey found no source that describes or counts this look.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-ferme-brique-cour": {
    "description": "The closed brick farm of Flanders, Artois and Picardy: low ranges round a yard under pantiles, some whitewashed.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. U plan stands for the closed yard.",
+   "evidence": "U plan stands for the closed yard.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-ferme-pierre": {
    "description": "The long stone farmhouse with house and byre in one range (the longère of the west and its cousins elsewhere).",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The roof mix stands for several regions.",
+   "evidence": "The single-storey long farmhouse with house and byre in line, in the local stone (fra-21); roofs by region (fra-20, fra-25). Drawn with two floors and weighted by judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-grange-pierre": {
    "description": "The rubble-stone barn with one tall cart door, in every farmyard of the stone regions.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Judgement: the survey found no source that describes or counts this look.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-hangar-bardage-bois": {
    "description": "The modern cattle shed: a steel or timber frame, spaced vertical boards above a block base, a grey fibre-cement roof.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Fibre-cement sheet roofs in grey or anthracite and neutral cladding on modern farm buildings (fra-11, fra-15). Timber boarding and the weight are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-immeuble-ancien-enduit": {
    "description": "The plaster-fronted building of old town centres and faubourgs (Lyon, Marseille, Toulouse, the Paris faubourgs): four or five floors of shuttered windows, shops below.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Raised from 0.15: by building, not dwelling, 45% of the apartment buildings standing in 1999 dated from before 1949, with 4 to 5 dwellings each (fra-9). Its look is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-immeuble-brique-hbm": {
    "description": "The red or buff brick social housing block (HBM) of the Paris ring and the northern cities: six or seven floors around a court.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. U plan stands for the court.",
+   "evidence": "Brick social housing of 1921-1939, about six storeys, on the Paris ring (fra-26). The weight is judgement. U plan stands for the court.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-immeuble-commercial-pierre": {
    "description": "Offices, banks and stores in the stone buildings of city centres: the Haussmann type with larger windows and a zinc mansard.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Judgement: the survey found no source that describes or counts this look.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-immeuble-haussmannien": {
    "description": "The cut-limestone apartment building of Paris and the big provincial cities: six floors, tall French windows, iron balconies on the second and fifth floors, a zinc mansard.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Zinc is drawn as standing-seam metal.",
+   "evidence": "Paris type, regulated and uniform (fra-19), under zinc or slate mansards with dormers (fra-27). Weight cut from 0.12: flats from before 1919 are 8% of flats (fra-3). Storeys, balconies and colours are judgement. Zinc is drawn as standing-seam metal.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
+  },
+  "fra-maison-ancienne-enduite": {
+   "description": "The detached house from before 1946 whose rubble walls are lime rendered: two floors, regular shuttered windows, the roof of the region.",
+   "evidence": "Era weight fitted to the 2023 census (fra-3: 13.9% of houses date from before 1919, 9.4% from 1919-1945, 16.8% from 1946-1970, 60% from 1971 on). New look: the draft had too few old houses. Lime render over rubble is the rule on old masonry (fra-14, fra-16). Its share against bare stone is judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-maison-brique-nord": {
    "description": "One house of a row: the red-brick house of Lille, the mining basin (corons), Picardy and Upper Normandy, narrow and deep, with a pantile roof.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Weight follows the population of the north, by judgement.",
+   "evidence": "Narrow two-storey brick houses in long rows (fra-22); Flemish pantiles north of the Somme (fra-20). The weight follows the population of the north, by judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
-  },
-  "fra-maison-contemporaine-toit-plat": {
-   "description": "The architect's or builder's cube of the last twenty years: smooth white render with anthracite frames; a share is dark grey or has dark panels.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Dark houses are rare in France; this look carries the dark share (about 0.3 of its palette).",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-maison-de-bourg-pierre": {
    "description": "One house of a row: the limestone street house of market towns from the Loire to Burgundy and Bordeaux, dressed stone front, tall shuttered windows.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Stone street fronts of other stones (granite, sandstone) are folded in.",
+   "evidence": "The single-storey limestone rows of Bordeaux are the one stone row type with a source (fra-31); this two-storey look and its weight are judgement. Stone street fronts of other stones (granite, sandstone) are folded in.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-maison-de-ville-ardoise": {
    "description": "One house of a row: the white rendered town house of Brittany, the Loire and Normandy, with granite or tuffeau surrounds and a steep slate roof.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Judgement: the survey found no source that describes or counts this look.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-maison-de-ville-crepi": {
    "description": "One house of a row: the two-storey rendered house built wall to wall along the streets of towns and inner suburbs, door straight onto the pavement.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Form, render and roof as the Chevreuse guide describes street houses: ground floor and one or two floors, two-pitch roof in flat or interlocking tile, neutral and pale ochre render (fra-14). Weight cut from 0.28 to make room for estate rows; the weight and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-maison-de-ville-sud": {
    "description": "One house of a row: the tall narrow rendered house of southern towns and villages, three floors, shutters on every window, a low barrel-tile roof with a tiled eaves course.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Judgement: the survey found no source that describes or counts this look.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-maison-pierre-rurale": {
    "description": "The long stone house of villages and hamlets all over the country: rubble limestone, granite or sandstone, small shuttered windows, a roof of whatever the region uses.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The roof mix stands for several regions at once and is judgement.",
+   "evidence": "Era weight fitted to the 2023 census (fra-3: 13.9% of houses date from before 1919, 9.4% from 1919-1945, 16.8% from 1946-1970, 60% from 1971 on). Raised from 0.10 because houses from before 1946 are 23% of all houses. Regional roofs from fra-20 and fra-25; the long single-storey farm-type house from fra-21. The stone left bare, the roof mix and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-maisons-en-bande": {
    "description": "One house of a row: rendered rows of identical houses in post-war and recent estates, each with a garage door beside the front door.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Raised from 0.20: six houses in ten date from after 1970 (fra-3) and grouped houses were a third of the houses started in 2025 (fra-8). The census does not separate attached houses, so the size of the rise is judgement. Concrete tile cut (fra-11).",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-mas-enduit": {
    "description": "The mas or bastide of the south: thick rendered walls, small shuttered windows facing south, low barrel-tile roofs, wings added over time.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "South-facing block with narrow openings, two-pitch roof, lime render and L or U additions (fra-24). The weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-pavillon-crepi-ardoise": {
    "description": "The house of Brittany, the Loire country, Normandy and much of the north-west: white render, a steep slate gable roof, often stone-coloured surrounds.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The share stands for the slate-roofed west and north-west and is judgement.",
+   "evidence": "Era weight fitted to the 2023 census (fra-3: 13.9% of houses date from before 1919, 9.4% from 1919-1945, 16.8% from 1946-1970, 60% from 1971 on). The type is described for Brittany and Loire-Atlantique (fra-28) and slate regions are named in fra-25; slate is 17% of the tile-and-slate market for all buildings (fra-11), so the weight was cut from 0.17 to 0.13. Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-pavillon-crepi-tuile": {
    "description": "The ordinary French suburban and village house since the 1950s: rendered block walls in cream or beige, one floor with rooms in the roof, a tiled gable roof, shuttered windows.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Its national share is judgement; no count was looked up.",
+   "evidence": "Era weight fitted to the 2023 census (fra-3: 13.9% of houses date from before 1919, 9.4% from 1919-1945, 16.8% from 1946-1970, 60% from 1971 on). Clay tile covers 74% of houses (fra-10) and concrete is about 9% of the tile market (fra-11), so the draft's half concrete tile was cut. Rendered block walls: fra-10, fra-12, fra-17. Its share against the slate and southern looks, the colours and the windows are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-pavillon-en-l": {
    "description": "The catalogue house of recent estates (lotissements): two floors, smooth render, a garage wing forward of the front making an L.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The wing stands for the attached garage, which the format cannot name.",
+   "evidence": "Era weight fitted to the 2023 census (fra-3: 13.9% of houses date from before 1919, 9.4% from 1919-1945, 16.8% from 1946-1970, 60% from 1971 on). It now also stands for recent houses: 93.6% of new detached houses still get a pitched roof (fra-8). Concrete tile cut as for the pavillon (fra-10, fra-11). The wing stands for the attached garage, which the format cannot name; plan and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-pavillon-meuliere": {
    "description": "The house of the older Paris suburbs: brown millstone (meulière) walls with brick bands, two floors on a raised basement, a steep tiled roof with deep eaves.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. Common around Paris; its national weight is judgement. Millstone is drawn as rubble stone.",
+   "evidence": "Millstone houses of the Paris suburbs, 19th century to the 1930s, sometimes with brick (fra-23). Cut from 0.07: only 19% of dwellings in the Paris urban unit are houses (fra-1). The weight is still judgement. Millstone is drawn as rubble stone.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-residence-balcons": {
    "description": "The private or social residence of the 1960s to 1980s: a rendered concrete block of four to six floors with balconies running along the front and roller shutters.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. All of it is judgement.",
+   "evidence": "Flats built 1946-1990 are 53% of all flats (fra-3), fewer by building; this look and the shared slab block carry them at 0.41 together. No source describes the private blocks of those years: the look is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-residence-recente": {
-   "description": "The apartment block of recent urban schemes: four or five floors, white render with grey or dark panels, grey frames, projecting or recessed balconies, a set-back top floor.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. The set-back attic floor cannot be stated.",
+   "description": "The apartment block of recent schemes: four or five floors, white render with grey or dark panels, grey frames, projecting or recessed balconies, a low tiled or zinc roof.",
+   "evidence": "Roof changed from flat to pitched: in new collective housing pitched timber roofs cover 65.6% of roof area (fra-8). Flats since 1991 are 31% of flats (fra-3). The look is judgement; the set-back attic floor cannot be stated.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-usine-brique-sheds": {
    "description": "The older brick factory and workshop of the textile and metal towns (the north, Lyon, the east), under saw-tooth or tiled roofs.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. How many remain in use is not known to the writer.",
+   "evidence": "How many remain in use is not known to the writer.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   },
   "fra-villa-sud-tuile-canal": {
    "description": "The house of Provence, Languedoc, the Côte d'Azur and the south-west: ochre or pink render, a low-pitched barrel-tile roof, an L plan with a covered terrace in the angle.",
-   "evidence": "Writer's general knowledge, not the survey; no sources consulted. L plan and sizes are judgement.",
+   "evidence": "Era weight fitted to the 2023 census (fra-3: 13.9% of houses date from before 1919, 9.4% from 1919-1945, 16.8% from 1946-1970, 60% from 1971 on). Canal tile south of the line Nantes-Grenoble (fra-11, fra-20); true canal tiles are only about 10% of clay tile sales (fra-11), so two fifths of the roof are now southern interlocking tile. Weight, L plan, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: this country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/FRA.md"
   }
  }
 }

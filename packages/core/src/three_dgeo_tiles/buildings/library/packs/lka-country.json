@@ -1,27 +1,27 @@
 {
  "format": 1,
  "id": "lka-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "lka-country",
  "name": "Sri Lanka",
- "description": "All of Sri Lanka as one first draft: single-storey plastered houses with verandas under red clay tiles or asbestos-cement sheets, two-storey suburban houses, plantation line rooms, two-storey shop rows with pavement canopies, Colombo's white apartment towers, and block sheds under sheet roofs.",
+ "description": "All of Sri Lanka in one pack, weighted by the 2024 census: single-storey plastered houses with verandas under grey asbestos-cement sheets or red clay tiles, a smaller share of two-storey houses, plantation line rooms, walk-up flats, two-storey shop rows with pavement canopies, Colombo's apartment towers, and block sheds under sheet roofs.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
-  "confidence": "low",
-  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in Sri Lanka, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. The roof-material split and the attached and apartment classes are the weakest."
+  "survey": "docs/reference/building-styles/LKA.md",
+  "confidence": "medium",
+  "note": "Revised from the country-level survey of 25 December 2026 (22 sources, 4 of them statistics). The house and apartment weights rest on the 2024 census of 6.03 million occupied housing units (lka-1, lka-2): 82% one-storey single houses, 12.5% two-storey, 2.7% attached at ground level and 1.6% on upper floors; roofs 53% asbestos-cement sheet, 34% tile, 7% concrete; walls 47% cement block and 46% brick. The census does not record plaster, roof form or building age and does not name line rooms, so the division between looks inside a class is the writer's arithmetic. Every colour, size, window and roof form is judgement; no photograph could be viewed. Shops, mid-rise buildings, sheds and farm buildings have no statistics and stay judgement. no_lidar is read off the looks' typical buildings and weights, except the storeys of houses, which are the census shares. Nothing is measured from a built site and no person has checked it."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.644,
-    "2": 0.304,
-    "3": 0.052
+    "1": 0.86,
+    "2": 0.13,
+    "3": 0.01
    },
    "storey_m": 3.0,
    "roof_forms": {
-    "hip": 0.6,
-    "gable": 0.32,
-    "shed": 0.08
+    "hip": 0.49,
+    "gable": 0.47,
+    "shed": 0.04
    },
    "pitch_deg": [
     8.0,
@@ -30,16 +30,16 @@
   },
   "attached_house": {
    "storeys": {
-    "1": 0.508,
-    "2": 0.32,
-    "3": 0.144,
-    "4": 0.028
+    "1": 0.604,
+    "2": 0.288,
+    "3": 0.092,
+    "4": 0.016
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "gable": 0.7,
+    "gable": 0.76,
     "shed": 0.16,
-    "flat": 0.14
+    "flat": 0.08
    },
    "pitch_deg": [
     10.0,
@@ -48,14 +48,14 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.114,
-    "4": 0.342,
-    "5": 0.114,
-    "6": 0.054,
-    "8": 0.162,
-    "10": 0.086,
-    "12": 0.096,
-    "14": 0.032
+    "3": 0.144,
+    "4": 0.432,
+    "5": 0.144,
+    "6": 0.038,
+    "8": 0.114,
+    "10": 0.056,
+    "12": 0.054,
+    "14": 0.018
    },
    "storey_m": 3.0,
    "roof_forms": {
@@ -101,19 +101,19 @@
   },
   "tower": {
    "storeys": {
-    "11": 0.03,
-    "14": 0.09,
-    "17": 0.03,
-    "20": 0.08,
+    "11": 0.024,
+    "14": 0.072,
+    "17": 0.024,
+    "20": 0.084,
     "24": 0.05,
-    "25": 0.24,
-    "28": 0.04,
-    "30": 0.23,
-    "35": 0.12,
+    "25": 0.252,
+    "28": 0.042,
+    "30": 0.234,
+    "35": 0.126,
     "36": 0.05,
-    "42": 0.04
+    "42": 0.042
    },
-   "storey_m": 3.3,
+   "storey_m": 3.2,
    "roof_forms": {
     "flat": 1
    }
@@ -141,8 +141,8 @@
    },
    "storey_m": 2.9,
    "roof_forms": {
-    "gable": 0.54,
-    "hip": 0.46
+    "gable": 0.61,
+    "hip": 0.39
    },
    "pitch_deg": [
     18.0,
@@ -153,9 +153,113 @@
  "looks": {
   "detached_house": [
    {
+    "id": "lka-sheet-roof-house",
+    "label": "Single-storey rendered house, asbestos-sheet roof",
+    "weight": 0.34,
+    "eras": "1970-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.263
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.211
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.105
+      },
+      {
+       "colour": "#e9c39a",
+       "weight": 0.105
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.105
+      },
+      {
+       "colour": "#a9c8dc",
+       "weight": 0.053
+      },
+      {
+       "colour": "#e6b8a8",
+       "weight": 0.053
+      },
+      {
+       "colour": "#c9c2b0",
+       "weight": 0.105
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 3.0,
+     "width": 0.42,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.95,
+      "corrugated_metal": 0.05
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9892",
+       "weight": 0.5
+      },
+      {
+       "colour": "#7d7b76",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.5,
+     "width_share": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 18.0
+    }
+   },
+   {
     "id": "lka-tile-roof-house",
     "label": "Single-storey rendered house, clay-tile roof",
-    "weight": 0.26,
+    "weight": 0.22,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -260,44 +364,24 @@
     }
    },
    {
-    "id": "lka-sheet-roof-house",
-    "label": "Single-storey rendered house, asbestos-sheet roof",
-    "weight": 0.22,
-    "eras": "1970-now",
+    "id": "lka-bare-block-house",
+    "label": "Unplastered block or brick house, sheet roof",
+    "weight": 0.13,
+    "eras": "1985-now",
     "wall": {
-     "material": "render_smooth",
+     "material": "concrete_block",
      "palette": [
       {
-       "colour": "#f3f0e8",
-       "weight": 0.263
+       "colour": "#a8a59c",
+       "weight": 0.4
       },
       {
-       "colour": "#efe6cf",
-       "weight": 0.211
+       "colour": "#b9b4aa",
+       "weight": 0.3
       },
       {
-       "colour": "#ecd9a0",
-       "weight": 0.105
-      },
-      {
-       "colour": "#e9c39a",
-       "weight": 0.105
-      },
-      {
-       "colour": "#b9d6b0",
-       "weight": 0.105
-      },
-      {
-       "colour": "#a9c8dc",
-       "weight": 0.053
-      },
-      {
-       "colour": "#e6b8a8",
-       "weight": 0.053
-      },
-      {
-       "colour": "#c9c2b0",
-       "weight": 0.105
+       "colour": "#a4553a",
+       "weight": 0.3
       }
      ]
     },
@@ -305,11 +389,11 @@
      "lightness": 0.15
     },
     "windows": {
-     "shape": "landscape",
-     "bay_m": 3.2,
-     "storey_m": 3.0,
-     "width": 0.42,
-     "height": 0.42,
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.33,
+     "height": 0.4,
      "sill_m": 0.9,
      "frame_m": 0.05
     },
@@ -317,22 +401,26 @@
      "palette": [
       {
        "colour": "#6b4a32",
-       "weight": 0.5
+       "weight": 0.4
       },
       {
-       "colour": "#8a6a4a",
-       "weight": 0.3
+       "colour": "#2f5a8a",
+       "weight": 0.2
       },
       {
-       "colour": "#4a3426",
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
        "weight": 0.2
       }
      ]
     },
     "roof": {
      "materials": {
-      "fibre_cement": 0.8,
-      "corrugated_metal": 0.2
+      "fibre_cement": 0.85,
+      "corrugated_metal": 0.15
      },
      "fallback_palette": [
       {
@@ -348,25 +436,20 @@
        "weight": 0.2
       }
      ],
-     "eaves_m": 0.6
-    },
-    "porch": {
-     "kind": "veranda",
-     "depth_m": 1.5,
-     "width_share": 0.5
+     "eaves_m": 0.4
     },
     "typical": {
      "storeys": 1,
-     "width_m": 10.0,
-     "depth_m": 8.0,
+     "width_m": 8.0,
+     "depth_m": 6.0,
      "roof_form": "gable",
-     "pitch_deg": 18.0
+     "pitch_deg": 15.0
     }
    },
    {
     "id": "lka-two-storey-house",
     "label": "Two-storey rendered house",
-    "weight": 0.18,
+    "weight": 0.11,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -438,9 +521,9 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.4,
-      "fibre_cement": 0.4,
-      "concrete_slab": 0.2
+      "fibre_cement": 0.45,
+      "concrete_slab": 0.3,
+      "clay_pantile": 0.25
      },
      "fallback_palette": [
       {
@@ -478,7 +561,7 @@
    {
     "id": "lka-l-plan-veranda-house",
     "label": "House with a front wing and veranda, L plan",
-    "weight": 0.1,
+    "weight": 0.11,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -550,9 +633,9 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.5,
-      "fibre_cement": 0.4,
-      "corrugated_metal": 0.1
+      "fibre_cement": 0.5,
+      "clay_pantile": 0.45,
+      "corrugated_metal": 0.05
      },
      "fallback_palette": [
       {
@@ -589,183 +672,9 @@
     }
    },
    {
-    "id": "lka-bare-block-house",
-    "label": "Unplastered block or brick house, sheet roof",
-    "weight": 0.1,
-    "eras": "1985-now",
-    "wall": {
-     "material": "concrete_block",
-     "palette": [
-      {
-       "colour": "#a8a59c",
-       "weight": 0.4
-      },
-      {
-       "colour": "#b9b4aa",
-       "weight": 0.3
-      },
-      {
-       "colour": "#a4553a",
-       "weight": 0.3
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.0,
-     "storey_m": 2.8,
-     "width": 0.33,
-     "height": 0.4,
-     "sill_m": 0.9,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.4
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a6a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "fibre_cement": 0.6,
-      "corrugated_metal": 0.4
-     },
-     "fallback_palette": [
-      {
-       "colour": "#9a9892",
-       "weight": 0.5
-      },
-      {
-       "colour": "#7d7b76",
-       "weight": 0.3
-      },
-      {
-       "colour": "#5e5e5a",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.4
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 8.0,
-     "depth_m": 6.0,
-     "roof_form": "gable",
-     "pitch_deg": 15.0
-    }
-   },
-   {
-    "id": "lka-modern-box-house",
-    "label": "Modern white house with low-pitch or flat roof",
-    "weight": 0.08,
-    "eras": "2005-now",
-    "note": "The palette's grey and charcoal shares are the only dark variant.",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f3f0e8",
-       "weight": 0.5
-      },
-      {
-       "colour": "#e6e0d2",
-       "weight": 0.2
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.2
-      },
-      {
-       "colour": "#4b4d50",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.5,
-     "storey_m": 3.1,
-     "width": 0.55,
-     "height": 0.5,
-     "sill_m": 0.8,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a3426",
-       "weight": 0.2
-      }
-     ],
-     "kind": "single",
-     "width_m": 1.1,
-     "height_m": 2.3
-    },
-    "roof": {
-     "materials": {
-      "standing_seam": 0.5,
-      "concrete_slab": 0.5
-     },
-     "fallback_palette": [
-      {
-       "colour": "#5e5e5a",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.3
-      },
-      {
-       "colour": "#a39f97",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.6
-    },
-    "balcony": {
-     "share": 0.5,
-     "kind": "glass-railed balcony"
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 10.0,
-     "depth_m": 11.0,
-     "roof_form": "shed",
-     "pitch_deg": 8.0
-    }
-   },
-   {
     "id": "lka-old-veranda-bungalow",
     "label": "Old bungalow with a deep pillared veranda, U plan",
-    "weight": 0.06,
+    "weight": 0.05,
     "eras": "to 1950",
     "wall": {
      "material": "render_rough",
@@ -854,13 +763,200 @@
       5.0
      ]
     }
+   },
+   {
+    "id": "lka-modern-box-house",
+    "label": "Modern white house with low-pitch or flat roof",
+    "weight": 0.04,
+    "eras": "2005-now",
+    "note": "The palette's grey and charcoal shares are the only dark variant.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e6e0d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4b4d50",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.5,
+     "storey_m": 3.1,
+     "width": 0.55,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 1.1,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.5,
+      "concrete_slab": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a39f97",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "glass-railed balcony"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 11.0,
+     "roof_form": "shed",
+     "pitch_deg": 8.0
+    }
    }
   ],
   "attached_house": [
    {
+    "id": "lka-estate-line-rooms",
+    "label": "Plantation line rooms",
+    "weight": 0.38,
+    "eras": "1880-1970",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e8e2d2",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d9d0b8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a9c8dc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b5b0a4",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.2,
+     "storey_m": 2.6,
+     "width": 0.2,
+     "height": 0.3,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.5,
+      "corrugated_metal": 0.5
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.5,
+     "width_share": 1.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 3.2,
+     "depth_m": 6.0,
+     "roof_form": "gable",
+     "pitch_deg": 20.0
+    }
+   },
+   {
     "id": "lka-urban-row-house",
     "label": "Narrow two-storey town house in a row",
-    "weight": 0.3,
+    "weight": 0.22,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -934,8 +1030,8 @@
     "roof": {
      "materials": {
       "fibre_cement": 0.5,
-      "concrete_slab": 0.3,
-      "clay_pantile": 0.2
+      "concrete_slab": 0.4,
+      "clay_pantile": 0.1
      },
      "fallback_palette": [
       {
@@ -966,105 +1062,9 @@
     }
    },
    {
-    "id": "lka-estate-line-rooms",
-    "label": "Plantation line rooms",
-    "weight": 0.2,
-    "eras": "1880-1970",
-    "wall": {
-     "material": "render_rough",
-     "palette": [
-      {
-       "colour": "#e8e2d2",
-       "weight": 0.4
-      },
-      {
-       "colour": "#d9d0b8",
-       "weight": 0.3
-      },
-      {
-       "colour": "#a9c8dc",
-       "weight": 0.2
-      },
-      {
-       "colour": "#b5b0a4",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.2,
-     "storey_m": 2.6,
-     "width": 0.2,
-     "height": 0.3,
-     "sill_m": 1.0,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.4
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a6a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 0.7,
-      "fibre_cement": 0.3
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8f969c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#7a5a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3f6a8a",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.5
-    },
-    "porch": {
-     "kind": "veranda",
-     "depth_m": 1.5,
-     "width_share": 1.0
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 3.2,
-     "depth_m": 6.0,
-     "roof_form": "gable",
-     "pitch_deg": 20.0
-    }
-   },
-   {
     "id": "lka-housing-scheme-row",
     "label": "Housing-scheme row house",
-    "weight": 0.2,
+    "weight": 0.16,
     "eras": "1960-2000",
     "wall": {
      "material": "render_smooth",
@@ -1240,7 +1240,7 @@
    {
     "id": "lka-modern-townhouse",
     "label": "Modern townhouse",
-    "weight": 0.14,
+    "weight": 0.08,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -1331,7 +1331,7 @@
    {
     "id": "lka-government-flats",
     "label": "Older government walk-up flats",
-    "weight": 0.28,
+    "weight": 0.3,
     "eras": "1955-1995",
     "wall": {
      "material": "render_smooth",
@@ -1417,7 +1417,7 @@
    {
     "id": "lka-small-private-flats",
     "label": "Small private block of flats",
-    "weight": 0.22,
+    "weight": 0.3,
     "eras": "1990-now",
     "wall": {
      "material": "render_smooth",
@@ -1517,7 +1517,7 @@
    {
     "id": "lka-midrise-condominium",
     "label": "Mid-rise condominium",
-    "weight": 0.22,
+    "weight": 0.14,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -1599,93 +1599,9 @@
     }
    },
    {
-    "id": "lka-rehousing-block",
-    "label": "Rehousing block of the 2010s",
-    "weight": 0.16,
-    "eras": "2011-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f3f0e8",
-       "weight": 0.3
-      },
-      {
-       "colour": "#ecd9a0",
-       "weight": 0.3
-      },
-      {
-       "colour": "#e9a56a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#a9c8dc",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.0,
-     "storey_m": 2.9,
-     "width": 0.4,
-     "height": 0.42,
-     "sill_m": 0.9,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#5d666b",
-       "weight": 0.6
-      },
-      {
-       "colour": "#3a3d40",
-       "weight": 0.4
-      }
-     ],
-     "kind": "double",
-     "width_m": 1.6,
-     "height_m": 2.2
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a39f97",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#b8b2a6",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "balcony": {
-     "share": 0.5,
-     "kind": "small balcony"
-    },
-    "typical": {
-     "storeys": 12,
-     "width_m": 40.0,
-     "depth_m": 14.0,
-     "roof_form": "flat"
-    }
-   },
-   {
     "id": "lka-shop-flats",
     "label": "Flats over a row of shops",
-    "weight": 0.07,
+    "weight": 0.12,
     "eras": "1965-now",
     "wall": {
      "material": "render_smooth",
@@ -1767,6 +1683,90 @@
      "storeys": 4,
      "width_m": 20.0,
      "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "lka-rehousing-block",
+    "label": "Rehousing block of the 2010s",
+    "weight": 0.09,
+    "eras": "2011-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f3f0e8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ecd9a0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e9a56a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a9c8dc",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.9,
+     "width": 0.4,
+     "height": 0.42,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.6,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "small balcony"
+    },
+    "typical": {
+     "storeys": 12,
+     "width_m": 40.0,
+     "depth_m": 14.0,
      "roof_form": "flat"
     }
    },
@@ -2538,7 +2538,7 @@
    {
     "id": "lka-residential-tower",
     "label": "Painted concrete apartment tower",
-    "weight": 0.4,
+    "weight": 0.42,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -2628,12 +2628,12 @@
    },
    {
     "use": "intl-glass-condo-tower",
-    "weight": 0.2
+    "weight": 0.21
    },
    {
     "id": "lka-older-office-tower",
     "label": "Older concrete office tower",
-    "weight": 0.15,
+    "weight": 0.12,
     "eras": "1975-1998",
     "wall": {
      "material": "concrete_panel",
@@ -3060,9 +3060,101 @@
   ],
   "farm_building": [
    {
+    "id": "lka-rural-sheet-roof-house",
+    "label": "Small rural house, sheet roof",
+    "weight": 0.33,
+    "eras": "1960-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8e2d2",
+       "weight": 0.4
+      },
+      {
+       "colour": "#efe6cf",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a59c",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b9d6b0",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.33,
+     "height": 0.4,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.6,
+      "corrugated_metal": 0.4
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a9892",
+       "weight": 0.5
+      },
+      {
+       "colour": "#7d7b76",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5e5e5a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.5,
+     "width_share": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 6.0,
+     "roof_form": "gable",
+     "pitch_deg": 18.0
+    }
+   },
+   {
     "id": "lka-village-farmhouse",
     "label": "Village farmhouse, tile roof and veranda",
-    "weight": 0.3,
+    "weight": 0.28,
     "eras": "to now",
     "wall": {
      "material": "render_smooth",
@@ -3164,98 +3256,6 @@
      "depth_m": 8.0,
      "roof_form": "hip",
      "pitch_deg": 25.0
-    }
-   },
-   {
-    "id": "lka-rural-sheet-roof-house",
-    "label": "Small rural house, sheet roof",
-    "weight": 0.26,
-    "eras": "1960-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#e8e2d2",
-       "weight": 0.4
-      },
-      {
-       "colour": "#efe6cf",
-       "weight": 0.3
-      },
-      {
-       "colour": "#a8a59c",
-       "weight": 0.2
-      },
-      {
-       "colour": "#b9d6b0",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.0,
-     "storey_m": 2.8,
-     "width": 0.33,
-     "height": 0.4,
-     "sill_m": 0.9,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.4
-      },
-      {
-       "colour": "#2f5a8a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a6a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "fibre_cement": 0.6,
-      "corrugated_metal": 0.4
-     },
-     "fallback_palette": [
-      {
-       "colour": "#9a9892",
-       "weight": 0.5
-      },
-      {
-       "colour": "#7d7b76",
-       "weight": 0.3
-      },
-      {
-       "colour": "#5e5e5a",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.5
-    },
-    "porch": {
-     "kind": "veranda",
-     "depth_m": 1.5,
-     "width_share": 0.6
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 8.0,
-     "depth_m": 6.0,
-     "roof_form": "gable",
-     "pitch_deg": 18.0
     }
    },
    {
@@ -3435,95 +3435,6 @@
     }
    },
    {
-    "id": "lka-wattle-daub-house",
-    "label": "Wattle-and-daub house",
-    "weight": 0.08,
-    "eras": "to 1990",
-    "wall": {
-     "material": "adobe",
-     "palette": [
-      {
-       "colour": "#b08a62",
-       "weight": 0.5
-      },
-      {
-       "colour": "#c9a57a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#e8e2d2",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.5,
-     "storey_m": 2.4,
-     "width": 0.18,
-     "height": 0.28,
-     "sill_m": 1.0,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a3426",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 0.5,
-      "thatch": 0.3,
-      "clay_barrel_tile": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.4
-      },
-      {
-       "colour": "#8f969c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#7a5a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3f6a8a",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.7
-    },
-    "porch": {
-     "kind": "veranda",
-     "depth_m": 1.2,
-     "width_share": 0.8
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 7.0,
-     "depth_m": 4.5,
-     "roof_form": "hip",
-     "pitch_deg": 28.0
-    }
-   },
-   {
     "id": "lka-estate-bungalow",
     "label": "Estate bungalow, L plan",
     "weight": 0.08,
@@ -3613,6 +3524,95 @@
       7.0,
       5.0
      ]
+    }
+   },
+   {
+    "id": "lka-wattle-daub-house",
+    "label": "Wattle-and-daub house",
+    "weight": 0.03,
+    "eras": "to 1990",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#b08a62",
+       "weight": 0.5
+      },
+      {
+       "colour": "#c9a57a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8e2d2",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.5,
+     "storey_m": 2.4,
+     "width": 0.18,
+     "height": 0.28,
+     "sill_m": 1.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.5,
+      "thatch": 0.3,
+      "clay_barrel_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.7
+    },
+    "porch": {
+     "kind": "veranda",
+     "depth_m": 1.2,
+     "width_share": 0.8
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 7.0,
+     "depth_m": 4.5,
+     "roof_form": "hip",
+     "pitch_deg": 28.0
     }
    }
   ]

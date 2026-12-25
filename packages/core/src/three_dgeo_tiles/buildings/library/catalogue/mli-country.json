@@ -6,195 +6,195 @@
  "looks": {
   "mli-banco-flat-roof-house": {
    "description": "The earth house of Malian towns and villages from Segou to Mopti, and of the old quarters of Bamako: thick banco walls replastered each year, few and small openings, a flat roof of earth on timber with spouts through a low parapet.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. An earth roof has no material; a slab in earth colours stands in.",
+   "evidence": "Statistics: banco walls for 66.9% of households and banco (earth) roofs for 45.2% in 2009; 1.02 million of the 1.58 million banco-walled households had an earth roof (mli-1, H-9); flat earth roofs on timber described for Djenné (mli-12). Weight 0.24 to 0.26. An earth roof has no material; a slab in earth colours stands in. Sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-banco-house-tole": {
    "description": "An earth-walled house, often with a cement render on the weather side, under a single-pitch roof of corrugated sheet.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: 0.34 million banco-walled households had a sheet roof in 2009, 14% of all, and banco under sheet is the norm in Sikasso (mli-1, mli-9). Weight raised from 0.16 to 0.22. Pitch, sizes and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-banco-store": {
    "description": "A flat-roofed banco store, kitchen or animal house in the compound.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: rural banco walls 78.2% and earth roofs 54.0% (mli-1); farm households in 2017: banco walls 73.8%, banco roofs 43.0% (mli-2, mli-3). Weight 0.24 to 0.30. The store itself is in no source.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-banco-street-row": {
    "description": "One house of a row in an old earth-built quarter: houses and yard walls run together along the lane, nearly blank, each with one door.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: concessions of several dwellings are 52.2% of households and 71.5% of them have banco walls (mli-1, H-8). Weight 0.34 to 0.38. Earth roof drawn as a slab in earth colours; sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-block-farm-store": {
    "description": "A village cotton, cereal or seed store of cement block.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: cement walls for only 5.3% of rural households (mli-1). Weight 0.14 to 0.10.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-block-house-flat": {
    "description": "The 'maison en dur' of Bamako and the regional towns: cement block, plastered in sand colours, steel shuttered windows, a concrete slab or a low sheet roof behind a parapet.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: cement (dur) walls for 47% of urban households and 61% in Bamako; their roofs are sheet 62% and slab 37% (mli-1, H-9). Weight 0.22 to 0.20, roof now 60% sheet and 40% slab (was half and half). Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-block-warehouse": {
    "description": "A store or factory hall in the Sotuba industrial zone of Bamako, or a cotton or cereal store in the regional towns.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-concession": {
    "description": "A concession: ranges of rooms for the households of one family round a yard with a tree, a well and a kitchen, behind a wall and a steel gate.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: the concession of several dwellings houses 52.2% of households, 57.8% in Bamako, 72% of them behind banco walls (mli-1, H-8); rooms round a yard (mli-9). Most concession households are counted in attached_house, so this U-plan house stays at 0.12 (was 0.14); roof now 55% earth or slab and 45% sheet after the national roof shares. Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-flats-over-shops": {
    "description": "A block on a main road with shops behind steel doors below and flats above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-frame-midrise": {
    "description": "Shops, offices or a hotel in one painted block in central Bamako.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-glazed-midrise": {
    "description": "A bank or telecom office of the ACI 2000 quarter.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-granary": {
    "description": "The banco granary of every farming compound, round or square, raised on stones under a conical straw cap.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Literature: Dogon granaries with pointed roofs (mli-13; photograph page mli-18, image not viewed). Weight unchanged at 0.28.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-market-hangar": {
    "description": "A sheet roof on steel or timber posts over market stalls or a bus stand.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Open sides cannot be expressed; the weight is a guess.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-neo-sudanese-midrise": {
    "description": "A ministry, bank or hotel of four to six floors in earth-coloured render with strong vertical piers.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Literature: as the neo-Sudanese office (mli-10, mli-11). Weight is judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-neo-sudanese-office": {
    "description": "An administrative building, market hall or bank dressed in ochre render with pilasters, arcades and a crested parapet, from the colonial period to the present.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Literature: the colonial neo-Sudanese style (mli-10) and neo-Sudanic public buildings in Bamako (mli-11). Weight and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-open-workshop": {
    "description": "A mechanic's, welder's or joiner's shed of used sheet on a steel or timber frame.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-owner-immeuble": {
    "description": "An R+2 or R+3 block on a house plot in Bamako: concrete frame and block, plastered, balconies, a flat roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: apartment buildings house 2.0% of households (6.1% urban, 8.3% in Bamako), and 31% of them have banco or semi-dur walls (mli-1, H-8), so most are low owner-built buildings rather than tall blocks. Weight 0.42 to 0.48. Storeys and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-poultry-house": {
    "description": "A low block shed with mesh sides on the edge of Bamako.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Weight is a guess.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement. Weight 0.08 to 0.06 with the block store.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-rented-room-row": {
    "description": "One lodging of a row of two-room units let to tenants along a compound wall.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics and literature: concessions 57.8% of Bamako households (mli-1); in Bamako commune V 58% of 200 households lived in concessions, 55.5% under sheet (mli-8); rooms and two-room units round a yard in Sikasso (mli-9). Weight 0.26 to 0.30. Colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-residence-block": {
    "description": "A five- to seven-storey block of flats of the ACI 2000 quarter and the river bank in Bamako.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics as for the owner-built block (mli-1): two in three apartment households live behind cement walls, but no source opened describes developers' residences of six floors. Weight 0.16 to 0.10.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-round-hut": {
    "description": "The round earth hut under conical thatch of the southern and western villages.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. The share is a guess.",
+   "evidence": "Statistics: huts (case) house 10.1% of households, almost all rural, 57% banco and 38% wood or straw; thatch roofs 10.5% (mli-1). Weight unchanged at 0.08 (towns weigh more in the pack). Round plans cannot be drawn.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-shop-house-row": {
    "description": "One house of a row on a commercial street: shop to the road, rooms and yard behind.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement. Weight 0.16 to 0.18, taking part of the social pair's share.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-shop-row": {
    "description": "A line of lock-up shops with steel doors and a sheet awning on posts over the pavement.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-shop-with-floor": {
    "description": "A two-storey block: shops below, offices or flats above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-social-house": {
    "description": "A small three-room house of the public estates built round Bamako and the regional capitals since the 2000s, in ranks of identical plots.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Literature: the state programme had built 7,469 social dwellings by 2015 (mli-6), a fraction of a per cent of the stock. Weight 0.06 to 0.04. Form and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-social-housing-pair": {
    "description": "A semi-detached pair of small houses in a public or developer's estate.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Literature: only 7,469 social dwellings built by the state programme by 2015 (mli-6). Weight cut from 0.16 to 0.06.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-stalk-shelter": {
    "description": "An open shade of forked posts roofed with stalks, for animals, fodder and people.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Open sides cannot be expressed.",
+   "evidence": "Literature: the Dogon toguna roofed in layers of millet stalks (mli-13). Weight unchanged.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-sudanese-style-block": {
    "description": "A concrete block dressed in ochre render with vertical pilasters and a crested parapet, after the earth architecture of the river towns.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement. The neo-Sudanese style of public buildings is described (mli-10, mli-11), not of housing blocks.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-sudanese-tower": {
    "description": "A bank or public tower in ochre concrete with tapering piers, after the mosques of the river towns; the tallest buildings of Bamako are of this kind.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Very few exist; the class itself is nearly empty in Mali.",
+   "evidence": "Literature: the BCEAO tower, 20 storeys, neo-Sudanic, is Mali's tallest building (mli-11). Weight and the other towers are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-sudanese-town-house": {
    "description": "One house of a row in Djenne, Mopti, Segou or Timbuktu: a tall earth front with buttress pilasters, a moulded door bay and small screened openings.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Typical of the river towns only; the national weight is a guess.",
+   "evidence": "Literature: two-storey flat-roofed earth town houses round a small court, with buttresses, pinnacles and toron, in Djenné; a 1984 survey listed 134 significant ones there (mli-12, mli-10). Weight unchanged at 0.08. Facade relief cannot be drawn.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-tiled-immeuble": {
    "description": "A newer block whose street front is faced in ceramic tile.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. How common tiled fronts are is a guess.",
+   "evidence": "No source the survey opened describes this look: its weight, sizes and colours are still the writer's judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   },
   "mli-villa": {
    "description": "A villa of the newer quarters of Bamako (ACI 2000, Baco-Djicoroni, Kalaban-Coura): plastered block on a concrete frame, balconies, a roof terrace.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Mali, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Statistics: villas house 2.7% of households, 8.8% urban and 12.4% in Bamako, 89% behind cement walls (mli-1). Weight 0.10 to 0.08. Form and colours are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/MLI.md"
   }
  }
 }

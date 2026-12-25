@@ -1,9 +1,12 @@
-# United Arab Emirates (are-country): first draft, writer's general knowledge, no sources consulted
-- Looks: 49 (23 own, 26 shared `intl-`). Houses 7, rows 5, apartments 6 (3 shared), shops 7 (6 shared), mid-rise 7 (5 shared), towers 6 (5 shared), sheds 6 (all shared), farm 5 (1 shared).
-- Most characteristic: beige two-floor villas with flat roofs behind boundary walls, developer villas and town houses (some with tiled roofs), plot-filling rental buildings over shops, and a very large share of glazed and balconied towers.
-- Regions needing their own pack later: Dubai, Abu Dhabi island and its mainland suburbs, Sharjah with Ajman, Al Ain and the western oases, the northern and east-coast emirates (Ras Al Khaimah, Fujairah: older, lower, some mountain villages).
-- Least sure of: the share of the older sha'bi national houses still standing, the villa style split, tower heights by emirate, farm buildings generally.
-- Dark variant: rare; one low-weight dark-clad contemporary villa (0.03).
-- Left out as unsure: restored coral-stone and wind-tower houses (heritage only), portable cabins, palm-frond (arish) structures.
+# are-country (United Arab Emirates) 0.2.0: second draft, revised from the survey (ARE.md); confidence low
+- Looks: 49 (23 own, 26 shared `intl-`). Houses 7, rows 5, apartments 6 (3 shared), shops 7 (6), mid-rise 7 (5), towers 6 (5), sheds 6 (6), farms 5 (1).
+- Survey change 1, older houses and the government villa: low-cost national houses equalled villas in number in Abu Dhabi emirate in 2010 and Arabic houses were 41% of Sharjah's houses in 2015. One-storey older houses raised .19 to .24 and the sha'bi house cut to about 165 m2 (built as 100 m2); added `are-national-housing-villa` (.12, the two-storey estate villa on a 30 by 40 m plot); private villa .38 to .26; dropped `are-villa-dark-clad` (.03, no source supports it).
+- Survey change 2, towers: of about 190 buildings of 200 m or more only five or six are offices by name. Office towers cut .33 to .20, the balconied residential tower raised .22 to .30.
+- Survey change 3, apartment buildings: they average 28 flats (Abu Dhabi 2010) and 34 (Sharjah 2015), so the two main looks gain a floor and the storeys used without LiDAR move up (commonest still five, more at six to twelve).
+- Smaller: livestock shade .15 to .20 and shared steel farm shed .20 to .15 (24,394 farms, nearly all under 5 ha, mostly sheep and goats).
+- Strongest sources: SCAD's 2010 count of Abu Dhabi buildings by type (are-1) and 2024 totals (are-2); Sharjah Census 2015 (are-3); Dubai Municipality completions (are-6, are-7); Elsheshtawy 2019 and Assi 2023 on the national house (are-11, are-12); Johnson 2024 on the villa (are-13).
+- Still judgement: every roof form and covering (including the tiled roofs of developer villas), wall finish and colour; all windows; the weights of the attached, shop, office, shed and farm classes. No photograph could be viewed, and there is no national count since 2005.
+- Regions that would need their own pack: Dubai (developer estates, most towers); Abu Dhabi island and its mainland suburbs; Sharjah with Ajman; Al Ain and Al Dhafra (national houses, farms); Ras Al Khaimah, Fujairah and the mountains (older, lower, stone villages).
+- Left out as unsure (as in the first draft): restored coral-stone and wind-tower houses, portable cabins, palm-frond (arish) structures.
 - Materials missing: none essential; mosaic-tiled older facades use `render_smooth`.
-- Format cannot express: boundary walls and gates, parking podiums under towers, open-sided shade sheds (drawn walled), wind towers, a different ground floor, rooftop tanks.
+- Format cannot express: boundary walls and gates, parking podiums under towers, open-sided shade sheds (drawn walled), greenhouses, wind towers, a different ground floor, rooftop tanks, rooms added to national houses.

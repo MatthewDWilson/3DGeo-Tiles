@@ -1,9 +1,11 @@
-# Oman (omn-country): first draft, writer's general knowledge, no sources consulted
-- Looks: 42 (26 own, 16 shared `intl-`). Houses 7, rows 5, apartments 6 (2 shared), shops 7 (4 shared), mid-rise 6 (4 shared), towers 3 (2 shared), sheds 6 (5 shared), farm 5 (1 shared).
-- Most characteristic: white or off-white render on nearly everything; the two-floor walled villa and the twin villa; white flats over shops; arched windows and fort-like parapets; low skylines.
-- Regions needing their own pack later: Muscat and the Batinah coast, the interior oases (mud-brick quarters), Dhofar and Salalah, Musandam and the mountain villages (stone).
-- Least sure of: how much mud-brick is still standing, single-floor against two-floor shares, the tower class (few buildings above ten floors), all farm looks.
-- Dark variant: rare; one low-weight villa with a dark stone front (0.03).
-- Left out as unsure or not expressible: palm-frond (barasti) houses and shelters, stone mountain houses, Dhofari houses with carved limestone.
+# Oman (omn-country): second draft 0.2.0, revised from the survey (OMN.md); confidence low
+- Looks: 45 (27 own, 18 shared `intl-`), the same looks as the draft (whose report miscounted them as 42). Houses 7, rows 5, apartments 6 (2 shared), shops 7 (4 shared), mid-rise 6 (4 shared), towers 3 (2 shared), sheds 6 (5 shared), farm 5 (1 shared).
+- Change 1, Arabian houses: `omn-single-floor-house` raised from .22 to .30. The 2020 e-census counts Arabian houses beside villas in large numbers (omn-1); villas cut from .34 to .31 and the dark villa from .03 to .02 (non-white paint needs approval, omn-5).
+- Change 2, twin villas: `omn-twin-villa` raised from .40 to .50 of attached houses; it is the only attached type the census counts (46,020 buildings, omn-1; omn-3).
+- Change 3, mud brick: old mud quarters are mostly empty (omn-11): mud houses cut from .05 to .02 and the mud quarter house from .08 to .04.
+- Kept: two floors as the villa ceiling (two floors and 8 m by rule, omn-3); apartments at 4 to 7 floors and towers at 10 to 17 (eight-floor code, new projects 10 to 12, tallest 12 to 14, omn-3, omn-9); the white palettes, which the colour rules confirm (omn-4, omn-5).
+- Strongest sources: E-Census 2020 building counts by type (omn-1, omn-2, press reports); Scholz 2021 on plots and rules in Muscat (omn-3); the municipal colour rules (omn-4, omn-5, omn-6).
+- Still judgement: the villa-to-Arabian-house split (the press figures do not reconcile), every colour hex, all shop, office, shed and farm looks.
+- Regions needing their own pack later: Muscat (flats 42.6% of units), the Batinah coast and interior oases (villas, Arabian houses, empty mud quarters), Dhofar and Salalah, Musandam and the mountain villages (stone).
 - Materials missing: palm frond (walls and roofs). Earth roofs are drawn as `concrete_slab` in an earth colour.
 - Format cannot express: arched window heads, crenellated parapets and corner turrets, plot walls and gates, carved doors, roof stair rooms and tanks, open-sided shelters.

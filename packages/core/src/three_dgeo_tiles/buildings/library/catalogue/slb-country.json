@@ -6,147 +6,147 @@
  "looks": {
   "slb-block-house": {
    "description": "A single-storey rendered block house with louvres and a hipped iron roof; a minority, mostly in Honiara.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: the 2019 census counts of 131,566 households by wall material (wood 60.5%, traditional 30.8%, concrete 3.7%, tin 2.8%; slb-1) and roof material (tin 49.8%, traditional 42.8%), with the wood split between boards and sheet as in the 2022 phone sample (slb-2), set the weight of this look among houses. Concrete walls are 3.7% of homes (14% in Honiara); the draft's 0.10 became 0.04.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-block-walkup-flats": {
    "description": "The ordinary block of flats in Solomon Islands's capital: 3 storeys of rendered concrete block with an open stair and access balconies under a low iron roof. There are few of them.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: 1.3% of households live in apartments or flats, 4.9% in Honiara (slb-1); their form is not described, so the look and its weight are still judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-chinatown-timber-store": {
    "description": "The older trade store of Honiara's Chinatown and the provincial towns: timber frame, board or iron walls, one or two storeys, a deep footpath veranda and an iron roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Honiara's Chinatown had high front porches and was burned in 2006 and 2021 (slb-7, slb-8, slb-11).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-copra-drier-shed": {
    "description": "A small iron-roofed drier and store for copra or cocoa beside the village or plantation.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: rural households' walls are wood 55.0% and traditional 39.5%, roofs traditional 51.9% and tin 41.5% (slb-1); leaf houses last two to three years (slb-4); farm sheds and copra driers are not described anywhere.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-guesthouse-block": {
    "description": "A two-storey guesthouse, motel or staff accommodation block with rooms off a front gallery; it stands in for flats, of which the country has few.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: 1.3% of households live in apartments or flats, 4.9% in Honiara (slb-1); their form is not described, so the look and its weight are still judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-high-set-duplex": {
    "description": "Two sheet-clad dwellings on posts under one iron roof, drawn as the pair; government and company housing in Honiara.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: semi-detached dwellings house 15.6% of Honiara households (slb-1), so the look rose from 0.30 to 0.35; that they are high-set is judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-labour-line": {
    "description": "One house of a row. Barrack rows of rooms for workers at oil palm and coconut plantations, logging camps and the cannery at Noro.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: 5.9% of households live in semi-detached dwellings, 15.6% in Honiara (slb-1); their form is not described, so the look and its weight are still judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-large-high-set-house": {
    "description": "A larger Honiara house on tall posts or over a block lower storey, with a projecting wing and a veranda along the upper floor.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: the 2019 census counts of 131,566 households by wall material (wood 60.5%, traditional 30.8%, concrete 3.7%, tin 2.8%; slb-1) and roof material (tin 49.8%, traditional 42.8%), with the wood split between boards and sheet as in the 2022 phone sample (slb-2), set the weight of this look among houses. Its share of the timber houses is judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-leaf-house": {
    "description": "The ordinary village house: a pole frame raised on short posts, walls and steep roof of sewn sago palm leaf panels, small shuttered openings. Most of the country's people are rural and live in leaf houses, some now with iron roofs.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: the 2019 census counts of 131,566 households by wall material (wood 60.5%, traditional 30.8%, concrete 3.7%, tin 2.8%; slb-1) and roof material (tin 49.8%, traditional 42.8%), with the wood split between boards and sheet as in the 2022 phone sample (slb-2), set the weight of this look among houses. Traditional walls are 31% of homes; the weight stays near the draft (0.30 to 0.31) and its thatch share rose from 0.75 to 0.85. Leaf houses last two to three years and are often moved (slb-4).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-leaf-kitchen-house": {
    "description": "A small leaf building on the ground: the separate kitchen of a village household, a canoe house or a shelter at the gardens.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: rural walls are 40% traditional (slb-1); leaf houses last two to three years (slb-4); the look fell from 0.36 to 0.30.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-new-house-dark-roof": {
    "description": "A recent two-storey rendered house in a fenced Honiara plot with a dark colour-coated roof. The only dark variant: dark houses are rare in Solomon Islands.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: the 2019 census counts of 131,566 households by wall material (wood 60.5%, traditional 30.8%, concrete 3.7%, tin 2.8%; slb-1) and roof material (tin 49.8%, traditional 42.8%), with the wood split between boards and sheet as in the 2022 phone sample (slb-2), set the weight of this look among houses. Concrete walls are rare; the draft's 0.04 became 0.02.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-old-iron-shed": {
    "description": "A timber or light steel framed store, copra shed or wharf shed clad and roofed in corrugated iron, weathered and often rusted.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-plantation-quarters": {
    "description": "A sheet-clad staff house on posts at an oil palm or coconut plantation or a logging camp.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: rural households' walls are wood 55.0% and traditional 39.5%, roofs traditional 51.9% and tin 41.5% (slb-1); leaf houses last two to three years (slb-4); farm sheds and copra driers are not described anywhere.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-rendered-concrete-office": {
    "description": "The ordinary larger building of Solomon Islands's capital: a rendered concrete frame of 4 storeys with regular windows under sun hoods and shops or a banking hall at street level.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. No building reaches eight storeys (slb-10).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-rental-rooms-row": {
    "description": "One house of a row. A low row of single rooms in timber, sheet or iron under one roof, let to workers in Honiara.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: 5.9% of households live in semi-detached dwellings, 15.6% in Honiara (slb-1); their form is not described, so the look and its weight are still judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-settlement-iron-house": {
    "description": "A small house of second-hand corrugated iron, offcut timber and ply on a pole frame, on the ridges and gullies around Honiara.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: the 2019 census counts of 131,566 households by wall material (wood 60.5%, traditional 30.8%, concrete 3.7%, tin 2.8%; slb-1) and roof material (tin 49.8%, traditional 42.8%), with the wood split between boards and sheet as in the 2022 phone sample (slb-2), set the weight of this look among houses. Tin and makeshift walls are 4.3% of homes; the draft's 0.12 became 0.04. About 37% of informal settlement houses were temporary in 2006 (slb-5).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-sheet-clad-house": {
    "description": "A fibre-cement or plywood sheet house on low posts or a slab: government, mission and housing authority housing in Honiara, Auki and Gizo.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: the 2019 census counts of 131,566 households by wall material (wood 60.5%, traditional 30.8%, concrete 3.7%, tin 2.8%; slb-1) and roof material (tin 49.8%, traditional 42.8%), with the wood split between boards and sheet as in the 2022 phone sample (slb-2), set the weight of this look among houses. Masonite, fibro and plywood are about a third of walls in the phone sample (slb-2); the draft's 0.14 became 0.18.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-shop-with-dwelling-row": {
    "description": "One house of a row. The Chinatown store of Honiara, Auki and Gizo: a two-storey building of timber, iron or concrete with the shop below, the family above and a footpath veranda.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: 5.9% of households live in semi-detached dwellings, 15.6% in Honiara (slb-1); their form is not described, so the look and its weight are still judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-timber-house-on-stilts": {
    "description": "The permanent house of town and village: sawn timber boards or plywood on a timber frame raised a storey or less on posts, louvres, a low iron roof, the space beneath used for shade, washing and storage.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: the 2019 census counts of 131,566 households by wall material (wood 60.5%, traditional 30.8%, concrete 3.7%, tin 2.8%; slb-1) and roof material (tin 49.8%, traditional 42.8%), with the wood split between boards and sheet as in the 2022 phone sample (slb-2), set the weight of this look among houses. Boards are the commonest wall; the draft's 0.22 became 0.31. Raised posts are not counted anywhere.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-town-shop-with-awning": {
    "description": "The main-street building of Solomon Islands's towns: two storeys of rendered concrete, shops below behind a post-supported or cantilevered footpath awning, offices, stores or flats above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Honiara's Chinatown had high front porches and was burned in 2006 and 2021 (slb-7, slb-8, slb-11).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-two-storey-flats": {
    "description": "A two-storey block of small rental flats, an outside stair to an upper gallery, iron gable roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: 1.3% of households live in apartments or flats, 4.9% in Honiara (slb-1); their form is not described, so the look and its weight are still judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-two-storey-townhouse-row": {
    "description": "One house of a row. A short fenced row of two-storey rendered units for rent in Honiara. Rare; the writer is not sure it deserves a look of its own.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: 5.9% of households live in semi-detached dwellings, 15.6% in Honiara (slb-1); their form is not described, so the look and its weight are still judgement.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-village-store": {
    "description": "The small canteen or village store: a block, sheet or iron box with a counter hatch and a low iron roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: no source describes this type, and no statistics count it; the look and its weight are still the writer's judgement. Honiara's Chinatown had high front porches and was burned in 2006 and 2021 (slb-7, slb-8, slb-11).  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   },
   "slb-village-timber-house": {
    "description": "A sawn-timber house on posts with an iron roof at a village or smallholding.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Solomon Islands, not the survey; no sources were consulted. The type, its weight, sizes and colours are all judgement.",
+   "evidence": "Survey: rural walls are 55% wood against 40% traditional (slb-1), so the timber village house rose from 0.22 to 0.30 and the leaf kitchen house fell from 0.36 to 0.30; rural leaf roofs (52%) outnumber leaf walls, so this look now has 0.35 thatch.  Colours, windows, roof form, pitch and details are judgement: no statistics cover them and no photograph was viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SLB.md"
   }
  }
 }

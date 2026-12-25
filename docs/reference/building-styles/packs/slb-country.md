@@ -1,10 +1,11 @@
-# slb-country (Solomon Islands): first draft, writer's general knowledge, no sources consulted
-- Looks: 42 (24 own, 18 shared). detached_house 7 (0 shared), attached_house 5 (0 shared), apartment_block 5 (2 shared), shop_office_lowrise 7 (4 shared), commercial_midrise 5 (4 shared), tower 3 (3 shared), industrial_shed 5 (4 shared), farm_building 5 (1 shared).
-- Own looks: leaf house, timber house on stilts, sheet-clad house, settlement iron house, block house, L-plan high-set house, L-plan dark-roof two-storey house; high-set duplex, rental rooms, labour line, Chinatown shop-house; walk-up flats; town shop, canteen, timber trade store; concrete office; farm looks.
-- Most characteristic: the sago-leaf house on posts in the villages; painted timber or sheet houses on stilts with louvres in Honiara; Chinatown trade stores with footpath verandas.
-- Barely existing classes (shared looks at low storeys, said in each note): tower (3 shared at 6 to 7 storeys; the country has no towers), commercial_midrise (4 of 5 shared), apartment_block (2 shared, 3 thin own); attached_house has no shared looks, so five thin own looks.
-- Regions needing their own pack: Honiara (stilt houses, settlements, town buildings) against the rural provinces (leaf houses); Malaita lagoon and Temotu house forms are beyond this draft.
-- Least sure of: the leaf house's weight (0.30) against iron-roofed timber; block houses' share; the townhouse row; all colours.
-- Dark variants: rare; one low-weight two-storey house with a dark roof and a grey wall share.
+# slb-country (Solomon Islands): second draft 0.2.0, revised from the country-level survey of 26 December 2026
+- Looks: 42 (24 own, 18 shared), none added or dropped. Houses 7, attached 5, apartments 5 (2 shared), shops 7 (4 shared), mid-rise 5 (4 shared), tower 3 (all shared), sheds 5 (4 shared), farm 5 (1 shared).
+- Change 1, timber up, block and iron down: the 2019 census gives walls of wood 60%, traditional 31%, concrete 4%, tin 3% (slb-1). The timber house on stilts went from 0.22 to 0.31 and the sheet house from 0.14 to 0.18; the block house fell from 0.10 to 0.04 and the settlement iron house from 0.12 to 0.04.
+- Change 2, leaf roofs on timber houses: leaf roofs (43%) outnumber leaf walls (31%). The house on stilts now has 0.4 thatch, the village timber house 0.35, and the leaf house 0.85 (was 0.75).
+- Change 3, farms, duplexes and towers: rural walls are 55% wood against 40% traditional, so the village timber house rose to 0.30 and the leaf kitchen house fell to 0.30; semi-detached houses are 16% of Honiara households, so the high-set duplex rose to 0.35; nothing reaches eight storeys, so two tower looks dropped from 7 to 6 storeys.
+- Strongest sources: the 2019 census national report, housing chapter (living quarters, walls, floors, roofs by province and urban or rural; slb-1); a Red Cross survey of village houses (slb-4).
+- Confidence stays low: flats and semi-detached houses are counted but not described; houses on posts are not counted; nothing counts shops, offices or sheds.
+- Still judgement: every colour, window, roof form, pitch and post height (no photograph was viewed); the split of census wood between boards and sheet (from an unweighted phone sample); all shop, office and shed weights.
+- Regions that would need their own pack: Honiara (iron roofs 80%, concrete 14%, settlements about 40% of people) against the rural provinces; Temotu, Central and Makira-Ulawa lead with traditional walls; lagoon and Temotu house forms are beyond this draft.
 - Materials missing: sago palm leaf walling and woven bamboo (drawn as timber_board_vertical); leaf roofs use thatch.
 - Not expressible: houses on open posts (base used as a stand-in, drawn as two storeys), houses over water, open sheds, louvres, footpath veranda posts.

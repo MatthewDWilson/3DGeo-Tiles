@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "pol-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "pol-country",
  "name": "Poland",
  "description": "Poland: rendered block and brick houses, from the flat-roofed 'cube' of the 1960s to 1980s to today's catalogue houses with steep or many-hipped roofs of clay, concrete and pressed-metal tile; red-brick village houses and barns in the west and north, timber in the east; large-panel estates insulated and painted in pastels; many new developer blocks.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/POL.md",
   "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey; no sources were consulted and no web request was made. Every weight, colour, size and window figure is judgement. Nothing is measured from a built site and no person has checked it. The formerly Prussian west and north, the centre and the east are mixed at their national weight."
+  "note": "Second draft of a country-wide pack, revised from the country survey (POL.md, 25 sources, 4 of them statistics). What rests on statistics: the split of houses and of blocks of flats between building periods (2011 census, TABULA counts to 2010, first 2021 census results), the number of dwellings in a building, and the storeys of new houses. What is still judgement: how the looks share each period, every roof form, roof covering, wall finish and colour (no Polish statistic records them), all window figures, and the whole of the attached, shop, office, tower, shed and farm classes. Confidence stays low for that reason. No photograph could be viewed. Nothing is measured from a built site and no person has checked it. The formerly Prussian west and north, the centre and the east are mixed at their national weight."
  },
  "no_lidar": {
   "detached_house": {
@@ -47,18 +47,18 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.08,
-    "4": 0.3,
+    "3": 0.2,
+    "4": 0.27,
     "5": 0.22,
-    "6": 0.1,
-    "8": 0.1,
-    "11": 0.2
+    "6": 0.08,
+    "8": 0.08,
+    "11": 0.15
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "flat": 0.75,
-    "gable": 0.13,
-    "hip": 0.12
+    "flat": 0.62,
+    "gable": 0.22,
+    "hip": 0.16
    },
    "pitch_deg": [
     25,
@@ -139,7 +139,7 @@
    {
     "id": "pol-catalogue-house-gable",
     "label": "Recent house with lived-in attic, steep gable roof",
-    "weight": 0.26,
+    "weight": 0.18,
     "eras": "1990-now",
     "note": "Dormers and roof windows light the attic; dormers cannot be drawn.",
     "wall": {
@@ -248,9 +248,9 @@
    {
     "id": "pol-kostka",
     "label": "Flat-roofed 'cube' house",
-    "weight": 0.24,
+    "weight": 0.28,
     "eras": "1960-1990",
-    "note": "Many have since been given a shallow hip roof of metal tile.",
+    "note": "Many have since been given a shallow hip roof of metal tile. The house has no count: its share of the houses of 1945 to 1988 is judgement.",
     "wall": {
      "material": "render_rough",
      "palette": [
@@ -363,9 +363,114 @@
     }
    },
    {
+    "id": "pol-postwar-gable-house",
+    "label": "Small gabled house of 1945 to 1975",
+    "weight": 0.17,
+    "eras": "1945-1975",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.36,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.35,
+      "clay_pantile": 0.25,
+      "pressed_metal_tile": 0.25,
+      "corrugated_metal": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 40.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.8,
+     "width_share": 0.15
+    }
+   },
+   {
     "id": "pol-multi-hip-house",
     "label": "House under a many-hipped roof, L plan",
-    "weight": 0.16,
+    "weight": 0.12,
     "eras": "1990-2010",
     "wall": {
      "material": "render_smooth",
@@ -577,110 +682,9 @@
     }
    },
    {
-    "id": "pol-modern-barn-house",
-    "label": "Recent 'modern barn' house, dark roof and boards",
-    "weight": 0.08,
-    "eras": "2014-now",
-    "note": "Many are white render with only a part boarded, which the format cannot state.",
-    "wall": {
-     "material": "timber_board_vertical",
-     "palette": [
-      {
-       "colour": "#3b2e25",
-       "weight": 0.35
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.35
-      },
-      {
-       "colour": "#5a4030",
-       "weight": 0.2
-      },
-      {
-       "colour": "#8a7a6a",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.4,
-     "storey_m": 2.8,
-     "width": 0.42,
-     "height": 0.6,
-     "sill_m": 0.4,
-     "frame_m": 0.07,
-     "panes": [
-      1,
-      1
-     ],
-     "frame": {
-      "colour": "#3d3f43"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "standing_seam": 0.5,
-      "concrete_tile": 0.35,
-      "pressed_metal_tile": 0.15
-     },
-     "fallback_palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#2f3033",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#8c8c88",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 14.0,
-     "depth_m": 8.0,
-     "roof_form": "gable",
-     "pitch_deg": 40.0
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 1.2,
-     "width_share": 0.2
-    }
-   },
-   {
     "id": "pol-timber-village-house",
     "label": "Timber village house",
-    "weight": 0.08,
+    "weight": 0.07,
     "eras": "pre-1960",
     "wall": {
      "material": "weatherboard_painted",
@@ -896,7 +900,7 @@
    {
     "id": "pol-recent-szeregowiec",
     "label": "Recent rendered row house",
-    "weight": 0.3,
+    "weight": 0.26,
     "eras": "2000-now",
     "note": "One house of a row.",
     "wall": {
@@ -997,7 +1001,7 @@
    {
     "id": "pol-blizniak",
     "label": "Rendered semi-detached pair",
-    "weight": 0.24,
+    "weight": 0.28,
     "eras": "1925-now",
     "note": "Drawn as the pair.",
     "wall": {
@@ -1524,8 +1528,8 @@
   "apartment_block": [
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.36,
-    "note": "The large-panel blok: five-storey walk-ups and eleven-storey slabs, insulated and painted in pastels with coloured patterns.",
+    "weight": 0.26,
+    "note": "The large-panel blok: five-storey walk-ups and eleven-storey slabs, insulated and painted in pastels. Weight cut from .36: panel-era blocks are about a quarter of multi-dwelling buildings by number, though they hold nearly half the flats (survey, pol-5, pol-8).",
     "wall_palette": [
      {
       "colour": "#e8dcc0",
@@ -1560,7 +1564,7 @@
    {
     "id": "pol-developer-block",
     "label": "Recent developer block, white and graphite",
-    "weight": 0.22,
+    "weight": 0.2,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -1658,7 +1662,7 @@
    {
     "id": "pol-kamienica",
     "label": "Pre-war tenement, render or brick",
-    "weight": 0.16,
+    "weight": 0.2,
     "eras": "1870-1939",
     "note": "The door is the carriage gateway to the courtyard.",
     "wall": {
@@ -1773,9 +1777,116 @@
     }
    },
    {
+    "id": "pol-small-prewar-block",
+    "label": "Small pre-war house of flats",
+    "weight": 0.12,
+    "eras": "1870-1944",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.28
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.24
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.16
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.12
+      },
+      {
+       "colour": "#8e4a36",
+       "weight": 0.12
+      },
+      {
+       "colour": "#e3c1b4",
+       "weight": 0.08
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.6,
+     "storey_m": 3.5,
+     "width": 0.4,
+     "height": 0.52,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.5,
+     "height_m": 2.5
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.45,
+      "fibre_cement": 0.2,
+      "pressed_metal_tile": 0.2,
+      "membrane": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 14.0,
+     "depth_m": 11.0,
+     "roof_form": "gable",
+     "pitch_deg": 35.0
+    }
+   },
+   {
     "id": "pol-brick-era-block",
     "label": "Rendered block of the 1950s and 1960s",
-    "weight": 0.16,
+    "weight": 0.14,
     "eras": "1950-1968",
     "wall": {
      "material": "render_rough",
@@ -1886,7 +1997,7 @@
    },
    {
     "use": "intl-precast-apartment-block",
-    "weight": 0.06,
+    "weight": 0.05,
     "note": "Point blocks of the panel estates.",
     "wall_palette": [
      {
@@ -1921,7 +2032,7 @@
    },
    {
     "use": "intl-rainscreen-apartment-block",
-    "weight": 0.04
+    "weight": 0.03
    }
   ],
   "shop_office_lowrise": [

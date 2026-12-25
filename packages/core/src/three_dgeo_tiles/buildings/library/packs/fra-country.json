@@ -1,21 +1,21 @@
 {
  "format": 1,
  "id": "fra-country",
- "version": "0.1.0",
+ "version": "0.3.0",
  "region": "fra-country",
  "name": "France",
  "description": "Metropolitan France as a whole: rendered pavillons under tile in most of the country, slate in the west and barrel tile in the south; rendered and stone town houses, brick rows in the north; Haussmann stone blocks, post-war slabs and recent rendered residences; stone farms and steel sheds.",
  "evidence": {
-  "survey": "none: this country is not in the building-style survey yet",
-  "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey; no sources were consulted and nothing is measured. Every share, size and colour is judgement. The weights try to follow where people live. The half-timbered houses of Alsace and Normandy, Alpine chalets, Basque houses and the overseas departments are left out; they need regional packs."
+  "survey": "docs/reference/building-styles/FRA.md",
+  "confidence": "medium",
+  "note": "Country-wide pack, revised from the country-level survey (FRA.md, 34 sources, 8 of them statistics). What rests on statistics: the era weights of the house and apartment looks, fitted to the 2023 census (fra-3) and, for apartment buildings, to counts of buildings by period (fra-9); house sizes (fra-4); the near absence of flat roofs on houses (fra-8). What rests on trade figures: clay tile against concrete tile and slate (fra-10, fra-11). What is still judgement: the split between regional variants, wall materials, every colour, windows, shutters, and all non-residential classes. The half-timbered houses of Alsace and Normandy, Alpine chalets, Basque houses and the overseas departments are left out; they need regional packs. Wall and roof colours of the commoner looks were then checked against 40 Wikimedia Commons photographs (December 2026; docs/reference/building-styles/photos/FRA.md); the other colours are still judgement."
  },
  "looks": {
   "detached_house": [
    {
     "id": "fra-pavillon-crepi-tuile",
     "label": "Rendered pavillon with a tiled roof",
-    "weight": 0.31,
+    "weight": 0.33,
     "eras": "1950-now",
     "wall": {
      "material": "render_rough",
@@ -96,8 +96,8 @@
     },
     "roof": {
      "materials": {
-      "concrete_tile": 0.5,
-      "clay_pantile": 0.5
+      "clay_pantile": 0.85,
+      "concrete_tile": 0.15
      },
      "fallback_palette": [
       {
@@ -110,11 +110,11 @@
       },
       {
        "colour": "#7a3b2a",
-       "weight": 0.2
+       "weight": 0.15
       },
       {
-       "colour": "#6b4a3a",
-       "weight": 0.1
+       "colour": "#c88a68",
+       "weight": 0.15
       }
      ],
      "eaves_m": 0.4
@@ -135,7 +135,7 @@
    {
     "id": "fra-pavillon-crepi-ardoise",
     "label": "White rendered pavillon with a slate roof",
-    "weight": 0.17,
+    "weight": 0.13,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -209,12 +209,16 @@
      },
      "fallback_palette": [
       {
-       "colour": "#4a4f57",
-       "weight": 0.6
+       "colour": "#5a6066",
+       "weight": 0.5
       },
       {
-       "colour": "#3d3f43",
-       "weight": 0.4
+       "colour": "#4a4f57",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7d838c",
+       "weight": 0.2
       }
      ],
      "eaves_m": 0.3
@@ -304,8 +308,8 @@
     },
     "roof": {
      "materials": {
-      "clay_barrel_tile": 0.85,
-      "concrete_tile": 0.15
+      "clay_barrel_tile": 0.6,
+      "clay_pantile": 0.4
      },
      "fallback_palette": [
       {
@@ -348,7 +352,7 @@
    {
     "id": "fra-pavillon-en-l",
     "label": "L-plan estate house",
-    "weight": 0.13,
+    "weight": 0.14,
     "eras": "1980-now",
     "wall": {
      "material": "render_smooth",
@@ -409,8 +413,8 @@
     },
     "roof": {
      "materials": {
-      "concrete_tile": 0.6,
-      "clay_pantile": 0.25,
+      "clay_pantile": 0.7,
+      "concrete_tile": 0.15,
       "slate": 0.15
      },
      "fallback_palette": [
@@ -454,7 +458,7 @@
    {
     "id": "fra-maison-pierre-rurale",
     "label": "Old stone village house",
-    "weight": 0.1,
+    "weight": 0.14,
     "eras": "pre-1914",
     "wall": {
      "material": "stone_rubble",
@@ -566,9 +570,139 @@
     }
    },
    {
+    "id": "fra-maison-ancienne-enduite",
+    "label": "Old rendered village or suburban house",
+    "weight": 0.07,
+    "eras": "pre-1946",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.22
+      },
+      {
+       "colour": "#d9c9a8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9c6bd",
+       "weight": 0.12
+      },
+      {
+       "colour": "#a8a39c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.03
+      },
+      {
+       "colour": "#d9b67a",
+       "weight": 0.03
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.34,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.6,
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.25
+      },
+      {
+       "colour": "#7a8f9c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.08
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.45,
+      "plain_clay_tile": 0.2,
+      "slate": 0.2,
+      "clay_barrel_tile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#7a5a50",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#4a4f57",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c98a5a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.25
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 7.5,
+     "roof_form": "gable",
+     "pitch_deg": 40.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 0.8,
+     "width_share": 0.15
+    }
+   },
+   {
     "id": "fra-pavillon-meuliere",
     "label": "Millstone and brick suburban house",
-    "weight": 0.07,
+    "weight": 0.03,
     "eras": "1880-1939",
     "wall": {
      "material": "stone_rubble",
@@ -677,100 +811,13 @@
      "depth_m": 1.2,
      "width_share": 0.25
     }
-   },
-   {
-    "id": "fra-maison-contemporaine-toit-plat",
-    "label": "Recent flat-roofed house, white or dark",
-    "weight": 0.06,
-    "eras": "2005-now",
-    "note": "Carries the dark variant.",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f2efe6",
-       "weight": 0.5
-      },
-      {
-       "colour": "#d9d6cf",
-       "weight": 0.2
-      },
-      {
-       "colour": "#4a4d50",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a3d40",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.2
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.6,
-     "storey_m": 2.8,
-     "width": 0.6,
-     "height": 0.6,
-     "sill_m": 0.5,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ],
-     "frame": {
-      "colour": "#3a3d40"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a3d40",
-       "weight": 0.7
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.3
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "membrane": 0.7,
-      "gravel": 0.2,
-      "green_roof": 0.1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8f8f8a",
-       "weight": 0.5
-      },
-      {
-       "colour": "#b8b4aa",
-       "weight": 0.3
-      },
-      {
-       "colour": "#5a5d61",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 11.0,
-     "depth_m": 9.0,
-     "roof_form": "flat"
-    }
    }
   ],
   "attached_house": [
    {
     "id": "fra-maison-de-ville-crepi",
     "label": "Rendered town house",
-    "weight": 0.28,
+    "weight": 0.22,
     "eras": "1850-1950",
     "wall": {
      "material": "render_smooth",
@@ -781,23 +828,31 @@
       },
       {
        "colour": "#f2efe6",
-       "weight": 0.25
+       "weight": 0.17
       },
       {
        "colour": "#d9c9a8",
        "weight": 0.2
       },
       {
-       "colour": "#ead9a0",
+       "colour": "#c9c6bd",
+       "weight": 0.12
+      },
+      {
+       "colour": "#a8a39c",
        "weight": 0.1
       },
       {
-       "colour": "#d9b67a",
-       "weight": 0.08
+       "colour": "#ead9a0",
+       "weight": 0.03
       },
       {
-       "colour": "#c9c6bd",
-       "weight": 0.07
+       "colour": "#d9b67a",
+       "weight": 0.03
+      },
+      {
+       "colour": "#d9b4a4",
+       "weight": 0.05
       }
      ]
     },
@@ -857,8 +912,12 @@
      },
      "fallback_palette": [
       {
+       "colour": "#7a5a50",
+       "weight": 0.25
+      },
+      {
        "colour": "#a5492f",
-       "weight": 0.4
+       "weight": 0.15
       },
       {
        "colour": "#7a3b2a",
@@ -887,22 +946,26 @@
    {
     "id": "fra-maison-brique-nord",
     "label": "Northern brick row house",
-    "weight": 0.2,
+    "weight": 0.15,
     "eras": "1870-1940",
     "wall": {
      "material": "brick",
      "palette": [
       {
-       "colour": "#9c4a36",
-       "weight": 0.5
+       "colour": "#a8764f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#9a6a55",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8b6f60",
+       "weight": 0.2
       },
       {
        "colour": "#b5583a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#6e3b30",
-       "weight": 0.2
+       "weight": 0.1
       },
       {
        "colour": "#c9a86a",
@@ -964,20 +1027,20 @@
      },
      "fallback_palette": [
       {
-       "colour": "#a5492f",
-       "weight": 0.4
+       "colour": "#8a6a62",
+       "weight": 0.35
       },
       {
-       "colour": "#b5683c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#7a3b2a",
+       "colour": "#686069",
        "weight": 0.2
       },
       {
-       "colour": "#6b4a3a",
-       "weight": 0.1
+       "colour": "#50535a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#b8673c",
+       "weight": 0.25
       }
      ],
      "eaves_m": 0.2
@@ -998,7 +1061,7 @@
    {
     "id": "fra-maisons-en-bande",
     "label": "Estate row house",
-    "weight": 0.2,
+    "weight": 0.36,
     "eras": "1965-now",
     "wall": {
      "material": "render_rough",
@@ -1009,7 +1072,7 @@
       },
       {
        "colour": "#e8dcc0",
-       "weight": 0.35
+       "weight": 0.2
       },
       {
        "colour": "#d9c9a8",
@@ -1018,6 +1081,10 @@
       {
        "colour": "#c9c6bd",
        "weight": 0.1
+      },
+      {
+       "colour": "#a8764f",
+       "weight": 0.15
       }
      ]
     },
@@ -1071,9 +1138,9 @@
     },
     "roof": {
      "materials": {
-      "concrete_tile": 0.7,
-      "clay_pantile": 0.2,
-      "slate": 0.1
+      "clay_pantile": 0.7,
+      "concrete_tile": 0.15,
+      "slate": 0.15
      },
      "fallback_palette": [
       {
@@ -1111,18 +1178,22 @@
    {
     "id": "fra-maison-de-bourg-pierre",
     "label": "Stone street house",
-    "weight": 0.15,
+    "weight": 0.12,
     "eras": "pre-1914",
     "wall": {
      "material": "stone_ashlar",
      "palette": [
       {
        "colour": "#d9cdb0",
-       "weight": 0.45
+       "weight": 0.25
       },
       {
        "colour": "#c9bb9a",
        "weight": 0.3
+      },
+      {
+       "colour": "#a8957a",
+       "weight": 0.2
       },
       {
        "colour": "#b8ad98",
@@ -1220,7 +1291,7 @@
    {
     "id": "fra-maison-de-ville-sud",
     "label": "Southern town house",
-    "weight": 0.1,
+    "weight": 0.09,
     "eras": "pre-1940",
     "wall": {
      "material": "render_rough",
@@ -1323,7 +1394,7 @@
    {
     "id": "fra-maison-de-ville-ardoise",
     "label": "White town house under slate",
-    "weight": 0.07,
+    "weight": 0.06,
     "eras": "1850-1950",
     "wall": {
      "material": "render_smooth",
@@ -1396,12 +1467,16 @@
      },
      "fallback_palette": [
       {
-       "colour": "#4a4f57",
-       "weight": 0.6
+       "colour": "#5a6066",
+       "weight": 0.5
       },
       {
-       "colour": "#3d3f43",
-       "weight": 0.4
+       "colour": "#4a4f57",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7d838c",
+       "weight": 0.2
       }
      ],
      "eaves_m": 0.2
@@ -1424,7 +1499,7 @@
    {
     "id": "fra-immeuble-haussmannien",
     "label": "Haussmann-type stone apartment building",
-    "weight": 0.12,
+    "weight": 0.09,
     "eras": "1850-1914",
     "wall": {
      "material": "stone_ashlar",
@@ -1527,7 +1602,7 @@
    {
     "id": "fra-immeuble-ancien-enduit",
     "label": "Old rendered town apartment building",
-    "weight": 0.15,
+    "weight": 0.24,
     "eras": "pre-1940",
     "wall": {
      "material": "render_smooth",
@@ -1634,13 +1709,13 @@
    },
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.22,
+    "weight": 0.17,
     "note": "The barre of the grands ensembles (1955-1975)."
    },
    {
     "id": "fra-residence-balcons",
     "label": "Rendered concrete residence with long balconies",
-    "weight": 0.2,
+    "weight": 0.24,
     "eras": "1960-1990",
     "wall": {
      "material": "render_smooth",
@@ -1737,7 +1812,7 @@
    {
     "id": "fra-residence-recente",
     "label": "Recent rendered apartment block",
-    "weight": 0.18,
+    "weight": 0.16,
     "eras": "1995-now",
     "wall": {
      "material": "render_smooth",
@@ -1800,25 +1875,29 @@
     },
     "roof": {
      "materials": {
-      "membrane": 0.6,
-      "standing_seam": 0.25,
-      "gravel": 0.15
+      "clay_pantile": 0.45,
+      "membrane": 0.3,
+      "standing_seam": 0.25
      },
      "fallback_palette": [
       {
-       "colour": "#8f8f8a",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a9096",
+       "colour": "#a5492f",
        "weight": 0.3
       },
       {
-       "colour": "#5a5d61",
-       "weight": 0.2
+       "colour": "#b5683c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8f8f8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a9096",
+       "weight": 0.25
       }
      ],
-     "eaves_m": 0.0
+     "eaves_m": 0.3
     },
     "balcony": {
      "share": 0.6,
@@ -1828,7 +1907,8 @@
      "storeys": 4,
      "width_m": 26.0,
      "depth_m": 14.0,
-     "roof_form": "flat"
+     "roof_form": "hip",
+     "pitch_deg": 30.0
     },
     "porch": {
      "kind": "recessed",
@@ -1839,7 +1919,7 @@
    {
     "id": "fra-immeuble-brique-hbm",
     "label": "Interwar brick housing block",
-    "weight": 0.06,
+    "weight": 0.05,
     "eras": "1920-1950",
     "wall": {
      "material": "brick",
@@ -1942,7 +2022,7 @@
    },
    {
     "use": "intl-rainscreen-apartment-block",
-    "weight": 0.07
+    "weight": 0.05
    }
   ],
   "shop_office_lowrise": [
@@ -2068,11 +2148,15 @@
      "palette": [
       {
        "colour": "#d9cdb0",
-       "weight": 0.45
+       "weight": 0.25
       },
       {
        "colour": "#c9bb9a",
        "weight": 0.3
+      },
+      {
+       "colour": "#a8957a",
+       "weight": 0.2
       },
       {
        "colour": "#b8ad98",
@@ -2166,16 +2250,20 @@
      "material": "brick",
      "palette": [
       {
-       "colour": "#9c4a36",
-       "weight": 0.5
+       "colour": "#a8764f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#9a6a55",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8b6f60",
+       "weight": 0.2
       },
       {
        "colour": "#b5583a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#6e3b30",
-       "weight": 0.2
+       "weight": 0.1
       },
       {
        "colour": "#c9a86a",
@@ -2532,11 +2620,11 @@
      "palette": [
       {
        "colour": "#c9bb9a",
-       "weight": 0.4
+       "weight": 0.35
       },
       {
        "colour": "#b8ad98",
-       "weight": 0.3
+       "weight": 0.25
       },
       {
        "colour": "#9a948a",
@@ -2544,6 +2632,10 @@
       },
       {
        "colour": "#d9cdb0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a6e4c",
        "weight": 0.1
       }
      ]
@@ -2997,8 +3089,8 @@
    "storey_m": 2.7,
    "roof_forms": {
     "gable": 0.7,
-    "hip": 0.22,
-    "flat": 0.08
+    "hip": 0.27,
+    "flat": 0.03
    },
    "pitch_deg": [
     17,
@@ -3024,19 +3116,19 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.12,
-    "4": 0.25,
-    "5": 0.25,
-    "6": 0.18,
-    "7": 0.1,
-    "8": 0.05,
+    "3": 0.3,
+    "4": 0.28,
+    "5": 0.18,
+    "6": 0.1,
+    "7": 0.06,
+    "8": 0.03,
     "10": 0.05
    },
    "storey_m": 2.9,
    "roof_forms": {
-    "flat": 0.6,
-    "gable": 0.2,
-    "hip": 0.2
+    "flat": 0.45,
+    "gable": 0.25,
+    "hip": 0.3
    },
    "pitch_deg": [
     25,

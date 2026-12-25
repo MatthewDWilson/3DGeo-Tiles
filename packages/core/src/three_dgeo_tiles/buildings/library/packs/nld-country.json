@@ -1,22 +1,22 @@
 {
  "format": 1,
  "id": "nld-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "nld-country",
  "name": "Netherlands",
- "description": "The Netherlands as a whole: brick row houses and semi-detached pairs under steep tiled roofs, interwar brown brick with deep eaves, walk-up and gallery-access blocks, recent brick blocks in many shades, black barn-style houses and thatch in the countryside, hall farms and long farms.",
+ "description": "The Netherlands as a whole: brick row houses and semi-detached pairs under steep tiled roofs, interwar brown brick with deep eaves, walk-up and gallery-access blocks of every decade since 1900, recent brick blocks in many shades, black barn-style houses and thatch in the countryside, hall farms, long farms and the head-neck-body farms of the north.",
  "evidence": {
-  "survey": "none: this country is not in the building-style survey yet",
-  "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey; no sources were consulted and nothing is measured. Every share, size and colour is judgement. Weights follow population, so the Randstad and the row-house estates count most. Greenhouses and the green timber houses of the Zaan district are left out."
+  "survey": "docs/reference/building-styles/NLD.md",
+  "confidence": "medium",
+  "note": "Second draft, revised from the country survey (NLD.md). The weights of the house and apartment looks rest on statistics: dwellings by type and period (nld-1, nld-4) and by access type (nld-4). Shop weights use the size classes of shop units (nld-5). Brick is taken as the wall of nine houses in ten from descriptions, not from a count; roof tiles, every colour, windows and sizes are judgement, and so are offices, towers, industrial buildings and the split between farm types. Nothing is measured. Weights follow dwellings, so the Randstad and the row-house estates count most. Greenhouses (10,000 ha under glass, nld-7) and the green timber houses of the Zaan district are left out."
  },
  "looks": {
   "detached_house": [
    {
     "id": "nld-vrijstaand-baksteen",
     "label": "Brick detached house with a steep tiled roof",
-    "weight": 0.4,
-    "eras": "1950-now",
+    "weight": 0.42,
+    "eras": "1945-2005",
     "wall": {
      "material": "brick",
      "palette": [
@@ -126,7 +126,7 @@
    {
     "id": "nld-jaren30-woning",
     "label": "1930s-style brown brick house",
-    "weight": 0.14,
+    "weight": 0.17,
     "eras": "1920-1940",
     "wall": {
      "material": "brick",
@@ -217,7 +217,7 @@
    {
     "id": "nld-mansardekap-woning",
     "label": "Brick house under a gambrel roof",
-    "weight": 0.12,
+    "weight": 0.13,
     "eras": "1900-1940",
     "wall": {
      "material": "brick",
@@ -423,7 +423,7 @@
    {
     "id": "nld-modern-wit",
     "label": "Recent white rendered house",
-    "weight": 0.09,
+    "weight": 0.07,
     "eras": "1995-now",
     "wall": {
      "material": "render_smooth",
@@ -510,7 +510,7 @@
    {
     "id": "nld-schuurwoning-zwart",
     "label": "Black barn-style house",
-    "weight": 0.08,
+    "weight": 0.06,
     "eras": "2005-now",
     "note": "Dark variant.",
     "wall": {
@@ -591,7 +591,7 @@
    {
     "id": "nld-rietgedekte-villa",
     "label": "Thatched villa",
-    "weight": 0.07,
+    "weight": 0.05,
     "eras": "1910-now",
     "wall": {
      "material": "brick",
@@ -681,8 +681,8 @@
    {
     "id": "nld-rijtjeshuis",
     "label": "Brick row house",
-    "weight": 0.36,
-    "eras": "1950-1995",
+    "weight": 0.38,
+    "eras": "1946-1991",
     "wall": {
      "material": "brick",
      "palette": [
@@ -713,7 +713,7 @@
     },
     "windows": {
      "shape": "landscape",
-     "bay_m": 2.7,
+     "bay_m": 3.0,
      "storey_m": 2.7,
      "width": 0.7,
      "height": 0.55,
@@ -778,7 +778,7 @@
     },
     "typical": {
      "storeys": 2,
-     "width_m": 5.4,
+     "width_m": 6.0,
      "depth_m": 9.0,
      "roof_form": "gable",
      "pitch_deg": 40.0
@@ -792,7 +792,7 @@
    {
     "id": "nld-twee-onder-een-kap",
     "label": "Semi-detached brick pair",
-    "weight": 0.18,
+    "weight": 0.22,
     "eras": "1930-now",
     "wall": {
      "material": "brick",
@@ -897,100 +897,10 @@
     }
    },
    {
-    "id": "nld-jaren30-rij",
-    "label": "1930s brown brick row house",
-    "weight": 0.14,
-    "eras": "1920-1940",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#6e3b30",
-       "weight": 0.4
-      },
-      {
-       "colour": "#7a4a3a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#5a3a34",
-       "weight": 0.3
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 2.8,
-     "storey_m": 2.8,
-     "width": 0.62,
-     "height": 0.55,
-     "sill_m": 0.75,
-     "frame_m": 0.07,
-     "panes": [
-      3,
-      2
-     ],
-     "frame": {
-      "colour": "#f2f0ea"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.5
-      },
-      {
-       "colour": "#243a55",
-       "weight": 0.25
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.25
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "clay_pantile": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a5492f",
-       "weight": 0.55
-      },
-      {
-       "colour": "#7a3b2a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.5
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 5.8,
-     "depth_m": 9.0,
-     "roof_form": "gable",
-     "pitch_deg": 50.0
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 0.8,
-     "width_share": 0.3
-    }
-   },
-   {
     "id": "nld-rij-nieuwbouw",
     "label": "Recent row house, varied and dark brick",
-    "weight": 0.14,
-    "eras": "1995-now",
+    "weight": 0.16,
+    "eras": "1992-now",
     "note": "Carries a dark share.",
     "wall": {
      "material": "brick",
@@ -1087,7 +997,7 @@
     "id": "nld-rij-jaren70",
     "label": "1970s row house with a shed roof",
     "weight": 0.1,
-    "eras": "1968-1985",
+    "eras": "1970-1985",
     "wall": {
      "material": "brick",
      "palette": [
@@ -1175,9 +1085,99 @@
     }
    },
    {
+    "id": "nld-jaren30-rij",
+    "label": "1930s brown brick row house",
+    "weight": 0.09,
+    "eras": "1920-1940",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#6e3b30",
+       "weight": 0.4
+      },
+      {
+       "colour": "#7a4a3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#5a3a34",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 2.8,
+     "storey_m": 2.8,
+     "width": 0.62,
+     "height": 0.55,
+     "sill_m": 0.75,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      2
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#243a55",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.55
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 5.8,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 50.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 0.8,
+     "width_share": 0.3
+    }
+   },
+   {
     "id": "nld-stadswoning-oud",
     "label": "Old brick town house",
-    "weight": 0.08,
+    "weight": 0.05,
     "eras": "pre-1900",
     "wall": {
      "material": "brick",
@@ -1277,7 +1277,7 @@
    {
     "id": "nld-portiekflat",
     "label": "Brick walk-up block",
-    "weight": 0.26,
+    "weight": 0.22,
     "eras": "1920-1965",
     "wall": {
      "material": "brick",
@@ -1375,8 +1375,8 @@
    {
     "id": "nld-appartement-nieuwbouw",
     "label": "Recent brick apartment block",
-    "weight": 0.24,
-    "eras": "1990-now",
+    "weight": 0.22,
+    "eras": "1992-now",
     "wall": {
      "material": "brick",
      "palette": [
@@ -1476,7 +1476,7 @@
    },
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.18,
+    "weight": 0.16,
     "note": "The gallery-access slab (galerijflat) of the 1960s and 1970s; the access galleries cannot be stated."
    },
    {
@@ -1583,19 +1583,120 @@
     }
    },
    {
+    "id": "nld-flat-jaren80",
+    "label": "Brick walk-up block of 1975 to 1991",
+    "weight": 0.14,
+    "eras": "1975-1991",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#c9a86a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b89a6a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a4a3a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#9c4a36",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6e5a4a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.6,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#5a4030"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5a4030",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.3
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.2,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.5,
+      "concrete_tile": 0.35,
+      "gravel": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8f8f8a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "recessed or projecting balconies"
+    },
+    "typical": {
+     "storeys": 4,
+     "width_m": 30.0,
+     "depth_m": 11.0,
+     "roof_form": "flat"
+    }
+   },
+   {
     "use": "intl-rainscreen-apartment-block",
-    "weight": 0.08
+    "weight": 0.06
    },
    {
     "use": "intl-precast-apartment-block",
-    "weight": 0.08
+    "weight": 0.04
    }
   ],
   "shop_office_lowrise": [
    {
     "id": "nld-winkelpand",
     "label": "Brick shop house",
-    "weight": 0.32,
+    "weight": 0.38,
     "eras": "pre-1940",
     "wall": {
      "material": "brick",
@@ -1693,7 +1794,7 @@
    {
     "id": "nld-winkelstrook",
     "label": "Post-war shop row with flats above",
-    "weight": 0.16,
+    "weight": 0.18,
     "eras": "1950-1975",
     "wall": {
      "material": "brick",
@@ -1792,6 +1893,26 @@
     }
    },
    {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.14,
+    "note": "Retail parks (woonboulevards) and supermarkets.",
+    "typical": {
+     "roof_form": "flat"
+    }
+   },
+   {
+    "use": "intl-precast-retail-box",
+    "weight": 0.08
+   },
+   {
+    "use": "intl-glazed-showroom",
+    "weight": 0.08
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.08
+   },
+   {
     "id": "nld-kantoor-baksteen-laag",
     "label": "Low brick office",
     "weight": 0.06,
@@ -1874,26 +1995,6 @@
      "depth_m": 13.0,
      "roof_form": "flat"
     }
-   },
-   {
-    "use": "intl-metal-clad-retail-shed",
-    "weight": 0.18,
-    "note": "Retail parks (woonboulevards) and supermarkets.",
-    "typical": {
-     "roof_form": "flat"
-    }
-   },
-   {
-    "use": "intl-precast-retail-box",
-    "weight": 0.1
-   },
-   {
-    "use": "intl-glazed-showroom",
-    "weight": 0.1
-   },
-   {
-    "use": "intl-lowrise-office",
-    "weight": 0.08
    }
   ],
   "commercial_midrise": [
@@ -2141,13 +2242,100 @@
   "farm_building": [
    {
     "use": "intl-steel-farm-shed",
-    "weight": 0.36,
+    "weight": 0.4,
     "note": "The modern cubicle cow shed and machinery shed."
+   },
+   {
+    "id": "nld-hallenhuis",
+    "label": "Hall-house farm",
+    "weight": 0.2,
+    "eras": "pre-1940",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#8a4a3a",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6e3b30",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a4a3a",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.32,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "shutters": 0.6,
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.7
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.0,
+     "height_m": 3.2
+    },
+    "roof": {
+     "materials": {
+      "thatch": 0.45,
+      "clay_pantile": 0.45,
+      "fibre_cement": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#6b6250",
+       "weight": 0.45
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.4
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 13.0,
+     "depth_m": 24.0,
+     "roof_form": "half_hip",
+     "pitch_deg": 50.0
+    }
    },
    {
     "id": "nld-langgevelboerderij",
     "label": "Long brick farm",
-    "weight": 0.22,
+    "weight": 0.16,
     "eras": "pre-1940",
     "wall": {
      "material": "brick",
@@ -2233,93 +2421,6 @@
     }
    },
    {
-    "id": "nld-hallenhuis",
-    "label": "Hall-house farm",
-    "weight": 0.22,
-    "eras": "pre-1940",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#8a4a3a",
-       "weight": 0.5
-      },
-      {
-       "colour": "#6e3b30",
-       "weight": 0.3
-      },
-      {
-       "colour": "#7a4a3a",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.0,
-     "storey_m": 2.6,
-     "width": 0.32,
-     "height": 0.5,
-     "sill_m": 0.8,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      3
-     ],
-     "shutters": 0.6,
-     "frame": {
-      "colour": "#f2f0ea"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.7
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.3
-      }
-     ],
-     "kind": "double",
-     "width_m": 3.0,
-     "height_m": 3.2
-    },
-    "roof": {
-     "materials": {
-      "thatch": 0.45,
-      "clay_pantile": 0.45,
-      "fibre_cement": 0.1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#6b6250",
-       "weight": 0.45
-      },
-      {
-       "colour": "#a5492f",
-       "weight": 0.4
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.15
-      }
-     ],
-     "eaves_m": 0.4
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 13.0,
-     "depth_m": 24.0,
-     "roof_form": "half_hip",
-     "pitch_deg": 50.0
-    }
-   },
-   {
     "id": "nld-schuur-zwart-hout",
     "label": "Black timber barn",
     "weight": 0.12,
@@ -2401,9 +2502,99 @@
     }
    },
    {
+    "id": "nld-kop-hals-romp",
+    "label": "Head-neck-body farm",
+    "weight": 0.08,
+    "eras": "pre-1940",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#8a4a3a",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6e3b30",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9a86a",
+       "weight": 0.3
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.36,
+     "height": 0.55,
+     "sill_m": 0.8,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.7
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.3
+      }
+     ],
+     "kind": "double",
+     "width_m": 3.0,
+     "height_m": 3.2
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.7,
+      "thatch": 0.2,
+      "fibre_cement": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.45
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b6250",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9a9a94",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 15.0,
+     "depth_m": 28.0,
+     "roof_form": "gable",
+     "pitch_deg": 45.0
+    }
+   },
+   {
     "id": "nld-stolpboerderij",
     "label": "Stolp: pyramid-roofed farm",
-    "weight": 0.08,
+    "weight": 0.04,
     "eras": "pre-1930",
     "wall": {
      "material": "brick",

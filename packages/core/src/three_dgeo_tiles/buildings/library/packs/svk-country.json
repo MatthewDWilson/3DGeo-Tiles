@@ -1,27 +1,27 @@
 {
  "format": 1,
  "id": "svk-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "svk-country",
  "name": "Slovakia",
- "description": "Slovakia: rendered self-built family houses, above all the two-storey square house of the 1960s to 1980s with a low pyramid or flat roof, older long single-storey village houses, and the low-hipped catalogue bungalow built since 2005; a very large share of people in large-panel estates; log houses in the northern mountains.",
+ "description": "Slovakia: 88% of the 1.23 million houses are family houses and they hold 49% of the dwellings; 46% of dwellings are in apartment buildings, of which 44% are large-panel. The pack is rendered masonry houses, above all the two-storey square house of the 1960s to 1980s (flat-roofed 'kocka' or low pyramid roof), older long single-storey village houses, and bungalows and attic houses since 2000; insulated and repainted panel estates; a few log houses in the north.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
-  "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey; no sources were consulted and no web request was made. Every weight, colour, size and window figure is judgement. Nothing is measured from a built site and no person has checked it. The lowland south-west, the central and northern mountains and the east are mixed at their national weight."
+  "survey": "docs/reference/building-styles/SVK.md",
+  "confidence": "medium",
+  "note": "Revised from the country-level survey (SVK.md, 24 sources, 7 of them statistics). What rests on statistics: the 2021 census as reported by the Statistical Office and by the public broadcaster (houses by type, period of construction and bearing material; dwellings by type of building) sets the weights between house eras (18% of houses from before 1946, 29% from 1961-1980, 17% from 2001-2020) and the 3% share of timber; the count of panel apartment buildings sets the panel share of the apartment class. What is still judgement: the split inside each era (flat against pyramid roof on the square house, bungalow against attic house), the attached class as a whole, every non-residential weight, and all colours, sizes and window figures. The census tables themselves could not be opened (the data pages returned no data), so the figures are headline values and two period bands (1946-1960, 1981-2000) are not known separately. No photograph was viewed and no person has checked the pack. Regions are mixed at their national weight."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.45,
-    "2": 0.55
+    "1": 0.44,
+    "2": 0.56
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "hip": 0.4,
-    "gable": 0.4,
-    "flat": 0.17,
-    "shed": 0.03
+    "gable": 0.48,
+    "hip": 0.32,
+    "flat": 0.18,
+    "shed": 0.02
    },
    "pitch_deg": [
     18,
@@ -48,12 +48,12 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.08,
+    "3": 0.12,
     "4": 0.2,
     "5": 0.1,
     "6": 0.08,
-    "8": 0.3,
-    "12": 0.24
+    "8": 0.28,
+    "12": 0.22
    },
    "storey_m": 2.8,
    "roof_forms": {
@@ -140,9 +140,9 @@
    {
     "id": "svk-square-house",
     "label": "Two-storey square house, low pyramid roof",
-    "weight": 0.28,
+    "weight": 0.2,
     "eras": "1958-1990",
-    "note": "A fair share have a flat roof instead; see the no-LiDAR roof forms.",
+    "note": "The same cube under a low pyramid or hip roof, original or added over a leaking flat roof; the flat-roofed cube is the look svk-kocka-flat-roof.",
     "wall": {
      "material": "render_rough",
      "palette": [
@@ -265,232 +265,9 @@
     }
    },
    {
-    "id": "svk-bungalow",
-    "label": "Recent catalogue bungalow, low hip roof, L plan",
-    "weight": 0.18,
-    "eras": "2004-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f4f3ef",
-       "weight": 0.45
-      },
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.2
-      },
-      {
-       "colour": "#d6d6d2",
-       "weight": 0.15
-      },
-      {
-       "colour": "#ead9a0",
-       "weight": 0.1
-      },
-      {
-       "colour": "#8c8c88",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.3,
-     "storey_m": 2.8,
-     "width": 0.4,
-     "height": 0.6,
-     "sill_m": 0.4,
-     "frame_m": 0.07,
-     "panes": [
-      1,
-      1
-     ],
-     "frame": {
-      "colour": "#3d3f43"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "concrete_tile": 0.55,
-      "pressed_metal_tile": 0.25,
-      "clay_pantile": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.45
-      },
-      {
-       "colour": "#a5492f",
-       "weight": 0.25
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#7a3b2a",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.6
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 14.0,
-     "depth_m": 10.0,
-     "roof_form": "hip",
-     "pitch_deg": 22.0,
-     "plan": "L",
-     "wing_m": [
-      6.0,
-      5.0
-     ]
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 1.5,
-     "width_share": 0.25
-    }
-   },
-   {
-    "id": "svk-gable-house-eighties",
-    "label": "Two-storey house with attic, gable roof and balcony",
-    "weight": 0.16,
-    "eras": "1975-2000",
-    "wall": {
-     "material": "render_rough",
-     "palette": [
-      {
-       "colour": "#f2efe6",
-       "weight": 0.3
-      },
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.3
-      },
-      {
-       "colour": "#ead9a0",
-       "weight": 0.2
-      },
-      {
-       "colour": "#d6d6d2",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.1
-    },
-    "base": {
-     "material": "render_rough",
-     "height_m": 0.6,
-     "lightness": -0.25
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.4,
-     "storey_m": 2.8,
-     "width": 0.45,
-     "height": 0.46,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ],
-     "frame": {
-      "colour": "#6b4a32"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.6
-      },
-      {
-       "colour": "#3b2e25",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.15
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "concrete_tile": 0.4,
-      "pressed_metal_tile": 0.3,
-      "fibre_cement": 0.15,
-      "clay_pantile": 0.15
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a5492f",
-       "weight": 0.35
-      },
-      {
-       "colour": "#7a3b2a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.25
-      },
-      {
-       "colour": "#8c8c88",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.5
-    },
-    "balcony": {
-     "share": 0.7,
-     "kind": "balcony across the gable front"
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 10.0,
-     "depth_m": 12.0,
-     "roof_form": "gable",
-     "pitch_deg": 38.0
-    },
-    "porch": {
-     "kind": "stoop",
-     "depth_m": 1.2,
-     "width_share": 0.25
-    }
-   },
-   {
     "id": "svk-long-village-house",
     "label": "Long single-storey village house, gable end to the street",
-    "weight": 0.12,
+    "weight": 0.2,
     "eras": "pre-1955",
     "note": "The veranda runs along the yard side, not the street front.",
     "wall": {
@@ -602,9 +379,353 @@
     }
    },
    {
+    "id": "svk-gable-house-eighties",
+    "label": "Two-storey house with attic, gable roof and balcony",
+    "weight": 0.18,
+    "eras": "1975-2000",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.6,
+     "lightness": -0.25
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 2.8,
+     "width": 0.45,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#6b4a32"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.4,
+      "pressed_metal_tile": 0.3,
+      "fibre_cement": 0.15,
+      "clay_pantile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "balcony": {
+     "share": 0.7,
+     "kind": "balcony across the gable front"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 12.0,
+     "roof_form": "gable",
+     "pitch_deg": 38.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.25
+    },
+    "note": "Includes the pitched-roof 'Orava' variant of the square house, on three floors, commonest in the north."
+   },
+   {
+    "id": "svk-kocka-flat-roof",
+    "label": "Two-storey cube house ('kocka'), flat roof",
+    "weight": 0.18,
+    "eras": "1965-1990",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e3c1b4",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.9,
+     "lightness": -0.25
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 2.8,
+     "width": 0.5,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.7,
+      "corrugated_metal": 0.2,
+      "gravel": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#6f7072",
+       "weight": 0.45
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.1
+    },
+    "balcony": {
+     "share": 0.6,
+     "kind": "front balcony or loggia with a metal rail"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 10.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.5,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "svk-bungalow",
+    "label": "Recent catalogue bungalow, low hip roof, L plan",
+    "weight": 0.12,
+    "eras": "2004-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f3ef",
+       "weight": 0.45
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.15
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.3,
+     "storey_m": 2.8,
+     "width": 0.4,
+     "height": 0.6,
+     "sill_m": 0.4,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_tile": 0.55,
+      "pressed_metal_tile": 0.25,
+      "clay_pantile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.45
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 10.0,
+     "roof_form": "hip",
+     "pitch_deg": 22.0,
+     "plan": "L",
+     "wing_m": [
+      6.0,
+      5.0
+     ]
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.5,
+     "width_share": 0.25
+    }
+   },
+   {
     "id": "svk-attic-house-recent",
     "label": "Recent house with lived-in attic, L plan with garage wing",
-    "weight": 0.12,
+    "weight": 0.08,
     "eras": "1992-2012",
     "note": "Dormers and roof windows light the attic; dormers cannot be drawn.",
     "wall": {
@@ -722,7 +843,7 @@
    {
     "id": "svk-log-house",
     "label": "Log house of the northern mountains",
-    "weight": 0.07,
+    "weight": 0.04,
     "eras": "pre-1950",
     "note": "Dark variant by its material.",
     "wall": {
@@ -824,97 +945,6 @@
      "kind": "porch",
      "depth_m": 1.4,
      "width_share": 0.3
-    }
-   },
-   {
-    "id": "svk-modern-flat-house",
-    "label": "Recent flat-roofed house, white and anthracite",
-    "weight": 0.07,
-    "eras": "2010-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.45
-      },
-      {
-       "colour": "#6f7072",
-       "weight": 0.25
-      },
-      {
-       "colour": "#f4f3ef",
-       "weight": 0.3
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.6,
-     "storey_m": 2.9,
-     "width": 0.5,
-     "height": 0.6,
-     "sill_m": 0.4,
-     "frame_m": 0.07,
-     "panes": [
-      1,
-      1
-     ],
-     "frame": {
-      "colour": "#3d3f43"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "membrane": 0.6,
-      "gravel": 0.3,
-      "green_roof": 0.1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8c8c88",
-       "weight": 0.5
-      },
-      {
-       "colour": "#6f7072",
-       "weight": 0.3
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 11.0,
-     "depth_m": 9.0,
-     "roof_form": "flat"
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 1.2,
-     "width_share": 0.2
     }
    }
   ],
@@ -1020,116 +1050,9 @@
     }
    },
    {
-    "id": "svk-radovy-dom-seventies",
-    "label": "Flat-roofed row house of the 1970s and 1980s",
-    "weight": 0.22,
-    "eras": "1968-1992",
-    "note": "One house of a row.",
-    "wall": {
-     "material": "render_rough",
-     "palette": [
-      {
-       "colour": "#c9c4b8",
-       "weight": 0.3
-      },
-      {
-       "colour": "#d6d6d2",
-       "weight": 0.25
-      },
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.25
-      },
-      {
-       "colour": "#ead9a0",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.1
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.2,
-     "storey_m": 2.8,
-     "width": 0.55,
-     "height": 0.46,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      3,
-      1
-     ],
-     "frame": {
-      "colour": "#f2f0ea"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.35
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.25
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.2
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#7a2a26",
-       "weight": 0.1
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "membrane": 0.75,
-      "corrugated_metal": 0.25
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8c8c88",
-       "weight": 0.5
-      },
-      {
-       "colour": "#6f7072",
-       "weight": 0.3
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.2
-    },
-    "balcony": {
-     "share": 0.5,
-     "kind": "front loggia"
-    },
-    "typical": {
-     "storeys": 3,
-     "width_m": 6.5,
-     "depth_m": 11.0,
-     "roof_form": "flat"
-    },
-    "porch": {
-     "kind": "stoop",
-     "depth_m": 1.2,
-     "width_share": 0.3
-    }
-   },
-   {
     "id": "svk-dvojdom",
     "label": "Rendered semi-detached pair",
-    "weight": 0.2,
+    "weight": 0.24,
     "eras": "1925-now",
     "note": "Drawn as the pair.",
     "wall": {
@@ -1238,6 +1161,113 @@
      "kind": "canopy",
      "depth_m": 1.0,
      "width_share": 0.12
+    }
+   },
+   {
+    "id": "svk-radovy-dom-seventies",
+    "label": "Flat-roofed row house of the 1970s and 1980s",
+    "weight": 0.22,
+    "eras": "1968-1992",
+    "note": "One house of a row.",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.8,
+     "width": 0.55,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      3,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a2a26",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.75,
+      "corrugated_metal": 0.25
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 0.5,
+     "kind": "front loggia"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 6.5,
+     "depth_m": 11.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.3
     }
    },
    {
@@ -1353,9 +1383,101 @@
     }
    },
    {
+    "id": "svk-dark-row-house",
+    "label": "Recent row house, anthracite cladding",
+    "weight": 0.08,
+    "eras": "2012-now",
+    "note": "Dark variant. One house of a row.",
+    "wall": {
+     "material": "metal_panel",
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.42,
+     "height": 0.6,
+     "sill_m": 0.4,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.7,
+      "standing_seam": 0.2,
+      "green_roof": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 11.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.3
+    }
+   },
+   {
     "id": "svk-bata-brick-house",
     "label": "Bare-brick workers' pair, flat roof",
-    "weight": 0.1,
+    "weight": 0.06,
     "eras": "1930-1950",
     "note": "Drawn as the pair.",
     "wall": {
@@ -1455,105 +1577,13 @@
      "depth_m": 1.0,
      "width_share": 0.15
     }
-   },
-   {
-    "id": "svk-dark-row-house",
-    "label": "Recent row house, anthracite cladding",
-    "weight": 0.08,
-    "eras": "2012-now",
-    "note": "Dark variant. One house of a row.",
-    "wall": {
-     "material": "metal_panel",
-     "palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.5
-      },
-      {
-       "colour": "#6f7072",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8c8c88",
-       "weight": 0.2
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.0,
-     "storey_m": 2.8,
-     "width": 0.42,
-     "height": 0.6,
-     "sill_m": 0.4,
-     "frame_m": 0.07,
-     "panes": [
-      1,
-      1
-     ],
-     "frame": {
-      "colour": "#3d3f43"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "membrane": 0.7,
-      "standing_seam": 0.2,
-      "green_roof": 0.1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8c8c88",
-       "weight": 0.5
-      },
-      {
-       "colour": "#6f7072",
-       "weight": 0.3
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 6.0,
-     "depth_m": 11.0,
-     "roof_form": "flat"
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 1.0,
-     "width_share": 0.3
-    }
    }
   ],
   "apartment_block": [
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.42,
-    "note": "The panelák: eight- and twelve-storey slabs and four-storey walk-ups (Petržalka, Košice, every district town); nearly all now insulated and painted in pastels with coloured bands.",
+    "weight": 0.4,
+    "note": "The panelák: slabs of up to thirteen storeys and four-storey walk-ups (Petržalka, Košice, every district town). 33,666 of the 77,113 apartment buildings are panel-built and 93% of those are renovated, so the insulated, painted look is the rule.",
     "wall_palette": [
      {
       "colour": "#e8dcc0",
@@ -1588,7 +1618,7 @@
    {
     "id": "svk-developer-block",
     "label": "Recent developer block, white and grey",
-    "weight": 0.22,
+    "weight": 0.18,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -1686,7 +1716,7 @@
    {
     "id": "svk-brick-block-fifties",
     "label": "Rendered brick block of the 1950s",
-    "weight": 0.14,
+    "weight": 0.18,
     "eras": "1948-1962",
     "wall": {
      "material": "render_rough",
@@ -1837,7 +1867,7 @@
    {
     "id": "svk-prewar-tenement",
     "label": "Pre-war town tenement",
-    "weight": 0.06,
+    "weight": 0.08,
     "eras": "1880-1940",
     "wall": {
      "material": "render_smooth",
@@ -1938,7 +1968,7 @@
      "kind": "small balconies"
     },
     "typical": {
-     "storeys": 4,
+     "storeys": 3,
      "width_m": 18.0,
      "depth_m": 13.0,
      "roof_form": "gable",
@@ -2217,7 +2247,7 @@
    {
     "use": "intl-precast-residential-tower",
     "weight": 0.55,
-    "note": "Panel point towers of twelve to sixteen storeys on every large estate.",
+    "note": "Panel point towers of about thirteen storeys on every large estate.",
     "wall_palette": [
      {
       "colour": "#e8dcc0",
@@ -2271,19 +2301,7 @@
    },
    {
     "use": "intl-distribution-shed",
-    "weight": 0.14
-   },
-   {
-    "use": "intl-tilt-slab-warehouse",
-    "weight": 0.1
-   },
-   {
-    "use": "intl-flat-roof-metal-hall",
-    "weight": 0.1
-   },
-   {
-    "use": "intl-shed-with-office-annex",
-    "weight": 0.1
+    "weight": 0.16
    },
    {
     "id": "svk-precast-concrete-hall",
@@ -2365,9 +2383,21 @@
     }
    },
    {
+    "use": "intl-tilt-slab-warehouse",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-flat-roof-metal-hall",
+    "weight": 0.1
+   },
+   {
+    "use": "intl-shed-with-office-annex",
+    "weight": 0.1
+   },
+   {
     "id": "svk-old-factory",
     "label": "Old rendered or brick works building",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "1880-1955",
     "wall": {
      "material": "brick",

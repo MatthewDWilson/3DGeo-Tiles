@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "pry-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "pry-country",
  "name": "Paraguay",
  "description": "Paraguay as a whole: a low, brick-built country. Houses are of solid fired brick, rendered and painted or left as facing brick, mostly of one storey, under clay tile or zinc sheet, very often with a roofed gallery (corredor) at the front; two-storey duplex pairs fill the newer suburbs of Greater Asuncion; timber houses stand in the east and the countryside; apartment buildings and towers are few and recent, almost all in Asuncion.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/PRY.md",
   "confidence": "low",
-  "note": "A first draft for the whole country, weighted by where people live (Asuncion and the Central department most, then Ciudad del Este, Encarnacion and the eastern towns; the Chaco hardly counts). The writer's general knowledge of the country, not the survey; no sources consulted. Every share, colour and size is judgement; nothing is measured."
+  "note": "Revised from the country survey (PRY.md, 17 sources, 5 of them statistics and 3 survey-microdata variables). The weights of the house looks follow the national MICS sample of 2016 (walls of brick 67.5%, timber about 24%; roofs of clay tile 47.3%, metal sheet 30.1%, fibre-cement 13.8%, straw 4.0%, slab 3.8%), which agrees with the household survey of 2015 (brick 74%, wood 25%). Flats are 2.5% of occupied dwellings in the 2022 census; the apartment, row-house and non-residential weights, how much brick is rendered, all colours, windows and sizes are judgement. No photograph could be viewed. Confidence stays low."
  },
  "no_lidar": {
   "detached_house": {
@@ -132,7 +132,7 @@
    {
     "id": "pry-casa-revocada-tejas",
     "label": "Rendered and painted brick house under clay tile",
-    "weight": 0.26,
+    "weight": 0.22,
     "eras": "1950-now",
     "wall": {
      "material": "render_smooth",
@@ -226,8 +226,8 @@
     "roof": {
      "materials": {
       "clay_barrel_tile": 0.65,
-      "corrugated_metal": 0.25,
-      "fibre_cement": 0.1
+      "corrugated_metal": 0.2,
+      "fibre_cement": 0.15
      },
      "fallback_palette": [
       {
@@ -261,7 +261,7 @@
    {
     "id": "pry-casa-ladrillo-visto",
     "label": "Facing-brick house under clay tile",
-    "weight": 0.2,
+    "weight": 0.17,
     "eras": "1960-now",
     "wall": {
      "material": "brick",
@@ -364,7 +364,7 @@
    {
     "id": "pry-casa-corredor",
     "label": "House with a roofed front gallery",
-    "weight": 0.16,
+    "weight": 0.14,
     "eras": "to 1970",
     "wall": {
      "material": "render_smooth",
@@ -559,9 +559,9 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.65,
-      "fibre_cement": 0.25,
-      "clay_barrel_tile": 0.1
+      "corrugated_metal": 0.5,
+      "fibre_cement": 0.45,
+      "clay_barrel_tile": 0.05
      },
      "fallback_palette": [
       {
@@ -594,7 +594,7 @@
    {
     "id": "pry-chalet",
     "label": "Two-storey suburban house with a tile roof",
-    "weight": 0.1,
+    "weight": 0.09,
     "eras": "1960-now",
     "wall": {
      "material": "render_smooth",
@@ -708,7 +708,7 @@
    {
     "id": "pry-casa-madera",
     "label": "Timber plank house",
-    "weight": 0.06,
+    "weight": 0.15,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",
@@ -770,9 +770,10 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.8,
+      "corrugated_metal": 0.6,
+      "fibre_cement": 0.2,
       "thatch": 0.1,
-      "fibre_cement": 0.1
+      "clay_barrel_tile": 0.1
      },
      "fallback_palette": [
       {
@@ -805,7 +806,7 @@
    {
     "id": "pry-casa-minimalista",
     "label": "Contemporary flat-fronted house, white, grey or dark",
-    "weight": 0.06,
+    "weight": 0.07,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -2258,7 +2259,7 @@
      "width_share": 0.3
     },
     "typical": {
-     "storeys": 18,
+     "storeys": 24,
      "width_m": 22.0,
      "depth_m": 20.0,
      "roof_form": "flat"
@@ -2266,11 +2267,17 @@
    },
    {
     "use": "intl-curtain-wall-tower",
-    "weight": 0.25
+    "weight": 0.25,
+    "typical": {
+     "storeys": 28
+    }
    },
    {
     "use": "intl-glass-condo-tower",
-    "weight": 0.2
+    "weight": 0.2,
+    "typical": {
+     "storeys": 26
+    }
    },
    {
     "use": "intl-precast-office-tower",
@@ -2479,9 +2486,9 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.5,
-      "clay_barrel_tile": 0.4,
-      "fibre_cement": 0.1
+      "corrugated_metal": 0.45,
+      "clay_barrel_tile": 0.35,
+      "fibre_cement": 0.2
      },
      "fallback_palette": [
       {
@@ -2577,8 +2584,9 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.65,
-      "thatch": 0.35
+      "corrugated_metal": 0.6,
+      "fibre_cement": 0.2,
+      "thatch": 0.2
      },
      "fallback_palette": [
       {

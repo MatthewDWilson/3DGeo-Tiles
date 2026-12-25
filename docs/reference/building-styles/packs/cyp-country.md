@@ -1,9 +1,11 @@
-# cyp-country (Cyprus): first draft, writer's general knowledge only, no sources consulted
-- Looks, 45: 28 own, 17 shared (`intl-`). Houses 7 (3 L-plan), rows 6, apartments 5 (holiday complex U-plan), shops 7, mid-rise 6, towers 3, sheds 6, farms 5.
-- Most characteristic: white or cream rendered concrete-frame houses and small blocks with flat roofs carrying solar heaters and tanks; deep verandas and balconies; open ground floors on columns for parking; two-storey houses with low tiled hip roofs; stone courtyard houses in villages and old town cores; Limassol's recent glass towers.
-- Dark variants: rare. One dark-clad modern house (0.04); nothing dark in the other classes.
-- Regions that would need their own pack: the Troodos mountain villages (steeper tiled roofs, stone, timber balconies); the resort coast (Paphos, Ayia Napa, Protaras: holiday complexes far above the national share); perhaps Limassol's seafront. North and south of the buffer zone are treated as one; the north has more older and unfinished stock.
-- Least sure of: every share; flat against tiled roofs on houses; how common houses on an open ground floor are; the tower mix (few towers, three looks only); farm buildings.
-- Left out as unsure: mud-brick village houses of the Mesaoria plain as their own look; greenhouses and polytunnels (not buildings in the format).
-- Materials missing: none essential. Sandstone ashlar of the old towns is drawn as render or `stone_rubble`; marble or stone facing on offices is the shared render look.
-- Format cannot express: open ground floors on columns (drawn as a closed storey); roof-top solar heaters and water tanks; set-back top floors; awnings; pergolas; stone facing on part of a rendered wall.
+# cyp-country (Cyprus): version 0.2.0, revised from the survey (CYP.md); draft, not checked by a person
+- Looks: 45 (27 own, 18 shared `intl-`), unchanged in number: detached 7, attached 6, apartment 5, shop 7 (5 shared), mid-rise 6 (5 shared), tower 3 (2 shared), shed 6 (5 shared), farm 5 (1 shared). Confidence stays low.
+- Change 1, the ordinary block: `cyp-polykatoikia` .40 to .44, plan 18 by 12 m, four storeys; `cyp-small-block` .22 to .18; `no_lidar` apartments centred on four and five storeys (cyp-6: blocks of 4-5 storeys, 12 by 18 m, more than 30% of dwellings).
+- Change 2, attached houses: `cyp-semi-detached` .26 to .36, `cyp-maisonette-row` .30 to .24 (cyp-4: 13.5% of dwellings in two-dwelling houses, no terraced category).
+- Change 3, flat roofs and open ground storeys: `cyp-flat-roof-house` .30 to .34, `cyp-pilotis-house` .06 to .08, tiled villa .26 to .22; flat roofs in `no_lidar` .58 to .62 (cyp-6, cyp-7, cyp-8). Smaller: shop with flat .30 (cyp-4); towers residential .38, offices .28 (cyp-12).
+- Strongest sources: CYSTAT census 2021 (cyp-1, cyp-4); World Housing Encyclopedia report 13 (cyp-6); Çakmak Aydınlı and Gurdalli 2025 (cyp-7).
+- Still judgement: every look weight within houses and blocks (no roof, wall or storey statistic), all colours, windows and roof coverings; the office, industrial and farm classes. No photograph viewed.
+- Non-rectangular houses: `cyp-tiled-roof-villa`, `cyp-modern-villa`, `cyp-village-stone-house` (all L).
+- Regions that would need their own pack: Limassol (towers, fastest growth); the Troodos villages (volcanic stone, pitched roofs); the Mesaoria (adobe arcaded houses); the resort coast; the north (no statistics).
+- Materials missing (from the draft): none essential; sandstone ashlar of the old towns is drawn as render or `stone_rubble`; stone or marble facing on offices as render.
+- The format cannot express (from the draft): open ground floors on columns (drawn closed); roof-top solar water heaters (93.5% of households, cyp-11) and tanks; set-back top floors; awnings; pergolas; stone facing on part of a rendered wall.

@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "fin-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "fin-country",
  "name": "Finland",
  "description": "The whole of Finland: boarded one-and-a-half-storey veteran's houses, low brick houses and row houses of the 1970s and 1980s, factory-built timber houses, precast concrete apartment blocks in every town, rendered city blocks under sheet-metal roofs, red-ochre barns and log outbuildings.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
-  "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey: no sources were consulted and no web request was made. Every share, size and colour is judgement. Nothing is measured from a built site and no person has checked it."
+  "survey": "docs/reference/building-styles/FIN.md",
+  "confidence": "medium",
+  "note": "Second draft, revised from the country survey (FIN.md, 34 sources, 9 of them statistics). Statistics stand behind the counts of buildings by type and storeys, the timber frame of 85% of residential buildings and the age shares of houses, rows and blocks (Statistics Finland; the age shares are derived from three reviews, not read from one table). Sample counts from condition surveys stand behind the finishes of precast blocks, and a trade study behind stock-wide facade materials. Roof forms, roof material shares, every colour and all shop, office, industrial and farm weights are judgement, and no photograph could be viewed. Nothing is measured from a built site and no person has checked it."
  },
  "no_lidar": {
   "detached_house": {
@@ -46,12 +46,13 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.25,
-    "4": 0.25,
-    "5": 0.15,
-    "6": 0.12,
-    "7": 0.13,
-    "8": 0.1
+    "2": 0.18,
+    "3": 0.27,
+    "4": 0.2,
+    "5": 0.11,
+    "6": 0.09,
+    "7": 0.09,
+    "8": 0.06
    },
    "storey_m": 2.9,
    "roof_forms": {
@@ -257,26 +258,26 @@
    {
     "id": "fin-tiilitalo-1970",
     "label": "Low brick house, 1970s and 1980s, L plan",
-    "weight": 0.22,
+    "weight": 0.21,
     "eras": "1965-1990",
     "wall": {
      "material": "brick",
      "palette": [
       {
-       "colour": "#9c4a36",
-       "weight": 0.3
-      },
-      {
-       "colour": "#7a5238",
-       "weight": 0.25
-      },
-      {
        "colour": "#e4e0d6",
+       "weight": 0.4
+      },
+      {
+       "colour": "#9c4a36",
        "weight": 0.25
       },
       {
        "colour": "#cfae6c",
        "weight": 0.2
+      },
+      {
+       "colour": "#7a5238",
+       "weight": 0.15
       }
      ]
     },
@@ -313,9 +314,10 @@
     },
     "roof": {
      "materials": {
-      "concrete_tile": 0.45,
-      "asphalt_shingle": 0.3,
-      "standing_seam": 0.25
+      "concrete_tile": 0.4,
+      "asphalt_shingle": 0.25,
+      "standing_seam": 0.23,
+      "fibre_cement": 0.12
      },
      "fallback_palette": [
       {
@@ -347,24 +349,121 @@
     }
    },
    {
+    "id": "fin-matala-puutalo-1970",
+    "label": "Low timber house, 1960s to 1980s, board clad",
+    "weight": 0.2,
+    "eras": "1960-1990",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#e3cf8c",
+       "weight": 0.22
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.22
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.18
+      },
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.13
+      },
+      {
+       "colour": "#b9c4a8",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f1efe8"
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.2,
+     "storey_m": 2.6,
+     "width": 0.5,
+     "height": 0.519,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#4e3a2c",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.2
+      },
+      {
+       "colour": "#55585b",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.3,
+      "asphalt_shingle": 0.28,
+      "concrete_tile": 0.22,
+      "fibre_cement": 0.12,
+      "pressed_metal_tile": 0.08
+     },
+     "fallback_palette": [
+      {
+       "colour": "#2f3033",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.25
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 14.0,
+     "depth_m": 8.5,
+     "roof_form": "gable",
+     "pitch_deg": 18
+    }
+   },
+   {
     "id": "fin-puutalo-uusi",
     "label": "Modern timber-clad house, L plan",
-    "weight": 0.2,
+    "weight": 0.15,
     "eras": "1990-now",
     "wall": {
      "material": "weatherboard_painted",
      "palette": [
       {
        "colour": "#f1efe8",
-       "weight": 0.35
+       "weight": 0.32
       },
       {
        "colour": "#c9cac6",
-       "weight": 0.25
+       "weight": 0.22
       },
       {
        "colour": "#e3cf8c",
-       "weight": 0.15
+       "weight": 0.13
       },
       {
        "colour": "#7d8388",
@@ -373,6 +472,10 @@
       {
        "colour": "#7d2e25",
        "weight": 0.1
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.08
       },
       {
        "colour": "#6f8593",
@@ -560,7 +663,7 @@
    {
     "id": "fin-rapattu-kivitalo",
     "label": "Rendered masonry house, white",
-    "weight": 0.12,
+    "weight": 0.05,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -638,81 +741,6 @@
      "depth_m": 9.0,
      "roof_form": "shed",
      "pitch_deg": 12
-    }
-   },
-   {
-    "id": "fin-tumma-puutalo",
-    "label": "Black or dark grey timber house",
-    "weight": 0.07,
-    "eras": "2008-now",
-    "wall": {
-     "material": "timber_board_vertical",
-     "palette": [
-      {
-       "colour": "#2a2a2c",
-       "weight": 0.5
-      },
-      {
-       "colour": "#55585b",
-       "weight": 0.35
-      },
-      {
-       "colour": "#3a2d24",
-       "weight": 0.15
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.0,
-     "storey_m": 2.7,
-     "width": 0.4,
-     "height": 0.685,
-     "sill_m": 0.4,
-     "frame_m": 0.07,
-     "frame": {
-      "colour": "#2a2a2c"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#2a2a2c",
-       "weight": 0.6
-      },
-      {
-       "colour": "#a78a66",
-       "weight": 0.4
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "standing_seam": 0.6,
-      "concrete_tile": 0.25,
-      "membrane": 0.15
-     },
-     "fallback_palette": [
-      {
-       "colour": "#2a2a2c",
-       "weight": 0.7
-      },
-      {
-       "colour": "#55585b",
-       "weight": 0.3
-      }
-     ],
-     "eaves_m": 0.3
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 10.0,
-     "depth_m": 8.0,
-     "roof_form": "gable",
-     "pitch_deg": 27
     }
    },
    {
@@ -912,7 +940,7 @@
    {
     "id": "fin-rivitalo-puu",
     "label": "Timber-clad row house",
-    "weight": 0.26,
+    "weight": 0.28,
     "eras": "1980-now",
     "wall": {
      "material": "weatherboard_painted",
@@ -1016,7 +1044,7 @@
    {
     "id": "fin-paritalo",
     "label": "Semi-detached pair",
-    "weight": 0.16,
+    "weight": 0.14,
     "eras": "1960-now",
     "wall": {
      "material": "weatherboard_painted",
@@ -1194,7 +1222,7 @@
    {
     "id": "fin-rivitalo-tumma",
     "label": "Dark stained row house, 1970s and 1980s",
-    "weight": 0.1,
+    "weight": 0.12,
     "eras": "1970-1990",
     "wall": {
      "material": "timber_board_vertical",
@@ -1273,7 +1301,7 @@
    {
     "id": "fin-puukaupunkitalo",
     "label": "Old wooden-town street house",
-    "weight": 0.06,
+    "weight": 0.04,
     "eras": "pre-1920",
     "wall": {
      "material": "weatherboard_painted",
@@ -1385,16 +1413,16 @@
   "apartment_block": [
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.22,
-    "note": "The suburban estates (lahio) of the 1960s and 1970s; white and grey panels.",
+    "weight": 0.2,
+    "note": "The suburban estates (lahio) of the 1960s to 1980s with painted panels, the commonest precast finish (survey, fin-11).",
     "typical": {
-     "storeys": 7
+     "storeys": 6
     }
    },
    {
     "id": "fin-elementtikerrostalo-pesubetoni",
     "label": "Precast block, exposed aggregate, three or four storeys",
-    "weight": 0.18,
+    "weight": 0.13,
     "eras": "1968-1990",
     "note": "Exposed-aggregate (washed concrete) finish is drawn as plain concrete panel.",
     "wall": {
@@ -1482,7 +1510,7 @@
    {
     "id": "fin-rapattu-kerrostalo-1950",
     "label": "Rendered block with a pitched roof, 1940s and 1950s",
-    "weight": 0.16,
+    "weight": 0.12,
     "eras": "1938-1962",
     "wall": {
      "material": "render_rough",
@@ -1582,8 +1610,8 @@
    {
     "id": "fin-tiiliverhottu-kerrostalo",
     "label": "Brick-faced block, 1980s and 1990s",
-    "weight": 0.16,
-    "eras": "1980-2000",
+    "weight": 0.14,
+    "eras": "1975-2015",
     "wall": {
      "material": "brick",
      "palette": [
@@ -1670,7 +1698,7 @@
    {
     "id": "fin-kivikaupunki-kerrostalo",
     "label": "Rendered city block, 1890 to 1935",
-    "weight": 0.1,
+    "weight": 0.07,
     "eras": "1890-1935",
     "wall": {
      "material": "render_smooth",
@@ -1776,7 +1804,7 @@
    {
     "id": "fin-uusi-kerrostalo",
     "label": "New apartment block, render or brick",
-    "weight": 0.12,
+    "weight": 0.16,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -1864,15 +1892,104 @@
     }
    },
    {
-    "use": "intl-rainscreen-apartment-block",
-    "weight": 0.06
+    "id": "fin-pienkerrostalo",
+    "label": "Two-storey small block of flats",
+    "weight": 0.18,
+    "eras": "1960-now",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#e3cf8c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9cac6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.15
+      },
+      {
+       "colour": "#9c4a36",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.25
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.4,
+     "storey_m": 2.8,
+     "width": 0.42,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.5
+      },
+      {
+       "colour": "#f1efe8",
+       "weight": 0.5
+      }
+     ],
+     "kind": "glazed"
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.5,
+      "concrete_tile": 0.3,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2f3033",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.3
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.85,
+     "kind": "glazed, stacked"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 30.0,
+     "depth_m": 11.0,
+     "roof_form": "gable",
+     "pitch_deg": 20
+    },
+    "note": "Drawn timber clad; many are brick faced. The statistics give the count, not the look."
    }
   ],
   "shop_office_lowrise": [
    {
     "id": "fin-liikerakennus-tiili",
     "label": "Brick shop building, flat roof",
-    "weight": 0.2,
+    "weight": 0.18,
     "eras": "1965-1995",
     "wall": {
      "material": "brick",
@@ -1965,7 +2082,7 @@
    {
     "id": "fin-puutalo-liike",
     "label": "Timber shop house in a wooden town",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "pre-1920",
     "wall": {
      "material": "weatherboard_painted",
@@ -2145,7 +2262,7 @@
    },
    {
     "use": "intl-metal-clad-retail-shed",
-    "weight": 0.2
+    "weight": 0.24
    },
    {
     "use": "intl-big-box-store",
@@ -2169,7 +2286,7 @@
    {
     "id": "fin-toimisto-tiili",
     "label": "Brick office block",
-    "weight": 0.16,
+    "weight": 0.14,
     "eras": "1950-2000",
     "wall": {
      "material": "brick",
@@ -2253,7 +2370,7 @@
    {
     "id": "fin-liiketalo-kivikaupunki",
     "label": "Rendered city commercial block",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "1890-1940",
     "wall": {
      "material": "render_smooth",
@@ -2357,14 +2474,14 @@
    },
    {
     "use": "intl-metal-panel-office",
-    "weight": 0.14
+    "weight": 0.18
    }
   ],
   "tower": [
    {
     "use": "intl-precast-residential-tower",
     "weight": 0.5,
-    "note": "Tower blocks (tornitalo) of the 1960s and 1970s estates; judgement.",
+    "note": "283 of the 381 buildings of ten storeys or more are blocks of flats (survey, fin-1, fin-2).",
     "typical": {
      "storeys": 12
     }
@@ -2491,7 +2608,7 @@
    {
     "id": "fin-navetta-punamulta",
     "label": "Red-ochre barn and cowhouse",
-    "weight": 0.32,
+    "weight": 0.28,
     "eras": "1880-1970",
     "note": "The stone, brick or rendered cowhouse storey under the boarded loft is not drawn (one wall material).",
     "wall": {
@@ -2583,7 +2700,7 @@
    {
     "id": "fin-paarakennus",
     "label": "Farmhouse, long timber house",
-    "weight": 0.25,
+    "weight": 0.22,
     "eras": "1800-1940",
     "wall": {
      "material": "weatherboard_painted",
@@ -2679,7 +2796,7 @@
    {
     "id": "fin-hirsiaitta",
     "label": "Log granary or outbuilding",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "pre-1930",
     "wall": {
      "material": "timber_log",
@@ -2859,7 +2976,7 @@
    {
     "id": "fin-konehalli-puu",
     "label": "Boarded machinery shed",
-    "weight": 0.08,
+    "weight": 0.07,
     "eras": "1960-now",
     "wall": {
      "material": "timber_board_vertical",
@@ -2934,6 +3051,96 @@
      "depth_m": 12.0,
      "roof_form": "gable",
      "pitch_deg": 20
+    }
+   },
+   {
+    "id": "fin-lato",
+    "label": "Field or yard barn (lato), unpainted boards or log",
+    "weight": 0.1,
+    "eras": "pre-1970",
+    "wall": {
+     "material": "timber_board_vertical",
+     "palette": [
+      {
+       "colour": "#8d8a82",
+       "weight": 0.6
+      },
+      {
+       "colour": "#7d2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#a78a66",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.0
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.4,
+     "width": 0.0,
+     "height": 0.333,
+     "sill_m": 1.0,
+     "frame_m": 0.07,
+     "frame": {
+      "colour": "#f1efe8"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#7d2e25",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8d8a82",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.2
+      }
+     ],
+     "width_m": 0.9,
+     "height_m": 1.7
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 0.6,
+      "timber_shingle": 0.15,
+      "asphalt_shingle": 0.15,
+      "fibre_cement": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#55585b",
+       "weight": 0.4
+      },
+      {
+       "colour": "#2a2a2c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8d8a82",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7c2f28",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 7.0,
+     "depth_m": 5.0,
+     "roof_form": "gable",
+     "pitch_deg": 35
     }
    }
   ]

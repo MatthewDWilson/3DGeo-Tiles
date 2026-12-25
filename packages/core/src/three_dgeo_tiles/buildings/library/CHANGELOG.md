@@ -1,5 +1,17 @@
 # Building style library: changelog
 
+## 0.7.0 — 2026-12-26
+
+- France, Mexico and Japan (pack version 0.3.0): wall and roof colours of the commoner looks corrected against 97 Wikimedia Commons photographs (`docs/reference/building-styles/photos/`). Changes include lighter, browner northern French brick and weathered roofs; dustier, more varied Mexican colonia colours; and dark sidings on Japanese houses.
+
+## 0.6.0 — 2026-12-26
+
+- The last 38 country-wide packs revised from their country surveys (pack version 0.2.0), so all 128 rest on a survey. 25 packs in all are at medium confidence and 103 at low.
+
+## 0.5.0 — 2026-12-25
+
+- 90 country-wide packs revised from their country surveys (pack version 0.2.0): weights between looks now follow census and register figures where they exist, some looks were added or dropped, and each look's catalogue entry names its evidence. 22 packs are at medium confidence and 68 at low; colours and windows are judgement in all of them, because no photograph could be viewed.
+
 ## 0.4.0 — 2026-12-25
 
 - Country-wide packs `<iso3>-country` for 128 countries the survey does not cover yet (Europe, Asia, the Pacific, Latin America and the Caribbean, Africa and the Middle East; 6,028 looks). They are first drafts from general knowledge, with no sources consulted: confidence is low, and each pack's note says which regions would need their own pack.

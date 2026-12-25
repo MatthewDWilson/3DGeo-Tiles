@@ -1,6 +1,6 @@
 {
   "id": "default",
-  "version": "1.16.0",
+  "version": "1.17.0",
   "scope": "global",
   "provisional": false,
   "description": "Generic default profile (plan §5.10): neutral, plausible materials with no regional claims. Measured values (roof colours sampled from the orthophoto, heights from LiDAR) always take precedence; this profile fills only what is not observed.",
@@ -242,7 +242,7 @@
     "foliage_texture": {"seed": 0, "repeat_m": 2.0, "contrast": 0.45},
     "roughness": 0.9
   },
-  "water": {"colour": "#3d5f73", "alpha": 0.85, "roughness": 0.35, "shore_colour": "#6a8f8c", "gradient_m": 30.0, "ripple": {"seed": 0, "tile_m": 24.0, "contrast": 0.25}, "far_colour": "#2b4d66", "far_gradient_m": 400.0, "sediment": {"colour": "#9a8a62", "reach_m": 400.0, "strength": 0.7}},
+  "water": {"colour": "#3d5f73", "alpha": 0.85, "roughness": 0.35, "shore_colour": "#6a8f8c", "gradient_m": 30.0, "ripple": {"seed": 0, "tile_m": 24.0, "contrast": 0.25}, "far_colour": "#2b4d66", "far_gradient_m": 400.0, "sediment": {"colour": "#9a8a62", "reach_m": 400.0, "strength": 0.7}, "observed_colour": {"strength": 1.0, "inset_m": 30.0, "min_pixels": 100, "max_value": 200, "render": {"samples": [{"colour": [10, 15, 0], "rendered": [37, 51, 31]}, {"colour": [45, 55, 2], "rendered": [83, 99, 33]}, {"colour": [61, 95, 115], "rendered": [96, 126, 147]}, {"colour": [111, 106, 89], "rendered": [127, 133, 132]}, {"colour": [105, 69, 3], "rendered": [126, 112, 38]}, {"colour": [103, 62, 52], "rendered": [123, 104, 104]}]}}},
   "barrier": {
     "description": "Fences, hedges and walls (issue #31, ADR 0038). Mapped OSM barriers keep their class's type; elsewhere rule lines around the plots of houses in residential land use. Front lines take a type per plot from front_weights (none leaves the front open), side and edge lines from side_weights; the photo and nDSM can make any rule line a hedge.",
     "roughness": 0.9,

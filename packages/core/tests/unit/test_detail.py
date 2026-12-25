@@ -245,3 +245,119 @@ def test_style_schema_accepts_water_waves_and_no_style_sets_them() -> None:
     ):
         with pytest.raises(jsonschema.ValidationError):
             jsonschema.validate(_style(water={"waves": waves}), schema)
+
+
+#: pattern: (px, tile_m as the default style, a likely relief in metres)
+ROOF_MAPS = {
+    "corrugated": (128, 1.2, 0.02),
+    "tile": (128, 1.2, 0.03),
+    "membrane": (128, 4.0, 0.01),
+    "gravel": (64, 2.0, 0.01),
+}
+
+
+@pytest.mark.parametrize("pattern", sorted(ROOF_MAPS))
+def test_roof_normal_maps_are_unit_length_small_and_tile(pattern: str) -> None:
+    px, tile_m, relief = ROOF_MAPS[pattern]
+    png = detail.roof_normal_png(pattern, px, tile_m, relief, 0)
+    assert png == detail.roof_normal_png(pattern, px, tile_m, relief, 0)
+    assert len(png) < 6_000  # every building tile that uses the pattern carries a copy
+    n = _rgb(png) / 255 * 2 - 1
+    np.testing.assert_allclose(np.linalg.norm(n, axis=2), 1.0, atol=0.02)
+    assert (n[..., 2] > 0.45).all()  # slopes are capped at 60 degrees
+    assert n[..., :2].std() > 0.01
+    flat = _rgb(detail.roof_normal_png(pattern, px, tile_m, 1e-9, 0)).astype(int)
+    assert abs(flat - (128, 128, 255)).max() <= 1  # 127.5 rounds either way
+    h = detail.roof_height(pattern, px, 0)
+    assert h.min() >= 0 and h.max() <= 1 and h.max() - h.min() > 0.5
+
+
+def test_corrugated_ribs_run_down_the_slope_and_tiles_step() -> None:
+    rib = _rgb(detail.roof_normal_png("corrugated", 128, 1.2, 0.02, 0)) / 255 * 2 - 1
+    assert abs(rib[..., 1]).max() < 0.01  # no slope along the ribs
+    assert (rib[:, :, 0] == rib[:1, :, 0]).all()  # every row alike
+    # six ribs: red changes sign twelve times across a row
+    assert int((np.diff(np.sign(rib[0, :, 0])) != 0).sum()) in (11, 12)
+    h = detail.roof_height("tile", 128, 0)
+    # a tile rises towards its lower edge (down the image) and drops at the next course
+    assert (np.diff(h[:32, 5]) > 0).sum() >= 29 and h[31, 5] - h[32, 5] > 0.5
+    with pytest.raises(ValueError):
+        detail.roof_height("thatch", 64, 0)
+
+
+def test_uv_tangents_on_a_tilted_roof_face() -> None:
+    """glTF: T is across N, and cross(N, T) * w points the way V falls."""
+    from three_dgeo_tiles.buildings import roofs
+
+    # a face pitched 30 degrees, falling to the east; counter-clockwise from above
+    rise = np.tan(np.radians(30.0))
+    tri = np.array([[[0.0, 0.0, 4 * rise], [4.0, 0.0, 0.0], [4.0, 6.0, 0.0]]])
+    n = np.cross(tri[0, 1] - tri[0, 0], tri[0, 2] - tri[0, 0])
+    n /= np.linalg.norm(n)
+    assert n[2] > 0 and n[0] > 0
+    uv = roofs.roof_uv(tri, np.array([1.0, 0.0]), 1.2)
+    tan = detail.uv_tangents(tri[0], uv[0], np.tile(n, (3, 1)))
+    assert tan.shape == (3, 4) and (tan == tan[0]).all()
+    t, w = tan[0, :3].astype(float), float(tan[0, 3])
+    assert abs(np.linalg.norm(t) - 1) < 1e-6 and abs(t @ n) < 1e-6 and w in (-1.0, 1.0)
+    # U grows along T; V grows down the slope, so the bitangent points up the slope
+    step = 0.01
+    moved = roofs.roof_uv(tri + t * step, np.array([1.0, 0.0]), 1.2) - uv
+    assert moved[0, 0, 0] > 0 and abs(moved[0, 0, 1]) < 1e-9
+    b = np.cross(n, t) * w
+    assert b[2] > 0 and b[0] < 0  # up the slope: rising, to the west
+    moved = roofs.roof_uv(tri + b * step, np.array([1.0, 0.0]), 1.2) - uv
+    assert moved[0, 0, 1] < 0 and abs(moved[0, 0, 0]) < 1e-9
+    # mirrored texture coordinates flip the handedness, not the tangent's plane
+    flipped = uv[0] * np.array([1.0, -1.0])
+    assert detail.uv_tangents(tri[0], flipped, np.tile(n, (3, 1)))[0, 3] == -w
+    # no UV area: still a unit tangent across the normal
+    flat = detail.uv_tangents(tri[0], np.zeros((3, 2)), np.tile(n, (3, 1)))
+    assert abs(flat[0, :3].astype(float) @ n) < 1e-6 and flat[0, 3] == 1.0
+
+
+def test_style_schema_accepts_roof_relief_and_no_style_sets_it() -> None:
+    schema = json.loads((STYLES / "schema.json").read_text())
+    for path in sorted(STYLES.glob("*.json")):
+        if path.name != "schema.json":
+            rt = json.loads(path.read_text()).get("building", {}).get("roof_texture", {})
+            assert "relief" not in rt, path.name
+
+    def doc(relief: dict[str, Any]) -> dict[str, Any]:
+        d = _style()
+        d["building"]["roof_texture"]["relief"] = relief
+        return d
+
+    jsonschema.validate(doc({"corrugated": 0.02}), schema)
+    jsonschema.validate(
+        doc({"corrugated": 0.02, "tile": 0.03, "membrane": 0.01, "gravel": 0.01}), schema
+    )
+    for relief in ({}, {"corrugated": 0.0}, {"tile": 0.3}, {"thatch": 0.02}):
+        with pytest.raises(jsonschema.ValidationError):
+            jsonschema.validate(doc(relief), schema)
+
+
+def test_roof_relief_px_tunes_the_map_size() -> None:
+    """The owner's request (hub #41, 25 Dec 2026): relief is an option that can be
+    tuned for views very close to a roof."""
+    from three_dgeo_tiles.buildings.stage import ROOF_NORMAL_PX, roof_normal_px, roof_textures
+
+    schema = json.loads((STYLES / "schema.json").read_text())
+    d = _style()
+    rt = d["building"]["roof_texture"]
+    assert "relief_px" not in rt
+    assert {p: roof_normal_px(p, rt) for p in ROOF_NORMAL_PX} == dict(ROOF_NORMAL_PX)
+    rt["relief"] = {"corrugated": 0.05, "gravel": 0.02}
+    rt["relief_px"] = 256
+    jsonschema.validate(d, schema)
+    assert roof_normal_px("corrugated", rt) == 256 and roof_normal_px("gravel", rt) == 128
+    tex = roof_textures(rt, 0.8)
+    sizes = {
+        p: Image.open(io.BytesIO(t.material.normal_texture.texture.data)).size
+        for p, t in tex.items()
+        if t.material.normal_texture is not None
+    }
+    assert sizes == {"corrugated": (256, 256), "gravel": (128, 128)}
+    rt["relief_px"] = 100
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(d, schema)

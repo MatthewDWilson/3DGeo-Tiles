@@ -1,29 +1,28 @@
 {
  "format": 1,
  "id": "alb-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "alb-country",
  "name": "Albania",
- "description": "Albania: self-built houses of two or three storeys on a concrete frame with hollow-brick infill, under a low tiled roof or a flat slab left ready for another floor, many unfinished; five-storey brick blocks of the communist decades; tall, brightly coloured developer blocks in Tirana, Durrës and the coastal towns; stone houses in the south and the mountains.",
+ "description": "Albania: single-storey brick houses under low tiled roofs or flat concrete slabs, most of them built since 1990, with fewer two-storey frame houses; five-storey blocks of brick and silicate brick from 1960 to 1990; tall concrete-frame blocks since, in Tirana, Durrës and the coastal towns; stone houses in the south and the mountains.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
-  "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey; no sources were consulted and no web request was made. Every weight, colour, size and window figure is judgement. Nothing is measured from a built site and no person has checked it. Tirana and Durrës, the coastal lowland, the south and the northern mountains are mixed at their national weight."
+  "survey": "docs/reference/building-styles/ALB.md",
+  "confidence": "medium",
+  "note": "Revised from the country-level survey (ALB.md, 24 sources, 4 of them official statistics). Resting on statistics: the share of single-storey against taller houses (2011 census), the weight of house looks by period (2011 census), the weight of blocks built before and after 1991 and their heights (2011 census), and the hotel share of mid-rise buildings (permits of 2024). Resting on engineering literature: brick and silicate-brick template blocks, panel blocks, frame blocks with brick infill, flat roofs on blocks, tiled timber roofs or flat slabs on houses. Still judgement: the split between tiled and flat-roofed houses, render against bare brick, every colour, window and size, and the whole of the shop, office, industrial and farm classes. The floor counts are of 2011; no photograph could be viewed; nothing is measured from a built site and no person has checked it. Tirana and Durrës, the coast, the south and the northern mountains are mixed at their national weight."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.25,
-    "2": 0.45,
-    "3": 0.25,
-    "4": 0.05
+    "1": 0.8,
+    "2": 0.16,
+    "3": 0.04
    },
    "storey_m": 3.0,
    "roof_forms": {
-    "hip": 0.4,
-    "gable": 0.25,
-    "flat": 0.32,
-    "shed": 0.03
+    "hip": 0.44,
+    "gable": 0.26,
+    "flat": 0.28,
+    "shed": 0.02
    },
    "pitch_deg": [
     15,
@@ -32,9 +31,9 @@
   },
   "attached_house": {
    "storeys": {
-    "1": 0.25,
+    "1": 0.4,
     "2": 0.5,
-    "3": 0.25
+    "3": 0.1
    },
    "storey_m": 3.0,
    "roof_forms": {
@@ -50,18 +49,17 @@
   },
   "apartment_block": {
    "storeys": {
-    "4": 0.1,
-    "5": 0.3,
-    "6": 0.12,
-    "8": 0.2,
-    "10": 0.16,
-    "12": 0.12
+    "4": 0.2,
+    "5": 0.5,
+    "6": 0.08,
+    "8": 0.12,
+    "10": 0.07,
+    "12": 0.03
    },
    "storey_m": 2.9,
    "roof_forms": {
-    "flat": 0.85,
-    "hip": 0.1,
-    "gable": 0.05
+    "flat": 0.95,
+    "hip": 0.05
    },
    "pitch_deg": [
     12,
@@ -152,9 +150,326 @@
  "looks": {
   "detached_house": [
    {
+    "id": "alb-single-storey-brick-house",
+    "label": "Single-storey rendered brick house, low tiled roof",
+    "weight": 0.3,
+    "eras": "1960-2011",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.18
+      },
+      {
+       "colour": "#e8c9a0",
+       "weight": 0.16
+      },
+      {
+       "colour": "#d9b36c",
+       "weight": 0.12
+      },
+      {
+       "colour": "#e3c1b4",
+       "weight": 0.12
+      },
+      {
+       "colour": "#c47a52",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c5d2b8",
+       "weight": 0.07
+      },
+      {
+       "colour": "#b8c7d6",
+       "weight": 0.05
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.3,
+     "storey_m": 3.0,
+     "width": 0.4,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.75,
+      "concrete_tile": 0.15,
+      "pressed_metal_tile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.45
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 9.0,
+     "roof_form": "hip",
+     "pitch_deg": 22.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.2,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "alb-small-old-house",
+    "label": "Small single-storey house of the communist decades",
+    "weight": 0.26,
+    "eras": "1945-1990",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.1
+      }
+     ]
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.8,
+     "width": 0.3,
+     "height": 0.4,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.6,
+      "clay_barrel_tile": 0.25,
+      "corrugated_metal": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5593c",
+       "weight": 0.45
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c46a48",
+       "weight": 0.15
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 9.0,
+     "depth_m": 7.0,
+     "roof_form": "gable",
+     "pitch_deg": 22.0,
+     "plan": "L",
+     "wing_m": [
+      4.0,
+      4.0
+     ]
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.4
+    }
+   },
+   {
+    "id": "alb-flat-roof-house",
+    "label": "Single-storey rendered house with a flat concrete roof",
+    "weight": 0.24,
+    "eras": "1992-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.35
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e8c9a0",
+       "weight": 0.12
+      },
+      {
+       "colour": "#e3c1b4",
+       "weight": 0.1
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.08
+      }
+     ]
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.3,
+     "storey_m": 3.0,
+     "width": 0.4,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.8,
+      "membrane": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 10.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.5,
+     "width_share": 0.3
+    }
+   },
+   {
     "id": "alb-frame-house-tiled",
     "label": "Rendered concrete-frame house, low tiled hip roof",
-    "weight": 0.26,
+    "weight": 0.08,
     "eras": "1992-now",
     "wall": {
      "material": "render_smooth",
@@ -274,7 +589,7 @@
    {
     "id": "alb-unfinished-frame-house",
     "label": "Unfinished frame house, bare brick infill",
-    "weight": 0.18,
+    "weight": 0.04,
     "eras": "1992-now",
     "note": "The grey concrete frame, the open floors and the columns above the roof cannot be drawn.",
     "wall": {
@@ -372,112 +687,9 @@
     }
    },
    {
-    "id": "alb-flat-roof-house",
-    "label": "Rendered house with a flat terrace roof",
-    "weight": 0.16,
-    "eras": "1992-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f2efe6",
-       "weight": 0.35
-      },
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.2
-      },
-      {
-       "colour": "#ead9a0",
-       "weight": 0.15
-      },
-      {
-       "colour": "#e8c9a0",
-       "weight": 0.12
-      },
-      {
-       "colour": "#e3c1b4",
-       "weight": 0.1
-      },
-      {
-       "colour": "#d6d6d2",
-       "weight": 0.08
-      }
-     ]
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.3,
-     "storey_m": 3.0,
-     "width": 0.4,
-     "height": 0.46,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ],
-     "frame": {
-      "colour": "#f2f0ea"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.6
-      },
-      {
-       "colour": "#3b2e25",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.15
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 0.8,
-      "membrane": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8c8c88",
-       "weight": 0.5
-      },
-      {
-       "colour": "#6f7072",
-       "weight": 0.3
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.3
-    },
-    "balcony": {
-     "share": 0.8,
-     "kind": "balcony with a metal rail"
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 10.0,
-     "depth_m": 10.0,
-     "roof_form": "flat"
-    },
-    "porch": {
-     "kind": "stoop",
-     "depth_m": 1.5,
-     "width_share": 0.3
-    }
-   },
-   {
     "id": "alb-recent-villa",
     "label": "Recent villa with a wing",
-    "weight": 0.14,
+    "weight": 0.04,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -589,111 +801,9 @@
     }
    },
    {
-    "id": "alb-small-old-house",
-    "label": "Small single-storey house of the communist decades",
-    "weight": 0.13,
-    "eras": "1945-1990",
-    "wall": {
-     "material": "render_rough",
-     "palette": [
-      {
-       "colour": "#f2efe6",
-       "weight": 0.5
-      },
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.25
-      },
-      {
-       "colour": "#ead9a0",
-       "weight": 0.15
-      },
-      {
-       "colour": "#d6d6d2",
-       "weight": 0.1
-      }
-     ]
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.0,
-     "storey_m": 2.8,
-     "width": 0.3,
-     "height": 0.4,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ],
-     "frame": {
-      "colour": "#f2f0ea"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.45
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.35
-      },
-      {
-       "colour": "#3b2e25",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "clay_pantile": 0.6,
-      "clay_barrel_tile": 0.25,
-      "corrugated_metal": 0.15
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b5593c",
-       "weight": 0.45
-      },
-      {
-       "colour": "#a5492f",
-       "weight": 0.3
-      },
-      {
-       "colour": "#c46a48",
-       "weight": 0.15
-      },
-      {
-       "colour": "#7a3b2a",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.4
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 9.0,
-     "depth_m": 7.0,
-     "roof_form": "gable",
-     "pitch_deg": 22.0,
-     "plan": "L",
-     "wing_m": [
-      4.0,
-      4.0
-     ]
-    },
-    "porch": {
-     "kind": "porch",
-     "depth_m": 1.5,
-     "width_share": 0.4
-    }
-   },
-   {
     "id": "alb-stone-house",
     "label": "Stone house of the south and the mountains",
-    "weight": 0.08,
+    "weight": 0.04,
     "eras": "pre-1945",
     "wall": {
      "material": "stone_rubble",
@@ -788,39 +898,42 @@
      "depth_m": 1.5,
      "width_share": 0.3
     }
-   },
+   }
+  ],
+  "attached_house": [
    {
-    "id": "alb-dark-modern-house",
-    "label": "Recent house, anthracite render and panels",
-    "weight": 0.05,
-    "eras": "2010-now",
+    "id": "alb-communist-row-house",
+    "label": "Workers' row house of the communist decades",
+    "weight": 0.32,
+    "eras": "1950-1990",
+    "note": "One house of a row.",
     "wall": {
-     "material": "render_smooth",
+     "material": "brick",
      "palette": [
       {
-       "colour": "#3d3f43",
-       "weight": 0.5
+       "colour": "#a5553c",
+       "weight": 0.35
       },
       {
-       "colour": "#4a4a48",
+       "colour": "#8e4a36",
        "weight": 0.25
       },
       {
-       "colour": "#2f3033",
-       "weight": 0.15
+       "colour": "#c9c4b8",
+       "weight": 0.2
       },
       {
-       "colour": "#5a4030",
-       "weight": 0.1
+       "colour": "#e8dcc0",
+       "weight": 0.2
       }
      ]
     },
     "windows": {
-     "shape": "landscape",
-     "bay_m": 3.6,
+     "shape": "square",
+     "bay_m": 3.0,
      "storey_m": 2.8,
-     "width": 0.45,
-     "height": 0.5,
+     "width": 0.3,
+     "height": 0.4,
      "sill_m": 0.9,
      "frame_m": 0.07,
      "panes": [
@@ -828,69 +941,63 @@
       1
      ],
      "frame": {
-      "colour": "#3d3f43"
+      "colour": "#f2f0ea"
      }
     },
     "door": {
      "palette": [
       {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
+       "colour": "#2f4a3a",
+       "weight": 0.45
       },
       {
        "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#3b2e25",
        "weight": 0.2
       }
      ]
     },
     "roof": {
      "materials": {
-      "membrane": 0.5,
-      "standing_seam": 0.3,
-      "concrete_tile": 0.2
+      "clay_pantile": 0.7,
+      "corrugated_metal": 0.2,
+      "fibre_cement": 0.1
      },
      "fallback_palette": [
       {
-       "colour": "#3d3f43",
-       "weight": 0.6
+       "colour": "#b5593c",
+       "weight": 0.45
       },
       {
-       "colour": "#2f3033",
-       "weight": 0.2
+       "colour": "#a5492f",
+       "weight": 0.3
       },
       {
-       "colour": "#6b4a3a",
-       "weight": 0.1
+       "colour": "#c46a48",
+       "weight": 0.15
       },
       {
-       "colour": "#8c8c88",
+       "colour": "#7a3b2a",
        "weight": 0.1
       }
      ],
-     "eaves_m": 0.1
+     "eaves_m": 0.3
     },
     "typical": {
-     "storeys": 2,
-     "width_m": 11.0,
-     "depth_m": 9.0,
-     "roof_form": "flat"
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 1.2,
-     "width_share": 0.25
+     "storeys": 1,
+     "width_m": 7.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 22.0
     }
-   }
-  ],
-  "attached_house": [
+   },
    {
     "id": "alb-two-family-house",
     "label": "Frame house of two households, side by side",
-    "weight": 0.26,
+    "weight": 0.24,
     "eras": "1992-now",
     "wall": {
      "material": "render_smooth",
@@ -996,7 +1103,7 @@
      "kind": "long balcony with balusters"
     },
     "typical": {
-     "storeys": 3,
+     "storeys": 2,
      "width_m": 16.0,
      "depth_m": 10.0,
      "roof_form": "hip",
@@ -1011,7 +1118,7 @@
    {
     "id": "alb-town-row-house",
     "label": "Old town house in a street row, shop below",
-    "weight": 0.2,
+    "weight": 0.24,
     "eras": "pre-1945",
     "note": "One house of a row.",
     "wall": {
@@ -1122,7 +1229,7 @@
    {
     "id": "alb-resort-row-villa",
     "label": "Recent row villa of a gated or resort development",
-    "weight": 0.2,
+    "weight": 0.13,
     "eras": "2005-now",
     "note": "One house of a row.",
     "wall": {
@@ -1230,102 +1337,9 @@
     }
    },
    {
-    "id": "alb-communist-row-house",
-    "label": "Workers' row house of the communist decades",
-    "weight": 0.18,
-    "eras": "1950-1990",
-    "note": "One house of a row.",
-    "wall": {
-     "material": "brick",
-     "palette": [
-      {
-       "colour": "#a5553c",
-       "weight": 0.35
-      },
-      {
-       "colour": "#8e4a36",
-       "weight": 0.25
-      },
-      {
-       "colour": "#c9c4b8",
-       "weight": 0.2
-      },
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.2
-      }
-     ]
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.0,
-     "storey_m": 2.8,
-     "width": 0.3,
-     "height": 0.4,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ],
-     "frame": {
-      "colour": "#f2f0ea"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.45
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.35
-      },
-      {
-       "colour": "#3b2e25",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "clay_pantile": 0.7,
-      "corrugated_metal": 0.2,
-      "fibre_cement": 0.1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b5593c",
-       "weight": 0.45
-      },
-      {
-       "colour": "#a5492f",
-       "weight": 0.3
-      },
-      {
-       "colour": "#c46a48",
-       "weight": 0.15
-      },
-      {
-       "colour": "#7a3b2a",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.3
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 7.0,
-     "depth_m": 8.0,
-     "roof_form": "gable",
-     "pitch_deg": 22.0
-    }
-   },
-   {
     "id": "alb-berat-hillside-house",
     "label": "Whitewashed hillside house with rows of windows",
-    "weight": 0.08,
+    "weight": 0.07,
     "eras": "pre-1900",
     "note": "One house of a stepped row. The jettied upper floor cannot be drawn.",
     "wall": {
@@ -1413,220 +1427,13 @@
      "roof_form": "hip",
      "pitch_deg": 22.0
     }
-   },
-   {
-    "id": "alb-dark-row-house",
-    "label": "Recent row house, grey and anthracite",
-    "weight": 0.08,
-    "eras": "2010-now",
-    "note": "One house of a row.",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#8c8c88",
-       "weight": 0.4
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.35
-      },
-      {
-       "colour": "#4a4a48",
-       "weight": 0.25
-      }
-     ]
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.6,
-     "storey_m": 2.8,
-     "width": 0.45,
-     "height": 0.5,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ],
-     "frame": {
-      "colour": "#3d3f43"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "membrane": 0.6,
-      "standing_seam": 0.4
-     },
-     "fallback_palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#2f3033",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#8c8c88",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.1
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 6.5,
-     "depth_m": 10.0,
-     "roof_form": "flat"
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 1.0,
-     "width_share": 0.3
-    }
    }
   ],
   "apartment_block": [
    {
-    "id": "alb-developer-block",
-    "label": "Developer block of eight to twelve storeys, coloured render",
-    "weight": 0.34,
-    "eras": "1998-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f2efe6",
-       "weight": 0.2
-      },
-      {
-       "colour": "#e8c9a0",
-       "weight": 0.16
-      },
-      {
-       "colour": "#ead9a0",
-       "weight": 0.14
-      },
-      {
-       "colour": "#c47a52",
-       "weight": 0.12
-      },
-      {
-       "colour": "#d6d6d2",
-       "weight": 0.12
-      },
-      {
-       "colour": "#e3c1b4",
-       "weight": 0.1
-      },
-      {
-       "colour": "#b8c7d6",
-       "weight": 0.08
-      },
-      {
-       "colour": "#c5d2b8",
-       "weight": 0.08
-      }
-     ]
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.2,
-     "storey_m": 2.85,
-     "width": 0.42,
-     "height": 0.62,
-     "sill_m": 0.4,
-     "frame_m": 0.07,
-     "panes": [
-      1,
-      1
-     ],
-     "frame": {
-      "colour": "#f2f0ea"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.2
-      }
-     ],
-     "kind": "glazed",
-     "width_m": 1.4,
-     "height_m": 2.2
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 0.5,
-      "membrane": 0.4,
-      "gravel": 0.1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8c8c88",
-       "weight": 0.5
-      },
-      {
-       "colour": "#6f7072",
-       "weight": 0.3
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "balcony": {
-     "share": 0.95,
-     "kind": "balconies with solid or metal fronts, many glazed in"
-    },
-    "typical": {
-     "storeys": 9,
-     "width_m": 24.0,
-     "depth_m": 18.0,
-     "roof_form": "flat"
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 1.5,
-     "width_share": 0.2
-    }
-   },
-   {
     "id": "alb-communist-brick-block",
     "label": "Five-storey brick block of the communist decades",
-    "weight": 0.26,
+    "weight": 0.34,
     "eras": "1960-1990",
     "note": "Pale silicate brick is given as a pale colour of brick.",
     "wall": {
@@ -1728,9 +1535,155 @@
     }
    },
    {
+    "id": "alb-developer-block",
+    "label": "Developer block of eight to twelve storeys, coloured render",
+    "weight": 0.28,
+    "eras": "1998-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e8c9a0",
+       "weight": 0.16
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.14
+      },
+      {
+       "colour": "#c47a52",
+       "weight": 0.12
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.12
+      },
+      {
+       "colour": "#e3c1b4",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b8c7d6",
+       "weight": 0.08
+      },
+      {
+       "colour": "#c5d2b8",
+       "weight": 0.08
+      }
+     ]
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 2.85,
+     "width": 0.42,
+     "height": 0.62,
+     "sill_m": 0.4,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.2
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 0.5,
+      "membrane": 0.4,
+      "gravel": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.95,
+     "kind": "balconies with solid or metal fronts, many glazed in"
+    },
+    "typical": {
+     "storeys": 8,
+     "width_m": 24.0,
+     "depth_m": 18.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.2
+    }
+   },
+   {
+    "use": "intl-precast-slab-block",
+    "weight": 0.14,
+    "note": "The prefabricated large-panel blocks built from the 1960s to the 1990s, up to five or six storeys (ALB.md: alb-5, alb-6); prefabricated buildings were 3.5% of buildings in the 2001 census.",
+    "typical": {
+     "storeys": 6,
+     "width_m": 48.0
+    },
+    "wall_palette": [
+     {
+      "colour": "#c9c4b8",
+      "weight": 0.3
+     },
+     {
+      "colour": "#d6d6d2",
+      "weight": 0.2
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.2
+     },
+     {
+      "colour": "#ead9a0",
+      "weight": 0.15
+     },
+     {
+      "colour": "#e8c9a0",
+      "weight": 0.15
+     }
+    ]
+   },
+   {
     "id": "alb-coastal-holiday-block",
     "label": "Coastal holiday-flat block, white with deep balconies",
-    "weight": 0.16,
+    "weight": 0.12,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -1828,37 +1781,6 @@
      "depth_m": 1.5,
      "width_share": 0.2
     }
-   },
-   {
-    "use": "intl-precast-slab-block",
-    "weight": 0.12,
-    "note": "The prefabricated concrete-panel blocks of the 1970s and 1980s, five or six storeys.",
-    "typical": {
-     "storeys": 6,
-     "width_m": 48.0
-    },
-    "wall_palette": [
-     {
-      "colour": "#c9c4b8",
-      "weight": 0.3
-     },
-     {
-      "colour": "#d6d6d2",
-      "weight": 0.2
-     },
-     {
-      "colour": "#e8dcc0",
-      "weight": 0.2
-     },
-     {
-      "colour": "#ead9a0",
-      "weight": 0.15
-     },
-     {
-      "colour": "#e8c9a0",
-      "weight": 0.15
-     }
-    ]
    },
    {
     "id": "alb-painted-block",
@@ -2210,17 +2132,17 @@
   ],
   "commercial_midrise": [
    {
-    "use": "intl-curtain-wall-office",
-    "weight": 0.26
+    "use": "intl-midrise-hotel",
+    "weight": 0.26,
+    "note": "Hotels of the coast and of Tirana."
    },
    {
     "use": "intl-concrete-frame-office",
     "weight": 0.22
    },
    {
-    "use": "intl-midrise-hotel",
-    "weight": 0.2,
-    "note": "Hotels of the coast and of Tirana."
+    "use": "intl-curtain-wall-office",
+    "weight": 0.2
    },
    {
     "use": "intl-metal-panel-office",

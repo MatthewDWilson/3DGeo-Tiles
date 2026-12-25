@@ -1,142 +1,21 @@
 {
  "format": 1,
  "id": "ton-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "ton-country",
  "name": "Tonga",
- "description": "Tonga as a whole: single-storey houses of painted timber on low piles or of rendered block, with small sheet-clad cyclone-relief houses, all under hipped or gabled iron roofs in white and pastel paint; large two-storey family houses; small neighbourhood shops; two-storey concrete shops in central Nuku'alofa and a few concrete offices of three to five storeys.",
+ "description": "Tonga as a whole: single-storey houses of painted concrete block and of plywood or boards on a timber frame, in about equal numbers, including the small two-room cyclone house on a slab, all under hipped or gabled iron roofs in white and pastel paint; a few large two-storey family houses; one-room village shops; concrete and glass buildings in the rebuilt centre of Nukuʻalofa; no tall buildings.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/TON.md",
   "confidence": "low",
-  "note": "First draft of a country-wide pack. The country is not in the building-style survey: every look, weight, colour and size is the writer's general knowledge, not the survey, with no sources consulted and no web request made. Nothing is measured and nothing has been checked by a person. Churches and royal buildings are landmarks and are left out. The traditional oval thatched fale is left out: the writer believes it is now rare as housing. Attached houses, apartment blocks, mid-rise offices and towers barely exist in Tonga; those classes use shared looks at low storeys to meet the format."
+  "note": "Second draft, revised from the country-level survey of 25 and 26 December 2026. The weights of the houses and the farm dwellings now rest on the 2021 census counts of households by wall material (wood 49%, concrete 47%; ton-1), with the wood split between plywood and boards in the ratio of the 2019 survey sample (ton-3). Confidence stays low because flats (0.8% of households) and attached houses are counted but not described, and nothing counts shops, offices or sheds: those weights, and every colour, window, roof form and pitch, are still the writer's judgement. No photograph was viewed and nothing is measured."
  },
  "looks": {
   "detached_house": [
    {
-    "id": "ton-timber-house-low-piles",
-    "label": "Painted timber house on low piles",
-    "weight": 0.3,
-    "eras": "1950-now",
-    "note": "Louvre banks are drawn as landscape windows with four panes.",
-    "wall": {
-     "material": "weatherboard_painted",
-     "palette": [
-      {
-       "colour": "#f4f1e8",
-       "weight": 0.3
-      },
-      {
-       "colour": "#f2ead6",
-       "weight": 0.22
-      },
-      {
-       "colour": "#c9dbe6",
-       "weight": 0.13
-      },
-      {
-       "colour": "#cfe0c4",
-       "weight": 0.12
-      },
-      {
-       "colour": "#f0dd9a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#e9c9c0",
-       "weight": 0.07
-      },
-      {
-       "colour": "#d8d2bf",
-       "weight": 0.06
-      }
-     ]
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.0,
-     "storey_m": 2.7,
-     "width": 0.5,
-     "height": 0.45,
-     "sill_m": 0.9,
-     "frame_m": 0.06,
-     "panes": [
-      4,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.35
-      },
-      {
-       "colour": "#f2efe6",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3a2e28",
-       "weight": 0.15
-      },
-      {
-       "colour": "#2f5a45",
-       "weight": 0.1
-      },
-      {
-       "colour": "#2c4f7a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#8a8d8f",
-       "weight": 0.1
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b5b7b6",
-       "weight": 0.34
-      },
-      {
-       "colour": "#8a5a44",
-       "weight": 0.2
-      },
-      {
-       "colour": "#9c3b32",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3f6b4c",
-       "weight": 0.16
-      },
-      {
-       "colour": "#35629b",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.6
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 10.0,
-     "depth_m": 7.0,
-     "roof_form": "hip",
-     "pitch_deg": 20
-    },
-    "porch": {
-     "kind": "porch",
-     "depth_m": 1.5,
-     "width_share": 0.3
-    }
-   },
-   {
     "id": "ton-block-house",
     "label": "Rendered concrete block house",
-    "weight": 0.26,
+    "weight": 0.37,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -256,7 +135,7 @@
    {
     "id": "ton-small-sheet-house",
     "label": "Small sheet-clad cyclone-relief house",
-    "weight": 0.14,
+    "weight": 0.22,
     "eras": "1982-now",
     "wall": {
      "material": "fibre_cement_sheet",
@@ -363,6 +242,128 @@
      "kind": "stoop",
      "depth_m": 1.0,
      "width_share": 0.25
+    },
+    "note": "Survey: this is the cyclone resilient house, a two-room plywood-clad timber frame on a concrete slab (ton-9); plywood has no material, so fibre-cement sheet stands in."
+   },
+   {
+    "id": "ton-timber-house-low-piles",
+    "label": "Painted timber house on low piles",
+    "weight": 0.13,
+    "eras": "1950-now",
+    "note": "Louvre banks are drawn as landscape windows with four panes.",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#f4f1e8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#f2ead6",
+       "weight": 0.22
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.13
+      },
+      {
+       "colour": "#cfe0c4",
+       "weight": 0.12
+      },
+      {
+       "colour": "#f0dd9a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e9c9c0",
+       "weight": 0.07
+      },
+      {
+       "colour": "#d8d2bf",
+       "weight": 0.06
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 2.7,
+     "width": 0.5,
+     "height": 0.45,
+     "sill_m": 0.9,
+     "frame_m": 0.06,
+     "panes": [
+      4,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.35
+      },
+      {
+       "colour": "#f2efe6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a2e28",
+       "weight": 0.15
+      },
+      {
+       "colour": "#2f5a45",
+       "weight": 0.1
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8a8d8f",
+       "weight": 0.1
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.34
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.16
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.6
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 7.0,
+     "roof_form": "hip",
+     "pitch_deg": 20
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.5,
+     "width_share": 0.3
     }
    },
    {
@@ -618,7 +619,7 @@
    {
     "id": "ton-old-weatherboard-villa",
     "label": "Older weatherboard villa with verandas",
-    "weight": 0.06,
+    "weight": 0.04,
     "eras": "1890-1940",
     "wall": {
      "material": "weatherboard_painted",
@@ -806,7 +807,7 @@
    {
     "id": "ton-block-duplex-pair",
     "label": "Single-storey block duplex",
-    "weight": 0.3,
+    "weight": 0.27,
     "eras": "1980-now",
     "wall": {
      "material": "render_smooth",
@@ -926,7 +927,7 @@
    {
     "id": "ton-rental-units-row",
     "label": "Row of small rental units",
-    "weight": 0.28,
+    "weight": 0.25,
     "eras": "1985-now",
     "wall": {
      "material": "concrete_block",
@@ -1044,9 +1045,108 @@
     }
    },
    {
+    "id": "ton-shop-with-dwelling-row",
+    "label": "Two-storey shop with the dwelling above, in a row",
+    "weight": 0.25,
+    "eras": "1970-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f1ede2",
+       "weight": 0.45
+      },
+      {
+       "colour": "#e3dccb",
+       "weight": 0.3
+      },
+      {
+       "colour": "#c9dbe6",
+       "weight": 0.13
+      },
+      {
+       "colour": "#e6cf9a",
+       "weight": 0.12
+      }
+     ]
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.0,
+     "storey_m": 3.0,
+     "width": 0.55,
+     "height": 0.4,
+     "sill_m": 1.0,
+     "frame_m": 0.06,
+     "panes": [
+      3,
+      1
+     ]
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3a4248",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.3
+      },
+      {
+       "colour": "#2c4f7a",
+       "weight": 0.2
+      }
+     ],
+     "kind": "shopfront",
+     "width_m": 2.6,
+     "height_m": 2.4
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1.0
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b5b7b6",
+       "weight": 0.34
+      },
+      {
+       "colour": "#8a5a44",
+       "weight": 0.2
+      },
+      {
+       "colour": "#9c3b32",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6b4c",
+       "weight": 0.16
+      },
+      {
+       "colour": "#35629b",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 6.0,
+     "depth_m": 14.0,
+     "roof_form": "gable",
+     "pitch_deg": 10
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 2.2,
+     "width_share": 1.0
+    }
+   },
+   {
     "id": "ton-timber-duplex-pair",
     "label": "Timber duplex on low piles",
-    "weight": 0.17,
+    "weight": 0.15,
     "eras": "1950-1990",
     "wall": {
      "material": "weatherboard_painted",
@@ -1156,108 +1256,9 @@
     }
    },
    {
-    "id": "ton-shop-with-dwelling-row",
-    "label": "Two-storey shop with the dwelling above, in a row",
-    "weight": 0.15,
-    "eras": "1970-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f1ede2",
-       "weight": 0.45
-      },
-      {
-       "colour": "#e3dccb",
-       "weight": 0.3
-      },
-      {
-       "colour": "#c9dbe6",
-       "weight": 0.13
-      },
-      {
-       "colour": "#e6cf9a",
-       "weight": 0.12
-      }
-     ]
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.0,
-     "storey_m": 3.0,
-     "width": 0.55,
-     "height": 0.4,
-     "sill_m": 1.0,
-     "frame_m": 0.06,
-     "panes": [
-      3,
-      1
-     ]
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3a4248",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.3
-      },
-      {
-       "colour": "#2c4f7a",
-       "weight": 0.2
-      }
-     ],
-     "kind": "shopfront",
-     "width_m": 2.6,
-     "height_m": 2.4
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1.0
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b5b7b6",
-       "weight": 0.34
-      },
-      {
-       "colour": "#8a5a44",
-       "weight": 0.2
-      },
-      {
-       "colour": "#9c3b32",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3f6b4c",
-       "weight": 0.16
-      },
-      {
-       "colour": "#35629b",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.2
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 6.0,
-     "depth_m": 14.0,
-     "roof_form": "gable",
-     "pitch_deg": 10
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 2.2,
-     "width_share": 1.0
-    }
-   },
-   {
     "id": "ton-two-storey-townhouse-row",
     "label": "Two-storey rendered townhouse row",
-    "weight": 0.1,
+    "weight": 0.08,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -1746,7 +1747,7 @@
    {
     "id": "ton-town-shop-with-awning",
     "label": "Two-storey concrete town shop with a footpath awning",
-    "weight": 0.3,
+    "weight": 0.33,
     "eras": "1960-now",
     "note": "The low iron roof is usually hidden by a parapet, which the format cannot draw.",
     "wall": {
@@ -1857,7 +1858,7 @@
     "label": "Small block store",
     "weight": 0.3,
     "eras": "1970-now",
-    "note": "The wide roof overhang at the counter is drawn as a canopy.",
+    "note": "The wide roof overhang at the counter is drawn as a canopy. Survey: the fale koloa is a one-room shop, sometimes a shipping container, with a grated window (ton-12); the footprint was cut from 8 x 9 m.",
     "wall": {
      "material": "concrete_block",
      "palette": [
@@ -1965,8 +1966,8 @@
     },
     "typical": {
      "storeys": 1,
-     "width_m": 8.0,
-     "depth_m": 9.0,
+     "width_m": 6.0,
+     "depth_m": 5.0,
      "roof_form": "gable",
      "pitch_deg": 15
     },
@@ -1977,9 +1978,28 @@
     }
    },
    {
+    "use": "intl-block-shop",
+    "weight": 0.12,
+    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+   },
+   {
+    "use": "intl-metal-clad-retail-shed",
+    "weight": 0.1,
+    "note": "Shared look; the weight is the writer's judgement, no sources consulted.",
+    "typical": {
+     "width_m": 30.0,
+     "depth_m": 20.0
+    }
+   },
+   {
+    "use": "intl-lowrise-office",
+    "weight": 0.07,
+    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
+   },
+   {
     "id": "ton-weatherboard-veranda-shop",
     "label": "Old weatherboard store with a veranda",
-    "weight": 0.08,
+    "weight": 0.05,
     "eras": "1900-1950",
     "wall": {
      "material": "weatherboard_painted",
@@ -2082,25 +2102,6 @@
      "depth_m": 2.4,
      "width_share": 1.0
     }
-   },
-   {
-    "use": "intl-block-shop",
-    "weight": 0.12,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
-   },
-   {
-    "use": "intl-metal-clad-retail-shed",
-    "weight": 0.1,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted.",
-    "typical": {
-     "width_m": 30.0,
-     "depth_m": 20.0
-    }
-   },
-   {
-    "use": "intl-lowrise-office",
-    "weight": 0.07,
-    "note": "Shared look; the weight is the writer's judgement, no sources consulted."
    },
    {
     "use": "intl-precast-retail-box",
@@ -2403,7 +2404,7 @@
    {
     "id": "ton-bush-allotment-shelter",
     "label": "Bush allotment shelter",
-    "weight": 0.3,
+    "weight": 0.28,
     "eras": "1950-now",
     "wall": {
      "material": "timber_board_vertical",
@@ -2494,7 +2495,7 @@
    {
     "id": "ton-farm-timber-house",
     "label": "Farm timber house",
-    "weight": 0.25,
+    "weight": 0.22,
     "eras": "1950-now",
     "wall": {
      "material": "weatherboard_painted",
@@ -2594,7 +2595,7 @@
    {
     "id": "ton-farm-block-house",
     "label": "Farm block house",
-    "weight": 0.17,
+    "weight": 0.22,
     "eras": "1980-now",
     "wall": {
      "material": "concrete_block",

@@ -1,27 +1,26 @@
 {
  "format": 1,
  "id": "eth-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "eth-country",
  "name": "Ethiopia",
- "description": "Country-wide first draft: chika (mud-and-pole) houses under tin, hollow-block houses, condominium blocks and glass-and-panel commercial buildings.",
+ "description": "Ethiopia as a whole: single-storey houses of eucalyptus poles plastered with mud (chika) under corrugated iron, about three quarters of all houses, a fifth of them still round under conical thatch; stone houses of the north, some with flat earth roofs; a smaller share of plastered hollow-block houses; rows of kebele rooms; five-storey concrete-frame condominium blocks; glass-and-panel commercial buildings and a few towers in Addis Ababa; industrial-park sheds.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/ETH.md",
   "confidence": "low",
-  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in Ethiopia, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. Weakest: thatch against tin shares, the Italian-era look, and everything outside Addis Ababa."
+  "note": "Second draft, revised from the country-level survey of 25 December 2026. The weights of the houses now follow the wall and roof materials of the 2007 census (eth-1) and of two later household samples (eth-3 to eth-6): mud-and-pole houses were raised from 0.58 to 0.76 of houses, thatched round houses from 0.12 to 0.20 and block houses cut from 0.28 to 0.12; rows follow the urban census shares; farm buildings carry more thatch. Confidence stays low: the census is from 2007, the samples are unweighted case counts, no source separates houses from rows or counts flats, storeys or building age, and nothing describes shops, offices or sheds. Every colour, window, roof form, pitch and most sizes are still the writer's judgement; no photograph could be viewed and nothing is measured. no_lidar is read off the looks' typical buildings and weights; for houses, rows and farm buildings the storeys are no longer spread, because the stock is almost all single storey."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.74,
-    "2": 0.24,
-    "3": 0.02
+    "1": 0.97,
+    "2": 0.03
    },
-   "storey_m": 2.6,
+   "storey_m": 2.5,
    "roof_forms": {
-    "gable": 0.53,
-    "hip": 0.4,
-    "flat": 0.07
+    "gable": 0.64,
+    "hip": 0.32,
+    "flat": 0.04
    },
    "pitch_deg": [
     18.0,
@@ -30,15 +29,14 @@
   },
   "attached_house": {
    "storeys": {
-    "1": 0.644,
-    "2": 0.304,
-    "3": 0.052
+    "1": 0.86,
+    "2": 0.14
    },
-   "storey_m": 2.7,
+   "storey_m": 2.6,
    "roof_forms": {
-    "gable": 0.72,
-    "shed": 0.22,
-    "flat": 0.06
+    "gable": 0.77,
+    "shed": 0.16,
+    "flat": 0.07
    },
    "pitch_deg": [
     10.0,
@@ -49,20 +47,20 @@
    "storeys": {
     "2": 0.012,
     "3": 0.06,
-    "4": 0.19,
-    "5": 0.342,
-    "6": 0.106,
-    "7": 0.03,
-    "8": 0.028,
-    "9": 0.09,
-    "10": 0.084,
-    "11": 0.03,
-    "12": 0.028
+    "4": 0.204,
+    "5": 0.384,
+    "6": 0.12,
+    "7": 0.024,
+    "8": 0.02,
+    "9": 0.072,
+    "10": 0.06,
+    "11": 0.024,
+    "12": 0.02
    },
    "storey_m": 2.9,
    "roof_forms": {
-    "flat": 0.49,
-    "hip": 0.45,
+    "hip": 0.52,
+    "flat": 0.42,
     "gable": 0.06
    },
    "pitch_deg": [
@@ -138,14 +136,13 @@
   },
   "farm_building": {
    "storeys": {
-    "1": 0.8,
-    "2": 0.2
+    "1": 1
    },
-   "storey_m": 2.8,
+   "storey_m": 2.7,
    "roof_forms": {
-    "gable": 0.53,
-    "hip": 0.25,
-    "shed": 0.22
+    "gable": 0.44,
+    "hip": 0.32,
+    "shed": 0.24
    },
    "pitch_deg": [
     8.0,
@@ -158,7 +155,7 @@
    {
     "id": "eth-chika-house",
     "label": "Mud-and-pole (chika) house under a tin roof",
-    "weight": 0.34,
+    "weight": 0.43,
     "eras": "1950-now",
     "wall": {
      "material": "adobe",
@@ -254,16 +251,98 @@
     },
     "typical": {
      "storeys": 1,
-     "width_m": 8.0,
-     "depth_m": 5.0,
+     "width_m": 7.0,
+     "depth_m": 4.5,
      "roof_form": "gable",
      "pitch_deg": 20.0
     }
    },
    {
+    "id": "eth-tukul",
+    "label": "Thatched round house (gojo), drawn square",
+    "weight": 0.2,
+    "eras": "to now",
+    "note": "A round plan and conical roof cannot be expressed; a square with a steep hip stands in.",
+    "wall": {
+     "material": "adobe",
+     "palette": [
+      {
+       "colour": "#b08a62",
+       "weight": 0.4
+      },
+      {
+       "colour": "#c9a57a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#9a7652",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a89070",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.4,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 1.8
+    },
+    "roof": {
+     "materials": {
+      "thatch": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#9a8660",
+       "weight": 0.6
+      },
+      {
+       "colour": "#7d6c4c",
+       "weight": 0.4
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 5.5,
+     "depth_m": 5.5,
+     "roof_form": "hip",
+     "pitch_deg": 42.0
+    }
+   },
+   {
     "id": "eth-chika-house-l",
     "label": "Chika house with a kitchen wing, L plan",
-    "weight": 0.12,
+    "weight": 0.13,
     "eras": "1960-now",
     "wall": {
      "material": "adobe",
@@ -378,7 +457,7 @@
    {
     "id": "eth-block-house",
     "label": "Plastered hollow-block house, tin hip roof",
-    "weight": 0.18,
+    "weight": 0.09,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -478,28 +557,27 @@
     }
    },
    {
-    "id": "eth-tukul",
-    "label": "Thatched round house (gojo), drawn square",
-    "weight": 0.12,
+    "id": "eth-highland-stone-house",
+    "label": "Northern highland stone house, tin roof",
+    "weight": 0.08,
     "eras": "to now",
-    "note": "A round plan and conical roof cannot be expressed; a square with a steep hip stands in.",
     "wall": {
-     "material": "adobe",
+     "material": "stone_rubble",
      "palette": [
       {
-       "colour": "#b08a62",
+       "colour": "#9a8e7c",
        "weight": 0.4
       },
       {
-       "colour": "#c9a57a",
+       "colour": "#b0a48e",
        "weight": 0.3
       },
       {
-       "colour": "#9a7652",
+       "colour": "#857866",
        "weight": 0.2
       },
       {
-       "colour": "#a89070",
+       "colour": "#a89a80",
        "weight": 0.1
       }
      ]
@@ -508,12 +586,109 @@
      "lightness": 0.15
     },
     "windows": {
-     "shape": "none",
+     "shape": "square",
      "bay_m": 3.0,
-     "storey_m": 2.4,
-     "width": 0.0,
-     "height": 0.0,
-     "sill_m": 0.0,
+     "storey_m": 2.5,
+     "width": 0.22,
+     "height": 0.34,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a3a30",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2a2a2a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "single",
+     "width_m": 0.9,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a5a42",
+       "weight": 0.3
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 8.0,
+     "depth_m": 5.0,
+     "roof_form": "gable",
+     "pitch_deg": 18.0
+    }
+   },
+   {
+    "id": "eth-hidmo",
+    "label": "Tigray stone house with a flat earth roof (hidmo)",
+    "weight": 0.04,
+    "eras": "to 1990",
+    "wall": {
+     "material": "stone_rubble",
+     "palette": [
+      {
+       "colour": "#9a8e7c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#b0a48e",
+       "weight": 0.3
+      },
+      {
+       "colour": "#857866",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a89a80",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.5,
+     "storey_m": 2.6,
+     "width": 0.15,
+     "height": 0.25,
+     "sill_m": 1.1,
      "frame_m": 0.05
     },
     "door": {
@@ -537,32 +712,35 @@
     },
     "roof": {
      "materials": {
-      "thatch": 1
+      "concrete_slab": 1
      },
      "fallback_palette": [
       {
-       "colour": "#9a8660",
-       "weight": 0.6
+       "colour": "#a89070",
+       "weight": 0.5
       },
       {
-       "colour": "#7d6c4c",
-       "weight": 0.4
+       "colour": "#9a8266",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8a080",
+       "weight": 0.2
       }
      ],
-     "eaves_m": 0.5
+     "eaves_m": 0.2
     },
     "typical": {
      "storeys": 1,
-     "width_m": 6.0,
-     "depth_m": 6.0,
-     "roof_form": "hip",
-     "pitch_deg": 42.0
+     "width_m": 9.0,
+     "depth_m": 5.0,
+     "roof_form": "flat"
     }
    },
    {
     "id": "eth-villa-compound",
     "label": "Two-storey villa in a walled compound, L plan",
-    "weight": 0.1,
+    "weight": 0.03,
     "eras": "1995-now",
     "wall": {
      "material": "render_smooth",
@@ -668,194 +846,13 @@
       4.0
      ]
     }
-   },
-   {
-    "id": "eth-highland-stone-house",
-    "label": "Northern highland stone house, tin roof",
-    "weight": 0.07,
-    "eras": "to now",
-    "wall": {
-     "material": "stone_rubble",
-     "palette": [
-      {
-       "colour": "#9a8e7c",
-       "weight": 0.4
-      },
-      {
-       "colour": "#b0a48e",
-       "weight": 0.3
-      },
-      {
-       "colour": "#857866",
-       "weight": 0.2
-      },
-      {
-       "colour": "#a89a80",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.0,
-     "storey_m": 2.5,
-     "width": 0.22,
-     "height": 0.34,
-     "sill_m": 0.9,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3f6a8a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#3a6a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.2
-      },
-      {
-       "colour": "#7a3a30",
-       "weight": 0.2
-      },
-      {
-       "colour": "#2a2a2a",
-       "weight": 0.1
-      }
-     ],
-     "kind": "single",
-     "width_m": 0.9,
-     "height_m": 2.0
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8f969c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8a5a42",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.3
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 8.0,
-     "depth_m": 5.0,
-     "roof_form": "gable",
-     "pitch_deg": 18.0
-    }
-   },
-   {
-    "id": "eth-hidmo",
-    "label": "Tigray stone house with a flat earth roof (hidmo)",
-    "weight": 0.07,
-    "eras": "to 1990",
-    "wall": {
-     "material": "stone_rubble",
-     "palette": [
-      {
-       "colour": "#9a8e7c",
-       "weight": 0.4
-      },
-      {
-       "colour": "#b0a48e",
-       "weight": 0.3
-      },
-      {
-       "colour": "#857866",
-       "weight": 0.2
-      },
-      {
-       "colour": "#a89a80",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.5,
-     "storey_m": 2.6,
-     "width": 0.15,
-     "height": 0.25,
-     "sill_m": 1.1,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a3426",
-       "weight": 0.2
-      }
-     ],
-     "kind": "single",
-     "width_m": 0.9,
-     "height_m": 1.8
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a89070",
-       "weight": 0.5
-      },
-      {
-       "colour": "#9a8266",
-       "weight": 0.3
-      },
-      {
-       "colour": "#b8a080",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.2
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 9.0,
-     "depth_m": 5.0,
-     "roof_form": "flat"
-    }
    }
   ],
   "attached_house": [
    {
     "id": "eth-kebele-row-house",
     "label": "Row of chika rooms under one tin roof",
-    "weight": 0.4,
+    "weight": 0.58,
     "eras": "1930-1990",
     "wall": {
      "material": "adobe",
@@ -960,7 +957,7 @@
    {
     "id": "eth-block-room-row",
     "label": "Row of rented block rooms in a compound",
-    "weight": 0.22,
+    "weight": 0.16,
     "eras": "1980-now",
     "wall": {
      "material": "render_rough",
@@ -1057,7 +1054,7 @@
    {
     "id": "eth-cooperative-terrace",
     "label": "Housing-cooperative G+1 terrace",
-    "weight": 0.12,
+    "weight": 0.08,
     "eras": "1985-now",
     "wall": {
      "material": "render_smooth",
@@ -1156,9 +1153,93 @@
     }
    },
    {
+    "id": "eth-harar-town-house",
+    "label": "Harari stone town house, flat roof",
+    "weight": 0.07,
+    "eras": "to 1950",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.5
+      },
+      {
+       "colour": "#e8e0cc",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a9c8dc",
+       "weight": 0.1
+      },
+      {
+       "colour": "#b9d6c0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#e6b8a8",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.5,
+     "storey_m": 2.8,
+     "width": 0.15,
+     "height": 0.25,
+     "sill_m": 1.3,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a6a4a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#4a3426",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.2,
+     "height_m": 2.0
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a89070",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.5
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 7.0,
+     "depth_m": 8.0,
+     "roof_form": "flat"
+    }
+   },
+   {
     "id": "eth-estate-town-house",
     "label": "Real-estate town house",
-    "weight": 0.14,
+    "weight": 0.06,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -1257,7 +1338,7 @@
    {
     "id": "eth-low-cost-row",
     "label": "Low-cost one-storey block row",
-    "weight": 0.06,
+    "weight": 0.05,
     "eras": "1980-now",
     "wall": {
      "material": "concrete_block",
@@ -1346,97 +1427,13 @@
      "roof_form": "gable",
      "pitch_deg": 15.0
     }
-   },
-   {
-    "id": "eth-harar-town-house",
-    "label": "Harari stone town house, flat roof",
-    "weight": 0.06,
-    "eras": "to 1950",
-    "wall": {
-     "material": "render_rough",
-     "palette": [
-      {
-       "colour": "#f2efe6",
-       "weight": 0.5
-      },
-      {
-       "colour": "#e8e0cc",
-       "weight": 0.2
-      },
-      {
-       "colour": "#a9c8dc",
-       "weight": 0.1
-      },
-      {
-       "colour": "#b9d6c0",
-       "weight": 0.1
-      },
-      {
-       "colour": "#e6b8a8",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 3.5,
-     "storey_m": 2.8,
-     "width": 0.15,
-     "height": 0.25,
-     "sill_m": 1.3,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a3426",
-       "weight": 0.2
-      }
-     ],
-     "kind": "double",
-     "width_m": 1.2,
-     "height_m": 2.0
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a89070",
-       "weight": 0.5
-      },
-      {
-       "colour": "#b8b2a6",
-       "weight": 0.5
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 7.0,
-     "depth_m": 8.0,
-     "roof_form": "flat"
-    }
    }
   ],
   "apartment_block": [
    {
     "id": "eth-condominium-block",
     "label": "Condominium block, ground plus four",
-    "weight": 0.45,
+    "weight": 0.52,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -1542,7 +1539,7 @@
    {
     "id": "eth-condominium-tall",
     "label": "Later condominium block, eight to twelve storeys",
-    "weight": 0.15,
+    "weight": 0.12,
     "eras": "2012-now",
     "wall": {
      "material": "render_smooth",
@@ -1640,90 +1637,6 @@
     }
    },
    {
-    "id": "eth-estate-apartment",
-    "label": "Developer apartment block",
-    "weight": 0.14,
-    "eras": "2010-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#ebe7dc",
-       "weight": 0.4
-      },
-      {
-       "colour": "#d9d0b8",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8a8f93",
-       "weight": 0.2
-      },
-      {
-       "colour": "#c9b89a",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.4,
-     "storey_m": 3.0,
-     "width": 0.55,
-     "height": 0.48,
-     "sill_m": 0.9,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#5d666b",
-       "weight": 0.6
-      },
-      {
-       "colour": "#3a3d40",
-       "weight": 0.4
-      }
-     ],
-     "kind": "glazed",
-     "width_m": 1.6,
-     "height_m": 2.3
-    },
-    "roof": {
-     "materials": {
-      "concrete_slab": 1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a39f97",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8e8e8a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#b8b2a6",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "balcony": {
-     "share": 0.8,
-     "kind": "glazed balcony"
-    },
-    "typical": {
-     "storeys": 10,
-     "width_m": 24.0,
-     "depth_m": 16.0,
-     "roof_form": "flat"
-    }
-   },
-   {
     "id": "eth-owner-flats",
     "label": "Owner-built G+3 block of flats",
     "weight": 0.12,
@@ -1817,6 +1730,90 @@
      "storeys": 4,
      "width_m": 12.0,
      "depth_m": 12.0,
+     "roof_form": "flat"
+    }
+   },
+   {
+    "id": "eth-estate-apartment",
+    "label": "Developer apartment block",
+    "weight": 0.1,
+    "eras": "2010-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ebe7dc",
+       "weight": 0.4
+      },
+      {
+       "colour": "#d9d0b8",
+       "weight": 0.3
+      },
+      {
+       "colour": "#8a8f93",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c9b89a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "landscape",
+     "bay_m": 3.4,
+     "storey_m": 3.0,
+     "width": 0.55,
+     "height": 0.48,
+     "sill_m": 0.9,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#5d666b",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3a3d40",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.6,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "concrete_slab": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a39f97",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8e8e8a",
+       "weight": 0.3
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.8,
+     "kind": "glazed balcony"
+    },
+    "typical": {
+     "storeys": 10,
+     "width_m": 24.0,
+     "depth_m": 16.0,
      "roof_form": "flat"
     }
    },
@@ -3141,98 +3138,9 @@
   ],
   "farm_building": [
    {
-    "id": "eth-chika-outbuilding",
-    "label": "Chika byre and store, tin roof",
-    "weight": 0.3,
-    "eras": "to now",
-    "wall": {
-     "material": "adobe",
-     "palette": [
-      {
-       "colour": "#b08a62",
-       "weight": 0.4
-      },
-      {
-       "colour": "#c9a57a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#9a7652",
-       "weight": 0.2
-      },
-      {
-       "colour": "#a89070",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.15
-    },
-    "windows": {
-     "shape": "none",
-     "bay_m": 3.0,
-     "storey_m": 2.6,
-     "width": 0.0,
-     "height": 0.0,
-     "sill_m": 0.0,
-     "frame_m": 0.05
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#8a6a4a",
-       "weight": 0.3
-      },
-      {
-       "colour": "#4a3426",
-       "weight": 0.2
-      }
-     ],
-     "kind": "single",
-     "width_m": 1.0,
-     "height_m": 1.9
-    },
-    "roof": {
-     "materials": {
-      "corrugated_metal": 1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#b9bdc1",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8f969c",
-       "weight": 0.3
-      },
-      {
-       "colour": "#8a5a42",
-       "weight": 0.3
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.4
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 7.0,
-     "depth_m": 4.0,
-     "roof_form": "gable",
-     "pitch_deg": 18.0
-    }
-   },
-   {
     "id": "eth-thatched-store-hut",
     "label": "Thatched round kitchen or store, drawn square",
-    "weight": 0.25,
+    "weight": 0.32,
     "eras": "to now",
     "note": "Round plan and conical roof cannot be expressed.",
     "wall": {
@@ -3312,24 +3220,28 @@
     }
    },
    {
-    "id": "eth-cooperative-store",
-    "label": "Cooperative grain store",
-    "weight": 0.15,
-    "eras": "1980-now",
+    "id": "eth-chika-outbuilding",
+    "label": "Chika byre and store, tin roof",
+    "weight": 0.3,
+    "eras": "to now",
     "wall": {
-     "material": "concrete_block",
+     "material": "adobe",
      "palette": [
       {
-       "colour": "#9a9a96",
-       "weight": 0.5
+       "colour": "#b08a62",
+       "weight": 0.4
       },
       {
-       "colour": "#8a8a86",
+       "colour": "#c9a57a",
        "weight": 0.3
       },
       {
-       "colour": "#a8a6a0",
+       "colour": "#9a7652",
        "weight": 0.2
+      },
+      {
+       "colour": "#a89070",
+       "weight": 0.1
       }
      ]
     },
@@ -3348,62 +3260,59 @@
     "door": {
      "palette": [
       {
-       "colour": "#8a8f93",
+       "colour": "#6b4a32",
        "weight": 0.5
       },
       {
-       "colour": "#b9bdc1",
-       "weight": 0.2
+       "colour": "#8a6a4a",
+       "weight": 0.3
       },
       {
-       "colour": "#2f5a8a",
+       "colour": "#4a3426",
        "weight": 0.2
-      },
-      {
-       "colour": "#3a6a4a",
-       "weight": 0.1
       }
      ],
-     "kind": "double",
-     "width_m": 2.4,
-     "height_m": 2.6
+     "kind": "single",
+     "width_m": 1.0,
+     "height_m": 1.9
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 1
+      "corrugated_metal": 0.8,
+      "thatch": 0.2
      },
      "fallback_palette": [
       {
        "colour": "#b9bdc1",
-       "weight": 0.4
+       "weight": 0.3
       },
       {
        "colour": "#8f969c",
        "weight": 0.3
       },
       {
-       "colour": "#7a5a4a",
-       "weight": 0.2
+       "colour": "#8a5a42",
+       "weight": 0.3
       },
       {
-       "colour": "#3f6a8a",
+       "colour": "#6b4a3a",
        "weight": 0.1
       }
      ],
-     "eaves_m": 0.3
+     "eaves_m": 0.4
     },
     "typical": {
      "storeys": 1,
-     "width_m": 20.0,
-     "depth_m": 10.0,
+     "width_m": 7.0,
+     "depth_m": 4.0,
      "roof_form": "gable",
-     "pitch_deg": 15.0
+     "pitch_deg": 18.0
     }
    },
    {
     "id": "eth-pole-cattle-shelter",
     "label": "Open pole shelter for stock",
-    "weight": 0.12,
+    "weight": 0.14,
     "eras": "to now",
     "wall": {
      "material": "timber_board_vertical",
@@ -3558,8 +3467,97 @@
     }
    },
    {
-    "use": "intl-steel-farm-shed",
+    "id": "eth-cooperative-store",
+    "label": "Cooperative grain store",
     "weight": 0.08,
+    "eras": "1980-now",
+    "wall": {
+     "material": "concrete_block",
+     "palette": [
+      {
+       "colour": "#9a9a96",
+       "weight": 0.5
+      },
+      {
+       "colour": "#8a8a86",
+       "weight": 0.3
+      },
+      {
+       "colour": "#a8a6a0",
+       "weight": 0.2
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.15
+    },
+    "windows": {
+     "shape": "none",
+     "bay_m": 3.0,
+     "storey_m": 2.6,
+     "width": 0.0,
+     "height": 0.0,
+     "sill_m": 0.0,
+     "frame_m": 0.05
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#8a8f93",
+       "weight": 0.5
+      },
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.2
+      },
+      {
+       "colour": "#2f5a8a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3a6a4a",
+       "weight": 0.1
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.4,
+     "height_m": 2.6
+    },
+    "roof": {
+     "materials": {
+      "corrugated_metal": 1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#b9bdc1",
+       "weight": 0.4
+      },
+      {
+       "colour": "#8f969c",
+       "weight": 0.3
+      },
+      {
+       "colour": "#7a5a4a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#3f6a8a",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.3
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 20.0,
+     "depth_m": 10.0,
+     "roof_form": "gable",
+     "pitch_deg": 15.0
+    }
+   },
+   {
+    "use": "intl-steel-farm-shed",
+    "weight": 0.06,
     "note": "Commercial farms, dairies and flower farms."
    }
   ]

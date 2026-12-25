@@ -6,177 +6,183 @@
  "looks": {
   "swe-affarshus-stenstad": {
    "description": "Five-storey rendered city building, shops below and offices above, sheet-metal roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Still judgement: the survey found no source on this look's share; type, sizes and colours are the writer's.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (no source bears on this look)"
   },
   "swe-centrumhus-tegel": {
    "description": "Single- or two-storey brick shopping centre of a 1960s or 1970s suburb, with a canopy.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Still judgement: the survey found no source on this look's share; type, sizes and colours are the writer's.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (no source bears on this look)"
   },
   "swe-eternitvilla": {
    "description": "One-and-a-half-storey house of the 1930s to 1950s re-clad or built in pale fibre cement (eternit) sheets. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Weight cut from 0.07: boards and sheets are 2% and sheet metal 2% of the facade area of houses, both marked uncertain (swe-1). Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (sources swe-1)"
   },
   "swe-faluroed-villa": {
    "description": "One-and-a-half-storey house clad in vertical boards and battens painted Falu red, with white corner boards and window frames and a tiled gable roof: the house of the Swedish countryside and of many suburbs. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. The type is the country's best known.",
+   "evidence": "Wood is 63% of the facade area of Swedish houses in the national building survey (swe-1); the four timber looks together carry 0.67. 84% of houses have gable roofs, and concrete and clay tiles cover 68% of house roof area (swe-1). 19% of houses are older than 1931 (swe-2). The red share within timber is judgement; red paint output peaked in the 1930s (swe-10). Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (sources swe-1;swe-2;swe-10)"
   },
   "swe-flerbostadshus-nytt-puts": {
    "description": "Five- to seven-storey block since 2000, white or grey render with glazed hung balconies.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "20% of flats were built after 2000 (swe-2), far fewer of the buildings; the national building survey stops at 2005, so the look and its share are judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (sources swe-2)"
+  },
+  "swe-flerbostadsvilla-trae": {
+   "description": "Two-storey panelled timber house holding three to eight flats, painted yellow, red or white with white trim; small towns, mill towns and older suburbs. Gothenburg's three-storey governor's house, brick below and timber above, is the city form of it.",
+   "evidence": "New in 0.2.0: a quarter of Swedish apartment buildings are houses of a few flats (flerbostadsvilla) and wood is 13% of their facade area (swe-1); the draft had no timber apartment look. About 3,290 governor's houses were built in Gothenburg up to 1947 (swe-12). Colours and sizes are judgement. Colours and sizes are judgement.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/SWE.md (sources swe-1;swe-12)"
   },
   "swe-kataloghus-tvaplan": {
    "description": "Two full storeys under a low-pitched black tiled roof, white or grey horizontal panel: the factory-built house of estates since the 1990s.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "16% of houses were built after 1990 (swe-2), nearly all timber-clad; the look and its part of them are judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (sources swe-1;swe-2)"
   },
   "swe-kedjehus": {
    "description": "One house of a chain: single-storey houses linked by their garages, brick or panel, flat or low roofs.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Weight raised from 0.13: chain houses are 6% of all houses against 9% for rows (swe-1), a third of this class. Many chain houses are timber (the 500 at Ella gard are prefabricated timber, swe-13); the brick wall is judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (sources swe-1;swe-13)"
   },
   "swe-kontor-tegel": {
    "description": "Four- to six-storey brick-faced office with regular or ribbon windows.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Still judgement: the survey found no source on this look's share; type, sizes and colours are the writer's.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (no source bears on this look)"
   },
   "swe-ladugard-faluroed": {
    "description": "Long barn and cowhouse clad in Falu red boards with white-framed small windows and black or red doors, sheet-metal, fibre cement or tiled roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Painting barns red became general about 1900, with tarred black doors; in poorer and northern parts they were left to weather grey (swe-15, swe-10). Shares and roofs are judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (sources swe-10;swe-15)"
   },
   "swe-lamellhus-puts": {
-   "description": "Three-storey narrow block in coloured render, yellow, ochre, pale green or pink, with a red tiled gable roof and small balconies: the 'people's home' estates of every Swedish town.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. The type is widespread; the colour split is a guess.",
+   "description": "Three-storey narrow block in coloured rough render, yellow, ochre, pale green or red, with a tiled gable roof and small balconies: the 'people's home' estates of every Swedish town.",
+   "evidence": "Weight cut from 0.28: render is 37% of the facade area of apartment buildings and brick 39% (swe-1); the three rendered looks now carry 0.43. Lamella blocks are 41% of apartment buildings and 74% have gable roofs (swe-1); 29% of flats date from 1931-1960 (swe-2). Rough sprayed render in strong earth colours and tiled saddle roofs are from swe-13. Roof materials moved towards the surveyed mix (concrete tile 35%, steel sheet 28%, clay tile 16%, felt 15%). Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (sources swe-1;swe-2;swe-9;swe-13)"
   },
   "swe-lamellhus-tegel-1965": {
-   "description": "Three-storey brick-faced block of the Million Programme with long balcony fronts and a flat roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "description": "Three-storey block faced in yellow or red brick with balcony fronts and a low pitched roof, from the post-war years to the Million Programme.",
+   "evidence": "Weight raised from 0.18 and the roof changed from flat to a low gable: brick is the largest facade material of apartment buildings (39% of area), and only 1.5% of them have flat roofs, with 6% falling inwards (swe-1). Swedish lamella blocks mostly got saddle roofs and brick fronts (swe-9); facing brick was common in 1945-1960 and in the Million Programme (swe-13, swe-7). 32% of flats date from 1961-1980 (swe-2). Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (sources swe-1;swe-2;swe-7;swe-9;swe-13)"
   },
   "swe-ljus-traevilla": {
    "description": "One- or one-and-a-half-storey timber-panelled house painted yellow, white, pale grey or blue, white trim, often with an angled wing. The real house has rooms in the roof lit by gable-end windows and often dormers; the format cannot draw either, so it is drawn with one storey under the steep roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Part of the 63% wood share (swe-1); weight up from 0.22 to take what the black house lost. The own-home movement built small standard timber houses from catalogues from the 1900s to the 1960s (swe-11). Colours are judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (sources swe-1;swe-2;swe-11)"
   },
   "swe-loge-brutet-tak": {
    "description": "Large red barn of the early 1900s with a gambrel roof and a hay loft.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Still judgement: the survey found no source on this look's share; type, sizes and colours are the writer's.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (no source bears on this look)"
   },
   "swe-mangardsbyggnad": {
    "description": "Symmetrical two-storey timber farmhouse, red with white trim or pale yellow or white, with a glazed porch at the middle door.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Still judgement: the survey found no source on this look's share; type, sizes and colours are the writer's.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (no source bears on this look)"
   },
   "swe-parhus-trae": {
    "description": "A pair of two-storey timber-panelled houses under one roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Paired houses are 3% of houses, a sixth of this class (swe-1). Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (sources swe-1)"
   },
   "swe-punkthus": {
    "description": "Square eight- to eleven-storey point block in pale render or brick with corner balconies, standing in groups on suburban hills.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Point blocks are 8% of apartment buildings (swe-1), four or five storeys in the 1930s and eight to ten from the 1950s (swe-9). The share among towers is judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (sources swe-1;swe-9)"
   },
   "swe-putsad-villa": {
-   "description": "Two-storey rendered villa in pale yellow, cream or white; own-home districts and the functionalist suburbs, and the usual house in Scania.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "description": "Two-storey rendered villa in pale yellow, cream or white, the upper floor often under a mansard roof; own-home districts and the functionalist suburbs, and the usual house in Scania.",
+   "evidence": "Weight cut from 0.10: render is 8% of the facade area of houses, a figure the survey itself marks as uncertain (swe-1). The roof is changed from hip to mansard: 7% of houses have mansard roofs and only 3% hipped ones (swe-1); putting the mansard on this look is judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (sources swe-1)"
   },
   "swe-radhus-moerkt-nytt": {
    "description": "One house of a row: dark variant, black or dark grey boards with a mono-pitch or flat roof; since 2010.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Mono-pitch roofs are 5% of houses and have grown lately (swe-1). The share is judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (sources swe-1)"
   },
   "swe-radhus-puts": {
    "description": "One house of a row: rendered and painted pale; the 1930s to 1950s rows of the cities and new rows in the south.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Render is 8% of the facade area of houses (swe-1); weight cut from 0.12. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (sources swe-1)"
   },
   "swe-radhus-tegel": {
    "description": "One house of a row: yellow or red brick, often with boarded panels between the windows, low roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Weight cut from 0.22 to make room for chain houses (swe-1). Row and chain houses were the family housing of the 1950s, some with flat sheet-metal roofs (swe-13). Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (sources swe-1;swe-13)"
   },
   "swe-radhus-trae": {
    "description": "One house of a row: two storeys, painted timber panel in red, yellow, white or grey with white trim.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Row houses are 9%, chain houses 6% and paired houses 3% of Swedish houses (swe-1), so rows are half of this class; attached houses are commonest among those built 1961-1995. Timber against brick among rows is judgement guided by the 63% wood share (swe-1). Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (sources swe-1)"
   },
   "swe-skanelaenga": {
    "description": "Long low whitewashed wing of a Scanian courtyard farm, some timber-framed, under thatch or fibre cement.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "The Scanian long house is 4.8 to 6 m deep and two to five times as long, timber-framed with clay, brick or stone infill, limewashed or plastered, with a roof of 45 to 55 degrees, once thatched and now also fibre cement, felt, sheet metal or tile (swe-14). The share is judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (sources swe-14)"
   },
   "swe-smastad-affarshus-puts": {
    "description": "Two- or three-storey rendered building on a town's main street, shops below.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Still judgement: the survey found no source on this look's share; type, sizes and colours are the writer's.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (no source bears on this look)"
   },
   "swe-stenstad-puts": {
    "description": "Five- or six-storey rendered street block in warm ochres and creams under a black or red sheet-metal roof: the stone city of Stockholm, Gothenburg and Malmo.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Weight cut from 0.16: 8% of flats are older than 1931 (swe-2). Street blocks of three to six storeys ruled until the 1930s (swe-9); steel sheet is 28% of apartment roof area and mansards 4% of roofs (swe-1). Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (sources swe-1;swe-2;swe-9)"
   },
   "swe-svart-traevilla": {
    "description": "Dark variant: new architect-led or catalogue house in black or dark grey boards with a dark metal or tiled roof.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Weight cut from 0.07: only about 8% of houses were built after 2005 (swe-2), and black is a part of those. The share is judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (sources swe-2)"
   },
   "swe-tegelfabrik": {
    "description": "Red brick factory or workshop of a mill town with tall small-paned windows.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Still judgement: the survey found no source on this look's share; type, sizes and colours are the writer's.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (no source bears on this look)"
   },
   "swe-tegelvilla-1960": {
    "description": "Single-storey brick villa of the 1960s and 1970s in yellow, red, brown or white sand-lime brick, low-pitched roof with deep brown eaves boards, often L-shaped with a garage wing.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Weight raised from 0.16: brick is 21% of the facade area of houses (swe-1), and 34% of houses date from 1961-1980 (swe-2). Sand-lime facing brick was made from 1965 and sold at its peak in the mid-1970s, in yellow, brown, pink and grey tints (swe-16). The colour split is judgement. Colours and sizes are judgement.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (sources swe-1;swe-2;swe-16)"
   },
   "swe-timmerbod": {
    "description": "Small log store, red-painted or weathered grey; forest and northern farms.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Still judgement: the survey found no source on this look's share; type, sizes and colours are the writer's.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (no source bears on this look)"
   },
   "swe-trastad-affarshus": {
    "description": "Two-storey panelled timber building painted yellow or pale oil colours on the street of a wooden town.",
-   "evidence": "The writer's general knowledge of the country's ordinary buildings, not the survey; no sources were consulted and no web request was made. Shares, sizes and colours are judgement. ",
+   "evidence": "Still judgement: the survey found no source on this look's share; type, sizes and colours are the writer's.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/SWE.md (no source bears on this look)"
   }
  }
 }

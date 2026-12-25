@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "lva-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "lva-country",
  "name": "Latvia",
  "description": "Latvia: white sand-lime-brick houses and blocks of the Soviet years, the prefabricated 'Līvāni' houses of the 1980s, older boarded timber houses, Riga's large-panel estates, rendered and brick tenements and two-storey wooden apartment houses, single farmsteads with boarded barns; fibre-cement and sheet-metal roofs.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
-  "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey; no sources were consulted and no web request was made. Every weight, colour, size and window figure is judgement. Nothing is measured from a built site and no person has checked it. Riga and its ring hold about half the people and weigh accordingly."
+  "survey": "docs/reference/building-styles/LVA.md",
+  "confidence": "medium",
+  "note": "Second draft, revised from the country survey (LVA.md, 30 sources, 7 of them statistics). The cadastre tables of the renovation strategy of 2020 stand behind the apartment weights (multi-apartment buildings by storeys, wooden walls and period; brick 53.4% and wood 27.8% of them) and behind the tower weights; the weights lean from the share of buildings toward where people live, so small wooden and two-storey buildings weigh less than their count. The house weights by period and material are derived from the censuses of 1989 and 2000, which count floor area and people, not houses, and from the share of buildings built after 2003. Asbestos-cement sheet in roofs rests on a tonnage in the cadastre, not on a share. The split between looks of one period, every colour, all sizes and windows, and all row-house, shop, office, industrial and farm weights are judgement; the Līvāni house has no source. No photograph could be viewed. Nothing is measured from a built site and no person has checked it. Riga holds a third of the people."
  },
  "no_lidar": {
   "detached_house": {
@@ -48,18 +48,18 @@
   },
   "apartment_block": {
    "storeys": {
-    "2": 0.12,
-    "3": 0.1,
+    "2": 0.35,
+    "3": 0.12,
     "4": 0.08,
-    "5": 0.38,
-    "6": 0.07,
-    "9": 0.25
+    "5": 0.3,
+    "6": 0.04,
+    "9": 0.11
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "flat": 0.75,
-    "gable": 0.13,
-    "hip": 0.12
+    "flat": 0.55,
+    "gable": 0.3,
+    "hip": 0.15
    },
    "pitch_deg": [
     20,
@@ -140,7 +140,7 @@
    {
     "id": "lva-silicate-brick-house",
     "label": "White sand-lime-brick house, gable roof",
-    "weight": 0.22,
+    "weight": 0.26,
     "eras": "1958-1992",
     "wall": {
      "material": "brick",
@@ -202,9 +202,9 @@
     },
     "roof": {
      "materials": {
-      "fibre_cement": 0.55,
-      "pressed_metal_tile": 0.25,
-      "standing_seam": 0.2
+      "fibre_cement": 0.65,
+      "pressed_metal_tile": 0.2,
+      "standing_seam": 0.15
      },
      "fallback_palette": [
       {
@@ -240,9 +240,365 @@
     }
    },
    {
+    "id": "lva-old-boarded-house",
+    "label": "Older boarded timber house",
+    "weight": 0.22,
+    "eras": "pre-1945",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#c9a25a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#7a8a5a",
+       "weight": 0.18
+      },
+      {
+       "colour": "#8a7a6a",
+       "weight": 0.18
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.14
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.12
+      },
+      {
+       "colour": "#5a7a8a",
+       "weight": 0.1
+      },
+      {
+       "colour": "#8e4a36",
+       "weight": 0.08
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f2f0ea"
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 0.5,
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.9,
+     "width": 0.34,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.55,
+      "standing_seam": 0.3,
+      "pressed_metal_tile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 11.0,
+     "depth_m": 7.5,
+     "roof_form": "gable",
+     "pitch_deg": 38.0
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.6,
+     "width_share": 0.25
+    }
+   },
+   {
+    "id": "lva-farmstead-house",
+    "label": "Farmstead house, half-hipped roof",
+    "weight": 0.18,
+    "eras": "pre-1950",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#9a938a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#c9a25a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8a7a6a",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.1
+      },
+      {
+       "colour": "#7a8a5a",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f2f0ea"
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 0.5,
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 2.9,
+     "storey_m": 2.6,
+     "width": 0.34,
+     "height": 0.42,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.7,
+      "standing_seam": 0.2,
+      "timber_shingle": 0.05,
+      "thatch": 0.05
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 15.0,
+     "depth_m": 7.5,
+     "roof_form": "half_hip",
+     "pitch_deg": 42.0
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.4,
+     "width_share": 0.15
+    }
+   },
+   {
+    "id": "lva-postwar-timber-house",
+    "label": "Timber house of the 1940s to 1970s, boarded",
+    "weight": 0.12,
+    "eras": "1945-1975",
+    "wall": {
+     "material": "weatherboard_painted",
+     "palette": [
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.14
+      },
+      {
+       "colour": "#c5d2b8",
+       "weight": 0.12
+      },
+      {
+       "colour": "#8e4a36",
+       "weight": 0.12
+      },
+      {
+       "colour": "#9a938a",
+       "weight": 0.12
+      },
+      {
+       "colour": "#b8c7d6",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "colour": "#f2f0ea"
+    },
+    "base": {
+     "material": "stone_rubble",
+     "height_m": 0.5,
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 2.9,
+     "width": 0.34,
+     "height": 0.5,
+     "sill_m": 0.8,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.7,
+      "standing_seam": 0.15,
+      "pressed_metal_tile": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 8.0,
+     "roof_form": "gable",
+     "pitch_deg": 40.0
+    },
+    "porch": {
+     "kind": "porch",
+     "depth_m": 1.6,
+     "width_share": 0.25
+    }
+   },
+   {
     "id": "lva-new-render-house",
     "label": "Recent rendered house, dark roof, L plan",
-    "weight": 0.18,
+    "weight": 0.11,
     "eras": "1998-now",
     "wall": {
      "material": "render_smooth",
@@ -345,244 +701,9 @@
     }
    },
    {
-    "id": "lva-old-boarded-house",
-    "label": "Older boarded timber house",
-    "weight": 0.16,
-    "eras": "pre-1945",
-    "wall": {
-     "material": "weatherboard_painted",
-     "palette": [
-      {
-       "colour": "#c9a25a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#7a8a5a",
-       "weight": 0.18
-      },
-      {
-       "colour": "#8a7a6a",
-       "weight": 0.18
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.14
-      },
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.12
-      },
-      {
-       "colour": "#5a7a8a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#8e4a36",
-       "weight": 0.08
-      }
-     ]
-    },
-    "trim": {
-     "colour": "#f2f0ea"
-    },
-    "base": {
-     "material": "stone_rubble",
-     "height_m": 0.5,
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 2.8,
-     "storey_m": 2.9,
-     "width": 0.34,
-     "height": 0.5,
-     "sill_m": 0.8,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      3
-     ],
-     "frame": {
-      "colour": "#f2f0ea"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.6
-      },
-      {
-       "colour": "#3b2e25",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.15
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "fibre_cement": 0.45,
-      "standing_seam": 0.35,
-      "pressed_metal_tile": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8c8c88",
-       "weight": 0.4
-      },
-      {
-       "colour": "#6f7072",
-       "weight": 0.25
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.1
-      },
-      {
-       "colour": "#a5492f",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.4
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 11.0,
-     "depth_m": 7.5,
-     "roof_form": "gable",
-     "pitch_deg": 38.0
-    },
-    "porch": {
-     "kind": "porch",
-     "depth_m": 1.6,
-     "width_share": 0.25
-    }
-   },
-   {
-    "id": "lva-farmstead-house",
-    "label": "Farmstead house, half-hipped roof",
-    "weight": 0.14,
-    "eras": "pre-1950",
-    "wall": {
-     "material": "weatherboard_painted",
-     "palette": [
-      {
-       "colour": "#9a938a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#c9a25a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#8a7a6a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.1
-      },
-      {
-       "colour": "#7a8a5a",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "colour": "#f2f0ea"
-    },
-    "base": {
-     "material": "stone_rubble",
-     "height_m": 0.5,
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "square",
-     "bay_m": 2.9,
-     "storey_m": 2.6,
-     "width": 0.34,
-     "height": 0.42,
-     "sill_m": 0.85,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      3
-     ],
-     "frame": {
-      "colour": "#f2f0ea"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.6
-      },
-      {
-       "colour": "#3b2e25",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.15
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "fibre_cement": 0.6,
-      "standing_seam": 0.2,
-      "timber_shingle": 0.1,
-      "thatch": 0.1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8c8c88",
-       "weight": 0.45
-      },
-      {
-       "colour": "#6f7072",
-       "weight": 0.3
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.15
-      },
-      {
-       "colour": "#a5492f",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.4
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 15.0,
-     "depth_m": 7.5,
-     "roof_form": "half_hip",
-     "pitch_deg": 42.0
-    },
-    "porch": {
-     "kind": "porch",
-     "depth_m": 1.4,
-     "width_share": 0.15
-    }
-   },
-   {
     "id": "lva-livani-house",
     "label": "Prefabricated 'Līvāni' house, steep roof",
-    "weight": 0.12,
+    "weight": 0.06,
     "eras": "1978-1992",
     "note": "The attic is lit from the gable ends.",
     "wall": {
@@ -682,7 +803,7 @@
    {
     "id": "lva-new-hip-bungalow",
     "label": "Recent single-storey house, hip roof, L plan",
-    "weight": 0.1,
+    "weight": 0.05,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -777,105 +898,6 @@
       6.5,
       5.0
      ]
-    },
-    "porch": {
-     "kind": "recessed",
-     "depth_m": 1.2,
-     "width_share": 0.2
-    }
-   },
-   {
-    "id": "lva-dark-timber-house",
-    "label": "Recent house in dark boards",
-    "weight": 0.08,
-    "eras": "2012-now",
-    "wall": {
-     "material": "timber_board_vertical",
-     "palette": [
-      {
-       "colour": "#2f3033",
-       "weight": 0.45
-      },
-      {
-       "colour": "#3b2e25",
-       "weight": 0.3
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.15
-      },
-      {
-       "colour": "#5a4030",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.4,
-     "storey_m": 2.8,
-     "width": 0.42,
-     "height": 0.6,
-     "sill_m": 0.4,
-     "frame_m": 0.07,
-     "panes": [
-      1,
-      1
-     ],
-     "frame": {
-      "colour": "#3d3f43"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "standing_seam": 0.75,
-      "pressed_metal_tile": 0.25
-     },
-     "fallback_palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#2f3033",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#8c8c88",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "typical": {
-     "storeys": 1,
-     "width_m": 14.0,
-     "depth_m": 7.5,
-     "roof_form": "gable",
-     "pitch_deg": 40.0
     },
     "porch": {
      "kind": "recessed",
@@ -1383,35 +1405,35 @@
   "apartment_block": [
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.32,
-    "note": "Riga's large-panel estates (Purvciems, Imanta, Ķengarags, Pļavnieki) and those of every town: five- and nine-storey slabs, mostly still bare grey with pebble or tile finish.",
+    "weight": 0.26,
+    "note": "Riga's large-panel estates (Purvciems, Imanta, Ķengarags, Pļavnieki) and those of every town: series 464 and 467-A of five storeys in grey panels, 467, 602 and 119 of nine, the 602 faced in white tile; also stands for the taller point blocks of series 104.",
     "wall_palette": [
      {
       "colour": "#d6d6d2",
-      "weight": 0.35
+      "weight": 0.32
      },
      {
       "colour": "#c9c4b8",
-      "weight": 0.3
-     },
-     {
-      "colour": "#e8dcc0",
-      "weight": 0.15
+      "weight": 0.26
      },
      {
       "colour": "#f2efe6",
-      "weight": 0.1
+      "weight": 0.22
+     },
+     {
+      "colour": "#e8dcc0",
+      "weight": 0.12
      },
      {
       "colour": "#b8c7d6",
-      "weight": 0.1
+      "weight": 0.08
      }
     ]
    },
    {
     "id": "lva-brick-walk-up",
     "label": "Five-storey brick walk-up block of the 1960s to 1980s",
-    "weight": 0.14,
+    "weight": 0.18,
     "eras": "1958-1990",
     "wall": {
      "material": "brick",
@@ -1509,338 +1531,9 @@
     }
    },
    {
-    "id": "lva-stalin-era-block",
-    "label": "Rendered block of the 1940s and 1950s",
-    "weight": 0.06,
-    "eras": "1945-1958",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#ead9a0",
-       "weight": 0.3
-      },
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.25
-      },
-      {
-       "colour": "#d9b36c",
-       "weight": 0.15
-      },
-      {
-       "colour": "#c9c4b8",
-       "weight": 0.15
-      },
-      {
-       "colour": "#e3c1b4",
-       "weight": 0.15
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.2
-    },
-    "base": {
-     "material": "render_rough",
-     "height_m": 0.8,
-     "lightness": -0.15
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 2.8,
-     "storey_m": 3.1,
-     "width": 0.38,
-     "height": 0.5,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      3
-     ],
-     "frame": {
-      "colour": "#f2f0ea"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.6
-      },
-      {
-       "colour": "#3b2e25",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6f7072",
-       "weight": 0.2
-      }
-     ],
-     "kind": "double",
-     "width_m": 1.4,
-     "height_m": 2.3
-    },
-    "roof": {
-     "materials": {
-      "standing_seam": 0.4,
-      "fibre_cement": 0.4,
-      "pressed_metal_tile": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8c8c88",
-       "weight": 0.4
-      },
-      {
-       "colour": "#6f7072",
-       "weight": 0.25
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.1
-      },
-      {
-       "colour": "#a5492f",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.4
-    },
-    "balcony": {
-     "share": 0.2,
-     "kind": "small balconies with balusters or iron rails"
-    },
-    "typical": {
-     "storeys": 3,
-     "width_m": 34.0,
-     "depth_m": 12.0,
-     "roof_form": "hip",
-     "pitch_deg": 30.0
-    }
-   },
-   {
-    "id": "lva-new-apartment-block",
-    "label": "Recent block, render and panels",
-    "weight": 0.16,
-    "eras": "2000-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f4f3ef",
-       "weight": 0.6
-      },
-      {
-       "colour": "#d6d6d2",
-       "weight": 0.2
-      },
-      {
-       "colour": "#8c8c88",
-       "weight": 0.1
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 3.2,
-     "storey_m": 2.9,
-     "width": 0.42,
-     "height": 0.62,
-     "sill_m": 0.4,
-     "frame_m": 0.07,
-     "panes": [
-      1,
-      1
-     ],
-     "frame": {
-      "colour": "#3d3f43"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.4
-      }
-     ],
-     "kind": "glazed",
-     "width_m": 1.4,
-     "height_m": 2.2
-    },
-    "roof": {
-     "materials": {
-      "membrane": 0.6,
-      "gravel": 0.3,
-      "green_roof": 0.1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8c8c88",
-       "weight": 0.5
-      },
-      {
-       "colour": "#6f7072",
-       "weight": 0.3
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.2
-      }
-     ],
-     "eaves_m": 0.0
-    },
-    "balcony": {
-     "share": 0.85,
-     "kind": "balconies with glass fronts"
-    },
-    "typical": {
-     "storeys": 6,
-     "width_m": 32.0,
-     "depth_m": 15.0,
-     "roof_form": "flat"
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 1.5,
-     "width_share": 0.1
-    }
-   },
-   {
-    "id": "lva-riga-tenement",
-    "label": "Riga tenement of about 1900",
-    "weight": 0.12,
-    "eras": "1880-1914",
-    "note": "Bay windows and corner towers cannot be drawn.",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#c9c4b8",
-       "weight": 0.25
-      },
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.25
-      },
-      {
-       "colour": "#ead9a0",
-       "weight": 0.2
-      },
-      {
-       "colour": "#d6d6d2",
-       "weight": 0.15
-      },
-      {
-       "colour": "#8e4a36",
-       "weight": 0.15
-      }
-     ]
-    },
-    "trim": {
-     "lightness": 0.2
-    },
-    "base": {
-     "material": "render_rough",
-     "height_m": 1.0,
-     "lightness": -0.15
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 2.7,
-     "storey_m": 3.6,
-     "width": 0.4,
-     "height": 0.54,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      3
-     ],
-     "frame": {
-      "colour": "#f2f0ea"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.5
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.25
-      },
-      {
-       "colour": "#3b2e25",
-       "weight": 0.25
-      }
-     ],
-     "kind": "double",
-     "width_m": 2.2,
-     "height_m": 3.0
-    },
-    "roof": {
-     "materials": {
-      "standing_seam": 0.7,
-      "membrane": 0.2,
-      "clay_pantile": 0.1
-     },
-     "fallback_palette": [
-      {
-       "colour": "#8c8c88",
-       "weight": 0.4
-      },
-      {
-       "colour": "#6f7072",
-       "weight": 0.25
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.1
-      },
-      {
-       "colour": "#a5492f",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.2
-    },
-    "balcony": {
-     "share": 0.2,
-     "kind": "small iron balconies"
-    },
-    "typical": {
-     "storeys": 5,
-     "width_m": 22.0,
-     "depth_m": 14.0,
-     "roof_form": "gable",
-     "pitch_deg": 25.0
-    }
-   },
-   {
     "id": "lva-wooden-apartment-house",
     "label": "Two-storey wooden apartment house",
-    "weight": 0.1,
+    "weight": 0.18,
     "eras": "1870-1930",
     "wall": {
      "material": "weatherboard_painted",
@@ -1962,9 +1655,438 @@
     }
    },
    {
-    "use": "intl-precast-apartment-block",
+    "id": "lva-two-storey-brick-block",
+    "label": "Two-storey brick block of eight to twelve flats",
+    "weight": 0.14,
+    "eras": "1945-1980",
+    "wall": {
+     "material": "brick",
+     "palette": [
+      {
+       "colour": "#e4e2dc",
+       "weight": 0.35
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8e4a36",
+       "weight": 0.2
+      },
+      {
+       "colour": "#a5553c",
+       "weight": 0.15
+      }
+     ]
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.0,
+     "storey_m": 2.7,
+     "width": 0.45,
+     "height": 0.5,
+     "sill_m": 0.85,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6f7072",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6b4a32",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "fibre_cement": 0.65,
+      "corrugated_metal": 0.2,
+      "standing_seam": 0.15
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.45
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 0.25,
+     "kind": "small concrete balconies"
+    },
+    "typical": {
+     "storeys": 2,
+     "width_m": 28.0,
+     "depth_m": 11.0,
+     "roof_form": "gable",
+     "pitch_deg": 22.0
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.0,
+     "width_share": 0.04
+    }
+   },
+   {
+    "id": "lva-riga-tenement",
+    "label": "Riga tenement of about 1900",
     "weight": 0.1,
-    "note": "Point blocks and the later panel series."
+    "eras": "1880-1914",
+    "note": "Bay windows and corner towers cannot be drawn.",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.25
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.15
+      },
+      {
+       "colour": "#8e4a36",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 1.0,
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.7,
+     "storey_m": 3.6,
+     "width": 0.4,
+     "height": 0.54,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.5
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      }
+     ],
+     "kind": "double",
+     "width_m": 2.2,
+     "height_m": 3.0
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.7,
+      "membrane": 0.2,
+      "clay_pantile": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.2
+    },
+    "balcony": {
+     "share": 0.2,
+     "kind": "small iron balconies"
+    },
+    "typical": {
+     "storeys": 5,
+     "width_m": 22.0,
+     "depth_m": 14.0,
+     "roof_form": "gable",
+     "pitch_deg": 25.0
+    }
+   },
+   {
+    "id": "lva-stalin-era-block",
+    "label": "Rendered block of the 1940s and 1950s",
+    "weight": 0.07,
+    "eras": "1945-1958",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#ead9a0",
+       "weight": 0.3
+      },
+      {
+       "colour": "#e8dcc0",
+       "weight": 0.25
+      },
+      {
+       "colour": "#d9b36c",
+       "weight": 0.15
+      },
+      {
+       "colour": "#c9c4b8",
+       "weight": 0.15
+      },
+      {
+       "colour": "#e3c1b4",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.2
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.8,
+     "lightness": -0.15
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 2.8,
+     "storey_m": 3.1,
+     "width": 0.38,
+     "height": 0.5,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      3
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.2
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.2
+      }
+     ],
+     "kind": "double",
+     "width_m": 1.4,
+     "height_m": 2.3
+    },
+    "roof": {
+     "materials": {
+      "standing_seam": 0.4,
+      "fibre_cement": 0.4,
+      "pressed_metal_tile": 0.2
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.4
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      },
+      {
+       "colour": "#a5492f",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "balcony": {
+     "share": 0.2,
+     "kind": "small balconies with balusters or iron rails"
+    },
+    "typical": {
+     "storeys": 3,
+     "width_m": 34.0,
+     "depth_m": 12.0,
+     "roof_form": "hip",
+     "pitch_deg": 30.0
+    }
+   },
+   {
+    "id": "lva-new-apartment-block",
+    "label": "Recent block, render and panels",
+    "weight": 0.07,
+    "eras": "2000-now",
+    "wall": {
+     "material": "render_smooth",
+     "palette": [
+      {
+       "colour": "#f4f3ef",
+       "weight": 0.6
+      },
+      {
+       "colour": "#d6d6d2",
+       "weight": 0.2
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "portrait",
+     "bay_m": 3.2,
+     "storey_m": 2.9,
+     "width": 0.42,
+     "height": 0.62,
+     "sill_m": 0.4,
+     "frame_m": 0.07,
+     "panes": [
+      1,
+      1
+     ],
+     "frame": {
+      "colour": "#3d3f43"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#3d3f43",
+       "weight": 0.6
+      },
+      {
+       "colour": "#f2f0ea",
+       "weight": 0.4
+      }
+     ],
+     "kind": "glazed",
+     "width_m": 1.4,
+     "height_m": 2.2
+    },
+    "roof": {
+     "materials": {
+      "membrane": 0.6,
+      "gravel": 0.3,
+      "green_roof": 0.1
+     },
+     "fallback_palette": [
+      {
+       "colour": "#8c8c88",
+       "weight": 0.5
+      },
+      {
+       "colour": "#6f7072",
+       "weight": 0.3
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.2
+      }
+     ],
+     "eaves_m": 0.0
+    },
+    "balcony": {
+     "share": 0.85,
+     "kind": "balconies with glass fronts"
+    },
+    "typical": {
+     "storeys": 6,
+     "width_m": 32.0,
+     "depth_m": 15.0,
+     "roof_form": "flat"
+    },
+    "porch": {
+     "kind": "canopy",
+     "depth_m": 1.5,
+     "width_share": 0.1
+    }
    }
   ],
   "shop_office_lowrise": [
@@ -2232,25 +2354,25 @@
   "tower": [
    {
     "use": "intl-precast-residential-tower",
-    "weight": 0.4,
-    "note": "Sixteen-storey and taller panel and brick towers of Riga's estates."
+    "weight": 0.58,
+    "note": "Panel and brick towers of the Soviet estates (series 104 to sixteen storeys): 436 of the 540 residential buildings of ten storeys or more are from 1961-1992 (survey, lva-1)."
    },
    {
     "use": "intl-curtain-wall-tower",
-    "weight": 0.3,
+    "weight": 0.14,
     "note": "Riga only."
    },
    {
-    "use": "intl-precast-office-tower",
-    "weight": 0.1
-   },
-   {
     "use": "intl-glass-condo-tower",
-    "weight": 0.1
+    "weight": 0.12
    },
    {
     "use": "intl-rainscreen-tower",
     "weight": 0.1
+   },
+   {
+    "use": "intl-precast-office-tower",
+    "weight": 0.06
    }
   ],
   "industrial_shed": [

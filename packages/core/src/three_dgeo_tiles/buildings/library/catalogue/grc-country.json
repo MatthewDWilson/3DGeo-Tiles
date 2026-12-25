@@ -6,165 +6,183 @@
  "looks": {
   "grc-agrotiko-spiti": {
    "description": "A low rendered farmhouse with a tiled roof and a vine-covered pergola, on the plains of Thessaly, Macedonia and the Peloponnese.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey found no statistics or literature on this look; its weight, sizes and colours are the writer's general knowledge of ordinary buildings in Greece.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-apothiki": {
    "description": "A plain store for machinery, olives or produce of concrete block or concrete frame with brick infill, bare or whitewashed, under a slab or sheet roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey found no statistics or literature on this look; its weight, sizes and colours are the writer's general knowledge of ordinary buildings in Greece.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-didymi": {
    "description": "A pair of houses drawn as the pair: rendered, balconied, low tiled roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey found no statistics or literature on this look; its weight, sizes and colours are the writer's general knowledge of ordinary buildings in Greece.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-dioro-seira": {
    "description": "One house of a row: a two- or three-storey concrete-frame house built wall to wall with its neighbours on a town street, a balcony across each floor, flat roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Survey GRC.md. The census settles the doubt of the draft about this class: 1,479,857 buildings, 34.5% of all, touch a neighbouring building (grc-6). The flat roof and the weight follow the terrace share and the storey counts (grc-2, grc-6) by judgement. Colours and sizes are judgement: no photograph could be viewed and nothing is measured.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-grafeia-marmaro": {
    "description": "A bank, ministry or company office of the 1950s to 1980s faced in white or grey marble with bands of windows.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey found no statistics or literature on this look; its weight, sizes and colours are the writer's general knowledge of ordinary buildings in Greece.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-grafeia-polykatoikia": {
    "description": "A city-centre block of small offices, surgeries and shops built like the apartment buildings beside it, with balconies carrying signs.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey found no statistics or literature on this look; its weight, sizes and colours are the writer's general knowledge of ordinary buildings in Greece.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-isogeio-plaka": {
+   "description": "A ground-floor house on a concrete frame with rendered brick infill and a flat slab roof, often with starter bars left standing for an upper floor that may come later.",
+   "evidence": "Survey GRC.md. Added by the survey: half of all buildings (2,143,666 of 4,285,084) have a ground floor only (grc-2) and the draft had one single-storey house look. The flat roof follows the terrace share (grc-6); adding storeys later is described in grc-16. Colours and sizes are judgement: no photograph could be viewed and nothing is measured.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-isogeio-seira": {
+   "description": "One house of a row: a ground-floor house of rendered brick or stone built wall to wall along a village or small-town street, eaves to the street, tiled roof.",
+   "evidence": "Survey GRC.md. Added by the survey: a third of buildings touch a neighbour (grc-6) and half have a ground floor only (grc-2), which the draft's row houses (all of two or three storeys) did not show. The weight is derived, not counted. Colours and sizes are judgement: no photograph could be viewed and nothing is measured.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-katastima": {
    "description": "A one- or two-storey concrete-frame shop, taverna, workshop-showroom or petrol-station building beside a main road: glazed front between columns, big signs, flat roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Survey GRC.md. Concrete was the main material of 65.9% of shop and office buildings in 2011 (grc-7), and metal frames carry only 1.3% of all buildings (grc-6), so the concrete shop stays ahead of the metal shed. The census counts 177,633 shop or office buildings (grc-3). Colours and sizes are judgement: no photograph could be viewed and nothing is measured.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-katastima-katoikia": {
    "description": "A two-storey concrete-frame building on a town street with a shop or café below and the owner's flat, with its balcony, above.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Survey GRC.md. 352,364 buildings (8.2%) are of mixed use, 33,634 of them mainly shop or office (grc-3). The look is judgement. Colours and sizes are judgement: no photograph could be viewed and nothing is measured.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-mesopolemiki": {
    "description": "A four- to six-storey building of the 1930s in central Athens and Thessaloniki: rendered, with projecting bays (erkers) and small balconies.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Survey GRC.md. The 1929 building regulation allowed bays projecting up to 1.4 m, cut to 0.4 m in 1937, and the 1930s saw a boom of such blocks in central Athens (grc-14). Weight is judgement. Colours and sizes are judgement: no photograph could be viewed and nothing is measured.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-mezoneta": {
    "description": "One house of a row: the maisonette of suburban and seaside developments since the 1990s, rendered, balconied, with a low tiled roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey found no statistics or literature on this look; its weight, sizes and colours are the writer's general knowledge of ordinary buildings in Greece.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-monokatoikia-keramidi": {
    "description": "The same concrete-frame house finished with a low hipped roof of red clay tile, as on most houses built since the 1980s and across the north. Drawn with an L plan.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Survey GRC.md. Tiled pitched roofs cover 51.5% of all buildings, and 69% in northern Greece (grc-6); 30.1% of buildings date from 1981 to 2000 and 13.5% from after 2000 (grc-5). The hip form, the L plan and the weight within the tiled houses are judgement. Colours and sizes are judgement: no photograph could be viewed and nothing is measured.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-monokatoikia-plaka": {
    "description": "The self-built concrete-frame family house of towns and villages everywhere: two storeys (one per generation), white or cream render, wrap-round balconies, a flat slab roof with a solar water heater and often starter bars left for another floor.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Survey GRC.md. Weight from statistics, split by judgement: terraces roof 38.8% of all buildings and concrete frames carry 60.6% (grc-6); taking out apartment blocks and shops leaves about a third of houses flat-roofed, and about half of houses have one storey only (grc-2), so the two-storey flat-roofed house was cut from 0.30 to 0.14. Form from grc-16 (frame first, starter bars). Colours and sizes are judgement: no photograph could be viewed and nothing is measured.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-monterna-vila": {
    "description": "A recent house of white flat-roofed volumes with large openings and stone-faced panels, in the better suburbs and on the coast.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey found no statistics or literature on this look; its weight, sizes and colours are the writer's general knowledge of ordinary buildings in Greece.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-neoklasiko": {
    "description": "One house of a row: a two-storey house of 1850 to 1930 in ochre, cream or salmon render with tall shuttered windows, a marble-bracketed iron balcony over the door and a tiled roof behind a cornice.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Survey GRC.md. Buildings from before 1946 are 10.5% of the stock (grc-5), so the weight fell from 0.20 to 0.16. Ochre, pink and cream fronts with iron balconies are described for Corfu (grc-15); the rest is judgement. Colours and sizes are judgement: no photograph could be viewed and nothing is measured.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-nisiotiko": {
    "description": "The whitewashed flat-roofed house of the Cyclades and other Aegean islands, old or built new to the same rules: small blue, green or brown shutters and doors, an outside stair.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Survey GRC.md. The South Aegean region holds 5.4% of the country's buildings (grc-7) and not all are of this kind, so the weight fell from 0.08 to 0.05. Whitewashed stone, small windows, flat roofs and blue joinery are described in grc-15; photographs are listed in grc-27 and grc-28 but could be read only as pages. Colours and sizes are judgement: no photograph could be viewed and nothing is measured.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-nisiotiko-seira": {
    "description": "One house of a row: a narrow whitewashed house of an island town (chora), flat-roofed, with coloured joinery and an outside stair.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey found no statistics or literature on this look; its weight, sizes and colours are the writer's general knowledge of ordinary buildings in Greece.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-palio-isogeio": {
-   "description": "A single-storey house of stone or brick, rendered in ochre or white, with tall shuttered windows and a hipped tile roof; what remains of pre-1960 towns and plains villages.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "description": "A single-storey house of brick, block or stone, rendered in ochre or white, with tall shuttered windows and a hipped tile roof: the ordinary house of plains villages and small towns, above all in the north, built until the concrete frame took over.",
+   "evidence": "Survey GRC.md. The largest change: weight raised from 0.14 to 0.30. Half of all buildings have a ground floor only (grc-2); brick or block carries 19.2% and stone 17.0% of buildings (grc-6); 56.5% of buildings were built before 1981 (grc-5); tile is the commonest roof (grc-6). The census does not give these for houses alone, so the weight is derived. Colours and sizes are judgement: no photograph could be viewed and nothing is measured.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-petrino": {
    "description": "A two-storey house of exposed stone in the mountain and hill villages (Epirus, Pelion, the Peloponnese, Crete); roofs of tile, or of stone slab in the north-west.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Survey GRC.md. Stone is the frame material of 17.0% of buildings (grc-6), most of them rendered or not houses; exposed stone with stone-slab roofs is described for Zagori and Epirus (grc-17, grc-18) and thick limestone walls for the Mani (grc-19). The 0.08 is judgement. Colours and sizes are judgement: no photograph could be viewed and nothing is measured.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-petrino-agrotiko": {
    "description": "A two-storey stone farmhouse with the store and animals below and an outside stair, in the hills, the Mani, Crete and the islands.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Survey GRC.md. Stone houses with the store below are described for Epirus, Crete and the Mani (grc-15, grc-17, grc-19). No statistics on farm buildings were found; the weight is judgement. Colours and sizes are judgement: no photograph could be viewed and nothing is measured.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-petrino-seira": {
    "description": "One house of a row: an exposed-stone house in an old mainland or island town.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Survey GRC.md. Stone frames 17.0% of buildings (grc-6); stone houses of three or four floors on Hydra and in old towns are described in grc-15. The weight is judgement. Colours and sizes are judgement: no photograph could be viewed and nothing is measured.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-polykatoikia": {
    "description": "The Greek city block: a five- to seven-storey concrete-frame apartment building of the 1950s to 1970s filling its plot, with continuous balconies and canvas awnings on every floor, set-back upper storeys and a flat roof crowded with solar heaters; shops or the entrance hall below.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Survey GRC.md. Weight cut from 0.42 to 0.22 on the census: of 503,649 residential buildings with three or more dwellings only 17.6% hold ten or more, and only 2.2% of all buildings have six storeys or more (grc-2, grc-4). The type is described in grc-13 (four to five storeys, about 30% of the housing stock) and grc-14 (height rules, balconies, the land-for-flats contract). Colours and sizes are judgement: no photograph could be viewed and nothing is measured.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-polykatoikia-mikri": {
    "description": "A three- or four-storey building of two to six flats in a small town or suburb, usually one family's, with a balcony round each floor.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Survey GRC.md. Now the commonest apartment look (0.19 to 0.37): 62% of residential buildings with three or more dwellings hold three to five, and three-storey buildings are 57% of all buildings of three storeys or more (grc-2, grc-4). Colours and sizes are judgement: no photograph could be viewed and nothing is measured.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-polykatoikia-mikri-pilotis": {
+   "description": "Two floors of flats raised on columns over an open parking floor, one to a floor or two, with balconies round each floor; common in suburbs and provincial towns since the 1980s.",
+   "evidence": "Survey GRC.md. Added by the survey: 58,528 buildings on pilotis have only one or two floors above the open ground level (grc-2). The weight and the look are judgement. Colours and sizes are judgement: no photograph could be viewed and nothing is measured.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-polykatoikia-nea": {
    "description": "A block built since 2005: white and grey insulated render, glass balcony fronts, dark frames.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Survey GRC.md. Buildings from 2006 or later are 6.2% of the stock (grc-5); the look itself is judgement. Colours and sizes are judgement: no photograph could be viewed and nothing is measured.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-polykatoikia-pilotis": {
    "description": "The freestanding block built since the 1980s: four to six storeys raised on columns over an open parking floor (pilotis), deep balconies, pale render.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Survey GRC.md. The census counts 177,529 buildings on pilotis; among buildings with three or more floors above the ground level they are 119,001 of 316,304, or 38% (grc-2). The soft open ground floor is also the main point of grc-13. Colours and sizes are judgement: no photograph could be viewed and nothing is measured.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
-  },
-  "grc-skouro-monterno": {
-   "description": "A recent house in dark grey render or exposed concrete. Dark houses are rare in Greece; this look keeps the small share they have.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
-   "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-stavlos": {
    "description": "A long, low sheep, goat, cattle or poultry shed of block walls under corrugated metal or fibre cement.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Judgement. The survey found no statistics or literature on this look; its weight, sizes and colours are the writer's general knowledge of ordinary buildings in Greece.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
   },
   "grc-viotechnia-skyrodema": {
    "description": "A one- to three-storey concrete-frame building with rendered brick infill and a flat roof, used as a workshop, small factory or store on the edge of every town.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Greece, not the building-style survey; no sources were consulted. The weight, sizes and colours are judgement.",
+   "evidence": "Survey GRC.md. Raised from 0.22 to 0.40: concrete was the main material of 49.5% of factories and workshops in 2011 (grc-7), and metal frames carry only 56,434 buildings of every use in 2021 (grc-6) against 45,493 factory and workshop buildings (grc-3). The look is judgement. Colours and sizes are judgement: no photograph could be viewed and nothing is measured.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none (the country is not in the building-style survey yet)"
+   "survey": "docs/reference/building-styles/GRC.md"
+  },
+  "grc-xenodocheio-mikro": {
+   "description": "A two- or three-storey concrete-frame building of rooms or studios to let, each with its balcony, on the coasts and islands and in every resort.",
+   "evidence": "Survey GRC.md. Added by the survey: the census counts 64,814 hotels and other tourist lodgings (grc-3), more than a third of the number of shop and office buildings, and concrete was the main material of 83.8% of hotels in 2011 (grc-7). Form and weight are judgement. Colours and sizes are judgement: no photograph could be viewed and nothing is measured.",
+   "status": "draft, not yet looked at by the owner",
+   "survey": "docs/reference/building-styles/GRC.md"
   }
  }
 }

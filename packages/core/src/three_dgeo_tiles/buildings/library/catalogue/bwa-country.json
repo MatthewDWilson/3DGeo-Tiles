@@ -6,165 +6,165 @@
  "looks": {
   "bwa-block-house-iron": {
    "description": "The ordinary modern house of Botswana's towns and big villages (Molepolole, Serowe, Maun, Mochudi): cement block, plastered and painted in creams and earth colours, steel windows, a low IBR or corrugated roof, on a fenced plot.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the weight follows the 2022 census (bwa-1): households in detached houses 47.9%, mixed 14.9%, traditional 5.7%, shacks 2.8%; roofs corrugated iron 76.8%, tiles 16.7% (38% in Gaborone), thatch 4.0%; walls conventional brick or block 87.1%, mud brick 5.9%. Traditional housing fell from 64% in 1991 (bwa-2, bwa-3). Raised from 0.30 to 0.38: iron roofs three households in four and conventional walls nearly nine in ten. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-corporation-semi": {
    "description": "A pair of standard houses under one roof in the planned estates of Gaborone, Francistown, Lobatse and the mining towns.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rooms sublet to tenants hold 20.9% of households (27.4% in towns), semi-detached houses 4.0% and town houses 1.3% (bwa-1); rooms rose from 7.5% in 1991 (bwa-3). Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-corporation-walkup": {
    "description": "A three-storey block of flats with open stairs and a pitched tiled or sheet roof, in groups on the estates of Gaborone and Francistown.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: flats hold 1.9% of households (5.9% in towns; bwa-1); the housing corporation builds apartment blocks in Gaborone (bwa-6, bwa-7). The looks' forms are judgement. Raised from 0.36 to 0.40: the corporation is the named builder of flats (bwa-6, bwa-7). Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-double-storey-villa-l": {
    "description": "A large house of Phakalane, Gaborone's northern suburbs or a new estate: two storeys, plastered in sand or grey, aluminium windows, tiled hips or a flat parapet roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the weight follows the 2022 census (bwa-1): households in detached houses 47.9%, mixed 14.9%, traditional 5.7%, shacks 2.8%; roofs corrugated iron 76.8%, tiles 16.7% (38% in Gaborone), thatch 4.0%; walls conventional brick or block 87.1%, mud brick 5.9%. Traditional housing fell from 64% in 1991 (bwa-2, bwa-3). Cut from 0.08 to 0.06; nothing counts two-storey houses. The L plan is judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-face-brick-flats": {
    "description": "The same kind of walk-up in face brick, for government, university and private landlords.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: flats hold 1.9% of households (5.9% in towns; bwa-1); the housing corporation builds apartment blocks in Gaborone (bwa-6, bwa-7). The looks' forms are judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-face-brick-house": {
    "description": "A house of red or brown face brick, a South African habit followed in some institutional and private housing.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Less common than plaster; the weight is a guess.",
+   "evidence": "Survey: the weight follows the 2022 census (bwa-1): households in detached houses 47.9%, mixed 14.9%, traditional 5.7%, shacks 2.8%; roofs corrugated iron 76.8%, tiles 16.7% (38% in Gaborone), thatch 4.0%; walls conventional brick or block 87.1%, mud brick 5.9%. Traditional housing fell from 64% in 1991 (bwa-2, bwa-3). Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-face-brick-office": {
    "description": "A government or parastatal office of the 1970s to 1990s in Gaborone: three to five storeys, face brick or plaster, deep hoods and screens against the sun.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-factory-shell": {
    "description": "The standard factory shell of the industrial estates of Gaborone, Francistown, Lobatse and Selebi-Phikwe: face-brick or block walls to door height, sheet above, a low sheet roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-farm-store": {
    "description": "A plain block store for feed, tools and a pump engine, with a steel double door.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural households are 15.3% traditional, 27.2% mixed and 34.4% detached, with iron on 80.6% and thatch on 10.4% of roofs (bwa-1). Sheds at the lands and cattle posts are not described. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-farmhouse-veranda": {
    "description": "The homestead of a freehold farm (Tuli Block, Ghanzi, Lobatse, Tati): a plastered bungalow with a deep veranda under an iron or thatch roof.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural households are 15.3% traditional, 27.2% mixed and 34.4% detached, with iron on 80.6% and thatch on 10.4% of roofs (bwa-1). Sheds at the lands and cattle posts are not described. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-general-dealer": {
    "description": "A plain block store, bottle store or bar on a village main road, with a parapet front painted with its name and a veranda.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-hostel-block": {
    "description": "A long plain block of rooms: university and school hostels, nurses' and police flats.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: flats hold 1.9% of households (5.9% in towns; bwa-1); the housing corporation builds apartment blocks in Gaborone (bwa-6, bwa-7). The looks' forms are judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-housing-corporation-house": {
    "description": "A standard low- or medium-cost house of the Botswana Housing Corporation and of government and mine estates (Gaborone, Selebi-Phikwe, Jwaneng, Orapa), plastered or part face brick, repeated along the street.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the weight follows the 2022 census (bwa-1): households in detached houses 47.9%, mixed 14.9%, traditional 5.7%, shacks 2.8%; roofs corrugated iron 76.8%, tiles 16.7% (38% in Gaborone), thatch 4.0%; walls conventional brick or block 87.1%, mud brick 5.9%. Traditional housing fell from 64% in 1991 (bwa-2, bwa-3). Cut from 0.12 to 0.10; the corporation's rental stock is about 9,900 units (bwa-6). Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-lands-block-house": {
    "description": "A one- or two-room block house with a single-pitch sheet roof at the lands, a cattle post or a borehole.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural households are 15.3% traditional, 27.2% mixed and 34.4% detached, with iron on 80.6% and thatch on 10.4% of roofs (bwa-1). Sheds at the lands and cattle posts are not described. Raised from 0.26 to 0.32: most rural households live in detached or mixed housing under iron. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-lands-rondavel": {
    "description": "A round mud or pole-and-mud hut under grass thatch at the ploughing lands or a cattle post.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural households are 15.3% traditional, 27.2% mixed and 34.4% detached, with iron on 80.6% and thatch on 10.4% of roofs (bwa-1). Sheds at the lands and cattle posts are not described. Cut from 0.28 to 0.22: traditional dwellings are 15.3% of rural households and thatch 10.4% of rural roofs. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-mall-office-block": {
    "description": "Shops under an arcade with offices above, as along the Main Mall in Gaborone and the centres of Francistown and Lobatse.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-office-slab": {
    "description": "A ten- to fifteen-storey office or hotel slab in Gaborone's government enclave, Main Mall and new business district.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement. Botswana has very few towers, nearly all in Gaborone; the split is a guess.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-poultry-house": {
    "description": "A long chicken house with low block walls, mesh above and a sheet roof, on plots around Gaborone and the big villages.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rural households are 15.3% traditional, 27.2% mixed and 34.4% detached, with iron on 80.6% and thatch on 10.4% of roofs (bwa-1). Sheds at the lands and cattle posts are not described. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-private-apartments": {
    "description": "A three- to five-storey block of the 2000s onwards in Gaborone's new districts: plaster in sand and grey, glazed balustrades, a parapet.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: flats hold 1.9% of households (5.9% in towns; bwa-1); the housing corporation builds apartment blocks in Gaborone (bwa-6, bwa-7). The looks' forms are judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-rental-room-row": {
    "description": "One room of a row: one- and two-room units for rent, in a line of four to ten under a single-pitch sheet roof, built on self-help and village plots all around Gaborone (Mogoditshane, Tlokweng) and Francistown.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rooms sublet to tenants hold 20.9% of households (27.4% in towns), semi-detached houses 4.0% and town houses 1.3% (bwa-1); rooms rose from 7.5% in 1991 (bwa-3). Raised from 0.38 to 0.50. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-rondavel": {
    "description": "The traditional Tswana house: a round room of mud brick or block, smoothed with earth plaster, under a conical grass thatch on a ring of poles, in a low-walled courtyard (lolwapa). Still seen in most village yards beside newer houses.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the weight follows the 2022 census (bwa-1): households in detached houses 47.9%, mixed 14.9%, traditional 5.7%, shacks 2.8%; roofs corrugated iron 76.8%, tiles 16.7% (38% in Gaborone), thatch 4.0%; walls conventional brick or block 87.1%, mud brick 5.9%. Traditional housing fell from 64% in 1991 (bwa-2, bwa-3). Cut from 0.09 to 0.07: traditional dwellings are 5.7% of households and thatch 4% of roofs. The round plan cannot be drawn. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-self-help-house": {
    "description": "A two- or three-room block house with a mono-pitch sheet roof, built by the owner on a self-help housing plot (Old Naledi, Broadhurst, Monarch) or a village plot, often plastered only on the front.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the weight follows the 2022 census (bwa-1): households in detached houses 47.9%, mixed 14.9%, traditional 5.7%, shacks 2.8%; roofs corrugated iron 76.8%, tiles 16.7% (38% in Gaborone), thatch 4.0%; walls conventional brick or block 87.1%, mud brick 5.9%. Traditional housing fell from 64% in 1991 (bwa-2, bwa-3). Raised from 0.16 to 0.18; the self-help agency still delivers several hundred houses a year (bwa-6). Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-shop-row-arcade": {
    "description": "The usual shopping complex: a row of shops under one sheet roof with a colonnaded walkway along the front and parking before it, in every town and large village.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: no source describes this type and no statistics count it; the look and its weight are still the writer's judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-single-storey-cluster": {
    "description": "One unit of a small row of joined one-storey houses in a shared yard.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rooms sublet to tenants hold 20.9% of households (27.4% in towns), semi-detached houses 4.0% and town houses 1.3% (bwa-1); rooms rose from 7.5% in 1991 (bwa-3). Cut from 0.12 to 0.08. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-staff-quarters-row": {
    "description": "One room of a short row at the back of a plot, school, clinic or police camp.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rooms sublet to tenants hold 20.9% of households (27.4% in towns), semi-detached houses 4.0% and town houses 1.3% (bwa-1); rooms rose from 7.5% in 1991 (bwa-3). Raised from 0.08 to 0.10 as part of the rented rooms. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-tiled-house-l": {
    "description": "The aspired-to house of the last thirty years in Gaborone, Francistown and the villages alike: plastered, a hipped and gabled concrete-tile roof, a projecting front room, a pillared porch; often grey or stone-coloured today.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: the weight follows the 2022 census (bwa-1): households in detached houses 47.9%, mixed 14.9%, traditional 5.7%, shacks 2.8%; roofs corrugated iron 76.8%, tiles 16.7% (38% in Gaborone), thatch 4.0%; walls conventional brick or block 87.1%, mud brick 5.9%. Traditional housing fell from 64% in 1991 (bwa-2, bwa-3). Cut from 0.20 to 0.16 and a fifth of its roofs set to iron: tiles are 16.7% of roofs nationally (29% in towns). The L plan is judgement. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   },
   "bwa-townhouse-complex": {
    "description": "One house of a row in a gated complex of two-storey townhouses with tiled roofs, common in Gaborone's newer blocks.",
-   "evidence": "The writer's general knowledge of ordinary buildings in Botswana, not the survey; no sources were consulted. The weight, colours, sizes, windows, door and roof shares are all judgement.",
+   "evidence": "Survey: rooms sublet to tenants hold 20.9% of households (27.4% in towns), semi-detached houses 4.0% and town houses 1.3% (bwa-1); rooms rose from 7.5% in 1991 (bwa-3). Cut from 0.22 to 0.12: town houses are 1.3% of households. Colours, windows, door, roof form and pitch are judgement: no statistics cover them and no photograph could be viewed.",
    "status": "draft, not yet looked at by the owner",
-   "survey": "none: the country is not in the building-style survey yet"
+   "survey": "docs/reference/building-styles/BWA.md"
   }
  }
 }

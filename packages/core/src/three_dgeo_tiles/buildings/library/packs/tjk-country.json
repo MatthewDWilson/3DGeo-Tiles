@@ -1,14 +1,14 @@
 {
  "format": 1,
  "id": "tjk-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "tjk-country",
  "name": "Tajikistan",
  "description": "Tajikistan as a whole: single-storey clay and brick courtyard houses (havli) behind a wall and gate in the valleys where most people live; clay houses with a raised roof over an open loft; flat-roofed stone and clay houses in the mountains; four-storey Soviet brick and panel blocks; and the new towers of Dushanbe.",
  "evidence": {
-  "survey": "none (the country is not in the building-style survey yet)",
+  "survey": "docs/reference/building-styles/TJK.md",
   "confidence": "low",
-  "note": "A first draft from the writer's general knowledge of ordinary buildings in Tajikistan. It does not rest on the building-style survey and no sources were consulted. Every weight, size, material share and colour is judgement. Nothing is measured: there is no built site. Not yet looked at by the owner."
+  "note": "Revised from the country-level survey of December 2026 (desk research, not checked by a person). What rests on statistics, as unweighted sample counts of 2007: 76% of households in a single-family house and 19% in a flat; walls of earth (mud, adobe, brick earth) 57%, stone 14%, baked brick 12%, concrete 17%; roofs of fibre-cement sheet 68%, concrete slab 15%, earth 12%, metal 5%; two thirds of dwellings from 1961-1990; flats mostly on floors one to four. What rests on literature: brick blocks of two to four storeys with hipped slate roofs; new towers in Dushanbe. The counts are unweighted and old, so confidence stays low. Colours are judgement: no photograph could be viewed. Nothing is measured: there is no built site. Not yet looked at by the owner."
  },
  "no_lidar": {
   "detached_house": {
@@ -19,8 +19,8 @@
    "storey_m": 3.1,
    "roof_forms": {
     "gable": 0.45,
-    "hip": 0.35,
-    "flat": 0.13,
+    "hip": 0.3,
+    "flat": 0.18,
     "shed": 0.07
    },
    "pitch_deg": [
@@ -47,18 +47,18 @@
   },
   "apartment_block": {
    "storeys": {
-    "2": 0.1,
-    "3": 0.1,
-    "4": 0.38,
-    "5": 0.12,
-    "9": 0.2,
-    "12": 0.1
+    "2": 0.12,
+    "3": 0.08,
+    "4": 0.42,
+    "5": 0.14,
+    "9": 0.16,
+    "12": 0.08
    },
    "storey_m": 2.9,
    "roof_forms": {
-    "flat": 0.65,
-    "gable": 0.22,
-    "hip": 0.13
+    "flat": 0.5,
+    "hip": 0.35,
+    "gable": 0.15
    },
    "pitch_deg": [
     12,
@@ -154,7 +154,7 @@
    {
     "id": "tjk-clay-courtyard-house",
     "label": "Clay courtyard house",
-    "weight": 0.3,
+    "weight": 0.35,
     "eras": "before 2005",
     "note": "The veranda faces the yard, not the street.",
     "wall": {
@@ -267,7 +267,7 @@
    {
     "id": "tjk-brick-courtyard-house",
     "label": "Brick courtyard house",
-    "weight": 0.16,
+    "weight": 0.12,
     "eras": "1975 to today",
     "wall": {
      "material": "brick",
@@ -335,30 +335,30 @@
     },
     "roof": {
      "materials": {
-      "corrugated_metal": 0.6,
-      "fibre_cement": 0.2,
+      "fibre_cement": 0.5,
+      "corrugated_metal": 0.3,
       "pressed_metal_tile": 0.2
      },
      "fallback_palette": [
       {
+       "colour": "#9a9a94",
+       "weight": 0.3846
+      },
+      {
+       "colour": "#84847e",
+       "weight": 0.2308
+      },
+      {
+       "colour": "#b0aea6",
+       "weight": 0.1538
+      },
+      {
        "colour": "#7a3a30",
-       "weight": 0.4
+       "weight": 0.1538
       },
       {
        "colour": "#3a5a4a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#3f5a7a",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6a4a3a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#5a3028",
-       "weight": 0.1
+       "weight": 0.077
       }
      ],
      "eaves_m": 0.6
@@ -384,7 +384,7 @@
    {
     "id": "tjk-new-two-storey-house",
     "label": "New two-storey house",
-    "weight": 0.16,
+    "weight": 0.12,
     "eras": "2005 to today",
     "wall": {
      "material": "render_smooth",
@@ -584,7 +584,7 @@
    {
     "id": "tjk-soviet-rendered-house",
     "label": "Soviet-era rendered house",
-    "weight": 0.12,
+    "weight": 0.15,
     "eras": "1950 to 1990",
     "wall": {
      "material": "render_rough",
@@ -687,7 +687,7 @@
    {
     "id": "tjk-clay-house-open-loft",
     "label": "Clay house with a raised roof and open loft",
-    "weight": 0.11,
+    "weight": 0.12,
     "eras": "1970 to today",
     "wall": {
      "material": "adobe",
@@ -802,7 +802,7 @@
    {
     "id": "tjk-dark-modern-house",
     "label": "Dark modern house",
-    "weight": 0.03,
+    "weight": 0.02,
     "eras": "2015 to today",
     "wall": {
      "material": "brick",
@@ -1431,7 +1431,7 @@
    {
     "id": "tjk-four-storey-brick-block",
     "label": "Four-storey brick block",
-    "weight": 0.22,
+    "weight": 0.26,
     "eras": "1955 to 1985",
     "wall": {
      "material": "brick",
@@ -1523,7 +1523,7 @@
      "storeys": 4,
      "width_m": 50.0,
      "depth_m": 12.0,
-     "roof_form": "gable",
+     "roof_form": "hip",
      "pitch_deg": 15
     },
     "porch": {
@@ -1535,7 +1535,7 @@
    {
     "id": "tjk-new-housing-block",
     "label": "New rendered housing block",
-    "weight": 0.22,
+    "weight": 0.18,
     "eras": "2010 to today",
     "wall": {
      "material": "render_smooth",
@@ -1770,7 +1770,7 @@
    {
     "id": "tjk-two-storey-flats",
     "label": "Two-storey post-war flats",
-    "weight": 0.1,
+    "weight": 0.12,
     "eras": "1940 to 1960",
     "wall": {
      "material": "render_rough",
@@ -1881,7 +1881,7 @@
    {
     "id": "tjk-stalin-era-block",
     "label": "Stalin-era rendered block",
-    "weight": 0.07,
+    "weight": 0.06,
     "eras": "1935 to 1958",
     "wall": {
      "material": "render_smooth",
@@ -1982,7 +1982,7 @@
    },
    {
     "use": "intl-rainscreen-apartment-block",
-    "weight": 0.07,
+    "weight": 0.06,
     "note": "Newer blocks with a panel or tile-faced front.",
     "typical": {
      "storeys": 10,

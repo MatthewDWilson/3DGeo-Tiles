@@ -149,6 +149,22 @@
                 "gravel": {"type": "number", "exclusiveMinimum": 0}
               }
             },
+            "relief": {
+              "description": "Optional roof relief (workstream H, ADR 0118): the height (m) of each listed pattern's ribs, courses, seams or stones. A listed pattern gains a normal map of that relief and its roof faces gain tangents; a pattern left out is unchanged. In no shipped style.",
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "corrugated": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.2},
+                "tile": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.2},
+                "membrane": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.2},
+                "gravel": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.2}
+              }
+            },
+            "relief_px": {
+              "description": "Optional size of the roof relief maps, pixels a side (default 128; gravel uses half). Larger is sharper from very close and makes each tile with roofs larger: a tile that uses all four patterns carries about 16 KB of maps at 128, 57 KB at 256 and 215 KB at 512. Used only with relief.",
+              "enum": [64, 128, 256, 512]
+            },
             "flat": {"$ref": "#/$defs/roofPatternWeights"},
             "pitched": {"$ref": "#/$defs/roofPatternWeights"},
             "by_group": {
@@ -246,6 +262,22 @@
             "lane_gap_m": {"type": "number", "exclusiveMinimum": 0},
             "collector_edges_min_m": {"type": "number", "minimum": 0},
             "local_edges_min_m": {"type": "number", "minimum": 0, "description": "Local roads at least this wide get edge lines (issue #31)."},
+            "crossings": {
+              "description": "Optional mapped pedestrian crossings (workstream H, ADR 0119): each crossing point of the infrastructure source whose tags say how it is marked is painted on the marked road it lies on. zebra: bars along the road, bar_m wide with gap_m between, depth_m long. lines: two lines line_m wide across the road, depth_m apart at their outer edges. In no shipped style.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kinds", "depth_m", "bar_m", "gap_m"],
+              "properties": {
+                "kinds": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["zebra", "lines"]}},
+                "depth_m": {"type": "number", "minimum": 1, "maximum": 10},
+                "bar_m": {"type": "number", "minimum": 0.2, "maximum": 1.5},
+                "gap_m": {"type": "number", "minimum": 0.2, "maximum": 1.5},
+                "line_m": {"type": "number", "minimum": 0.1, "maximum": 1, "description": "Default 0.3."},
+                "edge_m": {"type": "number", "minimum": 0, "maximum": 2, "description": "Margin kept clear at each side of the carriageway (default 0.3)."},
+                "snap_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 10, "description": "A crossing further than this from a marked road's centreline is left out (default 2.5)."},
+                "min_gap_m": {"type": "number", "minimum": 0, "description": "Minimum spacing along one road between two crossings; of two closer than this, the later one by id is left out (default depth_m)."}
+              }
+            },
             "junctions": {
               "description": "Junction marks (issue #31): edge lines stop at the mouths of joining roads; a road that gives way gets a broken limit line across its approach lane.",
               "type": "object",

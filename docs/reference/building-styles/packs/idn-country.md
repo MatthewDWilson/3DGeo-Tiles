@@ -1,10 +1,12 @@
-# idn-country (Indonesia): first draft, writer's general knowledge, no survey, no sources
-- Looks: 45 (31 own, 14 shared). Houses 7, attached 5, flats 5 (1 shared), shops 7 (3 shared), mid-rise 5 (3 shared), towers 4 (3 shared), sheds 6 (3 shared), farm 6 (1 shared).
-- Most characteristic: the single-storey rendered house under red clay tile (Java, Bali), the same house under corrugated metal elsewhere, the wall-to-wall kampung house, and the ruko shophouse row (0.45 of shops).
-- Weights follow population: Java-type looks carry a little over half of the houses.
-- Regions that need their own pack: Java and Bali (clay tile, limasan and joglo roofs); Sumatra; Kalimantan (timber, stilts, river towns); Sulawesi; the eastern islands and Papua; Jakarta's region (towers, kampung, estates).
-- Left out for lack of certainty or means: ornate regional roofs (Minangkabau, Toraja, Batak, Balinese compounds), woven-bamboo houses, floating and over-water houses.
-- Least sure of: the tile to metal roof split between islands, the weight of timber stilt houses (0.10), the apartment-block mix, and every farm weight.
-- Dark houses are rare: one look, idn-rumah-minimalis-gelap, at 0.03.
-- Materials missing: woven bamboo (gedek) walls, palm thatch (ijuk, rumbia) distinct from `thatch`, ironwood shingle (`timber_shingle` would do). None was needed for the looks kept.
-- Not expressible: open stilts and open-sided sheds, two wall materials (rendered ground floor under a light upper storey), two-tier limasan and joglo roofs, carports, the roof ridge direction of a row.
+# idn-country (Indonesia) 0.2.0: revised from the country-level survey (25 sources, 8 statistics); confidence low
+- Looks: 45 (31 own, 14 shared), none added or dropped. Houses 7, attached 5, flats 5, shops 7, mid-rise 5, towers 4, sheds 6, farm 6.
+- Change 1, roofs: asbestos-cement sheet enters the house roofs (0.08 of the main tile house, 0.20 of the metal-roofed house, 0.30 to 0.40 of kampung rows), because 9.3% of households have it and 54.6% in Jakarta. Detached houses now come to about tile 0.55, metal 0.34, asbestos-cement 0.08, against reported 57%, 31 to 37% and 9%.
+- Change 2, storeys: one-storey houses 0.72 to 0.80 and two-storey looks cut (0.27 to 0.20), after a field survey of 800 buildings (80% one storey, 18% two); the metal-roofed house rises 0.20 to 0.24 and the timber stilt house 0.10 to 0.11.
+- Change 3, shops: the ruko falls 0.45 to 0.35 and to two typical storeys, the single-storey shop rises 0.20 to 0.30, because 66% of surveyed commercial buildings had one storey and only about 1% three.
+- Also: attached houses lean to one storey (estate row house 0.28 to 0.32). Industrial weights kept: the field survey's 46% masonry sheds agree with the draft.
+- Strongest sources: press reports of the BPS household survey for roofs (idn-1 to idn-3) and bamboo walls (idn-4); the GEM field survey (idn-9); World Housing Encyclopedia report 24 (idn-10).
+- Still judgement: the detached to attached split, every flat, office, tower and farm weight, clay against concrete tile, and every colour, window, door and roof form. No photograph was viewed. The BPS tables themselves answered 403, so the roof shares have no common year.
+- Regions that need their own pack: Java and Bali (tile 87 to 97%); Sumatra; Kalimantan (timber, stilts); Sulawesi; the eastern islands and Papua (timber walls); Jakarta's region (asbestos-cement sheet, towers, kampung).
+- Left out as before: ornate regional roofs (Minangkabau, Toraja, Batak, Balinese compounds), woven-bamboo houses (3.2% of households), over-water houses.
+- Materials missing: woven bamboo (gedek) walls, palm thatch distinct from `thatch`, ironwood shingle. Asbestos-cement sheet uses `fibre_cement`.
+- Not expressible: open stilts and open-sided sheds, two wall materials on one house, two-tier limasan and joglo roofs, carports, the ridge direction of a row.

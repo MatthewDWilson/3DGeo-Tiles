@@ -1,21 +1,21 @@
 {
  "format": 1,
  "id": "omn-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "omn-country",
  "name": "Oman",
- "description": "Country-wide first draft: white rendered villas and twin villas, white flats over shops, low white office blocks, very few tall buildings.",
+ "description": "Country-wide second draft, revised from the survey. White and light rendered concrete on nearly everything: two-floor villas and the plainer Arabian houses on walled plots, twin villas, white flats over shops in Muscat, low office blocks, very few buildings above twelve floors.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/OMN.md",
   "confidence": "low",
-  "note": "A first country-wide draft from the writer's general knowledge of ordinary buildings in Oman, not from the survey; no sources were consulted and nothing is measured. Every weight, colour, size and roof share is judgement, not yet looked at by the owner. no_lidar is read off the looks' typical buildings and weights. Weakest: the mud-brick share, the tower class and all farm looks."
+  "note": "Second draft of a country-wide pack, revised from the country survey (OMN.md, 16 sources, 3 of them statistics read through press reports). What rests on statistics: the balance between detached houses, twin villas and multi-storey buildings (E-Census 2020 building counts) and the large share of Arabian houses. The split of looks inside each class, all colours (read from the municipal colour rules), sizes beyond the plot rules, and every shop, office, shed and farm look are judgement. No photograph could be viewed. Not yet looked at by the owner."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.392,
-    "2": 0.472,
-    "3": 0.136
+    "1": 0.44,
+    "2": 0.44,
+    "3": 0.12
    },
    "storey_m": 3.1,
    "roof_forms": {
@@ -28,7 +28,7 @@
     "2": 0.6,
     "3": 0.2
    },
-   "storey_m": 2.9,
+   "storey_m": 3.0,
    "roof_forms": {
     "flat": 1
    }
@@ -123,7 +123,7 @@
    {
     "id": "omn-white-villa",
     "label": "White two-floor villa behind a wall",
-    "weight": 0.34,
+    "weight": 0.31,
     "eras": "1980-now",
     "note": "Arched window heads and crenellated parapets cannot be given.",
     "wall": {
@@ -210,7 +210,7 @@
    {
     "id": "omn-single-floor-house",
     "label": "Single-floor rendered house",
-    "weight": 0.22,
+    "weight": 0.3,
     "eras": "1975-now",
     "wall": {
      "material": "render_smooth",
@@ -312,7 +312,7 @@
    {
     "id": "omn-cream-arched-villa",
     "label": "Cream villa with arches and a tower porch",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "1990-now",
     "wall": {
      "material": "render_smooth",
@@ -407,7 +407,7 @@
    {
     "id": "omn-modern-villa",
     "label": "Recent plain white modern villa",
-    "weight": 0.12,
+    "weight": 0.13,
     "eras": "2012-now",
     "wall": {
      "material": "render_smooth",
@@ -597,7 +597,7 @@
    {
     "id": "omn-mud-brick-house",
     "label": "Old mud-brick oasis house",
-    "weight": 0.05,
+    "weight": 0.02,
     "eras": "to 1970",
     "note": "The earth roof is drawn as concrete_slab in an earth colour (no earth-roof material).",
     "wall": {
@@ -675,7 +675,7 @@
    {
     "id": "omn-dark-modern-villa",
     "label": "Villa with a dark stone front",
-    "weight": 0.03,
+    "weight": 0.02,
     "eras": "2015-now",
     "wall": {
      "material": "stone_ashlar",
@@ -767,7 +767,7 @@
    {
     "id": "omn-twin-villa",
     "label": "Twin villa",
-    "weight": 0.4,
+    "weight": 0.5,
     "eras": "1990-now",
     "wall": {
      "material": "render_smooth",
@@ -853,7 +853,7 @@
    {
     "id": "omn-town-attached-house",
     "label": "Attached house of an older town quarter",
-    "weight": 0.22,
+    "weight": 0.18,
     "eras": "to 1990",
     "wall": {
      "material": "render_rough",
@@ -939,7 +939,7 @@
    {
     "id": "omn-complex-townhouse",
     "label": "Townhouse in a planned complex",
-    "weight": 0.16,
+    "weight": 0.14,
     "eras": "2005-now",
     "wall": {
      "material": "render_smooth",
@@ -1109,7 +1109,7 @@
    {
     "id": "omn-mud-brick-quarter-house",
     "label": "Mud-brick house of an old walled quarter",
-    "weight": 0.08,
+    "weight": 0.04,
     "eras": "to 1970",
     "note": "The earth roof is drawn as concrete_slab in an earth colour (no earth-roof material).",
     "wall": {

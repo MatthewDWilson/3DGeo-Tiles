@@ -1,45 +1,45 @@
 {
  "format": 1,
  "id": "bih-country",
- "version": "0.1.0",
+ "version": "0.2.0",
  "region": "bih-country",
  "name": "Bosnia and Herzegovina",
- "description": "Bosnia and Herzegovina: self-built family houses of two or three storeys in hollow clay block under a fairly steep tiled gable or hip roof, a large share never rendered; steep four-sided roofs on older Bosnian houses; stone houses with low roofs in Herzegovina; socialist concrete estates, Austro-Hungarian town centres and old market quarters of low shops.",
+ "description": "Bosnia and Herzegovina: family houses of brick and hollow clay block under tiled gable roofs, half of them a ground floor only and a third never rendered; stone houses with low roofs in Herzegovina; rendered blocks of four and five storeys, socialist concrete estates, Austro-Hungarian town centres and old market quarters of low shops.",
  "evidence": {
-  "survey": "none: the country is not in the building-style survey yet",
+  "survey": "docs/reference/building-styles/BIH.md",
   "confidence": "low",
-  "note": "First draft of a country-wide pack. It rests on the writer's general knowledge of the country's ordinary buildings, not on the survey; no sources were consulted and no web request was made. Every weight, colour, size and window figure is judgement. Nothing is measured from a built site and no person has checked it. Central and northern Bosnia, the Sava plain and Herzegovina are mixed at their national weight."
+  "note": "Version 0.2.0, revised from the country-level survey (BIH.md, 22 sources, 3 of them statistics). The census of Republika Srpska (bih-3: roof covering, storeys and period of 425,554 buildings) and the household survey of 2011-2012 (bih-4, bih-5: wall finish and roof as the interviewer saw them) now set the single-storey houses, the bare-walled houses and the share of clay tile; the TABULA estimate (bih-1) sets the periods of houses and blocks, and the national typology (bih-2) the typical building of each period. Cautions: the building counts are for one entity, about a third of the country; the survey figures are unweighted cases; the typology's counts are an estimate. Roof forms, every colour, window and size, Herzegovina's stone houses, and the row-house, shop, office, industrial and farm classes are still the writer's judgement. No photograph could be viewed. Nothing is measured from a built site and no person has checked it. Confidence stays low because the weights rest on statistics only in part. Central and northern Bosnia, the Sava plain and Herzegovina are mixed at their national weight."
  },
  "no_lidar": {
   "detached_house": {
    "storeys": {
-    "1": 0.25,
-    "2": 0.55,
-    "3": 0.2
+    "1": 0.46,
+    "2": 0.47,
+    "3": 0.07
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "gable": 0.5,
-    "hip": 0.44,
+    "gable": 0.72,
+    "hip": 0.22,
     "flat": 0.03,
     "shed": 0.03
    },
    "pitch_deg": [
     22,
-    45
+    42
    ]
   },
   "attached_house": {
    "storeys": {
-    "1": 0.2,
+    "1": 0.25,
     "2": 0.55,
-    "3": 0.25
+    "3": 0.2
    },
    "storey_m": 2.9,
    "roof_forms": {
-    "gable": 0.6,
-    "hip": 0.28,
-    "flat": 0.1,
+    "gable": 0.72,
+    "hip": 0.24,
+    "flat": 0.02,
     "shed": 0.02
    },
    "pitch_deg": [
@@ -49,18 +49,18 @@
   },
   "apartment_block": {
    "storeys": {
-    "3": 0.06,
-    "4": 0.2,
-    "5": 0.22,
-    "6": 0.16,
-    "8": 0.2,
-    "12": 0.16
+    "3": 0.12,
+    "4": 0.28,
+    "5": 0.32,
+    "6": 0.1,
+    "8": 0.1,
+    "12": 0.08
    },
    "storey_m": 2.8,
    "roof_forms": {
-    "flat": 0.6,
-    "hip": 0.22,
-    "gable": 0.18
+    "flat": 0.5,
+    "hip": 0.38,
+    "gable": 0.12
    },
    "pitch_deg": [
     18,
@@ -152,8 +152,8 @@
   "detached_house": [
    {
     "id": "bih-family-house",
-    "label": "Two- or three-storey rendered family house, tiled gable roof",
-    "weight": 0.3,
+    "label": "Two-storey rendered family house, tiled gable roof",
+    "weight": 0.2,
     "eras": "1960-now",
     "wall": {
      "material": "render_rough",
@@ -230,9 +230,10 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.8,
-      "concrete_tile": 0.1,
-      "pressed_metal_tile": 0.1
+      "clay_pantile": 0.86,
+      "concrete_tile": 0.06,
+      "corrugated_metal": 0.05,
+      "fibre_cement": 0.03
      },
      "fallback_palette": [
       {
@@ -272,9 +273,128 @@
     }
    },
    {
+    "id": "bih-ground-floor-house",
+    "label": "Ground-floor rendered house with rooms in the roof",
+    "weight": 0.22,
+    "eras": "1946-now",
+    "note": "Windows of the lived-in attic in the gable ends are left to the generator.",
+    "wall": {
+     "material": "render_rough",
+     "palette": [
+      {
+       "colour": "#f2efe6",
+       "weight": 0.22
+      },
+      {
+       "colour": "#ead9a0",
+       "weight": 0.2
+      },
+      {
+       "colour": "#e8c9a0",
+       "weight": 0.16
+      },
+      {
+       "colour": "#e3c1b4",
+       "weight": 0.12
+      },
+      {
+       "colour": "#d9b36c",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c5d2b8",
+       "weight": 0.1
+      },
+      {
+       "colour": "#c47a52",
+       "weight": 0.1
+      }
+     ]
+    },
+    "trim": {
+     "lightness": 0.1
+    },
+    "base": {
+     "material": "render_rough",
+     "height_m": 0.5,
+     "lightness": -0.25
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.3,
+     "storey_m": 2.8,
+     "width": 0.4,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.86,
+      "concrete_tile": 0.06,
+      "corrugated_metal": 0.05,
+      "fibre_cement": 0.03
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.45
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.25
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.15
+      }
+     ],
+     "eaves_m": 0.5
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 38.0
+    },
+    "porch": {
+     "kind": "recessed",
+     "depth_m": 1.2,
+     "width_share": 0.3
+    }
+   },
+   {
     "id": "bih-unrendered-block-house",
     "label": "Unrendered hollow-block house",
-    "weight": 0.2,
+    "weight": 0.17,
     "eras": "1970-now",
     "note": "The grey concrete floor bands across the block cannot be drawn.",
     "wall": {
@@ -335,9 +455,9 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.75,
-      "corrugated_metal": 0.15,
-      "concrete_slab": 0.1
+      "clay_pantile": 0.8,
+      "corrugated_metal": 0.12,
+      "concrete_slab": 0.08
      },
      "fallback_palette": [
       {
@@ -381,9 +501,114 @@
     }
    },
    {
+    "id": "bih-unrendered-ground-floor-house",
+    "label": "Unrendered ground-floor house",
+    "weight": 0.15,
+    "eras": "1970-now",
+    "note": "One wall material only: bare concrete block is given as a grey share of the palette.",
+    "wall": {
+     "material": "hollow_clay_block",
+     "palette": [
+      {
+       "colour": "#b5593c",
+       "weight": 0.4
+      },
+      {
+       "colour": "#a5553c",
+       "weight": 0.25
+      },
+      {
+       "colour": "#b8b2a6",
+       "weight": 0.2
+      },
+      {
+       "colour": "#c46a48",
+       "weight": 0.15
+      }
+     ]
+    },
+    "trim": {
+     "lightness": -0.1
+    },
+    "windows": {
+     "shape": "square",
+     "bay_m": 3.3,
+     "storey_m": 2.8,
+     "width": 0.4,
+     "height": 0.46,
+     "sill_m": 0.9,
+     "frame_m": 0.07,
+     "panes": [
+      2,
+      1
+     ],
+     "frame": {
+      "colour": "#f2f0ea"
+     }
+    },
+    "door": {
+     "palette": [
+      {
+       "colour": "#6b4a32",
+       "weight": 0.6
+      },
+      {
+       "colour": "#3b2e25",
+       "weight": 0.25
+      },
+      {
+       "colour": "#2f4a3a",
+       "weight": 0.15
+      }
+     ]
+    },
+    "roof": {
+     "materials": {
+      "clay_pantile": 0.78,
+      "corrugated_metal": 0.14,
+      "fibre_cement": 0.08
+     },
+     "fallback_palette": [
+      {
+       "colour": "#a5492f",
+       "weight": 0.35
+      },
+      {
+       "colour": "#7a3b2a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#6b4a3a",
+       "weight": 0.15
+      },
+      {
+       "colour": "#3d3f43",
+       "weight": 0.25
+      },
+      {
+       "colour": "#8c8c88",
+       "weight": 0.1
+      }
+     ],
+     "eaves_m": 0.4
+    },
+    "typical": {
+     "storeys": 1,
+     "width_m": 10.0,
+     "depth_m": 9.0,
+     "roof_form": "gable",
+     "pitch_deg": 35.0
+    },
+    "porch": {
+     "kind": "stoop",
+     "depth_m": 1.5,
+     "width_share": 0.3
+    }
+   },
+   {
     "id": "bih-recent-house",
     "label": "Recent insulated house with a wing",
-    "weight": 0.14,
+    "weight": 0.12,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -440,8 +665,8 @@
     },
     "roof": {
      "materials": {
-      "concrete_tile": 0.5,
-      "clay_pantile": 0.4,
+      "clay_pantile": 0.5,
+      "concrete_tile": 0.4,
       "pressed_metal_tile": 0.1
      },
      "fallback_palette": [
@@ -476,7 +701,7 @@
      "storeys": 2,
      "width_m": 11.0,
      "depth_m": 9.0,
-     "roof_form": "hip",
+     "roof_form": "gable",
      "pitch_deg": 28.0,
      "plan": "L",
      "wing_m": [
@@ -493,7 +718,7 @@
    {
     "id": "bih-house-with-wing",
     "label": "Family house grown by a wing",
-    "weight": 0.12,
+    "weight": 0.1,
     "eras": "1970-now",
     "wall": {
      "material": "render_rough",
@@ -570,8 +795,10 @@
     },
     "roof": {
      "materials": {
-      "clay_pantile": 0.85,
-      "concrete_tile": 0.15
+      "clay_pantile": 0.86,
+      "concrete_tile": 0.06,
+      "corrugated_metal": 0.05,
+      "fibre_cement": 0.03
      },
      "fallback_palette": [
       {
@@ -616,115 +843,9 @@
     }
    },
    {
-    "id": "bih-steep-roof-house",
-    "label": "Older Bosnian house, steep four-sided roof",
-    "weight": 0.1,
-    "eras": "pre-1950",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#f2efe6",
-       "weight": 0.7
-      },
-      {
-       "colour": "#e8dcc0",
-       "weight": 0.2
-      },
-      {
-       "colour": "#d6d6d2",
-       "weight": 0.1
-      }
-     ]
-    },
-    "trim": {
-     "lightness": -0.3
-    },
-    "base": {
-     "material": "stone_rubble",
-     "height_m": 0.8,
-     "lightness": -0.1
-    },
-    "windows": {
-     "shape": "portrait",
-     "bay_m": 2.6,
-     "storey_m": 2.7,
-     "width": 0.32,
-     "height": 0.44,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      2
-     ],
-     "frame": {
-      "colour": "#6b4a32"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#6b4a32",
-       "weight": 0.6
-      },
-      {
-       "colour": "#3b2e25",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2f4a3a",
-       "weight": 0.15
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "clay_pantile": 0.5,
-      "corrugated_metal": 0.25,
-      "timber_shingle": 0.1,
-      "plain_clay_tile": 0.15
-     },
-     "fallback_palette": [
-      {
-       "colour": "#a5492f",
-       "weight": 0.35
-      },
-      {
-       "colour": "#7a3b2a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.15
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.25
-      },
-      {
-       "colour": "#8c8c88",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.6
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 9.0,
-     "depth_m": 8.0,
-     "roof_form": "hip",
-     "pitch_deg": 50.0
-    },
-    "porch": {
-     "kind": "porch",
-     "depth_m": 1.5,
-     "width_share": 0.4
-    }
-   },
-   {
     "id": "bih-herzegovina-stone-house",
     "label": "Herzegovinian stone house, low roof",
-    "weight": 0.08,
+    "weight": 0.04,
     "eras": "pre-1960",
     "wall": {
      "material": "stone_rubble",
@@ -818,109 +939,13 @@
      "depth_m": 1.5,
      "width_share": 0.3
     }
-   },
-   {
-    "id": "bih-dark-modern-house",
-    "label": "Recent house, anthracite render and panels",
-    "weight": 0.06,
-    "eras": "2010-now",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.5
-      },
-      {
-       "colour": "#4a4a48",
-       "weight": 0.25
-      },
-      {
-       "colour": "#2f3033",
-       "weight": 0.15
-      },
-      {
-       "colour": "#5a4030",
-       "weight": 0.1
-      }
-     ]
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.6,
-     "storey_m": 2.8,
-     "width": 0.45,
-     "height": 0.5,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ],
-     "frame": {
-      "colour": "#3d3f43"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "membrane": 0.5,
-      "standing_seam": 0.3,
-      "concrete_tile": 0.2
-     },
-     "fallback_palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#2f3033",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#8c8c88",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.1
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 11.0,
-     "depth_m": 9.0,
-     "roof_form": "flat"
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 1.2,
-     "width_share": 0.25
-    }
    }
   ],
   "attached_house": [
    {
     "id": "bih-semi-detached-house",
     "label": "Pair of family houses under one roof",
-    "weight": 0.26,
+    "weight": 0.28,
     "eras": "1960-now",
     "wall": {
      "material": "render_rough",
@@ -1035,7 +1060,7 @@
    {
     "id": "bih-recent-row-house",
     "label": "Recent row house",
-    "weight": 0.2,
+    "weight": 0.18,
     "eras": "2000-now",
     "note": "One house of a row.",
     "wall": {
@@ -1136,7 +1161,7 @@
    {
     "id": "bih-mahala-row-house",
     "label": "Old town house of a mahala, whitewashed",
-    "weight": 0.16,
+    "weight": 0.14,
     "eras": "pre-1920",
     "note": "One house of a row. The jettied upper floor cannot be drawn.",
     "wall": {
@@ -1231,7 +1256,7 @@
    {
     "id": "bih-austro-hungarian-town-house",
     "label": "Austro-Hungarian town house",
-    "weight": 0.16,
+    "weight": 0.14,
     "eras": "1880-1918",
     "note": "One house of a row.",
     "wall": {
@@ -1347,7 +1372,7 @@
    {
     "id": "bih-seventies-row-house",
     "label": "Row house of the 1970s and 1980s",
-    "weight": 0.16,
+    "weight": 0.26,
     "eras": "1970-1990",
     "note": "One house of a row.",
     "wall": {
@@ -1449,105 +1474,13 @@
      "depth_m": 1.0,
      "width_share": 0.3
     }
-   },
-   {
-    "id": "bih-dark-row-house",
-    "label": "Recent row house, grey and anthracite",
-    "weight": 0.06,
-    "eras": "2010-now",
-    "note": "One house of a row.",
-    "wall": {
-     "material": "render_smooth",
-     "palette": [
-      {
-       "colour": "#8c8c88",
-       "weight": 0.4
-      },
-      {
-       "colour": "#3d3f43",
-       "weight": 0.35
-      },
-      {
-       "colour": "#4a4a48",
-       "weight": 0.25
-      }
-     ]
-    },
-    "windows": {
-     "shape": "landscape",
-     "bay_m": 3.6,
-     "storey_m": 2.8,
-     "width": 0.45,
-     "height": 0.5,
-     "sill_m": 0.9,
-     "frame_m": 0.07,
-     "panes": [
-      2,
-      1
-     ],
-     "frame": {
-      "colour": "#3d3f43"
-     }
-    },
-    "door": {
-     "palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#f2f0ea",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a32",
-       "weight": 0.2
-      }
-     ]
-    },
-    "roof": {
-     "materials": {
-      "membrane": 0.6,
-      "standing_seam": 0.4
-     },
-     "fallback_palette": [
-      {
-       "colour": "#3d3f43",
-       "weight": 0.6
-      },
-      {
-       "colour": "#2f3033",
-       "weight": 0.2
-      },
-      {
-       "colour": "#6b4a3a",
-       "weight": 0.1
-      },
-      {
-       "colour": "#8c8c88",
-       "weight": 0.1
-      }
-     ],
-     "eaves_m": 0.1
-    },
-    "typical": {
-     "storeys": 2,
-     "width_m": 6.5,
-     "depth_m": 10.0,
-     "roof_form": "flat"
-    },
-    "porch": {
-     "kind": "canopy",
-     "depth_m": 1.0,
-     "width_share": 0.3
-    }
    }
   ],
   "apartment_block": [
    {
     "use": "intl-precast-slab-block",
-    "weight": 0.26,
-    "note": "The concrete slabs of the socialist estates (Sarajevo's Alipašino Polje and Dobrinja, Zenica, Tuzla, Banja Luka); bare or painted concrete, many patched or insulated since the war.",
+    "weight": 0.2,
+    "note": "The concrete slabs of the socialist estates (Sarajevo's Alipašino Polje and Dobrinja, Zenica, Tuzla, Banja Luka); bare or painted concrete, many patched or insulated since the war. Weight cut from .26 to .20: buildings of four or more dwellings from 1971-1991 are 31% of such buildings (TABULA estimate, bih-1).",
     "wall_palette": [
      {
       "colour": "#c9c4b8",
@@ -1574,7 +1507,7 @@
    {
     "id": "bih-developer-block",
     "label": "Recent developer block",
-    "weight": 0.26,
+    "weight": 0.17,
     "eras": "2000-now",
     "wall": {
      "material": "render_smooth",
@@ -1685,7 +1618,7 @@
    {
     "id": "bih-rendered-block-fifties",
     "label": "Rendered block of the 1950s and 1960s",
-    "weight": 0.18,
+    "weight": 0.36,
     "eras": "1948-1970",
     "wall": {
      "material": "render_rough",
@@ -1797,7 +1730,7 @@
    {
     "id": "bih-pitched-roof-block",
     "label": "Block with a tiled roof and attic flats",
-    "weight": 0.12,
+    "weight": 0.09,
     "eras": "1996-2010",
     "note": "The attic windows in the roof cannot be drawn.",
     "wall": {
@@ -1909,7 +1842,7 @@
    {
     "use": "intl-precast-apartment-block",
     "weight": 0.1,
-    "note": "Deep concrete blocks and point blocks of the 1970s and 1980s.",
+    "note": "Deep concrete blocks and point blocks of the 1970s and 1980s; reinforced-concrete walls and prefabricated panels are the typology's blocks of those years (bih-2).",
     "wall_palette": [
      {
       "colour": "#c9c4b8",
@@ -2430,7 +2363,7 @@
    {
     "use": "intl-precast-residential-tower",
     "weight": 0.55,
-    "note": "Concrete residential towers of the socialist estates of Sarajevo, Zenica, Tuzla and Banja Luka.",
+    "note": "Concrete residential towers of the socialist estates of Sarajevo, Zenica, Tuzla and Banja Luka: 12 to 16 floors on a square plan in the typology (bih-2), up to 19 storeys at Alipašino Polje (bih-13); Republika Srpska has 52 buildings of ground plus ten or more (bih-3).",
     "wall_palette": [
      {
       "colour": "#c9c4b8",

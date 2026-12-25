@@ -1,10 +1,14 @@
-# png-country (Papua New Guinea): first draft, writer's general knowledge, no sources consulted
-- Looks: 46 (24 own, 22 shared). Houses 7, attached 5, apartments 5 (3 shared), shops 7 (4 shared), mid-rise 6 (5 shared), tower 4 (all shared), sheds 6 (5 shared), farm 6 (1 shared).
-- Most characteristic: the high-set and low-set sheet-clad house with louvres and a low iron roof; the settlement house of iron and offcuts; the bush-material house of woven walls and thatch; the trade store; fenced compounds of townhouses and low apartment blocks.
+# png-country (Papua New Guinea): second draft 0.2.0, revised from the country-level survey of 25 December 2026
+- Looks: 46 (24 own, 22 shared), none added or dropped. Houses 7, attached 5, apartments 5 (3 shared), shops 7 (4 shared), mid-rise 6 (5 shared), tower 4 (all shared), sheds 6 (5 shared), farm 6 (1 shared).
+- Change 1, bush-material houses: two phone surveys of 2021 find woven bamboo, cane or palm walls on about half of homes. The two bush-material looks went from 0.18 to 0.40 of houses (coastal 0.25, highlands 0.15).
+- Change 2, roofs: metal roofs (60% to 67%) are commoner than woven walls, so many bush houses have iron. Thatch on the coastal bush house went from 0.75 to 0.6 and on the highlands house from 0.8 to 0.65; among farm buildings the iron-roofed village house now leads (0.32).
+- Change 3, town houses: masonry is 2% to 3% of walls, so the block house went from 0.10 to 0.04; the settlement house was halved to 0.10 (towns hold about 14% of people, up to half of them in settlements). The curtain-wall tower was raised to 20 storeys (the tallest building has 23).
+- Strongest sources: the wall and roof variables of the World Bank phone survey 2020-21 and energy survey 2021 (png-1, png-2, png-5, png-6); floor figures of the 2016-18 household survey as reported by Pandey and Howes (png-11).
+- Confidence stays low: the samples are unweighted and lean to better-off households, and the official survey report with the weighted table could not be fetched.
+- Still judgement: every colour, window, roof form, pitch and size (no photograph was viewed); the split between coastal and highlands houses and between high-set and low-set; attached houses, flats, shops, offices, sheds and plantation buildings, which no source describes.
+- Weighting: still towards towns. By population alone bush-material houses would be more than half of houses.
 - Non-rectangular houses: the rendered block compound house and the larger high-set house (both L plan).
-- Regions that would need their own pack: Port Moresby (compounds, towers); the highlands (low thatched houses, often round); the coastal and island lowlands (stilt houses); Lae and the other towns could share one.
-- Least sure of: the weight of bush-material houses (most people are rural, but the pack is weighted to towns; set at 0.18 of houses in all); today's share of thatch against iron in villages; plantation buildings; all colours.
-- Towers: only in Port Moresby, about 15 to 23 storeys; four shared looks with lowered storeys.
+- Regions that would need their own pack: Port Moresby (compounds, apartment blocks, towers, settlements); the highlands (low round or oval houses under kunai grass); the coastal and island lowlands (houses on posts under sago leaf); Lae and the other towns could share one.
 - Dark variants: no dark-clad houses; the weathered highlands thatch house is the darkest look.
-- Materials missing: woven bamboo, sago-stem (pangal) and split-palm walling, drawn as timber_board_vertical. Sago-leaf and kunai roofs use thatch.
+- Materials missing: woven bamboo, pitpit and cane blinds, sago-stem (pangal) and split-palm walling, drawn as timber_board_vertical; plywood sheet, drawn as fibre-cement sheet. Sago-leaf and kunai roofs use thatch.
 - Not expressible: houses on open posts (base used as a stand-in, drawn as two storeys); round and oval plans; open-sided sheds and market shelters; louvres; security fences and grilles.

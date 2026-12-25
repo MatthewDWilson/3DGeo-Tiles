@@ -1,9 +1,11 @@
-# Senegal (sen-country): first draft, general knowledge only, no sources
-- Looks: 47 (12 shared `intl-`, 35 own). Houses 7, attached 6, flats 6, shops 7, mid-rise 6, towers 4, sheds 5, farm 6.
-- Most characteristic: the sand-coloured block house with a flat terrace roof behind a plot wall, raised floor by floor into an R+4 block; balconies with concrete balusters; fronts in ceramic tile; green and blue steel doors.
-- Regions needing their own pack: the Dakar peninsula (dense blocks, towers); Saint-Louis and the old trading towns (colonial houses); Casamance (earth houses under great hipped roofs, impluvium houses, left out for lack of room and certainty); the inland groundnut basin and the Sahelian north (thatched compounds).
-- Least sure of: the split between slab and sheet roofs; how many timber baraques survive; the remaining share of thatched huts; tower weights (Dakar has few).
-- Dark variants: none included; dark-walled houses are not a Senegalese type.
-- Materials missing: banco (adobe stands in), woven millet-stalk or reed wall, Marseille interlocking tile (clay_pantile), fibre-cement corrugated sheet weighted with blocks (fibre_cement).
-- Cannot be expressed: round plans and conical roofs; open-sided shelters; plot walls and gates, which make the street; two wall finishes on one front (tile below, paint above); starter bars and half-built upper floors.
-- Weights favour Dakar and the towns over the villages, as the brief asks.
+# Senegal (sen-country) 0.2.0: draft revised from the survey (SEN.md)
+- Looks: 48 (12 shared `intl-`, 36 own). Houses 7, attached 7, flats 6, shops 7, mid-rise 6, towers 4, sheds 5, farm 6.
+- Change 1, roofs: the 2023 census gives concrete 44.6%, zinc or sheet 36.1%, fibre-cement or tile 8.0%, thatch 6.6% of households. The draft had too much slab and too little sheet: the sheet-roofed block house goes from 20 to 32, the slab-roofed one from 26 to 20, and a sheet-roofed row house is added (28) beside the slab-roofed one (34 to 22).
+- Change 2, storeys and old types: storeyed houses are 21.9% of households (33.8% urban), so the raised row house, duplex row and Saint-Louis house are cut (45 to 35 together); shacks are 1.5%, so the baraque goes from 7 to 2; thatched huts 9 to 7.
+- Change 3, looks: `sen-modern-villa` is dropped (no source describes it) and `sen-banco-house-sheet-roof` added (earth walls 4%, huts outnumber thatch roofs). Tile-faced blocks of flats go from 16 to 24 (24% of walls in the Dakar region). Farm: less thatch and earth (rural roofs are 56% sheet, walls 77% cement).
+- Strongest sources: ANSD census 2023 housing report (sen-1) and the 2013 chapter (sen-3): dwelling type, roof and wall by region. UN-Habitat's housing profile (sen-4) for Dakar.
+- Confidence stays low: the house weights rest on the census, but the split between detached and attached houses and the weights of the blocks of flats do not.
+- Still judgement: every colour, size, window and door (no photograph could be viewed); roof forms; all shops, mid-rise, towers and sheds (no source found); farm outbuildings.
+- Regions needing their own pack: the Dakar region (83% concrete roofs, over half of households in storeyed houses); Saint-Louis island (colonial houses); the groundnut basin and Casamance (one-storey houses under sheet, 56 to 79%); the south-east and interior (huts 31 to 53% of dwellings).
+- Materials missing: banco (adobe stands in), woven millet-stalk or reed wall (2.7% of households), Marseille interlocking tile (clay_pantile), fibre-cement corrugated sheet weighted with blocks (fibre_cement).
+- Cannot be expressed: round plans and conical roofs; open-sided shelters; plot walls and gates, which make the street; two wall finishes on one front (tile below, paint above), which the census's tile-faced walls may well be; starter bars and half-built upper floors.
