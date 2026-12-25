@@ -9982,7 +9982,8 @@
    ],
    "added_in": "1.24.0",
    "status": "own",
-   "seed": 312
+   "seed": 312,
+   "height_m": 40
   },
   "kauri_ricker": {
    "genus": "Agathis",
@@ -10014,7 +10015,8 @@
    ],
    "added_in": "1.24.0",
    "status": "own",
-   "seed": 311
+   "seed": 311,
+   "height_m": 15
   },
   "nikau_palm": {
    "genus": "Rhopalostylis",
@@ -10048,7 +10050,8 @@
    ],
    "added_in": "1.24.0",
    "status": "own",
-   "seed": 321
+   "seed": 321,
+   "height_m": 9
   },
   "quiver_tree": {
    "genus": "Aloidendron",
@@ -10080,7 +10083,8 @@
    ],
    "added_in": "1.24.0",
    "status": "own",
-   "seed": 331
+   "seed": 331,
+   "height_m": 4.5
   },
   "kigelia_sausage": {
    "genus": "Kigelia",
@@ -10114,7 +10118,8 @@
    ],
    "added_in": "1.24.0",
    "status": "own",
-   "seed": 341
+   "seed": 341,
+   "height_m": 13
   },
   "wax_palm": {
    "genus": "Ceroxylon",
@@ -10146,7 +10151,8 @@
    ],
    "added_in": "1.24.0",
    "status": "own",
-   "seed": 351
+   "seed": 351,
+   "height_m": 38
   },
   "ombu": {
    "genus": "Phytolacca",
@@ -10179,7 +10185,8 @@
    ],
    "added_in": "1.24.0",
    "status": "own",
-   "seed": 361
+   "seed": 361,
+   "height_m": 13
   },
   "silk_floss": {
    "genus": "Ceiba",
@@ -10211,7 +10218,8 @@
    ],
    "added_in": "1.24.0",
    "status": "own",
-   "seed": 390
+   "seed": 390,
+   "height_m": 15
   },
   "tualang": {
    "genus": "Koompassia",
@@ -10244,7 +10252,8 @@
    ],
    "added_in": "1.24.0",
    "status": "own",
-   "seed": 381
+   "seed": 381,
+   "height_m": 65
   },
   "keruing": {
    "genus": "Dipterocarpus",
@@ -10278,7 +10287,8 @@
    ],
    "added_in": "1.24.0",
    "status": "own",
-   "seed": 391
+   "seed": 391,
+   "height_m": 45
   },
   "bristlecone_strip": {
    "genus": "Pinus",
@@ -10313,7 +10323,8 @@
    ],
    "added_in": "1.24.0",
    "status": "own",
-   "seed": 403
+   "seed": 403,
+   "height_m": 7
   },
   "bristlecone_young": {
    "genus": "Pinus",
@@ -10347,7 +10358,8 @@
    ],
    "added_in": "1.24.0",
    "status": "own",
-   "seed": 411
+   "seed": 411,
+   "height_m": 10
   },
   "montezuma_cypress": {
    "genus": "Taxodium",
@@ -10381,7 +10393,8 @@
    ],
    "added_in": "1.24.0",
    "status": "own",
-   "seed": 422
+   "seed": 422,
+   "height_m": 22
   },
   "dragon_blood": {
    "genus": "Dracaena",
@@ -10414,7 +10427,8 @@
    ],
    "added_in": "1.24.0",
    "status": "own",
-   "seed": 431
+   "seed": 431,
+   "height_m": 5.5
   },
   "umbrella_thorn_flat": {
    "genus": "Vachellia",
@@ -10449,7 +10463,8 @@
    ],
    "added_in": "1.24.0",
    "status": "own",
-   "seed": 441
+   "seed": 441,
+   "height_m": 9
   },
   "umbrella_thorn_round": {
    "genus": "Vachellia",
@@ -10482,7 +10497,8 @@
    ],
    "added_in": "1.24.0",
    "status": "own",
-   "seed": 451
+   "seed": 451,
+   "height_m": 6
   },
   "pandanus": {
    "genus": "Pandanus",
@@ -10518,7 +10534,8 @@
    ],
    "added_in": "1.24.0",
    "status": "own",
-   "seed": 465
+   "seed": 465,
+   "height_m": 8
   }
  }
 }
