@@ -168,8 +168,9 @@ FLOWER_KINDS: frozenset[str] = frozenset({"cassia"})
 #: (``emissiveFactor``, with the base-colour texture as ``emissiveTexture``, as the glTF
 #: writer's self-lit materials). Under the scene's lighting the brightest photo texture
 #: (mean 243, 212, 20) still read golden-ochre; the owner asked for "very bright yellow"
-#: (hub #47, 25 Dec 2026). Flowers only: no other material has an emissive term.
-FLOWER_EMISSIVE = 0.35
+#: (hub #47, 25 Dec 2026), and chose 0.6 from renders at 0, 0.35 and 0.6 (23:04 UTC). Flowers
+#: only: no other material has an emissive term.
+FLOWER_EMISSIVE = 0.6
 #: Parts never drawn with their tree: fruit and flowers, each its own seasonal node.
 SEASONAL_PREFIXES = (FRUIT_PREFIX, FLOWER_PREFIX)
 
