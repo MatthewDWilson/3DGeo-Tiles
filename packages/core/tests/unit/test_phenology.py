@@ -120,8 +120,9 @@ def test_profiles_are_consistent() -> None:
     assert doc["version"]
     for pid, p in doc["profiles"].items():
         assert p["habit"] in ("deciduous", "semi", "evergreen"), pid
-        if p["habit"] == "evergreen":  # blossom only
-            assert p["blossom"] and p["colour_start"] is None and not p["colours"], pid
+        if p["habit"] == "evergreen":  # blossom or fruit only, never an autumn
+            assert p.get("blossom") or p.get("fruit"), pid
+            assert p["colour_start"] is None and not p["colours"], pid
         if p.get("blossom"):
             bl = p["blossom"]
             assert len(bl["colour"]) == 7 and bl["colour"].startswith("#"), pid
@@ -170,6 +171,7 @@ def test_viewer_table_lists_profiles_in_code_order() -> None:
         "jitter_offset": ph.JITTER_OFFSET,
         "blossom_flag": ph.BLOSSOM_FLAG,
         "card_flag": ph.CARD_FLAG,
+        "fruit_flag": ph.FRUIT_FLAG,  # jackfruit, durian and sycamore fig have windows
     }
     c = ph.code("acer-red-orange", 3)
     assert t["profiles"][c // ph.CODE_BASE - 1]["id"] == "acer-red-orange"
@@ -343,11 +345,13 @@ def test_hawthorn_and_kowhai_flower_from_the_solstice() -> None:
 
 
 def _with_fruit(monkeypatch: pytest.MonkeyPatch, **windows: dict[str, object]) -> None:
-    """The profile table with ``fruit`` windows added (no profile has one yet) and a
-    ``test-evergreen`` profile, mapped from the genus ``Testfruit``."""
+    """The profile table with the real fruit windows removed, the given ``fruit``
+    windows added and a ``test-evergreen`` profile, mapped from the genus ``Testfruit``."""
     import copy
 
     doc = copy.deepcopy(ph.profiles())
+    for p in doc["profiles"].values():
+        p.pop("fruit", None)
     doc["profiles"]["test-evergreen"] = {"habit": "evergreen", "colours": []}
     doc["genera"]["Testfruit"] = "test-evergreen"
     for pid, w in windows.items():
@@ -411,6 +415,7 @@ def test_viewer_table_rows_carry_fruit_only_where_a_profile_has_it(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     s = _site(CHRISTCHURCH)
+    _with_fruit(monkeypatch)  # a table with no fruit window anywhere
     plain = ph.viewer_table(s)
     assert "fruit_flag" not in plain["code"]  # other products stay as they were
     assert not any("fruit" in r for r in plain["profiles"])

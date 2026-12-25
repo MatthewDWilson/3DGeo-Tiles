@@ -272,12 +272,16 @@ def blossom_profile_of(taxon: str | None) -> str | None:
 
 
 def fruit_profile_of(taxon: str | None) -> str | None:
-    """The profile for an evergreen tree that fruits (``habit: evergreen`` with a
-    ``fruit`` window), else None: such a tree needs a phenology code for its fruit node,
-    though its leaves never change (as :func:`blossom_profile_of`)."""
+    """The profile for a non-deciduous tree that fruits (a ``fruit`` window and no
+    autumn, ``peak`` None: evergreen or a dry-season semi-evergreen), else None: such a
+    tree needs a phenology code for its fruit node, though it never colours (as
+    :func:`blossom_profile_of`). A profile with an autumn never codes one, which would
+    give it an autumn."""
     pid = profile_of(taxon)
+    if pid == GENERIC:
+        return None
     p = profile(pid)
-    return pid if p.get("habit") == "evergreen" and p.get("fruit") else None
+    return pid if p.get("fruit") and p.get("peak") is None else None
 
 
 def profile_of(taxon: str | None) -> str:
