@@ -199,11 +199,11 @@
     "colour": "#F2C200",
     "start": -75,
     "end": -10,
-    "strength": 0.9,
+    "strength": 1.0,
     "tint": "distant",
     "anchor": "solstice",
     "words": "long hanging racemes of bright golden-yellow flowers, the crown a mass of yellow, often on a thinned crown with new leaves",
-    "notes": "dates [V-s]: Konyak & Wani 2019 (Prayagraj) mid-Apr to late May, Troup 1921 Apr-Jun, ICRAF Apr-Jul; colour words [V-s] Flora Malesiana and ICRAF 'golden yellow', hex [U]"
+    "notes": "dates [V-s]: Konyak & Wani 2019 (Prayagraj) mid-Apr to late May, Troup 1921 Apr-Jun, ICRAF Apr-Jul; colour words [V-s] Flora Malesiana and ICRAF 'golden yellow', hex [U]; strength 1.0 (25 Dec 2026) so whole racemes show at the peak through the flower node's dither"
    },
    "fruit": {
     "start": 163,
