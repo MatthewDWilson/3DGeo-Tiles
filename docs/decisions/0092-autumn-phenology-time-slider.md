@@ -134,3 +134,50 @@ The `phenology` feature-ID set and `extras.phenology` add to the output contract
 - **Evidence:**
   - the viewer test `test_season_blossom_cards`;
   - a trial with the m12 agent's cherry, pōhutukawa and jacaranda cards on the real models (`docs/evidence/vegetation-flower-cards.jpg`).
+
+
+## Amendment (25 December 2026): seasonal fruit (plan §5.4, 0.118.0)
+
+- **Owner's decision:** the owner approved this §5.4 change on the agent hub (#47, 23:16 UTC 24 December 2026: "Yes to fruit - these are a key feature of those species"; and 23:40 UTC: "fruit on trunk for these species is important"): fruit on near trees in season, for example jackfruit and durian hanging from the trunk, or sycamore figs in clusters on it.
+- **`models.json`:** an entry may add `"fruit": {"part": "fruit_<kind>", "profile": "<id>"}`.
+  - The model's part `fruit_<kind>` holds every fruit of one tree, in model coordinates.
+  - **Exports:** the m12 agent's fruit exporter writes `parts.fruit_<kind>` in `<name>.json` (`files`: position, normal, uv and index, the same formats and coordinates as branches and leaves; plus `fruit: true`, `kind` and `count`). `load_exported` loads every `fruit_*` part as a part of that name. A model without one loads exactly as before.
+  - **Generated models:** a generated model names its part `fruit_<kind>`.
+  - **Normalisation:** a fruit part is scaled and shifted with the tree. The base and the height come from the branches and leaves only, so fruit never moves or scales the tree.
+  - **Material:** `fruit_<kind>` is opaque and not tinted, with the texture `fruit_<kind>.png`. The material and its generated fallback texture (a mottled solid colour) exist only once a `models.json` entry names that fruit, so other libraries stay byte-identical.
+  - **Fallback colours:** the m12 agent's kinds use its estimates: jackfruit `#A8A040`, durian `#7F7A35`, fig `#B8783F`. Other kinds use the window's optional `colour`, else `#7A8B3A`.
+  - **Photo textures:** the m12 agent's photo-style textures replace the fallbacks through `textures.json`. A photo for one of its kinds is accepted before any model uses it.
+  - The profile must have a fruit window, or the library does not load.
+  - The m12 agent adds fruit parts and the key in a library batch. No model has fruit yet.
+- **Profiles:** a profile may add `"fruit": {"start": <days>, "end": <days>, "anchor": "base" | "solstice"}`, optionally with `colour`.
+  - The window counts like `blossom`: from the site's blossom base (`base`, the default) or from the summer solstice (`solstice`). Start and end lie within a year either way, and the window may run over the year's end. The tree's jitter shifts it.
+  - Fruit is on or off, with no ramp. The trees' jitter staggers it.
+  - In the tropics there is no blossom base, so only a `solstice` window opens there.
+  - `phenology.fruit_on` gives the build-side answer, and the shader does the same sum.
+- **What is written:**
+  - **The tree's own nodes:** they never carry a fruit part, in any product.
+  - **The fruit node:** in a seasonal product, such a model gets one more node in the near detail tiles. It holds only the fruit part, shares the tree's instance transforms, and comes after the leaves, bark and any flower cards.
+  - **The fruit node's codes:** `code(fruit profile, the tree's jitter) + FRUIT_FLAG` (2^22). This equals the tree's code plus the flag when the tree's profile is the fruit profile. A tree with no seasons (code 0) writes the flag alone and never shows fruit.
+  - **Flags:** the fruit flag is never combined with another flag, so a code stays below 2^22 + 2^12, exact as a float feature ID.
+  - **Mid-level twins** never carry fruit.
+- **Codes for evergreens:** a tree that is not deciduous gets a code, in this order:
+  - an evergreen blossom profile (as before);
+  - else the taxon's profile, where it is evergreen and has a fruit window (`fruit_profile_of`);
+  - else the fruit profile of the first of its candidate models that has fruit, where that profile is evergreen.
+
+  The leaves of such a tree never change, because the profile has no autumn and no tint. A deciduous fruit profile never codes an evergreen tree, because it would give the tree an autumn.
+- **The viewer table:** a profile row carries `fruit` and `code` carries `fruit_flag` only where some profile has a window. Products without fruit are unchanged byte for byte.
+- **Shader:**
+  - The fruit flag is the largest, so it is stripped first, before the card flag and then the blossom flag.
+  - Profile texture row 8 (9 rows in all) holds the window: start and end as days 0-364 (low bytes in red and green; blue bit 0 the start's high bit, bit 1 the end's, bit 2 the solstice anchor; alpha 255 where the profile has a window).
+  - A fruit fragment is discarded outside the window, or without a blossom base for the `base` anchor. Inside the window it keeps its own colour.
+  - This runs before the shader's early return for sites with no peak, so tropical fruit works.
+- **Static products** (no time slider) draw no fruit, as they draw no flower cards. A fixed-date fruit layer would need the date's window at build time, and it is not built.
+- **Triangle budget:** `tile_triangles` leaves the fruit out, because it is drawn only in season.
+- **Seasons are estimates:** the windows are fixed per profile, set from published fruiting months and anchored to the solstice; the owner accepted them as estimates (hub #47, 01:49 UTC 25 December 2026: "The seasons is a reasonable estimate"). **Future work:** drive the windows (and blossom and dry-season timing) from weather data, as the owner suggested in the same comment; out of scope here.
+- **Evidence:**
+  - the unit tests in `test_instancing.py` and `test_phenology.py`;
+  - the viewer test `test_season_fruit_node`, with a stand-in test fruit (cyan ellipsoids) on a test tree;
+  - `docs/evidence/vegetation-fruit-node.jpg`: the same stand-in, plus a format check with the m12 agent's jackfruit test export (loaded by `load_exported`, fruit hanging on the trunk in its window and gone outside it). Neither is species data;
+  - fixture builds (plain, instanced, and instanced with the time slider) are byte-identical before and after the change, except for the stage record's code fingerprint.
+
